@@ -234,6 +234,152 @@ stageData.objects=stageData.objects.filter(o=>{
 // Keep the agricultural settlement visibly open rather than a dense forest.
 if(selectedStage.buildingMode!=='wild')stageData.objects=stageData.objects.filter(o=>!(o.id==='tree_deciduous_001'||o.id==='flower_tree_001')||!(o.x>=ruralVillage.minX&&o.x<=ruralVillage.maxX&&o.z>=ruralVillage.minZ&&o.z<=ruralVillage.maxZ)||Math.abs(Math.sin(o.x*13.7+o.z*9.1))>.97);
 stageData.objects=selectStageObjects(stageData.objects,selectedStage,stageData);
+const farmPlots=selectedStage.farmland?[
+ ...ruralFieldSites,
+ ['rice_paddy_001',29,225],['rice_paddy_001',46,225],
+ ['vegetable_field_001',191,219],['vegetable_field_001',208,219]
+]:[];
+stageData.objects=stageData.objects.filter(o=>!farmPlots.some(([,x,z])=>Math.abs(o.x-x)<7&&Math.abs(o.z-z)<7));
+const farmsteadDetails=[
+ ...[[145,52],[152,53],[161,54],[173,54],[187,55],[201,54],[214,53]].map(([x,z])=>['town_crate_001',x,z]),
+ ...[[164,24],[186,24],[199,53],[216,67]].map(([x,z])=>['town_planter_001',x,z]),
+ ...[[163,63],[184,64],[205,65]].map(([x,z])=>['town_fence_001',x,z])
+].filter(([,x,z])=>!nearBuilding(x,z,2)&&!ruralFieldSites.some(([,a,b])=>Math.abs(x-a)<6&&Math.abs(z-b)<6));
+const ruralDressing=[
+ ...[[148,48],[168,48],[190,48],[216,48],[166,35],[201,35]].map(([x,z])=>['street_lamp_001',x,z]),
+ ...[[165,53],[192,53],[218,54]].map(([x,z])=>['town_bench_001',x,z]),
+ ...[[147,57],[174,55],[196,55],[219,27]].map(([x,z])=>['town_crate_001',x,z]),
+ ...[[151,20],[162,20],[181,20],[207,20],[145,64],[219,64]].map(([x,z])=>['town_fence_001',x,z]),
+ ...[['town_well_001',172,39],['town_notice_001',197,46],['town_planter_001',184,55]]
+].filter(([,x,z])=>!nearBuilding(x,z,3)&&!ruralFieldSites.some(([,a,b])=>Math.abs(x-a)<7&&Math.abs(z-b)<7)&&!nearBridge(x,z)&&(!stageHasRiver||Math.abs(x-riverAt(z))>10));
+if(!selectedStage.farmland){farmsteadDetails.length=0;ruralDressing.length=0;}
+const civicDressing=[
+ ...[[24,132],[35,151],[58,148],[79,158],[43,192],[65,208],[151,88],[188,96],[195,129],[150,164],[174,183],[199,201]].map(([x,z])=>['town_planter_001',x,z]),
+ ...[[35,136],[55,143],[74,172],[168,124],[183,145],[198,207]].map(([x,z])=>['town_bench_001',x,z]),
+ ...[[29,185],[60,186],[157,187],[191,190]].map(([x,z])=>['town_fence_001',x,z]),
+ ...[[42,173],[84,169],[155,152],[206,154]].map(([x,z])=>['town_crate_001',x,z])
+].filter(([,x,z])=>!nearBuilding(x,z,4)&&!nearHut(x,z)&&!nearBridge(x,z)&&(!stageHasRiver||Math.abs(x-riverAt(z))>11)&&!roadAt(x,z));
+const stoneFenceSites=[
+ ...[[24,143],[30,145],[54,144],[61,145],[78,147],[96,145],[146,115],[154,115],[175,115],[195,116],[143,180],[156,180],[175,180],[198,180]].map(([x,z])=>['stone_fence_001',x,z])
+].filter(([,x,z])=>!nearBuilding(x,z,3)&&!nearHut(x,z)&&!nearBridge(x,z)&&(!stageHasRiver||Math.abs(x-riverAt(z))>11));
+// Perimeter stone fencing for both town districts. Leave broad openings at
+// road connections and bridge approaches, with no fence on the river banks.
+const perimeterStoneFence=[];
+for(const [x0,x1,z0,z1] of [[17,103,108,224],[137,223,70,224]]){
+ for(let x=x0+2;x<=x1-2;x+=3){
+  for(const z of [z0,z1]){
+   if([68,164].some(g=>Math.abs(x-g)<9))continue;
+   perimeterStoneFence.push(['stone_fence_001',x,z,0]);
+  }
+ }
+ for(let z=z0+3;z<=z1-3;z+=3){
+  for(const x of [x0,x1]){
+   if([119,173,184,110].some(g=>Math.abs(z-g)<8))continue;
+   perimeterStoneFence.push(['stone_fence_001',x,z,Math.PI/2]);
+  }
+ }
+}
+if(!['capital','fort','town','village'].includes(selectedStage.buildingMode))perimeterStoneFence.length=0;
+const townFootpath=(x,z)=>(
+ // Cobblestone central spines and connections to both market squares.
+ (x>=67&&x<=70&&z>=106&&z<=222)||
+ (x>=162&&x<=165&&z>=75&&z<=217)||
+ (z>=118&&z<=121&&x>=23&&x<=99)||
+ (z>=109&&z<=112&&x>=140&&x<=216)||
+ (z>=172&&z<=175&&x>=23&&x<=99)||
+ (z>=183&&z<=186&&x>=140&&x<=216)
+);
+// Additional medieval streetscape from the shared object catalog.
+const streetFurniture=[
+ ...[[57,115],[82,115],[147,108],[176,108],[64,174],[88,174],[150,183],[194,183],[159,48],[197,48]].map(([x,z])=>['town_trash_bin_001',x,z]),
+ ...[[80,135],[171,136],[45,196],[186,200],[175,57]].map(([x,z])=>['town_handcart_001',x,z]),
+ ...[[51,114],[86,118],[151,121],[181,119],[54,170],[191,176],[169,52]].map(([x,z])=>['town_bench_001',x,z]),
+ ...[[82,143],[171,144],[52,199],[184,199],[164,54]].map(([x,z])=>['cottage_barrel_001',x,z])
+].filter(([,x,z])=>!nearBuilding(x,z,4)&&!nearHut(x,z)&&!nearBridge(x,z)&&!roadAt(x,z)&&!ruralRoad(x,z)&&(!stageHasRiver||Math.abs(x-riverAt(z))>10));
+// Architectural dressing is placed by the same collision/road validator as
+// the older street furniture; there are no direct scene-only decorations.
+const architecturalDressing=[
+ ...[[28,126],[80,151],[150,122],[196,174]].map(([x,z])=>['stone_archway_001',x,z]),
+ ...[[39,148],[83,189],[157,134],[192,188]].map(([x,z])=>['stone_steps_001',x,z]),
+ ...[[23,153],[95,214],[143,93],[214,207]].map(([x,z])=>['wooden_watchtower_001',x,z]),
+ ...[[49,138],[76,155],[155,173],[203,195]].map(([x,z])=>['stone_column_001',x,z]),
+ ...[[32,142],[67,198],[153,117],[205,153]].map(([x,z])=>['wall_torch_001',x,z]),
+ ...[[155,34],[180,42],[210,55]].map(([x,z])=>['haystack_001',x,z]),
+ ...[[58,158],[90,197],[151,136],[205,186]].map(([x,z])=>['inn_sign_001',x,z])
+];
+const proposedTownProps=[
+ ['fountain_001',72,119],['fountain_001',164,109],
+ ...farmPlots,...civicDressing,...ruralDressing,...farmsteadDetails,...stoneFenceSites,...perimeterStoneFence,...streetFurniture,...architecturalDressing,
+ ['market_stall_001',79,125],['market_stall_001',87,124],
+ ['market_stall_001',174,103],['market_stall_001',180,111],
+ ...[[61,113],[78,113],[156,119],[175,119],[92,117],[177,152],[42,145],[88,151],[31,138],[62,155],[146,94],[191,119],[191,169],[53,199]].map(([x,z])=>['street_lamp_001',x,z]),
+ ...[['town_bench_001',68,126],['town_bench_001',163,120],['town_well_001',52,157],
+ ['town_well_001',196,195],['town_notice_001',82,139],['town_notice_001',178,142],
+ ['town_planter_001',63,135],['town_planter_001',77,135],['town_planter_001',157,127],
+ ['town_planter_001',174,126],['town_crate_001',93,157],['town_crate_001',185,164],
+ ['town_fence_001',28,178],['town_fence_001',57,178],['town_fence_001',200,177]]
+];
+if(selectedStage.buildingMode==='wild')proposedTownProps.length=0;
+else if(selectedStage.id!=='royal-castle'){
+ const allowed=id=>{
+  if(selectedStage.biome==='desert'||selectedStage.biome==='ruins')return /^(stone_|town_well|town_fence|town_planter)/.test(id);
+  if(selectedStage.biome==='snow'||selectedStage.biome==='highland')return /^(stone_|wooden_watchtower|town_fence|town_planter)/.test(id);
+  if(selectedStage.biome==='village')return /^(rice_paddy|vegetable_field|haystack|cottage_barrel|town_|street_lamp)/.test(id)&&!id.includes('fountain');
+  if(selectedStage.biome==='coast')return !id.includes('fountain')&&!id.includes('stone_column');
+  return true;
+ };
+ proposedTownProps.splice(0,proposedTownProps.length,...proposedTownProps.filter(([id])=>allowed(id)));
+}
+proposedTownProps.push(...stageLandmarks(selectedStage));
+// Validate the complete catalogue placement against roads, structures, water and
+// other props. Earlier code checked only a few generated subsets, leaving the
+// manually placed bins and benches in the middle of the street.
+// The same authoritative catalog drives model geometry, placement and collision.
+const propFootprint=id=>{
+ const meta=OBJECT_CATALOG[id];
+ return meta?[meta.widthCells,meta.depthCells]:[1,1];
+};
+const townProps=[],rejectedProps=[];
+const isRoadCell=(x,z)=>townFootpath(x,z)||ruralRoad(x,z)||
+ (z>=47&&z<=49&&x>=140&&x<=220);
+function propPlacementValid(id,x,z){
+ const [w,d]=propFootprint(id);
+ const structural=id==='fountain_001'||id==='rice_paddy_001'||id==='vegetable_field_001';
+ const margin=structural?0:1;
+ if(townProps.some(([other,ox,oz])=>{
+  const [ow,od]=propFootprint(other);
+  return Math.abs(x-ox)<(w+ow)/2+.6&&Math.abs(z-oz)<(d+od)/2+.6;
+ }))return false;
+ for(let zz=Math.floor(z-d/2-margin);zz<=Math.ceil(z+d/2+margin);zz++)
+ for(let xx=Math.floor(x-w/2-margin);xx<=Math.ceil(x+w/2+margin);xx++){
+  if(xx<0||zz<0||xx>=WORLD_SIZE||zz>=WORLD_SIZE||
+   (selectedStage.id!=='royal-castle'&&['water','river','cliff'].includes(stageData.tiles[zz*WORLD_SIZE+xx]))||
+   (stageHasRiver&&Math.abs(xx-riverAt(zz))<8)||nearBuilding(xx,zz,.5)||nearHut(xx,zz))return false;
+  if(!structural&&isRoadCell(xx,zz))return false;
+ }
+ return true;
+}
+const movedProps=[];
+for(const candidate of proposedTownProps){
+ const [id,x,z,rotation=0]=candidate;
+ if(!insideStage(selectedStage,x,z,6))continue;
+ if(propPlacementValid(id,x,z)){townProps.push(candidate);continue}
+ const structural=id==='fountain_001'||id.includes('paddy')||id.includes('field');
+ let placed=false;
+ if(!structural)for(let radius=2;radius<=14&&!placed;radius+=2){
+  for(let dz=-radius;dz<=radius&&!placed;dz+=2)
+  for(let dx=-radius;dx<=radius;dx+=2){
+   if(Math.max(Math.abs(dx),Math.abs(dz))!==radius)continue;
+   if(propPlacementValid(id,x+dx,z+dz)){
+    townProps.push([id,x+dx,z+dz,rotation]);movedProps.push([id,x,z,x+dx,z+dz]);
+    placed=true;break;
+   }
+  }
+ }
+ if(!placed)rejectedProps.push(candidate);
+}
+
+stageData.arenaTownProps=townProps;
 }return townBuildings;}
 const BUILDING_IDS={castle:'castle_001',church:'church_001',weapon:'weapon_shop_001',inn:'inn_001',tavern:'inn_001',shop:'item_shop_001',house:'town_house_001',manor_noble:'manor_noble_001',manor_merchant:'manor_merchant_001',manor_garden:'manor_garden_001'};
 export function makeArenaStage(id,roam=false){if(roam)return makeRoamingStage(id);
@@ -253,18 +399,21 @@ function makeRoamingStage(id){
  const selected=ARENA_STAGES.find(s=>s.id===id)||ARENA_STAGES[0],data=gameTerrain(selected),buildings=gameBuildings(selected,data,true),group=new T.Group(),N=232,at=(x,z)=>Math.max(0,Math.min(N-1,z))*N+Math.max(0,Math.min(N-1,x));
  const blocked=new Set(),bridgeY=new Map(),key=(x,z)=>x+','+z,solid=(x,z)=>blocked.add(key(x,z)),objects=[],templates=new Map(),live=new Map(),terrain=new T.Group();group.add(terrain);
  for(const b of buildings){for(let z=Math.ceil(b.z-b.d/2-.35);z<=b.z+b.d/2+.35;z++)for(let x=Math.ceil(b.x-b.w/2-.35);x<=b.x+b.w/2+.35;x++)solid(x,z);if(BUILDING_IDS[b.kind])objects.push({id:BUILDING_IDS[b.kind],x:b.x,z:b.z,building:true,w:b.w,d:b.d})}
- const landmarks=stageLandmarks(selected);for(const [id,x,z] of landmarks){const meta=OBJECT_CATALOG[id];if(!meta)continue;objects.push({id,x,z});if(!meta.passable)for(let dz=-Math.ceil(meta.depthCells/2);dz<=Math.ceil(meta.depthCells/2);dz++)for(let dx=-Math.ceil(meta.widthCells/2);dx<=Math.ceil(meta.widthCells/2);dx++)solid(x+dx,z+dz)}
+ const landmarks=stageLandmarks(selected),placed=data.arenaTownProps||landmarks;for(const [id,x,z,rotation=0] of placed){const meta=OBJECT_CATALOG[id];if(!meta)continue;objects.push({id,x,z,rotation});if(!meta.passable)for(let dz=-Math.ceil(meta.depthCells/2);dz<=Math.ceil(meta.depthCells/2);dz++)for(let dx=-Math.ceil(meta.widthCells/2);dx<=Math.ceil(meta.widthCells/2);dx++)solid(x+dx,z+dz)}
  for(const o of data.objects){if(o.id!=='wood_fence'&&!o.id.includes('tree'))continue;if(stageBridgeRows(selected).some(row=>Math.abs(o.z-row)<=6&&Math.abs(o.x-116)<22))continue;objects.push(o);solid(o.x,o.z)}
  const valid=(x,z)=>x>=1&&z>=1&&x<N-1&&z<N-1&&insideStage(selected,x,z)&&(!blocked.has(key(x,z))||bridgeY.has(key(x,z)))&&(bridgeY.has(key(x,z))||!['water','river','cliff','lava'].includes(data.tiles[at(x,z)]));
  let spawn=null;const anchor=selected.buildingMode==='capital'?[72,119]:selected.buildingMode==='town'?[164,109]:[75,155];for(let z=24;z<208;z+=2)for(let x=24;x<208;x+=2){const y=data.heights[at(x,z)];let ok=true;for(let dz=-3;dz<=3&&ok;dz++)for(let dx=-3;dx<=3;dx++)if(!valid(x+dx,z+dz)||data.heights[at(x+dx,z+dz)]!==y){ok=false;break}if(!ok)continue;const score=Math.hypot(x-anchor[0],z-anchor[1]);if(!spawn||score<spawn.score)spawn={x,z,y,score}}
  if(!spawn)throw Error('本編ステージの開始位置なし');const cx=spawn.x,cz=spawn.z,base=spawn.y;
  const heightAt=(x,z)=>(data.heights[at(x,z)]-base)*.75,vertex=(x,z)=>(heightAt(x,z)+heightAt(x-1,z)+heightAt(x,z-1)+heightAt(x-1,z-1))/4;
  function ground(x,z){const gx=x+cx+.5,gz=z+cz+.5,ix=Math.floor(gx),iz=Math.floor(gz),u=gx-ix,v=gz-iz,bx=Math.round(x+cx),bz=Math.round(z+cz);if(bridgeY.has(key(bx,bz)))return bridgeY.get(key(bx,bz));const a=vertex(ix,iz),b=vertex(ix+1,iz),c=vertex(ix,iz+1),d=vertex(ix+1,iz+1);return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)}
- const ids=[...new Set(data.tiles)],cols=Math.ceil(Math.sqrt(ids.length)),size=64,canvas=document.createElement('canvas');canvas.width=canvas.height=cols*size;const ctx=canvas.getContext('2d'),tileIndex=new Map();ids.forEach((id,i)=>{tileIndex.set(id,i);ctx.drawImage(tileCanvas(id,data.season),(i%cols)*size,Math.floor(i/cols)*size,size,size)});const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;const mat=new T.MeshStandardMaterial({map:tex,roughness:.96});
- for(let z0=0;z0<N;z0+=24)for(let x0=0;x0<N;x0+=24){const pos=[],uv=[],indices=[];for(let z=z0;z<Math.min(N,z0+24);z++)for(let x=x0;x<Math.min(N,x0+24);x++){const i=pos.length/3,t=tileIndex.get(data.tiles[at(x,z)]),tx=t%cols,ty=Math.floor(t/cols),u0=(tx+.015)/cols,u1=(tx+.985)/cols,v0=1-(ty+.015)/cols,v1=1-(ty+.985)/cols;pos.push(x-cx-.5,vertex(x,z)-.012,z-cz-.5,x+1-cx-.5,vertex(x+1,z)-.012,z-cz-.5,x-cx-.5,vertex(x,z+1)-.012,z+1-cz-.5,x+1-cx-.5,vertex(x+1,z+1)-.012,z+1-cz-.5);uv.push(u0,v0,u1,v0,u0,v1,u1,v1);indices.push(i,i+2,i+1,i+1,i+2,i+3)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();terrain.add(new T.Mesh(g,mat))}
+ const ids=[...new Set(data.tiles)],cols=Math.ceil(Math.sqrt(ids.length)),size=128,canvas=document.createElement('canvas');canvas.width=canvas.height=cols*size;const ctx=canvas.getContext('2d'),tileIndex=new Map();ids.forEach((id,i)=>{tileIndex.set(id,i);ctx.drawImage(tileCanvas(id,data.season),(i%cols)*size,Math.floor(i/cols)*size,size,size)});const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;const mat=new T.MeshStandardMaterial({map:tex,roughness:1,side:T.DoubleSide});
+ for(let z0=0;z0<N;z0+=24)for(let x0=0;x0<N;x0+=24){const pos=[],uv=[],indices=[],normal=[];for(let z=z0;z<Math.min(N,z0+24);z++)for(let x=x0;x<Math.min(N,x0+24);x++){const i=pos.length/3,t=tileIndex.get(data.tiles[at(x,z)]),tx=t%cols,ty=Math.floor(t/cols),u0=(tx+.015)/cols,u1=(tx+.985)/cols,v0=1-(ty+.015)/cols,v1=1-(ty+.985)/cols;pos.push(x-cx-.5,vertex(x,z)-.012,z-cz-.5,x+1-cx-.5,vertex(x+1,z)-.012,z-cz-.5,x-cx-.5,vertex(x,z+1)-.012,z+1-cz-.5,x+1-cx-.5,vertex(x+1,z+1)-.012,z+1-cz-.5);for(const [xx,zz] of [[x,z],[x+1,z],[x,z+1],[x+1,z+1]]){const n=new T.Vector3(vertex(xx-1,zz)-vertex(xx+1,zz),2,vertex(xx,zz-1)-vertex(xx,zz+1)).normalize();normal.push(n.x,n.y,n.z)}uv.push(u0,v0,u1,v0,u0,v1,u1,v1);indices.push(i,i+2,i+1,i+1,i+2,i+3)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.setAttribute('normal',new T.Float32BufferAttribute(normal,3));const mesh=new T.Mesh(g,mat);mesh.receiveShadow=true;terrain.add(mesh)}
  const bridgeRows=stageBridgeRows(selected);for(const [index,row] of bridgeRows.entries()){const x=116+Math.round(5*Math.sin(row*.055)),deck=Math.max(heightAt(x-8,row),heightAt(x+8,row))+1.3,asset=createCatalogObject(index===0?'stone_bridge_001':'timber_bridge_001',{cellSize:1});asset.position.set(x-cx,deck,row-cz);group.add(asset);for(let dx=-7;dx<=7;dx++)for(let dz=-4;dz<=4;dz++)bridgeY.set(key(x+dx,row+dz),deck+.09);for(const side of [-1,1])for(let step=1;step<=5;step++){const xx=x+side*(7+step),y=heightAt(xx,row)+(deck-heightAt(xx,row))*(6-step)/6;for(let dz=-4;dz<=4;dz++)bridgeY.set(key(xx,row+dz),y);const mesh=new T.Mesh(new T.BoxGeometry(.99,.18,9),new T.MeshStandardMaterial({color:0x9b978a,roughness:.95}));mesh.position.set(xx-cx,y-.09,row-cz);group.add(mesh)}}
  function passable(x,z){return valid(Math.round(x+cx),Math.round(z+cz))}
  function move(p,old){const can=(x,z)=>passable(x,z)&&passable(x+.27,z)&&passable(x-.27,z)&&passable(x,z+.27)&&passable(x,z-.27);const dx=p.x-old.x,dz=p.z-old.z,steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.25));let x=old.x,z=old.z;for(let i=0;i<steps;i++){if(can(x+dx/steps,z))x+=dx/steps;if(can(x,z+dz/steps))z+=dz/steps}p.set(x,0,z)}
- let lastStream=-Infinity;function stream(p,clock=0){if(clock-lastStream<.25)return;lastStream=clock;let budget=5;const list=objects.map((o,i)=>({o,i,d:Math.hypot(o.x-cx-p.x,o.z-cz-p.z)})).filter(e=>e.d<(e.o.building?48+Math.max(e.o.w||0,e.o.d||0)/2:25)).sort((a,b)=>a.d-b.d).slice(0,90);const wanted=new Set(list.map(e=>e.i));for(const [i,m] of live)if(!wanted.has(i)){m.removeFromParent();live.delete(i)}for(const {o,i} of list){if(live.has(i)||budget<=0)continue;budget--;let t=templates.get(o.id);if(!t){t=o.id==='wood_fence'?makeFenceAsset():o.id.includes('tree')?makeTreeAsset(o.id,data.season):createCatalogObject(o.id,{cellSize:1});templates.set(o.id,t)}const model=t.clone(true);model.position.set(o.x-cx,ground(o.x-cx,o.z-cz)-(o.building?.08:0),o.z-cz);group.add(model);live.set(i,model)}}
- return {group,id:selected.id,name:selected.name,sky:stageIdentity(selected).sky,origin:[cx,cz],roam:true,extent:N,objects:objects.length,buildingCount:buildings.length,landmarkCount:landmarks.length,bridgeCount:bridgeRows.length,ground,passable,move,stream,resetStream(){lastStream=-Infinity},dispose(){const gs=new Set(),ms=new Set(),ts=new Set();for(const r of [group,...templates.values()])r.traverse(o=>{if(o.geometry)gs.add(o.geometry);for(const m of [].concat(o.material||[])){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v)}});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());ts.forEach(t=>t.dispose());group.removeFromParent();templates.clear();live.clear()}};
+ const fades=new Map(),ray=new T.Ray(),box=new T.Box3();let occluded=0;
+ function clearFade(model){const record=fades.get(model);if(!record)return;for(const [mesh,original,temporary] of record){mesh.material=original;for(const m of temporary)m.dispose()}fades.delete(model)}
+ function visibility(camera,subjects){const desired=new Set();for(const m of live.values()){box.copy(m.userData.bounds||new T.Box3().setFromObject(m));if(box.isEmpty())continue;for(const subject of subjects){const delta=subject.clone().sub(camera),length=delta.length();if(length<.2)continue;ray.set(camera,delta.normalize());const point=ray.intersectBox(box,new T.Vector3());if(point&&point.distanceTo(camera)<length-.25){desired.add(m);break}}}for(const m of [...fades.keys()])if(!desired.has(m))clearFade(m);for(const m of desired)if(!fades.has(m)){const record=[];m.traverse(o=>{if(!o.isMesh||!o.material)return;const original=o.material,temporary=[].concat(original).map(mat=>{const c=mat.clone();c.transparent=true;c.opacity=Math.min(mat.opacity,.16);c.depthWrite=false;return c});o.material=Array.isArray(original)?temporary:temporary[0];record.push([o,original,temporary])});fades.set(m,record)}occluded=desired.size;return occluded}
+ let lastStream=-Infinity;function stream(p,clock=0){if(clock-lastStream<.25)return;lastStream=clock;let budget=8;const list=objects.map((o,i)=>({o,i,d:Math.hypot(o.x-cx-p.x,o.z-cz-p.z)})).filter(e=>e.d<(e.o.building?48+Math.max(e.o.w||0,e.o.d||0)/2:25)).sort((a,b)=>a.d-b.d).slice(0,90);const wanted=new Set(list.map(e=>e.i));for(const [i,m] of live)if(!wanted.has(i)){clearFade(m);m.removeFromParent();live.delete(i)}for(const {o,i} of list){if(live.has(i)||budget<=0)continue;budget--;let t=templates.get(o.id);if(!t){t=o.id==='wood_fence'?makeFenceAsset():o.id.includes('tree')?makeTreeAsset(o.id,data.season):createCatalogObject(o.id,{cellSize:1});templates.set(o.id,t)}const model=t.clone(true);model.position.set(o.x-cx,ground(o.x-cx,o.z-cz)-(o.building?.08:0),o.z-cz);model.rotation.y=o.rotation||0;model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});model.userData.bounds=new T.Box3().setFromObject(model);group.add(model);live.set(i,model)}}
+ return {group,id:selected.id,name:selected.name,sky:stageIdentity(selected).sky,origin:[cx,cz],roam:true,extent:N,objects:objects.length,buildingCount:buildings.length,landmarkCount:landmarks.length,bridgeCount:bridgeRows.length,propCount:placed.length,ground,passable,move,stream,visibility,get occluded(){return occluded},resetStream(){lastStream=-Infinity},dispose(){for(const m of [...fades.keys()])clearFade(m);const gs=new Set(),ms=new Set(),ts=new Set();for(const r of [group,...templates.values()])r.traverse(o=>{if(o.geometry)gs.add(o.geometry);for(const m of [].concat(o.material||[])){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v)}});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());ts.forEach(t=>t.dispose());group.removeFromParent();templates.clear();live.clear()}};
 }
