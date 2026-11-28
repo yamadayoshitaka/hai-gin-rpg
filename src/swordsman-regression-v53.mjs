@@ -9,3 +9,9 @@ export function footPlan(id,u,hand="r"){
  result[side]={x:(side==="l"?1:-1)*x,z,y,pitch,contact};}return result;
 }
 export function combatEmotion(id,u){if(id==="ready_sword"||id==="idle")return {emotion:"anger",strength:.72,detail:"focus"};if(id==="victory"||id==="sword_salute")return {emotion:"joy",strength:.48,detail:"relief"};if(id==="hit_react")return {emotion:"sad",strength:.88,detail:"pain"};if(["sword_guard","high_guard","low_guard","retreat_guard","parry"].includes(id)||(id==="riposte"&&u<.45))return {emotion:"anger",strength:.60,detail:"clench"};return {emotion:"anger",strength:.38+.5*Math.sin(Math.PI*Math.max(0,Math.min(1,u))),detail:"attack"}}
+
+// A transient injury expression, not a static sad face. All outputs are bounded.
+export function injuryAction(level,strong=false,down=false){return down?'fall_back':level==='low'?'hit_low':level==='high'?'hit_head':strong?'hit_heavy':'hit_torso'}
+export function injuryReaction(id,u=0){const cl=x=>Math.max(0,Math.min(1,x)),e=x=>{x=cl(x);return x*x*(3-2*x)};u=cl(u);const hit=['hit_light','hit_heavy','hit_low','hit_torso','hit_head','hit_side','hit_back','hit_react','knockback','fall_front','fall_back','defeated'].includes(id),recover=['recover','recover_prone','kneel'].includes(id);if(!hit&&!recover&&id!=='down')return null;
+const heavy=['hit_heavy','hit_head','knockback','fall_front','fall_back','defeated'].includes(id),peak=hit?e(u/.12)*(1-e((u-.20)/.57)):recover?.50*(1-e((u-.50)/.50)):.52,remain=id==='defeated'?.55*e((u-.60)/.35):id==='down'?.26:0,pain=cl(peak*(heavy?1:.77)+remain),shock=hit?e(u/.075)*(1-e((u-.12)/.19)):0,clench=cl(pain*(1-shock*.62)),closed=id==='defeated'?e((u-.64)/.30):id==='down'?.73:cl(pain*.72+shock*.27),jaw=cl(shock*(heavy?.45:.29)+pain*.07);
+return {pain,shock,clench,closed,jaw,sad:pain*.52,anger:clench*.42,browDown:clench*.78,browInnerUp:pain*.57,eyeSquint:pain*.87,mouthPress:clench*.76,mouthFrown:pain*.46};}

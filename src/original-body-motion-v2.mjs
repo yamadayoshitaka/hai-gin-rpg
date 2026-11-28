@@ -1,5 +1,5 @@
 // Original authored motion v2.0. No external animation or legacy motion data.
-export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',down:'ダウン・仰向け',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
+export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_low:'下段被弾・膝崩れ',hit_torso:'中段被弾・腹部をかばう',hit_head:'上段被弾・頭をかばう',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',down:'ダウン・仰向け',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
 export const AGING=Object.freeze({under10:[1.12,.90,0],teens:[1.04,.97,0],twenties:[1,1,0],thirties:[.98,.98,1],forties:[.94,.94,2],fifties:[.88,.89,3],sixties:[.79,.81,5],seventies:[.68,.72,8],eightyPlus:[.55,.61,12]});
 const R=Math.PI/180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -24,8 +24,11 @@ surprise:{duration:1.7,loop:false,keys:[N(0),symmetric(.2,9,18,38,65,1,-.025,-5,
 laugh:{duration:2.5,loop:true,keys:[N(0),symmetric(.2,4,10,20,52,7,-.007),symmetric(.45,3,7,18,48,2,0),symmetric(.68,5,12,21,55,8,-.009),N(1)]},
 stand_up:{duration:1.8,loop:false,keys:[symmetric(0,85,95,20,45,12,-.25),symmetric(.42,55,70,28,42,28,-.16),symmetric(.7,18,30,10,25,12,-.05),N(1)]},
 turn:{duration:1.4,loop:false,keys:[N(0),K(.3,[10,-7],[24,12],[10,6],[18,15],2,-.015,12),K(.65,[-7,10],[12,24],[6,10],[15,18],2,-.01,26),N(1)]},
-hit_light:{duration:.64,loop:false,keys:[N(0),K(.12,[10,-16],[23,16],[13,28],[39,58],0,-.025,-13,0,.8),K(.34,[16,-12],[30,22],[18,24],[42,49],4,-.035,-8,0,.8),K(.69,[4,-8],[15,12],[10,14],[20,28],3,-.012,0),N(1)]},
-hit_heavy:{duration:1.6,loop:false,keys:[N(0),K(.22,[20,-15],[35,25],[38,30],[65,55],8,-.055,-24,0,.8),symmetric(.58,15,30,22,48,12,-.05),N(1)]},
+hit_low:{duration:.78,loop:false,keys:[N(0),K(.10,[15,-5],[34,14],[13,24],[45,65],7,-.05,-7,0,.8),K(.30,[43,12],[82,35],[28,38],[48,75],24,-.16,-12,0,.85),K(.58,[32,8],[58,27],[16,28],[36,56],18,-.09,-6),K(.80,[14,-2],[26,13],[9,18],[20,32],7,-.03),N(1)]},
+ hit_torso:{duration:.67,loop:false,keys:[N(0),K(.10,[8,-13],[19,18],[18,38],[48,87],9,-.025,-12,0,.85),K(.30,[23,-4],[46,24],[29,45],[62,105],29,-.085,-17,0,.85),K(.58,[15,2],[32,18],[18,34],[47,84],20,-.045,-8),K(.84,[6,-3],[15,10],[8,19],[22,40],5,-.01),N(1)]},
+ hit_head:{duration:.88,loop:false,keys:[N(0),K(.10,[1,-19],[18,21],[25,67],[46,102],0,-.025,17,0,.8),K(.27,[18,-14],[41,32],[36,80],[65,115],3,-.075,22,0,.85),K(.49,[20,5],[45,27],[27,69],[51,99],14,-.055,10),K(.75,[11,0],[24,15],[15,36],[32,58],8,-.025,3),N(1)]},
+ hit_light:{duration:.64,loop:false,keys:[N(0),K(.12,[10,-16],[23,16],[13,28],[39,58],0,-.025,-13,0,.8),K(.34,[16,-12],[30,22],[18,24],[42,49],4,-.035,-8,0,.8),K(.69,[4,-8],[15,12],[10,14],[20,28],3,-.012,0),N(1)]},
+hit_heavy:{duration:.92,loop:false,keys:[N(0),K(.10,[9,-23],[22,26],[15,43],[42,82],2,-.035,-18,0,.9),K(.30,[27,-12],[56,39],[26,51],[52,97],30,-.13,-25,0,.85),K(.52,[24,7],[48,32],[23,40],[49,77],23,-.085,-12),K(.76,[12,0],[26,15],[13,25],[33,52],10,-.035,-5),N(1)]},
 hit_side:{duration:1.4,loop:false,keys:[N(0),K(.23,[19,-13],[36,18],[40,10],[58,32],9,-.04,32,0,.75),N(1)]},
 hit_back:{duration:1.4,loop:false,keys:[N(0),K(.21,[24,7],[40,22],[35,40],[44,50],32,-.06,10),N(1)]},
 knockback:{duration:2,loop:false,keys:[N(0),symmetric(.23,18,30,48,70,5,.07),symmetric(.5,34,48,65,80,8,.16),symmetric(1,8,15,12,18,2,0)]},
