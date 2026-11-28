@@ -1,0 +1,42 @@
+name: Swordsman v6.0 quality review
+on:
+  push:
+    branches: ['review/swordsman-v60-quality']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: swordsman-v60-quality
+  cancel-in-progress: false
+jobs:
+  quality:
+    if: github.ref == 'refs/heads/review/swordsman-v60-quality'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install review tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+      - name: Validate contracts
+        run: |
+          node qa/swordsman-quality-v60.test.mjs
+          node qa/job-combat-motion-v5.test.mjs
+          node qa/original-body-motion-v2.test.mjs
+          python3 scripts/pages-studio-scope.py --self-test
+      - name: Evaluate up to 1000 actual rig candidates
+        run: |
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/swordsman-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/swordsman-quality-v60.cjs
+      - name: Preserve latest review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swordsman-v60-review
+          path: quality-review/
+          retention-days: 3
+          if-no-files-found: warn
