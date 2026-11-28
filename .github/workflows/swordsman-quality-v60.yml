@@ -1,4 +1,4 @@
-name: Swordsman v6.1 quality review
+name: Swordsman v6.2.1 quality review
 on:
   push:
     branches: ['review/swordsman-v60-quality']

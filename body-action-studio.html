@@ -154,6 +154,9 @@ async function exportPose(){
  }finally{out.traverse(o=>{if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(m=>m.dispose())}});paused=wasPaused}
 }
 window.__exportReviewPose=exportPose;
+// Deterministic QA capture: no DOM scroll/stability wait and no repeated IK on paused poses.
+window.__qualityFreeze=()=>{paused=true;renderer.setAnimationLoop(null);};
+window.__qualityCapture=(view)=>{cameraView(view);actor.updateMatrixWorld(true);controls.update();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png');};
 window.__qualitySample=(id,phase,params={})=>{qualityParams={...DEFAULTS,...params};if(action!==id)selectAction(id);paused=true;t=phase*(COMBAT[id]?.duration||1)/(AGING[$('age').value][0]*($('build').value==='fat'?.88:1));updatePose(0);return lastCombat};
 window.__qualityBasic=(id,phase)=>{if(action!==id)selectAction(id);paused=true;t=phase*(CLIPS[id]?.duration||1)/(AGING[$('age').value][0]*($('build').value==='fat'?.87:1));updatePose(0);actor.updateMatrixWorld(true);const pts={};for(const n of ['Head','spine_03','hand_l','hand_r','calf_l','calf_r','foot_l','foot_r']){const b=bones.get(n);if(b)pts[n]=b.getWorldPosition(v()).toArray()}return {id,phase,points:pts,feet:['l','r'].map(s=>soleHeight(s)),rootPosition:actor.position.toArray(),finite:[...bones.values()].every(b=>b.quaternion.toArray().every(Number.isFinite))}};
 window.__qualityRestore=()=>{qualityParams={...DEFAULTS};selectAction('idle')};
