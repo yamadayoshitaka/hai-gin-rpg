@@ -12,7 +12,7 @@
 <small>独自13動作・163骨人体。足首目標IK・拳の向き・動作スタイル・日本語口パク対応。実機の接地、衝突、精密な加齢表現は検証中です。</small></section></main>
 <script type="module">
 import * as T from 'three';
-import {createArena} from './src/swordsman-arena-v64.js?v=6.9';
+import {createArena} from './src/swordsman-arena-v64.js?v=6.9.1';
 import {applySwordswomanHair,normalizeHair} from './src/swordswoman-hair-v56.js?v=6.4';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -43,7 +43,7 @@ async function fitEquipment(){if(!ready||!bodyMesh)return;const id=++equipmentTi
 function equipmentChanged(){const oldJob=equipmentState.job;clearProps();held=false;equipmentState=normalize({...equipmentState,job:$('equipJob').value,weapon:$('equipWeapon').value,outfit:$('equipOutfit').value,hand:$('equipHand').value});try{saveSelection(equipmentState)}catch(e){console.warn(e)}refreshEquipmentUI();if(oldJob!==equipmentState.job&&COMBAT[action])selectAction('idle');fitEquipment()}
 for(const id of ['equipJob','equipWeapon','equipOutfit','equipHand'])$(id).onchange=equipmentChanged;
 $('equipmentLink').onclick=async e=>{if(!faceRecord)return;e.preventDefault();const url=new URL(e.currentTarget.href);url.searchParams.set('face','1');try{await writeHandoff(faceRecord);location.href=url.href}catch(err){status('顔引継ぎ失敗：'+err.message)}};
-const voiceLines={ready_sword:'いくぞ。',jump_slash:'はあっ！',slash_down:'はあっ！',slash_diag:'せいっ！',slash_horizontal:'たあっ！',thrust:'はっ！',sword_guard:'くっ！',parry:'そこだ！',hit_react:'うっ！',victory:'やった！',double_slash:'はっ、せいっ！',rising_cut:'はあっ！',step_slash:'たあっ！',low_cut:'せいっ！',riposte:'いまだ！',high_guard:'くっ！',retreat_guard:'まだだ！',sword_salute:'ありがとう。'};
+const voiceLines={ready_sword:'いくぞ。',jump_slash:'はあっ！',slash_down:'はあっ！',slash_diag:'せいっ！',slash_horizontal:'たあっ！',thrust:'はっ！',sword_guard:'くっ！',parry:'そこだ！',hit_react:'うっ！',hit_low:'くっ！',hit_head:'あっ！',victory:'やった！',double_slash:'はっ、せいっ！',rising_cut:'はあっ！',step_slash:'たあっ！',low_cut:'せいっ！',riposte:'いまだ！',high_guard:'くっ！',retreat_guard:'まだだ！',sword_salute:'ありがとう。'};
 function playCombatVoice(k){const line=voiceLines[k]||(COMBAT[k]?.kind==='defense'?'くっ！':'はっ！');speech.speak(line,line,Number($('speechRate').value)*1.10)}
 function actionLabel(k){return COMBAT[k]?.label||ACTIONS[k]||k}
 function renderCombat(){const ids=JOB_COMBAT[equipmentState.job]||[];for(const [kind,container] of [['attack','combatAttack'],['defense','combatDefense']]){$(container).replaceChildren(...ids.filter(k=>COMBAT[k].kind===kind).map(k=>{const b=document.createElement('button');b.dataset.action=k;b.textContent=COMBAT[k].label;b.onclick=()=>{selectAction(k);const c=COMBAT[k];if(c.chant&&$('autoChant').checked)speech.speak(c.chant,c.reading,Number($('speechRate').value));else if(!c.chant&&$('combatVoice').checked)playCombatVoice(k);};return b}))}$('combatNote').textContent=equipmentState.job==='swordsman'?'剣は装備した状態で確認できます。':'このジョブの武器・衣装は未制作の場合があります。動作は素手で確認可能。'}
