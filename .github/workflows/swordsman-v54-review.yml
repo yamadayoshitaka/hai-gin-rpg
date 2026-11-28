@@ -1,0 +1,37 @@
+name: Swordsman v5.4 review only
+on:
+  push:
+    branches: ['review/swordsman-v5.3-regression']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/review/swordsman-v5.3-regression'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install local browser dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+      - name: Validate and capture pose GLBs
+        run: |
+          node qa/swordsman-regression-v53.test.mjs
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/swordsman-review-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/swordsman-v54-browser.cjs
+      - name: Upload review evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swordsman-v54-review
+          path: |
+            review-output/*.glb
+            review-output/audit.json
+            review-output/*.png
+          retention-days: 3
+          if-no-files-found: warn
