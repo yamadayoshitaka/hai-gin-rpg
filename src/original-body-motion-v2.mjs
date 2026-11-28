@@ -1,5 +1,5 @@
 // Original authored motion v2.0. No external animation or legacy motion data.
-export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉'});
+export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',recover:'起き上がる',defeated:'戦闘不能'});
 export const AGING=Object.freeze({under10:[1.12,.90,0],teens:[1.04,.97,0],twenties:[1,1,0],thirties:[.98,.98,1],forties:[.94,.94,2],fifties:[.88,.89,3],sixties:[.79,.81,5],seventies:[.68,.72,8],eightyPlus:[.55,.61,12]});
 const R=Math.PI/180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -11,6 +11,25 @@ const K=(t,h=[0,0],k=[6,6],a=[4,4],e=[10,10],b=0,y=0,tw=0,w=0,g=0)=>({t,h,k,a,e,
 const N=t=>K(t);
 const symmetric=(t,h,k,a,e,b,y,tw=0,w=0,g=0)=>K(t,[h,h],[k,k],[a,a],[e,e],b,y,tw,w,g);
 export const CLIPS=Object.freeze({
+talk:{duration:3.2,loop:true,keys:[N(0),K(.25,[3,-2],[8,6],[8,24],[15,45],2,-.003,4,9,.13),K(.55,[1,-1],[6,7],[6,37],[15,55],1,0,-3,-5,.12),N(1)]},
+listen:{duration:3.4,loop:true,keys:[N(0),symmetric(.4,2,7,6,15,5,-.003),N(.68),N(1)]},
+greet:{duration:2.2,loop:false,keys:[N(0),K(.25,[1,4],[7,8],[5,45],[15,62],3,-.002,2,10,.1),K(.55,[3,3],[8,8],[5,40],[15,55],12,-.008,0,-7,.1),N(1)]},
+explain:{duration:3.1,loop:true,keys:[N(0),K(.28,[3,-2],[8,7],[14,44],[28,65],2,0,5,10,.08),K(.55,[2,-1],[7,8],[32,25],[48,55],2,-.002,-5,-8,.12),N(1)]},
+think:{duration:3,loop:true,keys:[N(0),K(.32,[1,-1],[8,6],[5,48],[10,112],2,0,-6,6,.2),K(.72,[1,-1],[8,6],[5,48],[10,112],2,0,-6,6,.2),N(1)]},
+surprise:{duration:1.7,loop:false,keys:[N(0),symmetric(.2,9,18,38,65,1,-.025,-5,0,.08),symmetric(.55,5,10,24,40,2,-.008),N(1)]},
+laugh:{duration:2.5,loop:true,keys:[N(0),symmetric(.2,4,10,20,52,7,-.007),symmetric(.45,3,7,18,48,2,0),symmetric(.68,5,12,21,55,8,-.009),N(1)]},
+stand_up:{duration:1.8,loop:false,keys:[symmetric(0,85,95,20,45,12,-.25),symmetric(.42,55,70,28,42,28,-.16),symmetric(.7,18,30,10,25,12,-.05),N(1)]},
+turn:{duration:1.4,loop:false,keys:[N(0),K(.3,[10,-7],[24,12],[10,6],[18,15],2,-.015,12),K(.65,[-7,10],[12,24],[6,10],[15,18],2,-.01,26),N(1)]},
+hit_light:{duration:1.1,loop:false,keys:[N(0),K(.2,[8,-8],[18,15],[15,24],[45,58],4,-.02,-13,0,.8),N(1)]},
+hit_heavy:{duration:1.6,loop:false,keys:[N(0),K(.22,[20,-15],[35,25],[38,30],[65,55],8,-.055,-24,0,.8),symmetric(.58,15,30,22,48,12,-.05),N(1)]},
+hit_side:{duration:1.4,loop:false,keys:[N(0),K(.23,[19,-13],[36,18],[40,10],[58,32],9,-.04,32,0,.75),N(1)]},
+hit_back:{duration:1.4,loop:false,keys:[N(0),K(.21,[24,7],[40,22],[35,40],[44,50],32,-.06,10),N(1)]},
+knockback:{duration:2,loop:false,keys:[N(0),symmetric(.23,18,30,48,70,5,.07),symmetric(.5,34,48,65,80,8,.16),symmetric(1,8,15,12,18,2,0)]},
+kneel:{duration:1.9,loop:false,keys:[N(0),K(.34,[38,8],[65,36],[18,18],[38,40],16,-.12,5,0,.8),K(1,[65,18],[115,68],[20,32],[45,54],18,-.23,5,0,.85)]},
+fall_front:{duration:1.8,loop:false,keys:[N(0),symmetric(.3,26,50,40,65,26,-.1),symmetric(.6,33,65,68,40,35,-.20),symmetric(1,3,12,18,15,0,0)]},
+fall_back:{duration:1.8,loop:false,keys:[N(0),symmetric(.25,18,34,30,50,3,-.04),symmetric(.6,25,45,35,38,4,-.11),symmetric(1,4,12,12,15,0,0)]},
+recover:{duration:2.5,loop:false,keys:[symmetric(0,5,15,20,25,2,0),symmetric(.32,65,100,45,55,20,-.23),symmetric(.63,35,62,20,45,20,-.10),N(1)]},
+defeated:{duration:2.1,loop:false,keys:[N(0),symmetric(.32,24,40,17,35,15,-.09),symmetric(.65,25,45,35,45,25,-.15),symmetric(1,3,10,12,12,0,0)]},
  idle:{duration:3.6,loop:true,keys:[N(0),K(.3,[1,-1],[7,5],[5,3],[12,9],1,.002,1),K(.7,[-1,1],[5,7],[3,5],[9,12],0,-.001,-1),N(1)]},
  jump:{duration:1.8,loop:false,keys:[N(0),symmetric(.18,35,65,-28,25,19,-.10),symmetric(.30,-7,4,60,18,-3,.03),symmetric(.48,22,43,100,28,4,.22),symmetric(.63,12,22,65,25,5,.13),symmetric(.75,28,55,-5,30,17,-.07),N(1)]},
  sit:{duration:1.9,loop:false,keys:[N(0),symmetric(.22,28,35,14,27,22,-.06),symmetric(.62,75,87,25,45,18,-.24),symmetric(1,88,95,7,55,7,-.25)]},
