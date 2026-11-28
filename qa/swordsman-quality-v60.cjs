@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   await page.waitForFunction(()=>window.__bodyActionAudit?.().ready,{},{timeout:60000});
   await page.selectOption('#sex','female');await page.selectOption('#equipJob','swordsman');await page.selectOption('#equipWeapon','steel_sword');await page.selectOption('#equipOutfit','plate');
   await page.waitForFunction(()=>window.__bodyActionAudit?.().equipment.parts.includes('sabaton_toe_r'),{},{timeout:60000});
-  await page.locator('#combatVoice').uncheck();await page.locator('#twoHand').check();await page.evaluate(()=>window.__qualityFreeze());
+  await page.locator('#combatVoice').uncheck();await page.locator('#targetDistance').fill('1.25');await page.selectOption('#opponentMode','static');await page.locator('#twoHand').check();await page.evaluate(()=>window.__qualityFreeze());
   async function capture(view,file){const data=await page.evaluate(v=>window.__qualityCapture(v),view);assert(data.startsWith('data:image/png;base64,'),'invalid PNG capture');const png=Buffer.from(data.split(',')[1],'base64');assert(png.length>1000&&png.readUInt32BE(0)===0x89504e47&&png.readUInt32BE(16)>0&&png.readUInt32BE(20)>0,'invalid PNG');fs.writeFileSync(out+'/'+file,png);console.log('Captured',file,png.length);}
   const preflight=await page.evaluate(()=>['idle','walk','run','fall_front','fall_back','recover','talk'].map(id=>window.__qualityBasic(id,.45)));assert(preflight.every(x=>x.finite),'basic motion preflight');assert.deepEqual(errors,[],'browser preflight');report.preflight=preflight;save();
   const training=[['step_slash',.54],['jump_slash',.55],['thrust',.54],['slash_horizontal',.54],['double_slash',.70],['riposte',.69]];
