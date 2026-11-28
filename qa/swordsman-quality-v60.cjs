@@ -14,9 +14,10 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   await page.selectOption('#sex','female');await page.selectOption('#equipJob','swordsman');await page.selectOption('#equipWeapon','steel_sword');await page.selectOption('#equipOutfit','plate');
   await page.waitForFunction(()=>window.__bodyActionAudit?.().equipment.parts.includes('sabaton_toe_r'),{},{timeout:60000});
   await page.locator('#combatVoice').uncheck();await page.locator('#twoHand').check();
-  const training=[['step_slash',.54],['jump_slash',.55],['thrust',.54]];
+  const preflight=await page.evaluate(()=>['idle','walk','run','fall_front','fall_back','recover','talk'].map(id=>window.__qualityBasic(id,.45)));assert(preflight.every(x=>x.finite),'basic motion preflight');assert.deepEqual(errors,[],'browser preflight');report.preflight=preflight;save();
+  const training=[['step_slash',.54],['jump_slash',.55],['thrust',.54],['slash_horizontal',.54],['double_slash',.70],['riposte',.69]];
   async function evaluate(params,phases){
-   const rows=await page.evaluate(({params,phases})=>phases.map(([id,u])=>{const a=window.__qualitySample(id,u,params);return {id,u,distance:a.distance,grip:a.gripError,sole:Math.max(0,...a.feet.filter(f=>f.contact).map(f=>Math.abs(f.soleError))),hit:a.hit,root:a.rootPosition,blade:a.blade}}),{params,phases});
+   const rows=await page.evaluate(({params,phases})=>phases.map(([id,u])=>{const a=window.__qualitySample(id,u,params);return {id,u,distance:a.distance,grip:a.gripError,sole:Math.max(0,...a.feet.filter(f=>f.contact).map(f=>Math.abs(f.soleError))),hit:a.hit,root:a.rootPosition,blade:a.blade,hand:a.handSide}}),{params,phases});
    const valid=rows.every(r=>Number.isFinite(r.distance)&&Number.isFinite(r.grip)&&Number.isFinite(r.sole));
    return {params,rows,score:valid?score(rows):Infinity};
   }
@@ -35,7 +36,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   let pass=true;
   for(const hand of ['r','l']){
    await page.selectOption('#equipHand',hand);await page.waitForFunction(h=>window.__bodyActionAudit()?.equipment.hand===h&&window.__bodyActionAudit().equipment.weaponAttached,hand);
-   const before=await evaluate(DEFAULTS,validation),after=await evaluate(best.params,validation);
+   const before=await evaluate(DEFAULTS,validation),after=await evaluate(best.params,validation);assert(after.rows.every(r=>r.hand===hand),'hand side not applied '+hand);
    const perAction=ATTACKS.map(id=>{const a=after.rows.filter(r=>r.id===id&&r.u<1),b=before.rows.filter(r=>r.id===id&&r.u<1),d=Math.min(...a.map(r=>r.distance)),old=Math.min(...b.map(r=>r.distance));return {id,distance:d,baselineDistance:old,grip:Math.max(...a.map(r=>r.grip)),sole:Math.max(...a.map(r=>r.sole)),returned:after.rows.filter(r=>r.id===id&&r.u===1).every(r=>Math.hypot(r.root[0],r.root[2])<.001)}});
    const ok=perAction.every(x=>x.distance<=.12&&x.distance<=x.baselineDistance+.015&&x.grip<=.035&&x.sole<=.025&&x.returned);
    report.coverage[hand]={before:before.score,after:after.score,perAction,pass:ok};pass&&=ok;save();
