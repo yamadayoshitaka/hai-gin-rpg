@@ -1,5 +1,5 @@
 // Original authored motion v2.0. No external animation or legacy motion data.
-export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
+export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',down:'ダウン・仰向け',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
 export const AGING=Object.freeze({under10:[1.12,.90,0],teens:[1.04,.97,0],twenties:[1,1,0],thirties:[.98,.98,1],forties:[.94,.94,2],fifties:[.88,.89,3],sixties:[.79,.81,5],seventies:[.68,.72,8],eightyPlus:[.55,.61,12]});
 const R=Math.PI/180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -13,6 +13,7 @@ const symmetric=(t,h,k,a,e,b,y,tw=0,w=0,g=0)=>K(t,[h,h],[k,k],[a,a],[e,e],b,y,tw
 export const CLIPS=Object.freeze({
  draw_sword:{duration:2.4,loop:false,keys:[N(0),K(.24,[8,-4],[17,12],[28,35],[55,75],9,-.018,-15),K(.66,[6,-5],[13,10],[28,72],[45,95],5,-.008,12),N(1)]},
  sheathe_sword:{duration:2.6,loop:false,keys:[N(0),K(.28,[5,-4],[14,12],[34,65],[60,85],8,-.015,-10),K(.72,[5,-4],[12,10],[28,33],[50,70],6,-.008,-12),N(1)]},
+ down:{duration:.85,loop:false,keys:[symmetric(0,4,12,12,15,0,0),symmetric(1,4,12,12,15,0,0)]},
  recover_prone:{duration:3.0,loop:false,keys:[symmetric(0,4,10,26,25,8,0),symmetric(.22,14,28,65,80,25,-.08),K(.48,[65,32],[115,72],[48,30],[75,55],38,-.20,8),K(.72,[40,15],[70,35],[15,15],[30,20],22,-.12),N(1)]},
 talk:{duration:3.2,loop:true,keys:[N(0),K(.25,[3,-2],[8,6],[8,24],[15,45],2,-.003,4,9,.13),K(.55,[1,-1],[6,7],[6,37],[15,55],1,0,-3,-5,.12),N(1)]},
 listen:{duration:3.4,loop:true,keys:[N(0),symmetric(.4,2,7,6,15,5,-.003),N(.68),N(1)]},

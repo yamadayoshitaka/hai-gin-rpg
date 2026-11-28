@@ -1,5 +1,5 @@
 export const ATTACKS=Object.freeze(['slash_down','slash_diag','slash_horizontal','thrust','double_slash','rising_cut','step_slash','low_cut','jump_slash','riposte','reverse_cut']);
-export const EXTRA_ATTACKS=['dash_slash','circle_slash','triple_slash','guard_counter'];
+export const EXTRA_ATTACKS=['dash_slash','circle_slash','triple_slash','guard_counter','low_cut_true','low_sweep','high_quick','high_heavy'];
 export function engagement(distance){const run=Math.max(0,distance-1.25);return {run,seconds:run>0.06?Math.max(.35,run/2.5):0};}
 export function movingTarget(mode,time,distance){const t=Math.max(0,time);return [mode==='move'?.22*Math.sin(t*2.7):mode==='evade'?.44*Math.sin(t*3.3):0,distance+(mode==='move'?.12*Math.sin(t*1.7):mode==='evade'?.14*(1-Math.cos(t*3)):mode==='counter'?-.25*Math.sin(Math.min(t,1.2)*Math.PI/1.2):0)];}
 export const DEFAULTS=Object.freeze({advance:.1337879428500048,reach:.07387288851959965,aim:.9455814307919923});
