@@ -21,3 +21,8 @@ export function guardResult({guardHeight,attackHeight,distance,age,stamina}){if(
 export function comboDecision({active,strength,hit,phase,count,queued}){if(!active||!queued||strength!=='weak'||count>=3)return false;return hit?phase>=.58:phase>=.88}
 export function impactProfile(kind){return kind==='down'?{distance:.58,time:.48,stop:.085,stun:1.6}:kind==='strong'?{distance:.36,time:.26,stop:.07,stun:.85}:kind==='guard'?{distance:.12,time:.16,stop:.035,stun:.24}:{distance:.16,time:.19,stop:.045,stun:.64}}
 export function impactProgress(u){u=clamp(u);return 1-(1-u)*(1-u)}
+
+// Quarter-circle depth maneuver around the opponent, preserving current spacing.
+export function orbitDelta(side,previous,next){const ease=u=>{u=clamp(u);return u*u*(3-2*u)};return -Math.sign(side)*Math.PI/2*Math.max(0,ease(next)-ease(previous))}
+export function arenaDamage(hp,raw){return Math.max(0,Math.round((hp-raw*.1)*10)/10)}
+export function arenaCameraDistance(distance,aspect=1){return Math.min(16,Math.max(7.5,(5.7+distance*.85)/Math.min(1,Math.max(.5,aspect))))}
