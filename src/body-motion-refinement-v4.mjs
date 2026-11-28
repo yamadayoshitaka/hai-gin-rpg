@@ -7,10 +7,10 @@ const R=Math.PI/180;
 export function gaitTargets(action,phase,{ageAmp=1,style='natural',build='normal',combat=false,speed=null,height=1.58,period=null}={}){
  const run=action==='run',s=STYLES[style]||STYLES.natural,heavy=build==='fat'?.86:1,amp=clamp(ageAmp,.45,1.2),duty=run?.40:combat?.66:.62;
  const stride=run?.21:combat?.135:.16,step=speed!==null&&period?clamp(speed*period*duty/(2*Math.max(.7,height)),.018,run?.27:.20):stride*amp*s.stride*heavy;
- const raise=(run?.12:combat?.040:.058)*amp*s.lift*heavy,cycle=((phase%1)+1)%1;
+ const velocityFactor=speed===null?1:clamp(speed/(run?2.1:.95),.05,1);const raise=(run?.12:combat?.040:.058)*amp*s.lift*heavy*velocityFactor,cycle=((phase%1)+1)%1;
  function foot(u){const stance=u<duty;let z,y,pitch;if(stance){const f=u/duty;z=lerp(step,-step,f);y=0;pitch=f<.22?lerp(run?5:10,0,smooth(f/.22)):lerp(0,run?-19:-15,smooth((f-.22)/.78))}else{const f=(u-duty)/(1-duty),m=-2*step*(1-duty)/duty;z=lerp(-step,step,smooth(f))+m*(2*f*f*f-3*f*f+f);y=raise*Math.sin(Math.PI*f)**2;pitch=lerp(run?-19:-15,run?5:10,smooth(f))}return {z,y,pitch:pitch*R,contact:stance}}
  const feet=[foot(cycle),foot((cycle+.5)%1)],half=cycle%.5,flight=run&&half>duty?Math.sin(Math.PI*(half-duty)/(.5-duty))**2:0;
- const bob=(run?-.043:combat?-.037:-.018)-(run?.018:.010)*Math.cos(4*Math.PI*(cycle-.12))+.044*flight;
+ const bob=(run?-.043:combat?-.037:-.018)-(run?.018:.010)*Math.cos(4*Math.PI*(cycle-.12))*velocityFactor+.044*flight*velocityFactor;
  const sway=Math.cos(2*Math.PI*(cycle-.18))*(run?.010:combat?.011:.017),twist=Math.sin(2*Math.PI*cycle)*(run?.17:combat?.065:.105),lean=run?.15:combat?.065:.025,shoulder=-twist*.85,armSwing=Math.cos(2*Math.PI*(cycle-.05))*(run?.60:combat?.18:.40);
  return {feet,bob,roll:sway,twist,lean,shoulder,armSwing,phase:cycle,duty,step,flight};
 }
