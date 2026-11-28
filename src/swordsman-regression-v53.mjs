@@ -1,0 +1,9 @@
+export function footPlan(id,u,hand="r"){
+ const lead=hand==="r"?"l":"r",rear=hand, result={};
+ const plans={ready_sword:[["lead",.08,.36,.018,.045],["rear",.42,.65,-.018,.012]],sword_guard:[["rear",.10,.34,-.055,.018],["lead",.76,.94,-.018,.01]],high_guard:[["rear",.10,.36,-.045,.022],["lead",.72,.92,.012,.01]],retreat_guard:[["rear",.08,.34,-.12,.023],["lead",.40,.70,-.12,.019]],parry:[["lead",.12,.36,.035,.055],["rear",.62,.85,-.012,.025]],riposte:[["rear",.08,.27,-.035,.02],["lead",.46,.70,.115,.028]],hit_react:[["rear",.08,.30,-.10,.03],["lead",.44,.70,-.045,.02]],victory:[["lead",.24,.48,-.055,-.01],["rear",.56,.8,.035,-.01]],sword_salute:[["lead",.20,.44,-.04,-.02],["rear",.56,.8,.035,-.02]]};
+ const plan=plans[id]||[["lead",.24,.54,["step_slash","thrust"].includes(id)?.12:.065,.02],["rear",.70,.94,.035,.008]];
+ for(const side of ["l","r"]){const first=side===lead;let x=first?.085:.10,z=first?.075:-.085,y=0,pitch=0,contact=true;
+ for(const [who,a,b,dz,dx] of plan){if(side!==(who==="lead"?lead:rear))continue;const p=Math.max(0,Math.min(1,(u-a)/(b-a))),s=p*p*(3-2*p);z+=dz*s;x+=dx*s;if(p>0&&p<1){y=Math.sin(Math.PI*p)*.025;pitch=-Math.sin(Math.PI*p*2)*.16;contact=false;}}
+ result[side]={x:(side==="l"?1:-1)*x,z,y,pitch,contact};}return result;
+}
+export function combatEmotion(id,u){if(id==="ready_sword"||id==="idle")return {emotion:"anger",strength:.25,detail:"focus"};if(id==="victory"||id==="sword_salute")return {emotion:"joy",strength:.48,detail:"relief"};if(id==="hit_react")return {emotion:"sad",strength:.88,detail:"pain"};if(["sword_guard","high_guard","retreat_guard","parry"].includes(id)||(id==="riposte"&&u<.45))return {emotion:"anger",strength:.60,detail:"clench"};return {emotion:"anger",strength:.38+.5*Math.sin(Math.PI*Math.max(0,Math.min(1,u))),detail:"attack"}}

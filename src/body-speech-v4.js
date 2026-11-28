@@ -1,10 +1,10 @@
 // Full-body speech controller: shared Japanese reading algorithm, separate facial state.
-export function createBodySpeech({getFace,getEmotion,getStrength,getAge,getSex,onStatus,onBusy}){
+export function createBodySpeech({getFace,getEmotion,getDetail=()=>null,getStrength,getAge,getSex,onStatus,onBusy}){
  const vowels=['A','I','U','E','O'],synth=window.speechSynthesis;
  let bindings=[],boundFace=null,utterance=null,voiceToken=0,voiceFrames=[],frameIndex=0,voiceAnchor=0,voiceAnchorTime=0,voiceRate=1,tokenWorker=null,workerSeq=0,workerPending=null,readingCache=null,speechMode='',weights=[0,0,0,0,0],closure=0,voiceWatchdog=0,lastChar=-1,jaw=0,emotionWeights={joy:0,anger:0,sad:0,fun:0};
  const defaultLine='私は灰銀の騎士。仲間を守るため、あなたと共に戦います。',defaultReading='わたしわはいぎんのきし。なかまをまもるため、あなたとともにたたかいます。';
  const em={joy:/^(emotionJoy|joy|happy|smile)$/i,anger:/^(emotionAnger|anger|angry)$/i,sad:/^(emotionSad|sad|sadness)$/i,fun:/^(emotionFun|fun|laugh|laughter)$/i};
- function bind(){const root=getFace();if(root===boundFace)return;boundFace=root;bindings=[];root?.traverse(o=>{if(!o.morphTargetInfluences)return;for(const [n,i] of Object.entries(o.morphTargetDictionary||{})){const vk=/^(?:viseme[_ -]?|vowel[_ -]?)([aiueo])$/i.exec(n)?.[1].toUpperCase();const e=Object.keys(em).find(k=>em[k].test(n));if(vk||e||/^(jawOpen|mouthOpen)$/i.test(n))bindings.push({o,i,v:vk?vowels.indexOf(vk):-1,e,j:/^(jawOpen|mouthOpen)$/i.test(n)})}})}
+ function bind(){const root=getFace();if(root===boundFace)return;boundFace=root;bindings=[];root?.traverse(o=>{if(!o.morphTargetInfluences)return;for(const [n,i] of Object.entries(o.morphTargetDictionary||{})){const vk=/^(?:viseme[_ -]?|vowel[_ -]?)([aiueo])$/i.exec(n)?.[1].toUpperCase();const e=Object.keys(em).find(k=>em[k].test(n));const detail=/^(browDown|browLower|eyeSquint|mouthPress|mouthClose|jawClench|mouthSmile|browInnerUp|mouthFrown)(?:Left|Right|_L|_R)?$/i.exec(n)?.[1]?.toLowerCase();if(vk||e||detail||/^(jawOpen|mouthOpen)$/i.test(n))bindings.push({o,i,v:vk?vowels.indexOf(vk):-1,e,detail,j:/^(jawOpen|mouthOpen)$/i.test(n)})}})}
  function cancelWorkerRequest(){if(!workerPending)return;const p=workerPending;workerPending=null;clearTimeout(p.timer);p.reject(Error('読み仮名解析を中止しました'));tokenWorker?.terminate();tokenWorker=null}
  function finish(token,message,cancel=false){if(token!==voiceToken)return;const u=utterance;utterance=null;if(u)u.onstart=u.onboundary=u.onend=u.onerror=null;if(cancel&&u)synth?.cancel();cancelWorkerRequest();clearTimeout(voiceWatchdog);voiceFrames=[];frameIndex=0;speechMode='';weights.fill(0);closure=0;jaw=0;onBusy(false);if(message)onStatus(message)}
  function stop(message='停止しました'){finish(++voiceToken,message,true)}
@@ -26,8 +26,9 @@ async function makeFrames(line,manual){let parts;if(manual){if(!/^[ぁ-ゖァ-�
  function tick(dt){bind();let target='',closed=false;if(speechMode==='voice'){const t=voiceAnchor+(performance.now()-voiceAnchorTime)/1000*7*voiceRate;while(frameIndex<voiceFrames.length&&t>=voiceFrames[frameIndex].t+voiceFrames[frameIndex].hold)frameIndex++;const f=voiceFrames[frameIndex];target=f&&t>=f.t?f.v:'';closed=!target}
  const alpha=Math.min(1,dt*(closed?34:15));closure+=((closed?1:0)-closure)*Math.min(1,dt*34);if(closed&&closure>.85)closure=1;let max=0;for(let i=0;i<5;i++){weights[i]+=((vowels[i]===target?.76:0)-weights[i])*alpha;if(closed&&weights[i]<.025)weights[i]=0;max=Math.max(max,weights[i])}
  const emotion=getEmotion(),strength=getStrength();for(const k of Object.keys(emotionWeights))emotionWeights[k]+=((k===emotion?strength:0)-emotionWeights[k])*Math.min(1,dt*8);
- for(const b of bindings){let value=b.v>=0?weights[b.v]:b.e?emotionWeights[b.e]*(speechMode==='voice'?(1-.65*max)*(1-closure):1):max*.55*(1-closure);if(Math.abs(b.o.morphTargetInfluences[b.i]-value)>.0001)b.o.morphTargetInfluences[b.i]=value}
+ const d=getDetail(),detailValues={focus:{browdown:.30,browlower:.30,eyesquint:.18,mouthpress:.15},clench:{browdown:.55,browlower:.55,eyesquint:.38,mouthpress:.65,mouthclose:.45,jawclench:.60},pain:{browinnerup:.52,eyesquint:.65,mouthfrown:.48},attack:{browdown:.48,browlower:.48,eyesquint:.25},relief:{mouthsmile:.32,browinnerup:.12}};
+ for(const b of bindings){let value=b.v>=0?weights[b.v]:b.e?emotionWeights[b.e]*(speechMode==='voice'?(1-.65*max)*(1-closure):1):b.detail?(detailValues[d]?.[b.detail]||0)*strength*(speechMode==='voice'?.25:1):max*.55*(1-closure);if(Math.abs(b.o.morphTargetInfluences[b.i]-value)>.0001)b.o.morphTargetInfluences[b.i]=value}
  jaw=max*(1-closure)*.32;return jaw}
- function audit(){return {mode:speechMode,emotion:getEmotion(),weights:[...weights],closure,bindings:bindings.length,jaw}}
+ function audit(){return {mode:speechMode,emotion:getEmotion(),detail:getDetail(),weights:[...weights],closure,bindings:bindings.length,jaw}}
  return {speak,stop,tick,audit,dispose(){stop('');tokenWorker?.terminate();tokenWorker=null;bindings=[];boundFace=null}};
 }
