@@ -1,5 +1,5 @@
 export const ATTACKS=Object.freeze(['slash_down','slash_diag','slash_horizontal','thrust','double_slash','rising_cut','step_slash','low_cut','jump_slash','riposte','reverse_cut']);
-export const DEFAULTS=Object.freeze({advance:.23,reach:.18,aim:.62});
+export const DEFAULTS=Object.freeze({advance:.1337879428500048,reach:.07387288851959965,aim:.9455814307919923});
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 export function travel(u,kind,advance=DEFAULTS.advance){if(kind==='jump_slash')return advance*ease((u-.18)/.48)*(1-ease((u-.76)/.24));return advance*ease((u-.12)/.39)*(1-ease((u-.68)/.32))}

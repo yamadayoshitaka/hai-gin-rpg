@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
 (async()=>{
  const {candidate,score,DEFAULTS,ATTACKS}=await import('../src/swordsman-quality-v60.mjs');
  const out='quality-review';fs.mkdirSync(out,{recursive:true});
- const report={version:'6.0-review',goal:1000,attempted:0,accepted:0,history:[],coverage:{},gate:'NOT_RUN',limitations:['Reference image similarity and real face GLB not evaluated','No artist-level mesh regeneration','Optimization is limited to three combat parameters','Static GLB only']};
+ const report={version:'6.1-review',goal:1000,attempted:0,accepted:0,history:[],coverage:{},gate:'NOT_RUN',limitations:['Reference image similarity and real face GLB not evaluated','No artist-level mesh regeneration','Optimization is limited to three combat parameters','Static GLB only']};
  const save=()=>fs.writeFileSync(out+'/quality-report.json',JSON.stringify(report,null,2));
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
@@ -45,7 +45,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   const daily=['idle','walk','run','sit','stand_up','turn','talk','listen','greet','explain','think','surprise','laugh','hit_light','hit_heavy','hit_side','hit_back','knockback','kneel','fall_front','fall_back','recover','defeated'];
   report.coverage.basic=await page.evaluate(ids=>ids.map(id=>({id,frames:[0,.2,.4,.6,.8,1].map(u=>window.__qualityBasic(id,u))})),daily);
   assert(report.coverage.basic.every(a=>a.frames.every(f=>f.finite)));
-  report.coverage.armor=await page.evaluate(()=>window.__bodyActionAudit().equipment);
+  report.coverage.armor=await page.evaluate(()=>window.__bodyActionAudit().equipment);assert(report.coverage.armor.parts.includes('belt_buckle_0'));assert(report.coverage.armor.parts.includes('chest_engraving_1_0'));
+  await page.locator('#targetOn').uncheck();
   for(const [id,u] of [['ready_sword',1],['step_slash',.54],['jump_slash',.55]]){
    await page.evaluate(({id,u,params})=>window.__qualitySample(id,u,params),{id,u,params:best.params});
    for(const view of ['front','side','back','hand']){await page.click('[data-view='+view+']');await page.waitForTimeout(120);await page.locator('#stage').screenshot({path:out+'/'+id+'_'+view+'.png'})}
