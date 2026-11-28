@@ -16,3 +16,8 @@ export function score(rows){if(!rows.length||rows.some(r=>!Number.isFinite(r.dis
 export function swordContact(a,b,c,d){const sub=(x,y)=>x.map((v,i)=>v-y[i]),dot=(x,y)=>x.reduce((n,v,i)=>n+v*y[i],0),add=(x,y,t)=>x.map((v,i)=>v+y[i]*t);const u=sub(b,a),v=sub(d,c),w=sub(a,c),aa=dot(u,u),bb=dot(u,v),cc=dot(v,v),dd=dot(u,w),ee=dot(v,w),den=aa*cc-bb*bb;let s=den>1e-12?clamp((bb*ee-cc*dd)/den):0,t=cc>1e-12?(bb*s+ee)/cc:0;if(t<0){t=0;s=aa>1e-12?clamp(-dd/aa):0}else if(t>1){t=1;s=aa>1e-12?clamp((bb-dd)/aa):0}if(cc<1e-12){t=0;s=aa>1e-12?clamp(-dd/aa):0}const p=add(a,u,s),q=add(c,v,t);return {distance:Math.hypot(...sub(p,q)),point:p.map((x,i)=>(x+q[i])/2)}}
 export const GUARD_BY_HEIGHT=Object.freeze({low:'low_guard',mid:'sword_guard',high:'high_guard'});
 export function guardResult({guardHeight,attackHeight,distance,age,stamina}){if(guardHeight!==attackHeight||!Number.isFinite(distance)||distance>.055||stamina<12)return 'hit';return age<=.16?'perfect':'block'}
+
+// Arena timings are independent of the studio's slow inspection clips.
+export function comboDecision({active,strength,hit,phase,count,queued}){if(!active||!queued||strength!=='weak'||count>=3)return false;return hit?phase>=.58:phase>=.88}
+export function impactProfile(kind){return kind==='down'?{distance:.58,time:.48,stop:.085,stun:1.6}:kind==='strong'?{distance:.36,time:.26,stop:.07,stun:.85}:kind==='guard'?{distance:.12,time:.16,stop:.035,stun:.24}:{distance:.16,time:.19,stop:.045,stun:.64}}
+export function impactProgress(u){u=clamp(u);return 1-(1-u)*(1-u)}
