@@ -67,6 +67,7 @@ jobs:
           node qa/equipment-studio.test.mjs
           node qa/job-combat-motion-v5.test.mjs
           node qa/body-action-studio-smoke.cjs
+          node qa/swordsman-arena-v64.cjs
       - name: Confirm face-release validation matches face editor version
         run: node --test qa/pages-face-release-contract.test.mjs
       - name: Verify mobile squad commands, training formations, forge, hires and critical ally deaths

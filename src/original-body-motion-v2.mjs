@@ -1,5 +1,5 @@
 // Original authored motion v2.0. No external animation or legacy motion data.
-export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',recover:'起き上がる',defeated:'戦闘不能'});
+export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
 export const AGING=Object.freeze({under10:[1.12,.90,0],teens:[1.04,.97,0],twenties:[1,1,0],thirties:[.98,.98,1],forties:[.94,.94,2],fifties:[.88,.89,3],sixties:[.79,.81,5],seventies:[.68,.72,8],eightyPlus:[.55,.61,12]});
 const R=Math.PI/180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -31,7 +31,7 @@ knockback:{duration:2,loop:false,keys:[N(0),symmetric(.23,18,30,48,70,5,.07),sym
 kneel:{duration:1.9,loop:false,keys:[N(0),K(.34,[38,8],[65,36],[18,18],[38,40],16,-.12,5,0,.8),K(1,[65,18],[115,68],[20,32],[45,54],18,-.23,5,0,.85)]},
 fall_front:{duration:1.8,loop:false,keys:[N(0),symmetric(.3,26,50,40,65,26,-.1),symmetric(.6,33,65,68,40,35,-.20),symmetric(1,3,12,18,15,0,0)]},
 fall_back:{duration:1.8,loop:false,keys:[N(0),symmetric(.25,18,34,30,50,3,-.04),symmetric(.6,25,45,35,38,4,-.11),symmetric(1,4,12,12,15,0,0)]},
-recover:{duration:2.5,loop:false,keys:[symmetric(0,5,15,20,25,2,0),symmetric(.32,65,100,45,55,20,-.23),symmetric(.63,35,62,20,45,20,-.10),N(1)]},
+recover:{duration:3.2,loop:false,keys:[symmetric(0,5,12,15,15,2,0),K(.18,[40,27],[75,56],[32,18],[50,28],16,-.08,10),K(.36,[72,54],[112,96],[54,24],[75,46],35,-.22,18),K(.56,[76,32],[122,68],[38,24],[70,40],38,-.25,12),K(.74,[42,17],[76,37],[22,12],[40,20],28,-.13,5),symmetric(.9,12,22,8,18,10,-.035),N(1)]},
 defeated:{duration:2.1,loop:false,keys:[N(0),symmetric(.32,24,40,17,35,15,-.09),symmetric(.65,25,45,35,45,25,-.15),symmetric(1,3,10,12,12,0,0)]},
  idle:{duration:3.6,loop:true,keys:[N(0),K(.3,[1,-1],[7,5],[5,3],[12,9],1,.002,1),K(.7,[-1,1],[5,7],[3,5],[9,12],0,-.001,-1),N(1)]},
  jump:{duration:1.8,loop:false,keys:[N(0),symmetric(.18,35,65,-28,25,19,-.10),symmetric(.30,-7,4,60,18,-3,.03),symmetric(.48,22,43,100,28,4,.22),symmetric(.63,12,22,65,25,5,.13),symmetric(.75,28,55,-5,30,17,-.07),N(1)]},
