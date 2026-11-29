@@ -4,8 +4,8 @@ import {tuneWorldQualityMaterial} from './world-quality-pbr.js';
 import {BATTLE_BRIDGE_WIDTH_CELLS,BATTLE_BRIDGE_HALF_WIDTH_CELLS} from './battle-wide-bridge-clearance.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=7.7.2';
-import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.2';
+import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=7.7.3';
+import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.3';
 
 
 const _cottageTextureCache=new Map();
