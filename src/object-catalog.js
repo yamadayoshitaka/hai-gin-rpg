@@ -3,7 +3,8 @@ import {makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena745'
 import {tuneWorldQualityMaterial} from './world-quality-pbr.js';
 import {BATTLE_BRIDGE_WIDTH_CELLS,BATTLE_BRIDGE_HALF_WIDTH_CELLS} from './battle-wide-bridge-clearance.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=arena745';
+import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=arena749';
+import {roofAccessPlan} from './building-floor-navigation.js';
 
 
 const _cottageTextureCache=new Map();
@@ -1156,11 +1157,14 @@ export function createObjectById(id,{cellSize=2.2}={}){
    for(let i=-5;i<=5;i++)mesh(roof,1.1*cellSize,.8*cellSize,1.1*cellSize,i*w/12,h+.4*cellSize,d/2-.7*cellSize,mats.stone[i+8&3]);
   }else{
    const rise=(church?3.4:2.5)*cellSize,half=w/2+.5*cellSize,rowsRoof=7,colsRoof=Math.max(7,Math.round(info.depthCells*.65));
-   const sloped=Math.hypot(half,rise),angle=Math.atan2(rise,half),palette=church||inn?mats.blue:mats.roof;
+   const sloped=Math.hypot(half,rise),angle=Math.atan2(rise,half),palette=church||inn?mats.blue:mats.roof;const hatch=cellSize<=1.05?roofAccessPlan(createCatalogBuildingStructure(info,{cellSize})):null;
    for(const side of [-1,1])for(let rr=0;rr<rowsRoof;rr++)for(let cc=0;cc<colsRoof;cc++){
     const t=(rr+.5)/rowsRoof;
-    const tile=mesh(roof,sloped/rowsRoof*1.09,.11*cellSize,(d+cellSize)/colsRoof*1.05,side*half*(1-t),h+rise*t,-d/2-.5*cellSize+(cc+.5)*(d+cellSize)/colsRoof,palette[(rr+cc*3)%palette.length]);
-    tile.rotation.z=-side*angle;
+    const x=side*half*(1-t),z=-d/2-.5*cellSize+(cc+.5)*(d+cellSize)/colsRoof,ww=half/rowsRoof*1.09,dd=(d+cellSize)/colsRoof*1.05,mat=palette[(rr+cc*3)%palette.length];
+    const addTile=(a,b,c,e)=>{if(b-a<.025||e-c<.025)return;const xx=(a+b)/2,zz=(c+e)/2,tile=mesh(roof,(b-a)/Math.cos(angle),.11*cellSize,e-c,xx,h+rise*(1-Math.abs(xx)/half),zz,mat);tile.rotation.z=-side*angle;};
+    const a=x-ww/2,b=x+ww/2,c=z-dd/2,e=z+dd/2;
+    if(hatch){const hx=hatch.ladderX,hz=hatch.ladderZ,l=hx-1.05,r=hx+1.05,n=hz-1.12,s=hz+1.12;if(b>l&&a<r&&e>n&&c<s){addTile(a,Math.min(b,l),c,e);addTile(Math.max(a,r),b,c,e);addTile(Math.max(a,l),Math.min(b,r),c,Math.min(e,n));addTile(Math.max(a,l),Math.min(b,r),Math.max(c,s),e);continue;}}
+    addTile(a,b,c,e);
    }
    mesh(roof,.3*cellSize,.28*cellSize,d+cellSize,0,h+rise,0,palette[0]);
   }

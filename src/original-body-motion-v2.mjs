@@ -1,5 +1,5 @@
 // Original authored motion v2.0. No external animation or legacy motion data.
-export const ACTIONS=Object.freeze({idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_low:'下段被弾・膝崩れ',hit_torso:'中段被弾・腹部をかばう',hit_head:'上段被弾・頭をかばう',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',down:'ダウン・仰向け',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
+export const ACTIONS=Object.freeze({climb_ladder:'梯子を登る',descend_ladder:'梯子を降りる',open_chest:'宝箱を開く',idle:'待機',walk:'歩行',run:'走行',jump:'ジャンプ',sit:'座る',crouch:'しゃがむ',bow:'お辞儀',wave:'手を振る',punch:'パンチ',grasp:'物を握る',pickup:'拾う・持ち上げる',point:'指差し',openclose:'手を開閉',draw_sword:'抜刀',sheathe_sword:'納刀',recover_prone:'うつ伏せから起き上がる',talk:'会話',listen:'聞く・うなずく',greet:'挨拶',explain:'説明',think:'考える',surprise:'驚く',laugh:'笑う',stand_up:'立ち上がる',turn:'方向転換',hit_light:'軽い被弾',hit_low:'下段被弾・膝崩れ',hit_torso:'中段被弾・腹部をかばう',hit_head:'上段被弾・頭をかばう',hit_heavy:'強い被弾',hit_side:'側面被弾',hit_back:'背後被弾',knockback:'吹き飛び',kneel:'片膝をつく',fall_front:'前方転倒',fall_back:'後方転倒',down:'ダウン・仰向け',recover:'仰向けから起き上がる',defeated:'戦闘不能'});
 export const AGING=Object.freeze({under10:[1.12,.90,0],teens:[1.04,.97,0],twenties:[1,1,0],thirties:[.98,.98,1],forties:[.94,.94,2],fifties:[.88,.89,3],sixties:[.79,.81,5],seventies:[.68,.72,8],eightyPlus:[.55,.61,12]});
 const R=Math.PI/180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -11,6 +11,9 @@ const K=(t,h=[0,0],k=[6,6],a=[4,4],e=[10,10],b=0,y=0,tw=0,w=0,g=0)=>({t,h,k,a,e,
 const N=t=>K(t);
 const symmetric=(t,h,k,a,e,b,y,tw=0,w=0,g=0)=>K(t,[h,h],[k,k],[a,a],[e,e],b,y,tw,w,g);
 export const CLIPS=Object.freeze({
+ climb_ladder:{duration:1.35,loop:true,keys:[K(0,[40,8],[65,22],[125,83],[22,54],5,-.02),K(.25,[58,4],[85,16],[142,70],[15,63],5,-.025,3),K(.5,[8,40],[22,65],[83,125],[54,22],5,-.02),K(.75,[4,58],[16,85],[70,142],[63,15],5,-.025,-3),K(1,[40,8],[65,22],[125,83],[22,54],5,-.02)]},
+ descend_ladder:{duration:1.45,loop:true,keys:[K(0,[8,40],[22,65],[83,125],[54,22],5,-.02),K(.25,[58,4],[85,16],[142,70],[15,63],5,-.025,3),K(.5,[40,8],[65,22],[125,83],[22,54],5,-.02),K(.75,[4,58],[16,85],[70,142],[63,15],5,-.025,-3),K(1,[8,40],[22,65],[83,125],[54,22],5,-.02)]},
+ open_chest:{duration:1.65,loop:false,keys:[N(0),symmetric(.28,38,65,45,24,32,-.12),symmetric(.50,54,85,66,35,35,-.18,0,0,.8),symmetric(.70,43,70,86,48,22,-.14,0,0,.7),N(1)]},
  draw_sword:{duration:2.4,loop:false,keys:[N(0),K(.24,[8,-4],[17,12],[28,35],[55,75],9,-.018,-15),K(.66,[6,-5],[13,10],[28,72],[45,95],5,-.008,12),N(1)]},
  sheathe_sword:{duration:2.6,loop:false,keys:[N(0),K(.28,[5,-4],[14,12],[34,65],[60,85],8,-.015,-10),K(.72,[5,-4],[12,10],[28,33],[50,70],6,-.008,-12),N(1)]},
  down:{duration:.85,loop:false,keys:[symmetric(0,4,12,12,15,0,0),symmetric(1,4,12,12,15,0,0)]},
