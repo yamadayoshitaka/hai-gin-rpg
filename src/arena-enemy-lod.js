@@ -17,3 +17,25 @@ export function fitFallenToGround(model,bones,ground,height){const selected=bone
 // Preserve the donor's hair visibility for every pooled rig, including after reuse.
 const hairVisibility=new WeakMap();
 export function applyEnemyAppearance(model,spec,donorHeight){const base=model.userData.arenaDonorScale||(model.userData.arenaDonorScale=model.scale.toArray());const factor=spec.heightM/Math.max(.5,donorHeight);model.scale.set(base[0]*factor*spec.width,base[1]*factor,base[2]*factor*spec.depth);let hairMeshes=0,visibleHair=0;model.traverse(o=>{if(!o.isMesh)return;const ancestors=[];for(let p=o;p&&p!==model;p=p.parent)ancestors.push(p.name,p.userData?.part,p.userData?.hairStyle?'hair':'');const labels=[...ancestors,...[].concat(o.material||[]).map(m=>m.name)].join(' ');if(!/hair|wig|sublocks|毛束|髪/i.test(labels)||/brow|lash|眉|まつ毛/i.test(labels))return;if(!hairVisibility.has(o))hairVisibility.set(o,o.visible);o.visible=!spec.bald&&hairVisibility.get(o);hairMeshes++;if(o.visible)visibleHair++});model.userData.arenaAppearance={heightM:spec.heightM,width:spec.width,depth:spec.depth,bald:spec.bald,hairMeshes,visibleHair};model.updateMatrixWorld(true)}
+
+// Reduce the existing authored meshes, not substitute primitive mannequins.
+// Keep material boundaries, skinning attributes, UVs and facial morph channels.
+export function reduceHumanGeometry(source,divisions){
+ const pos=source.getAttribute('position'),idx=source.index;if(!pos||!idx||pos.count<180||Object.values(source.attributes).some(a=>a.isInterleavedBufferAttribute)||Object.values(source.morphAttributes).flat().some(a=>a.isInterleavedBufferAttribute))return source;
+ source.computeBoundingBox();const box=source.boundingBox,size=box.getSize(new T.Vector3()),cell=Math.max(size.x,size.y,size.z)/divisions;if(!(cell>1e-7))return source;
+ const normal=source.getAttribute('normal'),uv=source.getAttribute('uv'),skin=source.getAttribute('skinIndex'),weight=source.getAttribute('skinWeight'),map=new Map(),remap=new Uint32Array(pos.count),representatives=[];
+ for(let i=0;i<pos.count;i++){let joint=0;if(skin&&weight){let best=-1;for(let k=0;k<4;k++){const w=weight.array[i*weight.itemSize+k];if(w>best){best=w;joint=skin.array[i*skin.itemSize+k]}}}const key=[Math.round((pos.getX(i)-box.min.x)/cell),Math.round((pos.getY(i)-box.min.y)/cell),Math.round((pos.getZ(i)-box.min.z)/cell),joint,normal?Math.round(normal.getX(i)*1.5):0,normal?Math.round(normal.getY(i)*1.5):0,normal?Math.round(normal.getZ(i)*1.5):0,uv?Math.floor(uv.getX(i)*8):0,uv?Math.floor(uv.getY(i)*8):0].join(',');let n=map.get(key);if(n===undefined){n=representatives.length;map.set(key,n);representatives.push(i)}remap[i]=n}
+ if(representatives.length>pos.count*.94)return source;
+ const out=new T.BufferGeometry(),copy=a=>{const data=new a.array.constructor(representatives.length*a.itemSize);for(let i=0;i<representatives.length;i++)for(let k=0;k<a.itemSize;k++)data[i*a.itemSize+k]=a.array[representatives[i]*a.itemSize+k];const attr=new T.BufferAttribute(data,a.itemSize,a.normalized);attr.name=a.name;return attr};
+ for(const [name,a] of Object.entries(source.attributes))out.setAttribute(name,copy(a));for(const [name,list] of Object.entries(source.morphAttributes))out.morphAttributes[name]=list.map(copy);out.morphTargetsRelative=source.morphTargetsRelative;
+ const indices=[],groups=source.groups.length?source.groups:[{start:0,count:idx.count,materialIndex:0}];for(const g of groups){const start=indices.length;for(let i=g.start;i+2<Math.min(idx.count,g.start+g.count);i+=3){const a=remap[idx.getX(i)],b=remap[idx.getX(i+1)],c=remap[idx.getX(i+2)];if(a!==b&&b!==c&&a!==c)indices.push(a,b,c)}if(source.groups.length)out.addGroup(start,indices.length-start,g.materialIndex)}
+ if(indices.length<idx.count*.08||indices.length>=idx.count*.97){out.dispose();return source}out.setIndex(indices);out.computeBoundingBox();out.computeBoundingSphere();out.name=source.name+'_lod'+divisions;return out;
+}
+export function createHumanLODCache(donor){
+ const cache=new Map(),owned=new Set(),meshes=new WeakMap(),tri=g=>(g.index?.count||g.getAttribute('position')?.count||0)/3;let near=0,mid=0,far=0;
+ donor.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!cache.has(g)){const m=reduceHumanGeometry(g,44),f=reduceHumanGeometry(g,23);cache.set(g,{near:g,mid:m,far:f});if(m!==g)owned.add(m);if(f!==g)owned.add(f)}const x=cache.get(g);near+=tri(g);mid+=tri(x.mid);far+=tri(x.far)});
+ function register(model,tier){const list=[];model.traverse(o=>{if(!o.isMesh)return;const g=cache.get(o.geometry);if(g)list.push({mesh:o,g})});meshes.set(model,list);setTier(model,tier)}
+ function setTier(model,tier){if(model.userData.humanLOD===tier)return;for(const {mesh,g} of meshes.get(model)||[]){mesh.geometry=g[tier];mesh.frustumCulled=true; // skinned bounds are evaluated conservatively below
+ if(mesh.isSkinnedMesh)mesh.frustumCulled=false;}model.userData.humanLOD=tier}
+ return {register,setTier,stats:{near,mid,far,geometries:cache.size},dispose(){for(const g of owned)g.dispose();owned.clear();cache.clear()}};
+}
