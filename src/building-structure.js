@@ -1,6 +1,6 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createSpiralStairPlan} from './spiral-staircase.js';
-import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.2';
+import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.3';
 import {resolveBuildingEntryDoor} from './building-entry-locks.js';
 import {createCastleUpperRoomPlan} from './castle-upper-rooms.js?v=arena758';
 import {createRoomItemPlan} from './room-item-registry.js';
