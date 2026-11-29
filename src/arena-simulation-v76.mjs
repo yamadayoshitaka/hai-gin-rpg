@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {reduceHumanGeometry} from './arena-enemy-lod.js?v=7.6.4';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -27,30 +28,129 @@ export function makeSimulation(stage){
  function audit(){const alive=[0,0],hp=[0,0];for(const s of soldiers){alive[s.team]+=Number(s.hp>0);hp[s.team]+=s.hp}return {total:soldiers.length,teams:[50,50],alive,hp,elapsed,damageEvents,knockdownEvents,recoveryEvents,guardEvents,attackVariants:[...usedAttacks],winner,positions:soldiers.map(s=>[s.x,s.z]),actions:soldiers.map(s=>s.action)}}
  return {soldiers,center,step,audit};
 }
-// Bake the currently equipped, skinned character into actual posed surface meshes.
-// Spatial clustering reduces draw cost without replacing bodies by primitive figures.
-function bake(actor,cell,head,detail){
- actor.updateMatrixWorld(true);
- const pos=[],colors=[],indices=[],map=new Map(),point=V(),color=new T.Color();
- const vertex=(p,c)=>{const size=detail&&head&&p.distanceToSquared(head)<.19**2?cell*.35:cell;const k=[size,Math.round(p.x/size),Math.round(p.y/size),Math.round(p.z/size),Math.round(c.r*20),Math.round(c.g*20),Math.round(c.b*20)].join(',');let i=map.get(k);if(i===undefined){i=pos.length/3;map.set(k,i);pos.push(p.x,p.y,p.z);colors.push(c.r,c.g,c.b)}return i};
- actor.traverseVisible(o=>{if(!o.isMesh||!o.geometry?.attributes.position)return;const g=o.geometry,idx=g.index,mat=Array.isArray(o.material)?o.material:[o.material],groups=g.groups.length?g.groups:[{start:0,count:idx?idx.count:g.attributes.position.count,materialIndex:0}];for(const group of groups){const m=mat[group.materialIndex]||mat[0];if(!m||m.visible===false||m.opacity<.18)continue;color.copy(m.color||new T.Color(0xaab0b8));const cache=new Map(),vc=g.attributes.color,base=color.clone(),shade=new T.Color();const get=i=>{if(cache.has(i))return cache.get(i);o.getVertexPosition(i,point);point.applyMatrix4(o.matrixWorld);shade.copy(base);if(m.vertexColors&&vc)shade.multiply(new T.Color(vc.getX(i),vc.getY(i),vc.getZ(i)));const n=vertex(point,shade);cache.set(i,n);return n};const max=Math.min(group.start+group.count,idx?idx.count:g.attributes.position.count);for(let i=group.start;i+2<max;i+=3){const a=get(idx?idx.getX(i):i),b=get(idx?idx.getX(i+1):i+1),c=get(idx?idx.getX(i+2):i+2);if(a!==b&&b!==c&&a!==c)indices.push(a,b,c)}}});
- if(!indices.length)throw Error('人物ポーズの生成に失敗');
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;
+// Precompute material-preserving vertex animation textures (VAT). Geometry is
+// reduced in each original mesh's bind space, NEVER welded across parts/poses.
+// Every displayed instance keeps its source UVs, normals and PBR materials.
+const batches=[
+ ['idle','ready_sword',[.25,.7]],['run','run',[0,.17,.33,.5,.67,.83]],['strafe','walk',[0,.25,.5,.75]],
+ ['attack','slash_diag',[.06,.23,.43,.60,.80,.98]],['attackLow','low_cut_true',[.08,.28,.49,.72,.95]],
+ ['attackHigh','high_quick',[.08,.28,.49,.72,.95]],['guard','sword_guard',[.55]],['hit','hit_torso',[.12,.38,.75]],
+ ['fall','fall_back',[.12,.32,.52,.72,.94]],['down','down',[1]],['recover','recover',[.08,.24,.42,.60,.78,.96]]
+];
+const phaseFor=s=>s.action==='run'||s.action==='strafe'?s.phase:isAttack(s)?1-s.attackTime/ATTACK_DURATION:s.action==='fall'?(s.hp<=0?s.deadTime:s.knock)/FALL_DURATION:s.action==='recover'?(s.knock-FALL_DURATION-.30)/RECOVER_DURATION:s.action==='hit'?1-s.stagger/HIT_DURATION:s.action==='down'?1:.5;
+const textureSlots=['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap','bumpMap','envMap','lightMap','clearcoatMap','clearcoatNormalMap','clearcoatRoughnessMap'];
+function signature(m){return JSON.stringify([m.type,m.color?.getHex(),m.emissive?.getHex(),m.emissiveIntensity,m.roughness,m.metalness,m.envMapIntensity,m.opacity,m.transparent,m.alphaTest,m.side,m.vertexColors,m.depthTest,m.depthWrite,m.blending,m.normalScale?.toArray(),m.aoMapIntensity,m.bumpScale,m.clearcoat,m.clearcoatRoughness,m.transmission,...textureSlots.map(k=>m[k]?.uuid||null)])}
+function labelOf(o){const a=[];for(let p=o;p;p=p.parent)a.push(p.name,p.userData?.part);return a.concat([].concat(o.material||[]).map(m=>m.name)).join(' ')}
+function groupList(g,m){return Array.isArray(m)&&g.groups.length?g.groups:[{start:0,count:g.index?.count||g.attributes.position.count,materialIndex:0}]}
+function makeTopology(api,ui){
+ const tiers=[[],[],[]],all=[],triangles=[0,0,0],vertices=[0,0,0],materialKeys=new Set(),head=api.bones().find(b=>b?.name==='Head')?.getWorldPosition(V());
+ api.actor.updateMatrixWorld(true);
+ api.actor.traverseVisible(o=>{
+  if(!o.isMesh||!o.geometry?.attributes.position)return;
+  const src=o.geometry,labels=labelOf(o),face=/face|skin.?head|r8_skin|eye|iris|cornea|lash|brow|lip|tooth|teeth|tongue|jaw|head/i.test(labels)&&!o.isSkinnedMesh,
+   hair=/hair|wig|sublocks|髪/i.test(labels)&&!/(brow|lash)/i.test(labels),
+   weapon=/weapon|sword|blade|scabbard/i.test(labels),p=V(),headMask=new Set();
+  // Protect the head on a unified skinned body as well as separate face meshes.
+  if(o.isSkinnedMesh&&head){const si=src.attributes.skinIndex,sw=src.attributes.skinWeight;const ids=new Set(o.skeleton.bones.map((b,i)=>/head|jaw|eye|brow|lip|tongue/i.test(b.name)?i:-1).filter(i=>i>=0));if(si&&sw&&ids.size)for(let i=0;i<si.count;i++)for(let j=0;j<4;j++){if(ids.has(si.array[i*si.itemSize+j])&&sw.array[i*sw.itemSize+j]>.12){headMask.add(i);break}}}
+  src.computeBoundingBox();const box=src.boundingBox.clone().applyMatrix4(o.matrixWorld),size=box.getSize(V()),small=Math.max(size.x,size.y,size.z);
+  const mat=[].concat(o.material||[]),mids=face||weapon?src:reduceHumanGeometry(src,hair?62:25,{minVertices:36,normalBins:3,uvBins:12,minTriangleRatio:.20,provenance:true,protect:i=>headMask.has(i)}),
+   far=reduceHumanGeometry(src,face||hair?24:weapon?16:9,{minVertices:24,normalBins:1.5,uvBins:5,minTriangleRatio:.13,provenance:true});
+  const sources=[src,mids,far];all.push({o,src,reduced:[...new Set(sources.filter(g=>g!==src))]});
+  for(let level=0;level<3;level++){
+   // Only subpixel accessories may be removed from the distant tier. Never
+   // remove entire visible face, hair, sword or major armor components.
+   if(level===2&&small<.018&&!face&&!hair&&!weapon)continue;
+   const g=sources[level],remap=g.userData.arenaSourceIndices,idx=g.index;
+   for(const gr of groupList(g,o.material)){
+    const m=mat[gr.materialIndex]||mat[0];if(!m||m.visible===false||m.opacity<.02)continue;
+    const key=signature(m);materialKeys.add(key);let batch=tiers[level].findLast(b=>b.key===key&&b.refs.length<26000);
+    const newBatch=()=>{const b={key,material:m,refs:[],indices:[],uv:[],uv1:[],uv2:[],colors:[],level};tiers[level].push(b);return b};
+    if(!batch)batch=newBatch();let local=new Map();
+    const add=id=>{if(local.has(id))return local.get(id);const n=batch.refs.length;batch.refs.push({o,i:id});const uv=src.attributes.uv,uv1=src.attributes.uv1,uv2=src.attributes.uv2,col=src.attributes.color;batch.uv.push(uv?.getX(id)??0,uv?.getY(id)??0);batch.uv1.push(uv1?.getX(id)??uv?.getX(id)??0,uv1?.getY(id)??uv?.getY(id)??0);batch.uv2.push(uv2?.getX(id)??uv?.getX(id)??0,uv2?.getY(id)??uv?.getY(id)??0);batch.colors.push(col?.getX(id)??1,col?.getY(id)??1,col?.getZ(id)??1);local.set(id,n);return n};
+    const end=Math.min(gr.start+gr.count,idx?.count||g.attributes.position.count),seen=new Set(),clipCache=new Map();
+    const behind=id=>{if(!m.clippingPlanes?.length)return false;if(clipCache.has(id))return clipCache.get(id);o.getVertexPosition(id,p).applyMatrix4(o.matrixWorld);const b=m.clippingPlanes.some(pl=>pl.distanceToPoint(p)<-.0001);clipCache.set(id,b);return b};
+    for(let k=gr.start;k+2<end;k+=3){const a0=idx?idx.getX(k):k,b0=idx?idx.getX(k+1):k+1,c0=idx?idx.getX(k+2):k+2,a=remap?remap[a0]:a0,b=remap?remap[b0]:b0,d=remap?remap[c0]:c0;if(a===b||b===d||a===d||behind(a)&&behind(b)&&behind(d))continue;
+     const tk=[a,b,d].sort((x,y)=>x-y).join(',');if(seen.has(tk))continue;seen.add(tk);
+     if(batch.refs.length+3>28000){batch=newBatch();local=new Map()}batch.indices.push(add(a),add(b),add(d));triangles[level]++;
+    }
+   }
+  }
+ });
+ for(const a of all)for(const g of a.reduced)g.dispose();
+ for(let i=0;i<3;i++){tiers[i]=tiers[i].filter(b=>b.indices.length>0);vertices[i]=tiers[i].reduce((n,b)=>n+b.refs.length,0)}
+ if(!(triangles[0]>0&&triangles[0]>triangles[1]&&triangles[1]>triangles[2])||materialKeys.size<2)throw Error('3段階LODの品質検証に失敗: '+triangles.join('/'));
+ ui.status.textContent='形状・材質検証済み / 3段階LOD';
+ return {tiers,triangles,vertices,materialCount:materialKeys.size};
 }
+function normalMatrices(o){const world=new T.Matrix3().getNormalMatrix(o.matrixWorld);if(!o.isSkinnedMesh)return {world};const m=new T.Matrix4();return {world,bones:o.skeleton.bones.map((b,i)=>new T.Matrix3().getNormalMatrix(m.copy(o.matrixWorld).multiply(o.bindMatrixInverse).multiply(b.matrixWorld).multiply(o.skeleton.boneInverses[i]).multiply(o.bindMatrix)))}}
+function cacheSample(o,ids){
+ const g=o.geometry,positions=g.attributes.position,normal=g.attributes.normal,skin=g.attributes.skinIndex,weight=g.attributes.skinWeight,mat=normalMatrices(o),out=new Map(),p=V(),n=V(),v=V(),sum=V();
+ for(const i of ids){o.getVertexPosition(i,p).applyMatrix4(o.matrixWorld);if(normal)n.fromBufferAttribute(normal,i);else n.set(0,1,0);
+  if(mat.bones&&skin&&weight){sum.set(0,0,0);for(let j=0;j<4;j++){const w=weight.array[i*weight.itemSize+j],b=mat.bones[skin.array[i*skin.itemSize+j]];if(w&&b)sum.addScaledVector(v.copy(n).applyMatrix3(b),w)}n.copy(sum).normalize()}else n.applyMatrix3(mat.world).normalize();
+  if(!Number.isFinite(p.x+p.y+p.z+n.x+n.y+n.z))throw Error('人物頂点に非有限値');
+  const denom=Math.abs(n.x)+Math.abs(n.y)+Math.abs(n.z)||1;let x=n.x/denom,y=n.y/denom;if(n.z<0){const old=x;x=(1-Math.abs(y))*Math.sign(old||1);y=(1-Math.abs(old))*Math.sign(y||1)}
+  out.set(i,[p.x,p.y,p.z,x,y]);
+ }
+ return out;
+}
+function allocBatch(b,frameCount){const count=b.refs.length,w=Math.min(1024,2**Math.ceil(Math.log2(Math.max(16,count)))),rows=Math.ceil(count/w),h=rows*frameCount;b.w=w;b.rows=rows;b.h=h;b.pos=new Uint16Array(w*h*4);b.norm=new Uint16Array(w*h*2)}
+function buildMaterial(b,positionTexture,normalTexture){
+ const m=b.material.clone();m.clippingPlanes=null;m.clipShadows=false;
+ m.onBeforeCompile=shader=>{
+  shader.uniforms.crowdPosition={value:positionTexture};shader.uniforms.crowdNormal={value:normalTexture};shader.uniforms.crowdSize={value:new T.Vector3(b.w,b.rows,b.h)};
+  shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+attribute float crowdVertex;
+attribute vec3 crowdPose;
+uniform sampler2D crowdPosition;
+uniform sampler2D crowdNormal;
+uniform vec3 crowdSize;
+vec2 crowdUV(float frame){return vec2((mod(crowdVertex,crowdSize.x)+0.5)/crowdSize.x,(floor(crowdVertex/crowdSize.x)+frame*crowdSize.y+0.5)/crowdSize.z);}
+vec3 crowdOct(vec2 v){vec3 n=vec3(v,1.0-abs(v.x)-abs(v.y));if(n.z<0.0)n.xy=(1.0-abs(n.yx))*sign(n.xy+vec2(0.000001));return normalize(n);}
+vec3 crowdP(){return mix(texture2D(crowdPosition,crowdUV(crowdPose.x)).xyz,texture2D(crowdPosition,crowdUV(crowdPose.y)).xyz,crowdPose.z);}
+vec3 crowdN(){return normalize(mix(crowdOct(texture2D(crowdNormal,crowdUV(crowdPose.x)).rg),crowdOct(texture2D(crowdNormal,crowdUV(crowdPose.y)).rg),crowdPose.z));}
+`).replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n objectNormal = crowdN();').replace('#include <begin_vertex>','#include <begin_vertex>\n transformed = crowdP();');
+ };
+ m.customProgramCacheKey=()=> 'arena-vat-pbr-v764';
+ return m;
+}
+async function prepareCrowd(api,ui){
+ api.actor.visible=true;api.setFootContext(null);api.setLockMove(0,0,false);api.sample('ready_sword',.25);api.actor.updateMatrixWorld(true);
+ const topology=makeTopology(api,ui),all=topology.tiers.flat(),frames={},total=batches.reduce((n,b)=>n+b[2].length,0),ids=new Map(),half=T.DataUtils.toHalfFloat;
+ for(const b of all){allocBatch(b,total);for(const {o,i} of b.refs){if(!ids.has(o))ids.set(o,new Set());ids.get(o).add(i)}}
+ let frame=0;
+ for(const [action,clip,phases] of batches){frames[action]=[];for(const phase of phases){await new Promise(r=>setTimeout(r,0));api.setFootContext(null);api.setLockMove(action==='strafe'?1:0,0,action==='strafe',clip==='run'?2.55:action==='strafe'?2.8:null);api.sample(clip,phase);api.actor.updateMatrixWorld(true);const sampled=new Map();for(const [o,indices] of ids)sampled.set(o,cacheSample(o,indices));
+  for(const b of all){let p=frame*b.w*b.rows*4,n=frame*b.w*b.rows*2;for(const {o,i} of b.refs){const v=sampled.get(o).get(i);b.pos[p++]=half(v[0]);b.pos[p++]=half(v[1]);b.pos[p++]=half(v[2]);b.pos[p++]=half(1);b.norm[n++]=half(v[3]);b.norm[n++]=half(v[4])}}
+  frames[action].push({phase,frame:frame++});ui.status.textContent='戦闘前 最適化 '+frame+'/'+total+' ポーズ';
+ }}
+ api.restore();
+ const meshTiers=[[],[],[]],resources=[],group=new T.Group();let bytes=0;
+ function tex(data,w,h,format){const t=new T.DataTexture(data,w,h,format,T.HalfFloatType);t.minFilter=t.magFilter=T.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t}
+ try{for(const b of all){bytes+=b.pos.byteLength+b.norm.byteLength;const pt=tex(b.pos,b.w,b.h,T.RGBAFormat),nt=tex(b.norm,b.w,b.h,T.RGFormat),geo=new T.BufferGeometry(),n=b.refs.length,base=new Float32Array(n*3),verts=new Float32Array(n);for(let i=0;i<n;i++){verts[i]=i;for(let j=0;j<3;j++)base[i*3+j]=T.DataUtils.fromHalfFloat(b.pos[i*4+j])}
+  geo.setAttribute('position',new T.BufferAttribute(base,3));geo.setAttribute('normal',new T.Float32BufferAttribute(new Float32Array(n*3),3));geo.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));geo.setAttribute('uv1',new T.Float32BufferAttribute(b.uv1,2));geo.setAttribute('uv2',new T.Float32BufferAttribute(b.uv2,2));geo.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));geo.setAttribute('crowdVertex',new T.BufferAttribute(verts,1));const pose=new T.InstancedBufferAttribute(new Float32Array(100*3),3);pose.setUsage(T.DynamicDrawUsage);geo.setAttribute('crowdPose',pose);geo.setIndex(b.indices);const m=buildMaterial(b,pt,nt),mesh=new T.InstancedMesh(geo,m,100);mesh.count=0;mesh.visible=false;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(mesh);meshTiers[b.level].push({mesh,pose});resources.push({mesh,geo,m,pt,nt});b.refs=null;b.pos=null;b.norm=null;b.uv=null;b.uv1=null;b.uv2=null;b.colors=null;b.indices=null;
+ }}catch(e){for(const {mesh,geo,m,pt,nt} of resources){mesh.dispose();geo.dispose();m.dispose();pt.dispose();nt.dispose()}throw e}
+ function dispose(){group.removeFromParent();for(const {mesh,geo,m,pt,nt} of resources){mesh.dispose();geo.dispose();m.dispose();pt.dispose();nt.dispose()}}
+ return {group,meshTiers,frames,total,bytes,triangles:topology.triangles,vertices:topology.vertices,materialCount:topology.materialCount,dispose};
+}
+function bracket(frames,action,phase){const a=frames[action]||frames.idle,u=clamp(phase,0,1);if(a.length===1)return [a[0].frame,a[0].frame,0];if(action==='run'||action==='strafe'){if(u>=a.at(-1).phase)return [a.at(-1).frame,a[0].frame,(u-a.at(-1).phase)/(1-a.at(-1).phase)]}if(u<=a[0].phase)return [a[0].frame,a[0].frame,0];for(let i=1;i<a.length;i++)if(u<=a[i].phase)return [a[i-1].frame,a[i].frame,(u-a[i-1].phase)/(a[i].phase-a[i-1].phase)];return [a.at(-1).frame,a.at(-1).frame,0]}
 export async function createBattleSimulation(api,stage,root,ui){
- let model=makeSimulation(stage),acc=0,paused=false,speed=1,view='wide',visualTime=0,lastDraw=-Infinity,focusId=-1,disposed=false,focusLive=false;
- const group=new T.Group(),material=new T.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:.12}),poses={},geometries=[],meshes=[];
- const batches=[['idle','ready_sword',[.25,.7]],['run','run',[0,.17,.33,.5,.67,.83]],['strafe','walk',[0,.25,.5,.75]],['attack','slash_diag',[.06,.23,.43,.60,.80,.98]],['attackLow','low_cut_true',[.08,.28,.49,.72,.95]],['attackHigh','high_quick',[.08,.28,.49,.72,.95]],['guard','sword_guard',[.55]],['hit','hit_torso',[.12,.38,.75]],['fall','fall_back',[.12,.32,.52,.72,.94]],['down','down',[1]],['recover','recover',[.08,.24,.42,.60,.78,.96]]];const poseTotal=batches.reduce((a,b)=>a+b[2].length,0);const phaseFor=s=>s.action==='run'||s.action==='strafe'?s.phase:isAttack(s)?1-s.attackTime/ATTACK_DURATION:s.action==='fall'?(s.hp<=0?s.deadTime:s.knock)/FALL_DURATION:s.action==='recover'?(s.knock-FALL_DURATION-.30)/RECOVER_DURATION:s.action==='hit'?1-s.stagger/HIT_DURATION:s.action==='down'?1:.5;
- try{
- for(const [name,clip,phases] of batches){poses[name]=[];for(const phase of phases){await new Promise(r=>setTimeout(r,0));api.setFootContext(null);api.setLockMove(name==='strafe'?1:0,0,name==='strafe',clip==='run'?2.55:name==='strafe'?2.8:null);api.sample(clip,phase);const head=api.bones().find(b=>b?.name==='Head')?.getWorldPosition(V()),far=bake(api.actor,.065,head,false),near=bake(api.actor,.027,head,true);const levels=[far,near].map(g=>{geometries.push(g);const m=new T.InstancedMesh(g,material,100);m.count=0;m.frustumCulled=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(m);meshes.push(m);return m});poses[name].push(levels);ui.status.textContent='人物ポーズ生成 '+geometries.length/2+'/'+poseTotal} }
- }catch(e){for(const g of geometries)g.dispose();material.dispose();throw e}finally{api.restore()}
- const ringGeometry=new T.RingGeometry(.39,.50,16);ringGeometry.rotateX(-Math.PI/2);const ringMaterial=new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,opacity:.85,depthWrite:false});const rings=new T.InstancedMesh(ringGeometry,ringMaterial,100);rings.count=0;rings.frustumCulled=false;group.add(rings);root.add(group);
- const matrix=new T.Matrix4(),q=new T.Quaternion(),scale=V(1,1,1),axis=V(0,1,0),p=V();const tint=[new T.Color(0xb7dfff),new T.Color(0xffc3ba)],marker=[new T.Color(0x329fff),new T.Color(0xff4d45)];
- function camera(mode){view=mode;const center=model.center.clone();center.y=stage.ground(center.x,center.z)+1;if(mode==='near'){const living=model.soldiers.filter(s=>s.hp>0);const s=living.find(isAttack)||living[0];if(s){focusId=s.id;center.set(s.x,stage.ground(s.x,s.z)+1,s.z)}}else focusId=-1;api.controls.target.copy(center);api.camera.position.copy(center).add(mode==='near'?V(2.0,1.0,3.5):V(23,38,34));api.controls.update();lastDraw=-Infinity;if(mode!=='near'){api.actor.visible=false;focusLive=false}}
- function draw(force=false){if(!force&&visualTime-lastDraw<.05)return;lastDraw=visualTime;for(const m of meshes)m.count=0;const focus=view==='near'?model.soldiers[focusId]:null;focusLive=!!focus;api.actor.visible=focusLive;if(focus){const clip=motion[focus.action]||'ready_sword',phase=phaseFor(focus);api.setLockMove(focus.action==='strafe'?1:0,0,focus.action==='strafe',focus.action==='run'||focus.action==='strafe'?2.8:null);api.sample(clip,clamp(phase,0,1));const yawQ=new T.Quaternion().setFromAxisAngle(V(0,1,0),focus.yaw);api.actor.position.applyQuaternion(yawQ).add(V(focus.x,stage.ground(focus.x,focus.z),focus.z));api.actor.quaternion.premultiply(yawQ);api.actor.updateMatrixWorld(true);api.facePlane()}let count=0;const nearSet=new Set([...model.soldiers].sort((a,b)=>Math.hypot(a.x-api.camera.position.x,a.z-api.camera.position.z)-Math.hypot(b.x-api.camera.position.x,b.z-api.camera.position.z)).slice(0,8).filter(s=>Math.hypot(s.x-api.camera.position.x,s.z-api.camera.position.z)<18).map(s=>s.id));for(const s of model.soldiers){const list=poses[s.action]||poses.idle,phase=phaseFor(s),index=Math.min(list.length-1,Math.floor(clamp(phase,0,.999)*list.length)),m=list[index][nearSet.has(s.id)?1:0],y=stage.ground(s.x,s.z);p.set(s.x,y,s.z);q.setFromAxisAngle(axis,s.yaw);matrix.compose(p,q,scale);if(!focus||s.id!==focus.id){m.setMatrixAt(m.count,matrix);m.setColorAt(m.count,tint[s.team]);m.count++}if(s.hp>0){matrix.makeTranslation(s.x,y+.027,s.z);rings.setMatrixAt(count,matrix);rings.setColorAt(count,marker[s.team]);count++}}for(const m of meshes){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}rings.count=count;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;const a=model.audit();ui.blue.textContent=a.alive[0]+'/50';ui.red.textContent=a.alive[1]+'/50';ui.status.textContent=a.winner!==null?(a.winner===2?'引き分け':a.winner===0?'青軍 勝利':'赤軍 勝利'):Math.floor(a.elapsed)+'秒 ｜ '+a.damageEvents+' 命中';ui.pause.textContent=paused?'再開':'一時停止'}
- function tick(dt){visualTime+=dt;if(!paused){acc=Math.min(.8,acc+dt*speed);let n=0;while(acc>=.05&&n++<16){model.step(.05);acc-=.05}stage.world?.update(dt)}if(view==='near'&&focusId>=0){const s=model.soldiers[focusId];if(s&&s.hp>0){const target=V(s.x,stage.ground(s.x,s.z)+1,s.z),delta=target.sub(api.controls.target).multiplyScalar(Math.min(1,dt*2));api.controls.target.add(delta);api.camera.position.add(delta)}}api.controls.update();stage.stream(view==='near'?api.controls.target:model.center,visualTime);draw()}
- function reset(){model=makeSimulation(stage);acc=0;paused=false;camera(view);draw(true)}
- function dispose(){if(disposed)return;disposed=true;api.actor.visible=true;group.removeFromParent();for(const m of meshes)m.dispose();rings.dispose();for(const g of geometries)g.dispose();ringGeometry.dispose();ringMaterial.dispose();material.dispose()}
- camera('wide');draw(true);
- return {tick,reset,dispose,camera,audit:()=>({...model.audit(),bakedPoses:geometries.length/2,nearTriangles:geometries[1].index.count/3,farTriangles:geometries[0].index.count/3,motionTypes:Object.keys(poses),focusLive,focusId,paused,speed}),pause(){paused=!paused;draw(true)},speed(n){speed=n},testAdvance(seconds){for(let i=0;i<seconds*10;i++)model.step(.1);draw(true);return model.audit()}};
+ let model=makeSimulation(stage),acc=0,paused=false,speed=1,view='wide',visualTime=0,focusId=-1,disposed=false,lodCounts=[0,0,0],focusNear=false,frameMs=0,lastUI=-1;
+ let crowd;try{crowd=await prepareCrowd(api,ui)}catch(e){api.restore();api.actor.visible=true;throw e}
+ root.add(crowd.group);api.actor.visible=false;
+ const ringGeometry=new T.RingGeometry(.37,.43,20);ringGeometry.rotateX(-Math.PI/2);const ringMaterial=new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,opacity:.72,depthWrite:false});const rings=new T.InstancedMesh(ringGeometry,ringMaterial,100);rings.count=0;rings.frustumCulled=false;crowd.group.add(rings);
+ const matrix=new T.Matrix4(),q=new T.Quaternion(),scale=V(1,1,1),axis=V(0,1,0),p=V(),marker=[new T.Color(0x329fff),new T.Color(0xff4d45)],frustum=new T.Frustum(),vp=new T.Matrix4(),sphere=new T.Sphere(V(),1.6);
+ function camera(mode){view=mode;const center=model.center.clone();center.y=stage.ground(center.x,center.z)+1;if(mode==='near'){const living=model.soldiers.filter(s=>s.hp>0),s=living.find(isAttack)||living[0];if(s){focusId=s.id;center.set(s.x,stage.ground(s.x,s.z)+1,s.z)}}else focusId=-1;api.controls.target.copy(center);api.camera.position.copy(center).add(mode==='near'?V(2.0,1.0,3.5):V(23,38,34));api.controls.update();draw(0,true)}
+ function draw(dt=0,force=false){const started=performance.now();api.camera.updateMatrixWorld(true);frustum.setFromProjectionMatrix(vp.multiplyMatrices(api.camera.projectionMatrix,api.camera.matrixWorldInverse));const visible=[],cam=api.camera.position;for(const s of model.soldiers){const a=force?1:1-Math.exp(-dt*24);s.renderX+=(s.x-s.renderX)*a;s.renderZ+=(s.z-s.renderZ)*a;const delta=Math.atan2(Math.sin(s.yaw-s.renderYaw),Math.cos(s.yaw-s.renderYaw));s.renderYaw+=delta*a;const y=stage.ground(s.renderX,s.renderZ),d=Math.hypot(s.renderX-cam.x,y+.85-cam.y,s.renderZ-cam.z);sphere.center.set(s.renderX,y+.8,s.renderZ);if(frustum.intersectsSphere(sphere))visible.push({s,y,d})}
+  visible.sort((a,b)=>a.d-b.d);const rows=[[],[],[]];for(const item of visible){const {s,d}=item,near=d<9&&rows[0].length<8,mid=d<25&&rows[1].length<24,level=near?0:mid?1:2;rows[level].push(item);s.lod=level}
+  focusNear=rows[0].some(x=>x.s.id===focusId);lodCounts=rows.map(r=>r.length);let count=0;
+  for(let level=0;level<3;level++){const list=rows[level],transforms=[];for(const {s,y} of list){p.set(s.renderX,y,s.renderZ);q.setFromAxisAngle(axis,s.renderYaw);matrix.compose(p,q,scale);const cur=bracket(crowd.frames,s.action,phaseFor(s));if(s.visualAction!==s.action){s.prevPose=s.lastPose||cur;s.visualAction=s.action;s.blendAge=0}s.blendAge=(s.blendAge||0)+dt;const b=s.blendAge<.075&&s.prevPose?[s.prevPose[1],cur[1],clamp(s.blendAge/.075,0,1)]:cur;s.lastPose=cur;transforms.push({m:matrix.clone(),pose:b});if(s.hp>0){matrix.makeTranslation(s.renderX,y+.025,s.renderZ);rings.setMatrixAt(count,matrix);rings.setColorAt(count,marker[s.team]);count++}}
+   for(const {mesh,pose} of crowd.meshTiers[level]){mesh.count=list.length;mesh.visible=list.length>0;if(!list.length)continue;for(let i=0;i<transforms.length;i++){const f=transforms[i];mesh.setMatrixAt(i,f.m);pose.setXYZ(i,...f.pose)}mesh.instanceMatrix.needsUpdate=true;pose.needsUpdate=true}
+  }
+  rings.count=count;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;
+  frameMs=frameMs*.85+(performance.now()-started)*.15;if(force||visualTime-lastUI>.2){lastUI=visualTime;const a=model.audit();ui.blue.textContent=a.alive[0]+'/50';ui.red.textContent=a.alive[1]+'/50';ui.status.textContent=a.winner!==null?(a.winner===2?'引き分け':a.winner===0?'青軍 勝利':'赤軍 勝利'):Math.floor(a.elapsed)+'秒 ｜ '+a.damageEvents+' 命中 ｜ LOD '+lodCounts.join('/');ui.pause.textContent=paused?'再開':'一時停止'}
+ }
+ function tick(dt){visualTime+=dt;if(!paused){acc=Math.min(.8,acc+dt*speed);let n=0;while(acc>=.05&&n++<16){model.step(.05);acc-=.05}stage.world?.update(dt)}if(view==='near'&&focusId>=0){const s=model.soldiers[focusId];if(s&&s.hp>0){const target=V(s.x,stage.ground(s.x,s.z)+1,s.z),delta=target.sub(api.controls.target).multiplyScalar(Math.min(1,dt*2));api.controls.target.add(delta);api.camera.position.add(delta)}}api.controls.update();stage.stream(view==='near'?api.controls.target:model.center,visualTime);draw(dt)}
+ function reset(){model=makeSimulation(stage);acc=0;paused=false;camera(view)}
+ function dispose(){if(disposed)return;disposed=true;api.actor.visible=true;crowd.dispose();rings.dispose();ringGeometry.dispose();ringMaterial.dispose()}
+ camera('wide');
+ return {tick,reset,dispose,camera,audit:()=>({...model.audit(),bakedPoses:crowd.total,nearTriangles:crowd.triangles[0],midTriangles:crowd.triangles[1],farTriangles:crowd.triangles[2],lodVertices:crowd.vertices,lodCounts,materialCount:crowd.materialCount,vatBytes:crowd.bytes,frameMs,motionTypes:Object.keys(crowd.frames),focusNear,focusId,paused,speed,prepared:true}),pause(){paused=!paused;draw(0,true)},speed(n){speed=n},testAdvance(seconds){for(let i=0;i<seconds*10;i++)model.step(.1);draw(0,true);return model.audit()}};
 }

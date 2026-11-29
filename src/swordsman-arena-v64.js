@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {createBattleSimulation} from './arena-simulation-v76.mjs?v=7.6.3';
+import {createBattleSimulation} from './arena-simulation-v76.mjs?v=7.6.4';
 import {encounterSpecs,spawnFormation,usableItem,itemEffect,openingDialogue,dialogueMora,dialogueShape,nearestOpponent,contactGap,frameDistance} from './arena-encounter-v75.mjs?v=7.6.2';
 import {createHumanLODCache,fitFallenToGround,applyEnemyAppearance} from './arena-enemy-lod.js?v=7.5.7';
 import {ROOM_ITEM_TYPES} from './room-item-registry.js';
