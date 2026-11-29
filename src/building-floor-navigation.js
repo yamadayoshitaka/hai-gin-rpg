@@ -181,11 +181,12 @@ export function roofAccessPlan(structure,{cellSize=structure?.cellSize??2.2}={})
  const bodyWidth=manor?width-(id==='manor_garden_001'?5:3)*cellSize:width;
  const roofHalf=bodyWidth/2+.5*cellSize;
  const stair=structure.stair.stair;
- const ladderX=Math.max(-roofHalf+.75*cellSize,Math.min(roofHalf-.75*cellSize,stair.x+stair.outerRadius+.9*cellSize));
- const ladderZ=stair.z;
+ const wallClearance=Math.max(1.15,.9*cellSize),insideX=Math.max(0,bodyWidth/2-wallClearance);
+ const ladderX=Math.max(-insideX,Math.min(insideX,stair.x+stair.outerRadius+.9*cellSize));
  const depth=structure.floors[0].footprint.depth;
  const bodyDepth=manor?depth-(id==='manor_garden_001'?4:2)*cellSize:depth;
  const roofHalfDepth=bodyDepth/2+.5*cellSize;
+ const insideZ=Math.max(0,bodyDepth/2-wallClearance),ladderZ=Math.max(-insideZ,Math.min(insideZ,stair.z));
  // A rooftop lookout must remain within the visible roof surface. On the
  // south side the soldier is seen *on* the tiles, not behind the far gable.
  const lookoutX=castle?ladderX:Math.sign(ladderX)*Math.min(Math.abs(ladderX),roofHalf*.30);
@@ -193,7 +194,7 @@ export function roofAccessPlan(structure,{cellSize=structure?.cellSize??2.2}={})
  const roofY=x=>height+roofRise*(1-Math.min(1,Math.abs(x)/roofHalf))+(castle?.23:.12)*cellSize;
  return {ladderX,ladderZ,startY:structure.floors.at(-1).baseY+.12,
   finishY:roofY(ladderX),lookoutX,lookoutZ,
-  roofY,roofRise,roofHalf,roofHalfDepth,width,height,castle};
+  roofY,roofRise,roofHalf,roofHalfDepth,width,height,castle,bodyWidth,bodyDepth,wallClearance};
 }
 
 /** Physical ladder up from the last storey, then footsteps across the roof.

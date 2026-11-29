@@ -335,8 +335,7 @@ export function renderCatalogBuildingStructure(THREE,root,structure,{mergeGeomet
    roofPlan.ladderX+side*.44,roofPlan.startY+(ladderHeight+railExtension)/2,roofPlan.ladderZ);
   const rungs=Math.max(2,Math.floor(ladderHeight/.38));
   for(let step=1;step<=rungs;step++){
-   part(.95,.095,.16,roofPlan.ladderX,
-    roofPlan.startY+ladderHeight*step/(rungs+1),roofPlan.ladderZ);
+   const rung=new THREE.CylinderGeometry(.047,.047,.95,8);rung.rotateZ(Math.PI/2);rung.translate(roofPlan.ladderX,roofPlan.startY+ladderHeight*step/(rungs+1),roofPlan.ladderZ);ladderParts.push(rung);
   }
   const joined=mergeGeometries?.(ladderParts,false);
   if(joined){
