@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena743';
 import {tuneWorldQualityMaterial} from './world-quality-pbr.js';
 import {BATTLE_BRIDGE_WIDTH_CELLS,BATTLE_BRIDGE_HALF_WIDTH_CELLS} from './battle-wide-bridge-clearance.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -129,6 +130,9 @@ function cottageMaterial(type,color=0xffffff){
  return material;
 }
 export const OBJECT_CATALOG=Object.freeze({
+ tree_deciduous_001:{id:'tree_deciduous_001',name:'広葉樹',category:'自然',kind:'vegetation',widthCells:1,depthCells:1,passable:false},
+ flower_tree_001:{id:'flower_tree_001',name:'花木',category:'自然',kind:'vegetation',widthCells:1,depthCells:1,passable:false},
+ wood_fence:{id:'wood_fence',name:'木柵（短）',category:'街の設備',kind:'short_fence',widthCells:2,depthCells:1,passable:false},
  cottage_table_001:{id:'cottage_table_001',name:'木製食卓',category:'室内家具',kind:'furniture',widthCells:2,depthCells:2,passable:false},
  cottage_chair_001:{id:'cottage_chair_001',name:'木製椅子',category:'室内家具',kind:'furniture',widthCells:1,depthCells:1,passable:false},
  cottage_bed_001:{id:'cottage_bed_001',name:'寝台',category:'室内家具',kind:'furniture',widthCells:2,depthCells:3,passable:false},
@@ -1661,7 +1665,7 @@ function catalogMaterialUpgrade(original,id){
  * gameplay-specific collision/pathfinding remain the caller's responsibility.
  */
 export function createCatalogObject(id,options={}){
- const object=createObjectById(id,options);
+ const object=id==='wood_fence'?makeFenceAsset():['tree_deciduous_001','flower_tree_001'].includes(id)?makeTreeAsset(id,options.season||'summer'):createObjectById(id,options);
  const definition=OBJECT_CATALOG[id];
  object.userData.catalogId=id;
  object.userData.catalogDefinition=definition;
