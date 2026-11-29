@@ -12,28 +12,29 @@ export function createCastleUpperRoomPlan(structure){
  const sx=width/220,sz=depth/220;
  const xs=[[-102,-58],[-48,-8],[8,48],[58,102]].map(([a,b])=>[a*sx,b*sx]);
  const zs=[[-102,-58],[-48,-8],[8,48],[58,102]].map(([a,b])=>[a*sz,b*sz]);
- const stair=structure.stair.stair;
+ const stair=structure.stair.stair,human=structure.cellSize<=1.05;
  const results=[];
 
  for(const floor of structure.floors){
   const y=floor.baseY,wallHeight=floor.index===1?Math.min(9.6,floor.height*.80):Math.min(7.3,floor.height*.65);
-  const wallThickness=.38,doorHeight=3.5,doorWidth=3.8;
+  const wallThickness=.38,doorHeight=human?2.25:3.5,doorWidth=human?1.65:3.8;
   const rooms=[],parts=[],uniqueWalls=new Set();
   const add=(name,material,w,h,d,x,cy,z,shape='box')=>{
    if(w<=0||h<=0||d<=0)return;
+   if(human){const isColumn=/column|architrave/.test(name);if(isColumn){const max=floor.height-.18,low=Math.max(y,cy-h/2);if(low>=y+max)return;h=Math.min(h,y+max-low);cy=low+h/2;}if(/banner|tapestry|heraldic|candle_holder|candle_flame/.test(name)){h=Math.min(h,2.5);cy=Math.min(cy,y+floor.height-h/2-.18);}if(/chandelier/.test(name)){const off=cy-(y+floor.height-5);cy=y+floor.height-1.3+off*.35;h*=.38;w*=.42;d*=.42;if(name==='chandelier_crystal'){x*=.42;}}}
    parts.push({name,material,width:w,height:h,depth:d,x,y:cy,z,shape});
   };
   const column=(x,z,h=6.3,royal=false,diameter=1.5)=>{
-   const finish=royal?'marble':'stone',base=diameter*1.24;
+   if(human){h=floor.height-.55;diameter=Math.min(diameter,diameter>=4?1.35:.85)}const finish=royal?'marble':'stone',base=diameter*1.24;
    add('round_column_shaft',finish,diameter,h,diameter,x,y+h/2,z,'cylinder');
    add('round_column_base',finish,base,.70,base,x,y+.35,z,'cylinder');
    add('round_column_capital',royal?'gold':finish,base,.68,base,x,y+h+.18,z,'cylinder');
-   if(diameter>=4){
+   if(diameter>=4||(human&&diameter>=1.3)){
     // A monumental circular shaft with real longitudinal fluting, not a
     // rectangular beam disguised as a column. All pieces batch per material.
     for(let i=0;i<16;i++){
      const theta=2*Math.PI*i/16,r=diameter*.465;
-     add('grand_column_flute',finish,.30,h*.92,.30,
+     add('grand_column_flute',finish,human?.095:.30,h*.92,human?.095:.30,
       x+Math.cos(theta)*r,y+h*.52,z+Math.sin(theta)*r,'cylinder');
     }
     for(const lift of [1.0,h-.45])add('grand_column_gold_band','gold',diameter*1.05,.24,diameter*1.05,x,y+lift,z,'cylinder');
@@ -66,24 +67,24 @@ export function createCastleUpperRoomPlan(structure){
    const {minX,maxX,minZ,maxZ}=room.bounds;
    const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2,
     halfW=(maxX-minX)/2,halfD=(maxZ-minZ)/2;
-   const types=room.kind;
-   const shelf=(x,z)=>{
+   const types=room.kind;const furnish=(anchorX,anchorZ,scale,fn)=>{const first=parts.length;fn();if(human)for(const p of parts.slice(first)){p.x=anchorX+(p.x-anchorX)*scale;p.z=anchorZ+(p.z-anchorZ)*scale;p.y=y+(p.y-y)*scale;p.width*=scale;p.height*=scale;p.depth*=scale}};
+   const shelf=(x,z)=>furnish(x,z,.66,()=>{
     for(const level of [0,1,2])add('cabinet_shelf','timber',3.9,.19,.82,x,y+(.58+level*.92),z);
     for(const edge of [-1,1])add('cabinet_post','wood',.20,3.2,.82,x+edge*1.85,y+1.65,z);
     for(let k=0;k<13;k++)add('stored_book','textile',.12,.6,.42,x+(k-6)*.27,y+1.53,z);
-   };
-   const bed=(x,z)=>{
+   });
+   const bed=(x,z)=>furnish(x,z,.44,()=>{
     add('regal_bed_frame','timber',3.4,.5,5.3,x,y+.45,z);
     add('regal_mattress','linen',3.08,.28,4.92,x,y+.82,z);
     add('bed_cover','royalVelvet',3.13,.11,2.5,x,y+1.03,z+.76);
     add('bed_headboard','gold',3.5,2.0,.30,x,y+1.25,z-2.55);
-   };
-   const table=(x,z)=>{
+   });
+   const table=(x,z)=>furnish(x,z,.61,()=>{
     add('carved_table_top','wood',4.2,.26,2.4,x,y+1.30,z);
     for(const dx of [-1.6,1.6])for(const dz of [-.85,.85])
      add('table_support','timber',.22,1.24,.22,x+dx,y+.63,z+dz);
     add('ceremonial_candles','glow',.25,.72,.25,x,y+1.80,z);
-   };
+   });
    // Each chamber has an entrance aisle along its central axis, with its
    // usable furniture set back from the doorway.
    for(const side of [-1,1]){
@@ -156,8 +157,8 @@ export function createCastleUpperRoomPlan(structure){
     }
     for(const z of [-30,0,30]){
      const x=side*36*sx;
-     add('guard_station_desk','wood',5.5,1.45,2.2,x,y+.80,z*sz);
-     add('guard_station_rack','metal',.50,3.0,3.0,x+side*3.4,y+1.65,z*sz);
+     add('guard_station_desk','wood',human?2.1:5.5,human?.76:1.45,human?.85:2.2,x,y+(human?.42:.80),z*sz);
+     add('guard_station_rack','metal',.50,human?1.9:3.0,human?1.4:3.0,x+side*(human?1.6:3.4),y+(human?1:1.65),z*sz);
     }
    }
    for(const z of [-36,-18,0,18,36]){
@@ -190,7 +191,7 @@ export function createCastleUpperRoomPlan(structure){
    add('royal_audience_carpet','royalVelvet',aisle,.075,carpetLength,0,y+.17,0);
    for(const x of [-aisle/2+.16,aisle/2-.16])add('royal_carpet_border','gold',.22,.080,carpetLength,x,y+.22,0);
    for(let step=-5;step<=5;step++)add('royal_carpet_crest','gold',4.2,.085,.30,0,y+.23,step*7.5*sz);
-   const throneZ=-hallZ+12*sz;
+   const throneZ=-hallZ+12*sz;const throneStart=parts.length;
    add('royal_dais_lower','marble',22,.55,13,0,y+.38,throneZ);
    add('royal_dais_upper','marble',15,.50,8.5,0,y+.88,throneZ-1.2);
    for(const z of [throneZ+6.6,throneZ+7.4])add('dais_approach_step','marble',15,.27,.74,0,y+.3,z);
@@ -202,6 +203,7 @@ export function createCastleUpperRoomPlan(structure){
     add('throne_lion_head','gold',.78,.82,.79,x,y+3.0,throneZ+.30,'sphere');
    }
    add('royal_crown_ornament','gold',3.4,1.35,1.2,0,y+8.0,throneZ-3.22,'cone');
+   if(human)for(const p of parts.slice(throneStart)){p.x*=.45;p.z=throneZ+(p.z-throneZ)*.45;p.y=y+(p.y-y)*.45;p.width*=.45;p.height*=.45;p.depth*=.45;}
    for(const x of [-41,-27,27,41])for(const z of [-37,-13,13,37]){
     if(Math.hypot(x*sx-stair.x,z*sz-stair.z)<stair.outerRadius+5)continue;
     column(x*sx,z*sz,7.25,true);
