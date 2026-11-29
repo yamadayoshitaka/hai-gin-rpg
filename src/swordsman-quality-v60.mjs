@@ -19,10 +19,13 @@ export function guardResult({guardHeight,attackHeight,distance,age,stamina}){if(
 
 // Arena timings are independent of the studio's slow inspection clips.
 export function comboDecision({active,strength,hit,phase,count,queued,limit=3}){if(!active||!queued||strength!=='weak'||count>=limit)return false;return hit?phase>=.58:phase>=.88}
-export function impactProfile(kind){return kind==='down'?{distance:.58,time:.48,stop:.085,stun:1.6}:kind==='strong'?{distance:.36,time:.26,stop:.07,stun:.85}:kind==='guard'?{distance:.12,time:.16,stop:.035,stun:.24}:{distance:.16,time:.19,stop:.045,stun:.64}}
+export function impactProfile(kind){return kind==='down'?{distance:2.05,time:.55,stop:.085,stun:1.6}:kind==='strong'?{distance:1.35,time:.36,stop:.07,stun:.78}:kind==='guard'?{distance:.23,time:.18,stop:.035,stun:.24}:{distance:.82,time:.32,stop:.045,stun:.44}}
 export function impactProgress(u){u=clamp(u);return 1-(1-u)*(1-u)}
 
 // Quarter-circle depth maneuver around the opponent, preserving current spacing.
 export function orbitDelta(side,previous,next){const ease=u=>{u=clamp(u);return u*u*(3-2*u)};return -Math.sign(side)*Math.PI/2*Math.max(0,ease(next)-ease(previous))}
 export function arenaDamage(hp,raw){return Math.max(0,Math.round((hp-raw*.1)*10)/10)}
 export function arenaCameraDistance(distance,aspect=1){return Math.min(16,Math.max(7.5,(5.7+distance*.85)/Math.min(1,Math.max(.5,aspect))))}
+
+// Weak strike pressure is per enemy, not per player combo. A varied finisher can break guard.
+export function weakPressure(previous,clock,level,technique=false){const p=previous||{count:0,at:-Infinity,level:null,guardUntil:0};if(technique)return {blocked:false,next:{count:0,at:clock,level:null,guardUntil:0}};if(clock<p.guardUntil)return {blocked:true,next:p};const count=clock-p.at>1.8?1:p.count+1,limit=level===p.level?2:3;if(count>limit)return {blocked:true,next:{count:0,at:clock,level,guardUntil:clock+.72}};return {blocked:false,next:{count,at:clock,level,guardUntil:0}}}
