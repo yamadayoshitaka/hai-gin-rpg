@@ -51,3 +51,35 @@ export const LOWER_ARMOR=Object.freeze({
  ancient_armor:{lengths:[1.00,1.22,1.08],width:1.04,plates:6,cloth:0x4a3430,trim:0xb69558},
  silver_regalia_armor:{lengths:[.98,1.22,1.12],width:1.06,plates:6,cloth:0x263449,trim:0xe1d6ba}
 });
+
+// v7.7.8 cast wardrobe design ledger. Story identities from STORY_KEY_PEOPLE;
+// commander identities and six established demographics from CHARACTER_CAST_V46.
+// Other demographics, costume cuts and accessories are proposed designs, not approved portrait measurements.
+// Each entry: id, label, gender, age, build, height cm, existing armor/weapon,
+// garment cut, cloth/trim colors, shoulder drape, hem length / torso span, accessory.
+// Never replace the approved face/hair masters or imply visual-reference parity.
+const castWardrobeRows=[
+ ['commander-male','男性主人公・軍師','male','twenties','normal',178,'silver_regalia_armor','silver_regalia','military',0x24364d,0xc4b18c,'half',.94,'command'],
+ ['commander-female','女性主人公・軍師','female','twenties','ultraThin',166,'plate','steel_sword','military',0x263958,0xc9cbd3,'none',.86,'command'],
+ ['lucia','リュシア・摂政','female','thirties','ultraThin',168,'none','none','regal',0x34435e,0xd6c0a0,'full',1.65,'scepter'],
+ ['garan','ガラン・老騎士','male','seventies','normal',174,'knight_armor','iron_knight_sword','military',0x3a3c47,0x9b8a6e,'half',.85,'shield'],
+ ['iris','イリス・治癒師','female','twenties','normal',160,'none','none','robe',0xe0ded4,0x708e9a,'mantle',1.42,'heal_staff'],
+ ['shion','シオン・忍び頭','male','twenties','thin',174,'mobile_armor','none','scout',0x262a35,0x727c89,'none',.45,'daggers'],
+ ['kai','カイ・盗賊・斥候','male','twenties','thin',172,'leather','none','scout',0x675042,0xb89a6e,'half',.55,'dagger'],
+ ['leon','レオン・傭兵隊長','male','forties','normal',185,'heavy_armor','bastard_sword','military',0x513d35,0xa99a84,'half',.68,'belt'],
+ ['fio','フィオ・工兵長','female','twenties','normal',162,'none','none','work',0x77604b,0xb8a37b,'none',.60,'tool'],
+ ['edo','エド・元騎士・記録官','male','thirties','normal',175,'infantry_armor','soldier_sword','scribe',0x49515b,0xa89979,'half',.75,'book'],
+ ['mina','ミナ・避難民の少女','female','under10','ultraThin',122,'none','none','simple',0x796a59,0xbbac91,'none',.90,'satchel'],
+ ['noel','ノエル・森守・使節','female','twenties','thin',165,'none','none','forest',0x385746,0xb7a56d,'mantle',1.18,'staff'],
+ ['raizen','ライゼン・国境将軍','male','forties','normal',185,'fortress_armor','iron_knight_sword','military',0x682d30,0xbfa174,'half',.82,'shield'],
+ ['vald','ヴァルド・皇帝','male','sixties','normal',181,'royal_armor','royal_guard_sword','regal',0x6f2833,0xd6ad55,'full',1.28,'crown'],
+ ['selika','セリカ・皇女','female','twenties','thin',163,'none','none','regal',0x7a394c,0xdab983,'full',1.52,'circlet'],
+ ['zahar','ザハル・宰相','male','fifties','normal',175,'none','none','scribe',0x452f43,0xb89964,'mantle',1.36,'book'],
+ ['grad','グラド・重装将軍','male','forties','normal',193,'heavy_armor','bastard_sword','military',0x4a292b,0x9f8b74,'half',.72,'shield'],
+ ['altea','アルテア・女王','female','forties','thin',174,'none','none','regal',0x335b45,0xd2c393,'full',1.72,'scepter'],
+ ['orphe','オルフェ・艦隊司令','male','forties','normal',184,'fortress_armor','fortress_sword','military',0x294b56,0xa9b6b9,'half',.76,'command'],
+ ['meve','メーヴ・密偵長','female','thirties','thin',168,'mobile_armor','none','scout',0x253f37,0x879b85,'half',.48,'daggers'],
+ ['elne','エルネ・最後の鐘守','female','thirties','thin',170,'none','none','robe',0x777c86,0xc6c1ad,'mantle',1.58,'staff'],
+ ['vess','ヴェス・記録院長','male','seventies','normal',180,'ancient_armor','relic_sword','scribe',0x343139,0xa99a7e,'mantle',1.20,'book']
+];
+export const CAST_WARDROBES=Object.freeze(Object.fromEntries(castWardrobeRows.map(([id,label,sex,age,build,height,armor,weapon,cut,cloth,trim,drape,hem,accessory])=>[id,Object.freeze({id,label,sex,age,build,height,armor,weapon,cut,cloth,trim,drape,hem,accessory,reference:id==='commander-female'?'assets/story/characters/commander/female-master.webp':id==='commander-male'?'assets/story/panels/c01-s01-m01.webp':id==='lucia'?'assets/story/characters/lucia/master.webp':'assets/story-cinema/cast/'+id+'.webp',review:'proposed-costume; face and portrait fidelity unverified'})])));
