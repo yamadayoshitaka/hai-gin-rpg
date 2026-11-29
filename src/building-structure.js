@@ -46,7 +46,7 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
  const rails=[];
  const cacheKey=mergeGeometries?JSON.stringify([s.x,s.z,s.innerRadius,s.outerRadius,s.steps,s.turns,s.rise,s.startAngle,s.clockwise,plan.floors]):null;
  const cached=cacheKey?SPIRAL_GEOMETRY_CACHE.get(cacheKey):null;
- const treadThickness=Math.min(.24,s.rise/s.steps*.65);
+ const treadThickness=Math.min(.24,s.rise/s.steps*.80);
  if(!cached)for(const flight of plan.flights)for(const step of flight.steps){
   const sweep=step.endAngle-step.startAngle;
   const shape=new THREE.Shape();
@@ -56,9 +56,9 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
   shape.lineTo(...point(s.innerRadius,step.endAngle));
   for(let j=4;j>=0;j--)shape.lineTo(...point(s.innerRadius,step.startAngle+sweep*j/5));
   shape.closePath();
-  const geometry=new THREE.ExtrudeGeometry(shape,{depth:treadThickness,bevelEnabled:false,curveSegments:5});
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth:treadThickness,bevelEnabled:true,bevelSize:.012,bevelThickness:.008,bevelSegments:1,curveSegments:5});
   geometry.rotateX(Math.PI/2);
-  geometry.translate(s.x,step.top+(flight.fromFloor-1)*s.rise,s.z);
+  geometry.translate(s.x,step.top+(flight.fromFloor-1)*s.rise-.008,s.z);
   geometries.push(geometry);
   if(step.index%2===0){
    const a=step.middleAngle;
@@ -412,6 +412,10 @@ export function renderCatalogBuildingStructure(THREE,root,structure,{mergeGeomet
    slab.userData.surface={floor:floor.index,uvTileMetres:unit,pbr:Boolean(floorMaterial.map)};
    decks.add(slab);
   }
+  // Bridge the last tread to the slab along the same radial arrival route; retain the rest of the stairwell.
+  const s=structure.stair.stair,a=s.startAngle+(s.clockwise?-1:1)*s.turns*2*Math.PI,r=(s.innerRadius+s.outerRadius)/2,end=halfHole/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)))+.12,span=end-r+.12;
+  const landing=new THREE.Mesh(new THREE.BoxGeometry(span,.20,Math.min(.95,s.outerRadius-s.innerRadius)),floorMaterials?.[floor.index]??stone);
+  landing.position.set(s.x+Math.cos(a)*(r+end)/2,floor.baseY-.10,s.z+Math.sin(a)*(r+end)/2);landing.rotation.y=-a;landing.name='floor_'+floor.index+'_slab_landing';landing.castShadow=true;landing.receiveShadow=true;decks.add(landing);
  }
  const furnishings=renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries});
  root.userData.structure=structure;
