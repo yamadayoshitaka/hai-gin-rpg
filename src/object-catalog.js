@@ -244,10 +244,10 @@ export function createObjectById(id,{cellSize=2.2}={}){
   const stone=cottageMaterial('stone');
   const linen=new THREE.MeshStandardMaterial({color:0xc7b7a0,roughness:1});
   const fire=new THREE.MeshStandardMaterial({color:0xff9e31,emissive:0xe65a0c,emissiveIntensity:2});
-  const b=(w,h,d,x,y,z,m=timber)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;root.add(o);return o};
+  const b=(w,h,d,x,y,z,m=timber)=>{const o=new THREE.Mesh(cellSize<=1.05?propBox(w,h,d):new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;root.add(o);return o};
   const c=cellSize;
   if(id==='cottage_table_001'){
-   b(2*c,.13*c,1.25*c,0,.85*c,0);
+   if(c<=1.05){for(let j=0;j<5;j++)b(.393*c,.13*c,1.25*c,(j-2)*.4*c,.85*c,0,j%3===1?dark:timber)}else b(2*c,.13*c,1.25*c,0,.85*c,0);
    for(const x of [-.82,.82])for(const z of [-.46,.46])b(.15*c,.78*c,.15*c,x*c,.4*c,z*c,dark);
    // Four working aprons join the legs beneath the continuous planked top.
    for(const z of [-.46,.46])b(1.68*c,.16*c,.095*c,0,.72*c,z*c,dark);
@@ -260,7 +260,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
    }
   }
   if(id==='cottage_chair_001'){
-   b(.7*c,.11*c,.65*c,0,.48*c,0);
+   if(c<=1.05){for(let j=0;j<4;j++)b(.17*c,.11*c,.65*c,(j-1.5)*.175*c,.48*c,0)}else b(.7*c,.11*c,.65*c,0,.48*c,0);
    for(const x of [-.27,.27]){
     for(const z of [-.23,.23])b(.11*c,.47*c,.11*c,x*c,.23*c,z*c,dark);
     b(.11*c,.82*c,.11*c,x*c,1.0*c,-.29*c,dark);
@@ -275,14 +275,14 @@ export function createObjectById(id,{cellSize=2.2}={}){
   }
   if(id==='cottage_bed_001'){
    b(1.6*c,.22*c,2.5*c,0,.36*c,0,dark);
-   b(1.5*c,.23*c,2.25*c,0,.59*c,0,linen);
+   b(1.5*c,.23*c,2.25*c,0,.59*c,0,linen);if(c<=1.05){const blanket=new THREE.MeshStandardMaterial({color:0x65434a,roughness:.97});b(1.48*c,.075*c,1.35*c,0,.745*c,.39*c,blanket);for(let j=0;j<8;j++){const fold=new THREE.Mesh(new THREE.SphereGeometry(1,10,6),blanket);fold.position.set((j-3.5)*.18*c,.78*c,.54*c);fold.scale.set(.115*c,.039*c,.65*c);root.add(fold)}}
    for(const x of [-.71,.71]){
     b(.12*c,.36*c,2.45*c,x*c,.29*c,0);
     for(const z of [-1.18,1.18])b(.16*c,.97*c,.16*c,x*c,.49*c,z*c,dark);
    }
    b(1.51*c,.18*c,.14*c,0,1.0*c,-1.18*c);
    for(const x of [-.45,-.15,.15,.45])b(.075*c,.53*c,.12*c,x*c,.71*c,-1.18*c);
-   b(1.1*c,.14*c,.5*c,0,.77*c,-.78*c,linen);
+   if(c<=1.05){const pillow=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),linen);pillow.scale.set(.55*c,.095*c,.25*c);pillow.position.set(0,.77*c,-.78*c);root.add(pillow)}else b(1.1*c,.14*c,.5*c,0,.77*c,-.78*c,linen);
    // Slatted underframe supports the mattress across the bed rails.
    for(let i=0;i<7;i++)b(1.39*c,.055*c,.12*c,0,.49*c,(-.94+i*.31)*c,timber);
   }
@@ -298,7 +298,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
    }
    for(let y=.3;y<2.8;y+=.62){
     b(1.8*c,.12*c,.8*c,0,y*c,0);
-    for(let i=0;i<5;i++)b(.17*c,.36*c,.36*c,(i-2)*.31*c,(y+.23)*c,0,i%2?dark:linen);
+    for(let i=0;i<5;i++){if(c<=1.05){const width=(.115+(i%3)*.025)*c,height=(.25+(i%4)*.045)*c,x=(i-2)*.29*c,bookMat=new THREE.MeshStandardMaterial({color:[0x493b30,0x5a3c3b,0x3e4c48,0x766144,0x393e48][i],roughness:.87});b(width,height,.32*c,x,y*c+.06*c+height/2,0,bookMat);b(width*.74,height*.84,.306*c,x,y*c+.06*c+height/2,.006*c,linen);b(width,.022*c,.026*c,x,y*c+.06*c+height*.8,.167*c,bookMat)}else b(.17*c,.36*c,.36*c,(i-2)*.31*c,(y+.23)*c,0,i%2?dark:linen)}
    }
   }
   if(id==='cottage_fireplace_001'){b(2.6*c,.3*c,1*c,0,.15*c,0,stone);for(const x of [-1.1,1.1])b(.42*c,2.5*c,.9*c,x*c,1.25*c,0,stone);b(2.65*c,.4*c,1.05*c,0,2.5*c,0,stone);b(1.2*c,.45*c,.4*c,0,.48*c,.1*c,fire)}
@@ -330,13 +330,13 @@ export function createObjectById(id,{cellSize=2.2}={}){
    const body=b(.88*c,.38*c,.70*c,0,.30*c,0,dark);body.name='treasure_chest_body';
    for(const x of [-.35,.35])b(.08*c,.46*c,.73*c,x*c,.32*c,0,metal);
    const lid=new THREE.Group();lid.name='treasure_chest_lid';lid.position.set(0,.54*c,-.34*c);
-   const cap=new THREE.Mesh(new THREE.BoxGeometry(.92*c,.16*c,.73*c),timber);
+   const cap=new THREE.Mesh(c<=1.05?propBox(.92*c,.16*c,.73*c):new THREE.BoxGeometry(.92*c,.16*c,.73*c),timber);
    cap.position.set(0,.03*c,.35*c);cap.castShadow=true;lid.add(cap);
    for(const x of [-.34,.34]){
     const band=new THREE.Mesh(new THREE.BoxGeometry(.07*c,.19*c,.75*c),metal);
     band.position.set(x*c,.03*c,.35*c);lid.add(band);
    }
-   root.add(lid);root.userData.openable=true;root.userData.opened=false;
+   if(c<=1.05){for(const x of [-.34,.34])for(const y of [.18,.40]){const stud=new THREE.Mesh(new THREE.SphereGeometry(.022*c,8,5),metal);stud.position.set(x*c,y*c,.372*c);root.add(stud)}const lock=b(.15*c,.20*c,.065*c,0,.48*c,.375*c,metal);lock.name='treasure_chest_lock';}root.add(lid);root.userData.openable=true;root.userData.opened=false;
    root.userData.lidName='treasure_chest_lid';
   }
   if(id==='cottage_stairs_001'){for(let i=0;i<9;i++)b(1.8*c,.16*c,.48*c,0,(i+.5)*.34*c,(i-4)*.43*c);for(const x of [-.85,.85])b(.12*c,3.2*c,.12*c,x*c,1.6*c,0,dark)}
@@ -348,7 +348,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
    for(const part of [...root.children]){
     if(!part.isMesh||Array.isArray(part.material))continue;
     part.updateMatrix();
-    const geometry=part.geometry.clone();geometry.applyMatrix4(part.matrix);
+    const geometry=c<=1.05&&part.geometry.index?part.geometry.toNonIndexed():part.geometry.clone();geometry.applyMatrix4(part.matrix);
     if(!groups.has(part.material))groups.set(part.material,[]);
     groups.get(part.material).push({part,geometry});
    }

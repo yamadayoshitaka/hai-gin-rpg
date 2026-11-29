@@ -40,7 +40,7 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
  if(plan?.type!=='spiral')throw Error('A spiral stair BOM is required');
  const group=new THREE.Group();group.name='spiral_staircase';parent.add(group);
  const s=plan.stair;
- const treadMaterial=material??new THREE.MeshStandardMaterial({color:0x8b7966,roughness:.8});
+ const treadMaterial=material??new THREE.MeshStandardMaterial({color:0x8b7966,roughness:.8});if(structure.cellSize<=1.05&&typeof document!=='undefined'&&!material){const canvas=tileCanvas('wood','summer',512,4),texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;treadMaterial.map=texture;treadMaterial.bumpMap=texture;treadMaterial.bumpScale=.023;treadMaterial.color.set(0xd1b99b)}
  const metal=new THREE.MeshStandardMaterial({color:0x4b4340,metalness:.55,roughness:.46});
  const geometries=[];
  const rails=[];
@@ -80,7 +80,7 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
  if(cacheKey&&!cached&&treads&&balusters)SPIRAL_GEOMETRY_CACHE.set(cacheKey,{treads,balusters});
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(s.innerRadius*.85,s.innerRadius*.85,s.rise*(plan.floors-1)+.8,12),metal);
  pole.name='spiral_center_post';pole.position.set(s.x,s.rise*(plan.floors-1)/2,s.z);pole.castShadow=true;group.add(pole);
- group.userData.stairBOM=plan;
+ if(structure.cellSize<=1.05){const railPieces=[];for(const flight of plan.flights){const points=flight.steps.map(step=>new THREE.Vector3(s.x+s.outerRadius*Math.cos(step.middleAngle),step.top+(flight.fromFloor-1)*s.rise+.84,s.z+s.outerRadius*Math.sin(step.middleAngle)));if(points.length>2)railPieces.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),Math.max(24,points.length*2),.045,8,false))}if(railPieces.length){const joined=mergeGeometries?.(railPieces,false);if(joined){railPieces.forEach(g=>g.dispose());const rail=new THREE.Mesh(joined,metal);rail.name='spiral_continuous_handrail';rail.castShadow=true;group.add(rail)}else for(const g of railPieces)group.add(new THREE.Mesh(g,metal))}}group.userData.stairBOM=plan;
  return group;
 }
 
@@ -268,8 +268,8 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
    else if(part.shape==='sphere'){
     geo=new THREE.SphereGeometry(part.width*.5,12,8);
     geo.scale(1,part.height/part.width,part.depth/part.width);
-   }else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
-   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));uv.setXY(i,(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);
+   }else if(structure.cellSize<=1.05&&/pillar|column/.test(part.name)&&part.width>=.32&&part.height>part.width*2){const r=part.width*.5,hh=part.height*.5;geo=new THREE.LatheGeometry([[-hh,r],[-hh+.08,r],[-hh+.12,r*.83],[hh-.14,r*.79],[hh-.10,r],[hh,r]].map(([y,x])=>new THREE.Vector2(x,y)),16);geo.scale(1,1,part.depth/part.width)}else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
+   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));uv.setXY(i,(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);if(structure.cellSize<=1.05&&geo.index){const non=geo.toNonIndexed();geo.dispose();geo=non;}
    if(!batches.has(part.material))batches.set(part.material,[]);
    batches.get(part.material).push(geo);
   }
