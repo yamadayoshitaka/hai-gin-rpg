@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 -m py_compile scripts/prepare-pages-site.py qa/pages-approved-story-image-relay.test.py scripts/pages-studio-scope.py scripts/pages-delta-overlay.py
           python3 scripts/pages-studio-scope.py --self-test
+          python3 scripts/pages-delta-overlay.py --self-test
       - name: Detect delta scope and restore last verified Pages artifact
         id: scope
         shell: bash
@@ -97,6 +98,12 @@ jobs:
           node qa/job-combat-motion-v5.test.mjs
           node qa/body-action-studio-smoke.cjs
           node qa/swordsman-arena-v64.cjs
+      - name: Verify changed shared building and navigation modules
+        if: steps.scope.outputs.studio == 'true'
+        run: |
+          if grep -Eq '^src/(building-|castle-upper-rooms|object-catalog|shared-stage-assets|tree-seasons)' /tmp/pages-changed-paths; then
+            node --test qa/building-data-contract.test.mjs qa/building-entry-locks.test.mjs qa/building-floor-navigation.test.mjs qa/spiral-building-structure.test.mjs qa/castle-royal-upper-rooms.test.mjs
+          fi
       - name: Confirm face-release validation matches face editor version
         if: steps.scope.outputs.studio != 'true'
         run: node --test qa/pages-face-release-contract.test.mjs
