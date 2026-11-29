@@ -171,7 +171,14 @@ export function targetVisibleFromWindow(window,target){
 }
 
 /** Surface coordinates and visible climb geometry share one authored plan. */
+const roofPlanCache=new WeakMap();
 export function roofAccessPlan(structure,{cellSize=structure?.cellSize??2.2}={}){
+ if(!structure?.floors?.length||!structure?.stair?.stair)return null;
+ let plans=roofPlanCache.get(structure);if(!plans){plans=new Map();roofPlanCache.set(structure,plans)}
+ if(!plans.has(cellSize))plans.set(cellSize,computeRoofAccessPlan(structure,{cellSize}));
+ return plans.get(cellSize);
+}
+function computeRoofAccessPlan(structure,{cellSize=structure?.cellSize??2.2}={}){
  if(!structure?.floors?.length||!structure?.stair?.stair)return null;
  const id=structure.id,castle=id==='castle_001';
  const manor=id.startsWith('manor_');

@@ -1,5 +1,6 @@
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createSpiralStairPlan} from './spiral-staircase.js';
-import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.2';
+import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.3';
 import {resolveBuildingEntryDoor} from './building-entry-locks.js';
 import {createCastleUpperRoomPlan} from './castle-upper-rooms.js?v=arena758';
 import {createRoomItemPlan} from './room-item-registry.js';
@@ -46,7 +47,7 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
  const rails=[];
  const cacheKey=mergeGeometries?JSON.stringify([s.x,s.z,s.innerRadius,s.outerRadius,s.steps,s.turns,s.rise,s.startAngle,s.clockwise,plan.floors]):null;
  const cached=cacheKey?SPIRAL_GEOMETRY_CACHE.get(cacheKey):null;
- const treadThickness=Math.min(.24,s.rise/s.steps*.65);
+ const treadThickness=Math.min(.24,s.rise/s.steps*.80);
  if(!cached)for(const flight of plan.flights)for(const step of flight.steps){
   const sweep=step.endAngle-step.startAngle;
   const shape=new THREE.Shape();
@@ -56,9 +57,9 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
   shape.lineTo(...point(s.innerRadius,step.endAngle));
   for(let j=4;j>=0;j--)shape.lineTo(...point(s.innerRadius,step.startAngle+sweep*j/5));
   shape.closePath();
-  const geometry=new THREE.ExtrudeGeometry(shape,{depth:treadThickness,bevelEnabled:false,curveSegments:5});
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth:treadThickness,bevelEnabled:true,bevelSize:.012,bevelThickness:.008,bevelSegments:1,curveSegments:5});
   geometry.rotateX(Math.PI/2);
-  geometry.translate(s.x,step.top+(flight.fromFloor-1)*s.rise,s.z);
+  geometry.translate(s.x,step.top+(flight.fromFloor-1)*s.rise-.008,s.z);
   geometries.push(geometry);
   if(step.index%2===0){
    const a=step.middleAngle;
@@ -270,8 +271,8 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
    else if(part.shape==='sphere'){
     geo=new THREE.SphereGeometry(part.width*.5,12,8);
     geo.scale(1,part.height/part.width,part.depth/part.width);
-   }else if(structure.cellSize<=1.05&&/pillar|column/.test(part.name)&&part.width>=.32&&part.height>part.width*2){const r=part.width*.5,hh=part.height*.5;geo=new THREE.LatheGeometry([[-hh,r],[-hh+.08,r],[-hh+.12,r*.83],[hh-.14,r*.79],[hh-.10,r],[hh,r]].map(([y,x])=>new THREE.Vector2(x,y)),16);geo.scale(1,1,part.depth/part.width)}else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
-   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));uv.setXY(i,(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);if(structure.cellSize<=1.05&&geo.index){const non=geo.toNonIndexed();geo.dispose();geo=non;}
+   }else if(structure.cellSize<=1.05&&/pillar|column/.test(part.name)&&part.width>=.32&&part.height>part.width*2){const r=part.width*.5,hh=part.height*.5;geo=new THREE.LatheGeometry([[-hh,r],[-hh+.08,r],[-hh+.12,r*.83],[hh-.14,r*.79],[hh-.10,r],[hh,r]].map(([y,x])=>new THREE.Vector2(x,y)),16);geo.scale(1,1,part.depth/part.width)}else if(structure.cellSize<=1.05&&/wood|timber/.test(part.material)&&/table|chair|bench|cabinet|shelf|bed|desk|rack/.test(part.name)){const radius=Math.min(.035,Math.min(part.width,part.height,part.depth)*.13);geo=new RoundedBoxGeometry(part.width,part.height,part.depth,2,radius)}else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
+   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));const vertical=/wood|timber/.test(part.material)&&part.height>Math.max(part.width,part.depth);const u=(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,v=(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1;uv.setXY(i,vertical?v:u,vertical?u:v)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);if(structure.cellSize<=1.05&&geo.index){const non=geo.toNonIndexed();geo.dispose();geo=non;}
    if(!batches.has(part.material))batches.set(part.material,[]);
    batches.get(part.material).push(geo);
   }
@@ -412,6 +413,10 @@ export function renderCatalogBuildingStructure(THREE,root,structure,{mergeGeomet
    slab.userData.surface={floor:floor.index,uvTileMetres:unit,pbr:Boolean(floorMaterial.map)};
    decks.add(slab);
   }
+  // Bridge the last tread to the slab along the same radial arrival route; retain the rest of the stairwell.
+  const s=structure.stair.stair,a=s.startAngle+(s.clockwise?-1:1)*s.turns*2*Math.PI,r=(s.innerRadius+s.outerRadius)/2,end=halfHole/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)))+.12,span=end-r+.12;
+  const landing=new THREE.Mesh(new THREE.BoxGeometry(span,.20,Math.min(.95,s.outerRadius-s.innerRadius)),floorMaterials?.[floor.index]??stone);
+  landing.position.set(s.x+Math.cos(a)*(r+end)/2,floor.baseY-.10,s.z+Math.sin(a)*(r+end)/2);landing.rotation.y=-a;landing.name='floor_'+floor.index+'_slab_landing';landing.castShadow=true;landing.receiveShadow=true;decks.add(landing);
  }
  const furnishings=renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries});
  root.userData.structure=structure;

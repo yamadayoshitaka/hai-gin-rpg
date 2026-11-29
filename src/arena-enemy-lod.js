@@ -33,7 +33,7 @@ export function reduceHumanGeometry(source,divisions,options={}){
 }
 export function createHumanLODCache(donor){
  const cache=new Map(),owned=new Set(),meshes=new WeakMap(),tri=g=>(g.index?.count||g.getAttribute('position')?.count||0)/3;let near=0,mid=0,far=0;
- donor.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!cache.has(g)){const m=reduceHumanGeometry(g,44),reduced=reduceHumanGeometry(g,23),f=tri(reduced)<=tri(m)?reduced:m;if(reduced!==f&&reduced!==g)reduced.dispose();cache.set(g,{near:g,mid:m,far:f});if(m!==g)owned.add(m);if(f!==g)owned.add(f)}const x=cache.get(g);near+=tri(g);mid+=tri(x.mid);far+=tri(x.far)});
+ donor.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!cache.has(g)){const labels=[o.name,o.parent?.name,...[].concat(o.material||[]).map(m=>m.name)].join(' '),detail=/face|head|hair|wig|eye|lip|lash|brow|weapon|sword|顔|髪/i.test(labels),m=reduceHumanGeometry(g,detail?64:44,{minTriangleRatio:detail?.45:.18}),reduced=reduceHumanGeometry(g,detail?42:23,{minTriangleRatio:detail?.30:.12}),f=tri(reduced)<=tri(m)?reduced:m;if(reduced!==f&&reduced!==g)reduced.dispose();cache.set(g,{near:g,mid:m,far:f});if(m!==g)owned.add(m);if(f!==g)owned.add(f)}const x=cache.get(g);near+=tri(g);mid+=tri(x.mid);far+=tri(x.far)});
  function register(model,tier){const list=[];model.traverse(o=>{if(!o.isMesh)return;const g=cache.get(o.geometry);if(g)list.push({mesh:o,g})});meshes.set(model,list);setTier(model,tier)}
  function setTier(model,tier){if(model.userData.humanLOD===tier)return;for(const {mesh,g} of meshes.get(model)||[]){mesh.geometry=g[tier];mesh.frustumCulled=true; // skinned bounds are evaluated conservatively below
  if(mesh.isSkinnedMesh)mesh.frustumCulled=false;}model.userData.humanLOD=tier}
