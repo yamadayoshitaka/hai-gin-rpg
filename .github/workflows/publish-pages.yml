@@ -378,11 +378,17 @@ jobs:
           assert 'GLB専用モデルビューア '+version in html
           assert '<head>' in html
           html=html.replace('<head>','<head><meta name="hai-gin-pages-sha" content="'+os.environ['GITHUB_SHA']+'">',1)
+          action=Path('pages-dist/body-action-studio.html').read_text(encoding='utf-8')
+          action_version=re.search(r'全身アクション工房 v([0-9.]+)',action).group(1)
+          html,n=re.subn(r'(id="bodyActionLink" href="\./body-action-studio\.html)(?:\?[^" ]*)?"',lambda m:m.group(1)+'?v='+action_version+'&amp;release='+os.environ['GITHUB_SHA'][:12]+'"',html)
+          assert n==1, 'Viewer action link missing or duplicated'
+          assert "next.searchParams.set('face','1')" in html, 'Face handoff must reuse the same release link'
+          print('Viewer action link:',action_version,os.environ['GITHUB_SHA'][:12])
           target.write_text(html,encoding='utf-8')
           (target.parent/('glb-viewer-'+version+'.html')).write_bytes(target.read_bytes())
-          for alias in ('v1.9','v2.0','v2.1','v2.2','v2.3','v2.4','v2.5','v2.6','v2.7'):
+          for alias in ('v1.9','v2.0','v2.1','v2.2','v2.3','v2.4','v2.5','v2.6','v2.7','v3.0'):
               if alias != version:
-                  (target.parent/('glb-viewer-'+alias+'.html')).write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=glb-viewer.html?returnFace=1"><a href="glb-viewer.html?returnFace=1">顔ビューアー</a>',encoding='utf-8')
+                  (target.parent/('glb-viewer-'+alias+'.html')).write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=glb-viewer-'+version+'.html?returnFace=1"><a href="glb-viewer-'+version+'.html?returnFace=1">顔ビューアー</a>',encoding='utf-8')
           print('GLB viewer staged:',version,os.environ['GITHUB_SHA'])
           PY
       - name: Retrieve R53 review-only male candidate artifact
@@ -1052,7 +1058,9 @@ jobs:
           for attempt in $(seq 1 18); do
             if curl -fsSL --max-time 20 "$root/body-action-studio.html?verify=$GITHUB_SHA-$attempt" -o /tmp/body-action-public.html &&
                cmp -s /tmp/body-action-public.html pages-dist/body-action-studio.html &&
-               grep -Fq 'body-action-studio.html' pages-dist/glb-viewer.html &&
+               curl -fsSL --max-time 20 "$root/glb-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/action-viewer-public.html &&
+               cmp -s /tmp/action-viewer-public.html pages-dist/glb-viewer.html &&
+               grep -Fq "release=${GITHUB_SHA:0:12}" /tmp/action-viewer-public.html &&
                curl -fsSL --max-time 20 "$root/equipment-studio.html?verify=$GITHUB_SHA-$attempt" -o /tmp/equipment-studio-public.html &&
                cmp -s /tmp/equipment-studio-public.html pages-dist/equipment-studio.html &&
                curl -fsSL --max-time 20 "$root/assets/equipment-studio/steel_sword.glb?verify=$GITHUB_SHA-$attempt" -o /tmp/equipment-sword-public.glb &&
