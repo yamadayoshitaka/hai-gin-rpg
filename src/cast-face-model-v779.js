@@ -12,6 +12,17 @@ const metal=(color,roughness=.65)=>new T.MeshStandardMaterial({color,roughness,m
 function disposal(root){root.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of [].concat(o.material))m.dispose()}})}
 // Preserve the indexed anatomical skin and eye meshes. Identity morphs are baked
 // into a private geometry clone, not exported as editable sliders.
+// Trim donor shoulders physically, not only with a runtime clipping plane.
+// Keep 3 mm of neck below the existing attachment cross-section.
+function trimNeck(g,cut=-.065){
+ const attrs=Object.entries(g.attributes),data=Object.fromEntries(attrs.map(([k,a])=>[k,Array.from(a.array)])),p=g.attributes.position,index=g.index,edges=new Map(),tri=[];
+ const y=i=>data.position[i*3+1];
+ function edge(a,b){const key=Math.min(a,b)+':'+Math.max(a,b);if(edges.has(key))return edges.get(key);const t=(cut-y(a))/(y(b)-y(a)),i=data.position.length/3;
+ for(const [k,v] of attrs)for(let j=0;j<v.itemSize;j++)data[k].push(data[k][a*v.itemSize+j]*(1-t)+data[k][b*v.itemSize+j]*t);edges.set(key,i);return i}
+ for(let i=0;i<(index?.count||p.count);i+=3){const old=[0,1,2].map(j=>index?index.getX(i+j):i+j),poly=[];for(let j=0;j<3;j++){const a=old[j],b=old[(j+1)%3],A=y(a)>=cut,B=y(b)>=cut;if(A)poly.push(a);if(A!==B)poly.push(edge(a,b))}for(let j=1;j<poly.length-1;j++)tri.push(poly[0],poly[j],poly[j+1])}
+ const used=[...new Set(tri)],map=new Map(used.map((v,i)=>[v,i]));for(const [k,v] of attrs){const a=new Float32Array(used.length*v.itemSize);for(let i=0;i<used.length;i++)for(let j=0;j<v.itemSize;j++)a[i*v.itemSize+j]=data[k][used[i]*v.itemSize+j];g.setAttribute(k,new T.BufferAttribute(a,v.itemSize,v.normalized))}
+ g.setIndex(tri.map(i=>map.get(i)));g.clearGroups();g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g
+}
 function bakedSkin(node,d,sex){
  const g=node.geometry.clone(),p=g.attributes.position,targets=g.morphAttributes.position||[],dict=node.morphTargetDictionary||{};
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);for(const [name,amount] of Object.entries(d.shape)){const a=targets[dict[name]];if(!a)throw Error('donor lacks '+name);x+=amount*(a.getX(i)-(g.morphTargetsRelative?0:p.getX(i)));y+=amount*(a.getY(i)-(g.morphTargetsRelative?0:p.getY(i)));z+=amount*(a.getZ(i)-(g.morphTargetsRelative?0:p.getZ(i)))}p.setXYZ(i,x,y,z)}
@@ -27,7 +38,7 @@ function bakedSkin(node,d,sex){
  const tone=new T.Color(d.skin),lip=new T.Color(sex==='female'?0xa86c65:0x99655d),brow=new T.Color(d.hairColor),out=new Float32Array(a.count*3);
  for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),front=smooth(.048,.090,z),lipMask=bell(y,.004,.008)*bell(x,0,.025)*front,under=bell(Math.abs(x),.034,.024)*bell(y,.058,.009)*front,blush=bell(Math.abs(x),.053,.025)*bell(y,.035,.024)*front,c=tone.clone().lerp(lip,lipMask*.61).lerp(new T.Color(0xb98578),under*.15+blush*.11);if(sex==='male'&&['garan','vald','vess','leon','grad'].includes(d.id)){const beard=bell(y,-.013,.025)*smooth(.028,.065,Math.abs(x))*front;c.lerp(brow,beard*.18)}out.set(c.toArray(),i*3)}
  g.setAttribute('color',new T.BufferAttribute(out,3));a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
- return {geometry:g,offset:V(-center,dy,0)};
+ return {geometry:trimNeck(g),offset:V(-center,dy,0)};
 }
 // Localized displacement of original continuous facial skin, with zero movement
 // at neck and scalp. These are draft expression targets; mouth cavity/teeth are
