@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {makeTerrainAtlas,terrainTint} from './arena-terrain-material.js?v=7.4.7-r2';
+import {makeTerrainAtlas,terrainTint} from './arena-terrain-material.js?v=7.4.8';
 import {createCatalogBuildingStructure,createInteriorCollisionIndex} from './building-structure.js?v=arena745';
 import {buildFloorTravelRoute,buildRoofTravelRoute,roofAccessPlan} from './building-floor-navigation.js';
 import {STAGE_PRESETS,applyStageTerrain,stageIdentity,insideStage,selectStageBuildings,selectStageObjects,stageWaterway,stageBridgeRows,stageLandmarks} from './stage-library.js?v=world60-20261117';
