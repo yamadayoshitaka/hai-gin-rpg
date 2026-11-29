@@ -5,7 +5,7 @@ export function styleEquipmentMesh(root,weapon='none',outfit='none',part='weapon
  root.traverse(o=>{if(!o.isMesh)return;const n=o.name.toLowerCase(),m=o.material;
  if(shape&&part==='weapon'){
   const [length,width,depth,guard,blade,trim,grip]=shape;
-  if(copyGeometry){o.geometry=o.geometry.clone();o.userData.fittedGeometry=true}
+  if(copyGeometry&&!o.userData.fittedGeometry){o.geometry=o.geometry.clone();o.userData.fittedGeometry=true}
   const p=o.geometry.attributes.position;
   for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
    if(/blade/.test(n)){x*=width;z*=depth;y=.075+(y-.075)*length}
@@ -16,7 +16,7 @@ export function styleEquipmentMesh(root,weapon='none',outfit='none',part='weapon
   if(m?.color)m.color.set(/grip/.test(n)?grip:/blade/.test(n)?blade:trim);
  }
  if(shape&&part==='scabbard'){const [length,width,depth]=shape;if(copyGeometry){o.geometry=o.geometry.clone();o.userData.fittedGeometry=true}const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*Math.max(.85,width),.04+(p.getY(i)-.04)*length,p.getZ(i)*Math.max(.85,depth));p.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere()}
- if(style&&part!=='weapon'&&m?.color){const [,metal,trim]=style;if(/edge|rim|crest|gold|brass|rivet|buckle|ridge/.test(n))m.color.set(trim);else if(/cloth|tabard|undercoat/.test(n))m.color.setHex(metal).multiplyScalar(.27);else if(m.metalness>.2||style[0]==='leather'&&!/belt|grip|glove/.test(n))m.color.set(metal)}
+ if(style&&part!=='weapon'&&m?.color){const [,metal,trim]=style;if(/edge|rim|crest|gold|brass|rivet|buckle|ridge/.test(n))m.color.set(trim);else if(/cloth|tabard|undercoat/.test(n))m.color.setHex(metal).multiplyScalar(.27);else if(m.metalness>.2||style[0]==='leather'&&!/belt|grip|glove/.test(n))m.color.set(metal);if(style[0]==='leather'&&!/edge|rim|crest|gold|brass|rivet|buckle|ridge/.test(n)){m.metalness=.04;m.roughness=.83}}
  });return root;
 }
 const bladeTip=id=>.075+.715*(WEAPONS[id]?.shape?.[0]||1);
