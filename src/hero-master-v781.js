@@ -23,7 +23,7 @@ export async function masterRecord(sex){
 }
 function meshName(o){return [o.name,o.parent?.name,o.geometry?.name,...[].concat(o.material||[]).map(m=>m.name)].join(' ')}
 function isHair(o){return o.isMesh&&/HAIR|sublocks|wig/i.test(meshName(o))&&!/eyebrow|eyelash|brow_fiber|lash_fiber/i.test(meshName(o))}
-function dispose(root){root?.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [].concat(o.material||[]))m.dispose()}})}
+function dispose(root){const geo=new Set(),mat=new Set(),tex=new Set();root?.traverse(o=>{if(o.isMesh){geo.add(o.geometry);for(const m of [].concat(o.material||[])){mat.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v)}}});for(const t of tex)t.dispose();for(const g of geo)g?.dispose();for(const m of mat)m.dispose()}
 function inventory(scene){
  const skinRoot=scene.getObjectByName('R8_SKIN');if(!skinRoot)throw Error('R8_SKIN首接続対応の主人公GLBが必要です');
  let skin=null,best=-1;skinRoot.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.position)return;try{const s=crossSection(o.geometry,FACE_CUT);if(s.n>best){best=s.n;skin=o}}catch{}});
