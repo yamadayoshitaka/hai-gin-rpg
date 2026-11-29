@@ -18,7 +18,7 @@ export const GUARD_BY_HEIGHT=Object.freeze({low:'low_guard',mid:'sword_guard',hi
 export function guardResult({guardHeight,attackHeight,distance,age,stamina}){if(guardHeight!==attackHeight||!Number.isFinite(distance)||distance>.055||stamina<12)return 'hit';return age<=.16?'perfect':'block'}
 
 // Arena timings are independent of the studio's slow inspection clips.
-export function comboDecision({active,strength,hit,phase,count,queued}){if(!active||!queued||strength!=='weak'||count>=3)return false;return hit?phase>=.58:phase>=.88}
+export function comboDecision({active,strength,hit,phase,count,queued,limit=3}){if(!active||!queued||strength!=='weak'||count>=limit)return false;return hit?phase>=.58:phase>=.88}
 export function impactProfile(kind){return kind==='down'?{distance:.58,time:.48,stop:.085,stun:1.6}:kind==='strong'?{distance:.36,time:.26,stop:.07,stun:.85}:kind==='guard'?{distance:.12,time:.16,stop:.035,stun:.24}:{distance:.16,time:.19,stop:.045,stun:.64}}
 export function impactProgress(u){u=clamp(u);return 1-(1-u)*(1-u)}
 
