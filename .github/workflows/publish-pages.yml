@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: 'Force full asset rebuild instead of delta'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -36,11 +41,20 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          FULL_REBUILD: ${{ inputs.full_rebuild || false }}
         run: |
           set -euo pipefail
           fast=false
+          if [[ "$FULL_REBUILD" == true ]]; then
+            echo "studio=false" >> "$GITHUB_OUTPUT"
+            echo "Full rebuild explicitly requested" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           previous_run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-pages.yml/runs?status=success&branch=main&per_page=1" --jq '.workflow_runs[0].id // ""')
-          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous_run" --jq '.head_sha // ""')
+          previous=""
+          if [[ "$previous_run" =~ ^[0-9]+$ ]]; then
+            previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous_run" --jq '.head_sha // ""')
+          fi
           if [[ "$previous" =~ ^[0-9a-f]{40}$ && "$previous" != "$GITHUB_SHA" ]]; then
             relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_SHA" --jq '.status' || true)
             if [[ "$relation" == ahead ]] && git fetch --no-tags --depth=1 origin "$previous"; then
@@ -831,7 +845,6 @@ jobs:
           python3 -m http.server 8768 --bind 127.0.0.1 --directory pages-dist >/tmp/r53hero-http.log 2>&1 &
           node qa/r53-hero-online.cjs
       - uses: actions/configure-pages@v6
-        if: steps.scope.outputs.studio != 'true'
       # A re-run must not upload a second artifact with the same name.
       # Use a different name for each run attempt, not only each run ID.
       - uses: actions/upload-pages-artifact@v5
