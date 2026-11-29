@@ -251,7 +251,11 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
  const materials=Object.fromEntries(Object.entries(palette).map(([key,[color,roughness]])=>
   [key,new THREE.MeshStandardMaterial({color,roughness,metalness:key==='metal'?.46:key==='gold'?.36:0,
    emissive:key==='glow'?0xffa740:0x000000,emissiveIntensity:key==='glow'?.7:0})]));
- if(structure.cellSize<=1.05&&typeof document!=='undefined'){const textures=new Map();for(const [key,mat] of Object.entries(materials)){const type=['wood','timber'].includes(key)?'wood':['stone','marble','plaster'].includes(key)?'stone':null;if(!type)continue;if(!textures.has(type)){const tex=new THREE.CanvasTexture(tileCanvas(type,'summer',256));tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;textures.set(type,tex)}mat.map=textures.get(type);mat.bumpMap=mat.map;mat.bumpScale=type==='stone'?.025:.012;mat.color.multiplyScalar(1.18)}}
+ if(structure.cellSize<=1.05&&typeof document!=='undefined'){const textures=new Map();for(const [key,mat] of Object.entries(materials)){const type=['wood','timber'].includes(key)?'wood':['stone','marble','plaster'].includes(key)?'stone':['textile','linen','royalVelvet'].includes(key)?'fabric':null;if(!type)continue;if(!textures.has(type)){const N=512,base=tileCanvas(type==='fabric'?'wood':type,'summer',N),surface=document.createElement('canvas');surface.width=surface.height=N;const ctx=surface.getContext('2d'),src=base.getContext('2d').getImageData(0,0,N,N),img=ctx.createImageData(N,N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,grain=((Math.imul(x+3,73856093)^Math.imul(y+7,19349663))>>>0)%31-15,lum=src.data[i]*.21+src.data[i+1]*.72+src.data[i+2]*.07,relief=type==='fabric'?128+20*Math.sin(x*1.57)*Math.sin(y*1.57)+grain:128+(lum-128)*.6+grain*.45;img.data[i]=Math.max(0,Math.min(255,relief));img.data[i+1]=Math.max(0,Math.min(255,(type==='wood'?188:type==='fabric'?239:222)+grain*.55));img.data[i+2]=img.data[i];img.data[i+3]=255;if(type==='fabric'){const v=195+grain+11*Math.sin(x*1.57)*Math.sin(y*1.57);src.data[i]=src.data[i+1]=src.data[i+2]=v}}ctx.putImageData(img,0,0);if(type==='fabric')base.getContext('2d').putImageData(src,0,0);const tex=new THREE.CanvasTexture(base),packed=new THREE.CanvasTexture(surface);tex.colorSpace=THREE.SRGBColorSpace;for(const t of [tex,packed]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4}textures.set(type,{tex,packed});}const {tex,packed}=textures.get(type);mat.map=tex;mat.bumpMap=packed;mat.roughnessMap=packed;mat.roughness=1;mat.bumpScale=type==='stone'?.022:type==='wood'?.012:.005;mat.color.multiplyScalar(type==='fabric'?1.22:1.35)}
+ // Reuse the already-published local photo atlas assets; no texture downloads
+ // from third-party servers are required by this incremental release.
+ const stone=textures.get('stone'),available=(document.querySelector('meta[name="arena-photo-ground"]')?.content||'').split(',');if(stone&&available.includes('cobblestone_floor_001')){const loader=new THREE.ImageLoader();for(const [ch,t] of [['color',stone.tex],['surface',stone.packed]])loader.load(new URL('assets/arena-ground/cobblestone_floor_001-'+ch+'.webp',document.baseURI).href,img=>{t.image=img;t.needsUpdate=true},undefined,()=>{});}
+ }
  const plans=createUpperFloorDecorationPlan(structure);
  for(const plan of plans){
   const floor=new THREE.Group();floor.name='floor_'+plan.floor+'_details';floor.userData.partCount=plan.parts.length;
@@ -280,10 +284,10 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
  // Every placed item has a physical openable treasure chest. Reuse all
  // geometries and materials, keeping rendering inexpensive on mobile GPUs.
  const chestWood=new THREE.MeshStandardMaterial({color:0x6f472d,roughness:.86});
- const chestMetal=new THREE.MeshStandardMaterial({color:0xb69857,metalness:.7,roughness:.37});
+ const chestMetal=new THREE.MeshStandardMaterial({color:0xb69857,metalness:.7,roughness:.37});if(materials.wood.map){chestWood.map=materials.wood.map;chestWood.bumpMap=materials.wood.bumpMap;chestWood.bumpScale=.012;chestWood.roughnessMap=materials.wood.roughnessMap;chestWood.color.setHex(0xc09a75)}
  const bodyGeometry=new THREE.BoxGeometry(.92,.48,.70);
  const lidGeometry=new THREE.BoxGeometry(.96,.18,.74);
- const lockGeometry=new THREE.BoxGeometry(.17,.24,.065);
+ const lockGeometry=new THREE.BoxGeometry(.17,.24,.065),bandBody=new THREE.BoxGeometry(.065,.50,.72),bandLid=new THREE.BoxGeometry(.065,.19,.76),studGeometry=new THREE.SphereGeometry(.022,8,5);
  const loots=createRoomItemPlan(structure,structure.id==='castle_001'?createCastleUpperRoomPlan(structure):[]);
  for(const loot of loots){
   const chest=new THREE.Group();chest.name='loot_item_'+loot.id;
@@ -297,7 +301,7 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
   lid.position.set(0,.58,-.36);
   const cap=new THREE.Mesh(lidGeometry,chestWood);
   cap.position.set(0,.08,.36);cap.castShadow=true;lid.add(cap);
-  chest.add(lid);
+  if(structure.cellSize<=1.05){for(const x of [-.31,.31]){const strap=new THREE.Mesh(bandBody,chestMetal);strap.position.set(x,.27,0);chest.add(strap);const capBand=new THREE.Mesh(bandLid,chestMetal);capBand.position.set(x,.08,.36);lid.add(capBand);for(const y of [.13,.40]){const stud=new THREE.Mesh(studGeometry,chestMetal);stud.position.set(x,y,.369);chest.add(stud)}}}chest.add(lid);
   const lock=new THREE.Mesh(lockGeometry,chestMetal);
   lock.name='treasure_chest_lock';lock.position.set(0,.52,.386);chest.add(lock);
  }
