@@ -1,8 +1,9 @@
 import {createSpiralStairPlan} from './spiral-staircase.js';
 import {roofAccessPlan} from './building-floor-navigation.js';
 import {resolveBuildingEntryDoor} from './building-entry-locks.js';
-import {createCastleUpperRoomPlan} from './castle-upper-rooms.js?v=castle-pillars-45';
+import {createCastleUpperRoomPlan} from './castle-upper-rooms.js?v=arena745';
 import {createRoomItemPlan} from './room-item-registry.js';
+import {tileCanvas} from './shared-stage-assets.js?v=arena744';
 import {buildingDetailStage} from './nonhuman-model-quality.js';
 // A town may contain hundreds of houses. Identical stairs share two baked meshes.
 const SPIRAL_GEOMETRY_CACHE=new Map();
@@ -104,7 +105,7 @@ export function createUpperFloorDecorationPlan(structure){
   const clear=(x,z,ww,dd)=>Math.abs(x)+ww/2<w/2-.5&&Math.abs(z)+dd/2<d/2-.5&&
    Math.hypot(x-s.x,z-s.z)>s.outerRadius+Math.hypot(ww,dd)*.5+1;
   const place=(name,material,ww,hh,dd,x,cy,z)=>{if(clear(x,z,ww,dd))add(name,material,ww,hh,dd,x,cy,z)};
-  const scale=Math.max(.75,Math.min(1.45,Math.min(w,d)/23));
+  const scale=structure.cellSize<=1.05?.68:Math.max(.75,Math.min(1.45,Math.min(w,d)/23));
   const bench=(x,z)=>{
    const t=scale;
    place('bench_seat','wood',2.25*t,.19*t,.67*t,x,y+.65*t,z);
@@ -224,6 +225,20 @@ export function createUpperFloorLootPlan(structure){
  return createRoomItemPlan(structure,plans);
 }
 
+// The action-stage collision index consumes the identical rendered furniture BOM.
+export function createInteriorCollisionIndex(structure){
+ const size=2,levels=new Map(),plans=createUpperFloorDecorationPlan(structure),loots=createUpperFloorLootPlan(structure);
+ const add=(floor,p)=>{if(!levels.has(floor))levels.set(floor,new Map());const cells=levels.get(floor),x0=p.x-p.width/2,x1=p.x+p.width/2,z0=p.z-p.depth/2,z1=p.z+p.depth/2;for(let z=Math.floor(z0/size);z<=Math.floor(z1/size);z++)for(let x=Math.floor(x0/size);x<=Math.floor(x1/size);x++){const k=x+','+z;if(!cells.has(k))cells.set(k,[]);cells.get(k).push(p)}};
+ for(const plan of plans)for(const p of plan.parts){const base=structure.floors[plan.floor-1].baseY,low=p.y-p.height/2,high=p.y+p.height/2;if(high<base+.22||low>base+2.6||/rug|carpet|runner|loot_marker|banner|tapestry|flame|crystal/.test(p.name))continue;add(plan.floor,p)}
+ for(const loot of loots)add(loot.floor,{name:'chest',x:loot.x,y:loot.y+.39,z:loot.z,width:.96,height:.76,depth:.74});
+ const w=structure.floors[0].footprint.width,d=structure.floors[0].footprint.depth,castle=structure.id==='castle_001',church=structure.id==='church_001',s=structure.cellSize;
+ for(let n=0;n<(castle?5:3);n++)add(1,{name:'ground_table',x:(n-(castle?2:1))*w*.17,z:-d*.19,y:.48*s,width:1.8*s,height:.96*s,depth:1.2*s});
+ if(church){for(let n=0;n<4;n++)add(1,{name:'pew',x:0,z:-d*.28+n*1.6*s,y:.60*s,width:w*.6,height:1.2*s,depth:.85*s});add(1,{name:'altar',x:0,z:-d*.43,y:1.1*s,width:2.4*s,height:2.2*s,depth:1.5*s})}
+ if(structure.id==='weapon_shop_001'){for(const sign of [-1,1])add(1,{name:'weapon_display',x:sign*w*.31,z:-d*.30,y:1.15*s,width:2.6*s,height:2.3*s,depth:.85*s});add(1,{name:'anvil',x:-w*.28,z:d*.12,y:.65*s,width:1.7*s,height:1.3*s,depth:1.7*s})}
+ if(castle)for(const sx of [-1,1])for(const sz of [-1,1])for(let floor=1;floor<=structure.floors.length;floor++)add(floor,{name:'corner_tower',shape:'cylinder',x:sx*(w/2-3*s),z:sz*(d/2-3*s),y:structure.floors[floor-1].baseY+2,width:7.4*s,height:4,depth:7.4*s});
+ const stair=structure.stair.stair;for(const floor of structure.floors)add(floor.index,{name:'stair_pole',shape:'cylinder',x:stair.x,z:stair.z,y:floor.baseY+floor.height/2,width:stair.innerRadius*2,height:floor.height,depth:stair.innerRadius*2});
+ return {levels,blocked(floor,x,z,bottom,top,r=.28){const cells=levels.get(floor);if(!cells)return false;for(let iz=Math.floor((z-r)/size);iz<=Math.floor((z+r)/size);iz++)for(let ix=Math.floor((x-r)/size);ix<=Math.floor((x+r)/size);ix++)for(const p of cells.get(ix+','+iz)||[]){if(p.y+p.height/2<=bottom||p.y-p.height/2>=top)continue;const dx=Math.abs(x-p.x),dz=Math.abs(z-p.z);if(p.shape==='cylinder'?Math.hypot(dx,dz)<Math.max(p.width,p.depth)/2+r:Math.hypot(Math.max(0,dx-p.width/2),Math.max(0,dz-p.depth/2))<r)return true}return false},parts(floor){return [...new Set([...(levels.get(floor)?.values()||[])].flat())]}};
+}
 function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}={}){
  const group=new THREE.Group();group.name='interior_upper_floor_furnishings';group.visible=false;root.add(group);
  const groundGroup=new THREE.Group();groundGroup.name='interior_ground_floor_furnishings';groundGroup.visible=false;root.add(groundGroup);
@@ -236,6 +251,7 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
  const materials=Object.fromEntries(Object.entries(palette).map(([key,[color,roughness]])=>
   [key,new THREE.MeshStandardMaterial({color,roughness,metalness:key==='metal'?.46:key==='gold'?.36:0,
    emissive:key==='glow'?0xffa740:0x000000,emissiveIntensity:key==='glow'?.7:0})]));
+ if(structure.cellSize<=1.05&&typeof document!=='undefined'){const textures=new Map();for(const [key,mat] of Object.entries(materials)){const type=['wood','timber'].includes(key)?'wood':['stone','marble','plaster'].includes(key)?'stone':null;if(!type)continue;if(!textures.has(type)){const tex=new THREE.CanvasTexture(tileCanvas(type,'summer',256));tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;textures.set(type,tex)}mat.map=textures.get(type);mat.bumpMap=mat.map;mat.bumpScale=type==='stone'?.025:.012;mat.color.multiplyScalar(1.18)}}
  const plans=createUpperFloorDecorationPlan(structure);
  for(const plan of plans){
   const floor=new THREE.Group();floor.name='floor_'+plan.floor+'_details';floor.userData.partCount=plan.parts.length;
@@ -243,13 +259,13 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
   const batches=new Map();
   for(const part of plan.parts){
    let geo;
-   if(part.shape==='cylinder')geo=new THREE.CylinderGeometry(part.width*.5,part.depth*.5,part.height,12);
+   if(part.shape==='cylinder')geo=new THREE.CylinderGeometry(part.width*.5,part.depth*.5,part.height,structure.cellSize<=1.05?24:12);
    else if(part.shape==='cone')geo=new THREE.ConeGeometry(part.width*.5,part.height,12);
    else if(part.shape==='sphere'){
     geo=new THREE.SphereGeometry(part.width*.5,12,8);
     geo.scale(1,part.height/part.width,part.depth/part.width);
    }else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
-   geo.translate(part.x,part.y,part.z);
+   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));uv.setXY(i,(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);
    if(!batches.has(part.material))batches.set(part.material,[]);
    batches.get(part.material).push(geo);
   }

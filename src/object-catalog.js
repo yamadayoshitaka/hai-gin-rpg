@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import {makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena743';
+import {makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena745';
 import {tuneWorldQualityMaterial} from './world-quality-pbr.js';
 import {BATTLE_BRIDGE_WIDTH_CELLS,BATTLE_BRIDGE_HALF_WIDTH_CELLS} from './battle-wide-bridge-clearance.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=4.6.28';
+import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=arena745';
 
 
 const _cottageTextureCache=new Map();
@@ -1091,7 +1091,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
    uv.needsUpdate=true;
    groundFloor.userData.surface={floor:1,uvTileMetres:unit,pbr:true};
   }
-  const doorWidth=(castle?9:2.4)*cellSize,doorHeight=(castle?6:3.5)*cellSize;
+  const doorWidth=(castle?9:2.4)*cellSize,doorHeight=(castle?6:cellSize<=1.05?2.4:3.5)*cellSize;
   const tile=(castle?3:1.5)*cellSize,rows=Math.ceil(h/tile),colsX=Math.ceil(w/tile),colsZ=Math.ceil(d/tile);
   const floorCount=castle?3:2;
   const windowRow=floor=>Math.floor((floor-.5)*rows/floorCount);
@@ -1140,8 +1140,8 @@ export function createObjectById(id,{cellSize=2.2}={}){
   const interior=new THREE.Group();interior.name='interior_furniture';root.add(interior);
   for(let n=0;n<(castle?5:3);n++){
    const xx=(n-(castle?2:1))*w*.17;
-   mesh(interior,1.8*cellSize,.16*cellSize,1.2*cellSize,xx,.9*cellSize,-d*.19,mats.wood);
-   for(const side of [-1,1])mesh(interior,.15*cellSize,.85*cellSize,.15*cellSize,xx+side*.65*cellSize,.43*cellSize,-d*.19,mats.dark);
+   mesh(interior,1.8*cellSize,.16*cellSize,1.2*cellSize,xx,.9*cellSize,-d*.19,mats.wood);if(cellSize<=1.05){for(const dz of [-.52,.52])mesh(interior,1.63,.10,.10,xx,.76,-d*.19+dz,mats.dark);for(const dx of [-.76,.76])mesh(interior,.10,.10,1.0,xx+dx,.76,-d*.19,mats.dark);}
+   for(const side of [-1,1])for(const dz of [-.43,.43])mesh(interior,.10*cellSize,.85*cellSize,.10*cellSize,xx+side*.65*cellSize,.43*cellSize,-d*.19+dz*cellSize,mats.dark);
   }
   if(church){for(let n=0;n<4;n++)mesh(interior,w*.6,.35*cellSize,.85*cellSize,0,.85*cellSize,-d*.28+n*1.6*cellSize,mats.wood);
    mesh(interior,2.4*cellSize,2.2*cellSize,1.5*cellSize,0,1.1*cellSize,-d*.43,mats.gold);
