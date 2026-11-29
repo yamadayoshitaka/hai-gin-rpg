@@ -39,6 +39,25 @@ jobs:
           node qa/body-bone-name-compat.test.mjs
           node qa/equipment-studio.test.mjs
           node qa/job-combat-motion-v5.test.mjs
+      - name: Same-runner v7.7.2 versus v7.7.3 quality and performance
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin aace80280ceeafde63bb6b0c6c7fa0ccf076d272
+          git worktree add --detach /tmp/v772 aace80280ceeafde63bb6b0c6c7fa0ccf076d272
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/v773-perf.log 2>&1 &
+          current=$!
+          python3 -m http.server 8792 --bind 127.0.0.1 --directory /tmp/v772 >/tmp/v772-perf.log 2>&1 &
+          baseline=$!
+          trap 'kill "$current" "$baseline" || true' EXIT
+          sleep 2
+          node qa/v773-quality-performance.cjs
+      - name: Upload comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v773-quality-performance
+          path: v773-quality-performance/
+          if-no-files-found: warn
       - name: Chromium combat and full body regression
         run: |
           set -euo pipefail
