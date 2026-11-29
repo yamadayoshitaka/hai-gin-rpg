@@ -364,6 +364,8 @@ jobs:
       - name: Assemble compact game website without master asset archives
         run: python scripts/prepare-pages-site.py --out pages-dist
 
+      - name: Stage locally served CC0 ground photo materials (offline fallback retained)
+        run: python3 scripts/prepare-arena-ground-photos.py
       - name: Stamp GLB viewer and stage a version-specific cache-bypass route
         shell: bash
         run: |
