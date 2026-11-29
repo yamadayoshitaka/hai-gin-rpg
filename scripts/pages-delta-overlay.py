@@ -80,7 +80,53 @@ def overlay(archive,out,paths,previous,revision):
         shutil.move(stage,out)
         print("DELTA OVERLAY",json.dumps(report,ensure_ascii=False))
         print("Preserved generated assets from",release["asset_base_sha"])
+def self_test():
+    global ROOT
+    old=ROOT
+    with tempfile.TemporaryDirectory() as tmp:
+        ROOT=Path(tmp)
+        try:
+            (ROOT/"scripts").mkdir()
+            shutil.copy2(old/"scripts/pages-studio-scope.py",ROOT/"scripts/pages-studio-scope.py")
+            baseline=ROOT/"baseline"
+            baseline.mkdir()
+            (baseline/"assets/arena-ground").mkdir(parents=True)
+            (baseline/"assets/arena-ground/manifest.json").write_text("[]")
+            (baseline/"assets/generated").mkdir()
+            glb=baseline/"assets/generated/neutral-face-v121.glb"
+            glb.write_bytes(b"glTFunchanged")
+            (baseline/"release.json").write_text(json.dumps({"sha":"a"*40}))
+            (baseline/"body-action-studio.html").write_text('<head><meta name="arena-photo-ground" content="leafy_grass"><script id="pages-asset-relay-bootstrap">/* baseline */</script></head>')
+            for page in ("body-action-studio.html","glb-viewer.html"):
+                (ROOT/page).write_text('<head></head><script type="module">const version=750;</script>')
+            (ROOT/"src").mkdir()
+            (ROOT/"src/arena-enemy-lod.js").write_text("export const v=750;")
+            archive=ROOT/"archive.tar"
+            with tarfile.open(archive,"w") as tar:
+                for item in baseline.iterdir():
+                    tar.add(item,arcname=item.name)
+            out=ROOT/"output"
+            overlay(archive,out,["src/arena-enemy-lod.js"],"a"*40,"b"*40)
+            assert (out/"assets/generated/neutral-face-v121.glb").read_bytes()==glb.read_bytes()
+            assert (out/"src/arena-enemy-lod.js").read_bytes()==(ROOT/"src/arena-enemy-lod.js").read_bytes()
+            html=(out/"body-action-studio.html").read_text()
+            assert html.count('id="pages-asset-relay-bootstrap"')==1 and "arena-photo-ground" in html and "await window.__haiGinAssetRelayReady;" in html
+            assert json.loads((out/"release.json").read_text())["sha"]=="b"*40
+            try:
+                overlay(archive,out,["src/game-core-flow.js"],"a"*40,"b"*40)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Out-of-scope change was accepted")
+            print("PASS delta overlay and preserved baseline bytes")
+        finally:
+            ROOT=old
+
 if __name__=="__main__":
+    import sys
+    if "--self-test" in sys.argv:
+        self_test()
+        sys.exit(0)
     p=argparse.ArgumentParser()
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--out",type=Path,default=Path("pages-dist"))
