@@ -1,7 +1,7 @@
 name: v7.7.3 Candidate QA
 on:
   push:
-    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces]
+    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces, v7.8.1-preserve-hero-masters]
   workflow_dispatch:
 concurrency:
   group: v773-candidate-${{ github.ref }}
@@ -85,6 +85,7 @@ jobs:
           node qa/swordsman-arena-v64.cjs
           if [ "$GITHUB_REF_NAME" = v7.7.8-character-wardrobe ]; then node qa/cast-wardrobe-v778.cjs; fi
           if [ "$GITHUB_REF_NAME" = v7.7.9-cast-faces ]; then CAST_FACE_QA=1 node qa/cast-wardrobe-v778.cjs; fi
+          if [ "$GITHUB_REF_NAME" = v7.8.1-preserve-hero-masters ]; then node qa/hero-master-v781.cjs; fi
       - name: Archive generated 22 character rig GLBs
         if: github.ref_name == 'v7.7.8-character-wardrobe'
         uses: actions/upload-artifact@v4

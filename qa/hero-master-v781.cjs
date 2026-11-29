@@ -1,0 +1,49 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+ const page=await browser.newPage({viewport:{width:820,height:760},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',route=>route.fulfill({path:path.resolve('node_modules/three',new URL(route.request().url()).pathname.split('/npm/three@0.160.1/')[1]),contentType:'application/javascript',headers:{'access-control-allow-origin':'*'}}));
+ await page.goto('http://127.0.0.1:8791/glb-viewer.html',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#castFace')?.options.length===23);
+ const results=await page.evaluate(async()=>{
+  const {masterRecord,registerMaster,deriveHero,HERO_MASTER_CAST}=await import('./src/hero-master-v781.js');
+  const {createCastHead}=await import('./src/cast-face-model-v779.js');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');
+  const loader=new GLTFLoader(),exporter=new GLTFExporter(),out={missing:false,master:[],rows:[]};
+  // Fixture uses existing v779 mesh, NOT a claimed E103/E106 production asset.
+  try{await deriveHero(loader,'commander-female')}catch(e){out.missing=/登録/.test(e.message)}
+  const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(v=>v.toString(16).padStart(2,'0')).join('');
+  const sceneInfo=async blob=>{const g=await loader.parseAsync(await blob.arrayBuffer(),'');const hair=[],skin=[],morph=new Set();const s=g.scene.getObjectByName('R8_SKIN');s?.traverse(o=>{if(o.isMesh)skin.push(o.geometry.attributes.position.array)});g.scene.traverse(o=>{if(o.isMesh){if(/HAIR|sublocks|wig/i.test(o.name+' '+o.parent?.name+' '+o.geometry.name+' '+[].concat(o.material).map(m=>m.name).join(' '))&&!/eyebrow|eyelash|brow_fiber|lash_fiber/i.test(o.name+' '+o.parent?.name))hair.push(o.geometry.attributes.position.array);Object.keys(o.morphTargetDictionary||{}).forEach(n=>morph.add(n))}});
+   const hashes=async arr=>Promise.all(arr.map(a=>hash(a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength))));return {hair:(await hashes(hair)).sort(),skin:(await hashes(skin)).sort(),morph:[...morph].sort()}};
+  for(const sex of ['female','male']){
+   const id='commander-'+sex,c=await createCastHead(loader,id);let buf;try{buf=await exporter.parseAsync(c.root,{binary:true,onlyVisible:true})}finally{c.dispose()}
+   const blob=new Blob([buf],{type:'model/gltf-binary'}),name=sex==='female'?'E106_HERO_WITH_HAIR_FIXTURE.glb':'MALE_HERO_TEST_FIXTURE.glb';
+   if(sex==='female'){const db=await new Promise((ok,no)=>{const r=indexedDB.open('hai-gin-glb-viewer',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});try{await new Promise((ok,no)=>{const t=db.transaction('models','readwrite');t.objectStore('models').put({id:'fixture',name,blob,base:''});t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{db.close()}}
+   const before=await masterRecord(sex);if(before)throw Error('Unselected saved record must not become master');await registerMaster(loader,sex,{name,blob,base:'',sourceModelId:'selected-'+sex,sourceHairStyle:'original'});
+   const found=await masterRecord(sex);out.master.push({sex,name:found.name,source:found.source});
+   const parent=await sceneInfo(blob),parentHash=await hash(buf);
+   for(const [id,d] of Object.entries(HERO_MASTER_CAST).filter(([id,d])=>d.sex===sex)){
+    const r=await deriveHero(loader,id),info=await sceneInfo(r.blob);
+    out.rows.push({id,exact:r.exact,bytesExact:parentHash===await hash(await r.blob.arrayBuffer()),hairExact:JSON.stringify(parent.hair)===JSON.stringify(info.hair),skinExact:JSON.stringify(parent.skin)===JSON.stringify(info.skin),morphExact:JSON.stringify(parent.morph)===JSON.stringify(info.morph),hairCount:info.hair.length,source:r.source})
+   }
+  }
+  return out;
+ });
+ assert(results.missing,'missing master must fail closed');assert.equal(results.master[0].source,'viewer-selected');assert.equal(results.rows.length,6);
+ for(const r of results.rows){assert(r.hairExact&&r.morphExact&&r.hairCount>0,r.id+' must preserve original hair geometry and morph inventory');if(r.id.startsWith('commander-'))assert(r.exact&&r.bytesExact&&r.skinExact,r.id+' exact parent');else assert(!r.exact&&!r.bytesExact&&!r.skinExact,r.id+' distinct derivative');console.log('PASS master preservation with test fixture',r)}
+ // A second saved model with a larger version number must never win over the displayed record.
+ await page.evaluate(async()=>{const db=await new Promise((ok,no)=>{const r=indexedDB.open('hai-gin-glb-viewer',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});try{const rec=await new Promise((ok,no)=>{const r=db.transaction('models','readonly').objectStore('models').get('fixture');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});await new Promise((ok,no)=>{const t=db.transaction('models','readwrite');t.objectStore('models').put({...rec,id:'decoy',name:'E999_HERO_WITH_HAIR_DECOY.glb'});t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{db.close()}});
+ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#masterStatus')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
+ await page.selectOption('#models','fixture');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
+ await page.locator('#castControls').evaluate(e=>e.open=true);await page.locator('#masterFemale').evaluate(e=>e.closest('details').open=true);await page.click('#masterFemale');await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('表示中の親モデルを登録'),{},{timeout:90000});
+ const chosen=await page.evaluate(async()=>{const {masterRecord}=await import('./src/hero-master-v781.js');const m=await masterRecord('female');return {name:m.name,id:m.sourceModelId,style:m.sourceHairStyle}});assert.equal(chosen.id,'fixture');assert.equal(chosen.name,'E106_HERO_WITH_HAIR_FIXTURE.glb');assert.equal(chosen.style,'original');
+ await page.selectOption('#castFace','commander-female');await page.click('#castFaceLoad');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'),{},{timeout:90000});
+ assert.equal(await page.evaluate(()=>window.__glbViewerLoadError),null);
+ await page.click('#bodyActionLink');await page.waitForURL(/body-action-studio\.html.*cast=commander-female/);
+ await page.waitForFunction(()=>{const a=window.__bodyActionAudit?.();return a?.ready&&a.castFaceReady==='commander-female'&&a.faceAttached&&a.hair.meshes>0},{},{timeout:120000});
+ const a=await page.evaluate(()=>window.__bodyActionAudit());assert(a.face.includes('E106_HERO_WITH_HAIR_FIXTURE.glb')&&a.bones===163);
+ assert.deepEqual(errors,[]);console.log('PASS viewer and full-body route use parent fixture without hair replacement; real user masters require visual confirmation');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
