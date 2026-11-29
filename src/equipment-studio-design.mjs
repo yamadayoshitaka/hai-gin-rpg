@@ -1,0 +1,33 @@
+// Approved design baseline: before mesh generation. All swords in metres, armor fitted normalized anatomical segments.
+ // blade stations: [fraction from guard to tip, half-width mm, half-thickness mm].
+ // Cross-section types: diamond, hex, lenticular. Grip axis +Y; guard y=.075; existing hilt motion contract retained.
+export const SWORD_DESIGNS=Object.freeze({
+ soldier_sword:{form:'diamond',stations:[[0,24,6],[.14,28,6],[.72,23,5],[.92,13,3],[1,.6,.5]],guard:'straight',pommel:'disk',gripMm:130,fuller:1,ornament:0},
+ iron_knight_sword:{form:'hex',stations:[[0,33,8],[.16,39,8],[.74,34,7],[.90,22,4],[1,.7,.5]],guard:'block',pommel:'hex',gripMm:140,fuller:1,ornament:1},
+ royal_guard_sword:{form:'lenticular',stations:[[0,23,5],[.14,26,6],[.76,19,4],[.94,8,2],[1,.5,.4]],guard:'swept',pommel:'gem',gripMm:130,fuller:2,ornament:3},
+ bastard_sword:{form:'hex',stations:[[0,37,9],[.15,44,10],[.66,39,8],[.88,26,5],[1,.8,.5]],guard:'wing',pommel:'octagon',gripMm:150,fuller:2,ornament:1},
+ duel_sword:{form:'diamond',stations:[[0,17,5],[.12,20,5],[.70,13,3.6],[.92,6,2],[1,.45,.35]],guard:'basket',pommel:'pear',gripMm:120,fuller:0,ornament:1},
+ azure_sword:{form:'lenticular',stations:[[0,26,6],[.12,31,7],[.65,25,6],[.88,17,4],[1,.5,.4]],guard:'swept',pommel:'pear',gripMm:135,fuller:1,ornament:2},
+ fortress_sword:{form:'hex',stations:[[0,34,9],[.18,39,9],[.72,36,8],[.88,23,5],[1,.8,.5]],guard:'block',pommel:'disk',gripMm:140,fuller:1,ornament:0},
+ relic_sword:{form:'diamond',stations:[[0,27,7],[.12,34,7],[.48,30,6],[.55,24,5],[.62,29,6],[.83,22,4],[1,.6,.5]],guard:'hooked',pommel:'ring',gripMm:135,fuller:1,ornament:2},
+ holy_sword:{form:'lenticular',stations:[[0,22,6],[.15,28,6],[.64,23,5],[.87,15,3],[1,.5,.4]],guard:'cross',pommel:'gem',gripMm:135,fuller:2,ornament:4},
+ silver_regalia:{form:'hex',stations:[[0,29,7],[.13,36,8],[.62,32,7],[.85,22,5],[.94,11,3],[1,.6,.4]],guard:'wing',pommel:'octagon',gripMm:140,fuller:2,ornament:4}
+});
+ // chest and waist reference fit profiles are the same anatomical envelopes as the original rig.
+ // thickness is normalized radial thickness; arcs in radians; segment endpoints are y=0 proximal, y=-1 distal.
+ // Distinct shell cuts, layered lames, shoulder silhouette, ridge, skirt and badge geometry.
+export const ARMOR_DESIGNS=Object.freeze({
+ recruit_armor:{construction:'leather',shell:[.12,.82],arc:1.32,thickness:.028,ridge:.025,lames:1,shoulder:'pad',skirt:'short',badge:'none',rivets:4,boot:'soft'},
+ infantry_armor:{construction:'plate',shell:[.08,.80],arc:1.48,thickness:.045,ridge:.055,lames:2,shoulder:'round',skirt:'split',badge:'bar',rivets:6,boot:'segmented'},
+ fortress_armor:{construction:'plate',shell:[.04,.90],arc:1.60,thickness:.080,ridge:.065,lames:4,shoulder:'square',skirt:'plate',badge:'tower',rivets:8,boot:'heavy'},
+ knight_armor:{construction:'plate',shell:[.08,.88],arc:1.56,thickness:.060,ridge:.10,lames:3,shoulder:'wing',skirt:'split',badge:'cross',rivets:6,boot:'segmented'},
+ royal_armor:{construction:'plate',shell:[.06,.85],arc:1.53,thickness:.052,ridge:.095,lames:3,shoulder:'wing',skirt:'long',badge:'crown',rivets:8,boot:'pointed'},
+ heavy_armor:{construction:'plate',shell:[.02,.94],arc:1.68,thickness:.10,ridge:.13,lames:5,shoulder:'square',skirt:'plate',badge:'bar',rivets:10,boot:'heavy'},
+ mobile_armor:{construction:'leather',shell:[.17,.71],arc:1.20,thickness:.035,ridge:.035,lames:2,shoulder:'pad',skirt:'short',badge:'wing',rivets:4,boot:'soft'},
+ azure_armor:{construction:'plate',shell:[.09,.84],arc:1.50,thickness:.054,ridge:.09,lames:3,shoulder:'point',skirt:'split',badge:'crystal',rivets:6,boot:'pointed'},
+ ancient_armor:{construction:'plate',shell:[.05,.92],arc:1.62,thickness:.075,ridge:.075,lames:4,shoulder:'round',skirt:'long',badge:'sun',rivets:10,boot:'heavy'},
+ silver_regalia_armor:{construction:'plate',shell:[.06,.91],arc:1.57,thickness:.067,ridge:.12,lames:4,shoulder:'point',skirt:'long',badge:'wing',rivets:8,boot:'segmented'}
+});
+export const ARMOR_SLOTS=Object.freeze(['chest','waist','shoulder','bracer','thigh','greave','boot','gauntlet']);
+export const MOUNT_CONTRACT=Object.freeze({chest:'spine_01',waist:'spine_03',shoulder:'upperarm_l/r',bracer:'lowerarm_l/r',thigh:'thigh_l/r',greave:'calf_l/r',boot:'foot_l/r',gauntlet:'hand_l/r',scabbard:'spine_03',weapon:'hand_l/r'});
+export const FIT_PROFILES=Object.freeze({chest:[[0,.42,.64],[.08,.65,.78],[.19,.87,.94],[.32,.98,1.02],[.46,.96,1.06],[.60,.85,.97],[.78,.72,.81],[.91,.73,.79],[1,.80,.83]],waist:[[0,.78,.78],[.18,.86,.85],[.35,.93,.94],[.54,1,1],[.73,.99,.98],[1,.94,.96]],shoulder:[[0,.55,.58],[.20,.97,.98],[.52,1,1], [1,.78,.80]],bracer:[[0,.95,.95],[.2,1,1],[.65,.80,.82],[1,.66,.70]],thigh:[[0,.93,.94],[.2,1,1],[.65,.82,.86],[1,.68,.73]],greave:[[0,.82,.88],[.24,1,1],[.60,.77,.83],[1,.54,.66]],boot:[[0,.75,.80],[.24,1,1],[.64,.98,.88],[1,.80,.65]],gauntlet:[[0,.80,.79],[.25,1,.95],[.65,.97,.91],[1,.74,.69]]});
