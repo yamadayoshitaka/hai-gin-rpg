@@ -16,3 +16,8 @@ export function spawnFormation(specs,passable,ground,origin=[116,116],extent=232
 export function supportLift(points,ground){let correction=0;for(const p of points){const y=ground(p.x,p.z);if(Number.isFinite(y)&&Number.isFinite(p.y))correction=Math.max(correction,y+(p.radius||0)-p.y)}return Math.max(0,Math.min(2.8,correction))}
 export function usableItem(type){return !!type&&['heal','mp_restore','squad_buff'].includes(type.kind)}
 export function itemEffect(type,{hp,sp},buffs,clock){if(!usableItem(type))return null;const result={hp,sp,buffs:{...buffs}};if(type.kind==='heal'){if(hp>=100)return null;result.hp=Math.min(100,hp+type.healHp)}else if(type.kind==='mp_restore'){if(sp>=100)return null;result.sp=Math.min(100,sp+type.restoreMp)}else for(const stat of ['attack','defense','speed'])if(type[stat]>0){const old=result.buffs[stat];result.buffs[stat]={amount:Math.max(old?.until>clock?old.amount:0,type[stat]),until:clock+type.duration}}return result}
+
+/** Choose reachable same-storey enemies first; never target a corpse. */
+export function nearestOpponent(entries,player,playerY,current){const rank=e=>Math.hypot(e.x-player.x,e.z-player.z,e.y-playerY);const alive=entries.filter(e=>e.hp>0).sort((a,b)=>Number(b.sameFloor)-Number(a.sameFloor)||rank(a)-rank(b)||a.index-b.index);return alive[0]?.index??current}
+export function contactGap(a,b){return Math.max(.88,Math.min(1.45,((a.width||1)+(b.width||1))*.57))}
+export function frameDistance(horizontalFov,verticalFov,span,height){return Math.max(3.1,span/(2*Math.tan(horizontalFov/2))/.78,height/(2*Math.tan(verticalFov/2))/.78)}
