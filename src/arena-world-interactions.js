@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {ROOM_ITEM_TYPES} from './room-item-registry.js';
-import {createCatalogObject} from './object-catalog.js?v=arena749';
+import {createCatalogObject} from './object-catalog.js?v=arena752';
 const destructible=/^(wood_fence|town_fence_001|town_crate_001|cottage_barrel_001|town_bench_001|cottage_chair_001|town_notice_001|town_signpost_001|town_sacks_001|town_firewood_001|town_handcart_001|haystack_001|tree_deciduous_001|flower_tree_001)$/;
 export function addArenaChairs(model,structure,index){if(!structure?.floors)return;const s=structure.stair.stair;for(const f of structure.floors){const {width:w,depth:d}=f.footprint;let made=0;for(const [x,z] of [[w*.31,d*.28],[-w*.31,d*.28],[w*.32,-d*.27],[-w*.32,-d*.27],[w*.15,d*.33]]){if(made>=2)break;if(Math.hypot(x-s.x,z-s.z)<s.outerRadius+1.2||index.blocked(f.index,x,z,f.baseY+.1,f.baseY+1.5,.55)||index.blocked(f.index,x,z+.85,f.baseY+.1,f.baseY+1.5,.3))continue;const chair=createCatalogObject('cottage_chair_001',{cellSize:1});chair.name='arena_chair_'+f.index+'_'+made;chair.position.set(x,f.baseY+.10,z);chair.userData.arenaSeat={floor:f.index,height:.535};model.add(chair);made++}}}
 export function createArenaInteractions(group){const records=new Map(),owners=new Map(),states=new Map(),inventory=new Map(),animations=new Map(),fragments=[];const state=k=>{if(!states.has(k))states.set(k,{hp:0,broken:false,opened:false});return states.get(k)};const worldPos=o=>o.getWorldPosition(new T.Vector3());
