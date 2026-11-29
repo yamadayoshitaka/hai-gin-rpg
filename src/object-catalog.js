@@ -9,7 +9,7 @@ import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.2';
 
 
 const _cottageTextureCache=new Map();
-function propBox(w,h,d){const r=Math.min(.025,Math.min(w,h,d)*.13);return r>.004?new RoundedBoxGeometry(w,h,d,1,r):new THREE.BoxGeometry(w,h,d)}
+function propBox(w,h,d){const r=Math.min(.025,Math.min(w,h,d)*.13);return r>.004?new RoundedBoxGeometry(w,h,d,2,r):new THREE.BoxGeometry(w,h,d)}
 function cottageSurface(type){
  if(_cottageTextureCache.has(type))return _cottageTextureCache.get(type);
  const N=1024,paint=document.createElement('canvas'),height=document.createElement('canvas');
