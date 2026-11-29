@@ -21,7 +21,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const id='commander-'+sex,c=await createCastHead(loader,id);let buf;try{buf=await exporter.parseAsync(c.root,{binary:true,onlyVisible:true})}finally{c.dispose()}
    const blob=new Blob([buf],{type:'model/gltf-binary'}),name=sex==='female'?'E106_HERO_WITH_HAIR_FIXTURE.glb':'MALE_HERO_TEST_FIXTURE.glb';
    if(sex==='female'){const db=await new Promise((ok,no)=>{const r=indexedDB.open('hai-gin-glb-viewer',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});try{await new Promise((ok,no)=>{const t=db.transaction('models','readwrite');t.objectStore('models').put({id:'fixture',name,blob,base:''});t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{db.close()}}
-   else await registerMaster(loader,sex,{name,blob,base:''});
+   const before=await masterRecord(sex);if(before)throw Error('Unselected saved record must not become master');await registerMaster(loader,sex,{name,blob,base:'',sourceModelId:'selected-'+sex,sourceHairStyle:'original'});
    const found=await masterRecord(sex);out.master.push({sex,name:found.name,source:found.source});
    const parent=await sceneInfo(blob),parentHash=await hash(buf);
    for(const [id,d] of Object.entries(HERO_MASTER_CAST).filter(([id,d])=>d.sex===sex)){
@@ -31,12 +31,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   }
   return out;
  });
- assert(results.missing,'missing master must fail closed');assert.equal(results.master[0].source,'viewer');assert.equal(results.rows.length,6);
+ assert(results.missing,'missing master must fail closed');assert.equal(results.master[0].source,'viewer-selected');assert.equal(results.rows.length,6);
  for(const r of results.rows){assert(r.hairExact&&r.morphExact&&r.hairCount>0,r.id+' must preserve original hair geometry and morph inventory');if(r.id.startsWith('commander-'))assert(r.exact&&r.bytesExact&&r.skinExact,r.id+' exact parent');else assert(!r.exact&&!r.bytesExact&&!r.skinExact,r.id+' distinct derivative');console.log('PASS master preservation with test fixture',r)}
  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#masterStatus')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
  await page.selectOption('#castFace','commander-female');await page.click('#castFaceLoad');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'),{},{timeout:90000});
  assert.equal(await page.evaluate(()=>window.__glbViewerLoadError),null);
- await page.goto('http://127.0.0.1:8791/body-action-studio.html?v=7.8.1&cast=commander-female',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:8791/body-action-studio.html?v=7.8.2&cast=commander-female',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>{const a=window.__bodyActionAudit?.();return a?.ready&&a.castFaceReady==='commander-female'&&a.faceAttached&&a.hair.meshes>0},{},{timeout:120000});
  const a=await page.evaluate(()=>window.__bodyActionAudit());assert(a.face.includes('E106_HERO_WITH_HAIR_FIXTURE.glb')&&a.bones===163);
  assert.deepEqual(errors,[]);console.log('PASS viewer and full-body route use parent fixture without hair replacement; real user masters require visual confirmation');
