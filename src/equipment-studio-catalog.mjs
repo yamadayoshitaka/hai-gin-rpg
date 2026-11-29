@@ -1,4 +1,4 @@
-// Existing asset IDs remain stable. New variants use the fitted master meshes.
+// Existing asset IDs remain stable. New equipment has independently authored GLBs.
 export const ELEMENTS=Object.freeze({fire:'火',ice:'氷',lightning:'雷',water:'水',earth:'土',wind:'風',light:'光',dark:'闇'});
 const attrs=(values=[])=>Object.freeze(Object.fromEntries(Object.keys(ELEMENTS).map((e,i)=>[e,values[i]??0])));
 const sword=(label,attack,magic,element,weight,price,shape=null)=>({label,asset:label==='木製訓練剣'?'training_sword':'steel_sword',length:shape?.[0]*.715+.18||.895,attack,magic,element,weight,price,shape});
@@ -30,6 +30,8 @@ export const OUTFITS={none:{label:'なし',parts:[],defense:0,magicDefense:0,wei
  azure_armor:armor('蒼銀騎士鎧',35,30,13,5800,[10,40,15,25,10,15,12,12],['plate',0x7695b8,0xb1cce3,.92,.90]),
  ancient_armor:armor('古王国鎧',40,32,19,6800,[20,15,12,15,24,10,8,40],['plate',0x615b57,0xa78b54,1.15,.98]),
  silver_regalia_armor:armor('灰銀制式剣士鎧',43,38,17,9800,[22,22,20,20,24,20,35,30],['plate',0xb0bcc8,0xe1d6ba,1.09,.95])};
+for(const [id,w] of Object.entries(WEAPONS))if(w.shape)w.asset=id;
+export function partAsset(outfit,part,weapon='none'){if(part==='scabbard')return WEAPONS[weapon]?.shape?weapon+'_scabbard':part;return OUTFITS[outfit]?.style?outfit+'_'+part:part}
 export const JOBS=Object.freeze({swordsman:{label:'剣士',weapons:Object.keys(WEAPONS).filter(k=>k!=='none'),outfits:Object.keys(OUTFITS).filter(k=>k!=='none')},shield:{label:'盾騎士'},knight:{label:'騎士'},thief:{label:'シーフ'},ninja:{label:'忍者'},monk:{label:'格闘家'},mage:{label:'魔法使い'},priest:{label:'僧侶'},archer:{label:'弓使い'},summoner:{label:'召喚士'}});
 export const COVERAGE=Object.freeze({chest:.27,waist:.12,shoulder:.12,bracer:.09,thigh:.12,greave:.10,boot:.08,gauntlet:.10});
 export function equipmentStats(selection={}){
@@ -46,7 +48,7 @@ export function equipmentDamage(base,attacker,defender,element=null){
 }
 export function equipmentSummary(state){const s=equipmentStats(state);return '攻撃 '+s.attack+' / 属性攻撃 '+s.magicAttack+(s.element?'（'+ELEMENTS[s.element]+'）':'')+' / 物理防御 '+s.defense+' / 魔法防御 '+s.magicDefense+' / 重量 '+s.weight+'kg / 価格 '+s.price+'G｜属性防御 '+Object.entries(ELEMENTS).map(([k,v])=>v+' '+s.resist[k]+'%').join('・')}
 export const PARTS={chest:'胸甲',waist:'腰甲',shoulder:'肩甲（左右）',bracer:'前腕甲（左右）',thigh:'大腿甲（左右）',greave:'すね甲（左右）',boot:'足甲（左右）',scabbard:'剣の鞘',gauntlet:'手甲・指装甲（左右）'};
-export const assetUrl=id=>'./assets/equipment-studio/'+(WEAPONS[id]?.asset||id)+'.glb?v=3.0';
+export const assetUrl=id=>'./assets/equipment-studio/'+(WEAPONS[id]?.asset||id)+'.glb?v=7.7.4-design1';
 export const DEFAULT={job:'swordsman',weapon:'none',outfit:'none',hand:'r',hidden:[]};
 export const KEY='hai-gin-equipment-studio-v1';
 export function normalize(x={}){const job=Object.hasOwn(JOBS,x.job)?x.job:'swordsman',j=JOBS[job];return {job,weapon:j.weapons?.includes(x.weapon)?x.weapon:'none',outfit:j.outfits?.includes(x.outfit)?x.outfit:'none',hand:x.hand==='l'?'l':'r',hidden:Array.isArray(x.hidden)?x.hidden.filter(k=>Object.hasOwn(PARTS,k)):[]}}
