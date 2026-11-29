@@ -1,0 +1,47 @@
+name: v7.7.3 Candidate QA
+on:
+  push:
+    branches: [v7.7.3-quality-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and source integrity
+        run: |
+          set -euo pipefail
+          node --check src/swordsman-arena-v64.js
+          node --check src/arena-simulation-v76.mjs
+          node --check src/building-floor-navigation.js
+          node --check src/swordsman-arena-stage-v68.js
+          node --check qa/swordsman-arena-v64.cjs
+          node --experimental-vm-modules qa/pages-publication-integrity.cjs
+      - name: Install browser and dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+      - name: Building, equipment, skeleton and motion regression
+        run: |
+          set -euo pipefail
+          node --test qa/building-data-contract.test.mjs qa/building-entry-locks.test.mjs qa/building-floor-navigation.test.mjs qa/spiral-building-structure.test.mjs qa/castle-royal-upper-rooms.test.mjs
+          node qa/original-body-motion-v2.test.mjs
+          node qa/body-motion-refinement-v4.test.mjs
+          node qa/body-bone-name-compat.test.mjs
+          node qa/equipment-studio.test.mjs
+          node qa/job-combat-motion-v5.test.mjs
+      - name: Chromium combat and full body regression
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/v773-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/body-action-studio-smoke.cjs
+          node qa/swordsman-arena-v64.cjs
