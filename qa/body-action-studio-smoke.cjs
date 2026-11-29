@@ -8,6 +8,16 @@ function faceFixture(){const pos=[],idx=[];for(const [y,r] of [[-.11,.058],[-.06
  await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',async route=>{const suffix=new URL(route.request().url()).pathname.split('/npm/three@0.160.1/')[1];await route.fulfill({path:path.resolve('node_modules/three',suffix),contentType:'application/javascript',headers:{'access-control-allow-origin':'*'}})});
  await page.goto('http://127.0.0.1:8791/body-action-studio.html',{waitUntil:'domcontentloaded'});
  const audit=()=>page.evaluate(()=>window.__bodyActionAudit?.());
+ // The 3D canvas owns the entire top half; settings scroll independently.
+ for(const [width,height] of [[360,640],[412,915],[430,932],[820,520]]){
+  await page.setViewportSize({width,height});
+  await page.waitForFunction(()=>{const s=document.querySelector('#stage'),canvas=s.querySelector('canvas:not(#arenaRadar):not(#simRadar)');return canvas&&Math.abs(canvas.clientHeight-s.clientHeight)<=1});
+  const layout=await page.evaluate(()=>{const rect=id=>{const r=document.querySelector(id).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,r:r.right}};const s=document.querySelector('#settings');const stage=rect('#stage');s.scrollTop=s.scrollHeight;const after=rect('#stage');const scrolled=s.scrollTop>0;s.scrollTop=0;return {main:rect('main'),display:rect('#display'),stage,settings:rect('#settings'),after,scrolled,controlsInSettings:s.contains(document.querySelector('#arenaLaunch'))&&s.contains(document.querySelector('#frameNext'))}});
+  assert(layout.scrolled&&layout.controlsInSettings,JSON.stringify(layout));assert.deepEqual(layout.stage,layout.after);
+  if(height>width){assert(Math.abs(layout.display.h-layout.settings.h)<=2,JSON.stringify(layout));assert(layout.stage.h>=layout.main.h*.46&&layout.stage.h<=layout.main.h*.51,JSON.stringify(layout));assert(layout.settings.y>=layout.display.b,JSON.stringify(layout))}
+  else{assert(Math.abs(layout.display.w-layout.settings.w)<=2,JSON.stringify(layout));assert(layout.stage.h>=layout.main.h*.90,JSON.stringify(layout));assert(layout.settings.x>=layout.display.r,JSON.stringify(layout))}
+ }
+ await page.setViewportSize({width:412,height:915});console.log('PASS 50:50 studio canvas/settings layout, independent scroll and responsive resize');
  await page.waitForFunction(()=>window.__bodyActionAudit?.().ready||window.__bodyActionLoadError,{},{timeout:60000}).catch(async e=>{throw Error('Initial body load timed out: '+await page.locator('#status').textContent()+' / JS: '+errors.join('; '),{cause:e})});assert.equal(await page.evaluate(()=>window.__bodyActionLoadError),null);
  for(const sex of ['female','male']){
   await page.selectOption('#sex',sex);await page.waitForFunction(s=>window.__bodyActionAudit?.().ready&&window.__bodyActionAudit().sex===s,sex,{timeout:60000});
