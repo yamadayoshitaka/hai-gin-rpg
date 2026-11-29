@@ -156,7 +156,7 @@ let batchRunning=false;
 async function refreshBatchRoster(){
  const box=$('batchRoster');box.replaceChildren();
  const [female,male]=await Promise.all([masterRecord('female'),masterRecord('male')]);
- for(const id of PRIORITY_ORDER){const d=HERO_MASTER_CAST[id],r=await registeredHero(id),parent=d.sex==='female'?female:male;const row=document.createElement('div'),b=document.createElement('button');row.className='line';b.type='button';b.textContent=d.label+'｜'+(r?(r.fullRevision===r.batchRevision?'全身登録済':'顔登録済'):(parent?'生成可能':'親未登録'));b.disabled=!r;b.onclick=async()=>{if(batchRunning)return;$('castFace').value=id;records.set('cast:'+id,{...r,saved:true});refresh();await load('cast:'+id)};row.append(b);box.append(row)}
+ for(const id of PRIORITY_ORDER){const d=HERO_MASTER_CAST[id],r=await registeredHero(id),parent=d.sex==='female'?female:male;const row=document.createElement('div'),b=document.createElement('button');row.className='line';b.type='button';const changed=r&&parent&&r.masterRevision!==(parent.revision||parent.sourceModelId||parent.name);b.textContent=d.label+'｜'+(r?(r.fullRevision===r.batchRevision?'全身登録済':'顔登録済')+(changed?'・親更新あり':''):(parent?'生成可能':'親未登録'));b.disabled=!r;b.onclick=async()=>{if(batchRunning)return;const latest=await registeredHero(id);if(!latest)return;$('castFace').value=id;records.set('cast:'+id,{...latest,saved:true});refresh();await load('cast:'+id)};row.append(b);box.append(row)}
  if(!batchRunning)$('batchStatus').textContent='女性親：'+(female?.name||'未登録')+' ／ 男性親：'+(male?.name||'未登録');
 }
 function captureAngles(){
