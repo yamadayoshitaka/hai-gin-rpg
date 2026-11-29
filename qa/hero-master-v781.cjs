@@ -33,10 +33,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  });
  assert(results.missing,'missing master must fail closed');assert.equal(results.master[0].source,'viewer-selected');assert.equal(results.rows.length,6);
  for(const r of results.rows){assert(r.hairExact&&r.morphExact&&r.hairCount>0,r.id+' must preserve original hair geometry and morph inventory');if(r.id.startsWith('commander-'))assert(r.exact&&r.bytesExact&&r.skinExact,r.id+' exact parent');else assert(!r.exact&&!r.bytesExact&&!r.skinExact,r.id+' distinct derivative');console.log('PASS master preservation with test fixture',r)}
+ // A second saved model with a larger version number must never win over the displayed record.
+ await page.evaluate(async()=>{const db=await new Promise((ok,no)=>{const r=indexedDB.open('hai-gin-glb-viewer',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});try{const rec=await new Promise((ok,no)=>{const r=db.transaction('models','readonly').objectStore('models').get('fixture');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});await new Promise((ok,no)=>{const t=db.transaction('models','readwrite');t.objectStore('models').put({...rec,id:'decoy',name:'E999_HERO_WITH_HAIR_DECOY.glb'});t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{db.close()}});
  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#masterStatus')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
+ await page.selectOption('#models','fixture');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
+ await page.click('#masterFemale');await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('表示中の親モデルを登録'),{},{timeout:90000});
+ const chosen=await page.evaluate(async()=>{const {masterRecord}=await import('./src/hero-master-v781.js');const m=await masterRecord('female');return {name:m.name,id:m.sourceModelId,style:m.sourceHairStyle}});assert.equal(chosen.id,'fixture');assert.equal(chosen.name,'E106_HERO_WITH_HAIR_FIXTURE.glb');assert.equal(chosen.style,'original');
  await page.selectOption('#castFace','commander-female');await page.click('#castFaceLoad');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'),{},{timeout:90000});
  assert.equal(await page.evaluate(()=>window.__glbViewerLoadError),null);
- await page.goto('http://127.0.0.1:8791/body-action-studio.html?v=7.8.2&cast=commander-female',{waitUntil:'domcontentloaded'});
+ await page.click('#bodyActionLink');await page.waitForURL(/body-action-studio\.html.*cast=commander-female/);
  await page.waitForFunction(()=>{const a=window.__bodyActionAudit?.();return a?.ready&&a.castFaceReady==='commander-female'&&a.faceAttached&&a.hair.meshes>0},{},{timeout:120000});
  const a=await page.evaluate(()=>window.__bodyActionAudit());assert(a.face.includes('E106_HERO_WITH_HAIR_FIXTURE.glb')&&a.bones===163);
  assert.deepEqual(errors,[]);console.log('PASS viewer and full-body route use parent fixture without hair replacement; real user masters require visual confirmation');
