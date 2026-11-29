@@ -1,7 +1,7 @@
 name: v7.7.3 Candidate QA
 on:
   push:
-    branches: [v7.7.3-quality-recovery]
+    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment]
   workflow_dispatch:
 concurrency:
   group: v773-candidate-${{ github.ref }}
@@ -21,6 +21,8 @@ jobs:
         run: |
           set -euo pipefail
           node --check src/swordsman-arena-v64.js
+          node --check src/equipment-studio-rig.js
+          node --check src/equipment-studio-catalog.mjs
           node --check src/arena-simulation-v76.mjs
           node --check src/building-floor-navigation.js
           node --check src/swordsman-arena-stage-v68.js
