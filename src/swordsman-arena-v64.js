@@ -1,13 +1,13 @@
 import * as T from 'three';
-import {createBattleSimulation} from './arena-simulation-v76.mjs?v=7.7.2';
+import {createBattleSimulation} from './arena-simulation-v76.mjs?v=7.7.3';
 import {createCrowdAudio} from './arena-crowd-audio.mjs?v=7.6.7';
 import {encounterSpecs,spawnFormation,usableItem,itemEffect,openingDialogue,dialogueMora,dialogueShape,nearestOpponent,contactGap,frameDistance} from './arena-encounter-v75.mjs?v=7.6.2';
-import {createHumanLODCache,fitFallenToGround,applyEnemyAppearance} from './arena-enemy-lod.js?v=7.5.7';
+import {createHumanLODCache,fitFallenToGround,applyEnemyAppearance} from './arena-enemy-lod.js?v=7.7.3';
 import {ROOM_ITEM_TYPES} from './room-item-registry.js';
-import {injuryAction,injuryReaction} from './swordsman-regression-v53.mjs?v=6.9';
+import {injuryAction,injuryReaction} from './swordsman-regression-v53.mjs?v=7.7.3';
 import {injuryMorphValue} from './body-speech-v4.js?v=6.9';
 import {LEVEL_LABELS,MAX_CHAIN,COMBO_TECHNIQUES,recognizeTechnique,enqueueAttack,techniqueDamage,techniqueWindow,techniqueImpact} from './arena-techniques.mjs?v=7.5.7';
-import {ARENA_STAGES,makeArenaStage} from './swordsman-arena-stage-v68.js?v=7.7.2';
+import {ARENA_STAGES,makeArenaStage} from './swordsman-arena-stage-v68.js?v=7.7.3';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {segmentDistance,attackWindow,swordContact,GUARD_BY_HEIGHT,guardResult,comboDecision,impactProfile,impactProgress,weakPressure,orbitDelta,arenaDamage,arenaCameraDistance} from './swordsman-quality-v60.mjs?v=7.5.7';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
