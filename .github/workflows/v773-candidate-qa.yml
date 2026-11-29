@@ -1,7 +1,7 @@
 name: v7.7.3 Candidate QA
 on:
   push:
-    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe]
+    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces]
   workflow_dispatch:
 concurrency:
   group: v773-candidate-${{ github.ref }}
@@ -84,12 +84,20 @@ jobs:
           node qa/body-action-studio-smoke.cjs
           node qa/swordsman-arena-v64.cjs
           if [ "$GITHUB_REF_NAME" = v7.7.8-character-wardrobe ]; then node qa/cast-wardrobe-v778.cjs; fi
+          if [ "$GITHUB_REF_NAME" = v7.7.9-cast-faces ]; then CAST_FACE_QA=1 node qa/cast-wardrobe-v778.cjs; fi
       - name: Archive generated 22 character rig GLBs
         if: github.ref_name == 'v7.7.8-character-wardrobe'
         uses: actions/upload-artifact@v4
         with:
           name: cast-wardrobe-v778
           path: cast-wardrobe-v778/
+          if-no-files-found: error
+      - name: Archive all cast face hair and body candidate GLBs
+        if: github.ref_name == 'v7.7.9-cast-faces'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cast-faces-v779
+          path: cast-faces-v779/
           if-no-files-found: error
       - name: Save validated generated GLBs to equipment candidate branch
         if: github.ref_name == 'v7.7.4-swordsman-equipment' || github.ref_name == 'v7.7.6-armor-ornaments'
