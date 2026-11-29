@@ -1,4 +1,4 @@
-import {OBJECT_CATALOG,createCatalogObject} from './object-catalog.js?v=arena743';
+import {OBJECT_CATALOG,createCatalogObject} from './object-catalog.js?v=arena745';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -41,7 +41,7 @@ const effectRoot=new THREE.Group();scene.add(effectRoot);let effect='normal',eff
 function clearEffect(){for(const o of effectMeshes){effectRoot.remove(o);o.geometry?.dispose();o.material?.dispose()}effectMeshes=[];tree.rotation.set(0,0,0);tree.position.set(0,0,0);bark.color.copy(woodOriginal);leafMat.color.set(0xffffff);leafMat.emissive.set(0x000000)}
 function sphereAt(x,y,z,r,color,opacity=.6){const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),new THREE.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false}));mesh.position.set(x,y,z);effectRoot.add(mesh);effectMeshes.push(mesh);return mesh}
 function setEffect(name){clearEffect();effect=name;effectStart=performance.now();tree.userData.state=name;const isWinter=$('season').value==='winter';if(name==='burn'){bark.color.set(0x30221c);leafMat.color.set(0x6c3420);leafMat.emissive.set(0x361000);for(let i=0;i<38;i++){const a=rnd()*Math.PI*2,rad=rnd()*3.3,y=.4+rnd()*8;const p=sphereAt(Math.cos(a)*rad,y,Math.sin(a)*rad,.12+rnd()*.3,i%3===0?0xffd047:i%3===1?0xff5722:0x5a5a5a,.48);p.userData.baseY=y;p.userData.phase=rnd()*6.28}}else if(name==='freeze'){bark.color.set(0x92c4d2);leafMat.color.set(isWinter?0xffffff:0xc4e8f4);for(let i=0;i<45;i++){const a=rnd()*6.283,rad=rnd()*3.6,y=.2+rnd()*9;sphereAt(Math.cos(a)*rad,y,Math.sin(a)*rad,.07+rnd()*.14,0xc7f3ff,.56)}}else if(name==='break'){bark.color.set(0x725c49);const woodCut=new THREE.MeshStandardMaterial({color:0xb88b58,roughness:1,flatShading:true}),barkCut=new THREE.MeshStandardMaterial({color:0x594433,roughness:1,flatShading:true});const sides=24,rings=3,vertices=[],indices=[];for(let ring=0;ring<rings;ring++){const y=ring===0?0:ring===1?.82:1.15;for(let i=0;i<sides;i++){const angle=i/sides*Math.PI*2,irregular=ring===2?.35*Math.sin(angle*7)+.22*Math.sin(angle*11):0,r=(ring===0?.98:ring===1?.74:.56)+irregular;vertices.push(Math.cos(angle)*r,y+(ring===2?.32*Math.sin(angle*5)+.23*Math.cos(angle*9):0),Math.sin(angle)*r)}}for(let j=0;j<rings-1;j++)for(let i=0;i<sides;i++){const n=(i+1)%sides,a=j*sides+i,b=j*sides+n,c=(j+1)*sides+i,d=(j+1)*sides+n;indices.push(a,c,b,b,c,d)}const stumpG=new THREE.BufferGeometry();stumpG.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));stumpG.setIndex(indices);stumpG.computeVertexNormals();const stump=new THREE.Mesh(stumpG,barkCut);stump.castShadow=true;effectRoot.add(stump);effectMeshes.push(stump);for(let i=0;i<19;i++){const angle=rnd()*6.283,radius=.14+rnd()*.45,height=.5+rnd()*1.05;const splinter=new THREE.Mesh(new THREE.ConeGeometry(.035+rnd()*.09,height,3),woodCut.clone());splinter.position.set(Math.cos(angle)*radius,1.05+height*.27,Math.sin(angle)*radius);splinter.rotation.z=(rnd()-.5)*.8;splinter.rotation.x=(rnd()-.5)*.8;effectRoot.add(splinter);effectMeshes.push(splinter)}const scar=new THREE.Mesh(new THREE.ConeGeometry(.6,.55,13),woodCut.clone());scar.position.y=1.13;scar.rotation.z=Math.PI;effectRoot.add(scar);effectMeshes.push(scar)}$('status').textContent='木：'+({normal:'通常',break:'折れる',burn:'燃焼中',freeze:'凍結中'}[name])}
-let catalogPreview=null;
+let catalogPreview=null;const heightReference=new THREE.Group(),refMat=new THREE.MeshStandardMaterial({color:0x91c9ef,roughness:.9});const bodyRef=new THREE.Mesh(new THREE.CapsuleGeometry(.23,1.24,6,12),refMat);bodyRef.position.y=.85;heightReference.add(bodyRef);heightReference.visible=false;scene.add(heightReference);
 const structureDemo=new ObjectStructureDemo(THREE,scene,view,{onDamage:state=>{
  buildingTour=null;
  if(state==='repair'){$('effect').value='normal';showCatalogSelection();return;}
@@ -109,16 +109,16 @@ function showCatalogSelection(){
  buildingTour=null;
  structureDemo.reset();
  if(catalogPreview){scene.remove(catalogPreview);catalogPreview.traverse(o=>{if(o.geometry&&!o.userData.sharedGeometry)o.geometry.dispose();if(o.material&&o.material.userData?.effectMaterial)o.material.dispose()});catalogPreview=null}
- tree.visible=!catalogItem;floor.visible=!catalogItem;$('season').disabled=catalogItem&&definition.kind!=='vegetation';$('effect').disabled=catalogItem&&!destructible;
+ tree.visible=!catalogItem;floor.visible=!catalogItem;heightReference.visible=catalogItem;$('season').disabled=catalogItem&&definition.kind!=='vegetation';$('effect').disabled=catalogItem&&!destructible;
  for(const opt of $('effect').options)opt.disabled=destructible&&opt.value==='freeze';
  if(catalogItem){
-  try{catalogPreview=createCatalogObject(selected,{season:$('season').value});scene.add(catalogPreview)}catch(err){$('status').textContent='生成エラー: '+err.message;console.error(err);return}
+  try{catalogPreview=createCatalogObject(selected,{cellSize:1,season:$('season').value});scene.add(catalogPreview)}catch(err){$('status').textContent='生成エラー: '+err.message;console.error(err);return}
   const detail=definition.floors?'・'+definition.floors+'階接続':definition.lockLevel?'・入口専用 鍵Lv.'+definition.lockLevel:catalogPreview.userData.floorCount?'・'+catalogPreview.userData.floorCount+'階建て':'';
   const damage=destructible?'・'+({normal:'通常',break:'崩落',burn:'燃焼中'}[state]||'通常'):'';
-  $('status').textContent=definition.name+'｜'+definition.widthCells+'×'+definition.depthCells+'マス'+detail+damage;
+  $('status').textContent=definition.name+'｜'+definition.widthCells+'×'+definition.depthCells+'m 基準｜青色の身長比較1.70m'+detail+damage;
   // Every building and loose component must fit in view, including the 100×100 castle.
   const bounds=new THREE.Box3().setFromObject(catalogPreview);
-  const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+  const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());heightReference.position.set(bounds.max.x+.55,0,0);
   const vfov=THREE.MathUtils.degToRad(camera.fov/2),hfov=Math.atan(Math.tan(vfov)*camera.aspect);
   const distance=Math.max(12,Math.max(size.y/(2*Math.tan(vfov)),Math.max(size.x,size.z)/(2*Math.tan(hfov)))*1.2);
   orbit.target.copy(center);
