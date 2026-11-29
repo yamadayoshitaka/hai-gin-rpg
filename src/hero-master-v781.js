@@ -12,20 +12,14 @@ export const HERO_MASTER_CAST=Object.freeze({
  shion:{sex:'male',label:'シオン',jaw:-.075,cheek:-.0022,nose:.001,mouth:-.045,chin:.0014,age:0,hair:0x29282b},
  garan:{sex:'male',label:'ガラン',jaw:.085,cheek:-.003,nose:.0018,mouth:.055,chin:-.0018,age:.72,hair:0xc1beba}
 });
-const DB='hai-gin-hero-masters-v781';
+const DB='hai-gin-viewer-masters-v782';
 function database(name,store){return new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(store))r.result.createObjectStore(store,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function transaction(name,store,mode,fn){const db=await database(name,store);try{return await new Promise((ok,no)=>{const t=db.transaction(store,mode),r=fn(t.objectStore(store));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error||Error('master storage unavailable'))})}finally{db.close()}}
 const validRecord=r=>r?.blob instanceof Blob&&r.blob.size>20;
-const eRank=r=>Number(/(?:^|[^a-z])E(\d+)_HERO_WITH_HAIR(?:[^a-z]|$)/i.exec(r?.name||'')?.[1]||0);
 export async function masterRecord(sex){
  if(!['female','male'].includes(sex))throw Error('invalid master sex');
- const fixed=await transaction(DB,'masters','readonly',s=>s.get(sex));if(validRecord(fixed))return fixed;
- // Existing E-series heroine GLBs stored in the original viewer, not copies.
- if(sex==='female'){
-  const rows=await transaction('hai-gin-glb-viewer','models','readonly',s=>s.getAll());
-  const best=rows.filter(r=>validRecord(r)&&eRank(r)>0).sort((a,b)=>eRank(b)-eRank(a))[0];if(best)return {...best,source:'viewer',sex};
- }
- return null;
+ const fixed=await transaction(DB,'masters','readonly',s=>s.get(sex));
+ return validRecord(fixed)?fixed:null;
 }
 function meshName(o){return [o.name,o.parent?.name,o.geometry?.name,...[].concat(o.material||[]).map(m=>m.name)].join(' ')}
 function isHair(o){return o.isMesh&&/HAIR|sublocks|wig/i.test(meshName(o))&&!/eyebrow|eyelash|brow_fiber|lash_fiber/i.test(meshName(o))}
@@ -43,7 +37,7 @@ async function parseMaster(loader,record){if(!validRecord(record))throw Error('�
 export async function registerMaster(loader,sex,record){
  if(!['female','male'].includes(sex))throw Error('invalid master sex');
  const {g,report}=await parseMaster(loader,record);dispose(g.scene);
- const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',source:'explicit',report};
+ const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',source:'viewer-selected',sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
  await transaction(DB,'masters','readwrite',s=>s.put(data));return data;
 }
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),bell=(x,c,w)=>Math.exp(-.5*((x-c)/w)**2),smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
@@ -72,7 +66,7 @@ function applyWarp(mesh,skinSpace,d){
 function recolorHair(mesh,d){const mats=[].concat(mesh.material).map(m=>{const n=m.clone();const target=new T.Color(d.hair);const old=m.color?.clone()||new T.Color(1,1,1);if(n.color){if(n.map||n.vertexColors){const peak=Math.max(target.r,target.g,target.b,.001);n.color.copy(target).multiplyScalar(1/Math.max(.55,peak));if(d.hair===0x29282b)n.color.multiplyScalar(.22)}else n.color.copy(target);n.color.lerp(old,.08)}return n});mesh.material=Array.isArray(mesh.material)?mats:mats[0]}
 export async function deriveHero(loader,id,part='combined'){
  const d=HERO_MASTER_CAST[id];if(!d)throw Error('対象外');
- const record=await masterRecord(d.sex);if(!record)throw Error(d.sex==='female'?'女性主人公のE系髪付きGLBを親モデル登録してください':'男性主人公の髪付きGLBを親モデル登録してください');
+ const record=await masterRecord(d.sex);if(!record)throw Error(d.sex==='female'?'顔ビューアで使用中の女性主人公を親モデルに登録してください':'顔ビューアで使用中の男性主人公を親モデルに登録してください');
  const {g,skin,hair,report}=await parseMaster(loader,record);
  try{
   // Commander: exact existing bytes, including animation and textures.
@@ -82,6 +76,6 @@ export async function deriveHero(loader,id,part='combined'){
   if(part!=='combined')root.traverse(o=>{if(o.isMesh)o.visible=part==='hair'?isHair(o):!isHair(o)});
   const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:part==='combined'?g.animations:[]});
   if(!(out instanceof ArrayBuffer))throw Error('GLB出力形式不一致');
-  return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P1_v781.glb',base:'',source:record.name,report,exact:false};
+  return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P1_v782.glb',base:'',source:record.name,report,exact:false};
  }finally{dispose(g.scene)}
 }
