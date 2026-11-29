@@ -1,7 +1,7 @@
 name: v7.7.3 Candidate QA
 on:
   push:
-    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment]
+    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments]
   workflow_dispatch:
 concurrency:
   group: v773-candidate-${{ github.ref }}
@@ -33,10 +33,10 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
           npx playwright install --with-deps chromium
       - name: Generate independent equipment GLBs from design ledger
-        if: github.ref_name == 'v7.7.4-swordsman-equipment'
+        if: github.ref_name == 'v7.7.4-swordsman-equipment' || github.ref_name == 'v7.7.6-armor-ornaments'
         run: node scripts/build-swordsman-design-v774.mjs
       - name: Save generated models and design evidence
-        if: github.ref_name == 'v7.7.4-swordsman-equipment'
+        if: github.ref_name == 'v7.7.4-swordsman-equipment' || github.ref_name == 'v7.7.6-armor-ornaments'
         uses: actions/upload-artifact@v4
         with:
           name: swordsman-design-v774
@@ -84,12 +84,12 @@ jobs:
           node qa/body-action-studio-smoke.cjs
           node qa/swordsman-arena-v64.cjs
       - name: Save validated generated GLBs to equipment candidate branch
-        if: github.ref_name == 'v7.7.4-swordsman-equipment'
+        if: github.ref_name == 'v7.7.4-swordsman-equipment' || github.ref_name == 'v7.7.6-armor-ornaments'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/equipment-studio/*.glb assets/equipment-studio/design-v774-manifest.json
           if git diff --cached --quiet; then echo "Generated assets already committed"; exit 0; fi
-          git commit -m "v7.7.4: validated independent equipment GLBs [skip ci]"
-          git push origin HEAD:refs/heads/v7.7.4-swordsman-equipment
+          git commit -m "validated generated equipment GLBs [skip ci]"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
