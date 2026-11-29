@@ -1,7 +1,36 @@
 import * as THREE from 'three';
 export const TILE_COLORS={grass:'#548c35',flower:'#5e9a40',dirt:'#947049',mud:'#554536',sand:'#d8bd81',crack:'#a98c60',gravel:'#77746a',rock:'#777c80',moss:'#5e7655',leaf:'#9a7043',stone:'#858b86',cobble:'#777d7b',brick:'#a45c44',path:'#ad8658',wood:'#96643d',tile:'#c2b69b',marble:'#aeb9b5',tatami:'#b2b177',wall:'#88847d',cliff:'#78694f',water:'#246b99',river:'#297da0',snow:'#e7eff1',ice:'#a2d9e8',lava:'#b23c1c',ash:'#55504c'};
 function rng(seed){let s=seed>>>0;return()=>{s=(1664525*s+1013904223)>>>0;return s/4294967296}}
-export function tileCanvas(id,season='summer'){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),r=rng([...id+season].reduce((a,ch)=>a*31+ch.charCodeAt(0),17));let base=TILE_COLORS[id]||TILE_COLORS.grass;if(season==='winter'&&['grass','flower','moss'].includes(id))base='#b9c6b9';if(season==='autumn'&&['grass','flower'].includes(id))base='#94854c';x.fillStyle=base;x.fillRect(0,0,128,128);const dot=(count,colors,min,max)=>{for(let i=0;i<count;i++){x.fillStyle=colors[Math.floor(r()*colors.length)];x.beginPath();x.ellipse(r()*128,r()*128,min+r()*(max-min),min+r()*(max-min),r()*6.28,0,6.283);x.fill()}};if(['grass','flower','moss'].includes(id)){dot(700,['#35692c','#8fb65c','#63913b','#b2ca7b'],.25,1.5);if(id==='flower')dot(60,season==='spring'?['#ffe4f0','#e99ec5']:['#fff1c9','#fff9f1'],1,2.4)}else if(['stone','cobble','brick','tile','wood','tatami','wall'].includes(id)){const step=id==='wood'?22:26;for(let y=0;y<128;y+=step)for(let a=0;a<128;a+=step){x.fillStyle='rgba(0,0,0,.22)';x.fillRect(a,y,step-2,step-2);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(a+2,y+2,step-5,step-5)}dot(450,['#00000018','#ffffff18'],.2,1)}else if(['water','river','ice','lava'].includes(id)){for(let i=0;i<130;i++){x.strokeStyle=id==='lava'?'#ffb23d':'#b9e9ee';x.globalAlpha=.12+r()*.3;x.beginPath();const a=r()*128,b=r()*128;x.moveTo(a,b);x.lineTo(a+4+r()*14,b);x.stroke()}x.globalAlpha=1}else dot(900,['#ffffff24','#00000022'],.2,2.5);return c}
+export function tileCanvas(id,season='summer',resolution=256,variant=0){
+ const c=document.createElement('canvas');c.width=c.height=resolution;
+ const x=c.getContext('2d'),r=rng([...id+season+variant].reduce((a,ch)=>a*31+ch.charCodeAt(0),17)),N=256;
+ x.scale(resolution/N,resolution/N);
+ const bases={grass:'#647b39',flower:'#718743',moss:'#4b6440',leaf:'#766047',dirt:'#89745b',path:'#99866a',mud:'#5c5146',snow:'#d5dce0',ice:'#9fbcc7',sand:'#c1aa77',ash:'#615b56',crack:'#8f7760',rock:'#777970',cliff:'#777269',stone:'#8b8b81',cobble:'#777c74',gravel:'#85827a'};
+ let base=bases[id]||TILE_COLORS[id]||TILE_COLORS.grass;
+ if(season==='autumn'&&['grass','flower','moss'].includes(id))base='#8e7d46';
+ if(season==='winter'&&['grass','flower','moss'].includes(id))base='#a7afa1';
+ x.fillStyle=base;x.fillRect(0,0,N,N);
+ const shade=(a)=>a>0?'rgba(255,255,235,'+a+')':'rgba(20,16,10,'+(-a)+')';
+ const noise=(count,scale,alpha)=>{for(let i=0;i<count;i++){const px=r()*N,py=r()*N; x.fillStyle=shade((r()-.5)*alpha);x.fillRect(px,py,scale*(.4+r()),scale*(.4+r()))}};
+ noise(700,8,.18);noise(5600,1.2,.24);
+ const line=(a,b,dx,dy,color,width)=>{x.strokeStyle=color;x.lineWidth=width;x.beginPath();x.moveTo(a,b);x.lineTo(a+dx,b+dy);x.stroke()};
+ if(['grass','flower','moss'].includes(id)){
+  const pal=season==='autumn'?['#7d783c','#a19a56','#5e6333','#aa9156']:season==='winter'?['#a9b6a1','#8e9e88','#c0cbbb']:['#556e31','#83974c','#70843b','#a2ab65','#445c2d'];
+  for(let i=0;i<2800;i++){const a=r()*N,b=r()*N,dx=(r()-.5)*7,dy=2+r()*7;x.strokeStyle=pal[Math.floor(r()*pal.length)];x.globalAlpha=.24+r()*.55;x.lineWidth=.45+r()*.95;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+dx*.2,b-dy*.6,a+dx,b-dy);x.stroke()}x.globalAlpha=1;
+  if(id==='flower')for(let i=0;i<32;i++){const a=r()*N,b=r()*N;x.fillStyle=season==='spring'?'#e4c0bb':'#d6d19a';for(let j=0;j<5;j++){x.beginPath();x.ellipse(a+Math.cos(j*1.257)*1.7,b+Math.sin(j*1.257)*1.7,1.3,.9,j*1.257,0,Math.PI*2);x.fill()}}
+ }else if(['stone','cobble','brick','tile','wall'].includes(id)){
+  const cell=id==='cobble'?27:id==='brick'?32:49,rows=Math.ceil(N/cell);
+  for(let j=-1;j<=rows;j++)for(let i=-1;i<=rows;i++){const a=i*cell+(j%2)*cell*.5,b=j*cell,w=cell-2.6;const v=(r()-.5)*.34;const poly=[[a+3,b+2],[a+w-3,b+2+r()*3],[a+w,b+6],[a+w-1,b+w-4],[a+w-5,b+w],[a+4,b+w-1],[a+1,b+w-5],[a+1,b+5]];
+   x.beginPath();poly.forEach(([u,vv],k)=>k?x.lineTo(u,vv):x.moveTo(u,vv));x.closePath();x.fillStyle=base;x.fill();x.fillStyle=shade(v);x.fill();x.strokeStyle='rgba(34,31,26,.65)';x.lineWidth=1.6;x.stroke();line(a+4,b+4,w-9,0,'rgba(240,235,216,.22)',1.4);for(let k=0;k<25;k++){x.fillStyle=shade((r()-.5)*.36);x.fillRect(a+5+r()*(w-10),b+5+r()*(w-10),.7+r()*2,.7+r()*1.4)}}
+ }else if(['rock','gravel','cliff','crack','ash','dirt','mud','path','leaf'].includes(id)){
+  const count=['gravel','rock','cliff'].includes(id)?560:200;
+  for(let i=0;i<count;i++){const a=r()*N,b=r()*N,rad=.8+r()*(id==='rock'||id==='cliff'?8:3.7);x.beginPath();for(let j=0;j<6;j++){const ang=j*Math.PI/3,rr=rad*(.55+r()*.55),u=a+Math.cos(ang)*rr,v=b+Math.sin(ang)*rr;j?x.lineTo(u,v):x.moveTo(u,v)}x.closePath();x.fillStyle=shade((r()-.5)*.55);x.fill();if(rad>3){x.strokeStyle='rgba(33,28,20,.17)';x.lineWidth=.6;x.stroke()}}
+  if(['rock','cliff','crack'].includes(id))for(let i=0;i<20;i++){let a=r()*N,b=r()*N;for(let j=0;j<4;j++){const dx=(r()-.5)*26,dy=4+r()*13;line(a,b,dx,dy,'rgba(35,29,24,.33)',.5+r());a+=dx;b+=dy}}
+ }else if(['wood','tatami'].includes(id)){for(let i=0;i<900;i++)line(r()*N,r()*N,(r()-.5)*3,8+r()*36,shade((r()-.5)*.28),.4+r()*.7);for(let i=0;i<N;i+=32)line(i,0,0,N,'rgba(32,24,15,.4)',1.3)}
+ else if(['water','river','ice','lava'].includes(id)){for(let i=0;i<260;i++){const a=r()*N,b=r()*N;line(a,b,4+r()*20,(r()-.5)*2,id==='lava'?'rgba(255,175,70,.38)':'rgba(192,226,235,.23)',.5+r())}}
+ else if(id==='snow'){noise(2200,1.5,.22);for(let i=0;i<150;i++)line(r()*N,r()*N,1+r()*2,-1-r()*2,'rgba(255,255,255,.6)',.7)}
+ return c
+}
 // Deterministic fine material detail shared by all stage tile consumers.
 function enrichTile(canvas,id,season){const c=canvas.getContext('2d'),r=rng([...id+':detail:'+season].reduce((a,ch)=>a*33+ch.charCodeAt(0),41));const size=canvas.width;
 if(['grass','flower','moss','leaf'].includes(id)){for(let i=0;i<1500;i++){const x=r()*size,y=r()*size,length=1+r()*4;c.strokeStyle=r()>.5?'#d0c28a66':'#173e1d77';c.lineWidth=.3+r()*.65;c.beginPath();c.moveTo(x,y);c.lineTo(x+(r()-.5)*2,y-length);c.stroke()}}

@@ -27,7 +27,7 @@ export function createCatalogBuildingStructure(building,{cellSize=2.2}={}){
   index:i+1,baseY:i*floorHeight,height:floorHeight,
   footprint:{width,depth},stairOpening:i>0?{...stairs.opening}:null
  }));
- return {id,kind:'building',floors,stair:stairs,
+ return {id,kind:'building',cellSize,floors,stair:stairs,
   entrance:{side:'south',floor:1,door:resolveBuildingEntryDoor(building)},
   collision:{walls:true,stairs:true,door:true},
   material:isCastle||isHut||isManor?'stone':'wood'};

@@ -170,7 +170,7 @@ export function targetVisibleFromWindow(window,target){
 }
 
 /** Surface coordinates and visible climb geometry share one authored plan. */
-export function roofAccessPlan(structure,{cellSize=2.2}={}){
+export function roofAccessPlan(structure,{cellSize=structure?.cellSize??2.2}={}){
  if(!structure?.floors?.length||!structure?.stair?.stair)return null;
  const id=structure.id,castle=id==='castle_001';
  const manor=id.startsWith('manor_');
