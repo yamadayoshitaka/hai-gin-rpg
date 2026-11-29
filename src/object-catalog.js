@@ -92,7 +92,7 @@ function cottageSurface(type){
 // Poly Haven CC0 photo-scanned maps. Browser downloads them on demand; the
 // procedural material remains visible if the network/CDN is unavailable.
 const _localStonePhoto=new Map();
-function localStonePhoto(){const available=(document.querySelector('meta[name="arena-photo-ground"]')?.content||'').split(',');if(!available.includes('cobblestone_floor_001'))return null;const id='cobblestone_floor_001';if(!_localStonePhoto.has(id)){const loader=new THREE.TextureLoader(),load=(ch,srgb)=>new Promise(resolve=>loader.load(new URL('assets/arena-ground/'+id+'-'+ch+'.webp',document.baseURI).href,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;resolve(t)},undefined,()=>resolve(null)));_localStonePhoto.set(id,Promise.all([load('color',true),load('surface',false)]).then(([map,roughness])=>({map,normal:null,roughness})));}return _localStonePhoto.get(id)}
+function localStonePhoto(){if(typeof document==='undefined')return null;const available=(document.querySelector('meta[name="arena-photo-ground"]')?.content||'').split(',');if(!available.includes('cobblestone_floor_001'))return null;const id='cobblestone_floor_001';if(!_localStonePhoto.has(id)){const loader=new THREE.TextureLoader(),load=(ch,srgb)=>new Promise(resolve=>loader.load(new URL('assets/arena-ground/'+id+'-'+ch+'.webp',document.baseURI).href,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;resolve(t)},undefined,()=>resolve(null)));_localStonePhoto.set(id,Promise.all([load('color',true),load('surface',false)]).then(([map,roughness])=>({map,normal:null,roughness})));}return _localStonePhoto.get(id)}
 const COTTAGE_PHOTO_ASSETS={
  stone:'large_sandstone_blocks_01',
  roof:'stone_wall_02',
@@ -373,7 +373,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
   const cloth=new THREE.MeshStandardMaterial({color:0x9b4d41,roughness:1,side:THREE.DoubleSide});
   const water=new THREE.MeshStandardMaterial({color:0x5baac4,metalness:.15,roughness:.24,transparent:true,opacity:.85});
   const light=new THREE.MeshStandardMaterial({color:0xffc877,emissive:0xf6a43c,emissiveIntensity:1.2});
-  const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(c<=1.05?propBox(w,h,d):new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m);return m};
+  const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(c<=1.05&&/crate|bench|notice|signpost|water_trough/.test(id)?propBox(w,h,d):new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m);return m};
   // Reusable streetscape assets, authored once in the catalog.
   const c=cellSize;
   if(id==='rice_paddy_001'||id==='vegetable_field_001'){
@@ -806,7 +806,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
    for(const child of [...root.children]){
     if(!child.isMesh||Array.isArray(child.material))continue;
     child.updateMatrix();
-    const geom=child.geometry.clone();geom.applyMatrix4(child.matrix);
+    const geom=c<=1.05&&child.geometry.index?child.geometry.toNonIndexed():child.geometry.clone();geom.applyMatrix4(child.matrix);
     if(!batches.has(child.material))batches.set(child.material,[]);
     batches.get(child.material).push({child,geom});
    }
