@@ -840,12 +840,12 @@ export function createObjectById(id,{cellSize=2.2}={}){
    stone:[0xeeeeea,0xffffff,0xd7ddd9,0xf1eae2].map(color=>cottageMaterial('stone',color)),
    wood:cottageMaterial('wood',0xffffff),
    dark:cottageMaterial('wood',0xc4b9a6),
-   glass:new THREE.MeshStandardMaterial({color:0x87bfd2,roughness:.2,metalness:.1,transparent:true,opacity:.68}),
+   glass:new THREE.MeshStandardMaterial({color:0x709aaa,roughness:.29,metalness:.12,transparent:true,opacity:.78}),
    gold:new THREE.MeshStandardMaterial({color:0xc9a65b,roughness:.65}),
    roof:[0xd7d7d7,0xe3e3e3,0xc5c5c5,0xf0f0f0].map(color=>cottageMaterial('roof',color)),
    blue:[0x8c9eb6,0xa4b5cc,0x8196b2].map(color=>cottageMaterial('roof',color))
   };
-  const mesh=(parent,ww,hh,dd,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(ww,hh,dd),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+  const mesh=(parent,ww,hh,dd,x,y,z,mat)=>{const detail=parent.name==='architectural_details'&&Math.min(ww,hh,dd)>.05*cellSize&&Math.max(ww,hh,dd)<3.5*cellSize;const m=new THREE.Mesh(detail?propBox(ww,hh,dd):new THREE.BoxGeometry(ww,hh,dd),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
   // Three catalogued mansions with distinctive facades, roofs and grounds.
   if(id.startsWith('manor_')){
    const noble=id==='manor_noble_001',merchant=id==='manor_merchant_001';
@@ -898,7 +898,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
       mesh(details,(yy>4?.39:1.05)*cellSize,1.45*cellSize,.11*cellSize,
        x+(yy>4?.30:0)*cellSize,yy*cellSize,front+.23*cellSize,glass);
       mesh(details,1.25*cellSize,.14*cellSize,.24*cellSize,x,(yy-.8)*cellSize,front+.27*cellSize,mats.stone[0]);
-      mesh(details,.11*cellSize,1.5*cellSize,.15*cellSize,x,yy*cellSize,front+.34*cellSize,mats.wood);
+      mesh(details,.11*cellSize,1.5*cellSize,.15*cellSize,x,yy*cellSize,front+.34*cellSize,mats.wood);mesh(details,1.16*cellSize,.10*cellSize,.18*cellSize,x,yy*cellSize,front+.33*cellSize,mats.dark);mesh(details,1.26*cellSize,.16*cellSize,.29*cellSize,x,(yy+.80)*cellSize,front+.28*cellSize,mats.stone[1]);
      }
     }
    }
