@@ -53,13 +53,12 @@ function makeTopology(api,ui){
   // Protect the head on a unified skinned body as well as separate face meshes.
   if(o.isSkinnedMesh&&head){const si=src.attributes.skinIndex,sw=src.attributes.skinWeight;const ids=new Set(o.skeleton.bones.map((b,i)=>/head|jaw|eye|brow|lip|tongue/i.test(b.name)?i:-1).filter(i=>i>=0));if(si&&sw&&ids.size)for(let i=0;i<si.count;i++)for(let j=0;j<4;j++){if(ids.has(si.array[i*si.itemSize+j])&&sw.array[i*sw.itemSize+j]>.12){headMask.add(i);break}}}
   src.computeBoundingBox();const box=src.boundingBox.clone().applyMatrix4(o.matrixWorld),size=box.getSize(V()),small=Math.max(size.x,size.y,size.z);
-  const mat=[].concat(o.material||[]),mids=face||weapon?src:reduceHumanGeometry(src,hair?62:25,{minVertices:36,normalBins:3,uvBins:12,minTriangleRatio:.20,provenance:true,protect:i=>headMask.has(i)}),
-   far=reduceHumanGeometry(src,face||hair?24:weapon?16:9,{minVertices:24,normalBins:1.5,uvBins:5,minTriangleRatio:.13,provenance:true});
-  const sources=[src,mids,far];all.push({o,src,reduced:[...new Set(sources.filter(g=>g!==src))]});
+  const mat=[].concat(o.material||[]),count=g=>(g.index?.count||g.attributes.position.count)/3,protect=i=>headMask.has(i),reduce=(div,normalBins,uvBins,minTriangleRatio,keepHead)=>reduceHumanGeometry(src,div,{minVertices:24,normalBins,uvBins,minTriangleRatio,provenance:true,protect:keepHead?protect:undefined}),near=face||hair||weapon?src:reduce(54,4,18,.48,true),midCandidate=face||weapon?src:reduce(hair?48:19,2.5,9,.18,true),farCandidate=reduce(face||hair?19:weapon?12:6,1.25,4,.075,false),mids=count(midCandidate)<=count(near)?midCandidate:near,far=count(farCandidate)<=count(mids)?farCandidate:mids;
+  const sources=[near,mids,far];for(const g of new Set([near,midCandidate,farCandidate]))if(g!==src&&!sources.includes(g))g.dispose();all.push({o,src,reduced:[...new Set(sources.filter(g=>g!==src))]});
   for(let level=0;level<3;level++){
    // Only subpixel accessories may be removed from the distant tier. Never
    // remove entire visible face, hair, sword or major armor components.
-   if(level===2&&small<.018&&!face&&!hair&&!weapon)continue;
+   if(level===2&&small<.032&&!face&&!hair&&!weapon)continue;
    const g=sources[level],remap=g.userData.arenaSourceIndices,idx=g.index;
    for(const gr of groupList(g,o.material)){
     const m=mat[gr.materialIndex]||mat[0];if(!m||m.visible===false||m.opacity<.02)continue;
@@ -85,7 +84,7 @@ function makeTopology(api,ui){
 function normalMatrices(o){const world=new T.Matrix3().getNormalMatrix(o.matrixWorld);if(!o.isSkinnedMesh)return {world};const m=new T.Matrix4();return {world,bones:o.skeleton.bones.map((b,i)=>new T.Matrix3().getNormalMatrix(m.copy(o.matrixWorld).multiply(o.bindMatrixInverse).multiply(b.matrixWorld).multiply(o.skeleton.boneInverses[i]).multiply(o.bindMatrix)))}}
 function cacheSample(o,ids){
  const g=o.geometry,positions=g.attributes.position,normal=g.attributes.normal,skin=g.attributes.skinIndex,weight=g.attributes.skinWeight,mat=normalMatrices(o),out=new Map(),p=V(),n=V(),v=V(),sum=V();
- for(const i of ids){o.getVertexPosition(i,p).applyMatrix4(o.matrixWorld);if(normal)n.fromBufferAttribute(normal,i);else n.set(0,1,0);
+ for(const i of ids){o.getVertexPosition(i,p).applyMatrix4(o.matrixWorld);if(normal){n.fromBufferAttribute(normal,i);const morph=g.morphAttributes.normal,weights=o.morphTargetInfluences;if(morph&&weights){const base=n.clone();for(let j=0;j<morph.length;j++){const w=weights[j]||0;if(w){v.fromBufferAttribute(morph[j],i);if(!g.morphTargetsRelative)v.sub(base);n.addScaledVector(v,w)}}}}else n.set(0,1,0);
   if(mat.bones&&skin&&weight){sum.set(0,0,0);for(let j=0;j<4;j++){const w=weight.array[i*weight.itemSize+j],b=mat.bones[skin.array[i*skin.itemSize+j]];if(w&&b)sum.addScaledVector(v.copy(n).applyMatrix3(b),w)}n.copy(sum).normalize()}else n.applyMatrix3(mat.world).normalize();
   if(!Number.isFinite(p.x+p.y+p.z+n.x+n.y+n.z))throw Error('人物頂点に非有限値');
   const denom=Math.abs(n.x)+Math.abs(n.y)+Math.abs(n.z)||1;let x=n.x/denom,y=n.y/denom;if(n.z<0){const old=x;x=(1-Math.abs(y))*Math.sign(old||1);y=(1-Math.abs(old))*Math.sign(y||1)}
@@ -101,6 +100,8 @@ function buildMaterial(b,positionTexture,normalTexture){
   shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
 attribute float crowdVertex;
 attribute vec3 crowdPose;
+attribute float crowdTeam;
+varying float vCrowdTeam;
 uniform sampler2D crowdPosition;
 uniform sampler2D crowdNormal;
 uniform vec3 crowdSize;
@@ -108,28 +109,30 @@ vec2 crowdUV(float frame){return vec2((mod(crowdVertex,crowdSize.x)+0.5)/crowdSi
 vec3 crowdOct(vec2 v){vec3 n=vec3(v,1.0-abs(v.x)-abs(v.y));if(n.z<0.0)n.xy=(1.0-abs(n.yx))*sign(n.xy+vec2(0.000001));return normalize(n);}
 vec3 crowdP(){return mix(texture2D(crowdPosition,crowdUV(crowdPose.x)).xyz,texture2D(crowdPosition,crowdUV(crowdPose.y)).xyz,crowdPose.z);}
 vec3 crowdN(){return normalize(mix(crowdOct(texture2D(crowdNormal,crowdUV(crowdPose.x)).rg),crowdOct(texture2D(crowdNormal,crowdUV(crowdPose.y)).rg),crowdPose.z));}
-`).replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n objectNormal = crowdN();').replace('#include <begin_vertex>','#include <begin_vertex>\n transformed = crowdP();');
+`).replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n objectNormal = crowdN();').replace('#include <begin_vertex>','#include <begin_vertex>\n transformed = crowdP();\n vCrowdTeam = crowdTeam;');
+  if(b.material.metalness<.25){shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\n varying float vCrowdTeam;').replace('#include <color_fragment>','#include <color_fragment>\n float blueCloth=smoothstep(0.035,0.14,diffuseColor.b-diffuseColor.r)*smoothstep(0.015,0.07,diffuseColor.b-diffuseColor.g);\n vec3 redCloth=vec3(diffuseColor.b*0.90,diffuseColor.g*0.53,diffuseColor.r*0.70);\n diffuseColor.rgb=mix(diffuseColor.rgb,redCloth,blueCloth*step(0.5,vCrowdTeam));');}
  };
- m.customProgramCacheKey=()=> 'arena-vat-pbr-v764';
+ m.customProgramCacheKey=()=> 'arena-vat-pbr-v765-'+Number(b.material.metalness<.25);
  return m;
 }
 async function prepareCrowd(api,ui){
  api.actor.visible=true;api.setFootContext(null);api.setLockMove(0,0,false);api.sample('ready_sword',.25);api.actor.updateMatrixWorld(true);
- const topology=makeTopology(api,ui),all=topology.tiers.flat(),frames={},total=batches.reduce((n,b)=>n+b[2].length,0),ids=new Map(),half=T.DataUtils.toHalfFloat;
- for(const b of all){allocBatch(b,total);for(const {o,i} of b.refs){if(!ids.has(o))ids.set(o,new Set());ids.get(o).add(i)}}
+ const topology=makeTopology(api,ui),all=topology.tiers.flat(),frames={},farFrames={},farMap=new Map(),total=batches.reduce((n,b)=>n+b[2].length,0),ids=new Map(),half=T.DataUtils.toHalfFloat;
+ let globalFrame=0,farTotal=0;for(const [action,clip,phases] of batches){farFrames[action]=[];for(let i=0;i<phases.length;i++,globalFrame++){const keep=i===0||i===phases.length-1||i===Math.floor(phases.length/2);if(keep){farMap.set(globalFrame,farTotal);farFrames[action].push({phase:phases[i],frame:farTotal++})}}}
+ for(const b of all){allocBatch(b,b.level===2?farTotal:total);for(const {o,i} of b.refs){if(!ids.has(o))ids.set(o,new Set());ids.get(o).add(i)}}
  let frame=0;
  for(const [action,clip,phases] of batches){frames[action]=[];for(const phase of phases){await new Promise(r=>setTimeout(r,0));api.setFootContext(null);api.setLockMove(action==='strafe'?1:0,0,action==='strafe',clip==='run'?2.55:action==='strafe'?2.8:null);api.sample(clip,phase);api.actor.updateMatrixWorld(true);const sampled=new Map();for(const [o,indices] of ids)sampled.set(o,cacheSample(o,indices));
-  for(const b of all){let p=frame*b.w*b.rows*4,n=frame*b.w*b.rows*2;for(const {o,i} of b.refs){const v=sampled.get(o).get(i);b.pos[p++]=half(v[0]);b.pos[p++]=half(v[1]);b.pos[p++]=half(v[2]);b.pos[p++]=half(1);b.norm[n++]=half(v[3]);b.norm[n++]=half(v[4])}}
+  for(const b of all){const row=b.level===2?farMap.get(frame):frame;if(row===undefined)continue;let p=row*b.w*b.rows*4,n=row*b.w*b.rows*2;for(const {o,i} of b.refs){const v=sampled.get(o).get(i);b.pos[p++]=half(v[0]);b.pos[p++]=half(v[1]);b.pos[p++]=half(v[2]);b.pos[p++]=half(1);b.norm[n++]=half(v[3]);b.norm[n++]=half(v[4])}}
   frames[action].push({phase,frame:frame++});ui.status.textContent='戦闘前 最適化 '+frame+'/'+total+' ポーズ';
  }}
  api.restore();
  const meshTiers=[[],[],[]],resources=[],group=new T.Group();let bytes=0;
  function tex(data,w,h,format){const t=new T.DataTexture(data,w,h,format,T.HalfFloatType);t.minFilter=t.magFilter=T.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t}
  try{for(const b of all){bytes+=b.pos.byteLength+b.norm.byteLength;const pt=tex(b.pos,b.w,b.h,T.RGBAFormat),nt=tex(b.norm,b.w,b.h,T.RGFormat),geo=new T.BufferGeometry(),n=b.refs.length,base=new Float32Array(n*3),verts=new Float32Array(n);for(let i=0;i<n;i++){verts[i]=i;for(let j=0;j<3;j++)base[i*3+j]=T.DataUtils.fromHalfFloat(b.pos[i*4+j])}
-  geo.setAttribute('position',new T.BufferAttribute(base,3));geo.setAttribute('normal',new T.Float32BufferAttribute(new Float32Array(n*3),3));geo.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));geo.setAttribute('uv1',new T.Float32BufferAttribute(b.uv1,2));geo.setAttribute('uv2',new T.Float32BufferAttribute(b.uv2,2));geo.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));geo.setAttribute('crowdVertex',new T.BufferAttribute(verts,1));const pose=new T.InstancedBufferAttribute(new Float32Array(100*3),3);pose.setUsage(T.DynamicDrawUsage);geo.setAttribute('crowdPose',pose);geo.setIndex(b.indices);const m=buildMaterial(b,pt,nt),mesh=new T.InstancedMesh(geo,m,100);mesh.count=0;mesh.visible=false;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(mesh);meshTiers[b.level].push({mesh,pose});resources.push({mesh,geo,m,pt,nt});b.refs=null;b.pos=null;b.norm=null;b.uv=null;b.uv1=null;b.uv2=null;b.colors=null;b.indices=null;
+  geo.setAttribute('position',new T.BufferAttribute(base,3));geo.setAttribute('normal',new T.Float32BufferAttribute(new Float32Array(n*3),3));geo.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));geo.setAttribute('uv1',new T.Float32BufferAttribute(b.uv1,2));geo.setAttribute('uv2',new T.Float32BufferAttribute(b.uv2,2));geo.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));geo.setAttribute('crowdVertex',new T.BufferAttribute(verts,1));const pose=new T.InstancedBufferAttribute(new Float32Array(100*3),3);pose.setUsage(T.DynamicDrawUsage);geo.setAttribute('crowdPose',pose);const team=new T.InstancedBufferAttribute(new Float32Array(100),1);team.setUsage(T.DynamicDrawUsage);geo.setAttribute('crowdTeam',team);geo.setIndex(b.indices);const m=buildMaterial(b,pt,nt),mesh=new T.InstancedMesh(geo,m,100);mesh.count=0;mesh.visible=false;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(mesh);meshTiers[b.level].push({mesh,pose,team});resources.push({mesh,geo,m,pt,nt});b.refs=null;b.pos=null;b.norm=null;b.uv=null;b.uv1=null;b.uv2=null;b.colors=null;b.indices=null;
  }}catch(e){for(const {mesh,geo,m,pt,nt} of resources){mesh.dispose();geo.dispose();m.dispose();pt.dispose();nt.dispose()}throw e}
  function dispose(){group.removeFromParent();for(const {mesh,geo,m,pt,nt} of resources){mesh.dispose();geo.dispose();m.dispose();pt.dispose();nt.dispose()}}
- return {group,meshTiers,frames,total,bytes,triangles:topology.triangles,vertices:topology.vertices,materialCount:topology.materialCount,textures:resources.flatMap(r=>[r.pt,r.nt]),dispose};
+ return {group,meshTiers,frames,farFrames,farTotal,total,bytes,triangles:topology.triangles,vertices:topology.vertices,materialCount:topology.materialCount,textures:resources.flatMap(r=>[r.pt,r.nt]),dispose};
 }
 function bracket(frames,action,phase){const a=frames[action]||frames.idle,u=clamp(phase,0,1);if(a.length===1)return [a[0].frame,a[0].frame,0];if(action==='run'||action==='strafe'){if(u>=a.at(-1).phase)return [a.at(-1).frame,a[0].frame,(u-a.at(-1).phase)/(1-a.at(-1).phase)]}if(u<=a[0].phase)return [a[0].frame,a[0].frame,0];for(let i=1;i<a.length;i++)if(u<=a[i].phase)return [a[i-1].frame,a[i].frame,(u-a[i-1].phase)/(a[i].phase-a[i-1].phase)];return [a.at(-1).frame,a.at(-1).frame,0]}
 export async function createBattleSimulation(api,stage,root,ui){
@@ -140,10 +143,10 @@ export async function createBattleSimulation(api,stage,root,ui){
  const matrix=new T.Matrix4(),q=new T.Quaternion(),scale=V(1,1,1),axis=V(0,1,0),p=V(),marker=[new T.Color(0x329fff),new T.Color(0xff4d45)],frustum=new T.Frustum(),vp=new T.Matrix4(),sphere=new T.Sphere(V(),1.6);
  function camera(mode){view=mode;const center=model.center.clone();center.y=stage.ground(center.x,center.z)+1;if(mode==='near'){const living=model.soldiers.filter(s=>s.hp>0),s=living.find(isAttack)||living[0];if(s){focusId=s.id;center.set(s.x,stage.ground(s.x,s.z)+1,s.z)}}else focusId=-1;api.controls.target.copy(center);api.camera.position.copy(center).add(mode==='near'?V(2.0,1.0,3.5):V(23,38,34));api.controls.update();draw(0,true)}
  function draw(dt=0,force=false){const started=performance.now();api.camera.updateMatrixWorld(true);frustum.setFromProjectionMatrix(vp.multiplyMatrices(api.camera.projectionMatrix,api.camera.matrixWorldInverse));const visible=[],cam=api.camera.position;for(const s of model.soldiers){const a=force?1:1-Math.exp(-dt*24);s.renderX+=(s.x-s.renderX)*a;s.renderZ+=(s.z-s.renderZ)*a;const delta=Math.atan2(Math.sin(s.yaw-s.renderYaw),Math.cos(s.yaw-s.renderYaw));s.renderYaw+=delta*a;const y=stage.ground(s.renderX,s.renderZ),d=Math.hypot(s.renderX-cam.x,y+.85-cam.y,s.renderZ-cam.z);sphere.center.set(s.renderX,y+.8,s.renderZ);if(frustum.intersectsSphere(sphere))visible.push({s,y,d})}
-  visible.sort((a,b)=>a.s.id===focusId?-1:b.s.id===focusId?1:a.d-b.d);const rows=[[],[],[]];for(const item of visible){const {s,d}=item,near=d<9&&rows[0].length<8,mid=d<25&&rows[1].length<24,level=near?0:mid?1:2;rows[level].push(item);s.lod=level}
+  visible.sort((a,b)=>a.s.id===focusId?-1:b.s.id===focusId?1:(a.d-(a.s.lod===0?.6:0))-(b.d-(b.s.lod===0?.6:0)));const rows=[[],[],[]];for(const item of visible){const {s,d}=item,near=d<(s.lod===0?10.5:9)&&rows[0].length<8,mid=d<(s.lod===1?28:24)&&rows[1].length<24,level=near?0:mid?1:2;rows[level].push(item);s.lod=level}
   focusNear=rows[0].some(x=>x.s.id===focusId);lodCounts=rows.map(r=>r.length);let count=0;
-  for(let level=0;level<3;level++){const list=rows[level],transforms=[];for(const {s,y} of list){p.set(s.renderX,y,s.renderZ);q.setFromAxisAngle(axis,s.renderYaw);matrix.compose(p,q,scale);const cur=bracket(crowd.frames,s.action,phaseFor(s));if(s.visualAction!==s.action){s.prevPose=s.lastPose||cur;s.visualAction=s.action;s.blendAge=0}s.blendAge=(s.blendAge||0)+dt;const b=s.blendAge<.075&&s.prevPose?[s.prevPose[1],cur[1],clamp(s.blendAge/.075,0,1)]:cur;s.lastPose=cur;transforms.push({m:matrix.clone(),pose:b});if(s.hp>0){matrix.makeTranslation(s.renderX,y+.025,s.renderZ);rings.setMatrixAt(count,matrix);rings.setColorAt(count,marker[s.team]);count++}}
-   for(const {mesh,pose} of crowd.meshTiers[level]){mesh.count=list.length;mesh.visible=list.length>0;if(!list.length)continue;for(let i=0;i<transforms.length;i++){const f=transforms[i];mesh.setMatrixAt(i,f.m);pose.setXYZ(i,...f.pose)}mesh.instanceMatrix.needsUpdate=true;pose.needsUpdate=true}
+  for(let level=0;level<3;level++){const list=rows[level],transforms=[];for(const {s,y} of list){p.set(s.renderX,y,s.renderZ);q.setFromAxisAngle(axis,s.renderYaw);matrix.compose(p,q,scale);const cur=bracket(level===2?crowd.farFrames:crowd.frames,s.action,phaseFor(s));if(s.visualAction!==s.action||s.visualLOD!==level){s.prevPose=s.visualLOD===level?(s.lastPose||cur):cur;s.visualAction=s.action;s.visualLOD=level;s.blendAge=0}s.blendAge=(s.blendAge||0)+dt;const b=s.blendAge<.075&&s.prevPose?[s.prevPose[1],cur[1],clamp(s.blendAge/.075,0,1)]:cur;s.lastPose=cur;transforms.push({m:matrix.clone(),pose:b,team:s.team});if(s.hp>0){matrix.makeTranslation(s.renderX,y+.025,s.renderZ);rings.setMatrixAt(count,matrix);rings.setColorAt(count,marker[s.team]);count++}}
+   for(const {mesh,pose,team} of crowd.meshTiers[level]){mesh.count=list.length;mesh.visible=list.length>0;if(!list.length)continue;for(let i=0;i<transforms.length;i++){const f=transforms[i];mesh.setMatrixAt(i,f.m);pose.setXYZ(i,...f.pose);team.setX(i,f.team)}mesh.instanceMatrix.needsUpdate=true;pose.needsUpdate=true;team.needsUpdate=true}
   }
   rings.count=count;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;
   frameMs=frameMs*.85+(performance.now()-started)*.15;if(force||visualTime-lastUI>.2){lastUI=visualTime;const a=model.audit();ui.blue.textContent=a.alive[0]+'/50';ui.red.textContent=a.alive[1]+'/50';ui.status.textContent=a.winner!==null?(a.winner===2?'引き分け':a.winner===0?'青軍 勝利':'赤軍 勝利'):Math.floor(a.elapsed)+'秒 ｜ '+a.damageEvents+' 命中 ｜ LOD '+lodCounts.join('/');ui.pause.textContent=paused?'再開':'一時停止'}
@@ -152,5 +155,5 @@ export async function createBattleSimulation(api,stage,root,ui){
  function reset(){model=makeSimulation(stage);acc=0;paused=false;camera(view)}
  function dispose(){if(disposed)return;disposed=true;api.actor.visible=true;crowd.dispose();rings.dispose();ringGeometry.dispose();ringMaterial.dispose()}
  camera('wide');
- return {tick,reset,dispose,camera,audit:()=>({...model.audit(),bakedPoses:crowd.total,nearTriangles:crowd.triangles[0],midTriangles:crowd.triangles[1],farTriangles:crowd.triangles[2],lodVertices:crowd.vertices,lodCounts,materialCount:crowd.materialCount,vatBytes:crowd.bytes,frameMs,motionTypes:Object.keys(crowd.frames),focusNear,focusId,paused,speed,prepared:true,gpuPrepared:true}),pause(){paused=!paused;draw(0,true)},speed(n){speed=n},testAdvance(seconds){for(let i=0;i<seconds*10;i++)model.step(.1);draw(0,true);return model.audit()}};
+ return {tick,reset,dispose,camera,audit:()=>({...model.audit(),bakedPoses:crowd.total,farBakedPoses:crowd.farTotal,nearTriangles:crowd.triangles[0],midTriangles:crowd.triangles[1],farTriangles:crowd.triangles[2],lodVertices:crowd.vertices,lodCounts,materialCount:crowd.materialCount,vatBytes:crowd.bytes,frameMs,motionTypes:Object.keys(crowd.frames),focusNear,focusId,paused,speed,prepared:true,gpuPrepared:true}),pause(){paused=!paused;draw(0,true)},speed(n){speed=n},testAdvance(seconds){for(let i=0;i<seconds*10;i++)model.step(.1);draw(0,true);return model.audit()}};
 }
