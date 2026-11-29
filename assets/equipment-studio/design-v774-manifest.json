@@ -1,0 +1,787 @@
+{
+  "version": "7.7.4-design-1",
+  "units": {
+    "weapon": "m",
+    "armor": "normalized anatomical segment"
+  },
+  "mounts": {
+    "chest": "spine_01",
+    "waist": "spine_03",
+    "shoulder": "upperarm_l/r",
+    "bracer": "lowerarm_l/r",
+    "thigh": "thigh_l/r",
+    "greave": "calf_l/r",
+    "boot": "foot_l/r",
+    "gauntlet": "hand_l/r",
+    "scabbard": "spine_03",
+    "weapon": "hand_l/r"
+  },
+  "assets": [
+    {
+      "id": "soldier_sword",
+      "parts": 18,
+      "triangles": 4204,
+      "bytes": 92776,
+      "sha256": "fcc86861812e3d510ab2789cf56461a57e59eec126c81600becb805426c83739"
+    },
+    {
+      "id": "soldier_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43192,
+      "sha256": "d448edc6436ee1123e04cc171a2554cd4eb05bf4315f8a031d41e41252c6d3fb"
+    },
+    {
+      "id": "iron_knight_sword",
+      "parts": 19,
+      "triangles": 4264,
+      "bytes": 95072,
+      "sha256": "ab1f87365e5c6ac17fcb3afa57d0758fd976755f2c45920a6916c444752a7fa1"
+    },
+    {
+      "id": "iron_knight_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43184,
+      "sha256": "9d6764402dfe46c74453d717de909e53c67b62f06b612b6c0e97db654658041d"
+    },
+    {
+      "id": "royal_guard_sword",
+      "parts": 26,
+      "triangles": 5500,
+      "bytes": 124524,
+      "sha256": "f5adb27484cabf9ed065214ee326ec90cf6ff0a430b7cdf1dff50d5059706530"
+    },
+    {
+      "id": "royal_guard_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43192,
+      "sha256": "86f5e67d8c5a07e220fa03b2948f16881e563e465ca7d9f4d56281196043c64b"
+    },
+    {
+      "id": "bastard_sword",
+      "parts": 22,
+      "triangles": 4808,
+      "bytes": 107492,
+      "sha256": "d2db9148f4940dd8edd71834c7db638512e4e0b7253a4d5978f9a821252be147"
+    },
+    {
+      "id": "bastard_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43184,
+      "sha256": "31f9855b039d5b5bb2e139ddef29146563b1cb09abc300e3610f6173090fce80"
+    },
+    {
+      "id": "duel_sword",
+      "parts": 15,
+      "triangles": 3936,
+      "bytes": 85496,
+      "sha256": "17791a8cddd40d43deee044f3bec819f3ab9016c7ef00d94fee8d18cacc7ad7c"
+    },
+    {
+      "id": "duel_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43200,
+      "sha256": "0d33587a2346233d1fd369d65991d62c1371c41673f34e74b740be0fa4ca389b"
+    },
+    {
+      "id": "azure_sword",
+      "parts": 20,
+      "triangles": 4476,
+      "bytes": 100920,
+      "sha256": "2b4897ab50b833276ab11d52573ae87b0cdaa005ea4ee08ab8189815baeefb3a"
+    },
+    {
+      "id": "azure_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43180,
+      "sha256": "0d3e7f43e341d9597d54d820ada291d141040cf269d5fa3c21ae7853e7cffb53"
+    },
+    {
+      "id": "fortress_sword",
+      "parts": 19,
+      "triangles": 4556,
+      "bytes": 100336,
+      "sha256": "451be9a986ef9ba504912efeb6f11711f0bd827145e948f3fe1b33a9421cea95"
+    },
+    {
+      "id": "fortress_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43180,
+      "sha256": "6b961318d1c86d5749811b2f78d84d4beef22badfad8fb13c65570640473380d"
+    },
+    {
+      "id": "relic_sword",
+      "parts": 22,
+      "triangles": 5020,
+      "bytes": 111144,
+      "sha256": "d27337c70410618a6c4b502a3796bbf8b1abe34b77517f0cba07337fd24fbb3a"
+    },
+    {
+      "id": "relic_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43216,
+      "sha256": "685bbd686afea286c5f85b81da3ff07282e07faf8fbe89f45f9581c94cffc021"
+    },
+    {
+      "id": "holy_sword",
+      "parts": 26,
+      "triangles": 5564,
+      "bytes": 125600,
+      "sha256": "d68dd344f70974b475008af70fda72af13063d3b560613aa063a4241f6e81966"
+    },
+    {
+      "id": "holy_sword_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43180,
+      "sha256": "8ef2c1179863a564e70cff31bdaf760a04cc9267ef7ad04d3dbc70e6ce68f8ab"
+    },
+    {
+      "id": "silver_regalia",
+      "parts": 25,
+      "triangles": 5032,
+      "bytes": 114396,
+      "sha256": "d41b466c3da8f685a1c5844d9fd549b3c304a3b3aea00f1b46d64c7a1d705d2a"
+    },
+    {
+      "id": "silver_regalia_scabbard",
+      "parts": 4,
+      "triangles": 2120,
+      "bytes": 43196,
+      "sha256": "d20a12096ce4e91488d6903aec1819774d5e00d753b1f6d7275acd2baa3665f1"
+    },
+    {
+      "id": "recruit_armor_chest",
+      "parts": 14,
+      "triangles": 10328,
+      "bytes": 199592,
+      "sha256": "a5b931b9540fbb988d3e6280d08aef9bcaa741a4509b29ac9353286154c5af01"
+    },
+    {
+      "id": "recruit_armor_waist",
+      "parts": 13,
+      "triangles": 9152,
+      "bytes": 177480,
+      "sha256": "c759dbe599416b7e028eb5a42b928860ec7d125885e45c9292484fa1494b3fd7"
+    },
+    {
+      "id": "recruit_armor_shoulder",
+      "parts": 8,
+      "triangles": 4616,
+      "bytes": 91532,
+      "sha256": "b119800b37f12b8109593b0ded7d25e307956024cdc851c21c461cfac677e4a6"
+    },
+    {
+      "id": "recruit_armor_bracer",
+      "parts": 11,
+      "triangles": 7472,
+      "bytes": 145588,
+      "sha256": "aad64b5d9d633f8f93ed8edfc14ec5159ed11a929037fe882f50669fc94bb9dd"
+    },
+    {
+      "id": "recruit_armor_thigh",
+      "parts": 11,
+      "triangles": 7472,
+      "bytes": 145560,
+      "sha256": "08dd81ce7268f19cb5564bc3dacfa763c657d4d170ff96c42be3136b8931b5a1"
+    },
+    {
+      "id": "recruit_armor_greave",
+      "parts": 11,
+      "triangles": 7472,
+      "bytes": 145576,
+      "sha256": "63ac7272cb9da2986f9c2b7464617c84b32f01b42c833d4b640e21f09e070b63"
+    },
+    {
+      "id": "recruit_armor_boot",
+      "parts": 9,
+      "triangles": 5800,
+      "bytes": 113724,
+      "sha256": "4c2a97cb13e25e4179ffd11feb731188e13484691d5bd8ac18fb53c272291cdc"
+    },
+    {
+      "id": "recruit_armor_gauntlet",
+      "parts": 11,
+      "triangles": 7472,
+      "bytes": 145608,
+      "sha256": "de308626e614ae9231ea6d6308eba7c83853121508c692712b8e4de232b8a33d"
+    },
+    {
+      "id": "infantry_armor_chest",
+      "parts": 20,
+      "triangles": 13512,
+      "bytes": 262024,
+      "sha256": "5ad9b0c9f3c64250d600aad4bf76cc1da93fc3b8b9dff18547c54e733d1ac295"
+    },
+    {
+      "id": "infantry_armor_waist",
+      "parts": 18,
+      "triangles": 12296,
+      "bytes": 238376,
+      "sha256": "f6ad29b89a8eb55c1b3db1c0691f6637a430043a3f0182a1f54be6dea6dee654"
+    },
+    {
+      "id": "infantry_armor_shoulder",
+      "parts": 13,
+      "triangles": 7760,
+      "bytes": 152424,
+      "sha256": "2cbf4db7f9dfe397c7efafad00b29c5fff0618c11e7a35945229accb84ab9559"
+    },
+    {
+      "id": "infantry_armor_bracer",
+      "parts": 16,
+      "triangles": 10616,
+      "bytes": 206472,
+      "sha256": "c131d0090bb85594dc7d30faef0a2b3952a64d1a91cf48c6758ae001b11ff61c"
+    },
+    {
+      "id": "infantry_armor_thigh",
+      "parts": 18,
+      "triangles": 11440,
+      "bytes": 223020,
+      "sha256": "97cbb7f1cd02e12313d660f0fc259393f0741e5f70e75cf3648822c12a86664c"
+    },
+    {
+      "id": "infantry_armor_greave",
+      "parts": 16,
+      "triangles": 10616,
+      "bytes": 206488,
+      "sha256": "bfcd0379b6c00338018e3cf8d09452573324cf42d572bbe19f74f92b4bb51e73"
+    },
+    {
+      "id": "infantry_armor_boot",
+      "parts": 17,
+      "triangles": 11800,
+      "bytes": 228732,
+      "sha256": "a328917019d3db6af55b2b530408fcce9a475e3fb15333fab67de0146cd646af"
+    },
+    {
+      "id": "infantry_armor_gauntlet",
+      "parts": 16,
+      "triangles": 10616,
+      "bytes": 206528,
+      "sha256": "ff1dbaa19c10dab72ba73530f564ddb7c93d3b6deb30e2f0fe2dc72b24044c3e"
+    },
+    {
+      "id": "fortress_armor_chest",
+      "parts": 28,
+      "triangles": 19652,
+      "bytes": 379496,
+      "sha256": "2b65b44fcacb39280230ee2d68ccb60435b185cdf74b5904f9ccc8b890fe9084"
+    },
+    {
+      "id": "fortress_armor_waist",
+      "parts": 26,
+      "triangles": 18296,
+      "bytes": 353380,
+      "sha256": "550ea2b0b451960cd79aff9d4d1803dbbe65d76682d7bc81c6803fa77d3ee8e4"
+    },
+    {
+      "id": "fortress_armor_shoulder",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267356,
+      "sha256": "7c20ac22f02b4b779d27ef4645ad356bacbe885c0a7dbe2a25b6c93f067ff414"
+    },
+    {
+      "id": "fortress_armor_bracer",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267384,
+      "sha256": "9680a38f0e8f361914ee7a8939a277ea1001799af9b3d614d8d9c308ee6bcb7a"
+    },
+    {
+      "id": "fortress_armor_thigh",
+      "parts": 23,
+      "triangles": 14584,
+      "bytes": 283916,
+      "sha256": "9011ba17975bddc3e641b38c2de85025022eda50d1f018a6be95425d8b0f1cee"
+    },
+    {
+      "id": "fortress_armor_greave",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267392,
+      "sha256": "f6ffb8587307cfbcb3b935c1e87ca6c602fa2679ffaf7b549a63a4c31846733c"
+    },
+    {
+      "id": "fortress_armor_boot",
+      "parts": 22,
+      "triangles": 14944,
+      "bytes": 289532,
+      "sha256": "6022430f129b4af4002fe964a10cc8f36056ef2b6c3c4d3012b5f2a5d3c87f1f"
+    },
+    {
+      "id": "fortress_armor_gauntlet",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267444,
+      "sha256": "dea3e6f33e96b2dad013fc4d255ffe00a016dc1e6fbfce0ef79ae9687917d112"
+    },
+    {
+      "id": "knight_armor_chest",
+      "parts": 23,
+      "triangles": 16428,
+      "bytes": 317176,
+      "sha256": "a4a43d6f3f89e7803891645d187a256901c9dd534cfc69222712df0eb9e21a0d"
+    },
+    {
+      "id": "knight_armor_waist",
+      "parts": 21,
+      "triangles": 15152,
+      "bytes": 292468,
+      "sha256": "ef82aed78d82031356b8c36a6b30067a0007c01e5d6e55b5b9008bf8f04ada79"
+    },
+    {
+      "id": "knight_armor_shoulder",
+      "parts": 22,
+      "triangles": 16328,
+      "bytes": 314708,
+      "sha256": "19657cd3248a0ae16b4c0a0a6acaf9606a3cfd97cf36a59a0f6b2ef8439e4aae"
+    },
+    {
+      "id": "knight_armor_bracer",
+      "parts": 19,
+      "triangles": 13472,
+      "bytes": 260556,
+      "sha256": "e8a95ffdd7a1d50033044ae3c6e5df687809d6401e074ea65f42186533ed95e9"
+    },
+    {
+      "id": "knight_armor_thigh",
+      "parts": 21,
+      "triangles": 14296,
+      "bytes": 277080,
+      "sha256": "db008beddb6045d168415b3a1884f5683f6d00f6f348cbbd6ae66464e1ebc32c"
+    },
+    {
+      "id": "knight_armor_greave",
+      "parts": 19,
+      "triangles": 13472,
+      "bytes": 260556,
+      "sha256": "a1d29897a8b63476f29ae3baf0ac18bea7f70cc3da2d98c1c744cceae4d0f4d0"
+    },
+    {
+      "id": "knight_armor_boot",
+      "parts": 17,
+      "triangles": 11800,
+      "bytes": 228740,
+      "sha256": "b0d959e3d7644b2f5d68e0ace08f590ec62463414d0c4207c58649de0ee7af2a"
+    },
+    {
+      "id": "knight_armor_gauntlet",
+      "parts": 19,
+      "triangles": 13472,
+      "bytes": 260608,
+      "sha256": "146d3b52f7c972b66007bfc7daa1cecac6381d058dc0843db02178db4bc6598b"
+    },
+    {
+      "id": "royal_armor_chest",
+      "parts": 25,
+      "triangles": 16776,
+      "bytes": 325116,
+      "sha256": "341b94f8eab0ff86f27ee482520fca076f810eef445e3dac41fb60947ee9692e"
+    },
+    {
+      "id": "royal_armor_waist",
+      "parts": 23,
+      "triangles": 15440,
+      "bytes": 299292,
+      "sha256": "d14381e5b12505859f635d0ab5ec6b2449a64a57a8c09d1bfbcf60bcb5a5ab37"
+    },
+    {
+      "id": "royal_armor_shoulder",
+      "parts": 24,
+      "triangles": 16616,
+      "bytes": 321524,
+      "sha256": "077917ef20461c9aabeadae0248ec74eb486efbf964390527efe1a84de7e1524"
+    },
+    {
+      "id": "royal_armor_bracer",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267384,
+      "sha256": "d6f1d9b5dbb7e02036d73f5a2e5d008c2b3e3f9c573c397b522c032c1a1b34d9"
+    },
+    {
+      "id": "royal_armor_thigh",
+      "parts": 23,
+      "triangles": 14584,
+      "bytes": 283912,
+      "sha256": "9350e36c17ae9f10ed0626333c1bbe0bc139bbe9b30dfae7f666a30dde43e011"
+    },
+    {
+      "id": "royal_armor_greave",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267388,
+      "sha256": "48e6404b3c13065252cd80027018b123446ce5cbcecc8d318c923f94fd820715"
+    },
+    {
+      "id": "royal_armor_boot",
+      "parts": 19,
+      "triangles": 12088,
+      "bytes": 235536,
+      "sha256": "04dee40c79510f6a1a81570f483e60ce8975899a169fdf7f5b3eaba53895afd6"
+    },
+    {
+      "id": "royal_armor_gauntlet",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267440,
+      "sha256": "e98956a3bdfbbc3ea6ec1b377c7bd511aa74d3799fc8d08b6928fffaf8a5c81c"
+    },
+    {
+      "id": "heavy_armor_chest",
+      "parts": 33,
+      "triangles": 22656,
+      "bytes": 437828,
+      "sha256": "96daaea09399841d36f138cede3c4e6a6633f35668ea6a26f95bbdab00885919"
+    },
+    {
+      "id": "heavy_armor_waist",
+      "parts": 28,
+      "triangles": 18584,
+      "bytes": 360196,
+      "sha256": "67ec8175458c28e08626baedb23e843db209a9d12f448d1d3387daa842a73d26"
+    },
+    {
+      "id": "heavy_armor_shoulder",
+      "parts": 26,
+      "triangles": 16904,
+      "bytes": 328212,
+      "sha256": "caeba487dc8aa5a9381fa91cd17ce837968f928ec290739e9e4cc4fad8056bb3"
+    },
+    {
+      "id": "heavy_armor_bracer",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274212,
+      "sha256": "1b6e87b47a111645706b34385895e31af5618d71ce7f88c864b8396569867cb7"
+    },
+    {
+      "id": "heavy_armor_thigh",
+      "parts": 25,
+      "triangles": 14872,
+      "bytes": 290756,
+      "sha256": "fb09b2abd7af6a4ac030fb8f8a2d259c305a0ca662961670c1fc9f7f5b184231"
+    },
+    {
+      "id": "heavy_armor_greave",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274224,
+      "sha256": "d1037c849c1a081025775a2b42e893641873999b8f1926faf9951d14395bdabc"
+    },
+    {
+      "id": "heavy_armor_boot",
+      "parts": 24,
+      "triangles": 15232,
+      "bytes": 296344,
+      "sha256": "7f66473404dfe73008c0527e15f3577e4e62c07931d8339b5ff7f3512d416862"
+    },
+    {
+      "id": "heavy_armor_gauntlet",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274264,
+      "sha256": "3ac6b53d4c08732e8719d4cbe540893fc270c903aa4febb4d9d7e9ecc16823a8"
+    },
+    {
+      "id": "mobile_armor_chest",
+      "parts": 18,
+      "triangles": 13364,
+      "bytes": 257740,
+      "sha256": "3b578202c17b4a33236bd892e9f10918dde1a85837d4e5405cb421484d53065b"
+    },
+    {
+      "id": "mobile_armor_waist",
+      "parts": 16,
+      "triangles": 12008,
+      "bytes": 231540,
+      "sha256": "b7ef444267ac845e5ea63cdd659373e936a5e9b81ae4e08f8a45417074c6eb1e"
+    },
+    {
+      "id": "mobile_armor_shoulder",
+      "parts": 11,
+      "triangles": 7472,
+      "bytes": 145568,
+      "sha256": "2b7e8a53d1f463b8fe5414c544f57aa1532c9ac79b0a7d83443dafcde448dfff"
+    },
+    {
+      "id": "mobile_armor_bracer",
+      "parts": 14,
+      "triangles": 10328,
+      "bytes": 199648,
+      "sha256": "07f1a94692bd85de40c1483ab5624d90918fe8aec8191547a081ed81cd991905"
+    },
+    {
+      "id": "mobile_armor_thigh",
+      "parts": 14,
+      "triangles": 10328,
+      "bytes": 199612,
+      "sha256": "e981d7af3a5c9c501dddafc4f66b0e6385f7bb0886d079a338bb2cf45a618cb2"
+    },
+    {
+      "id": "mobile_armor_greave",
+      "parts": 14,
+      "triangles": 10328,
+      "bytes": 199636,
+      "sha256": "b3e0a2874c9f3d1eacb6df0fa086a964e8e6a44e64a3eb1ce61e63fba486fd2e"
+    },
+    {
+      "id": "mobile_armor_boot",
+      "parts": 9,
+      "triangles": 5800,
+      "bytes": 113716,
+      "sha256": "c8bd8ed23314e0427c68b145d8a7aea1b1ee6f033061bbbe63b41dcf968bb9ed"
+    },
+    {
+      "id": "mobile_armor_gauntlet",
+      "parts": 14,
+      "triangles": 10328,
+      "bytes": 199684,
+      "sha256": "96e5f65716adbac6eeb5348430867180df84f1c0186e7c4f3c6bc80e68b08e2a"
+    },
+    {
+      "id": "azure_armor_chest",
+      "parts": 23,
+      "triangles": 16428,
+      "bytes": 317216,
+      "sha256": "7a75fd21fdadb95717d623b4ba603ad84c1b8641ccef3abed2463d0679109692"
+    },
+    {
+      "id": "azure_armor_waist",
+      "parts": 21,
+      "triangles": 15152,
+      "bytes": 292464,
+      "sha256": "ca29ba3e50990f325a14827a863e0440df7ace2457480e028fa3fb4073c5854b"
+    },
+    {
+      "id": "azure_armor_shoulder",
+      "parts": 22,
+      "triangles": 16328,
+      "bytes": 314708,
+      "sha256": "6855c7deaffb9d205c587201b9b2fb7a9ed5942bf335fbd6ff81cf4bc9be22c1"
+    },
+    {
+      "id": "azure_armor_bracer",
+      "parts": 19,
+      "triangles": 13472,
+      "bytes": 260556,
+      "sha256": "78910a0b4e3f0f3f4cf35e29883d25177f49fe324dcf23fcdb7f1a5d6787c810"
+    },
+    {
+      "id": "azure_armor_thigh",
+      "parts": 21,
+      "triangles": 14296,
+      "bytes": 277080,
+      "sha256": "5339d156c147c786a24eab1ad723dbfc1e4f076bcdd5839b71a1acd210618246"
+    },
+    {
+      "id": "azure_armor_greave",
+      "parts": 19,
+      "triangles": 13472,
+      "bytes": 260556,
+      "sha256": "1c115ad39fc4c2d8abe80ddbdcdcb2c747d30939117d8fdb21fc14e0824bcb33"
+    },
+    {
+      "id": "azure_armor_boot",
+      "parts": 17,
+      "triangles": 11800,
+      "bytes": 228684,
+      "sha256": "187d3bf6900e345ca728d3590eb59686b9c074a06d99046f9092ad8898b5a613"
+    },
+    {
+      "id": "azure_armor_gauntlet",
+      "parts": 19,
+      "triangles": 13472,
+      "bytes": 260588,
+      "sha256": "295852a5092b51b519a75c70ab14d1344da8a3e1d11d24d3e84056812ee1a13f"
+    },
+    {
+      "id": "ancient_armor_chest",
+      "parts": 31,
+      "triangles": 20200,
+      "bytes": 391812,
+      "sha256": "441fa189f604d0771aede2b6ce55ea8dcb5837df484cd87f3a452e92e4c004a8"
+    },
+    {
+      "id": "ancient_armor_waist",
+      "parts": 28,
+      "triangles": 18584,
+      "bytes": 360216,
+      "sha256": "774973ac702adcfa555b1ba942edb12091a87e1173bacc0b22fd016721411a01"
+    },
+    {
+      "id": "ancient_armor_shoulder",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274176,
+      "sha256": "e1e1fe6a6ec0abd298c5927047063fed68a4468c060da07a5183e3c45ff58730"
+    },
+    {
+      "id": "ancient_armor_bracer",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274228,
+      "sha256": "0f406953f3520ee686089e0a99179ef25ac5a85754ad176f3c7dd8d9781b3398"
+    },
+    {
+      "id": "ancient_armor_thigh",
+      "parts": 25,
+      "triangles": 14872,
+      "bytes": 290752,
+      "sha256": "7fa0a20dfe616dbeb6a1ab8517cd74e6c4441693a66cc3626dd7f4609308d446"
+    },
+    {
+      "id": "ancient_armor_greave",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274220,
+      "sha256": "6381a34b988f5382d26f17d96830359fc1d13a34b73bd46a36c5e432562180b0"
+    },
+    {
+      "id": "ancient_armor_boot",
+      "parts": 24,
+      "triangles": 15232,
+      "bytes": 296356,
+      "sha256": "7fcd1e10b7937fa38e5649a1b17e17223ba3274e4f0a8cc3da264ce2fe75070a"
+    },
+    {
+      "id": "ancient_armor_gauntlet",
+      "parts": 23,
+      "triangles": 14048,
+      "bytes": 274272,
+      "sha256": "a3f84572ba8a5b725acf58f4c4df24e16f24935563b43fd4daa30554163f9592"
+    },
+    {
+      "id": "silver_regalia_armor_chest",
+      "parts": 28,
+      "triangles": 19652,
+      "bytes": 379552,
+      "sha256": "974bb935b457a1b9590fee1ebe5cf136b4fbb1446b3231093e15e737af9bb6f7"
+    },
+    {
+      "id": "silver_regalia_armor_waist",
+      "parts": 26,
+      "triangles": 18296,
+      "bytes": 353392,
+      "sha256": "00b2866d779ec13866fc26e6b2ccd4c61984052664e9c3775fad4d3e370ea270"
+    },
+    {
+      "id": "silver_regalia_armor_shoulder",
+      "parts": 27,
+      "triangles": 19472,
+      "bytes": 375600,
+      "sha256": "a4e317150b3018f226c13aa4e7b39aecf2a12431e681873c279266c7d265ea2b"
+    },
+    {
+      "id": "silver_regalia_armor_bracer",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267408,
+      "sha256": "a4aa6cf326d68b4d8e832e51427966689f3ba41cb984add790b41459ef6ecad6"
+    },
+    {
+      "id": "silver_regalia_armor_thigh",
+      "parts": 23,
+      "triangles": 14584,
+      "bytes": 283924,
+      "sha256": "ee27a0df71b3466ad177a0de6b8009434bbda8acc8d3acfe5c34a804f3f83293"
+    },
+    {
+      "id": "silver_regalia_armor_greave",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267400,
+      "sha256": "a48b4d930182183db9b42b716b7cb447eef9d58169e3fc9f09c4a5f187d906f0"
+    },
+    {
+      "id": "silver_regalia_armor_boot",
+      "parts": 19,
+      "triangles": 12088,
+      "bytes": 235572,
+      "sha256": "a3535b1472e116ff750dcf52c302bc88b6719bc6395e9f068669f0112ac14a50"
+    },
+    {
+      "id": "silver_regalia_armor_gauntlet",
+      "parts": 21,
+      "triangles": 13760,
+      "bytes": 267448,
+      "sha256": "8c39b0d422a787785d0267eee72c41ad8ac7f615684aa4c5df14b6b2b54067c1"
+    },
+    {
+      "id": "steel_sword",
+      "legacy": true,
+      "bytes": 50016,
+      "sha256": "c0ed245d47817f1b3fc39ee6ab4d3dcb7411906119e754378674f522a773146d"
+    },
+    {
+      "id": "training_sword",
+      "legacy": true,
+      "bytes": 43724,
+      "sha256": "36d1d67e8862ce0edf81144a64b006d519ab1ed31fe2b7e6c83836d87d7c33cf"
+    },
+    {
+      "id": "chest",
+      "legacy": true,
+      "bytes": 93876,
+      "sha256": "45c78b38f7c5f1fcb78861e78ea106e7e0ddf4851a1170215210fc3fc094455b"
+    },
+    {
+      "id": "waist",
+      "legacy": true,
+      "bytes": 84572,
+      "sha256": "7058355fb0966337086f277ff1dd4e24ea5e34c79c6c2d11bdb2793b93e78ee7"
+    },
+    {
+      "id": "shoulder",
+      "legacy": true,
+      "bytes": 56440,
+      "sha256": "782cbb8389388d1dad93deaa400f962fbb6ce2a9986d09c22fdb31adb7a486a0"
+    },
+    {
+      "id": "bracer",
+      "legacy": true,
+      "bytes": 42124,
+      "sha256": "a11a4c93ebc5f6e47ab75881ef0e5d19fa7d2ca715a6047b1c917718f34c7dcd"
+    },
+    {
+      "id": "thigh",
+      "legacy": true,
+      "bytes": 54108,
+      "sha256": "b9d3cf0eff5ee3dcfa86ce14274f18f408042ca4f0e2edf31639713cc825c07a"
+    },
+    {
+      "id": "greave",
+      "legacy": true,
+      "bytes": 43292,
+      "sha256": "1fbe4e1c6b1a40089710e13d888a745079f88791ea5aec7012677f5725249710"
+    },
+    {
+      "id": "boot",
+      "legacy": true,
+      "bytes": 55168,
+      "sha256": "bdad6ffb9bc2561fca04077822823122bf1c107b24dfeb35a2bd9eb66d20d30d"
+    },
+    {
+      "id": "scabbard",
+      "legacy": true,
+      "bytes": 20412,
+      "sha256": "ee7f0f83bbf75b79c37b23f5f83254bfa616ea627fcef0f3a7a410ba1e1ae786"
+    },
+    {
+      "id": "gauntlet",
+      "legacy": true,
+      "bytes": 41476,
+      "sha256": "fa8edf4c0abc18dd7e9436b3a6ed01d7f3dbd477acaa5452a7da3a32339c0bce"
+    }
+  ]
+}
