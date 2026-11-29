@@ -1,4 +1,4 @@
-import {OBJECT_CATALOG,createCatalogObject} from './object-catalog.js?v=world61-wide-bridges-20261121';
+import {OBJECT_CATALOG,createCatalogObject} from './object-catalog.js?v=arena743';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -109,10 +109,10 @@ function showCatalogSelection(){
  buildingTour=null;
  structureDemo.reset();
  if(catalogPreview){scene.remove(catalogPreview);catalogPreview.traverse(o=>{if(o.geometry&&!o.userData.sharedGeometry)o.geometry.dispose();if(o.material&&o.material.userData?.effectMaterial)o.material.dispose()});catalogPreview=null}
- tree.visible=!catalogItem;floor.visible=!catalogItem;$('season').disabled=catalogItem;$('effect').disabled=catalogItem&&!destructible;
+ tree.visible=!catalogItem;floor.visible=!catalogItem;$('season').disabled=catalogItem&&definition.kind!=='vegetation';$('effect').disabled=catalogItem&&!destructible;
  for(const opt of $('effect').options)opt.disabled=destructible&&opt.value==='freeze';
  if(catalogItem){
-  try{catalogPreview=createCatalogObject(selected);scene.add(catalogPreview)}catch(err){$('status').textContent='生成エラー: '+err.message;console.error(err);return}
+  try{catalogPreview=createCatalogObject(selected,{season:$('season').value});scene.add(catalogPreview)}catch(err){$('status').textContent='生成エラー: '+err.message;console.error(err);return}
   const detail=definition.floors?'・'+definition.floors+'階接続':definition.lockLevel?'・入口専用 鍵Lv.'+definition.lockLevel:catalogPreview.userData.floorCount?'・'+catalogPreview.userData.floorCount+'階建て':'';
   const damage=destructible?'・'+({normal:'通常',break:'崩落',burn:'燃焼中'}[state]||'通常'):'';
   $('status').textContent=definition.name+'｜'+definition.widthCells+'×'+definition.depthCells+'マス'+detail+damage;
@@ -148,7 +148,7 @@ function showCatalogSelection(){
  orbit.update();
 }
 $('effect').onchange=()=>{if(isCatalogItem())showCatalogSelection();else setEffect($('effect').value)};
-$('season').onchange=()=>{if(!isCatalogItem()){buildSeason($('season').value);setEffect($('effect').value)}};
+$('season').onchange=()=>{if(!isCatalogItem()){buildSeason($('season').value);setEffect($('effect').value)}else if(OBJECT_CATALOG[$('object').value]?.kind==='vegetation')showCatalogSelection()};
 $('object').onchange=()=>{
  if(isCatalogItem()){if($('effect').value==='freeze')$('effect').value='normal';showCatalogSelection();return}
  showCatalogSelection();flowerTree=$('object').value==='flower_tree';buildSeason($('season').value);setEffect($('effect').value);
