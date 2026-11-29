@@ -26,7 +26,7 @@ export function makeSimulation(stage){
  const alive=[0,0];for(const s of soldiers)if(s.hp>0)alive[s.team]++;if(!alive[0]||!alive[1])winner=alive[0]?0:alive[1]?1:2;
  }
  function audit(){const alive=[0,0],hp=[0,0];for(const s of soldiers){alive[s.team]+=Number(s.hp>0);hp[s.team]+=s.hp}return {total:soldiers.length,teams:[50,50],alive,hp,elapsed,damageEvents,knockdownEvents,recoveryEvents,guardEvents,attackVariants:[...usedAttacks],winner,positions:soldiers.map(s=>[s.x,s.z]),actions:soldiers.map(s=>s.action)}}
- return {soldiers,center,step,audit,drainSound:()=>soundEvents.splice(0)};
+ return {soldiers,center,step,audit,soundState:()=>({winner,elapsed,alive:soldiers.reduce((a,s)=>(a[s.team]+=Number(s.hp>0),a),[0,0])}),drainSound:()=>soundEvents.splice(0)};
 }
 // Precompute material-preserving vertex animation textures (VAT). Geometry is
 // reduced in each original mesh's bind space, NEVER welded across parts/poses.
@@ -151,7 +151,7 @@ export async function createBattleSimulation(api,stage,root,ui,audio){
   rings.count=count;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;
   frameMs=frameMs*.85+(performance.now()-started)*.15;if(force||visualTime-lastUI>.2){lastUI=visualTime;const a=model.audit();ui.blue.textContent=a.alive[0]+'/50';ui.red.textContent=a.alive[1]+'/50';ui.status.textContent=a.winner!==null?(a.winner===2?'引き分け':a.winner===0?'青軍 勝利':'赤軍 勝利'):Math.floor(a.elapsed)+'秒 ｜ '+a.damageEvents+' 命中 ｜ LOD '+lodCounts.join('/');ui.pause.textContent=paused?'再開':'一時停止'}
  }
- function tick(dt){visualTime+=dt;if(!paused){acc=Math.min(.8,acc+dt*speed);let n=0;while(acc>=.05&&n++<16){model.step(.05);acc-=.05}stage.world?.update(dt);const a=model.audit();audio?.update(model.drainSound(),api.camera.position,a.winner,a.elapsed)}if(view==='near'&&focusId>=0){const s=model.soldiers[focusId];if(s&&s.hp>0){const target=V(s.x,stage.ground(s.x,s.z)+1,s.z),delta=target.sub(api.controls.target).multiplyScalar(Math.min(1,dt*2));api.controls.target.add(delta);api.camera.position.add(delta)}}api.controls.update();stage.stream(view==='near'?api.controls.target:model.center,visualTime);draw(dt)}
+ function tick(dt){visualTime+=dt;if(!paused){acc=Math.min(.8,acc+dt*speed);let n=0;while(acc>=.05&&n++<16){model.step(.05);acc-=.05}stage.world?.update(dt);const a=model.soundState();audio?.update(model.drainSound(),api.camera.position,a.winner,a.elapsed,a.alive)}if(view==='near'&&focusId>=0){const s=model.soldiers[focusId];if(s&&s.hp>0){const target=V(s.x,stage.ground(s.x,s.z)+1,s.z),delta=target.sub(api.controls.target).multiplyScalar(Math.min(1,dt*2));api.controls.target.add(delta);api.camera.position.add(delta)}}api.controls.update();stage.stream(view==='near'?api.controls.target:model.center,visualTime);draw(dt)}
  function reset(){model=makeSimulation(stage);acc=0;paused=false;audio?.begin(stage);camera(view)}
  function dispose(){if(disposed)return;disposed=true;audio?.dispose();api.actor.visible=true;crowd.dispose();rings.dispose();ringGeometry.dispose();ringMaterial.dispose()}
  camera('wide');audio?.begin(stage);
