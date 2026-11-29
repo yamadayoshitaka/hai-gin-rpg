@@ -29,9 +29,9 @@ jobs:
       - uses: actions/checkout@v5
       - name: Early Python syntax and deployment-scope validation
         run: |
-          python3 -m py_compile scripts/prepare-pages-site.py qa/pages-approved-story-image-relay.test.py scripts/pages-studio-scope.py
+          python3 -m py_compile scripts/prepare-pages-site.py qa/pages-approved-story-image-relay.test.py scripts/pages-studio-scope.py scripts/pages-delta-overlay.py
           python3 scripts/pages-studio-scope.py --self-test
-      - name: Detect studio-only changes since last successful Pages release
+      - name: Detect delta scope and restore last verified Pages artifact
         id: scope
         shell: bash
         env:
@@ -39,16 +39,31 @@ jobs:
         run: |
           set -euo pipefail
           fast=false
-          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-pages.yml/runs?status=success&branch=main&per_page=1" --jq '.workflow_runs[0].head_sha // ""' || true)
+          previous_run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-pages.yml/runs?status=success&branch=main&per_page=1" --jq '.workflow_runs[0].id // ""')
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous_run" --jq '.head_sha // ""')
           if [[ "$previous" =~ ^[0-9a-f]{40}$ && "$previous" != "$GITHUB_SHA" ]]; then
             relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_SHA" --jq '.status' || true)
             if [[ "$relation" == ahead ]] && git fetch --no-tags --depth=1 origin "$previous"; then
               git diff --name-only --no-renames "$previous" "$GITHUB_SHA" > /tmp/pages-changed-paths
               fast=$(python3 scripts/pages-studio-scope.py < /tmp/pages-changed-paths)
+              # Assembly algorithm or binary-generation changes require a full build.
+              if grep -Eq '^(scripts/prepare-pages-site\.py|scripts/build-swordsman-equipment-v2\.mjs)$' /tmp/pages-changed-paths; then fast=false; fi
+              if [[ "$fast" == true ]]; then
+                artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous_run/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages-")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+                if [[ -z "$artifact" ]]; then
+                  echo "::error::No retained successful Pages archive; full build requires a separate source change or explicit dispatch."
+                  exit 1
+                fi
+                mkdir -p /tmp/pages-base
+                gh run download "$previous_run" -n "$artifact" -D /tmp/pages-base
+                python3 scripts/pages-delta-overlay.py --archive /tmp/pages-base/artifact.tar --paths /tmp/pages-changed-paths --previous "$previous" --revision "$GITHUB_SHA"
+                rm -rf /tmp/pages-base
+              fi
             fi
           fi
           echo "studio=$fast" >> "$GITHUB_OUTPUT"
-          echo "Studio-only scope: $fast (unknown or shared changes require full QA)"
+          echo "Delta assembly: $fast" >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/pages-changed-paths 2>/dev/null || true
       - name: Reject corrupted public HTML and JavaScript blobs
         run: node --experimental-vm-modules qa/pages-publication-integrity.cjs
       - name: Smoke test full-body joints, demographics and grasp in Chromium
@@ -69,6 +84,7 @@ jobs:
           node qa/body-action-studio-smoke.cjs
           node qa/swordsman-arena-v64.cjs
       - name: Confirm face-release validation matches face editor version
+        if: steps.scope.outputs.studio != 'true'
         run: node --test qa/pages-face-release-contract.test.mjs
       - name: Verify mobile squad commands, training formations, forge, hires and critical ally deaths
         if: steps.scope.outputs.studio != 'true'
@@ -218,18 +234,22 @@ jobs:
           node qa/real-game-c01-manga-integration.test.mjs
           node --experimental-vm-modules qa/story-cinematic-raster.test.mjs
       - uses: actions/setup-python@v6
+        if: steps.scope.outputs.studio != 'true'
         with:
           python-version: '3.12'
           cache: 'pip'
           cache-dependency-path: scripts/requirements-pages.txt
       - name: Install image optimizer for slim Pages artifact
+        if: steps.scope.outputs.studio != 'true'
         run: python -m pip install --disable-pip-version-check -r scripts/requirements-pages.txt
       - name: Verify relay startup without duplicate page reloads
+        if: steps.scope.outputs.studio != 'true'
         id: qa_11
         # Owner permits deployment despite QA failure; leave the outcome visible.
         continue-on-error: true
         run: node qa/scene-navigation-startup.test.mjs
       - name: Inventory all 1400 real chapter-panel pictures and validate gender-safe fallbacks
+        if: steps.scope.outputs.studio != 'true'
         id: qa_12
         # Owner permits deployment despite QA failure; leave the outcome visible.
         continue-on-error: true
@@ -237,10 +257,13 @@ jobs:
           node scripts/build-story-art-coverage.mjs
           node qa/story-art-coverage.test.mjs
       - name: Bake original anatomical v120 neutral face GLB (no expressions or hair)
+        if: steps.scope.outputs.studio != 'true'
         run: python3 scripts/build-neutral-face-v120.py --out assets/generated/neutral-face-v120.glb
       - name: Bake v121 UV globe eyes and 2048px embedded PBR skin
+        if: steps.scope.outputs.studio != 'true'
         run: python3 scripts/build-neutral-face-v121.py --out assets/generated/neutral-face-v121.glb
       - name: Verify approved chapter-one art relay and preserve v121 local GLB
+        if: steps.scope.outputs.studio != 'true'
         run: python3 qa/pages-approved-story-image-relay.test.py
       - name: Rebuild immutable v22 GLB baseline and retain source SHA
         if: steps.scope.outputs.studio != 'true'
@@ -352,20 +375,33 @@ jobs:
           sleep 2
           node --test qa/face-v121-v21-visual-regression.test.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.scope.outputs.studio != 'true'
         with:
           name: face-v121-v28-v27-render-comparison
           path: qa/screenshots/face-v121/v28/
           if-no-files-found: ignore
           retention-days: 10
       - name: Clean face regression baseline GLBs before assembly
+        if: steps.scope.outputs.studio != 'true'
         run: |
           rm -f qa/baselines/face-v121-v20.glb qa/baselines/face-v121-v22.glb qa/baselines/face-v121-v23.glb qa/baselines/face-v121-v24.glb qa/baselines/face-v121-v25.glb qa/baselines/face-v121-v26.glb qa/baselines/face-v121-v27.glb
       - name: Assemble compact game website without master asset archives
+        if: steps.scope.outputs.studio != 'true'
         run: python scripts/prepare-pages-site.py --out pages-dist
 
       - name: Stage locally served CC0 ground photo materials (offline fallback retained)
+        if: steps.scope.outputs.studio != 'true'
         run: python3 scripts/prepare-arena-ground-photos.py
+      - name: Confirm delta retains required baseline assets and changed runtime files
+        if: steps.scope.outputs.studio == 'true'
+        run: |
+          test -s pages-dist/assets/generated/neutral-face-v120.glb
+          test -s pages-dist/assets/generated/neutral-face-v121.glb
+          test -s pages-dist/assets/arena-ground/manifest.json
+          test -s pages-dist/assets/equipment-studio/steel_sword.glb
+          while IFS= read -r p; do
+            case "$p" in src/*.js|src/*.mjs|assets/equipment-studio/*.glb) cmp "$p" "pages-dist/$p";; esac
+          done < /tmp/pages-changed-paths
       - name: Stamp GLB viewer and stage a version-specific cache-bypass route
         shell: bash
         run: |
@@ -394,6 +430,7 @@ jobs:
           print('GLB viewer staged:',version,os.environ['GITHUB_SHA'])
           PY
       - name: Retrieve R53 review-only male candidate artifact
+        if: steps.scope.outputs.studio != 'true'
         id: r53_review_download
         continue-on-error: true
         uses: actions/download-artifact@v4
@@ -403,7 +440,7 @@ jobs:
           github-token: ${{ github.token }}
           path: /tmp/r53-male-review
       - name: Verify and stage isolated R53 review files
-        if: steps.r53_review_download.outcome == 'success'
+        if: steps.r53_review_download.outcome == 'success' && steps.scope.outputs.studio != 'true'
         continue-on-error: true
         run: |
           python3 - <<'PY'
@@ -438,12 +475,14 @@ jobs:
           print('R53 review-only assets staged; no production character adoption')
           PY
       - name: Verify R53 shared female ZIP loader
+        if: steps.scope.outputs.studio != 'true'
         run: |
           node --check src/r53-female-pack.mjs
           node qa/r53-female-pack.test.mjs
           test -s pages-dist/src/r53-female-pack.mjs
           test -s pages-dist/r53-expression-review.html
       - name: Retrieve R53 expression-study models
+        if: steps.scope.outputs.studio != 'true'
         id: r53_expression_download
         continue-on-error: true
         uses: actions/download-artifact@v4
@@ -453,7 +492,7 @@ jobs:
           github-token: ${{ github.token }}
           path: /tmp/r53-expression
       - name: Verify and stage isolated expression-study GLBs
-        if: steps.r53_expression_download.outcome == 'success'
+        if: steps.r53_expression_download.outcome == 'success' && steps.scope.outputs.studio != 'true'
         continue-on-error: true
         run: |
           python3 - <<'PY'
@@ -482,8 +521,10 @@ jobs:
           print('R53 expression-study preview staged, not production assets')
           PY
       - name: Import verified open-licensed wig GLBs from public MakeHuman source
+        if: steps.scope.outputs.studio != 'true'
         run: python3 scripts/import-cc0-wigs.py --out pages-dist/assets/wigs/cc0
       - name: Verify new wig-only studio and CC0 source models are in the public artifact
+        if: steps.scope.outputs.studio != 'true'
         run: |
           test -s pages-dist/wig-studio.html
           test -s pages-dist/src/wig-glb-fit-v1.js
@@ -493,6 +534,7 @@ jobs:
           test -s pages-dist/assets/wigs/cc0/hair_ponytail01.glb
           node --test qa/wig-glb-import.test.mjs
       - name: Require baked neutral v120 GLB and preview in published Pages artifact
+        if: steps.scope.outputs.studio != 'true'
         run: |
           test -s pages-dist/face-neutral-v120.html
           test -s pages-dist/assets/generated/neutral-face-v120.glb
@@ -509,6 +551,7 @@ jobs:
           print('PASS baked v120 neutral face:',len(blob),'bytes')
           PY
       - name: Require v121 skinhead PBR face and its preview in the Pages artifact
+        if: steps.scope.outputs.studio != 'true'
         run: |
           test -s pages-dist/face-neutral-v121.html
           test -s pages-dist/face-v121-parametric-sliders.js
@@ -602,6 +645,7 @@ jobs:
       # Preview is deliberately isolated from the production v121 model.
       # It is built from the WIP PR branch only during Pages packaging.
       - name: Check out unmerged v121 rebuild for isolated review
+        if: steps.scope.outputs.studio != 'true'
         uses: actions/checkout@v5
         with:
           ref: fix/v121-rebuild-neck-bust-lips-20261123
@@ -615,6 +659,7 @@ jobs:
             face-v121-makeup-presets.js
           sparse-checkout-cone-mode: false
       - name: Bake and stage unmerged female v121 3D model review page
+        if: steps.scope.outputs.studio != 'true'
         working-directory: _preview_v121_source
         run: |
           mkdir -p assets/generated
@@ -655,6 +700,7 @@ jobs:
           print('WIP face model preview packaged at preview/face-v121-wip/ from', sha, 'GLB bytes:', len(blob))
           PY
       - name: Validate batch center and PR preview are shipped in the same Pages artifact
+        if: steps.scope.outputs.studio != 'true'
         id: qa_13
         # Owner permits deployment despite QA failure; leave the outcome visible.
         continue-on-error: true
@@ -662,6 +708,7 @@ jobs:
           node --test qa/pages-batch-center-live-parity.test.mjs
           node --test qa/batch-main-pages-parity.test.mjs
       - name: Verify published world map contains the 12 named regions (no stale lock overlay)
+        if: steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -675,12 +722,13 @@ jobs:
           fi
           echo "PASS: release archive contains the refreshed 12-region map"
       - name: Require same latest provisional artwork in game, chapter review and deployed release
+        if: steps.scope.outputs.studio != 'true'
         id: qa_14
         # Owner permits deployment despite QA failure; leave the outcome visible.
         continue-on-error: true
         run: node qa/pages-story-live-parity.test.mjs
       - name: Record tolerated quality-test failures before publishing
-        if: always()
+        if: always() && steps.scope.outputs.studio != 'true'
         env:
           QA_0: ${{ steps.qa_0.outcome }}
           QA_1: ${{ steps.qa_1.outcome }}
@@ -752,24 +800,28 @@ jobs:
           done
       # Isolated review only: do not overwrite live models or game source.
       - uses: actions/download-artifact@v4
+        if: steps.scope.outputs.studio != 'true'
         with:
           pattern: r53-hero-master-head-commander-*
           run-id: 45762954201
           github-token: ${{ github.token }}
           path: /tmp/r53hero/new
       - uses: actions/download-artifact@v4
+        if: steps.scope.outputs.studio != 'true'
         with:
           pattern: r53-hero-master-head-commander-*
           run-id: 45759294848
           github-token: ${{ github.token }}
           path: /tmp/r53hero/previous
       - uses: actions/download-artifact@v4
+        if: steps.scope.outputs.studio != 'true'
         with:
           pattern: r53-hero-anatomy-commander-*
           run-id: 45746728837
           github-token: ${{ github.token }}
           path: /tmp/r53hero/old
       - name: Stage actual hero comparison renders and isolated mobile 3D viewer
+        if: steps.scope.outputs.studio != 'true'
         run: |
           python3 scripts/r53-hero-online-pack.py /tmp/r53hero pages-dist/preview/r53-hero
           npm install --prefix /tmp/r53hero-deps --no-save --package-lock=false three@0.180.0
@@ -779,6 +831,7 @@ jobs:
           python3 -m http.server 8768 --bind 127.0.0.1 --directory pages-dist >/tmp/r53hero-http.log 2>&1 &
           node qa/r53-hero-online.cjs
       - uses: actions/configure-pages@v6
+        if: steps.scope.outputs.studio != 'true'
       # A re-run must not upload a second artifact with the same name.
       # Use a different name for each run attempt, not only each run ID.
       - uses: actions/upload-pages-artifact@v5
@@ -786,6 +839,7 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: pages-dist
           include-hidden-files: true
+          retention-days: 7
       # Pages artifact metadata can lag immediately after a successful
       # upload, so deploy-pages@v5 may see zero files. A retry of the
       # SAME run creates duplicate github-pages artifacts and fails too.
@@ -848,7 +902,7 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify live v121 v25 GLB and HTML match the packaged build
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -869,7 +923,7 @@ jobs:
           exit 1
 
       - name: Verify public Pages actually serves the refreshed world map
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -893,7 +947,7 @@ jobs:
           exit 1
 
       - name: Verify publicly served tactical page has the latest camera controls
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -914,7 +968,7 @@ jobs:
           exit 1
 
       - name: Verify public batch center and PR preview are the latest deployment (HTTP 403 guard)
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -940,7 +994,7 @@ jobs:
           exit 1
 
       - name: Confirm v119 dual-gender face is public alongside v116 gestures and v117 baseline
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1011,7 +1065,7 @@ jobs:
           exit 1
 
       - name: Verify publicly accessible R53 hero review and exact image bytes
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
