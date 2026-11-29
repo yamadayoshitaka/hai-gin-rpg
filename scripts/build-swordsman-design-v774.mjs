@@ -30,8 +30,8 @@ function rim(name,row,arc,center,material=1,r=.012){const [y,x,z,d=0]=row;return
 function badge(name,x,y,z,r,material=5,n=12){return tube(name,Array.from({length:n+1},(_,i)=>[x+r*Math.cos(TAU*i/n),y+r*Math.sin(TAU*i/n),z]),r*.25,material,8)}
 function blade(d,L){const m=part('blade_forged_core',0),xy=d.form==='diamond'?[[1,0],[0,1],[-1,0],[0,-1]]:d.form==='hex'?[[1,0],[.48,1],[-.48,1],[-1,0],[-.48,-1],[.48,-1]]:Array.from({length:12},(_,i)=>[Math.cos(TAU*i/12),Math.sin(TAU*i/12)]),n=xy.length;
  // Separate hard facet strips; one surface per facet, not a paper plane.
- for(let i=0;i<n;i++){const start=m.p.length/3;for(const [u,w,t] of d.stations)for(const k of [i,(i+1)%n])add(m,xy[k][0]*w/1000,.075+u*L,xy[k][1]*t/1000);for(let j=0;j<d.stations.length-1;j++){const a=start+j*2;quad(m,a,a+1,a+3,a+2)}}
- for(const end of [0,d.stations.length-1]){const [u,w,t]=d.stations[end],y=.075+u*L,center=add(m,0,y,0),start=m.p.length/3;for(const [x,z] of xy)add(m,x*w/1000,y,z*t/1000);for(let i=0;i<n;i++)m.idx.push(center,start+(end?i:(i+1)%n),start+(end?(i+1)%n:i))}
+ for(let i=0;i<n;i++){const start=m.p.length/3;for(const [u,w,t] of d.stations)for(const k of [i,(i+1)%n])add(m,xy[k][0]*w/1000,.075+u*L,xy[k][1]*t/1000);for(let j=0;j<d.stations.length-1;j++){const a=start+j*2;quad(m,a,a+2,a+3,a+1)}}
+ for(const end of [0,d.stations.length-1]){const [u,w,t]=d.stations[end],y=.075+u*L,center=add(m,0,y,0),start=m.p.length/3;for(const [x,z] of xy)add(m,x*w/1000,y,z*t/1000);for(let i=0;i<n;i++)m.idx.push(center,start+(end?(i+1)%n:i),start+(end?i:(i+1)%n))}
  return m;
 }
 const guardPaths={straight:[[0,.058],[.04,.058],[.085,.058]],block:[[0,.058],[.05,.060],[.10,.068]],swept:[[0,.058],[.046,.067],[.085,.094],[.098,.115]],wing:[[0,.058],[.041,.050],[.081,.074],[.12,.119]],basket:[[0,.058],[.055,.067],[.078,.085],[.052,.014],[.022,-.045]],hooked:[[0,.058],[.055,.077],[.082,.10],[.088,.075]],cross:[[0,.058],[.048,.059],[.085,.066],[.111,.093]]};
