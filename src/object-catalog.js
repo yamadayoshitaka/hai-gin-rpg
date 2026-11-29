@@ -3,11 +3,13 @@ import {makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena745'
 import {tuneWorldQualityMaterial} from './world-quality-pbr.js';
 import {BATTLE_BRIDGE_WIDTH_CELLS,BATTLE_BRIDGE_HALF_WIDTH_CELLS} from './battle-wide-bridge-clearance.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=arena752';
 import {roofAccessPlan} from './building-floor-navigation.js';
 
 
 const _cottageTextureCache=new Map();
+function propBox(w,h,d){const r=Math.min(.025,Math.min(w,h,d)*.13);return r>.004?new RoundedBoxGeometry(w,h,d,1,r):new THREE.BoxGeometry(w,h,d)}
 function cottageSurface(type){
  if(_cottageTextureCache.has(type))return _cottageTextureCache.get(type);
  const N=1024,paint=document.createElement('canvas'),height=document.createElement('canvas');
@@ -89,6 +91,8 @@ function cottageSurface(type){
 
 // Poly Haven CC0 photo-scanned maps. Browser downloads them on demand; the
 // procedural material remains visible if the network/CDN is unavailable.
+const _localStonePhoto=new Map();
+function localStonePhoto(){const available=(document.querySelector('meta[name="arena-photo-ground"]')?.content||'').split(',');if(!available.includes('cobblestone_floor_001'))return null;const id='cobblestone_floor_001';if(!_localStonePhoto.has(id)){const loader=new THREE.TextureLoader(),load=(ch,srgb)=>new Promise(resolve=>loader.load(new URL('assets/arena-ground/'+id+'-'+ch+'.webp',document.baseURI).href,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;resolve(t)},undefined,()=>resolve(null)));_localStonePhoto.set(id,Promise.all([load('color',true),load('surface',false)]).then(([map,roughness])=>({map,normal:null,roughness})));}return _localStonePhoto.get(id)}
 const COTTAGE_PHOTO_ASSETS={
  stone:'large_sandstone_blocks_01',
  roof:'stone_wall_02',
@@ -96,6 +100,7 @@ const COTTAGE_PHOTO_ASSETS={
 };
 const _cottagePhotoCache=new Map();
 function cottagePhotoSurface(type){
+ if(type==='stone'){const local=localStonePhoto();if(local)return local}
  if(_cottagePhotoCache.has(type))return _cottagePhotoCache.get(type);
  const id=COTTAGE_PHOTO_ASSETS[type];if(!id)return null;
  const base='https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/'+id+'/'+id+'_';
@@ -368,7 +373,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
   const cloth=new THREE.MeshStandardMaterial({color:0x9b4d41,roughness:1,side:THREE.DoubleSide});
   const water=new THREE.MeshStandardMaterial({color:0x5baac4,metalness:.15,roughness:.24,transparent:true,opacity:.85});
   const light=new THREE.MeshStandardMaterial({color:0xffc877,emissive:0xf6a43c,emissiveIntensity:1.2});
-  const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m);return m};
+  const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(c<=1.05?propBox(w,h,d):new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m);return m};
   // Reusable streetscape assets, authored once in the catalog.
   const c=cellSize;
   if(id==='rice_paddy_001'||id==='vegetable_field_001'){
@@ -443,7 +448,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
    }
   }
   if(id==='town_crate_001'){
-   box(.95*c,.85*c,.95*c,0,.43*c,0,wood);
+   if(c<=1.05){for(let i=0;i<5;i++){const x=(i-2)*.183*c;box(.177*c,.82*c,.045*c,x,.43*c,-.453*c,wood);box(.177*c,.82*c,.045*c,x,.43*c,.453*c,wood);box(.177*c,.046*c,.90*c,x,.851*c,0,wood);const z=(i-2)*.183*c;box(.045*c,.82*c,.177*c,-.453*c,.43*c,z,wood);box(.045*c,.82*c,.177*c,.453*c,.43*c,z,wood)}box(.88*c,.07*c,.88*c,0,.05*c,0,wood)}else box(.95*c,.85*c,.95*c,0,.43*c,0,wood);
    for(const x of [-.41,.41])box(.09*c,.85*c,.95*c,x*c,.43*c,0,wood);
    for(const z of [-.42,.42])box(.95*c,.105*c,.09*c,0,.76*c,z*c,wood);
    // Braces are actual inclined beams; iron pegs register the timber joints.
