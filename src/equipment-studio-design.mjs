@@ -34,3 +34,20 @@ export const FIT_PROFILES=Object.freeze({chest:[[0,.42,.64],[.08,.65,.78],[.19,.
 
 // Ornament budget: modest relief, no spikes, no change to combat stats. Each style is independent.
 export const ARMOR_ORNAMENTS=Object.freeze({plate:{motif:'wing',level:3,metal:0xb7a17b,cloth:0x26364d},leather:{motif:'leaf',level:1,metal:0xa18a65,cloth:0x554333},recruit_armor:{motif:'leaf',level:1},infantry_armor:{motif:'bar',level:1},fortress_armor:{motif:'tower',level:2},knight_armor:{motif:'cross',level:2},royal_armor:{motif:'crown',level:3},heavy_armor:{motif:'bar',level:2},mobile_armor:{motif:'wing',level:1},azure_armor:{motif:'crystal',level:3},ancient_armor:{motif:'sun',level:3},silver_regalia_armor:{motif:'wing',level:3}});
+
+// v7.7.7: measured foot and pelvis-fitted hanging panels, derived from the original silver plate rig.
+// cloth length relative to neck-to-hip span, front/back/side; width factor; boot plate count.
+export const LOWER_ARMOR=Object.freeze({
+ plate:{lengths:[.86,1.22,1.12],width:1,plates:6,cloth:0x26364d,trim:0xb09b75},
+ leather:{lengths:[.48,.64,.55],width:.77,plates:0,cloth:0x594437,trim:0xa98a64},
+ recruit_armor:{lengths:[.43,.58,.42],width:.70,plates:0,cloth:0x685344,trim:0xb69b76},
+ infantry_armor:{lengths:[.65,.85,.70],width:.84,plates:3,cloth:0x3b454d,trim:0x9b896c},
+ fortress_armor:{lengths:[.67,.85,.64],width:.95,plates:5,cloth:0x384044,trim:0xa5a091},
+ knight_armor:{lengths:[.85,1.05,.95],width:1,plates:5,cloth:0x253b55,trim:0xb49b71},
+ royal_armor:{lengths:[1.05,1.25,1.13],width:1.05,plates:5,cloth:0x612d3a,trim:0xd7b76b},
+ heavy_armor:{lengths:[.70,.88,.72],width:1,plates:6,cloth:0x333a43,trim:0x999da5},
+ mobile_armor:{lengths:[.43,.58,.45],width:.68,plates:0,cloth:0x2f4450,trim:0x849ba7},
+ azure_armor:{lengths:[.83,1.08,.93],width:.94,plates:5,cloth:0x284e78,trim:0xb1cce3},
+ ancient_armor:{lengths:[1.00,1.22,1.08],width:1.04,plates:6,cloth:0x4a3430,trim:0xb69558},
+ silver_regalia_armor:{lengths:[.98,1.22,1.12],width:1.06,plates:6,cloth:0x263449,trim:0xe1d6ba}
+});
