@@ -1,3 +1,4 @@
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createSpiralStairPlan} from './spiral-staircase.js';
 import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.2';
 import {resolveBuildingEntryDoor} from './building-entry-locks.js';
@@ -270,8 +271,8 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
    else if(part.shape==='sphere'){
     geo=new THREE.SphereGeometry(part.width*.5,12,8);
     geo.scale(1,part.height/part.width,part.depth/part.width);
-   }else if(structure.cellSize<=1.05&&/pillar|column/.test(part.name)&&part.width>=.32&&part.height>part.width*2){const r=part.width*.5,hh=part.height*.5;geo=new THREE.LatheGeometry([[-hh,r],[-hh+.08,r],[-hh+.12,r*.83],[hh-.14,r*.79],[hh-.10,r],[hh,r]].map(([y,x])=>new THREE.Vector2(x,y)),16);geo.scale(1,1,part.depth/part.width)}else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
-   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));uv.setXY(i,(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);if(structure.cellSize<=1.05&&geo.index){const non=geo.toNonIndexed();geo.dispose();geo=non;}
+   }else if(structure.cellSize<=1.05&&/pillar|column/.test(part.name)&&part.width>=.32&&part.height>part.width*2){const r=part.width*.5,hh=part.height*.5;geo=new THREE.LatheGeometry([[-hh,r],[-hh+.08,r],[-hh+.12,r*.83],[hh-.14,r*.79],[hh-.10,r],[hh,r]].map(([y,x])=>new THREE.Vector2(x,y)),16);geo.scale(1,1,part.depth/part.width)}else if(structure.cellSize<=1.05&&/wood|timber/.test(part.material)&&/table|chair|bench|cabinet|shelf|bed|desk|rack/.test(part.name)){const radius=Math.min(.035,Math.min(part.width,part.height,part.depth)*.13);geo=new RoundedBoxGeometry(part.width,part.height,part.depth,2,radius)}else geo=new THREE.BoxGeometry(part.width,part.height,part.depth);
+   if(structure.cellSize<=1.05){const uv=geo.getAttribute('uv'),pos=geo.getAttribute('position'),norm=geo.getAttribute('normal');if(uv&&pos&&norm&&['stone','marble','plaster','wood','timber'].includes(part.material)){for(let i=0;i<uv.count;i++){const ax=Math.abs(norm.getX(i)),ay=Math.abs(norm.getY(i));const vertical=/wood|timber/.test(part.material)&&part.height>Math.max(part.width,part.depth);const u=(ax>.7?pos.getZ(i)+part.z:pos.getX(i)+part.x)/1.1,v=(ay>.7?pos.getZ(i)+part.z:pos.getY(i)+part.y)/1.1;uv.setXY(i,vertical?v:u,vertical?u:v)}uv.needsUpdate=true}}geo.translate(part.x,part.y,part.z);if(structure.cellSize<=1.05&&geo.index){const non=geo.toNonIndexed();geo.dispose();geo=non;}
    if(!batches.has(part.material))batches.set(part.material,[]);
    batches.get(part.material).push(geo);
   }
