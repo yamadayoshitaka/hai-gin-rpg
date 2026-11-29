@@ -1,8 +1,8 @@
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {SWORD_DESIGNS,ARMOR_DESIGNS,ARMOR_SLOTS,FIT_PROFILES,MOUNT_CONTRACT} from '../src/equipment-studio-design.mjs';
+import {SWORD_DESIGNS,ARMOR_DESIGNS,ARMOR_SLOTS,FIT_PROFILES,MOUNT_CONTRACT,ARMOR_ORNAMENTS} from '../src/equipment-studio-design.mjs';
 import {WEAPONS,OUTFITS} from '../src/equipment-studio-catalog.mjs';
-const PI=Math.PI,TAU=2*PI,dir='assets/equipment-studio',report={version:'7.7.4-design-1',units:{weapon:'m',armor:'normalized anatomical segment'},mounts:MOUNT_CONTRACT,assets:[]};
+const PI=Math.PI,TAU=2*PI,dir='assets/equipment-studio',report={version:'7.7.6-ornament-1',units:{weapon:'m',armor:'normalized anatomical segment'},mounts:MOUNT_CONTRACT,assets:[]};
 mkdirSync(dir,{recursive:true});
 const rgb=h=>[16,8,0].map(s=>{const n=((h>>s)&255)/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4}).concat(1);
 const mat=(name,color,metallicFactor,roughnessFactor)=>({name,pbrMetallicRoughness:{baseColorFactor:rgb(color),metallicFactor,roughnessFactor}});
@@ -72,6 +72,25 @@ function armorParts(slot,d){const parts=[],soft=d.construction==='leather',t=d.t
  for(let j=0;j<d.rivets;j++){const u=.16+.58*(j%Math.ceil(d.rivets/2))/Math.max(1,Math.ceil(d.rivets/2)-1),[rx,rz]=profile(slot,u),sign=j%2?1:-1,x=sign*(rx+t)*.50,z=(rz+t)*.866+d.ridge*.22;parts.push(badge('rivet_'+j,x,-u,z,.014,5,8))}
  return parts;
 }
+// Decorative pieces are merged into at most three material batches per slot.
+function ornamentParts(slot,d,o){
+ const level=o.level, t=d.thickness, ridge=d.ridge, pieces=[], rr=.008+level*.0015;
+ const point=(u,a,extra=0)=>{const [rx,rz]=profile(slot,u),front=Math.max(0,Math.cos(a));return [(rx+t+extra)*Math.sin(a),-u,(rz+t+extra)*Math.cos(a)+ridge*front**8]};
+ const line=(name,coords,mat=1,r=rr)=>pieces.push(tube('ornament_'+name,coords.map(([u,a,x=0])=>point(u,a,.018+x)),r,mat,6));
+ const lo=slot==='chest'?Math.max(.18,d.shell[0]+.03):.22,hi=slot==='chest'?Math.min(.64,d.shell[1]-.04):slot==='shoulder'?.43:.61;
+ for(const sign of [-1,1]){
+  line('rolled_fillet_'+sign,Array.from({length:13},(_,i)=>{const u=lo+(hi-lo)*i/12;return [u,sign*(.48+.18*Math.sin(PI*i/12))]}));
+  for(let j=0;j<level;j++){const u=lo+(hi-lo)*(.25+.5*j/Math.max(1,level-1));line('leaf_relief_'+sign+'_'+j,[[u-.035,sign*.48],[u-.014,sign*.31],[u+.027,sign*.42]],1,rr*.70)}
+  if(slot==='waist'||slot==='boot'||slot==='bracer'){const u=.31;line('buckle_'+sign,[[u-.045,sign*.52],[u-.045,sign*.73],[u+.045,sign*.73],[u+.045,sign*.52],[u-.045,sign*.52]],1,rr);line('buckle_pin_'+sign,[[u,sign*.52],[u,sign*.73]],1,rr*.7)}
+ }
+ const motifs={leaf:[[-.12,0],[0,-.07],[.12,0],[0,.07],[-.12,0]],bar:[[-.14,-.025],[.14,-.025],[.14,.025],[-.14,.025],[-.14,-.025]],tower:[[-.13,.07],[-.13,-.06],[-.07,-.06],[-.07,-.10],[.07,-.10],[.07,-.06],[.13,-.06],[.13,.07],[-.13,.07]],cross:[[0,-.10],[0,.10],[0,0],[-.13,0],[.13,0]],crown:[[-.17,.06],[-.17,-.07],[-.08,-.01],[0,-.10],[.08,-.01],[.17,-.07],[.17,.06],[-.17,.06]],wing:[[-.2,-.07],[-.10,.02],[0,.08],[.10,.02],[.2,-.07],[.08,-.015],[0,.04],[-.08,-.015],[-.2,-.07]],crystal:[[0,-.11],[.14,0],[0,.11],[-.14,0],[0,-.11]],sun:Array.from({length:17},(_,i)=>[.13*Math.cos(TAU*i/16),.085*Math.sin(TAU*i/16)])};
+ if(['chest','waist','shoulder','greave'].includes(slot)){const mid=(lo+hi)/2,scale=slot==='chest'?1:.70;line('crest_'+o.motif,motifs[o.motif].map(([a,u])=>[mid+u*scale,a*scale,.012]),1,rr);if(level>=2)line('crest_frame',Array.from({length:25},(_,i)=>[mid+.10*scale*Math.sin(TAU*i/24),.23*scale*Math.cos(TAU*i/24),.006]),1,rr*.65)}
+ if(slot==='waist'){const a=.36,b=.53,[x,z]=profile(slot,a);pieces.push(loft('ornament_belt_keeper',rows(slot,a,b,t+.023,7),2,16,.20,.014,0,.85));line('keeper_rim',[[a,.65],[a,1.05],[b,1.05],[b,.65],[a,.65]],1,rr*.8)}
+ if(slot==='thigh'&&level>1){for(const sign of [-1,1])line('skirt_stitch_'+sign,[[.36,sign*.25],[.47,sign*.25],[.58,sign*.25],[.69,sign*.25]],1,rr*.60)}
+ if(slot==='gauntlet')line('knuckle_crest',[[.56,-.35],[.51,-.18],[.56,0],[.51,.18],[.56,.35]],1,rr*.75);
+ const groups=new Map();for(const p of pieces){let b=groups.get(p.mat);if(!b){b=part('ornament_batch_'+p.mat,p.mat);groups.set(p.mat,b)}const base=b.p.length/3;b.p.push(...p.p);b.idx.push(...p.idx.map(i=>i+base))}
+ return [...groups.values()];
+}
 function normals(m){const n=new Float32Array(m.p.length);for(let i=0;i<m.idx.length;i+=3){const [a,b,c]=m.idx.slice(i,i+3).map(x=>x*3),u=[0,1,2].map(k=>m.p[b+k]-m.p[a+k]),v=[0,1,2].map(k=>m.p[c+k]-m.p[a+k]),q=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];for(const j of [a,b,c])for(let k=0;k<3;k++)n[j+k]+=q[k]}for(let i=0;i<n.length;i+=3){const l=Math.hypot(n[i],n[i+1],n[i+2]);if(l>1e-12){for(let k=0;k<3;k++)n[i+k]/=l}else n[i+1]=1}return n}
 function glb(parts,materials,design){let buffers=[],views=[],accessors=[],meshes=[],nodes=[],offset=0;
  const push=(arr,type,ct,target)=>{const b=Buffer.from(arr.buffer,arr.byteOffset,arr.byteLength),pad=(4-offset%4)%4;if(pad){buffers.push(Buffer.alloc(pad));offset+=pad}const view=views.length;views.push({buffer:0,byteOffset:offset,byteLength:b.length,target});buffers.push(b);offset+=b.length;const k=type==='SCALAR'?1:3,min=Array(k).fill(Infinity),max=Array(k).fill(-Infinity);for(let i=0;i<arr.length;i++){min[i%k]=Math.min(min[i%k],arr[i]);max[i%k]=Math.max(max[i%k],arr[i])}const id=accessors.length;accessors.push({bufferView:view,componentType:ct,count:arr.length/k,type,min,max});return id};
@@ -80,6 +99,8 @@ function glb(parts,materials,design){let buffers=[],views=[],accessors=[],meshes
 }
 function write(id,parts,materials,design){const data=glb(parts,materials,design);writeFileSync(dir+'/'+id+'.glb',data);report.assets.push({id,parts:parts.length,triangles:parts.reduce((a,m)=>a+m.idx.length/3,0),bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')});}
 for(const [id,d] of Object.entries(SWORD_DESIGNS)){const w=WEAPONS[id],colors=palette(w.shape[4],w.shape[5],w.shape[6]);write(id,swordParts(id,d,w),colors,{id,kind:'sword',design:d,bladeTip:.075+.715*w.shape[0],stats:{attack:w.attack,magic:w.magic,element:w.element,weight:w.weight}});write(id+'_scabbard',scabbardParts(d,w),colors,{id,kind:'scabbard',design:d})}
-for(const [id,d] of Object.entries(ARMOR_DESIGNS)){const a=OUTFITS[id],colors=palette(a.style[1],a.style[2],a.style[0]==='leather'?a.style[1]:0x342d28,d.construction==='leather');for(const slot of ARMOR_SLOTS)write(id+'_'+slot,armorParts(slot,d),colors,{id,slot,kind:'armor',design:d,mount:MOUNT_CONTRACT[slot],stats:{defense:a.defense,magicDefense:a.magicDefense,resist:a.resist,weight:a.weight}})}
+for(const [id,d] of Object.entries(ARMOR_DESIGNS)){const a=OUTFITS[id],colors=palette(a.style[1],a.style[2],a.style[0]==='leather'?a.style[1]:0x342d28,d.construction==='leather');for(const slot of ARMOR_SLOTS)write(id+'_'+slot,[...armorParts(slot,d),...ornamentParts(slot,d,ARMOR_ORNAMENTS[id])],colors,{id,slot,kind:'armor',ornaments:ARMOR_ORNAMENTS[id],design:d,mount:MOUNT_CONTRACT[slot],stats:{defense:a.defense,magicDefense:a.magicDefense,resist:a.resist,weight:a.weight}})}
+// Legacy ornament layers: leave original armor GLBs byte-for-byte intact.
+for(const id of ['plate','leather']){const o=ARMOR_ORNAMENTS[id],d={construction:id==='leather'?'leather':'plate',thickness:id==='leather'?.025:.035,ridge:0,shell:[.10,.90]},colors=palette(id==='leather'?0x68432c:0x81858a,o.metal,o.cloth);for(const slot of ARMOR_SLOTS)write(id+'_ornament_'+slot,ornamentParts(slot,d,o),colors,{id,slot,kind:'ornament',ornaments:o,mount:MOUNT_CONTRACT[slot]})}
 for(const id of ['steel_sword','training_sword','chest','waist','shoulder','bracer','thigh','greave','boot','scabbard','gauntlet']){const b=readFileSync(dir+'/'+id+'.glb');report.assets.push({id,legacy:true,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}
 writeFileSync(dir+'/design-v774-manifest.json',JSON.stringify(report,null,2));console.log('Generated',report.assets.filter(x=>!x.legacy).length,'authored GLBs; retained',report.assets.filter(x=>x.legacy).length,'original GLBs');
