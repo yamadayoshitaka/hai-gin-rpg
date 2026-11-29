@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {PRIORITY_SIX} from './cast-priority-face-design-v780.mjs';
+import {createPriorityHead} from './cast-priority-face-model-v780.js';
 import {CAST_FACE_DESIGNS,CAST_FACE_SOURCE,CAST_FACE_MORPHS} from './cast-face-design-v779.mjs';
 import {CAST_WARDROBES} from './equipment-studio-design.mjs';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -65,6 +67,7 @@ function browMeshes(root,skin,d){const p=skin.geometry.attributes.position;
  }
 }
 export async function createCastHead(loader,id){
+ if(PRIORITY_SIX[id])return createPriorityHead(loader,id);
  const d=CAST_FACE_DESIGNS[id],p=CAST_WARDROBES[id];if(!d||!p)throw Error('unknown cast '+id);
  const donor=await source(loader);donor.updateMatrixWorld(true);const nodes=[];donor.traverse(o=>{if(o.isMesh)nodes.push(o)});const sourceSkin=nodes.find(o=>o.morphTargetDictionary?.JawWidth!==undefined);if(!sourceSkin)throw Error('anatomical face donor not available');
  const root=new T.Group();root.name=id+'_FACE_CANDIDATE_V779';const faceGroup=new T.Group();faceGroup.name='R8_SKIN';root.add(faceGroup);

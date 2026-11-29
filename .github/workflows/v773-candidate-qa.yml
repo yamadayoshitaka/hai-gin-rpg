@@ -1,7 +1,7 @@
 name: v7.7.3 Candidate QA
 on:
   push:
-    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces]
+    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces, v7.8.0-priority-six-v121]
   workflow_dispatch:
 concurrency:
   group: v773-candidate-${{ github.ref }}
@@ -32,6 +32,12 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
           npx playwright install --with-deps chromium
+      - name: Reconstruct v121 v28 native face source for priority six
+        if: github.ref_name == 'v7.8.0-priority-six-v121'
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 scripts/build-neutral-face-v120.py
+          python3 scripts/build-neutral-face-v121.py
       - name: Generate independent equipment GLBs from design ledger
         if: github.ref_name == 'v7.7.4-swordsman-equipment' || github.ref_name == 'v7.7.6-armor-ornaments'
         run: node scripts/build-swordsman-design-v774.mjs
@@ -85,6 +91,7 @@ jobs:
           node qa/swordsman-arena-v64.cjs
           if [ "$GITHUB_REF_NAME" = v7.7.8-character-wardrobe ]; then node qa/cast-wardrobe-v778.cjs; fi
           if [ "$GITHUB_REF_NAME" = v7.7.9-cast-faces ]; then CAST_FACE_QA=1 node qa/cast-wardrobe-v778.cjs; fi
+          if [ "$GITHUB_REF_NAME" = v7.8.0-priority-six-v121 ]; then node qa/cast-priority-six-v780.cjs; fi
       - name: Archive generated 22 character rig GLBs
         if: github.ref_name == 'v7.7.8-character-wardrobe'
         uses: actions/upload-artifact@v4
@@ -99,6 +106,13 @@ jobs:
           name: cast-faces-v779
           path: cast-faces-v779/
           if-no-files-found: error
+      - name: Archive priority six GLBs and actual render evidence
+        if: always() && github.ref_name == 'v7.8.0-priority-six-v121'
+        uses: actions/upload-artifact@v4
+        with:
+          name: priority-six-v780
+          path: priority-six-v780/
+          if-no-files-found: warn
       - name: Save validated generated GLBs to equipment candidate branch
         if: github.ref_name == 'v7.7.4-swordsman-equipment' || github.ref_name == 'v7.7.6-armor-ornaments'
         run: |
