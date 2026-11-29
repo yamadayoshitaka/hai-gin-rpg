@@ -636,10 +636,16 @@ export function createObjectById(id,{cellSize=2.2}={}){
    for(let i=0;i<8;i++)box(.54*cellSize,.12*cellSize,3.6*cellSize,(i-3.5)*.56*cellSize,3.1*cellSize,0,i%2?cloth:stone);
    for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.22*cellSize,6,4),new THREE.MeshStandardMaterial({color:i%2?0xb78a46:0x65944a}));m.position.set(((i%3)-1)*.8*cellSize,1.8*cellSize,(Math.floor(i/3)-1)*.6*cellSize);root.add(m)}
   }else if(id==='street_lamp_001'){
-   box(.24*cellSize,4.2*cellSize,.24*cellSize,0,2.1*cellSize,0,iron);
-   box(1.1*cellSize,.18*cellSize,1.1*cellSize,0,4.3*cellSize,0,iron);
-   const lantern=new THREE.Mesh(new THREE.SphereGeometry(.43*cellSize,12,8),light.clone());lantern.name='street_lamp_bulb';lantern.position.y=4.65*cellSize;root.add(lantern);
-   box(.95*cellSize,.17*cellSize,.95*cellSize,0,5.13*cellSize,0,iron);
+   const metal=new THREE.MeshStandardMaterial({color:0x303b39,metalness:.78,roughness:.42}),brass=new THREE.MeshStandardMaterial({color:0x89734c,metalness:.75,roughness:.38}),glass=new THREE.MeshStandardMaterial({color:0xdabf8d,roughness:.23,metalness:.05,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide}),flame=new THREE.MeshStandardMaterial({color:0xffdf9b,emissive:0xffaf46,emissiveIntensity:1.6,roughness:.45});
+   const mesh=(g,m,x,y,z,name)=>{const o=new THREE.Mesh(g,m);o.position.set(x*c,y*c,z*c);o.name=name;o.castShadow=m!==glass;root.add(o);return o};
+   const lathe=(points,m,name)=>mesh(new THREE.LatheGeometry(points.map(([r,y])=>new THREE.Vector2(r*c,y*c)),16),m,0,0,0,name);
+   lathe([[.34,0],[.34,.07],[.30,.12],[.23,.16],[.19,.23],[.16,.32],[.12,.48],[.105,.75],[.075,3.13],[.13,3.21],[.16,3.31]],metal,'cast_iron_fluted_post');
+   for(const y of [.17,.34,.72,3.12,3.25])mesh(new THREE.CylinderGeometry(.15*c,.15*c,.045*c,16),brass,0,y,0,'cast_brass_collar');
+   lathe([[.13,3.27],[.27,3.37],[.28,3.43],[.21,3.49]],metal,'lantern_lower_gallery');
+   for(let n=0;n<6;n++){const a=n*Math.PI/3,b=a+Math.PI/3;const x=Math.cos(a),z=Math.sin(a),xx=Math.cos(b),zz=Math.sin(b);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([x*.23,3.46,z*.23,xx*.23,3.46,zz*.23,xx*.34,4.08,zz*.34,x*.34,4.08,z*.34].map(v=>v*c),3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();mesh(g,glass,0,0,0,'glazed_lantern_panel');const lo=new THREE.Vector3(x*.23,3.46,z*.23),hi=new THREE.Vector3(x*.34,4.08,z*.34),d=hi.clone().sub(lo),mid=lo.clone().add(hi).multiplyScalar(.5);const bar=mesh(new THREE.CylinderGeometry(.018*c,.018*c,d.length()*c,6),metal,mid.x,mid.y,mid.z,'lantern_frame');bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+   lathe([[.35,4.06],[.39,4.10],[.35,4.15],[.12,4.38],[.06,4.42]],metal,'six_sided_lantern_roof');
+   mesh(new THREE.SphereGeometry(.075*c,12,8),brass,0,4.45,0,'finial');
+   mesh(new THREE.CylinderGeometry(.08*c,.11*c,.13*c,10),brass,0,3.57,0,'oil_burner');const f=mesh(new THREE.SphereGeometry(.065*c,10,8),flame,0,3.72,0,'street_lamp_bulb');f.scale.y=2.0;
   }
 
   // New batch-center catalog assets are authored once for both preview and game.

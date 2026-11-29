@@ -21,7 +21,7 @@ export function createCastleUpperRoomPlan(structure){
   const rooms=[],parts=[],uniqueWalls=new Set();
   const add=(name,material,w,h,d,x,cy,z,shape='box')=>{
    if(w<=0||h<=0||d<=0)return;
-   if(human){const isColumn=/column|architrave/.test(name);if(isColumn){const max=floor.height-.18,low=Math.max(y,cy-h/2);if(low>=y+max)return;h=Math.min(h,y+max-low);cy=low+h/2;}if(/banner|tapestry|heraldic|candle_holder|candle_flame/.test(name)){h=Math.min(h,2.5);cy=Math.min(cy,y+floor.height-h/2-.18);}if(/chandelier/.test(name)){const off=cy-(y+floor.height-5);cy=y+floor.height-1.3+off*.35;h*=.38;w*=.42;d*=.42;if(name==='chandelier_crystal'){x*=.42;}}}
+   if(human){const isColumn=/column|architrave/.test(name);if(isColumn){const max=floor.height-.18,low=Math.max(y,cy-h/2);if(low>=y+max)return;h=Math.min(h,y+max-low);cy=low+h/2;}if(/banner|tapestry|heraldic|candle_holder|candle_flame/.test(name)){h=Math.min(h,2.5);cy=Math.min(cy,y+floor.height-h/2-.18);} }
    parts.push({name,material,width:w,height:h,depth:d,x,y:cy,z,shape});
   };
   const column=(x,z,h=6.3,royal=false,diameter=1.5)=>{
@@ -209,12 +209,19 @@ export function createCastleUpperRoomPlan(structure){
     column(x*sx,z*sz,7.25,true);
    }
    for(const z of [-29,0,29]){
-    add('crystal_chandelier_stem','gold',.45,3.2,.45,0,y+floor.height-3.3,z*sz,'cylinder');
-    add('crystal_chandelier_ring','gold',6.0,.30,6.0,0,y+floor.height-5.0,z*sz,'cylinder');
+    const k=human?.36:1, ceiling=y+floor.height,cy=ceiling-(human?.78:5.0),cz=z*sz,r=2.7*k,stem=ceiling-cy;
+    add('crystal_chandelier_stem','gold',.22*k,stem,.22*k,0,cy+stem/2,cz,'cylinder');
+    add('crystal_chandelier_ring','gold',6*k,.15*k,6*k,0,cy,cz,'torus');
+    add('chandelier_upper_ring','gold',3.5*k,.10*k,3.5*k,0,cy+.7*k,cz,'torus');
+    add('chandelier_central_finial','gold',.48*k,.46*k,.48*k,0,cy-.24*k,cz,'cone');
     for(let index=0;index<8;index++){
-     const a=index*Math.PI/4;
-     add('chandelier_crystal','glow',.55,1.20,.55,Math.cos(a)*3.2,
-      y+floor.height-5.65,z*sz+Math.sin(a)*3.2,'sphere');
+     const a=index*Math.PI/4,x=Math.cos(a)*r,zz=cz+Math.sin(a)*r;
+     add('chandelier_candle_cup','gold',.48*k,.14*k,.48*k,x,cy+.12*k,zz,'cylinder');
+     add('chandelier_candle','plaster',.19*k,.53*k,.19*k,x,cy+.39*k,zz,'cylinder');
+     add('chandelier_flame','glow',.15*k,.26*k,.15*k,x,cy+.76*k,zz,'sphere');
+     add('chandelier_crystal','glow',.30*k,.76*k,.30*k,x,cy-.43*k,zz,'crystal');
+     const b=a+Math.PI/8;
+     add('chandelier_prism','glow',.18*k,.40*k,.18*k,Math.cos(b)*r,cy-.27*k,cz+Math.sin(b)*r,'crystal');
     }
    }
    for(const x of [-46,-34,-22,22,34,46]){

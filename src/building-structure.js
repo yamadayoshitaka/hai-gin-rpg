@@ -1,7 +1,7 @@
 import {createSpiralStairPlan} from './spiral-staircase.js';
 import {roofAccessPlan} from './building-floor-navigation.js';
 import {resolveBuildingEntryDoor} from './building-entry-locks.js';
-import {createCastleUpperRoomPlan} from './castle-upper-rooms.js?v=arena745';
+import {createCastleUpperRoomPlan} from './castle-upper-rooms.js?v=arena758';
 import {createRoomItemPlan} from './room-item-registry.js';
 import {tileCanvas} from './shared-stage-assets.js?v=arena744';
 import {buildingDetailStage} from './nonhuman-model-quality.js';
@@ -265,6 +265,8 @@ function renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries=null}
    let geo;
    if(part.shape==='cylinder')geo=new THREE.CylinderGeometry(part.width*.5,part.depth*.5,part.height,structure.cellSize<=1.05?24:12);
    else if(part.shape==='cone')geo=new THREE.ConeGeometry(part.width*.5,part.height,12);
+   else if(part.shape==='torus'){const tube=part.height*.5;geo=new THREE.TorusGeometry(Math.max(tube,part.width*.5-tube),tube,8,48);geo.rotateX(Math.PI/2);geo.scale(1,1,part.depth/part.width)}
+   else if(part.shape==='crystal'){geo=new THREE.OctahedronGeometry(1);geo.scale(part.width*.5,part.height*.5,part.depth*.5)}
    else if(part.shape==='sphere'){
     geo=new THREE.SphereGeometry(part.width*.5,12,8);
     geo.scale(1,part.height/part.width,part.depth/part.width);
