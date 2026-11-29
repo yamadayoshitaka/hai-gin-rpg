@@ -5,7 +5,7 @@ const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const N=50,ATTACK_DURATION=.56,ATTACK_CONTACT=.29,FALL_DURATION=.85,RECOVER_DURATION=1.30,HIT_DURATION=.27;const attacks=['attack','attackLow','attackHigh'];const motion={idle:'ready_sword',run:'run',strafe:'walk',attack:'slash_diag',attackLow:'low_cut_true',attackHigh:'high_quick',guard:'sword_guard',hit:'hit_torso',fall:'fall_back',down:'down',recover:'recover'};const isAttack=s=>attacks.includes(s.action);
 export function makeSimulation(stage){
- const soldiers=[];let elapsed=0,damageEvents=0,winner=null,knockdownEvents=0,recoveryEvents=0,guardEvents=0;const usedAttacks=new Set();
+ const soldiers=[];let elapsed=0,damageEvents=0,winner=null,knockdownEvents=0,recoveryEvents=0,guardEvents=0;const soundEvents=[];const emit=(kind,s,dead=false)=>{if(soundEvents.length<256)soundEvents.push({kind,id:s.id,x:s.x,z:s.z,dead})};const usedAttacks=new Set();
  const valid=(x,z)=>stage.passable(x,z)&&!stage.indoor(V(x,0,z));
  // Find the most open deployment patch near the stage entry; no overlapping spawns.
  const offsets=[];for(let team=0;team<2;team++)for(let i=0;i<N;i++)offsets.push({team,i,x:(i%10-4.5)*1.55,z:(team?1:-1)*(7.5+Math.floor(i/10)*1.55)});
@@ -17,16 +17,16 @@ export function makeSimulation(stage){
  function step(dt=.1){dt=clamp(dt,0,.15);if(winner!==null){for(const s of soldiers)if(s.hp<=0&&s.action!=='down'){s.deadTime+=dt;if(s.deadTime>=FALL_DURATION)s.action='down'}return;}elapsed+=dt;const hits=[];
  for(const s of soldiers){if(s.hp<=0){s.deadTime+=dt;s.action=s.deadTime<FALL_DURATION?'fall':'down';continue}s.cooldown=Math.max(0,s.cooldown-dt);if(s.knock>0){s.knock+=dt;if(s.knock<FALL_DURATION){s.action='fall';continue}if(s.knock<FALL_DURATION+.30){s.action='down';continue}if(s.knock<FALL_DURATION+.30+RECOVER_DURATION){s.action='recover';continue}s.knock=0;recoveryEvents++;s.action='idle'}if(s.stagger>0){s.stagger=Math.max(0,s.stagger-dt);s.action='hit';continue}const e=nearEnemy(s);if(!e){s.action='idle';continue}s.target=e.id;const dx=e.x-s.x,dz=e.z-s.z,d=Math.hypot(dx,dz);s.yaw=Math.atan2(dx,dz);
  if(s.attackTime>0){s.attackTime=Math.max(0,s.attackTime-dt);s.action=attacks[s.attackKind];if(s.attackTime<=ATTACK_CONTACT&&!s.hit){s.hit=true;if(d<1.9){const block=e.action==='guard'||(Math.floor(elapsed*10)+s.id*17+e.id*7)%11===0;hits.push([e,block?4:10+(s.id*13+e.id*3)%9,block,s]);damageEvents++}}continue}
- if(d<1.48){s.action=s.cooldown>.18&&s.id%4===0?'guard':'idle';if(!s.cooldown){s.attackKind=(s.id+s.strikes++)%attacks.length;s.attackTime=ATTACK_DURATION;s.cooldown=.72+(s.id%5)*.09;s.hit=false;s.action=attacks[s.attackKind];usedAttacks.add(s.action)}continue}
+ if(d<1.48){s.action=s.cooldown>.18&&s.id%4===0?'guard':'idle';if(!s.cooldown){s.attackKind=(s.id+s.strikes++)%attacks.length;s.attackTime=ATTACK_DURATION;s.cooldown=.72+(s.id%5)*.09;s.hit=false;s.action=attacks[s.attackKind];usedAttacks.add(s.action);emit('swing',s)}continue}
  const pace=(2.45+(s.id%7)*.12)*dt,angle=Math.atan2(dx,dz);let moved=false;
- for(const off of [0,.55,-.55,1.15,-1.15,1.75,-1.75]){const a=angle+off*(s.id%2?1:-1),x=s.x+Math.sin(a)*Math.min(pace,d-1.1),z=s.z+Math.cos(a)*Math.min(pace,d-1.1);if(can(s,x,z)){s.x=x;s.z=z;s.phase=(s.phase+dt*1.85)%1;s.action=Math.abs(off)>.5?'strafe':'run';if(s.action==='run')s.yaw=a;moved=true;break}}
+ for(const off of [0,.55,-.55,1.15,-1.15,1.75,-1.75]){const a=angle+off*(s.id%2?1:-1),x=s.x+Math.sin(a)*Math.min(pace,d-1.1),z=s.z+Math.cos(a)*Math.min(pace,d-1.1);if(can(s,x,z)){s.x=x;s.z=z;const oldPhase=s.phase;s.phase=(s.phase+dt*1.85)%1;if(Math.floor(oldPhase*2)!==Math.floor(s.phase*2))emit('step',s);s.action=Math.abs(off)>.5?'strafe':'run';if(s.action==='run')s.yaw=a;moved=true;break}}
  if(!moved)s.action='idle';
  }
- for(const [s,n,blocked,source] of hits){if(s.hp<=0)continue;s.hp=Math.max(0,s.hp-n);if(!s.hp){s.action='fall';s.deadTime=0;s.attackTime=0;s.knock=0;s.stagger=0;continue}if(blocked){guardEvents++;continue}if(s.knock>0)continue;const heavy=source.attackKind===1&&(source.strikes+source.id+s.id)%5===0&&s.knockdowns<2&&s.hp>16;if(heavy){s.knock=.001;s.knockdowns++;knockdownEvents++;s.action='fall';s.attackTime=0;s.stagger=0}else if(!s.attackTime){s.stagger=HIT_DURATION;s.action='hit'}}
+ for(const [s,n,blocked,source] of hits){if(s.hp<=0)continue;s.hp=Math.max(0,s.hp-n);emit(blocked?'guard':'hit',s);if(!s.hp){emit('fall',s,true);s.action='fall';s.deadTime=0;s.attackTime=0;s.knock=0;s.stagger=0;continue}if(blocked){guardEvents++;continue}if(s.knock>0)continue;const heavy=source.attackKind===1&&(source.strikes+source.id+s.id)%5===0&&s.knockdowns<2&&s.hp>16;if(heavy){emit('fall',s);s.knock=.001;s.knockdowns++;knockdownEvents++;s.action='fall';s.attackTime=0;s.stagger=0}else if(!s.attackTime){s.stagger=HIT_DURATION;s.action='hit'}}
  const alive=[0,0];for(const s of soldiers)if(s.hp>0)alive[s.team]++;if(!alive[0]||!alive[1])winner=alive[0]?0:alive[1]?1:2;
  }
  function audit(){const alive=[0,0],hp=[0,0];for(const s of soldiers){alive[s.team]+=Number(s.hp>0);hp[s.team]+=s.hp}return {total:soldiers.length,teams:[50,50],alive,hp,elapsed,damageEvents,knockdownEvents,recoveryEvents,guardEvents,attackVariants:[...usedAttacks],winner,positions:soldiers.map(s=>[s.x,s.z]),actions:soldiers.map(s=>s.action)}}
- return {soldiers,center,step,audit};
+ return {soldiers,center,step,audit,drainSound:()=>soundEvents.splice(0)};
 }
 // Precompute material-preserving vertex animation textures (VAT). Geometry is
 // reduced in each original mesh's bind space, NEVER welded across parts/poses.
@@ -135,7 +135,7 @@ async function prepareCrowd(api,ui){
  return {group,meshTiers,frames,farFrames,farTotal,total,bytes,triangles:topology.triangles,vertices:topology.vertices,materialCount:topology.materialCount,textures:resources.flatMap(r=>[r.pt,r.nt]),dispose};
 }
 function bracket(frames,action,phase){const a=frames[action]||frames.idle,u=clamp(phase,0,1);if(a.length===1)return [a[0].frame,a[0].frame,0];if(action==='run'||action==='strafe'){if(u>=a.at(-1).phase)return [a.at(-1).frame,a[0].frame,(u-a.at(-1).phase)/(1-a.at(-1).phase)]}if(u<=a[0].phase)return [a[0].frame,a[0].frame,0];for(let i=1;i<a.length;i++)if(u<=a[i].phase)return [a[i-1].frame,a[i].frame,(u-a[i-1].phase)/(a[i].phase-a[i-1].phase)];return [a.at(-1).frame,a.at(-1).frame,0]}
-export async function createBattleSimulation(api,stage,root,ui){
+export async function createBattleSimulation(api,stage,root,ui,audio){
  let model=makeSimulation(stage),acc=0,paused=false,speed=1,view='wide',visualTime=0,focusId=-1,disposed=false,lodCounts=[0,0,0],focusNear=false,frameMs=0,lastUI=-1;
  let crowd;try{crowd=await prepareCrowd(api,ui)}catch(e){api.restore();api.actor.visible=true;throw e}
  root.add(crowd.group);api.actor.visible=false;try{ui.status.textContent='GPU事前転送・描画検証中';await api.prepareCrowdGPU(crowd,root);ui.status.textContent='3段階LOD準備完了'}catch(e){crowd.dispose();api.actor.visible=true;throw e}
@@ -151,9 +151,9 @@ export async function createBattleSimulation(api,stage,root,ui){
   rings.count=count;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;
   frameMs=frameMs*.85+(performance.now()-started)*.15;if(force||visualTime-lastUI>.2){lastUI=visualTime;const a=model.audit();ui.blue.textContent=a.alive[0]+'/50';ui.red.textContent=a.alive[1]+'/50';ui.status.textContent=a.winner!==null?(a.winner===2?'引き分け':a.winner===0?'青軍 勝利':'赤軍 勝利'):Math.floor(a.elapsed)+'秒 ｜ '+a.damageEvents+' 命中 ｜ LOD '+lodCounts.join('/');ui.pause.textContent=paused?'再開':'一時停止'}
  }
- function tick(dt){visualTime+=dt;if(!paused){acc=Math.min(.8,acc+dt*speed);let n=0;while(acc>=.05&&n++<16){model.step(.05);acc-=.05}stage.world?.update(dt)}if(view==='near'&&focusId>=0){const s=model.soldiers[focusId];if(s&&s.hp>0){const target=V(s.x,stage.ground(s.x,s.z)+1,s.z),delta=target.sub(api.controls.target).multiplyScalar(Math.min(1,dt*2));api.controls.target.add(delta);api.camera.position.add(delta)}}api.controls.update();stage.stream(view==='near'?api.controls.target:model.center,visualTime);draw(dt)}
- function reset(){model=makeSimulation(stage);acc=0;paused=false;camera(view)}
- function dispose(){if(disposed)return;disposed=true;api.actor.visible=true;crowd.dispose();rings.dispose();ringGeometry.dispose();ringMaterial.dispose()}
- camera('wide');
- return {tick,reset,dispose,camera,audit:()=>({...model.audit(),bakedPoses:crowd.total,farBakedPoses:crowd.farTotal,nearTriangles:crowd.triangles[0],midTriangles:crowd.triangles[1],farTriangles:crowd.triangles[2],lodVertices:crowd.vertices,lodCounts,materialCount:crowd.materialCount,vatBytes:crowd.bytes,frameMs,motionTypes:Object.keys(crowd.frames),focusNear,focusId,paused,speed,prepared:true,gpuPrepared:true}),pause(){paused=!paused;draw(0,true)},speed(n){speed=n},testAdvance(seconds){for(let i=0;i<seconds*10;i++)model.step(.1);draw(0,true);return model.audit()}};
+ function tick(dt){visualTime+=dt;if(!paused){acc=Math.min(.8,acc+dt*speed);let n=0;while(acc>=.05&&n++<16){model.step(.05);acc-=.05}stage.world?.update(dt);const a=model.audit();audio?.update(model.drainSound(),api.camera.position,a.winner,a.elapsed)}if(view==='near'&&focusId>=0){const s=model.soldiers[focusId];if(s&&s.hp>0){const target=V(s.x,stage.ground(s.x,s.z)+1,s.z),delta=target.sub(api.controls.target).multiplyScalar(Math.min(1,dt*2));api.controls.target.add(delta);api.camera.position.add(delta)}}api.controls.update();stage.stream(view==='near'?api.controls.target:model.center,visualTime);draw(dt)}
+ function reset(){model=makeSimulation(stage);acc=0;paused=false;audio?.begin(stage);camera(view)}
+ function dispose(){if(disposed)return;disposed=true;audio?.dispose();api.actor.visible=true;crowd.dispose();rings.dispose();ringGeometry.dispose();ringMaterial.dispose()}
+ camera('wide');audio?.begin(stage);
+ return {tick,reset,dispose,camera,toggleAudio:()=>audio?.toggle(),audit:()=>({...model.audit(),bakedPoses:crowd.total,farBakedPoses:crowd.farTotal,nearTriangles:crowd.triangles[0],midTriangles:crowd.triangles[1],farTriangles:crowd.triangles[2],lodVertices:crowd.vertices,lodCounts,materialCount:crowd.materialCount,vatBytes:crowd.bytes,frameMs,motionTypes:Object.keys(crowd.frames),focusNear,focusId,paused,speed,prepared:true,gpuPrepared:true,audio:audio?.audit()}),pause(){paused=!paused;audio?.setPause(paused);draw(0,true)},speed(n){speed=n},testAdvance(seconds){for(let i=0;i<seconds*10;i++)model.step(.1);model.drainSound();draw(0,true);return model.audit()}};
 }
