@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {createGroundDetail} from './arena-ground-detail.js?v=7.4.9';
-import {createArenaInteractions,addArenaChairs} from './arena-world-interactions.js?v=7.4.9';
+import {createArenaInteractions,addArenaChairs} from './arena-world-interactions.js?v=7.5.0';
 import {makeTerrainAtlas,terrainTint} from './arena-terrain-material.js?v=7.4.8';
 import {createCatalogBuildingStructure,createInteriorCollisionIndex} from './building-structure.js?v=arena749';
 import {buildFloorTravelRoute,buildRoofTravelRoute,roofAccessPlan} from './building-floor-navigation.js';
