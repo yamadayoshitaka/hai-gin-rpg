@@ -24,7 +24,7 @@ function baked(node,inv,d,top,scale){
  const g=node.geometry.clone(),p=g.attributes.position,n=g.attributes.normal,trans=inv.clone().multiply(node.matrixWorld),base=p.array.slice();
  const oldMorph=g.morphAttributes.position||[],newMorph=oldMorph.map(a=>({a,values:a.array.slice()}));
  const a=V(),b=V();for(let i=0;i<p.count;i++){const k=i*3;a.set(base[k],base[k+1],base[k+2]).applyMatrix4(trans);const q=coords(a,d,top,scale);p.setXYZ(i,...q.toArray());for(const m of newMorph){b.set(m.values[k],m.values[k+1],m.values[k+2]);if(g.morphTargetsRelative)b.add(V(base[k],base[k+1],base[k+2]));b.applyMatrix4(trans);const end=coords(b,d,top,scale);if(g.morphTargetsRelative)end.sub(q);m.a.setXYZ(i,...end.toArray())}}
- g.morphTargetsRelative=true;g.morphAttributes.normal=[];g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();p.needsUpdate=true;
+ g.morphTargetsRelative=true;delete g.morphAttributes.normal;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();p.needsUpdate=true;
  const dict=node.morphTargetDictionary||{};for(const [name,i] of Object.entries(dict))if(oldMorph[i])oldMorph[i].name=STAGE1_MORPH_NAMES[name]||name;
  if(n)n.needsUpdate=true;return g;
 }
