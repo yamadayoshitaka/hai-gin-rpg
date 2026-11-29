@@ -3,6 +3,9 @@ on:
   push:
     branches: [v7.7.3-quality-recovery]
   workflow_dispatch:
+concurrency:
+  group: v773-candidate-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
