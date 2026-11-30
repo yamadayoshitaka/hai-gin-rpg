@@ -58,10 +58,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const rows=await page.evaluate(async()=>{const {PRIORITY_ORDER,registeredHero}=await import('./src/hero-master-v781.js');const arr=[];
    for(const id of PRIORITY_ORDER){const r=await registeredHero(id);if(!r)throw Error('missing '+id);
     const glb=await r.fullBlob.arrayBuffer(),d=new DataView(glb),g=JSON.parse(new TextDecoder().decode(glb.slice(20,20+d.getUint32(12,true))));
-    arr.push({id,source:r.masterSource,faceBytes:r.blob.size,fullBytes:r.fullBlob.size,revision:r.batchRevision,fullRevision:r.fullRevision,jpg:r.reviewJpg.type,fullJpg:r.fullJpg.type,skin:g.skins?.some(s=>s.joints.length>=100),cast:g.nodes.some(n=>n.name==='cast_insignia_'+id),hair:g.nodes.some(n=>/HAIR_/.test(n.name||''))});
+    arr.push({id,source:r.masterSource,faceBytes:r.blob.size,fullBytes:r.fullBlob.size,revision:r.batchRevision,fullRevision:r.fullRevision,jpg:r.reviewJpg.type,fullJpg:r.fullJpg.type,skin:g.skins?.some(s=>s.joints.length>=100),cast:g.nodes.some(n=>n.name==='cast_insignia_'+id),hair:g.nodes.some(n=>/HAIR_/.test(n.name||'')),actions:(g.animations||[]).map(a=>a.name),actionRevision:r.actionRevision});
    }return arr;
   });
-  assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');console.log('PASS fixture batch saved',r)}
+  assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');assert(r.actions.includes('walk')&&r.actions.includes('run')&&r.actions.includes('hit_light')&&r.actions.length>=8);assert.equal(r.actionRevision,'cast-action-789');console.log('PASS fixture batch saved',r)}
   await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.8',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#batchRoster')?.textContent.match(/全身登録済/g)?.length===6);
   await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P3_v788.glb'));
   for(const id of ['batchFaceGlb','batchJpg','batchBodyGlb','batchBodyJpg']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);const f=await dl;assert(f.suggestedFilename().startsWith('commander-female_'))}
