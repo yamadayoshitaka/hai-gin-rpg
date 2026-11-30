@@ -12,7 +12,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
   const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');
   const loader=new GLTFLoader(),exporter=new GLTFExporter(),out={missing:false,master:[],rows:[]};
-  const {Vector3}=await import('three'); const sample=new Vector3(.048,.080,.093); const a=portraitWarp(sample,HERO_MASTER_CAST.lucia),c=portraitWarp(sample,HERO_MASTER_CAST.iris);if(a.distanceTo(c)<.001||PORTRAIT_FACE_REVISION!=='p2-portrait-786')throw Error('portrait orbital targets not distinct');
+  const {Vector3}=await import('three'); const sample=new Vector3(.048,.080,.093); const a=portraitWarp(sample,HERO_MASTER_CAST.lucia),c=portraitWarp(sample,HERO_MASTER_CAST.iris);if(a.distanceTo(c)<.001||PORTRAIT_FACE_REVISION!=='p2-realism-787')throw Error('portrait orbital targets not distinct');
+  if(HERO_MASTER_CAST.iris.eyeOpen>.05)throw Error('avoid exaggerated anime eyes');
   const neck=new Vector3(.025,-.065,.05);if(portraitWarp(neck,HERO_MASTER_CAST.garan).distanceTo(neck)>1e-8)throw Error('neck must remain fixed');
   // Fixture uses existing v779 mesh, NOT a claimed E103/E106 production asset.
   try{await deriveHero(loader,'commander-female')}catch(e){out.missing=/登録/.test(e.message)}
@@ -62,7 +63,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   });
   assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');console.log('PASS fixture batch saved',r)}
   await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.8',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#batchRoster')?.textContent.match(/全身登録済/g)?.length===6);
-  await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P2_v786.glb'));
+  await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P2_v787.glb'));
   for(const id of ['batchFaceGlb','batchJpg','batchBodyGlb','batchBodyJpg']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);const f=await dl;assert(f.suggestedFilename().startsWith('commander-female_'))}
   await page.locator('#castControls').evaluate(e=>e.open=true);for(const id of ['castPartFace','castPartHair']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);assert((await dl).suggestedFilename().endsWith('.glb'))}
   assert.deepEqual(errors,[]);console.log('PASS six persistent fixture characters, full rigs, JPEGs, reload and downloads; no claim of user asset likeness');
@@ -82,7 +83,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await page.click('#batchFaces');
    await page.waitForFunction(()=>document.querySelector('#batchStatus').textContent.startsWith('顔登録 3/6'),{},{timeout:240000});
    const check=await page.evaluate(async()=>{const {registeredHero,masterRecord}=await import('./src/hero-master-v781.js');return {female:(await masterRecord('female'))?.sourceModelId,male:await masterRecord('male'),rows:await Promise.all(['commander-female','lucia','iris','commander-male','garan','shion'].map(async id=>!!await registeredHero(id))) }});
-   assert.equal(check.female,'selected-e106');assert.equal(check.male,null);assert.deepEqual(check.rows,[true,true,true,false,false,false]);assert((await page.locator('#stats').textContent()).includes('リュシア_P2_v786.glb'));assert.deepEqual(errors,[]);
+   assert.equal(check.female,'selected-e106');assert.equal(check.male,null);assert.deepEqual(check.rows,[true,true,true,false,false,false]);assert((await page.locator('#stats').textContent()).includes('リュシア_P2_v787.glb'));assert.deepEqual(errors,[]);
    console.log('PASS direct current E106 filename fixture batch without master setup; three female registrations, no male substitution');
    if(process.env.E106_OPEN_QA==='1'){
     await page.evaluate(async()=>{

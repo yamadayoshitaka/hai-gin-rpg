@@ -4,15 +4,15 @@ import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 
 // Portrait-guided P2: preserve commander master bytes; differentiate derived facial anatomy.
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
-export const PORTRAIT_FACE_REVISION='p2-portrait-786';
+export const PORTRAIT_FACE_REVISION='p2-realism-787';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
  'commander-female':{sex:'female',label:'女性主人公',identity:true},
  'commander-male':{sex:'male',label:'男性主人公',identity:true},
  lucia:{sex:'female',label:'リュシア',reference:'assets/story/characters/lucia/master.webp',jaw:-.13,cheek:-.0026,nose:.0027,noseWidth:-.16,mouth:-.09,chin:-.0026,age:.10,eyeOpen:-.14,eyeTilt:.13,brow:-.0014,temple:-.035,hair:0xc5c2bf},
- iris:{sex:'female',label:'イリス',reference:'assets/story-cinema/cast/iris.webp',jaw:-.045,cheek:.0038,nose:-.0018,noseWidth:-.08,mouth:-.045,chin:.0032,age:0,eyeOpen:.11,eyeTilt:-.08,brow:.0014,temple:.025,hair:0xd1c1a9},
- shion:{sex:'male',label:'シオン',reference:'assets/story-cinema/cast/shion.webp',jaw:-.13,cheek:-.0034,nose:.0026,noseWidth:-.13,mouth:-.035,chin:-.0023,age:0,eyeOpen:-.22,eyeTilt:.18,brow:-.0026,temple:-.025,hair:0x29282b},
- garan:{sex:'male',label:'ガラン',reference:'assets/story-cinema/cast/garan.webp',jaw:.14,cheek:-.0042,nose:.0048,noseWidth:.18,mouth:.075,chin:-.0032,age:.90,eyeOpen:-.21,eyeTilt:-.09,brow:-.0030,temple:.025,hair:0xbab5aa}
+ iris:{sex:'female',label:'イリス',reference:'assets/story-cinema/cast/iris.webp',jaw:-.045,cheek:.0038,nose:-.0018,noseWidth:-.08,mouth:-.045,chin:.0032,age:0,eyeOpen:.035,eyeTilt:-.045,brow:.0014,temple:.025,hair:0xd1c1a9},
+ shion:{sex:'male',label:'シオン',reference:'assets/story-cinema/cast/shion.webp',jaw:-.13,cheek:-.0034,nose:.0026,noseWidth:-.13,mouth:-.035,chin:-.0023,age:0,eyeOpen:-.16,eyeTilt:.12,brow:-.0026,temple:-.025,hair:0x29282b},
+ garan:{sex:'male',label:'ガラン',reference:'assets/story-cinema/cast/garan.webp',jaw:.14,cheek:-.0042,nose:.0048,noseWidth:.18,mouth:.075,chin:-.0032,age:.90,eyeOpen:-.16,eyeTilt:-.065,brow:-.0030,temple:.025,hair:0xbab5aa}
 });
 const DB='hai-gin-viewer-masters-v782';
 function database(name,store){return new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(store))r.result.createObjectStore(store,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -52,21 +52,50 @@ export function portraitWarp(v,d){
  const age=d.age||0,jowl=bell(ax,.041,.016)*bell(y,-.005,.024),fold=bell(ax,.018+(.045-y)*.40,.0048)*bell(y,.021,.019);
  const orbit=bell(ax,.035,.020)*bell(y,.073,.017),brow=bell(ax,.036,.024)*bell(y,.098,.013),temple=bell(ax,.060,.021)*bell(y,.085,.030);
  const noseWidth=bell(ax,.013,.012)*bell(y,.032,.018);
- return V(x+guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.sign(x)*age*.002*jowl),
+ return V(x+guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.tanh(x/.008)*age*.002*jowl),
  y+guard*(d.chin*chin-age*.004*jowl+(d.eyeOpen||0)*(y-.073)*orbit+(d.eyeTilt||0)*(ax-.035)*orbit+(d.brow||0)*brow),
  z+guard*(d.cheek*cheek+d.nose*nose+age*(.002*jowl-.0014*fold)-age*.0015*orbit));
 }
+// Keep rigid eyeballs/iris anatomically spherical. Eyelids and lashes retain
+// the continuous deformation, but eyeball surfaces are not stretched.
+function isEyeGlobe(o){const n=[o.name,o.geometry?.name,...[].concat(o.material||[]).map(m=>m.name)].join(' ');return /sclera|eyeball|eye_globe|iris|pupil|cornea/i.test(n)&&!/eyelid|eye_lid|lash|brow/i.test(n)}
 function applyWarp(mesh,skinSpace,d){
- const g=mesh.geometry.clone();mesh.geometry=g;const p=g.attributes.position;const world=skinSpace.clone().multiply(mesh.matrixWorld),inv=world.clone().invert();
+ const old=mesh.geometry,g=old.clone();mesh.geometry=g;const p=g.attributes.position;
+ if(!p||p.itemSize!==3)throw Error('invalid facial vertex attribute');
+ const world=skinSpace.clone().multiply(mesh.matrixWorld),inv=world.clone().invert();
  const base=Float32Array.from(p.array),morph=g.morphAttributes.position||[],rel=g.morphTargetsRelative,orig=morph.map(a=>Float32Array.from(a.array));
- function point(x,y,z){return portraitWarp(V(x,y,z).applyMatrix4(world),d).applyMatrix4(inv)}
- // Retain original topology and all UV/color attributes; differentiate facial regions.
- for(let i=0;i<p.count;i++){const k=i*3,x=base[k],y=base[k+1],z=base[k+2],q=point(x,y,z);p.setXYZ(i,q.x,q.y,q.z);
-  for(let j=0;j<morph.length;j++){const a=orig[j],e=point(a[k]+(rel?x:0),a[k+1]+(rel?y:0),a[k+2]+(rel?z:0));if(rel)e.sub(q);morph[j].setXYZ(i,e.x,e.y,e.z)}}
- p.needsUpdate=true;for(const m of morph)m.needsUpdate=true;
- // Preserve authored split normals and morph-normal deltas for this candidate.
- // Visual regression must check shading, eyelids and oral contact.
+ const normal=g.attributes.normal,morphNormals=g.morphAttributes.normal||[],oldNormal=normal?Float32Array.from(normal.array):null,oldMorphNormals=morphNormals.map(a=>Float32Array.from(a.array));
+ const point=(x,y,z)=>portraitWarp(V(x,y,z).applyMatrix4(world),d).applyMatrix4(inv);
+ // Push normals through inverse-transpose of local deformation Jacobian.
+ // Unlike recomputing normals per UV island, this preserves split-normal continuity.
+ const eps=.00004,unit=(x,y,z)=>V(x,y,z),jac=new T.Matrix3(),nmat=new T.Matrix3();
+ const rigid=isEyeGlobe(mesh);
+ for(let i=0;i<p.count;i++){
+  const k=i*3,x=base[k],y=base[k+1],z=base[k+2],q=rigid?V(x,y,z):point(x,y,z);p.setXYZ(i,q.x,q.y,q.z);
+  for(let j=0;j<morph.length;j++){const a=orig[j],e=rigid?V(a[k]+(rel?x:0),a[k+1]+(rel?y:0),a[k+2]+(rel?z:0)):point(a[k]+(rel?x:0),a[k+1]+(rel?y:0),a[k+2]+(rel?z:0));if(rel)e.sub(q);morph[j].setXYZ(i,e.x,e.y,e.z)}
+  if(normal&&!rigid){
+   const dx=point(x+eps,y,z).sub(q).multiplyScalar(1/eps),dy=point(x,y+eps,z).sub(q).multiplyScalar(1/eps),dz=point(x,y,z+eps).sub(q).multiplyScalar(1/eps);
+   jac.set(dx.x,dy.x,dz.x,dx.y,dy.y,dz.y,dx.z,dy.z,dz.z);
+   if(Math.abs(jac.determinant())<1e-5)throw Error('invalid facial deformation Jacobian');
+   nmat.copy(jac).invert().transpose();
+   const n=unit(oldNormal[k],oldNormal[k+1],oldNormal[k+2]).applyMatrix3(nmat).normalize();normal.setXYZ(i,n.x,n.y,n.z);
+   for(let j=0;j<morphNormals.length;j++){const a=oldMorphNormals[j],e=unit(a[k]+(rel?oldNormal[k]:0),a[k+1]+(rel?oldNormal[k+1]:0),a[k+2]+(rel?oldNormal[k+2]:0)).applyMatrix3(nmat).normalize();if(rel)e.sub(n);morphNormals[j].setXYZ(i,e.x,e.y,e.z)}
+  }
+ }
+ p.needsUpdate=true;for(const a of [...morph,...morphNormals])a.needsUpdate=true;if(normal)normal.needsUpdate=true;
+ // Tangents are derived from the deformed normals and UVs, if applicable.
+ if(g.attributes.tangent&&g.index&&g.attributes.uv&&normal&&!rigid)g.computeTangents();
  g.computeBoundingBox();g.computeBoundingSphere();
+}
+// Restrained PBR corrections on derivatives only. Preserve every source texture,
+// color attribute, alpha setting and lip material. Do not recolor teeth/cornea.
+function refinePortraitMaterial(mesh,skin,d){
+ const name=meshName(mesh),sclera=/sclera|eye_white/i.test(name)&&!/iris|cornea|pupil/i.test(name);
+ if(mesh!==skin&&!sclera)return;
+ const mats=[].concat(mesh.material).map(m=>{if(!m?.isMeshStandardMaterial)return m;const n=m.clone();
+  if(sclera){if(n.color&&!n.map&&!n.vertexColors)n.color.multiply(new T.Color(.91,.88,.85));n.roughness=Math.max(.30,Math.min(.48,n.roughness));}
+  else{n.metalness=0;n.roughness=Math.max(.52,Math.min(.76,n.roughness));}
+  return n;});mesh.material=Array.isArray(mesh.material)?mats:mats[0];
 }
 function recolorHair(mesh,d){const mats=[].concat(mesh.material).map(m=>{const n=m.clone();const target=new T.Color(d.hair);const old=m.color?.clone()||new T.Color(1,1,1);if(n.color){if(n.map||n.vertexColors){const peak=Math.max(target.r,target.g,target.b,.001);n.color.copy(target).multiplyScalar(1/Math.max(.55,peak));if(d.hair===0x29282b)n.color.multiplyScalar(.22)}else n.color.copy(target);n.color.lerp(old,.08)}return n});mesh.material=Array.isArray(mesh.material)?mats:mats[0]}
 export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
@@ -78,11 +107,11 @@ export async function deriveHero(loader,id,part='combined',parent=null){
   // Commander: exact existing bytes, including animation and textures.
   if(d.identity&&part==='combined')return {blob:record.blob,name:record.name,base:record.base||'',source:record.name,report,exact:true};
   const root=g.scene;root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
-  if(!d.identity){const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o)){recolorHair(o,d);continue}applyWarp(o,inv,d)}}
+  if(!d.identity){const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o)){recolorHair(o,d);continue}applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}}
   if(part!=='combined')root.traverse(o=>{if(o.isMesh)o.visible=part==='hair'?isHair(o):!isHair(o)});
   const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:part==='combined'?g.animations:[]});
   if(!(out instanceof ArrayBuffer))throw Error('GLB出力形式不一致');
-  return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P2_v786.glb',base:'',source:record.name,report,exact:false};
+  return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P2_v787.glb',base:'',source:record.name,report,exact:false};
  }finally{dispose(g.scene)}
 }
 

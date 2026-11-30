@@ -75,6 +75,7 @@ jobs:
           path: v773-quality-performance/
           if-no-files-found: warn
       - name: Chromium combat and full body regression
+        if: ${{ !cancelled() && (success() || github.ref_name == 'v7.8.6-portrait-face-pass') }}
         run: |
           set -euo pipefail
           python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/v773-server.log 2>&1 &

@@ -10,3 +10,7 @@ Visual inspection of existing 2D references, not calibrated measurements. The ob
 - Shion: assets/story-cinema/cast/shion.webp; narrow sharp jaw, narrow tilted eyes, low brow, dark hair. Lower face obscured by mask, estimated only.
 
 P2 applies coherent local deformation to existing face geometry and expression endpoints, retains topology, source UVs, and original hair geometry; individual hairstyles, beard, shading and precise likeness remain open. Old registrations are marked stale by portrait revision. Real user masters reside locally; fixture CI is not visual acceptance.
+
+## v7.8.7 realism follow-up
+
+Reduce exaggerated eye-opening targets, retain rigid eyeball geometry, transform existing split normals through the local deformation Jacobian, preserve mapped PBR materials and use bounded roughness on derivative skin/sclera. No real-device or rendered likeness claim. The unrelated stage performance failure remains a release blocker; Chromium regression will still run for this candidate so its results are independently visible.
