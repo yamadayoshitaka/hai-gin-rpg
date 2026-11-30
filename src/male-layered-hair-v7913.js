@@ -98,15 +98,15 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  return group;
 }
 
-export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16=false,p17=false}={}){
+export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16=false,p17=false,p18=false}={}){
  root.updateMatrixWorld(true);skin.geometry.computeBoundingBox();
  const p=skin.geometry.attributes.position,top=skin.geometry.boundingBox.max.y,ey=eyes.getCenter(V()).y,h=top-ey;
  if(!Number.isFinite(h)||h<.035||h>.22)throw Error('P14 invalid crown/eye landmarks');
  const upper=new T.Box3();for(let i=0;i<p.count;i++){const q=V().fromBufferAttribute(p,i);if(q.y>ey+h*.33)upper.expandByPoint(q)}
  const center=upper.getCenter(V());center.y=ey+h*.24;
  const dim=upper.getSize(V()),rx=dim.x*.5,rz=dim.z*.5,ry=top-center.y,old=id==='garan',ninja=id==='shion',base=new T.Color(color),group=new T.Group();
- if(p17)p16=true;
- const prefix=p17?'HAIR_P17_':p16?'HAIR_P16_':p15?'HAIR_P15_':'HAIR_P14_';group.name=prefix+id;
+ if(p18)p17=true;if(p17)p16=true;
+ const prefix=p18?'HAIR_P18_':p17?'HAIR_P17_':p16?'HAIR_P16_':p15?'HAIR_P15_':'HAIR_P14_';group.name=prefix+id;
  const ray=new T.Raycaster(),N=p16?96:72,M=p16?56:36,tMax=p16?2.63:2.15,table=new Float32Array(N*(M+1));
  const dir=(a,t)=>V(Math.sin(t)*Math.sin(a),Math.cos(t),Math.sin(t)*Math.cos(a));
  for(let k=0;k<=M;k++)for(let j=0;j<N;j++){
@@ -118,7 +118,7 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
  const radius=(a,t)=>{const x=((a/TAU*N)%N+N)%N,y=clamp(t/tMax*M,0,M),j=Math.floor(x),k=Math.floor(y),n=Math.min(M,k+1);
   return lerp(lerp(table[k*N+j],table[k*N+(j+1)%N],x-j),lerp(table[n*N+j],table[n*N+(j+1)%N],x-j),y-k)};
  let rearAdjustment=0,frontAdjustment=0,volumeX=0,volumeZ=0,volumeY=0;
- const edge=a=>{const f=Math.cos(a);if(p16){const front=old?.92:ninja?1.15:1.23+.13*Math.sin(a+.65),rear=old?2.51:ninja?2.25:2.45;const temple=.17*Math.exp(-((f/.22)**2));return clamp(lerp(rear+rearAdjustment,front+frontAdjustment,smooth((f+.76)/1.76))-temple+.018*Math.sin(a*13),.75,tMax-.04)}if(p15){const front=old?.87:ninja?1.08:1.10+.12*Math.sin(a+.7);return lerp(old?2.04:ninja?1.82:1.87,front,smooth((f+.48)/1.48))-.15*Math.exp(-((f/.34)**2))+.026*Math.sin(a*11)}return lerp(old?1.94:ninja?1.72:1.85,old?.76:ninja?.99:1.04,smooth((f+.45)/1.45))-.12*Math.exp(-((f/.34)**2))+.025*Math.sin(a*9)};
+ const edge=a=>{const f=Math.cos(a);if(p16){const front=p18?(old?.85:ninja?1.24+.16*Math.cos(a*2):1.35+.21*Math.sin(a+.65)):(old?.92:ninja?1.15:1.23+.13*Math.sin(a+.65)),rear=p18?(old?2.56:ninja?2.45:2.50):(old?2.51:ninja?2.25:2.45);const temple=.17*Math.exp(-((f/.22)**2));return clamp(lerp(rear+rearAdjustment,front+frontAdjustment,smooth((f+.76)/1.76))-temple+.018*Math.sin(a*13),.75,tMax-.04)}if(p15){const front=old?.87:ninja?1.08:1.10+.12*Math.sin(a+.7);return lerp(old?2.04:ninja?1.82:1.87,front,smooth((f+.48)/1.48))-.15*Math.exp(-((f/.34)**2))+.026*Math.sin(a*11)}return lerp(old?1.94:ninja?1.72:1.85,old?.76:ninja?.99:1.04,smooth((f+.45)/1.45))-.12*Math.exp(-((f/.34)**2))+.025*Math.sin(a*9)};
  const point=(a,t,lift)=>{
   const d=dir(a,t),extra=p17?Math.max(0,volumeX*d.x*d.x+volumeZ*d.z*d.z+volumeY*Math.max(0,d.y)**2):0;
   return center.clone().addScaledVector(d,radius(a,t)+lift+extra);
@@ -175,7 +175,7 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
  for(let layer=0;layer<3;layer++)for(let j=0;j<62;j++){
   const a=TAU*(j+.34*layer+.15*Math.sin(j*2.3))/62,f=Math.cos(a),front=f>.53,side=Math.abs(f)<.53;
   const end=Math.min(tMax,edge(a)+(front?(old?.06:ninja?.19:.12):side?.08:.10)+.027*Math.sin(j*2.1+layer)+((p15||p16)&&front&&!old?.12+.15*Math.sin(a*4+layer*.9):0)),startT=(.10+.20*layer)*end;
-  const sweep=(p15||p16)?(old?-.72:ninja?(Math.sin(a)>0?-.55:.55):.76):old?-.48:ninja?.28:.42,w0=(front?.12:.10)*(1+.16*Math.sin(j*1.9)),U=25,W=10,start=locks.pos.length/3;
+  const sweep=p18?(old?(Math.sin(a)>0?-.85:.85):ninja?(Math.sin(a)>0?-.85:.85):.90+.25*Math.sin(a*3)):(p15||p16)?(old?-.72:ninja?(Math.sin(a)>0?-.55:.55):.76):old?-.48:ninja?.28:.42,w0=(front?.12:.10)*(1+.16*Math.sin(j*1.9)),U=25,W=10,start=locks.pos.length/3;
   for(let i=0;i<=U;i++){const u=i/U,mid=a-sweep*(1-u)*(1-.25*layer),t=lerp(startT,end,u),w=w0*(.27+.73*smooth(u/.24))*(1-.95*smooth((u-.76)/.24));
    for(let k=0;k<=W;k++){const q=k/W*2-1,aa=mid+w*q,lift=.006+h*(.026+.028*layer)*Math.sin(Math.PI*u)+h*.022*Math.cos(q*Math.PI/2)*Math.sin(Math.PI*u),v=point(aa,t,lift);
     if(front&&Math.abs(v.x-center.x)<dim.x*.34)v.y=Math.max(v.y,(p15||p16)?eyes.max.y+h*.035:ey+h*(old?.37:.11));
@@ -199,8 +199,8 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
    }grid(sections,start,U,W);
   }if(sectionSets){for(const s of Object.values(sectionSets))if(s.pos.length)s.finish()}else shared.finish();
  }
- if(ninja){const tied=build('TIED_BUNDLES'),anchor=point(Math.PI,p17?.58:.38,p17?.002:.012),U=30,W=12;
-  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06-(p17?h*.055:0),Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*.21,h*.34,-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*.20,h*(.02+.13*Math.sin(a)),-h*(.52+.11*Math.cos(a)))),curve=new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
+ if(ninja){const tied=build('TIED_BUNDLES'),anchor=point(Math.PI,p18?.66:p17?.58:.38,p17?.002:.012),U=30,W=12;
+  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06-(p17?h*.055:0),Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*(p18?.29:.21),h*(p18?.43:.34),-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*(p18?.28:.20),h*(p18?-.16+.18*Math.sin(a):.02+.13*Math.sin(a)),-h*(p18?.68+.16*Math.cos(a):.52+.11*Math.cos(a)))),curve=new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
    for(let i=0;i<=U;i++){const t=i/U,c=curve.getPoint(t),tan=curve.getTangent(t),s=V().crossVectors(tan,V(0,0,1)).normalize(),n=V().crossVectors(s,tan).normalize(),w=h*.048*(.72+.28*Math.sin(Math.PI*t))*(1-.92*t*t*t);
     for(let k=0;k<=W;k++){const q=TAU*k/W;tied.add(c.clone().addScaledVector(s,w*Math.cos(q)).addScaledVector(n,w*.72*Math.sin(q)),.77+.20*Math.cos(q*2+j),k/W,t)}
    }grid(tied,index,U,W);
@@ -223,4 +223,90 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
   if(tested<100||misses.length>Math.max(1,Math.floor(tested*.02)))throw Error('P16頭皮被覆不足 '+misses.length+'/'+tested);
  }
  group.userData={fit,method:p17?'P17 projected landmark regression and separate hair regions':p16?'P16 extended temple/nape and layered fringe':p15?'P15 asymmetric swept locks on sampled scalp':'P14 independent scalp ray samples and curved locks',reference:id,eyeY:ey,crownY:top,sampledRays:N*(M+1),coverage,visualApproval:false};return group;
+}
+
+// P18: mask fitting using depth-tested orthographic renders of the ACTUAL
+// triangles, not the prior box extrema. Coordinates in each reference mask
+// are normalized in a square 3.2 crown-eye heights centered at eyes + .15h.
+// Estimated masks are hand-authored from oblique artwork and never approve release.
+const P18_VIEWS=['front','side','back'];
+export function projectionMaskMetrics(a,b){
+ if(a.length!==b.length)throw Error('mask size mismatch');
+ let intersection=0,union=0,missing=0,extra=0;
+ for(let i=0;i<a.length;i++){const x=!!a[i],y=!!b[i];if(x||y)union++;if(x&&y)intersection++;if(x&&!y)missing++;if(y&&!x)extra++}
+ return {iou:union?intersection/union:0,intersection,union,missing,extra};
+}
+export function validateP18Reference(r,id){
+ if(r?.id!==id||!['official','estimated','fixture'].includes(r.provenance))throw Error('P18 reference identity/provenance missing');
+ for(const a of P18_VIEWS){const v=r.views?.[a];if(!v||!Array.isArray(v.hair)||!v.hair.length||typeof v.source!=='string'||!v.source.trim())throw Error('P18 '+a+' mask missing');
+  for(const poly of [...v.hair,...(v.beard||[])])if(!Array.isArray(poly)||poly.length<3||poly.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(n)||n<0||n>1)))throw Error('P18 invalid mask polygon');
+  if(id==='garan'&&a!=='back'&&!v.beard?.length)throw Error('P18 beard mask missing');
+ }
+ if(r.provenance==='official'&&new Set(P18_VIEWS.map(a=>r.views[a].source)).size!==3)throw Error('P18 distinct reference images required');
+ return r;
+}
+export function estimatedP18Reference(id){
+ const old=id==='garan',ninja=id==='shion';
+ const front=old?[[.18,.36],[.22,.23],[.36,.16],[.61,.15],[.76,.23],[.83,.36],[.80,.54],[.75,.60],[.73,.44],[.65,.35],[.49,.31],[.34,.36],[.26,.48],[.25,.61],[.19,.55]]:
+ [[.15,.36],[.20,.23],[.32,.16],[.45,.14],[.63,.15],[.78,.23],[.84,.37],[.82,.51],[.75,.63],[.70,.48],[.65,.54],[.57,.38],[.52,.49],[.44,.40],[.34,.55],[.29,.47],[.24,.64],[.19,.54]];
+ const side=old?[[.16,.35],[.22,.22],[.43,.15],[.65,.17],[.77,.25],[.83,.32],[.77,.38],[.61,.42],[.51,.50],[.45,.61],[.37,.70],[.28,.73],[.20,.63],[.16,.48]]:
+ [[.15,.36],[.22,.23],[.42,.15],[.64,.16],[.78,.24],[.85,.37],[.81,.49],[.72,.55],[.63,.43],[.54,.48],[.47,.61],[.39,.71],[.29,.72],[.20,.61],[.16,.48]];
+ const back=[[.16,.38],[.22,.23],[.36,.16],[.62,.15],[.77,.23],[.84,.38],[.81,.56],[.74,.65],[.66,.70],[.51,.73],[.35,.70],[.23,.63],[.18,.53]];
+ const knotFront=[[.39,.19],[.38,.09],[.44,.04],[.56,.05],[.62,.12],[.59,.20]],knotSide=[[.27,.23],[.21,.13],[.28,.06],[.40,.06],[.47,.14],[.39,.24]],knotBack=[[.39,.20],[.38,.10],[.44,.04],[.56,.04],[.63,.12],[.60,.22]];
+ const fb=[[.28,.52],[.34,.63],[.40,.66],[.46,.60],[.54,.60],[.60,.66],[.66,.63],[.72,.52],[.70,.72],[.61,.79],[.50,.83],[.39,.79],[.30,.71]];
+ const sb=[[.54,.52],[.60,.61],[.72,.60],[.81,.58],[.84,.66],[.77,.76],[.65,.80],[.54,.74],[.47,.67]];
+ const source=old?'assets/story-cinema/cast/garan.webp':ninja?'assets/story-cinema/cast/shion.webp':'assets/story/panels/c01-s01-m01.webp';
+ return {id,provenance:'estimated',views:{front:{source,hair:[front,...(ninja?[knotFront]:[])],beard:old?[fb]:[]},side:{source,hair:[side,...(ninja?[knotSide]:[])],beard:old?[sb]:[]},back:{source,hair:[back,...(ninja?[knotBack]:[])],beard:[]}}};
+}
+export function fitP18ProjectedGroom(skin,groom,eyes,reference,{maxIterations=12}={}){
+ validateP18Reference(reference,reference.id);
+ const N=96,ec=eyes.getCenter(V()),h=skin.geometry.boundingBox.max.y-ec.y;
+ if(!(h>.035&&h<.22))throw Error('P18 invalid eye/crown scale');
+ // Positive side camera looks from +X; camera-right is -Z.
+ const target=ec.clone().add(V(0,h*.15,0)),half=h*1.6;
+ const renderer=new T.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:false});
+ const rt=new T.WebGLRenderTarget(N,N,{depthBuffer:true}),scene=new T.Scene(),camera=new T.OrthographicCamera(-half,half,half,-half,.001,4);
+ const red=new T.MeshBasicMaterial({color:0xff0000,side:T.DoubleSide}),black=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});
+ const occluder=new T.Mesh(skin.geometry,black);scene.add(occluder);
+ const copy=groom.clone(true),originals=[],parts=[];
+ copy.traverse(o=>{if(o.isMesh){o.material=red;originals.push(o.geometry);o.geometry=o.geometry.clone();parts.push(o)}});scene.add(copy);
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=N;const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ function mask(polys){ctx.clearRect(0,0,N,N);ctx.fillStyle='white';for(const poly of polys){ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x*N,y*N):ctx.moveTo(x*N,y*N));ctx.closePath();ctx.fill()}const d=ctx.getImageData(0,0,N,N).data;return Uint8Array.from({length:N*N},(_,i)=>d[4*i+3]>127?1:0)}
+ const goals=P18_VIEWS.map(a=>mask(reference.views[a].hair)),raw=new Uint8Array(N*N*4);
+ const dirs=[V(0,0,1),V(1,0,0),V(0,0,-1)];
+ // Smooth local displacements, keeping the scalp-shell root within the skin
+ // and giving the fringe, temple and nape independent correction.
+ const before=parts.map(o=>new Float32Array(o.geometry.attributes.position.array));
+ function shape(params){
+  parts.forEach((o,j)=>{const a=o.geometry.attributes.position,b=before[j];for(let i=0;i<a.count;i++){
+   const x=b[3*i]-ec.x,y=b[3*i+1]-ec.y,z=b[3*i+2]-ec.z;
+   const high=clamp((y/h+.15)/1.15,0,1),rear=clamp(-z/(h*.75),0,1),front=clamp(z/(h*.75),0,1),side=clamp(Math.abs(x)/(h*.75),0,1);
+   const w=high*.65+.35;
+   a.setXYZ(i,ec.x+x*(1+params[0]*w),ec.y+y+params[1]*h*high+params[3]*h*rear*(1-high)+params[4]*h*front*(1-high),ec.z+z*(1+params[2]*w)+params[5]*h*side*high);
+  }a.needsUpdate=true;o.geometry.computeBoundingSphere()});
+ }
+ function evaluate(params){
+  shape(params);
+  const views={};let loss=0;
+  for(let j=0;j<3;j++){camera.position.copy(target).addScaledVector(dirs[j],1);camera.lookAt(target);renderer.setRenderTarget(rt);renderer.setClearColor(0,1);renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,N,N,raw);
+   const actual=Uint8Array.from({length:N*N},(_,i)=>raw[4*((N-1-Math.floor(i/N))*N+i%N)]>127?1:0);
+   const m=projectionMaskMetrics(goals[j],actual);views[P18_VIEWS[j]]=m;loss+=1-m.iou;
+  }return {loss:loss/3,views}
+ }
+ try{
+  let p=[0,0,0,0,0,0],best=evaluate(p),history=[{iteration:0,...best}];
+  for(let it=1;it<=maxIterations;it++){
+   const step=.065*Math.pow(.90,it-1),origin=p.slice();let chosen=p;
+   // Rotate parameter axes to bound mobile GPU work. Both signs tested.
+   for(const k of [it%6,(it+2)%6,(it+4)%6])for(const sign of [-1,1]){
+    const q=origin.slice();q[k]=clamp(q[k]+sign*step,k===0||k===2?0:-.12,k===0||k===2?.22:.18);const a=evaluate(q);if(a.loss<best.loss-1e-5){best=a;chosen=q}
+   }p=chosen.slice();history.push({iteration:it,...best});
+   if(Object.values(best.views).every(v=>v.iou>=.86))break;
+  }
+  shape(p);
+  // Commit optimized positions to original hair meshes only.
+  const destination=[];groom.traverse(o=>{if(o.isMesh)destination.push(o)});
+  destination.forEach((o,j)=>{o.geometry.attributes.position.array.set(parts[j].geometry.attributes.position.array);o.geometry.attributes.position.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere()});
+  return {provenance:reference.provenance,sourceViews:P18_VIEWS.map(a=>reference.views[a].source),resolution:N,history,parameters:p,views:best.views,maskGate:Object.values(best.views).every(v=>v.iou>=.86),releaseApproved:false,beardMaskVerified:false};
+ }finally{for(const o of parts)o.geometry.dispose();red.dispose();black.dispose();rt.dispose();renderer.dispose();renderer.forceContextLoss()}
 }
