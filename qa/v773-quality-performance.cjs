@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const output='v773-quality-performance';fs.mkdirSync(output,{recursive:true});
 const versions=[{name:'v7.7.2',port:8792,root:'/tmp/v772'},{name:'v7.7.3',port:8791,root:process.cwd()}];
-const report={environment:'same CI runner, Chromium SwiftShader, 640x360; stage-only fixed camera and 100-soldier CPU benchmark; not phone FPS',versions:{},limits:{roofCalls:1.25,roofTriangles:1.35,roofNavigation:1.10,simulationCPU:1.5,indoorCalls:1.10,outdoorCalls:1.10,indoorNavigation:1.15,outdoorNavigation:1.15},limitations:['No artist or reference-image similarity approval','No physical Android GPU timing','Navigation uses seven 4000-call batches after warmup to reduce timer quantization; same workload and thresholds on both revisions. Stage render samples exclude character meshes; VAT LOD is covered by the separate combat regression']};
+const report={environment:'same CI runner, Chromium SwiftShader, 640x360; stage-only fixed camera and 100-soldier CPU benchmark; not phone FPS',versions:{},limits:{roofCalls:1.25,roofTriangles:1.35,roofNavigation:1.10,simulationCPU:1.5,indoorCalls:1.10,outdoorCalls:1.10,indoorNavigation:1.15,outdoorNavigation:1.15},limitations:['No artist or reference-image similarity approval','No physical Android GPU timing','Navigation uses seven 4000-call indoor/outdoor batches and 40-call roof batches after warmup; same per-mode workload and thresholds on both revisions. Roof baseline is extremely costly; separate per-mode iteration counts avoid spending minutes per batch. Stage render samples exclude character meshes; VAT LOD is covered by the separate combat regression']};
 const save=()=>fs.writeFileSync(path.join(output,'comparison.json'),JSON.stringify(report,null,2));
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swshader']});
 try{
@@ -28,7 +28,7 @@ for(const v of versions){
   for(let i=0;i<40;i++)stage.stream(p,now+i);
   const eye=p.clone().add(new T.Vector3(0,1.65,0));eye.y+=y;camera.position.copy(eye);camera.lookAt(eye.clone().add(new T.Vector3(.25,-.12,6)));camera.updateMatrixWorld(true);
   stage.visibility(camera.position,[p.clone().add(new T.Vector3(0,y+1,0))]);
-  const nav=[],iterations=4000;for(let warm=0;warm<iterations;warm++){stage.playerGround(p);stage.floorInfo(p)}for(let batch=0;batch<7;batch++){const t=performance.now();let sum=0;for(let i=0;i<iterations;i++){sum+=stage.playerGround(p)+stage.floorInfo(p).level}if(!Number.isFinite(sum))throw Error('invalid navigation');nav.push(performance.now()-t)}
+  const nav=[],iterations=mode==='roof'?40:4000;for(let warm=0;warm<iterations;warm++){stage.playerGround(p);stage.floorInfo(p)}for(let batch=0;batch<7;batch++){const t=performance.now();let sum=0;for(let i=0;i<iterations;i++){sum+=stage.playerGround(p)+stage.floorInfo(p).level}if(!Number.isFinite(sum))throw Error('invalid navigation');nav.push(performance.now()-t)}
   for(let i=0;i<2;i++){renderer.render(scene,camera);gl.finish()}const times=[];
   for(let i=0;i<5;i++){const t=performance.now();renderer.render(scene,camera);gl.finish();times.push(performance.now()-t)}
   const pixels=new Uint8Array(4*16*16);gl.readPixels(312,172,16,16,gl.RGBA,gl.UNSIGNED_BYTE,pixels);

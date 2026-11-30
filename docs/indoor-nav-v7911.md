@@ -1,0 +1,3 @@
+# v7.8.11 indoor navigation
+
+CI v7.8.10: 4000-query indoor median baseline 6.5 ms, candidate 9.8 ms (ratio 1.5077, limit 1.15). All six fixture character GLBs with action clips and browser regression passed. Optimize repeated roof-entry availability at identical coordinates and exact route identity; invalidate on furniture streaming, destruction, reset. Actual requestFloor still calls roofEntryIndex directly. Do not relax performance thresholds or wall collision. Use 40 queries per roof batch on both revisions because baseline took ~116 seconds for 4000; keep 4000 indoor/outdoor. New performance outcome pending. Real phone and actual E106 likeness not established.
