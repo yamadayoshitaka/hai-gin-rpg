@@ -45,5 +45,25 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.waitForFunction(()=>{const a=window.__bodyActionAudit?.();return a?.ready&&a.castFaceReady==='commander-female'&&a.faceAttached&&a.hair.meshes>0},{},{timeout:120000});
  const a=await page.evaluate(()=>window.__bodyActionAudit());assert(a.face.includes('E106_HERO_WITH_HAIR_FIXTURE.glb')&&a.bones===163);
  assert.deepEqual(errors,[]);console.log('PASS viewer and full-body route use parent fixture without hair replacement; real user masters require visual confirmation');
+ if(process.env.HERO_BATCH_QA==='1'){
+  await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.7',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.__glbViewerReady===true);
+  await page.click('#batchAll');
+  await page.waitForURL(/body-action-studio\.html.*batch=/,{timeout:240000});
+  await page.waitForFunction(()=>document.querySelector('#batchFullStatus')?.textContent.startsWith('全身登録 '),{},{timeout:360000});
+  const status=await page.locator('#batchFullStatus').textContent();assert.equal(status,'全身登録 6/6');
+  const rows=await page.evaluate(async()=>{const {PRIORITY_ORDER,registeredHero}=await import('./src/hero-master-v781.js');const arr=[];
+   for(const id of PRIORITY_ORDER){const r=await registeredHero(id);if(!r)throw Error('missing '+id);
+    const glb=await r.fullBlob.arrayBuffer(),d=new DataView(glb),g=JSON.parse(new TextDecoder().decode(glb.slice(20,20+d.getUint32(12,true))));
+    arr.push({id,source:r.masterSource,faceBytes:r.blob.size,fullBytes:r.fullBlob.size,revision:r.batchRevision,fullRevision:r.fullRevision,jpg:r.reviewJpg.type,fullJpg:r.fullJpg.type,skin:g.skins?.some(s=>s.joints.length>=100),cast:g.nodes.some(n=>n.name==='cast_insignia_'+id),hair:g.nodes.some(n=>/HAIR_/.test(n.name||''))});
+   }return arr;
+  });
+  assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');console.log('PASS fixture batch saved',r)}
+  await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.7',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#batchRoster')?.textContent.match(/全身登録済/g)?.length===6);
+  await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P1_v783.glb'));
+  for(const id of ['batchFaceGlb','batchJpg','batchBodyGlb','batchBodyJpg']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);const f=await dl;assert(f.suggestedFilename().startsWith('commander-female_'))}
+  await page.locator('#castControls').evaluate(e=>e.open=true);for(const id of ['castPartFace','castPartHair']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);assert((await dl).suggestedFilename().endsWith('.glb'))}
+  assert.deepEqual(errors,[]);console.log('PASS six persistent fixture characters, full rigs, JPEGs, reload and downloads; no claim of user asset likeness')
+ }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

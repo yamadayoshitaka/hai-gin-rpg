@@ -23,7 +23,7 @@ export async function masterRecord(sex){
 }
 function meshName(o){return [o.name,o.parent?.name,o.geometry?.name,...[].concat(o.material||[]).map(m=>m.name)].join(' ')}
 function isHair(o){return o.isMesh&&/HAIR|sublocks|wig/i.test(meshName(o))&&!/eyebrow|eyelash|brow_fiber|lash_fiber/i.test(meshName(o))}
-function dispose(root){root?.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [].concat(o.material||[]))m.dispose()}})}
+function dispose(root){const geo=new Set(),mat=new Set(),tex=new Set();root?.traverse(o=>{if(o.isMesh){geo.add(o.geometry);for(const m of [].concat(o.material||[])){mat.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v)}}});for(const t of tex)t.dispose();for(const g of geo)g?.dispose();for(const m of mat)m.dispose()}
 function inventory(scene){
  const skinRoot=scene.getObjectByName('R8_SKIN');if(!skinRoot)throw Error('R8_SKIN首接続対応の主人公GLBが必要です');
  let skin=null,best=-1;skinRoot.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.position)return;try{const s=crossSection(o.geometry,FACE_CUT);if(s.n>best){best=s.n;skin=o}}catch{}});
@@ -37,7 +37,7 @@ async function parseMaster(loader,record){if(!validRecord(record))throw Error('�
 export async function registerMaster(loader,sex,record){
  if(!['female','male'].includes(sex))throw Error('invalid master sex');
  const {g,report}=await parseMaster(loader,record);dispose(g.scene);
- const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',source:'viewer-selected',sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
+ const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',revision:crypto.randomUUID(),source:'viewer-selected',sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
  await transaction(DB,'masters','readwrite',s=>s.put(data));return data;
 }
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),bell=(x,c,w)=>Math.exp(-.5*((x-c)/w)**2),smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
@@ -64,9 +64,10 @@ function applyWarp(mesh,skinSpace,d){
  g.computeBoundingBox();g.computeBoundingSphere();
 }
 function recolorHair(mesh,d){const mats=[].concat(mesh.material).map(m=>{const n=m.clone();const target=new T.Color(d.hair);const old=m.color?.clone()||new T.Color(1,1,1);if(n.color){if(n.map||n.vertexColors){const peak=Math.max(target.r,target.g,target.b,.001);n.color.copy(target).multiplyScalar(1/Math.max(.55,peak));if(d.hair===0x29282b)n.color.multiplyScalar(.22)}else n.color.copy(target);n.color.lerp(old,.08)}return n});mesh.material=Array.isArray(mesh.material)?mats:mats[0]}
-export async function deriveHero(loader,id,part='combined'){
+export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
+export async function deriveHero(loader,id,part='combined',parent=null){
  const d=HERO_MASTER_CAST[id];if(!d)throw Error('対象外');
- const record=await masterRecord(d.sex);if(!record)throw Error(d.sex==='female'?'顔ビューアで使用中の女性主人公を親モデルに登録してください':'顔ビューアで使用中の男性主人公を親モデルに登録してください');
+ const record=parent||await masterRecord(d.sex);if(!record)throw Error(d.sex==='female'?'顔ビューアで使用中の女性主人公を親モデルに登録してください':'顔ビューアで使用中の男性主人公を親モデルに登録してください');
  const {g,skin,hair,report}=await parseMaster(loader,record);
  try{
   // Commander: exact existing bytes, including animation and textures.
@@ -78,4 +79,30 @@ export async function deriveHero(loader,id,part='combined'){
   if(!(out instanceof ArrayBuffer))throw Error('GLB出力形式不一致');
   return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P1_v782.glb',base:'',source:record.name,report,exact:false};
  }finally{dispose(g.scene)}
+}
+
+export async function registeredHero(id){
+ if(!HERO_MASTER_CAST[id])return null;
+ const r=await transaction('hai-gin-glb-viewer','models','readonly',s=>s.get('cast:'+id));
+ return validRecord(r)&&r.batchRevision?r:null;
+}
+export async function splitRegisteredHero(loader,record,part){
+ if(part==='combined')return record.blob;
+ if(!['face','hair'].includes(part))throw Error('invalid part');
+ const {g}=await parseMaster(loader,record);
+ try{g.scene.traverse(o=>{if(o.isMesh)o.visible=part==='hair'?isHair(o):!isHair(o)});
+ const b=await new GLTFExporter().parseAsync(g.scene,{binary:true,onlyVisible:true});
+ if(!(b instanceof ArrayBuffer))throw Error('GLB出力失敗');return new Blob([b],{type:'model/gltf-binary'});
+ }finally{dispose(g.scene)}
+}
+export async function saveRegisteredFull(id,revision,fullBlob,fullJpg){
+ const db=await database('hai-gin-glb-viewer','models');
+ try{return await new Promise((ok,no)=>{const t=db.transaction('models','readwrite'),s=t.objectStore('models'),q=s.get('cast:'+id);
+ q.onsuccess=()=>{const r=q.result;if(!r||r.batchRevision!==revision){t.abort();return}s.put({...r,fullBlob,fullJpg,fullRevision:revision})};
+ t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||Error('顔登録が更新されたため全身保存を中止'));
+ })}finally{db.close()}
+}
+export function downloadRegistered(blob,name){
+ if(!(blob instanceof Blob))throw Error('未生成です');
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
