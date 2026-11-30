@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7925';
-import {sculptIndependentMaleHair} from './male-layered-hair-v7913.js?v=7925';
+import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7926';
+import {sculptIndependentMaleHair,fitP18ProjectedGroom,estimatedP18Reference} from './male-layered-hair-v7913.js?v=7926';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -248,8 +248,8 @@ export async function buildE106MaleCandidate(loader,id,female){
  }finally{proxy?.geometry.dispose();proxyMat?.dispose();dispose(root)}
 }
 // P16 replaces only scalp hair on a previously registered P15/P16 GLB.
-export async function repairP15Hair(loader,id,record){
- if(!['commander-male','garan','shion'].includes(id)||!record||record.castId!==id||!['p15-e106-candidate','p16-hair-candidate','p17-projection-candidate'].includes(record.maleRevision))throw Error('P15顔を先に生成してください');
+export async function repairP15Hair(loader,id,record,reference=null){
+ if(!['commander-male','garan','shion'].includes(id)||!record||record.castId!==id||!['p15-e106-candidate','p16-hair-candidate','p17-projection-candidate','p18-mask-candidate'].includes(record.maleRevision))throw Error('P15顔を先に生成してください');
  const {g,skin,hair,report}=await parseMaster(loader,record),root=g.scene;
  let proxy,mat;
  try{
@@ -268,14 +268,15 @@ export async function repairP15Hair(loader,id,record){
   const before=await snapshot(root);
   root.traverse(o=>{if(!o.isMesh||!isEyeGlobe(o))return;const a=o.geometry.attributes.position,m=inv.clone().multiply(o.matrixWorld);for(let i=0;i<a.count;i++)localEyes.expandByPoint(V().fromBufferAttribute(a,i).applyMatrix4(m))});
   mat=new T.MeshBasicMaterial({side:T.DoubleSide});proxy=new T.Mesh(skin.geometry.clone(),mat);proxy.geometry.morphAttributes={};proxy.updateMatrixWorld(true);
-  const groom=sculptIndependentMaleHair(proxy,new T.Group(),localEyes,id,HERO_MASTER_CAST[id].hair,{p17:true});
-  groom.matrixAutoUpdate=false;groom.matrix.copy(root.matrixWorld.clone().invert().multiply(skin.matrixWorld));root.add(groom);
+  const groom=sculptIndependentMaleHair(proxy,new T.Group(),localEyes,id,HERO_MASTER_CAST[id].hair,{p18:true});
+  const projection=fitP18ProjectedGroom(proxy,groom,localEyes,reference||estimatedP18Reference(id));
+  root.matrixWorld.clone().invert().multiply(skin.matrixWorld).decompose(groom.position,groom.quaternion,groom.scale);groom.updateMatrix();root.add(groom);
   for(const o of hair)o.visible=false;
   let beardReport=null;const animations=g.animations.map(c=>c.clone());
   if(id==='garan'){
    const previous=[];root.traverse(o=>{if(/^GARAN_FACIAL_GROOM/i.test(o.name))previous.push(o)});const names=new Set();for(const group of previous){group.traverse(o=>{names.add(o.name);names.add(o.uuid)});group.removeFromParent();dispose(group)}
    for(const c of animations)c.tracks=c.tracks.filter(t=>![...names].some(n=>n&&t.name.startsWith(n+'.')));
-   const rebuilt=addGaranFacialHair(root,skin,animations,{eyes:localEyes});beardReport=rebuilt.userData;
+   const rebuilt=addGaranFacialHair(root,skin,animations,{eyes:localEyes,p18:true});beardReport=rebuilt.userData;
   }
   const bytes=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations});
   const blob=new Blob([bytes],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});
@@ -284,7 +285,7 @@ export async function repairP15Hair(loader,id,record){
    if(before!==await snapshot(check.g.scene))throw Error('P15非髪メッシュ属性が変化しました');
    if(check.g.animations.length!==g.animations.length)throw Error('既存アニメーション欠落');
    for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('既存表情欠落 '+n);
-   return {name:HERO_MASTER_CAST[id].label+'_P17_v7925.glb',blob,validation:{...record.validation,beardRepair:beardReport,hairOnly:true,nonHairAttributesPreserved:true,eyeAttributesPreserved:true,hairMeshes:check.report.hairMeshes,hairTriangles:check.report.hairTriangles,groom:groom.userData,visualApproval:false}};
+   return {name:HERO_MASTER_CAST[id].label+'_P18_v7926.glb',blob,validation:{...record.validation,projection,beardRepair:beardReport,hairOnly:true,nonHairAttributesPreserved:true,eyeAttributesPreserved:true,hairMeshes:check.report.hairMeshes,hairTriangles:check.report.hairTriangles,groom:groom.userData,visualApproval:false}};
   }finally{dispose(check.g.scene)}
  }finally{proxy?.geometry.dispose();mat?.dispose();dispose(root)}
 }
