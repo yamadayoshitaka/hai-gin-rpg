@@ -214,6 +214,29 @@ export async function verifyMaleFace(loader,blob,expectedMorphs=[]){
   return {measurements:measureFaceContours(c.skin),morphs:c.report.morphs,skinVertices:c.report.skinVertices,beard:beard?.userData||null,groom};
  }finally{dispose(c.g.scene)}
 }
+// P13 exact-byte independent candidate intake. No sculpting, recolouring or hair fitting.
+export async function inspectIndependentCast(loader,id,record){
+ if(!['commander-male','garan','shion'].includes(id))throw Error('対象外');
+ if(record.castId||/MALE_FROM_E|(?:^|[_-])P(?:10|11|12)(?:[_-]|$)|^E\\d+_HERO_WITH_HAIR/i.test(record.name||''))throw Error('女性親・旧派生モデルは登録できません');
+ const female=await masterRecord('female');
+ if(female&&female.blob.size===record.blob.size){
+  const digest=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()));
+  const [a,b]=await Promise.all([digest(female.blob),digest(record.blob)]);
+  if(a.every((x,i)=>x===b[i]))throw Error('女性親と同一のGLBは登録できません');
+ }
+ const c=await parseMaster(loader,record);
+ try{
+  let beard=false,eyeCount=0;
+  c.g.scene.traverse(o=>{if(!o.isMesh)return;
+   if(isEyeGlobe(o))eyeCount++;
+   if(/beard|mustache|moustache|sideburn|facial.groom|髭/i.test(meshName(o)))beard=true;
+   for(const a of [o.geometry.attributes.position,...(o.geometry.morphAttributes.position||[])])if(!a||!Array.from(a.array).every(Number.isFinite))throw Error('頂点異常 '+o.name);
+  });
+  if(eyeCount<2)throw Error('独立した左右の眼球が必要です');
+  if(id==='garan'&&!beard)throw Error('ガラン専用の髭メッシュが必要です');
+  return {kind:'independent-source-review',source:record.name,visualApproval:false,measurements:measureFaceContours(c.skin),...c.report,eyeCount,beard};
+ }finally{dispose(c.g.scene)}
+}
 export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
 export async function deriveHero(loader,id,part='combined',parent=null){
  const d=HERO_MASTER_CAST[id];if(!d)throw Error('対象外');
