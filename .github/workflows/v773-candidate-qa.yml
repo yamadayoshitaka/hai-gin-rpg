@@ -1,7 +1,7 @@
 name: v7.7.3 Candidate QA
 on:
   push:
-    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces, v7.8.1-preserve-hero-masters, v7.8.3-priority-six-registration, v7.8.4-current-e106-batch-fix, v7.8.5-e106-open-registration, v7.8.6-portrait-face-pass, v7.8.8-cast-hair-reference, v7.8.9-cast-action-registration, v7.8.12-male-from-hero]
+    branches: [v7.7.3-quality-recovery, v7.7.4-swordsman-equipment, v7.7.6-armor-ornaments, v7.7.7-armor-cloth-feet, v7.7.8-character-wardrobe, v7.7.9-cast-faces, v7.8.1-preserve-hero-masters, v7.8.3-priority-six-registration, v7.8.4-current-e106-batch-fix, v7.8.5-e106-open-registration, v7.8.6-portrait-face-pass, v7.8.8-cast-hair-reference, v7.8.9-cast-action-registration, v7.8.12-male-from-hero, v7.8.13-layered-male-hair]
   workflow_dispatch:
 concurrency:
   group: v773-candidate-${{ github.ref }}
@@ -75,7 +75,7 @@ jobs:
           path: v773-quality-performance/
           if-no-files-found: warn
       - name: Chromium combat and full body regression
-        if: ${{ !cancelled() && (success() || github.ref_name == 'v7.8.6-portrait-face-pass' || github.ref_name == 'v7.8.8-cast-hair-reference' || github.ref_name == 'v7.8.9-cast-action-registration' || github.ref_name == 'v7.8.12-male-from-hero') }}
+        if: ${{ !cancelled() && (success() || github.ref_name == 'v7.8.6-portrait-face-pass' || github.ref_name == 'v7.8.8-cast-hair-reference' || github.ref_name == 'v7.8.9-cast-action-registration' || github.ref_name == 'v7.8.12-male-from-hero' || github.ref_name == 'v7.8.13-layered-male-hair') }}
         run: |
           set -euo pipefail
           python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/v773-server.log 2>&1 &
@@ -90,7 +90,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = v7.8.3-priority-six-registration ]; then HERO_BATCH_QA=1 node qa/hero-master-v781.cjs; fi
           if [ "$GITHUB_REF_NAME" = v7.8.4-current-e106-batch-fix ]; then HERO_BATCH_QA=1 E106_DIRECT_QA=1 node qa/hero-master-v781.cjs; fi
           if [ "$GITHUB_REF_NAME" = v7.8.5-e106-open-registration ] || [ "$GITHUB_REF_NAME" = v7.8.6-portrait-face-pass ] || [ "$GITHUB_REF_NAME" = v7.8.8-cast-hair-reference ] ; then HERO_BATCH_QA=1 E106_DIRECT_QA=1 E106_OPEN_QA=1 node qa/hero-master-v781.cjs; fi
-          if [ "$GITHUB_REF_NAME" = v7.8.9-cast-action-registration ] || [ "$GITHUB_REF_NAME" = v7.8.12-male-from-hero ]; then HERO_BATCH_QA=1 E106_DIRECT_QA=1 E106_OPEN_QA=1 MALE_CANDIDATE_QA=1 node qa/hero-master-v781.cjs; fi
+          if [ "$GITHUB_REF_NAME" = v7.8.9-cast-action-registration ] || [ "$GITHUB_REF_NAME" = v7.8.12-male-from-hero ] || [ "$GITHUB_REF_NAME" = v7.8.13-layered-male-hair ]; then HERO_BATCH_QA=1 E106_DIRECT_QA=1 E106_OPEN_QA=1 MALE_CANDIDATE_QA=1 node qa/hero-master-v781.cjs; fi
       - name: Archive generated 22 character rig GLBs
         if: github.ref_name == 'v7.7.8-character-wardrobe'
         uses: actions/upload-artifact@v4

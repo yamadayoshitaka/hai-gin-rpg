@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {makeMaleScalpHair} from './male-scalp-hair-v7912.js';
+import {makeMaleScalpHair} from './male-layered-hair-v7913.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -9,7 +9,7 @@ import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hai
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
 export const ACTION_REGISTRATION_REVISION='cast-action-790';
 export const PORTRAIT_FACE_REVISION='p3-hair-788';
-export const MALE_HERO_REVISION='male-from-female-7912';
+export const MALE_HERO_REVISION='male-from-female-7913';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
  'commander-female':{sex:'female',label:'女性主人公',reference:'assets/story/characters/commander/female-master.webp',identity:true},
@@ -131,7 +131,7 @@ export async function buildMaleMasterFromFemale(loader,female){
  if(!female||female.sex!=='female')throw Error('先に女性主人公の親GLBを登録してください');
  const {g,skin,hair,report}=await parseMaster(loader,female);const root=g.scene;
  try{root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
- const design={masculine:1,jaw:.13,cheek:-.0023,nose:.0037,noseWidth:.12,mouth:.045,chin:-.0018,age:0,eyeOpen:-.10,eyeTilt:-.025,brow:-.0018,temple:.03};
+ const design={masculine:1,jaw:.095,cheek:-.0018,nose:.0041,noseWidth:.065,mouth:.025,chin:-.0008,age:0,eyeOpen:-.17,eyeTilt:-.025,brow:-.0020,temple:.018};
  const nodes=[];root.traverse(o=>{if(o.isMesh)nodes.push(o)});
  for(const o of nodes){if(isHair(o))continue;applyWarp(o,inv,design);refinePortraitMaterial(o,skin,design);
   const n=meshName(o);if(/lip|lipstick/i.test(n)&&!/teeth|tongue|mouth_cavity/i.test(n)){const mats=[].concat(o.material).map(mat=>{const c=mat.clone();if(c.color&&!c.map)c.color.lerp(new T.Color(0xa27c70),.70);c.roughness=Math.max(.63,c.roughness||0);return c});o.material=Array.isArray(o.material)?mats:mats[0]}
@@ -145,7 +145,7 @@ export async function buildMaleMasterFromFemale(loader,female){
  const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations});
  if(!(out instanceof ArrayBuffer))throw Error('男性GLB出力失敗');
  const blob=new Blob([out],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});try{for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('男性表情欠落 '+n)}finally{dispose(check.g.scene)}
- return {name:'MALE_FROM_E106_P4_v7912.glb',blob,base:'',provisionalMale:true,maleRevision:MALE_HERO_REVISION,derivedFrom:female.revision,sourceModelId:'male-from-'+female.sourceModelId};
+ return {name:'MALE_FROM_E106_P5_v7913.glb',blob,base:'',provisionalMale:true,maleRevision:MALE_HERO_REVISION,derivedFrom:female.revision,sourceModelId:'male-from-'+female.sourceModelId};
  }finally{dispose(root)}
 }
 export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
