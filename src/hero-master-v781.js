@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {addGaranFacialHair} from './garan-facial-groom-v7916.js';
 import {makeMaleScalpHair} from './male-layered-hair-v7913.js?v=7915';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
@@ -10,6 +11,7 @@ import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hai
 export const ACTION_REGISTRATION_REVISION='cast-action-790';
 export const PORTRAIT_FACE_REVISION='p3-hair-788';
 export const MALE_HERO_REVISION='male-from-female-7915';
+export const GARAN_FACE_REVISION='garan-beard-7916';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
  'commander-female':{sex:'female',label:'女性主人公',reference:'assets/story/characters/commander/female-master.webp',identity:true},
@@ -17,7 +19,7 @@ export const HERO_MASTER_CAST=Object.freeze({
  lucia:{hairCandidate:4,sex:'female',label:'リュシア',reference:'assets/story/characters/lucia/master.webp',jaw:-.13,cheek:-.0026,nose:.0027,noseWidth:-.16,mouth:-.09,chin:-.0026,age:.10,eyeOpen:-.14,eyeTilt:.13,brow:-.0014,temple:-.035,hair:0xc5c2bf},
  iris:{hairCandidate:3,sex:'female',label:'イリス',reference:'assets/story-cinema/cast/iris.webp',jaw:-.045,cheek:.0038,nose:-.0018,noseWidth:-.08,mouth:-.045,chin:.0032,age:0,eyeOpen:.035,eyeTilt:-.045,brow:.0014,temple:.025,hair:0xd1c1a9},
  shion:{hairCandidate:10,sex:'male',label:'シオン',reference:'assets/story-cinema/cast/shion.webp',fullness:.35,protectOrbit:true,jaw:-.09,cheek:-.0010,nose:.0026,noseWidth:-.06,mouth:-.025,chin:-.0015,age:0,eyeOpen:0,eyeTilt:0,brow:-.0015,temple:-.015,hair:0x29282b},
- garan:{hairCandidate:7,sex:'male',label:'ガラン',reference:'assets/story-cinema/cast/garan.webp',fullness:1.15,protectOrbit:true,jaw:.20,cheek:-.0015,nose:.0060,noseWidth:.19,mouth:.055,chin:-.0032,age:1.25,eyeOpen:0,eyeTilt:0,brow:-.0020,temple:.04,hair:0xbab5aa}
+ garan:{elderDetail:true,hairCandidate:7,sex:'male',label:'ガラン',reference:'assets/story-cinema/cast/garan.webp',fullness:1.45,protectOrbit:true,jaw:.23,cheek:-.0010,nose:.0060,noseWidth:.19,mouth:.055,chin:-.0032,age:1.25,eyeOpen:0,eyeTilt:0,brow:-.0020,temple:.04,hair:0xbab5aa}
 });
 const DB='hai-gin-viewer-masters-v782';
 function database(name,store){return new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(store))r.result.createObjectStore(store,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -58,9 +60,11 @@ export function portraitWarp(v,d){
  const orbit=bell(ax,.035,.020)*bell(y,.073,.017),brow=bell(ax,.036,.024)*bell(y,.098,.013),temple=bell(ax,.060,.021)*bell(y,.085,.030);
  const noseWidth=bell(ax,.013,.012)*bell(y,.032,.018);
  const masculine=d.masculine||0,neckFade=smooth(-.060,-.025,y),jawBand=bell(y,-.020,.034),full=d.fullness||0,lower=bell(y,-.004,.046),neck=bell(y,-.043,.022)*smooth(-.060,-.038,y),orbitProtect=d.protectOrbit?1-.96*bell(y,.073,.019)*bell(ax,.035,.024)*smooth(.035,.068,z):1,broad=orbitProtect*neckFade*(masculine*(.095*jawBand+.035*bell(y,.045,.055))+full*(.085*lower+.055*neck)),chinDrop=masculine*.0045*chin*guard,browRidge=masculine*.0032*brow*guard;
+ const forehead=d.elderDetail?-(.00075*bell(y,.120+.003*Math.cos(ax*43),.0018)+.00060*bell(y,.131+.002*Math.cos(ax*38),.0016)+.00045*bell(y,.111,.0018))*bell(x,0,.049)*smooth(.028,.068,z):0;
+ const nasolabial=d.elderDetail?-.0011*bell(ax,.025+(.040-y)*.36,.0023)*bell(y,.019,.018)*smooth(.035,.075,z):0;
  return V(x*(1+broad)+orbitProtect*guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.tanh(x/.008)*age*.002*jowl),
  y-chinDrop+orbitProtect*guard*(d.chin*chin-age*.004*jowl+(d.eyeOpen||0)*(y-.073)*orbit+(d.eyeTilt||0)*(ax-.035)*orbit+(d.brow||0)*brow),
- z+browRidge+orbitProtect*guard*((d.cheek+full*.0035)*cheek+d.nose*nose+age*(.002*jowl-.0014*fold)-age*.0015*orbit));
+ z+browRidge+forehead+nasolabial+orbitProtect*guard*((d.cheek+full*.0035)*cheek+d.nose*nose+age*(.002*jowl-.0014*fold)-age*.0015*orbit));
 }
 // Keep rigid eyeballs/iris anatomically spherical. Eyelids and lashes retain
 // the continuous deformation, but eyeball surfaces are not stretched.
@@ -162,7 +166,7 @@ export async function deriveHero(loader,id,part='combined',parent=null){
   // Commander: exact existing bytes, including animation and textures.
   if(d.identity&&part==='combined')return {blob:record.blob,name:record.name,base:record.base||'',source:record.name,report,exact:true};
   const root=g.scene;root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
-  if(!d.identity){const eyeBefore=eyeAttributeSnapshot(root);const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o))continue;applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}assertEyeSnapshot(eyeBefore,root);if(d.sex==='male'&&record.maleRevision===MALE_HERO_REVISION){root.updateMatrixWorld(true);const proxy=new T.Mesh(skin.geometry,skin.material);proxy.matrixAutoUpdate=false;proxy.matrix.copy(skin.matrixWorld);const scalp=measureBaldHeadSurface(T,proxy);root.add(makeMaleScalpHair(skin,root,scalp,{style:id,color:d.hair}));for(const h of hair)h.visible=false}else replacement=await fitCastHair(loader,root,skin,hair,d)}
+  if(!d.identity){const eyeBefore=eyeAttributeSnapshot(root);const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o))continue;applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}assertEyeSnapshot(eyeBefore,root);if(d.sex==='male'&&record.maleRevision===MALE_HERO_REVISION){root.updateMatrixWorld(true);const proxy=new T.Mesh(skin.geometry,skin.material);proxy.matrixAutoUpdate=false;proxy.matrix.copy(skin.matrixWorld);const scalp=measureBaldHeadSurface(T,proxy);root.add(makeMaleScalpHair(skin,root,scalp,{style:id,color:d.hair}));for(const h of hair)h.visible=false}else replacement=await fitCastHair(loader,root,skin,hair,d);if(id==='garan'){root.updateMatrixWorld(true);addGaranFacialHair(root,skin,g.animations)}}
   if(part!=='combined')root.traverse(o=>{if(o.isMesh)o.visible=o.visible&&(part==='hair'?isHair(o):!isHair(o))});
   const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:part==='combined'?g.animations:[]});
   if(!(out instanceof ArrayBuffer))throw Error('GLB出力形式不一致');
