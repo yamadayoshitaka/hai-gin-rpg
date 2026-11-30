@@ -5,6 +5,7 @@ PATTERN = re.compile(r"(?:body-action-studio\.html|glb-viewer\.html|equipment-st
 FACE_DELTA = frozenset({
     "glb-viewer.html", "src/hero-master-v781.js", "src/garan-facial-groom-v7916.js",
     "src/male-layered-hair-v7913.js", "src/male-groom-profiles-v7914.mjs",
+    "src/cast-face-design-v779.mjs", "src/cast-face-model-v779.js",
     "qa/p10-male-face.cjs", "docs/p10-male-face-v7918.md",
     ".github/workflows/p10-face-qa.yml", ".github/workflows/publish-pages.yml",
     "scripts/pages-studio-scope.py"
