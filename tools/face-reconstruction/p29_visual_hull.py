@@ -115,6 +115,93 @@ def audit_360(mesh):
             out.append({"azimuth":a,"elevation":e,"pixels":int(r.sum()),"components":int(ndi.label(r)[1]),"holes":int((ndi.binary_fill_holes(r)&~r).sum())})
     return out
 
+# Each anatomical landmark is annotated in the source image pixel coordinates.
+# No inferred hidden point or previous mesh rendering is accepted as an observation.
+REGIONS={
+    "jaw": ("jaw_left","jaw_right","chin","submental"),
+    "neck": ("neck_front","neck_back","neck_left","neck_right"),
+    "face": ("nose_tip","mouth_left","mouth_right","eye_left","eye_right"),
+    "ear": ("ear_left","ear_right"),
+}
+def triangulate_landmarks(views, max_error_px=4.0):
+    targets={}
+    for region,names in REGIONS.items():
+        for name in names:
+            obs=[]
+            for v,mask,P,sdf,w in views:
+                q=v.get("landmarks_px",{}).get(name)
+                if q is None: continue
+                q=np.asarray(q,dtype=float)
+                if q.shape!=(2,) or not np.isfinite(q).all() or not (0<=q[0]<mask.shape[1] and 0<=q[1]<mask.shape[0]):
+                    raise ValueError(f"invalid landmark {name}")
+                obs.append((P,q,w))
+            if len(obs)<3:
+                raise ValueError(f"{name}: at least three visible calibrated observations required")
+            A=np.concatenate([P[:,:3]*np.sqrt(w) for P,q,w in obs])
+            b=np.concatenate([(q-P[:,3])*np.sqrt(w) for P,q,w in obs])
+            p,_,rank,sv=np.linalg.lstsq(A,b,rcond=None)
+            if rank!=3 or sv[-1]/sv[0]<0.05:
+                raise ValueError(f"{name}: ill-conditioned triangulation")
+            residual=np.array([np.linalg.norm(P[:,:3]@p+P[:,3]-q) for P,q,w in obs])
+            if np.max(residual)>max_error_px:
+                raise ValueError(f"{name}: inconsistent source annotations, worst {residual.max():.2f}px")
+            targets[name]=(region,p,obs)
+    return targets
+
+def landmark_scores(mesh,anchors,targets):
+    scores={k:[] for k in REGIONS}
+    for name,(region,p,obs) in targets.items():
+        x=mesh.vertices[anchors[name]]
+        scores[region].extend(float(np.linalg.norm(P[:,:3]@x+P[:,3]-q)) for P,q,w in obs)
+    return {k:float(np.sqrt(np.mean(np.square(v)))) for k,v in scores.items()}
+
+def refine_regions(mesh,views,targets,iterations):
+    from scipy.spatial import cKDTree
+    anchors={n:int(cKDTree(mesh.vertices).query(p)[1]) for n,(_,p,_) in targets.items()}
+    if len(set(anchors.values()))!=len(anchors):
+        raise RuntimeError("landmark anchors collide: increase base resolution or correct input")
+    base_rows=measure(mesh,views)
+    rows=base_rows
+    scores=landmark_scores(mesh,anchors,targets)
+    history=[]
+    # Prioritize jaw and neck in 70 of 100 attempts. Each accepted state feeds the next.
+    schedule=["jaw","neck","jaw","neck","jaw","neck","jaw","face","ear","face"]
+    radius_by_region={"jaw":.025,"neck":.028,"face":.014,"ear":.014}
+    for i in range(iterations):
+        region=schedule[i%len(schedule)]
+        radius=radius_by_region[region]
+        verts=np.asarray(mesh.vertices).copy()
+        delta=np.zeros_like(verts); weights=np.zeros(len(verts))
+        for name,(r,p,obs) in targets.items():
+            if r!=region: continue
+            anchor=anchors[name]; x=verts[anchor]
+            d=np.linalg.norm(verts-x,axis=1)/radius
+            # Compact support prevents global smoothing of the other facial regions.
+            w=np.maximum(0,1-d*d)**2
+            delta+=w[:,None]*(p-x)
+            weights+=w
+        step=.35*(.75**((i//10)%5))
+        proposed=verts+step*delta/np.maximum(1.,weights)[:,None]
+        trial=trimesh.Trimesh(vertices=proposed,faces=mesh.faces.copy(),process=False)
+        rec={"iteration":i+1,"region":region,"step":step,"before_rmse_px":scores.copy(),"accepted":False}
+        # Keep topology and reject inverted or collapsed local faces.
+        if (not trial.is_watertight or not trial.is_winding_consistent or trial.volume<=0
+            or np.any(trial.area_faces<1e-12) or np.any(np.sum(trial.face_normals*mesh.face_normals,axis=1)<.1)):
+            rec["status"]="invalid_geometry"; history.append(rec); continue
+        candidate_scores=landmark_scores(trial,anchors,targets)
+        rec["candidate_rmse_px"]=candidate_scores
+        if candidate_scores[region]>=scores[region]-1e-6 or any(candidate_scores[k]>scores[k]+.1 for k in scores if k!=region):
+            rec["status"]="regional_error_not_improved"; history.append(rec); continue
+        cand_rows=measure(trial,views)
+        rec["mean_iou"]=float(np.mean([v["iou"] for v in cand_rows]))
+        rec["worst_iou"]=min(v["iou"] for v in cand_rows)
+        # Limit drift relative to both last accepted state and the initial measured hull.
+        if any(a["iou"]<b["iou"]-.002 or a["iou"]<c["iou"]-.005 for a,b,c in zip(cand_rows,rows,base_rows)):
+            rec["status"]="silhouette_regression"; history.append(rec); continue
+        mesh,rows,scores=trial,cand_rows,candidate_scores
+        rec["accepted"]=True; rec["status"]="accepted"; history.append(rec)
+    return mesh,rows,scores,history
+
 def run(manifest,out,resolution=96,iterations=100):
     spec,views=load_views(manifest)
     if not 48<=resolution<=160 or iterations!=100:
@@ -126,27 +213,17 @@ def run(manifest,out,resolution=96,iterations=100):
     step=(bounds[1]-bounds[0])/(resolution-1)
     pts=np.stack(np.meshgrid(*axes,indexing="ij"),axis=-1).reshape(-1,3)
     field=sample_fields(pts,views,(resolution,)*3)
-    best=None; history=[]
-    # Bounded independent candidates; never repeatedly smooth the previous mesh.
-    for i in range(iterations):
-        sigma=(i//10)*.20
-        offset=((i%10)-4)*float(step.min())*.25
-        mesh=candidate(field,bounds[0],step,sigma,offset)
-        if mesh is None:
-            history.append({"iteration":i+1,"status":"invalid_geometry"}); continue
-        rows=measure(mesh,views)
-        avg=float(np.average([r["iou"] for r in rows],weights=[r["weight"] for r in rows]))
-        worst=min(r["iou"] for r in rows)
-        score=.6*avg+.4*worst
-        # A candidate cannot improve the aggregate by sacrificing an observed view.
-        accepted=best is None or (score>best[0]+1e-7 and all(a["iou"]>=b["iou"]-1e-7 for a,b in zip(rows,best[2])))
-        history.append({"iteration":i+1,"sigma":sigma,"offset_m":offset,"score":score,"mean_iou":avg,"worst_iou":worst,"accepted":accepted})
-        if accepted: best=(score,mesh,rows,i+1)
-    if best is None: raise RuntimeError("no valid candidate")
-    score,mesh,rows,index=best
+    targets=triangulate_landmarks(views)
+    if any(np.any(p<bounds[0]) or np.any(p>bounds[1]) for _,p,_ in targets.values()):
+        raise ValueError("anatomical landmark outside reconstruction bounds")
+    mesh=candidate(field,bounds[0],step,.4,0.)
+    if mesh is None: raise RuntimeError("no valid independent head hull")
+    mesh,rows,region_scores,history=refine_regions(mesh,views,targets,iterations)
+    accepted=[h["iteration"] for h in history if h["accepted"]]
+    index=accepted[-1] if accepted else 0
     out.mkdir(parents=True,exist_ok=True)
     mesh.export(out/"head_geometry_CANDIDATE.glb")
-    report={"id":spec["id"],"source_manifest_sha256":digest(manifest),"reference_views":rows,"history":history,"best_iteration":index,"geometry_360":audit_360(mesh),"vertices":len(mesh.vertices),"faces":len(mesh.faces),"watertight":bool(mesh.is_watertight),"releaseApproved":False,"unverified":["facial concavities and anatomy","jaw/neck separation","UV and PBR","hair/beard","eyes and oral cavity","morphs and speech","actual visual approval"]}
+    report={"id":spec["id"],"source_manifest_sha256":digest(manifest),"reference_views":rows,"history":history,"best_iteration":index,"regional_rmse_px":region_scores,"accepted_iterations":len(accepted),"geometry_360":audit_360(mesh),"vertices":len(mesh.vertices),"faces":len(mesh.faces),"watertight":bool(mesh.is_watertight),"releaseApproved":False,"unverified":["facial concavities and anatomy","jaw/neck separation","UV and PBR","hair/beard","eyes and oral cavity","morphs and speech","actual visual approval"]}
     (out/"audit.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     (out/"measurements.json").write_text(json.dumps({"id":spec["id"],"bounds_m":mesh.bounds.tolist(),"extent_m":mesh.extents.tolist(),"views":[{"azimuth":v["azimuth"],"elevation":v["elevation"],"projection":P.tolist(),"mask_sha256":v["mask_sha256"],"boundary_pixels":np.argwhere(mask^ndi.binary_erosion(mask)).tolist()} for v,mask,P,_,_ in views]},indent=2),encoding="utf-8")
 
