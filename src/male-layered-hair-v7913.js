@@ -98,14 +98,15 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  return group;
 }
 
-export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16=false}={}){
+export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16=false,p17=false}={}){
  root.updateMatrixWorld(true);skin.geometry.computeBoundingBox();
  const p=skin.geometry.attributes.position,top=skin.geometry.boundingBox.max.y,ey=eyes.getCenter(V()).y,h=top-ey;
  if(!Number.isFinite(h)||h<.035||h>.22)throw Error('P14 invalid crown/eye landmarks');
  const upper=new T.Box3();for(let i=0;i<p.count;i++){const q=V().fromBufferAttribute(p,i);if(q.y>ey+h*.33)upper.expandByPoint(q)}
  const center=upper.getCenter(V());center.y=ey+h*.24;
  const dim=upper.getSize(V()),rx=dim.x*.5,rz=dim.z*.5,ry=top-center.y,old=id==='garan',ninja=id==='shion',base=new T.Color(color),group=new T.Group();
- const prefix=p16?'HAIR_P16_':p15?'HAIR_P15_':'HAIR_P14_';group.name=prefix+id;
+ if(p17)p16=true;
+ const prefix=p17?'HAIR_P17_':p16?'HAIR_P16_':p15?'HAIR_P15_':'HAIR_P14_';group.name=prefix+id;
  const ray=new T.Raycaster(),N=p16?96:72,M=p16?56:36,tMax=p16?2.63:2.15,table=new Float32Array(N*(M+1));
  const dir=(a,t)=>V(Math.sin(t)*Math.sin(a),Math.cos(t),Math.sin(t)*Math.cos(a));
  for(let k=0;k<=M;k++)for(let j=0;j<N;j++){
@@ -116,8 +117,48 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
  }
  const radius=(a,t)=>{const x=((a/TAU*N)%N+N)%N,y=clamp(t/tMax*M,0,M),j=Math.floor(x),k=Math.floor(y),n=Math.min(M,k+1);
   return lerp(lerp(table[k*N+j],table[k*N+(j+1)%N],x-j),lerp(table[n*N+j],table[n*N+(j+1)%N],x-j),y-k)};
- const edge=a=>{const f=Math.cos(a);if(p16){const front=old?.92:ninja?1.15:1.23+.13*Math.sin(a+.65),rear=old?2.51:ninja?2.25:2.45;const temple=.17*Math.exp(-((f/.22)**2));return clamp(lerp(rear,front,smooth((f+.76)/1.76))-temple+.018*Math.sin(a*13),.75,tMax-.04)}if(p15){const front=old?.87:ninja?1.08:1.10+.12*Math.sin(a+.7);return lerp(old?2.04:ninja?1.82:1.87,front,smooth((f+.48)/1.48))-.15*Math.exp(-((f/.34)**2))+.026*Math.sin(a*11)}return lerp(old?1.94:ninja?1.72:1.85,old?.76:ninja?.99:1.04,smooth((f+.45)/1.45))-.12*Math.exp(-((f/.34)**2))+.025*Math.sin(a*9)};
- const point=(a,t,lift)=>center.clone().addScaledVector(dir(a,t),radius(a,t)+lift);
+ let rearAdjustment=0,frontAdjustment=0,volumeX=0,volumeZ=0,volumeY=0;
+ const edge=a=>{const f=Math.cos(a);if(p16){const front=old?.92:ninja?1.15:1.23+.13*Math.sin(a+.65),rear=old?2.51:ninja?2.25:2.45;const temple=.17*Math.exp(-((f/.22)**2));return clamp(lerp(rear+rearAdjustment,front+frontAdjustment,smooth((f+.76)/1.76))-temple+.018*Math.sin(a*13),.75,tMax-.04)}if(p15){const front=old?.87:ninja?1.08:1.10+.12*Math.sin(a+.7);return lerp(old?2.04:ninja?1.82:1.87,front,smooth((f+.48)/1.48))-.15*Math.exp(-((f/.34)**2))+.026*Math.sin(a*11)}return lerp(old?1.94:ninja?1.72:1.85,old?.76:ninja?.99:1.04,smooth((f+.45)/1.45))-.12*Math.exp(-((f/.34)**2))+.025*Math.sin(a*9)};
+ const point=(a,t,lift)=>{
+  const d=dir(a,t),extra=p17?Math.max(0,volumeX*d.x*d.x+volumeZ*d.z*d.z+volumeY*Math.max(0,d.y)**2):0;
+  return center.clone().addScaledVector(d,radius(a,t)+lift+extra);
+ };
+ // Fit the scalp guide before constructing the detailed mesh. Compare actual
+ // projected extrema in front/side/back to recorded normalized landmarks.
+ // Garan and Shion do not have orthographic reference sets: their targets
+ // are explicitly authored estimates, not source measurements.
+ let fit=null;
+ if(p17){
+  let earMin=Infinity,earMax=-Infinity;
+  for(let i=0;i<p.count;i++){const y=p.getY(i);if(y<ey-h*.28||y>ey+h*.10)continue;earMin=Math.min(earMin,p.getX(i));earMax=Math.max(earMax,p.getX(i))}
+  const earWidth=earMax-earMin;
+  if(!Number.isFinite(earWidth)||earWidth<.05)throw Error('P17 ear landmarks invalid');
+  const earBottom=ey-h*.30;
+  const target=old?{frontWidth:earWidth*1.12,backWidth:earWidth*1.12,sideDepth:earWidth*1.18,crown:ey+h*1.14,nape:earBottom-h*.34}:ninja?{frontWidth:earWidth*1.10,backWidth:earWidth*1.10,sideDepth:earWidth*1.13,crown:ey+h*1.12,nape:earBottom-h*.17}:{frontWidth:earWidth*375/319,backWidth:earWidth*348/294,sideDepth:earWidth*425/319,crown:ey+earWidth*252/319,nape:earBottom-earWidth*72/294};
+  // P17 targets are based on the existing manually recorded pixel ratios.
+  // Crown/side depth use an inferred common scale, not a calibrated camera.
+  function measure(){
+   const b=new T.Box3();let nape=Infinity,fringe=Infinity;
+   for(let j=0;j<72;j++){const a=TAU*j/72;for(let k=0;k<=24;k++){const q=point(a,edge(a)*k/24,.008);b.expandByPoint(q);if(Math.cos(a)<-.80)nape=Math.min(nape,q.y);if(Math.cos(a)>.85)fringe=Math.min(fringe,q.y)}}
+   const sz=b.getSize(V());return {frontWidth:sz.x,backWidth:sz.x,sideDepth:sz.z,crown:b.max.y,nape,fringe};
+  }
+  const score=m=>Object.keys(target).reduce((n,k)=>n+((m[k]-target[k])/earWidth)**2,0);
+  let best=measure(),bestScore=score(best),history=[{iteration:0,error:bestScore,...best}];
+  for(let iteration=1;iteration<=32;iteration++){
+   const step=h*.028*Math.pow(.89,iteration-1),angular=.12*Math.pow(.90,iteration-1);
+   let bestParams=[volumeX,volumeZ,volumeY,rearAdjustment,frontAdjustment];
+   const oldParams=bestParams.slice();
+   for(let k=0;k<5;k++)for(const sign of [-1,1]){
+    const a=oldParams.slice();a[k]=clamp(a[k]+sign*(k<3?step:angular),k<3?0:-.25,k<3?h*.45:.35);
+    [volumeX,volumeZ,volumeY,rearAdjustment,frontAdjustment]=a;
+    const m=measure(),s=score(m);if(s<bestScore){best=m;bestScore=s;bestParams=a}
+   }
+   [volumeX,volumeZ,volumeY,rearAdjustment,frontAdjustment]=bestParams;
+   history.push({iteration,error:bestScore,...best});
+   if(bestScore<.003)break;
+  }
+  fit={source:id==='commander-male'?'docs/male-reference-measurements-v7914.json; approximate three-view landmark ratios':'authored estimates from oblique artwork only',target,actual:best,normalizedRms:Math.sqrt(bestScore/Object.keys(target).length),iterations:history.length-1,history,fullSilhouetteMatched:false};
+ }
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:0,side:T.DoubleSide});
  function build(name){const pos=[],col=[],idx=[],uv=[];return {pos,idx,add(v,s,u=0,w=0){pos.push(...v.toArray());col.push(...base.clone().multiplyScalar(s).toArray());uv.push(u,w)},finish(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.name=prefix+name;group.add(m)}}}
  function grid(mesh,start,U,W){for(let i=0;i<U;i++)for(let j=0;j<W;j++){const a=start+i*(W+1)+j,b=a+W+1;mesh.idx.push(a,a+1,b,a+1,b+1,b)}}
@@ -144,10 +185,11 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
  }locks.finish();
  if(p16){
   // Separate temple/nape locks and deliberately unequal swept fringe tips.
-  const sections=build('TEMPLE_NAPE_FRINGE'),U=24,W=12;
+  const sectionSets=p17?{front:build('FRINGE'),left:build('LEFT_TEMPLE'),right:build('RIGHT_TEMPLE'),rear:build('NAPE')}:null,shared=sectionSets?null:build('TEMPLE_NAPE_FRINGE'),U=24,W=12;
   for(let j=0;j<44;j++){
    const a=TAU*(j+.19*Math.sin(j*2.1))/44,f=Math.cos(a),front=f>.58,side=Math.abs(f)<.58;
    if(old&&front)continue;
+   const sections=sectionSets?(front?sectionSets.front:f<-.58?sectionSets.rear:Math.sin(a)<0?sectionSets.left:sectionSets.right):shared;
    const end=Math.min(tMax-.015,edge(a)+(front?.16+.12*Math.sin(j*1.9):side?.12:.12)+.035*Math.cos(j*2.7)),startT=edge(a)*(front?.48:.61),start=sections.pos.length/3;
    for(let i=0;i<=U;i++){const u=i/U,mid=a-(old?-.43:ninja?(Math.sin(a)>0?-.44:.44):.55)*(1-u),t=lerp(startT,end,u),width=(front?.15:.105)*(1-.94*smooth((u-.64)/.36));
     for(let k=0;k<=W;k++){const q=2*k/W-1,v=point(mid+q*width,t,.006+h*.055*Math.sin(Math.PI*u)*Math.cos(q*Math.PI/2));
@@ -155,10 +197,10 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
      sections.add(v,.77+.14*Math.cos(q*13+j)+.10*Math.cos(q*Math.PI/2),k/W,u);
     }
    }grid(sections,start,U,W);
-  }sections.finish();
+  }if(sectionSets){for(const s of Object.values(sectionSets))if(s.pos.length)s.finish()}else shared.finish();
  }
- if(ninja){const tied=build('TIED_BUNDLES'),anchor=point(Math.PI,.38,.012),U=30,W=12;
-  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06,Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*.21,h*.34,-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*.20,h*(.02+.13*Math.sin(a)),-h*(.52+.11*Math.cos(a)))),curve=new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
+ if(ninja){const tied=build('TIED_BUNDLES'),anchor=point(Math.PI,p17?.58:.38,p17?.002:.012),U=30,W=12;
+  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06-(p17?h*.055:0),Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*.21,h*.34,-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*.20,h*(.02+.13*Math.sin(a)),-h*(.52+.11*Math.cos(a)))),curve=new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
    for(let i=0;i<=U;i++){const t=i/U,c=curve.getPoint(t),tan=curve.getTangent(t),s=V().crossVectors(tan,V(0,0,1)).normalize(),n=V().crossVectors(s,tan).normalize(),w=h*.048*(.72+.28*Math.sin(Math.PI*t))*(1-.92*t*t*t);
     for(let k=0;k<=W;k++){const q=TAU*k/W;tied.add(c.clone().addScaledVector(s,w*Math.cos(q)).addScaledVector(n,w*.72*Math.sin(q)),.77+.20*Math.cos(q*2+j),k/W,t)}
    }grid(tied,index,U,W);
@@ -180,5 +222,5 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
   coverage={tested,misses:misses.length,zones,scalpLimit:tMax,frontAngle:edge(0),rearAngle:edge(Math.PI),sideAngle:edge(Math.PI/2)};
   if(tested<100||misses.length>Math.max(1,Math.floor(tested*.02)))throw Error('P16頭皮被覆不足 '+misses.length+'/'+tested);
  }
- group.userData={method:p16?'P16 extended temple/nape and layered fringe':p15?'P15 asymmetric swept locks on sampled scalp':'P14 independent scalp ray samples and curved locks',reference:id,eyeY:ey,crownY:top,sampledRays:N*(M+1),coverage,visualApproval:false};return group;
+ group.userData={fit,method:p17?'P17 projected landmark regression and separate hair regions':p16?'P16 extended temple/nape and layered fringe':p15?'P15 asymmetric swept locks on sampled scalp':'P14 independent scalp ray samples and curved locks',reference:id,eyeY:ey,crownY:top,sampledRays:N*(M+1),coverage,visualApproval:false};return group;
 }
