@@ -19,7 +19,7 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  const inv=root.matrixWorld.clone().invert(),base=new T.Color(color),old=style==='garan',ninja=style==='shion',sweep=ninja?-.54:old?.72:.54;
  let seed=style==='garan'?29017:style==='shion'?34019:17231;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  // Hairline: high center forehead, open ear notches, tapered nape.
- const edge=a=>{const f=Math.cos(a),s=Math.abs(Math.sin(a));const front=.92+.10*Math.sin(a+.4)+.32*s;const back=1.30+.63*smooth(-f);const ear=.15*Math.exp(-((Math.abs(f)-.07)/.29)**2);return lerp(back,front,smooth((f+.25)/.65))-ear};
+ const edge=a=>{const f=Math.cos(a),s=Math.abs(Math.sin(a));const front=.92+.10*Math.sin(a+.4)+.32*s;const back=1.30+.63*smooth(-f);const ear=.15*Math.exp(-Math.pow((Math.abs(f)-.07)/.29,2));return lerp(back,front,smooth((f+.25)/.65))-ear};
  const eyeClear=(pt,a,extra=0)=>{if(Math.cos(a)>.44&&pt.x>eyeLeft-.006&&pt.x<eyeRight+.006)pt.y=Math.max(pt.y,eyeTop+.005+extra);return pt};
  function point(a,t,lift=0){const d=V(Math.sin(t)*Math.sin(a)*rx,Math.cos(t)*ry,Math.sin(t)*Math.cos(a)*rz),n=d.clone().normalize();return eyeClear(d.multiplyScalar(radius(a,t)).add(origin).addScaledVector(n,lift),a)}
  const group=new T.Group();group.name='HAIR_MALE_REFERENCE_P5_'+style;
