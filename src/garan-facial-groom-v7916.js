@@ -19,11 +19,11 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
  const validLip=strict&&lc&&e.y-lc.y>h*.28&&e.y-lc.y<h*.90&&Math.abs(lc.x-e.x)<h*.15&&ls.x<h*.9;
  const sx=strict?h/.113:es&&es.x>1e-6?es.x/.105:sz.x/.185;
  const sy=strict?h/.113:lc&&e&&e.y>lc.y?(e.y-lc.y)/.068:sx;
- const scale=Math.max(1e-6,sx),mouthX=strict?(validLip?lc.x:e.x):(lc?.x??e?.x??center.x),mouthY=strict?(validLip?lc.y:e.y-h*.60):(lc?.y??(e?e.y-.068*sy:sb.min.y+sz.y*.34));
+ const scale=Math.max(1e-6,sx),mouthX=landmarks?.faceAnchors?.mouth?.x??(strict?(validLip?lc.x:e.x):(lc?.x??e?.x??center.x)),mouthY=landmarks?.faceAnchors?.mouth?.y??(strict?(validLip?lc.y:e.y-h*.60):(lc?.y??(e?e.y-.068*sy:sb.min.y+sz.y*.34)));
  if(![mouthX,mouthY,sx,sy].every(Number.isFinite)||sx<=0||sy<=0)throw Error('ガラン顔ランドマーク採寸失敗');
  const mx=(!strict||validLip)&&ls&&ls.x>.015*scale?ls.x/.058:scale;
  const p18=!!landmarks?.p18;if(p18&&!strict)throw Error('P18 beard requires crown/eye landmarks');
- const lowerLimit=p18?mouthY-h*.36:-Infinity,upperLimit=p18?e.y+h*.10:Infinity;
+ const lowerLimit=p18?(landmarks?.faceAnchors?.chin?landmarks.faceAnchors.chin.y-h*.035:mouthY-h*.36):-Infinity,upperLimit=p18?e.y+h*.10:Infinity;
  const mapRegion=(name,x,y)=>[mouthX+x*(name==='GARAN_MOUSTACHE'?mx:scale),mouthY+(y-.005)*sy];
  const cell=Math.max(1e-6,.004*scale); const key=(x,y)=>Math.floor(x/cell)+':'+Math.floor(y/cell);
  for(let i=0;i<(idx?.count||p.count);i+=3){const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2,xx=[p.getX(a),p.getX(b),p.getX(c)],yy=[p.getY(a),p.getY(b),p.getY(c)],zz=[p.getZ(a),p.getZ(b),p.getZ(c)];if(Math.max(...yy)<mouthY-.080*sy||Math.min(...yy)>mouthY+.130*sy||Math.min(...xx)>mouthX+.12*scale||Math.max(...xx)<mouthX-.12*scale)continue;const t={a,b,c,xx,yy,zz};for(let x=Math.floor(Math.min(...xx)/cell);x<=Math.floor(Math.max(...xx)/cell);x++)for(let y=Math.floor(Math.min(...yy)/cell);y<=Math.floor(Math.max(...yy)/cell);y++){const k=x+':'+y;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}}
@@ -47,7 +47,7 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
  }
  function anchored(name,nx,ny){
   let [x,y]=mapRegion(name,nx,ny),side=Math.sign(nx)||1;
-  if(strict&&(y<mouthY-h*.40||y>e.y+h*.28||Math.abs(x-mouthX)>h*.75))return null;
+  if(strict&&(y<(landmarks?.faceAnchors?.chin?lowerLimit:mouthY-h*.40)||y>e.y+h*.28||Math.abs(x-mouthX)>h*.75))return null;
   const sideburn=name.startsWith('GARAN_SIDEBURN');
   if(sideburn)x=sideAnchor(side,y,clamp((Math.abs(nx)-.042)/.038,0,1));
   let s=sample(x,y);if(s)return {x,y,s,adjusted:sideburn};
@@ -86,7 +86,7 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
  // A short, dense moustache above the lip, a contiguous chin beard, and side
  // strips running up to the temples. The neutral mouth opening is left clear.
  make('GARAN_MOUSTACHE',380,(u,v)=>{const x=(u*2-1)*.033,y=.014+v*.012-.004*Math.abs(x)/.033;if(Math.abs(x)<.003&&v>.65)return null;return [x,y,Math.sign(x)*(.003+.004*v),-.003-v*.003,.004+v*.004]});
- make('GARAN_CHIN_BEARD',landmarks?.p18?1150:760,(u,v)=>{const x=(u*2-1)*.057,y=-.039+v*.032;if(y>-.015&&Math.abs(x)<.024)return null;return [x,y,Math.sign(x)*.002*(1-v),-.008-v*.004,.005+v*.004]});
+ make('GARAN_CHIN_BEARD',landmarks?.p18?1150:760,(u,v)=>{const x=(u*2-1)*.057,y=landmarks?.faceAnchors?.chin?lerp((lowerLimit-mouthY)/sy+.009,-.008,v):-.039+v*.032;if(y>-.015&&Math.abs(x)<.024)return null;return [x,y,Math.sign(x)*.002*(1-v),-.008-v*.004,.005+v*.004]});
  for(const side of [-1,1])make('GARAN_SIDEBURN_'+(side<0?'L':'R'),260,(u,v)=>{const y=-.027+v*.088,x=side*(.042+u*.030+.008*v);return [x,y,side*.0015,-.007-.005*v,.004+v*.003]});
  // Keep original eyebrows (including morphs); overlay coarse grey brows.
  if(!p18)for(const side of [-1,1])make('GARAN_EYEBROW_'+(side<0?'L':'R'),100,(u,v)=>{const x=side*(.018+.038*u),y=.095+.005*Math.sin(Math.PI*u)+(v-.5)*.005;return [x,y,side*.005,.001*(v-.5),.0015]});

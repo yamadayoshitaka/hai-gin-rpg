@@ -5,6 +5,8 @@ on:
     paths:
       - 'glb-viewer.html'
       - 'src/hero-master-v781.js'
+      - 'src/face-reference-p19.mjs'
+      - 'src/face-regression-p19.js'
       - 'src/garan-facial-groom-v7916.js'
       - 'src/male-layered-hair-v7913.js'
       - 'qa/p10-male-face.cjs'
@@ -23,6 +25,8 @@ jobs:
           node-version: '22'
       - run: |
           node --check src/hero-master-v781.js
+          node --check src/face-reference-p19.mjs
+          node --check src/face-regression-p19.js
           node --check src/garan-facial-groom-v7916.js
           node --check src/male-layered-hair-v7913.js
           node --check qa/p10-male-face.cjs

@@ -1,6 +1,8 @@
 import * as T from 'three';
-import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7926';
-import {sculptIndependentMaleHair,fitP18ProjectedGroom,estimatedP18Reference} from './male-layered-hair-v7913.js?v=7926';
+import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7927';
+import {sculptIndependentMaleHair,fitP18ProjectedGroom,auditP19BeardMask} from './male-layered-hair-v7913.js?v=7927';
+import {p19MaskReference} from './face-reference-p19.mjs?v=7927';
+import {regressP19Face} from './face-regression-p19.js?v=7927';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -249,43 +251,38 @@ export async function buildE106MaleCandidate(loader,id,female){
 }
 // P16 replaces only scalp hair on a previously registered P15/P16 GLB.
 export async function repairP15Hair(loader,id,record,reference=null){
- if(!['commander-male','garan','shion'].includes(id)||!record||record.castId!==id||!['p15-e106-candidate','p16-hair-candidate','p17-projection-candidate','p18-mask-candidate'].includes(record.maleRevision))throw Error('P15顔を先に生成してください');
+ if(!['commander-male','garan','shion'].includes(id)||!record||record.castId!==id||!['p15-e106-candidate','p16-hair-candidate','p17-projection-candidate','p18-mask-candidate','p19-four-view-candidate'].includes(record.maleRevision))throw Error('P19顔ベースが必要です');
  const {g,skin,hair,report}=await parseMaster(loader,record),root=g.scene;
  let proxy,mat;
  try{
   root.updateMatrixWorld(true);
-  const inv=skin.matrixWorld.clone().invert(),localEyes=new T.Box3(),eyesBefore=eyeAttributeSnapshot(root);
-  // Hash position, UV, normal, vertex colours and all morph positions of every
-  // non-scalp mesh before and after export. Preserve beard, teeth and skin.
-  const snapshot=async scene=>{
-   const rows=[],pending=[];scene.traverse(o=>{
-    if(!o.isMesh||isHair(o)||!o.visible||(id==='garan'&&/^GARAN_(MOUSTACHE|CHIN_BEARD|SIDEBURN|EYEBROW)/i.test(o.name)))return;
-    const row={name:o.name,attributes:{},morphs:{}};rows.push(row);
-    for(const [k,a] of Object.entries(o.geometry.attributes)){if(!['position','normal','uv','uv1','uv2','color'].includes(k))continue;pending.push(crypto.subtle.digest('SHA-256',a.array).then(b=>{row.attributes[k]=Array.from(new Uint8Array(b)).join(',')}))}
-    for(const [k,list] of Object.entries(o.geometry.morphAttributes))if(k==='position')list.forEach((a,i)=>pending.push(crypto.subtle.digest('SHA-256',a.array).then(b=>{row.morphs[k+i]=Array.from(new Uint8Array(b)).join(',')})));
-   });await Promise.all(pending);return JSON.stringify(rows.map(r=>({...r,attributes:Object.entries(r.attributes).sort(),morphs:Object.entries(r.morphs).sort()})).sort((a,b)=>a.name.localeCompare(b.name)));
-  };
-  const before=await snapshot(root);
-  root.traverse(o=>{if(!o.isMesh||!isEyeGlobe(o))return;const a=o.geometry.attributes.position,m=inv.clone().multiply(o.matrixWorld);for(let i=0;i<a.count;i++)localEyes.expandByPoint(V().fromBufferAttribute(a,i).applyMatrix4(m))});
+  const eyeUV=scene=>{const rows=[];scene.traverse(o=>{if(!o.isMesh||!isEyeGlobe(o))return;const attrs={};for(const [k,a] of Object.entries(o.geometry.attributes))if(['uv','uv1','uv2','color'].includes(k))attrs[k]=Array.from(a.array);rows.push({name:o.name,attrs})});return JSON.stringify(rows)};
+  const beforeUV=eyeUV(root),face=regressP19Face(root,skin,id,{isEyeGlobe,isHair}),localEyes=face.eyes,ref=reference||p19MaskReference(id);
+  const sourceMorphs=new Set();root.traverse(o=>{if(o.isMesh&&!isHair(o)&&!/^GARAN_(MOUSTACHE|CHIN_BEARD|SIDEBURN|EYEBROW)/i.test(o.name))Object.keys(o.morphTargetDictionary||{}).forEach(n=>sourceMorphs.add(n))});
   mat=new T.MeshBasicMaterial({side:T.DoubleSide});proxy=new T.Mesh(skin.geometry.clone(),mat);proxy.geometry.morphAttributes={};proxy.updateMatrixWorld(true);
-  const groom=sculptIndependentMaleHair(proxy,new T.Group(),localEyes,id,HERO_MASTER_CAST[id].hair,{p18:true});
-  const projection=fitP18ProjectedGroom(proxy,groom,localEyes,reference||estimatedP18Reference(id));
+  const groom=sculptIndependentMaleHair(proxy,new T.Group(),localEyes,id,HERO_MASTER_CAST[id].hair,{p19:true});
+  const projection=fitP18ProjectedGroom(proxy,groom,localEyes,ref,{maxIterations:12});
   root.matrixWorld.clone().invert().multiply(skin.matrixWorld).decompose(groom.position,groom.quaternion,groom.scale);groom.updateMatrix();root.add(groom);
-  for(const o of hair)o.visible=false;
-  let beardReport=null;const animations=g.animations.map(c=>c.clone());
+  const obsoleteNames=new Set();for(const o of hair){o.visible=false;obsoleteNames.add(o.name);obsoleteNames.add(o.uuid)}
+  const animations=g.animations.map(c=>c.clone());
+  for(const c of animations)c.tracks=c.tracks.filter(t=>![...obsoleteNames].some(n=>n&&t.name.startsWith(n+'.')));
+  let beardReport=null,beardProjection=null;
   if(id==='garan'){
-   const previous=[];root.traverse(o=>{if(/^GARAN_FACIAL_GROOM/i.test(o.name))previous.push(o)});const names=new Set();for(const group of previous){group.traverse(o=>{names.add(o.name);names.add(o.uuid)});group.removeFromParent();dispose(group)}
+   const previous=[];root.traverse(o=>{if(/^GARAN_FACIAL_GROOM/i.test(o.name))previous.push(o)});const names=new Set();
+   for(const group of previous){group.traverse(o=>{names.add(o.name);names.add(o.uuid)});group.removeFromParent();dispose(group)}
    for(const c of animations)c.tracks=c.tracks.filter(t=>![...names].some(n=>n&&t.name.startsWith(n+'.')));
-   const rebuilt=addGaranFacialHair(root,skin,animations,{eyes:localEyes,p18:true});beardReport=rebuilt.userData;
+   const rebuilt=addGaranFacialHair(root,skin,animations,{eyes:localEyes,p18:true,faceAnchors:face.faceAnchors});beardReport=rebuilt.userData;
+   root.updateMatrixWorld(true);beardProjection=auditP19BeardMask(skin,rebuilt,localEyes,ref);
   }
-  const bytes=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations});
+  const clips=animations.filter(c=>c.tracks.length);
+  const bytes=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:clips});
   const blob=new Blob([bytes],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});
   try{
-   assertEyeSnapshot(eyesBefore,check.g.scene);
-   if(before!==await snapshot(check.g.scene))throw Error('P15非髪メッシュ属性が変化しました');
-   if(check.g.animations.length!==g.animations.length)throw Error('既存アニメーション欠落');
-   for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('既存表情欠落 '+n);
-   return {name:HERO_MASTER_CAST[id].label+'_P18_v7926.glb',blob,validation:{...record.validation,projection,beardRepair:beardReport,hairOnly:true,nonHairAttributesPreserved:true,eyeAttributesPreserved:true,hairMeshes:check.report.hairMeshes,hairTriangles:check.report.hairTriangles,groom:groom.userData,visualApproval:false}};
+   if(beforeUV!==eyeUV(check.g.scene))throw Error('P19虹彩UV保持違反');
+   if(check.g.animations.length!==clips.length)throw Error('P19アニメーション欠落');
+   for(const n of sourceMorphs)if(!check.report.morphs.includes(n))throw Error('P19表情欠落 '+n);
+   check.g.scene.traverse(o=>{if(o.isMesh)for(const a of [o.geometry.attributes.position,...(o.geometry.morphAttributes.position||[])])for(const v of a.array)if(!Number.isFinite(v))throw Error('P19不正頂点 '+o.name)});
+   return {name:HERO_MASTER_CAST[id].label+'_P19_v7927.glb',blob,validation:{...record.validation,fullFace:true,hairOnly:false,eyeAttributesPreserved:false,eyeUVPreserved:true,nonHairAttributesPreserved:false,faceRegression:face.report,projection,beardRepair:beardReport,beardProjection,sourceFaceMorphs:[...sourceMorphs],morphs:check.report.morphs,animations:check.g.animations.map(c=>c.name),hairMeshes:check.report.hairMeshes,hairTriangles:check.report.hairTriangles,measurements:measureFaceContours(check.skin),groom:groom.userData,visualApproval:false,releaseApproved:false}};
   }finally{dispose(check.g.scene)}
  }finally{proxy?.geometry.dispose();mat?.dispose();dispose(root)}
 }

@@ -98,15 +98,15 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  return group;
 }
 
-export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16=false,p17=false,p18=false}={}){
+export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16=false,p17=false,p18=false,p19=false}={}){
  root.updateMatrixWorld(true);skin.geometry.computeBoundingBox();
  const p=skin.geometry.attributes.position,top=skin.geometry.boundingBox.max.y,ey=eyes.getCenter(V()).y,h=top-ey;
  if(!Number.isFinite(h)||h<.035||h>.22)throw Error('P14 invalid crown/eye landmarks');
  const upper=new T.Box3();for(let i=0;i<p.count;i++){const q=V().fromBufferAttribute(p,i);if(q.y>ey+h*.33)upper.expandByPoint(q)}
  const center=upper.getCenter(V());center.y=ey+h*.24;
  const dim=upper.getSize(V()),rx=dim.x*.5,rz=dim.z*.5,ry=top-center.y,old=id==='garan',ninja=id==='shion',base=new T.Color(color),group=new T.Group();
- if(p18)p17=true;if(p17)p16=true;
- const prefix=p18?'HAIR_P18_':p17?'HAIR_P17_':p16?'HAIR_P16_':p15?'HAIR_P15_':'HAIR_P14_';group.name=prefix+id;
+ if(p19)p18=true;if(p18)p17=true;if(p17)p16=true;
+ const prefix=p19?'HAIR_P19_':p18?'HAIR_P18_':p17?'HAIR_P17_':p16?'HAIR_P16_':p15?'HAIR_P15_':'HAIR_P14_';group.name=prefix+id;
  const ray=new T.Raycaster(),N=p16?96:72,M=p16?56:36,tMax=p16?2.63:2.15,table=new Float32Array(N*(M+1));
  const dir=(a,t)=>V(Math.sin(t)*Math.sin(a),Math.cos(t),Math.sin(t)*Math.cos(a));
  for(let k=0;k<=M;k++)for(let j=0;j<N;j++){
@@ -200,7 +200,7 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
   }if(sectionSets){for(const s of Object.values(sectionSets))if(s.pos.length)s.finish()}else shared.finish();
  }
  if(ninja){const tied=build('TIED_BUNDLES'),anchor=point(Math.PI,p18?.66:p17?.58:.38,p17?.002:.012),U=30,W=12;
-  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06-(p17?h*.055:0),Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*(p18?.29:.21),h*(p18?.43:.34),-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*(p18?.28:.20),h*(p18?-.16+.18*Math.sin(a):.02+.13*Math.sin(a)),-h*(p18?.68+.16*Math.cos(a):.52+.11*Math.cos(a)))),curve=new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
+  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06-(p17?h*.055:0),Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*(p18?.29:.21),h*(p19?.64:p18?.43:.34),-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*(p18?.28:.20),h*(p19?-1.82+.16*Math.sin(a):p18?-.16+.18*Math.sin(a):.02+.13*Math.sin(a)),-h*(p19?.92+.12*Math.cos(a):p18?.68+.16*Math.cos(a):.52+.11*Math.cos(a)))),curve=p19?new T.CubicBezierCurve3(start,bend,anchor.clone().add(V(Math.cos(a)*h*.35,-h*.50,-h*1.04)),end):new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
    for(let i=0;i<=U;i++){const t=i/U,c=curve.getPoint(t),tan=curve.getTangent(t),s=V().crossVectors(tan,V(0,0,1)).normalize(),n=V().crossVectors(s,tan).normalize(),w=h*.048*(.72+.28*Math.sin(Math.PI*t))*(1-.92*t*t*t);
     for(let k=0;k<=W;k++){const q=TAU*k/W;tied.add(c.clone().addScaledVector(s,w*Math.cos(q)).addScaledVector(n,w*.72*Math.sin(q)),.77+.20*Math.cos(q*2+j),k/W,t)}
    }grid(tied,index,U,W);
@@ -230,6 +230,7 @@ export function sculptIndependentMaleHair(skin,root,eyes,id,color,{p15=false,p16
 // are normalized in a square 3.2 crown-eye heights centered at eyes + .15h.
 // Estimated masks are hand-authored from oblique artwork and never approve release.
 const P18_VIEWS=['front','side','back'];
+const projectionViews=r=>r.provenance==='generated-turnaround'?[...P18_VIEWS,'oblique']:P18_VIEWS;
 export function projectionMaskMetrics(a,b){
  if(a.length!==b.length)throw Error('mask size mismatch');
  let intersection=0,union=0,missing=0,extra=0;
@@ -237,8 +238,8 @@ export function projectionMaskMetrics(a,b){
  return {iou:union?intersection/union:0,intersection,union,missing,extra};
 }
 export function validateP18Reference(r,id){
- if(r?.id!==id||!['official','estimated','fixture'].includes(r.provenance))throw Error('P18 reference identity/provenance missing');
- for(const a of P18_VIEWS){const v=r.views?.[a];if(!v||!Array.isArray(v.hair)||!v.hair.length||typeof v.source!=='string'||!v.source.trim())throw Error('P18 '+a+' mask missing');
+ if(r?.id!==id||!['official','estimated','fixture','generated-turnaround'].includes(r.provenance))throw Error('P18 reference identity/provenance missing');
+ for(const a of projectionViews(r)){const v=r.views?.[a];if(!v||!Array.isArray(v.hair)||!v.hair.length||typeof v.source!=='string'||!v.source.trim())throw Error('P18 '+a+' mask missing');
   for(const poly of [...v.hair,...(v.beard||[])])if(!Array.isArray(poly)||poly.length<3||poly.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(n)||n<0||n>1)))throw Error('P18 invalid mask polygon');
   if(id==='garan'&&a!=='back'&&!v.beard?.length)throw Error('P18 beard mask missing');
  }
@@ -272,8 +273,9 @@ export function fitP18ProjectedGroom(skin,groom,eyes,reference,{maxIterations=12
  copy.traverse(o=>{if(o.isMesh){o.material=red;originals.push(o.geometry);o.geometry=o.geometry.clone();parts.push(o)}});scene.add(copy);
  const canvas=document.createElement('canvas');canvas.width=canvas.height=N;const ctx=canvas.getContext('2d',{willReadFrequently:true});
  function mask(polys){ctx.clearRect(0,0,N,N);ctx.fillStyle='white';for(const poly of polys){ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x*N,y*N):ctx.moveTo(x*N,y*N));ctx.closePath();ctx.fill()}const d=ctx.getImageData(0,0,N,N).data;return Uint8Array.from({length:N*N},(_,i)=>d[4*i+3]>127?1:0)}
- const goals=P18_VIEWS.map(a=>mask(reference.views[a].hair)),raw=new Uint8Array(N*N*4);
- const dirs=[V(0,0,1),V(1,0,0),V(0,0,-1)];
+ const angles=projectionViews(reference),p19=reference.provenance==='generated-turnaround';
+ const goals=angles.map(a=>mask(reference.views[a].hair)),raw=new Uint8Array(N*N*4);
+ const dirs=p19?[V(0,0,1),V(-1,0,0),V(0,0,-1),V(-Math.SQRT1_2,0,Math.SQRT1_2)]:[V(0,0,1),V(1,0,0),V(0,0,-1)];
  // Smooth local displacements, keeping the scalp-shell root within the skin
  // and giving the fringe, temple and nape independent correction.
  const before=parts.map(o=>new Float32Array(o.geometry.attributes.position.array));
@@ -288,10 +290,10 @@ export function fitP18ProjectedGroom(skin,groom,eyes,reference,{maxIterations=12
  function evaluate(params){
   shape(params);
   const views={};let loss=0;
-  for(let j=0;j<3;j++){camera.position.copy(target).addScaledVector(dirs[j],1);camera.lookAt(target);renderer.setRenderTarget(rt);renderer.setClearColor(0,1);renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,N,N,raw);
+  for(let j=0;j<angles.length;j++){camera.position.copy(target).addScaledVector(dirs[j],1);camera.lookAt(target);renderer.setRenderTarget(rt);renderer.setClearColor(0,1);renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,N,N,raw);
    const actual=Uint8Array.from({length:N*N},(_,i)=>raw[4*((N-1-Math.floor(i/N))*N+i%N)]>127?1:0);
-   const m=projectionMaskMetrics(goals[j],actual);views[P18_VIEWS[j]]=m;loss+=1-m.iou;
-  }return {loss:loss/3,views}
+   const m=projectionMaskMetrics(goals[j],actual);views[angles[j]]=m;loss+=1-m.iou;
+  }return {loss:loss/angles.length,views}
  }
  try{
   let p=[0,0,0,0,0,0],best=evaluate(p),history=[{iteration:0,...best}];
@@ -307,6 +309,28 @@ export function fitP18ProjectedGroom(skin,groom,eyes,reference,{maxIterations=12
   // Commit optimized positions to original hair meshes only.
   const destination=[];groom.traverse(o=>{if(o.isMesh)destination.push(o)});
   destination.forEach((o,j)=>{o.geometry.attributes.position.array.set(parts[j].geometry.attributes.position.array);o.geometry.attributes.position.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere()});
-  return {provenance:reference.provenance,sourceViews:P18_VIEWS.map(a=>reference.views[a].source),resolution:N,history,parameters:p,views:best.views,maskGate:Object.values(best.views).every(v=>v.iou>=.86),releaseApproved:false,beardMaskVerified:false};
+  return {provenance:reference.provenance,sourceViews:angles.map(a=>reference.views[a].source),resolution:N,history,parameters:p,views:best.views,maskGate:Object.values(best.views).every(v=>v.iou>=.86),releaseApproved:false,beardMaskVerified:false};
  }finally{for(const o of parts)o.geometry.dispose();red.dispose();black.dispose();rt.dispose();renderer.dispose();renderer.forceContextLoss()}
+}
+
+// P19 independent beard raster check. Render the actual groom against the
+// corrected skin using the identical 4-view projection coordinate system.
+export function auditP19BeardMask(skin,beard,eyes,reference){
+ const N=128,ec=eyes.getCenter(V()),h=skin.geometry.boundingBox.max.y-ec.y,half=h*1.6;
+ const target=ec.clone().add(V(0,h*.15,0)),camera=new T.OrthographicCamera(-half,half,half,-half,.001,4);
+ const renderer=new T.WebGLRenderer({antialias:false}),rt=new T.WebGLRenderTarget(N,N),scene=new T.Scene();
+ const black=new T.MeshBasicMaterial({color:0,side:T.DoubleSide}),red=new T.MeshBasicMaterial({color:0xff0000,side:T.DoubleSide});
+ const occluder=new T.Mesh(skin.geometry,black);scene.add(occluder);
+ skin.updateWorldMatrix(true,false);beard.updateWorldMatrix(true,true);const inv=skin.matrixWorld.clone().invert();
+ beard.traverse(o=>{if(o.isMesh){const m=new T.Mesh(o.geometry,red);m.matrixAutoUpdate=false;m.matrix.copy(inv.clone().multiply(o.matrixWorld));scene.add(m)}});
+ const cv=document.createElement('canvas');cv.width=cv.height=N;const ctx=cv.getContext('2d',{willReadFrequently:true}),pixels=new Uint8Array(N*N*4),views={};
+ try{
+  for(const [a,d] of [['front',V(0,0,1)],['side',V(-1,0,0)],['back',V(0,0,-1)],['oblique',V(-Math.SQRT1_2,0,Math.SQRT1_2)]]){
+   ctx.clearRect(0,0,N,N);ctx.fillStyle='white';for(const poly of reference.views[a].beard){ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x*N,y*N):ctx.moveTo(x*N,y*N));ctx.closePath();ctx.fill()}
+   const holes=reference.views[a].beardHoles||[];ctx.globalCompositeOperation='destination-out';for(const poly of holes){ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x*N,y*N):ctx.moveTo(x*N,y*N));ctx.closePath();ctx.fill()}ctx.globalCompositeOperation='source-over';
+   const rgba=ctx.getImageData(0,0,N,N).data,goal=Uint8Array.from({length:N*N},(_,i)=>rgba[4*i+3]>127?1:0);
+   camera.position.copy(target).addScaledVector(d,1);camera.lookAt(target);renderer.setRenderTarget(rt);renderer.setClearColor(0,1);renderer.render(scene,camera);renderer.readRenderTargetPixels(rt,0,0,N,N,pixels);
+   const actual=Uint8Array.from({length:N*N},(_,i)=>pixels[4*((N-1-Math.floor(i/N))*N+i%N)]>127?1:0);views[a]=projectionMaskMetrics(goal,actual);
+  }return {views,resolution:N,maskGate:['front','side','oblique'].every(a=>views[a].iou>=.78),visualApproval:false};
+ }finally{red.dispose();black.dispose();rt.dispose();renderer.dispose();renderer.forceContextLoss()}
 }
