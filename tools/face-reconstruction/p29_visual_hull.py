@@ -39,9 +39,18 @@ def load_views(path):
         sdf=ndi.distance_transform_edt(a)-ndi.distance_transform_edt(~a)
         views.append((v,a,P,sdf,w))
     horiz=[v["azimuth"]%360 for v,*_ in views if abs(v["elevation"])<1]
-    required=[0,22.5,45,67.5,90,135,180,225,270,292.5,315,337.5]
-    if any(not any(abs((a-b+180)%360-180)<1 for b in horiz) for a in required):
-        raise ValueError("missing required horizontal reference angles")
+    required=range(360)
+    horizontal=[v for v,*_ in views if abs(v["elevation"])<0.1]
+    for angle in required:
+        matches=[v for v in horizontal if abs((v["azimuth"]-angle+180)%360-180)<0.1]
+        if len(matches)!=1:
+            raise ValueError(f"expected exactly one calibrated reference at azimuth {angle}")
+    if len({v["image_sha256"] for v in horizontal}) != 360:
+        raise ValueError("360 distinct horizontal source images required; duplicated frames prohibited")
+    for elev in (-30,30):
+        for angle in range(0,360,45):
+            if not any(abs(v["elevation"]-elev)<0.1 and abs((v["azimuth"]-angle+180)%360-180)<0.1 for v,*_ in views):
+                raise ValueError(f"missing supplemental view {angle}/{elev}")
     if not any(v["elevation"]>=20 for v,*_ in views) or not any(v["elevation"]<=-20 for v,*_ in views):
         raise ValueError("missing elevated/depressed reference")
     return spec,views
@@ -50,14 +59,15 @@ def project(points,P):
     return points@P[:,:3].T+P[:,3]
 
 def sample_fields(points,views,shape):
-    fields=[]
+    field=None
     for v,mask,P,sdf,w in views:
         xy=project(points,P)
         z=ndi.map_coordinates(sdf,[xy[:,1],xy[:,0]],order=1,mode="constant",cval=-max(mask.shape))
         # Convert pixel distances to approximate metric distances.
         scale=np.mean(np.linalg.norm(P[:,:3],axis=1))
-        fields.append((z/scale).reshape(shape).astype(np.float32))
-    return np.stack(fields)
+        sample=(z/scale).reshape(shape).astype(np.float32)
+        field=sample if field is None else np.minimum(field,sample)
+    return field
 
 def raster(mesh,P,shape):
     xy=project(mesh.vertices,P)
@@ -107,15 +117,15 @@ def audit_360(mesh):
 
 def run(manifest,out,resolution=96,iterations=100):
     spec,views=load_views(manifest)
-    if not 48<=resolution<=160 or not 1<=iterations<=100:
-        raise ValueError("resolution 48..160; iterations 1..100")
+    if not 48<=resolution<=160 or iterations!=100:
+        raise ValueError("resolution 48..160; exactly 100 candidate evaluations required")
     bounds=np.asarray(spec["bounds_m"],dtype=float)
     if bounds.shape!=(2,3) or not np.isfinite(bounds).all() or np.any(bounds[1]<=bounds[0]):
         raise ValueError("invalid bounds")
     axes=[np.linspace(a,b,resolution) for a,b in zip(*bounds)]
     step=(bounds[1]-bounds[0])/(resolution-1)
     pts=np.stack(np.meshgrid(*axes,indexing="ij"),axis=-1).reshape(-1,3)
-    field=sample_fields(pts,views,(resolution,)*3).min(axis=0)
+    field=sample_fields(pts,views,(resolution,)*3)
     best=None; history=[]
     # Bounded independent candidates; never repeatedly smooth the previous mesh.
     for i in range(iterations):
