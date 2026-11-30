@@ -1,0 +1,76 @@
+{
+  "method": "Manual landmark readings on 528px-wide scaled reference images and 334px-wide current screenshot; coordinates approximate, not calibrated orthographic or millimetres.",
+  "heroFront": {
+    "width": 528,
+    "earLeft": 104,
+    "earRight": 423,
+    "hairLeft": 77,
+    "hairRight": 452,
+    "crownY": 20,
+    "eyeY": 272,
+    "fringeTipY": 273,
+    "chinY": 478,
+    "eyeLeft": 210,
+    "eyeRight": 327
+  },
+  "heroSide": {
+    "width": 528,
+    "hairFrontX": 60,
+    "hairRearX": 485,
+    "crownY": 16,
+    "eyeY": 265,
+    "earTopY": 250,
+    "earBottomY": 347,
+    "napeY": 431,
+    "chinY": 449
+  },
+  "heroBack": {
+    "width": 528,
+    "earLeft": 117,
+    "earRight": 411,
+    "hairLeft": 91,
+    "hairRight": 439,
+    "crownY": 15,
+    "earBottomY": 340,
+    "napeY": 412
+  },
+  "p5Front": {
+    "width": 334,
+    "earLeft": 100,
+    "earRight": 234,
+    "hairLeft": 109,
+    "hairRight": 229,
+    "crownY": 156,
+    "eyeY": 248,
+    "fringeTipY": 224,
+    "chinY": 327
+  },
+  "p5Side": {
+    "width": 334,
+    "crownY": 156,
+    "eyeY": 248,
+    "earBottomY": 284,
+    "napeY": 280
+  },
+  "garan": {
+    "source": "assets/story-cinema/cast/garan.webp",
+    "width": 480,
+    "crownY": 175,
+    "napeY": 306,
+    "hairLeft": 126,
+    "hairRight": 282,
+    "noseX": 309,
+    "chinY": 305,
+    "limitations": "oblique upward view, beard and hair silhouette only"
+  },
+  "shion": {
+    "source": "assets/story-cinema/cast/shion.webp",
+    "width": 480,
+    "knotTopY": 111,
+    "mainCrownY": 166,
+    "frontStrandEndY": 356,
+    "hairLeft": 91,
+    "hairRight": 356,
+    "limitations": "oblique view, lower face occluded by mask"
+  }
+}
