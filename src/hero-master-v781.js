@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7920';
-import {sculptIndependentMaleHair} from './male-layered-hair-v7913.js?v=7923';
+import {sculptIndependentMaleHair} from './male-layered-hair-v7913.js?v=7924';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -246,6 +246,41 @@ export async function buildE106MaleCandidate(loader,id,female){
    return {blob,validation,name:HERO_MASTER_CAST[id].label+'_P15_v7923.glb'};
   }finally{dispose(check.g.scene)}
  }finally{proxy?.geometry.dispose();proxyMat?.dispose();dispose(root)}
+}
+// P16 replaces only scalp hair on a previously registered P15/P16 GLB.
+export async function repairP15Hair(loader,id,record){
+ if(!['commander-male','garan','shion'].includes(id)||!record||record.castId!==id||!['p15-e106-candidate','p16-hair-candidate'].includes(record.maleRevision))throw Error('P15顔を先に生成してください');
+ const {g,skin,hair,report}=await parseMaster(loader,record),root=g.scene;
+ let proxy,mat;
+ try{
+  root.updateMatrixWorld(true);
+  const inv=skin.matrixWorld.clone().invert(),localEyes=new T.Box3(),eyesBefore=eyeAttributeSnapshot(root);
+  // Hash position, UV, normal, vertex colours and all morph positions of every
+  // non-scalp mesh before and after export. Preserve beard, teeth and skin.
+  const snapshot=async scene=>{
+   const rows=[],pending=[];scene.traverse(o=>{
+    if(!o.isMesh||isHair(o)||!o.visible)return;
+    const row={name:o.name,attributes:{},morphs:{}};rows.push(row);
+    for(const [k,a] of Object.entries(o.geometry.attributes)){if(!['position','normal','uv','uv1','uv2','color'].includes(k))continue;pending.push(crypto.subtle.digest('SHA-256',a.array).then(b=>{row.attributes[k]=Array.from(new Uint8Array(b)).join(',')}))}
+    for(const [k,list] of Object.entries(o.geometry.morphAttributes))if(k==='position')list.forEach((a,i)=>pending.push(crypto.subtle.digest('SHA-256',a.array).then(b=>{row.morphs[k+i]=Array.from(new Uint8Array(b)).join(',')})));
+   });await Promise.all(pending);return JSON.stringify(rows.map(r=>({...r,attributes:Object.entries(r.attributes).sort(),morphs:Object.entries(r.morphs).sort()})).sort((a,b)=>a.name.localeCompare(b.name)));
+  };
+  const before=await snapshot(root);
+  root.traverse(o=>{if(!o.isMesh||!isEyeGlobe(o))return;const a=o.geometry.attributes.position,m=inv.clone().multiply(o.matrixWorld);for(let i=0;i<a.count;i++)localEyes.expandByPoint(V().fromBufferAttribute(a,i).applyMatrix4(m))});
+  mat=new T.MeshBasicMaterial({side:T.DoubleSide});proxy=new T.Mesh(skin.geometry.clone(),mat);proxy.geometry.morphAttributes={};proxy.updateMatrixWorld(true);
+  const groom=sculptIndependentMaleHair(proxy,new T.Group(),localEyes,id,HERO_MASTER_CAST[id].hair,{p16:true});
+  groom.matrixAutoUpdate=false;groom.matrix.copy(root.matrixWorld.clone().invert().multiply(skin.matrixWorld));root.add(groom);
+  for(const o of hair)o.visible=false;
+  const bytes=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:g.animations});
+  const blob=new Blob([bytes],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});
+  try{
+   assertEyeSnapshot(eyesBefore,check.g.scene);
+   if(before!==await snapshot(check.g.scene))throw Error('P15非髪メッシュ属性が変化しました');
+   if(check.g.animations.length!==g.animations.length)throw Error('既存アニメーション欠落');
+   for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('既存表情欠落 '+n);
+   return {name:HERO_MASTER_CAST[id].label+'_P16_v7924.glb',blob,validation:{...record.validation,hairOnly:true,nonHairAttributesPreserved:true,eyeAttributesPreserved:true,hairMeshes:check.report.hairMeshes,hairTriangles:check.report.hairTriangles,groom:groom.userData,visualApproval:false}};
+  }finally{dispose(check.g.scene)}
+ }finally{proxy?.geometry.dispose();mat?.dispose();dispose(root)}
 }
 // Sample neutral face silhouettes in skin-local units; not calibrated 2D artwork measurements.
 export function measureFaceContours(skin){
