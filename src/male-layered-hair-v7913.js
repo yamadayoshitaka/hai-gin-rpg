@@ -1,78 +1,99 @@
 import * as T from 'three';
-import {MALE_GROOM_PROFILES} from './male-groom-profiles-v7914.mjs?v=7917';
-// P5: three-view reference, measured scalp underlayer + swept tapered locks +
-// fine strand ribbons. All mesh geometry is portable GLB, not a shader illusion.
-const TAU=2*Math.PI,clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
+import {MALE_GROOM_PROFILES} from './male-groom-profiles-v7914.mjs?v=7919';
+const TAU=Math.PI*2,clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
-const smooth=(x)=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=0x29262a}={}){
+ root.updateMatrixWorld(true);
  const cx=scalp.centerX,cy=scalp.centerY,cz=scalp.centerZ,rx=scalp.width/2,ry=scalp.top-cy,rz=scalp.depth/2,origin=V(cx,cy,cz);
- if(![rx,ry,rz].every(x=>Number.isFinite(x)&&x>.025))throw Error('男性髪採寸失敗');
- const N=144,M=72,grid=new Float32Array(N*(M+1)),p=skin.geometry.attributes.position,v=V();
- // Ignore lower neck and front nose: only the cranial envelope is used.
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(skin.matrixWorld);const x=(v.x-cx)/rx,y=(v.y-cy)/ry,z=(v.z-cz)/rz,r=Math.hypot(x,y,z);if(r<.1||r>2.4||v.y<cy-.060)continue;const a=(Math.atan2(x,z)+TAU)%TAU,t=Math.acos(clamp(y/r,-1,1));if(Math.cos(a)>.55&&v.y<cy+.002)continue;const j=Math.round(a/TAU*N)%N,k=Math.round(t/Math.PI*M);if(k<=M)grid[k*N+j]=Math.max(grid[k*N+j],r)}
- const envelope=new Float32Array(grid.length);
- for(let k=0;k<=M;k++)for(let j=0;j<N;j++){let hi=0;for(let di=-3;di<=3;di++)for(let dk=-3;dk<=3;dk++){const y=k+dk;if(y<0||y>M)continue;hi=Math.max(hi,grid[y*N+(j+di+N)%N])}envelope[k*N+j]=Math.max(.90,hi)}
- const radius=(a,t)=>{const x=((a/TAU*N)%N+N)%N,y=clamp(t/Math.PI*M,0,M),j=Math.floor(x),k=Math.floor(y),k1=Math.min(k+1,M);return lerp(lerp(envelope[k*N+j],envelope[k*N+(j+1)%N],x-j),lerp(envelope[k1*N+j],envelope[k1*N+(j+1)%N],x-j),y-k)};
- let eyeTop=-Infinity,eyeLeft=Infinity,eyeRight=-Infinity;
- root.traverse(o=>{if(!o.isMesh||!/sclera|eye_globe|eyeball|iris|cornea/i.test(o.name)||/lash|lid|brow/i.test(o.name))return;const a=o.geometry.attributes.position;if(!a)return;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);eyeTop=Math.max(eyeTop,v.y);eyeLeft=Math.min(eyeLeft,v.x);eyeRight=Math.max(eyeRight,v.x)}});
- if(!Number.isFinite(eyeTop)||eyeTop>scalp.top-.025){eyeTop=cy+.004;eyeLeft=cx-rx*.78;eyeRight=cx+rx*.78}
- const inv=root.matrixWorld.clone().invert(),base=new T.Color(color),old=style==='garan',ninja=style==='shion',profile=MALE_GROOM_PROFILES[style]||MALE_GROOM_PROFILES['commander-male'],sweep=profile.sweep;
- // Measure actual ear extent in the deformed skin; use the eyes as vertical anchor.
- let earMin=Infinity,earMax=-Infinity,earBottom=Infinity;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(skin.matrixWorld);if(v.y<eyeTop+.015&&v.y>eyeTop-.085&&Math.abs(v.x-cx)>rx*.76){earMin=Math.min(earMin,v.x);earMax=Math.max(earMax,v.x);if(Math.abs(v.x-cx)>rx*.93)earBottom=Math.min(earBottom,v.y)}}
- const earWidth=Number.isFinite(earMax-earMin)&&earMax-earMin>rx*1.5?earMax-earMin:rx*2.25;earBottom=Number.isFinite(earBottom)?earBottom:eyeTop-.050;
- const targetTop=Math.max(scalp.top+.012,eyeTop+profile.crownAboveEye*earWidth),targetHalf=profile.hairWidth*earWidth/2,fringeY=eyeTop+profile.frontGap*earWidth,napeY=earBottom-profile.napeBelowEar*earWidth;
- const topLift=clamp(targetTop-scalp.top,.012,.045),sideLift=clamp(targetHalf-rx,.010,.038);
- let seed=style==='garan'?29017:style==='shion'?34019:17231;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- // Hairline: high center forehead, open ear notches, tapered nape.
- const edge=a=>{const f=Math.cos(a),s=Math.abs(Math.sin(a));const front=profile.capFront+.06*Math.sin(a+.4)+.30*s;const back=1.28+.48*smooth(-f);const ear=.12*Math.exp(-Math.pow((Math.abs(f)-.07)/.29,2));return lerp(back,front,smooth((f+.25)/.65))-ear};
- const eyeClear=(pt,a,extra=0)=>{if(Math.cos(a)>.44&&pt.x>eyeLeft-.006&&pt.x<eyeRight+.006)pt.y=Math.max(pt.y,eyeTop+.005+extra);return pt};
- function point(a,t,lift=0){const d=V(Math.sin(t)*Math.sin(a)*rx,Math.cos(t)*ry,Math.sin(t)*Math.cos(a)*rz),n=d.clone().normalize(),pt=d.multiplyScalar(radius(a,t)).add(origin).addScaledVector(n,lift);return eyeClear(pt,a)}
- // Underlayer remains above scalp, while tip targets extend independently of
- // the scalp polar boundary. This removes the P5 bowl-shaped perimeter.
- function tip(a,phase){const f=Math.cos(a),s=Math.sin(a),pt=point(a,edge(a),.005),jitter=(rnd()-.5)*.025;
- if(f>.42){pt.y=fringeY+.004+jitter*.65+earWidth*.055*Math.sin(a*2+.8)+(old?.014:0);pt.x+=earWidth*(old?-.10:.10)*Math.cos(a*.65)+earWidth*.055*Math.sin(phase);pt.z+=.009+.005*rnd()}
- else if(f<-.42){pt.y=napeY+.014+jitter*.70+earWidth*.13*(1-Math.abs(f))+.008*Math.sin(phase);pt.x=cx+(pt.x-cx)*.84+earWidth*.035*Math.sin(a*3+phase);pt.z-=.002}
- else{pt.y=earBottom+earWidth*(.12+profile.sideLength*.30)+jitter*.65;pt.x=cx+Math.sign(s)*(Math.max(Math.abs(pt.x-cx),targetHalf*.86));pt.z+=.004+earWidth*.045*Math.max(0,f)}return eyeClear(pt,a)}
- const group=new T.Group();group.name='HAIR_MALE_REFERENCE_P10_'+style;
- const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.65,metalness:0,side:T.DoubleSide});
- function builder(name){const pos=[],col=[],ind=[];return {pos,col,ind,add(pt,tone){pos.push(...pt.clone().applyMatrix4(inv).toArray());col.push(...base.clone().multiplyScalar(tone).toArray());return pos.length/3-1},mesh(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const mesh=new T.Mesh(g,mat);mesh.name='HAIR_'+name;group.add(mesh);return mesh}}}
- // Continuous underlayer keeps scalp covered. Fine grooves are subordinate to
- // overlapping actual locks, never the entire hairstyle.
- const cap=builder('SCALP_UNDERLAYER'),cols=120,rows=40;
- cap.add(point(0,0,.005),.72);
- for(let k=1;k<=rows;k++)for(let j=0;j<cols;j++){const a=TAU*j/cols,u=k/rows,t=edge(a)*u;cap.add(point(a,t, .0042),.72+.025*Math.sin(a*45+u*10))}
- for(let j=0;j<cols;j++)cap.ind.push(0,1+(j+1)%cols,1+j);
- for(let k=1;k<rows;k++)for(let j=0;j<cols;j++){const a=1+(k-1)*cols+j,b=1+(k-1)*cols+(j+1)%cols,c=1+k*cols+j,d=1+k*cols+(j+1)%cols;cap.ind.push(a,b,c,b,d,c)}cap.mesh();
- const zones={crown:builder('CROWN_SWIRL'),fringe:builder('FRINGE_TAPERED'),left:builder('TEMPLE_LEFT'),right:builder('TEMPLE_RIGHT'),back:builder('NAPE_BACK'),fiber:builder('FINE_STRANDS'),knot:builder('TOP_KNOT')};
- // Each lock has a curved centerline, an elliptical cross-section, independent
- // tapered tips and ridge shading along its length. Fibers are small ribbons.
- let locks=0,fibers=0;
- function lock(a0,t0,a1,t1,width,height,zone,steps=24,sections=8,fine=false){
-  const mesh=zones[zone],offset=mesh.pos.length/3,phase=rnd()*TAU,tone=.84+rnd()*.36;
-  const terminal=tip(a1,phase),start=point(a0,t0,.002),front=Math.cos(a1),middle=point(lerp(a0,a1,.43),lerp(t0,t1,.42),height+topLift*.70+sideLift*.55),shoulder=point(lerp(a0,a1,.78),lerp(t0,t1,.76),height*.50+sideLift*.55);if(zone==='crown'||zone==='fiber'){terminal.lerp(point(a1,t1,.005),.72)}else{terminal.lerp(point(a1,t1,.005),.12+.35*rnd())}if(old&&front>.42){terminal.lerp(point(a1,t1,.008),.72)}
-  // Maintain a curved outer envelope rather than cutting straight across the skull.
-  // Smooth surface-following curves with independent staggered lengths.
-  // Only the end portion leaves the fitted envelope; no abrupt projection gate.
-  const endSurface=point(a1,t1,.004),offsetTip=terminal.clone().sub(endSurface),center=u=>{const a=lerp(a0,a1,u)+.20*Math.sin(Math.PI*u)*Math.sin(phase),t=lerp(t0,t1,u),lift=.003+height*Math.pow(Math.sin(Math.PI*u),1.15)+topLift*.40*Math.sin(Math.PI*u)*Math.max(0,Math.cos(t));const pt=point(a,t,lift);pt.addScaledVector(offsetTip,smooth((u-.48)/.52));return eyeClear(pt,a)};
-  for(let k=0;k<=steps;k++){const u=k/steps,pt=center(u),tangent=center(Math.min(1,u+.006)).sub(center(Math.max(0,u-.006))).normalize();let n=pt.clone().sub(origin).normalize(),side=new T.Vector3().crossVectors(tangent,n).normalize();if(side.lengthSq()<.5)side=V(1,0,0);n.crossVectors(side,tangent).normalize();if(n.dot(pt.clone().sub(origin))<0)n.negate();
-   const taper=(.25+.75*smooth(u/.22))*(1-.92*smooth((u-.35)/.65)),ww=width*taper,hh=Math.max(.000065,width*.36*taper);
-   for(let j=0;j<sections;j++){const a=TAU*j/sections,pt2=pt.clone().addScaledVector(side,Math.cos(a)*ww).addScaledVector(n,Math.sin(a)*hh);eyeClear(pt2,lerp(a0,a1,u));mesh.add(pt2,tone*(.78+.19*Math.max(0,Math.sin(a))+.055*Math.sin(j*3.1+phase)+.025*Math.sin(u*25+phase)))}
-  }
-  for(let k=0;k<steps;k++)for(let j=0;j<sections;j++){const a=offset+k*sections+j,b=offset+k*sections+(j+1)%sections,c=a+sections,d=b+sections;mesh.ind.push(a,b,c,b,d,c)}
-  if(fine)fibers++;else locks++;
+ if(![rx,ry,rz].every(x=>Number.isFinite(x)&&x>.025))throw Error('P11 scalp measurement invalid');
+ const old=style==='garan',ninja=style==='shion',profile=MALE_GROOM_PROFILES[style]||MALE_GROOM_PROFILES['commander-male'];
+ const inv=root.matrixWorld.clone().invert(),p=skin.geometry.attributes.position,v=V(),N=144,M=72,grid=new Float32Array(N*(M+1));
+ // Sample actual cranial envelope, exclude neck, ears and nose; smooth the
+ // measured envelope across adjacent angular cells rather than stacking locks.
+ for(let i=0;i<p.count;i++){
+  v.fromBufferAttribute(p,i).applyMatrix4(skin.matrixWorld);
+  const x=(v.x-cx)/rx,y=(v.y-cy)/ry,z=(v.z-cz)/rz,r=Math.hypot(x,y,z);
+  if(r<.1||r>2.4||v.y<cy-.055)continue;
+  const a=(Math.atan2(x,z)+TAU)%TAU,t=Math.acos(clamp(y/r,-1,1));
+  if(Math.cos(a)>.55&&v.y<cy+.015)continue;
+  const j=Math.round(a/TAU*N)%N,k=Math.round(t/Math.PI*M);
+  grid[k*N+j]=Math.max(grid[k*N+j],r);
  }
- // Layered rings around crown: varied origins and a consistent swirl, rather
- // than radial spikes. The frontal locks end near the eyebrows, not over eyes.
- for(let ring=0;ring<4;ring++){const count=[36,48,64,72][ring];for(let j=0;j<count;j++){const a=TAU*(j+(rnd()-.5)*.66)/count,front=Math.cos(a),t0=.08+ring*.19+rnd()*.12,tEnd=edge(a)*(.52+.47*rnd()),a0=a-sweep*(1-ring*.13),zone=ring<2?'crown':front>.48?'fringe':front<-.42?'back':Math.sin(a)>0?'right':'left';
-  lock(a0,t0,a,tEnd,(old?.0038:.0042)*(.55+rnd()*.85),profile.volume*(.30+rnd()*.42),zone,24,12);
- }}
- // Explicit wispy temple and nape perimeter, with unequal lengths.
- for(let j=0;j<64;j++){const a=TAU*(j+rnd()*.7)/64,front=Math.cos(a);const zone=front>.48?'fringe':front<-.42?'back':Math.sin(a)>0?'right':'left';lock(a-sweep*.31,edge(a)*(.53+rnd()*.12),a,edge(a)*(.88+rnd()*.17),.0015+rnd()*.0023,.004+rnd()*.005,zone,18,8)}
- // Real fine-strand meshes along the same grooming flow, not alpha cards.
- for(let j=0;j<420;j++){const a=TAU*rnd(),t0=.13+rnd()*.70,t1=Math.max(t0+.14,edge(a)*(.68+.32*rnd()));lock(a-sweep*(.35+rnd()*.55),t0,a,t1,.00016+rnd()*.00023,.009+rnd()*.005,'fiber',15,3,true)}
- if(ninja){const z=zones.knot,center=V(cx,scalp.top+.020,cz-rz*.37),rings=12,segments=48;for(let i=0;i<=rings;i++)for(let j=0;j<=segments;j++){const t=TAU*j/segments,a=TAU*i/rings,rad=.017+.008*Math.cos(a);const pt=center.clone().add(V(Math.sin(t)*rad,.013*Math.sin(a)+.006*Math.sin(t*2),Math.cos(t)*rad*.78));z.add(pt,.77+.20*Math.sin(t*9+a*2)**2)}for(let i=0;i<rings;i++)for(let j=0;j<segments;j++){const a=i*(segments+1)+j,b=a+segments+1;z.ind.push(a,b,a+1,a+1,b,b+1)}}
- for(const z of Object.values(zones))if(z.ind.length)z.mesh();
- group.userData={method:'three-view-measured-groom-p10',locks,fibers,eyeClearance:eyeTop+.005,sourceVertices:p.count,measured:{earWidth,targetHalf,targetTop,fringeY,napeY,earBottom},reference:'manual image-space landmarks; no calibrated orthographic reconstruction'};
+ let env=new Float32Array(grid.length);
+ for(let k=0;k<=M;k++)for(let j=0;j<N;j++){
+  let hi=.90;for(let di=-3;di<=3;di++)for(let dk=-3;dk<=3;dk++){
+   const y=k+dk;if(y<0||y>M)continue;
+   hi=Math.max(hi,grid[y*N+(j+di+N)%N]);
+  }env[k*N+j]=hi;
+ }
+ for(let pass=0;pass<3;pass++){
+  const next=new Float32Array(env.length);
+  for(let k=0;k<=M;k++)for(let j=0;j<N;j++){
+   let sum=0,n=0;for(let di=-2;di<=2;di++)for(let dk=-2;dk<=2;dk++){const y=k+dk;if(y<0||y>M)continue;sum+=env[y*N+(j+di+N)%N];n++}
+   next[k*N+j]=Math.max(grid[k*N+j],sum/n);
+  }env=next;
+ }
+ const radius=(a,t)=>{const x=((a/TAU*N)%N+N)%N,y=clamp(t/Math.PI*M,0,M),j=Math.floor(x),k=Math.floor(y),k1=Math.min(k+1,M);return lerp(lerp(env[k*N+j],env[k*N+(j+1)%N],x-j),lerp(env[k1*N+j],env[k1*N+(j+1)%N],x-j),y-k)};
+ let eyeTop=-Infinity;root.traverse(o=>{if(!o.isMesh||!/sclera|eye_globe|eyeball|iris|cornea/i.test(o.name)||/lash|lid|brow/i.test(o.name))return;const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);eyeTop=Math.max(eyeTop,v.y)}});
+ if(!Number.isFinite(eyeTop)||eyeTop>scalp.top-.025)eyeTop=cy+.004;
+ const base=new T.Color(color),group=new T.Group();group.name='HAIR_MALE_FLOW_P11_'+style;
+ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:old?.58:.52,metalness:0,side:T.DoubleSide});
+ const part=old?-.5:ninja?.45:-.65;
+ // Single continuous directional groom shell. Hairline is irregular in a
+ // controlled way; avoid a perfectly straight helmet boundary.
+ function edge(a){const f=Math.cos(a),s=Math.abs(Math.sin(a)),notch=Math.exp(-(((Math.abs(f)-.10)/.30)**2));
+  const front=old?.72:ninja?.99:1.03+.10*Math.sin(a+.6);
+  const back=old?1.96:ninja?1.55:1.76;
+  return lerp(back,front,smooth((f+.42)/1.05))-.17*notch+.035*Math.sin(a*13+part)+.018*Math.sin(a*29);
+ }
+ function surface(a,t,lift=0){const d=V(rx*Math.sin(t)*Math.sin(a),ry*Math.cos(t),rz*Math.sin(t)*Math.cos(a)),n=d.clone().normalize();
+  const f=Math.cos(a),volume=(old?.009:.010)+.007*Math.max(0,Math.cos(t))+.003*Math.sin(a+part)**2;
+  return d.multiplyScalar(radius(a,t)).add(origin).addScaledVector(n,volume+lift);
+ }
+ // Longitudinal texture follows one comb direction. Texture is vertex color
+ // (fully GLB portable), not elevated ridges or individual needle tubes.
+ function tone(a,t,u){const phase=a+(old?-1.2:ninja?1.0:.85)*Math.sin(t*.9)+.08*Math.sin(a*3+t);
+  const stripe=.5+.5*Math.sin(phase*61+2.1*Math.sin(phase*7));
+  return (.76+.30*stripe+.07*Math.sin(phase*13+t*4))*(.90+.10*Math.sin(Math.PI*u));
+ }
+ function builder(name){const pos=[],col=[],ind=[];return {pos,col,ind,add(pt,k){pos.push(...pt.clone().applyMatrix4(inv).toArray());col.push(...base.clone().multiplyScalar(k).toArray());return pos.length/3-1},mesh(){if(!ind.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.name='HAIR_'+name;group.add(m);return m}}}
+ const cap=builder('P11_COMBED_SCALP'),cols=240,rows=65;
+ cap.add(surface(0,0),.90);
+ for(let k=1;k<=rows;k++)for(let j=0;j<cols;j++){
+  const a=TAU*j/cols,u=k/rows,t=edge(a)*u;
+  const pt=surface(a,t,-.004*smooth((u-.88)/.12));
+  cap.add(pt,tone(a,t,u));
+ }
+ for(let j=0;j<cols;j++)cap.ind.push(0,1+(j+1)%cols,1+j);
+ for(let k=1;k<rows;k++)for(let j=0;j<cols;j++){const a=1+(k-1)*cols+j,b=1+(k-1)*cols+(j+1)%cols,c=a+cols,d=b+cols;cap.ind.push(a,b,c,b,d,c)}
+ cap.mesh();
+ // Low relief, overlapping surface-following fringe/side/nape patches. Roots
+ // embedded in the cap; tips retain nonzero width and follow the skull, with
+ // no independent cylindrical fine strands and no radial crown rings.
+ let locks=0;
+ const zones={front:builder('P11_SWEPT_FRINGE'),side:builder('P11_TEMPLE_LAYERS'),back:builder('P11_NAPE_LAYERS')};
+ for(let j=0;j<64;j++){
+  const a=TAU*(j+.24*Math.sin(j*2.1))/64,f=Math.cos(a);
+  if(old&&f>.62)continue;
+  const z=f>.45?zones.front:f<-.45?zones.back:zones.side;
+  const w=(f>.45?.105:.085)*(1+.20*Math.sin(j*1.8)),end=edge(a)+(f>.45?(ninja?.15:.095):f<-.45?(old?.16:.09):.06)*(1+.25*Math.sin(j*1.4));
+  const start=edge(a)*(.50+.14*Math.sin(j*2.4)),sweep=(old?-.36:ninja?.36:.42),offset=z.pos.length/3,U=20,W=10;
+  for(let i=0;i<=U;i++){const u=i/U,t=lerp(start,end,u),aMid=a-sweep*(1-u),width=w*(.30+.70*smooth(u/.25))*(1-.70*smooth((u-.68)/.32));
+   for(let k=0;k<=W;k++){const q=k/W*2-1,aa=aMid+width*q;
+    const lift=.002+.003*Math.sin(Math.PI*u)*Math.cos(q*Math.PI/2)-.002*smooth((u-.90)/.10);
+    const pt=surface(aa,t,lift);
+    if(f>.45)pt.y=Math.max(pt.y,eyeTop+(ninja?.001:.008));
+    z.add(pt,tone(aa,t,u)*(1+.035*Math.cos(q*10)));
+   }
+  }
+  for(let i=0;i<U;i++)for(let k=0;k<W;k++){const a=offset+i*(W+1)+k,b=a+W+1;z.ind.push(a,a+1,b,a+1,b+1,b)}locks++;
+ }
+ for(const z of Object.values(zones))z.mesh();
+ if(ninja){const knot=new T.SphereGeometry(1,40,24),a=knot.attributes.position,c=[];const center=V(cx-.004,scalp.top+.017,cz-rz*.48);
+  for(let i=0;i<a.count;i++){const q=V().fromBufferAttribute(a,i),phase=Math.atan2(q.z,q.x),pt=V(q.x*.028,q.y*.023,q.z*.031).add(center).applyMatrix4(inv);a.setXYZ(i,...pt.toArray());c.push(...base.clone().multiplyScalar(.78+.24*(.5+.5*Math.sin(phase*22+q.y*9))).toArray())}
+  knot.setAttribute('color',new T.Float32BufferAttribute(c,3));knot.computeVertexNormals();const mesh=new T.Mesh(knot,mat);mesh.name='HAIR_P11_TIED_KNOT';group.add(mesh);
+ }
+ group.userData={method:'p11-continuous-combed-shell',style,locks,fibers:0,sourceVertices:p.count,reference:'P5-P10 approximate landmarks; Garan/Shion oblique original artwork; visual validation pending'};
  return group;
 }
