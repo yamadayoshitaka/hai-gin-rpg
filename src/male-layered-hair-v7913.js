@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {MALE_GROOM_PROFILES} from './male-groom-profiles-v7914.mjs';
 // P5: three-view reference, measured scalp underlayer + swept tapered locks +
 // fine strand ribbons. All mesh geometry is portable GLB, not a shader illusion.
 const TAU=2*Math.PI,clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
@@ -16,14 +17,25 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  let eyeTop=-Infinity,eyeLeft=Infinity,eyeRight=-Infinity;
  root.traverse(o=>{if(!o.isMesh||!/sclera|eye_globe|eyeball|iris|cornea/i.test(o.name)||/lash|lid|brow/i.test(o.name))return;const a=o.geometry.attributes.position;if(!a)return;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);eyeTop=Math.max(eyeTop,v.y);eyeLeft=Math.min(eyeLeft,v.x);eyeRight=Math.max(eyeRight,v.x)}});
  if(!Number.isFinite(eyeTop)||eyeTop>scalp.top-.025){eyeTop=cy+.004;eyeLeft=cx-rx*.78;eyeRight=cx+rx*.78}
- const inv=root.matrixWorld.clone().invert(),base=new T.Color(color),old=style==='garan',ninja=style==='shion',sweep=ninja?-.54:old?.72:.54;
+ const inv=root.matrixWorld.clone().invert(),base=new T.Color(color),old=style==='garan',ninja=style==='shion',profile=MALE_GROOM_PROFILES[style]||MALE_GROOM_PROFILES['commander-male'],sweep=profile.sweep;
+ // Measure actual ear extent in the deformed skin; use the eyes as vertical anchor.
+ let earMin=Infinity,earMax=-Infinity,earBottom=Infinity;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(skin.matrixWorld);if(v.y<eyeTop+.015&&v.y>eyeTop-.085&&Math.abs(v.x-cx)>rx*.76){earMin=Math.min(earMin,v.x);earMax=Math.max(earMax,v.x);if(Math.abs(v.x-cx)>rx*.93)earBottom=Math.min(earBottom,v.y)}}
+ const earWidth=Number.isFinite(earMax-earMin)&&earMax-earMin>rx*1.5?earMax-earMin:rx*2.25;earBottom=Number.isFinite(earBottom)?earBottom:eyeTop-.050;
+ const targetTop=Math.max(scalp.top+.012,eyeTop+profile.crownAboveEye*earWidth),targetHalf=profile.hairWidth*earWidth/2,fringeY=eyeTop+profile.frontGap*earWidth,napeY=earBottom-profile.napeBelowEar*earWidth;
+ const topLift=clamp(targetTop-scalp.top,.012,.045),sideLift=clamp(targetHalf-rx,.010,.038);
  let seed=style==='garan'?29017:style==='shion'?34019:17231;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  // Hairline: high center forehead, open ear notches, tapered nape.
- const edge=a=>{const f=Math.cos(a),s=Math.abs(Math.sin(a));const front=.92+.10*Math.sin(a+.4)+.32*s;const back=1.30+.63*smooth(-f);const ear=.15*Math.exp(-Math.pow((Math.abs(f)-.07)/.29,2));return lerp(back,front,smooth((f+.25)/.65))-ear};
+ const edge=a=>{const f=Math.cos(a),s=Math.abs(Math.sin(a));const front=profile.capFront+.06*Math.sin(a+.4)+.30*s;const back=1.28+.48*smooth(-f);const ear=.12*Math.exp(-Math.pow((Math.abs(f)-.07)/.29,2));return lerp(back,front,smooth((f+.25)/.65))-ear};
  const eyeClear=(pt,a,extra=0)=>{if(Math.cos(a)>.44&&pt.x>eyeLeft-.006&&pt.x<eyeRight+.006)pt.y=Math.max(pt.y,eyeTop+.005+extra);return pt};
- function point(a,t,lift=0){const d=V(Math.sin(t)*Math.sin(a)*rx,Math.cos(t)*ry,Math.sin(t)*Math.cos(a)*rz),n=d.clone().normalize();return eyeClear(d.multiplyScalar(radius(a,t)).add(origin).addScaledVector(n,lift),a)}
- const group=new T.Group();group.name='HAIR_MALE_REFERENCE_P5_'+style;
- const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.53,metalness:0,side:T.DoubleSide});
+ function point(a,t,lift=0){const d=V(Math.sin(t)*Math.sin(a)*rx,Math.cos(t)*ry,Math.sin(t)*Math.cos(a)*rz),n=d.clone().normalize(),pt=d.multiplyScalar(radius(a,t)).add(origin).addScaledVector(n,lift);return eyeClear(pt,a)}
+ // Underlayer remains above scalp, while tip targets extend independently of
+ // the scalp polar boundary. This removes the P5 bowl-shaped perimeter.
+ function tip(a,phase){const f=Math.cos(a),s=Math.sin(a),pt=point(a,edge(a),.005),jitter=(rnd()-.5)*.025;
+ if(f>.42){pt.y=fringeY+jitter*.40+(old?.008:0);pt.x+=earWidth*.065*Math.sin(phase);pt.z+=.009+.008*rnd()}
+ else if(f<-.42){pt.y=napeY+jitter*.52+earWidth*.10*(1-Math.abs(f));pt.x=cx+(pt.x-cx)*.80;pt.z-=.005}
+ else{pt.y=earBottom+earWidth*(.08+profile.sideLength*.30)+jitter;pt.x=cx+Math.sign(s)*(Math.max(Math.abs(pt.x-cx),targetHalf*.86));pt.z+=.004+earWidth*.045*Math.max(0,f)}return eyeClear(pt,a)}
+ const group=new T.Group();group.name='HAIR_MALE_REFERENCE_P6_'+style;
+ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.65,metalness:0,side:T.DoubleSide});
  function builder(name){const pos=[],col=[],ind=[];return {pos,col,ind,add(pt,tone){pos.push(...pt.clone().applyMatrix4(inv).toArray());col.push(...base.clone().multiplyScalar(tone).toArray());return pos.length/3-1},mesh(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const mesh=new T.Mesh(g,mat);mesh.name='HAIR_'+name;group.add(mesh);return mesh}}}
  // Continuous underlayer keeps scalp covered. Fine grooves are subordinate to
  // overlapping actual locks, never the entire hairstyle.
@@ -32,15 +44,16 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  for(let k=1;k<=rows;k++)for(let j=0;j<cols;j++){const a=TAU*j/cols,u=k/rows,t=edge(a)*u;cap.add(point(a,t,.0038+.0012*Math.sin(a*39+u*9)*Math.sin(Math.PI*u)),.66+.08*Math.sin(a*45+u*10))}
  for(let j=0;j<cols;j++)cap.ind.push(0,1+(j+1)%cols,1+j);
  for(let k=1;k<rows;k++)for(let j=0;j<cols;j++){const a=1+(k-1)*cols+j,b=1+(k-1)*cols+(j+1)%cols,c=1+k*cols+j,d=1+k*cols+(j+1)%cols;cap.ind.push(a,b,c,b,d,c)}cap.mesh();
- const zones={crown:builder('CROWN_SWIRL'),fringe:builder('FRINGE_TAPERED'),left:builder('TEMPLE_LEFT'),right:builder('TEMPLE_RIGHT'),back:builder('NAPE_BACK'),fiber:builder('FINE_STRANDS')};
+ const zones={crown:builder('CROWN_SWIRL'),fringe:builder('FRINGE_TAPERED'),left:builder('TEMPLE_LEFT'),right:builder('TEMPLE_RIGHT'),back:builder('NAPE_BACK'),fiber:builder('FINE_STRANDS'),knot:builder('TOP_KNOT')};
  // Each lock has a curved centerline, an elliptical cross-section, independent
  // tapered tips and ridge shading along its length. Fibers are small ribbons.
  let locks=0,fibers=0;
  function lock(a0,t0,a1,t1,width,height,zone,steps=24,sections=8,fine=false){
   const mesh=zones[zone],offset=mesh.pos.length/3,phase=rnd()*TAU,tone=.84+rnd()*.36;
-  const center=u=>{const a=lerp(a0,a1,u)+.11*Math.sin(Math.PI*u)*Math.sin(phase),t=lerp(t0,t1,u),rise=.004+height*Math.pow(Math.sin(Math.PI*u),.8);return point(a,t,rise)};
+  const terminal=tip(a1,phase),start=point(a0,t0,.003),front=Math.cos(a1),middle=point(lerp(a0,a1,.43),lerp(t0,t1,.42),height+topLift*.70+sideLift*.55),shoulder=point(lerp(a0,a1,.78),lerp(t0,t1,.76),height*.50+sideLift*.55);if(zone==='crown'||zone==='fiber'){terminal.lerp(point(a1,t1,.005),.45)}if(old&&front>.42){terminal.lerp(point(a1,t1,.008),.72)}
+  const curve=new T.CubicBezierCurve3(start,middle,shoulder,terminal);const center=u=>eyeClear(curve.getPoint(u),lerp(a0,a1,u));
   for(let k=0;k<=steps;k++){const u=k/steps,pt=center(u),tangent=center(Math.min(1,u+.006)).sub(center(Math.max(0,u-.006))).normalize();let n=pt.clone().sub(origin).normalize(),side=new T.Vector3().crossVectors(tangent,n).normalize();if(side.lengthSq()<.5)side=V(1,0,0);n.crossVectors(side,tangent).normalize();if(n.dot(pt.clone().sub(origin))<0)n.negate();
-   const taper=(.17+.83*Math.sin(Math.PI*Math.pow(u,.76)))*Math.pow(Math.max(.018,1-u),.42),ww=width*taper,hh=Math.max(.00015,width*.24*taper);
+   const taper=(.25+.75*Math.sin(Math.PI*Math.pow(u,.76)))*Math.pow(Math.max(.0001,1-u),.60),ww=width*taper,hh=Math.max(.00008,width*.35*taper);
    for(let j=0;j<sections;j++){const a=TAU*j/sections,pt2=pt.clone().addScaledVector(side,Math.cos(a)*ww).addScaledVector(n,Math.sin(a)*hh);eyeClear(pt2,lerp(a0,a1,u));mesh.add(pt2,tone*(.81+.20*Math.max(0,Math.sin(a))+.055*Math.sin(j*2.9+phase)))}
   }
   for(let k=0;k<steps;k++)for(let j=0;j<sections;j++){const a=offset+k*sections+j,b=offset+k*sections+(j+1)%sections,c=a+sections,d=b+sections;mesh.ind.push(a,b,c,b,d,c)}
@@ -49,13 +62,14 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  // Layered rings around crown: varied origins and a consistent swirl, rather
  // than radial spikes. The frontal locks end near the eyebrows, not over eyes.
  for(let ring=0;ring<4;ring++){const count=[34,52,66,72][ring];for(let j=0;j<count;j++){const a=TAU*(j+(rnd()-.5)*.66)/count,front=Math.cos(a),t0=.08+ring*.19+rnd()*.12,tEnd=edge(a)*(.76+.24*rnd()),a0=a-sweep*(1-ring*.13),zone=ring<2?'crown':front>.48?'fringe':front<-.42?'back':Math.sin(a)>0?'right':'left';
-  lock(a0,t0,a,tEnd,(old?.0035:.0046)*( .66+rnd()*.75),(old?.006:.012)*(.55+rnd()*.65),zone,24,8);
+  lock(a0,t0,a,tEnd,(old?.006:.0075)*(.75+rnd()*.90),profile.volume*(.60+rnd()*.65),zone,24,8);
  }}
  // Explicit wispy temple and nape perimeter, with unequal lengths.
- for(let j=0;j<100;j++){const a=TAU*(j+rnd()*.7)/100,front=Math.cos(a);const zone=front>.48?'fringe':front<-.42?'back':Math.sin(a)>0?'right':'left';lock(a-sweep*.31,edge(a)*(.53+rnd()*.12),a,edge(a)*(.88+rnd()*.17),.0018+rnd()*.0017,.004+rnd()*.004,zone,18,6)}
+ for(let j=0;j<100;j++){const a=TAU*(j+rnd()*.7)/100,front=Math.cos(a);const zone=front>.48?'fringe':front<-.42?'back':Math.sin(a)>0?'right':'left';lock(a-sweep*.31,edge(a)*(.53+rnd()*.12),a,edge(a)*(.88+rnd()*.17),.003+rnd()*.003,.008+rnd()*.009,zone,18,6)}
  // Real fine-strand meshes along the same grooming flow, not alpha cards.
- for(let j=0;j<720;j++){const a=TAU*rnd(),t0=.13+rnd()*.70,t1=Math.max(t0+.14,edge(a)*(.68+.32*rnd()));lock(a-sweep*(.35+rnd()*.55),t0,a,t1,.00016+rnd()*.00023,.009+rnd()*.005,'fiber',15,3,true)}
+ for(let j=0;j<420;j++){const a=TAU*rnd(),t0=.13+rnd()*.70,t1=Math.max(t0+.14,edge(a)*(.68+.32*rnd()));lock(a-sweep*(.35+rnd()*.55),t0,a,t1,.00016+rnd()*.00023,.009+rnd()*.005,'fiber',15,3,true)}
+ if(ninja){const z=zones.knot,center=V(cx,scalp.top+.020,cz-rz*.37),rings=12,segments=48;for(let i=0;i<=rings;i++)for(let j=0;j<=segments;j++){const t=TAU*j/segments,a=TAU*i/rings,rad=.025+.009*Math.cos(a);const pt=center.clone().add(V(Math.sin(t)*rad,.013*Math.sin(a)+.006*Math.sin(t*2),Math.cos(t)*rad*.78));z.add(pt,.77+.20*Math.sin(t*9+a*2)**2)}for(let i=0;i<rings;i++)for(let j=0;j<segments;j++){const a=i*(segments+1)+j,b=a+segments+1;z.ind.push(a,b,a+1,a+1,b,b+1)}}
  for(const z of Object.values(zones))if(z.ind.length)z.mesh();
- group.userData={method:'three-view-layered-groom-p5',locks,fibers,eyeClearance:eyeTop+.005,sourceVertices:p.count,reference:'front/profile/back; qualitative silhouette, not orthographic measurements'};
+ group.userData={method:'three-view-measured-groom-p6',locks,fibers,eyeClearance:eyeTop+.005,sourceVertices:p.count,measured:{earWidth,targetHalf,targetTop,fringeY,napeY,earBottom},reference:'manual image-space landmarks; no calibrated orthographic reconstruction'};
  return group;
 }
