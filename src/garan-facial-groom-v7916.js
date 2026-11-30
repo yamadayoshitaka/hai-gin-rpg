@@ -22,6 +22,8 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
  const scale=Math.max(1e-6,sx),mouthX=strict?(validLip?lc.x:e.x):(lc?.x??e?.x??center.x),mouthY=strict?(validLip?lc.y:e.y-h*.60):(lc?.y??(e?e.y-.068*sy:sb.min.y+sz.y*.34));
  if(![mouthX,mouthY,sx,sy].every(Number.isFinite)||sx<=0||sy<=0)throw Error('ガラン顔ランドマーク採寸失敗');
  const mx=(!strict||validLip)&&ls&&ls.x>.015*scale?ls.x/.058:scale;
+ const p18=!!landmarks?.p18;if(p18&&!strict)throw Error('P18 beard requires crown/eye landmarks');
+ const lowerLimit=p18?mouthY-h*.36:-Infinity,upperLimit=p18?e.y+h*.10:Infinity;
  const mapRegion=(name,x,y)=>[mouthX+x*(name==='GARAN_MOUSTACHE'?mx:scale),mouthY+(y-.005)*sy];
  const cell=Math.max(1e-6,.004*scale); const key=(x,y)=>Math.floor(x/cell)+':'+Math.floor(y/cell);
  for(let i=0;i<(idx?.count||p.count);i+=3){const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2,xx=[p.getX(a),p.getX(b),p.getX(c)],yy=[p.getY(a),p.getY(b),p.getY(c)],zz=[p.getZ(a),p.getZ(b),p.getZ(c)];if(Math.max(...yy)<mouthY-.080*sy||Math.min(...yy)>mouthY+.130*sy||Math.min(...xx)>mouthX+.12*scale||Math.max(...xx)<mouthX-.12*scale)continue;const t={a,b,c,xx,yy,zz};for(let x=Math.floor(Math.min(...xx)/cell);x<=Math.floor(Math.max(...xx)/cell);x++)for(let y=Math.floor(Math.min(...yy)/cell);y<=Math.floor(Math.max(...yy)/cell);y++){const k=x+':'+y;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}}
@@ -61,7 +63,7 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
   }return null;
  }
  let seed=17821;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- const group=new T.Group();group.name='GARAN_FACIAL_GROOM_P12';root.updateMatrixWorld(true);const transform=root.matrixWorld.clone().invert().multiply(skin.matrixWorld),linear=new T.Matrix3().setFromMatrix4(transform);
+ const group=new T.Group();group.name=landmarks?.p18?'GARAN_FACIAL_GROOM_P18':'GARAN_FACIAL_GROOM_P12';root.updateMatrixWorld(true);const transform=root.matrixWorld.clone().invert().multiply(skin.matrixWorld),linear=new T.Matrix3().setFromMatrix4(transform);
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.79,metalness:0,side:T.DoubleSide});
  const parts=[];
  // Individual curved fibres grow from surface points. The root and all fibre
@@ -69,7 +71,7 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
  function make(name,count,region){
   const pos=[],colors=[],indices=[],deltas=morph.map(()=>[]);let accepted=0,adjusted=0;
   for(let i=0;i<count*12&&accepted<count;i++){const r=region(rnd(),rnd());if(!r)continue;const [nx,ny,dx0,dy0,len0]=r,anchor=anchored(name,nx,ny);if(!anchor)continue;const {x,y,s}=anchor,dx=dx0*scale,dy=dy0*sy,len=len0*scale;if(anchor.adjusted)adjusted++;
-   const origin=V(x,y,s.z+.00065*scale),tip=origin.clone().add(V(dx,dy,len*.38)),mid=origin.clone().add(V(dx*.3,dy*.35,len*.67));const curve=new T.QuadraticBezierCurve3(origin,mid,tip),start=pos.length/3,steps=6,sides=4,width=scale*(.00035+rnd()*.00036),c=new T.Color().setRGB(.22+rnd()*.30,.21+rnd()*.29,.19+rnd()*.27);
+   const origin=V(x,y,s.z+.00065*scale),tip=origin.clone().add(V(dx,dy,len*.38)),mid=origin.clone().add(V(dx*.3,dy*.35,len*.67));if(p18){const floor=lowerLimit+.002*scale;if(origin.y<floor||origin.y>upperLimit||s.z<e.z-h*.63)continue;tip.y=Math.max(tip.y,floor);mid.y=Math.max(mid.y,floor)}const curve=new T.QuadraticBezierCurve3(origin,mid,tip),start=pos.length/3,steps=6,sides=4,width=scale*(.00035+rnd()*.00036),c=new T.Color().setRGB(.22+rnd()*.30,.21+rnd()*.29,.19+rnd()*.27);
    // Shared grey/white melanin variation, not flat pure white.
    const tone=.70+rnd()*.65;c.setRGB(.39*tone,.37*tone,.34*tone);
    const ds=morph.map(a=>{const v=V();for(let j=0;j<3;j++){const k=s.ids[j],w=s.weights[j];v.x+=(a.getX(k)-(relative?0:p.getX(k)))*w;v.y+=(a.getY(k)-(relative?0:p.getY(k)))*w;v.z+=(a.getZ(k)-(relative?0:p.getZ(k)))*w}return v.applyMatrix3(linear)});
@@ -84,14 +86,21 @@ export function addGaranFacialHair(root,skin,animations=[],landmarks=null){
  // A short, dense moustache above the lip, a contiguous chin beard, and side
  // strips running up to the temples. The neutral mouth opening is left clear.
  make('GARAN_MOUSTACHE',380,(u,v)=>{const x=(u*2-1)*.033,y=.014+v*.012-.004*Math.abs(x)/.033;if(Math.abs(x)<.003&&v>.65)return null;return [x,y,Math.sign(x)*(.003+.004*v),-.003-v*.003,.004+v*.004]});
- make('GARAN_CHIN_BEARD',760,(u,v)=>{const x=(u*2-1)*.057,y=-.039+v*.032;if(y>-.015&&Math.abs(x)<.024)return null;return [x,y,Math.sign(x)*.002*(1-v),-.008-v*.004,.005+v*.004]});
+ make('GARAN_CHIN_BEARD',landmarks?.p18?1150:760,(u,v)=>{const x=(u*2-1)*.057,y=-.039+v*.032;if(y>-.015&&Math.abs(x)<.024)return null;return [x,y,Math.sign(x)*.002*(1-v),-.008-v*.004,.005+v*.004]});
  for(const side of [-1,1])make('GARAN_SIDEBURN_'+(side<0?'L':'R'),260,(u,v)=>{const y=-.027+v*.088,x=side*(.042+u*.030+.008*v);return [x,y,side*.0015,-.007-.005*v,.004+v*.003]});
  // Keep original eyebrows (including morphs); overlay coarse grey brows.
- for(const side of [-1,1])make('GARAN_EYEBROW_'+(side<0?'L':'R'),100,(u,v)=>{const x=side*(.018+.038*u),y=.095+.005*Math.sin(Math.PI*u)+(v-.5)*.005;return [x,y,side*.005,.001*(v-.5),.0015]});
+ if(!p18)for(const side of [-1,1])make('GARAN_EYEBROW_'+(side<0?'L':'R'),100,(u,v)=>{const x=side*(.018+.038*u),y=.095+.005*Math.sin(Math.PI*u)+(v-.5)*.005;return [x,y,side*.005,.001*(v-.5),.0015]});
  root.add(group);
+ let boundsCheck=null;
+ if(p18){
+  const undo=transform.clone().invert();let minY=Infinity,maxY=-Infinity,count=0,violations=0;
+  for(const mesh of parts){const a=mesh.geometry.attributes.position;for(let i=0;i<a.count;i++){const q=V().fromBufferAttribute(a,i).applyMatrix4(undo);minY=Math.min(minY,q.y);maxY=Math.max(maxY,q.y);count++;if(q.y<lowerLimit-1e-5||q.y>upperLimit+.002*scale)violations++}}
+  boundsCheck={vertices:count,violations,minY,maxY,lowerLimit,upperLimit};
+  if(violations||count<1000)throw Error('P18 beard outside face '+violations+'/'+count);
+ }
  // Forward source skin animation weights to beard meshes in the face GLB.
  // Studio runtime also addresses matching named morphs and bakes them as GLB tracks.
  for(const clip of animations){const source=clip.tracks.filter(t=>t.name.includes('morphTargetInfluences')&&(t.name.startsWith(skin.name+'.')||t.name.startsWith(skin.uuid+'.')));for(const mesh of parts)for(const t of source){const copy=t.clone();copy.name=mesh.uuid+t.name.slice(t.name.indexOf('.morphTargetInfluences'));clip.tracks.push(copy)}}
- group.userData={source:'assets/story-cinema/cast/garan.webp',method:'p12-lateral-contour-and-barycentric-morph-attachment',landmarks:{mouthX,mouthY,scale,verticalScale:sy,mouthScale:mx,source:strict?(validLip?'P17 validated lip and crown-eye scale':'P17 crown-eye bounded estimate'):lc?'named-lip-surfaces':e?'eye-relative-estimate':'skin-bounds-estimate'},parts:parts.map(o=>({name:o.name,fibres:o.userData.fibres,requested:o.userData.requested,adjusted:o.userData.adjusted}))};
+ group.userData={boundsCheck,source:'assets/story-cinema/cast/garan.webp',method:'p12-lateral-contour-and-barycentric-morph-attachment',landmarks:{mouthX,mouthY,scale,verticalScale:sy,mouthScale:mx,source:strict?(validLip?'P17 validated lip and crown-eye scale':'P17 crown-eye bounded estimate'):lc?'named-lip-surfaces':e?'eye-relative-estimate':'skin-bounds-estimate'},parts:parts.map(o=>({name:o.name,fibres:o.userData.fibres,requested:o.userData.requested,adjusted:o.userData.adjusted}))};
  return group;
 }
