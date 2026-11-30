@@ -37,7 +37,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.evaluate(async()=>{const db=await new Promise((ok,no)=>{const r=indexedDB.open('hai-gin-glb-viewer',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});try{const rec=await new Promise((ok,no)=>{const r=db.transaction('models','readonly').objectStore('models').get('fixture');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});await new Promise((ok,no)=>{const t=db.transaction('models','readwrite');t.objectStore('models').put({...rec,id:'decoy',name:'E999_HERO_WITH_HAIR_DECOY.glb'});t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{db.close()}});
  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#masterStatus')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
  await page.selectOption('#models','fixture');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'));
- await page.locator('#castControls').evaluate(e=>e.open=true);await page.locator('#masterFemale').evaluate(e=>e.closest('details').open=true);await page.click('#masterFemale');await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('表示中の親モデルを登録'),{},{timeout:90000});
+ await page.locator('#castControls').evaluate(e=>e.open=true);await page.click('#masterFemale');await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('表示中の親モデルを登録'),{},{timeout:90000});
  const chosen=await page.evaluate(async()=>{const {masterRecord}=await import('./src/hero-master-v781.js');const m=await masterRecord('female');return {name:m.name,id:m.sourceModelId,style:m.sourceHairStyle}});assert.equal(chosen.id,'fixture');assert.equal(chosen.name,'E106_HERO_WITH_HAIR_FIXTURE.glb');assert.equal(chosen.style,'original');
  await page.selectOption('#castFace','commander-female');await page.click('#castFaceLoad');await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('E106_HERO_WITH_HAIR_FIXTURE.glb'),{},{timeout:90000});
  assert.equal(await page.evaluate(()=>window.__glbViewerLoadError),null);
@@ -46,7 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const a=await page.evaluate(()=>window.__bodyActionAudit());assert(a.face.includes('E106_HERO_WITH_HAIR_FIXTURE.glb')&&a.bones===163);
  assert.deepEqual(errors,[]);console.log('PASS viewer and full-body route use parent fixture without hair replacement; real user masters require visual confirmation');
  if(process.env.HERO_BATCH_QA==='1'){
-  await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.7',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.8',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__glbViewerReady===true);
   await page.click('#batchAll');
   await page.waitForURL(/body-action-studio\.html.*batch=/,{timeout:240000});
@@ -59,11 +59,30 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }return arr;
   });
   assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');console.log('PASS fixture batch saved',r)}
-  await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.7',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#batchRoster')?.textContent.match(/全身登録済/g)?.length===6);
-  await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P1_v783.glb'));
+  await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.8',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#batchRoster')?.textContent.match(/全身登録済/g)?.length===6);
+  await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P1_v784.glb'));
   for(const id of ['batchFaceGlb','batchJpg','batchBodyGlb','batchBodyJpg']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);const f=await dl;assert(f.suggestedFilename().startsWith('commander-female_'))}
   await page.locator('#castControls').evaluate(e=>e.open=true);for(const id of ['castPartFace','castPartHair']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);assert((await dl).suggestedFilename().endsWith('.glb'))}
-  assert.deepEqual(errors,[]);console.log('PASS six persistent fixture characters, full rigs, JPEGs, reload and downloads; no claim of user asset likeness')
+  assert.deepEqual(errors,[]);console.log('PASS six persistent fixture characters, full rigs, JPEGs, reload and downloads; no claim of user asset likeness');
+  if(process.env.E106_DIRECT_QA==='1'){
+   // Recreate screenshot scenario: current E106 filename, no parent registration.
+   // Bytes are the synthetic fixture, not the user's actual E106.
+   await page.evaluate(async()=>{
+    const open=name=>new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+    const db=await open('hai-gin-glb-viewer');try{const rec=await new Promise((ok,no)=>{const q=db.transaction('models','readonly').objectStore('models').get('fixture');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+     await new Promise((ok,no)=>{const t=db.transaction('models','readwrite'),s=t.objectStore('models');for(const id of ['commander-female','commander-male','lucia','garan','iris','shion'])s.delete('cast:'+id);s.put({...rec,id:'selected-e106',name:'E106_HERO_WITH_HAIR.glb'});t.oncomplete=ok;t.onerror=()=>no(t.error)});
+    }finally{db.close()}
+    const m=await open('hai-gin-viewer-masters-v782');try{await new Promise((ok,no)=>{const t=m.transaction('masters','readwrite');t.objectStore('masters').clear();t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{m.close()}
+    localStorage.setItem('hai-gin-viewer-current-id','selected-e106');
+   });
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__glbViewerReady&&document.querySelector('#stats').textContent.includes('E106_HERO_WITH_HAIR.glb'));
+   await page.setViewportSize({width:390,height:780});assert(await page.locator('#masterFemale').isVisible());
+   await page.click('#batchFaces');
+   await page.waitForFunction(()=>document.querySelector('#batchStatus').textContent.startsWith('顔登録 3/6'),{},{timeout:240000});
+   const check=await page.evaluate(async()=>{const {registeredHero,masterRecord}=await import('./src/hero-master-v781.js');return {female:(await masterRecord('female'))?.sourceModelId,male:await masterRecord('male'),rows:await Promise.all(['commander-female','lucia','iris','commander-male','garan','shion'].map(async id=>!!await registeredHero(id))) }});
+   assert.equal(check.female,'selected-e106');assert.equal(check.male,null);assert.deepEqual(check.rows,[true,true,true,false,false,false]);assert((await page.locator('#stats').textContent()).includes('リュシア_P1_v784.glb'));assert.deepEqual(errors,[]);
+   console.log('PASS direct current E106 filename fixture batch without master setup; three female registrations, no male substitution');
+  }
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
