@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {addGaranFacialHair} from './garan-facial-groom-v7916.js';
-import {makeMaleScalpHair} from './male-layered-hair-v7913.js?v=7915';
+import {makeMaleScalpHair} from './male-layered-hair-v7913.js?v=7917';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -10,7 +10,7 @@ import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hai
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
 export const ACTION_REGISTRATION_REVISION='cast-action-790';
 export const PORTRAIT_FACE_REVISION='p3-hair-788';
-export const MALE_HERO_REVISION='male-from-female-7915';
+export const MALE_HERO_REVISION='male-from-female-7917';
 export const GARAN_FACE_REVISION='garan-beard-7916';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
@@ -134,17 +134,37 @@ async function fitCastHair(loader,root,skin,oldHair,d){
   return {source,fitted,group,choice};
  }catch(e){if(group)dispose(group);fitted?.dispose();dispose(source.scene);throw e}
 }
+// Male-only color correction, in linear RGB; preserve existing texture details,
+// alpha, geometry, UV and oral cavity. Suppress excess red, not all lip color.
+export function neutralMaleLipRGB(r,g,b,strength=1){
+ const k=T.MathUtils.clamp(strength,0,1),red=Math.max(0,r-(g+b)*.5),neutral=(g+b)*.5;
+ return [r-red*.53*k,g+red*.24*k,b+red*.19*k].map(x=>T.MathUtils.clamp(x,0,1));
+}
+function neutralizeMaleLip(mesh,skin,skinSpace){
+ const n=meshName(mesh);if(isEyeGlobe(mesh)||isHair(mesh)||/teeth|tooth|tongue|gum|mouth[_ -]?(?:cavity|interior|inside)|oral|lash|brow/i.test(n))return;
+ const named=/(?:lip|lipstick|唇|mouth[_ -]?rim)/i.test(n);
+ if(!named&&mesh!==skin)return;
+ const g=mesh.geometry,p=g.attributes.position,world=skinSpace.clone().multiply(mesh.matrixWorld);
+ if(!p)return;
+ const mats=[].concat(mesh.material||[]);
+ const hasMap=mats.some(m=>m?.map),source=g.attributes.color;
+ // For a mapped surface use a local RGB modulation on vertices; no shared
+ // texture editing, no change to eye or mouth-interior texture pixels.
+ let colors=source;if(!colors&&hasMap){const a=new Float32Array(p.count*3);a.fill(1);colors=new T.Float32BufferAttribute(a,3);g.setAttribute('color',colors)}
+ if(colors){for(let i=0;i<p.count;i++){const a=V().fromBufferAttribute(p,i).applyMatrix4(world),mask=named?1:smooth(.036,.078,a.z)*bell(a.y,.005,.011)*bell(a.x,0,.034);if(mask<.001)continue;const r=colors.getX(i),gg=colors.getY(i),bb=colors.getZ(i);const out=hasMap?[r*(1-.24*mask),gg*(1-.045*mask),bb*(1-.025*mask)]:neutralMaleLipRGB(r,gg,bb,mask);colors.setXYZ(i,...out)}colors.needsUpdate=true}
+ const out=mats.map(mat=>{const c=mat.clone();if(colors)c.vertexColors=true;
+ if(named){if(c.color){if(c.map&&!colors)c.color.multiply(new T.Color(.76,.96,.98));else if(!c.map){const rgb=neutralMaleLipRGB(c.color.r,c.color.g,c.color.b,1);c.color.setRGB(...rgb)}}if('roughness'in c)c.roughness=Math.max(.72,c.roughness||0);if('metalness'in c)c.metalness=0}
+ return c});mesh.material=Array.isArray(mesh.material)?out:out[0];
+}
 // Rebuild from an explicitly selected, registered female master; never edit its bytes.
 export async function buildMaleMasterFromFemale(loader,female){
  if(!female||female.sex!=='female')throw Error('先に女性主人公の親GLBを登録してください');
  const {g,skin,hair,report}=await parseMaster(loader,female);const root=g.scene;
  try{root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
- const design={masculine:1.70,fullness:1.25,protectOrbit:true,jaw:.18,cheek:.0010,nose:.0053,noseWidth:.11,mouth:.02,chin:-.0015,age:0,eyeOpen:0,eyeTilt:0,brow:-.0024,temple:.035};
+ const design={masculine:1.70,fullness:.82,protectOrbit:true,jaw:.16,cheek:.0006,nose:.0053,noseWidth:.11,mouth:.02,chin:-.0015,age:0,eyeOpen:0,eyeTilt:0,brow:-.0024,temple:.035};
  const eyeBefore=eyeAttributeSnapshot(root);const nodes=[];root.traverse(o=>{if(o.isMesh)nodes.push(o)});
  for(const o of nodes){if(isHair(o))continue;applyWarp(o,inv,design);refinePortraitMaterial(o,skin,design);
-  const n=meshName(o);if(/lip|lipstick/i.test(n)&&!/teeth|tongue|mouth_cavity/i.test(n)){const mats=[].concat(o.material).map(mat=>{const c=mat.clone();if(c.color&&!c.map)c.color.lerp(new T.Color(0xa27c70),.70);c.roughness=Math.max(.63,c.roughness||0);return c});o.material=Array.isArray(o.material)?mats:mats[0]}
-  // Neutralize existing vertex-painted lipstick/blush without dropping skin texture.
-  if(o===skin&&o.geometry.attributes.color){const a=o.geometry.attributes.color,p=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=smooth(.04,.085,z)*(bell(y,.005,.012)*bell(x,0,.034)*.65+bell(y,.035,.023)*bell(Math.abs(x),.050,.022)*.35);if(k>.001){const rr=a.getX(i),gg=a.getY(i),bb=a.getZ(i);a.setXYZ(i,rr*(1-.10*k),gg+(rr-gg)*.25*k,bb+(rr-bb)*.14*k)}}a.needsUpdate=true}
+  neutralizeMaleLip(o,skin,inv);
  }
  assertEyeSnapshot(eyeBefore,root);
  for(const h of hair)h.visible=false;
@@ -154,7 +174,7 @@ export async function buildMaleMasterFromFemale(loader,female){
  const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations});
  if(!(out instanceof ArrayBuffer))throw Error('男性GLB出力失敗');
  const blob=new Blob([out],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});try{for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('男性表情欠落 '+n)}finally{dispose(check.g.scene)}
- return {name:'MALE_FROM_E106_P7_v7915.glb',blob,base:'',provisionalMale:true,maleRevision:MALE_HERO_REVISION,derivedFrom:female.revision,sourceModelId:'male-from-'+female.sourceModelId};
+ return {name:'MALE_FROM_E106_P9_v7917.glb',blob,base:'',provisionalMale:true,maleRevision:MALE_HERO_REVISION,derivedFrom:female.revision,sourceModelId:'male-from-'+female.sourceModelId};
  }finally{dispose(root)}
 }
 export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
