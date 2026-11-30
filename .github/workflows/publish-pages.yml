@@ -46,8 +46,10 @@ jobs:
         run: |
           set -euo pipefail
           fast=false
+          face=false
           if [[ "$FULL_REBUILD" == true ]]; then
             echo "studio=false" >> "$GITHUB_OUTPUT"
+            echo "face=false" >> "$GITHUB_OUTPUT"
             echo "Full rebuild explicitly requested" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -61,6 +63,7 @@ jobs:
             if [[ "$relation" == ahead ]] && git fetch --no-tags --depth=1 origin "$previous"; then
               git diff --name-only --no-renames "$previous" "$GITHUB_SHA" > /tmp/pages-changed-paths
               fast=$(python3 scripts/pages-studio-scope.py < /tmp/pages-changed-paths)
+              face=$(python3 scripts/pages-studio-scope.py --face-only < /tmp/pages-changed-paths)
               # Assembly algorithm or binary-generation changes require a full build.
               if grep -Eq '^(scripts/prepare-pages-site\.py|scripts/build-swordsman-equipment-v2\.mjs)$' /tmp/pages-changed-paths; then fast=false; fi
               if [[ "$fast" == true ]]; then
@@ -76,12 +79,37 @@ jobs:
               fi
             fi
           fi
+          # This specifically requested face-only release must never fall back
+          # to a full rebuild. Other releases retain the existing policy.
+          if git log -1 --format=%s | grep -Fq 'P10 face-only delta'; then
+            if [[ "$fast" != true || "$face" != true ]]; then
+              echo "::error::P10 face-only release requires a verified delta baseline and an exact face-only path set"
+              exit 1
+            fi
+          fi
           echo "studio=$fast" >> "$GITHUB_OUTPUT"
+          echo "face=$face" >> "$GITHUB_OUTPUT"
+          echo "Face-only delta: $face" >> "$GITHUB_STEP_SUMMARY"
           echo "Delta assembly: $fast" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/pages-changed-paths 2>/dev/null || true
       - name: Reject corrupted public HTML and JavaScript blobs
         run: node --experimental-vm-modules qa/pages-publication-integrity.cjs
+      - name: P10 face-only GLB and viewer regression
+        if: steps.scope.outputs.face == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/p10-pages-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/p10-male-face.cjs
+          # Check shared body rig contracts without regenerating production models.
+          node qa/body-bone-name-compat.test.mjs
       - name: Smoke test full-body joints, demographics and grasp in Chromium
+        if: steps.scope.outputs.face != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1125,6 +1153,21 @@ jobs:
           echo '::error::Public GLB viewer is not byte-identical to the tested release'
           exit 1
 
+      - name: Verify live P10 face module bytes
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.face == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://yamadayoshitaka.github.io/hai-gin-rpg"
+          for attempt in $(seq 1 18); do
+            ok=true
+            for p in src/hero-master-v781.js src/garan-facial-groom-v7916.js src/male-layered-hair-v7913.js; do
+              if ! curl -fsSL --max-time 20 "$root/$p?verify=$GITHUB_SHA-$attempt" -o /tmp/p10-live.js || ! cmp -s /tmp/p10-live.js "pages-dist/$p"; then ok=false; break; fi
+            done
+            if [[ "$ok" == true ]]; then echo "PASS live P10 face module bytes"; exit 0; fi
+            sleep 5
+          done
+          exit 1
       - name: Verify public full-body action studio and viewer navigation
         if: steps.latest.outputs.publish == 'true'
         shell: bash

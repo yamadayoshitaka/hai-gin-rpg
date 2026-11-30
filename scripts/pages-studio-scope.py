@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 import re
 import sys
-PATTERN = re.compile(r"(?:body-action-studio\.html|glb-viewer\.html|equipment-studio\.html|object-list\.html|src/(?:hero-master-v781\.js|cast-face-(?:design-v779\.mjs|model-v779\.js)|body-demographic-rig-v3\.js|body-motion-refinement-v4\.mjs|body-speech-v4\.js|original-body-motion-v2\.mjs|equipment-studio-(?:rig\.js|catalog\.mjs|design\.mjs)|job-combat-motion-v5\.mjs|face-aging-v5\.js|swordswoman-hair-v56\.js|swordsman-regression-v53\.mjs|swordsman-quality-v60\.mjs|swordsman-arena-v64\.js|swordsman-arena-stage-v68\.js|arena-(?:encounter-v75\.mjs|enemy-lod\.js|ground-detail\.js|world-interactions\.js|terrain-material\.js|techniques\.mjs|simulation-v76\.mjs|crowd-audio\.mjs)|building-structure\.js|building-floor-navigation\.js|castle-upper-rooms\.js|object-catalog\.js|shared-stage-assets\.js|tree-seasons\.js)|assets/equipment-studio/(?:[^/]+\.glb|design-v774-manifest\.json)|qa/(?:hero-master-v781\.cjs|cast-wardrobe-v778\.cjs|swordsman-arena-v64\.cjs|v773-quality-performance\.cjs|body-action-studio-smoke\.cjs|equipment-studio\.test\.mjs|job-combat-motion-v5\.test\.mjs|swordsman-quality-v60\.cjs|swordsman-quality-v61-hair\.cjs|swordsman-quality-v60\.test\.mjs|pages-approved-story-image-relay\.test\.py)|docs/(?:equipment-studio-v1|body-action-studio-v5|swordsman-quality-v60)\.md|scripts/build-swordsman-(?:equipment-v2|design-v774)\.mjs|scripts/prepare-pages-site\.py|scripts/pages-studio-scope\.py|scripts/pages-delta-overlay\.py|\.github/workflows/(?:publish-pages|swordsman-quality-v60|v773-candidate-qa)\.yml)")
+PATTERN = re.compile(r"(?:body-action-studio\.html|glb-viewer\.html|equipment-studio\.html|object-list\.html|src/(?:hero-master-v781\.js|garan-facial-groom-v7916\.js|male-layered-hair-v7913\.js|male-groom-profiles-v7914\.mjs|cast-face-(?:design-v779\.mjs|model-v779\.js)|body-demographic-rig-v3\.js|body-motion-refinement-v4\.mjs|body-speech-v4\.js|original-body-motion-v2\.mjs|equipment-studio-(?:rig\.js|catalog\.mjs|design\.mjs)|job-combat-motion-v5\.mjs|face-aging-v5\.js|swordswoman-hair-v56\.js|swordsman-regression-v53\.mjs|swordsman-quality-v60\.mjs|swordsman-arena-v64\.js|swordsman-arena-stage-v68\.js|arena-(?:encounter-v75\.mjs|enemy-lod\.js|ground-detail\.js|world-interactions\.js|terrain-material\.js|techniques\.mjs|simulation-v76\.mjs|crowd-audio\.mjs)|building-structure\.js|building-floor-navigation\.js|castle-upper-rooms\.js|object-catalog\.js|shared-stage-assets\.js|tree-seasons\.js)|assets/equipment-studio/(?:[^/]+\.glb|design-v774-manifest\.json)|qa/(?:p10-male-face\.cjs|hero-master-v781\.cjs|cast-wardrobe-v778\.cjs|swordsman-arena-v64\.cjs|v773-quality-performance\.cjs|body-action-studio-smoke\.cjs|equipment-studio\.test\.mjs|job-combat-motion-v5\.test\.mjs|swordsman-quality-v60\.cjs|swordsman-quality-v61-hair\.cjs|swordsman-quality-v60\.test\.mjs|pages-approved-story-image-relay\.test\.py)|docs/(?:p10-male-face-v7918|equipment-studio-v1|body-action-studio-v5|swordsman-quality-v60)\.md|scripts/build-swordsman-(?:equipment-v2|design-v774)\.mjs|scripts/prepare-pages-site\.py|scripts/pages-studio-scope\.py|scripts/pages-delta-overlay\.py|\.github/workflows/(?:publish-pages|p10-face-qa|swordsman-quality-v60|v773-candidate-qa)\.yml)")
+FACE_DELTA = frozenset({
+    "glb-viewer.html", "src/hero-master-v781.js", "src/garan-facial-groom-v7916.js",
+    "src/male-layered-hair-v7913.js", "src/male-groom-profiles-v7914.mjs",
+    "qa/p10-male-face.cjs", "docs/p10-male-face-v7918.md",
+    ".github/workflows/p10-face-qa.yml", ".github/workflows/publish-pages.yml",
+    "scripts/pages-studio-scope.py"
+})
+def face_only(paths):
+    return "glb-viewer.html" in paths and set(paths) <= FACE_DELTA
 def studio_only(paths):
     return bool(paths) and all(PATTERN.fullmatch(p) for p in paths)
 if __name__ == "__main__":
@@ -14,8 +23,12 @@ if __name__ == "__main__":
         assert not studio_only(["src/arena-unreviewed.js"])
         assert not studio_only(["assets/generated/neutral-face-v121.glb"])
         assert studio_only(['.github/workflows/v773-candidate-qa.yml','qa/v773-quality-performance.cjs'])
+        assert studio_only(list(FACE_DELTA))
+        assert face_only(list(FACE_DELTA))
+        assert not face_only(list(FACE_DELTA)+["body-action-studio.html"])
+        assert not face_only(["src/hero-master-v781.js"])
         assert not studio_only([])
         print("PASS studio scope")
     else:
         paths = [p for p in sys.stdin.read().splitlines() if p]
-        print("true" if studio_only(paths) else "false")
+        print("true" if (face_only(paths) if "--face-only" in sys.argv else studio_only(paths)) else "false")
