@@ -6,7 +6,7 @@ import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hai
 
 // Portrait-guided P2: preserve commander master bytes; differentiate derived facial anatomy.
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
-export const ACTION_REGISTRATION_REVISION='cast-action-789';
+export const ACTION_REGISTRATION_REVISION='cast-action-790';
 export const PORTRAIT_FACE_REVISION='p3-hair-788';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({

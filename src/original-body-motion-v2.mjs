@@ -58,6 +58,7 @@ const gait={
  walk:{duration:1.18,keys:[[0,26,7,-22,16,10,1],[.12,15,17,-10,20,-3,1],[.30,-9,9,8,17,0,1],[.50,-24,13,23,22,-17,1],[.62,-9,52,13,28,-14,0],[.76,15,63,-8,24,8,0],[.90,29,25,-25,19,13,0],[1,26,7,-22,16,10,1]]},
  run:{duration:.78,keys:[[0,43,26,-42,76,11,1],[.15,4,46,-4,82,-4,1],[.31,-39,23,40,75,-24,1],[.38,-34,42,43,72,-18,0],[.53,-12,91,17,89,4,0],[.68,35,104,-28,92,18,0],[.86,53,55,-44,79,13,0],[1,43,26,-42,76,11,1]]}
 };
+export function originalActionDuration(action){return (gait[action]||CLIPS[action])?.duration||null;}
 function interval(keys,t,get=x=>x.t){for(let i=1;i<keys.length;i++)if(t<=get(keys[i])){const a=keys[i-1],b=keys[i];return [a,b,smooth(clamp((t-get(a))/(get(b)-get(a)),0,1))]}return [keys.at(-1),keys.at(-1),0]}
 function gaitLeg(c,u){const [a,b,f]=interval(c.keys,u,x=>x[0]);return {h:mix(a[1],b[1],f),k:mix(a[2],b[2],f),a:mix(a[3],b[3],f),e:mix(a[4],b[4],f),ankle:mix(a[5],b[5],f),contact:u<(c===gait.walk?.56:.35)}}
 function sampleGait(action,time){const c=gait[action],u=((time/c.duration)%1+1)%1,l=gaitLeg(c,u),r=gaitLeg(c,(u+.5)%1),air=!l.contact&&!r.contact;const float=action==='run'&&air?.035*Math.sin(Math.PI*clamp((u% .5-.35)/.15,0,1)):0;return {h:[l.h,r.h],k:[l.k,r.k],a:[l.a,r.a],e:[l.e,r.e],ankle:[l.ankle,r.ankle],contact:[l.contact,r.contact],b:action==='run'?11:3,y:float,tw:Math.sin(u*2*Math.PI)*(action==='run'?9:5),w:0,g:action==='run'?.23:.08,u,attach:false,reach:0}}

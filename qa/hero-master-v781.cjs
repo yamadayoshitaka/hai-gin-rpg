@@ -46,6 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  assert.equal(await page.evaluate(()=>window.__glbViewerLoadError),null);
  await page.click('#bodyActionLink');await page.waitForURL(/body-action-studio\.html.*cast=commander-female/);
  await page.waitForFunction(()=>{const a=window.__bodyActionAudit?.();return a?.ready&&a.castFaceReady==='commander-female'&&a.faceAttached&&a.hair.meshes>0},{},{timeout:120000});
+ const durations=await page.evaluate(()=>window.__castActionDurations());assert.equal(durations.walk,1.18);assert.equal(durations.run,.78);
  const a=await page.evaluate(()=>window.__bodyActionAudit());assert(a.face.includes('E106_HERO_WITH_HAIR_FIXTURE.glb')&&a.bones===163);
  assert.deepEqual(errors,[]);console.log('PASS viewer and full-body route use parent fixture without hair replacement; real user masters require visual confirmation');
  if(process.env.HERO_BATCH_QA==='1'){
@@ -61,7 +62,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     arr.push({id,source:r.masterSource,faceBytes:r.blob.size,fullBytes:r.fullBlob.size,revision:r.batchRevision,fullRevision:r.fullRevision,jpg:r.reviewJpg.type,fullJpg:r.fullJpg.type,skin:g.skins?.some(s=>s.joints.length>=100),cast:g.nodes.some(n=>n.name==='cast_insignia_'+id),hair:g.nodes.some(n=>/HAIR_/.test(n.name||'')),actions:(g.animations||[]).map(a=>a.name),actionRevision:r.actionRevision});
    }return arr;
   });
-  assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');assert(r.actions.includes('walk')&&r.actions.includes('run')&&r.actions.includes('hit_light')&&r.actions.length>=8);assert.equal(r.actionRevision,'cast-action-789');console.log('PASS fixture batch saved',r)}
+  assert.equal(rows.length,6);for(const r of rows){assert(r.skin&&r.cast&&r.hair&&r.faceBytes>20&&r.fullBytes>20);assert.equal(r.revision,r.fullRevision);assert.equal(r.jpg,'image/jpeg');assert.equal(r.fullJpg,'image/jpeg');for(const id of ['idle','walk','run','jump','hit_light','hit_heavy','fall_back','recover'])assert(r.actions.includes(id),r.id+' missing '+id);assert.equal(r.actionRevision,'cast-action-790');console.log('PASS fixture batch saved',r)}
   await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.8',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#batchRoster')?.textContent.match(/全身登録済/g)?.length===6);
   await page.locator('#batchRoster button').first().click();await page.waitForFunction(()=>document.querySelector('#stats')?.textContent.includes('女性主人公_P3_v788.glb'));
   for(const id of ['batchFaceGlb','batchJpg','batchBodyGlb','batchBodyJpg']){const dl=page.waitForEvent('download',{timeout:90000});await page.click('#'+id);const f=await dl;assert(f.suggestedFilename().startsWith('commander-female_'))}
@@ -98,6 +99,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('全身登録済み 3/6'),{},{timeout:90000});
     const checked=await page.evaluate(async()=>{const {registeredHero,masterRecord}=await import('./src/hero-master-v781.js');return {female:(await masterRecord('female'))?.sourceModelId,male:await masterRecord('male'),rows:await Promise.all(['commander-female','lucia','iris'].map(async id=>{const r=await registeredHero(id);return !!r?.fullRevision&&r.fullRevision===r.batchRevision&&r.reviewJpg.type==='image/jpeg'}))}});
     assert.equal(checked.female,'selected-e106');assert.equal(checked.male,null);assert.deepEqual(checked.rows,[true,true,true]);assert.deepEqual(errors,[]);
+    if(process.env.MALE_CANDIDATE_QA==='1'){await page.click('#candidateMale');await page.waitForURL(/body-action-studio\.html.*returnBatch=1/,{timeout:240000});await page.waitForURL(/glb-viewer\.html.*batchReturn=1/,{timeout:360000});await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('全身登録済み 6/6'),{},{timeout:90000});const male=await page.evaluate(async()=>{const {masterRecord,registeredHero}=await import('./src/hero-master-v781.js');const p=await masterRecord('male');return {source:p?.source,rows:await Promise.all(['commander-male','garan','shion'].map(async id=>{const r=await registeredHero(id);return !!r?.fullBlob&&r.actionNames.includes('walk')&&r.actionNames.includes('run')}))}});assert.equal(male.source,'male-candidate-unapproved');assert.deepEqual(male.rows,[true,true,true]);assert.deepEqual(errors,[]);}
     console.log('PASS open URL only: E106 fixture auto registers three women, full rigs and JPG, then returns to face viewer');
    }
   }
