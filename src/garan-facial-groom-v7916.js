@@ -1,0 +1,45 @@
+import * as T from 'three';
+const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
+// Local front-surface triangle projection. Use the actual deformed skin and
+// barycentric interpolation of its existing expression targets, never a floating beard shell.
+export function addGaranFacialHair(root,skin,animations=[]){
+ const g=skin.geometry,p=g.attributes.position,idx=g.index,morph=g.morphAttributes.position||[],relative=g.morphTargetsRelative,cell=.004,grid=new Map(),names=Object.entries(skin.morphTargetDictionary||{}).sort((a,b)=>a[1]-b[1]);
+ const key=(x,y)=>Math.floor(x/cell)+':'+Math.floor(y/cell);
+ for(let i=0;i<(idx?.count||p.count);i+=3){const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2,xx=[p.getX(a),p.getX(b),p.getX(c)],yy=[p.getY(a),p.getY(b),p.getY(c)],zz=[p.getZ(a),p.getZ(b),p.getZ(c)];if(Math.max(...zz)<.018||Math.max(...yy)<-.063||Math.min(...yy)>.115||Math.min(...xx)>.11||Math.max(...xx)<-.11)continue;const t={a,b,c,xx,yy,zz};for(let x=Math.floor(Math.min(...xx)/cell);x<=Math.floor(Math.max(...xx)/cell);x++)for(let y=Math.floor(Math.min(...yy)/cell);y<=Math.floor(Math.max(...yy)/cell);y++){const k=x+':'+y;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}}
+ function sample(x,y){let best=null;for(const t of grid.get(key(x,y))||[]){const [x0,x1,x2]=t.xx,[y0,y1,y2]=t.yy,den=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2);if(Math.abs(den)<1e-12)continue;const u=((y1-y2)*(x-x2)+(x2-x1)*(y-y2))/den,v=((y2-y0)*(x-x2)+(x0-x2)*(y-y2))/den,w=1-u-v;if(Math.min(u,v,w)<-1e-5)continue;const z=t.zz[0]*u+t.zz[1]*v+t.zz[2]*w;if(best&&best.z>=z)continue;best={z,ids:[t.a,t.b,t.c],weights:[u,v,w]}}return best}
+ let seed=17821;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const group=new T.Group();group.name='GARAN_FACIAL_GROOM_P8';root.updateMatrixWorld(true);const transform=root.matrixWorld.clone().invert().multiply(skin.matrixWorld),linear=new T.Matrix3().setFromMatrix4(transform);
+ const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.79,metalness:0,side:T.DoubleSide});
+ const parts=[];
+ // Individual curved fibres grow from surface points. The root and all fibre
+ // vertices get the skin triangle's interpolated displacement per morph.
+ function make(name,count,region){
+  const pos=[],colors=[],indices=[],deltas=morph.map(()=>[]);let accepted=0;
+  for(let i=0;i<count*7&&accepted<count;i++){const r=region(rnd(),rnd());if(!r)continue;const [x,y,dx,dy,len]=r,s=sample(x,y);if(!s||s.z<.025)continue;
+   const origin=V(x,y,s.z+.00065),tip=origin.clone().add(V(dx,dy,len*.38)),mid=origin.clone().add(V(dx*.3,dy*.35,len*.67));const curve=new T.QuadraticBezierCurve3(origin,mid,tip),start=pos.length/3,steps=6,sides=4,width=.00035+rnd()*.00036,c=new T.Color().setRGB(.22+rnd()*.30,.21+rnd()*.29,.19+rnd()*.27);
+   // Shared grey/white melanin variation, not flat pure white.
+   const tone=.70+rnd()*.65;c.setRGB(.39*tone,.37*tone,.34*tone);
+   const ds=morph.map(a=>{const v=V();for(let j=0;j<3;j++){const k=s.ids[j],w=s.weights[j];v.x+=(a.getX(k)-(relative?0:p.getX(k)))*w;v.y+=(a.getY(k)-(relative?0:p.getY(k)))*w;v.z+=(a.getZ(k)-(relative?0:p.getZ(k)))*w}return v.applyMatrix3(linear)});
+   for(let k=0;k<=steps;k++){const t=k/steps,pt=curve.getPoint(t),tangent=curve.getTangent(t).normalize(),side=V().crossVectors(tangent,V(0,0,1)).normalize();if(side.lengthSq()<.2)side.set(1,0,0);const n=V().crossVectors(side,tangent).normalize(),radius=width*(.50+.50*Math.sin(Math.PI*t))*(1-.92*Math.pow(t,3));
+    for(let j=0;j<sides;j++){const a=2*Math.PI*j/sides,point=pt.clone().addScaledVector(side,Math.cos(a)*radius).addScaledVector(n,Math.sin(a)*radius*.64).applyMatrix4(transform);pos.push(...point.toArray());colors.push(...c.toArray());for(let l=0;l<ds.length;l++)deltas[l].push(...ds[l].toArray())}
+   }for(let k=0;k<steps;k++)for(let j=0;j<sides;j++){const a=start+k*sides+j,b=start+k*sides+(j+1)%sides,c=a+sides,d=b+sides;indices.push(a,b,c,b,d,c)}accepted++;
+  }
+  if(accepted<Math.min(40,count*.3))throw Error('ガラン髭の皮膚採寸不足 '+name+' '+accepted);
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();geo.morphTargetsRelative=true;geo.morphAttributes.position=deltas.map((a,i)=>{const v=new T.Float32BufferAttribute(a,3);v.name=names.find(n=>n[1]===i)?.[0]||morph[i].name||String(i);return v});geo.computeBoundingBox();geo.computeBoundingSphere();
+  const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.updateMorphTargets();mesh.userData={fibres:accepted,attachment:'barycentric-skin-morph',sourceSkin:skin.name};group.add(mesh);parts.push(mesh);
+ }
+ // A short, dense moustache above the lip, a contiguous chin beard, and side
+ // strips running up to the temples. The neutral mouth opening is left clear.
+ make('GARAN_MOUSTACHE',380,(u,v)=>{const x=(u*2-1)*.033,y=.014+v*.012-.004*Math.abs(x)/.033;if(Math.abs(x)<.003&&v>.65)return null;return [x,y,Math.sign(x)*(.003+.004*v),-.003-v*.003,.004+v*.004]});
+ make('GARAN_CHIN_BEARD',760,(u,v)=>{const x=(u*2-1)*.057,y=-.039+v*.032;if(y>-.015&&Math.abs(x)<.024)return null;return [x,y,Math.sign(x)*.002*(1-v),-.008-v*.004,.005+v*.004]});
+ for(const side of [-1,1])make('GARAN_SIDEBURN_'+(side<0?'L':'R'),260,(u,v)=>{const y=-.027+v*.088,x=side*(.042+u*.030+.008*v);return [x,y,side*.0015,-.007-.005*v,.004+v*.003]});
+ // Keep original eyebrows (including morphs); overlay coarse grey brows.
+ for(const side of [-1,1])make('GARAN_EYEBROW_'+(side<0?'L':'R'),100,(u,v)=>{const x=side*(.018+.038*u),y=.095+.005*Math.sin(Math.PI*u)+(v-.5)*.005;return [x,y,side*.005,.001*(v-.5),.0015]});
+ root.add(group);
+ // Forward source skin animation weights to beard meshes in the face GLB.
+ // Studio runtime also addresses matching named morphs and bakes them as GLB tracks.
+ for(const clip of animations){const source=clip.tracks.filter(t=>t.name.includes('morphTargetInfluences')&&(t.name.startsWith(skin.name+'.')||t.name.startsWith(skin.uuid+'.')));for(const mesh of parts)for(const t of source){const copy=t.clone();copy.name=mesh.uuid+t.name.slice(t.name.indexOf('.morphTargetInfluences'));clip.tracks.push(copy)}}
+ group.userData={source:'assets/story-cinema/cast/garan.webp',method:'projected-fibres-with-skin-morphs',parts:parts.map(o=>({name:o.name,fibres:o.userData.fibres}))};
+ return group;
+}
