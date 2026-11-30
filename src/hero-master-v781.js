@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7920';
+import {sculptIndependentMaleHair} from './male-layered-hair-v7913.js?v=7923';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -67,9 +68,10 @@ export function portraitWarp(v,d){
  neckWidth=male*.025*bell(y,-.044,.022)*smooth(-.064,-.050,y);
  const forehead=d.elderDetail?-(.00075*bell(y,.120+.003*Math.cos(ax*43),.0018)+.00060*bell(y,.131+.002*Math.cos(ax*38),.0016)+.00045*bell(y,.111,.0018))*bell(x,0,.049)*smooth(.028,.068,z):0;
  const nasolabial=d.elderDetail?-.0011*bell(ax,.025+(.040-y)*.36,.0023)*bell(y,.019,.018)*smooth(.035,.075,z):0;
- return V(x*(1+broad+neckWidth)+orbitProtect*guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.tanh(x/.008)*age*.002*jowl),
+ const result=V(x*(1+broad+neckWidth)+orbitProtect*guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.tanh(x/.008)*age*.002*jowl),
  y-chinDrop+neckShort+(d.maleLid||0)*(y-.073)*orbit*guard+orbitProtect*guard*(d.chin*chin-age*.004*jowl+(d.eyeOpen||0)*(y-.073)*orbit+(d.eyeTilt||0)*(ax-.035)*orbit+(d.brow||0)*brow),
  z+browRidge+forehead+nasolabial-lipRetract+chinAdvance+rearNeck*.001+orbitProtect*guard*((d.cheek+full*.0035)*cheek+d.nose*nose+age*(.002*jowl-.0014*fold)-age*.0015*orbit));
+ return d.preserveMouth?result.lerp(v,Math.max(.98*bell(y,.005,.013)*bell(x,0,.038)*smooth(.035,.073,z),0)):result;
 }
 // Keep rigid eyeballs/iris anatomically spherical. Eyelids and lashes retain
 // the continuous deformation, but eyeball surfaces are not stretched.
@@ -197,6 +199,53 @@ export async function buildMaleMasterFromFemale(loader,female){
  const blob=new Blob([out],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});try{for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('男性表情欠落 '+n)}finally{dispose(check.g.scene)}
  return {name:'MALE_FROM_E106_P12_v7920.glb',blob,base:'',provisionalMale:true,maleRevision:MALE_HERO_REVISION,derivedFrom:female.revision,sourceModelId:'male-from-'+female.sourceModelId};
  }finally{dispose(root);if(fittedHair){fittedHair.fitted.dispose();dispose(fittedHair.source.scene)}}
+}
+// P15: derive each identity directly from the registered E106, not from P12/P14.
+export async function buildE106MaleCandidate(loader,id,female){
+ if(!['commander-male','garan','shion'].includes(id))throw Error('P15対象外');
+ if(!female||female.sex!=='female'||!/^E106_HERO_WITH_HAIR\.glb$/i.test(female.name))throw Error('E106女性親が未登録です（別素体への自動代替は行いません）');
+ const {g,skin,hair,report}=await parseMaster(loader,female),root=g.scene;
+ let proxy=null,proxyMat=null;
+ try{
+  root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
+  const old=id==='garan',ninja=id==='shion';
+  const design={preserveMouth:true,maleProfile:false,masculine:old?1.35:ninja?.85:1.12,fullness:old?.78:ninja?.33:.55,protectOrbit:true,maleLid:0,jaw:old?.20:ninja?.06:.12,cheek:old?.0012:.0008,nose:old?.0032:ninja?.0014:.0018,noseWidth:old?.16:.07,mouth:0,chin:old?-.0018:-.0007,age:old?.85:0,eyeOpen:0,eyeTilt:0,brow:old?-.0014:-.0008,temple:old?.035:.015,elderDetail:old};
+  const eyesBefore=eyeAttributeSnapshot(root),nodes=[];root.traverse(o=>{if(o.isMesh)nodes.push(o)});
+  if(eyesBefore.length<2)throw Error('E106眼球メッシュ不足');
+  // Keep oral geometry and its exact morph targets; no global eye or mouth rescale.
+  for(const o of nodes){
+   if(isHair(o)||isEyeGlobe(o))continue;
+   const label=meshName(o);
+   if(/teeth|tooth|tongue|gum|oral|mouth[_ -]?(?:cavity|inside|interior)|(?:upper|lower)[_ -]?lip/i.test(label))continue;
+   applyWarp(o,inv,design);
+   if(o!==skin&&/(?:lip|唇)/i.test(label))neutralizeMaleLip(o,skin,inv);
+  }
+  assertEyeSnapshot(eyesBefore,root);
+  // Make a neutral scalp proxy in skin-local coordinates; transfer generated
+  // hair to the exact same transform as the source skin.
+  const localEyes=new T.Box3();
+  for(const o of nodes){if(!isEyeGlobe(o))continue;const a=o.geometry.attributes.position,m=inv.clone().multiply(o.matrixWorld);for(let i=0;i<a.count;i++)localEyes.expandByPoint(V().fromBufferAttribute(a,i).applyMatrix4(m))}
+  proxyMat=new T.MeshBasicMaterial({side:T.DoubleSide});
+  proxy=new T.Mesh(skin.geometry.clone(),proxyMat);proxy.geometry.morphAttributes={};proxy.updateMatrixWorld(true);
+  const localRoot=new T.Group(),groom=sculptIndependentMaleHair(proxy,localRoot,localEyes,id,HERO_MASTER_CAST[id].hair,{p15:true});
+  const transform=root.matrixWorld.clone().invert().multiply(skin.matrixWorld);
+  groom.matrixAutoUpdate=false;groom.matrix.copy(transform);root.add(groom);
+  const hidden=new Set(hair);for(const o of hair)o.visible=false;
+  const hairTargets=new Set();for(const o of hair){hairTargets.add(o.name);hairTargets.add(o.uuid);for(let p=o.parent;p&&p!==root;p=p.parent){if(/hair|wig/i.test(p.name)){hairTargets.add(p.name);hairTargets.add(p.uuid)}}}
+  const animations=g.animations.map(c=>{const clone=c.clone();clone.tracks=clone.tracks.filter(t=>![...hairTargets].some(n=>n&&t.name.startsWith(n+'.')));return clone}).filter(c=>c.tracks.length);
+  if(old)addGaranFacialHair(root,skin,animations);
+  root.updateMatrixWorld(true);
+  const bytes=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations});
+  const blob=new Blob([bytes],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});
+  try{
+   assertEyeSnapshot(eyesBefore,check.g.scene);
+   const needed=new Set();for(const o of nodes)if(!hidden.has(o)&&!isHair(o))Object.keys(o.morphTargetDictionary||{}).forEach(n=>needed.add(n));
+   for(const n of needed)if(!check.report.morphs.includes(n))throw Error('E106顔表情欠落 '+n);
+   if(check.g.animations.length!==animations.length)throw Error('E106顔アニメーション欠落');
+   const validation={source:female.name,sourceRevision:female.revision,eyeAttributesPreserved:true,sourceEyeMeshes:eyesBefore.length,morphs:check.report.morphs,sourceFaceMorphs:[...needed],animations:check.g.animations.map(c=>c.name),hairMeshes:check.report.hairMeshes,hairTriangles:check.report.hairTriangles,eyeCount:eyesBefore.length,beard:old,measurements:measureFaceContours(check.skin),groom:groom.userData,visualApproval:false};
+   return {blob,validation,name:HERO_MASTER_CAST[id].label+'_P15_v7923.glb'};
+  }finally{dispose(check.g.scene)}
+ }finally{proxy?.geometry.dispose();proxyMat?.dispose();dispose(root)}
 }
 // Sample neutral face silhouettes in skin-local units; not calibrated 2D artwork measurements.
 export function measureFaceContours(skin){
