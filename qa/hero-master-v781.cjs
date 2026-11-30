@@ -82,6 +82,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const check=await page.evaluate(async()=>{const {registeredHero,masterRecord}=await import('./src/hero-master-v781.js');return {female:(await masterRecord('female'))?.sourceModelId,male:await masterRecord('male'),rows:await Promise.all(['commander-female','lucia','iris','commander-male','garan','shion'].map(async id=>!!await registeredHero(id))) }});
    assert.equal(check.female,'selected-e106');assert.equal(check.male,null);assert.deepEqual(check.rows,[true,true,true,false,false,false]);assert((await page.locator('#stats').textContent()).includes('リュシア_P1_v784.glb'));assert.deepEqual(errors,[]);
    console.log('PASS direct current E106 filename fixture batch without master setup; three female registrations, no male substitution');
+   if(process.env.E106_OPEN_QA==='1'){
+    await page.evaluate(async()=>{
+     const open=name=>new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+     const db=await open('hai-gin-glb-viewer');try{await new Promise((ok,no)=>{const t=db.transaction('models','readwrite');for(const id of ['commander-female','lucia','iris'])t.objectStore('models').delete('cast:'+id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{db.close()}
+     const m=await open('hai-gin-viewer-masters-v782');try{await new Promise((ok,no)=>{const t=m.transaction('masters','readwrite');t.objectStore('masters').clear();t.oncomplete=ok;t.onerror=()=>no(t.error)})}finally{m.close()}
+     localStorage.setItem('hai-gin-viewer-current-id','selected-e106');
+    });
+    await page.goto('http://127.0.0.1:8791/glb-viewer.html?v=3.9&register=E106&full=1',{waitUntil:'domcontentloaded'});
+    await page.waitForURL(/body-action-studio\.html.*returnBatch=1/,{timeout:240000});
+    await page.waitForURL(/glb-viewer\.html.*batchReturn=1/,{timeout:360000});
+    await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('全身登録済み 3/6'),{},{timeout:90000});
+    const checked=await page.evaluate(async()=>{const {registeredHero,masterRecord}=await import('./src/hero-master-v781.js');return {female:(await masterRecord('female'))?.sourceModelId,male:await masterRecord('male'),rows:await Promise.all(['commander-female','lucia','iris'].map(async id=>{const r=await registeredHero(id);return !!r?.fullRevision&&r.fullRevision===r.batchRevision&&r.reviewJpg.type==='image/jpeg'}))}});
+    assert.equal(checked.female,'selected-e106');assert.equal(checked.male,null);assert.deepEqual(checked.rows,[true,true,true]);assert.deepEqual(errors,[]);
+    console.log('PASS open URL only: E106 fixture auto registers three women, full rigs and JPG, then returns to face viewer');
+   }
   }
  }
  }finally{await browser.close()}
