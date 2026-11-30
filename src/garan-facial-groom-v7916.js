@@ -24,15 +24,48 @@ export function addGaranFacialHair(root,skin,animations=[]){
  const cell=Math.max(1e-6,.004*scale); const key=(x,y)=>Math.floor(x/cell)+':'+Math.floor(y/cell);
  for(let i=0;i<(idx?.count||p.count);i+=3){const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2,xx=[p.getX(a),p.getX(b),p.getX(c)],yy=[p.getY(a),p.getY(b),p.getY(c)],zz=[p.getZ(a),p.getZ(b),p.getZ(c)];if(Math.max(...yy)<mouthY-.080*sy||Math.min(...yy)>mouthY+.130*sy||Math.min(...xx)>mouthX+.12*scale||Math.max(...xx)<mouthX-.12*scale)continue;const t={a,b,c,xx,yy,zz};for(let x=Math.floor(Math.min(...xx)/cell);x<=Math.floor(Math.max(...xx)/cell);x++)for(let y=Math.floor(Math.min(...yy)/cell);y<=Math.floor(Math.max(...yy)/cell);y++){const k=x+':'+y;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}}
  function sample(x,y){let best=null;for(const t of grid.get(key(x,y))||[]){const [x0,x1,x2]=t.xx,[y0,y1,y2]=t.yy,den=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2);if(Math.abs(den)<1e-12)continue;const u=((y1-y2)*(x-x2)+(x2-x1)*(y-y2))/den,v=((y2-y0)*(x-x2)+(x0-x2)*(y-y2))/den,w=1-u-v;if(Math.min(u,v,w)<-1e-5)continue;const z=t.zz[0]*u+t.zz[1]*v+t.zz[2]*w;if(best&&best.z>=z)continue;best={z,ids:[t.a,t.b,t.c],weights:[u,v,w]}}return best}
+ // Follow the actual lateral cheek contour at each height rather than a
+ // fixed X range. If the requested point is outside the skin, project inward
+ // along the same row; never create a free-floating root or discard the beard.
+ const lateral=new Map();
+ function sideAnchor(side,y,u){
+  const row=Math.round((y-mouthY)/cell),k=side+':'+row;
+  let extent=lateral.get(k);
+  if(extent===undefined){
+   extent=0;
+   const yy=mouthY+row*cell;
+   for(let i=0;i<p.count;i++){const dx=side*(p.getX(i)-mouthX);
+    if(dx>extent&&Math.abs(p.getY(i)-yy)<cell*1.5&&p.getZ(i)>center.z+.004*scale)extent=dx;
+   }
+   lateral.set(k,extent);
+  }
+  return mouthX+side*(extent>cell*3?extent*(.73+.22*u):(.039+.017*u)*scale);
+ }
+ function anchored(name,nx,ny){
+  let [x,y]=mapRegion(name,nx,ny),side=Math.sign(nx)||1;
+  const sideburn=name.startsWith('GARAN_SIDEBURN');
+  if(sideburn)x=sideAnchor(side,y,clamp((Math.abs(nx)-.042)/.038,0,1));
+  let s=sample(x,y);if(s)return {x,y,s,adjusted:sideburn};
+  // Bounded local search in the intended anatomical region, with a stronger
+  // inward allowance for lateral sideburns. Keep true triangle attachment.
+  const max=sideburn?12:4;
+  for(let k=1;k<=max;k++){
+   const xx=x+(mouthX-x)*Math.min(.45,k*.035);
+   for(const dy of [0,cell*.45,-cell*.45,cell*.9,-cell*.9]){
+    if(sideburn&&Math.abs(xx-mouthX)<.025*scale)continue;
+    const yy=y+dy;s=sample(xx,yy);if(s)return {x:xx,y:yy,s,adjusted:true};
+   }
+  }return null;
+ }
  let seed=17821;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- const group=new T.Group();group.name='GARAN_FACIAL_GROOM_P10';root.updateMatrixWorld(true);const transform=root.matrixWorld.clone().invert().multiply(skin.matrixWorld),linear=new T.Matrix3().setFromMatrix4(transform);
+ const group=new T.Group();group.name='GARAN_FACIAL_GROOM_P12';root.updateMatrixWorld(true);const transform=root.matrixWorld.clone().invert().multiply(skin.matrixWorld),linear=new T.Matrix3().setFromMatrix4(transform);
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.79,metalness:0,side:T.DoubleSide});
  const parts=[];
  // Individual curved fibres grow from surface points. The root and all fibre
  // vertices get the skin triangle's interpolated displacement per morph.
  function make(name,count,region){
-  const pos=[],colors=[],indices=[],deltas=morph.map(()=>[]);let accepted=0;
-  for(let i=0;i<count*7&&accepted<count;i++){const r=region(rnd(),rnd());if(!r)continue;const [nx,ny,dx0,dy0,len0]=r,[x,y]=mapRegion(name,nx,ny),dx=dx0*scale,dy=dy0*sy,len=len0*scale,s=sample(x,y);if(!s)continue;
+  const pos=[],colors=[],indices=[],deltas=morph.map(()=>[]);let accepted=0,adjusted=0;
+  for(let i=0;i<count*12&&accepted<count;i++){const r=region(rnd(),rnd());if(!r)continue;const [nx,ny,dx0,dy0,len0]=r,anchor=anchored(name,nx,ny);if(!anchor)continue;const {x,y,s}=anchor,dx=dx0*scale,dy=dy0*sy,len=len0*scale;if(anchor.adjusted)adjusted++;
    const origin=V(x,y,s.z+.00065*scale),tip=origin.clone().add(V(dx,dy,len*.38)),mid=origin.clone().add(V(dx*.3,dy*.35,len*.67));const curve=new T.QuadraticBezierCurve3(origin,mid,tip),start=pos.length/3,steps=6,sides=4,width=scale*(.00035+rnd()*.00036),c=new T.Color().setRGB(.22+rnd()*.30,.21+rnd()*.29,.19+rnd()*.27);
    // Shared grey/white melanin variation, not flat pure white.
    const tone=.70+rnd()*.65;c.setRGB(.39*tone,.37*tone,.34*tone);
@@ -43,7 +76,7 @@ export function addGaranFacialHair(root,skin,animations=[]){
   }
   if(accepted<Math.ceil(count*.8))throw Error('ガラン髭の皮膚採寸不足 '+name+' '+accepted);
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();geo.morphTargetsRelative=true;geo.morphAttributes.position=deltas.map((a,i)=>{const v=new T.Float32BufferAttribute(a,3);v.name=names.find(n=>n[1]===i)?.[0]||morph[i].name||String(i);return v});geo.computeBoundingBox();geo.computeBoundingSphere();
-  const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.updateMorphTargets();mesh.userData={fibres:accepted,attachment:'barycentric-skin-morph',sourceSkin:skin.name};group.add(mesh);parts.push(mesh);
+  const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.updateMorphTargets();mesh.userData={fibres:accepted,requested:count,adjusted,attachment:'barycentric-skin-morph',sourceSkin:skin.name};group.add(mesh);parts.push(mesh);
  }
  // A short, dense moustache above the lip, a contiguous chin beard, and side
  // strips running up to the temples. The neutral mouth opening is left clear.
@@ -56,6 +89,6 @@ export function addGaranFacialHair(root,skin,animations=[]){
  // Forward source skin animation weights to beard meshes in the face GLB.
  // Studio runtime also addresses matching named morphs and bakes them as GLB tracks.
  for(const clip of animations){const source=clip.tracks.filter(t=>t.name.includes('morphTargetInfluences')&&(t.name.startsWith(skin.name+'.')||t.name.startsWith(skin.uuid+'.')));for(const mesh of parts)for(const t of source){const copy=t.clone();copy.name=mesh.uuid+t.name.slice(t.name.indexOf('.morphTargetInfluences'));clip.tracks.push(copy)}}
- group.userData={source:'assets/story-cinema/cast/garan.webp',method:'p10-landmark-projected-fibres-with-skin-morphs',landmarks:{mouthX,mouthY,scale,verticalScale:sy,mouthScale:mx,source:lc?'named-lip-surfaces':e?'eye-relative-estimate':'skin-bounds-estimate'},parts:parts.map(o=>({name:o.name,fibres:o.userData.fibres}))};
+ group.userData={source:'assets/story-cinema/cast/garan.webp',method:'p12-lateral-contour-and-barycentric-morph-attachment',landmarks:{mouthX,mouthY,scale,verticalScale:sy,mouthScale:mx,source:lc?'named-lip-surfaces':e?'eye-relative-estimate':'skin-bounds-estimate'},parts:parts.map(o=>({name:o.name,fibres:o.userData.fibres,requested:o.userData.requested,adjusted:o.userData.adjusted}))};
  return group;
 }
