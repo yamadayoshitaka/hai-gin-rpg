@@ -97,3 +97,51 @@ export function makeMaleScalpHair(skin,root,scalp,{style='commander-male',color=
  group.userData={method:'p11-continuous-combed-shell',style,locks,fibers:0,sourceVertices:p.count,reference:'P5-P10 approximate landmarks; Garan/Shion oblique original artwork; visual validation pending'};
  return group;
 }
+
+export function sculptIndependentMaleHair(skin,root,eyes,id,color){
+ root.updateMatrixWorld(true);skin.geometry.computeBoundingBox();
+ const p=skin.geometry.attributes.position,top=skin.geometry.boundingBox.max.y,ey=eyes.getCenter(V()).y,h=top-ey;
+ if(!Number.isFinite(h)||h<.035||h>.22)throw Error('P14 invalid crown/eye landmarks');
+ const upper=new T.Box3();for(let i=0;i<p.count;i++){const q=V().fromBufferAttribute(p,i);if(q.y>ey+h*.33)upper.expandByPoint(q)}
+ const center=upper.getCenter(V());center.y=ey+h*.24;
+ const dim=upper.getSize(V()),rx=dim.x*.5,rz=dim.z*.5,ry=top-center.y,old=id==='garan',ninja=id==='shion',base=new T.Color(color),group=new T.Group();
+ group.name='HAIR_P14_'+id;
+ const ray=new T.Raycaster(),N=72,M=36,table=new Float32Array(N*(M+1));
+ const dir=(a,t)=>V(Math.sin(t)*Math.sin(a),Math.cos(t),Math.sin(t)*Math.cos(a));
+ for(let k=0;k<=M;k++)for(let j=0;j<N;j++){
+  const d=dir(j*TAU/N,k*2.15/M);ray.set(center.clone().addScaledVector(d,1),d.clone().negate());
+  const hit=ray.intersectObject(skin,false)[0],r=hit?hit.point.clone().sub(center).dot(d):0;
+  const fallback=1/Math.sqrt((d.x/Math.max(rx,.025))**2+(d.y/Math.max(ry,.025))**2+(d.z/Math.max(rz,.025))**2);
+  table[k*N+j]=r>.015&&r<.35?r:fallback;
+ }
+ const radius=(a,t)=>{const x=((a/TAU*N)%N+N)%N,y=clamp(t/2.15*M,0,M),j=Math.floor(x),k=Math.floor(y),n=Math.min(M,k+1);
+  return lerp(lerp(table[k*N+j],table[k*N+(j+1)%N],x-j),lerp(table[n*N+j],table[n*N+(j+1)%N],x-j),y-k)};
+ const edge=a=>{const f=Math.cos(a);return lerp(old?1.94:ninja?1.72:1.85,old?.76:ninja?.99:1.04,smooth((f+.45)/1.45))-.12*Math.exp(-((f/.34)**2))+.025*Math.sin(a*9)};
+ const point=(a,t,lift)=>center.clone().addScaledVector(dir(a,t),radius(a,t)+lift);
+ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:0,side:T.DoubleSide});
+ function build(name){const pos=[],col=[],idx=[],uv=[];return {pos,idx,add(v,s,u=0,w=0){pos.push(...v.toArray());col.push(...base.clone().multiplyScalar(s).toArray());uv.push(u,w)},finish(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.name='HAIR_P14_'+name;group.add(m)}}}
+ function grid(mesh,start,U,W){for(let i=0;i<U;i++)for(let j=0;j<W;j++){const a=start+i*(W+1)+j,b=a+W+1;mesh.idx.push(a,a+1,b,a+1,b+1,b)}}
+ const under=build('SCALP_UNDERLAYER'),C=144,R=36;
+ for(let i=0;i<=R;i++)for(let j=0;j<=C;j++){const a=TAU*j/C,t=edge(a)*i/R;under.add(point(a,t,.004+h*.025),.69+.10*Math.sin(a*53+t*12),j/C,i/R)}
+ grid(under,0,R,C);under.finish();
+ const locks=build('CURVED_LOCKS');
+ for(let layer=0;layer<3;layer++)for(let j=0;j<62;j++){
+  const a=TAU*(j+.34*layer+.15*Math.sin(j*2.3))/62,f=Math.cos(a),front=f>.53,side=Math.abs(f)<.53;
+  const end=edge(a)+(front?(old?.06:ninja?.19:.12):side?.08:.10)+.027*Math.sin(j*2.1+layer),startT=(.10+.20*layer)*end;
+  const sweep=old?-.48:ninja?.28:.42,w0=(front?.12:.10)*(1+.16*Math.sin(j*1.9)),U=25,W=10,start=locks.pos.length/3;
+  for(let i=0;i<=U;i++){const u=i/U,mid=a-sweep*(1-u)*(1-.25*layer),t=lerp(startT,end,u),w=w0*(.27+.73*smooth(u/.24))*(1-.95*smooth((u-.76)/.24));
+   for(let k=0;k<=W;k++){const q=k/W*2-1,aa=mid+w*q,lift=.006+h*(.026+.028*layer)*Math.sin(Math.PI*u)+h*.022*Math.cos(q*Math.PI/2)*Math.sin(Math.PI*u),v=point(aa,t,lift);
+    if(front&&Math.abs(v.x-center.x)<dim.x*.34)v.y=Math.max(v.y,ey+h*(old?.37:.11));
+    locks.add(v,.76+.14*Math.cos(q*10+j*.8)+.11*Math.cos(q*Math.PI/2)+.07*Math.sin(u*9+j),k/W,u);
+   }
+  }grid(locks,start,U,W);
+ }locks.finish();
+ if(ninja){const tied=build('TIED_BUNDLES'),anchor=point(Math.PI,.38,.012),U=30,W=12;
+  for(let j=0;j<28;j++){const a=TAU*j/28,start=anchor.clone().add(V(Math.cos(a)*h*.11,Math.sin(a)*h*.06,Math.sin(a)*h*.10)),bend=anchor.clone().add(V(Math.cos(a)*h*.21,h*.34,-h*.27)),end=anchor.clone().add(V(Math.cos(a)*h*.20,h*(.02+.13*Math.sin(a)),-h*(.52+.11*Math.cos(a)))),curve=new T.QuadraticBezierCurve3(start,bend,end),index=tied.pos.length/3;
+   for(let i=0;i<=U;i++){const t=i/U,c=curve.getPoint(t),tan=curve.getTangent(t),s=V().crossVectors(tan,V(0,0,1)).normalize(),n=V().crossVectors(s,tan).normalize(),w=h*.048*(.72+.28*Math.sin(Math.PI*t))*(1-.92*t*t*t);
+    for(let k=0;k<=W;k++){const q=TAU*k/W;tied.add(c.clone().addScaledVector(s,w*Math.cos(q)).addScaledVector(n,w*.72*Math.sin(q)),.77+.20*Math.cos(q*2+j),k/W,t)}
+   }grid(tied,index,U,W);
+  }tied.finish();
+ }
+ group.userData={method:'P14 independent scalp ray samples and curved locks',reference:id,eyeY:ey,crownY:top,sampledRays:N*(M+1),visualApproval:false};return group;
+}

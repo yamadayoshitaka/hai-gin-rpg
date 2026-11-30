@@ -3,6 +3,8 @@ import {CAST_FACE_DESIGNS,CAST_FACE_SOURCE,CAST_FACE_MORPHS} from './cast-face-d
 import {CAST_WARDROBES} from './equipment-studio-design.mjs';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
 import {buildIndependentHairMesh,measureBaldHeadSurface} from './independent-hair-mesh-v1.js';
+import {sculptIndependentMaleHair} from './male-layered-hair-v7913.js?v=7922';
+import {addGaranFacialHair} from './garan-facial-groom-v7916.js?v=7920';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),bell=(v,c,w)=>Math.exp(-.5*((v-c)/w)**2);
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -23,7 +25,7 @@ function trimNeck(g,cut=-.065){
  const used=[...new Set(tri)],map=new Map(used.map((v,i)=>[v,i]));for(const [k,v] of attrs){const a=new Float32Array(used.length*v.itemSize);for(let i=0;i<used.length;i++)for(let j=0;j<v.itemSize;j++)a[i*v.itemSize+j]=data[k][used[i]*v.itemSize+j];g.setAttribute(k,new T.BufferAttribute(a,v.itemSize,v.normalized))}
  g.setIndex(tri.map(i=>map.get(i)));g.clearGroups();g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g
 }
-function bakedSkin(node,d,sex){
+function bakedSkin(node,d,sex,independent=false){
  const g=node.geometry.clone(),p=g.attributes.position,targets=g.morphAttributes.position||[],dict=node.morphTargetDictionary||{};
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);for(const [name,amount] of Object.entries(d.shape)){const a=targets[dict[name]];if(!a)throw Error('donor lacks '+name);x+=amount*(a.getX(i)-(g.morphTargetsRelative?0:p.getX(i)));y+=amount*(a.getY(i)-(g.morphTargetsRelative?0:p.getY(i)));z+=amount*(a.getZ(i)-(g.morphTargetsRelative?0:p.getZ(i)))}p.setXYZ(i,x,y,z)}
  g.morphAttributes={};g.applyMatrix4(node.matrixWorld);g.computeBoundingBox();
@@ -33,10 +35,12 @@ function bakedSkin(node,d,sex){
  for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const front=smooth(.022,.080,z),j=bell(y,-.016,.041)*smooth(.018,.062,Math.abs(x))*front,chin=bell(y,-.027,.026)*bell(x,0,.041)*front;const jaw=sex==='female'?-.05:.035;
   x*=1+j*(jaw+d.shape.JawWidth*.10);y+=chin*d.shape.ChinLength*.009;z+=chin*d.shape.ChinLength*.005;
   const eye=bell(Math.abs(x),.035,.021)*bell(y,.073,.017)*front;y+=eye*d.eyeTilt*(Math.abs(x)-.033)*.28;
+  if(independent){const j=bell(y,-.012,.035)*smooth(.024,.055,Math.abs(x)),c=bell(y,.032,.030)*bell(Math.abs(x),.051,.022)*front,old=d.id==='garan',ninja=d.id==='shion',nose=bell(x,0,.018)*bell(y,.034,.025)*front,brow=bell(Math.abs(x),.035,.025)*bell(y,.095,.016)*front;
+   x*=1+(old?.12:ninja?.03:.08)*j;z+=(old?.0048:.0032)*brow+(old?.005:.002)*nose+(old?.002:.003)*c;z-=.0025*bell(y,.004,.010)*bell(x,0,.031)*front;}
   a.setXYZ(i,x,y,z);
  }
- const tone=new T.Color(d.skin),lip=new T.Color(sex==='female'?0xa86c65:0x99655d),brow=new T.Color(d.hairColor),out=new Float32Array(a.count*3);
- for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),front=smooth(.048,.090,z),lipMask=bell(y,.004,.008)*bell(x,0,.025)*front,under=bell(Math.abs(x),.034,.024)*bell(y,.058,.009)*front,blush=bell(Math.abs(x),.053,.025)*bell(y,.035,.024)*front,c=tone.clone().lerp(lip,lipMask*.61).lerp(new T.Color(0xb98578),under*.15+blush*.11);if(sex==='male'&&['garan','vald','vess','leon','grad'].includes(d.id)){const beard=bell(y,-.013,.025)*smooth(.028,.065,Math.abs(x))*front;c.lerp(brow,beard*.18)}out.set(c.toArray(),i*3)}
+ const tone=new T.Color(d.skin),lip=new T.Color(sex==='female'?0xa86c65:independent?0xa17d6b:0x99655d),brow=new T.Color(d.hairColor),out=new Float32Array(a.count*3);
+ for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),front=smooth(.048,.090,z),lipMask=bell(y,.004,.008)*bell(x,0,.025)*front,under=bell(Math.abs(x),.034,.024)*bell(y,.058,.009)*front,blush=bell(Math.abs(x),.053,.025)*bell(y,.035,.024)*front,c=tone.clone().lerp(lip,lipMask*(independent?.36:.61)).lerp(new T.Color(0xb98578),under*.15+blush*.11);if(sex==='male'&&['garan','vald','vess','leon','grad'].includes(d.id)){const beard=bell(y,-.013,.025)*smooth(.028,.065,Math.abs(x))*front;c.lerp(brow,beard*.18)}out.set(c.toArray(),i*3)}
  g.setAttribute('color',new T.BufferAttribute(out,3));a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
  return {geometry:trimNeck(g),offset:V(-center,dy,0)};
 }
@@ -64,13 +68,22 @@ function browMeshes(root,skin,d){const p=skin.geometry.attributes.position;
  const geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.0014,6,false),m=new T.Mesh(geo,metal(d.hairColor,.9));m.name='BROW_'+(side>0?'L':'R');root.add(m);
  }
 }
-export async function createCastHead(loader,id){
+export async function createCastHead(loader,id,{independentMale=false}={}){
  const d=CAST_FACE_DESIGNS[id],p=CAST_WARDROBES[id];if(!d||!p)throw Error('unknown cast '+id);
  const donor=await source(loader);donor.updateMatrixWorld(true);const nodes=[];donor.traverse(o=>{if(o.isMesh)nodes.push(o)});const sourceSkin=nodes.find(o=>o.morphTargetDictionary?.JawWidth!==undefined);if(!sourceSkin)throw Error('anatomical face donor not available');
  const root=new T.Group();root.name=id+'_FACE_CANDIDATE_V779';const faceGroup=new T.Group();faceGroup.name='R8_SKIN';root.add(faceGroup);
- const baked=bakedSkin(sourceSkin,d,p.sex),skin=new T.Mesh(baked.geometry,new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,roughness:.73,side:T.DoubleSide}));skin.name='R8_SKIN_surface';faceGroup.add(skin);morphSkin(skin,d);
+ const baked=bakedSkin(sourceSkin,d,p.sex,independentMale),skin=new T.Mesh(baked.geometry,new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,roughness:.73,side:T.DoubleSide}));skin.name='R8_SKIN_surface';faceGroup.add(skin);morphSkin(skin,d);
  for(const node of nodes.filter(o=>/iris|sclera/i.test(o.name))){const g=node.geometry.clone();g.applyMatrix4(node.matrixWorld);g.translate(...baked.offset.toArray());const isIris=/iris/i.test(node.name),m=new T.Mesh(g,metal(isIris?d.iris:0xe2ded9,isIris?.32:.4));m.name=(isIris?'IRIS_':'SCLERA_')+(/\.L$|L$/.test(node.name)?'L':'R');root.add(m)}
  browMeshes(root,skin,d);
+ if(independentMale){
+  if(!['commander-male','garan','shion'].includes(id))throw Error('P14 male cast only');
+  const eyes=new T.Box3();root.updateMatrixWorld(true);root.traverse(o=>{if(o.isMesh&&/^(IRIS|SCLERA)_/.test(o.name))eyes.union(new T.Box3().setFromObject(o))});
+  if(eyes.isEmpty())throw Error('P14 eye landmarks missing');
+  const hair=sculptIndependentMaleHair(skin,root,eyes,id,d.hairColor);root.add(hair);
+  if(id==='garan')addGaranFacialHair(root,skin);
+  root.name=id+'_P14_INDEPENDENT_CANDIDATE';root.userData={castId:id,source:CAST_FACE_SOURCE,faceShape:d.shape,faceStatus:'independent donor candidate; not E106 or orthographic reconstruction',hairMethod:'P14 bespoke geometry',visualApproval:false};
+  return {root,skin,hair,dispose:()=>disposal(root)};
+ }
  const h=INDEPENDENT_HAIR_CATALOG[p.sex][d.hair-1];if(!h)throw Error('invalid same-sex hairstyle');
  const hairSource=await loader.loadAsync(h.path),scalp=measureBaldHeadSurface(T,root),fitted=buildIndependentHairMesh(T,hairSource.scene,{headSize:{width:scalp.width,height:scalp.height,depth:scalp.depth},headScalp:{...scalp,frontZ:scalp.front},color:'#'+d.hairColor.toString(16).padStart(6,'0')});
  fitted.root.updateMatrixWorld(true);
