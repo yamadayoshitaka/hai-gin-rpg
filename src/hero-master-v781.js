@@ -6,6 +6,7 @@ import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hai
 
 // Portrait-guided P2: preserve commander master bytes; differentiate derived facial anatomy.
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
+export const ACTION_REGISTRATION_REVISION='cast-action-790';
 export const PORTRAIT_FACE_REVISION='p3-hair-788';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
@@ -41,7 +42,7 @@ async function parseMaster(loader,record){if(!validRecord(record))throw Error('�
 export async function registerMaster(loader,sex,record){
  if(!['female','male'].includes(sex))throw Error('invalid master sex');
  const {g,report}=await parseMaster(loader,record);dispose(g.scene);
- const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',revision:crypto.randomUUID(),source:'viewer-selected',sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
+ const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',revision:crypto.randomUUID(),source:record.provisionalMale?'male-candidate-unapproved':'viewer-selected',sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
  await transaction(DB,'masters','readwrite',s=>s.put(data));return data;
 }
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),bell=(x,c,w)=>Math.exp(-.5*((x-c)/w)**2),smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
@@ -153,10 +154,10 @@ export async function splitRegisteredHero(loader,record,part){
  if(!(b instanceof ArrayBuffer))throw Error('GLB出力失敗');return new Blob([b],{type:'model/gltf-binary'});
  }finally{dispose(g.scene)}
 }
-export async function saveRegisteredFull(id,revision,fullBlob,fullJpg){
+export async function saveRegisteredFull(id,revision,fullBlob,fullJpg,actionNames=[]){
  const db=await database('hai-gin-glb-viewer','models');
  try{return await new Promise((ok,no)=>{const t=db.transaction('models','readwrite'),s=t.objectStore('models'),q=s.get('cast:'+id);
- q.onsuccess=()=>{const r=q.result;if(!r||r.batchRevision!==revision){t.abort();return}s.put({...r,fullBlob,fullJpg,fullRevision:revision})};
+ q.onsuccess=()=>{const r=q.result;if(!r||r.batchRevision!==revision){t.abort();return}s.put({...r,fullBlob,fullJpg,fullRevision:revision,actionRevision:ACTION_REGISTRATION_REVISION,actionNames})};
  t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||Error('顔登録が更新されたため全身保存を中止'));
  })}finally{db.close()}
 }
