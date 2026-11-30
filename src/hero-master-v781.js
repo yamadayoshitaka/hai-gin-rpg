@@ -1,18 +1,20 @@
 import * as T from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
+import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
+import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hair-mesh-v1.js';
 
 // Portrait-guided P2: preserve commander master bytes; differentiate derived facial anatomy.
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
-export const PORTRAIT_FACE_REVISION='p2-realism-787';
+export const PORTRAIT_FACE_REVISION='p3-hair-788';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
- 'commander-female':{sex:'female',label:'女性主人公',identity:true},
+ 'commander-female':{sex:'female',label:'女性主人公',reference:'assets/story/characters/commander/female-master.webp',identity:true},
  'commander-male':{sex:'male',label:'男性主人公',identity:true},
- lucia:{sex:'female',label:'リュシア',reference:'assets/story/characters/lucia/master.webp',jaw:-.13,cheek:-.0026,nose:.0027,noseWidth:-.16,mouth:-.09,chin:-.0026,age:.10,eyeOpen:-.14,eyeTilt:.13,brow:-.0014,temple:-.035,hair:0xc5c2bf},
- iris:{sex:'female',label:'イリス',reference:'assets/story-cinema/cast/iris.webp',jaw:-.045,cheek:.0038,nose:-.0018,noseWidth:-.08,mouth:-.045,chin:.0032,age:0,eyeOpen:.035,eyeTilt:-.045,brow:.0014,temple:.025,hair:0xd1c1a9},
- shion:{sex:'male',label:'シオン',reference:'assets/story-cinema/cast/shion.webp',jaw:-.13,cheek:-.0034,nose:.0026,noseWidth:-.13,mouth:-.035,chin:-.0023,age:0,eyeOpen:-.16,eyeTilt:.12,brow:-.0026,temple:-.025,hair:0x29282b},
- garan:{sex:'male',label:'ガラン',reference:'assets/story-cinema/cast/garan.webp',jaw:.14,cheek:-.0042,nose:.0048,noseWidth:.18,mouth:.075,chin:-.0032,age:.90,eyeOpen:-.16,eyeTilt:-.065,brow:-.0030,temple:.025,hair:0xbab5aa}
+ lucia:{hairCandidate:4,sex:'female',label:'リュシア',reference:'assets/story/characters/lucia/master.webp',jaw:-.13,cheek:-.0026,nose:.0027,noseWidth:-.16,mouth:-.09,chin:-.0026,age:.10,eyeOpen:-.14,eyeTilt:.13,brow:-.0014,temple:-.035,hair:0xc5c2bf},
+ iris:{hairCandidate:3,sex:'female',label:'イリス',reference:'assets/story-cinema/cast/iris.webp',jaw:-.045,cheek:.0038,nose:-.0018,noseWidth:-.08,mouth:-.045,chin:.0032,age:0,eyeOpen:.035,eyeTilt:-.045,brow:.0014,temple:.025,hair:0xd1c1a9},
+ shion:{hairCandidate:10,sex:'male',label:'シオン',reference:'assets/story-cinema/cast/shion.webp',jaw:-.13,cheek:-.0034,nose:.0026,noseWidth:-.13,mouth:-.035,chin:-.0023,age:0,eyeOpen:-.16,eyeTilt:.12,brow:-.0026,temple:-.025,hair:0x29282b},
+ garan:{hairCandidate:7,sex:'male',label:'ガラン',reference:'assets/story-cinema/cast/garan.webp',jaw:.14,cheek:-.0042,nose:.0048,noseWidth:.18,mouth:.075,chin:-.0032,age:.90,eyeOpen:-.16,eyeTilt:-.065,brow:-.0030,temple:.025,hair:0xbab5aa}
 });
 const DB='hai-gin-viewer-masters-v782';
 function database(name,store){return new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(store))r.result.createObjectStore(store,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -98,21 +100,43 @@ function refinePortraitMaterial(mesh,skin,d){
   return n;});mesh.material=Array.isArray(mesh.material)?mats:mats[0];
 }
 function recolorHair(mesh,d){const mats=[].concat(mesh.material).map(m=>{const n=m.clone();const target=new T.Color(d.hair);const old=m.color?.clone()||new T.Color(1,1,1);if(n.color){if(n.map||n.vertexColors){const peak=Math.max(target.r,target.g,target.b,.001);n.color.copy(target).multiplyScalar(1/Math.max(.55,peak));if(d.hair===0x29282b)n.color.multiplyScalar(.22)}else n.color.copy(target);n.color.lerp(old,.08)}return n});mesh.material=Array.isArray(mesh.material)?mats:mats[0]}
+// Reuse intact attributed hair-card GLBs, fitted to the actual derivative skin.
+// Candidate catalogue choices require visual approval; do not claim exact braids.
+async function fitCastHair(loader,root,skin,oldHair,d){
+ const choice=INDEPENDENT_HAIR_CATALOG[d.sex]?.[d.hairCandidate-1];if(!choice)throw Error('個別髪候補未設定');
+ const source=await loader.loadAsync(choice.path);let fitted=null,group=null;
+ try{
+  root.updateMatrixWorld(true);
+  const proxy=new T.Mesh(skin.geometry,skin.material);proxy.name='actual_skin';proxy.matrixAutoUpdate=false;proxy.matrix.copy(skin.matrixWorld);
+  const scalp=measureBaldHeadSurface(T,proxy);
+  fitted=buildIndependentHairMesh(T,source.scene,{headSize:{width:scalp.width,height:scalp.height,depth:scalp.depth},headScalp:{...scalp,frontZ:scalp.front},color:'#'+d.hair.toString(16).padStart(6,'0')});
+  fitted.root.updateMatrixWorld(true);const normal=fitted.root.getObjectByName('intact-original-glb'),inv=root.matrixWorld.clone().invert();
+  if(!normal)throw Error('髪の正常表示メッシュなし');
+  group=new T.Group();group.name='CAST_HAIR_'+choice.id;let triangles=0;
+  normal.traverse(o=>{if(!o.isMesh)return;const geo=o.geometry.clone();geo.applyMatrix4(inv.clone().multiply(o.matrixWorld));const p=geo.attributes.position;for(let i=0;i<p.count;i++){if(!Number.isFinite(p.getX(i)+p.getY(i)+p.getZ(i)))throw Error('髪頂点異常')}
+   triangles+=(geo.index?.count||p.count)/3;const mat=Array.isArray(o.material)?o.material.map(x=>x.clone()):o.material.clone();const mesh=new T.Mesh(geo,mat);mesh.name='HAIR_'+choice.id+'_'+o.name;group.add(mesh)});
+  if(triangles<100)throw Error('髪の形状不足');
+  group.userData={reference:d.reference,asset:choice.path,status:'candidate-unapproved',triangles};root.add(group);
+  // Only hide parent hair after the complete replacement has been constructed.
+  for(const h of oldHair)h.visible=false;
+  return {source,fitted,group,choice};
+ }catch(e){if(group)dispose(group);fitted?.dispose();dispose(source.scene);throw e}
+}
 export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
 export async function deriveHero(loader,id,part='combined',parent=null){
  const d=HERO_MASTER_CAST[id];if(!d)throw Error('対象外');
  const record=parent||await masterRecord(d.sex);if(!record)throw Error(d.sex==='female'?'顔ビューアで使用中の女性主人公を親モデルに登録してください':'顔ビューアで使用中の男性主人公を親モデルに登録してください');
- const {g,skin,hair,report}=await parseMaster(loader,record);
+ const {g,skin,hair,report}=await parseMaster(loader,record);let replacement=null;
  try{
   // Commander: exact existing bytes, including animation and textures.
   if(d.identity&&part==='combined')return {blob:record.blob,name:record.name,base:record.base||'',source:record.name,report,exact:true};
   const root=g.scene;root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
-  if(!d.identity){const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o)){recolorHair(o,d);continue}applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}}
-  if(part!=='combined')root.traverse(o=>{if(o.isMesh)o.visible=part==='hair'?isHair(o):!isHair(o)});
+  if(!d.identity){const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o))continue;applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}replacement=await fitCastHair(loader,root,skin,hair,d)}
+  if(part!=='combined')root.traverse(o=>{if(o.isMesh)o.visible=o.visible&&(part==='hair'?isHair(o):!isHair(o))});
   const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:part==='combined'?g.animations:[]});
   if(!(out instanceof ArrayBuffer))throw Error('GLB出力形式不一致');
-  return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P2_v787.glb',base:'',source:record.name,report,exact:false};
- }finally{dispose(g.scene)}
+  return {blob:new Blob([out],{type:'model/gltf-binary'}),name:id+'_'+part+'_master_P3_v788.glb',base:'',source:record.name,report,exact:false};
+ }finally{dispose(g.scene);if(replacement){replacement.fitted.dispose();dispose(replacement.source.scene)}}
 }
 
 export async function registeredHero(id){
