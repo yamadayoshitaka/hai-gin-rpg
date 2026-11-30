@@ -64,7 +64,7 @@ const castWardrobeRows=[
  ['lucia','リュシア・摂政','female','thirties','ultraThin',168,'none','none','regal',0x34435e,0xd6c0a0,'full',1.65,'scepter'],
  ['garan','ガラン・老騎士','male','seventies','normal',174,'knight_armor','iron_knight_sword','military',0x3a3c47,0x9b8a6e,'half',.85,'shield'],
  ['iris','イリス・治癒師','female','twenties','normal',160,'none','none','robe',0xe0ded4,0x708e9a,'mantle',1.42,'heal_staff'],
- ['shion','シオン・忍び頭','male','twenties','thin',174,'mobile_armor','none','scout',0x262a35,0x727c89,'none',.45,'daggers'],
+ ['shion','シオン・忍び頭','male','twenties','normal',174,'mobile_armor','none','scout',0x262a35,0x727c89,'none',.45,'daggers'],
  ['kai','カイ・盗賊・斥候','male','twenties','thin',172,'leather','none','scout',0x675042,0xb89a6e,'half',.55,'dagger'],
  ['leon','レオン・傭兵隊長','male','forties','normal',185,'heavy_armor','bastard_sword','military',0x513d35,0xa99a84,'half',.68,'belt'],
  ['fio','フィオ・工兵長','female','twenties','normal',162,'none','none','work',0x77604b,0xb8a37b,'none',.60,'tool'],
