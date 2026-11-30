@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {makeMaleScalpHair} from './male-scalp-hair-v7912.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {crossSection,FACE_CUT} from './body-demographic-rig-v3.js';
 import {INDEPENDENT_HAIR_CATALOG} from './independent-hair-library-v1.js';
@@ -8,6 +9,7 @@ import {measureBaldHeadSurface,buildIndependentHairMesh} from './independent-hai
 // Portrait angles are oblique; values are authored sculpt estimates, not metric measurements.
 export const ACTION_REGISTRATION_REVISION='cast-action-790';
 export const PORTRAIT_FACE_REVISION='p3-hair-788';
+export const MALE_HERO_REVISION='male-from-female-7912';
 // Never silently fall back to a generated head for these six people.
 export const HERO_MASTER_CAST=Object.freeze({
  'commander-female':{sex:'female',label:'女性主人公',reference:'assets/story/characters/commander/female-master.webp',identity:true},
@@ -42,7 +44,7 @@ async function parseMaster(loader,record){if(!validRecord(record))throw Error('�
 export async function registerMaster(loader,sex,record){
  if(!['female','male'].includes(sex))throw Error('invalid master sex');
  const {g,report}=await parseMaster(loader,record);dispose(g.scene);
- const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',revision:crypto.randomUUID(),source:record.provisionalMale?'male-candidate-unapproved':'viewer-selected',sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
+ const data={id:sex,sex,name:record.name,blob:record.blob,base:record.base||'',revision:crypto.randomUUID(),source:record.provisionalMale?'male-candidate-unapproved':'viewer-selected',maleRevision:record.maleRevision||null,derivedFrom:record.derivedFrom||null,sourceModelId:record.sourceModelId||null,sourceHairStyle:record.sourceHairStyle||'original',report};
  await transaction(DB,'masters','readwrite',s=>s.put(data));return data;
 }
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),bell=(x,c,w)=>Math.exp(-.5*((x-c)/w)**2),smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
@@ -55,9 +57,10 @@ export function portraitWarp(v,d){
  const age=d.age||0,jowl=bell(ax,.041,.016)*bell(y,-.005,.024),fold=bell(ax,.018+(.045-y)*.40,.0048)*bell(y,.021,.019);
  const orbit=bell(ax,.035,.020)*bell(y,.073,.017),brow=bell(ax,.036,.024)*bell(y,.098,.013),temple=bell(ax,.060,.021)*bell(y,.085,.030);
  const noseWidth=bell(ax,.013,.012)*bell(y,.032,.018);
- return V(x+guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.tanh(x/.008)*age*.002*jowl),
- y+guard*(d.chin*chin-age*.004*jowl+(d.eyeOpen||0)*(y-.073)*orbit+(d.eyeTilt||0)*(ax-.035)*orbit+(d.brow||0)*brow),
- z+guard*(d.cheek*cheek+d.nose*nose+age*(.002*jowl-.0014*fold)-age*.0015*orbit));
+ const masculine=d.masculine||0,neckFade=smooth(-.060,-.025,y),jawBand=bell(y,-.020,.034),broad=masculine*neckFade*(.095*jawBand+.035*bell(y,.045,.055)),chinDrop=masculine*.0045*chin*guard,browRidge=masculine*.0032*brow*guard;
+ return V(x*(1+broad)+guard*(x*(d.jaw*jaw+d.mouth*mouth+(d.noseWidth||0)*noseWidth+(d.temple||0)*temple)+Math.tanh(x/.008)*age*.002*jowl),
+ y-chinDrop+guard*(d.chin*chin-age*.004*jowl+(d.eyeOpen||0)*(y-.073)*orbit+(d.eyeTilt||0)*(ax-.035)*orbit+(d.brow||0)*brow),
+ z+browRidge+guard*(d.cheek*cheek+d.nose*nose+age*(.002*jowl-.0014*fold)-age*.0015*orbit));
 }
 // Keep rigid eyeballs/iris anatomically spherical. Eyelids and lashes retain
 // the continuous deformation, but eyeball surfaces are not stretched.
@@ -123,6 +126,28 @@ async function fitCastHair(loader,root,skin,oldHair,d){
   return {source,fitted,group,choice};
  }catch(e){if(group)dispose(group);fitted?.dispose();dispose(source.scene);throw e}
 }
+// Rebuild from an explicitly selected, registered female master; never edit its bytes.
+export async function buildMaleMasterFromFemale(loader,female){
+ if(!female||female.sex!=='female')throw Error('先に女性主人公の親GLBを登録してください');
+ const {g,skin,hair,report}=await parseMaster(loader,female);const root=g.scene;
+ try{root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
+ const design={masculine:1,jaw:.13,cheek:-.0023,nose:.0037,noseWidth:.12,mouth:.045,chin:-.0018,age:0,eyeOpen:-.10,eyeTilt:-.025,brow:-.0018,temple:.03};
+ const nodes=[];root.traverse(o=>{if(o.isMesh)nodes.push(o)});
+ for(const o of nodes){if(isHair(o))continue;applyWarp(o,inv,design);refinePortraitMaterial(o,skin,design);
+  const n=meshName(o);if(/lip|lipstick/i.test(n)&&!/teeth|tongue|mouth_cavity/i.test(n)){const mats=[].concat(o.material).map(mat=>{const c=mat.clone();if(c.color&&!c.map)c.color.lerp(new T.Color(0xa27c70),.70);c.roughness=Math.max(.63,c.roughness||0);return c});o.material=Array.isArray(o.material)?mats:mats[0]}
+  // Neutralize existing vertex-painted lipstick/blush without dropping skin texture.
+  if(o===skin&&o.geometry.attributes.color){const a=o.geometry.attributes.color,p=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=smooth(.04,.085,z)*(bell(y,.005,.012)*bell(x,0,.034)*.65+bell(y,.035,.023)*bell(Math.abs(x),.050,.022)*.35);if(k>.001){const rr=a.getX(i),gg=a.getY(i),bb=a.getZ(i);a.setXYZ(i,rr*(1-.10*k),gg+(rr-gg)*.25*k,bb+(rr-bb)*.14*k)}}a.needsUpdate=true}
+ }
+ for(const h of hair)h.visible=false;
+ root.updateMatrixWorld(true);const proxy=new T.Mesh(skin.geometry,skin.material);proxy.matrixAutoUpdate=false;proxy.matrix.copy(skin.matrixWorld);
+ const scalp=measureBaldHeadSurface(T,proxy);root.add(makeMaleScalpHair(skin,root,scalp,{style:'commander-male'}));
+ const animations=g.animations.filter(c=>c.tracks.every(t=>!hair.some(h=>t.name.startsWith(h.name+'.')||t.name.startsWith(h.uuid+'.'))));
+ const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations});
+ if(!(out instanceof ArrayBuffer))throw Error('男性GLB出力失敗');
+ const blob=new Blob([out],{type:'model/gltf-binary'}),check=await parseMaster(loader,{blob});try{for(const n of report.morphs)if(!check.report.morphs.includes(n))throw Error('男性表情欠落 '+n)}finally{dispose(check.g.scene)}
+ return {name:'MALE_FROM_E106_P4_v7912.glb',blob,base:'',provisionalMale:true,maleRevision:MALE_HERO_REVISION,derivedFrom:female.revision,sourceModelId:'male-from-'+female.sourceModelId};
+ }finally{dispose(root)}
+}
 export const PRIORITY_ORDER=['commander-female','commander-male','lucia','garan','iris','shion'];
 export async function deriveHero(loader,id,part='combined',parent=null){
  const d=HERO_MASTER_CAST[id];if(!d)throw Error('対象外');
@@ -132,7 +157,7 @@ export async function deriveHero(loader,id,part='combined',parent=null){
   // Commander: exact existing bytes, including animation and textures.
   if(d.identity&&part==='combined')return {blob:record.blob,name:record.name,base:record.base||'',source:record.name,report,exact:true};
   const root=g.scene;root.updateMatrixWorld(true);const inv=skin.matrixWorld.clone().invert();
-  if(!d.identity){const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o))continue;applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}replacement=await fitCastHair(loader,root,skin,hair,d)}
+  if(!d.identity){const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});for(const o of meshes){const name=meshName(o);if(isHair(o))continue;applyWarp(o,inv,d);refinePortraitMaterial(o,skin,d)}if(d.sex==='male'&&record.maleRevision===MALE_HERO_REVISION){root.updateMatrixWorld(true);const proxy=new T.Mesh(skin.geometry,skin.material);proxy.matrixAutoUpdate=false;proxy.matrix.copy(skin.matrixWorld);const scalp=measureBaldHeadSurface(T,proxy);root.add(makeMaleScalpHair(skin,root,scalp,{style:id,color:d.hair}));for(const h of hair)h.visible=false}else replacement=await fitCastHair(loader,root,skin,hair,d)}
   if(part!=='combined')root.traverse(o=>{if(o.isMesh)o.visible=o.visible&&(part==='hair'?isHair(o):!isHair(o))});
   const out=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,animations:part==='combined'?g.animations:[]});
   if(!(out instanceof ArrayBuffer))throw Error('GLB出力形式不一致');
