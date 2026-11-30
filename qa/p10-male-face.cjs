@@ -23,6 +23,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  for(const row of report.rows){assert.equal(row.revision,'male-from-female-7918');assert(row.eyesMatch);assert(row.validation.measurements.rows.length>10);}
  assert.equal(report.rows[1].validation.beard.parts.length,6);assert(report.rows[1].validation.beard.parts.every(p=>p.fibres>0));
  fs.mkdirSync('p10-face-qa',{recursive:true});fs.writeFileSync('p10-face-qa/report.json',JSON.stringify({source:'fixture, NOT E106',...report},null,2));
- for(const id of ['commander-male','garan','shion']){await page.selectOption('#castFace',id);const dl=page.waitForEvent('download');await page.click('#batchFaceGlb');await (await dl).saveAs('p10-face-qa/'+id+'-FIXTURE.glb')}
+ console.log('PASS 3/3 fixture GLB generation, reload, eye geometry/UV, beard parts, and preservation checks');
+ // The selector is inside a closed details panel by default. Wait until the
+ // batch's finally block restores interaction, then open it as a user would.
+ await page.waitForFunction(()=>!document.querySelector('main').inert,{},{timeout:90000});
+ const controls=page.locator('#castControls');
+ if(!(await controls.evaluate(el=>el.open)))await controls.locator(':scope > summary').click();
+ await page.locator('#castFace').waitFor({state:'visible'});
+ for(const id of ['commander-male','garan','shion']){
+  await page.selectOption('#castFace',id);
+  const dl=page.waitForEvent('download',{timeout:90000});await page.click('#batchFaceGlb');
+  const download=await dl;assert.equal(download.suggestedFilename(),id+'_face_with_hair.glb');
+  const file='p10-face-qa/'+id+'-FIXTURE.glb';await download.saveAs(file);
+  const bytes=fs.readFileSync(file);assert(bytes.length>20);assert.equal(bytes.readUInt32LE(0),0x46546c67);assert.equal(bytes.readUInt32LE(4),2);assert.equal(bytes.readUInt32LE(8),bytes.length);
+  const expected=await page.evaluate(async id=>{const {registeredHero}=await import('./src/hero-master-v781.js?v=7.8.18');const r=await registeredHero(id);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.blob.arrayBuffer()))).map(x=>x.toString(16).padStart(2,'0')).join('')},id);
+  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),expected);
+  console.log('PASS downloaded GLB header and exact saved bytes: '+id);
+ }
  console.log('P10 fixture GLB reload, eye UV/position, beard morph inventory, female and full preservation passed');
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
