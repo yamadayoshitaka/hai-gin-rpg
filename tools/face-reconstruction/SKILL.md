@@ -1,6 +1,11 @@
 ---
-name: p66-image-fusion-head-reconstruction
+name: p67-image-fusion-head-reconstruction
 description: 灰銀のレゾナンス共通頭部生成。元画像から多方向原画・画像融合・メッシュ抽出・単一可視投影・髪の画像融合・揺れ・回帰検証までを再現する製法。
+---
+# P67 ボブ風ポニーテール・目の再構成（2026-12-01）
+復元資産: /RPGゲーム①/P67_shion_batch_scheme.zip（38ファイル、SHA256 1686038bfdf7794c73ed3de768281905002acbf1684e5094201f2f2ac27022cb）。Python/Node.js、pip install -r requirements.txt; python run_all.py。旧GLBを生成入力にしない。E106眼球・ボブの実物を再利用する方針を優先するが、今回ライブラリ資産の取得は権限エラー、GitHubバイナリ取得も失敗したため近似生成。E106そのものではない。
+P66原画から頭部を再生成し、目の焼き込みを除去、白目と虹彩を連続した露出曲面・青灰色虹彩に変更（完全な球体眼球ではない）。まぶたの閉口位置を調整。ボブ風の前髪・側頭ドレープを残し、後頭部のガイドを結び目へ集めてポニーテールに変更。髪は頭皮フィットと曲面毛束、10ボーン・4揺れクリップ。静止6方向耳露出0。内部深度検査で正面・左右30度の完全瞬き時眼球可視画素0。24レンダー、REVIEW 429633三角形・34メッシュ・14モーフ・21クリップ。中央口腔検査成功。近似髪揺れ検査最大5新規潜在貫通点。まぶた境界、髪質、ポニーテール形状、実音声同期、厳密衝突・全身連携は未承認。分割実行成功、一括完走未確認、新規AI原画なし。releaseApproved=false。E106本体を取得できた場合は実物の眼球・ボブを優先し、シオンの頭部にフィットさせる。ゲーム資産置換なし。
+
 ---
 # P66 P50原画・髪抽出分割・下顎補正（2026-12-01）
 復元資産: /RPGゲーム①/P66_shion_batch_scheme.zip（40ファイル、SHA256 77bd564a437ffc8da5416e723b8be7912628e03a8db8fdb5ba505c6107838291）。pip install -r requirements.txt; python run_all.py。Python/Node.js。旧GLBを生成入力にしない。P50当時のreference_01.png/reference_02.pngを同梱。
