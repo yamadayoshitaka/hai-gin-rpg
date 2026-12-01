@@ -1,6 +1,11 @@
 ---
-name: p70-image-fusion-head-reconstruction
+name: p71-image-fusion-head-reconstruction
 description: 灰銀のレゾナンス共通頭部生成。元画像から多方向原画・画像融合・メッシュ抽出・単一可視投影・髪の画像融合・揺れ・回帰検証までを再現する製法。
+---
+# P71 後頭部連続被覆・眼球表面法線修正（2026-12-01）
+復元資産: /RPGゲーム①/P71_shion_batch_scheme.zip（45ファイル、SHA256 40f2b74b7715f831b6128d2e2df0304bd40b909792c97349d702f7a74b93994c）。P70女主人公実髪抽出素材を同梱。python run_all.py --mode full または途中工程 --mode eyes/hair/merge。今回の実行はP70頭部を再利用しfix_eye_winding.pyと--mode hairを実行。全工程の新規単発完走は未検証。
+眼球はP70で内向きだった共有三角形インデックスを反転し、楕円体の解析的外向き法線を設定。左右の非退化面の外向き率100%。元の原画由来UVを維持。片面描画を模擬した正面検査で暗い虹彩・瞳孔領域が左右各5597/5580画素。閉眼7方向の眼球露出0（近似深度検査）。髪は頭皮実表面に沿う連続下地70400三角形、後頭部の過剰な短縮を抑制、ポニーテール結び目を低くし近づける。法線属性を明示、粗さ.68、6メッシュ・10ボーン・4揺れクリップ。背面指定帯域の露出33919→0画素、斜め後方は各357画素残存。REVIEW 695835三角形、65828280バイト、37メッシュ・21クリップ。新原画target_P71.pngを目標として保存（自動採寸・投影は未実施）。外観、実機表示、揺れ時衝突、実音声同期は未承認。releaseApproved=false。本編置換なし。
+
 ---
 # P70 女主人公実物髪移植・眼窩境界再構成（2026-12-01）
 復元資産: /RPGゲーム①/P70_shion_batch_scheme.zip（40ファイル、SHA256 3c4587d1379888418724c07e968caad7ce292ba76801e5beaa430b57593911fc）。pip install -r requirements.txt; python run_all.py --mode full。途中再開 --mode eyes/hair/merge。--audit は任意。既存原画と実物女主人公髪の抽出資産 donor_hair.glb を同梱。旧シオンGLB不要の設計だが最終単発完走は未検証。
