@@ -2,6 +2,11 @@
 name: p71-image-fusion-head-reconstruction
 description: 灰銀のレゾナンス共通頭部生成。元画像から多方向原画・画像融合・メッシュ抽出・単一可視投影・髪の画像融合・揺れ・回帰検証までを再現する製法。
 ---
+# P95 メッシュ化後の回帰補正（REVIEW）
+P94の点群から再生成し、3回のビルドと候補評価を実行。頭部断面の局所平滑化（鼻周辺の移動制限1.5mm）、髪の断面半径の外側サンプル平均化、頭頂ポール閉鎖、分割前の共有法線、髪境界の5回平滑化、虹彩・瞳孔・まぶたの再構成、粗さ調整を適用。P95 REVIEW 1441300三角形・43メッシュ・27クリップ。GLB3種構造検査、眼球外向き100%、音声時計制御単体テスト成功。頭部断面二階差分RMS 0.05947→0.04778mm、髪断面半径二階差分RMS 0.45435→0.02953mm、髪境界の曲がり残差0.37242→0.06277mm。いずれも限定指標で外観改善率ではない。同一ソフトウェア上面レンダー頭頂中央の肌可視画素2590→7。局所クリアランス候補は移動頂点0。虹彩模様は既存アトラス色を参考にした手続き生成。前髪・目元・顔の横縞・微小頭皮露出は残存、実機・動作時の貫通・実音声・別人の再生成未検証。releaseApproved=false。
+差分再現資産 P95_mesh_regression_patch.zip（20ファイル、SHA256 a494e287a1be2fbcd94af88850ddc0ccb29f5d33e71efc696ccfa62cfdaf24f6）。P94復元ZIP内のP93点群を入力する。pip install -r requirements.txt; python build.py --input P93_shion_separated_points.npz --config shion.json --out output; python validate.py output; node test_sync.mjs。各人物の原画・点群・設定を分離し、同じ回帰検査を適用する。正式ゲーム資産は置換しない。
+
+---
 # P94 分離高密度点群・顔パーツ・動作統合スキーム（REVIEW）
 呼出名「P94汎用画像融合スキームで、人物名を原画から再構成して」。P79〜P93のシオンでの改善を品質ゲートとして継承する。まず人物固有の原画・輪郭・採寸を準備し、原画→多方向位置合わせ→髪/肌/左右耳の独立点群→境界補正→局所の額/鼻/口/顎/首の立体補正→旧耳の形状・焼き込み除去→左右耳各1→前髪/横髪の深度・毛先確認→表情・母音・眼球・まぶた・唇の画像分割→眼窩/口開口→独立メッシュ抽出→顔面モーフ/髪リグ→動作検証→GLBと復元ZIP。画像追加は実測深度ではない。原画や点群がない別人にシオンの形状・色を無断流用しない。
 実行資産: P94_shion_generic_scheme.zip（48ファイル、108785169 bytes、SHA256 760968866690a5f444630a135843e323b77b2650eefb92e17345d245cfe07b9a）。P93分離点群・参照画像・生成コード・設定・監査・歴史コードを同梱。Pythonで pip install -r requirements.txt; python build.py --input P93_shion_separated_points.npz --config shion.json --out output; python validate.py output; node test_sync.mjs。別人は --config と --references を必ず指定し、人物固有NPZ（head_xyz/head_rgb/hair_xyz/hair_rgb/ear_xyz/ear_rgb）を使用する。頭部/耳の格子・目鼻口と頭部寸法、髪分割、投影・モーフ係数を個別校正する。P94は点群からGLBへの共通化で、原画から点群の完全自動汎用化・ガラン髭追従のP94移植・別人の実行検証は未完。P79〜93履歴はシオン固有で直接別人に適用しない。
