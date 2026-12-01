@@ -46,14 +46,19 @@ def overlay(archive,out,paths,previous,revision):
         changed=set(paths)|{"body-action-studio.html","glb-viewer.html"}
         report={}
         for name in sorted(changed):
-            if name.startswith(("qa/","docs/","scripts/",".github/")):
+            if name.startswith(("qa/","docs/","scripts/",".github/")) or name=="tools/face-reconstruction/SKILL.md":
                 continue
             src=ROOT/name
             dest=stage/name
             if not src.is_file() or src.is_symlink():
                 raise ValueError("Deletion or missing source requires full assembly: "+name)
             dest.parent.mkdir(parents=True,exist_ok=True)
-            if name in PAGES:
+            if name=="face-reconstruction-scheme.html":
+                # Standalone documentation page: no runtime asset relay needed.
+                shutil.copy2(src,dest)
+                if digest(src)!=digest(dest):
+                    raise ValueError("Registry copy verification failed")
+            elif name in PAGES:
                 html=src.read_text(encoding="utf-8")
                 if 'id="pages-asset-relay-bootstrap"' in html:
                     raise ValueError("Source unexpectedly contains generated relay")
