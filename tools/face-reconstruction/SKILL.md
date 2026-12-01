@@ -1,6 +1,11 @@
 ---
-name: p65-image-fusion-head-reconstruction
+name: p66-image-fusion-head-reconstruction
 description: 灰銀のレゾナンス共通頭部生成。元画像から多方向原画・画像融合・メッシュ抽出・単一可視投影・髪の画像融合・揺れ・回帰検証までを再現する製法。
+---
+# P66 P50原画・髪抽出分割・下顎補正（2026-12-01）
+復元資産: /RPGゲーム①/P66_shion_batch_scheme.zip（40ファイル、SHA256 77bd564a437ffc8da5416e723b8be7912628e03a8db8fdb5ba505c6107838291）。pip install -r requirements.txt; python run_all.py。Python/Node.js。旧GLBを生成入力にしない。P50当時のreference_01.png/reference_02.pngを同梱。
+P50の原画を形状基準に戻す。髪と顔を明示マスク分離し、4方向SDFの立体抽出と新頭部のフィット面、髪だけの画素を6方向（2鏡像）からUV投影。耳・目の焼き込みを除き、未観測の耳被覆部分は同一原画の隣接髪画像から補完。均一な手続き毛束は使用しない。抽出後、頭頂根元・左右側頭・左右前髪・ポニーテールの6独立メッシュへ三角形を分割、10ボーンと連続ウェイトを共有。分割前後の正面・左右側面・背面の内部レンダー完全一致。P50原画の顔投影と下顎幅の補正、y=23mm断面幅121.58→101.99mm、顎先前後位置は概ね保持。静止6方向の耳メッシュ露出0。24レンダー、301260三角形、41メッシュ、14モーフ、21クリップ。中央開口/歯列深度検査成功。近似揺れ検査最大2潜在貫通点、厳密衝突ではない。厚い毛先、側頭外形、顔の質感、実音声同期、全身連携は未承認。原画の新規AI生成なし、工程分割実行、最終一括完走未確認。releaseApproved=false。ゲーム資産置換なし。
+
 ---
 # P65 下顎再構成・多層毛束スキーム（2026-12-01）
 最新復元資産: /RPGゲーム①/P65_shion_batch_scheme.zip (35ファイル、SHA256 6e3ab77727886a50f797c108b90494bba3ca205311b0068f76a239d8131bcd96)。Python/Node.js、pip install -r requirements.txt、python run_all.py。GLB3種を同梱。旧GLBは比較のみで生成入力にしない。
