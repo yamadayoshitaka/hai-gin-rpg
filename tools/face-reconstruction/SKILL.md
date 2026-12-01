@@ -34,3 +34,8 @@ P28 ZIPおよび単体GLBのraw-byte取得は権限エラー。代替として m
 ## P49 共通多方向・部位別高密度採寸フィット（部分実装）
 p49_dense_fit.py を追加。独立原画から校正済みの可視頂点対応点を入力し、視点・部位別の加重RMSを評価する。正面の顎・エラと側面・上下の拘束を同時に扱える。疎行列のエッジ正則化、面積・面反転検査、悪化候補棄却、入力SHA-256付きチェックポイント、中断再開、候補回数と実レンダー回数の分離を実装。入力NPZは vertices[N,3] (m), faces[F,3], projections[V,2,4] (校正済み正投影), view[K], vertex[K], uv[K,2], region[K] (Unicode), confidence[K] (任意)。実行: python tools/face-reconstruction/p49_dense_fit.py input.npz output --iterations 100。候補上限は100万、実行実績ではない。観測の生成、輪郭対応付け、可視性判定、実レンダリング、自己交差検査、UV/PBR、髪、表情・口腔・音声、GLB書き戻しは未実装。releaseApproved=false固定。
 2026-12-01: P48復元ZIPと3GLB、P47/P39復元ZIPはライブラリに存在するが実行環境へのraw-byte取得が拒否された。シオン実画像の検証は0回、P49 GLB生成なし。P48を変更・削除せず、mainへの統合・デプロイ禁止。ローカル合成2視点/8点テストは成功したが人物外観の検証ではない。原画を既存モデルのレンダーで代替しない。P49正式版は360方向と上下・局所原画、別パーツ、顔面アクション、完全復元を実証してから承認。
+
+
+## P49 方針変更（ユーザー指示）：新規生成の入口
+P48 GLB/ZIPを新規生成の入力条件から外す。P48は比較用に保持。画像1枚を入力とする p49_from_image.py を登録した。既存GLBを読まず、校正済み多方向マスクの符号付き距離場を交差させ、独立メッシュを生成し、複数候補の全方向投影IoUを評価する。候補の悪化を棄却する。依存パッケージ numpy scipy opencv-python-headless scikit-image trimesh。起動: python tools/face-reconstruction/p49_from_image.py input.png work --backend-json '["python","your_view_backend.py"]'。バックエンドは未実装。生成ビュー・マスク・校正・由来・ハッシュを含むviews.jsonが必要。正式モードは水平360方向および上下±30度各8方向を要求する。バックエンドがないときは停止する。
+ローカル合成楕円画像16方向による実行結果：候補5、輪郭描画80、平均IoU97.02%、最低96.00%、3332頂点、6660面、閉曲面。既存GLBなし。人物モデルではない。シオンの正式GLB未生成。多視点AIバックエンド、共通中立顔トポロジ、部位別採寸との統合、UV/PBR、髪、口腔、モーフ、音声、実外観監査が未完了。releaseApproved=false固定。メイン統合・配信・既存資産削除は行わない。
