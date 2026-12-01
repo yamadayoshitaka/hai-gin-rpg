@@ -2,6 +2,11 @@
 name: p71-image-fusion-head-reconstruction
 description: 灰銀のレゾナンス共通頭部生成。元画像から多方向原画・画像融合・メッシュ抽出・単一可視投影・髪の画像融合・揺れ・回帰検証までを再現する製法。
 ---
+# P72 男性主人公・ガランへの展開準備（未生成）
+P71の頭部・眼球・髪の生成コードはシオン固有座標を含む。無変更で別人物に適用しない。P19四方向基準は src/face-reference-p19.mjs。原画ファイル名は男性主人公「黒髪青年の四方向キャラクターシート.png」、ガラン「白銀の戦士ガラン_四方向キャラクターシート.png」。両原画の実体は未取得、P28/P29復元ZIP・旧GLBの実体取得は権限エラー。代替画像の無断採用禁止。
+追加した tools/face-reconstruction/prepare_cast.py は入力画像のSHA256検査、重複人物入力拒否、四方向切出し、P19髪・髭ポリゴンの3倍解像度マスク、目・唇の切出し、採寸座標の保存を行う。Python/Pillow/Node.jsを使用。実行例: python tools/face-reconstruction/prepare_cast.py --inputs reference-sheets --output work/p72 --character all 。--character commander-male / garan で個別再開。再エンコード原画は --allow-reencoded で明示許可するが source_verified=false。入力検査だけの実装で、3倍の立体面数・画像融合・GLB出力を実装したものではない。ローカル合成画像で切出し・8マスク・不一致ハッシュ拒否を検査。実原画検証、2人の生成・外観・表情・髪揺れ・デプロイ未完。シオンP71を変更しない。releaseApproved=false。
+
+---
 # P71 後頭部連続被覆・眼球表面法線修正（2026-12-01）
 復元資産: /RPGゲーム①/P71_shion_batch_scheme.zip（45ファイル、SHA256 40f2b74b7715f831b6128d2e2df0304bd40b909792c97349d702f7a74b93994c）。P70女主人公実髪抽出素材を同梱。python run_all.py --mode full または途中工程 --mode eyes/hair/merge。今回の実行はP70頭部を再利用しfix_eye_winding.pyと--mode hairを実行。全工程の新規単発完走は未検証。
 眼球はP70で内向きだった共有三角形インデックスを反転し、楕円体の解析的外向き法線を設定。左右の非退化面の外向き率100%。元の原画由来UVを維持。片面描画を模擬した正面検査で暗い虹彩・瞳孔領域が左右各5597/5580画素。閉眼7方向の眼球露出0（近似深度検査）。髪は頭皮実表面に沿う連続下地70400三角形、後頭部の過剰な短縮を抑制、ポニーテール結び目を低くし近づける。法線属性を明示、粗さ.68、6メッシュ・10ボーン・4揺れクリップ。背面指定帯域の露出33919→0画素、斜め後方は各357画素残存。REVIEW 695835三角形、65828280バイト、37メッシュ・21クリップ。新原画target_P71.pngを目標として保存（自動採寸・投影は未実施）。外観、実機表示、揺れ時衝突、実音声同期は未承認。releaseApproved=false。本編置換なし。
