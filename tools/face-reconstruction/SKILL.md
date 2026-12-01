@@ -2,10 +2,10 @@
 name: p71-image-fusion-head-reconstruction
 description: 灰銀のレゾナンス共通頭部生成。元画像から多方向原画・画像融合・メッシュ抽出・単一可視投影・髪の画像融合・揺れ・回帰検証までを再現する製法。
 ---
-# P72 男性主人公・ガランへの展開準備（未生成）
-P71の頭部・眼球・髪の生成コードはシオン固有座標を含む。無変更で別人物に適用しない。P19四方向基準は src/face-reference-p19.mjs。原画ファイル名は男性主人公「黒髪青年の四方向キャラクターシート.png」、ガラン「白銀の戦士ガラン_四方向キャラクターシート.png」。両原画の実体は未取得、P28/P29復元ZIP・旧GLBの実体取得は権限エラー。代替画像の無断採用禁止。
-追加した tools/face-reconstruction/prepare_cast.py は入力画像のSHA256検査、重複人物入力拒否、四方向切出し、P19髪・髭ポリゴンの3倍解像度マスク、目・唇の切出し、採寸座標の保存を行う。Python/Pillow/Node.jsを使用。実行例: python tools/face-reconstruction/prepare_cast.py --inputs reference-sheets --output work/p72 --character all 。--character commander-male / garan で個別再開。再エンコード原画は --allow-reencoded で明示許可するが source_verified=false。入力検査だけの実装で、3倍の立体面数・画像融合・GLB出力を実装したものではない。ローカル合成画像で切出し・8マスク・不一致ハッシュ拒否を検査。実原画検証、2人の生成・外観・表情・髪揺れ・デプロイ未完。シオンP71を変更しない。releaseApproved=false。
-
+# P72 男性主人公・ガラン新規原画再構成（REVIEW／2026-12-01）
+新規AI原画 P72_reference.png（各人物 正面・片側面・背面・髪なし正面）から個別に手動採寸・髪/髭マスク作成。P71眼球・まぶた・表情・視線・髪リグコードを再利用したがシオンの顔・髪形状・テクスチャは不使用。1.65mmボクセルの三方向マスク融合、断面拘束、髪の面単位単一視点UV投影。男性主人公583965三角形/37メッシュ/24クリップ、ガラン583440/41/24。各14顔モーフ、10髪ボーン、7髪揺れクリップ、ガラン髭4部位・14モーフ追従。全8 GLB構造検査成功、眼球非退化面の外向き100%。内部水平8方向・上下推定2方向をレンダー、形状再構成と投影2回補正。髪側面継ぎ目・頭頂突起・髭板状感・短い法線残存。FF15級未達、releaseApproved=false。女主人公GLB取得と材質確認は実施、実物毛束構造転用は未実施。実音声同期・瞬き露出厳密検査・動的貫通・Android最適化未完。原画にない視点は推定。正式ゲームモデルは変更しない。
+復元ZIP P72_cast_review_restore.zip（68ファイル、5695395 bytes、SHA256 87e1a8ce5f892111d4a8be32fea08ee4969dd94ea257cedbdc965978d4424c0c）。Python: pip install -r requirements-p72.txt; python run_p72.py --character all --mode full --skip-renders。--character commander-male / garan、--mode head/eyes/hair/beard/expression/merge/audit。一部経路は共有工程を再生成、厳密な独立パーツ実行ではない。ZIP展開後の再生成は時間制限で中断後、髭統合と監査を個別実行し復元成功。原画生成は外部。生成コード一式はZIP内。GitHubは製法・監査登録のみ。GLBビューアー glb-viewer.html?v=1.2。
+ 
 ---
 # P71 後頭部連続被覆・眼球表面法線修正（2026-12-01）
 復元資産: /RPGゲーム①/P71_shion_batch_scheme.zip（45ファイル、SHA256 40f2b74b7715f831b6128d2e2df0304bd40b909792c97349d702f7a74b93994c）。P70女主人公実髪抽出素材を同梱。python run_all.py --mode full または途中工程 --mode eyes/hair/merge。今回の実行はP70頭部を再利用しfix_eye_winding.pyと--mode hairを実行。全工程の新規単発完走は未検証。
