@@ -13,7 +13,7 @@ FACE_DELTA = frozenset({
 def face_only(paths):
     return "glb-viewer.html" in paths and set(paths) <= FACE_DELTA
 def studio_only(paths):
-    return bool(paths) and all(PATTERN.fullmatch(p) for p in paths)
+    return bool(paths) and all(PATTERN.fullmatch(p) or p in {"face-reconstruction-scheme.html", "tools/face-reconstruction/SKILL.md"} for p in paths)
 if __name__ == "__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--self-test":
         assert studio_only(["body-action-studio.html","assets/equipment-studio/chest.glb"])
@@ -28,6 +28,8 @@ if __name__ == "__main__":
         assert face_only(list(FACE_DELTA))
         assert not face_only(list(FACE_DELTA)+["body-action-studio.html"])
         assert not face_only(["src/hero-master-v781.js"])
+        assert studio_only(["face-reconstruction-scheme.html","tools/face-reconstruction/SKILL.md"])
+        assert not studio_only(["tools/face-reconstruction/unknown.py"])
         assert not studio_only([])
         print("PASS studio scope")
     else:
