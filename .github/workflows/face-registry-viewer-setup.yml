@@ -1,0 +1,74 @@
+name: Face viewer registry one-time setup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/face-registry-viewer-setup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Restore last verified public Pages baseline only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/registry-base
+          gh run download 46908423262 -n github-pages-p130-delta -D /tmp/registry-base
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          curl -fsSL --retry 3 -H 'Cache-Control: no-cache' "$root/glb-viewer.html?verify=$GITHUB_SHA" -o /tmp/registry-live-viewer.html
+          curl -fsSL --retry 3 -H 'Cache-Control: no-cache' "$root/release.json?verify=$GITHUB_SHA" -o /tmp/registry-live-release.json
+          python3 scripts/face-registry-viewer-delta.py /tmp/registry-base/artifact.tar
+          rm -rf /tmp/registry-base
+      - name: Test actual published candidate with Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8791 --bind 127.0.0.1 --directory pages-dist >/tmp/p130-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/face-registry-viewer.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registry-viewer-browser-qa
+          path: registry-viewer-qa/
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-face-registry
+          path: pages-dist
+      - name: Deploy isolated face viewer
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-face-registry
+      - name: Verify deployed viewer exact bytes
+        run: |
+          set -euo pipefail
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 60 "$root/glb-viewer-v4.24.html?verify=$GITHUB_SHA-$attempt" -o /tmp/registry-viewer-public.html &&
+               cmp -s /tmp/registry-viewer-public.html pages-dist/glb-viewer.html &&
+               curl -fsSL --max-time 60 "$root/glb-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/registry-viewer-current.html &&
+               cmp -s /tmp/registry-viewer-current.html pages-dist/glb-viewer.html; then
+              echo 'PASS public registry-compatible viewer'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

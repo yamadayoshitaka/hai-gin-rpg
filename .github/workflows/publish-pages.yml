@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: ${{ !contains(github.event.head_commit.message || '', '[p129-isolated-delta]') && !contains(github.event.head_commit.message || '', '[p130-isolated-delta]') }}
+    if: ${{ !contains(github.event.head_commit.message || '', '[p129-isolated-delta]') && !contains(github.event.head_commit.message || '', '[p130-isolated-delta]') && !contains(github.event.head_commit.message || '', '[face-registry-setup]') }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
