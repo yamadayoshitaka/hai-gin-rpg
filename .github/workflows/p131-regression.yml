@@ -58,7 +58,7 @@ jobs:
               assert name in gm
           print('PASS exact facial positions and all 15 animation clips; localized changes only')
           PY
-          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import bpy; bpy.ops.import_scene.gltf(filepath='output/Shion_P131_REVIEW.glb'); m=[o for o in bpy.context.scene.objects if o.type=='MESH']; assert len(m)==49, len(m); print('PASS Blender GLB reimport:',len(m),'meshes')"
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath='output/Shion_P131_REVIEW.glb'); m=[o for o in bpy.context.scene.objects if o.type=='MESH']; assert len(m)==49, len(m); print('PASS Blender GLB reimport:',len(m),'meshes')"
       - name: Publish only verified GLB
         run: |
           gh release view p131-viewer-review --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create p131-viewer-review --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Shion P131 REVIEW" --notes "P130 localized ear, sideburn, nape and hair gap regression. GLB only. Visual approval pending." --prerelease
