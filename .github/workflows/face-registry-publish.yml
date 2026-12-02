@@ -1,0 +1,81 @@
+name: Register face GLB without Pages deploy
+on:
+  push:
+    branches: [face-viewer-registry]
+    paths: ['face-registry-request.json','.github/workflows/face-registry-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: face-viewer-registry
+  cancel-in-progress: false
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: face-viewer-registry
+      - name: Import release GLB and validate
+        run: |
+          python3 - <<'PY'
+          import json,struct,re,hashlib,subprocess,os
+          from pathlib import Path
+          req=json.loads(Path('face-registry-request.json').read_text())
+          c,v,t,a,h=(req[x] for x in ('character','version','tag','asset','sha256'))
+          assert re.fullmatch(r'[a-z][a-z0-9-]{0,63}',c)
+          assert re.fullmatch(r'P[0-9]+(?:[.-][A-Za-z0-9]+)?',v)
+          assert re.fullmatch(r'[a-zA-Z0-9._-]+',t)
+          assert re.fullmatch(r'[a-zA-Z0-9._-]+\.glb',a)
+          assert re.fullmatch(r'[0-9a-f]{64}',h)
+          dest=Path('face-registry/models')/c;dest.mkdir(parents=True,exist_ok=True)
+          tmp=Path('/tmp/face-registry-input');tmp.mkdir(exist_ok=True)
+          subprocess.run(['gh','release','download',t,'--repo',os.environ['GITHUB_REPOSITORY'],'--pattern',a,'--dir',str(tmp),'--clobber'],check=True)
+          raw=(tmp/a).read_bytes()
+          assert 20<len(raw)<100_000_000
+          assert hashlib.sha256(raw).hexdigest()==h
+          assert raw[:4]==b'glTF' and struct.unpack_from('<II',raw,4)==(2,len(raw))
+          n=struct.unpack_from('<I',raw,12)[0]
+          g=json.loads(raw[20:20+n]);assert len(g.get('meshes',[]))>0
+          assert all('uri' not in b for b in g.get('buffers',[])), 'external buffers forbidden'
+          assert all('uri' not in b or b['uri'].startswith('data:') for b in g.get('images',[])), 'external images forbidden'
+          path=dest/'review.glb';path.write_bytes(raw)
+          manifest=Path('face-registry/manifest.json')
+          m=json.loads(manifest.read_text()) if manifest.exists() else {'schema':1,'characters':{}}
+          assert m['schema']==1
+          m['characters'][c]={'version':v,'path':str(path),'bytes':len(raw),'sha256':h,'filename':a,'meshes':len(g['meshes']),'animations':len(g.get('animations',[])),'releaseApproved':False}
+          manifest.write_text(json.dumps(m,indent=2,sort_keys=True)+'\n')
+          print('REGISTER',c,v,len(raw),h)
+          PY
+      - name: Commit registry and GLB only (no Pages)
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add face-registry/
+          if ! git diff --cached --quiet; then
+            git commit -m "Register verified face-review GLB"
+            git push origin HEAD:face-viewer-registry
+          fi
+          git rev-parse HEAD
+      - name: Confirm raw model delivery
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,subprocess,time
+          from pathlib import Path
+          m=json.loads(Path('face-registry/manifest.json').read_text())
+          req=json.loads(Path('face-registry-request.json').read_text())
+          r=m['characters'][req['character']]
+          head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          base='https://raw.githubusercontent.com/yamadayoshitaka/hai-gin-rpg/'
+          url=base+head+'/'+r['path']
+          for i in range(8):
+              p=subprocess.run(['curl','-fsSL','--max-time','60','-H','Origin: https://yamadayoshitaka.github.io','-D','/tmp/face-headers',url,'-o','/tmp/face-public'])
+              if p.returncode==0 and hashlib.sha256(Path('/tmp/face-public').read_bytes()).hexdigest()==r['sha256']:
+                  assert 'access-control-allow-origin: *' in Path('/tmp/face-headers').read_text().lower()
+                  print('PASS raw CORS and GLB SHA256');break
+              time.sleep(3)
+          else:raise RuntimeError('raw delivery not verified')
+          PY
