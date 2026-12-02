@@ -1,0 +1,72 @@
+name: P131 Shion ear and hair regression GLB only
+on:
+  push:
+    branches: [p131-shion-ear-nape-regression]
+    paths: ['.github/workflows/p131-regression.yml','tools/face-reconstruction/p131_regression.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p131-shion-regression
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore verified P130 GLB
+        run: |
+          mkdir -p input output
+          gh release download p130-viewer-review --repo "$GITHUB_REPOSITORY" --pattern Shion_P130_REVIEW.glb --dir input
+          echo '6d4c24c9b576c7d38d94e26b58784e6eeb4387dd3db5446d4bfa9c10fe5fac73  input/Shion_P130_REVIEW.glb' | sha256sum -c -
+      - name: Install Blender and NumPy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import bpy,numpy; print(bpy.app.version_string,numpy.__version__)"
+      - name: Apply P131 local regression
+        run: blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p131_regression.py -- input/Shion_P130_REVIEW.glb output
+      - name: Validate GLB binary and preserve facial animation
+        run: |
+          python3 - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          def read(path):
+              b=Path(path).read_bytes()
+              assert b[:4]==b'glTF' and len(b)==struct.unpack_from('<I',b,8)[0]
+              n=struct.unpack_from('<I',b,12)[0]
+              return json.loads(b[20:20+n]),b[28+n:]
+          a,ab=read('input/Shion_P130_REVIEW.glb')
+          g,gb=read('output/Shion_P131_REVIEW.glb')
+          assert gb[:len(ab)]==ab
+          assert a['animations']==g['animations'] and len(g['animations'])==15
+          def meshes(g):
+              return {n['name']:g['meshes'][n['mesh']] for n in g['nodes'] if 'mesh' in n}
+          am,gm=meshes(a),meshes(g)
+          for name,m in am.items():
+              assert name in gm
+              old=m['primitives'][0];new=gm[name]['primitives'][0]
+              assert old.get('targets')==new.get('targets'),name
+              if name not in ('ear_L','ear_R','hair_scalp_cap','head_skin'):
+                  assert old==new,name
+              if name=='head_skin':
+                  assert old['attributes']['POSITION']==new['attributes']['POSITION']
+          for name in ('hair_sideburn_L','hair_sideburn_R','hair_nape_detail_L','hair_nape_detail_R','hair_back_fill','hair_crown_fill'):
+              assert name in gm
+          print('PASS exact facial positions and all 15 animation clips; localized changes only')
+          PY
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import bpy; bpy.ops.import_scene.gltf(filepath='output/Shion_P131_REVIEW.glb'); m=[o for o in bpy.context.scene.objects if o.type=='MESH']; assert len(m)==49, len(m); print('PASS Blender GLB reimport:',len(m),'meshes')"
+      - name: Publish only verified GLB
+        run: |
+          gh release view p131-viewer-review --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create p131-viewer-review --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Shion P131 REVIEW" --notes "P130 localized ear, sideburn, nape and hair gap regression. GLB only. Visual approval pending." --prerelease
+          gh release upload p131-viewer-review --repo "$GITHUB_REPOSITORY" output/Shion_P131_REVIEW.glb --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P131-regression
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
