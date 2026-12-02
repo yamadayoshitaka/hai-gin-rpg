@@ -1,0 +1,15 @@
+{
+  "characters": {
+    "shion": {
+      "animations": 15,
+      "bytes": 48544704,
+      "filename": "Shion_P130_REVIEW.glb",
+      "meshes": 43,
+      "path": "face-registry/models/shion/review.glb",
+      "releaseApproved": false,
+      "sha256": "6d4c24c9b576c7d38d94e26b58784e6eeb4387dd3db5446d4bfa9c10fe5fac73",
+      "version": "P130"
+    }
+  },
+  "schema": 1
+}
