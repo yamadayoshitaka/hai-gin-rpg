@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const page=await browser.newPage({viewport:{width:820,height:760},acceptDownloads:true});
  await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',route=>route.fulfill({path:path.resolve('node_modules/three',new URL(route.request().url()).pathname.split('/npm/three@0.160.1/')[1]),contentType:'application/javascript',headers:{'access-control-allow-origin':'*'}}));
- await page.goto('http://127.0.0.1:8791/glb-viewer.html',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:8791/glb-viewer.html?legacyCast=1',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__glbViewerReady&&document.querySelector('#castFace')?.options.length===23);
  await page.click('#candidateMale');await page.waitForFunction(()=>document.querySelector('#batchStatus')?.textContent.includes('P19生成停止'));
  const source=await page.evaluate(async()=>{

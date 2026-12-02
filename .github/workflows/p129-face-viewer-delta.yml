@@ -1,0 +1,75 @@
+name: P129 Shion face viewer isolated delta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p129-face-viewer-delta.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Restore last verified public Pages baseline only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/p129-base
+          gh run download 46608623497 -n github-pages-46608623497-1 -D /tmp/p129-base
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          curl -fsSL --retry 3 -H 'Cache-Control: no-cache' "$root/glb-viewer.html?verify=$GITHUB_SHA" -o /tmp/p129-live-viewer.html
+          curl -fsSL --retry 3 -H 'Cache-Control: no-cache' "$root/release.json?verify=$GITHUB_SHA" -o /tmp/p129-live-release.json
+          python3 scripts/p129-isolated-viewer-delta.py /tmp/p129-base/artifact.tar
+          rm -rf /tmp/p129-base
+          bash scripts/stage-p129-face-review.sh pages-dist
+      - name: Test actual published candidate with Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8791 --bind 127.0.0.1 --directory pages-dist >/tmp/p129-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/p129-shared-viewer.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p129-viewer-browser-qa
+          path: p129-viewer-qa/
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-p129-delta
+          path: pages-dist
+      - name: Deploy isolated face viewer
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-p129-delta
+      - name: Verify deployed GLB and viewer exact bytes
+        run: |
+          set -euo pipefail
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 60 "$root/glb-viewer-v4.22.html?verify=$GITHUB_SHA-$attempt" -o /tmp/p129-viewer-public.html &&
+               cmp -s /tmp/p129-viewer-public.html pages-dist/glb-viewer.html &&
+               curl -fsSL --max-time 120 "$root/assets/face-review/p129/Shion_P129_REVIEW.glb?verify=$GITHUB_SHA-$attempt" -o /tmp/p129-public.glb &&
+               echo '4fbdd0dc95bacb5f700837552686fe462d8c92d40cada7691e105c8db0ccd913  /tmp/p129-public.glb' | sha256sum -c -; then
+              echo 'PASS public Shion P129 viewer and exact GLB'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

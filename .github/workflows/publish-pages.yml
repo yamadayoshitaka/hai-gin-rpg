@@ -21,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    if: ${{ !contains(github.event.head_commit.message || '', '[p129-isolated-delta]') }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -471,6 +472,11 @@ jobs:
           while IFS= read -r p; do
             case "$p" in src/*.js|src/*.mjs|assets/equipment-studio/*.glb) cmp "$p" "pages-dist/$p";; esac
           done < /tmp/pages-changed-paths
+      - name: Stage pinned P129 shared face review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/stage-p129-face-review.sh pages-dist
       - name: Stamp GLB viewer and stage a version-specific cache-bypass route
         shell: bash
         run: |
