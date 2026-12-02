@@ -1,0 +1,42 @@
+name: P129 publish immutable review assets
+on:
+  push:
+    branches: [p129-blender-groom-review]
+    paths: ['.github/workflows/p129-publish-review.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: P129-blender-review
+          run-id: 46895336097
+          github-token: ${{ github.token }}
+          path: review
+      - name: Verify exact successful Blender output
+        run: |
+          cd review
+          echo '4fbdd0dc95bacb5f700837552686fe462d8c92d40cada7691e105c8db0ccd913  Shion_P129_REVIEW.glb' | sha256sum -c -
+          echo 'eae4b0b8154fa465181a508df205a8a45df75df02f14dc3a3369b49c4efe78cf  Shion_P129_BALD.glb' | sha256sum -c -
+          echo 'aaf2c5eb647b5f0bd88a240a1254e13d32966875c48b950b00f85eba76ac5e9a  Shion_P129_HAIR.glb' | sha256sum -c -
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          b=Path('Shion_P129_REVIEW.glb').read_bytes()
+          assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+          n=struct.unpack_from('<I',b,12)[0]
+          g=json.loads(b[20:20+n])
+          assert len(g['meshes'])==42 and len(g['animations'])==15
+          assert any('hair_ponytail'==m['name'] for m in g['meshes'])
+          assert json.loads(Path('audit.json').read_text())['releaseApproved'] is False
+          PY
+      - name: Publish review assets (not game production)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view p129-viewer-review --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create p129-viewer-review --repo "$GITHUB_REPOSITORY" --target faee3de1e1af9bc58ebafaa83634fafc7c3c18f1 --title "Shion P129 Blender REVIEW" --notes "Exact Blender run 46895336097. Face viewer only; appearance not approved." --prerelease
+          gh release upload p129-viewer-review --repo "$GITHUB_REPOSITORY" review/Shion_P129_REVIEW.glb review/Shion_P129_BALD.glb review/Shion_P129_HAIR.glb review/audit.json review/SHA256SUMS review/REVIEW_*.jpg --clobber
