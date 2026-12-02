@@ -3,7 +3,9 @@ import bpy, numpy as np, math, struct, json, hashlib, sys
 from pathlib import Path
 from mathutils import Vector
 from mathutils.kdtree import KDTree
-from math import sin, cos, pi
+from math import pi
+# NumPy ufuncs accept scalar and vector coordinates.
+sin, cos = np.sin, np.cos
 args=sys.argv[sys.argv.index('--')+1:]
 src=Path(args[0]); out=Path(args[1]);out.mkdir(parents=True,exist_ok=True)
 expected='df994313d562d522acb5e0f3ce2b6ca80f517f2ff15115aabd077a43ab6e2e40'
@@ -144,7 +146,7 @@ for name,locks in groups.items():
  i=mesh(name,np.concatenate(vs),np.concatenate(fs),np.concatenate(cs),sway=name=='hair_ponytail');counts[name]=len(locks)
  if name=='hair_ponytail':tail=i
 # Ring accessory at the tie, not another flat painted strip.
-a=np.linspace(0,2*pi,64,endpoint=False);v=np.concatenate([np.c_[.012*cos(a),np.full(len(a),y),-.105+.010*sin(a)] for y in (.130,.138)])
+a=np.linspace(0,2*pi,64,endpoint=False);v=np.concatenate([np.c_[.012*np.cos(a),np.full(len(a),y),-.105+.010*np.sin(a)] for y in (.130,.138)])
 f=np.array([(i,(i+1)%64,i+64) for i in range(64)]+[((i+1)%64,(i+1)%64+64,i+64) for i in range(64)])
 mesh('hair_tie',v,f,np.tile(srgb(np.array([.20,.17,.13])),(len(v),1)))
 # The existing face animations remain unchanged; replace only old hair-sway channels.
@@ -167,4 +169,4 @@ def save(var,active):
  return {'bytes':p.stat().st_size,'meshes':len(used),'animations':len(h['animations']),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
 active=root['children'];results={'REVIEW':save('REVIEW',active),'BALD':save('BALD',[i for i in active if i not in newnodes]),'HAIR':save('HAIR',newnodes)}
 (out/'audit.json').write_text(json.dumps({'blender':bpy.app.version_string,'input_sha256':expected,'jaw_max_mm':jaw_mm,'ear_max_mm':ear_mm,'guide_counts':counts,'facial_morph_accessors_preserved':True,'assets':results,'releaseApproved':False,'limitations':'Manual guide design, not calibrated multiview reconstruction. Ear is local relief only; continuous collision and appearance unapproved.'},indent=2))
-print(results)
+print(results, flush=True)
