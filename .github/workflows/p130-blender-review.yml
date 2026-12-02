@@ -1,0 +1,89 @@
+name: P130 Blender hair ear jaw REVIEW
+on:
+  push:
+    branches: [p130-blender-groom-flow-review]
+    paths:
+      - 'tools/face-reconstruction/p130_*.py'
+      - '.github/workflows/p130-blender-review.yml'
+      - 'assets/face-reconstruction/Shion_P128_REVIEW.glb'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: p130-blender-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and software display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb libgl1-mesa-dri python3-numpy
+          blender --version
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import numpy; print('NumPy available:', numpy.__version__)"
+          python3 -m py_compile tools/face-reconstruction/p130_*.py
+      - name: Test native Blender curve-to-mesh
+        run: |
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import bpy; c=bpy.data.curves.new('test','CURVE'); c.dimensions='3D'; c.bevel_depth=.01; s=c.splines.new('POLY'); s.points.add(1); s.points[0].co=(0,0,0,1); s.points[1].co=(0,0,1,1); o=bpy.data.objects.new('test',c); bpy.context.collection.objects.link(o); e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()); m=e.to_mesh(); assert len(m.vertices)>2; print('Blender curve mesh smoke test passed',len(m.vertices)); e.to_mesh_clear()"
+      - name: Restore exact P128 input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input output
+          if test -f assets/face-reconstruction/Shion_P128_REVIEW.glb; then
+            cp assets/face-reconstruction/Shion_P128_REVIEW.glb input/
+          else
+            gh release download p128-input --repo "$GITHUB_REPOSITORY" --pattern Shion_P128_REVIEW.glb --dir input
+          fi
+          echo 'df994313d562d522acb5e0f3ce2b6ca80f517f2ff15115aabd077a43ab6e2e40  input/Shion_P128_REVIEW.glb' | sha256sum -c -
+      - name: Generate review GLBs using Blender
+        run: blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p130_blender_groom.py -- input/Shion_P128_REVIEW.glb output
+      - name: Check protected face morphs and assembled hair
+        run: |
+          python3 - <<'PY'
+          import json,struct
+          from pathlib import Path
+          def load(path):
+              b=Path(path).read_bytes()
+              assert b[:4]==b'glTF' and len(b)==struct.unpack_from('<I',b,8)[0]
+              n=struct.unpack_from('<I',b,12)[0]
+              return json.loads(b[20:20+n]),b[28+n:]
+          a,ab=load('input/Shion_P128_REVIEW.glb')
+          g,gb=load('output/Shion_P130_REVIEW.glb')
+          assert gb[:a['buffers'][0]['byteLength']]==ab[:a['buffers'][0]['byteLength']], 'source facial buffer modified'
+          def meshes(g):
+              return {n['name']:g['meshes'][n['mesh']] for n in g['nodes'] if 'mesh' in n}
+          am,gm=meshes(a),meshes(g)
+          for name,m in am.items():
+              if name.startswith('hair_'): continue
+              assert name in gm
+              assert m['primitives'][0].get('targets')==gm[name]['primitives'][0].get('targets'),name
+              if name not in ('head_skin','ear_L','ear_R'):
+                  assert m['primitives'][0]['attributes']==gm[name]['primitives'][0]['attributes'],name
+          assert 'hair_nape_sweep' in gm and 'hair_ponytail' in gm
+          audit=json.loads(Path('output/audit.json').read_text())
+          assert -.11<audit['tie_surface_z']<-.075
+          assert audit['releaseApproved'] is False
+          print('PASS facial buffers, facial morph accessors, nape and ponytail parts')
+          PY
+      - name: Render actual exported GLBs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p130_render.py -- output
+      - name: Archive reproducible review
+        run: |
+          cp tools/face-reconstruction/p130_*.py output/
+          cp input/Shion_P128_REVIEW.glb output/
+          test -s output/Shion_P130_REVIEW.glb
+          test -s output/REVIEW_0.jpg
+          (cd output && sha256sum Shion_P130_*.glb > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P130-blender-review
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
