@@ -111,7 +111,7 @@ for sign in (-1,1):
  for j in range(21):
   x0=sign*(.009+.0016*j);x1=sign*(.017+.0023*j)
   end=.172-.027*(j/20)**1.4+rng.uniform(-.005,.005)
-  yy=.250+(end-.250)*t;xx=x0+(x1-x0)*t+sign*.005*sin(pi*t)
+  yy=.250+(end-.250)*t;xx=x0+(x1-x0)*t+sign*.005*np.sin(pi*t)
   path=[face(float(x),float(y),.0055+.003*sin(pi*s)) for x,y,s in zip(xx,yy,t)]
   strand('hair_fringe_L' if sign<0 else 'hair_fringe_R',path,rng.uniform(.65,1.1))
  for j in range(7):
@@ -121,9 +121,9 @@ for sign in (-1,1):
 # Tie and separately modeled tapered elliptical ponytail; strands continue from root.
 for j in range(78):
  a=j*2.399963;rad=math.sqrt((j+.5)/78);length=rng.uniform(.156,.191)
- yy=.135-length*t;spread=1+.55*sin(pi*t)
+ yy=.135-length*t;spread=1+.55*np.sin(pi*t)
  xx=rad*.009*cos(a)*spread*(1-t**3)+.009*t*t
- zz=-.105-.023*sin(pi*t*.72)+rad*.008*sin(a)*spread*(1-t**3)
+ zz=-.105-.023*np.sin(pi*t*.72)+rad*.008*sin(a)*spread*(1-t**3)
  strand('hair_ponytail',np.c_[xx,yy,zz],rng.uniform(.65,1.13))
 # Evaluate Blender actual bevel meshes. Assign subtle directional color variation per spline object.
 counts={};tail=None
@@ -148,7 +148,7 @@ a=np.linspace(0,2*pi,64,endpoint=False);v=np.concatenate([np.c_[.012*cos(a),np.f
 f=np.array([(i,(i+1)%64,i+64) for i in range(64)]+[((i+1)%64,(i+1)%64+64,i+64) for i in range(64)])
 mesh('hair_tie',v,f,np.tile(srgb(np.array([.20,.17,.13])),(len(v),1)))
 # The existing face animations remain unchanged; replace only old hair-sway channels.
-ti=append(np.array([0,.4,.8,1.2,1.6]),'SCALAR',limits=True);oi=append(np.array([0,0,1,0,0,0,0,1,0,0]),'SCALAR')
+ti=append(np.array([0,.4,.8,1.2,1.6]),'SCALAR',limits=True);g['bufferViews'][g['accessors'][ti]['bufferView']].pop('target',None);oi=append(np.array([0,0,1,0,0,0,0,1,0,0]),'SCALAR');g['bufferViews'][g['accessors'][oi]['bufferView']].pop('target',None)
 g['animations'].append({'name':'Hair_sway','samplers':[{'input':ti,'output':oi,'interpolation':'LINEAR'}],'channels':[{'sampler':0,'target':{'node':tail,'path':'weights'}}]})
 g['asset']['generator']='P129 Blender curve bevel review'
 # Select active nodes per variant, preserving original node indices and animation bindings.
