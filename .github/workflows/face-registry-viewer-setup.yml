@@ -2,7 +2,7 @@ name: Face viewer registry one-time setup
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/face-registry-viewer-setup.yml']
+    paths: ['.github/workflows/face-registry-viewer-setup.yml','qa/face-registry-viewer.cjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
           curl -fsSL --retry 3 -H 'Cache-Control: no-cache' "$root/release.json?verify=$GITHUB_SHA" -o /tmp/registry-live-release.json
           python3 scripts/face-registry-viewer-delta.py /tmp/registry-base/artifact.tar
           rm -rf /tmp/registry-base
-      - name: Test actual published candidate with Chromium
+      - name: Test actual published candidate with Chromium (registry label and diagnostics fixed)
         run: |
           npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
           npx playwright install --with-deps chromium

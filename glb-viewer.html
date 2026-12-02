@@ -146,12 +146,13 @@ const REGISTRY_RAW='https://raw.githubusercontent.com/'+REGISTRY_REPO+'/';
 const registryFallback={shion:{version:'P130',path:'./assets/face-review/p130/Shion_P130_REVIEW.glb',bytes:48544704,sha256:'6d4c24c9b576c7d38d94e26b58784e6eeb4387dd3db5446d4bfa9c10fe5fac73',filename:'Shion_P130_REVIEW.glb',meshes:43,animations:15,releaseApproved:false}};
 let registryEntries={...registryFallback},registryRef='',registryTask=null;
 const registryCache=new Map();
+const faceLabel=id=>HERO_MASTER_CAST[id]?.label||CAST_WARDROBES[id]?.label||id;
 const legacyCast=()=>new URLSearchParams(location.search).get('legacyCast')==='1';
 const sharedFace=id=>!legacyCast()&&Object.hasOwn(registryEntries,id);
 const registryKey=id=>'review:'+id+':'+registryEntries[id].version+':'+registryEntries[id].sha256.slice(0,12);
 async function checkedFetch(url,timeout=15000){
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);
- try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return r}finally{clearTimeout(timer)}
+ try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r}finally{clearTimeout(timer)}
 }
 async function refreshFaceRegistry(force=false){
  if(legacyCast()){$('faceRegistryStatus').textContent='端末内の旧登録を優先';return}
@@ -168,8 +169,8 @@ async function refreshFaceRegistry(force=false){
     checked[id]={...e,url:REGISTRY_RAW+rev+'/'+e.path};
    }
    registryEntries=checked;registryRef=rev;
-   $('faceRegistryStatus').textContent='共有台帳: '+Object.entries(checked).map(([id,e])=>(CAST_WARDROBES[id]?.label||id)+' '+e.version).join(' / ')+' （'+rev.slice(0,8)+'）';
-  }catch(e){$('faceRegistryStatus').textContent='共有台帳を取得できません。確認済みの登録モデルを維持：'+e.message}
+   $('faceRegistryStatus').textContent='共有台帳: '+Object.entries(checked).map(([id,e])=>faceLabel(id)+' '+e.version).join(' / ')+' （'+rev.slice(0,8)+'）';
+  }catch(e){console.error('face registry fetch failed',e);$('faceRegistryStatus').textContent='共有台帳を取得できません。確認済みの登録モデルを維持：'+e.message}
  })();
  await registryTask;
 }
@@ -181,12 +182,12 @@ async function publishedFace(id){
   const bytes=await blob.arrayBuffer();validate(bytes);
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
   if(digest!==e.sha256)throw Error('GLB SHA256不一致');
-  return {id:key,castId:id,name:(CAST_WARDROBES[id]?.label||id)+' '+e.version+' REVIEW.glb',blob,base:'',saved:false,masterSource:e.filename,masterRevision:e.version,batchRevision:e.version,independentCandidate:true,validation:{...e,releaseApproved:false,registryRef,sha256:digest}};
+  return {id:key,castId:id,name:faceLabel(id)+' '+e.version+' REVIEW.glb',blob,base:'',saved:false,masterSource:e.filename,masterRevision:e.version,batchRevision:e.version,independentCandidate:true,validation:{...e,releaseApproved:false,registryRef,sha256:digest}};
  })().catch(err=>{registryCache.delete(key);throw err}));
  return registryCache.get(key);
 }
 async function loadPublishedFace(id){
- msg((CAST_WARDROBES[id]?.label||id)+' 専用GLB取得中…');const r=await publishedFace(id);
+ msg(faceLabel(id)+' 専用GLB取得中…');const r=await publishedFace(id);
  for(const [k,old] of records)if(k!==r.id&&old.castId===id&&k.startsWith('review:')&&!old.saved)records.delete(k);
  records.set(r.id,r);$('castFace').value=id;refresh();await load(r.id);
  if(window.__glbViewerLoadError||current!==r.id)throw Error(window.__glbViewerLoadError||'GLB表示中断');
