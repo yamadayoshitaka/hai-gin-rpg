@@ -1,0 +1,60 @@
+name: P129 Blender hair ear jaw REVIEW
+on:
+  push:
+    branches: [p129-blender-groom-review]
+    paths:
+      - 'tools/face-reconstruction/p129_*.py'
+      - '.github/workflows/p129-blender-review.yml'
+      - 'assets/face-reconstruction/Shion_P128_REVIEW.glb'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: p129-blender-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and software display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb libgl1-mesa-dri
+          blender --version
+          python3 -m py_compile tools/face-reconstruction/p129_*.py
+      - name: Test native Blender curve-to-mesh
+        run: |
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy; c=bpy.data.curves.new('test','CURVE'); c.dimensions='3D'; c.bevel_depth=.01; s=c.splines.new('POLY'); s.points.add(1); s.points[0].co=(0,0,0,1); s.points[1].co=(0,0,1,1); o=bpy.data.objects.new('test',c); bpy.context.collection.objects.link(o); e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()); m=e.to_mesh(); assert len(m.vertices)>2; print('Blender curve mesh smoke test passed',len(m.vertices)); e.to_mesh_clear()"
+      - name: Restore exact P128 input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input output
+          if test -f assets/face-reconstruction/Shion_P128_REVIEW.glb; then
+            cp assets/face-reconstruction/Shion_P128_REVIEW.glb input/
+          else
+            gh release download p128-input --repo "$GITHUB_REPOSITORY" --pattern Shion_P128_REVIEW.glb --dir input
+          fi
+          echo 'df994313d562d522acb5e0f3ce2b6ca80f517f2ff15115aabd077a43ab6e2e40  input/Shion_P128_REVIEW.glb' | sha256sum -c -
+      - name: Generate review GLBs using Blender
+        run: blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p129_blender_groom.py -- input/Shion_P128_REVIEW.glb output
+      - name: Render actual exported GLBs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p129_render.py -- output
+      - name: Archive reproducible review
+        run: |
+          cp tools/face-reconstruction/p129_*.py output/
+          cp input/Shion_P128_REVIEW.glb output/
+          test -s output/Shion_P129_REVIEW.glb
+          test -s output/REVIEW_0.jpg
+          (cd output && sha256sum Shion_P129_*.glb > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P129-blender-review
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
