@@ -33,7 +33,7 @@ jobs:
           curl -fsSL --retry 3 -H 'Cache-Control: no-cache' "$root/release.json?verify=$GITHUB_SHA" -o /tmp/registry-live-release.json
           python3 scripts/face-registry-viewer-delta.py /tmp/registry-base/artifact.tar
           rm -rf /tmp/registry-base
-      - name: Test actual published candidate with Chromium (canonical name, diagnostics, P131)
+      - name: Test actual P131 with deterministic single-frame WebGL and exact download
         run: |
           npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
           npx playwright install --with-deps chromium
