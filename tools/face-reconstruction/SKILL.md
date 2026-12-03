@@ -20,6 +20,13 @@ description: 灰銀のレゾナンス共通頭部生成。元画像から多方�
 
 
 
+
+# P163 原画から一括再生成・GitHub Blender仕上げ（最優先、2026-12-03）
+目的は原画入力から最終GLBまでの標準工程を再利用し、ユーザーが何十回も回帰指示しなくても、原則2〜3回の確認・改修で済むようにすること。ユーザーが指定したBlender環境はGitHub Actionsであり、ローカル環境へのインストールを前提としない。P162のBlender仕上げ必須、P159の部品別重ね合わせ、P144原画起点規約を維持。旧GLBを新規生成入力にしない。人物別入力と汎用処理を分離し、未達なら生成方法・入力校正を修正して再実行する。2〜3回で品質達成することは目標であり保証しない。
+ガランP163：P72本人原画ZIPをクリーン展開し、Python粗形状生成、肌の視点間ディテール混合、瞼生成の調整、髪・髭・表情・発話・リグを新規生成。旧GLBなし。歯列候補8、唇形状候補5・色候補4を生成内で評価し、独立上下唇を生成。正面唇IoU 66.96→88.97%、固定口元ROI RGB MAE16.33→8.85、正面/左右35度通常/M歯舌露出0px（CPU口元拡大）。43メッシュ、24アニメーション。中間GLB Garan_P163_PARTS_INTERMEDIATE.glb 58608480 bytes SHA256 e279b5337aa71d336fa3704606069d56181bb6dc7af85539716b83ba92d6d139。最終Blender未実施、90%未達、未承認。
+GitHub branch p163-garan-blender-rebuild に実行ワークフロー .github/workflows/p163-garan-blender-rebuild.yml、Blender BMesh仕上げ候補生成 blender_finish_p163.py、原画照合/閉眼閉口検査 p163_candidate_gate.py、上下を含む8方向Blender再読込監査を登録。旧GLBなしの原画・生成コードZIP Garan_P163_GITHUB_SOURCE.zip 10784575 bytes SHA256 36ff5c9ec7e669d62b494fd108d177605b03a65ef36bff34190aa32ad76a1c33 CRC成功。branchのface-input/に同名ZIPを一度登録したpushでActions起動→クリーン原画生成→Blender実形状/法線/材質の3強度候補→固定髪マスク/頭皮/閉眼閉口の比較→合格候補のみ最終GLBと8方向Blender描画→artifact。現ワークフローは頬/頭頂の保護付き局所仕上げが対象で、全部品のBlender再構成・全方向部品90%・動作/実音声検査・実ビューア整合を完遂する汎用生成器ではない。入力ZIPのGitHubへのバイナリ転送はコネクタから不可、アップロード待ち。Actions未起動・Blenderコード実行未検証。公開台帳/本編変更なし。今回登録だけでBlender仕上げ完了としない。
+---
+
 # P162 Blender最終仕上げ工程の復旧・省略禁止（最優先、2026-12-03）
 ユーザー指摘によりP131/P140/P144/P161実行記録を再確認。シオンP131はGitHub ActionsのBlender実行で形状改修と再読込を実施（workflow .github/workflows/p131-regression.yml、branch p131-shion-ear-nape-regression）。ガランは原画/GLBをGitHub releaseへ転送する経路が未確立のままPython回帰を継続し、P144のoriginal-reference-head-rebuild.ymlも未実行。Blender工程を削除するユーザー指示はない。CPUラスタ・VTKは中間の候補評価であり最終仕上げの代替ではない。
 全人物の新規生成・回帰改修ではP159部位重ね合わせとP157連続回帰を維持し、次を必須順序とする。
