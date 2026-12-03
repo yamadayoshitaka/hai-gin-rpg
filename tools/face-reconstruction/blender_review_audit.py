@@ -33,6 +33,7 @@ for pos,power,size in [((2,-3,4),1000,4),((-3,-2,2),650,4),((1,3,4),900,3)]:
     light.data.energy=power*extent*extent
     light.data.shape='DISK'
     light.data.size=size*extent
+if scene.world is None: scene.world=bpy.data.worlds.new('ReviewWorld')
 scene.world.color=(.2,.2,.2)
 scene.render.engine='CYCLES'
 scene.cycles.samples=24
@@ -40,11 +41,11 @@ scene.render.resolution_x=640
 scene.render.resolution_y=640
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
-for angle in (0,-45,45,-90,90,180):
-    a=math.radians(angle)
-    camera.location=center+Vector((math.sin(a),-math.cos(a),0))*extent*3
+for angle,elevation in ((0,0),(-45,0),(45,0),(-90,0),(90,0),(180,0),(0,45),(0,-45)):
+    a,e=math.radians(angle),math.radians(elevation)
+    camera.location=center+Vector((math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)))*extent*3
     camera.rotation_euler=(center-camera.location).to_track_quat('-Z','Y').to_euler()
-    scene.render.filepath=str(out/('blender_%s.png'%angle))
+    scene.render.filepath=str(out/('blender_%s_%s.png'%(angle,elevation)))
     bpy.ops.render.render(write_still=True)
-audit={'blender':bpy.app.version_string,'meshes':len(meshes),'shapeKeys':sorted(keys),'actions':[a.name for a in bpy.data.actions],'renderedDirections':6,'releaseApproved':False,'note':'Static material renders and import check; dynamic penetration and reference approval separate.'}
+audit={'blender':bpy.app.version_string,'meshes':len(meshes),'shapeKeys':sorted(keys),'actions':[a.name for a in bpy.data.actions],'renderedDirections':8,'releaseApproved':False,'note':'Static material renders and import check; dynamic penetration and reference approval separate.'}
 (out/'blender_audit.json').write_text(json.dumps(audit,indent=2))
