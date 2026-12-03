@@ -1,0 +1,89 @@
+name: Original-reference head rebuild and Blender audit
+on:
+  workflow_dispatch:
+    inputs:
+      input_tag:
+        description: GitHub release tag containing the original-reference rebuild ZIP
+        required: true
+        type: string
+      input_asset:
+        description: Original-reference ZIP asset name
+        required: true
+        type: string
+      input_sha256:
+        description: SHA256 of the input ZIP
+        required: true
+        type: string
+      runner:
+        description: Relative build runner inside ZIP
+        required: true
+        default: run_all_p144.sh
+        type: string
+      model:
+        description: Relative GLB output path inside ZIP work directory
+        required: true
+        default: Garan_P144_REVIEW.glb
+        type: string
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_TAG: ${{ inputs.input_tag }}
+      INPUT_ASSET: ${{ inputs.input_asset }}
+      INPUT_SHA256: ${{ inputs.input_sha256 }}
+      BUILD_RUNNER: ${{ inputs.runner }}
+      MODEL_PATH: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore original references with verified digest
+        run: |
+          set -euo pipefail
+          [[ "$INPUT_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$INPUT_ASSET" =~ ^[a-zA-Z0-9_.-]+[.]zip$ ]]
+          [[ "$BUILD_RUNNER" =~ ^[a-zA-Z0-9_-]+[.]sh$ ]]
+          [[ "$MODEL_PATH" =~ ^[a-zA-Z0-9_-]+[.]glb$ ]]
+          mkdir -p input work output
+          gh release download "$INPUT_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$INPUT_ASSET" --dir input
+          echo "$INPUT_SHA256  input/$INPUT_ASSET" | sha256sum -c -
+          python - <<'PY'
+          import os,zipfile,pathlib
+          p=pathlib.Path('input')/os.environ['INPUT_ASSET']
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                  assert not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts
+              assert not any(n.lower().endswith('.glb') for n in z.namelist()), 'Old GLB input prohibited'
+              z.extractall('work')
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Blender and original-reference generation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          python -m pip install -r work/requirements-p72.txt
+          blender -b --factory-startup --python-expr "import bpy; print(bpy.app.version_string)"
+      - name: Generate anew from source artwork
+        run: |
+          set -euo pipefail
+          cd work
+          bash "$BUILD_RUNNER" | tee ../output/rebuild.log
+          test -s "$MODEL_PATH"
+          cp "$MODEL_PATH" ../output/review.glb
+          cp validation*.json ../output/ || true
+      - name: Blender reimport, material render and animation audit
+        run: |
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/review.glb output
+          sha256sum output/review.glb > output/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-reference-review
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
