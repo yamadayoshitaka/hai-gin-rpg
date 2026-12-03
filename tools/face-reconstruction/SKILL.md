@@ -21,6 +21,11 @@ description: 灰銀のレゾナンス共通頭部生成。元画像から多方�
 
 
 
+
+# P164 GitHub Blender入力登録アプリ（2026-12-03）
+mainに blender-input-uploader.html を登録（commit b5ec3e93cab4a88e01bc4136fdb1a49e7ea19513）。P163本人原画・生成ZIPをブラウザで選択し、固定サイズ・SHA256を確認して専用ブランチp163-garan-blender-rebuildのface-input/Garan_P163_GITHUB_SOURCE.zipにGit Data APIで登録、pushによるBlenderワークフロー起動を意図する。既存の異なるZIPは上書きせず、同一blobは重複登録しない。トークンは利用者がブラウザ内で入力し、外部保存・チャットへの入力は禁止。権限は対象repo Contents読み書き、実行確認はActions読み取り。トークン不要のGitHub標準アップロード画面も案内。Pages配信run 47082894856は確認時in_progress。ブラウザでのAPI実通信・ZIP登録・Actions起動・Blender処理・GLB生成は未実施。GitHubアカウント認証や端末ファイル選択を勝手に代行できるとは称さない。ゲーム本編とビューアは変更なし。
+---
+
 # P163 原画から一括再生成・GitHub Blender仕上げ（最優先、2026-12-03）
 目的は原画入力から最終GLBまでの標準工程を再利用し、ユーザーが何十回も回帰指示しなくても、原則2〜3回の確認・改修で済むようにすること。ユーザーが指定したBlender環境はGitHub Actionsであり、ローカル環境へのインストールを前提としない。P162のBlender仕上げ必須、P159の部品別重ね合わせ、P144原画起点規約を維持。旧GLBを新規生成入力にしない。人物別入力と汎用処理を分離し、未達なら生成方法・入力校正を修正して再実行する。2〜3回で品質達成することは目標であり保証しない。
 ガランP163：P72本人原画ZIPをクリーン展開し、Python粗形状生成、肌の視点間ディテール混合、瞼生成の調整、髪・髭・表情・発話・リグを新規生成。旧GLBなし。歯列候補8、唇形状候補5・色候補4を生成内で評価し、独立上下唇を生成。正面唇IoU 66.96→88.97%、固定口元ROI RGB MAE16.33→8.85、正面/左右35度通常/M歯舌露出0px（CPU口元拡大）。43メッシュ、24アニメーション。中間GLB Garan_P163_PARTS_INTERMEDIATE.glb 58608480 bytes SHA256 e279b5337aa71d336fa3704606069d56181bb6dc7af85539716b83ba92d6d139。最終Blender未実施、90%未達、未承認。
