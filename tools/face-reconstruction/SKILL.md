@@ -22,6 +22,11 @@ description: 灰銀のレゾナンス共通頭部生成。元画像から多方�
 
 
 
+
+# P165 GitHub原画復元・Blender実行経路確立（2026-12-03）
+P163/P164の転送待ち記述を更新する。専用branch p163-garan-blender-rebuild のface-input/parts/part-00.bin〜part-06.binに原画ZIPの全7分割が登録済み。Actions run 47079551505（head 2f5ebc19a7bf60c9875319ea94c9298f401ff237）で連結・SHA256検証・旧GLBなしの原画再生成・Blender 4.0.2によるBMesh実形状改修3候補・原画照合まで成功。中間GLB SHA256 d03a68c19d4bfb658d23cde729009aa8ac0b6134c76a089227a379167d7ea9d8。正面唇IoU88.97%、口元MAE8.84（中間段階）。3候補は全て品質ゲートで棄却、最終GLB再読込/8方向描画には未到達、run結論failure。releaseApproved=false。既存の登録済み原画は再転送不要。以後は専用branchの登録原画を再利用し、生成コードとBlender工程を差分更新して連続回帰する。単一画像から任意人物を自動生成する汎用入力処理、各部位90%・実外観・動的検証は未完成。ユーザー確認2〜3回を目標とし、内部回帰は複数候補を自動評価、品質条件を緩めて合格させない。登録アプリv1.1 main commit 6df877037791194bf684e84f940cc74a70fd71e9 は登録済み7分割検出と転送省略、403診断改善。トークン再入力不要（登録済みガランに限る）。今回のP165は確認済み実行履歴と再利用手順の登録であり、新規GLB生成や再実行を意味しない。
+---
+
 # P164 GitHub Blender入力登録アプリ（2026-12-03）
 mainに blender-input-uploader.html を登録（commit b5ec3e93cab4a88e01bc4136fdb1a49e7ea19513）。P163本人原画・生成ZIPをブラウザで選択し、固定サイズ・SHA256を確認して専用ブランチp163-garan-blender-rebuildのface-input/Garan_P163_GITHUB_SOURCE.zipにGit Data APIで登録、pushによるBlenderワークフロー起動を意図する。既存の異なるZIPは上書きせず、同一blobは重複登録しない。トークンは利用者がブラウザ内で入力し、外部保存・チャットへの入力は禁止。権限は対象repo Contents読み書き、実行確認はActions読み取り。トークン不要のGitHub標準アップロード画面も案内。Pages配信run 47082894856は確認時in_progress。ブラウザでのAPI実通信・ZIP登録・Actions起動・Blender処理・GLB生成は未実施。GitHubアカウント認証や端末ファイル選択を勝手に代行できるとは称さない。ゲーム本編とビューアは変更なし。
 ---
