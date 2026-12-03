@@ -98,19 +98,37 @@ jobs:
           Path('../output/p169-final-audit.json').write_text(json.dumps(report,indent=2))
           print(report)
           PY
+      - name: P170 smooth root shape regression and Blender custom normal finish
+        run: |
+          set -euo pipefail
+          cp tools/face-reconstruction/p170_root.py work/
+          python work/p170_root.py output/Garan_P169_BLENDER_REVIEW.glb output/Garan_P170_ROOT_REVIEW.glb | tee output/p170-root.log
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_groom_p170.py -- output/Garan_P170_ROOT_REVIEW.glb output/Garan_P170_BLENDER_REVIEW.glb | tee output/p170-groom.log
+          cd work
+          python - ../output/Garan_P170_BLENDER_REVIEW.glb <<'PY'
+          from p169_eye_root import *
+          old=load(Path('../output/Garan_P169_BLENDER_REVIEW.glb'))
+          assert all(v==0 for v in closed(base).values()) and min(eyes(base))>=.95
+          assert all(np.array_equal(old[k][0],base[k][0]) for k in old if not k.startswith('hair_'))
+          before=evaluate(old)[0];after=evaluate(base)[0]
+          assert all(after[k]['holes']<=before[k]['holes'] and after[k]['hair']>=before[k]['hair']-.002 for k in before)
+          report={'eyeIoU':eyes(base),'closure':closed(base),'hairBefore':before,'hairAfter':after,'sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'releaseApproved':False}
+          Path('../output/p170-final-audit.json').write_text(json.dumps(report,indent=2))
+          print(report)
+          PY
       - name: Reimport actual Blender-finished GLB and render
         run: |
           set -euo pipefail
-          if [ ! -s output/Garan_P169_BLENDER_REVIEW.glb ]; then
+          if [ ! -s output/Garan_P170_BLENDER_REVIEW.glb ]; then
             echo "No candidate passed; no final model approved."
             exit 1
           fi
-          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P169_BLENDER_REVIEW.glb output
-          sha256sum output/Garan_P169_BLENDER_REVIEW.glb > output/SHA256SUMS
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P170_BLENDER_REVIEW.glb output
+          sha256sum output/Garan_P170_BLENDER_REVIEW.glb > output/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Garan-P169-blender-review
+          name: Garan-P170-blender-review
           path: output/
           retention-days: 7
           if-no-files-found: error
