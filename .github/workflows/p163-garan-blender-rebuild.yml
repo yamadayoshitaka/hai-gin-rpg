@@ -2,7 +2,7 @@ name: Garan original artwork rebuild and Blender finish
 on:
   push:
     branches: [p163-garan-blender-rebuild]
-    paths: ['face-input/Garan_P163_GITHUB_SOURCE.zip', 'face-input/parts/**']
+    paths: ['face-input/Garan_P163_GITHUB_SOURCE.zip', 'face-input/parts/**', 'tools/face-reconstruction/**', '.github/workflows/p163-garan-blender-rebuild.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -59,7 +59,13 @@ jobs:
         run: |
           set -euo pipefail
           for i in 0.5 1.0 1.5; do
-            blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_finish_p163.py -- work/Garan_P163_PARTS_INTERMEDIATE.glb output/candidate-$i.glb "$i" | tee output/blender-$i.log
+            blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_finish_p163.py -- work/Garan_P163_PARTS_INTERMEDIATE.glb output/blender-raw-$i.glb "$i" | tee output/blender-$i.log
+          done
+      - name: Source-driven multiview hair feedback on Blender output
+        run: |
+          set -euo pipefail
+          for i in 0.5 1.0 1.5; do
+            python tools/face-reconstruction/p166_source_feedback.py work output/blender-raw-$i.glb output/candidate-$i.glb
           done
       - name: Original image overlays and reject regressions
         run: python tools/face-reconstruction/p163_candidate_gate.py work output
@@ -75,7 +81,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Garan-P163-blender-review
+          name: Garan-P166-blender-review
           path: output/
           retention-days: 7
           if-no-files-found: error

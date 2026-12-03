@@ -47,13 +47,15 @@ for p in sorted(out.glob('candidate-*.glb')):
  checks=[]
  for key,old in baseline['views'].items():
   new=a['views'][key]
-  checks.extend([new['hairIoU']>=old['hairIoU']-.002,new['internalScalpPixels']<=old['internalScalpPixels']])
+  checks.extend([new['hairIoU']>=old['hairIoU']-.002,new['internalScalpPixels']<=old['internalScalpPixels'],new['hairRGBMAE']<=old['hairRGBMAE']])
  checks.extend(v<=baseline['closure'][k] and v==0 for k,v in a['closure'].items())
  # No forced choice. Numerical improvement is only a screening gate.
  olderr=sum(v['hairRGBMAE'] for v in baseline['views'].values())
  newerr=sum(v['hairRGBMAE'] for v in a['views'].values())
  a['acceptedForReview']=all(checks) and newerr<olderr
  a['score']=newerr
+ a['checksPassed']=sum(checks); a['checksTotal']=len(checks)
+ print(json.dumps({'file':p.name,'checksPassed':sum(checks),'checksTotal':len(checks),'score':newerr,'baselineScore':olderr,'acceptedForReview':a['acceptedForReview'],'views':a['views'],'closure':a['closure']}),flush=True)
  results.append(a)
 accepted=[a for a in results if a['acceptedForReview']]
 best=min(accepted,key=lambda a:a['score']) if accepted else None
