@@ -49,10 +49,12 @@ jobs:
           fast=false
           face=false
           registry=false
+          viewer=false
           if [[ "$FULL_REBUILD" == true ]]; then
             echo "studio=false" >> "$GITHUB_OUTPUT"
             echo "face=false" >> "$GITHUB_OUTPUT"
             echo "registry=false" >> "$GITHUB_OUTPUT"
+            echo "viewer=false" >> "$GITHUB_OUTPUT"
             echo "Full rebuild explicitly requested" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -67,6 +69,7 @@ jobs:
               git diff --name-only --no-renames "$previous" "$GITHUB_SHA" > /tmp/pages-changed-paths
               fast=$(python3 scripts/pages-studio-scope.py < /tmp/pages-changed-paths)
               face=$(python3 scripts/pages-studio-scope.py --face-only < /tmp/pages-changed-paths)
+              viewer=$(python3 scripts/pages-studio-scope.py --viewer-only < /tmp/pages-changed-paths)
               # Assembly algorithm or binary-generation changes require a full build.
               if grep -Eq '^(scripts/prepare-pages-site\.py|scripts/build-swordsman-equipment-v2\.mjs)$' /tmp/pages-changed-paths; then fast=false; fi
               if [[ "$fast" == true ]]; then
@@ -95,6 +98,14 @@ jobs:
               exit 1
             fi
           fi
+          if git log -1 --format=%s | grep -Fq 'P175 viewer-only delta'; then
+            if [[ "$fast" != true || "$viewer" != true ]]; then
+              echo "::error::P175 requires a verified viewer-only delta, no full rebuild"
+              exit 1
+            fi
+          fi
+          echo "viewer=$viewer" >> "$GITHUB_OUTPUT"
+          echo "Viewer-only delta: $viewer" >> "$GITHUB_STEP_SUMMARY"
           echo "studio=$fast" >> "$GITHUB_OUTPUT"
           echo "face=$face" >> "$GITHUB_OUTPUT"
           echo "registry=$registry" >> "$GITHUB_OUTPUT"
@@ -129,8 +140,25 @@ jobs:
           test -s pages-dist/glb-viewer.html
           test -s pages-dist/body-action-studio.html
           echo 'PASS P54 registry-only delta'
+      - name: Verify standalone face viewer six-character registration
+        if: steps.scope.outputs.viewer == 'true'
+        run: |
+          set -euo pipefail
+          cmp face-regression-viewer.html pages-dist/face-regression-viewer.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('face-regression-viewer.html').read_text()
+          assert '顔面回帰ビューア v1.4' in s
+          for c in ['commander-female','commander-male','iris','lucia']:
+              assert f'data-character="{c}"' in s
+              assert f'value="{c}"' in s
+          assert 'id="batchFiles"' in s and 'id="batchSave"' in s
+          Path('/tmp/face-viewer-v14.mjs').write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s).group(1))
+          PY
+          node --check /tmp/face-viewer-v14.mjs
       - name: Smoke test full-body joints, demographics and grasp in Chromium
-        if: steps.scope.outputs.face != 'true' && steps.scope.outputs.registry != 'true'
+        if: steps.scope.outputs.face != 'true' && steps.scope.outputs.registry != 'true' && steps.scope.outputs.viewer != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1194,6 +1222,18 @@ jobs:
           echo '::error::Public GLB viewer is not byte-identical to the tested release'
           exit 1
 
+      - name: Verify public standalone face viewer exact bytes
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.viewer == 'true'
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/p175-viewer-live.html && cmp -s /tmp/p175-viewer-live.html pages-dist/face-regression-viewer.html; then
+              echo "PASS public standalone face viewer v1.4"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
       - name: Verify live P10 face module bytes
         if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.face == 'true'
         shell: bash

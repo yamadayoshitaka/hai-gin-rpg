@@ -53,7 +53,7 @@ def overlay(archive,out,paths,previous,revision):
             if not src.is_file() or src.is_symlink():
                 raise ValueError("Deletion or missing source requires full assembly: "+name)
             dest.parent.mkdir(parents=True,exist_ok=True)
-            if name=="face-reconstruction-scheme.html":
+            if name in {"face-reconstruction-scheme.html","face-regression-viewer.html"}:
                 # Standalone documentation page: no runtime asset relay needed.
                 shutil.copy2(src,dest)
                 if digest(src)!=digest(dest):

@@ -12,8 +12,11 @@ FACE_DELTA = frozenset({
 })
 def face_only(paths):
     return "glb-viewer.html" in paths and set(paths) <= FACE_DELTA
+VIEWER_DELTA = frozenset({"face-regression-viewer.html","scripts/pages-studio-scope.py","scripts/pages-delta-overlay.py",".github/workflows/publish-pages.yml"})
+def viewer_only(paths):
+    return "face-regression-viewer.html" in paths and set(paths) <= VIEWER_DELTA
 def studio_only(paths):
-    return bool(paths) and all(PATTERN.fullmatch(p) or p in {"face-reconstruction-scheme.html", "tools/face-reconstruction/SKILL.md"} for p in paths)
+    return bool(paths) and all(PATTERN.fullmatch(p) or p in {"face-reconstruction-scheme.html", "face-regression-viewer.html", "tools/face-reconstruction/SKILL.md"} for p in paths)
 if __name__ == "__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--self-test":
         assert studio_only(["body-action-studio.html","assets/equipment-studio/chest.glb"])
@@ -31,7 +34,10 @@ if __name__ == "__main__":
         assert studio_only(["face-reconstruction-scheme.html","tools/face-reconstruction/SKILL.md"])
         assert not studio_only(["tools/face-reconstruction/unknown.py"])
         assert not studio_only([])
+        assert studio_only(list(VIEWER_DELTA))
+        assert viewer_only(list(VIEWER_DELTA))
+        assert not viewer_only(["face-regression-viewer.html","glb-viewer.html"])
         print("PASS studio scope")
     else:
         paths = [p for p in sys.stdin.read().splitlines() if p]
-        print("true" if (face_only(paths) if "--face-only" in sys.argv else studio_only(paths)) else "false")
+        print("true" if (viewer_only(paths) if "--viewer-only" in sys.argv else face_only(paths) if "--face-only" in sys.argv else studio_only(paths)) else "false")
