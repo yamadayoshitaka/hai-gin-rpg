@@ -1,0 +1,78 @@
+name: Garan original artwork rebuild and Blender finish
+on:
+  push:
+    branches: [p163-garan-blender-rebuild]
+    paths: ['face-input/Garan_P163_GITHUB_SOURCE.zip']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: p163-garan-blender-rebuild
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original artwork bundle and extract
+        run: |
+          set -euo pipefail
+          echo '36ff5c9ec7e669d62b494fd108d177605b03a65ef36bff34190aa32ad76a1c33  face-input/Garan_P163_GITHUB_SOURCE.zip' | sha256sum -c -
+          mkdir -p work output
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import io,zipfile
+          p=Path('face-input/Garan_P163_GITHUB_SOURCE.zip')
+          def verify(z):
+              assert z.testzip() is None
+              for n in z.namelist():
+                  assert not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts
+                  assert not n.lower().endswith('.glb'), 'Old GLB input prohibited'
+                  if n.lower().endswith('.zip'):
+                      with zipfile.ZipFile(io.BytesIO(z.read(n))) as q: verify(q)
+          with zipfile.ZipFile(p) as z:
+              verify(z); z.extractall('work')
+          PY
+      - name: Install actual Blender on GitHub runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import bpy,numpy; print(bpy.app.version_string,numpy.__version__)"
+          python -m pip install -r work/requirements-p72.txt
+      - name: Rebuild head from original images with independent facial parts
+        run: |
+          set -euo pipefail
+          bash work/run_all_p163.sh | tee output/rebuild.log
+          test -s work/Garan_P163_PARTS_INTERMEDIATE.glb
+          cp work/validation_p141.json work/oral/audit.json work/dental/final_audit.json output/
+      - name: Three consecutive Blender mesh and material finishing candidates
+        run: |
+          set -euo pipefail
+          for i in 0.5 1.0 1.5; do
+            blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_finish_p163.py -- work/Garan_P163_PARTS_INTERMEDIATE.glb output/candidate-$i.glb "$i" | tee output/blender-$i.log
+          done
+      - name: Original image overlays and reject regressions
+        run: python tools/face-reconstruction/p163_candidate_gate.py work output
+      - name: Reimport actual Blender-finished GLB and render
+        run: |
+          set -euo pipefail
+          if [ ! -s output/Garan_P163_BLENDER_REVIEW.glb ]; then
+            echo "No candidate passed; no final model approved."
+            exit 1
+          fi
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P163_BLENDER_REVIEW.glb output
+          sha256sum output/Garan_P163_BLENDER_REVIEW.glb > output/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Garan-P163-blender-review
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
