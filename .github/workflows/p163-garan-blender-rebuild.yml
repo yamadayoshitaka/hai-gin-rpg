@@ -82,19 +82,35 @@ jobs:
           python tools/face-reconstruction/p163_candidate_gate.py work output/final-gate
           test -s output/final-gate/Garan_P163_BLENDER_REVIEW.glb
           cp output/final-gate/Garan_P163_BLENDER_REVIEW.glb output/Garan_P167_BLENDER_REVIEW.glb
+      - name: Retraced eye target and underside root regression
+        run: |
+          set -euo pipefail
+          cp tools/face-reconstruction/p169_eye_root.py work/
+          python work/p169_eye_root.py output/Garan_P167_BLENDER_REVIEW.glb output/Garan_P169_PARTS_REVIEW.glb | tee output/p169-regression.log
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_finish_p163.py -- output/Garan_P169_PARTS_REVIEW.glb output/Garan_P169_BLENDER_REVIEW.glb 0.25 | tee output/p169-blender.log
+          cd work
+          python - ../output/Garan_P169_BLENDER_REVIEW.glb <<'PY'
+          from p169_eye_root import *
+          cl=closed(base)
+          assert all(v==0 for v in cl.values()),cl
+          e=eyes(base)
+          report={'eyeIoU':e,'eyeTargetMet':min(e)>=.95,'closure':cl,'hair':evaluate(base)[0],'sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'releaseApproved':False}
+          Path('../output/p169-final-audit.json').write_text(json.dumps(report,indent=2))
+          print(report)
+          PY
       - name: Reimport actual Blender-finished GLB and render
         run: |
           set -euo pipefail
-          if [ ! -s output/Garan_P167_BLENDER_REVIEW.glb ]; then
+          if [ ! -s output/Garan_P169_BLENDER_REVIEW.glb ]; then
             echo "No candidate passed; no final model approved."
             exit 1
           fi
-          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P167_BLENDER_REVIEW.glb output
-          sha256sum output/Garan_P167_BLENDER_REVIEW.glb > output/SHA256SUMS
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P169_BLENDER_REVIEW.glb output
+          sha256sum output/Garan_P169_BLENDER_REVIEW.glb > output/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Garan-P167-blender-review
+          name: Garan-P169-blender-review
           path: output/
           retention-days: 7
           if-no-files-found: error
