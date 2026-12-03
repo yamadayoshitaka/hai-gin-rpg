@@ -1,0 +1,57 @@
+name: P174 Shion one-pass hair and skin regression
+on:
+  workflow_dispatch:
+    inputs:
+      source_release:
+        description: Release tag containing exact Shion_P137_REVIEW.glb
+        required: true
+        default: p137-viewer-review
+permissions:
+  contents: read
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RELEASE: ${{ inputs.source_release }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact P137 and verified executable bundle
+        run: |
+          set -euo pipefail
+          mkdir -p work output/p174
+          gh release download "$SOURCE_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern Shion_P137_REVIEW.glb --dir work
+          echo '725cec1d343f5cb473d138317898435785e5a565954e7ee6228acaf5127767fb  work/Shion_P137_REVIEW.glb' | sha256sum -c -
+          echo 'b90852dd5667975181d990b0dbf823a0e5c884929a62ad3c7c0248ddc4e0100a  tools/face-reconstruction/p174_shion_source.zip' | sha256sum -c -
+          unzip -q tools/face-reconstruction/p174_shion_source.zip -d work
+      - name: Install dependencies and Blender
+        run: |
+          pip install numpy scipy numba pillow
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+      - name: Hair strand generation and skin correction, with closure and silhouette checks
+        run: |
+          set -euo pipefail
+          python work/refine.py work/Shion_P137_REVIEW.glb output/Shion_P174_REVIEW.glb | tee output/p174-run.log
+          python work/compact.py output/Shion_P174_REVIEW.glb output/Shion_P174_COMPACT.glb
+      - name: Actual Blender hair normal finish and reimport
+        run: |
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_shion_p174.py -- work/Shion_P137_REVIEW.glb output/Shion_P174_COMPACT.glb output/Shion_P174_BLENDER_REVIEW.glb
+          cp tools/face-reconstruction/verify_shion_p174.py work/verify_p174.py
+          python work/verify_p174.py output/Shion_P174_COMPACT.glb output/Shion_P174_BLENDER_REVIEW.glb
+      - name: Render eight views of final animated GLB
+        run: |
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_shion_review_p174.py -- output/Shion_P174_BLENDER_REVIEW.glb output
+          sha256sum output/Shion_P174_BLENDER_REVIEW.glb > output/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Shion-P174-review
+          path: output/
+          retention-days: 7
