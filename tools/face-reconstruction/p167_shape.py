@@ -31,7 +31,11 @@ def eye_scene(sc,p):
 def ear_scene(sc,n,p):
  out=dict(sc);v,f,c,d=sc[n];out[n]=(reconstruct(n,*p),f,c,d);return out
 def measure(sc):
- m,_=evaluate(sc);cl=closure(sc);n,a,o,s,ref,hm,fm,pm=viewdata[0];_,_,ids=render(sc,a,W=hm.shape[1],H=hm.shape[0],scale=s,off=o);ns=list(sc);pred=np.isin(ids,[i for i,k in enumerate(ns) if k.startswith('eye_')]);e=[iou(pred&((np.arange(hm.shape[1])[None,:]<220) if i==0 else (np.arange(hm.shape[1])[None,:]>=220)),poly(hm.shape,pts)) for i,pts in enumerate(parts['front']['eye'])];return m,cl,e
+ m,_=evaluate(sc);cl=closure(sc);center=sc['oral_cavity'][0].mean(0)*1000
+ for ang in (0,35,-35):
+  for state in ('','M'):
+   _,ct,_=render(sc,ang,state,W=320,H=240,scale=3.4,off=np.array([160,110+center[1]*3.4]));cl[f'{ang}_{state or "N"}_oral_zoom']=sum(v for k,v in ct.items() if k.startswith(('teeth_','tongue')))
+ n,a,o,s,ref,hm,fm,pm=viewdata[0];_,_,ids=render(sc,a,W=hm.shape[1],H=hm.shape[0],scale=s,off=o);ns=list(sc);pred=np.isin(ids,[i for i,k in enumerate(ns) if k.startswith('eye_')]);e=[iou(pred&((np.arange(hm.shape[1])[None,:]<220) if i==0 else (np.arange(hm.shape[1])[None,:]>=220)),poly(hm.shape,pts)) for i,pts in enumerate(parts['front']['eye'])];return m,cl,e
 def search(sc):
  bm,bc,be=measure(sc);logs=[];selected=[];original={'metrics':bm,'closure':bc,'eyes':be}
  def choose(stage,opts):
@@ -67,4 +71,4 @@ if __name__=='__main__':
   ai=g['accessors'][p['attributes']['NORMAL']];bv=g['bufferViews'][ai['bufferView']];on=np.ndarray((len(q),3),dtype='<f4',buffer=buf,offset=bv.get('byteOffset',0)+ai.get('byteOffset',0),strides=(bv.get('byteStride',12),4)).copy();changed=np.linalg.norm(q-v,axis=1)>1e-7;nn=nn/np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-12);on[changed]=nn[changed];p['attributes']['NORMAL']=add(on,False)
   for t,key in zip(p.get('targets',[]),d):
    if not np.array_equal(dd[key],d[key]):t['POSITION']=add(dd[key]);t.pop('NORMAL',None)
- assert old['animations']==g['animations'] and old['skins']==g['skins'];g['asset']['generator']='P167 original reference part regression after Blender';g['buffers'][0]['byteLength']=len(buf);js=json.dumps(g,separators=(',',':')).encode();js+=b' '*(-len(js)%4);out=Path(sys.argv[2]);out.write_bytes(struct.pack('<4sII',b'glTF',2,28+len(js)+len(buf))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(buf),b'BIN\0')+buf);actual=load(out);assert closure(actual)==report['final']['closure'];print('EXPORTED',out,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest(),flush=True)
+ assert old['animations']==g['animations'] and old['skins']==g['skins'];g['asset']['generator']='P167 original reference part regression after Blender';g['buffers'][0]['byteLength']=len(buf);js=json.dumps(g,separators=(',',':')).encode();js+=b' '*(-len(js)%4);out=Path(sys.argv[2]);out.write_bytes(struct.pack('<4sII',b'glTF',2,28+len(js)+len(buf))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(buf),b'BIN\0')+buf);actual=load(out);assert measure(actual)[1]==report['final']['closure'];print('EXPORTED',out,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest(),flush=True)
