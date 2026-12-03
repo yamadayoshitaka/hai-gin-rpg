@@ -1,0 +1,10 @@
+# P175 priority four — experimental geometry review (2026-12-03)
+P174 is the production target; the generic arbitrary-character reconstruction pipeline is not complete. No production assets may be replaced.
+Locally executed: each character's own generated bald and styled references, six approximate horizontal cameras, manually annotated crown/chin/centers, three silhouette slack candidates per character, initial mesh and R2 smoothing/continuous peripheral color and closed hair volume correction. Assumed head height 220mm, not anatomical measurement. 4 GLBs reloaded successfully; head and hair meshes watertight. 8 static views rendered per R2 model with VTK. Visual rejection: side-face projection/geometry boundaries, hair fit/skin exposure, facial feature anatomy. No separate eyes/lids/lips/ears, UV/PBR, morphs, voice or hair physics; no Blender or device test. Do not treat occupancy IoU as final feature agreement.
+| ID | R2 head triangles | hair triangles | approximate pre-smoothing silhouette IoU | GLB SHA256 |
+|---|---:|---:|---:|---|
+| commander-female | 103380 | 259010 | 97.55% | efc2f31f69aa3c7758f91e0abd43ffa0808ac95144473055e67557a0a705f60d |
+| commander-male | 103144 | 184716 | 95.57% | bcdd2c37ecdccce78d9e844b9e97b8917990bb18269f484fb57dfead3064972c |
+| iris | 108616 | 162480 | 96.59% | 5dbe230f8401b13e26d639aab609aa333e07242e3739f759f804eb991043b3fb |
+| lucia | 129808 | 170216 | 93.04% | 6c8813a171c40f78923e244c00cbaa2d15729dfccb394b66132eedfe3d81677c |
+Local handover: P175_priority4_geometry_review.zip, 24566524 bytes, SHA256 669014a243e9f39dcd76cb3fb6b3a52dab05202215c3dbc03d0c1f124f1b1898; includes exact used input crops, scripts, R2 GLBs and audits, ZIP integrity checked. Binary/source ZIP not transferred to GitHub; this is a record only. Original materials remain separate. releaseApproved=false. Next: individual feature masks and depth calibration, anatomical eye/lid/ear/lip meshes, occlusion-aware UV projection and independently rooted hair fibers, morphs and dynamic tests. Do not change main or deploy these candidates.
