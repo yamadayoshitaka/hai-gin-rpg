@@ -69,19 +69,32 @@ jobs:
           done
       - name: Original image overlays and reject regressions
         run: python tools/face-reconstruction/p163_candidate_gate.py work output
+      - name: Independent reference part regression and Blender final finish
+        run: |
+          set -euo pipefail
+          test -s output/Garan_P163_BLENDER_REVIEW.glb
+          cp tools/face-reconstruction/p167_{metrics,detail,shape}.py work/
+          python work/p167_shape.py output/Garan_P163_BLENDER_REVIEW.glb output/Garan_P167_PARTS_REVIEW.glb | tee output/p167-shape.log
+          cp work/p167_search.json output/
+          mkdir -p output/final-gate
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_finish_p163.py -- output/Garan_P167_PARTS_REVIEW.glb output/p167-finished.glb 0.25 | tee output/p167-blender.log
+          python tools/face-reconstruction/p166_source_feedback.py work output/p167-finished.glb output/final-gate/candidate-p167.glb
+          python tools/face-reconstruction/p163_candidate_gate.py work output/final-gate
+          test -s output/final-gate/Garan_P163_BLENDER_REVIEW.glb
+          cp output/final-gate/Garan_P163_BLENDER_REVIEW.glb output/Garan_P167_BLENDER_REVIEW.glb
       - name: Reimport actual Blender-finished GLB and render
         run: |
           set -euo pipefail
-          if [ ! -s output/Garan_P163_BLENDER_REVIEW.glb ]; then
+          if [ ! -s output/Garan_P167_BLENDER_REVIEW.glb ]; then
             echo "No candidate passed; no final model approved."
             exit 1
           fi
-          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P163_BLENDER_REVIEW.glb output
-          sha256sum output/Garan_P163_BLENDER_REVIEW.glb > output/SHA256SUMS
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P167_BLENDER_REVIEW.glb output
+          sha256sum output/Garan_P167_BLENDER_REVIEW.glb > output/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Garan-P166-blender-review
+          name: Garan-P167-blender-review
           path: output/
           retention-days: 7
           if-no-files-found: error

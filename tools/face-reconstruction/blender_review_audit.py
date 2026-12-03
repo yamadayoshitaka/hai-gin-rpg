@@ -37,6 +37,10 @@ if scene.world is None: scene.world=bpy.data.worlds.new('ReviewWorld')
 scene.world.color=(.2,.2,.2)
 scene.render.engine='CYCLES'
 scene.cycles.samples=24
+# Ubuntu Blender build lacks OpenImageDenoiser.
+scene.cycles.use_denoising=False
+for layer in scene.view_layers:
+    if hasattr(layer.cycles,'use_denoising'): layer.cycles.use_denoising=False
 scene.render.resolution_x=640
 scene.render.resolution_y=640
 scene.render.resolution_percentage=100
