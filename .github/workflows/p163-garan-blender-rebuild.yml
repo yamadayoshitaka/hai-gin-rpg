@@ -152,19 +152,33 @@ jobs:
           Path('../output/p172-final-audit.json').write_text(json.dumps(report,indent=2))
           print(report)
           PY
+      - name: P173 temple cleanup and protected Blender normals
+        run: |
+          set -euo pipefail
+          cp tools/face-reconstruction/p173_temple.py work/
+          python work/p173_temple.py output/Garan_P172_BLENDER_REVIEW.glb output/Garan_P173_PARTS_REVIEW.glb | tee output/p173-temple.log
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_temple_p173.py -- output/Garan_P172_BLENDER_REVIEW.glb output/Garan_P173_PARTS_REVIEW.glb output/Garan_P173_BLENDER_REVIEW.glb | tee output/p173-blender.log
+          cd work
+          python - ../output/Garan_P173_BLENDER_REVIEW.glb <<'PY'
+          from p169_eye_root import *
+          assert min(eyes(base))>=.95 and all(v==0 for v in closed(base).values())
+          old=load(Path('../output/Garan_P172_BLENDER_REVIEW.glb'))
+          assert all(np.array_equal(old[k][0],base[k][0]) for k in old if not k.startswith('hair_'))
+          print('P173 final',eyes(base),closed(base),hashlib.sha256(src.read_bytes()).hexdigest())
+          PY
       - name: Reimport actual Blender-finished GLB and render
         run: |
           set -euo pipefail
-          if [ ! -s output/Garan_P172_BLENDER_REVIEW.glb ]; then
+          if [ ! -s output/Garan_P173_BLENDER_REVIEW.glb ]; then
             echo "No candidate passed; no final model approved."
             exit 1
           fi
-          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P172_BLENDER_REVIEW.glb output
-          sha256sum output/Garan_P172_BLENDER_REVIEW.glb > output/SHA256SUMS
+          blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/blender_review_audit.py -- output/Garan_P173_BLENDER_REVIEW.glb output
+          sha256sum output/Garan_P173_BLENDER_REVIEW.glb > output/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Garan-P172-blender-review
+          name: Garan-P173-blender-review
           path: output/
           retention-days: 7
           if-no-files-found: error
