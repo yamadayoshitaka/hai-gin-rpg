@@ -1,0 +1,42 @@
+name: P279 Iris Blender textured review
+on:
+  push:
+    branches: [p276-iris-blender-recovery]
+    paths:
+      - '.github/workflows/p279-iris-blender-review.yml'
+      - 'tools/face-reconstruction/p276/p279_blender.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore Iris original materials
+        run: |
+          mkdir -p work/p279/source work/p279/actions work/p279/out
+          base64 -d tools/face-reconstruction/p276/iris_source.b64 > work/p279/source.zip
+          base64 -d tools/face-reconstruction/p276/iris_actions.b64 > work/p279/actions.zip
+          unzip -q work/p279/source.zip -d work/p279/source
+          unzip -q work/p279/actions.zip -d work/p279/actions
+          find work/p279/actions -maxdepth 2 -type f
+      - name: Install Blender and image libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil xvfb
+      - name: Actual Blender construction and export
+        run: |
+          set -o pipefail
+          xvfb-run -a blender --background --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p276/p279_blender.py 2>&1 | tee work/p279/out/blender.log
+          test -s work/p279/out/iris_P279_REVIEW.glb
+          test -s work/p279/out/iris_P279.blend
+          test -s work/p279/out/iris_P279_review.jpg
+          test -s work/p279/out/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P279-iris-Blender-review
+          path: work/p279/out/
+          retention-days: 7
