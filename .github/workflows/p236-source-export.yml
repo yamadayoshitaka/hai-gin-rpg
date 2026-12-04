@@ -1,0 +1,18 @@
+name: P236 original source transfer
+on:
+  push:
+    branches: [p232-heroine-image-build]
+    paths: ['.github/workflows/p236-source-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P236-heroine-original-images
+          path: assets/face-source/commander-female/
+          retention-days: 3
