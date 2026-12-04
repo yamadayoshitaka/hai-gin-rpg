@@ -9,6 +9,17 @@ description: 本人原画のみからChatGPT Imagesで規格化された資料�
 
 
 
+
+## P288 最終工程必須：新顔ビューア共有登録・差分デプロイ・公開確認（2026-12-05、ユーザー明示指示）
+P284/P286/P287を継承。全人物の新規作成・回帰修正は実Blenderによる完成GLBと新顔ビューア登録・差分反映・公開動作確認までを一連とする。原画生成や参照用BLENDだけでは制作完了としない。
+1. 対象人物のP番号を確定し、本人原画拘束、顔面隆起、UV/PBR画像テクスチャ、独立髪・髪揺れ、眼/まぶた・歯列/口腔、喜怒哀楽弱中強、A/I/U/E/O、瞬き/左右wink・視線、音声同期、顎首接合のP245回帰をGitHub Actionsの実Blenderで実行する。実GLBを再読込し、BLEND・GLB・実レンダー・監査JSON・復元ZIPを取得、SHA256・byte数・メッシュ数・クリップ数・対象ID・run IDを記録。未生成や重大破綻・品質未検査なら登録しない。品質検証済みでユーザー確認前のREVIEWは本編の正式採用と分離しreleaseApproved=falseを維持する。
+2. 新顔ビューアは main の face-regression-viewer.html（登録時v1.5）と src/p245-face-action.mjs。旧glb-viewer.htmlに間違えて登録しない。現在の共有登録先は face-viewer-registry ブランチの face-registry/manifest.json と face-registry/models/<id>/review.glb。IDは commander-female, commander-male, iris, lucia, shion, garan。登録時に最新の実コード・台帳を再確認する。
+3. 対象者のGLBと台帳characters[<id>]のみを同一コミットで更新し、他人物・現行ゲーム本編・既存モデルを変更しない。台帳schema=1、version=P番号、filename=人物名_P番号_REVIEW.glb、path=face-registry/models/<id>/review.glb、bytes=実バイト数（20以上100000000未満）、sha256=実ファイルの64桁小文字16進SHA256、meshes/animations=実再読込結果、releaseApproved=実承認状況を記録。新旧バージョン逆転を禁止。直前コミットと復元ZIPを保持する。確認前に旧版を削除しない。
+4. モデルのみなら共有台帳ブランチへの上記2ファイル差分登録を優先する。新ビューアはraw.githubusercontent.com/yamadayoshitaka/hai-gin-rpg/face-viewer-registry/からno-storeで取得し、GLBヘッダ/容量/SHA256を検査するため、HTMLやゲーム本編の全ビルド・Pages再デプロイは通常不要。公開台帳とGLBの実取得・ハッシュ一致・該当人物「最新取得」ボタンで最新版を読み込むことを検証する。より新しい端末キャッシュの存在にも注意する。
+5. ビューアUI/動作コード変更が必要な場合のみ、Pagesの .github/workflows/publish-pages.yml、scripts/pages-studio-scope.py、scripts/pages-delta-overlay.py による最後の成功済みPages artifactを基盤としたviewer-only deltaを使用する。対象HTML・必要なsrc依存だけを差分反映し、ゲーム全体・武器/街/ステージ・他モデルの再構築禁止。差分スコープ外・ベースartifact欠損時は全体ビルドに無断で切替えず、差分経路を修復する。現状のスコープにはsrc/p245-face-action.mjsが未登録、publish-pagesのviewer-only検査にv1.4固定チェックが残るため、必要時に現行v1.5以降へ適合させてテストする。モデルのみの更新でこれらを変更しない。
+6. 差分のコミットSHA、公開台帳/GLBのSHA256・バイト数、Pages実行run ID（必要な場合）、公開URL・キャッシュ回避、実ブラウザGLB再生・動作試験結果を記録。成功と未検証を分ける。完成時は最新GLBの実ダウンロードリンクと新顔ビューア https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html を提示。未完の工程は続行対象にし、次回はそこから再開する。
+7. イリスP285のGitHub転送commit 9bd5df9c4be57c0adbdf3236fbf6bddc131aa69f。P287 run 47422654656で40セル形式検査・既存ZIP復元（API生成スキップ）・実Blender参照BLEND作成/再読込が成功。Artifact 15889606155（期限2026-12-18 UTC）。永続入力ZIPは assets/face-jobs/iris/P285_iris_materials.zip。原画再生成は禁止。現時点では本人性/カメラ校正、本人専用頭部・髪・UV・動作の生成器接続、GLB出力、共有台帳登録、公開検証は未完。P288は最終工程の仕様登録であり実モデル・差分公開完了を意味しない。
+
 ## P287 接続方式：1枚入力または既存資料から再開（2026-12-05）
 P286のGitHub Actions実Blender必須とP284の40セルを維持する。新規人物は本人原画1枚を起点として、画像生成AIで固定Sおよび派生原画を作り、Blenderに渡す。Blender本体だけで本人の未観測面を正確に生成できるとはしない。
 - 新規：assets/face-jobs/<id>/source.png → p287_bridge.py --source → 40候補セル。画像APIはOPENAI_API_KEYをGitHub Secretsで設定し、workflow_dispatchのgenerateと明示的なAPI呼出上限を選んだ場合のみ使用（別途API料金）。固定S以後は対応方向のSを参照し、頭蓋を変更しない。内容審査は別途必須。固定Sの内容未承認を自動承認しない。
