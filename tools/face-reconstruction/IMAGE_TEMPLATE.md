@@ -17,12 +17,16 @@
 
 ### 実画像テンプレートAの取得先（P250）
 GitHub `p232-heroine-image-build` ブランチの `assets/face-source/commander-female/` の以下6ファイルを実取得し、Git blob SHA-1を照合済み。新規人物の生成時は対象セットに対応するAを実際に添付すること。旧6セットのレイアウト参照であり、P243の84セル規格を満たす入力一式ではない。表情20セル・顎首・歯列・多方向まぶた・側面母音は最新版の規格に従って追加する。
-- [01_bald.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/01_bald.webp) — blob 82a945d50d5a28751e456ee6924338af8d329a27
-- [02_hair.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/02_hair.webp) — blob f4407d30f4d07f5afae7555e2cee45f41318a5d2
-- [03_groom.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/03_groom.webp) — blob 66f1080d0881bfe4ebb43e6abc3d5788b178dc81
-- [04_expression.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/04_expression.webp) — blob 4d7a63b8b2132d9f17900a0efab7ba261e53ac6e
-- [05_viseme.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/05_viseme.webp) — blob 089b3b1826b87973e2360e4da9b7f5b231566a52
-- [06_detail.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/06_detail.webp) — blob c5ee4939513bf7802187552004cacda03e5dbb0a
+- [01_bald.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/main/tools/face-reconstruction/templates/commander-female/01_bald.webp) — blob 82a945d50d5a28751e456ee6924338af8d329a27
+- [02_hair.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/main/tools/face-reconstruction/templates/commander-female/02_hair.webp) — blob f4407d30f4d07f5afae7555e2cee45f41318a5d2
+- [03_groom.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/main/tools/face-reconstruction/templates/commander-female/03_groom.webp) — blob 66f1080d0881bfe4ebb43e6abc3d5788b178dc81
+- [04_expression.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/main/tools/face-reconstruction/templates/commander-female/04_expression.webp) — blob 4d7a63b8b2132d9f17900a0efab7ba261e53ac6e
+- [05_viseme.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/main/tools/face-reconstruction/templates/commander-female/05_viseme.webp) — blob 089b3b1826b87973e2360e4da9b7f5b231566a52
+- [06_detail.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/main/tools/face-reconstruction/templates/commander-female/06_detail.webp) — blob c5ee4939513bf7802187552004cacda03e5dbb0a
+
+
+### 固定テンプレートの実画像取得（別チャット対応）
+恒久保存先： [templates/commander-female](https://github.com/yamadayoshitaka/hai-gin-rpg/tree/main/tools/face-reconstruction/templates/commander-female)。元6画像の実バイトをmainへ登録済み。manifest.jsonでGit blob SHAとサイズを確認。Actionsの[Fixed heroine template export](https://github.com/yamadayoshitaka/hai-gin-rpg/actions/workflows/heroine-template-export.yml)を実行して取得用ZIPを再生成可能。実画像を取得してから対象人物への置換を行う。追加P235投影用原画・P244まぶた原画・顎歯列資料は未登録であり、取得できない場合は不足として扱う。別チャットでもGitHubアクセスと画像生成機能が必要。
 
 ## 共通プロンプト
 添付した本人原画の顔立ち・年齢・骨格・肌色・目色・髪型・髪色を厳密に保った、3Dゲーム制作向けの同一人物資料を作成する。FF13/FF15相当を目標とする自然な人体造形。全画像は正射影、望遠パースなし、同じ撮影距離、同じ頭部尺度、同じ頭頂・眼・顎の高さ、均一な拡散光、背景は無地の中間灰色。首は鎖骨手前まで、衣服とアクセサリーは描かず、髪あり資料では長髪の先端を切らない。画像内部に文字・線・枠・影付き背景・番号を入れない。別人化、左右反転での疑似側面、誇張した表情を禁止。同一人物の非観測面は推定資料として扱う。
