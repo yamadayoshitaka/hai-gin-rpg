@@ -25,7 +25,7 @@ jobs:
               for item in manifest['files']:
                   p=root/item['name']; b=p.read_bytes()
                   assert len(b)==item['bytes']
-                  assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()==item['git_blob_sha']
+                  assert hashlib.sha1(b'blob '+str(len(b)).encode()+bytes([0])+b).hexdigest()==item['git_blob_sha']
                   assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
                   z.write(p,p.name)
               z.write(root/'manifest.json','manifest.json')
