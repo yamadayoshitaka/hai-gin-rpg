@@ -1,0 +1,47 @@
+name: P182 heroine skin sculpt JPEG review
+on:
+  push:
+    branches: [p182-heroine-reference-sculpt]
+    paths:
+      - 'tools/face-reconstruction/p182_reference_sculpt.py'
+      - '.github/workflows/p182-heroine-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+      - name: Build and render skin only
+        run: |
+          mkdir -p output/p182
+          xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p182_reference_sculpt.py -- output/p182
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          p=Path('output/p182')
+          sheet=Image.new('RGB',(1440,1760),(45,45,45))
+          d=ImageDraw.Draw(sheet)
+          for i,a in enumerate((0,45,90,180)):
+              x=i%2*720;y=i//2*880
+              with Image.open(p/f'skin_{a}.jpg') as im:sheet.paste(im,(x,y+20))
+              d.text((x+10,y+3),f'{a} deg',fill='white')
+          sheet.save(p/'P182_skin_review.jpg',quality=93)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P182-skin-JPEG-review
+          path: output/p182/P182_skin_review.jpg
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P182-editable-source
+          path: |
+            output/p182/P182_skin.blend
+            output/p182/review.json
+          retention-days: 7
