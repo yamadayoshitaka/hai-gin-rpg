@@ -1,0 +1,82 @@
+name: P277 Iris material recovery and Blender readiness
+on:
+  push:
+    branches: [p276-iris-blender-recovery]
+    paths:
+      - '.github/workflows/p277-iris-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy Pillow
+      - name: Restore original Iris archives and check actual material dimensions
+        run: |
+          mkdir -p work/p277/source work/p277/actions work/p277/report
+          base64 -d tools/face-reconstruction/p276/iris_source.b64 > work/p277/source.zip
+          base64 -d tools/face-reconstruction/p276/iris_actions.b64 > work/p277/actions.zip
+          unzip -t work/p277/source.zip
+          unzip -t work/p277/actions.zip
+          unzip -q work/p277/source.zip -d work/p277/source
+          unzip -q work/p277/actions.zip -d work/p277/actions
+          python - <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          from PIL import Image
+          import numpy as np
+          sys.path.insert(0,'tools/face-reconstruction')
+          from p243_image_intake import SPECS,MIN_CELL
+          r=Path('work/p277'); z=np.load(r/'source/iris_input.npz'); g=np.load(r/'source/iris_P224_grid.npz')['grid']
+          cells={}; root=r/'candidate'/'iris'
+          views={round(float(np.rad2deg(t)))%360:i for i,t in enumerate(z['theta'])}
+          for group,(_,_,names) in SPECS.items():
+              hashes=set()
+              for name in names:
+                  rel=f'{group}/{name}.png'
+                  p=r/'actions'/group/(name+'.webp')
+                  if group=='01_bald':
+                      i=views.get(dict(front=0,front45=45,side90=90,back=180,side270=270,front315=315)[name])
+                      im=Image.fromarray(z['img'][i]).convert('RGB') if i is not None else None
+                  else:
+                      im=Image.open(p).convert('RGB') if p.is_file() else None
+                  if im is None:
+                      cells[rel]={'status':'missing'}
+                      continue
+                  h=hashlib.sha256(im.tobytes()).hexdigest()
+                  status='format_candidate' if im.width==im.height and im.width>=MIN_CELL and h not in hashes and max(b-a for a,b in im.getextrema())>=12 else 'reference_only'
+                  hashes.add(h)
+                  q=root/rel if status=='format_candidate' else r/'reference_only'/rel
+                  q.parent.mkdir(parents=True,exist_ok=True)
+                  im.save(q)
+                  cells[rel]={'status':status,'size':list(im.size),'rgb_sha256':h}
+          counts={s:sum(v['status']==s for v in cells.values()) for s in ['missing','reference_only','format_candidate']}
+          report={'schema':'P243','character':'iris','counts':counts,'grid_shape':list(g.shape),'grid_finite':bool(np.isfinite(g).all()),'cells':cells,'identity_verified':False,'content_verified':False,'generation_allowed':False,'releaseApproved':False}
+          (r/'report'/'material_audit.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='cells'},indent=2))
+          PY
+      - name: Verify actual Blender runtime without bypassing material gate
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender --background --factory-startup --python-expr "import bpy; print('BLENDER_READY', bpy.app.version_string)" | tee work/p277/report/blender_runtime.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P277-iris-recovered-material-audit
+          path: |
+            work/p277/report/
+            work/p277/candidate/
+            work/p277/reference_only/
+          retention-days: 7
+      - name: Enforce registered P243 gate
+        run: |
+          python tools/face-reconstruction/p243_image_intake.py work/p277/candidate/iris work/p277/validated/iris
+          echo 'Content verification is still required before any new 3D generation.'
+          exit 1
