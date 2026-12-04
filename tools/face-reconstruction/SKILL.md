@@ -8,6 +8,14 @@ description: 本人原画のみからChatGPT Imagesで規格化された資料�
 
 
 
+
+## P287 接続方式：1枚入力または既存資料から再開（2026-12-05）
+P286のGitHub Actions実Blender必須とP284の40セルを維持する。新規人物は本人原画1枚を起点として、画像生成AIで固定Sおよび派生原画を作り、Blenderに渡す。Blender本体だけで本人の未観測面を正確に生成できるとはしない。
+- 新規：assets/face-jobs/<id>/source.png → p287_bridge.py --source → 40候補セル。画像APIはOPENAI_API_KEYをGitHub Secretsで設定し、workflow_dispatchのgenerateと明示的なAPI呼出上限を選んだ場合のみ使用（別途API料金）。固定S以後は対応方向のSを参照し、頭蓋を変更しない。内容審査は別途必須。固定Sの内容未承認を自動承認しない。
+- 継続：assets/face-jobs/<id>/materials.zip → p287_bridge.py --resume-zip → 40候補セル。API呼出0。イリスは既存P285_iris_materials.zip（40セル）をassets/face-jobs/iris/P285_iris_materials.zipとして受け取る。既存原画再生成禁止。ZIPから所定の40セルだけ安全に展開しP284の形式検査を行う。
+- .github/workflows/p287-image-blender.yml はBlender実環境を起動し、入力があればp287_blender_references.pyで40画像をパックした参照用BLENDを保存・再読込する。名目カメラは実校正済みではない。この参照シーンは3D頭部生成・GLB出力ではない。後続の本人専用メッシュ・UV・髪・アクション生成器の接続は未完成。旧失敗メッシュで代用せずP286/P245の実行証跡・品質条件を守る。
+- チャットの添付ZIPとGitHubリポジトリの実ファイルは別物。転送実績とSHA256を確認し、未登録なら転送障害を具体的に記録する。P285の候補40枚は内容審査前。初期入力・API接続・Blender起動・モデル完成を区別する。
+
 ## P286 絶対優先：GitHub Actions上の実Blender必須（2026-12-05、ユーザー明示指示）
 本節は全ての旧記述・実行環境の判断に優先する。P284の初期40セルとP245品質基準を維持する。対象は全人物、初回制作・継続・回帰修正のすべて。
 1. 制作開始・再開時に最初に GitHub リポジトリ yamadayoshitaka/hai-gin-rpg の .github/workflows/、制作ブランチ、tools/face-reconstruction/、既存Actions実行ログと成果物を確認する。チャットのローカル環境にBlenderがないことは制作停止理由にしない。正式な3D実行先はGitHub ActionsのBlenderとする。
