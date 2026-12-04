@@ -1,0 +1,82 @@
+{
+  "schema": "P247",
+  "baseline": "P245 heroine accepted by user; unchanged",
+  "generation_allowed": false,
+  "characters": {
+    "commander-male": {
+      "source": "男性司令官_表情レビューシート.png",
+      "source_location": "conversation generated reference; not registered as production source",
+      "sheet_px": [
+        1122,
+        1402
+      ],
+      "approx_panel_width_px": 224,
+      "min_cell_px": 512,
+      "registered_cells": 0,
+      "required_cells": 84,
+      "format_pass": false,
+      "state": "REFERENCE_ONLY",
+      "next": "native resolution neutral bald views; no interpolation; then hair/groom and anatomy references"
+    },
+    "lucia": {
+      "source": "ルシアの表情レビューシート.png",
+      "source_location": "conversation generated reference; not registered as production source",
+      "sheet_px": [
+        1122,
+        1402
+      ],
+      "approx_panel_width_px": 224,
+      "min_cell_px": 512,
+      "registered_cells": 0,
+      "required_cells": 84,
+      "format_pass": false,
+      "state": "REFERENCE_ONLY",
+      "next": "native resolution neutral bald views; no interpolation; then hair/groom and anatomy references"
+    },
+    "iris": {
+      "source": "アイリス表情_発音リファレンスシート.png",
+      "source_location": "conversation generated reference; not registered as production source",
+      "sheet_px": [
+        1122,
+        1402
+      ],
+      "approx_panel_width_px": 224,
+      "min_cell_px": 512,
+      "registered_cells": 0,
+      "required_cells": 84,
+      "format_pass": false,
+      "state": "REFERENCE_ONLY",
+      "next": "native resolution neutral bald views; no interpolation; then hair/groom and anatomy references"
+    },
+    "shion": {
+      "source": "シオン表情_発音レビューシート.png",
+      "source_location": "conversation generated reference; not registered as production source",
+      "sheet_px": [
+        1122,
+        1402
+      ],
+      "approx_panel_width_px": 224,
+      "min_cell_px": 512,
+      "registered_cells": 0,
+      "required_cells": 84,
+      "format_pass": false,
+      "state": "REFERENCE_ONLY",
+      "next": "native resolution neutral bald views; no interpolation; then hair/groom and anatomy references"
+    },
+    "garan": {
+      "source": "ガランの表情リグシート.png",
+      "source_location": "conversation generated reference; not registered as production source",
+      "sheet_px": [
+        1122,
+        1402
+      ],
+      "approx_panel_width_px": 224,
+      "min_cell_px": 512,
+      "registered_cells": 0,
+      "required_cells": 84,
+      "format_pass": false,
+      "state": "REFERENCE_ONLY",
+      "next": "native resolution neutral bald views; no interpolation; then hair/groom and anatomy references"
+    }
+  }
+}
