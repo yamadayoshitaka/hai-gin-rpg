@@ -1,0 +1,75 @@
+name: P232 heroine original image initial Blender reconstruction
+on:
+  push:
+    branches: [p232-heroine-image-build]
+    paths:
+      - 'assets/face-source/commander-female/**'
+      - 'tools/face-reconstruction/p232_geometry.py'
+      - 'tools/face-reconstruction/p232_blender_hull.py'
+      - '.github/workflows/p232-heroine-image-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image geometry dependencies
+        run: python -m pip install numpy scipy scikit-image Pillow
+      - name: Validate exact original images
+        run: |
+          cd assets/face-source/commander-female
+          sha256sum -c <<'EOF'
+          229eb8d59423981d4d45c55001f6f4222bafc4a6d976889cdaa75cadd66378ea  01_bald.webp
+          41ef47c53f67519d181e122cdd5963c739e2b95b9dedd38e99c5315dc3340900  02_hair.webp
+          42b4c8e9e08de46e63dcaad852a9dd7c870c45555e3a048a158c0c0547978fcf  03_groom.webp
+          1718ebc9ee8e7673ae9dcd356f5c493dddbb699c6307830c02062fc3511f4c77  04_expression.webp
+          46f3e27bc5277e5243791e5428e0dfd8ed6efda43df475270c746536eeb033b3  05_viseme.webp
+          01186d85a6b66428ab4421a800b2267cf6bb3a5cd70d1964a9f5f37b95c06cf8  06_detail.webp
+          EOF
+      - name: New geometry directly from generated images
+        run: OPENBLAS_NUM_THREADS=1 python tools/face-reconstruction/p232_geometry.py assets/face-source/commander-female work/geometry
+      - name: Install actual Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb python3-numpy
+      - name: Construct Blender meshes and render actual geometry
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p232_blender_hull.py -- work/geometry work/blender
+      - name: Assemble initial geometry comparison
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          p=Path('work/blender')
+          modes=['head_clay','head_color','full_clay','full_color']
+          sheet=Image.new('RGB',(1200,1300),(40,40,40));d=ImageDraw.Draw(sheet)
+          for i,mode in enumerate(modes):
+              for j,angle in enumerate([0,45,90,180]):
+                  x=j*300;y=i*325
+                  sheet.paste(Image.open(p/f'{mode}_{angle:03d}.jpg').resize((300,300)),(x,y+25))
+                  d.text((x+4,y+4),f'{mode} {angle}',fill='white')
+          sheet.save(p/'P232_initial_review.jpg',quality=94)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P232-heroine-initial-review
+          path: |
+            work/geometry/*.jpg
+            work/geometry/*audit.json
+            work/blender/*.jpg
+            work/blender/*audit.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: P232-heroine-initial-editable
+          path: |
+            work/blender/*.blend
+            work/geometry/candidate_geometry.npz
+          retention-days: 7
