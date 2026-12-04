@@ -1,0 +1,88 @@
+name: P233 image-derived quad review
+on:
+  push:
+    branches: [p232-heroine-image-build]
+    paths:
+      - '.github/workflows/p233-quad-review.yml'
+      - 'tools/face-reconstruction/p233_quad_review.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy scikit-image pillow
+      - name: Reconstruct from original images without old GLB
+        run: OPENBLAS_NUM_THREADS=1 python tools/face-reconstruction/p232_geometry.py assets/face-source/commander-female work/geometry
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender xvfb
+      - name: Real quad remesh, render and GLB roundtrip
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p233_quad_review.py -- work/geometry work/p233
+      - name: Compare actual quad mesh projection against source silhouettes
+        run: |
+          python - <<'PY'
+          import sys,json,math
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image,ImageDraw
+          sys.path.insert(0,'tools/face-reconstruction')
+          import p232_geometry as g
+          src=Path('assets/face-source/commander-female')
+          out=Path('work/p233')
+          a=json.loads((out/'p233_audit.json').read_text())
+          r,_,_=g.sheets(src)
+          q=np.load(out/'quad_geometry.npz')
+          v=q['vertices']/a['assumed_scale_m_per_px']
+          v[:,2]+=a['neck_cut_px']
+          f=q['faces']
+          sheet=Image.new('RGB',(6*256,2*280),(35,35,35))
+          draw=ImageDraw.Draw(sheet)
+          stats=[]
+          for i,(angle,im,c) in enumerate(zip(g.ANGLES,r['01_bald'],a['calibration']['head'])):
+              t=math.radians(angle)
+              uv=np.c_[c['cx']+math.cos(t)*v[:,0]+math.sin(t)*v[:,1],c['top']-v[:,2]]
+              raster=Image.new('1',(im.shape[1],im.shape[0]))
+              rd=ImageDraw.Draw(raster)
+              for p in uv[f]:rd.polygon([tuple(x) for x in p],fill=1)
+              pred=np.asarray(raster,dtype=bool)
+              target=g.mask(im)
+              cutoff=c['top']-a['neck_cut_px']
+              target[np.indices(target.shape)[0]>cutoff]=False
+              inter=int((target&pred).sum());union=int((target|pred).sum())
+              iou=inter/max(union,1)
+              stats.append(dict(angle=angle,iou=iou,missing_px=int((target&~pred).sum()),excess_px=int((pred&~target).sum())))
+              overlay=im.copy()
+              overlay[target&~pred]=[235,70,70]
+              overlay[pred&~target]=[55,140,245]
+              sheet.paste(Image.fromarray(im).resize((256,256)),(i*256,24))
+              sheet.paste(Image.fromarray(overlay).resize((256,256)),(i*256,304))
+              draw.text((i*256+4,4),f'Source {angle} deg',fill='white')
+              draw.text((i*256+4,284),f'IoU {iou:.3f}',fill='white')
+          a['source_silhouette']=stats
+          a['silhouette_gate']=min(x['iou'] for x in stats)>=.95
+          a['releaseApproved']=False
+          (out/'p233_audit.json').write_text(json.dumps(a,indent=2))
+          sheet.save(out/'P233_source_overlap.jpg',quality=94)
+          print('P233_SILHOUETTE',json.dumps(stats))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P233-heroine-quad-review
+          path: |
+            work/p233/*.jpg
+            work/p233/*.json
+            work/p233/*.glb
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P233-heroine-editable
+          path: work/p233/*.blend
+          retention-days: 7
