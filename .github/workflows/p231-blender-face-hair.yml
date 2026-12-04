@@ -1,71 +1,11 @@
-name: P231 Blender exact four-character repair
+name: P231 superseded repair plan (disabled)
 on:
-  push:
-    branches: [p231-blender-face-hair]
-    paths: ['tools/face-reconstruction/P230_4人_顔パーツ表情試作.zip']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  repair:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
+  superseded:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify exact P230 input
-        run: |
-          set -euo pipefail
-          p='tools/face-reconstruction/P230_4人_顔パーツ表情試作.zip'
-          test -f "$p"
-          echo "5d8afcceff786c738c7d3f2120d6069632fd319ef57cbff583d3050046034449  $p" | sha256sum -c -
-          mkdir -p work/p230 work/p231
-          unzip -q "$p" -d work/p230
-      - name: Install Blender
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y blender xvfb python3-numpy python3-pil
-      - name: Actual Blender repair and render
-        run: |
-          xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p231_blender_repair.py -- work/p230 work/p231 .
-      - name: Assemble review sheets
-        run: |
-          /usr/bin/python3 - <<'PY'
-          from pathlib import Path
-          from PIL import Image,ImageDraw
-          import json
-          p=Path('work/p231')
-          names=['commander-female','commander-male','iris','lucia']
-          poses=['neutral','joy','anger','sad','fun','A','I','U','E','O','blink']
-          for name in names:
-              report=json.loads((p/f'{name}_audit.json').read_text())
-              assert report['blender_version'] and report['releaseApproved']==False
-              assert (p/f'{name}_P231.blend').stat().st_size>0
-              sheet=Image.new('RGB',(420*4,550*3),(37,40,46));d=ImageDraw.Draw(sheet)
-              for k,pose in enumerate(poses):
-                  x=k%4*420;y=k//4*550
-                  sheet.paste(Image.open(p/f'{name}_{pose}_0.jpg'),(x,y+28))
-                  d.text((x+5,y+5),pose,fill='white')
-              sheet.save(p/f'{name}_poses.jpg',quality=94)
-          sheet=Image.new('RGB',(420*4,550*4),(37,40,46));d=ImageDraw.Draw(sheet)
-          for i,name in enumerate(names):
-              for j,a in enumerate([0,45,90,180]):
-                  sheet.paste(Image.open(p/f'{name}_neutral_{a}.jpg'),(420*j,550*i+28))
-                  d.text((420*j+5,550*i+5),name+' '+str(a),fill='white')
-          sheet.save(p/'P231_all_four.jpg',quality=94)
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: P231-Blender-review
-          path: |
-            work/p231/*.jpg
-            work/p231/*_audit.json
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: P231-editable-source
-          path: |
-            work/p231/*.blend
-            work/p231/*.glb
-          retention-days: 7
+      - run: echo "Superseded by user instruction: rebuild all heads, hair and facial parts from original references; no P230 or catalog hair reuse."
