@@ -4,6 +4,8 @@ on:
     branches: [p257-five-character-blender-execution]
     paths:
       - 'P258-native-source.zip'
+      - 'face-source-transfer/p258/**'
+      - '.github/workflows/p258-recover-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +17,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Restore exact ZIP from verified Git blobs
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          root=Path("face-source-transfer/p258")
+          m=json.loads((root/"manifest.json").read_text())
+          parts=[]
+          for x in m["parts"]:
+              b=(root/x["name"]).read_bytes()
+              assert len(b)==x["bytes"]
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==x["git_blob_sha"]
+              parts.append(b)
+          data=b"".join(parts)
+          assert len(data)==m["bytes"] and hashlib.sha256(data).hexdigest()==m["sha256"]
+          assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==m["git_blob_sha"]
+          p=Path(m["filename"]); p.write_bytes(data)
+          with zipfile.ZipFile(p) as z: assert z.testzip() is None
+          print("Exact ZIP restored:",len(data),hashlib.sha256(data).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P258-verified-original-archive
+          path: P258-native-source.zip
+          retention-days: 7
       - run: pip install Pillow
       - run: python tools/face-reconstruction/p258_recover_native.py
       - uses: actions/upload-artifact@v4

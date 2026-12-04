@@ -1,0 +1,83 @@
+{
+  "filename": "P258-native-source.zip",
+  "bytes": 5674854,
+  "sha256": "a5c0fd364854e82c34d933a640ec5e261aceb1c8fc79ff32ab220fe61cce837b",
+  "git_blob_sha": "c97ddd0fb388e1cdb9ad300d5da1dc5126052c78",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "bytes": 384000,
+      "git_blob_sha": "733d74ab1d298e0e30921163e0b2cc19f2673f15"
+    },
+    {
+      "name": "part-01.bin",
+      "bytes": 384000,
+      "git_blob_sha": "dd35e4d372587ec1038f397cee15aa9de46e1b90"
+    },
+    {
+      "name": "part-02.bin",
+      "bytes": 384000,
+      "git_blob_sha": "a036bc440e8158dfc0afcb3b8be63d19ec52a5da"
+    },
+    {
+      "name": "part-03.bin",
+      "bytes": 384000,
+      "git_blob_sha": "a6cbf663aa8f24e80b4c431511f68ed49b4f9fef"
+    },
+    {
+      "name": "part-04.bin",
+      "bytes": 384000,
+      "git_blob_sha": "04b6a5db7f78368eec3f8eee3071ad0e8f76f361"
+    },
+    {
+      "name": "part-05.bin",
+      "bytes": 384000,
+      "git_blob_sha": "71a3582d72e37a6646156fd5f33040c4088e42a1"
+    },
+    {
+      "name": "part-06.bin",
+      "bytes": 384000,
+      "git_blob_sha": "c6fa7647406f79151e993f8bc0984450e8e99505"
+    },
+    {
+      "name": "part-07.bin",
+      "bytes": 384000,
+      "git_blob_sha": "69e31ffd8b703ea032c91771c414059c86635b95"
+    },
+    {
+      "name": "part-08.bin",
+      "bytes": 384000,
+      "git_blob_sha": "c782a33c81456ec7dc1b86b35205b7625c595c50"
+    },
+    {
+      "name": "part-09.bin",
+      "bytes": 384000,
+      "git_blob_sha": "6f40797d47a20a041d7afba89cb41fdb05340db3"
+    },
+    {
+      "name": "part-10.bin",
+      "bytes": 384000,
+      "git_blob_sha": "bfb1f750083a2ab11dc8368c4f23cdb11f86d309"
+    },
+    {
+      "name": "part-11.bin",
+      "bytes": 384000,
+      "git_blob_sha": "2ff4e3735a411046c9a07917f547cfa2d19e852f"
+    },
+    {
+      "name": "part-12.bin",
+      "bytes": 384000,
+      "git_blob_sha": "98757b403731010ae57d217464ae3b2432ae86f3"
+    },
+    {
+      "name": "part-13.bin",
+      "bytes": 384000,
+      "git_blob_sha": "2d8ae9fd5d0e2cb2deafd80308d12342ba1a3a43"
+    },
+    {
+      "name": "part-14.bin",
+      "bytes": 298854,
+      "git_blob_sha": "916598f1cb33f37d7951028528809493b4fd5ded"
+    }
+  ]
+}
