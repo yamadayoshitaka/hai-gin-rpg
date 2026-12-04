@@ -1,0 +1,67 @@
+name: P229 Blender four-character seam repair
+on:
+  push:
+    branches: [p229-blender-seam-repair]
+    paths: ['tools/face-reconstruction/P229_Blender_4人継ぎ目修正.zip']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact P228 bundle before execution
+        run: |
+          set -euo pipefail
+          bundle='tools/face-reconstruction/P229_Blender_4人継ぎ目修正.zip'
+          test -f "$bundle"
+          echo "c5c9ced640cc353379fcbe5fd93da154116aa33fd6121673c936045de2323c9c  $bundle" | sha256sum -c -
+          mkdir -p work/p229
+          unzip -q "$bundle" -d work/p229
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+      - name: Execute actual Blender seam repair
+        run: |
+          xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python work/p229/repair.py
+      - name: Collect JPEG review sheets and audit
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          from pathlib import Path
+          import json
+          p=Path('work/p229/output')
+          out=Path('review');out.mkdir(exist_ok=True)
+          names=('commander-female','commander-male','iris','lucia')
+          angles=('0','45','90','180')
+          for mode in ('color','clay'):
+              sheet=Image.new('RGB',(1280,4*344),(38,38,38))
+              d=ImageDraw.Draw(sheet)
+              for i,name in enumerate(names):
+                  d.text((8,i*344+3),name+' | '+mode,fill='white')
+                  for j,a in enumerate(angles):
+                      im=Image.open(p/f'{name}_{mode}_{a}.jpg').convert('RGB')
+                      im.thumbnail((320,320))
+                      sheet.paste(im,(j*320,i*344+24))
+              sheet.save(out/f'P229_{mode}_all_four.jpg',quality=95)
+          for name in names:
+              r=json.loads((p/f'{name}_P229.json').read_text())
+              assert r['blender'] and r['untouched_vertex_max_delta']==0
+              assert (p/f'{name}_P229.blend').stat().st_size>0
+              (out/f'{name}_P229.json').write_text(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P229-JPEG-review
+          path: review/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P229-Blender-source
+          path: |
+            work/p229/output/*.blend
+            work/p229/output/*_P229_review.npz
+          retention-days: 7
