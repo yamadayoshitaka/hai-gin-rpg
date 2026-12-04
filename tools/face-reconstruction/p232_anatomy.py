@@ -4,6 +4,7 @@ This module does not extract landmarks or reconstruct the full head.
 Coordinates: metres, +Z up, -Y front, X transverse.
 """
 import bpy
+import bmesh
 import math
 from mathutils import Vector
 
@@ -18,6 +19,7 @@ def material(name, color, roughness):
 
 def mesh(name,vs,fs,mat):
     me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);me.update()
+    bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free();me.update()
     ob=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(ob)
     me.materials.append(mat)
     for p in me.polygons:p.use_smooth=True
@@ -70,7 +72,7 @@ def build_eye(label,center,radius,aperture_halfwidth,upper_angle,lower_angle,ski
                     neutral=ang*taper
                     closure=-.065*taper
                     rim=closure if closed else neutral
-                    outer=neutral+(1 if upper else -1)*.55*taper
+                    outer=neutral+(1 if upper else -1)*(.045+.55*taper)
                     for j in range(nv):
                         u=j/(nv-1)
                         theta=rim*(1-u)+outer*u
