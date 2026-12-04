@@ -122,7 +122,7 @@ def make_skin(parts):
 
 def attach_hair(name,skin):
     sex,num=CAST[name]
-    # Existing approved character-specific candidates for three; heroine candidates
+    # Existing character-specific candidates for three; heroine candidates
     # are explicitly unapproved alternatives and never presented as original hair.
     if num is None:num=4
     file=repo/'assets/characters/hair-fitted-v1'/f'{sex}_hair_{num:02d}_lod0.glb'
@@ -195,9 +195,29 @@ for name in CAST:
             sk=o.data.shape_keys.key_blocks[k]
             for v,c in zip(sk.data,p):v.co=inv@Vector(c)
     hs,hair=attach_hair(name,skin);report.update(hair)
+    for o in bpy.context.scene.objects:
+        if o.type=='MESH' and o.data.shape_keys:o.data.shape_keys.animation_data_clear()
     render(name,skin,hs)
+    # Author separate synchronized shape-key clips after the static review renders.
+    for o in bpy.context.scene.objects:
+        if o.type!='MESH' or not o.data.shape_keys:continue
+        keys=o.data.shape_keys
+        if not set(POSES).issubset({k.name for k in keys.key_blocks}):continue
+        ad=keys.animation_data_create()
+        for pose_name in POSES:
+            act=bpy.data.actions.new(o.name+'_'+pose_name);ad.action=act
+            for k in POSES:
+                sk=keys.key_blocks[k]
+                for frame,value in [(1,0.0),(12,float(k==pose_name)),(25,0.0)]:
+                    sk.value=value;sk.keyframe_insert(data_path='value',frame=frame)
+            ad.action=None
+            track=ad.nla_tracks.new();track.name=pose_name
+            track.strips.new(pose_name,1,act)
+        for track in ad.nla_tracks:track.mute=True
+    bpy.context.scene.frame_set(1)
     # Preserve editable Blender shape keys and separated eye/teeth/tongue/hair.
     bpy.ops.wm.save_as_mainfile(filepath=str(output/f'{name}_P231.blend'))
+    # Export morph targets; clips remain editable in the .blend NLA tracks.
     bpy.ops.export_scene.gltf(filepath=str(output/f'{name}_P231_REVIEW.glb'),export_format='GLB',export_morph=True,export_animations=True)
     report.update(character=name,blender_version=bpy.app.version_string,poses=POSES,releaseApproved=False,limitations=['candidate hair not confirmed against original','closure and collision require review','no actual hair physics yet','projected vertex colors, not finished UV/PBR'])
     (output/f'{name}_audit.json').write_text(json.dumps(report,indent=2))
