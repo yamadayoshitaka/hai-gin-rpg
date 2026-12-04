@@ -1,0 +1,40 @@
+name: P246 five character material audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/face-reconstruction/p246_batch_intake.py'
+      - 'tools/face-reconstruction/p243_image_intake.py'
+      - '.github/workflows/p246-batch-intake.yml'
+      - 'assets/face-input/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  materials:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - name: Gather existing character artwork for identity reference only
+        run: |
+          mkdir -p work/p246-reference
+          cp assets/story-commander-portraits-v0.9.webp work/p246-reference/
+          cp assets/story-cinema/cast/{lucia,iris,shion,garan}.webp work/p246-reference/
+          cp assets/story/characters/lucia/master.webp work/p246-reference/lucia-master.webp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P246-existing-artwork
+          path: work/p246-reference/
+          retention-days: 3
+      - name: Run per-character required material audit (reject incomplete)
+        run: python tools/face-reconstruction/p246_batch_intake.py assets/face-input work/p246-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P246-batch-audit
+          path: work/p246-audit/batch-audit.json
+          retention-days: 30
