@@ -1,0 +1,47 @@
+name: P274 Iris integrated Blender experiment
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths: ['.github/workflows/p274-iris-integrated.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' Pillow
+      - run: python tools/face-reconstruction/p272_source.py
+      - run: sudo apt-get update && sudo apt-get install -y blender xvfb python3-pil python3-numpy python3-scipy
+      - name: Reconstruct the same Iris neutral base
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p273_face.py -- work/p272
+      - name: Build face aperture, eye, mouth, hair and action prototype inside Blender
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p274_integrated.py -- work/p272
+      - name: Generate actual combined review sheet
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          r=Path("work/p272/review274")
+          files=sorted(r.glob("neutral_*.jpg"))+sorted(p for p in r.glob("*.jpg") if not p.name.startswith("neutral_"))
+          assert files
+          cols=6;h=280
+          canvas=Image.new("RGB",(cols*256,((len(files)+cols-1)//cols)*h),(25,25,25))
+          d=ImageDraw.Draw(canvas)
+          for i,p in enumerate(files):
+              im=Image.open(p);im.thumbnail((256,256))
+              x=i%cols*256;y=i//cols*h
+              canvas.paste(im,(x,y+24));d.text((x+5,y+4),p.stem,fill="white")
+          canvas.save(r/"iris_P274_render_review.jpg",quality=94)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P274-Iris-integrated-experiment
+          path: work/p272/review274/
+          retention-days: 7
