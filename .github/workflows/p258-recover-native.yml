@@ -1,0 +1,24 @@
+name: P258 approved original recovery
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths:
+      - 'P258-native-source.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - run: python tools/face-reconstruction/p258_recover_native.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P258-native-candidates
+          path: work/p258-native/
+          retention-days: 7
