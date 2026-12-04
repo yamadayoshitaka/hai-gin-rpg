@@ -1,0 +1,368 @@
+{
+  "schema": "P259-recovery-review-v1",
+  "source_commit": "7af320a53de414e3e0583aae88ba0a514e935021",
+  "run_id": 47379328813,
+  "artifact_id": 15863123092,
+  "original_archive_sha256": "a5c0fd364854e82c34d933a640ec5e261aceb1c8fc79ff32ab220fe61cce837b",
+  "recovered_candidates": 314,
+  "verified_png_hashes": 314,
+  "zip_integrity": "PASS",
+  "required_total": 420,
+  "native_512_candidates": 18,
+  "low_resolution_candidates": 296,
+  "low_resolution_max_dimension_px": 98,
+  "missing_by_count": 106,
+  "minimum_native_generation_needed": 402,
+  "content_approved": 0,
+  "generation_allowed": false,
+  "blender_executed": false,
+  "releaseApproved": false,
+  "characters": {
+    "commander-male": {
+      "candidate_count": 18,
+      "native_512_candidates": 18,
+      "content_approved": 0,
+      "needs_native_generation": 66,
+      "groups": {
+        "01_bald": {
+          "required": 6,
+          "native_candidates": 6,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "02_hair": {
+          "required": 6,
+          "native_candidates": 6,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "03_groom": {
+          "required": 6,
+          "native_candidates": 6,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "04_expression": {
+          "required": 20,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        },
+        "05_viseme": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        },
+        "06_detail": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        },
+        "07_jaw_neck": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        },
+        "08_dental_oral": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        },
+        "09_eyelids": {
+          "required": 16,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        },
+        "10_viseme_side": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 0
+        }
+      }
+    },
+    "iris": {
+      "candidate_count": 74,
+      "native_512_candidates": 0,
+      "content_approved": 0,
+      "needs_native_generation": 84,
+      "groups": {
+        "01_bald": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "02_hair": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "03_groom": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "04_expression": {
+          "required": 20,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 12
+        },
+        "05_viseme": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "06_detail": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "07_jaw_neck": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "08_dental_oral": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "09_eyelids": {
+          "required": 16,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 15
+        },
+        "10_viseme_side": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 5
+        }
+      }
+    },
+    "lucia": {
+      "candidate_count": 74,
+      "native_512_candidates": 0,
+      "content_approved": 0,
+      "needs_native_generation": 84,
+      "groups": {
+        "01_bald": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "02_hair": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "03_groom": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "04_expression": {
+          "required": 20,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 12
+        },
+        "05_viseme": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "06_detail": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "07_jaw_neck": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "08_dental_oral": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "09_eyelids": {
+          "required": 16,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 15
+        },
+        "10_viseme_side": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 5
+        }
+      }
+    },
+    "shion": {
+      "candidate_count": 74,
+      "native_512_candidates": 0,
+      "content_approved": 0,
+      "needs_native_generation": 84,
+      "groups": {
+        "01_bald": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "02_hair": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "03_groom": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "04_expression": {
+          "required": 20,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 12
+        },
+        "05_viseme": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "06_detail": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "07_jaw_neck": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "08_dental_oral": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "09_eyelids": {
+          "required": 16,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 15
+        },
+        "10_viseme_side": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 5
+        }
+      }
+    },
+    "garan": {
+      "candidate_count": 74,
+      "native_512_candidates": 0,
+      "content_approved": 0,
+      "needs_native_generation": 84,
+      "groups": {
+        "01_bald": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "02_hair": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "03_groom": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "04_expression": {
+          "required": 20,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 12
+        },
+        "05_viseme": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "06_detail": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "07_jaw_neck": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "08_dental_oral": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 6
+        },
+        "09_eyelids": {
+          "required": 16,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 15
+        },
+        "10_viseme_side": {
+          "required": 6,
+          "native_candidates": 0,
+          "content_approved": 0,
+          "recovered_candidates": 5
+        }
+      }
+    }
+  },
+  "notes": [
+    "Male 18 images visually reviewed as candidates; black hair, six-view bald and haired references plus independent hair are present. Original identity and camera calibration not approved.",
+    "Four other characters have low-resolution candidates only; candidate IDs cannot be treated as verified semantic labels.",
+    "No interpolation-only approval; preserve native candidates and regenerate with original P245 template A and identity reference B, candidate C where applicable.",
+    "No common scheme modification. P245 approved model and all prior assets unchanged."
+  ]
+}
