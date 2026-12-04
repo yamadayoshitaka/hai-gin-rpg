@@ -1,0 +1,38 @@
+name: Fixed heroine template export
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/face-reconstruction/templates/commander-female/**'
+      - '.github/workflows/heroine-template-export.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original image bytes and package
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          root=Path('tools/face-reconstruction/templates/commander-female')
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert len(manifest['files'])==6
+          with zipfile.ZipFile('heroine-fixed-template.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for item in manifest['files']:
+                  p=root/item['name']; b=p.read_bytes()
+                  assert len(b)==item['bytes']
+                  assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()==item['git_blob_sha']
+                  assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
+                  z.write(p,p.name)
+              z.write(root/'manifest.json','manifest.json')
+          print('Verified six original image blobs. Layout templates only; production input is not complete.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heroine-fixed-template
+          path: heroine-fixed-template.zip
+          retention-days: 7
