@@ -1,0 +1,75 @@
+name: P257 five-character GitHub Blender execution
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths:
+      - 'tools/face-reconstruction/**'
+      - 'assets/face-input/**'
+      - '.github/workflows/p257-five-character-blender.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  material-intake:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        character: [commander-male, iris, lucia, shion, garan]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - name: Validate original 84-cell scheme for this character
+        env:
+          CHARACTER: ${{ matrix.character }}
+        run: |
+          python tools/face-reconstruction/p257_intake.py "$CHARACTER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P257-input-${{ matrix.character }}
+          path: work/p257-input/
+          retention-days: 7
+      - name: Enforce real material and content gate
+        env:
+          CHARACTER: ${{ matrix.character }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r=json.loads((Path('work/p257-input')/(os.environ['CHARACTER']+'.json')).read_text())
+          if not r['generation_allowed']:
+              raise SystemExit('BLOCKED: '+r['state'])
+          PY
+  blender-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb
+      - name: Actual Blender version
+        run: |
+          mkdir -p work/p257-blender
+          blender --version | tee work/p257-blender/blender-version.txt
+      - name: Execute existing real eyelid and dental component geometry and rendering
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p232_anatomy_test.py -- work/p257-blender/anatomy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P257-Blender-component-runtime
+          path: work/p257-blender/
+          retention-days: 7
+  face-action-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/p245-face-action.test.mjs
