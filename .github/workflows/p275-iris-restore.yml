@@ -1,0 +1,51 @@
+name: P275 Iris restored P224 P226 geometry and color
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths: ['.github/workflows/p275-iris-restore.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy<2' scipy 'opencv-python-headless<4.12' trimesh numba Pillow
+      - name: Restore exact original inputs and evaluate 20 constrained candidates
+        run: python tools/face-reconstruction/p275_restore.py
+      - run: sudo apt-get update && sudo apt-get install -y blender xvfb python3-numpy
+      - name: Reconstruct mesh and render in Blender
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p275_blender.py -- work/p275
+      - name: Combine original reference and actual Blender renders
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("work/p275");out=root/"review"
+          src=np.load(root/"iris_input.npz")["img"]
+          angles=[0,22.5,45,67.5,90,180,270,315]
+          refangles=[0,45,90,180,270,315]
+          sheet=Image.new("RGB",(8*320,3*348),(35,39,45));d=ImageDraw.Draw(sheet)
+          for i,a in enumerate(angles):
+              for j,mode in enumerate(("reference","clay","color")):
+                  if mode=="reference":
+                      if a not in refangles:continue
+                      im=Image.fromarray(src[refangles.index(a)])
+                  else:im=Image.open(out/f"{mode}_{a:g}.jpg").resize((320,320))
+                  sheet.paste(im,(i*320,j*348+28));d.text((i*320+8,j*348+6),f"{mode} {a:g}",fill="white")
+          sheet.save(out/"iris_P275_render_review.jpg",quality=95)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P275-Iris-restored-neutral
+          path: |
+            work/p275/review/
+            work/p275/audit.json
+          retention-days: 7
