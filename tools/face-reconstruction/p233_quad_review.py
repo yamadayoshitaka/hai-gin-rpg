@@ -44,6 +44,31 @@ head=make('Head_image_quad_review',v,f)
 before=topo(head)
 tree=BVHTree.FromPolygons([Vector(p) for p in v],f.tolist(),all_triangles=True)
 bpy.context.view_layer.objects.active=head;head.select_set(True)
+# The original hull passes edge-manifold tests but QuadriFlow rejects its
+# connectivity/orientation. Rebuild a watertight intermediate first.
+head.data.remesh_voxel_size=.0015
+head.data.use_remesh_preserve_volume=True
+bpy.ops.object.voxel_remesh()
+bm=bmesh.new();bm.from_mesh(head.data)
+remaining=set(bm.verts);components=[]
+while remaining:
+    seed=remaining.pop();component=[seed];stack=[seed]
+    while stack:
+        a=stack.pop()
+        for e in a.link_edges:
+            b=e.other_vert(a)
+            if b in remaining:
+                remaining.remove(b);stack.append(b);component.append(b)
+    components.append(component)
+components.sort(key=len,reverse=True)
+if len(components)>1:
+    bmesh.ops.delete(bm,geom=[p for comp in components[1:] for p in comp],context='VERTS')
+bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-7)
+bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+prep={'components':len(components),'discarded_vertices':sum(len(c) for c in components[1:]),'nonmanifold_vertices':sum(not v.is_manifold for v in bm.verts),'nonmanifold_edges':sum(not e.is_manifold for e in bm.edges),'inconsistent_edges':sum(not e.is_contiguous for e in bm.edges)}
+bm.to_mesh(head.data);bm.free();head.data.update()
+print('P233_PREP',json.dumps(prep),flush=True)
+if prep['nonmanifold_vertices'] or prep['nonmanifold_edges'] or prep['inconsistent_edges']:raise RuntimeError('pre-remesh topology not valid')
 res=bpy.ops.object.quadriflow_remesh(use_mesh_symmetry=False,use_preserve_sharp=False,use_preserve_boundary=False,target_faces=16000,seed=11)
 if 'FINISHED' not in res:raise RuntimeError('Quadriflow failed')
 after=topo(head)
@@ -94,6 +119,6 @@ bpy.ops.export_scene.gltf(filepath=str(glb.resolve()),export_format='GLB',use_se
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(glb.resolve()))
 imported=[o for o in bpy.context.scene.objects if o.type=='MESH']
 if len(imported)!=2:raise RuntimeError('GLB reimport failed')
-audit.update(state='P233_QUAD_SURFACE_REVIEW_ONLY',before=before,after=after,deviation=dev,blender_version=bpy.app.version_string,blender_executed=True,glb_reimport_meshes=[o.name for o in imported],releaseApproved=False,quad_gate=degenerate==0 and dev['source_to_quad_p95_mm']<=.8,limitations=['quad flow is automatic, not an anatomical eye/mouth loop topology','source visual hull has unresolved concavities','hair is still an envelope, no strand groom','no eyelid integration, dentition, expressions, or visemes','source calibration provisional'])
+audit.update(state='P233_QUAD_SURFACE_REVIEW_ONLY',before=before,preparation=prep,after=after,deviation=dev,blender_version=bpy.app.version_string,blender_executed=True,glb_reimport_meshes=[o.name for o in imported],releaseApproved=False,quad_gate=degenerate==0 and dev['source_to_quad_p95_mm']<=.8,limitations=['quad flow is automatic, not an anatomical eye/mouth loop topology','source visual hull has unresolved concavities','hair is still an envelope, no strand groom','no eyelid integration, dentition, expressions, or visemes','source calibration provisional'])
 (out/'p233_audit.json').write_text(json.dumps(audit,indent=2))
 print('P233_AUDIT',json.dumps({k:audit[k] for k in ('before','after','deviation','quad_gate','glb_reimport_meshes','releaseApproved')}),flush=True)
