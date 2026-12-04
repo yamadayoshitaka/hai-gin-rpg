@@ -1,0 +1,36 @@
+name: P181 heroine Blender clay sculpt review
+on:
+  push:
+    branches: [p181-heroine-blender-sculpt]
+    paths:
+      - 'tools/face-reconstruction/p181_blender_sculpt.py'
+      - '.github/workflows/p181-heroine-sculpt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sculpt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb
+      - name: Sculpt and export, no polygon reduction
+        run: |
+          mkdir -p output/p181
+          xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p181_blender_sculpt.py -- output/p181
+      - name: Check artifacts
+        run: |
+          test -s output/p181/P181_heroine.glb
+          test -s output/p181/P181_skin.glb
+          test -s output/p181/P181_heroine_sculpt.blend
+          sha256sum output/p181/*.glb > output/p181/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P181-heroine-Blender-review
+          path: output/p181/
+          retention-days: 7
