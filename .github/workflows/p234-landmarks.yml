@@ -1,0 +1,27 @@
+name: P234 facial landmark review
+on:
+  push:
+    branches: [p232-heroine-image-build]
+    paths:
+      - '.github/workflows/p234-landmarks.yml'
+      - 'tools/face-reconstruction/p234_landmarks.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  landmarks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy scikit-image pillow
+      - run: python tools/face-reconstruction/p234_landmarks.py assets/face-source/commander-female work/p234
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P234-heroine-landmarks
+          path: work/p234/
+          retention-days: 90
