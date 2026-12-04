@@ -1,0 +1,82 @@
+name: P261 native material reconciliation
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths: ['.github/workflows/p261-native-reconciliation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - name: Restore and verify existing approved source archive
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          root=Path("face-source-transfer/p258")
+          m=json.loads((root/"manifest.json").read_text())
+          chunks=[]
+          for p in m["parts"]:
+              b=(root/p["name"]).read_bytes()
+              assert len(b)==p["bytes"]
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==p["git_blob_sha"]
+              chunks.append(b)
+          b=b"".join(chunks)
+          assert len(b)==m["bytes"] and hashlib.sha256(b).hexdigest()==m["sha256"]
+          f=Path(m["filename"]);f.write_bytes(b)
+          with zipfile.ZipFile(f) as z: assert z.testzip() is None
+          PY
+          python tools/face-reconstruction/p258_recover_native.py
+      - name: Reconcile native crops against unchanged 84-cell specification
+        run: |
+          PYTHONPATH=tools/face-reconstruction python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          from PIL import Image
+          from p243_image_intake import SPECS,MIN_CELL
+          root=Path("work/p258-native")
+          original=json.loads((root/"audit.json").read_text())
+          cast=["commander-male","iris","lucia","shion","garan"]
+          report={"source":original["source_archive_sha256"],"generation_allowed":False,"releaseApproved":False,"characters":{}}
+          for cid in cast:
+              groups={}
+              for group,(_,_,names) in SPECS.items():
+                  candidates=[]
+                  exact={}
+                  seen=set()
+                  for c in original["cells"]:
+                      if c["character"]!=cid or c["group"]!=group: continue
+                      f=root/cid/group/(c["candidate"]+".png")
+                      assert hashlib.sha256(f.read_bytes()).hexdigest()==c["png_sha256"]
+                      with Image.open(f) as im:
+                          im=im.convert("RGB")
+                          digest=hashlib.sha256(im.tobytes()).hexdigest()
+                          native=im.width==im.height and im.width>=MIN_CELL
+                          nonblank=max(hi-lo for lo,hi in im.getextrema())>=12
+                          duplicate=digest in seen
+                          seen.add(digest)
+                      status="REVIEW_REQUIRED" if native and nonblank and not duplicate else "REGENERATION_OR_REVIEW_REQUIRED"
+                      rec={**c,"format_candidate":native and nonblank and not duplicate,"duplicate":duplicate,"status":status}
+                      candidates.append(rec)
+                      if c["candidate"] in names and rec["format_candidate"]:
+                          exact[c["candidate"]]=rec
+                  groups[group]={"required":len(names),"native_format_candidates":sum(x["format_candidate"] for x in candidates),"exact_id_candidates":list(exact),"missing_exact_native_ids":[n for n in names if n not in exact],"content_approved":0,"candidates":candidates}
+              entry={"required":84,"groups":groups,"content_approved":0,"exact_native_ids":sum(len(g["exact_id_candidates"]) for g in groups.values()),"native_format_candidates":sum(g["native_format_candidates"] for g in groups.values())}
+              report["characters"][cid]=entry
+              print(cid, "exact native IDs",entry["exact_native_ids"],"/84; native format candidates",entry["native_format_candidates"],"; content approved 0")
+              for g,d in groups.items(): print(" ",g,"missing:",",".join(d["missing_exact_native_ids"]))
+          Path("work/p261").mkdir(parents=True,exist_ok=True)
+          Path("work/p261/reconciliation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P261-native-reconciliation
+          path: work/p261/
+          retention-days: 7
