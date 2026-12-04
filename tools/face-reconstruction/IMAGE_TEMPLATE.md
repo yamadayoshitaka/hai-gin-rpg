@@ -7,6 +7,16 @@
 共通生成指示：「画像Aの制作資料フォーマットをそのまま再現し、描かれる人物だけを画像Bの本人に置き換えてください。頭部の角度・大きさ・配置・各表情と母音の対応を揃え、本人の造形と髪型を厳密に維持してください。スキンヘッド、髪付き、独立髪、喜怒哀楽3段階、正面と側面の母音、眼球とまぶた、顎首、上下歯列と舌・口腔の全資料を用意してください。」
 最初に人物別の統合制作資料を一括生成して内容の確認に用い、次にその同一構図をセット別の画像へ展開する。統合資料は参考用であり84セルの形式合格とは別。必要なセルを原寸512px以上（推奨1024px）で生成し、欠損・誤角度・別人化・低解像度だけを再生成する。縮小された統合資料の切り出し拡大でゲートを回避しない。新規人物は本人原画を個別に添付し、女主人公の顔・メッシュは流用しない。女主人公P245の承認済みGLB・実レンダーは品質比較専用。シオンとガランも同方式で刷新する。
 
+
+### 実画像テンプレートAの取得先（P250）
+GitHub `p232-heroine-image-build` ブランチの `assets/face-source/commander-female/` の以下6ファイルを実取得し、Git blob SHA-1を照合済み。新規人物の生成時は対象セットに対応するAを実際に添付すること。旧6セットのレイアウト参照であり、P243の84セル規格を満たす入力一式ではない。表情20セル・顎首・歯列・多方向まぶた・側面母音は最新版の規格に従って追加する。
+- [01_bald.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/01_bald.webp) — blob 82a945d50d5a28751e456ee6924338af8d329a27
+- [02_hair.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/02_hair.webp) — blob f4407d30f4d07f5afae7555e2cee45f41318a5d2
+- [03_groom.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/03_groom.webp) — blob 66f1080d0881bfe4ebb43e6abc3d5788b178dc81
+- [04_expression.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/04_expression.webp) — blob 4d7a63b8b2132d9f17900a0efab7ba261e53ac6e
+- [05_viseme.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/05_viseme.webp) — blob 089b3b1826b87973e2360e4da9b7f5b231566a52
+- [06_detail.webp](https://github.com/yamadayoshitaka/hai-gin-rpg/blob/p232-heroine-image-build/assets/face-source/commander-female/06_detail.webp) — blob c5ee4939513bf7802187552004cacda03e5dbb0a
+
 ## 共通プロンプト
 添付した本人原画の顔立ち・年齢・骨格・肌色・目色・髪型・髪色を厳密に保った、3Dゲーム制作向けの同一人物資料を作成する。FF13/FF15相当を目標とする自然な人体造形。全画像は正射影、望遠パースなし、同じ撮影距離、同じ頭部尺度、同じ頭頂・眼・顎の高さ、均一な拡散光、背景は無地の中間灰色。首は鎖骨手前まで、衣服とアクセサリーは描かず、髪あり資料では長髪の先端を切らない。画像内部に文字・線・枠・影付き背景・番号を入れない。別人化、左右反転での疑似側面、誇張した表情を禁止。同一人物の非観測面は推定資料として扱う。
 各画像はPNG、正方形、独立ファイル推奨1024px以上（下限512px）。シートを使う場合は隙間なしの等サイズ正方形セルで、左上から行優先の指定順。拡大補間のみで解像度条件を満たしたことにしない。位置合わせは頭頂と顎・眼位置を揃えるが、顔の形を変形させて合わせない。
