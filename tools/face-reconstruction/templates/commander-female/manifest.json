@@ -1,0 +1,43 @@
+{
+  "schema": "fixed-heroine-image-template-v1",
+  "purpose": "layout reference, never donor mesh or identity",
+  "source_ref": "147771e07980f73f6f50a2df044949771664dd49",
+  "files": [
+    {
+      "name": "01_bald.webp",
+      "git_blob_sha": "82a945d50d5a28751e456ee6924338af8d329a27",
+      "bytes": 953524
+    },
+    {
+      "name": "02_hair.webp",
+      "git_blob_sha": "f4407d30f4d07f5afae7555e2cee45f41318a5d2",
+      "bytes": 1360878
+    },
+    {
+      "name": "03_groom.webp",
+      "git_blob_sha": "66f1080d0881bfe4ebb43e6abc3d5788b178dc81",
+      "bytes": 1255838
+    },
+    {
+      "name": "04_expression.webp",
+      "git_blob_sha": "4d7a63b8b2132d9f17900a0efab7ba261e53ac6e",
+      "bytes": 1230698
+    },
+    {
+      "name": "05_viseme.webp",
+      "git_blob_sha": "089b3b1826b87973e2360e4da9b7f5b231566a52",
+      "bytes": 1154390
+    },
+    {
+      "name": "06_detail.webp",
+      "git_blob_sha": "c5ee4939513bf7802187552004cacda03e5dbb0a",
+      "bytes": 1637700
+    }
+  ],
+  "production_input_complete": false,
+  "additional_references_not_yet_archived": [
+    "actual_P235_projection",
+    "actual_P244_eyelid_reference.png",
+    "additional_jaw_dental_design_reference.png"
+  ]
+}
