@@ -4,6 +4,8 @@ on:
     branches: [p251-batch-orchestrator]
     paths:
       - 'tools/face-reconstruction/p251_batch_controller.py'
+      - 'tools/face-reconstruction/p251_image_adapter.py'
+      - 'tools/face-reconstruction/test_p251_image_adapter.py'
       - '.github/workflows/p251-batch-controller.yml'
   workflow_dispatch:
 permissions:
@@ -19,6 +21,8 @@ jobs:
       - run: pip install Pillow
       - name: Existing format gate tests
         run: python tools/face-reconstruction/p243_image_intake.py --self-test
+      - name: Image adapter tests (offline)
+        run: python tools/face-reconstruction/test_p251_image_adapter.py
       - name: Verify fixed inputs and generate missing material requests
         run: |
           set +e
