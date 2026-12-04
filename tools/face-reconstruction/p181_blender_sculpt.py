@@ -1,6 +1,6 @@
 """P181: image-traced independent clay parts, Blender-native review candidate.
 Source: P178 design sheet, ref_crop.png 1880x730. Front and profile coordinates
-were manually traced from the image; hair-hidden geometry is estimated.
+are provisional image-guided estimates; hair-hidden geometry is estimated.
 No P178/P179/P180 GLB input, no decimation, no approval claim.
 """
 import bpy,sys,math,json
@@ -78,6 +78,27 @@ for o in clays:
 active(head)
 for o in clays:o.select_set(True)
 bpy.ops.object.join();head.name='Head_skin_fused_clay';remesh(head,.0025);relax(head,9,.35)
+# Local Inflate/Deflate equivalent: displace along each vertex normal with a smooth mask.
+# Scripted sculpt geometry, not a manual UI brush stroke.
+def inflate_region(o, center, radii, amount):
+    o.data.update()
+    c=Vector(center)
+    changes=[]
+    for v in o.data.vertices:
+        p=v.co-c
+        d=sum((p[i]/radii[i])**2 for i in range(3))
+        if d<1:changes.append((v.index,v.normal.copy()*amount*(1-d)**3))
+    for i,d in changes:o.data.vertices[i].co+=d
+    o.data.update()
+for s in (-1,1):
+    inflate_region(head,xyz(386+s*86,379,1405),(.14,.09,.10),.010)
+    inflate_region(head,xyz(386+s*83,346,1414),(.093,.075,.035),.005)
+    inflate_region(head,xyz(386+s*19,409,1388),(.04,.045,.037),.004)
+    inflate_region(head,xyz(386+s*83,321,1416),(.09,.08,.042),-.008)
+inflate_region(head,xyz(386,402,1367),(.05,.05,.05),.006)
+inflate_region(head,xyz(386,512,1430),(.09,.07,.045),.005)
+inflate_region(head,xyz(386,195,1395),(.17,.09,.13),.004)
+relax(head,3,.15)
 # actual orbit/nostril carvings; separate eyeballs and lids shaped from front outlines.
 def tube(n,pts,rs,m,sides=16):
     v=[];f=[]
@@ -185,7 +206,9 @@ def export(name,with_hair):
 export('P181_skin.glb',False);export('P181_heroine.glb',True)
 # Render actual mesh, front/three-quarter/profile/rear and skin-only.
 scene.render.engine='BLENDER_WORKBENCH';scene.display.shading.light='STUDIO';scene.display.shading.color_type='MATERIAL';scene.display.shading.show_cavity=True
-scene.display.shading.background_type='WORLD';scene.world.color=(.075,.075,.075)
+scene.display.shading.background_type='WORLD'
+if scene.world is None:scene.world=bpy.data.worlds.new('Review world')
+scene.world.color=(.075,.075,.075)
 scene.render.resolution_x=640;scene.render.resolution_y=800;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='JPEG'
 bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=1.58;scene.camera=cam
 target=Vector((0,.13,.36))
@@ -199,4 +222,4 @@ for name in ('P181_skin.glb','P181_heroine.glb'):
     bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(out/name))
     counts=[len(o.data.polygons) for o in bpy.context.scene.objects if o.type=='MESH']
     assert counts and sum(counts)>10000
-    (out/(name+'.json')).write_text(json.dumps(dict(meshes=len(counts),faces=sum(counts),releaseApproved=False,source='P178 image landmarks and estimated hidden depth',manual_sculpt=False,decimation=False),indent=2))
+    (out/(name+'.json')).write_text(json.dumps(dict(meshes=len(counts),faces=sum(counts),releaseApproved=False,source='P178 image-guided estimated landmarks and depth',manual_sculpt=False,decimation=False),indent=2))
