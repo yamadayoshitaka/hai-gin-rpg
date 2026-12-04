@@ -21,9 +21,9 @@ jobs:
       - name: Reconstruct from original images without old GLB
         run: OPENBLAS_NUM_THREADS=1 python tools/face-reconstruction/p232_geometry.py assets/face-source/commander-female work/geometry
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y blender xvfb
+        run: sudo apt-get update -qq && sudo apt-get install -y blender xvfb python3-numpy
       - name: Real quad remesh, render and GLB roundtrip
-        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p233_quad_review.py -- work/geometry work/p233
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p233_quad_review.py -- work/geometry work/p233
       - name: Compare actual quad mesh projection against source silhouettes
         run: |
           python - <<'PY'
