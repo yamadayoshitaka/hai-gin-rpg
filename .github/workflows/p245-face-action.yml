@@ -1,0 +1,30 @@
+name: P245 face action regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'face-regression-viewer.html'
+      - 'src/p245-face-action.mjs'
+      - 'tests/p245-face-action.test.mjs'
+      - '.github/workflows/p245-face-action.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/p245-face-action.test.mjs
+      - name: Check viewer module syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          text=Path('face-regression-viewer.html').read_text()
+          code=re.findall(r'<script type="module">(.*?)</script>', text, re.S)
+          assert len(code)==1
+          Path('/tmp/p245-viewer.mjs').write_text(code[0])
+          PY
+          node --check /tmp/p245-viewer.mjs
