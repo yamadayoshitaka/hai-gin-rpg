@@ -1,0 +1,56 @@
+{
+  "schema": "P261-five-character-material-inventory",
+  "local_archive": {
+    "name": "P261_five_character_materials.zip",
+    "bytes": 14609027,
+    "sha256": "9f360143f70952e5e032d1c746a1e2cb67150ee4eaf7d68752da86f344bebe4d",
+    "git_binary_uploaded": false,
+    "zip_integrity_verified": true
+  },
+  "native_candidates": 30,
+  "lowres_candidates": 296,
+  "required": 420,
+  "missing_native": 390,
+  "generation_batches": 70,
+  "characters": {
+    "commander-male": {
+      "native_candidates": 30,
+      "missing_native": 54,
+      "groups": [
+        "01_bald",
+        "02_hair",
+        "03_groom",
+        "05_viseme",
+        "06_detail"
+      ]
+    },
+    "iris": {
+      "native_candidates": 0,
+      "lowres_candidates": 74,
+      "missing_native": 84
+    },
+    "lucia": {
+      "native_candidates": 0,
+      "lowres_candidates": 74,
+      "missing_native": 84
+    },
+    "shion": {
+      "native_candidates": 0,
+      "lowres_candidates": 74,
+      "missing_native": 84
+    },
+    "garan": {
+      "native_candidates": 0,
+      "lowres_candidates": 74,
+      "missing_native": 84
+    }
+  },
+  "detail_review": "Hair partially obscures eye and ear, identity and calibrated geometry unverified",
+  "rejected_images": 2,
+  "reason": "Generator returned a mixed-character simulated completion report instead of side viseme asset. Never treat this as real output.",
+  "content_approved": 0,
+  "generation_allowed": false,
+  "blender_executed": false,
+  "releaseApproved": false,
+  "scheme_modified": false
+}
