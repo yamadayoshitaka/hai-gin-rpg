@@ -1,0 +1,52 @@
+name: P242 mandatory character material gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/face-reconstruction/p242_image_intake.py'
+      - '.github/workflows/p242-material-gate.yml'
+      - 'assets/face-input/**'
+  workflow_dispatch:
+    inputs:
+      character:
+        description: 'Character ID (e.g. iris)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - run: python tools/face-reconstruction/p242_image_intake.py --self-test
+      - name: Require all mandatory materials before reconstruction
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CHARACTER: ${{ inputs.character }}
+        run: |
+          python - <<'PY'
+          import os,re
+          c=os.environ['CHARACTER']
+          if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*',c): raise SystemExit('Invalid character ID')
+          PY
+          python tools/face-reconstruction/p242_image_intake.py "assets/face-input/$CHARACTER" "work/p242/$CHARACTER"
+      - name: Validate registered characters on push
+        if: github.event_name == 'push'
+        run: |
+          if [ -d assets/face-input ]; then
+            for d in assets/face-input/*/; do
+              [ -d "$d" ] || continue
+              python tools/face-reconstruction/p242_image_intake.py "${d%/}" "work/p242/$(basename "$d")"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: P242-format-gate
+          path: work/p242/**/intake.json
+          if-no-files-found: ignore
