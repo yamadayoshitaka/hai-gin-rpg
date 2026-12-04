@@ -1,0 +1,96 @@
+name: P287 image to Blender bridge
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/face-reconstruction/p287_*.py'
+      - '.github/workflows/p287-image-blender.yml'
+      - 'assets/face-jobs/iris/P285_iris_materials.zip'
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character ID
+        default: iris
+        required: true
+        type: string
+      mode:
+        description: Resume existing ZIP, or generate new candidate images (paid API)
+        required: true
+        default: resume
+        type: choice
+        options: [resume, generate]
+      max_api_calls:
+        description: Explicit API request budget for generate only
+        type: number
+        default: 0
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CHARACTER: ${{ inputs.character || 'iris' }}
+      MODE: ${{ inputs.mode || 'resume' }}
+      MAX_API_CALLS: ${{ inputs.max_api_calls || 0 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow openai
+      - name: Install and verify actual Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb
+          blender --version
+          xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy; print('REAL_BLENDER',bpy.app.version_string)"
+      - name: Test P284 format gate and bridge syntax
+        run: |
+          python -m py_compile tools/face-reconstruction/p287_bridge.py tools/face-reconstruction/p287_blender_references.py
+          python tools/face-reconstruction/p284_image_intake.py --self-test
+      - name: Resolve candidate inputs
+        id: input
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER" =~ ^[a-z0-9][a-z0-9_-]{0,63}$ ]]
+          if [[ "$MODE" == resume ]]; then
+            z="assets/face-jobs/$CHARACTER/materials.zip"
+            if [[ "$CHARACTER" == iris && -f assets/face-jobs/iris/P285_iris_materials.zip ]]; then
+              z=assets/face-jobs/iris/P285_iris_materials.zip
+            fi
+            if [[ ! -f "$z" ]]; then
+              echo "No candidate ZIP in repository; Blender environment check only." >> "$GITHUB_STEP_SUMMARY"
+              if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+              echo 'ready=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "zip=$z" >> "$GITHUB_OUTPUT"
+          else
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test -f "assets/face-jobs/$CHARACTER/source.png"
+          fi
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Resume 40 existing images without API
+        if: steps.input.outputs.ready == 'true' && env.MODE == 'resume'
+        env:
+          SOURCE_ZIP: ${{ steps.input.outputs.zip }}
+        run: python tools/face-reconstruction/p287_bridge.py "$CHARACTER" work/p287 --resume-zip "$SOURCE_ZIP"
+      - name: Generate new 40-cell candidates using explicitly authorized API budget
+        if: steps.input.outputs.ready == 'true' && env.MODE == 'generate'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python tools/face-reconstruction/p287_bridge.py "$CHARACTER" work/p287 --source "assets/face-jobs/$CHARACTER/source.png" --max-api-calls "$MAX_API_CALLS"
+      - name: Prepare real Blender reference scene, no mesh approval
+        if: steps.input.outputs.ready == 'true'
+        run: |
+          xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p287_blender_references.py -- work/p287/checked work/p287/blender
+          echo 'REFERENCE SCENE ONLY: content/calibration and full head/hair/action builder still required; no GLB produced.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P287-candidates-and-reference-scene
+          path: work/p287/
+          if-no-files-found: ignore
+          retention-days: 14
