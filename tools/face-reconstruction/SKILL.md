@@ -27,7 +27,8 @@ GitHubへ画像を assets/face-input/<character-id>/ に置く。人間は手動
 GitHubに実生成資産と監査を保存する。容量を考慮し実モデルはActions artifact/Release等、原画とスキーム・ハッシュ・復元経路はリポジトリ。期限付きArtifactだけで恒久保存済みとしない。
 
 ## 4. 実装状態（2026-12-04）
-- IMAGE_TEMPLATE.md：画像入力規格・ChatGPT Images用生成プロンプト登録済み。
+- IMAGE_TEMPLATE.md：画像入力規格・ChatGPT Images用生成プロンプト登録済み。6セット、計42セル。
+- p232_image_intake.py / .github/workflows/p232-image-intake.yml：画像の規格チェック、42セルの切り出し、SHA256監査、欠損・重複の拒否を実装・登録。画像登録時にmainで実行。本人一致・校正・部位認識・Blender生成はこの処理では未検証。実行方法：python tools/face-reconstruction/p232_image_intake.py assets/face-input/<character-id> work/p232-intake/<character-id>。
 - P224/P226/P228：旧Python実験。P230：表情試作。これらの完成品利用・流用は禁止。
 - P181〜P183：GitHub ActionsでBlender実行実績あり。P231旧モデル再利用案は無効化済み。
 - P232画像入力から新規Blender形状、髪、解剖構造、表情を一括生成する完全な自動実装は未完成。テンプレートと仕様の登録を制作完了と報告しない。実際にBlenderを実行し、出力を検査するまで完成宣言禁止。
