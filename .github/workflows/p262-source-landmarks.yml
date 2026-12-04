@@ -1,0 +1,93 @@
+name: P262 source landmark preparation
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths: ['.github/workflows/p262-source-landmarks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  landmark-preparation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' Pillow
+      - name: Recover verified original images
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          root=Path("face-source-transfer/p258")
+          m=json.loads((root/"manifest.json").read_text())
+          chunks=[]
+          for p in m["parts"]:
+              b=(root/p["name"]).read_bytes()
+              assert len(b)==p["bytes"] and hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==p["git_blob_sha"]
+              chunks.append(b)
+          b=b"".join(chunks)
+          assert len(b)==m["bytes"] and hashlib.sha256(b).hexdigest()==m["sha256"]
+          f=Path(m["filename"]);f.write_bytes(b)
+          with zipfile.ZipFile(f) as z: assert z.testzip() is None
+          PY
+          python tools/face-reconstruction/p258_recover_native.py
+      - name: Measure source facial landmarks without substituting geometry
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          import numpy as np
+          import mediapipe as mp
+          from PIL import Image,ImageDraw
+          root=Path("work/p258-native")
+          a=json.loads((root/"audit.json").read_text())
+          out=Path("work/p262");out.mkdir(parents=True,exist_ok=True)
+          regions={
+            "eye_L":[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],
+            "eye_R":[362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398],
+            "lip_outer":[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146],
+            "lip_inner":[78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95],
+            "nose":[168,6,197,195,5,4,1,2,98,327,129,358],
+            "jaw":[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454],
+            "brow_L":[70,63,105,66,107,55,65,52,53,46],
+            "brow_R":[336,296,334,293,300,285,295,282,283,276]}
+          colors=["cyan","cyan","red","orange","yellow","lime","magenta","magenta"]
+          ids=sorted(set(i for v in regions.values() for i in v))
+          cast=["commander-male","iris","lucia","shion","garan"]
+          report={"source_sha256":a["source_archive_sha256"],"regions":regions,"generation_allowed":False,"releaseApproved":False,"characters":{},"limitations":["2D detector estimates only; no camera calibration, identity approval, 3D depth or ear detection","low-resolution cells are reference only; no enlargement used for format approval","profile/back detections are not accepted as usable geometry"]}
+          with mp.solutions.face_mesh.FaceMesh(static_image_mode=True,max_num_faces=1,refine_landmarks=True,min_detection_confidence=.55) as detector:
+              for cid in cast:
+                  records=[]
+                  for c in a["cells"]:
+                      if c["character"]!=cid or c["group"] not in ("01_bald","02_hair"):continue
+                      p=root/cid/c["group"]/(c["candidate"]+".png")
+                      assert hashlib.sha256(p.read_bytes()).hexdigest()==c["png_sha256"]
+                      im=Image.open(p).convert("RGB")
+                      w,h=im.size
+                      res=detector.process(np.asarray(im))
+                      rec={**c,"detected":False,"points_px":None,"usable_for_geometry":False}
+                      if res.multi_face_landmarks:
+                          q=np.array([(v.x*w,v.y*h) for v in res.multi_face_landmarks[0].landmark])
+                          if len(q)>=468 and np.isfinite(q[ids]).all() and (q[ids]>=0).all() and (q[ids]<[w,h]).all():
+                              rec["detected"]=True
+                              rec["points_px"]={str(i):q[i].round(3).tolist() for i in ids}
+                              d=ImageDraw.Draw(im)
+                              for (k,indices),color in zip(regions.items(),colors):
+                                  xy=[tuple(q[i]) for i in indices]
+                                  d.line(xy+([xy[0]] if k.startswith(("eye","lip")) else []),fill=color,width=max(1,w//256))
+                              dst=out/cid/c["group"]/(c["candidate"]+".jpg")
+                              dst.parent.mkdir(parents=True,exist_ok=True)
+                              im.save(dst,quality=95)
+                      records.append(rec)
+                  report["characters"][cid]=records
+                  print(cid,"source cells",len(records),"2D detections",sum(r["detected"] for r in records), "native >=512",sum(r["native_square_512"] for r in records))
+          (out/"landmark-preparation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P262-landmark-preparation
+          path: work/p262/
+          retention-days: 7
