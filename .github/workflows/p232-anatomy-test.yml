@@ -1,0 +1,27 @@
+name: P232 Blender anatomy component test
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/face-reconstruction/p232_anatomy*.py'
+      - '.github/workflows/p232-anatomy-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  anatomy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install actual Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb
+      - name: Component fixture geometry and rendering
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p232_anatomy_test.py -- work/p232-anatomy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P232-anatomy-component-test
+          path: work/p232-anatomy/
+          retention-days: 7
