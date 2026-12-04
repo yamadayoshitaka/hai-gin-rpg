@@ -1,0 +1,42 @@
+name: P272 Iris source constrained face review
+on:
+  push:
+    branches: [p257-five-character-blender-execution]
+    paths: ['.github/workflows/p272-iris-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' Pillow
+      - run: python tools/face-reconstruction/p272_source.py
+      - run: sudo apt-get update && sudo apt-get install -y blender xvfb python3-pil python3-numpy python3-scipy
+      - run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p272_face.py -- work/p272
+      - name: Assemble real rendered review
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          root=Path("work/p272/review");a=[0,45,90,180,270,315]
+          canvas=Image.new("RGB",(1920,720),(25,25,25));d=ImageDraw.Draw(canvas)
+          for j,mode in enumerate(("clay","color")):
+              for i,t in enumerate(a):
+                  im=Image.open(root/f"{mode}_{t:03}.jpg");im.thumbnail((320,320));canvas.paste(im,(i*320,j*360+30));d.text((i*320+6,j*360+6),f"{mode} {t}",fill="white")
+          canvas.save(root/"iris_P272_render_review.jpg",quality=94)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P272-Iris-review
+          path: |
+            work/p272/review/
+            work/p272/landmarks/
+            work/p272/landmarks.json
+          retention-days: 7
