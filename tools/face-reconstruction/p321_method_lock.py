@@ -54,7 +54,7 @@ def preflight():
     entry = verified_file(base, m["entrypoint"])
     audit(method_reference=REF, method_lock_verified=True, original_sources=files,
           input_sha256=digest(source), p245_exact_code_recovered=True,
-          processing_complete=False, quality_pass=False, releaseApproved=False)
+          releaseApproved=False)
     return entry
 
 def gate():
