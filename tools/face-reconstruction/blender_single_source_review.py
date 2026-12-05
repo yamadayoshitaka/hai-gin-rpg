@@ -22,7 +22,41 @@ p=np.asarray(q["landmarks"],float);w,h=q["source_dimensions"];oval=q["oval"]
 ox,oy=np.mean(p[oval,:2],axis=0);scale=.15/max(np.ptp(p[oval,0]),1)
 # MediaPipe depth is an estimate in image-coordinate units, not a 3D measurement.
 def world(v):return ((v[0]-ox)*scale,(v[2]-np.median(p[oval,2]))*scale,(oy-v[1])*scale)
-vs=[world(v) for v in p[:468]];fs=[tuple(map(int,t)) for t in q["triangles"]]
+# Regularize noisy monocular depth on the connected face graph, retaining
+# landmark x/z and source UV coordinates. Never smooth the reference pixels.
+fs=[tuple(map(int,t)) for t in q["triangles"]]
+coords=np.asarray([world(v) for v in p[:468]],float)
+adj=[set() for _ in coords]
+for t in fs:
+    for j in t:adj[j].update(k for k in t if k!=j)
+depth=coords[:,1].copy()
+# Robust local depth fit: the stylized portrait produces folded spikes
+# in profile. Penalize depth gradients across very short image edges.
+xy=coords[:,[0,2]]
+for iteration in range(24):
+    nxt=depth.copy()
+    for j,nei in enumerate(adj):
+        if not nei:continue
+        ids=np.asarray(sorted(nei))
+        d=np.maximum(np.linalg.norm(xy[ids]-xy[j],axis=1),.0008)
+        weights=1/d
+        mean=float(np.dot(depth[ids],weights)/weights.sum())
+        nxt[j]=.78*depth[j]+.22*mean
+    depth=nxt
+# Reduce high slopes while retaining depth at the nose and face boundary.
+for iteration in range(8):
+    nxt=depth.copy()
+    for j,nei in enumerate(adj):
+        if not nei:continue
+        ids=np.asarray(sorted(nei));d=np.linalg.norm(xy[ids]-xy[j],axis=1)
+        lower=depth[ids]-2.5*d-.0008;upper=depth[ids]+2.5*d+.0008
+        lo=float(np.max(lower));hi=float(np.min(upper))
+        if lo<=hi:nxt[j]=np.clip(depth[j],lo,hi)
+        else:nxt[j]=.75*depth[j]+.25*(lo+hi)/2
+    depth=nxt
+a["depth_regularization"]={"mean_abs_adjustment_m":float(np.mean(np.abs(depth-coords[:,1]))),"method":"graph relaxation and slope constraints; inferred depth only"}
+coords[:,1]=depth
+vs=coords.tolist()
 me=bpy.data.meshes.new("New single-image facial surface");me.from_pydata(vs,[],fs);me.update()
 ob=bpy.data.objects.new(cid+"_new_head_INCOMPLETE",me);sc.collection.objects.link(ob)
 bm=bmesh.new();bm.from_mesh(me)
@@ -55,7 +89,8 @@ for k in range(1,9):
     ring=[]
     for v in loop:
         x,y,z=v.co
-        ring.append(bm.verts.new((x*rr,y*(1-t)+center.y*math.sin(t*math.pi/2),z*rr+center.z*(1-rr))))
+        # Fade irregular depth at the silhouette into a smooth rear cap.
+        ring.append(bm.verts.new((x*rr,y*(1-t)**2+center.y*math.sin(t*math.pi/2),z*rr+center.z*(1-rr))))
     for i in range(len(old)):
         f=bm.faces.new((old[i],old[(i+1)%len(old)],ring[(i+1)%len(old)],ring[i]));f.material_index=1
     old=ring
