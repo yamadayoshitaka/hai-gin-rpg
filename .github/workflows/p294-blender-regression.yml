@@ -1,0 +1,40 @@
+name: P294 Blender four-view regression
+on:
+  push:
+    branches: [p289-iris-blender-neutral]
+    paths:
+      - 'tools/face-reconstruction/p294_blender_four_view_regression.py'
+      - '.github/workflows/p294-blender-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: P291-iris-trace-review
+          run-id: 47464714261
+          github-token: ${{ github.token }}
+          path: work/p294/previous
+      - name: Install Blender and runtime dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+          blender --version
+      - name: Run actual Blender four-view rendering and candidate correction
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p294_blender_four_view_regression.py -- assets/face-jobs/iris/P285_iris_materials.zip work/p294/previous work/p294/review
+      - name: Verify honest interim audit
+        run: |
+          jq -e '.input_cells == 40 and (.trials | length == 4) and .glb_reimported and (.full_pipeline_pass == false) and (.releaseApproved == false)' work/p294/review/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P294-iris-four-view-interim
+          path: work/p294/review/
+          if-no-files-found: warn
+          retention-days: 14
