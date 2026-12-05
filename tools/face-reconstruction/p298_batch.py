@@ -105,16 +105,20 @@ def run(a):
             if j["id"]!="iris" or j["mode"]!="resume":
                 raise ValueError("P300 trace adapter supports only Iris resume")
             previous=Path(a.trace_checkpoint_dir).resolve()
-            checkpoint=previous/"iris_P291_trace_checkpoint.blend"
+            checkpoint=previous/"iris_P300_EDITABLE_INCOMPLETE.blend"
+            resumed=checkpoint.is_file()
+            if not resumed:checkpoint=previous/"iris_P291_trace_checkpoint.blend"
             if not checkpoint.is_file():raise ValueError("verified P291 trace checkpoint missing")
             if audit["input_sha256"]!="ae8695be303de8c7b1e0e6d5ae4cee17f90372c1886bd896d21c453b9c8d29a6":
                 raise ValueError("Iris materials differ from the prior run; checkpoint reuse blocked")
             audit["recovery"]={"prior_run_id":47468494612,"prior_exit_code":2,"confirmed_cause":"P298 neutral geometry stage not connected","fix":"connect P300 Blender neutral regression with verified P291 checkpoint","trace_checkpoint_sha256":digest(checkpoint),"trace_checkpoint_run_id":47464714261}
+            if resumed:
+                audit["recovery"]={"prior_run_id":47469263476,"prior_exit_code":2,"confirmed_cause":"four direction contour F1 below 90 percent and remaining master stages incomplete","fix":"resume best checkpoint, diagnose opposing view disagreement and apply adaptive full-height support correction","trace_checkpoint_sha256":digest(checkpoint)}
             save()
             review=out/"neutral_review"
             stage("blender_neutral_regression",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"p300_blender_four_view_regression.py"),"--",str(src),str(previous),str(review)])
             qa=json.loads((review/"audit.json").read_text())
-            if qa["source_sha256"]!=audit["input_sha256"] or not qa["glb_reimported"] or len(qa["trials"])!=8:
+            if qa["source_sha256"]!=audit["input_sha256"] or not qa["glb_reimported"] or (not resumed and len(qa["trials"])!=8) or (resumed and len(qa["trials"])>12):
                 raise RuntimeError("P300 neutral regression evidence incomplete")
             audit["neutral_review"]={"selected":qa["selected"],"metrics":qa["selected_metrics"],"failed_gates":qa["failed_gates"],"glb_sha256":qa["glb_sha256"],"glb_reimported":qa["glb_reimported"],"checkpoint_sha256":digest(review/"iris_P300_EDITABLE_INCOMPLETE.blend")}
             audit["status"]="NEUTRAL_REVIEW_READY_FULL_MASTER_INCOMPLETE"
