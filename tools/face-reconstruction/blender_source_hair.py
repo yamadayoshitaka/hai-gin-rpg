@@ -25,7 +25,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
     med=np.median(rgb.reshape(-1,3),axis=0)
     yy,xx=np.indices((512,512));u=xx/512.;vtex=yy/512.
     fiber=7*np.sin(2*math.pi*(73*u+.17*np.sin(vtex*6)))+4*np.sin(2*math.pi*(137*u+.09*np.sin(vtex*11)))+3*np.cos(2*math.pi*(19*u+.13*np.sin(vtex*4)))
-    hairtex=np.clip(med[None,None,:]+fiber[:,:,None],0,255).astype(np.uint8)
+    hairtex=np.clip(med[None,None,:]+(fiber+13*np.sin(2*math.pi*(9*u+.10*np.sin(vtex*5)))+9*np.sin(2*math.pi*(23*u+.12*np.sin(vtex*4))))[:,:,None],0,255).astype(np.uint8)
     path=out/"hair_source_color_fibers.png";Image.fromarray(hairtex).save(path)
     im=bpy.data.images.load(str(path));im.pack()
     hm=material("Source-colored longitudinal fibers",(.35,.29,.26),.36);texmat(hm,im,"HairUV")
@@ -92,6 +92,16 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             nxt[1:-1]=.50*vgrid[1:-1]+.125*(vgrid[:-2]+vgrid[2:]+np.roll(vgrid,1,axis=1)[1:-1]+np.roll(vgrid,-1,axis=1)[1:-1])
             vgrid=nxt
         vs=vgrid.reshape(-1,3).tolist()
+    # Preserve the fitted scalp but sculpt continuous directional lock relief.
+    if separated:
+        for j in range(1,M+1):
+            t=j/M
+            for i in range(N):
+                ang=math.tau*i/N
+                q=Vector(vs[j*N+i]);d=(q-center).normalized()
+                sweep=ang+.38*t*math.sin(ang)+.20*t
+                relief=(.0007+.0015*(.5+.5*math.cos(15*sweep))**2)*math.sin(t*math.pi/2)
+                vs[j*N+i]=tuple(q+d*relief)
     cap=make("hair_scalp_inferred",vs,fs,uv,hm)
     # Swept tubes following the real visible hairstyle. The source depth
     # profile is an explicit estimate; root is anchored, tip motion tapered.
@@ -157,6 +167,13 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
     bun=sphere("hair_bun_inferred",(center.x-rx*.44,center.y+ry*.71,center.z+rz*.20),min(rx,rz)*.67,hm);bun.scale=(.72,.64,.83) if refit else (.86,.72,1.06)
     # Native sphere provides UVMap; use the expected named layer.
     bun.data.uv_layers.active.name="HairUV";hair.append(bun)
+    if separated:
+        # Break the spherical bun into a continuous twisted surface, retaining its fitted core.
+        for vv in bun.data.vertices:
+            q=vv.co;ang=math.atan2(q.z,q.x);r=max(math.hypot(q.x,q.z),1e-8)
+            wave=.055*math.cos(11*ang+7*q.y/max(min(rx,rz)*.67,1e-6))+.020*math.cos(23*ang)
+            vv.co=q*(1+wave)
+        bun.data.update()
     # Source hair cleanup mask (visible strands crossing face). Inpaint via
     # local skin samples in source space; explicitly inferred pixels.
     raw=np.asarray(source.convert("RGB")).copy()
@@ -191,10 +208,10 @@ def add_anatomy(sc,head,p,world):
     vs=[];fs=[];N=64
     for j in range(17):
         t=j/16
-        z=chin.z+span[2]*(.16-.45*t) if head.get("p313_refit") else chin.z+span[2]*(.085-.48*t)
-        rx=span[0]*(.315-.075*math.sin(math.pi*t)+.035*t)
-        ry=span[1]*(.22-.045*math.sin(math.pi*t))
-        y=cy+.007-.008*t
+        z=chin.z+span[2]*(.24-.57*t) if head.get("p313_refit") else chin.z+span[2]*(.19-.58*t)
+        rx=span[0]*(.29+.08*(1-t)**3-.045*math.sin(math.pi*t)+.025*t)
+        ry=span[1]*(.24+.07*(1-t)**3-.045*math.sin(math.pi*t))
+        y=cy+.004-.008*t
         for i in range(N):
             q=math.tau*i/N;vs.append((chin.x+rx*math.cos(q),y+ry*math.sin(q),z))
     for j in range(16):
@@ -207,14 +224,14 @@ def add_anatomy(sc,head,p,world):
         # One shaped auricle surface with recessed concha; avoid separate
         # torus/sphere assemblies that produced mechanical-looking ears.
         N=64;K=10;vs=[];fs=[];zr=span[2]*.135;yr=span[0]*.095
-        a.x-=sgn*span[0]*.014
+        a.x-=sgn*span[0]*.026
         for j in range(K+1):
             t=j/K
             for k in range(N):
                 q=math.tau*k/N
                 yy=yr*math.cos(q)*t*(.88+.12*math.sin(q))
                 zz=zr*math.sin(q)*t
-                xx=span[0]*(.014+.036*math.exp(-((t-.82)/.16)**2)-.012*(1-t))
+                xx=span[0]*(.009+.022*math.exp(-((t-.82)/.21)**2)-.008*(1-t))
                 vs.append((a.x+sgn*xx,a.y+yy+.004*math.sin(q)*t,a.z+zz))
         for j in range(K):
             for k in range(N):

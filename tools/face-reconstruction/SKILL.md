@@ -281,3 +281,7 @@ P248の01_baldを維持し、02_hairの1536×1024原画をWEBPからPNGへ無拡
   - P245_render_review_29poses.webp：実出力の外観・表情・母音・瞬き・合成・側面/顎下の比較確認資料。添付原本1184×1536、176456 bytes、SHA256 b30b60da60441c1ed58bd32fe89f0ab0df55ee4544f9b86e186cc23ed36faeb0。元の拡張子はjpgだが実形式はWebPのため保存名を修正。制作入力原画として流用しない。
 - 追加2画像のGitHubバイナリ転送は未実施。GitHubには参照先と照合情報を登録、実バイトはライブラリ側。P235_recovery.zipおよび他の追加原画は未復元のまま。全資料復元・新規人物のGLB生成・品質合格を宣言しない。
 - 別チャット開始指示例：「このSKILL.mdの固定制作資料を取得し、対象本人原画へ人物のみ置換して、全工程を実行してください。既存スキームは変更せず、未取得・未合格を明記してください。」
+
+
+### P317 single-source anatomical refit (experimental)
+Run `.github/workflows/p317-material-refit.yml` on the single-source validation branch. Preserve source SHA, one input, no paid image calls, 30 minute timeout, separate hair/eye/neck, measured eye aperture, scalp flow relief and denoised Blender renders. The back and side remain inferred and may not count as independent references. A successful review workflow is not visual quality approval; do not promote or deploy unless the genuine multiview and P245 quality gates pass. Keep failed run artifacts and audit.

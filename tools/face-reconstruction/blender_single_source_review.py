@@ -277,7 +277,7 @@ me.materials.append(front);me.materials.append(skin)
 a.update(head_vertices=len(me.vertices),head_faces=len(me.polygons),observed_texture_faces=front_faces,nonmanifold_edges=bad,front_texture=True,back_texture="estimated material only",status="NEW_HEAD_CREATED")
 save()
 # Render the new head before separate anatomical prototypes.
-sc.render.engine="CYCLES";sc.cycles.samples=24 if os.environ.get("FACE_PARTIAL_RENDER_REVIEW")=="1" else 48;sc.cycles.use_denoising=False
+sc.render.engine="CYCLES";sc.cycles.samples=24 if os.environ.get("FACE_PARTIAL_RENDER_REVIEW")=="1" else 48;sc.cycles.use_denoising=True
 sc.render.resolution_x=512;sc.render.resolution_y=512;sc.render.resolution_percentage=100
 sc.render.image_settings.file_format="JPEG";sc.view_settings.view_transform="AgX";sc.view_settings.exposure=-.45
 sc.world=bpy.data.worlds.new("Review world");sc.world.use_nodes=True
@@ -346,7 +346,17 @@ for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L"
         else:
             img=bpy.data.images.load(str(path));img.pack()
         imat=material("Original iris crop "+label,(.2,.3,.4),.35);texmat(imat,img,"IrisUV")
-        globe,lids,qa=build_eye(label,(cx,cy+rad-.004,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
+        upper_ids,lower_ids=((159,160,158),(145,144,153)) if label=="R" else ((386,385,387),(374,373,380))
+        upper_z=float(np.median([world(p[i])[2] for i in upper_ids]));lower_z=float(np.median([world(p[i])[2] for i in lower_ids]))
+        upper_angle=float(np.clip(math.asin(float(np.clip((upper_z-cz)/rad,0,.5))),.12,.31))
+        lower_angle=-float(np.clip(math.asin(float(np.clip((cz-lower_z)/rad,0,.5))),.08,.19))
+        # Keep the lid closure invariant; use the measured opening if it passes.
+        try:
+            globe,lids,qa=build_eye(label,(cx,cy+rad-.0025,cz),rad,half,upper_angle,lower_angle,skinpart,white,imat,pupil,ir)
+        except ValueError:
+            for obj in list(set(sc.objects)-before):bpy.data.objects.remove(obj,do_unlink=True)
+            globe,lids,qa=build_eye(label,(cx,cy+rad-.0025,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
+        qa["measured_upper_angle"]=upper_angle;qa["measured_lower_angle"]=lower_angle
         for ch in globe.children:
             if ch.name.startswith("iris_"):
                 uv=ch.data.uv_layers.new(name="IrisUV")
@@ -384,6 +394,6 @@ integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save,s
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
 a["head_glb_reimported"]=True
-a["status"]="P316_MATERIAL_SEPARATION_REVIEW" if material_refit else ("P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW")
+a["status"]="P317_ANATOMICAL_REFIT_REVIEW" if material_refit else ("P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW")
 a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","true scalp shape and independent hair with motion","ear nose lip anatomy and socket seams","dental collision, part texture and voice sync","source-validated expressions and visemes","final quality and deployment"]
 save();print("SINGLE SOURCE BLENDER AUDIT",json.dumps(a),flush=True)

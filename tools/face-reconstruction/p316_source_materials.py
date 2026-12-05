@@ -37,10 +37,10 @@ def materials(source,p,oval,out,profile):
     local=np.stack([ndi.gaussian_filter(a[:,:,j]*good,sig)/np.maximum(den,1e-7) for j in range(3)],2)
     conf=np.clip(den/.25,0,1)*np.clip(facew/(fwidth*.10),0,1)
     local=np.clip(local,base-.09,base+.055)
-    skin=base+(local-base)*conf[:,:,None]*.65
+    skin=base+(local-base)*conf[:,:,None]*.85
     # Preserve actual brow and lip pigmentation; blend edges. Lip and brow
     # are intentionally not duplicated as projected eye imagery.
-    for mask,weight in [(brow,.90),(lip,.70)]:
+    for mask,weight in [(brow,.95),(lip,.90)]:
         m=ndi.gaussian_filter(mask.astype(float),.8)*weight
         skin=skin*(1-m[:,:,None])+a*m[:,:,None]
     skin=np.clip(skin,0,1)
