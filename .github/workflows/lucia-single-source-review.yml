@@ -1,4 +1,4 @@
-name: P308 validated source FLUX CPU reference benchmark
+name: P309 resume verified FLUX front reference
 on:
   workflow_dispatch:
     inputs:
@@ -13,6 +13,7 @@ on:
       - '.github/workflows/lucia-single-source-review.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: p301-single-source-review
   cancel-in-progress: false
@@ -31,7 +32,7 @@ jobs:
           python-version: '3.11'
       - name: Install CPU reference runtime
         run: |
-          mkdir -p work/p308
+          mkdir -p work/p309
           python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow 'diffusers==0.32.2' 'transformers==4.49.0' 'accelerate==1.4.0' 'huggingface_hub>=0.27,<1' safetensors
           curl --fail --location --retry 2 -o /tmp/sd.zip 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1195-f036d77/sd-master-f036d77-bin-Linux-Ubuntu-26.04-x86_64.zip'
@@ -42,29 +43,39 @@ jobs:
           chmod +x "$CLI"
           echo "SD_CLI=$CLI" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$(dirname "$CLI")" >> "$GITHUB_ENV"
-          free -m | tee work/p308/runtime_memory.txt
-          df -h . | tee work/p308/runtime_disk.txt
+          free -m | tee work/p309/runtime_memory.txt
+          df -h . | tee work/p309/runtime_disk.txt
       - name: Validate benchmark code
         run: |
           python -m py_compile tools/face-reconstruction/p307_flux_reference_benchmark.py tools/face-reconstruction/p305_adaptive_references.py
-          "$SD_CLI" --help > work/p308/cli_help.txt 2>&1 || true
+          "$SD_CLI" --help > work/p309/cli_help.txt 2>&1 || true
+      - name: Download prior reference checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          name: p308-flux-reference-benchmark
+          run-id: 47486552686
+          github-token: ${{ github.token }}
+          path: work/prior-p308
       - name: Run reference image quality benchmark
+        env:
+          FACE_RESUME_REFERENCE_DIR: ${{ github.workspace }}/work/prior-p308/generated_references
+          FACE_RESUME_RUN: "47486552686"
         run: |
-          python tools/face-reconstruction/p308_flux_launcher.py "$CHARACTER" work/p308 "$SD_CLI"
+          python tools/face-reconstruction/p308_flux_launcher.py "$CHARACTER" work/p309 "$SD_CLI"
       - name: Record benchmark outcome (not release approval)
         if: always()
         run: |
-          if test -f work/p308/launch_audit.json; then
-            cat work/p308/launch_audit.json
+          if test -f work/p309/launch_audit.json; then
+            cat work/p309/launch_audit.json
           fi
-          if test -f work/p308/generated_references/reference_manifest.json; then
-            cat work/p308/generated_references/reference_manifest.json
-            cat work/p308/generated_references/reference_manifest.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p309/generated_references/reference_manifest.json; then
+            cat work/p309/generated_references/reference_manifest.json
+            cat work/p309/generated_references/reference_manifest.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p308-flux-reference-benchmark
-          path: work/p308/
+          name: p309-flux-reference-resume
+          path: work/p309/
           if-no-files-found: warn
           retention-days: 14
