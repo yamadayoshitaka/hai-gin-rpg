@@ -11,7 +11,7 @@ def nonempty(p):
 def save():
     audit.write_text(json.dumps(a,indent=2),encoding="utf-8")
 try:
-    stages=["input","split","six_view_input","head_geometry","trial_morphs","blender_render","blend_save","glb_export"]
+    stages=["input","split","six_view_input","head_geometry","outline_refinement","texture_projection","trial_morphs","blender_render","blend_save","glb_export"]
     require(all(a["stages"].get(s)=="done" for s in stages),"required stage skipped or incomplete")
     require(a.get("blender_version") and a.get("vertices",0)>0,"missing actual Blender evidence")
     require(len(a["cells"])==34,"missing split cells")
@@ -23,6 +23,12 @@ try:
                 expected=(1024,1024) if sub=="split" else tuple(a["cells"][n]["native_size"])
                 require(im.size==expected,"invalid cell dimensions "+n)
                 im.verify()
+    require(a.get("vertices",0)>=30000,"dense head vertex count below target")
+    require(sum(a["outline_refinement"]["after"])<=sum(a["outline_refinement"]["before"])+1e-7,"outline error regressed")
+    p=O/"textures"/"skin_2048.png"; nonempty(p)
+    with Image.open(p) as im:
+        require(im.size==(2048,2048),"invalid Blender texture size")
+        im.verify()
     morphs=["joy","anger","sadness","fun","A","I","U","E","O"]
     require(set(a["morphs"])==set(morphs) and all(v["changed_vertices"]>20 for v in a["morphs"].values()),"missing or unchanged trial morph")
     names=["neutral_"+n for n in ["front","left45","left90","back","right90","right45"]]+["morph_"+n for n in morphs]
@@ -59,6 +65,7 @@ try:
     nonempty(O/"run.log")
     a["artifacts"]={n:{"bytes":(O/n).stat().st_size,"sha256":hashlib.sha256((O/n).read_bytes()).hexdigest()} for n in required if n!="audit.json"}
     a["stages"]["artifact_gate"]="done"
+    require(bool(gltf.get("textures")) and bool(gltf.get("images")),"GLB texture not exported")
     a["status"]="success"
     a["quality_pass"]=False
     save()
