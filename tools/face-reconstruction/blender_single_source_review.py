@@ -159,6 +159,7 @@ def world(v):
 vs=coords.tolist()
 me=bpy.data.meshes.new("New single-image facial surface");me.from_pydata(vs,[],fs);me.update()
 ob=bpy.data.objects.new(cid+"_new_head_INCOMPLETE",me);sc.collection.objects.link(ob)
+ob["p313_refit"]=bool(use_front_texture)
 bm=bmesh.new();bm.from_mesh(me)
 # Preserve the original landmark index before topology edits. Reprojecting
 # a smoothed vertex into the source image changes its semantic pixel.
