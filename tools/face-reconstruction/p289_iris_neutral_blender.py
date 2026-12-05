@@ -115,7 +115,7 @@ for name,angle,center in [("front",0,256),("front45",45,270),("side90",90,295),(
     im=images[name]
     rgb=(im[iy,ix]*(1-dx)+im[iy,ix+1]*dx)*(1-dy)+(im[iy+1,ix]*(1-dx)+im[iy+1,ix+1]*dx)*dy
     # Angle convention of the source image: front at 0, left-facing profile 90.
-    weight=np.maximum(np.cos(tt+a),0)**8*np.where(inside,1,.08)
+    weight=np.maximum(np.cos(tt-a),0)**8*np.where(inside,1,.08)
     if name in ("front45","front315"):weight*=.18
     cols+=rgb*weight[:,:,None];weights+=weight
 atlas=np.clip(cols/np.maximum(weights[:,:,None],1e-9),0,255).astype(np.uint8)
@@ -127,7 +127,9 @@ img=bpy.data.images.load(str(texture.resolve()));img.pack()
 tex=mat.node_tree.nodes.new("ShaderNodeTexImage");tex.image=img
 mat.node_tree.links.new(tex.outputs["Color"],bs.inputs["Base Color"]);me.materials.append(mat)
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
+scene.render.engine="CYCLES"
+scene.cycles.samples=24
+scene.cycles.use_denoising=True
 scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="JPEG";scene.render.image_settings.quality=92
 scene.world=bpy.data.worlds.new("ReviewWorld");scene.world.use_nodes=True
