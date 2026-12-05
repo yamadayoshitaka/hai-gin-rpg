@@ -1,0 +1,85 @@
+name: P320 one-sheet Blender experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [p320-one-sheet-strict-gate]
+    paths:
+      - '.github/workflows/p320-one-sheet-blender.yml'
+      - 'tools/face-reconstruction/p320_*.py'
+      - 'assets/face-jobs/lucia/lucia_sheet.png'
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize clean output and require sole input
+        run: |
+          set -euo pipefail
+          rm -rf work/p320
+          mkdir -p work/p320
+          exec > >(tee -a work/p320/run.log) 2>&1
+          printf '%s\n' '{"experiment":"P320","status":"failure","quality_pass":false,"review_only":true,"stages":{},"error":"execution not completed"}' > work/p320/audit.json
+          if [[ ! -s assets/face-jobs/lucia/lucia_sheet.png ]]; then
+            echo "ERROR: missing assets/face-jobs/lucia/lucia_sheet.png"
+            printf '%s\n' '{"experiment":"P320","status":"failure","quality_pass":false,"review_only":true,"stages":{},"error":"missing required lucia_sheet.png"}' > work/p320/audit.json
+            exit 1
+          fi
+      - name: Install Blender and Pillow
+        run: |
+          set -euo pipefail
+          {
+            sudo apt-get update
+            sudo apt-get install -y blender python3-pil xvfb xauth
+            blender --version
+          } 2>&1 | tee -a work/p320/run.log
+      - name: Split and resample fixed sheet
+        id: split
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/face-reconstruction/p320_split.py 2>&1 | tee -a work/p320/run.log
+      - name: Run Blender head and morph stages
+        id: blender
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p320_blender.py 2>&1 | tee -a work/p320/run.log
+      - name: Strict artifact gate
+        id: gate
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/face-reconstruction/p320_gate.py 2>&1 | tee -a work/p320/run.log
+      - name: Reject skipped or failed stages
+        if: always()
+        env:
+          SPLIT_OUTCOME: ${{ steps.split.outcome }}
+          BLENDER_OUTCOME: ${{ steps.blender.outcome }}
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/p320
+          echo "split=$SPLIT_OUTCOME blender=$BLENDER_OUTCOME gate=$GATE_OUTCOME" | tee -a work/p320/run.log
+          if [[ "$SPLIT_OUTCOME" != success || "$BLENDER_OUTCOME" != success || "$GATE_OUTCOME" != success ]]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p320/audit.json")
+          a=json.loads(p.read_text()) if p.exists() else {"experiment":"P320"}
+          a.update(status="failure",quality_pass=False)
+          a.setdefault("error","required step failed or skipped")
+          p.write_text(json.dumps(a,indent=2))
+          PY
+            exit 1
+          fi
+      - name: Upload complete or partial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p320-lucia-one-sheet
+          path: work/p320/
+          if-no-files-found: error
+          retention-days: 7
