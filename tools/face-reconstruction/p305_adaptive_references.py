@@ -35,13 +35,14 @@ def crop_source(src,intake,dst):
     return canvas,box
 def detect(im):
     import mediapipe as mp
-    with mp.solutions.face_mesh.FaceMesh(static_image_mode=True,max_num_faces=1,refine_landmarks=True,min_detection_confidence=.35) as fm:
+    with mp.solutions.face_mesh.FaceMesh(static_image_mode=True,max_num_faces=4,refine_landmarks=True,min_detection_confidence=.35) as fm:
         res=fm.process(np.asarray(im.convert("RGB")))
     if not res.multi_face_landmarks:return None
+    if len(res.multi_face_landmarks)!=1:return "MULTIPLE_FACES"
     p=np.asarray([[v.x*im.width,v.y*im.height,v.z*im.width] for v in res.multi_face_landmarks[0].landmark])
     return p if len(p)==478 and np.isfinite(p).all() else None
 def pose(p):
-    if p is None:return None
+    if p is None or isinstance(p,str):return None
     # A coarse yaw proxy, not calibrated camera angle. Normalized nose
     # displacement relative to the two outer eye corners.
     l,r=p[33,:2],p[263,:2];axis=r-l
@@ -55,14 +56,14 @@ def check(name,im,conditioning,points):
     ar=np.asarray(im.convert("RGB"),float);orig=np.asarray(conditioning.convert("RGB").resize(im.size),float)
     change=float(np.mean(np.abs(ar-orig))/255)
     info=pose(points)
-    ok=im.size==(512,512) and float(ar.std())>8 and change>.025
+    ok=im.size==(512,512) and float(ar.std())>8 and change>.025 and not isinstance(points,str)
     # Explicitly reject a frontal image masquerading as a profile, or a
     # rear image with a detected face. These are conservative proxy gates.
     if name=="bald_front":ok=ok and info is not None and abs(info["nose_offset_eye_width"])<.12 and info["face_height_px"]>=100
-    elif name in ("bald_side","hair_side"):ok=ok and info is not None and abs(info["nose_offset_eye_width"])>.22
+    elif name in ("bald_side","hair_side"):ok=ok and info is not None and abs(info["nose_offset_eye_width"])>.30 and info["interiris_face_height_ratio"]<.25
     elif name in ("bald_back","hair_back"):ok=ok and points is None
     elif name in ("closed_eyes","mouth_open"):ok=ok and info is not None
-    return {"format_pose_candidate_pass":bool(ok),"pixel_change":change,"pose_proxy":info,"identity_verified":False,"camera_calibrated":False,"human_content_review_required":True}
+    return {"format_pose_candidate_pass":bool(ok),"pixel_change":change,"pose_proxy":info,"identity_verified":False,"camera_calibrated":False,"human_content_review_required":True,"multiple_faces_detected":isinstance(points,str)}
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("source",type=Path);ap.add_argument("intake",type=Path);ap.add_argument("output",type=Path)
@@ -70,7 +71,7 @@ def main():
     ap.add_argument("--backend",choices=["local","registered"],default="local")
     a=ap.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     if not 1<=a.budget<=7:raise ValueError("local image budget 1..7")
-    deadline=float(os.environ.get("FACE_DEADLINE_MONOTONIC",time.monotonic()+1800))-120
+    deadline=float(os.environ.get("FACE_DEADLINE_MONOTONIC",time.monotonic()+1800))-180
     manifest={"schema":"P305","character":a.character,"source_sha256":sha(a.source),"backend":a.backend,"paid_api_calls":0,"local_inference_calls":0,"model":MODEL if a.backend=="local" else None,"revision":REVISION if a.backend=="local" else None,"required_geometry":["bald_front","bald_side","bald_back"],"requested_adaptive":["bald_front","bald_side","bald_back","hair_side","hair_back","closed_eyes","mouth_open"],"cells":{},"status":"STARTED","quality_pass":False,"releaseApproved":False}
     mpth=a.output/"reference_manifest.json";save(mpth,manifest)
     crop,box=crop_source(a.source,a.intake,a.output/"conditioning.png");manifest["source_crop_box"]=box;save(mpth,manifest)
@@ -79,7 +80,10 @@ def main():
     pipe=None;torch=None;device=None;front=None
     # Fixed priority order; additional reference types are acquired only
     # if geometry requires them and time remains, not a fixed 40-cell run.
-    for name in manifest["requested_adaptive"]:
+    queue=list(manifest["requested_adaptive"]);attempts={}
+    while queue:
+        name=queue.pop(0)
+        attempts[name]=attempts.get(name,0)+1
         if time.monotonic()>=deadline:break
         dst=a.output/(name+".png")
         registered=cache/(name+".png")
@@ -110,17 +114,25 @@ def main():
             def tick(step,timestep,latents):
                 print("P305 diffusion step",name,step,flush=True)
                 if time.monotonic()>=deadline:raise TimeoutError("reference inference deadline")
-            result=pipe(prompt=REQUESTS[name],image=conditioning,num_inference_steps=20 if device=="cuda" else 12,image_guidance_scale=1.25,guidance_scale=7.5,generator=torch.Generator(device=device).manual_seed(4817+manifest["local_inference_calls"]),callback=tick,callback_steps=1)
-            if result.nsfw_content_detected and result.nsfw_content_detected[0]:raise RuntimeError("candidate rejected by model safety checker")
+            instruction="Edit only the single head in the input illustration. Keep the original drawn anime RPG illustration style, same individual, original fully covering high-collar military costume and plain background. Exactly one head and one character, no collage, no extra faces. "+REQUESTS[name]
+            result=pipe(prompt=instruction,image=conditioning,num_inference_steps=20 if device=="cuda" else 16,image_guidance_scale=1.55,guidance_scale=6.5,generator=torch.Generator(device=device).manual_seed(4817+manifest["local_inference_calls"]),callback=tick,callback_steps=1)
+            if result.nsfw_content_detected and result.nsfw_content_detected[0]:
+                manifest.setdefault("rejected",[]).append({"name":name,"attempt":attempts[name],"reason":"model safety checker rejected; discarded"})
+                manifest["active_request"]=None;save(mpth,manifest)
+                continue
             im=result.images[0].convert("RGB");provenance="local_diffusion_generated"
         im.save(dst)
         points=detect(im)
         entry=check(name,im,conditioning,points)
         entry.update({"path":dst.name,"sha256":sha(dst),"provenance":provenance,"conditioning_sha256":sha(a.output/"bald_front.png") if conditioning is front and front is not None else sha(a.output/"conditioning.png"),"dimensions":list(im.size),"prompt":REQUESTS[name]})
-        if points is not None:
+        if points is not None and not isinstance(points,str):
             lp=a.output/(name+"_landmarks.json");save(lp,{"landmarks":points.tolist(),"source_sha256":entry["sha256"]});entry["landmarks_path"]=lp.name
+        manifest.setdefault("candidate_history",[]).append(dict(entry,name=name,attempt=attempts[name]))
         manifest["cells"][name]=entry
         if name=="bald_front" and entry["format_pose_candidate_pass"]:front=im
+        if not entry["format_pose_candidate_pass"] and attempts[name]<2 and a.backend=="local":
+            failed=a.output/(name+"_rejected_"+str(attempts[name])+".png");failed.write_bytes(dst.read_bytes())
+            queue.insert(0,name)
         manifest["active_request"]=None;save(mpth,manifest)
         # Update a contact sheet after every actual result.
         cells=list(manifest["cells"].items());sheet=Image.new("RGB",(512*min(3,len(cells)+1),544*((len(cells)+3)//3)),(25,25,25));d=ImageDraw.Draw(sheet)
@@ -132,6 +144,7 @@ def main():
     manifest["candidate_pose_pass"]=accepted
     manifest["missing_geometry_references"]=[n for n in manifest["required_geometry"] if n not in accepted]
     manifest["status"]="CANDIDATE_REFERENCES_READY" if not manifest["missing_geometry_references"] else "REFERENCE_GAPS_REMAIN"
+    manifest["identity_content_approval_required"]=True
     save(mpth,manifest)
     print("P305 REFERENCE AUDIT",json.dumps(manifest),flush=True)
 if __name__=="__main__":main()
