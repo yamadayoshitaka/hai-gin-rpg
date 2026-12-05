@@ -1,4 +1,4 @@
-name: P305 adaptive AI reference generation and Blender reconstruction
+name: P306 adaptive AI candidate rejection and retry
 on:
   workflow_dispatch:
     inputs:
@@ -48,18 +48,18 @@ jobs:
           python tools/face-reconstruction/p298_batch.py self-test
       - name: Run common batch once from registered original
         run: |
-          python tools/face-reconstruction/p298_batch.py adaptive --reference-budget 3 --reference-backend local --character "$CHARACTER" --kind "$KIND" --max-api-calls 0 --output work/p305
+          python tools/face-reconstruction/p298_batch.py adaptive --reference-budget 6 --reference-backend local --character "$CHARACTER" --kind "$KIND" --max-api-calls 0 --output work/p306
       - name: Record quality and failure cause
         if: always()
         run: |
-          if test -f work/p305/batch_audit.json; then
-            cat work/p305/batch_audit.json
-            cat work/p305/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p306/batch_audit.json; then
+            cat work/p306/batch_audit.json
+            cat work/p306/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p305-adaptive-ai-reference-review
-          path: work/p305/
+          name: p306-ai-reference-review
+          path: work/p306/
           if-no-files-found: warn
           retention-days: 14
