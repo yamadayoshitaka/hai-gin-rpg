@@ -13,7 +13,7 @@
   "generation": "ChatGPT-side image generation; CI consumes a committed image, no image API",
   "native_resolution": "resampling cannot restore missing observed detail",
   "schedule": "off",
-  "workflow": ".github/workflows/p332-full-head.yml",
+  "workflow": ".github/workflows/p333-full-head.yml",
   "angular_interpolation": {
     "step_degrees": 1,
     "aggregate_relative_weight": 0.35,
@@ -51,5 +51,14 @@
     "max_iterations": 12,
     "ray_samples": 1153,
     "estimated_hairline": true
+  },
+  "design_sheet": {
+    "path": "assets/face-jobs/lucia/design/lucia_design_sheet.png",
+    "guide": "assets/face-jobs/lucia/design/guide.json",
+    "source_rgb_cells": 34,
+    "designed_cells": 20,
+    "panels": 60,
+    "depth_estimated": true,
+    "topology_2d_guide": true
   }
 }
