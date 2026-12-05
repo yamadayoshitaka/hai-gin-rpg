@@ -1,0 +1,42 @@
+name: P298 Iris existing-materials one-shot test
+on:
+  push:
+    branches: [p298-iris-resume-test-20261205]
+    paths:
+      - '.github/workflows/p298-iris-resume-test.yml'
+permissions:
+  contents: read
+concurrency:
+  group: p298-iris-resume-test
+  cancel-in-progress: false
+jobs:
+  iris:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow openai
+      - name: Check existing Iris input and plan
+        run: |
+          test -s assets/face-jobs/iris/P285_iris_materials.zip
+          python tools/face-reconstruction/p298_batch.py plan --event workflow_dispatch --selection single --character iris --kind character --mode resume --max-api-calls 0
+      - name: Install actual Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+          blender --version
+      - name: Run existing P298 batch without image API
+        env:
+          OPENAI_API_KEY: ''
+        run: |
+          python tools/face-reconstruction/p298_batch.py run --character iris --kind character --mode resume --max-api-calls 0 --output work/p298
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P298-character-iris-audit
+          path: work/p298/
+          retention-days: 14
+          if-no-files-found: warn
