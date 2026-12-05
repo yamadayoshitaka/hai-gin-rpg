@@ -1,4 +1,4 @@
-name: Iris manual recovery - surface ridge and lighting correction
+name: Iris recovery - supported renderer and independent anatomy
 on:
   workflow_dispatch:
   push:
@@ -29,7 +29,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: P298-character-iris-audit
-          run-id: 47470808032
+          run-id: 47471983687
           github-token: ${{ github.token }}
           path: work/iris-previous
       - name: Install actual Blender
@@ -38,7 +38,7 @@ jobs:
           sudo apt-get install -y blender xvfb python3-numpy python3-pil
           blender --version
       - name: Validate updated Blender scripts
-        run: python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/p300_blender_four_view_regression.py tools/face-reconstruction/blender_ring_texture.py
+        run: python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/p300_blender_four_view_regression.py tools/face-reconstruction/blender_ring_texture.py tools/face-reconstruction/blender_independent_anatomy.py
       - name: Run existing P298 batch without image API
         env:
           OPENAI_API_KEY: ''
