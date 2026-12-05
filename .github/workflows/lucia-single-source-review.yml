@@ -1,4 +1,4 @@
-name: P302 common Blender hair anatomy and motion regression
+name: P303 source UV scalp fitting and geometric action regression
 on:
   workflow_dispatch:
     inputs:
@@ -42,7 +42,7 @@ jobs:
           blender --version
       - name: Validate shared batch
         run: |
-          python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py tools/face-reconstruction/blender_source_hair.py
+          python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py tools/face-reconstruction/blender_source_hair.py tools/face-reconstruction/blender_geometry_regression.py
           python tools/face-reconstruction/p298_batch.py self-test
       - name: Run common batch once from registered original
         run: |
