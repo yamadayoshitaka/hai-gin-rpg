@@ -83,18 +83,22 @@ path=out/"original_projection_2048.png"
 Image.fromarray(np.clip(tex*255,0,255).astype(np.uint8),"RGB").save(path)
 im=bpy.data.images.load(str(path));im.pack()
 mat=bpy.data.materials.new("Provisional original image projection");mat.use_nodes=True
-nt=mat.node_tree;bs=nt.nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.67
+nt=mat.node_tree;bs=nt.nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.78
+bs.inputs["Specular IOR Level"].default_value=.22
 node=nt.nodes.new("ShaderNodeTexImage");node.image=im
 uvnode=nt.nodes.new("ShaderNodeUVMap");uvnode.uv_map=uv.name
 nt.links.new(uvnode.outputs["UV"],node.inputs["Vector"]);nt.links.new(node.outputs["Color"],bs.inputs["Base Color"])
 me.materials.clear();me.materials.append(mat)
 # Retain all source images and the neutral checkpoint. Set distinct review camera.
-scene.render.film_transparent=False;scene.render.engine="CYCLES";scene.cycles.samples=8
+scene.render.film_transparent=False;scene.render.engine="CYCLES";scene.cycles.samples=32;scene.cycles.use_denoising=True
+scene.view_settings.view_transform="AgX"
+scene.view_settings.exposure=-.25
 scene.render.resolution_x=512;scene.render.resolution_y=512;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="JPEG"
 cam=scene.camera;assert cam is not None
-for obj in scene.objects:
-    if obj.type=="LIGHT":obj.hide_render=False
+active_lights=[obj for obj in scene.objects if obj.type=="LIGHT" and not obj.hide_render]
+assert len(active_lights)==3,"expected exactly three active review lights"
+audit["active_review_lights"]=[o.name for o in active_lights]
 blend=out/f"{cid}_textured_INCOMPLETE.blend"
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(blend))
