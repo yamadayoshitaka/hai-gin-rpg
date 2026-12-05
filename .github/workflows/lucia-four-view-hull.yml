@@ -1,0 +1,72 @@
+name: P314 four-view contour reconstruction (strict input gate)
+on:
+  workflow_dispatch:
+  push:
+    branches: [single-source-lucia-blender-test]
+    paths:
+      - '.github/workflows/lucia-four-view-hull.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p314-lucia-four-view
+  cancel-in-progress: false
+jobs:
+  hull:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p311-full-batch-review
+          run-id: 47495266370
+          github-token: ${{ github.token }}
+          path: work/p314-input
+      - name: Install actual Blender reconstruction runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil python3-scipy python3-skimage
+          mkdir -p work/p314
+          blender --version
+          /usr/bin/python3 -m py_compile tools/face-reconstruction/p314_hull_math.py tools/face-reconstruction/p314_four_view_hull.py
+      - name: Verify actual four-direction hull and projection math on non-character test data
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import sys,numpy as np
+          sys.path.insert(0,'tools/face-reconstruction')
+          from p314_hull_math import field,build_surface,STEP
+          y,x=np.ogrid[:512,:512]
+          masks=[((x-256)/r)**2+((y-160)/100)**2<=1 for r in (65,90,65,90)]
+          cals=[{'cx':256.,'top':60.} for _ in masks]
+          grid=np.arange(-120,121,STEP,dtype=np.float32)
+          z=np.arange(-220,20,STEP,dtype=np.float32)
+          v,f,n=build_surface(field(masks,cals,grid,grid,z,'head'),grid,grid,z)
+          assert len(v)>500 and np.ptp(v[:,1])>np.ptp(v[:,0])+20
+          masks[3]=((x-256)/45)**2+((y-160)/100)**2<=1
+          v2,f2,n2=build_surface(field(masks,cals,grid,grid,z,'head'),grid,grid,z)
+          assert np.ptp(v2[:,1])<np.ptp(v[:,1])-30
+          print('Synthetic math test only: fourth view independently constrains depth',np.ptp(v[:,1]),np.ptp(v2[:,1]))
+          PY
+      - name: Run real Lucia four-view input gate and Blender hull
+        run: |
+          manifest=work/p314-input/generated_references/reference_manifest.json
+          if test -f assets/face-jobs/lucia/references/manifest.json; then
+            manifest=assets/face-jobs/lucia/references/manifest.json
+          fi
+          timeout 1500s xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p314_four_view_hull.py -- "$manifest" work/p314 assets/face-jobs/lucia/source.webp
+      - name: Publish actual audit
+        if: always()
+        run: |
+          if test -f work/p314/hull_audit.json; then
+            cat work/p314/hull_audit.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p314-lucia-four-view-review
+          path: work/p314/
+          if-no-files-found: warn
+          retention-days: 14
