@@ -57,17 +57,41 @@ def main():
         tasks=[("hair_front","Edit the reference illustration into a single straight-on head and shoulders studio character reference. Keep exactly the same adult fictional woman, silver braided updo and loose locks, facial proportions, eye color, original fully covering high-collar costume and original illustrated RPG art style. Symmetric front camera, neutral closed mouth, plain gray background. One head only."),
                ("bald_front","Create a single straight-on character reference of the same adult fictional woman without hair, showing the scalp and ears. Preserve the identical face, eye color, facial proportions, original illustrated art style and fully covering high-collar costume. One head, symmetric front camera, plain gray background.")]
         accepted_front=None
+        # Resume a prior safe candidate without spending another 16 minutes
+        # reproducing it. Validate source, model, digest and recorded screening.
+        resume=os.environ.get("FACE_RESUME_REFERENCE_DIR")
+        if resume:
+            prev=Path(resume).resolve()
+            pm=json.loads((prev/"reference_manifest.json").read_text())
+            assert pm["source_sha256"]==audit["source_sha256"] and pm["model"]==audit["model"]
+            entry=pm["cells"]["hair_front"];p=prev/"hair_front.png"
+            assert entry["sha256"]==sha(p) and entry["safety_pass"] is True and entry["format_pose_candidate_pass"] is True
+            dst=out/"hair_front.png";shutil.copyfile(p,dst)
+            audit["cells"]["hair_front"]=dict(entry,resumed=True,identity_verified=False)
+            accepted_front=dst
+            audit["resumed_from_run"]=os.environ.get("FACE_RESUME_RUN")
+            audit["estimated_seconds_per_image"]=1005
+            save()
         for i,(name,prompt) in enumerate(tasks):
+            if name in audit["cells"]:continue
             if i and accepted_front is None:break
-            if remain()<150:break
+            if remain()<max(150,audit.get("estimated_seconds_per_image",1005 if i else 150)+60):
+                audit["deferred_request"]=name;save();break
+            t0=time.monotonic()
             input_path=out/"conditioning.png" if i==0 else accepted_front
             audit["active_request"]=name;audit["local_inference_calls"]+=1;save()
             with tempfile.TemporaryDirectory() as td:
                 tmp=Path(td)/"candidate.png"
                 cmd=[str(a.cli.resolve()),"--diffusion-model",str(paths[0]),"--llm",str(paths[1]),"--vae",str(paths[2]),"-r",str(input_path),"-p",prompt,"--cfg-scale","1.0","--sampling-method","euler","--steps","4","-W","512","-H","512","-t","4","--seed",str(4817+i),"-o",str(tmp)]
                 print("P307 actual CPU inference",name,flush=True)
-                with (out/(name+"_inference.log")).open("w") as log:
-                    proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=remain())
+                try:
+                    with (out/(name+"_inference.log")).open("w") as log:
+                        proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=remain())
+                except subprocess.TimeoutExpired:
+                    audit["deferred_request"]=name
+                    audit["active_request"]=None
+                    audit["deadline_reached"]=True
+                    save();break
                 if proc.returncode!=0 or not tmp.is_file():raise RuntimeError("FLUX inference failed: "+name+" exit "+str(proc.returncode))
                 img=Image.open(tmp).convert("RGB")
                 px=processor(images=[img],return_tensors="pt").pixel_values
@@ -81,6 +105,7 @@ def main():
                 dst=out/(name+".png");img.save(dst)
                 entry.update(status="CANDIDATE_ONLY",path=dst.name,sha256=sha(dst),safety_pass=True,identity_verified=False,prompt=prompt)
                 audit["cells"][name]=entry
+                audit["estimated_seconds_per_image"]=round(time.monotonic()-t0,2)
                 if name=="hair_front" and entry["format_pose_candidate_pass"]:accepted_front=dst
                 audit["active_request"]=None;save()
                 pics=[("source",out/"conditioning.png")]+[(n,out/e["path"]) for n,e in audit["cells"].items() if "path" in e]
@@ -88,7 +113,7 @@ def main():
                 for j,(label,path) in enumerate(pics):
                     sheet.paste(Image.open(path).convert("RGB"),(j*512,0));d.text((j*512+8,520),label,fill="white")
                 sheet.save(out/"ai_reference_review.jpg",quality=94)
-        audit["status"]="CANDIDATES_AWAIT_IDENTITY_REVIEW" if any("path" in e for e in audit["cells"].values()) else "NO_ADMISSIBLE_CANDIDATES"
+        audit["status"]="CHECKPOINT_SAVED_MORE_REFERENCES_NEEDED" if audit.get("deferred_request") else ("CANDIDATES_AWAIT_IDENTITY_REVIEW" if any("path" in e for e in audit["cells"].values()) else "NO_ADMISSIBLE_CANDIDATES")
         audit["active_request"]=None;save();print("P307",json.dumps(audit),flush=True)
         return 0 # benchmark executed, NOT production quality approval
     except Exception as exc:
