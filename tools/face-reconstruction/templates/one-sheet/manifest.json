@@ -13,11 +13,13 @@
   "generation": "ChatGPT-side image generation; CI consumes a committed image, no image API",
   "native_resolution": "resampling cannot restore missing observed detail",
   "schedule": "off",
-  "workflow": ".github/workflows/p328-full-head.yml",
+  "workflow": ".github/workflows/p329-full-head.yml",
   "angular_interpolation": {
-    "step_degrees": 15,
+    "step_degrees": 1,
     "aggregate_relative_weight": 0.35,
     "observed_quality_only": true,
-    "method": "periodic PCHIP of source silhouettes"
+    "method": "periodic PCHIP of source silhouettes",
+    "total_directions": 360,
+    "synthetic_directions": 354
   }
 }
