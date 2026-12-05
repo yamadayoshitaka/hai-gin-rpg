@@ -42,6 +42,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         hit,normal,idx,dist=headtree.ray_cast(center+direction*.4,-direction,.5)
         if hit is not None:return hit+direction*clearance
         return center+Vector((direction.x*rx,direction.y*ry,direction.z*rz))
+    refit=bool(a.get("front_texture_refit"))
     root_gaps=[]
     hair=[]
     def make(name,vs,fs,uv,mat,motion_weights=None):
@@ -70,15 +71,19 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             # front -Y, back +Y; back reaches the nape.
             front=max(0.,-math.sin(ang))
             end=2.15-1.60*front**2
+            if refit:
+                # Sculpt a center-parted hairline instead of a uniform helmet lip.
+                end=2.10-1.27*front**2-.18*front**8+.065*math.cos(12*ang)*front
             phi=.025+t*end
             direction=Vector((math.sin(phi)*math.cos(ang),math.sin(phi)*math.sin(ang),math.cos(phi)))
-            vs.append(tuple(scalp_point(direction,.0035)))
+            clear=.0017+(.0015*(.5+.5*math.sin(28*ang+1.8*t))) if refit else .0035
+            vs.append(tuple(scalp_point(direction,clear)))
             uv.append((i/N*4,t*2))
     for j in range(M):
         for i in range(N):
             n=(i+1)%N;fs.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
     fs.append(tuple(range(N-1,-1,-1)))
-    make("hair_scalp_inferred",vs,fs,uv,hm)
+    cap=make("hair_scalp_inferred",vs,fs,uv,hm)
     # Swept tubes following the real visible hairstyle. The source depth
     # profile is an explicit estimate; root is anchored, tip motion tapered.
     def strand(spec,phase=None):
@@ -138,7 +143,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             for phase in (0,math.tau/3,math.tau*2/3):strand(sp,phase)
         else:strand(sp)
     # Inferred braided bun on back. Material is source swatch.
-    bun=sphere("hair_bun_inferred",(center.x-rx*.44,center.y+ry*.71,center.z+rz*.20),min(rx,rz)*.67,hm);bun.scale=(.86,.72,1.06)
+    bun=sphere("hair_bun_inferred",(center.x-rx*.44,center.y+ry*.71,center.z+rz*.20),min(rx,rz)*.67,hm);bun.scale=(.72,.64,.83) if refit else (.86,.72,1.06)
     # Native sphere provides UVMap; use the expected named layer.
     bun.data.uv_layers.active.name="HairUV";hair.append(bun)
     # Source hair cleanup mask (visible strands crossing face). Inpaint via
@@ -161,8 +166,10 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         path=out/"skin_hair_removed_inferred.png";Image.fromarray(raw).save(path)
         cleaned=bpy.data.images.load(str(path));cleaned.pack()
         mat=head.data.materials[0]
-        for node in mat.node_tree.nodes:
-            if node.type=="TEX_IMAGE":node.image=cleaned
+        if not refit:
+            for node in mat.node_tree.nodes:
+                if node.type=="TEX_IMAGE":node.image=cleaned
+        # P313 face is already hair-free; never replace its registered UV texture with the oblique original.
     return hair,{"status":"INFERRED_SOURCE_TRACED_PROTOTYPE","object_count":len(hair),"moving_objects":[o.name for o in hair if o.data.shape_keys],"profile_sha256":hashlib.sha256(profile.read_bytes()).hexdigest(),"removed_hair_texture_pixels":int(m.sum()),"root_lock":"first 18 percent of each moving strand fixed","root_fit_max_error_m":max(root_gaps,default=None),"scalp_fit":"raycast onto actual inferred head mesh","requested_views":["hair_only_side","hair_only_back","bald_front"],"quality_pass":False}
 def add_anatomy(sc,head,p,world):
     skin=head.data.materials[1];v=np.asarray([tuple(x.co) for x in head.data.vertices]);mn=v.min(0);mx=v.max(0);span=mx-mn
@@ -173,7 +180,7 @@ def add_anatomy(sc,head,p,world):
     vs=[];fs=[];N=64
     for j in range(17):
         t=j/16
-        z=chin.z+span[2]*(.085-.48*t)
+        z=chin.z+span[2]*(.16-.45*t) if head.get("p313_refit") else chin.z+span[2]*(.085-.48*t)
         rx=span[0]*(.315-.075*math.sin(math.pi*t)+.035*t)
         ry=span[1]*(.22-.045*math.sin(math.pi*t))
         y=cy+.007-.008*t
