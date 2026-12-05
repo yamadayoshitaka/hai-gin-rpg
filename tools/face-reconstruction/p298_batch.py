@@ -111,6 +111,36 @@ def run(a):
     except Exception as e:
         audit["status"]="INCOMPLETE";audit["failure_reason"]=str(e)
         save();print("P298:",str(e),file=sys.stderr);return 1
+def preflight(a):
+    cfg=json.loads(QUEUE.read_text())
+    reports=[]
+    for j in cfg["jobs"]:
+        cid=valid_id(j["id"])
+        report={"id":cid,"enabled":j.get("enabled",False),"status":j.get("status"),"quality_verified":False,"identity_verified":False}
+        if j.get("status")=="excluded_by_user_treat_as_done":
+            report["input_check"]="EXCLUDED_BY_USER"
+        else:
+            try:
+                src=resolve(cid,j["mode"])
+                with Image.open(src) as im:
+                    from PIL import ImageOps
+                    im=ImageOps.exif_transpose(im)
+                    w,h=im.size
+                    report.update(width=w,height=h,format=src.suffix.lower(),source_sha256=digest(src))
+                    if w*h>40_000_000 or min(w,h)<512 or getattr(im,"n_frames",1)!=1:
+                        raise ValueError("source requires single original image, shortest edge >=512")
+                    im.load()
+                report["input_check"]="FORMAT_PASS_IDENTITY_PENDING"
+            except Exception as e:
+                report["input_check"]="HOLD";report["reason"]=str(e)
+        reports.append(report)
+    out=Path(a.output)
+    out.mkdir(parents=True,exist_ok=True)
+    result={"schema":"P299","count":len(reports),"no_api_calls":True,"records":reports}
+    (out/"source_preflight.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    print("P299 SOURCE PREFLIGHT",json.dumps(result,ensure_ascii=False,separators=(",",":")))
+    return 0
+
 def selftest():
     assert validate({"id":"mob-001","kind":"mob","mode":"resume"})["max_api_calls"]==0
     assert validate({"id":"hero","kind":"character","mode":"generate","max_api_calls":36})["kind"]=="character"
@@ -120,13 +150,14 @@ def selftest():
         raise AssertionError("invalid job accepted")
     print("P298 validation self-test passed; no model generation or API use")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["plan","run","self-test"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["plan","run","self-test","preflight"])
     p.add_argument("--event",default="workflow_dispatch",choices=["workflow_dispatch","schedule"])
     p.add_argument("--selection",default="single",choices=["single","queue"])
     p.add_argument("--character",default="iris");p.add_argument("--kind",default="character")
     p.add_argument("--mode",default="resume");p.add_argument("--max-api-calls",type=int,default=0)
     p.add_argument("--github-output");p.add_argument("--output",default="work/p298")
     a=p.parse_args()
+    if a.command=="preflight":return preflight(a)
     if a.command=="self-test":selftest();return 0
     if a.command=="plan":plan(a);return 0
     return run(a)
