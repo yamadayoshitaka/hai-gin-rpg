@@ -1,0 +1,53 @@
+name: P320 one-sheet Blender experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [single-source-lucia-blender-test]
+    paths:
+      - 'assets/face-jobs/lucia/lucia_sheet.png'
+      - '.github/workflows/p320-sheet-experiment.yml'
+      - 'tools/face-reconstruction/p320_*.py'
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact one-sheet source
+        id: source
+        run: |
+          mkdir -p work/p320
+          if [ ! -f assets/face-jobs/lucia/lucia_sheet.png ]; then
+            echo '{"status":"INPUT_HOLD","reason":"Original one-sheet image not yet uploaded","releaseApproved":false}' > work/p320/status.json
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo '90b558d2d3af9331ef7c2ed1b94374e6f247ea5fc5da6c126f44859952e831ac  assets/face-jobs/lucia/lucia_sheet.png' | sha256sum -c -
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.source.outputs.ready == 'true'
+        with:
+          python-version: '3.11'
+      - name: Install actual Blender and reference runtime
+        if: steps.source.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil python3-scipy python3-skimage
+          python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy scikit-image Pillow
+          python -m py_compile tools/face-reconstruction/p320_*.py
+      - name: Split only the exact sheet and prepare candidate reference images
+        if: steps.source.outputs.ready == 'true'
+        run: python tools/face-reconstruction/p320_prepare.py assets/face-jobs/lucia/lucia_sheet.png work/p320
+      - name: Native Blender six-view initial mesh and image-driven pose trial
+        if: steps.source.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          timeout 1250s xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p320_sheet_hull.py -- "$(realpath work/p320/refs/manifest.json)" "$(realpath -m work/p320/blender)" "$(realpath assets/face-jobs/lucia/lucia_sheet.png)" | tee work/p320/blender.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p320-one-sheet-experiment
+          path: work/p320/
+          retention-days: 14

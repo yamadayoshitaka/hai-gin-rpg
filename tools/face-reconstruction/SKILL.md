@@ -297,3 +297,7 @@ P317-R1 visual rejection: generic face, flat pigmentation, eye borders, bob-like
 
 ## P319 最優先・原画の多方向化（2026-12-05）
 P315〜P318の1枚原画からの推定頭部方式は、本人外見と髪型の不一致により採用しない。ユーザー入力は1枚でも可だが、Blenderの造形前に本人の多方向原画を揃えること。最低限、正面0°・左右斜め45°/315°・左右側面90°/270°・背面180°を、髪ありとスキンヘッド各6カット（計12）で取得する。背景・光源・目線・表情・倍率・頭頂から首までの余白を統一。左右反転、既存3Dのレンダー、汎用頭部、補間画像による欠損資料代用は禁止。髪あり資料を先に本人同一性を保って確定し、同じ角度で髪なしを作る。画像は原寸512px以上/カット、生成参考は実測と区別。既存84セルの最終品質規格を緩和しない。assets/face-jobs/<id>/references/ に hair_front, hair_oblique_left, hair_side_left, hair_back, hair_side_right, hair_oblique_right と対応する bald_* の原本、および p319_manifest.json を登録し、character/source_sha256/views の各画像SHA256、angle_deg、origin、identity_reviewed/pose_reviewed/framing_reviewed/scale_reviewed を記録する。p319_multiview_intake.py と p319-multiview-intake.yml は不足時に INPUT_HOLD として停止。旧単一画像の実験ワークフローは履歴用途のみ。現時点の新ゲートは入力検査まで、生成画像の取得・内容レビュー・多方向解剖造形エンジンの接続は別途実装・実行確認が必要。3D生成を偽装しない。定期実行なし、30分上限、課金画像APIなし。
+
+
+## P320 統合画像1枚限定試験
+ユーザー明示指示によりリュシアの最後の1536×1024統合シート（SHA256 90b558d2d3af9331ef7c2ed1b94374e6f247ea5fc5da6c126f44859952e831ac）だけを使用。GitHubの assets/face-jobs/lucia/lucia_sheet.png に原本を置く。p320_split_sheet.py は34領域（髪6、スキンヘッド6、表情8、母音5、部品8、本人1）を分割・縦横比維持で長辺1024へ補間。原寸512px未満は本番品質合格にしない。p320_prepare.py と p320_sheet_hull.py は6方向の候補シルエット初期造形と画像ランドマークによる表情モーフ試験をBlenderで実行する実験経路。P319本番検査は維持。校正・本人性・右斜めの画角・表情口形の同一性は未承認。独立した眼球、まぶた、歯列、舌、髪の揺れ、PBR/UV、音声同期、完全造形は未実装の試験。原本未登録時はINPUT_HOLD、Blenderを実行したと報告しない。追加画像生成、別人/旧メッシュ、デプロイは禁止。30分上限、スケジュールなし。
