@@ -158,6 +158,7 @@ def run_single_source(a):
     out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=True)
     source_hash=digest(src)
     started=time.monotonic();deadline=started+1800
+    os.environ["FACE_DEADLINE_MONOTONIC"]=str(deadline)
     audit_path=out/"batch_audit.json"
     audit={"schema":"P301","character":cid,"source_sha256":source_hash,"input_image_count":1,"api_calls":0,"quality_pass":False,"releaseApproved":False,"viewer_registered":False,"status":"RUNNING","stages":{},"run_id":os.getenv("GITHUB_RUN_ID"),"commit":os.getenv("GITHUB_SHA")}
     def save():
@@ -195,9 +196,9 @@ def run_single_source(a):
         assert q["source_sha256"]==source_hash
         audit["result"]=q
         audit["status"]="REVIEW_INCOMPLETE"
-        audit["restart_stage"]="adaptive reference acquisition, hair and anatomical repair, calibrated four-view and motion quality"
+        audit["restart_stage"]="review source-traced hair, seam/collision regression and calibrated four-view/action quality"
         audit["missing_references"]=q.get("integration",{}).get("hair",{}).get("requested_views",[])
-        audit["stages"]["final_quality_gate"]={"status":"NOT_PASSED","reason":"P245 equivalence not verified; missing independent source views and full motion tests"}
+        audit["stages"]["final_quality_gate"]={"status":"NOT_PASSED","reason":"P245 equivalence not verified; independent source views, seam/collision and full motion tests required"}
         save()
         return 2
     except Exception as exc:
