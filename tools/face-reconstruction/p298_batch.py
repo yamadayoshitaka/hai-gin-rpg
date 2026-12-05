@@ -140,6 +140,15 @@ def run(a):
                 audit["restart_stage"]="camera/landmarks, inspect ridge and texture correction, anatomical integration, groom and action master"
                 audit["remaining"]=tq["remaining"]
                 save()
+                if time.monotonic()+45<deadline:
+                    parts=out/"independent_parts"
+                    stage("blender_independent_anatomy",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"blender_independent_anatomy.py"),"--",str(src),str(review),str(parts),j["id"]])
+                    pq=json.loads((parts/"audit.json").read_text())
+                    assert pq["glb_reimported"] and pq["source_sha256"]==audit["input_sha256"]
+                    audit["independent_parts"]=pq
+                    audit["status"]="INDEPENDENT_PARTS_REVIEW_FULL_MASTER_INCOMPLETE"
+                    audit["remaining"]=pq["remaining"]
+                    save()
             print("P300 recovery audit:",json.dumps(audit),flush=True)
             return 2
         audit["status"]="REFERENCE_READY_FULL_MASTER_NOT_CONNECTED"
