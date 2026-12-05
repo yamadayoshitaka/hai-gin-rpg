@@ -129,7 +129,7 @@ mat.node_tree.links.new(tex.outputs["Color"],bs.inputs["Base Color"]);me.materia
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.samples=24
-scene.cycles.use_denoising=True
+scene.cycles.use_denoising=False
 scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="JPEG";scene.render.image_settings.quality=92
 scene.world=bpy.data.worlds.new("ReviewWorld");scene.world.use_nodes=True
