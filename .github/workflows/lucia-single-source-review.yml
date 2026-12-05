@@ -1,4 +1,4 @@
-name: P306 adaptive AI candidate rejection and retry
+name: P307 FLUX CPU reference image benchmark
 on:
   workflow_dispatch:
     inputs:
@@ -7,11 +7,6 @@ on:
         default: lucia
         required: true
         type: string
-      kind:
-        description: Character or humanoid mob
-        default: character
-        type: choice
-        options: [character, mob]
   push:
     branches: [single-source-lucia-blender-test]
     paths:
@@ -23,43 +18,56 @@ concurrency:
   cancel-in-progress: false
 jobs:
   production:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 40
     env:
       CHARACTER: ${{ inputs.character || 'lucia' }}
-      KIND: ${{ inputs.kind || 'character' }}
       OPENAI_API_KEY: ''
+      HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install Blender and landmark inference
+      - name: Install CPU reference runtime
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y blender xvfb python3-numpy python3-pil
-          python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow
+          mkdir -p work/p307
           python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install 'diffusers==0.32.2' 'transformers==4.49.0' 'accelerate==1.4.0' 'huggingface_hub>=0.27,<1' safetensors
-          blender --version
-      - name: Validate shared batch
+          python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow 'diffusers==0.32.2' 'transformers==4.49.0' 'accelerate==1.4.0' 'huggingface_hub>=0.27,<1' safetensors
+          curl --fail --location --retry 2 -o /tmp/sd.zip 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1195-f036d77/sd-master-f036d77-bin-Linux-Ubuntu-26.04-x86_64.zip'
+          echo '2c8dc4f5484a65fd569d32bc498701abb46653d03d7c0093bcb6d7c1edb5d375  /tmp/sd.zip' | sha256sum -c -
+          unzip -q /tmp/sd.zip -d /tmp/sd
+          CLI="$(find /tmp/sd -type f -name sd-cli -print -quit)"
+          test -n "$CLI"
+          chmod +x "$CLI"
+          echo "SD_CLI=$CLI" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$CLI")" >> "$GITHUB_ENV"
+          free -m | tee work/p307/runtime_memory.txt
+          df -h . | tee work/p307/runtime_disk.txt
+      - name: Validate benchmark code
         run: |
-          python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py tools/face-reconstruction/blender_source_hair.py tools/face-reconstruction/blender_geometry_regression.py tools/face-reconstruction/p305_adaptive_references.py
-          python tools/face-reconstruction/p298_batch.py self-test
-      - name: Run common batch once from registered original
+          python -m py_compile tools/face-reconstruction/p307_flux_reference_benchmark.py tools/face-reconstruction/p305_adaptive_references.py
+          "$SD_CLI" --help > work/p307/cli_help.txt 2>&1 || true
+      - name: Run reference image quality benchmark
         run: |
-          python tools/face-reconstruction/p298_batch.py adaptive --reference-budget 6 --reference-backend local --character "$CHARACTER" --kind "$KIND" --max-api-calls 0 --output work/p306
-      - name: Record quality and failure cause
+          set -eu
+          [[ "$CHARACTER" =~ ^[a-z0-9][a-z0-9_-]{0,63}$ ]]
+          shopt -s nullglob
+          files=(assets/face-jobs/"$CHARACTER"/source.{png,jpg,jpeg,webp})
+          test "${#files[@]}" = 1
+          python tools/face-reconstruction/single_source_landmarks.py "${files[0]}" work/p307/intake
+          timeout --signal=TERM --kill-after=15s 1800s python tools/face-reconstruction/p307_flux_reference_benchmark.py "${files[0]}" work/p307/intake/intake.json work/p307/generated_references --character "$CHARACTER" --cli "$SD_CLI"
+      - name: Record benchmark outcome (not release approval)
         if: always()
         run: |
-          if test -f work/p306/batch_audit.json; then
-            cat work/p306/batch_audit.json
-            cat work/p306/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p307/generated_references/reference_manifest.json; then
+            cat work/p307/generated_references/reference_manifest.json
+            cat work/p307/generated_references/reference_manifest.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p306-ai-reference-review
-          path: work/p306/
+          name: p307-flux-reference-benchmark
+          path: work/p307/
           if-no-files-found: warn
           retention-days: 14
