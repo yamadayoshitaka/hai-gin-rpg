@@ -29,13 +29,22 @@ with zipfile.ZipFile(src) as z:
         refs[angle]=np.array(im)
 audit["source_sha256"]=hashlib.sha256(src.read_bytes()).hexdigest()
 checkpoint=previous/"iris_P300_EDITABLE_INCOMPLETE.blend"
-resuming=checkpoint.is_file()
+partial=previous/"best_checkpoint.blend"
+resuming=checkpoint.is_file() or partial.is_file()
 if resuming:
     prior=json.loads((previous/"audit.json").read_text())
-    assert prior["source_sha256"]==audit["source_sha256"] and prior["glb_reimported"]
     prior_batch=json.loads((previous.parent/"batch_audit.json").read_text())
-    assert prior_batch["input_sha256"]==audit["source_sha256"]
-    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest()==prior_batch["neutral_review"]["checkpoint_sha256"]
+    assert prior["source_sha256"]==audit["source_sha256"]==prior_batch["input_sha256"]
+    if prior.get("glb_reimported") and checkpoint.is_file():
+        expected=prior_batch["neutral_review"]["checkpoint_sha256"]
+    else:
+        # A renderer failure after the mesh checkpoint does not invalidate
+        # the mesh. Verify the actual saved best candidate hash.
+        checkpoint=partial
+        expected=prior["best_checkpoint_sha256"]
+        audit["restored_partial_checkpoint"]=True
+        audit["prior_error"]=prior_batch.get("failure_reason")
+    assert checkpoint.is_file() and hashlib.sha256(checkpoint.read_bytes()).hexdigest()==expected
     audit["prior_metrics"]=prior["selected_metrics"]
     audit["prior_run_id"]=prior_batch["run_id"]
 else:checkpoint=previous/"iris_P291_trace_checkpoint.blend"
@@ -432,7 +441,8 @@ audit["status"]="INCOMPLETE";audit["remaining"]=["certified camera calibration",
 setmesh(best)
 # Restore visible neutral review material/lighting; packed image references
 # remain. Preserve the editable mesh and candidate comparison sheet.
-scene.render.film_transparent=False;scene.cycles.samples=32;scene.cycles.use_denoising=True
+scene.render.film_transparent=False;scene.cycles.samples=64;scene.cycles.use_denoising=False
+audit["render_recovery"]={"cause":"distribution Blender lacks OpenImageDenoiser","fix":"native Cycles 64 samples without denoiser"}
 # Prevent accumulated light objects on every resume.
 for old_light in list(scene.objects):
     if old_light.type=="LIGHT":bpy.data.objects.remove(old_light,do_unlink=True)
