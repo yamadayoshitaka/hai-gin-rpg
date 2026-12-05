@@ -160,7 +160,7 @@ def run_single_source(a):
     started=time.monotonic();deadline=started+1800
     os.environ["FACE_DEADLINE_MONOTONIC"]=str(deadline)
     audit_path=out/"batch_audit.json"
-    audit={"schema":"P301","character":cid,"source_sha256":source_hash,"input_image_count":1,"api_calls":0,"quality_pass":False,"releaseApproved":False,"viewer_registered":False,"status":"RUNNING","stages":{},"run_id":os.getenv("GITHUB_RUN_ID"),"commit":os.getenv("GITHUB_SHA")}
+    audit={"schema":"P305" if a.command=="adaptive" else "P301","character":cid,"source_sha256":source_hash,"input_image_count":1,"api_calls":0,"quality_pass":False,"releaseApproved":False,"viewer_registered":False,"status":"RUNNING","stages":{},"run_id":os.getenv("GITHUB_RUN_ID"),"commit":os.getenv("GITHUB_SHA")}
     def save():
         audit["elapsed_seconds"]=round(time.monotonic()-started,2)
         tmp=audit_path.with_suffix(".tmp");tmp.write_text(json.dumps(audit,indent=2));tmp.replace(audit_path)
@@ -191,6 +191,21 @@ def run_single_source(a):
     save()
     try:
         stage("landmarks",[sys.executable,str(TOOLS/"single_source_landmarks.py"),str(src),str(out/"intake")])
+        if a.command=="adaptive":
+            rp=out/"generated_references"
+            stage("ai_reference_generation",[sys.executable,str(TOOLS/"p305_adaptive_references.py"),str(src),str(out/"intake"/"intake.json"),str(rp),"--character",cid,"--budget",str(a.reference_budget),"--backend",a.reference_backend])
+            manifest_path=rp/"reference_manifest.json"
+            manifest=json.loads(manifest_path.read_text())
+            assert manifest["source_sha256"]==source_hash and manifest["paid_api_calls"]==0
+            audit["references"]=manifest
+            if manifest["missing_geometry_references"]:
+                audit["status"]="REFERENCE_GAPS_REMAIN"
+                audit["restart_stage"]="AI reference generation/identity and pose validation"
+                audit["stages"]["blender_master"]={"status":"BLOCKED","reason":"Missing screened front, profile or rear candidate; legacy single-view fallback disabled"}
+                audit["stages"]["final_quality_gate"]={"status":"NOT_RUN"}
+                save();return 2
+            os.environ["FACE_REFERENCE_MANIFEST"]=str(manifest_path)
+            save()
         stage("blender_master",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"blender_single_source_review.py"),"--",str(src),str(out/"intake"),str(out/"review"),cid])
         q=json.loads((out/"review"/"audit.json").read_text())
         assert q["source_sha256"]==source_hash
@@ -203,18 +218,22 @@ def run_single_source(a):
         return 2
     except Exception as exc:
         audit["status"]="INCOMPLETE";audit["failure_reason"]=str(exc)
+        refpath=out/"generated_references"/"reference_manifest.json"
+        if refpath.is_file():audit["references"]=json.loads(refpath.read_text())
         audit["recoverable_files"]=[str(x.relative_to(out)) for x in out.rglob("*") if x.is_file()]
         save();print("P301:",str(exc),file=sys.stderr);return 1
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["plan","run","single-source","self-test","preflight"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["plan","run","single-source","adaptive","self-test","preflight"])
     p.add_argument("--event",default="workflow_dispatch",choices=["workflow_dispatch","schedule"])
     p.add_argument("--selection",default="single",choices=["single","queue"])
     p.add_argument("--character",default="iris");p.add_argument("--kind",default="character")
     p.add_argument("--mode",default="resume");p.add_argument("--max-api-calls",type=int,default=0)
+    p.add_argument("--reference-budget",type=int,default=3)
+    p.add_argument("--reference-backend",choices=["local","registered"],default="local")
     p.add_argument("--github-output");p.add_argument("--output",default="work/p298")
     a=p.parse_args()
-    if a.command=="single-source":return run_single_source(a)
+    if a.command in ("single-source","adaptive"):return run_single_source(a)
     if a.command=="preflight":return preflight(a)
     if a.command=="self-test":selftest();return 0
     if a.command=="plan":plan(a);return 0
