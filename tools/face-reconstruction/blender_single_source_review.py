@@ -1,0 +1,172 @@
+"""Blender native single-view inference review. No pre-existing model is loaded.
+The rear/side skull are inferred and never qualify as independent observations.
+"""
+import bpy,bmesh,sys,math,json,hashlib,time,os
+from pathlib import Path
+from mathutils import Vector
+from PIL import Image,ImageDraw
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from p232_anatomy import material,build_eye
+src,inp,out,cid=sys.argv[sys.argv.index("--")+1:]
+src,inp,out=map(Path,(src,inp,out));out.mkdir(parents=True,exist_ok=True)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+q=json.loads((inp/"intake.json").read_text())
+assert q["source_sha256"]==sha(src) and q["input_image_count"]==1 and q["landmark_count"]==478
+a={"character":cid,"source_sha256":sha(src),"input_image_count":1,"api_calls":0,"existing_model_reused":False,"full_pipeline_pass":False,"releaseApproved":False,"camera_calibrated":False,"four_view_quality":"NOT_MEASURABLE_FROM_ONE_VIEW","status":"STARTED","parts":{}}
+def save():(out/"audit.json").write_text(json.dumps(a,indent=2))
+save()
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc=bpy.context.scene
+p=np.asarray(q["landmarks"],float);w,h=q["source_dimensions"];oval=q["oval"]
+ox,oy=np.mean(p[oval,:2],axis=0);scale=.15/max(np.ptp(p[oval,0]),1)
+# MediaPipe depth is an estimate in image-coordinate units, not a 3D measurement.
+def world(v):return ((v[0]-ox)*scale,(v[2]-np.median(p[oval,2]))*scale,(oy-v[1])*scale)
+vs=[world(v) for v in p[:468]];fs=[tuple(map(int,t)) for t in q["triangles"]]
+me=bpy.data.meshes.new("New single-image facial surface");me.from_pydata(vs,[],fs);me.update()
+ob=bpy.data.objects.new(cid+"_new_head_INCOMPLETE",me);sc.collection.objects.link(ob)
+bm=bmesh.new();bm.from_mesh(me)
+# Discard isolated vertices; determine actual perimeter of triangulation.
+for v in list(bm.verts):
+    if not v.link_edges:bm.verts.remove(v)
+boundary=[e for e in bm.edges if e.is_boundary];adj={}
+for e in boundary:
+    u,v=e.verts;adj.setdefault(u,[]).append(v);adj.setdefault(v,[]).append(u)
+assert adj and all(len(x)==2 for x in adj.values()),"invalid facial boundary"
+start=next(iter(adj));loop=[start];prev=None;cur=start
+while True:
+    nxt=next(v for v in adj[cur] if v!=prev)
+    if nxt==start:break
+    assert nxt not in loop
+    loop.append(nxt);prev,cur=cur,nxt
+assert len(loop)==len(adj),"multiple boundary loops"
+# Assign source UVs to all existing facial faces; rear uses inferred plain skin.
+uv=bm.loops.layers.uv.new("SourceUV")
+for f in bm.faces:
+    f.material_index=0
+    for l in f.loops:
+        x,y,z=l.vert.co
+        l[uv].uv=((x/scale+ox)/w,1-(oy-z/scale)/h)
+front_faces=len(bm.faces)
+# Generic inferred rear volume; no Iris control cage or person-specific geometry.
+old=loop;center=Vector((0,.08,0.01))
+for k in range(1,9):
+    t=k/9;rr=math.cos(t*math.pi/2)
+    ring=[]
+    for v in loop:
+        x,y,z=v.co
+        ring.append(bm.verts.new((x*rr,y*(1-t)+center.y*math.sin(t*math.pi/2),z*rr+center.z*(1-rr))))
+    for i in range(len(old)):
+        f=bm.faces.new((old[i],old[(i+1)%len(old)],ring[(i+1)%len(old)],ring[i]));f.material_index=1
+    old=ring
+cap=bm.verts.new(center)
+for i in range(len(old)):
+    f=bm.faces.new((old[i],old[(i+1)%len(old)],cap));f.material_index=1
+bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+bad=sum(not e.is_manifold for e in bm.edges)
+bm.to_mesh(me);bm.free();me.update()
+for f in me.polygons:f.use_smooth=True
+orig=bpy.data.images.load(str(inp/"original.png"));orig.pack()
+skin=material("Inferred hidden skin",(.62,.44,.37),.8)
+front=material("Observed source pixels",(.62,.44,.37),.75)
+def texmat(mat,img,uvname):
+    nt=mat.node_tree;n=nt.nodes.new("ShaderNodeTexImage");n.image=img
+    uvn=nt.nodes.new("ShaderNodeUVMap");uvn.uv_map=uvname
+    nt.links.new(uvn.outputs["UV"],n.inputs["Vector"]);nt.links.new(n.outputs["Color"],nt.nodes["Principled BSDF"].inputs["Base Color"])
+texmat(front,orig,"SourceUV")
+me.materials.append(front);me.materials.append(skin)
+# Source UV exists even on the inferred region but the latter deliberately
+# does not pretend to have a rear-view original texture.
+a.update(head_vertices=len(me.vertices),head_faces=len(me.polygons),observed_texture_faces=front_faces,nonmanifold_edges=bad,front_texture=True,back_texture="estimated material only",status="NEW_HEAD_CREATED")
+save()
+# Render the new head before separate anatomical prototypes.
+sc.render.engine="CYCLES";sc.cycles.samples=48;sc.cycles.use_denoising=False
+sc.render.resolution_x=512;sc.render.resolution_y=512;sc.render.resolution_percentage=100
+sc.render.image_settings.file_format="JPEG";sc.view_settings.view_transform="AgX"
+sc.world=bpy.data.worlds.new("Review world");sc.world.use_nodes=True
+sc.world.node_tree.nodes["Background"].inputs[0].default_value=(.3,.3,.3,1)
+sc.world.node_tree.nodes["Background"].inputs[1].default_value=.6
+cd=bpy.data.cameras.new("Review camera");cd.type="ORTHO";cd.ortho_scale=.27
+cam=bpy.data.objects.new("Review camera",cd);sc.collection.objects.link(cam);sc.camera=cam
+for name,pos,power in [("Key",(-.3,-.45,.35),6),("Fill",(.3,-.3,.15),4),("Rim",(0,.3,.3),4)]:
+    ld=bpy.data.lights.new(name,"AREA");ld.energy=power;ld.size=.4
+    lo=bpy.data.objects.new(name,ld);sc.collection.objects.link(lo);lo.location=pos;lo.rotation_euler=(-lo.location).to_track_quat("-Z","Y").to_euler()
+def render(name,angle,target=Vector((0,0,0)),size=.27):
+    t=math.radians(angle);cd.ortho_scale=size
+    cam.location=target+Vector((math.sin(t)*.6,-math.cos(t)*.6,0))
+    cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+    path=out/(name+".jpg");sc.render.filepath=str(path);bpy.ops.render.render(write_still=True);return path
+bpy.context.preferences.filepaths.save_version=0
+blend=out/(cid+"_head_INCOMPLETE.blend");bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+a["head_blend_sha256"]=sha(blend);save()
+sheet=Image.new("RGB",(2048,1024),(35,35,35))
+draw=ImageDraw.Draw(sheet)
+with Image.open(inp/"original.png") as im:
+    im.thumbnail((512,512));sheet.paste(im,((512-im.width)//2,(512-im.height)//2))
+with Image.open(inp/"source_landmarks.jpg") as im:
+    im.thumbnail((512,512));sheet.paste(im,(512+(512-im.width)//2,(512-im.height)//2))
+for i,ang in enumerate((0,90,180,270)):
+    path=render("head_"+str(ang),ang)
+    with Image.open(path) as im:sheet.paste(im,(i*512,512))
+    draw.text((i*512+12,524),f"BLENDER {ang} deg / inferred",fill="white")
+    sheet.save(out/"single_source_review.jpg",quality=94)
+    a["head_render_count"]=i+1;save()
+bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob
+g=out/(cid+"_head_INCOMPLETE.glb");bpy.ops.export_scene.gltf(filepath=str(g),export_format="GLB",use_selection=True)
+a["head_glb_sha256"]=sha(g);save()
+# Separate eye prototypes, with per-part UV projection on the iris and lids.
+ob.hide_render=True;ob.hide_set(True)
+white=material("Estimated sclera",(.75,.72,.68),.35)
+pupil=material("Pupil",(.01,.01,.01),.3)
+skinpart=material("Source eyelid pixels",(.62,.44,.37),.7);texmat(skinpart,orig,"LidSourceUV")
+source=Image.open(inp/"original.png").convert("RGB")
+created=[]
+for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L",473,(362,263),[474,475,476,477])]:
+    before=set(sc.objects)
+    try:
+        cx,cy,cz=world(p[centerid]);half=float(np.linalg.norm(p[corners[0],:2]-p[corners[1],:2]))*scale/2
+        rad=max(half*1.12,.005);ir=max(.001,min(rad*.48,float(np.mean(np.linalg.norm(p[irisids,:2]-p[centerid,:2],axis=1)))*scale))
+        cp=p[centerid,:2];rpx=max(2,float(np.max(np.linalg.norm(p[irisids,:2]-cp,axis=1))))
+        box=(max(0,int(cp[0]-rpx)),max(0,int(cp[1]-rpx)),min(w,int(math.ceil(cp[0]+rpx))),min(h,int(math.ceil(cp[1]+rpx))))
+        crop=source.crop(box);path=out/("iris_"+label+"_source.png");crop.save(path)
+        img=bpy.data.images.load(str(path));img.pack()
+        imat=material("Original iris crop "+label,(.2,.3,.4),.35);texmat(imat,img,"IrisUV")
+        globe,lids,qa=build_eye(label,(cx,cy+rad-.0008,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
+        for ch in globe.children:
+            if ch.name.startswith("iris_"):
+                uv=ch.data.uv_layers.new(name="IrisUV")
+                for l in ch.data.loops:
+                    v=ch.data.vertices[l.vertex_index].co
+                    uv.data[l.index].uv=(.5+.5*v.x/ir,.5+.5*v.z/ir)
+        for lid in lids:
+            uv=lid.data.uv_layers.new(name="LidSourceUV")
+            for l in lid.data.loops:
+                v=lid.data.vertices[l.vertex_index].co
+                uv.data[l.index].uv=((v.x/scale+ox)/w,1-(oy-v.z/scale)/h)
+        created.extend(set(sc.objects)-before)
+        a["parts"][label]={"status":"SEPARATE_PROTOTYPE","iris_source_size":list(crop.size),"iris_source_sha256":sha(path),"lid_source_uv":True,**qa}
+    except Exception as exc:
+        for x in list(set(sc.objects)-before):bpy.data.objects.remove(x,do_unlink=True)
+        a["parts"][label]={"status":"FAILED","error":str(exc)}
+    save()
+if created:
+    target=Vector((0,0,0))
+    globes=[x for x in created if x.name.startswith("sclera_")]
+    if globes:target=sum((x.location for x in globes),Vector())/len(globes)
+    path=render("independent_eye_parts",0,target,.13)
+    with Image.open(path) as im:sheet.paste(im,(1024,0))
+    draw.text((1036,12),"Independent eye prototype",fill="white")
+    sheet.save(out/"single_source_review.jpg",quality=94)
+    bpy.ops.object.select_all(action="DESELECT")
+    for x in created:x.select_set(True)
+    pg=out/(cid+"_eye_parts_INCOMPLETE.glb");bpy.ops.export_scene.gltf(filepath=str(pg),export_format="GLB",use_selection=True)
+    a["parts_glb_sha256"]=sha(pg)
+    bp=out/(cid+"_head_and_separate_parts_INCOMPLETE.blend");bpy.ops.wm.save_as_mainfile(filepath=str(bp));a["parts_blend_sha256"]=sha(bp)
+    save()
+# Verify actual head GLB in a clean scene.
+bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
+m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
+a["head_glb_reimported"]=True
+a["status"]="PARTIAL_SINGLE_SOURCE_REVIEW"
+a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","head/hair separation and true scalp shape","ear nose lip anatomy and socket integration","mouth teeth tongue and per-part materials","all expressions and visemes","final quality and deployment"]
+save();print("SINGLE SOURCE BLENDER AUDIT",json.dumps(a),flush=True)
