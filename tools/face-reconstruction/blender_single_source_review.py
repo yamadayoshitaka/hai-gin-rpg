@@ -34,6 +34,9 @@ def world(v):return tuple(R@(raw3(v)-origin)*scale)
 def source_uv(v):
     q=R.T@np.asarray(v)/scale+origin
     return (float(q[0]/w),float(1+q[2]/h))
+use_front_texture=False
+front_pixels=None
+front_path=None
 a["orientation_inference"]={"basis":R.tolist(),"source_pose_corrected":True,"certified":False}
 # Fixed anatomical connectivity avoids Delaunay folds across cheek and lip.
 # Generic canonical geometry is only a prior; original image landmarks
@@ -66,6 +69,14 @@ if ref_manifest:
         assert p2.shape==(478,3) and np.isfinite(p2).all()
         return p2
     fp=load_points("bald_front")
+    # P313: align texture to the same landmark correspondence as geometry.
+    # Original three-quarter pixels remain available for the independent hair profile.
+    use_front_texture=os.environ.get("FACE_FRONT_TEXTURE_REFIT")=="1"
+    if use_front_texture:
+        front_pixels=fp.copy()
+        front_path=rp.parent/rm["cells"]["bald_front"]["path"]
+        a["front_texture_refit"]={"source_sha256":sha(front_path),"method":"frontal hair-free UV with semantic landmark correspondence","original_source_retained":True}
+
     sp=load_points("bald_side") if "bald_side" not in rm["missing_geometry_references"] else None
     height=max(np.linalg.norm(observed[10]-observed[152]),.08)
     axis=fp[263,:2]-fp[33,:2];axis/=np.linalg.norm(axis)
@@ -78,7 +89,7 @@ if ref_manifest:
     # common landmark identities and clamp outliers to source-compatible
     # scale. Nose must point toward negative local Y.
     original_observed=observed.copy()
-    front_weight=.45 if preview else .65
+    front_weight=.82 if use_front_texture else (.45 if preview else .65)
     observed[:,[0,2]]=(1-front_weight)*observed[:,[0,2]]+front_weight*xy
     depth_weight=0.
     if sp is not None:
@@ -173,11 +184,18 @@ for f in bm.faces:
     f.material_index=0
     for l in f.loops:
         idx=l.vert[original_id]
-        l[uv].uv=(float(p[idx,0]/w),float(1-p[idx,1]/h))
+        l[uv].uv=(float(front_pixels[idx,0]/512),float(1-front_pixels[idx,1]/512)) if use_front_texture else (float(p[idx,0]/w),float(1-p[idx,1]/h))
 front_faces=len(bm.faces)
-a["source_uv_mapping"]="original landmark pixels locked to anatomical indices"
+a["source_uv_mapping"]="hair-free frontal landmark pixels locked to anatomy" if use_front_texture else "original landmark pixels locked to anatomical indices"
 # Generic inferred rear volume; no Iris control cage or person-specific geometry.
 old=loop;center=Vector((0,.075,0.035))
+if use_front_texture:
+    # Forehead landmark 10 is well below the top of the visible scalp.
+    # Fit the missing cranial vault height from the bald front image.
+    face_h=max(float(np.linalg.norm(coords[10]-coords[152])),.08)
+    crown_extra=face_h*max(.18,min(.50,(front_pixels[10,1]-17)/max(front_pixels[152,1]-front_pixels[10,1],1)))
+    center=Vector((0,.083,float(coords[10,2])*.48))
+    a["cranial_vault_extension_m"]=float(crown_extra)
 # Regularize the silhouette boundary depth before extending the hidden skull.
 edge_depth=np.array([v.co.y for v in loop]);smooth_depth=edge_depth.copy()
 for _ in range(18):smooth_depth=.5*smooth_depth+.25*(np.roll(smooth_depth,1)+np.roll(smooth_depth,-1))
@@ -187,7 +205,11 @@ for k in range(1,21):
     for idx,v in enumerate(loop):
         x,y,z=v.co
         yy=(1-t)*((1-t)*y+t*smooth_depth[idx])+center.y*math.sin(t*math.pi/2)
-        ring.append(bm.verts.new((x*rr,yy,z*rr+center.z*(1-rr))))
+        zz=z*rr+center.z*(1-rr)
+        if use_front_texture:
+            upper=max(0.,min(1.,(z-float(coords[168,2]))/max(float(coords[10,2]-coords[168,2]),.01)))
+            zz+=crown_extra*math.sin(math.pi*t)**.85*upper**1.2
+        ring.append(bm.verts.new((x*rr,yy,zz)))
     for i in range(len(old)):
         f=bm.faces.new((old[i],old[(i+1)%len(old)],ring[(i+1)%len(old)],ring[i]));f.material_index=1
     old=ring
@@ -200,9 +222,9 @@ bm.to_mesh(me);bm.free();me.update()
 for f in me.polygons:f.use_smooth=True
 orig=bpy.data.images.load(str(inp/"original.png"));orig.pack()
 from mathutils import Color
-source_rgb=np.asarray(Image.open(inp/"original.png").convert("RGB"))/255.
+source_rgb=np.asarray(Image.open(front_path if use_front_texture else inp/"original.png").convert("RGB"))/255.
 # Sample the central cheek and forehead, excluding black/white outliers.
-pts=[p[i,:2].astype(int) for i in (50,101,118,119,330,347,348,9,151)]
+pts=[(front_pixels if use_front_texture else p)[i,:2].astype(int) for i in (50,101,118,119,330,347,348,9,151)]
 samples=np.concatenate([source_rgb[max(0,y-2):y+3,max(0,x-2):x+3].reshape(-1,3) for x,y in pts])
 valid=samples[(samples[:,0]>samples[:,2]*1.03)&(samples.mean(1)>.30)&(samples.mean(1)<.93)]
 c=np.median(valid if len(valid) else samples,axis=0)
@@ -214,7 +236,11 @@ def texmat(mat,img,uvname):
     nt=mat.node_tree;n=nt.nodes.new("ShaderNodeTexImage");n.image=img
     uvn=nt.nodes.new("ShaderNodeUVMap");uvn.uv_map=uvname
     nt.links.new(uvn.outputs["UV"],n.inputs["Vector"]);nt.links.new(n.outputs["Color"],nt.nodes["Principled BSDF"].inputs["Base Color"])
-texmat(front,orig,"SourceUV")
+face_image=orig
+if use_front_texture:
+    face_image=bpy.data.images.load(str(front_path.resolve()));face_image.pack()
+    a["hair_free_face_texture"]=True
+texmat(front,face_image,"SourceUV")
 me.materials.append(front);me.materials.append(skin)
 # Source UV exists even on the inferred region but the latter deliberately
 # does not pretend to have a rear-view original texture.
@@ -259,7 +285,13 @@ a["head_glb_sha256"]=sha(g);save()
 ob.hide_render=True;ob.hide_set(True)
 white=material("Estimated sclera",(.75,.72,.68),.35)
 pupil=material("Pupil",(.01,.01,.01),.3)
-skinpart=material("Source eyelid pixels",(.62,.44,.37),.7);texmat(skinpart,orig,"LidSourceUV")
+skinpart=material("Source eyelid pixels",(.62,.44,.37),.7);texmat(skinpart,face_image,"LidSourceUV")
+if use_front_texture:
+    # Map arbitrary eyelid vertices using nearest fitted facial landmarks.
+    def source_uv(v):
+        v=np.asarray(v,float);dist=np.linalg.norm(coords[:,[0,2]]-v[[0,2]],axis=1)
+        ids=np.argsort(dist)[:4];weights=1/np.maximum(dist[ids],.0003)**2;uv=np.average(front_pixels[ids,:2],axis=0,weights=weights)
+        return (float(uv[0]/512),float(1-uv[1]/512))
 source=Image.open(inp/"original.png").convert("RGB")
 created=[]
 for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L",473,(362,263),[474,475,476,477])]:
@@ -271,9 +303,11 @@ for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L"
         near=coords[(np.abs(coords[:,0]-cx)<half*1.2)&(np.abs(coords[:,2]-cz)<half*.7)]
         if len(near):cy=float(np.quantile(near[:,1],.22))
         rad=max(half*1.12,.005);ir=max(.001,min(rad*.48,float(np.mean(np.linalg.norm(p[irisids,:2]-p[centerid,:2],axis=1)))*scale))
-        cp=p[centerid,:2];rpx=max(2,float(np.max(np.linalg.norm(p[irisids,:2]-cp,axis=1))))
-        box=(max(0,int(cp[0]-rpx)),max(0,int(cp[1]-rpx)),min(w,int(math.ceil(cp[0]+rpx))),min(h,int(math.ceil(cp[1]+rpx))))
-        crop=source.crop(box);path=out/("iris_"+label+"_source.png");crop.save(path)
+        eye_pixels=front_pixels if use_front_texture else p
+        ew,eh=(512,512) if use_front_texture else (w,h)
+        cp=eye_pixels[centerid,:2];rpx=max(2,float(np.max(np.linalg.norm(eye_pixels[irisids,:2]-cp,axis=1))))
+        box=(max(0,int(cp[0]-rpx)),max(0,int(cp[1]-rpx)),min(ew,int(math.ceil(cp[0]+rpx))),min(eh,int(math.ceil(cp[1]+rpx))))
+        crop=(Image.open(front_path).convert("RGB") if use_front_texture else source).crop(box);path=out/("iris_"+label+"_source.png");crop.save(path)
         img=bpy.data.images.load(str(path));img.pack()
         imat=material("Original iris crop "+label,(.2,.3,.4),.35);texmat(imat,img,"IrisUV")
         globe,lids,qa=build_eye(label,(cx,cy+rad-.004,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
