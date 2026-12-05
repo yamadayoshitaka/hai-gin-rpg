@@ -10,7 +10,7 @@ on:
       character:
         description: Character or mob ID (folder under assets/face-jobs)
         type: string
-        default: iris
+        default: lucia
       kind:
         description: Character or humanoid mob
         type: choice
@@ -20,7 +20,7 @@ on:
         description: Resume existing ZIP (free image API) or generate from one source image
         type: choice
         options: [resume, generate]
-        default: resume
+        default: generate
       max_api_calls:
         description: Explicit paid image API call budget (0 for resume)
         type: number
@@ -54,6 +54,12 @@ jobs:
           python -m py_compile tools/face-reconstruction/p298_batch.py
           python tools/face-reconstruction/p298_batch.py self-test
           python tools/face-reconstruction/p298_batch.py plan --selection queue
+          python tools/face-reconstruction/p298_batch.py preflight --output work/p299
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P299-source-preflight
+          path: work/p299/source_preflight.json
+          retention-days: 14
   plan:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.P298_FACE_BATCH_SCHEDULE == 'ON')
     runs-on: ubuntu-24.04
