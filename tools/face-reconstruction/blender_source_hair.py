@@ -19,7 +19,16 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
     # same source swatch with repeated UVs, not invented photographic data.
     crop=source.crop(tuple(h["swatch"]));path=out/"hair_source_swatch.png";crop.save(path)
     im=bpy.data.images.load(str(path));im.pack()
-    hm=material("Source hair swatch",(.35,.29,.26),.45);texmat(hm,im,"HairUV")
+    # Generate a continuous longitudinal texture from the actual source swatch
+    # rather than repeatedly projecting entire tufts/face pixels on each lock.
+    rgb=np.asarray(crop.convert("RGB"),float)
+    med=np.median(rgb.reshape(-1,3),axis=0)
+    yy,xx=np.indices((512,512));u=xx/512.;vtex=yy/512.
+    fiber=7*np.sin(2*math.pi*(73*u+.17*np.sin(vtex*6)))+4*np.sin(2*math.pi*(137*u+.09*np.sin(vtex*11)))+3*np.cos(2*math.pi*(19*u+.13*np.sin(vtex*4)))
+    hairtex=np.clip(med[None,None,:]+fiber[:,:,None],0,255).astype(np.uint8)
+    path=out/"hair_source_color_fibers.png";Image.fromarray(hairtex).save(path)
+    im=bpy.data.images.load(str(path));im.pack()
+    hm=material("Source-colored longitudinal fibers",(.35,.29,.26),.36);texmat(hm,im,"HairUV")
     orig=out/"hair_source_projection.png";source.save(orig)
     full=bpy.data.images.load(str(orig));full.pack()
     pm=material("Source traced locks",(.35,.29,.26),.48);texmat(pm,full,"HairUV")
@@ -160,19 +169,40 @@ def add_anatomy(sc,head,p,world):
     # Neck extends behind jaw, independent ear structures are inferred from
     # paired facial perimeter landmarks. Not source-certified or welded.
     chin=Vector(world(p[152]));cy=(mn[1]+mx[1])*.5
-    neck=sphere("neck_inferred",(chin.x,cy,chin.z-span[2]*.19),span[0]*.31,skin);neck.scale=(1,.83,1.48)
+    # Neck surface extends into the lower jaw rather than a detached egg.
+    vs=[];fs=[];N=64
+    for j in range(17):
+        t=j/16
+        z=chin.z+span[2]*(.085-.48*t)
+        rx=span[0]*(.315-.075*math.sin(math.pi*t)+.035*t)
+        ry=span[1]*(.22-.045*math.sin(math.pi*t))
+        y=cy+.007-.008*t
+        for i in range(N):
+            q=math.tau*i/N;vs.append((chin.x+rx*math.cos(q),y+ry*math.sin(q),z))
+    for j in range(16):
+        for i in range(N):fs.append((j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i))
+    fs.extend([tuple(range(N-1,-1,-1)),tuple(16*N+i for i in range(N))])
+    neck=mesh("neck_tapered_inferred",vs,fs,skin)
     ears=[]
     for label,idx,sgn in (("R",234,-1),("L",454,1)):
         a=Vector(world(p[idx]));a.y=cy
-        # Helix and antihelix formed as elliptical thick rim with concha.
-        vs=[];fs=[];N=48;K=12;zrad=span[2]*.145;yrad=span[0]*.105
-        for i in range(N):
-            t=math.tau*i/N
-            for j in range(K):
-                s=math.tau*j/K;rr=span[0]*.022
-                vs.append((a.x+sgn*(span[0]*.022+rr*math.cos(s)),a.y+(yrad+rr*math.sin(s))*math.cos(t),a.z+(zrad+rr*math.sin(s))*math.sin(t)))
-        for i in range(N):
-            for j in range(K):fs.append((i*K+j,i*K+(j+1)%K,((i+1)%N)*K+(j+1)%K,((i+1)%N)*K+j))
-        ears.append(mesh("ear_helix_"+label,vs,fs,skin))
-        e=sphere("ear_concha_"+label,a,span[0]*.09,skin);e.scale=(.35,.95,1.5);ears.append(e)
+        # One shaped auricle surface with recessed concha; avoid separate
+        # torus/sphere assemblies that produced mechanical-looking ears.
+        N=64;K=10;vs=[];fs=[];zr=span[2]*.135;yr=span[0]*.095
+        a.x-=sgn*span[0]*.014
+        for j in range(K+1):
+            t=j/K
+            for k in range(N):
+                q=math.tau*k/N
+                yy=yr*math.cos(q)*t*(.88+.12*math.sin(q))
+                zz=zr*math.sin(q)*t
+                xx=span[0]*(.014+.036*math.exp(-((t-.82)/.16)**2)-.012*(1-t))
+                vs.append((a.x+sgn*xx,a.y+yy+.004*math.sin(q)*t,a.z+zz))
+        for j in range(K):
+            for k in range(N):
+                n=(k+1)%N;fs.append((j*N+k,j*N+n,(j+1)*N+n,(j+1)*N+k))
+        # Back shell returns inside the scalp, so there is no exposed ring.
+        vs.append((a.x-sgn*.006,a.y,a.z));idx=len(vs)-1
+        for k in range(N):fs.append((K*N+k,K*N+(k+1)%N,idx))
+        ears.append(mesh("ear_auricle_inferred_"+label,vs,fs,skin))
     return [neck]+ears
