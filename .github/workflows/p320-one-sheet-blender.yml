@@ -35,8 +35,10 @@ jobs:
           set -euo pipefail
           {
             sudo apt-get update
-            sudo apt-get install -y blender python3-pil xvfb xauth
+            sudo apt-get install -y blender python3-pil python3-numpy xvfb xauth
             blender --version
+            /usr/bin/python3 -c 'import numpy; print(numpy.__version__)'
+            xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python-expr 'import numpy; print("Blender NumPy:", numpy.__version__)'
           } 2>&1 | tee -a work/p320/run.log
       - name: Split and resample fixed sheet
         id: split
