@@ -24,7 +24,15 @@ with zipfile.ZipFile(src) as z:
         im=Image.open(io.BytesIO(z.read(f"candidate/iris/01_bald/{name}.png"))).convert("RGB").resize((512,512))
         refs[angle]=np.array(im)
 audit["source_sha256"]=hashlib.sha256(src.read_bytes()).hexdigest()
-checkpoint=previous/"iris_P291_trace_checkpoint.blend"
+checkpoint=previous/"iris_P300_EDITABLE_INCOMPLETE.blend"
+resuming=checkpoint.is_file()
+if resuming:
+    prior=json.loads((previous/"audit.json").read_text())
+    assert prior["source_sha256"]==audit["source_sha256"] and prior["glb_reimported"]
+    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest()=="683162e0c0d31bf97a9878822b376022c8aa3f865cb5934dfa6728acfc97ebce"
+    audit["prior_metrics"]=prior["selected_metrics"]
+    audit["prior_run_id"]=47469263476
+else:checkpoint=previous/"iris_P291_trace_checkpoint.blend"
 assert checkpoint.is_file()
 bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
 scene=bpy.context.scene
@@ -148,7 +156,7 @@ def candidate(gain,relax):
     return np.array([tuple(v.co) for v in ob.data.vertices])
 # Bounded internal loop: candidates are actually rendered and rejected if
 # any view falls by >0.5 percentage points. Never silently declare 90%.
-for i,(gain,relax) in enumerate(((.25,.2),(.5,.3),(.75,.35),(.35,.15)),1):
+for i,(gain,relax) in enumerate(() if resuming else ((.25,.2),(.5,.3),(.75,.35),(.35,.15)),1):
     tag=f"{i:02}_candidate"
     arr=candidate(gain,relax)
     d=evaluate(tag)
@@ -204,7 +212,7 @@ def residual_candidate(gain,relax,tag):
     assert all(e.is_manifold for e in bm.edges)
     bm.to_mesh(ob.data);bm.free();ob.data.update();bpy.context.view_layer.update()
     return np.array([tuple(v.co) for v in ob.data.vertices])
-for i,(gain,relax) in enumerate(((.35,.08),(.65,.08),(.85,.05),(.5,.05)),5):
+for i,(gain,relax) in enumerate(() if resuming else ((.35,.08),(.65,.08),(.85,.05),(.5,.05)),5):
     tag=f"{i:02}_residual"
     arr=residual_candidate(gain,relax,best_tag)
     d=evaluate(tag)
@@ -213,6 +221,62 @@ for i,(gain,relax) in enumerate(((.35,.08),(.65,.08),(.85,.05),(.5,.05)),5):
     audit["trials"].append({"tag":tag,"method":"four_view_signed_render_residual","gain":gain,"relax":relax,"metrics":d,"accepted":accepted})
     if accepted:best=arr.copy();best_scores=d;best_tag=tag
     setmesh(best);save()
+# Resume from the best checkpoint. Measure opposite-view inconsistency
+# independently of the current mesh, and expand the correction support
+# to the crown and lower neck that were excluded by the earlier loop.
+def support(m):
+    lo=np.full(S,np.nan);hi=lo.copy()
+    for yy in range(0,400):
+        q=np.flatnonzero(m[yy])
+        if len(q)>2:lo[yy],hi[yy]=q[0],q[-1]
+    return np.stack((lo,hi))
+def opposing_disagreement(a,b):
+    x=support(targets[a])-centers[a];y=-(support(targets[b])[::-1]-centers[b])
+    d=x-y;ok=np.isfinite(d)
+    return {"common_samples":int(ok.sum()),"mean_abs_px":float(np.mean(np.abs(d[ok]))),"p90_abs_px":float(np.percentile(np.abs(d[ok]),90))}
+audit["diagnosis"]={"opposing_reference_disagreement":{"front_back":opposing_disagreement(0,180),"sides":opposing_disagreement(90,270)},"camera_certified":False,"observed":"prior residual correction excluded crown and rows 390-399 and concentrated displacement at narrow angular supports","hypothesis":"remaining contour mismatch includes local support, crown or incompatible reference registration; no certified camera cause yet"}
+def adapt(gain,power,smooth,vertical,tag):
+    residual={};tops=[]
+    for a in angles:
+        with Image.open(out/f"mask_{tag}_{a:03}.png") as im:m=np.array(im.convert("RGBA"))[:,:,3]>127
+        v=support(targets[a])-support(m)
+        valid=np.isfinite(v);v=np.where(valid,np.clip(v,-10,10),0.)
+        kernel=np.ones(smooth)/smooth
+        residual[a]=np.stack([np.convolve(q,kernel,mode="same") for q in v])
+        tops.append(float(np.flatnonzero(m.any(axis=1))[0]-np.flatnonzero(targets[a].any(axis=1))[0]))
+    dz=float(np.clip(np.median(tops),-8,8))*SCALE*vertical
+    arr=best.copy()
+    ztop=arr[:,2].max()
+    for row in arr[:-1].reshape(H,W,3):
+        midpoint=(row[:,:2].max(axis=0)+row[:,:2].min(axis=0))/2
+        radii=np.maximum(np.ptp(row[:,:2],axis=0)/2,1e-6)
+        for p in row:
+            yy=int(round(420-p[2]/SCALE))
+            if not 0<=yy<400:continue
+            nx,ny=np.clip((p[:2]-midpoint)/radii,-1,1)
+            ix=int(nx>=0);iy=int(ny>=0)
+            # Match the physical opposing-view support without altering cameras.
+            dx=(residual[0][ix,yy]-residual[180][1-ix,yy])/2
+            dy=(residual[90][iy,yy]-residual[270][1-iy,yy])/2
+            p[0]+=gain*SCALE*dx*abs(nx)**power
+            p[1]+=gain*SCALE*dy*abs(ny)**power
+            p[2]+=dz*max(0.,1-(ztop-p[2])/.035)**2
+    arr[-1,2]+=dz*max(0.,1-(ztop-arr[-1,2])/.035)**2
+    setmesh(arr)
+    bm=bmesh.new();bm.from_mesh(ob.data)
+    assert all(e.is_manifold for e in bm.edges);bm.free()
+    return arr
+if resuming:
+    for i,(gain,power,smooth,vertical) in enumerate(((.75,4,7,.5),(1.,4,5,.5),(.8,3,5,.25),(1.1,6,5,0),(.7,2,9,0),(1.,3,3,.5),(.7,5,3,0),(.5,2,5,.25),(.8,4,3,0),(1.,2,5,0),(.5,6,3,.5),(.6,3,3,0)),1):
+        if all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()):break
+        tag=f"resume_{i:02}"
+        arr=adapt(gain,power,smooth,vertical,best_tag)
+        d=evaluate(tag)
+        preserve=all(d[a][m]>=base[a][m]-.005 for a in d for m in ("iou","f1"))
+        accepted=bool(preserve and objective(d)>objective(best_scores)+1e-5)
+        audit["trials"].append({"tag":tag,"method":"adaptive_full_height_support_and_crown","gain":gain,"power":power,"smooth":smooth,"vertical":vertical,"metrics":d,"accepted":accepted})
+        if accepted:best=arr.copy();best_scores=d;best_tag=tag
+        setmesh(best);save()
 audit["selected"]=best_tag;audit["selected_metrics"]=best_scores
 audit["failed_gates"]=[{"direction":a,"metric":k,"actual":v[k],"threshold":.9,"gap":.9-v[k],"observed":"fixed provisional rendered silhouette mismatch","cause_hypothesis":"camera registration and/or contour geometry","cause_confirmed":False,"evidence":f"overlay_{best_tag}_{int(a):03}.jpg"} for a,v in best_scores.items() for k in ("iou","f1") if v[k]<.9]
 audit["restart_stage"]="camera calibration and landmark-constrained neutral reconstruction"
