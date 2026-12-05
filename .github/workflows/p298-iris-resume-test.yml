@@ -24,13 +24,13 @@ jobs:
         run: |
           test -s assets/face-jobs/iris/P285_iris_materials.zip
           python tools/face-reconstruction/p298_batch.py plan --event workflow_dispatch --selection single --character iris --kind character --mode resume --max-api-calls 0
-      - name: Restore existing P291 Iris trace checkpoint
+      - name: Restore latest best Iris Blender checkpoint
         uses: actions/download-artifact@v4
         with:
-          name: P291-iris-trace-review
-          run-id: 47464714261
+          name: P298-character-iris-audit
+          run-id: 47469263476
           github-token: ${{ github.token }}
-          path: work/p291-previous
+          path: work/iris-previous
       - name: Install actual Blender
         run: |
           sudo apt-get update -qq
@@ -40,7 +40,7 @@ jobs:
         env:
           OPENAI_API_KEY: ''
         run: |
-          python tools/face-reconstruction/p298_batch.py run --character iris --kind character --mode resume --max-api-calls 0 --output work/p298 --trace-checkpoint-dir work/p291-previous
+          python tools/face-reconstruction/p298_batch.py run --character iris --kind character --mode resume --max-api-calls 0 --output work/p298 --trace-checkpoint-dir work/iris-previous/neutral_review
       - name: Report exact stopping cause
         if: always()
         run: |
