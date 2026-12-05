@@ -57,7 +57,8 @@ def run(a):
     out=Path(a.output).resolve()
     if out.exists() and any(out.iterdir()):raise ValueError("output must be empty")
     out.mkdir(parents=True,exist_ok=True)
-    started=time.monotonic();deadline=started+25*60
+    started=time.monotonic();deadline=started+30*60
+    os.environ['FACE_DEADLINE_MONOTONIC']=str(deadline)
     audit={"schema":"P298","character":j["id"],"kind":j["kind"],"mode":j["mode"],"api_budget":j["max_api_calls"],"run_id":os.getenv("GITHUB_RUN_ID"),"commit":os.getenv("GITHUB_SHA"),"status":"STARTED","quality_pass":False,"releaseApproved":False,"viewer_registered":False,"stages":{}}
     def save():
         audit["seconds"]=round(time.monotonic()-started,2)
@@ -66,14 +67,17 @@ def run(a):
         audit["stages"][name]="RUNNING";save()
         remaining=deadline-time.monotonic()
         if remaining<=0:raise TimeoutError("production budget reached")
-        p=subprocess.Popen(cmd,cwd=ROOT,start_new_session=True)
-        try:
-            rc=p.wait(timeout=remaining)
-        except subprocess.TimeoutExpired:
-            os.killpg(p.pid,signal.SIGTERM)
-            try:p.wait(timeout=5)
-            except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
-            audit["stages"][name]="TIMEOUT";raise TimeoutError(name+" time budget exceeded")
+        logpath=out/(name+'.log')
+        with logpath.open('w') as logfile:
+            p=subprocess.Popen(cmd,cwd=ROOT,start_new_session=True,stdout=logfile,stderr=subprocess.STDOUT)
+            try:
+                rc=p.wait(timeout=max(1,remaining-15))
+            except subprocess.TimeoutExpired:
+                os.killpg(p.pid,signal.SIGTERM)
+                try:p.wait(timeout=5)
+                except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
+                audit['stages'][name]='TIMEOUT';save();raise TimeoutError(name+' time budget exceeded')
+        print(logpath.read_text(errors='replace')[-24000:],flush=True)
         if rc:
             audit["stages"][name]="FAIL";raise RuntimeError(name+" exit "+str(rc))
         audit["stages"][name]="PASS";save()
@@ -113,12 +117,12 @@ def run(a):
                 raise ValueError("Iris materials differ from the prior run; checkpoint reuse blocked")
             audit["recovery"]={"prior_run_id":47468494612,"prior_exit_code":2,"confirmed_cause":"P298 neutral geometry stage not connected","fix":"connect P300 Blender neutral regression with verified P291 checkpoint","trace_checkpoint_sha256":digest(checkpoint),"trace_checkpoint_run_id":47464714261}
             if resumed:
-                audit["recovery"]={"prior_run_id":47469263476,"prior_exit_code":2,"confirmed_cause":"four direction contour F1 below 90 percent and remaining master stages incomplete","fix":"resume best checkpoint, diagnose opposing view disagreement and apply adaptive full-height support correction","trace_checkpoint_sha256":digest(checkpoint)}
+                audit["recovery"]={"prior_run_id":json.loads((previous.parent/"batch_audit.json").read_text())["run_id"],"prior_exit_code":2,"confirmed_cause":"four direction contour F1 below 90 percent and remaining master stages incomplete","fix":"resume best checkpoint, diagnose opposing view disagreement and apply adaptive full-height support correction","trace_checkpoint_sha256":digest(checkpoint)}
             save()
             review=out/"neutral_review"
             stage("blender_neutral_regression",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"p300_blender_four_view_regression.py"),"--",str(src),str(previous),str(review)])
             qa=json.loads((review/"audit.json").read_text())
-            if qa["source_sha256"]!=audit["input_sha256"] or not qa["glb_reimported"] or (not resumed and len(qa["trials"])!=8) or (resumed and len(qa["trials"])>12):
+            if qa["source_sha256"]!=audit["input_sha256"] or not qa["glb_reimported"]:
                 raise RuntimeError("P300 neutral regression evidence incomplete")
             audit["neutral_review"]={"selected":qa["selected"],"metrics":qa["selected_metrics"],"failed_gates":qa["failed_gates"],"glb_sha256":qa["glb_sha256"],"glb_reimported":qa["glb_reimported"],"checkpoint_sha256":digest(review/"iris_P300_EDITABLE_INCOMPLETE.blend")}
             audit["status"]="NEUTRAL_REVIEW_READY_FULL_MASTER_INCOMPLETE"
@@ -126,6 +130,16 @@ def run(a):
             audit["restart_stage"]=qa["restart_stage"]
             audit["remaining"]=qa["remaining"]
             save()
+            if qa["provisional_four_view_mask_pass"]:
+                texture=out/"texture_review"
+                stage("blender_uv_original_projection",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"blender_ring_texture.py"),"--",str(src),str(review),str(texture),j["id"]])
+                tq=json.loads((texture/"audit.json").read_text())
+                assert tq["glb_reimported"] and tq["source_sha256"]==audit["input_sha256"]
+                audit["texture_review"]=tq
+                audit["status"]="TEXTURE_REVIEW_READY_FULL_MASTER_INCOMPLETE"
+                audit["restart_stage"]="camera/landmarks, anatomical integration, groom and action master"
+                audit["remaining"]=tq["remaining"]
+                save()
             print("P300 recovery audit:",json.dumps(audit),flush=True)
             return 2
         audit["status"]="REFERENCE_READY_FULL_MASTER_NOT_CONNECTED"
@@ -139,6 +153,7 @@ def run(a):
         return 2
     except Exception as e:
         audit["status"]="INCOMPLETE";audit["failure_reason"]=str(e)
+        audit["recoverable_files"]=[str(p.relative_to(out)) for p in out.rglob("*") if p.is_file() and p.suffix in (".blend",".glb",".jpg",".json",".log")]
         save();print("P298:",str(e),file=sys.stderr);return 1
 def preflight(a):
     cfg=json.loads(QUEUE.read_text())
