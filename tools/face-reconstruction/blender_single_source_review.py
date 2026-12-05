@@ -35,40 +35,64 @@ def source_uv(v):
     q=R.T@np.asarray(v)/scale+origin
     return (float(q[0]/w),float(1+q[2]/h))
 a["orientation_inference"]={"basis":R.tolist(),"source_pose_corrected":True,"certified":False}
-# Regularize noisy monocular depth on the connected face graph, retaining
-# landmark x/z and source UV coordinates. Never smooth the reference pixels.
-fs=[tuple(map(int,t)) for t in q["triangles"]]
-coords=np.asarray([world(v) for v in p[:468]],float)
-adj=[set() for _ in coords]
+# Fixed anatomical connectivity avoids Delaunay folds across cheek and lip.
+# Generic canonical geometry is only a prior; original image landmarks
+# control person-specific proportions. Hidden anatomy is still inferred.
+canonical=json.loads((Path(__file__).resolve().parent/"mediapipe_canonical_reference.json").read_text())
+assert len(canonical["vertices"])==468
+fs=[tuple(t) for t in canonical["triangles"]]
+observed=np.asarray([world(v) for v in p[:468]],float)
+c=np.asarray(canonical["vertices"],float)[:,[0,2,1]]
+c[:,1]*=-1
+# Align generic anatomy in each axis with robust observed quantiles.
+for ax in (0,1,2):
+    lo,hi=np.quantile(c[:,ax],[.05,.95]);ol,oh=np.quantile(observed[:,ax],[.05,.95])
+    fac=(oh-ol)/max(hi-lo,1e-8)
+    if ax==1:fac=np.clip(fac,.008,.014)
+    c[:,ax]=(c[:,ax]-np.median(c[:,ax]))*fac+np.median(observed[:,ax])
+adj=[set() for _ in range(468)]
 for t in fs:
     for j in t:adj[j].update(k for k in t if k!=j)
-depth=coords[:,1].copy()
-# Robust local depth fit: the stylized portrait produces folded spikes
-# in profile. Penalize depth gradients across very short image edges.
-xy=coords[:,[0,2]]
-for iteration in range(24):
-    nxt=depth.copy()
-    for j,nei in enumerate(adj):
-        if not nei:continue
-        ids=np.asarray(sorted(nei))
-        d=np.maximum(np.linalg.norm(xy[ids]-xy[j],axis=1),.0008)
-        weights=1/d
-        mean=float(np.dot(depth[ids],weights)/weights.sum())
-        nxt[j]=.78*depth[j]+.22*mean
-    depth=nxt
-# Reduce high slopes while retaining depth at the nose and face boundary.
-for iteration in range(8):
-    nxt=depth.copy()
-    for j,nei in enumerate(adj):
-        if not nei:continue
-        ids=np.asarray(sorted(nei));d=np.linalg.norm(xy[ids]-xy[j],axis=1)
-        lower=depth[ids]-2.5*d-.0008;upper=depth[ids]+2.5*d+.0008
-        lo=float(np.max(lower));hi=float(np.min(upper))
-        if lo<=hi:nxt[j]=np.clip(depth[j],lo,hi)
-        else:nxt[j]=.75*depth[j]+.25*(lo+hi)/2
-    depth=nxt
-a["depth_regularization"]={"mean_abs_adjustment_m":float(np.mean(np.abs(depth-coords[:,1]))),"method":"graph relaxation and slope constraints; inferred depth only"}
-coords[:,1]=depth
+delta=observed-c
+# Smooth per-vertex displacement, not the anatomical depth prior.
+for _ in range(5):
+    nxt=delta.copy()
+    for j,ne in enumerate(adj):
+        if ne:nxt[j]=.82*delta[j]+.18*np.mean(delta[list(ne)],axis=0)
+    delta=nxt
+delta[:,1]=np.clip(delta[:,1],-.012,.012)
+tri=np.asarray(fs,int)
+def diagnostics(v):
+    a1=v[tri[:,1]]-v[tri[:,0]];a2=v[tri[:,2]]-v[tri[:,0]]
+    cross=np.cross(a1,a2)
+    area=np.linalg.norm(cross,axis=1)
+    ref=np.cross(c[tri[:,1]]-c[tri[:,0]],c[tri[:,2]]-c[tri[:,0]])
+    flip=(np.sum(cross*ref,axis=1)<0)
+    edges=np.stack([np.linalg.norm(a1,axis=1),np.linalg.norm(a2,axis=1),np.linalg.norm(a2-a1,axis=1)],axis=1)
+    ratio=edges.max(1)/np.maximum(edges.min(1),1e-8)
+    err=np.linalg.norm(v[:,[0,2]]-observed[:,[0,2]],axis=1)
+    return {"flipped_against_anatomical_prior":int(flip.sum()),"near_degenerate_faces":int((area<1e-9).sum()),"edge_ratio_p95":float(np.quantile(ratio,.95)),"source_xz_rms_m":float(np.sqrt(np.mean(err**2)))}
+trials=[]
+# Alternate depth/shape regularization strengths; never claim P245 from proxy scores.
+for xy,dy in ((.82,.28),(.68,.22),(.55,.15),(.40,.10)):
+    v=c+delta*np.array([xy,dy,xy])
+    d=diagnostics(v);trials.append((d,v,xy,dy))
+d,coords,xy,dy=min(trials,key=lambda t:(t[0]["flipped_against_anatomical_prior"],t[0]["near_degenerate_faces"],t[0]["source_xz_rms_m"]))
+a["anatomical_reconstruction"]={"method":"source fitted generic anatomical topology with regularized depth","canonical_reference_sha":canonical["git_blob_sha"],"trial_scores":[dict(xy=x,depth=y,**m) for m,_,x,y in trials],"selected":dict(xy=xy,depth=dy,**d),"source_certified":False}
+# Later iris/lid and action landmarks follow the actual fitted geometry,
+# while UVs retain the original image pixel coordinates.
+landmark_world=np.vstack([coords,observed[:0]])
+old_world=world
+for j in (468,469,470,471,472,473,474,475,476,477):
+    corner=33 if j<473 else 263
+    anchor=468 if j<473 else 473
+    shift=coords[corner]-observed[corner]
+    landmark_world=np.vstack([landmark_world,np.asarray(old_world(p[j]))+shift])
+def world(v):
+    # Exact landmark calls must be aligned with the fitted surface. Other
+    # arbitrary source pixel paths (hair) retain the camera-space transform.
+    dist=np.linalg.norm(p-np.asarray(v),axis=1);i=int(np.argmin(dist))
+    return tuple(landmark_world[i]) if dist[i]<1e-7 else old_world(v)
 vs=coords.tolist()
 me=bpy.data.meshes.new("New single-image facial surface");me.from_pydata(vs,[],fs);me.update()
 ob=bpy.data.objects.new(cid+"_new_head_INCOMPLETE",me);sc.collection.objects.link(ob)
@@ -99,14 +123,14 @@ for f in bm.faces:
         idx=l.vert[original_id]
         l[uv].uv=(float(p[idx,0]/w),float(1-p[idx,1]/h))
 front_faces=len(bm.faces)
-a["source_uv_mapping"]="original landmark pixels locked before depth relaxation"
+a["source_uv_mapping"]="original landmark pixels locked to anatomical indices"
 # Generic inferred rear volume; no Iris control cage or person-specific geometry.
-old=loop;center=Vector((0,.085,0.01))
+old=loop;center=Vector((0,.075,0.035))
 # Regularize the silhouette boundary depth before extending the hidden skull.
 edge_depth=np.array([v.co.y for v in loop]);smooth_depth=edge_depth.copy()
 for _ in range(18):smooth_depth=.5*smooth_depth+.25*(np.roll(smooth_depth,1)+np.roll(smooth_depth,-1))
-for k in range(1,9):
-    t=k/9;rr=math.cos(t*math.pi/2)
+for k in range(1,21):
+    t=k/21;rr=math.cos(t*math.pi/2)
     ring=[]
     for idx,v in enumerate(loop):
         x,y,z=v.co
