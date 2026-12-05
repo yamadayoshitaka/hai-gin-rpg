@@ -10,6 +10,11 @@ description: 本人原画のみからChatGPT Imagesで規格化された資料�
 
 
 
+## ユーザー指定の参考リンク：Blenderによる2D→3D変換（2026-12-05）
+- [ユーザー提示のGoogle画像検索・選択画像リンク](https://www.google.com/search?q=2d+%E3%82%92+3d+%E3%81%AB%E5%A4%89%E6%8F%9B+%E3%83%96%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC&client=ms-android-kddi-jp-rvc3&hs=LPSW&sca_esv=1e5c127b2b3d18b2&sxsrf=AKL5yDiSgr4wkTXrN0ei_H_y9fZe39l9tQ%3A1796433725272&ei=PWcTa7OIEPnh1e8PsoLjsAQ&biw=411&udm=2&oq=2d&gs_lp=EhNtb2JpbGUtZ3dzLXdpei1zZXJwIgIyZCoKCAAY8AUYyQIYJzIKECMY8AUYyQIYJzIKECMYyQIY8AUYJzIKECMY8AUYyQIYJzIKEAAYgAQYBBixAzIKEAAYgAQYBBixAzIIEAAYgAQYsQMyCBAAGIAEGLEDMggQABiABBixA0i2UFDvHVieQnAEeACQAQCYAe4BoAHEAqoBBTEuMC4xuAEByAEA-AEBmAIGoAKTA6gCLMICBxAjGOoCGCfCAgoQIxjwBRjqAhgnwgINECMYyQIY8AUY6gIYJ8ICDRAjGLQEGPAFGOoCGCfCAhAQABgDGI8BGOoCGLQC2AEBwgINECMYogcYngYY8AUYJ8ICBBAjGCfCAgsQABiABBixAxiDAcICBRAAGIAEmAMe8QUC1nw833Hl7roGBAgBGAqSBwU1LjAuMaAH2BSyBwUxLjAuMbgHzgLCBwcyLTMuMi4xyAdEgAgB&sclient=mobile-gws-wiz-serp#sv=CAMSVxoyKhBlLWlBMXlDZDdyY2hCWF9NMg5pQTF5Q2Q3cmNoQlhfTToOOV9qTS1nc21iNjFlaU0gBCoXCgFzEhBlLWlBMXlDZDdyY2hCWF9NGAEwAUoECAEQAhgHIMz_lmxKCBACGAEgAigB)
+- [検索条件と選択画像識別子を保持した短縮形式](https://www.google.com/search?q=2d+%E3%82%92+3d+%E3%81%AB%E5%A4%89%E6%8F%9B+%E3%83%96%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC&udm=2#sv=CAMSVxoyKhBlLWlBMXlDZDdyY2hCWF9NMg5pQTF5Q2Q3cmNoQlhfTToOOV9qTS1nc21iNjFlaU0gBCoXCgFzEhBlLWlBMXlDZDdyY2hCWF9NGAEwAUoECAEQAhgHIMz_lmxKCBACGAEgAigB)
+輪郭をトレースしてBlenderで立体を構築する制作方法の参考として、今後の顔生成・再構成時に参照する。リンク先の特定画像は取得未確認のため、閲覧済み・手法検証済みとは扱わない。P284/P286/P287/P288の既存要件は維持する。
+
 ## P288 最終工程必須：新顔ビューア共有登録・差分デプロイ・公開確認（2026-12-05、ユーザー明示指示）
 P284/P286/P287を継承。全人物の新規作成・回帰修正は実Blenderによる完成GLBと新顔ビューア登録・差分反映・公開動作確認までを一連とする。原画生成や参照用BLENDだけでは制作完了としない。
 1. 対象人物のP番号を確定し、本人原画拘束、顔面隆起、UV/PBR画像テクスチャ、独立髪・髪揺れ、眼/まぶた・歯列/口腔、喜怒哀楽弱中強、A/I/U/E/O、瞬き/左右wink・視線、音声同期、顎首接合のP245回帰をGitHub Actionsの実Blenderで実行する。実GLBを再読込し、BLEND・GLB・実レンダー・監査JSON・復元ZIPを取得、SHA256・byte数・メッシュ数・クリップ数・対象ID・run IDを記録。未生成や重大破綻・品質未検査なら登録しない。品質検証済みでユーザー確認前のREVIEWは本編の正式採用と分離しreleaseApproved=falseを維持する。
