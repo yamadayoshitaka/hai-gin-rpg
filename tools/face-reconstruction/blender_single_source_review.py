@@ -277,7 +277,10 @@ me.materials.append(front);me.materials.append(skin)
 a.update(head_vertices=len(me.vertices),head_faces=len(me.polygons),observed_texture_faces=front_faces,nonmanifold_edges=bad,front_texture=True,back_texture="estimated material only",status="NEW_HEAD_CREATED")
 save()
 # Render the new head before separate anatomical prototypes.
-sc.render.engine="CYCLES";sc.cycles.samples=24 if os.environ.get("FACE_PARTIAL_RENDER_REVIEW")=="1" else 48;sc.cycles.use_denoising=True
+sc.render.engine="CYCLES";sc.cycles.samples=48 if os.environ.get("FACE_PARTIAL_RENDER_REVIEW")=="1" else 64
+# Distribution Blender may be built without OpenImageDenoiser. Default to portable CPU rendering.
+sc.cycles.use_denoising=os.environ.get("FACE_ENABLE_OIDN","0")=="1"
+a["render_backend"]={"engine":"CYCLES","denoising_requested":bool(sc.cycles.use_denoising),"denoising_active":bool(sc.cycles.use_denoising),"samples":sc.cycles.samples,"fallbacks":[]};save()
 sc.render.resolution_x=512;sc.render.resolution_y=512;sc.render.resolution_percentage=100
 sc.render.image_settings.file_format="JPEG";sc.view_settings.view_transform="AgX";sc.view_settings.exposure=-.45
 sc.world=bpy.data.worlds.new("Review world");sc.world.use_nodes=True
@@ -292,7 +295,20 @@ def render(name,angle,target=Vector((0,0,0)),size=.27):
     t=math.radians(angle);cd.ortho_scale=size
     cam.location=target+Vector((math.sin(t)*.6,-math.cos(t)*.6,0))
     cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
-    path=out/(name+".jpg");sc.render.filepath=str(path);bpy.ops.render.render(write_still=True);return path
+    path=out/(name+".jpg");sc.render.filepath=str(path)
+    try:
+        bpy.ops.render.render(write_still=True)
+    except RuntimeError as exc:
+        msg=str(exc).lower()
+        if not sc.cycles.use_denoising or not any(k in msg for k in ("denois","openimagedenoiser","oidn")):raise
+        sc.cycles.use_denoising=False
+        sc.cycles.samples=max(48,sc.cycles.samples)
+        a["render_backend"]["denoising_active"]=False
+        a["render_backend"]["samples"]=sc.cycles.samples
+        a["render_backend"]["fallbacks"].append({"frame":name,"error":str(exc),"action":"retry same frame without denoiser"});save()
+        bpy.ops.render.render(write_still=True)
+    if not path.is_file() or path.stat().st_size<1000:raise RuntimeError("render output missing: "+name)
+    return path
 bpy.context.preferences.filepaths.save_version=0
 blend=out/(cid+"_head_INCOMPLETE.blend");bpy.ops.wm.save_as_mainfile(filepath=str(blend))
 a["head_blend_sha256"]=sha(blend);save()

@@ -1,4 +1,4 @@
-name: P317 anatomical and hair surface refit
+name: P317-R1 anatomical refit / portable CPU render
 on:
   workflow_dispatch:
     inputs:
@@ -24,6 +24,7 @@ jobs:
       FACE_SKULL_FIRST: '1'
       FACE_MATERIAL_SEPARATION: '1'
       FACE_PARTIAL_RENDER_REVIEW: '1'
+      FACE_ENABLE_OIDN: '0'
       OPENAI_API_KEY: ''
       FACE_CHARACTER: ${{ inputs.character || 'lucia' }}
     steps:
@@ -60,6 +61,7 @@ jobs:
           assert a['head_glb_reimported'] and a['integration']['glb_reimported']
           assert a["status"]=="P317_ANATOMICAL_REFIT_REVIEW"
           assert not a["releaseApproved"] and not a["full_pipeline_pass"]
+          assert a['render_backend']['denoising_active'] is False
           assert (r/'integrated_review.jpg').stat().st_size>1000
           assert (r/(os.environ['FACE_CHARACTER']+'_animated_INCOMPLETE.glb')).stat().st_size>1000
           print('P317 review output validated; not release approved')
@@ -73,7 +75,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p317-material-refit-review
+          name: p317-r1-material-refit-review
           path: work/p317/
           retention-days: 14
           if-no-files-found: warn

@@ -285,3 +285,7 @@ P248の01_baldを維持し、02_hairの1536×1024原画をWEBPからPNGへ無拡
 
 ### P317 single-source anatomical refit (experimental)
 Run `.github/workflows/p317-material-refit.yml` on the single-source validation branch. Preserve source SHA, one input, no paid image calls, 30 minute timeout, separate hair/eye/neck, measured eye aperture, scalp flow relief and denoised Blender renders. The back and side remain inferred and may not count as independent references. A successful review workflow is not visual quality approval; do not promote or deploy unless the genuine multiview and P245 quality gates pass. Keep failed run artifacts and audit.
+
+
+### P317-R1 Blender capability fallback
+Ubuntu distribution Blender lacks OpenImageDenoiser in the observed runner. Default FACE_ENABLE_OIDN=0; use CPU Cycles with 48 review samples (64 otherwise). If explicitly enabled and a denoiser capability error occurs, record it in audit and retry the same frame once without denoising. Other errors remain failures. Verify the JPG exists; do not mark quality approved solely from render success.
