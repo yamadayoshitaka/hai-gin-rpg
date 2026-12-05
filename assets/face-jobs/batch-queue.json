@@ -9,7 +9,36 @@
       "max_api_calls": 0,
       "status": "excluded_by_user_treat_as_done",
       "quality_verified": false,
-      "source_path": "assets/face-jobs/iris/P285_iris_materials.zip"
+      "source_path": "assets/face-jobs/iris/P285_iris_materials.zip",
+      "initialized": true,
+      "paid_schedule_approved": false,
+      "run_on_jst": null,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "commander-female",
@@ -18,7 +47,38 @@
       "enabled": false,
       "max_api_calls": 0,
       "status": "excluded_by_user_treat_as_done",
-      "quality_verified": false
+      "quality_verified": false,
+      "initialized": true,
+      "paid_schedule_approved": false,
+      "run_on_jst": null,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false,
+      "source_path": "assets/story/characters/commander/female-master.webp",
+      "source_git_blob_sha": "c121413476ce285c646081e576931bf812a6cc01"
     },
     {
       "id": "lucia",
@@ -32,7 +92,35 @@
       "original_path": "assets/story/characters/lucia/master.webp",
       "source_git_blob_sha": "68fe790ac72812facafec22bed7e04a1f5888568",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "garan",
@@ -46,7 +134,35 @@
       "original_path": "assets/story-cinema/cast/garan.webp",
       "source_git_blob_sha": "bec7fae693f52e072e085014aa170ff701d3b4ec",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "shion",
@@ -60,7 +176,35 @@
       "original_path": "assets/story-cinema/cast/shion.webp",
       "source_git_blob_sha": "a0f19613ee9d8e7d332cf15f03a99d3327f40439",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "altea",
@@ -74,7 +218,35 @@
       "original_path": "assets/story-cinema/cast/altea.webp",
       "source_git_blob_sha": "6e9785cce48b8c84eb07f840f2473017578ad71a",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "edo",
@@ -88,7 +260,35 @@
       "original_path": "assets/story-cinema/cast/edo.webp",
       "source_git_blob_sha": "bdca545f6acf773c4fcd178c3c12a4c575cd86c0",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "elne",
@@ -102,7 +302,35 @@
       "original_path": "assets/story-cinema/cast/elne.webp",
       "source_git_blob_sha": "069e913e77f6abb02560eb3b2399d6ffbfc89a0e",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "fio",
@@ -116,7 +344,35 @@
       "original_path": "assets/story-cinema/cast/fio.webp",
       "source_git_blob_sha": "e182ab872634b6f742eaf3e42c54c1d6db16e1ab",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "grad",
@@ -130,7 +386,35 @@
       "original_path": "assets/story-cinema/cast/grad.webp",
       "source_git_blob_sha": "d6836a4078b65b36dd66eb79a4ae1d49e8c4a800",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "kai",
@@ -144,7 +428,35 @@
       "original_path": "assets/story-cinema/cast/kai.webp",
       "source_git_blob_sha": "a83df02bd04650fa3c9d2e5efe1b5c2210e56bb0",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "leon",
@@ -158,7 +470,35 @@
       "original_path": "assets/story-cinema/cast/leon.webp",
       "source_git_blob_sha": "6a1b2e71b4702cef17c8f3be55d79d2770fd2a1a",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "meve",
@@ -172,7 +512,35 @@
       "original_path": "assets/story-cinema/cast/meve.webp",
       "source_git_blob_sha": "70d08ac4bcce8f7746a0d06bcb03224729f7a195",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "mina",
@@ -186,7 +554,35 @@
       "original_path": "assets/story-cinema/cast/mina.webp",
       "source_git_blob_sha": "e2f085871e32ac45e7b77701209f1b44d95022f4",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "noel",
@@ -200,7 +596,35 @@
       "original_path": "assets/story-cinema/cast/noel.webp",
       "source_git_blob_sha": "f333ba543485bc5e52259eecb09b4283c1275fd9",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "orphe",
@@ -214,7 +638,35 @@
       "original_path": "assets/story-cinema/cast/orphe.webp",
       "source_git_blob_sha": "b5c88c4075e98abf3353550af401d0648392c952",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "raizen",
@@ -228,7 +680,35 @@
       "original_path": "assets/story-cinema/cast/raizen.webp",
       "source_git_blob_sha": "cb39041fa31f956544d2778ae4565cd3e3d7732a",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "selika",
@@ -242,7 +722,35 @@
       "original_path": "assets/story-cinema/cast/selika.webp",
       "source_git_blob_sha": "e02d9863022776e28b6e7668c3ee32750f5d33aa",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "vald",
@@ -256,7 +764,35 @@
       "original_path": "assets/story-cinema/cast/vald.webp",
       "source_git_blob_sha": "6f5932a26a3bb4c0b33d2aef727dc96d7d078fa7",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "vess",
@@ -270,7 +806,35 @@
       "original_path": "assets/story-cinema/cast/vess.webp",
       "source_git_blob_sha": "98c07d3d274fd78c5052a6aa8808746c16e13f04",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "zahar",
@@ -284,7 +848,35 @@
       "original_path": "assets/story-cinema/cast/zahar.webp",
       "source_git_blob_sha": "e658b8367df2e8c817ee746e8342d63ae8305411",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false
     },
     {
       "id": "commander-male",
@@ -294,9 +886,62 @@
       "max_api_calls": 0,
       "status": "awaiting_individual_source",
       "run_on_jst": null,
-      "paid_schedule_approved": false
+      "paid_schedule_approved": false,
+      "initialized": true,
+      "quality_verified": false,
+      "quality_profile": "P297",
+      "initial_settings": {
+        "input_images": 1,
+        "initial_material_cells": 40,
+        "minimum_source_edge_px": 512,
+        "preferred_cell_edge_px": 1024,
+        "threshold_iou": 0.9,
+        "threshold_contour_f1": 0.9,
+        "threshold_landmarks": 0.9,
+        "required_directions": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "local_retry_before_rebuild": 3,
+        "production_target_minutes": 30,
+        "actions": "P292/P293",
+        "publish": "P297_after_pass",
+        "auto_retry_after_failure": true
+      },
+      "attempt_count": 0,
+      "last_failure": null,
+      "last_run_id": null,
+      "source_format_verified": false,
+      "source_identity_verified": false,
+      "priority": 20,
+      "source_path": "assets/face-jobs/commander-male/source.webp"
     }
   ],
   "mob_status": "awaiting_individual_sources",
-  "schedule_note": "Default off; no dates or paid API authorization set."
+  "schedule_note": "Default off; no dates or paid API authorization set.",
+  "initial_settings": {
+    "schedule_enabled": false,
+    "cron_jst": "03:00 daily (disabled)",
+    "max_parallel": 2,
+    "max_jobs_per_batch": 10,
+    "batch_api_budget": 0,
+    "default_api_budget_when_explicitly_approved": 36,
+    "master_status": "not_connected",
+    "scope": "all currently registered characters; humanoid mobs added when source available"
+  },
+  "mob_initial_template": {
+    "kind": "mob",
+    "mode": "generate",
+    "enabled": false,
+    "max_api_calls": 0,
+    "status": "awaiting_individual_source",
+    "priority": 100,
+    "initialized": true,
+    "quality_profile": "P297",
+    "run_on_jst": null,
+    "paid_schedule_approved": false,
+    "quality_verified": false
+  }
 }
