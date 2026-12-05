@@ -1,4 +1,4 @@
-name: P312 actual Blender intermediate render
+name: P313 corrected frontal UV and cranial vault render
 on:
   workflow_dispatch:
   push:
@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 35
     env:
       FACE_PARTIAL_RENDER_REVIEW: '1'
+      FACE_FRONT_TEXTURE_REFIT: '1'
       OPENAI_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +30,7 @@ jobs:
           name: p310-full-batch-review
           run-id: 47492413797
           github-token: ${{ github.token }}
-          path: work/p312-candidates
+          path: work/p313-candidates
       - name: Install Blender and landmark runtime
         run: |
           sudo apt-get update -qq
@@ -40,17 +41,17 @@ jobs:
       - name: Execute actual intermediate model and render
         run: |
           export FACE_DEADLINE_EPOCH=$(($(date +%s)+1800))
-          python tools/face-reconstruction/p310_full_batch.py lucia work/p312-candidates work/p312
+          python tools/face-reconstruction/p310_full_batch.py lucia work/p313-candidates work/p313
       - name: Save audit
         if: always()
         run: |
-          if test -f work/p312/batch_audit.json; then
-            cat work/p312/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p313/batch_audit.json; then
+            cat work/p313/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p312-lucia-actual-blender-preview
-          path: work/p312/
+          name: p313-lucia-refitted-blender-preview
+          path: work/p313/
           if-no-files-found: warn
           retention-days: 14
