@@ -103,7 +103,7 @@ if ref_manifest:
     a["ai_reference_geometry"]={"packed_images":images,"frontal_xz_weight":front_weight,"profile_depth_weight":depth_weight,"landmark_rms_change_m":float(np.sqrt(np.mean((observed-original_observed)**2))),"back_reference":"inferred skull; not measured","calibration_verified":False,"identity_verified":False,"preview_only":preview,"missing_geometry_references":rm["missing_geometry_references"],"hair_side_and_closed_eyes":"visual reference only; no certified geometric fitting","mouth_open":"excluded from preview identity fitting" if preview else "candidate"}
     a["four_view_quality"]="AI_CANDIDATES_NOT_CERTIFIED"
 else:
-    a["ai_reference_geometry"]={"status":"LEGACY_SINGLE_VIEW_REVIEW_ONLY"}
+    a["ai_reference_geometry"]={"status":"NO_AI_IMAGE_GENERATION" if os.environ.get("FACE_SKULL_FIRST")=="1" else "LEGACY_SINGLE_VIEW_REVIEW_ONLY"}
 
 c=np.asarray(canonical["vertices"],float)[:,[0,2,1]]
 c[:,1]*=-1
@@ -156,10 +156,21 @@ def world(v):
     # arbitrary source pixel paths (hair) retain the camera-space transform.
     dist=np.linalg.norm(p-np.asarray(v),axis=1);i=int(np.argmin(dist))
     return tuple(landmark_world[i]) if dist[i]<1e-7 else old_world(v)
+# P315: instantiate a person-scaled cranial vault prior before constructing
+# the facial surface. Its posterior surface is sampled directly at the seam.
+skull_first=os.environ.get("FACE_SKULL_FIRST")=="1"
+if skull_first:
+    from p315_skull_prior import load_templates,skull,close_on_vault
+    assert not ref_manifest,"P315 is intentionally single source, no generated references"
+    template_root=Path(__file__).resolve().parent/"templates"/"commander-female"
+    prior=load_templates(template_root)
+    skull_center,skull_radii=skull(coords,prior)
+    a["p315_skull_prior"]={**prior,"center_m":skull_center.tolist(),"radii_m":skull_radii.tolist(),"inferred_not_observed":True}
+    save()
 vs=coords.tolist()
 me=bpy.data.meshes.new("New single-image facial surface");me.from_pydata(vs,[],fs);me.update()
 ob=bpy.data.objects.new(cid+"_new_head_INCOMPLETE",me);sc.collection.objects.link(ob)
-ob["p313_refit"]=bool(use_front_texture)
+ob["p313_refit"]=bool(use_front_texture or skull_first)
 bm=bmesh.new();bm.from_mesh(me)
 # Preserve the original landmark index before topology edits. Reprojecting
 # a smoothed vertex into the source image changes its semantic pixel.
@@ -188,35 +199,39 @@ for f in bm.faces:
         l[uv].uv=(float(front_pixels[idx,0]/512),float(1-front_pixels[idx,1]/512)) if use_front_texture else (float(p[idx,0]/w),float(1-p[idx,1]/h))
 front_faces=len(bm.faces)
 a["source_uv_mapping"]="hair-free frontal landmark pixels locked to anatomy" if use_front_texture else "original landmark pixels locked to anatomical indices"
-# Generic inferred rear volume; no Iris control cage or person-specific geometry.
-old=loop;center=Vector((0,.075,0.035))
-if use_front_texture:
-    # Forehead landmark 10 is well below the top of the visible scalp.
-    # Fit the missing cranial vault height from the bald front image.
-    face_h=max(float(np.linalg.norm(coords[10]-coords[152])),.08)
-    crown_extra=face_h*max(.18,min(.50,(front_pixels[10,1]-17)/max(front_pixels[152,1]-front_pixels[10,1],1)))
-    center=Vector((0,.083,float(coords[10,2])*.48))
-    a["cranial_vault_extension_m"]=float(crown_extra)
-# Regularize the silhouette boundary depth before extending the hidden skull.
-edge_depth=np.array([v.co.y for v in loop]);smooth_depth=edge_depth.copy()
-for _ in range(18):smooth_depth=.5*smooth_depth+.25*(np.roll(smooth_depth,1)+np.roll(smooth_depth,-1))
-for k in range(1,21):
-    t=k/21;rr=math.cos(t*math.pi/2)
-    ring=[]
-    for idx,v in enumerate(loop):
-        x,y,z=v.co
-        yy=(1-t)*((1-t)*y+t*smooth_depth[idx])+center.y*math.sin(t*math.pi/2)
-        zz=z*rr+center.z*(1-rr)
-        if use_front_texture:
-            upper=max(0.,min(1.,(z-float(coords[168,2]))/max(float(coords[10,2]-coords[168,2]),.01)))
-            zz+=crown_extra*math.sin(math.pi*t)**.85*upper**1.2
-        ring.append(bm.verts.new((x*rr,yy,zz)))
+if skull_first:
+    close_on_vault(bm,loop,skull_center,skull_radii)
+    a["anatomical_reconstruction"]["method"]="P315 measured proportion cranial vault with continuous facial seam"
+else:
+    # Generic inferred rear volume; no Iris control cage or person-specific geometry.
+    old=loop;center=Vector((0,.075,0.035))
+    if use_front_texture:
+        # Forehead landmark 10 is well below the top of the visible scalp.
+        # Fit the missing cranial vault height from the bald front image.
+        face_h=max(float(np.linalg.norm(coords[10]-coords[152])),.08)
+        crown_extra=face_h*max(.18,min(.50,(front_pixels[10,1]-17)/max(front_pixels[152,1]-front_pixels[10,1],1)))
+        center=Vector((0,.083,float(coords[10,2])*.48))
+        a["cranial_vault_extension_m"]=float(crown_extra)
+    # Regularize the silhouette boundary depth before extending the hidden skull.
+    edge_depth=np.array([v.co.y for v in loop]);smooth_depth=edge_depth.copy()
+    for _ in range(18):smooth_depth=.5*smooth_depth+.25*(np.roll(smooth_depth,1)+np.roll(smooth_depth,-1))
+    for k in range(1,21):
+        t=k/21;rr=math.cos(t*math.pi/2)
+        ring=[]
+        for idx,v in enumerate(loop):
+            x,y,z=v.co
+            yy=(1-t)*((1-t)*y+t*smooth_depth[idx])+center.y*math.sin(t*math.pi/2)
+            zz=z*rr+center.z*(1-rr)
+            if use_front_texture:
+                upper=max(0.,min(1.,(z-float(coords[168,2]))/max(float(coords[10,2]-coords[168,2]),.01)))
+                zz+=crown_extra*math.sin(math.pi*t)**.85*upper**1.2
+            ring.append(bm.verts.new((x*rr,yy,zz)))
+        for i in range(len(old)):
+            f=bm.faces.new((old[i],old[(i+1)%len(old)],ring[(i+1)%len(old)],ring[i]));f.material_index=1
+        old=ring
+    cap=bm.verts.new(center)
     for i in range(len(old)):
-        f=bm.faces.new((old[i],old[(i+1)%len(old)],ring[(i+1)%len(old)],ring[i]));f.material_index=1
-    old=ring
-cap=bm.verts.new(center)
-for i in range(len(old)):
-    f=bm.faces.new((old[i],old[(i+1)%len(old)],cap));f.material_index=1
+        f=bm.faces.new((old[i],old[(i+1)%len(old)],cap));f.material_index=1
 bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
 bad=sum(not e.is_manifold for e in bm.edges)
 bm.to_mesh(me);bm.free();me.update()
@@ -349,6 +364,6 @@ integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save,s
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
 a["head_glb_reimported"]=True
-a["status"]="PARTIAL_MOTION_INTEGRATION_REVIEW"
+a["status"]="P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW"
 a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","true scalp shape and independent hair with motion","ear nose lip anatomy and socket seams","dental collision, part texture and voice sync","source-validated expressions and visemes","final quality and deployment"]
 save();print("SINGLE SOURCE BLENDER AUDIT",json.dumps(a),flush=True)
