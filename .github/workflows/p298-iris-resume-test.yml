@@ -6,6 +6,7 @@ on:
       - '.github/workflows/p298-iris-resume-test.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: p298-iris-resume-test
   cancel-in-progress: false
@@ -23,6 +24,13 @@ jobs:
         run: |
           test -s assets/face-jobs/iris/P285_iris_materials.zip
           python tools/face-reconstruction/p298_batch.py plan --event workflow_dispatch --selection single --character iris --kind character --mode resume --max-api-calls 0
+      - name: Restore existing P291 Iris trace checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          name: P291-iris-trace-review
+          run-id: 47464714261
+          github-token: ${{ github.token }}
+          path: work/p291-previous
       - name: Install actual Blender
         run: |
           sudo apt-get update -qq
@@ -32,7 +40,17 @@ jobs:
         env:
           OPENAI_API_KEY: ''
         run: |
-          python tools/face-reconstruction/p298_batch.py run --character iris --kind character --mode resume --max-api-calls 0 --output work/p298
+          python tools/face-reconstruction/p298_batch.py run --character iris --kind character --mode resume --max-api-calls 0 --output work/p298 --trace-checkpoint-dir work/p291-previous
+      - name: Report exact stopping cause
+        if: always()
+        run: |
+          if test -f work/p298/batch_audit.json; then
+            cat work/p298/batch_audit.json
+            echo '### P298 recovery audit' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat work/p298/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
