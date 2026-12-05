@@ -22,7 +22,19 @@ sc=bpy.context.scene
 p=np.asarray(q["landmarks"],float);w,h=q["source_dimensions"];oval=q["oval"]
 ox,oy=np.mean(p[oval,:2],axis=0);scale=.15/max(np.ptp(p[oval,0]),1)
 # MediaPipe depth is an estimate in image-coordinate units, not a 3D measurement.
-def world(v):return ((v[0]-ox)*scale,(v[2]-np.median(p[oval,2]))*scale,(oy-v[1])*scale)
+# Canonical head axes estimated from paired eye/face landmarks. The image
+# is three-quarter view; do not bake its tilt into frontal anatomy.
+origin=np.array([ox,np.median(p[oval,2]),-oy])
+def raw3(v):return np.array([v[0],v[2],-v[1]])
+xaxis=raw3(p[473])-raw3(p[468]);xaxis/=np.linalg.norm(xaxis)
+up=raw3(p[10])-raw3(p[152]);up-=xaxis*np.dot(up,xaxis);up/=np.linalg.norm(up)
+yaxis=np.cross(up,xaxis);yaxis/=np.linalg.norm(yaxis)
+R=np.stack([xaxis,yaxis,up])
+def world(v):return tuple(R@(raw3(v)-origin)*scale)
+def source_uv(v):
+    q=R.T@np.asarray(v)/scale+origin
+    return (float(q[0]/w),float(1+q[2]/h))
+a["orientation_inference"]={"basis":R.tolist(),"source_pose_corrected":True,"certified":False}
 # Regularize noisy monocular depth on the connected face graph, retaining
 # landmark x/z and source UV coordinates. Never smooth the reference pixels.
 fs=[tuple(map(int,t)) for t in q["triangles"]]
@@ -81,17 +93,20 @@ for f in bm.faces:
     f.material_index=0
     for l in f.loops:
         x,y,z=l.vert.co
-        l[uv].uv=((x/scale+ox)/w,1-(oy-z/scale)/h)
+        l[uv].uv=source_uv((x,y,z))
 front_faces=len(bm.faces)
 # Generic inferred rear volume; no Iris control cage or person-specific geometry.
-old=loop;center=Vector((0,.08,0.01))
+old=loop;center=Vector((0,.085,0.01))
+# Regularize the silhouette boundary depth before extending the hidden skull.
+edge_depth=np.array([v.co.y for v in loop]);smooth_depth=edge_depth.copy()
+for _ in range(18):smooth_depth=.5*smooth_depth+.25*(np.roll(smooth_depth,1)+np.roll(smooth_depth,-1))
 for k in range(1,9):
     t=k/9;rr=math.cos(t*math.pi/2)
     ring=[]
-    for v in loop:
+    for idx,v in enumerate(loop):
         x,y,z=v.co
-        # Fade irregular depth at the silhouette into a smooth rear cap.
-        ring.append(bm.verts.new((x*rr,y*(1-t)**2+center.y*math.sin(t*math.pi/2),z*rr+center.z*(1-rr))))
+        yy=(1-t)*((1-t)*y+t*smooth_depth[idx])+center.y*math.sin(t*math.pi/2)
+        ring.append(bm.verts.new((x*rr,yy,z*rr+center.z*(1-rr))))
     for i in range(len(old)):
         f=bm.faces.new((old[i],old[(i+1)%len(old)],ring[(i+1)%len(old)],ring[i]));f.material_index=1
     old=ring
@@ -178,7 +193,7 @@ for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L"
             uv=lid.data.uv_layers.new(name="LidSourceUV")
             for l in lid.data.loops:
                 v=lid.data.vertices[l.vertex_index].co
-                uv.data[l.index].uv=((v.x/scale+ox)/w,1-(oy-v.z/scale)/h)
+                uv.data[l.index].uv=source_uv(v)
         created.extend(set(sc.objects)-before)
         a["parts"][label]={"status":"SEPARATE_PROTOTYPE","iris_source_size":list(crop.size),"iris_source_sha256":sha(path),"lid_source_uv":True,**qa}
     except Exception as exc:
@@ -200,7 +215,7 @@ if created:
     bp=out/(cid+"_head_and_separate_parts_INCOMPLETE.blend");bpy.ops.wm.save_as_mainfile(filepath=str(bp));a["parts_blend_sha256"]=sha(bp)
     save()
 from blender_motion_integration import integrate
-integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save)
+integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save,source_uv)
 # Verify actual head GLB in a clean scene.
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
