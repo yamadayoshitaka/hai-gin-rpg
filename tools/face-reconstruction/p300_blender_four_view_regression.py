@@ -4,13 +4,17 @@ Four-view pixel masks are segmented from the original images once; camera
 registration is fixed before candidate tests. Approximate registration is
 NOT certified calibration. No personal identity or part/action approval.
 """
-import bpy,bmesh,sys,math,json,hashlib,zipfile
+import bpy,bmesh,sys,math,json,hashlib,zipfile,os,time,itertools
 from pathlib import Path
 from mathutils import Vector
 import numpy as np
 from PIL import Image,ImageFilter
 src,previous,out=map(lambda p:Path(p).resolve(),sys.argv[sys.argv.index("--")+1:])
 out.mkdir(parents=True,exist_ok=True)
+# Parent passes a monotonic deadline, reserving time for export and evidence.
+deadline=float(os.environ.get("FACE_DEADLINE_MONOTONIC", time.monotonic()+1800))
+regression_deadline=deadline-180
+trial_seconds=15.0
 audit={"stage":"P300_NEUTRAL_REGRESSION","blender":bpy.app.version_string,"releaseApproved":False,"full_pipeline_pass":False,"trials":[],"parts":"NOT_IMPLEMENTED","actions":"NOT_IMPLEMENTED","landmarks":"NOT_CALIBRATED","visual_pass":False,"camera_calibrated":False}
 def save():
     (out/"audit.json").write_text(json.dumps(audit,indent=2))
@@ -29,9 +33,11 @@ resuming=checkpoint.is_file()
 if resuming:
     prior=json.loads((previous/"audit.json").read_text())
     assert prior["source_sha256"]==audit["source_sha256"] and prior["glb_reimported"]
-    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest()=="683162e0c0d31bf97a9878822b376022c8aa3f865cb5934dfa6728acfc97ebce"
+    prior_batch=json.loads((previous.parent/"batch_audit.json").read_text())
+    assert prior_batch["input_sha256"]==audit["source_sha256"]
+    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest()==prior_batch["neutral_review"]["checkpoint_sha256"]
     audit["prior_metrics"]=prior["selected_metrics"]
-    audit["prior_run_id"]=47469263476
+    audit["prior_run_id"]=prior_batch["run_id"]
 else:checkpoint=previous/"iris_P291_trace_checkpoint.blend"
 assert checkpoint.is_file()
 bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
@@ -266,17 +272,75 @@ def adapt(gain,power,smooth,vertical,tag):
     bm=bmesh.new();bm.from_mesh(ob.data)
     assert all(e.is_manifold for e in bm.edges);bm.free()
     return arr
-if resuming:
-    for i,(gain,power,smooth,vertical) in enumerate(((.75,4,7,.5),(1.,4,5,.5),(.8,3,5,.25),(1.1,6,5,0),(.7,2,9,0),(1.,3,3,.5),(.7,5,3,0),(.5,2,5,.25),(.8,4,3,0),(1.,2,5,0),(.5,6,3,.5),(.6,3,3,0)),1):
-        if all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()):break
-        tag=f"resume_{i:02}"
-        arr=adapt(gain,power,smooth,vertical,best_tag)
+# Time-controlled loop; change method after three non-improving attempts.
+# Keep the best mesh on disk even if the next candidate is interrupted.
+def checkpoint_best():
+    setmesh(best)
+    path=out/"best_checkpoint.blend"
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(path))
+    audit["selected"]=best_tag
+    audit["selected_metrics"]=best_scores
+    audit["best_checkpoint_sha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+    audit["failed_gates"]=[{"direction":a,"metric":k,"actual":v[k],"threshold":.9,
+        "evidence":f"overlay_{best_tag}_{int(a):03}.jpg"} for a,v in best_scores.items() for k in ("iou","f1") if v[k]<.9]
+    save()
+checkpoint_best()
+def wide_support(gain,tag):
+    # Reconstruct each control-ring envelope from the opposite-view render
+    # residual, scaling the complete ring rather than narrow support points.
+    arr=best.copy()
+    residual={}
+    for a in angles:
+        with Image.open(out/f"mask_{tag}_{a:03}.png") as im:
+            m=np.asarray(im.convert("RGBA"))[:,:,3]>127
+        v=support(targets[a])-support(m)
+        v=np.where(np.isfinite(v),np.clip(v,-8,8),0)
+        residual[a]=np.stack([np.convolve(q,np.ones(5)/5,mode="same") for q in v])
+    for row in arr[:-1].reshape(H,W,3):
+        mid=(row[:,:2].max(0)+row[:,:2].min(0))/2
+        rad=np.maximum(np.ptp(row[:,:2],axis=0)/2,1e-6)
+        for p in row:
+            yy=int(round(420-p[2]/SCALE))
+            if not 0<=yy<400:continue
+            n=np.clip((p[:2]-mid)/rad,-1,1)
+            for axis,a,b in ((0,0,180),(1,90,270)):
+                d=(residual[a][:,yy]-residual[b][::-1,yy])/2
+                p[axis]+=gain*SCALE*((1-n[axis])*d[0]+(1+n[axis])*d[1])/2
+    setmesh(arr)
+    return arr
+i=0;stalled=0;method=0
+while not all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()):
+    if time.monotonic()+max(20,trial_seconds*1.5)>=regression_deadline:break
+    t0=time.monotonic();i+=1
+    tag=f"adaptive_{i:04}"
+    gain=(.75,1.,.5,.9,.35)[(i-1)%5]
+    try:
+        if method%3==0:
+            name="adaptive_support_crown";arr=adapt(gain,3+(i%4),5,.5,best_tag)
+        elif method%3==1:
+            name="wide_ring_reconstruction";arr=wide_support(gain,best_tag)
+        else:
+            name="signed_residual_with_local_bmesh_relaxation";arr=residual_candidate(gain,.08,best_tag)
         d=evaluate(tag)
-        preserve=all(d[a][m]>=base[a][m]-.005 for a in d for m in ("iou","f1"))
+        # Never regress a previously passing metric below the threshold.
+        preserve=all(d[a][m]>=.9 if best_scores[a][m]>=.9 else d[a][m]>=best_scores[a][m]-.005 for a in d for m in ("iou","f1"))
         accepted=bool(preserve and objective(d)>objective(best_scores)+1e-5)
-        audit["trials"].append({"tag":tag,"method":"adaptive_full_height_support_and_crown","gain":gain,"power":power,"smooth":smooth,"vertical":vertical,"metrics":d,"accepted":accepted})
-        if accepted:best=arr.copy();best_scores=d;best_tag=tag
+        audit["trials"].append({"tag":tag,"method":name,"gain":gain,"metrics":d,"accepted":accepted})
+        if accepted:
+            best=arr.copy();best_scores=d;best_tag=tag;stalled=0;checkpoint_best()
+        else:stalled+=1
+    except Exception as exc:
+        audit["trials"].append({"tag":tag,"method_index":method,"error":str(exc),"accepted":False})
+        stalled+=1
+    finally:
         setmesh(best);save()
+    if stalled>=3:
+        method+=1;stalled=0
+        audit.setdefault("method_switches",[]).append({"trial":i,"next_method":method%3,"cause":"three attempts without improvement"})
+        save()
+    trial_seconds=max(1,time.monotonic()-t0)
+audit["regression_stop"]="PROVISIONAL_CONTOUR_PASS" if all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()) else "TIME_BUDGET"
 audit["selected"]=best_tag;audit["selected_metrics"]=best_scores
 audit["failed_gates"]=[{"direction":a,"metric":k,"actual":v[k],"threshold":.9,"gap":.9-v[k],"observed":"fixed provisional rendered silhouette mismatch","cause_hypothesis":"camera registration and/or contour geometry","cause_confirmed":False,"evidence":f"overlay_{best_tag}_{int(a):03}.jpg"} for a,v in best_scores.items() for k in ("iou","f1") if v[k]<.9]
 audit["restart_stage"]="camera calibration and landmark-constrained neutral reconstruction"
@@ -308,4 +372,5 @@ audit["glb_sha256"]=hashlib.sha256(g.read_bytes()).hexdigest()
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 assert len([o for o in bpy.data.objects if o.type=="MESH"])==1
 audit["glb_reimported"]=True
+audit["checkpoint_sha256"]=hashlib.sha256((out/"iris_P300_EDITABLE_INCOMPLETE.blend").read_bytes()).hexdigest()
 save();print("P300 AUDIT",json.dumps(audit))
