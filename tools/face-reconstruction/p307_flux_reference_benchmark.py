@@ -61,6 +61,17 @@ def main():
         extra={"bald_side":"Exact left-facing 90-degree orthographic profile of the same adult fictional character, without hair, fully covering original high-collar costume, one head, one visible eye, entire skull and neck, plain neutral gray studio background.","bald_back":"Exact rear orthographic view of the same adult fictional character, without hair, fully covering original high-collar costume, one head and neck, no facial features visible, plain neutral gray studio background.","hair_side":"Exact left-facing 90-degree orthographic profile of the same character with the original hairstyle and fully covering costume. One head, whole hairstyle, neutral gray background.","hair_back":"Exact rear orthographic view of the same character with original hairstyle and fully covering costume. One head, whole hairstyle, no visible face, neutral gray background.","closed_eyes":"Same straight-on adult fictional character reference, no hair, both eyes naturally fully closed, mouth closed, original fully covering costume.","mouth_open":"Same straight-on adult fictional character reference, no hair, natural open ah mouth showing teeth and tongue, original fully covering costume."}
         if target:
             if target not in extra:raise ValueError("unknown reference target")
+            if os.environ.get("FACE_RETRY_METHOD")=="original_conditioning":
+                # Generate an independent view from the actual illustration,
+                # rather than compounding errors in a prior synthetic frontal.
+                # Keep the same safety checker and discard flagged output.
+                extra={
+                    "bald_side":"Single orthographic game character head reference. Rotate the original adult character to a true left-facing side profile. Keep the original high-collar uniform fully covering the torso. A smooth hairless scalp, entire skull, one visible eye, ear, nose silhouette, jaw and neck. Same illustrated style and facial proportions. Gray studio background.",
+                    "bald_back":"Single orthographic rear-view game character head reference. Rotate the original adult character exactly 180 degrees. Smooth hairless scalp, entire back of skull, ears and neck above the original fully covering high-collar uniform. No face visible. Gray studio background.",
+                    "hair_side":"Single left-facing orthographic profile of the original illustrated adult character. Preserve silver braided hairstyle, face proportions, and original high-collar uniform. Show whole skull, hair silhouette and one eye. Plain gray studio background.",
+                    "hair_back":"Single exact rear view of the original illustrated adult character, preserve original silver braid, bun and loose locks and fully covering high-collar uniform. Whole head, hair and neck. No face visible. Plain gray studio background.",
+                    "closed_eyes":"Single straight-on reference of the same original adult illustrated character with both eyelids fully closed and relaxed, original hairstyle and fully covering high-collar uniform, mouth closed, gray background."
+                }
             tasks=[(target,extra[target])]
         # Resume a prior safe candidate without spending another 16 minutes
         # reproducing it. Validate source, model, digest and recorded screening.
@@ -89,6 +100,8 @@ def main():
                 audit["deferred_request"]=name;save();break
             t0=time.monotonic()
             input_path=(out/("hair_front.png" if name.startswith("hair_") else "bald_front.png")) if target else (out/"conditioning.png" if i==0 else accepted_front)
+            if target and os.environ.get("FACE_RETRY_METHOD")=="original_conditioning":input_path=out/"conditioning.png"
+            audit["reference_conditioning_method"]=os.environ.get("FACE_RETRY_METHOD","frontal_checkpoint")
             audit["active_request"]=name;audit["local_inference_calls"]+=1;save()
             with tempfile.TemporaryDirectory() as td:
                 tmp=Path(td)/"candidate.png"
@@ -115,7 +128,7 @@ def main():
                 if points is not None and not isinstance(points,str):
                     lp=out/(name+"_landmarks.json");lp.write_text(json.dumps({"landmarks":points.tolist()}));entry["landmarks_path"]=lp.name
                 dst=out/(name+".png");img.save(dst)
-                entry.update(status="CANDIDATE_ONLY",path=dst.name,sha256=sha(dst),safety_pass=True,identity_verified=False,prompt=prompt)
+                entry.update(status="CANDIDATE_ONLY",path=dst.name,sha256=sha(dst),safety_pass=True,identity_verified=False,prompt=prompt,conditioning_sha256=sha(input_path))
                 audit["cells"][name]=entry
                 if "landmarks_path" in entry:
                     lp=out/entry["landmarks_path"];ld=json.loads(lp.read_text());ld["source_sha256"]=entry["sha256"];lp.write_text(json.dumps(ld))
