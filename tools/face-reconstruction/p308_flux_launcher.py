@@ -17,7 +17,8 @@ def main():
         cid=valid_id(sys.argv[1]);src=resolve(cid,"generate")
         audit.update(character=cid,source=str(src),source_bytes=src.stat().st_size,stage="landmarks");save()
         tools=Path(__file__).resolve().parent
-        deadline=started+1800
+        deadline=min(started+1800,time.monotonic()+max(0,float(os.environ.get("FACE_DEADLINE_EPOCH",time.time()+1800))-time.time()))
+        if deadline-time.monotonic()<120:raise TimeoutError("shared production deadline exhausted before inference")
         os.environ["FACE_DEADLINE_MONOTONIC"]=str(deadline)
         subprocess.run([sys.executable,str(tools/"single_source_landmarks.py"),str(src),str(out/"intake")],check=True,timeout=120)
         audit["stage"]="flux_benchmark";save()
