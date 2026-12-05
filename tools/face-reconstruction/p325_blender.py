@@ -144,7 +144,7 @@ def main():
     for _,ob in candidates:
         ob.hide_set(False)
         for f in ob.data.polygons:f.use_smooth=True
-        mat=bpy.data.materials.new("Neutral clay");mat.diffuse_color=(.58,.55,.51,1);ob.data.materials.clear();ob.data.materials.append(mat)
+        clay_mat=bpy.data.materials.new("Neutral clay");clay_mat.diffuse_color=(.58,.55,.51,1);ob.data.materials.clear();ob.data.materials.append(clay_mat)
     sc=bpy.context.scene;sc.render.engine="BLENDER_WORKBENCH";sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA";sc.render.film_transparent=True
     sc.view_settings.view_transform="Standard";sc.render.resolution_percentage=100
     sc.display.shading.light="STUDIO";sc.display.shading.color_type="MATERIAL";sc.display.shading.show_shadows=False;sc.display.shading.show_cavity=False
@@ -233,6 +233,7 @@ def main():
         atlas.paste(tile,((j%3)*S,(j//3)*S))
         cal.append(c)
     texpath=texdir/"skin_projection.png";atlas.save(texpath);tex=bpy.data.images.load(str(texpath));tex.pack()
+    check(callable(mat),"material factory must remain callable")
     skin=mat("Lucia source skin",(.54,.38,.33),.67);node=skin.node_tree.nodes.new("ShaderNodeTexImage");node.image=tex;skin.node_tree.links.new(node.outputs["Color"],skin.node_tree.nodes["Principled BSDF"].inputs["Base Color"]);skin.node_tree.nodes.active=node
     head.data.materials.clear();head.data.materials.append(skin)
     uv=head.data.uv_layers.new(name="SourceUV")
@@ -296,6 +297,7 @@ def main():
             ob=sphere("tooth_"+row+str(i),(mx+t*mw*.77,my+.065+.10*t*t,mz+(.008 if row=="upper" else -.037)),(.009,.014,.016),enamel);parts.append(ob)
             if row=="lower":lower.append(ob)
     ob=sphere("tongue",(mx,my+.12,mz-.051),(mw*.56,.058,.016),tongue);parts.append(ob);lower.append(ob)
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"parts_checkpoint.blend"),compress=True)
     stage("parts_candidate")
     a["parts"]={"cut_faces":removed,"eyes":2,"eyelids":4,"teeth":28,"ear_detail":"outer ear from hull; inner topology unverified"}
     # Separate hair. Paths traced from source hair front image; native pixel coordinates
@@ -316,7 +318,7 @@ def main():
                 x=hx0+hscale*((1-t)*rootx+t*endx+side*12*math.sin(math.pi*t))
                 z=hz0-hscale*((1-t)*rooty+t*endy-10*math.sin(math.pi*t))
                 y=surface(x,z)-(.013+.045*math.sin(math.pi*t));pts.append((x,y,z))
-            hair.append(tube("front_hair_"+str(side)+"_"+str(i),pts,[.005+.017*math.sin(math.pi*j/27)**.5 for j in range(28)],hairm[i%4],6))
+            hair.append(tube("front_hair_"+str(side)+"_"+str(i),pts,[.005+.017*max(0.,math.sin(math.pi*j/27))**.5 for j in range(28)],hairm[i%4],6))
         for i in range(8):
             pts=[]
             for t in np.linspace(0,1,36):
@@ -333,7 +335,7 @@ def main():
     for i in range(64):
         angle=.9+i/63*(2*math.pi-1.8)
         pts=[rearpoint(angle*(.45+.55*t),1.94-.69*t,.022+.018*math.sin(math.pi*t)) for t in np.linspace(0,1,32)]
-        hair.append(tube("rear_hair_"+str(i),pts,[.005+.021*math.sin(math.pi*j/31)**.5 for j in range(32)],hairm[i%4],6))
+        hair.append(tube("rear_hair_"+str(i),pts,[.005+.021*max(0.,math.sin(math.pi*j/31))**.5 for j in range(32)],hairm[i%4],6))
     rear=np.array(rearpoint(math.pi,1.30,.065))
     for i in range(3):
         pts=[]
@@ -346,6 +348,7 @@ def main():
         zmax=max(v.co.z for v in ob.data.vertices);zmin=min(v.co.z for v in ob.data.vertices)
         for v,q in zip(ob.data.vertices,k.data):
             w=np.clip((zmax-v.co.z)/max(.001,zmax-zmin),0,1)**2;q.co.x+=.045*w;q.co.y+=.025*w
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"hair_checkpoint.blend"),compress=True)
     stage("hair_candidate")
     # Facial shape-key movements, with source-derived regional constraints and same-track jaw components.
     specs={}
