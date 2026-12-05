@@ -1,5 +1,6 @@
 """P320 trial geometry and morphs. Execute only inside Blender."""
 import bpy, math, json, sys
+import numpy as np
 from pathlib import Path
 from mathutils import Vector
 
@@ -17,7 +18,7 @@ def require(ok,msg):
 try:
     require(a["stages"].get("split")=="done","split not completed")
     a["blender_version"]=bpy.app.version_string
-    a["blender_method"]="six native silhouette profiles; approximate visual hull; procedural trial morphs (not calibrated expression reconstruction)"
+    a["blender_method"]="six native silhouettes, dense ring mesh, measured support correction, 2048px UV projection, procedural trial morphs; anatomy, hair and expression calibration incomplete"
     save()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     views=[("front",0),("left45",45),("left90",90),("back",180),
@@ -44,7 +45,7 @@ try:
 
     # Ring sections constrained by each orthographic silhouette.
     # Midpoint fit estimates cross-section center; intersection clips all 6 views.
-    N=96; R=100; verts=[]; faces=[]
+    N=192; R=180; verts=[]; faces=[]
     for j in range(R):
         u=(j+.5)/R
         limits=[interval(p,u) for p in profiles]
@@ -90,6 +91,93 @@ try:
     a["vertices"]=len(mesh.vertices); a["faces"]=len(mesh.polygons)
     stage("head_geometry")
 
+    # Measured profile correction. Keep the best mean support-error candidate.
+    coordinates=np.empty(len(mesh.vertices)*3,dtype=np.float32)
+    mesh.vertices.foreach_get("co",coordinates)
+    best=coordinates.reshape(R,N,3).copy()
+    targets=[np.array([interval(p,(j+.5)/R) for j in range(R)]) for p in profiles]
+    def scores(v):
+        result=[]
+        for p,target in zip(profiles,targets):
+            q=v[:,:,0]*p[0]+v[:,:,1]*p[1]
+            result.append(float(np.mean(np.abs(np.stack((q.min(1),q.max(1)),axis=1)-target))))
+        return result
+    before=scores(best); current=before; attempts=[]
+    for strength in (.10,.18,.27,.35,.42,.50):
+        candidate=best.copy()
+        avg=(np.roll(best,1,axis=1)+np.roll(best,-1,axis=1))/2
+        avg[1:-1]=(avg[1:-1]*2+best[:-2]+best[2:])/4
+        candidate[:,:,:2]+=(avg[:,:,:2]-best[:,:,:2])*strength
+        for p,target in zip(profiles,targets):
+            q=candidate[:,:,0]*p[0]+candidate[:,:,1]*p[1]
+            qmin=q.min(1); qmax=q.max(1)
+            desired=target[:,0,None]+(q-qmin[:,None])*(target[:,1]-target[:,0])[:,None]/np.maximum(qmax-qmin,1e-5)[:,None]
+            delta=(desired-q)*.12
+            candidate[:,:,0]+=delta*p[0]; candidate[:,:,1]+=delta*p[1]
+        err=scores(candidate); accepted=sum(err)<sum(current)
+        attempts.append({"strength":strength,"mean_support_error":err,"accepted":accepted})
+        if accepted: best=candidate; current=err
+    mesh.vertices.foreach_set("co",best.ravel()); mesh.update()
+    a["outline_refinement"]={"before":before,"after":current,"attempts":attempts,
+        "view_order":[n for n,t in views],"metric":"uncalibrated mean projected support error; not IoU or identity validation"}
+    stage("outline_refinement")
+
+    # Generate a real high-resolution UV projection inside Blender using the six native crops.
+    # Native image detail remains limited: this is weighted resampling, not AI super-resolution.
+    uv=mesh.uv_layers.new(name="P320_ring_uv")
+    for poly in mesh.polygons:
+        ids=[mesh.loops[k].vertex_index for k in poly.loop_indices]
+        cols=[i%N for i in ids]
+        seam=0 in cols and N-1 in cols and len(ids)==4
+        for k,i in zip(poly.loop_indices,ids):
+            uv.data[k].uv=(1.0 if seam and i%N==0 else (i%N)/N,(i//N+.5)/R)
+    uv.active_render=True
+    S=2048
+    atlas=np.empty((S,S,4),np.float32)
+    inputs=[]
+    for (name,_),p in zip(views,profiles):
+        im=bpy.data.images.load(str(OUT/"native"/("bald_"+name+".png")),check_existing=False)
+        w,h=im.size
+        data=np.empty(w*h*4,np.float32); im.pixels.foreach_get(data)
+        inputs.append((data.reshape(h,w,4),w,h,p))
+    u=(np.arange(S)+.5)*N/S
+    i=np.floor(u).astype(int)%N; i1=(i+1)%N; f=u-np.floor(u)
+    angle=2*np.pi*u/N
+    fallback=np.array([.64,.43,.34],np.float32)
+    for start in range(0,S,64):
+        stop=min(S,start+64)
+        row=np.clip((np.arange(start,stop)+.5)*R/S-.5,0,R-1)
+        j=np.floor(row).astype(int); j1=np.minimum(j+1,R-1); g=row-j
+        q0=best[j[:,None],i[None,:]]*(1-f[None,:,None])+best[j[:,None],i1[None,:]]*f[None,:,None]
+        q1=best[j1[:,None],i[None,:]]*(1-f[None,:,None])+best[j1[:,None],i1[None,:]]*f[None,:,None]
+        q=q0*(1-g[:,None,None])+q1*g[:,None,None]
+        rgb=np.zeros((stop-start,S,3),np.float32); weights=np.zeros((stop-start,S),np.float32)
+        for data,w,h,p in inputs:
+            c,s,rows,lo,hi,center=p
+            x=(q[:,:,0]*c+q[:,:,1]*s)*(hi-lo)/2+center
+            y=h-1-hi+(hi-lo)*q[:,:,2]/2
+            xx=np.clip(x,0,w-1.001); yy=np.clip(y,0,h-1.001)
+            ix=xx.astype(int); iy=yy.astype(int)
+            fx=(xx-ix)[:,:,None]; fy=(yy-iy)[:,:,None]
+            val=(data[iy,ix,:3]*(1-fx)+data[iy,ix+1,:3]*fx)*(1-fy)+(data[iy+1,ix,:3]*(1-fx)+data[iy+1,ix+1,:3]*fx)*fy
+            weight=np.maximum(0,np.cos(angle)*s-np.sin(angle)*c)**8
+            weight=weight[None,:]*((x>=0)&(x<w-1)&(y>=0)&(y<h-1))
+            rgb+=val*weight[:,:,None]; weights+=weight
+        atlas[start:stop,:,:3]=np.where(weights[:,:,None]>1e-6,rgb/np.maximum(weights[:,:,None],1e-6),fallback)
+        atlas[start:stop,:,3]=1
+    tex=bpy.data.images.new("P320_projected_skin_2048",width=S,height=S,alpha=False)
+    tex.pixels.foreach_set(atlas.ravel()); tex.update()
+    textures=OUT/"textures"; textures.mkdir(exist_ok=True)
+    tex.filepath_raw=str(textures/"skin_2048.png"); tex.file_format="PNG"; tex.save(); tex.pack()
+    require((textures/"skin_2048.png").stat().st_size>0,"UV atlas missing")
+    mat.use_nodes=True
+    node=mat.node_tree.nodes.new("ShaderNodeTexImage"); node.image=tex
+    mat.node_tree.links.new(node.outputs["Color"],mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
+    mat.node_tree.nodes.active=node
+    a["texture_projection"]={"size":[S,S],"native_detail_restored":False,"method":"six-view weighted UV projection in Blender"}
+    stage("texture_projection")
+
+
     # Provisional local geometric deformations; not a facial rig.
     # The expression cells are packed for direct visual comparison.
     morphs={
@@ -124,10 +212,10 @@ try:
     scene=bpy.context.scene
     scene.render.engine="BLENDER_WORKBENCH"
     scene.display.shading.light="STUDIO"
-    scene.display.shading.color_type="MATERIAL"
+    scene.display.shading.color_type="TEXTURE"
     scene.display.shading.show_shadows=True
     scene.display.shading.show_cavity=True
-    scene.render.resolution_x=320; scene.render.resolution_y=320
+    scene.render.resolution_x=512; scene.render.resolution_y=512
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="JPEG"
     scene.render.image_settings.quality=92
