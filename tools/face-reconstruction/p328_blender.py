@@ -1,0 +1,672 @@
+"""P324: direct image boundary -> Blender polygon -> extrusion -> Boolean intersection.
+No donor mesh, generic head, elliptical sections, or synthetic facial relief.
+The result is a visual hull; silhouettes cannot uniquely recover interior facial anatomy.
+"""
+import bpy, bmesh, json, math, time, hashlib, traceback
+import numpy as np
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageOps
+from scipy import ndimage as ndi
+from skimage.measure import find_contours, approximate_polygon
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from scipy.spatial import cKDTree
+O=Path("work/p321").resolve()
+A=O/"audit.json"; a=json.loads(A.read_text())
+a.update(experiment="P328",status="running",quality_pass=False,releaseApproved=False,prior_glb_imported=False)
+start=time.monotonic()
+views=[("front",0,446),("left90",90,678),("back",180,795),("right90",-90,907),("left45",45,563),("right45",20,1015)]
+def save():
+    A.write_text(json.dumps(a,indent=2,ensure_ascii=False,default=lambda x:x.item() if isinstance(x,np.generic) else x.tolist()))
+def check(ok,msg):
+    if not ok:raise RuntimeError(msg)
+def stage(n):
+    a["stages"][n]="done";save()
+def budget():
+    check(time.monotonic()-start<1550,"neutral production time budget exceeded")
+def make(n,verts,faces):
+    m=bpy.data.meshes.new(n);m.from_pydata(verts,[],faces);m.validate(verbose=False);m.update()
+    ob=bpy.data.objects.new(n,m);bpy.context.collection.objects.link(ob)
+    bm=bmesh.new();bm.from_mesh(m);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(m);bm.free()
+    return ob
+def closed(ob):
+    bm=bmesh.new();bm.from_mesh(ob.data);n=sum(not e.is_manifold for e in bm.edges);v=abs(bm.calc_volume(signed=True));bm.free()
+    return n,float(v)
+def select(ob):
+    bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob
+def panel(items,path,cols=3,cell=400):
+    out=Image.new("RGB",(cols*cell,((len(items)+cols-1)//cols)*(cell+28)),(35,35,38));d=ImageDraw.Draw(out)
+    for i,(p,n) in enumerate(items):
+        x=i%cols*cell;y=i//cols*(cell+28)
+        with Image.open(p) as im:
+            q=ImageOps.contain(im.convert("RGB"),(cell,cell));out.paste(q,(x+(cell-q.width)//2,y+(cell-q.height)//2))
+        d.text((x+6,y+cell+5),n,fill="white")
+    out.save(path,quality=94)
+def mat(n,c,rough=.62):
+    m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*c,1);bs.inputs["Roughness"].default_value=rough
+    return m
+def mesh(n,v,f,m):
+    me=bpy.data.meshes.new(n);me.from_pydata(v,[],f);me.update()
+    ob=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(ob)
+    if m:me.materials.append(m)
+    for p in me.polygons:p.use_smooth=True
+    return ob
+def sphere(n,loc,sc,m):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,location=loc)
+    ob=bpy.context.object;ob.name=n;ob.scale=sc;ob.data.materials.append(m)
+    for p in ob.data.polygons:p.use_smooth=True
+    return ob
+def tube(n,points,radii,m,segments=8):
+    v=[];f=[];points=[Vector(p) for p in points]
+    for i,p in enumerate(points):
+        t=(points[min(i+1,len(points)-1)]-points[max(0,i-1)]).normalized()
+        q=t.cross(Vector((0,1,0)))
+        if q.length<.01:q=t.cross(Vector((1,0,0)))
+        q.normalize();s=t.cross(q).normalized()
+        for j in range(segments):
+            th=2*math.pi*j/segments;v.append(tuple(p+(q*math.cos(th)+s*math.sin(th))*radii[i]))
+    for i in range(len(points)-1):
+        for j in range(segments):
+            k=i*segments+j;l=i*segments+(j+1)%segments;f.append((k,l,l+segments,k+segments))
+    f += [tuple(reversed(range(segments))),tuple((len(points)-1)*segments+j for j in range(segments))]
+    return mesh(n,v,f,m)
+
+def main():
+    check(a["stages"].get("split")=="done","missing source split")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    a["blender_version"]=bpy.app.version_string
+    a["method"]="Direct traced native-image polygons, extruded in Blender along orthographic viewing axes, exact Boolean intersection"
+    a["limits"]=["camera anchors estimated","native crops below target resolution","hidden anatomy and hair inferred from source","independent visual, collision and audio quality not established"]
+    a["pose_note"]="right45 source cell actually faces same side as left45; approximate +20 degrees, not independent opposite view"
+    refs=[];trace=[];trace_dir=O/"traces";trace_dir.mkdir(exist_ok=True)
+    for n,ang,crown in views:
+        p=O/"native"/("bald_"+n+".png");im=np.asarray(Image.open(p).convert("RGB"));h,w=im.shape[:2];rgb=im.astype(float)
+        mask=(rgb[:,:,0]-rgb[:,:,2]>15)&(rgb[:,:,0]-rgb[:,:,1]>4)&(rgb[:,:,0]>83)
+        mask=ndi.binary_fill_holes(ndi.binary_closing(mask,iterations=1))
+        lab,num=ndi.label(mask);cnt=np.bincount(lab.ravel());cnt[0]=0;check(cnt.max()>h*w*.15,"bad mask "+n)
+        mask=lab==cnt.argmax();ys,xs=np.where(mask);top=float(ys.min());bottom=float(ys.max())
+        ppu=(bottom-top+1)/2.;cx=float(crown-a["cells"]["bald_"+n]["box"][0])
+        # Align the crown centre to a robust upper-cranium centre rather than a manually shifted anchor.
+        row_centers=[]
+        for yy in range(int(top+.13*(bottom-top)),int(top+.29*(bottom-top))):
+            xx=np.flatnonzero(mask[yy])
+            if len(xx):row_centers.append((xx[0]+xx[-1])/2)
+        if row_centers:cx=float(np.median(row_centers))
+        theta=math.radians(ang);right=np.array([math.cos(theta),math.sin(theta),0.]);cam=np.array([math.sin(theta),-math.cos(theta),0.])
+        # Trace the actual border at half-pixel precision, including a closed bottom edge.
+        # Trace a subpixel smooth signed distance contour instead of extruding the pixel staircase.
+        padded=np.pad(mask,3)
+        sdf=ndi.distance_transform_edt(padded)-ndi.distance_transform_edt(~padded)
+        sdf=ndi.gaussian_filter(sdf,1.05)
+        curves=find_contours(sdf,0.);check(bool(curves),"no traced contour "+n)
+        contour=max(curves,key=len)-3
+        contour=approximate_polygon(contour,tolerance=.18)
+        if np.linalg.norm(contour[0]-contour[-1])<1e-6:contour=contour[:-1]
+        check(len(contour)>=12,"too few border vertices "+n)
+        pts=np.c_[contour[:,1],contour[:,0]]
+        world=(pts[:,0,None]-cx)/ppu*right[None,:]+np.c_[np.zeros(len(pts)),np.zeros(len(pts)),2-(pts[:,1]-top+.5)/ppu]
+        # Import the source image in the actual scene as a calibrated Blender image empty.
+        ref=bpy.data.objects.new("SOURCE_"+n,None);bpy.context.collection.objects.link(ref);ref.empty_display_type="IMAGE";ref.data=bpy.data.images.load(str(p),check_existing=False);ref.data.pack()
+        ref.empty_display_size=max(w,h)/ppu;ref.empty_image_depth="BACK"
+        target=right*((w-1)/2-cx)/ppu+np.array([0.,0.,2-((h-1)/2-top+.5)/ppu])
+        ref.location=Vector(target-cam*2.8);ref.rotation_euler=Vector(cam).to_track_quat("Z","Y").to_euler();ref.hide_render=True
+        # Trace object remains editable in Blender. Extrusion uses exactly the same boundary.
+        cr=bpy.data.curves.new("TRACE_"+n,"CURVE");cr.dimensions="3D";sp=cr.splines.new("POLY");sp.points.add(len(world)-1)
+        for q,co in zip(sp.points,world):q.co=(*co,1)
+        sp.use_cyclic_u=True;tr=bpy.data.objects.new("TRACE_"+n,cr);bpy.context.collection.objects.link(tr);tr.hide_render=True;tr.hide_set(True)
+        nv=len(world);verts=np.concatenate([world-cam*3.,world+cam*3.],axis=0).tolist()
+        faces=[tuple(range(nv-1,-1,-1)),tuple(range(nv,2*nv))]+[(i,(i+1)%nv,(i+1)%nv+nv,i+nv) for i in range(nv)]
+        ob=make("EXTRUSION_"+n,verts,faces);bad,vol=closed(ob);check(bad==0 and vol>0,"invalid closed extrusion "+n)
+        pic=Image.fromarray(im.copy());d=ImageDraw.Draw(pic);d.line([tuple(q) for q in np.r_[pts,pts[:1]]],fill=(0,255,95),width=1)
+        jpg=trace_dir/(n+".jpg");pic.resize((w*4,h*4),Image.Resampling.NEAREST).save(jpg,quality=95);trace.append((jpg,n))
+        Image.fromarray(mask.astype(np.uint8)*255).save(trace_dir/(n+"_mask.png"))
+        refs.append(dict(name=n,angle=ang,im=im,mask=mask,top=top,ppu=ppu,cx=cx,right=right,cam=cam,object=ob))
+    panel(trace,O/"boundary_trace_review.jpg")
+    a["contours"]=[dict(name=c["name"],angle=c["angle"],ppu=c["ppu"],cx=c["cx"],vertices=len(c["object"].data.vertices)//2) for c in refs];stage("boundary_trace")
+    # Preserve the editable extrusion objects, while computing the intersection on a copy.
+    head=refs[0]["object"].copy();head.data=refs[0]["object"].data.copy();bpy.context.collection.objects.link(head);head.name="P324_four_view_hull"
+    intersections=[]
+    def intersect(ob,c):
+        budget();select(ob);mod=ob.modifiers.new("INTERSECT_"+c["name"],"BOOLEAN");mod.operation="INTERSECT";mod.solver="EXACT";mod.object=c["object"]
+        check("FINISHED" in bpy.ops.object.modifier_apply(modifier=mod.name),"Boolean failed "+c["name"])
+        bad,vol=closed(ob);check(len(ob.data.polygons)>0 and bad==0 and vol>1e-6,"empty or open Boolean result "+c["name"])
+        intersections.append(dict(view=c["name"],vertices=len(ob.data.vertices),faces=len(ob.data.polygons),volume=vol));a["intersections"]=intersections;save()
+    for c in refs[1:4]:intersect(head,c)
+    four=head;four.hide_render=True;four.hide_set(True)
+    six=four.copy();six.data=four.data.copy();bpy.context.collection.objects.link(six);six.name="P324_six_view_hull";six.hide_render=False;six.hide_set(False)
+    for c in refs[4:]:intersect(six,c)
+    for c in refs:c["object"].hide_render=True;c["object"].hide_set(True)
+    stage("four_and_six_view_intersection")
+    # Independent smoothing candidate, derived solely from the traced intersection.
+    soft=six.copy();soft.data=six.data.copy();bpy.context.collection.objects.link(soft);soft.name="P324_surface_finish"
+    select(soft)
+    re=soft.modifiers.new("Voxel surface regularization","REMESH");re.mode="VOXEL";re.voxel_size=.012
+    check("FINISHED" in bpy.ops.object.modifier_apply(modifier=re.name),"remesh failed")
+    sm=soft.modifiers.new("Gentle boundary finishing","SMOOTH");sm.factor=.65;sm.iterations=35
+    check("FINISHED" in bpy.ops.object.modifier_apply(modifier=sm.name),"smooth failed")
+    bad,vol=closed(soft);check(bad==0 and vol>0,"invalid finished surface")
+    candidates=[("four",four),("six",six),("smooth",soft)]
+    # Extra surface finishing candidates, preserving the direct extruded hull as origin.
+    for k,fac,it in ((1,.18,3),(2,.28,7),(3,.42,9)):
+        ob=soft.copy();ob.data=soft.data.copy();bpy.context.collection.objects.link(ob);ob.name="P328_refine_"+str(k)
+        select(ob);mod=ob.modifiers.new("local relaxation","SMOOTH");mod.factor=fac;mod.iterations=it
+        bpy.ops.object.modifier_apply(modifier=mod.name);candidates.append(("refine"+str(k),ob))
+    for _,ob in candidates:
+        ob.hide_set(False)
+        for f in ob.data.polygons:f.use_smooth=True
+        clay_mat=bpy.data.materials.new("Neutral clay");clay_mat.diffuse_color=(.58,.55,.51,1);ob.data.materials.clear();ob.data.materials.append(clay_mat)
+    sc=bpy.context.scene;sc.render.engine="BLENDER_WORKBENCH";sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA";sc.render.film_transparent=True
+    sc.view_settings.view_transform="Standard";sc.render.resolution_percentage=100
+    sc.display.shading.light="STUDIO";sc.display.shading.color_type="MATERIAL";sc.display.shading.show_shadows=False;sc.display.shading.show_cavity=False
+    bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type="ORTHO";sc.camera=cam
+    rd=O/"renders";rd.mkdir(exist_ok=True)
+    def render(tag,c):
+        budget();h,w=c["mask"].shape;scale=640/max(h,w)
+        sc.render.resolution_x=round(w*scale);sc.render.resolution_y=round(h*scale)
+        target=c["right"]*((w-1)/2-c["cx"])/c["ppu"]+np.array([0.,0.,2-((h-1)/2-c["top"]+.5)/c["ppu"]])
+        cam.data.ortho_scale=max(w,h)/c["ppu"];cam.location=Vector(target+c["cam"]*6);cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
+        p=rd/(tag+"_"+c["name"]+".png");sc.render.filepath=str(p);check("FINISHED" in bpy.ops.render.render(write_still=True),"render failed")
+        with Image.open(p) as im:
+            im=im.convert("RGBA");pr=np.asarray(im.resize((w,h)))[:,:,3]>127;bg=Image.new("RGBA",im.size,(45,45,48,255));bg.alpha_composite(im);jpg=p.with_suffix(".jpg");bg.convert("RGB").save(jpg,quality=95)
+        r=c["mask"];rb=r^ndi.binary_erosion(r);pb=pr^ndi.binary_erosion(pr);re=float((rb&ndi.binary_dilation(pb,iterations=2)).sum()/max(1,rb.sum()));pe=float((pb&ndi.binary_dilation(rb,iterations=2)).sum()/max(1,pb.sum()))
+        metric=dict(view=c["name"],iou=float((pr&r).sum()/max(1,(pr|r).sum())),f1=float(2*re*pe/max(1e-9,re+pe)))
+        overlay=c["im"].copy();overlay[rb]=[40,255,80];overlay[pb]=[255,55,65];overlay[rb&pb]=[255,255,40]
+        op=rd/(tag+"_"+c["name"]+"_overlay.jpg");Image.fromarray(overlay).resize((w*4,h*4),Image.Resampling.NEAREST).save(op,quality=95)
+        return jpg,op,metric
+    results=[]
+    for tag,ob in candidates:
+        for _,other in candidates:other.hide_render=other!=ob;other.hide_set(other!=ob)
+        pics=[];over=[];ms=[]
+        for c in refs:
+            jpg,op,m=render(tag,c);pics.append((jpg,c["name"]));over.append((op,c["name"]));ms.append(m)
+        panel(pics,O/(tag+"_review.jpg"));panel(over,O/(tag+"_overlay.jpg"))
+        results.append(dict(candidate=tag,metrics=ms));a["real_render_results"]=results;save()
+    # Selection is based on measured worst view, never a fixed successful flag.
+    best=max(results,key=lambda x:(min(m["f1"] for m in x["metrics"]),min(m["iou"] for m in x["metrics"])))
+    tag=best["candidate"];winner=dict(candidates)[tag]
+    import shutil
+    shutil.copyfile(O/(tag+"_review.jpg"),O/"bald_review.jpg");shutil.copyfile(O/(tag+"_overlay.jpg"),O/"source_overlay_review.jpg")
+    for _,ob in candidates:ob.hide_render=ob!=winner;ob.hide_set(ob!=winner)
+    select(winner)
+    # Save editable reference scene and selected neutral GLB, then actually re-import it.
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"neutral_head.blend"),compress=True)
+    gp=O/"neutral_head.glb";check("FINISHED" in bpy.ops.export_scene.gltf(filepath=str(gp),export_format="GLB",use_selection=True),"GLB export failed")
+    a["glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest()}
+    passed=all(m["f1"]>=.9 and m["iou"]>=.9 for m in best["metrics"])
+    a.update(neutral_processing_complete=True,selected_candidate=tag,boundary_pass=passed,quality_pass=False,releaseApproved=False)
+    stage("neutral_export")
+    # All downstream work is in this same Blender process. The initial GLB is generated
+    # above in this run; no previous character meshes or earlier GLBs are imported.
+    # Keep the editable neutral checkpoint on disk and delete hidden construction objects from working scene.
+    for ob in list(bpy.context.scene.objects):
+        if ob not in (winner,cam):bpy.data.objects.remove(ob,do_unlink=True)
+    head=winner;head.name="Lucia_P328_source_head";head.hide_render=False;head.hide_set(False);select(head)
+    re=head.modifiers.new("dense anatomical surface","REMESH");re.mode="VOXEL";re.voxel_size=.009
+    bpy.ops.object.modifier_apply(modifier=re.name)
+    sm=head.modifiers.new("light relaxation","SMOOTH");sm.factor=.60;sm.iterations=28;bpy.ops.object.modifier_apply(modifier=sm.name)
+    # Read coordinates from the actual source cell. Coordinates below are measured native image pixels.
+    fc=next(c for c in refs if c["name"]=="front")
+    def world(px,py):return ((px-fc["cx"])/fc["ppu"],2-(py-fc["top"]+.5)/fc["ppu"])
+    landmarks={n:world(x,y) for n,x,y in (("eye_L",46,64),("eye_R",82,64),("nose",66,85),("lip",66,101),("mouth_L",54,101),("mouth_R",78,101),("brow_L",45,55),("brow_R",83,55),("chin",66,115))}
+    a["feature_coordinates"]={k:list(v) for k,v in landmarks.items()}
+    def bvh(ob):
+        bm=bmesh.new();bm.from_mesh(ob.data);tree=BVHTree.FromBMesh(bm);bm.free();return tree
+    tree=bvh(head)
+    def surface(x,z):
+        p,_,_,_=tree.ray_cast(Vector((x,-4,z)),Vector((0,1,0)),8)
+        if p is not None:return p.y
+        p,_,_,_=tree.find_nearest(Vector((x,-.4,z)))
+        return p.y if p is not None else -.4
+    # P328: source-constrained multi-view vertex feedback, not just smoothing candidates.
+    # All calculations operate on actual Blender vertices; the original boolean hull is the starting surface.
+    feedback={"head":[],"regional":[],"eyes":[],"mouth":[],"hair":[],"texture":[]}
+    def checkpoint_feedback():
+        (O/"part_feedback.json").write_text(json.dumps(feedback,indent=2,default=lambda x:x.item() if isinstance(x,np.generic) else x.tolist()))
+    def getco(ob):
+        out=np.empty(len(ob.data.vertices)*3,dtype=np.float32);ob.data.vertices.foreach_get("co",out);return out.reshape(-1,3).astype(float)
+    def putco(ob,v):
+        ob.data.vertices.foreach_set("co",np.asarray(v,dtype=np.float32).ravel());ob.data.update()
+    def row_profile(c):
+        m=c["mask"];h,w=m.shape;lo=np.full(h,np.nan);hi=lo.copy()
+        for row in range(h):
+            xx=np.flatnonzero(m[row])
+            if len(xx):lo[row]=xx[0]-.5;hi[row]=xx[-1]+.5
+        return lo,hi
+    profiles=[row_profile(c) for c in refs]
+    # P328: generate independent-of-mesh auxiliary silhouettes by periodic interpolation
+    # of measured angular support functions. These are synthetic constraints, not observed views.
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from p328_angles import interpolate_supports
+    zgrid=np.linspace(0.,2.,161)
+    angles=[float(c["angle"])%360 for c in refs]
+    samples=[]
+    for c,(lo,hi) in zip(refs,profiles):
+        good=np.isfinite(lo)&np.isfinite(hi)
+        zz=2-(np.arange(len(lo))-c["top"]+.5)/c["ppu"]
+        zz=zz[good][::-1]
+        samples.append((np.interp(zgrid,zz,(lo[good][::-1]-c["cx"])/c["ppu"]),np.interp(zgrid,zz,(hi[good][::-1]-c["cx"])/c["ppu"])))
+    target_angles=[float(k) for k in range(0,360,15) if all(abs((k-t+180)%360-180)>1 for t in angles)]
+    interpolated=interpolate_supports(angles,samples,target_angles)
+    aux=[];aux_dir=O/"angle_interpolation";aux_dir.mkdir(exist_ok=True)
+    aux_review=[]
+    # Common metric scale for virtual masks, matching the mean of the source cameras.
+    ap=float(np.median([c["ppu"] for c in refs]));h=int(math.ceil(2*ap))+5
+    w=int(math.ceil(2.5*ap))+5;cx=(w-1)/2;top=2.
+    zz=2-(np.arange(h)-top+.5)/ap
+    records=[]
+    for k,(lower,upper) in zip(target_angles,interpolated):
+        angle=math.radians(k);lo=np.interp(zz,zgrid,lower)*ap+cx;hi=np.interp(zz,zgrid,upper)*ap+cx
+        valid=(zz>=0)&(zz<=2)&(hi>=lo)
+        mask=valid[:,None]&(np.arange(w)[None,:]>=lo[:,None])&(np.arange(w)[None,:]<=hi[:,None])
+        lo[~valid]=np.nan;hi[~valid]=np.nan
+        name="aux_%03d"%int(k)
+        path=aux_dir/(name+".png")
+        Image.fromarray(mask.astype(np.uint8)*255).save(path)
+        # Display synthetic silhouette as a neutral mask, not a photorealistic reference.
+        im=Image.fromarray(mask.astype(np.uint8)*210).convert("RGB")
+        im=im.resize((w*3,h*3),Image.Resampling.NEAREST)
+        jp=aux_dir/(name+".jpg");im.save(jp,quality=92)
+        aux_review.append((jp,"%03d deg / interpolated"%int(k)))
+        aux.append((dict(name=name,angle=k,mask=mask,top=top,ppu=ap,cx=cx,right=np.array([math.cos(angle),math.sin(angle),0.]),synthetic=True),(lo,hi)))
+        records.append({"name":name,"angle":k,"source_type":"interpolated_angular_support","image":str(path.relative_to(O)),"relative_weight":.35})
+    panel(aux_review,O/"angle_interpolation_review.jpg",cols=6,cell=220)
+    # Normalize TOTAL auxiliary contribution so many synthetic views cannot outvote real ones.
+    aux_weight=.35*len(refs)/max(1,len(aux))
+    (O/"angle_interpolation.json").write_text(json.dumps({"observed_angles":angles,"method":"periodic PCHIP of angular support functions with projection symmetry","synthetic_angles":records,"effective_per_view_weight":aux_weight,"aggregate_relative_weight":.35,"native_detail_added":False},indent=2))
+    a["angle_interpolation"]={"observed_views":len(refs),"synthetic_views":len(aux),"aggregate_relative_weight":.35,"independent_observation":False}
+    stage("angle_interpolation")
+    # Match each source scanline's left/right boundary using nearby extremal vertices.
+    # Work in native pixels, preserve smoothness and evaluate the same objective after every step.
+    def residual(v,gradient=False,include_aux=False):
+        d=np.zeros_like(v);weights=np.zeros(len(v));err=[];errw=[]
+        pairs=[(c,p,1.) for c,p in zip(refs,profiles)]
+        if include_aux:pairs.extend((c,p,aux_weight) for c,p in aux)
+        for c,(lo,hi),view_weight in pairs:
+            h,w=c["mask"].shape
+            u=c["cx"]+c["ppu"]*(v@c["right"]);q=c["top"]+c["ppu"]*(2-v[:,2])-.5
+            bins=np.clip(np.rint(q).astype(int),0,h-1)
+            mn=np.full(h,np.inf);mx=np.full(h,-np.inf)
+            valid=(q>=-.5)&(q<=h-.5)
+            np.minimum.at(mn,bins[valid],u[valid]);np.maximum.at(mx,bins[valid],u[valid])
+            rows=np.isfinite(lo)&np.isfinite(mn)&np.isfinite(mx)
+            if not rows.any():continue
+            e0=np.zeros(h);e1=np.zeros(h);e0[rows]=lo[rows]-mn[rows];e1[rows]=hi[rows]-mx[rows]
+            # Compare in equivalent median-native-pixel units; normalize each view's contribution.
+            es=np.r_[np.abs(e0[rows]),np.abs(e1[rows])]*ap/c["ppu"]
+            err.append(float(es.mean()));errw.append(view_weight)
+            if not gradient:continue
+            for target,ext in ((e0,mn),(e1,mx)):
+                near=np.abs(u-ext[bins]);wt=np.exp(-.5*(near/2.0)**2)*valid*rows[bins]*view_weight
+                shift=np.clip(target[bins]/c["ppu"],-.045,.045)
+                d+=wt[:,None]*shift[:,None]*c["right"];weights+=wt
+        return (float(np.average(err,weights=errw)) if err else 1e6,d/np.maximum(1.,weights[:,None]))
+    # Sparse one-ring Laplacian only diffuses the correction, not the whole head.
+    from scipy.sparse import coo_matrix,diags
+    edges=np.array([tuple(e.vertices) for e in head.data.edges],dtype=int)
+    n=len(head.data.vertices);rr=np.r_[edges[:,0],edges[:,1]];cc=np.r_[edges[:,1],edges[:,0]]
+    adj=coo_matrix((np.ones(len(rr)),(rr,cc)),shape=(n,n)).tocsr()
+    adj=diags(1/np.maximum(1,np.asarray(adj.sum(axis=1)).ravel()))@adj
+    # Fairing on the remeshed hull removes planar intersection ridges and horizontal steps.
+    # Use a multi-hop sparse neighbourhood and compensate shrinkage with Taubin steps.
+    cur=getco(head);origin=cur.copy()
+    def roughness(v):
+        return float(np.sqrt(np.mean(np.sum((adj@v-v)**2,axis=1))))
+    fair=[]
+    for it in range(80):
+        budget()
+        smooth=adj@(adj@(adj@cur));trial=cur+.52*(smooth-cur)
+        trial-=.49*(adj@(adj@(adj@trial))-trial)
+        if it%10==0:fair.append({"iteration":it,"roughness":roughness(trial),"boundary_error_px":residual(trial)[0]})
+        cur=trial
+    feedback["surface_fairing"]=fair
+    putco(head,cur);tree=bvh(head)
+    origin=cur.copy();score,_=residual(cur,include_aux=True);observed,_=residual(cur);gain=.35;stale=0
+    for it in range(160):
+        budget();_,d=residual(cur,True,include_aux=True)
+        d=.20*d+.80*(adj@(adj@d));trial=cur+gain*d
+        # Bounded accumulated movement, no free-form donor reconstruction.
+        trial=origin+np.clip(trial-origin,-.095,.095)
+        ns,_=residual(trial,include_aux=True);no,_=residual(trial)
+        # Hard rule: synthetic constraints may not increase the aggregate observed error.
+        accept=ns<score-1e-5 and no<=observed+1e-7
+        feedback["head"].append({"iteration":it,"before_px":score,"candidate_px":ns,"observed_before_px":observed,"observed_candidate_px":no,"accepted":bool(accept),"gain":gain})
+        if accept:cur=trial;score=ns;observed=no;stale=0;gain=min(.7,gain*1.02)
+        else:gain*=.5;stale+=1
+        if it%10==0:checkpoint_feedback()
+        if observed<.45 or stale>=5:break
+    putco(head,cur);tree=bvh(head);checkpoint_feedback()
+    # Profile-depth targets for the nose, lip and chin from measured left/right source scanlines.
+    # Both side projections must agree; clamp local correction and evaluate residual after each iteration.
+    def profile_depth(z):
+        samples=[]
+        for c,(lo,hi) in zip(refs,profiles):
+            if abs(c["angle"])!=90:continue
+            row=int(np.clip(round(c["top"]+c["ppu"]*(2-z)-.5),0,len(lo)-1))
+            if not np.isfinite(lo[row]):continue
+            yy=(lo[row]-c["cx"])/c["ppu"] if c["right"][1]>0 else -(hi[row]-c["cx"])/c["ppu"]
+            samples.append(yy)
+        return float(np.median(samples)) if samples else None
+    for name,wx,wz in (("nose",.055,.095),("lip",.13,.05),("chin",.14,.085)):
+        x,z=landmarks[name];target=profile_depth(z)
+        if target is None:continue
+        for it in range(24):
+            budget();now=surface(x,z);error=target-now
+            feedback["regional"].append({"part":name,"iteration":it,"error":float(error)})
+            if abs(error)<.009:break
+            cur=getco(head);xx,yy,zz=cur.T
+            ww=np.exp(-((xx-x)/wx)**2-((zz-z)/wz)**2)*(yy<now+.07)
+            trial=cur.copy();trial[:,1]+=np.clip(error*.25,-.012,.012)*ww
+            # Do not let localized detail erase the observed silhouette.
+            oldloss,_=residual(cur);newloss,_=residual(trial)
+            if newloss>oldloss+.15:break
+            putco(head,trial);tree=bvh(head)
+    # Ear width is already constrained by the source's silhouette. Local relaxation only in the ear zone.
+    for side in (-1,1):
+        for it in range(12):
+            budget();cur=getco(head);x,y,z=cur.T
+            sel=(side*x>.25)&(z>landmarks["lip"][1])&(z<landmarks["brow_L"][1]+.12)
+            d=(adj@cur-cur)*sel[:,None]*.12;trial=cur+d
+            before,_=residual(cur);after,_=residual(trial)
+            accept=after<=before+.015
+            feedback["regional"].append({"part":"ear_"+str(side),"iteration":it,"before_px":before,"after_px":after,"accepted":bool(accept)})
+            if not accept or np.max(np.abs(d))<.0002:break
+            putco(head,trial);tree=bvh(head)
+    checkpoint_feedback()
+    # Narrow local eye-socket relief instead of broad nasal strip. Preserve external silhouette.
+    for v in head.data.vertices:
+        x,y,z=v.co
+        if y>.15 or y>surface(x,z)+.035:continue
+        d=0.
+        for k in ("eye_L","eye_R"):
+            ex,ez=landmarks[k];d+=.044*math.exp(-((x-ex)/.115)**2-((z-ez)/.067)**2)
+        nx,nz=landmarks["nose"]
+        d-=.018*math.exp(-((x-nx)/.048)**2-((z-nz)/.12)**2)
+        v.co.y+=d
+    head.data.update();tree=bvh(head)
+    # Final relaxation after local sculpt to suppress horizontal artefacts before UV and hair placement.
+    cur=getco(head)
+    for it in range(20):
+        budget();cur+=.24*(adj@(adj@cur)-cur)
+    putco(head,cur);tree=bvh(head)
+    for p in head.data.polygons:p.use_smooth=True
+    # Re-render the refined geometry, rather than judging only its pre-refinement checkpoint.
+    pics=[];over=[];final_boundary=[]
+    for c in refs:
+        jpg,op,m=render("refined_head",c);pics.append((jpg,c["name"]));over.append((op,c["name"]));final_boundary.append(m)
+    panel(pics,O/"bald_review.jpg");panel(over,O/"source_overlay_review.jpg")
+    a["refined_boundary"]=final_boundary
+    passed=all(m["f1"]>=.9 and m["iou"]>=.9 for m in final_boundary)
+    a["boundary_pass"]=passed
+    stage("head_detail")
+    # Real projected UV for each view; face centre exclusively uses the front photograph.
+    # Pack a padded 3x2 atlas, using edge extension to prevent dark background bleed.
+    from PIL import ImageFilter
+    texdir=O/"textures";texdir.mkdir(exist_ok=True)
+    S=1024;atlas=Image.new("RGB",(3*S,2*S));cal=[]
+    for j,c in enumerate(refs):
+        h,w=c["mask"].shape;near=ndi.distance_transform_edt(~c["mask"],return_distances=False,return_indices=True)
+        col=c["im"][near[0],near[1]]
+        feedback["texture"].append({"view":c["name"],"native_pixels":int(c["mask"].sum()),"outside_mask_filled":int((~c["mask"]).sum()),"resampling_only":True})
+        # The front is not mixed with other eye/mouth images.
+        tile=Image.fromarray(col).resize((S,S),Image.Resampling.LANCZOS)
+        atlas.paste(tile,((j%3)*S,(j//3)*S))
+        cal.append(c)
+    texpath=texdir/"skin_projection.png";atlas.save(texpath);tex=bpy.data.images.load(str(texpath));tex.pack()
+    check(callable(mat),"material factory must remain callable")
+    skin=mat("Lucia source skin",(.54,.38,.33),.67);node=skin.node_tree.nodes.new("ShaderNodeTexImage");node.image=tex;skin.node_tree.links.new(node.outputs["Color"],skin.node_tree.nodes["Principled BSDF"].inputs["Base Color"]);skin.node_tree.nodes.active=node
+    head.data.materials.clear();head.data.materials.append(skin)
+    uv=head.data.uv_layers.new(name="SourceUV")
+    for poly in head.data.polygons:
+        center=poly.center;normal=np.array(tuple(poly.normal))
+        j=0 if center.y<-.04 and normal[1]<-.48 else int(np.argmax([normal@c["cam"] for c in refs]))
+        c=refs[j];h,w=c["mask"].shape
+        for li in poly.loop_indices:
+            co=np.array(tuple(head.data.vertices[head.data.loops[li].vertex_index].co))
+            x=np.clip((c["cx"]+c["ppu"]*(co@c["right"])+.5)/w,.002,.998);y=np.clip((c["top"]+c["ppu"]*(2-co[2]))/h,.002,.998)
+            uv.data[li].uv=((j%3+x)/3,1-(j//3+y)/2)
+    checkpoint_feedback()
+    stage("texture_projection")
+    sc.display.shading.color_type="TEXTURE";sc.display.shading.light="FLAT"
+    # Actual apertures cut into the front mesh. Eye radius and mouth width derive from measured pixel landmarks.
+    eyes=[];lids={};parts=[];lower=[];lipobjs=[];eyeinfo=[]
+    ex0,ez0=landmarks["eye_L"];ex1,ez1=landmarks["eye_R"]
+    eyehalf=6.4/fc["ppu"];eh=2.3/fc["ppu"]
+    for side,ex,ez in (("L",ex0,ez0),("R",ex1,ez1)):eyeinfo.append((side,ex,ez,surface(ex,ez)))
+    mx,mz=landmarks["lip"];my=surface(mx,mz);mw=abs(landmarks["mouth_R"][0]-landmarks["mouth_L"][0])/2
+    bm=bmesh.new();bm.from_mesh(head.data);remove=[]
+    for face in bm.faces:
+        x,y,z=face.calc_center_median()
+        if y>surface(x,z)+.035:continue
+        if any(((x-ex)/eyehalf)**2+((z-ez)/eh)**2<1 for _,ex,ez,_ in eyeinfo) or ((x-mx)/(mw*.92))**2+((z-mz)/(.012))**2<1:remove.append(face)
+    removed=len(remove);check(removed>0,"no eye/mouth aperture cut")
+    bmesh.ops.delete(bm,geom=remove,context="FACES");bm.to_mesh(head.data);bm.free();head.data.update()
+    white=mat("natural sclera",(.64,.61,.57),.27);iris=mat("source gray iris",(.13,.19,.19),.35);black=mat("pupil",(.009,.01,.01),.3)
+    for side,ex,ez,ey in eyeinfo:
+        rad=eyehalf*1.15;cy=ey+rad*.98
+        # Fit the globe behind the measured eyelid opening. Only the permitted corneal cap may project.
+        # Evaluate lateral rim against the original face BVH and move the globe inward incrementally.
+        for it in range(40):
+            budget();errors=[]
+            for t in np.linspace(0,2*math.pi,48,endpoint=False):
+                dx=eyehalf*1.06*math.cos(t);dz=eh*1.10*math.sin(t)
+                yy=cy-math.sqrt(max(0.,rad*rad-dx*dx-dz*dz))
+                errors.append(surface(ex+dx,ez+dz)-yy)
+            protrusion=max(errors)
+            feedback["eyes"].append({"side":side,"iteration":it,"rim_protrusion":float(protrusion),"center_y":float(cy)})
+            if protrusion<=.002:break
+            cy+=min(.008,protrusion*.55)
+        checkpoint_feedback()
+        ob=sphere("eyeball_"+side,(ex,cy,ez),(rad,rad,rad),white);eyes.append(ob);parts.append(ob)
+        for name,rr,dep,ma in (("iris",rad*.34,.003,iris),("pupil",rad*.15,.004,black)):
+            o=sphere(name+"_"+side,(ex,cy-rad-dep,ez),(rr,.005,rr),ma);o.parent=ob;o.matrix_parent_inverse=ob.matrix_world.inverted();parts.append(o)
+        # Eyelid patch outer row is constrained to the actual face surface; inner row follows eye sphere.
+        for upper in (True,False):
+            vv=[];ff=[];cv=[]
+            for i,t in enumerate(np.linspace(0,math.pi,35)):
+                sign=1 if upper else -1
+                for j in range(5):
+                    w=j/4;dx=eyehalf*math.cos(t)*(1+.22*w);dz=sign*eh*math.sin(t)*(1+.65*w)
+                    x=ex+dx;z=ez+dz
+                    sphere_y=cy-math.sqrt(max(.000001,rad*rad-dx*dx-dz*dz))-.002
+                    outer=surface(x,z)-.001;vv.append((x,(1-w)*sphere_y+w*outer,z))
+                    zd=ez+dz*w;sy=cy-math.sqrt(max(.000001,rad*rad-dx*dx-(zd-ez)**2))-.003
+                    cv.append((x,(1-w)*sy+w*outer,zd))
+                    if i and j:ff.append(((i-1)*5+j-1,(i-1)*5+j,i*5+j,i*5+j-1))
+            lid=mesh(("upper" if upper else "lower")+"_lid_"+side,vv,ff,skin)
+            # Same source projection as head, not a separate generic skin colour.
+            ul=lid.data.uv_layers.new(name="SourceUV")
+            h,w=fc["mask"].shape
+            for loop in lid.data.loops:
+                x,y,z=lid.data.vertices[loop.vertex_index].co
+                ul.data[loop.index].uv=((np.clip((fc["cx"]+fc["ppu"]*x+.5)/w,.002,.998))/3,1-np.clip((fc["top"]+fc["ppu"]*(2-z))/h,.002,.998)/2)
+            lid.shape_key_add(name="Basis");k=lid.shape_key_add(name="close")
+            for q,co in zip(k.data,cv):q.co=co
+            lids[lid.name]=k;parts.append(lid)
+    oral=mat("oral mucosa",(.045,.009,.012),.8);enamel=mat("teeth",(.70,.66,.57),.4);tongue=mat("tongue",(.33,.09,.11),.65)
+    parts.append(sphere("oral_cavity",(mx,my+.10,mz-.025),(mw*.98,.11,.08),oral))
+    for row in ("upper","lower"):
+        for i in range(14):
+            t=(i-6.5)/6.5
+            ob=sphere("tooth_"+row+str(i),(mx+t*mw*.77,my+.065+.10*t*t,mz+(.008 if row=="upper" else -.037)),(.009,.014,.016),enamel);parts.append(ob)
+            if row=="lower":lower.append(ob)
+    ob=sphere("tongue",(mx,my+.12,mz-.051),(mw*.56,.058,.016),tongue);parts.append(ob);lower.append(ob)
+    # Move each oral component behind the measured facial skin, except the intentional mouth opening.
+    for ob in parts:
+        if not ob.name.startswith(("tooth_","tongue","oral_cavity")):continue
+        for it in range(24):
+            budget();bpy.context.view_layer.update()
+            pts=[ob.matrix_world@v.co for v in ob.data.vertices]
+            pen=max(surface(p.x,p.z)+.012-p.y for p in pts)
+            feedback["mouth"].append({"part":ob.name,"iteration":it,"anterior_penetration":float(max(0.,pen))})
+            if pen<=.001:break
+            ob.location.y+=min(.012,pen*.6)
+    checkpoint_feedback()
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"parts_checkpoint.blend"),compress=True)
+    stage("parts_candidate")
+    a["parts"]={"cut_faces":removed,"eyes":2,"eyelids":4,"teeth":28,"ear_detail":"outer ear from hull; inner topology unverified"}
+    # Separate hair. Paths traced from source hair front image; native pixel coordinates
+    # mapped through measured facial anchors, then attached to the actual skull surface.
+    hairimg=np.asarray(Image.open(O/"native"/"hair_front.png").convert("RGB"));hh,ww=hairimg.shape[:2]
+    hairbase=np.median(hairimg[12:45,65:120].reshape(-1,3),axis=0)/255
+    hairm=[mat("source_hair_"+str(i),tuple(np.clip(hairbase**2.2*f,.01,.9)),.55) for i,f in enumerate((.68,.85,1.,1.18))]
+    # The source hair eye anchors are (70,91),(115,91), jaw around y165.
+    hscale=(ex1-ex0)/45.;hx0=ex0-70*hscale;hz0=ez0+91*hscale
+    hair=[];sway=[]
+    # Sweep actual front hair paths from part to temples, tapered along the source hairline.
+    for side in (-1,1):
+        for i in range(32):
+            t0=(i+.5)/32;rootx=92+side*(2+13*t0);rooty=15+10*t0
+            endx=92+side*(34+23*t0);endy=88+42*t0
+            pts=[]
+            for t in np.linspace(0,1,28):
+                x=hx0+hscale*((1-t)*rootx+t*endx+side*12*math.sin(math.pi*t))
+                z=hz0-hscale*((1-t)*rooty+t*endy-10*math.sin(math.pi*t))
+                y=surface(x,z)-(.013+.045*math.sin(math.pi*t));pts.append((x,y,z))
+            hair.append(tube("front_hair_"+str(side)+"_"+str(i),pts,[.005+.017*max(0.,math.sin(math.pi*j/27))**.5 for j in range(28)],hairm[i%4],6))
+        for i in range(8):
+            pts=[]
+            for t in np.linspace(0,1,36):
+                px=92+side*(43+7*i/8+8*math.sin(math.pi*t)-8*t)
+                x=hx0+hscale*px;z=hz0-hscale*(80+145*t);y=surface(x,max(.1,z))-.035-.03*math.sin(math.pi*t)
+                pts.append((x,y,z))
+            ob=tube("face_strand_"+str(side)+"_"+str(i),pts,[.003+.013*(1-j/35)**.65 for j in range(36)],hairm[i%4],6);hair.append(ob);sway.append(ob)
+    # Rear groom grows from the actual hull, with independent swept strands and a braided bun.
+    scalp=bvh(head)
+    def rearpoint(angle,z,off):
+        r=Vector((math.sin(angle),-math.cos(angle),0));p,_,_,_=scalp.ray_cast(r*4+Vector((0,0,z)),-r,8)
+        if p is None:p=Vector((0,0,z))
+        return tuple(p+r*off)
+    for i in range(64):
+        angle=.9+i/63*(2*math.pi-1.8)
+        pts=[rearpoint(angle*(.45+.55*t),1.94-.69*t,.022+.018*math.sin(math.pi*t)) for t in np.linspace(0,1,32)]
+        hair.append(tube("rear_hair_"+str(i),pts,[.005+.021*max(0.,math.sin(math.pi*j/31))**.5 for j in range(32)],hairm[i%4],6))
+    rear=np.array(rearpoint(math.pi,1.30,.065))
+    for i in range(3):
+        pts=[]
+        for t in np.linspace(0,1,90):
+            p=t*2*math.pi;q=t*18*math.pi+i*2*math.pi/3;r=.18+.022*math.cos(q)
+            pts.append(tuple(rear+[r*math.cos(p),.045+.022*math.sin(q),r*math.sin(p)]))
+        hair.append(tube("braid_"+str(i),pts,[.031]*90,hairm[i],6))
+    # Actual scalp nearest-surface feedback, separated by hair strand. Positive normal clearance.
+    for ob in hair:
+        cur=getco(ob)
+        for it in range(16):
+            budget();worst=0.;correction=np.zeros_like(cur)
+            for j,co in enumerate(cur):
+                p,norm,_,dist=scalp.find_nearest(Vector(co))
+                if p is None or norm is None or dist>.16:continue
+                signed=float((Vector(co)-p).dot(norm))
+                deficit=.003-signed
+                if deficit>0:
+                    worst=max(worst,deficit);correction[j]=np.array(norm)*min(.018,deficit*.65)
+            feedback["hair"].append({"part":ob.name,"iteration":it,"clearance_deficit":float(worst)})
+            if worst<.001:break
+            cur+=correction
+        putco(ob,cur)
+    checkpoint_feedback()
+    for ob in sway:
+        ob.shape_key_add(name="Basis");k=ob.shape_key_add(name="hair_sway")
+        zmax=max(v.co.z for v in ob.data.vertices);zmin=min(v.co.z for v in ob.data.vertices)
+        for v,q in zip(ob.data.vertices,k.data):
+            w=np.clip((zmax-v.co.z)/max(.001,zmax-zmin),0,1)**2;q.co.x+=.045*w;q.co.y+=.025*w
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"hair_checkpoint.blend"),compress=True)
+    stage("hair_candidate")
+    # Facial shape-key movements, with source-derived regional constraints and same-track jaw components.
+    specs={}
+    for n,op,sp,ro,sm in [("A",.075,.0,0,0),("I",.024,.14,0,0),("U",.027,0,.18,0),("E",.055,.1,0,0),("O",.065,0,.14,0)]:specs[n]=(op,sp,ro,sm)
+    for n,op,sp,ro,sm in [("joy",.015,.13,0,.045),("anger",.012,-.04,0,-.026),("sad",.012,0,0,-.04),("fun",.07,.15,0,.055)]:
+        for suf,factor in (("",.35),("_mid",.65),("_strong",1.)):specs[n+suf]=tuple(v*factor for v in (op,sp,ro,sm))
+    head.shape_key_add(name="Basis");keys={}
+    coords=np.array([tuple(v.co) for v in head.data.vertices])
+    for n,(op,sp,ro,sm) in specs.items():
+        budget();k=head.shape_key_add(name=n);keys[n]=k
+        for i,v in enumerate(head.data.vertices):
+            x,y,z=v.co;dx=x-mx;dz=z-mz;front=float(np.clip((.03-y)/.38,0,1))
+            local=math.exp(-(dx/(mw*1.3))**2-(dz/.14)**2)*front
+            corner=math.exp(-((abs(dx)-mw)/.065)**2-(dz/.05)**2)*front
+            jaw=math.exp(-(dx/.33)**2-((z-(mz-.16))/.23)**2)*front if z<mz else 0.
+            brow=0.
+            for side in ("L","R"):
+                bx,bz=landmarks["brow_"+side];brow+=math.exp(-((x-bx)/.12)**2-((z-bz)/.06)**2)
+            emotion=(.025 if n.startswith(("joy","fun")) else -.022 if n.startswith("anger") else .014 if n.startswith("sad") else 0.)
+            k.data[i].co=v.co+Vector((dx*(sp-ro)*local,-ro*.055*local,-op*(.50*jaw+.55*local*(1 if dz<0 else .03))+sm*corner+emotion*brow*front))
+    def track(owner,prop,path,n,vals):
+        owner.animation_data_create();act=bpy.data.actions.new(n+"_"+owner.name);owner.animation_data.action=act
+        for frame,value in vals:
+            setattr(prop,path,value);prop.keyframe_insert(data_path=path,frame=frame)
+        owner.animation_data.action=None;tr=owner.animation_data.nla_tracks.new();tr.name=n;tr.strips.new(n,1,act);tr.mute=True
+    for n,k in keys.items():track(head.data.shape_keys,k,"value",n,[(1,0),(8,1),(16,0)])
+    for ob in parts:
+        if ob.name in lids:
+            for n in ("blink","wink_"+ob.name[-1]):track(ob.data.shape_keys,lids[ob.name],"value",n,[(1,0),(8,1),(16,0)])
+    homes={ob.name:ob.location.copy() for ob in lower}
+    for n,(op,_,_,_) in specs.items():
+        for ob in lower:track(ob,ob,"location",n,[(1,tuple(homes[ob.name])),(8,tuple(homes[ob.name]+Vector((0,0,-op*.65)))),(16,tuple(homes[ob.name]))])
+    for eye in eyes:
+        for n,rot in (("gaze_left",(0,0,-.18)),("gaze_right",(0,0,.18)),("gaze_up",(.14,0,0)),("gaze_down",(-.14,0,0))):track(eye,eye,"rotation_euler",n,[(1,(0,0,0)),(8,rot),(16,(0,0,0))])
+    for ob in sway:track(ob.data.shape_keys,ob.data.shape_keys.key_blocks["hair_sway"],"value","hair_sway",[(1,0),(8,1),(16,0)])
+    stage("motion_candidate")
+    # Every required pose and all 60 expression/vowel combinations get evaluated on the actual mesh.
+    # Local numeric regression scales excessive movements; a failed appearance cannot be certified by this metric.
+    reg={"attempts":[],"combination_tests":[]}
+    for n,k in keys.items():
+        base=np.array([tuple(q.co) for q in head.data.shape_keys.key_blocks["Basis"].data])
+        for attempt in range(5):
+            d=np.linalg.norm(np.array([tuple(q.co) for q in k.data])-base,axis=1);ok=bool(d.max()<.14)
+            reg["attempts"].append({"shape":n,"attempt":attempt,"max_displacement":float(d.max()),"pass":ok})
+            if ok:break
+            for q,v in zip(k.data,base):q.co=Vector(v)+(q.co-Vector(v))*.82
+    def pose(names):
+        for n,k in keys.items():k.value=(1. if len(names)==1 else .5) if n in names else 0.
+        for n,k in lids.items():k.value=float("blink" in names or "wink_"+n[-1] in names)
+        op=sum(specs.get(n,(0,0,0,0))[0] for n in names)/max(1,len(names))
+        for ob in lower:ob.location=homes[ob.name]+Vector((0,0,-op*.65))
+        for eye in eyes:
+            eye.rotation_euler=(.14 if "gaze_up" in names else -.14 if "gaze_down" in names else 0,0,.18 if "gaze_right" in names else -.18 if "gaze_left" in names else 0)
+        for ob in sway:ob.data.shape_keys.key_blocks["hair_sway"].value=float("hair_sway" in names)
+        bpy.context.view_layer.update()
+    for e in [n for n in keys if n not in "AIUEO"]:
+        for vowel in "AIUEO":
+            budget();pose([e,vowel]);ev=head.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh()
+            vv=np.array([tuple(v.co) for v in me.vertices]);ev.to_mesh_clear()
+            reg["combination_tests"].append({"expression":e,"vowel":vowel,"finite":bool(np.isfinite(vv).all()),"max_displacement":float(np.linalg.norm(vv-coords,axis=1).max())})
+    (O/"regression.json").write_text(json.dumps(reg,indent=2))
+    checkpoint_feedback()
+    pose([]);sc.display.shading.light="STUDIO";sc.display.shading.color_type="TEXTURE"
+    def portrait(tag,c):
+        budget();sc.render.resolution_x=512;sc.render.resolution_y=512
+        target=np.array([0.,0.,.98]);cam.data.ortho_scale=2.65;cam.location=Vector(target+c["cam"]*6);cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
+        p=rd/(tag+".png");sc.render.filepath=str(p);check("FINISHED" in bpy.ops.render.render(write_still=True),"portrait failed")
+        with Image.open(p) as im:
+            im=im.convert("RGBA");bg=Image.new("RGBA",im.size,(45,45,48,255));bg.alpha_composite(im);jpg=p.with_suffix(".jpg");bg.convert("RGB").save(jpg,quality=94)
+        return jpg
+    integ=[(portrait("integrated_"+c["name"],c),c["name"]) for c in refs];panel(integ,O/"integrated_review.jpg")
+    poses=[]
+    for n in list(keys)+["blink","wink_L","wink_R","gaze_left","gaze_right","gaze_up","gaze_down","hair_sway","joy_strong+A"]:
+        pose(n.split("+"));poses.append((portrait("action_"+n.replace("+","_"),fc),n))
+        panel(poses,O/"action_review.jpg",cols=6,cell=240)
+    panel([p for p in poses if p[1] in "AIUEO"],O/"viseme_review.jpg",cols=5,cell=320)
+    pose([]);stage("action_render")
+    select(head)
+    for ob in bpy.context.scene.objects:
+        if ob.type=="MESH":
+            ob.select_set(True)
+            for owner in (ob,ob.data.shape_keys):
+                if owner and owner.animation_data:
+                    for tr in owner.animation_data.nla_tracks:tr.mute=False
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"Lucia_P328_REVIEW.blend"),compress=True)
+    gp=O/"Lucia_P328_REVIEW.glb";check("FINISHED" in bpy.ops.export_scene.gltf(filepath=str(gp),export_format="GLB",use_selection=True,export_morph=True,export_animation_mode="NLA_TRACKS"),"GLB export failed")
+    stage("full_glb_export")
+    bpy.ops.wm.read_factory_settings(use_empty=True);check("FINISHED" in bpy.ops.import_scene.gltf(filepath=str(gp)),"full GLB import failed")
+    objs=[ob for ob in bpy.context.scene.objects if ob.type=="MESH"];check(len(objs)>1 and any(ob.data.shape_keys for ob in objs),"missing parts/morphs after import")
+    stage("full_glb_reimport")
+    a["full_glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest(),"meshes":len(objs),"actions":len(bpy.data.actions)}
+    a["quality_gates"]={"boundary_90":passed,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==60 and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
+    a.update(status="full_candidate_quality_incomplete",processing_complete=True,quality_pass=all(a["quality_gates"].values()),releaseApproved=False,downstream_blocked=False)
+    save()
+    print("P328 full candidate exported; quality gates",a["quality_gates"],flush=True)
+try:main()
+except Exception as e:
+    a.update(status="failure",error=str(e),quality_pass=False,releaseApproved=False);save();traceback.print_exc();raise

@@ -1,0 +1,55 @@
+name: P328 Lucia one-run boundary to full animated head
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p328-full-head.yml'
+      - 'tools/face-reconstruction/p328_*.py'
+      - 'tools/face-reconstruction/p328_publish.sh'
+      - 'assets/face-jobs/lucia/lucia_sheet.png'
+      - 'tools/face-reconstruction/templates/one-sheet/manifest.json'
+permissions:
+  contents: write
+concurrency:
+  group: p328-lucia
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and validate Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil xvfb xauth
+          blender --version
+          /usr/bin/python3 -m py_compile tools/face-reconstruction/p328_*.py
+          bash -n tools/face-reconstruction/p328_publish.sh
+          /usr/bin/python3 tools/face-reconstruction/p328_angles.py
+      - name: Split sole original image
+        run: |
+          set -euo pipefail
+          test -s assets/face-jobs/lucia/lucia_sheet.png
+          /usr/bin/python3 tools/face-reconstruction/p326_intake.py
+          /usr/bin/python3 tools/face-reconstruction/p321_split.py
+      - name: One Blender master from source contours to all animation stages
+        run: |
+          set -euo pipefail
+          timeout -s TERM -k 15s 1650s xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p328_blender.py 2>&1 | tee work/p321/run.log
+      - name: Require complete artifacts and actual quality
+        id: gate
+        run: /usr/bin/python3 tools/face-reconstruction/p328_gate.py
+      - name: Publish verified character-only registry delta
+        if: steps.gate.outputs.quality_pass == 'true'
+        run: bash tools/face-reconstruction/p328_publish.sh
+      - name: Preserve actual and partial outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p328-lucia-full-head
+          path: work/p321/
+          if-no-files-found: warn
+          retention-days: 14
