@@ -1,0 +1,94 @@
+name: P321 Lucia one-sheet Blender reconstruction
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p321-one-sheet-blender.yml'
+      - 'tools/face-reconstruction/p321_*.py'
+      - 'assets/face-jobs/lucia/lucia_sheet.png'
+permissions:
+  contents: read
+concurrency:
+  group: p321-lucia-reconstruction
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require sole input and initialize evidence
+        run: |
+          set -euo pipefail
+          mkdir -p work/p321
+          printf '%s\n' '{"experiment":"P321","status":"failure","quality_pass":false,"releaseApproved":false,"stages":{}}' > work/p321/audit.json
+          printf '%s\n' '{"attempts":[],"quality_pass":false}' > work/p321/regression.json
+          echo "P321 commit $GITHUB_SHA run $GITHUB_RUN_ID" | tee work/p321/run.log
+          if [[ ! -s assets/face-jobs/lucia/lucia_sheet.png ]]; then
+            echo "ERROR missing sole input" | tee -a work/p321/run.log
+            exit 1
+          fi
+      - name: Install and verify actual Blender and numeric dependencies
+        run: |
+          set -euo pipefail
+          {
+            sudo apt-get update
+            sudo apt-get install -y blender python3-pil python3-numpy python3-scipy python3-skimage xvfb xauth
+            blender --version
+            xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python-expr 'import bpy,numpy,scipy,skimage,PIL; print(bpy.app.version_string, numpy.__version__, scipy.__version__, skimage.__version__, PIL.__version__)'
+            /usr/bin/python3 -m py_compile tools/face-reconstruction/p321_*.py
+          } 2>&1 | tee -a work/p321/run.log
+      - name: Split and resample 34 actual regions
+        id: split
+        run: |
+          set -euo pipefail
+          date +%s > work/p321/start_epoch
+          timeout 60s /usr/bin/python3 tools/face-reconstruction/p321_split.py 2>&1 | tee -a work/p321/run.log
+      - name: Actual Blender reconstruction and candidate regression
+        id: blender
+        run: |
+          set -euo pipefail
+          elapsed=$(( $(date +%s) - $(cat work/p321/start_epoch) ))
+          budget=$(( 1650 - elapsed ))
+          test "$budget" -gt 0
+          timeout -s TERM -k 15s "${budget}s" xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p321_blender.py 2>&1 | tee -a work/p321/run.log
+      - name: Validate artifacts and explicitly reject incomplete quality
+        id: gate
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/face-reconstruction/p321_gate.py 2>&1 | tee -a work/p321/run.log
+      - name: Always record step outcomes and preserve failure evidence
+        if: always()
+        env:
+          SPLIT: ${{ steps.split.outcome }}
+          BLENDER: ${{ steps.blender.outcome }}
+          GATE: ${{ steps.gate.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/p321
+          echo "split=$SPLIT blender=$BLENDER gate=$GATE" | tee -a work/p321/run.log
+          /usr/bin/python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("work/p321/audit.json")
+          a=json.loads(p.read_text()) if p.exists() else {}
+          a["workflow_steps"]={k:os.environ.get(k) for k in ["SPLIT","BLENDER","GATE"]}
+          a["run_id"]=os.environ["GITHUB_RUN_ID"]
+          a["commit"]=os.environ["GITHUB_SHA"]
+          if os.environ["SPLIT"]!="success" or os.environ["BLENDER"]!="success":
+              a.update(status="failure",processing_complete=False,quality_pass=False,releaseApproved=False)
+              a.setdefault("error","required execution step failed or skipped; inspect run.log")
+          p.write_text(json.dumps(a,indent=2))
+          PY
+      - name: Upload all complete or partial real evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p321-lucia-one-sheet
+          path: work/p321/
+          if-no-files-found: error
+          retention-days: 14
