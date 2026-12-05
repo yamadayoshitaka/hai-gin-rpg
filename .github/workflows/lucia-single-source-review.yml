@@ -1,4 +1,4 @@
-name: P303 source UV scalp fitting and geometric action regression
+name: P304 anatomical topology reconstruction and action regression
 on:
   workflow_dispatch:
     inputs:
