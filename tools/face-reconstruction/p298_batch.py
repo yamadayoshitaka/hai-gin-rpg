@@ -149,14 +149,71 @@ def selftest():
         except ValueError:continue
         raise AssertionError("invalid job accepted")
     print("P298 validation self-test passed; no model generation or API use")
+def run_single_source(a):
+    """Shared zero-paid-API route. Preserve partial results, never certify inferred views."""
+    cid=valid_id(a.character)
+    if a.kind not in ("character","mob") or a.max_api_calls!=0:
+        raise ValueError("single-source requires character/humanoid mob and zero paid API")
+    src=resolve(cid,"generate")
+    out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=True)
+    source_hash=digest(src)
+    started=time.monotonic();deadline=started+1800
+    audit_path=out/"batch_audit.json"
+    audit={"schema":"P301","character":cid,"source_sha256":source_hash,"input_image_count":1,"api_calls":0,"quality_pass":False,"releaseApproved":False,"viewer_registered":False,"status":"RUNNING","stages":{},"run_id":os.getenv("GITHUB_RUN_ID"),"commit":os.getenv("GITHUB_SHA")}
+    def save():
+        audit["elapsed_seconds"]=round(time.monotonic()-started,2)
+        tmp=audit_path.with_suffix(".tmp");tmp.write_text(json.dumps(audit,indent=2));tmp.replace(audit_path)
+    def stage(name,cmd):
+        audit["stages"][name]={"status":"RUNNING","attempts":[]};save()
+        rec=audit["stages"][name]
+        # Renderer fallback is already configured to native non-denoised Cycles.
+        # Retry only actual transient process failures, not bad data or missing anatomy.
+        for attempt in (1,2):
+            remaining=deadline-time.monotonic()
+            if remaining<=15:raise TimeoutError("30 minute production deadline")
+            log=out/(name+"_"+str(attempt)+".log")
+            with log.open("w") as fh:
+                proc=subprocess.Popen(cmd,cwd=ROOT,stdout=fh,stderr=subprocess.STDOUT,start_new_session=True)
+                try:rc=proc.wait(timeout=remaining-10)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid,signal.SIGTERM)
+                    try:proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
+                    rc=124
+            tail=log.read_text(errors="replace")[-16000:]
+            print(tail,flush=True)
+            rec["attempts"].append({"attempt":attempt,"returncode":rc,"log":log.name})
+            if rc==0:rec["status"]="EXECUTED";save();return
+            rec["status"]="FAILED";rec["cause"]=tail[-3000:];save()
+            transient=rc in (-11,-6,75) or any(x in tail.lower() for x in ("temporarily unavailable","xvfb failed to start"))
+            if not transient or attempt==2:raise RuntimeError(name+" exit "+str(rc))
+    save()
+    try:
+        stage("landmarks",[sys.executable,str(TOOLS/"single_source_landmarks.py"),str(src),str(out/"intake")])
+        stage("blender_master",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"blender_single_source_review.py"),"--",str(src),str(out/"intake"),str(out/"review"),cid])
+        q=json.loads((out/"review"/"audit.json").read_text())
+        assert q["source_sha256"]==source_hash
+        audit["result"]=q
+        audit["status"]="REVIEW_INCOMPLETE"
+        audit["restart_stage"]="adaptive reference acquisition, hair and anatomical repair, calibrated four-view and motion quality"
+        audit["missing_references"]=q.get("integration",{}).get("hair",{}).get("requested_views",[])
+        audit["stages"]["final_quality_gate"]={"status":"NOT_PASSED","reason":"P245 equivalence not verified; missing independent source views and full motion tests"}
+        save()
+        return 2
+    except Exception as exc:
+        audit["status"]="INCOMPLETE";audit["failure_reason"]=str(exc)
+        audit["recoverable_files"]=[str(x.relative_to(out)) for x in out.rglob("*") if x.is_file()]
+        save();print("P301:",str(exc),file=sys.stderr);return 1
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["plan","run","self-test","preflight"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["plan","run","single-source","self-test","preflight"])
     p.add_argument("--event",default="workflow_dispatch",choices=["workflow_dispatch","schedule"])
     p.add_argument("--selection",default="single",choices=["single","queue"])
     p.add_argument("--character",default="iris");p.add_argument("--kind",default="character")
     p.add_argument("--mode",default="resume");p.add_argument("--max-api-calls",type=int,default=0)
     p.add_argument("--github-output");p.add_argument("--output",default="work/p298")
     a=p.parse_args()
+    if a.command=="single-source":return run_single_source(a)
     if a.command=="preflight":return preflight(a)
     if a.command=="self-test":selftest();return 0
     if a.command=="plan":plan(a);return 0
