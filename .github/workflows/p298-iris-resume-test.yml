@@ -1,5 +1,6 @@
-name: P298 Iris existing-materials one-shot test
+name: Iris manual recovery - Blender deadline and UV review
 on:
+  workflow_dispatch:
   push:
     branches: [p298-iris-resume-test-20261205]
     paths:
@@ -28,7 +29,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: P298-character-iris-audit
-          run-id: 47469263476
+          run-id: 47469762990
           github-token: ${{ github.token }}
           path: work/iris-previous
       - name: Install actual Blender
@@ -36,6 +37,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y blender xvfb python3-numpy python3-pil
           blender --version
+      - name: Validate updated Blender scripts
+        run: python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/p300_blender_four_view_regression.py tools/face-reconstruction/blender_ring_texture.py
       - name: Run existing P298 batch without image API
         env:
           OPENAI_API_KEY: ''
