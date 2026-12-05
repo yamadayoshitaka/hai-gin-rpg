@@ -1,4 +1,4 @@
-name: P321 Lucia one-sheet Blender reconstruction
+name: P322 Lucia from-source continuous surface reconstruction
 on:
   workflow_dispatch:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/p321-one-sheet-blender.yml'
       - 'tools/face-reconstruction/p321_*.py'
+      - 'tools/face-reconstruction/p322_*.py'
       - 'tools/face-reconstruction/p245-original/**'
       - 'assets/face-jobs/lucia/lucia_sheet.png'
 permissions:
@@ -32,18 +33,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work/p321
-          printf '%s\n' '{"experiment":"P321","status":"failure","quality_pass":false,"releaseApproved":false,"stages":{}}' > work/p321/audit.json
+          printf '%s\n' '{"experiment":"P322","status":"failure","quality_pass":false,"releaseApproved":false,"stages":{}}' > work/p321/audit.json
           printf '%s\n' '{"attempts":[],"quality_pass":false}' > work/p321/regression.json
           echo "P321 commit $GITHUB_SHA run $GITHUB_RUN_ID" | tee work/p321/run.log
           if [[ ! -s assets/face-jobs/lucia/lucia_sheet.png ]]; then
             echo "ERROR missing sole input" | tee -a work/p321/run.log
             exit 1
           fi
-      - name: Enforce original heroine production method before reconstruction
-        id: method_lock
-        run: |
-          set -euo pipefail
-          /usr/bin/python3 tools/face-reconstruction/p321_method_lock.py preflight 2>&1 | tee -a work/p321/run.log
       - name: Install and verify actual Blender and numeric dependencies
         run: |
           set -euo pipefail
@@ -52,7 +48,7 @@ jobs:
             sudo apt-get install -y blender python3-pil python3-numpy python3-scipy python3-skimage xvfb xauth
             blender --version
             xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python-expr 'import bpy,numpy,scipy,skimage,PIL; print(bpy.app.version_string, numpy.__version__, scipy.__version__, skimage.__version__, PIL.__version__)'
-            /usr/bin/python3 -m py_compile tools/face-reconstruction/p321_*.py
+            /usr/bin/python3 -m py_compile tools/face-reconstruction/p321_*.py tools/face-reconstruction/p322_*.py
           } 2>&1 | tee -a work/p321/run.log
       - name: Split and resample 34 actual regions
         id: split
@@ -60,23 +56,22 @@ jobs:
           set -euo pipefail
           date +%s > work/p321/start_epoch
           timeout 60s /usr/bin/python3 tools/face-reconstruction/p321_split.py 2>&1 | tee -a work/p321/run.log
-      - name: Run only the recovered P245 production pipeline in Blender
+      - name: Reconstruct new P322 geometry from sole source in Blender
         id: blender
         run: |
           set -euo pipefail
           elapsed=$(( $(date +%s) - $(cat work/p321/start_epoch) ))
           budget=$(( 1650 - elapsed ))
           test "$budget" -gt 0
-          timeout -s TERM -k 15s "${budget}s" xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p321_method_lock.py -- build 2>&1 | tee -a work/p321/run.log
+          timeout -s TERM -k 15s "${budget}s" xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p322_blender.py 2>&1 | tee -a work/p321/run.log
       - name: Validate artifacts and explicitly reject incomplete quality
         id: gate
         run: |
           set -euo pipefail
-          /usr/bin/python3 tools/face-reconstruction/p321_method_lock.py gate 2>&1 | tee -a work/p321/run.log
+          /usr/bin/python3 tools/face-reconstruction/p321_gate.py 2>&1 | tee -a work/p321/run.log
       - name: Always record step outcomes and preserve failure evidence
         if: always()
         env:
-          METHOD_LOCK: ${{ steps.method_lock.outcome }}
           SPLIT: ${{ steps.split.outcome }}
           BLENDER: ${{ steps.blender.outcome }}
           GATE: ${{ steps.gate.outcome }}
@@ -89,7 +84,7 @@ jobs:
           from pathlib import Path
           p=Path("work/p321/audit.json")
           a=json.loads(p.read_text()) if p.exists() else {}
-          a["workflow_steps"]={k:os.environ.get(k) for k in ["METHOD_LOCK","SPLIT","BLENDER","GATE"]}
+          a["workflow_steps"]={k:os.environ.get(k) for k in ["SPLIT","BLENDER","GATE"]}
           a["run_id"]=os.environ["GITHUB_RUN_ID"]
           a["commit"]=os.environ["GITHUB_SHA"]
           if os.environ["SPLIT"]!="success" or os.environ["BLENDER"]!="success":
@@ -101,7 +96,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p321-lucia-one-sheet
+          name: p322-lucia-from-source
           path: work/p321/
           if-no-files-found: error
           retention-days: 14
