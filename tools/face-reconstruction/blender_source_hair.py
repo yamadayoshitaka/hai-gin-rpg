@@ -1,0 +1,149 @@
+"""P302 independent source-traced hair and inferred scalp, neck, ears.
+Profile describes source pixels only; not a transferable donor mesh."""
+import bpy, math, json, hashlib
+import numpy as np
+from mathutils import Vector
+from pathlib import Path
+from PIL import Image, ImageDraw
+from p232_anatomy import material, sphere, mesh
+def build(sc,head,p,world,source,scale,texmat,out,cid,a):
+    root=Path(__file__).resolve().parents[2]
+    profile=root/"assets/face-jobs"/cid/"hair_profile.json"
+    if not profile.is_file():
+        return [],{"status":"NEEDS_REFERENCE","reason":"No validated source-traced hairstyle profile","requested_views":["hair_only_front","hair_only_side","hair_only_back","bald_front"]}
+    h=json.loads(profile.read_text())
+    assert h["source_sha256"]==a["source_sha256"] and h["source_dimensions"]==list(source.size)
+    w,H=source.size
+    # Actual observed hair colors, packed image textures; backside uses the
+    # same source swatch with repeated UVs, not invented photographic data.
+    crop=source.crop(tuple(h["swatch"]));path=out/"hair_source_swatch.png";crop.save(path)
+    im=bpy.data.images.load(str(path));im.pack()
+    hm=material("Source hair swatch",(.35,.29,.26),.45);texmat(hm,im,"HairUV")
+    orig=out/"hair_source_projection.png";source.save(orig)
+    full=bpy.data.images.load(str(orig));full.pack()
+    pm=material("Source traced locks",(.35,.29,.26),.48);texmat(pm,full,"HairUV")
+    # Shape sampled from inferred head extents, with hair thicker than skin.
+    v=np.array([tuple(x.co) for x in head.data.vertices]);mn=v.min(0);mx=v.max(0)
+    span=mx-mn;center=Vector(((mn[0]+mx[0])*.5,(mn[1]+mx[1])*.5,(mn[2]+mx[2])*.5))
+    rx=span[0]*.54;ry=span[1]*.54;rz=span[2]*.57
+    hair=[]
+    def make(name,vs,fs,uv,mat,motion_weights=None):
+        me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);me.update()
+        ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);me.materials.append(mat)
+        layer=me.uv_layers.new(name="HairUV")
+        for poly in me.polygons:
+            poly.use_smooth=True
+            for li in poly.loop_indices:layer.data[li].uv=uv[me.loops[li].vertex_index]
+        hair.append(ob)
+        if motion_weights is not None:
+            base=ob.shape_key_add(name="Basis");sway=ob.shape_key_add(name="HairSway")
+            for i,(v,k) in enumerate(zip(base.data,sway.data)):
+                t=motion_weights[i];k.co=v.co+Vector((.015*t,.008*t,-.003*t))
+            # Opposite motion retains root attachment as well.
+            other=ob.shape_key_add(name="HairSwayOpposite")
+            for i,(v,k) in enumerate(zip(base.data,other.data)):
+                t=motion_weights[i];k.co=v.co+Vector((-.015*t,.007*t,-.002*t))
+        return ob
+    # Open front cap: avoid covering the visible forehead/eyes.
+    vs=[];uv=[];fs=[];N=96;M=24
+    for j in range(M+1):
+        t=j/M
+        for i in range(N):
+            ang=2*math.pi*i/N
+            # front -Y, back +Y; back reaches the nape.
+            front=max(0.,-math.sin(ang))
+            end=2.23-1.37*front**4
+            phi=.025+t*end
+            vs.append((center.x+rx*math.sin(phi)*math.cos(ang),center.y+ry*math.sin(phi)*math.sin(ang),center.z+rz*math.cos(phi)))
+            uv.append((i/N*4,t*2))
+    for j in range(M):
+        for i in range(N):
+            n=(i+1)%N;fs.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
+    fs.append(tuple(range(N-1,-1,-1)))
+    make("hair_scalp_inferred",vs,fs,uv,hm)
+    # Swept tubes following the real visible hairstyle. The source depth
+    # profile is an explicit estimate; root is anchored, tip motion tapered.
+    def strand(spec,phase=None):
+        pts=np.asarray(spec["points"],float);widths=np.asarray(spec["widths"],float);dep=np.asarray(spec["depth"],float)
+        points=[];pix=[];radii=[]
+        for j in range(len(pts)-1):
+            for k in range(6):
+                t=k/6;u=pts[j]*(1-t)+pts[j+1]*t
+                d=dep[j]*(1-t)+dep[j+1]*t
+                points.append(Vector(world([u[0],u[1],d])));pix.append(u);radii.append((widths[j]*(1-t)+widths[j+1]*t)*scale*.43)
+        points.append(Vector(world([*pts[-1],dep[-1]])));pix.append(pts[-1]);radii.append(widths[-1]*scale*.43)
+        # Smooth longitudinal paths without shifting endpoints.
+        for _ in range(3):
+            points=[points[0]]+[points[j-1]*.18+points[j]*.64+points[j+1]*.18 for j in range(1,len(points)-1)]+[points[-1]]
+        v=[];uv=[];f=[];weights=[];N=12
+        for j,c in enumerate(points):
+            t=j/(len(points)-1)
+            tangent=(points[min(j+1,len(points)-1)]-points[max(0,j-1)]).normalized()
+            side=tangent.cross(Vector((0,1,0)))
+            if side.length<1e-5:side=tangent.cross(Vector((1,0,0)))
+            side.normalize();other=tangent.cross(side).normalized()
+            r=max(radii[j],.0006)
+            if phase is not None:
+                a=phase+math.tau*t*4;c=c+(side*math.cos(a)+other*math.sin(a))*r*.52;r*=.53
+            for i in range(N):
+                a=math.tau*i/N
+                v.append(tuple(c+side*(math.cos(a)*r)+other*(math.sin(a)*r*.40)))
+                uv.append((float((pix[j][0]+math.cos(a)*r/scale)/w),float(1-pix[j][1]/H)))
+                weights.append(max(0,(t-.18)/.82)**2)
+        for j in range(len(points)-1):
+            for i in range(N):n=(i+1)%N;f.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
+        f.extend([tuple(range(N-1,-1,-1)),tuple((len(points)-1)*N+i for i in range(N))])
+        name="hair_"+spec["name"]+("_"+str(round(phase,2)) if phase is not None else "")
+        return make(name,v,f,uv,pm,weights if spec["moving"] else None)
+    for sp in h["strands"]:
+        if sp.get("braid"):
+            for phase in (0,math.tau/3,math.tau*2/3):strand(sp,phase)
+        else:strand(sp)
+    # Inferred braided bun on back. Material is source swatch.
+    bun=sphere("hair_bun_inferred",(center.x-rx*.44,center.y+ry*.71,center.z+rz*.20),min(rx,rz)*.67,hm);bun.scale=(.86,.72,1.06)
+    # Native sphere provides UVMap; use the expected named layer.
+    bun.data.uv_layers.active.name="HairUV";hair.append(bun)
+    # Source hair cleanup mask (visible strands crossing face). Inpaint via
+    # local skin samples in source space; explicitly inferred pixels.
+    raw=np.asarray(source.convert("RGB")).copy()
+    mask=Image.new("L",source.size,0);d=ImageDraw.Draw(mask)
+    for poly in h.get("face_hair_masks",[]):d.polygon([tuple(x) for x in poly],fill=255)
+    m=np.asarray(mask)>0
+    # Nearest unmasked local skin via iterative normalized diffusion.
+    if m.any():
+        rgb=raw.astype(np.float32);known=~m
+        for _ in range(130):
+            if known.all():break
+            cnt=np.zeros(m.shape,np.float32);acc=np.zeros(rgb.shape,np.float32)
+            for axis in (0,1):
+                for sh in (-1,1):
+                    k=np.roll(known,sh,axis=axis);cnt+=k;acc+=np.roll(rgb,sh,axis=axis)*k[...,None]
+            new=(~known)&(cnt>0);rgb[new]=acc[new]/cnt[new,None];known|=new
+        raw[m]=np.clip(rgb[m],0,255).astype(np.uint8)
+        path=out/"skin_hair_removed_inferred.png";Image.fromarray(raw).save(path)
+        cleaned=bpy.data.images.load(str(path));cleaned.pack()
+        mat=head.data.materials[0]
+        for node in mat.node_tree.nodes:
+            if node.type=="TEX_IMAGE":node.image=cleaned
+    return hair,{"status":"INFERRED_SOURCE_TRACED_PROTOTYPE","object_count":len(hair),"moving_objects":[o.name for o in hair if o.data.shape_keys],"profile_sha256":hashlib.sha256(profile.read_bytes()).hexdigest(),"removed_hair_texture_pixels":int(m.sum()),"root_lock":"first 18 percent of each moving strand fixed","requested_views":["hair_only_side","hair_only_back","bald_front"],"quality_pass":False}
+def add_anatomy(sc,head,p,world):
+    skin=head.data.materials[1];v=np.asarray([tuple(x.co) for x in head.data.vertices]);mn=v.min(0);mx=v.max(0);span=mx-mn
+    # Neck extends behind jaw, independent ear structures are inferred from
+    # paired facial perimeter landmarks. Not source-certified or welded.
+    chin=Vector(world(p[152]));cy=(mn[1]+mx[1])*.5
+    neck=sphere("neck_inferred",(chin.x,cy,chin.z-span[2]*.19),span[0]*.31,skin);neck.scale=(1,.83,1.48)
+    ears=[]
+    for label,idx,sgn in (("R",234,-1),("L",454,1)):
+        a=Vector(world(p[idx]));a.y=cy
+        # Helix and antihelix formed as elliptical thick rim with concha.
+        vs=[];fs=[];N=48;K=12;zrad=span[2]*.145;yrad=span[0]*.105
+        for i in range(N):
+            t=math.tau*i/N
+            for j in range(K):
+                s=math.tau*j/K;rr=span[0]*.022
+                vs.append((a.x+sgn*(span[0]*.022+rr*math.cos(s)),a.y+(yrad+rr*math.sin(s))*math.cos(t),a.z+(zrad+rr*math.sin(s))*math.sin(t)))
+        for i in range(N):
+            for j in range(K):fs.append((i*K+j,i*K+(j+1)%K,((i+1)%N)*K+(j+1)%K,((i+1)%N)*K+j))
+        ears.append(mesh("ear_helix_"+label,vs,fs,skin))
+        e=sphere("ear_concha_"+label,a,span[0]*.09,skin);e.scale=(.35,.95,1.5);ears.append(e)
+    return [neck]+ears
