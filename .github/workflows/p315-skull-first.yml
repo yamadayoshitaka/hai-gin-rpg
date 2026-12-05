@@ -1,0 +1,74 @@
+name: P315 skull-first single-source Blender review
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        required: true
+        default: lucia
+        type: string
+  push:
+    branches: [single-source-lucia-blender-test]
+    paths:
+      - '.github/workflows/p315-skull-first.yml'
+permissions:
+  contents: read
+concurrency:
+  group: p315-skull-first
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SKULL_FIRST: '1'
+      FACE_PARTIAL_RENDER_REVIEW: '1'
+      OPENAI_API_KEY: ''
+      FACE_CHARACTER: ${{ inputs.character || 'lucia' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Blender and CPU landmark runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil python3-scipy
+          python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow
+          python -m py_compile tools/face-reconstruction/p315_skull_prior.py tools/face-reconstruction/blender_single_source_review.py
+      - name: Reconstruct original character with skull proportion prior and render all existing motion tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/p315
+          [[ "$FACE_CHARACTER" =~ ^[a-z0-9_-]+$ ]]
+          mapfile -t files < <(find "assets/face-jobs/$FACE_CHARACTER" -maxdepth 1 -type f \( -name source.webp -o -name source.png -o -name source.jpg -o -name source.jpeg \))
+          [[ "${#files[@]}" == 1 ]]
+          src="$(realpath "${files[0]}")"
+          export FACE_DEADLINE_MONOTONIC=$(python -c 'import time;print(time.monotonic()+1500)')
+          timeout 120s python tools/face-reconstruction/single_source_landmarks.py "$src" work/p315/intake
+          timeout 1400s xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_single_source_review.py -- "$src" "$(realpath work/p315/intake)" "$(realpath work/p315/review)" "$FACE_CHARACTER" | tee work/p315/blender.log
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=Path('work/p315/review');a=json.loads((r/'audit.json').read_text())
+          assert a['api_calls']==0 and a['p315_skull_prior']['identity_transfer'] is False
+          assert len(a['p315_skull_prior']['files'])==6
+          assert a['head_glb_reimported'] and a['integration']['glb_reimported']
+          assert (r/'integrated_review.jpg').stat().st_size>1000
+          assert (r/(os.environ['FACE_CHARACTER']+'_animated_INCOMPLETE.glb')).stat().st_size>1000
+          print('P315 review output validated; not release approved')
+          PY
+      - name: Save audit
+        if: always()
+        run: |
+          if test -f work/p315/review/audit.json; then
+            cat work/p315/review/audit.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p315-skull-first-review
+          path: work/p315/
+          retention-days: 14
+          if-no-files-found: warn
