@@ -5,14 +5,14 @@ import numpy as np
 from mathutils import Vector
 from p232_anatomy import material,build_teeth,sphere
 from PIL import Image
-def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,save):
+def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,save,source_uv):
     def pos(i):return Vector(world(p[i]))
     head.hide_set(False);head.hide_render=False
     a["integration"]={"status":"RUNNING","observations":[],"motion":{}}
     report=a["integration"];save()
     # Use observed landmark loops, not Iris pixel coordinates. Remove
     # only triangles entirely inside eye or oral apertures; retain rims.
-    eye_loops=[[33,160,158,133,153,144],[362,385,387,263,373,380]]
+    eye_loops=[[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7],[362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382]]
     mouth_loop=[78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95]
     def inside(x,z,ids):
         poly=[(pos(i).x,pos(i).z) for i in ids];hit=False
@@ -60,16 +60,39 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     dims=[(.0075,.006,.009),(.006,.0055,.008),(.0065,.007,.009),(.0068,.0075,.007),(.007,.008,.0065),(.009,.009,.006),(.009,.009,.006)]
     ratio=max(.65,min(1.25,mw/.045));dims=[tuple(x*ratio for x in row) for row in dims]
     x,y,z=mouth
-    up,ut=build_teeth("upper",(x,y+.024*ratio),.022*ratio,.018*ratio,z+.001,True,dims,enamel)
-    lo,lt=build_teeth("lower",(x,y+.024*ratio),.021*ratio,.016*ratio,z-.005,False,dims,enamel)
-    cav=sphere("oral_cavity_inferred",(x,y+.016,z-.004),.018*ratio,oral);cav.scale=(1,.8,.65)
-    tongue=sphere("tongue_inferred",(x,y+.014,z-.009),.012*ratio,tongue_mat);tongue.scale=(1,1.3,.35)
+    near=[v.co.y for v in head.data.vertices if abs(v.co.x-x)<mw*.60 and abs(v.co.z-z)<mw*.30]
+    plane=min(near) if near else y
+    setback=max(y,plane)+.038*ratio
+    up,ut=build_teeth("upper",(x,setback),.020*ratio,.016*ratio,z+.001,True,dims,enamel)
+    lo,lt=build_teeth("lower",(x,setback),.019*ratio,.015*ratio,z-.006,False,dims,enamel)
+    cav=sphere("oral_cavity_inferred",(x,setback+.009,z-.004),.019*ratio,oral);cav.scale=(1,.80,.65)
+    tongue=sphere("tongue_inferred",(x,setback+.004,z-.010),.011*ratio,tongue_mat);tongue.scale=(1,1.2,.35)
     tongue.parent=lo
-    report["teeth"]={"upper":len(ut),"lower":len(lt),"source":"inferred","integrated_collision_pass":False}
+    bpy.context.view_layer.update()
+    # Local depth regression, not a full surface collision test.
+    history=[];stalls=0;method=0
+    parts=ut+lt+[cav,tongue]
+    for trial in range(24):
+        bpy.context.view_layer.update()
+        clearance=min((ob.matrix_world@v.co).y-plane for ob in parts for v in ob.data.vertices)
+        history.append({"iteration":trial,"clearance_m":clearance,"method":method})
+        if clearance>=.004:break
+        shift=min(.012,max(.001,.004-clearance))
+        if len(history)>1 and clearance<=history[-2]["clearance_m"]+.0001:stalls+=1
+        else:stalls=0
+        if stalls>=3:method+=1;stalls=0
+        if method%2==0:
+            up.location.y+=shift;lo.location.y+=shift;cav.location.y+=shift
+        else:
+            for ob in parts:
+                if ob.parent is None:ob.scale.x*=.95
+            up.location.y+=shift;lo.location.y+=shift;cav.location.y+=shift
+    jaw_home=lo.location.copy()
+    report["teeth"]={"upper":len(ut),"lower":len(lt),"source":"inferred","integrated_collision_pass":False,"lip_plane_clearance_m":clearance,"lip_plane_gate":clearance>=.004,"regression_history":history}
     # Animate facial morphs and coordinated jaw with distinct actions/NLA.
     def action(obj,owner,name,channel,values):
         if not owner.animation_data:owner.animation_data_create()
-        act=bpy.data.actions.new(name);owner.animation_data.action=act
+        act=bpy.data.actions.new(name+"_"+owner.name);owner.animation_data.action=act
         for frame,value in values:
             if channel=="value":
                 obj.value=value;obj.keyframe_insert(data_path="value",frame=frame)
@@ -89,28 +112,45 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     for ob in created:
         if ob.name.startswith(("upper_lid","lower_lid")) and ob.data.shape_keys:
             k=ob.data.shape_keys.key_blocks[1]
-            eye_tracks[ob.name]=action(k,ob.data.shape_keys,"Blink_"+ob.name,"value",[(1,0),(8,1),(16,0)])
+            eye_tracks[ob.name]=action(k,ob.data.shape_keys,"blink","value",[(1,0),(8,1),(16,0)])
             k.value=0
         if ob.name.startswith("sclera_"):
-            action(ob,ob,"Gaze_"+ob.name,"rotation_euler",[(1,(0,0,0)),(8,(0,0,.16)),(16,(0,0,0))])
+            action(ob,ob,"gaze_right","rotation_euler",[(1,(0,0,0)),(8,(0,0,.16)),(16,(0,0,0))])
             ob.rotation_euler=(0,0,0)
     jawtracks={}
     for n,v in specs.items():
-        jawtracks[n]=action(lo,lo,n+"_jaw","location",[(1,(0,0,0)),(8,(0,0,-v[0]*.75)),(16,(0,0,0))])
-    lo.location=(0,0,0)
-    # Independent hair is required but the portrait does not establish the
-    # hidden scalp/braid. Do not manufacture a generic hairstyle as a pass.
-    report["hair"]={"status":"NEEDS_REFERENCE","reason":"single view has occluded scalp and rear hairstyle","requested_views":["hair_only_front","hair_only_side","hair_only_back","bald_front"]}
-    report["motion"]={"head_shape_keys":list(keys),"blink_tracks":list(eye_tracks),"jaw_tracks":list(jawtracks),"voice_sync":"NOT_CONNECTED","hair_motion":"NOT_IMPLEMENTED"}
+        jawtracks[n]=action(lo,lo,n,"location",[(1,tuple(jaw_home)),(8,tuple(jaw_home+Vector((0,0,-v[0]*.75)))),(16,tuple(jaw_home))])
+    lo.location=jaw_home
+    from blender_source_hair import build,add_anatomy
+    hair,report["hair"]=build(sc,head,p,world,source,scale,texmat,out,cid,a)
+    other=add_anatomy(sc,head,p,world)
+    report["ears_neck"]={"objects":[o.name for o in other],"source":"inferred","seam_quality_pass":False}
+    hair_tracks={};root_errors=[]
+    for ob in hair:
+        if ob.data.shape_keys:
+            ks=ob.data.shape_keys.key_blocks
+            k=ks["HairSway"];base=ks["Basis"]
+            root_errors.append(max((k.data[i].co-base.data[i].co).length for i in range(min(12,len(base.data)))))
+            hair_tracks[ob.name]=action(k,ob.data.shape_keys,"HairSway","value",[(1,0),(8,1),(16,0),(24,0)])
+            k.value=0
+            k=ks["HairSwayOpposite"];action(k,ob.data.shape_keys,"HairSwayOpposite","value",[(1,0),(8,1),(16,0)]);k.value=0
+    report["hair"]["root_max_displacement_m"]=max(root_errors,default=None)
+    report["hair"]["sway_tracks"]=len(hair_tracks)
+    report["motion"]={"head_shape_keys":list(keys),"blink_tracks":list(eye_tracks),"jaw_tracks":list(jawtracks),"voice_sync":"TIMING_INTERFACE_ONLY","hair_motion":"PROTOTYPE" if hair_tracks else "NOT_IMPLEMENTED"}
+    (out/"voice_viseme_map.json").write_text(json.dumps({"version":1,"time_unit":"seconds","phoneme_to_clip":{"a":"A","i":"I","u":"U","e":"E","o":"O","N":"neutral","pau":"neutral","sil":"neutral"},"event_fields":["start","end","phoneme"],"external_audio_verified":False},indent=2))
     report["status"]="PARTIAL_INTEGRATION";save()
     # Save neutral and pose renders. Explicitly select the actual shapes.
     from PIL import ImageDraw
-    sheet=Image.new("RGB",(2048,1536),(32,32,32));draw=ImageDraw.Draw(sheet)
-    for i,(name,angle) in enumerate([("neutral",0),("neutral",90),("neutral",180),("neutral",270),("A",0),("I",0),("U",0),("E",0),("O",0),("joy_strong",0),("anger_strong",0),("blink",0)]):
+    sheet=Image.new("RGB",(2048,2048),(32,32,32));draw=ImageDraw.Draw(sheet)
+    for i,(name,angle) in enumerate([("neutral",0),("neutral",90),("neutral",180),("neutral",270),("A",0),("I",0),("U",0),("E",0),("O",0),("joy_strong",0),("anger_strong",0),("blink",0),("HairSway",0),("HairSwayOpposite",0),("sad_strong",0),("fun_strong",0)]):
         for n,k in keys.items():k.value=float(n==name)
         for ob in created:
             if ob.name in eye_tracks:ob.data.shape_keys.key_blocks[1].value=float(name=="blink")
-        lo.location=(0,0,-specs.get(name,(0,))[0]*.75)
+        lo.location=jaw_home+Vector((0,0,-specs.get(name,(0,))[0]*.75))
+        for ob in hair:
+            if ob.data.shape_keys:
+                ob.data.shape_keys.key_blocks["HairSway"].value=float(name=="HairSway")
+                ob.data.shape_keys.key_blocks["HairSwayOpposite"].value=float(name=="HairSwayOpposite")
         bpy.context.view_layer.update()
         path=render("integrated_"+name+"_"+str(angle),angle)
         with Image.open(path) as im:sheet.paste(im,(i%4*512,i//4*512))
@@ -120,9 +160,12 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     for k in keys.values():k.value=0
     for ob in created:
         if ob.name in eye_tracks:ob.data.shape_keys.key_blocks[1].value=0
-    lo.location=(0,0,0)
+    lo.location=jaw_home
+    for ob in hair:
+        if ob.data.shape_keys:
+            for k in list(ob.data.shape_keys.key_blocks)[1:]:k.value=0
     # Unmute tracks for export; export NLA as independent clips.
-    for owner in [head.data.shape_keys,lo]+[o.data.shape_keys for o in created if o.type=="MESH" and o.data.shape_keys]+[o for o in created if o.name.startswith("sclera_")]:
+    for owner in [head.data.shape_keys,lo]+[o.data.shape_keys for o in created if o.type=="MESH" and o.data.shape_keys]+[o for o in created if o.name.startswith("sclera_")]+[o.data.shape_keys for o in hair if o.data.shape_keys]:
         if owner.animation_data:
             for tr in owner.animation_data.nla_tracks:tr.mute=False
     bp=out/(cid+"_animated_INCOMPLETE.blend");bpy.ops.wm.save_as_mainfile(filepath=str(bp))
