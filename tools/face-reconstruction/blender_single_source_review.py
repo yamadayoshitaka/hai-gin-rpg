@@ -42,6 +42,50 @@ canonical=json.loads((Path(__file__).resolve().parent/"mediapipe_canonical_refer
 assert len(canonical["vertices"])==468
 fs=[tuple(t) for t in canonical["triangles"]]
 observed=np.asarray([world(v) for v in p[:468]],float)
+# P305: actual AI candidate geometry input. Preserve original image identity
+# mapping and hair paths, but fit x/z from frontal reference and y from
+# profile reference. Generated views are not independently measured cameras.
+ref_manifest=os.environ.get("FACE_REFERENCE_MANIFEST")
+if ref_manifest:
+    rp=Path(ref_manifest);rm=json.loads(rp.read_text())
+    assert rm["source_sha256"]==sha(src) and not rm["missing_geometry_references"]
+    images={}
+    for name,entry in rm["cells"].items():
+        if not entry["format_pose_candidate_pass"]:continue
+        path=rp.parent/entry["path"]
+        assert sha(path)==entry["sha256"]
+        im=bpy.data.images.load(str(path.resolve()));im.name="AI_candidate_"+name;im.pack()
+        images[name]=entry["sha256"]
+    def load_points(name):
+        e=rm["cells"][name];d=json.loads((rp.parent/e["landmarks_path"]).read_text())
+        assert d["source_sha256"]==e["sha256"]
+        p2=np.asarray(d["landmarks"],float)
+        assert p2.shape==(478,3) and np.isfinite(p2).all()
+        return p2
+    fp=load_points("bald_front");sp=load_points("bald_side")
+    height=max(np.linalg.norm(observed[10]-observed[152]),.08)
+    axis=fp[263,:2]-fp[33,:2];axis/=np.linalg.norm(axis)
+    upright=np.array([axis[1],-axis[0]])
+    fc=fp[oval,:2].mean(0);fd=fp[:468,:2]-fc
+    fac=height/max(np.linalg.norm(fp[10,:2]-fp[152,:2]),1)
+    xy=np.column_stack((fd@axis,fd@upright))*fac
+    xy+=np.median(observed[:,[0,2]],axis=0)-np.median(xy,axis=0)
+    # Profile horizontal position gives an inferred sagittal depth. Use
+    # common landmark identities and clamp outliers to source-compatible
+    # scale. Nose must point toward negative local Y.
+    scenter=np.median(sp[:468,0]);saxis=sp[:468,0]-scenter
+    sign=-1 if saxis[1]>0 else 1
+    sfac=height/max(np.linalg.norm(sp[10,:2]-sp[152,:2]),1)
+    depth=sign*saxis*sfac+np.median(observed[:,1])
+    depth=np.clip(depth,np.median(observed[:,1])-.065,np.median(observed[:,1])+.065)
+    original_observed=observed.copy()
+    observed[:,[0,2]]=.35*observed[:,[0,2]]+.65*xy
+    observed[:,1]=.45*observed[:,1]+.55*depth
+    a["ai_reference_geometry"]={"packed_images":images,"frontal_xz_weight":.65,"profile_depth_weight":.55,"landmark_rms_change_m":float(np.sqrt(np.mean((observed-original_observed)**2))),"back_reference":"packed for review; not yet used for posterior silhouette fitting","calibration_verified":False,"identity_verified":False}
+    a["four_view_quality"]="AI_CANDIDATES_NOT_CERTIFIED"
+else:
+    a["ai_reference_geometry"]={"status":"LEGACY_SINGLE_VIEW_REVIEW_ONLY"}
+
 c=np.asarray(canonical["vertices"],float)[:,[0,2,1]]
 c[:,1]*=-1
 # Align generic anatomy in each axis with robust observed quantiles.
