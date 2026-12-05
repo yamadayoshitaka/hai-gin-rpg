@@ -1,5 +1,5 @@
 """P298 batch entrypoint: control/validation only; all 3D work is delegated to Blender.
-The current generic stage ends at P287 reference-scene creation. It must never
+The generic stage ends at P287; the explicit Iris test adapter adds P300 neutral regression. It must never
 pretend that a full P297 master, quality gate or public deployment exists.
 """
 import argparse, datetime, hashlib, json, os, re, signal, subprocess, sys, time
@@ -99,6 +99,31 @@ def run(a):
         ref=json.loads((bridge/"blender"/"blender_reference_audit.json").read_text())
         assert ref["reference_images"]==40 and ref["blend_reopened"] and ref["character"]==j["id"]
         audit["checkpoint_sha256"]=digest(bridge/"blender"/"references.blend")
+        if a.trace_checkpoint_dir:
+            # P300 proof of recovery from run 47468494612. This adapter is
+            # explicitly Iris-only; no other character is silently substituted.
+            if j["id"]!="iris" or j["mode"]!="resume":
+                raise ValueError("P300 trace adapter supports only Iris resume")
+            previous=Path(a.trace_checkpoint_dir).resolve()
+            checkpoint=previous/"iris_P291_trace_checkpoint.blend"
+            if not checkpoint.is_file():raise ValueError("verified P291 trace checkpoint missing")
+            if audit["input_sha256"]!="ae8695be303de8c7b1e0e6d5ae4cee17f90372c1886bd896d21c453b9c8d29a6":
+                raise ValueError("Iris materials differ from the prior run; checkpoint reuse blocked")
+            audit["recovery"]={"prior_run_id":47468494612,"prior_exit_code":2,"confirmed_cause":"P298 neutral geometry stage not connected","fix":"connect P300 Blender neutral regression with verified P291 checkpoint","trace_checkpoint_sha256":digest(checkpoint),"trace_checkpoint_run_id":47464714261}
+            save()
+            review=out/"neutral_review"
+            stage("blender_neutral_regression",["xvfb-run","-a","blender","-b","--factory-startup","--python-use-system-env","--python-exit-code","1","--python",str(TOOLS/"p300_blender_four_view_regression.py"),"--",str(src),str(previous),str(review)])
+            qa=json.loads((review/"audit.json").read_text())
+            if qa["source_sha256"]!=audit["input_sha256"] or not qa["glb_reimported"] or len(qa["trials"])!=8:
+                raise RuntimeError("P300 neutral regression evidence incomplete")
+            audit["neutral_review"]={"selected":qa["selected"],"metrics":qa["selected_metrics"],"failed_gates":qa["failed_gates"],"glb_sha256":qa["glb_sha256"],"glb_reimported":qa["glb_reimported"],"checkpoint_sha256":digest(review/"iris_P300_EDITABLE_INCOMPLETE.blend")}
+            audit["status"]="NEUTRAL_REVIEW_READY_FULL_MASTER_INCOMPLETE"
+            audit["stages"].update(p297_full_master="PARTIAL",final_quality_gate="NOT_PASSED",viewer_delta="NOT_RUN")
+            audit["restart_stage"]=qa["restart_stage"]
+            audit["remaining"]=qa["remaining"]
+            save()
+            print("P300 recovery audit:",json.dumps(audit),flush=True)
+            return 2
         audit["status"]="REFERENCE_READY_FULL_MASTER_NOT_CONNECTED"
         audit["stages"]["p297_full_master"]="NOT_IMPLEMENTED"
         audit["stages"]["final_quality_gate"]="NOT_RUN"
@@ -155,7 +180,7 @@ def main():
     p.add_argument("--selection",default="single",choices=["single","queue"])
     p.add_argument("--character",default="iris");p.add_argument("--kind",default="character")
     p.add_argument("--mode",default="resume");p.add_argument("--max-api-calls",type=int,default=0)
-    p.add_argument("--github-output");p.add_argument("--output",default="work/p298")
+    p.add_argument("--github-output");p.add_argument("--output",default="work/p298");p.add_argument("--trace-checkpoint-dir")
     a=p.parse_args()
     if a.command=="preflight":return preflight(a)
     if a.command=="self-test":selftest();return 0
