@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "template": "tools/face-reconstruction/templates/one-sheet/lucia-layout.png",
+  "template_git_blob": "5b35b984aea68c05c79690fcf2758a1c996d2f8b",
+  "input": "assets/face-jobs/lucia/lucia_sheet.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "cells": 34,
+  "splitter": "tools/face-reconstruction/p321_split.py",
+  "character": "lucia",
+  "generation": "ChatGPT-side image generation; CI consumes a committed image, no image API",
+  "native_resolution": "resampling cannot restore missing observed detail",
+  "schedule": "off",
+  "workflow": ".github/workflows/p326-full-head.yml"
+}
