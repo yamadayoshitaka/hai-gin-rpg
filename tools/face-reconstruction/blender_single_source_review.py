@@ -73,6 +73,10 @@ vs=coords.tolist()
 me=bpy.data.meshes.new("New single-image facial surface");me.from_pydata(vs,[],fs);me.update()
 ob=bpy.data.objects.new(cid+"_new_head_INCOMPLETE",me);sc.collection.objects.link(ob)
 bm=bmesh.new();bm.from_mesh(me)
+# Preserve the original landmark index before topology edits. Reprojecting
+# a smoothed vertex into the source image changes its semantic pixel.
+original_id=bm.verts.layers.int.new("source_landmark_id")
+for v in bm.verts:v[original_id]=v.index
 # Discard isolated vertices; determine actual perimeter of triangulation.
 for v in list(bm.verts):
     if not v.link_edges:bm.verts.remove(v)
@@ -92,9 +96,10 @@ uv=bm.loops.layers.uv.new("SourceUV")
 for f in bm.faces:
     f.material_index=0
     for l in f.loops:
-        x,y,z=l.vert.co
-        l[uv].uv=source_uv((x,y,z))
+        idx=l.vert[original_id]
+        l[uv].uv=(float(p[idx,0]/w),float(1-p[idx,1]/h))
 front_faces=len(bm.faces)
+a["source_uv_mapping"]="original landmark pixels locked before depth relaxation"
 # Generic inferred rear volume; no Iris control cage or person-specific geometry.
 old=loop;center=Vector((0,.085,0.01))
 # Regularize the silhouette boundary depth before extending the hidden skull.
@@ -118,7 +123,16 @@ bad=sum(not e.is_manifold for e in bm.edges)
 bm.to_mesh(me);bm.free();me.update()
 for f in me.polygons:f.use_smooth=True
 orig=bpy.data.images.load(str(inp/"original.png"));orig.pack()
-skin=material("Inferred hidden skin",(.62,.44,.37),.8)
+from mathutils import Color
+source_rgb=np.asarray(Image.open(inp/"original.png").convert("RGB"))/255.
+# Sample the central cheek and forehead, excluding black/white outliers.
+pts=[p[i,:2].astype(int) for i in (50,101,118,119,330,347,348,9,151)]
+samples=np.concatenate([source_rgb[max(0,y-2):y+3,max(0,x-2):x+3].reshape(-1,3) for x,y in pts])
+valid=samples[(samples[:,0]>samples[:,2]*1.03)&(samples.mean(1)>.30)&(samples.mean(1)<.93)]
+c=np.median(valid if len(valid) else samples,axis=0)
+linear=tuple(float(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)
+skin=material("Inferred hidden skin",linear,.8)
+a["skin_swatch_srgb"]=c.tolist()
 front=material("Observed source pixels",(.62,.44,.37),.75)
 def texmat(mat,img,uvname):
     nt=mat.node_tree;n=nt.nodes.new("ShaderNodeTexImage");n.image=img
@@ -133,13 +147,13 @@ save()
 # Render the new head before separate anatomical prototypes.
 sc.render.engine="CYCLES";sc.cycles.samples=48;sc.cycles.use_denoising=False
 sc.render.resolution_x=512;sc.render.resolution_y=512;sc.render.resolution_percentage=100
-sc.render.image_settings.file_format="JPEG";sc.view_settings.view_transform="AgX"
+sc.render.image_settings.file_format="JPEG";sc.view_settings.view_transform="AgX";sc.view_settings.exposure=-.45
 sc.world=bpy.data.worlds.new("Review world");sc.world.use_nodes=True
 sc.world.node_tree.nodes["Background"].inputs[0].default_value=(.3,.3,.3,1)
-sc.world.node_tree.nodes["Background"].inputs[1].default_value=.6
+sc.world.node_tree.nodes["Background"].inputs[1].default_value=.32
 cd=bpy.data.cameras.new("Review camera");cd.type="ORTHO";cd.ortho_scale=.27
 cam=bpy.data.objects.new("Review camera",cd);sc.collection.objects.link(cam);sc.camera=cam
-for name,pos,power in [("Key",(-.3,-.45,.35),6),("Fill",(.3,-.3,.15),4),("Rim",(0,.3,.3),4)]:
+for name,pos,power in [("Key",(-.3,-.45,.35),3),("Fill",(.3,-.3,.15),1.5),("Rim",(0,.3,.3),2)]:
     ld=bpy.data.lights.new(name,"AREA");ld.energy=power;ld.size=.4
     lo=bpy.data.objects.new(name,ld);sc.collection.objects.link(lo);lo.location=pos;lo.rotation_euler=(-lo.location).to_track_quat("-Z","Y").to_euler()
 def render(name,angle,target=Vector((0,0,0)),size=.27):
@@ -175,14 +189,18 @@ created=[]
 for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L",473,(362,263),[474,475,476,477])]:
     before=set(sc.objects)
     try:
-        cx,cy,cz=world(p[centerid]);half=float(np.linalg.norm(p[corners[0],:2]-p[corners[1],:2]))*scale/2
+        cx,cy,cz=world(p[centerid]);left,right=[Vector(world(p[k])) for k in corners]
+        cx=(left.x+right.x)*.5;half=max(abs(right.x-left.x)*.5,.005)
+        # Actual relaxed front surface samples, not uncorrected iris depth.
+        near=coords[(np.abs(coords[:,0]-cx)<half*1.2)&(np.abs(coords[:,2]-cz)<half*.7)]
+        if len(near):cy=float(np.quantile(near[:,1],.22))
         rad=max(half*1.12,.005);ir=max(.001,min(rad*.48,float(np.mean(np.linalg.norm(p[irisids,:2]-p[centerid,:2],axis=1)))*scale))
         cp=p[centerid,:2];rpx=max(2,float(np.max(np.linalg.norm(p[irisids,:2]-cp,axis=1))))
         box=(max(0,int(cp[0]-rpx)),max(0,int(cp[1]-rpx)),min(w,int(math.ceil(cp[0]+rpx))),min(h,int(math.ceil(cp[1]+rpx))))
         crop=source.crop(box);path=out/("iris_"+label+"_source.png");crop.save(path)
         img=bpy.data.images.load(str(path));img.pack()
         imat=material("Original iris crop "+label,(.2,.3,.4),.35);texmat(imat,img,"IrisUV")
-        globe,lids,qa=build_eye(label,(cx,cy+rad-.0008,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
+        globe,lids,qa=build_eye(label,(cx,cy+rad-.004,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
         for ch in globe.children:
             if ch.name.startswith("iris_"):
                 uv=ch.data.uv_layers.new(name="IrisUV")
