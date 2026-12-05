@@ -43,10 +43,18 @@ def close_on_vault(bm,loop,center,radii):
     # Smooth annular transition to an ellipsoidal cranial vault.  Rear
     # rings are sampled from the skull, not scaled copies of facial outline.
     from mathutils import Vector
+    import os
+    refit=os.environ.get("FACE_MATERIAL_SEPARATION")=="1"
     old=loop;angles=[]
     for v in loop:
         q=np.array(v.co)-center
         angles.append(math.atan2(q[2]/radii[2],q[0]/radii[0]))
+    if refit:
+        # Regularize angular spacing around the vault while preserving the
+        # exact source facial rim. Avoid sparse angles and a peaked crown.
+        angle=np.unwrap(np.asarray(angles));direction=1 if angle[-1]>angle[0] else -1
+        regular=angle[0]+direction*np.arange(len(angle))*2*math.pi/len(angle)
+        angles=(.35*angle+.65*regular).tolist()
     # Preserve boundary order. Interpolate between face edge and vault
     # latitude with cubic continuity, then continue to posterior pole.
     for k in range(1,33):
@@ -55,7 +63,7 @@ def close_on_vault(bm,loop,center,radii):
         for i,v in enumerate(loop):
             a=angles[i]
             target=center+np.array([radii[0]*math.cos(theta)*math.cos(a),radii[1]*math.sin(theta),radii[2]*math.cos(theta)*math.sin(a)])
-            blend=min(1.,t/.24);blend=blend*blend*(3-2*blend)
+            blend=min(1.,t/(.36 if refit else .24));blend=blend*blend*(3-2*blend)
             q=(1-blend)*np.array(v.co)+blend*target
             ring.append(bm.verts.new(tuple(q)))
         for i in range(len(old)):
