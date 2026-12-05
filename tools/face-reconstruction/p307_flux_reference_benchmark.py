@@ -1,0 +1,96 @@
+"""P307 CPU image-edit candidate benchmark, FLUX.2 Klein 4B.
+No hosted inference calls. Preserve the P305 safety checker; fail closed.
+Candidate images require identity/content approval before Blender use.
+"""
+import argparse,hashlib,json,os,shutil,subprocess,sys,time,tempfile
+from pathlib import Path
+from PIL import Image,ImageOps,ImageDraw
+import numpy as np
+from p305_adaptive_references import detect,check,pose
+FILES=[
+ ("leejet/FLUX.2-klein-4B-GGUF","3b1f5a9dc3abb32238b053aeb3d823c30afdacbd","flux-2-klein-4b-Q4_0.gguf","d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4"),
+ ("unsloth/Qwen3-4B-GGUF","22c9fc8a8c7700b76a1789366280a6a5a1ad1120","Qwen3-4B-Q4_K_M.gguf","f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a"),
+ ("JoyFusionAI/gguf-components","main","flux2-vae.safetensors","868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3")
+]
+def sha(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
+    return h.hexdigest()
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("source",type=Path);ap.add_argument("intake",type=Path);ap.add_argument("output",type=Path);ap.add_argument("--cli",required=True,type=Path);ap.add_argument("--character",required=True);a=ap.parse_args()
+    out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+    deadline=float(os.environ.get("FACE_DEADLINE_MONOTONIC",time.monotonic()+1800))
+    started=time.monotonic();audit={"schema":"P307","character":a.character,"source_sha256":sha(a.source),"model":"FLUX.2 Klein 4B Q4_0","paid_api_calls":0,"local_inference_calls":0,"status":"STARTED","identity_verified":False,"quality_pass":False,"releaseApproved":False,"cells":{},"weights":[],"safety_checker":"timbrooks/instruct-pix2pix@31519b5; same filter as P305","blender_executed":False}
+    def save():
+        audit["elapsed_seconds"]=round(time.monotonic()-started,2)
+        p=out/"reference_manifest.json";t=p.with_suffix(".tmp");t.write_text(json.dumps(audit,indent=2));t.replace(p)
+    def remain():
+        r=deadline-time.monotonic()
+        if r<30:raise TimeoutError("production deadline reached")
+        return r-15
+    save()
+    try:
+        from huggingface_hub import hf_hub_download
+        from transformers import CLIPImageProcessor
+        from diffusers.pipelines.stable_diffusion.safety_checker import StableDiffusionSafetyChecker
+        import torch
+        torch.set_num_threads(2)
+        # Load the existing independent image checker before inference. No
+        # image is persisted to artifacts unless the checker allows it.
+        processor=CLIPImageProcessor.from_pretrained("timbrooks/instruct-pix2pix",revision="31519b5",subfolder="feature_extractor")
+        checker=StableDiffusionSafetyChecker.from_pretrained("timbrooks/instruct-pix2pix",revision="31519b5",subfolder="safety_checker",use_safetensors=True).eval()
+        paths=[]
+        for repo,rev,name,digest in FILES:
+            remain();print("P307 downloading verified weights",name,flush=True)
+            p=Path(hf_hub_download(repo_id=repo,revision=rev,filename=name))
+            if sha(p)!=digest:raise ValueError("weight hash mismatch: "+name)
+            paths.append(p);audit["weights"].append({"repo":repo,"revision":rev,"file":name,"sha256":digest});save()
+        q=json.loads(a.intake.read_text());assert q["source_sha256"]==audit["source_sha256"]
+        im=ImageOps.exif_transpose(Image.open(a.source)).convert("RGB")
+        x0,y0,x1,y1=q["face_bounds"];w=x1-x0;h=y1-y0
+        side=round(max(h*2.35,w*2.65,320));cx=(x0+x1)*.5-w*.12
+        l=max(0,min(im.width-side,round(cx-side/2)));top=max(0,min(im.height-side,round(y0-h*.60)))
+        cond=im.crop((l,top,l+side,top+side)).resize((512,512),Image.Resampling.LANCZOS)
+        cond.save(out/"conditioning.png")
+        audit["source_crop_box"]=[l,top,l+side,top+side];save()
+        tasks=[("hair_front","Edit the reference illustration into a single straight-on head and shoulders studio character reference. Keep exactly the same adult fictional woman, silver braided updo and loose locks, facial proportions, eye color, original fully covering high-collar costume and original illustrated RPG art style. Symmetric front camera, neutral closed mouth, plain gray background. One head only."),
+               ("bald_front","Create a single straight-on character reference of the same adult fictional woman without hair, showing the scalp and ears. Preserve the identical face, eye color, facial proportions, original illustrated art style and fully covering high-collar costume. One head, symmetric front camera, plain gray background.")]
+        accepted_front=None
+        for i,(name,prompt) in enumerate(tasks):
+            if i and accepted_front is None:break
+            if remain()<150:break
+            input_path=out/"conditioning.png" if i==0 else accepted_front
+            audit["active_request"]=name;audit["local_inference_calls"]+=1;save()
+            with tempfile.TemporaryDirectory() as td:
+                tmp=Path(td)/"candidate.png"
+                cmd=[str(a.cli.resolve()),"--diffusion-model",str(paths[0]),"--llm",str(paths[1]),"--vae",str(paths[2]),"-r",str(input_path),"-p",prompt,"--cfg-scale","1.0","--sampling-method","euler","--steps","4","-W","512","-H","512","-t","4","--seed",str(4817+i),"-o",str(tmp)]
+                print("P307 actual CPU inference",name,flush=True)
+                with (out/(name+"_inference.log")).open("w") as log:
+                    proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=remain())
+                if proc.returncode!=0 or not tmp.is_file():raise RuntimeError("FLUX inference failed: "+name+" exit "+str(proc.returncode))
+                img=Image.open(tmp).convert("RGB")
+                px=processor(images=[img],return_tensors="pt").pixel_values
+                with torch.inference_mode():
+                    _,flags=checker(images=np.array([np.asarray(img,dtype=np.float32)/255.0]),clip_input=px)
+                if bool(flags[0]):
+                    audit["cells"][name]={"status":"SAFETY_REJECTED","saved":False}
+                    audit["active_request"]=None;save();break
+                points=detect(img)
+                entry=check("bald_front",img,Image.open(input_path),points)
+                dst=out/(name+".png");img.save(dst)
+                entry.update(status="CANDIDATE_ONLY",path=dst.name,sha256=sha(dst),safety_pass=True,identity_verified=False,prompt=prompt)
+                audit["cells"][name]=entry
+                if name=="hair_front" and entry["format_pose_candidate_pass"]:accepted_front=dst
+                audit["active_request"]=None;save()
+                pics=[("source",out/"conditioning.png")]+[(n,out/e["path"]) for n,e in audit["cells"].items() if "path" in e]
+                sheet=Image.new("RGB",(512*len(pics),544),(25,25,25));d=ImageDraw.Draw(sheet)
+                for j,(label,path) in enumerate(pics):
+                    sheet.paste(Image.open(path).convert("RGB"),(j*512,0));d.text((j*512+8,520),label,fill="white")
+                sheet.save(out/"ai_reference_review.jpg",quality=94)
+        audit["status"]="CANDIDATES_AWAIT_IDENTITY_REVIEW" if any("path" in e for e in audit["cells"].values()) else "NO_ADMISSIBLE_CANDIDATES"
+        audit["active_request"]=None;save();print("P307",json.dumps(audit),flush=True)
+        return 0 # benchmark executed, NOT production quality approval
+    except Exception as exc:
+        audit["status"]="BENCHMARK_FAILED";audit["failure_reason"]=str(exc);save();raise
+if __name__=="__main__":sys.exit(main())
