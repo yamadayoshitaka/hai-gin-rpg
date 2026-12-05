@@ -293,3 +293,7 @@ Ubuntu distribution Blender lacks OpenImageDenoiser in the observed runner. Defa
 
 ### P318 source-identity review (experimental)
 P317-R1 visual rejection: generic face, flat pigmentation, eye borders, bob-like scalp cover and long neck. Preserve source-supported face detail, add independent moving upper-lash ribbons, infer swept-back updo and shorter neck. Produce source_pose_comparison.jpg alongside actual Blender multi-angle/action review; source camera is approximate. No independent side/rear references means no visual release approval or deployment. Keep CPU denoiser fallback and 30-minute timeout.
+
+
+## P319 最優先・原画の多方向化（2026-12-05）
+P315〜P318の1枚原画からの推定頭部方式は、本人外見と髪型の不一致により採用しない。ユーザー入力は1枚でも可だが、Blenderの造形前に本人の多方向原画を揃えること。最低限、正面0°・左右斜め45°/315°・左右側面90°/270°・背面180°を、髪ありとスキンヘッド各6カット（計12）で取得する。背景・光源・目線・表情・倍率・頭頂から首までの余白を統一。左右反転、既存3Dのレンダー、汎用頭部、補間画像による欠損資料代用は禁止。髪あり資料を先に本人同一性を保って確定し、同じ角度で髪なしを作る。画像は原寸512px以上/カット、生成参考は実測と区別。既存84セルの最終品質規格を緩和しない。assets/face-jobs/<id>/references/ に hair_front, hair_oblique_left, hair_side_left, hair_back, hair_side_right, hair_oblique_right と対応する bald_* の原本、および p319_manifest.json を登録し、character/source_sha256/views の各画像SHA256、angle_deg、origin、identity_reviewed/pose_reviewed/framing_reviewed/scale_reviewed を記録する。p319_multiview_intake.py と p319-multiview-intake.yml は不足時に INPUT_HOLD として停止。旧単一画像の実験ワークフローは履歴用途のみ。現時点の新ゲートは入力検査まで、生成画像の取得・内容レビュー・多方向解剖造形エンジンの接続は別途実装・実行確認が必要。3D生成を偽装しない。定期実行なし、30分上限、課金画像APIなし。
