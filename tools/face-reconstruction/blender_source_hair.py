@@ -3,6 +3,7 @@ Profile describes source pixels only; not a transferable donor mesh."""
 import bpy, math, json, hashlib
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from pathlib import Path
 from PIL import Image, ImageDraw
 from p232_anatomy import material, sphere, mesh
@@ -25,7 +26,14 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
     # Shape sampled from inferred head extents, with hair thicker than skin.
     v=np.array([tuple(x.co) for x in head.data.vertices]);mn=v.min(0);mx=v.max(0)
     span=mx-mn;center=Vector(((mn[0]+mx[0])*.5,(mn[1]+mx[1])*.5,(mn[2]+mx[2])*.5))
-    rx=span[0]*.54;ry=span[1]*.54;rz=span[2]*.57
+    rx=span[0]*.51;ry=span[1]*.51;rz=span[2]*.54
+    headtree=BVHTree.FromPolygons([x.co.copy() for x in head.data.vertices],[list(f.vertices) for f in head.data.polygons],all_triangles=False)
+    def scalp_point(direction,clearance=.003):
+        direction=Vector(direction).normalized()
+        hit,normal,idx,dist=headtree.ray_cast(center+direction*.4,-direction,.5)
+        if hit is not None:return hit+direction*clearance
+        return center+Vector((direction.x*rx,direction.y*ry,direction.z*rz))
+    root_gaps=[]
     hair=[]
     def make(name,vs,fs,uv,mat,motion_weights=None):
         me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);me.update()
@@ -52,9 +60,10 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             ang=2*math.pi*i/N
             # front -Y, back +Y; back reaches the nape.
             front=max(0.,-math.sin(ang))
-            end=2.23-1.37*front**4
+            end=2.15-1.60*front**2
             phi=.025+t*end
-            vs.append((center.x+rx*math.sin(phi)*math.cos(ang),center.y+ry*math.sin(phi)*math.sin(ang),center.z+rz*math.cos(phi)))
+            direction=Vector((math.sin(phi)*math.cos(ang),math.sin(phi)*math.sin(ang),math.cos(phi)))
+            vs.append(tuple(scalp_point(direction,.0035)))
             uv.append((i/N*4,t*2))
     for j in range(M):
         for i in range(N):
@@ -75,6 +84,26 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         # Smooth longitudinal paths without shifting endpoints.
         for _ in range(3):
             points=[points[0]]+[points[j-1]*.18+points[j]*.64+points[j+1]*.18 for j in range(1,len(points)-1)]+[points[-1]]
+        # Fit crown and braid paths to the actual skull. Move a hanging
+        # lock from its measured root to the closest scalp, tapering the
+        # correction through the free ends. Do not retain floating roots.
+        if spec["moving"]:
+            root=points[0];d=root-center
+            target=scalp_point(d,.002)
+            shift=target-root
+            for j in range(len(points)):
+                t=j/(len(points)-1);points[j]+=shift*max(0,1-t)**1.4
+            # Avoid passing through the eyes: constrain the portion below
+            # crown to its corresponding side of the face.
+            sign=1 if points[-1].x>=center.x else -1
+            for j in range(1,len(points)):
+                t=j/(len(points)-1)
+                if t>.22 and points[j].z<center.z+rz*.38:
+                    lim=center.x+sign*rx*.86
+                    points[j].x=max(points[j].x,lim) if sign>0 else min(points[j].x,lim)
+            root_gaps.append(float((points[0]-target).length))
+        else:
+            points=[scalp_point(c-center,.0045) for c in points]
         v=[];uv=[];f=[];weights=[];N=12
         for j,c in enumerate(points):
             t=j/(len(points)-1)
@@ -88,13 +117,13 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             for i in range(N):
                 a=math.tau*i/N
                 v.append(tuple(c+side*(math.cos(a)*r)+other*(math.sin(a)*r*.40)))
-                uv.append((float((pix[j][0]+math.cos(a)*r/scale)/w),float(1-pix[j][1]/H)))
+                uv.append((i/N,float(t*3)))
                 weights.append(max(0,(t-.18)/.82)**2)
         for j in range(len(points)-1):
             for i in range(N):n=(i+1)%N;f.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
         f.extend([tuple(range(N-1,-1,-1)),tuple((len(points)-1)*N+i for i in range(N))])
         name="hair_"+spec["name"]+("_"+str(round(phase,2)) if phase is not None else "")
-        return make(name,v,f,uv,pm,weights if spec["moving"] else None)
+        return make(name,v,f,uv,hm,weights if spec["moving"] else None)
     for sp in h["strands"]:
         if sp.get("braid"):
             for phase in (0,math.tau/3,math.tau*2/3):strand(sp,phase)
@@ -125,7 +154,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         mat=head.data.materials[0]
         for node in mat.node_tree.nodes:
             if node.type=="TEX_IMAGE":node.image=cleaned
-    return hair,{"status":"INFERRED_SOURCE_TRACED_PROTOTYPE","object_count":len(hair),"moving_objects":[o.name for o in hair if o.data.shape_keys],"profile_sha256":hashlib.sha256(profile.read_bytes()).hexdigest(),"removed_hair_texture_pixels":int(m.sum()),"root_lock":"first 18 percent of each moving strand fixed","requested_views":["hair_only_side","hair_only_back","bald_front"],"quality_pass":False}
+    return hair,{"status":"INFERRED_SOURCE_TRACED_PROTOTYPE","object_count":len(hair),"moving_objects":[o.name for o in hair if o.data.shape_keys],"profile_sha256":hashlib.sha256(profile.read_bytes()).hexdigest(),"removed_hair_texture_pixels":int(m.sum()),"root_lock":"first 18 percent of each moving strand fixed","root_fit_max_error_m":max(root_gaps,default=None),"scalp_fit":"raycast onto actual inferred head mesh","requested_views":["hair_only_side","hair_only_back","bald_front"],"quality_pass":False}
 def add_anatomy(sc,head,p,world):
     skin=head.data.materials[1];v=np.asarray([tuple(x.co) for x in head.data.vertices]);mn=v.min(0);mx=v.max(0);span=mx-mn
     # Neck extends behind jaw, independent ear structures are inferred from
