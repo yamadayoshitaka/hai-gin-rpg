@@ -1,4 +1,4 @@
-name: P310 parallel reference generation and full Blender review
+name: P311 missing references retry and Blender review
 on:
   workflow_dispatch:
     inputs:
@@ -31,12 +31,13 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 5
       matrix:
-        target: [bald_side, bald_back, hair_side, hair_back, closed_eyes, mouth_open]
+        target: [bald_side, bald_back, hair_side, hair_back, closed_eyes]
     env:
       CHARACTER: ${{ inputs.character || 'lucia' }}
       FACE_REFERENCE_TARGET: ${{ matrix.target }}
+      FACE_RETRY_METHOD: original_conditioning
       FACE_DEADLINE_EPOCH: ${{ needs.prepare.outputs.deadline }}
       OPENAI_API_KEY: ''
       HF_HUB_DISABLE_TELEMETRY: '1'
@@ -47,7 +48,7 @@ jobs:
           python-version: '3.11'
       - name: Install CPU runtime
         run: |
-          mkdir -p work/p310-ref
+          mkdir -p work/p311-ref
           python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow 'diffusers==0.32.2' 'transformers==4.49.0' 'accelerate==1.4.0' 'huggingface_hub>=0.27,<1' safetensors
           curl --fail --location --retry 2 -o /tmp/sd.zip 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1195-f036d77/sd-master-f036d77-bin-Linux-Ubuntu-26.04-x86_64.zip'
@@ -70,12 +71,12 @@ jobs:
         env:
           FACE_RESUME_REFERENCE_DIR: ${{ github.workspace }}/work/prior-p309/generated_references
           FACE_RESUME_RUN: "47490255143"
-        run: python tools/face-reconstruction/p308_flux_launcher.py "$CHARACTER" work/p310-ref "$SD_CLI"
+        run: python tools/face-reconstruction/p308_flux_launcher.py "$CHARACTER" work/p311-ref "$SD_CLI"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p310-ref-${{ matrix.target }}
-          path: work/p310-ref/
+          name: p311-ref-${{ matrix.target }}
+          path: work/p311-ref/
           if-no-files-found: warn
           retention-days: 14
   blender:
@@ -95,15 +96,22 @@ jobs:
       - name: Download parallel candidates
         uses: actions/download-artifact@v4
         with:
-          pattern: p310-ref-*
-          path: work/p310-candidates
+          pattern: p311-ref-*
+          path: work/p311-candidates
       - name: Restore frontal checkpoint
         uses: actions/download-artifact@v4
         with:
           name: p309-flux-reference-resume
           run-id: 47490255143
           github-token: ${{ github.token }}
-          path: work/p310-candidates/prior
+          path: work/p311-candidates/prior
+      - name: Restore accepted mouth-open candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: p310-ref-mouth_open
+          run-id: 47492413797
+          github-token: ${{ github.token }}
+          path: work/p311-candidates/prior-mouth
       - name: Install Blender and landmark runtime
         run: |
           sudo apt-get update -qq
@@ -112,17 +120,17 @@ jobs:
           python -m py_compile tools/face-reconstruction/p310_full_batch.py
           blender --version
       - name: Assemble candidates and run all Blender stages
-        run: python tools/face-reconstruction/p310_full_batch.py "$CHARACTER" work/p310-candidates work/p310
+        run: python tools/face-reconstruction/p310_full_batch.py "$CHARACTER" work/p311-candidates work/p311
       - name: Save production audit
         if: always()
         run: |
-          if test -f work/p310/batch_audit.json; then
-            cat work/p310/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p311/batch_audit.json; then
+            cat work/p311/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p310-full-batch-review
-          path: work/p310/
+          name: p311-full-batch-review
+          path: work/p311/
           if-no-files-found: warn
           retention-days: 14
