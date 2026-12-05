@@ -1,6 +1,6 @@
 """P301 motion integration prototype, invoked inside actual Blender.
 No donor character meshes. Inferred anatomy is not release quality."""
-import bpy, bmesh, math, json, hashlib
+import bpy, bmesh, math, json, hashlib, time, os
 import numpy as np
 from mathutils import Vector
 from p232_anatomy import material,build_teeth,sphere
@@ -72,7 +72,9 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     # Local depth regression, not a full surface collision test.
     history=[];stalls=0;method=0
     parts=ut+lt+[cav,tongue]
-    for trial in range(24):
+    trial=0;deadline=float(os.environ.get("FACE_DEADLINE_MONOTONIC",time.monotonic()+120))
+    while time.monotonic()+30<deadline:
+        trial+=1
         bpy.context.view_layer.update()
         clearance=min((ob.matrix_world@v.co).y-plane for ob in parts for v in ob.data.vertices)
         history.append({"iteration":trial,"clearance_m":clearance,"method":method})
@@ -139,6 +141,10 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     report["motion"]={"head_shape_keys":list(keys),"blink_tracks":list(eye_tracks),"jaw_tracks":list(jawtracks),"voice_sync":"TIMING_INTERFACE_ONLY","hair_motion":"PROTOTYPE" if hair_tracks else "NOT_IMPLEMENTED"}
     (out/"voice_viseme_map.json").write_text(json.dumps({"version":1,"time_unit":"seconds","phoneme_to_clip":{"a":"A","i":"I","u":"U","e":"E","o":"O","N":"neutral","pau":"neutral","sil":"neutral"},"event_fields":["start","end","phoneme"],"external_audio_verified":False},indent=2))
     report["status"]="PARTIAL_INTEGRATION";save()
+    # Save a restartable intermediate before expensive rendering.
+    stageblend=out/(cid+"_integration_checkpoint.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=str(stageblend))
+    report["checkpoint_sha256"]=hashlib.sha256(stageblend.read_bytes()).hexdigest();save()
     # Save neutral and pose renders. Explicitly select the actual shapes.
     from PIL import ImageDraw
     sheet=Image.new("RGB",(2048,2048),(32,32,32));draw=ImageDraw.Draw(sheet)
@@ -178,7 +184,27 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     report["glb_sha256"]=hashlib.sha256(gp.read_bytes()).hexdigest()
     import struct
     with gp.open("rb") as f:
-        magic,version,length=struct.unpack("<4sII",f.read(12));n,typ=struct.unpack("<I4s",f.read(8));doc=json.loads(f.read(n))
+        magic,version,length=struct.unpack("<4sII",f.read(12));n,typ=struct.unpack("<I4s",f.read(8));doc=json.loads(f.read(n));bn,bt=struct.unpack("<I4s",f.read(8));blob=f.read(bn)
+    # Inspect actual animation accessor values; name/count alone is insufficient.
+    def output_values(idx):
+        ac=doc["accessors"][idx];bv=doc["bufferViews"][ac["bufferView"]]
+        width={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4}[ac["type"]]
+        assert ac["componentType"]==5126
+        offset=bv.get("byteOffset",0)+ac.get("byteOffset",0);stride=bv.get("byteStride",width*4)
+        return np.ndarray((ac["count"],width),dtype="<f4",buffer=blob,offset=offset,strides=(stride,4)).copy()
+    evidence={}
+    for clip in doc.get("animations",[]):
+        detail=[]
+        for ch in clip["channels"]:
+            sampler=clip["samplers"][ch["sampler"]];v=output_values(sampler["output"]);t=ch["target"]
+            # Flattened weight accessors may hold multiple morphs per frame.
+            delta=float(np.max(v)-np.min(v)) if t["path"]=="weights" else float(np.max(np.ptp(v,axis=0)))
+            detail.append({"node":doc["nodes"][t["node"]].get("name"),"path":t["path"],"delta":delta,"nonconstant":delta>1e-6})
+        evidence[clip.get("name")]=detail
+    report["animation_channel_evidence"]=evidence
+    report["viseme_joint_clip_gate"]={n:any(x["path"]=="weights" and x["nonconstant"] for x in evidence.get(n,[])) and any(x["path"]=="translation" and x["nonconstant"] for x in evidence.get(n,[])) for n in specs}
+    report["hair_sway_channel_count"]=sum(x["nonconstant"] for x in evidence.get("HairSway",[]))
+    report["blink_channel_count"]=sum(x["nonconstant"] for x in evidence.get("blink",[]))
     report["glb_animations"]=[{"name":x.get("name"),"channels":len(x.get("channels",[]))} for x in doc.get("animations",[])]
     report["glb_meshes"]=len(doc.get("meshes",[]));save()
     bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(gp))
