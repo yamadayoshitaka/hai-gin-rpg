@@ -52,7 +52,9 @@ def main():
                 img=Image.open(p).convert("RGB");img.thumbnail((512,512));x=i%4*512;y=i//4*544;sheet.paste(img,(x,y));draw.text((x+8,y+514),n+" / pose proxy "+str(ok),fill="white")
             sheet.save(refs/"ai_reference_review.jpg",quality=94)
         audit["references"]=manifest;save()
-        if manifest["missing_geometry_references"]:
+        preview=os.environ.get("FACE_PARTIAL_RENDER_REVIEW")=="1"
+        audit["preview_only"]=preview
+        if manifest["missing_geometry_references"] and not (preview and valid("bald_front")):
             audit["status"]="REFERENCE_QUALITY_HOLD";audit["stages"]["blender"]={"status":"BLOCKED","reason":"Required candidate not accepted; no fallback to distorted single-image mesh"};save();return 2
         if deadline-time.monotonic()<180:
             audit["status"]="CHECKPOINT_SAVED_DEADLINE";audit["stages"]["blender"]={"status":"DEFERRED","reason":"Insufficient remaining shared time"};save();return 2
@@ -81,7 +83,12 @@ def main():
         audit["blender_executed"]=True;audit["result"]=result
         audit["status"]="MODEL_REVIEW_READY_NOT_RELEASE_APPROVED"
         audit["stages"]["final_quality_gate"]={"status":"NOT_PASSED","reason":"AI candidate identity, calibrated four-view comparison, seams and real audio sync remain uncertified"}
-        save();return 2
+        if preview:
+            assert (out/"review"/(cid+"_animated_INCOMPLETE.glb")).is_file()
+            assert (out/"review/integrated_review.jpg").is_file()
+            assert result.get("integration",{}).get("glb_reimported") is True
+            audit["status"]="PREVIEW_RENDER_COMPLETE_NOT_RELEASE_APPROVED"
+        save();return 0 if preview else 2
     except Exception as e:
         audit["status"]="EXECUTION_FAILED";audit["failure_reason"]=str(e);audit["traceback"]=traceback.format_exc();save();return 1
 if __name__=="__main__":sys.exit(main())
