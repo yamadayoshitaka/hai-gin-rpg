@@ -159,6 +159,7 @@ def world(v):
 # P315: instantiate a person-scaled cranial vault prior before constructing
 # the facial surface. Its posterior surface is sampled directly at the seam.
 skull_first=os.environ.get("FACE_SKULL_FIRST")=="1"
+material_refit=os.environ.get("FACE_MATERIAL_SEPARATION")=="1"
 if skull_first:
     from p315_skull_prior import load_templates,skull,close_on_vault
     assert not ref_manifest,"P315 is intentionally single source, no generated references"
@@ -256,6 +257,19 @@ face_image=orig
 if use_front_texture:
     face_image=bpy.data.images.load(str(front_path.resolve()));face_image.pack()
     a["hair_free_face_texture"]=True
+lid_image=face_image
+if material_refit:
+    from p316_source_materials import materials
+    profile=Path(__file__).resolve().parents[2]/"assets"/"face-jobs"/cid/"hair_profile.json"
+    mpath,lpath,ma=materials(Image.open(inp/"original.png"),p,oval,out,profile)
+    face_image=bpy.data.images.load(str(mpath));face_image.pack()
+    lid_image=bpy.data.images.load(str(lpath));lid_image.pack()
+    a["material_separation"]=ma
+    # Hidden surfaces share the same base pigmentation instead of forming
+    # a hard contrast against the projected facial material.
+    c=np.asarray(ma["skin_base_srgb"])
+    linear=tuple(float(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)
+    skin.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(*linear,1)
 texmat(front,face_image,"SourceUV")
 me.materials.append(front);me.materials.append(skin)
 # Source UV exists even on the inferred region but the latter deliberately
@@ -301,7 +315,7 @@ a["head_glb_sha256"]=sha(g);save()
 ob.hide_render=True;ob.hide_set(True)
 white=material("Estimated sclera",(.75,.72,.68),.35)
 pupil=material("Pupil",(.01,.01,.01),.3)
-skinpart=material("Source eyelid pixels",(.62,.44,.37),.7);texmat(skinpart,face_image,"LidSourceUV")
+skinpart=material("Source eyelid pixels",(.62,.44,.37),.7);texmat(skinpart,lid_image,"LidSourceUV")
 if use_front_texture:
     # Map arbitrary eyelid vertices using nearest fitted facial landmarks.
     def source_uv(v):
@@ -324,7 +338,13 @@ for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L"
         cp=eye_pixels[centerid,:2];rpx=max(2,float(np.max(np.linalg.norm(eye_pixels[irisids,:2]-cp,axis=1))))
         box=(max(0,int(cp[0]-rpx)),max(0,int(cp[1]-rpx)),min(ew,int(math.ceil(cp[0]+rpx))),min(eh,int(math.ceil(cp[1]+rpx))))
         crop=(Image.open(front_path).convert("RGB") if use_front_texture else source).crop(box);path=out/("iris_"+label+"_source.png");crop.save(path)
-        img=bpy.data.images.load(str(path));img.pack()
+        iris_audit={}
+        if material_refit:
+            from p316_source_materials import iris
+            pigment,iris_audit=iris(source,p,centerid,irisids,out,label)
+            img=bpy.data.images.load(str(pigment));img.pack()
+        else:
+            img=bpy.data.images.load(str(path));img.pack()
         imat=material("Original iris crop "+label,(.2,.3,.4),.35);texmat(imat,img,"IrisUV")
         globe,lids,qa=build_eye(label,(cx,cy+rad-.004,cz),rad,half,.26,-.13,skinpart,white,imat,pupil,ir)
         for ch in globe.children:
@@ -339,7 +359,7 @@ for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L"
                 v=lid.data.vertices[l.vertex_index].co
                 uv.data[l.index].uv=source_uv(v)
         created.extend(set(sc.objects)-before)
-        a["parts"][label]={"status":"SEPARATE_PROTOTYPE","iris_source_size":list(crop.size),"iris_source_sha256":sha(path),"lid_source_uv":True,**qa}
+        a["parts"][label]={"status":"SEPARATE_PROTOTYPE","iris_source_size":list(crop.size),"iris_source_sha256":sha(path),"lid_source_uv":True,"pigment":iris_audit,**qa}
     except Exception as exc:
         for x in list(set(sc.objects)-before):bpy.data.objects.remove(x,do_unlink=True)
         a["parts"][label]={"status":"FAILED","error":str(exc)}
@@ -364,6 +384,6 @@ integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save,s
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
 a["head_glb_reimported"]=True
-a["status"]="P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW"
+a["status"]="P316_MATERIAL_SEPARATION_REVIEW" if material_refit else ("P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW")
 a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","true scalp shape and independent hair with motion","ear nose lip anatomy and socket seams","dental collision, part texture and voice sync","source-validated expressions and visemes","final quality and deployment"]
 save();print("SINGLE SOURCE BLENDER AUDIT",json.dumps(a),flush=True)
