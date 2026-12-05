@@ -1,0 +1,56 @@
+name: P312 actual Blender intermediate render
+on:
+  workflow_dispatch:
+  push:
+    branches: [single-source-lucia-blender-test]
+    paths:
+      - '.github/workflows/lucia-intermediate-render.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p312-lucia-intermediate-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      FACE_PARTIAL_RENDER_REVIEW: '1'
+      OPENAI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore existing safe P310 reference files
+        uses: actions/download-artifact@v4
+        with:
+          name: p310-full-batch-review
+          run-id: 47492413797
+          github-token: ${{ github.token }}
+          path: work/p312-candidates
+      - name: Install Blender and landmark runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+          python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow
+          blender --version
+          python -m py_compile tools/face-reconstruction/p310_full_batch.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py
+      - name: Execute actual intermediate model and render
+        run: |
+          export FACE_DEADLINE_EPOCH=$(($(date +%s)+1800))
+          python tools/face-reconstruction/p310_full_batch.py lucia work/p312-candidates work/p312
+      - name: Save audit
+        if: always()
+        run: |
+          if test -f work/p312/batch_audit.json; then
+            cat work/p312/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p312-lucia-actual-blender-preview
+          path: work/p312/
+          if-no-files-found: warn
+          retention-days: 14
