@@ -10,6 +10,17 @@ description: 本人原画のみからChatGPT Imagesで規格化された資料�
 
 
 
+## P292 最優先：Blender内一括造形・顔面アクション生成必須（2026-12-05、ユーザー明示指示）
+P245/P284/P286/P287/P288およびユーザー指定の2D→3D参考リンクを継承する。既存のアクション要件を省略可能な後工程として扱わない。全キャラクター共通で、1回の制作指示・1回のGitHub Actions起動・1回の実Blenderマスター実行で、以下を順次実行する。Blender外でのPython単独3D形状生成を禁止する。Blender内の自動化APIと標準GLB入出力の依存ライブラリは使用可。原画や合格済み資産の再生成・削除は禁止する。
+1. 本人原画40セル（既存資料があれば復元）を基に正面・側面・斜め輪郭をトレースし、中立頭部をBlender内で再構成。鼻・唇・頬・顎・首の段差をメッシュ局所補正し、不合格なら再構成する。無彩色の実レンダーで形状を検証する。
+2. 左右独立眼球、上下まぶた、眉・まつ毛、耳、唇、口腔、上下歯列、舌、顎関節をBlenderメッシュ・リグとして接合する。UV/PBRテクスチャは形状成立後に貼付し、目・唇の二重投影、穴、段差、顎首の破綻を禁止する。
+3. 本人の髪を頭部から独立生成し、着脱可能な構造、ボーンまたはゲーム用揺れ制御、頭部・肩との貫通対策を実装する。
+4. **顔面アクションは必須**：喜怒哀楽各弱・中・強（12表情）、A/I/U/E/O（5口形）、自然な瞬き、左右ウインク、左右上下の視線移動、閉口・開口・復帰をBlender内でシェイプキー・ボーン・アクションとして実生成する。眉・眼輪筋・頬・口角、顎・下歯列・舌を連動させる。上歯列の不要な移動、眼球貫通、白目露出、口角裂け、顎首段差を禁止する。表情・発音・瞬き・視線・髪揺れの同時動作を可能にする。
+5. 音声同期はP245の既存方式を継承し、母音と閉口に対応する制御名・タイミング情報を出力。VOICEVOX音素時刻が得られる場合は同期し、端末TTS等の近似は明記する。音声再生との接続・実動作確認も必須とし、Blender内のアクション生成と外部音声連携を区別する。
+6. 同一マスター実行内でP245の必須回帰（12表情×5母音の合成、瞬き/左右ウインク、連続口形、顎首の多方向、髪揺れ、貫通検査）を実施し、不合格部位のみ補正・再構成・再評価する。上限内で収束しなければ未完了として停止し、復元用BLEND、実レンダー、監査結果を保存する。工程間でユーザーに逐次指示を要求しない。
+7. 必須アクションの欠落・空クリップ・静止ダミー・名前だけのモーフ・未検証を成功扱いしない。GLB再読込でメッシュ、モーフ、ボーン、実クリップ、変形と同時合成を検証し、P288に従い合格後にのみ新顔ビューア登録・差分デプロイ・公開確認を実行する。中立頭部だけのGLBは中間成果物であり完成・登録成功とはしない。監査に工程別PASS/FAIL/未実施を記録する。
+P292は要件の明文化であり、現時点のP291は中立頭部試作で、顔面アクション・髪・公開工程の実装接続は未完了。今後の実装はこの一括契約を満たすこと。
+
 ## ユーザー指定の参考リンク：Blenderによる2D→3D変換（2026-12-05）
 - [ユーザー提示のGoogle画像検索・選択画像リンク](https://www.google.com/search?q=2d+%E3%82%92+3d+%E3%81%AB%E5%A4%89%E6%8F%9B+%E3%83%96%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC&client=ms-android-kddi-jp-rvc3&hs=LPSW&sca_esv=1e5c127b2b3d18b2&sxsrf=AKL5yDiSgr4wkTXrN0ei_H_y9fZe39l9tQ%3A1796433725272&ei=PWcTa7OIEPnh1e8PsoLjsAQ&biw=411&udm=2&oq=2d&gs_lp=EhNtb2JpbGUtZ3dzLXdpei1zZXJwIgIyZCoKCAAY8AUYyQIYJzIKECMY8AUYyQIYJzIKECMYyQIY8AUYJzIKECMY8AUYyQIYJzIKEAAYgAQYBBixAzIKEAAYgAQYBBixAzIIEAAYgAQYsQMyCBAAGIAEGLEDMggQABiABBixA0i2UFDvHVieQnAEeACQAQCYAe4BoAHEAqoBBTEuMC4xuAEByAEA-AEBmAIGoAKTA6gCLMICBxAjGOoCGCfCAgoQIxjwBRjqAhgnwgINECMYyQIY8AUY6gIYJ8ICDRAjGLQEGPAFGOoCGCfCAhAQABgDGI8BGOoCGLQC2AEBwgINECMYogcYngYY8AUYJ8ICBBAjGCfCAgsQABiABBixAxiDAcICBRAAGIAEmAMe8QUC1nw833Hl7roGBAgBGAqSBwU1LjAuMaAH2BSyBwUxLjAuMbgHzgLCBwcyLTMuMi4xyAdEgAgB&sclient=mobile-gws-wiz-serp#sv=CAMSVxoyKhBlLWlBMXlDZDdyY2hCWF9NMg5pQTF5Q2Q3cmNoQlhfTToOOV9qTS1nc21iNjFlaU0gBCoXCgFzEhBlLWlBMXlDZDdyY2hCWF9NGAEwAUoECAEQAhgHIMz_lmxKCBACGAEgAigB)
 - [検索条件と選択画像識別子を保持した短縮形式](https://www.google.com/search?q=2d+%E3%82%92+3d+%E3%81%AB%E5%A4%89%E6%8F%9B+%E3%83%96%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC&udm=2#sv=CAMSVxoyKhBlLWlBMXlDZDdyY2hCWF9NMg5pQTF5Q2Q3cmNoQlhfTToOOV9qTS1nc21iNjFlaU0gBCoXCgFzEhBlLWlBMXlDZDdyY2hCWF9NGAEwAUoECAEQAhgHIMz_lmxKCBACGAEgAigB)
