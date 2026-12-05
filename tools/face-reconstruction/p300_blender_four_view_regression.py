@@ -340,6 +340,89 @@ while not all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()):
         audit.setdefault("method_switches",[]).append({"trial":i,"next_method":method%3,"cause":"three attempts without improvement"})
         save()
     trial_seconds=max(1,time.monotonic()-t0)
+# Visual regression: the actual previous JPG exposes severe horizontal ridges
+# on the otherwise passing neutral head. Do not treat a silhouette pass as
+# permission to stop. Correct the longitudinal and circumferential cage
+# continuity, while rendering every candidate at the same fixed cameras.
+def ridge_metric(arr):
+    rings=arr[:-1].reshape(H,W,3)
+    e=np.diff(rings,axis=0)
+    en=e/np.maximum(np.linalg.norm(e,axis=2,keepdims=True),1e-9)
+    # A turn-angle residual on all non-apex/non-cap strips, not pixel shading.
+    turns=np.linalg.norm(np.diff(en,axis=0),axis=2)[3:-4]
+    tang=np.roll(rings,-1,axis=1)-rings
+    tn=tang/np.maximum(np.linalg.norm(tang,axis=2,keepdims=True),1e-9)
+    across=np.linalg.norm(tn-np.roll(tn,1,axis=1),axis=2)[4:-4]
+    return float(np.mean(turns**2)+.35*np.mean(across**2))
+ridge_start=ridge_metric(best);ridge_best=ridge_start
+audit["surface_regression"]={"observed":"previous clay and textured JPG show strong horizontal ridges on skull, cheeks and neck","confirmed_lighting_bug":"previous runs retain hidden lights, then texture review unhides all of them","before_turn_energy":ridge_start,"trials":[],"visual_pass":False}
+# Improvement target is a diagnostic, not a substitute for visual approval.
+# Use an immutable passing baseline as a displacement bound.
+surface_base=best.copy();surface_round=0;surface_stalled=0;surface_method=0
+def surface_candidate(strength,passes,method):
+    coords=best.copy();rings=coords[:-1].reshape(H,W,3)
+    base=surface_base[:-1].reshape(H,W,3)
+    t=np.arange(W)*2*np.pi/W
+    # Smooth lateral/rear strips more than the central facial relief. Avoid
+    # cap/apex contraction and keep the upper/lower neck cut fixed.
+    face=np.maximum(np.cos(t),0)**14
+    row=np.minimum(np.minimum(np.arange(H)/7,(H-1-np.arange(H))/9),1.)
+    weight=row[:,None]*(1-.85*face[None,:])
+    for _ in range(passes):
+        nxt=rings.copy()
+        # Nonuniform longitudinal edge lengths (jaw ring is warped in z).
+        aa=rings[:-2];bb=rings[1:-1];cc=rings[2:]
+        l1=np.maximum(np.linalg.norm(bb-aa,axis=2),1e-7)
+        l2=np.maximum(np.linalg.norm(cc-bb,axis=2),1e-7)
+        target=(aa*l2[...,None]+cc*l1[...,None])/(l1+l2)[...,None]
+        delta=target-bb
+        if method%3==0:
+            nxt[1:-1]+=strength*weight[1:-1,:,None]*delta
+        elif method%3==1:
+            angular=.5*(np.roll(rings,1,axis=1)+np.roll(rings,-1,axis=1))-rings
+            nxt[1:-1]+=strength*weight[1:-1,:,None]*(.65*delta+.35*angular[1:-1])
+        else:
+            # Larger support removes long-wavelength terraces, not just noise.
+            wide=(rings[:-4]+rings[4:])*.5-rings[2:-2]
+            nxt[2:-2]+=strength*weight[2:-2,:,None]*wide
+        shift=nxt-base
+        norms=np.linalg.norm(shift,axis=2,keepdims=True)
+        # Bound accumulated movement so the face does not drift from source.
+        nxt=base+shift*np.minimum(1.,.004/np.maximum(norms,1e-9))
+        rings[:]=nxt
+    return coords
+while all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()):
+    if time.monotonic()+max(25,trial_seconds*1.5)>=regression_deadline:break
+    if ridge_best<=ridge_start*.45:break
+    surface_round+=1;t0=time.monotonic()
+    strength=(.22,.35,.12,.45,.18)[(surface_round-1)%5]
+    passes=(4,8,12)[surface_method%3]
+    tag=f"surface_{surface_round:04}"
+    arr=surface_candidate(strength,passes,surface_method)
+    energy=ridge_metric(arr);setmesh(arr)
+    try:
+        d=evaluate(tag)
+        accepted=bool(energy<ridge_best*.998 and all(v["iou"]>=.9 and v["f1"]>=.9 for v in d.values()))
+        audit["surface_regression"]["trials"].append({"tag":tag,"method":surface_method%3,"strength":strength,"passes":passes,"turn_energy":energy,"metrics":d,"accepted":accepted})
+        if accepted:
+            best=arr.copy();best_scores=d;best_tag=tag;ridge_best=energy;surface_stalled=0;checkpoint_best()
+        else:surface_stalled+=1
+    except Exception as exc:
+        surface_stalled+=1
+        audit["surface_regression"]["trials"].append({"tag":tag,"error":str(exc),"accepted":False})
+    finally:
+        setmesh(best);save()
+    if surface_stalled>=3:
+        surface_method+=1;surface_stalled=0
+        audit["surface_regression"].setdefault("method_switches",[]).append(surface_round)
+    trial_seconds=max(1,time.monotonic()-t0)
+    # Identical geometry at the displacement bound cannot be further corrected
+    # by this method; retain evidence and move to the next required stage.
+    if np.max(np.abs(best-surface_base))<1e-10 and surface_method>=3:
+        audit["surface_regression"]["blocked"]="all three surface correction families rejected; anatomical reconstruction required"
+        break
+audit["surface_regression"]["after_turn_energy"]=ridge_best
+audit["surface_regression"]["relative_reduction"]=1-ridge_best/max(ridge_start,1e-12)
 audit["regression_stop"]="PROVISIONAL_CONTOUR_PASS" if all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values()) else "TIME_BUDGET"
 audit["selected"]=best_tag;audit["selected_metrics"]=best_scores
 audit["failed_gates"]=[{"direction":a,"metric":k,"actual":v[k],"threshold":.9,"gap":.9-v[k],"observed":"fixed provisional rendered silhouette mismatch","cause_hypothesis":"camera registration and/or contour geometry","cause_confirmed":False,"evidence":f"overlay_{best_tag}_{int(a):03}.jpg"} for a,v in best_scores.items() for k in ("iou","f1") if v[k]<.9]
@@ -349,11 +432,15 @@ audit["status"]="INCOMPLETE";audit["remaining"]=["certified camera calibration",
 setmesh(best)
 # Restore visible neutral review material/lighting; packed image references
 # remain. Preserve the editable mesh and candidate comparison sheet.
-scene.render.film_transparent=False;scene.cycles.samples=16
+scene.render.film_transparent=False;scene.cycles.samples=32;scene.cycles.use_denoising=True
+# Prevent accumulated light objects on every resume.
+for old_light in list(scene.objects):
+    if old_light.type=="LIGHT":bpy.data.objects.remove(old_light,do_unlink=True)
 scene.world=bpy.data.worlds.new("P294 neutral inspection world");scene.world.use_nodes=True
 scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.25,.25,.25,1)
 scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.5
-scene.view_settings.view_transform="Standard"
+scene.view_settings.view_transform="AgX"
+scene.view_settings.exposure=-.25
 for name,pos,power in [("Key",(-.35,-.55,.5),4),("Fill",(.45,-.35,.3),2.5),("Rim",(.1,.45,.4),3)]:
     l=bpy.data.lights.new(name,"AREA");l.energy=power;l.shape="DISK";l.size=.5
     o=bpy.data.objects.new(name,l);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(Vector((0,0,.135))-o.location).to_track_quat("-Z","Y").to_euler()
