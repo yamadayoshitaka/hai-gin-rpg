@@ -1,4 +1,4 @@
-name: P304 anatomical topology reconstruction and action regression
+name: P305 adaptive AI reference generation and Blender reconstruction
 on:
   workflow_dispatch:
     inputs:
@@ -39,25 +39,27 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y blender xvfb python3-numpy python3-pil
           python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow
+          python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'diffusers==0.32.2' 'transformers==4.49.0' 'accelerate==1.4.0' 'huggingface_hub>=0.27,<1' safetensors
           blender --version
       - name: Validate shared batch
         run: |
-          python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py tools/face-reconstruction/blender_source_hair.py tools/face-reconstruction/blender_geometry_regression.py
+          python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py tools/face-reconstruction/blender_source_hair.py tools/face-reconstruction/blender_geometry_regression.py tools/face-reconstruction/p305_adaptive_references.py
           python tools/face-reconstruction/p298_batch.py self-test
       - name: Run common batch once from registered original
         run: |
-          python tools/face-reconstruction/p298_batch.py single-source --character "$CHARACTER" --kind "$KIND" --max-api-calls 0 --output work/p301
+          python tools/face-reconstruction/p298_batch.py adaptive --reference-budget 3 --reference-backend local --character "$CHARACTER" --kind "$KIND" --max-api-calls 0 --output work/p305
       - name: Record quality and failure cause
         if: always()
         run: |
-          if test -f work/p301/batch_audit.json; then
-            cat work/p301/batch_audit.json
-            cat work/p301/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p305/batch_audit.json; then
+            cat work/p305/batch_audit.json
+            cat work/p305/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p301-single-source-review
-          path: work/p301/
+          name: p305-adaptive-ai-reference-review
+          path: work/p305/
           if-no-files-found: warn
           retention-days: 14
