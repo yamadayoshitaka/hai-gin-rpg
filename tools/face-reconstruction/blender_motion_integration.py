@@ -193,6 +193,16 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     for ob in hair:
         if ob.data.shape_keys:
             for k in list(ob.data.shape_keys.key_blocks)[1:]:k.value=0
+    bpy.context.view_layer.update()
+    spath=render("integrated_neutral_source_pose","source",Vector((0,0,.025)),.33)
+    # Real render vs original, not an AI-generated beauty preview. Angle is estimated.
+    cmp=Image.new("RGB",(1024,512),(42,42,42))
+    # Frame the original head/hair using original landmarks, not the full costume.
+    px=np.asarray(p);xmin=max(0,int(px[:468,0].min()-(px[:468,0].ptp()*.95)));xmax=min(source.width,int(px[:468,0].max()+px[:468,0].ptp()*.35));ymin=0;ymax=min(source.height,int(px[:468,1].max()+px[:468,1].ptp()*.45))
+    crop=source.crop((xmin,ymin,xmax,ymax));crop.thumbnail((512,512));cmp.paste(crop,((512-crop.width)//2,(512-crop.height)//2))
+    with Image.open(spath) as im:cmp.paste(im,(512,0))
+    dd=ImageDraw.Draw(cmp);dd.text((12,12),"ORIGINAL",fill="white");dd.text((524,12),"BLENDER / estimated source pose",fill="white")
+    cmp.save(out/"source_pose_comparison.jpg",quality=94);report["source_pose_comparison"]="source_pose_comparison.jpg";save()
     # Unmute tracks for export; export NLA as independent clips.
     for owner in [head.data.shape_keys,lo]+[o.data.shape_keys for o in created if o.type=="MESH" and o.data.shape_keys]+[o for o in created if o.name.startswith("sclera_")]+[o.data.shape_keys for o in hair if o.data.shape_keys]:
         if owner.animation_data:

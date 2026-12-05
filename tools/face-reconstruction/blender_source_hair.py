@@ -74,7 +74,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             end=2.15-1.60*front**2
             if refit:
                 # Sculpt a center-parted hairline instead of a uniform helmet lip.
-                end=2.10-1.27*front**2-.18*front**8+.065*math.cos(12*ang)*front
+                end=1.77-1.06*front**2-.13*front**8+.09*math.cos(3*ang)+.035*math.cos(11*ang)*front
             phi=.025+t*end
             direction=Vector((math.sin(phi)*math.cos(ang),math.sin(phi)*math.sin(ang),math.cos(phi)))
             clear=.0017+(.0015*(.5+.5*math.sin(28*ang+1.8*t))) if refit else .0035
@@ -100,7 +100,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
                 ang=math.tau*i/N
                 q=Vector(vs[j*N+i]);d=(q-center).normalized()
                 sweep=ang+.38*t*math.sin(ang)+.20*t
-                relief=(.0007+.0015*(.5+.5*math.cos(15*sweep))**2)*math.sin(t*math.pi/2)
+                relief=(.0004+.0011*(.5+.5*math.cos(15*sweep))**2)*math.sin(t*math.pi/2)
                 vs[j*N+i]=tuple(q+d*relief)
     cap=make("hair_scalp_inferred",vs,fs,uv,hm)
     # Swept tubes following the real visible hairstyle. The source depth
@@ -164,7 +164,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             for phase in (0,math.tau/3,math.tau*2/3):strand(sp,phase)
         else:strand(sp)
     # Inferred braided bun on back. Material is source swatch.
-    bun=sphere("hair_bun_inferred",(center.x-rx*.44,center.y+ry*.71,center.z+rz*.20),min(rx,rz)*.67,hm);bun.scale=(.72,.64,.83) if refit else (.86,.72,1.06)
+    bun=sphere("hair_bun_inferred",(center.x-rx*.44,center.y+ry*.71,center.z+rz*.20),min(rx,rz)*.67,hm);bun.scale=(.86,.79,1.02) if refit else (.86,.72,1.06)
     # Native sphere provides UVMap; use the expected named layer.
     bun.data.uv_layers.active.name="HairUV";hair.append(bun)
     if separated:
@@ -174,6 +174,23 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
             wave=.055*math.cos(11*ang+7*q.y/max(min(rx,rz)*.67,1e-6))+.020*math.cos(23*ang)
             vv.co=q*(1+wave)
         bun.data.update()
+    if separated:
+        # Tie the swept rear hair into the updo using broad overlapping braided ribbons.
+        bc=bun.location.copy();br=min(rx,rz)*.67
+        for n in range(3):
+            vv=[];uu=[];ff=[];N2=10;M2=45
+            for j in range(M2+1):
+                t=j/M2;ang=-.40+math.tau*t*.95+n*math.tau/3
+                cp=bc+Vector((br*.72*math.cos(ang),br*(.58+.10*math.sin(3*ang)),br*.85*math.sin(ang)))
+                rr=br*(.12+.025*math.cos(6*ang))
+                for k in range(N2):
+                    q=math.tau*k/N2;vv.append(tuple(cp+Vector((rr*math.cos(q)*math.cos(ang),rr*math.sin(q),rr*math.cos(q)*math.sin(ang)))))
+                    uu.append((k/N2,t*3))
+            for j in range(M2):
+                for k in range(N2):
+                    kk=(k+1)%N2;ff.append((j*N2+k,j*N2+kk,(j+1)*N2+kk,(j+1)*N2+k))
+            ff.extend([tuple(range(N2-1,-1,-1)),tuple(M2*N2+k for k in range(N2))])
+            make("hair_rear_braid_inferred_"+str(n),vv,ff,uu,hm)
     # Source hair cleanup mask (visible strands crossing face). Inpaint via
     # local skin samples in source space; explicitly inferred pixels.
     raw=np.asarray(source.convert("RGB")).copy()
@@ -208,7 +225,7 @@ def add_anatomy(sc,head,p,world):
     vs=[];fs=[];N=64
     for j in range(17):
         t=j/16
-        z=chin.z+span[2]*(.24-.57*t) if head.get("p313_refit") else chin.z+span[2]*(.19-.58*t)
+        z=chin.z+span[2]*(.24-.43*t) if head.get("p313_refit") else chin.z+span[2]*(.19-.44*t)
         rx=span[0]*(.29+.08*(1-t)**3-.045*math.sin(math.pi*t)+.025*t)
         ry=span[1]*(.24+.07*(1-t)**3-.045*math.sin(math.pi*t))
         y=cy+.004-.008*t

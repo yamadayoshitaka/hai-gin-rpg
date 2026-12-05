@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from p232_anatomy import material,build_eye
+from p232_anatomy import material,build_eye,mesh
 src,inp,out,cid=sys.argv[sys.argv.index("--")+1:]
 src,inp,out=map(Path,(src,inp,out));out.mkdir(parents=True,exist_ok=True)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -292,9 +292,14 @@ for name,pos,power in [("Key",(-.3,-.45,.35),3),("Fill",(.3,-.3,.15),1.5),("Rim"
     ld=bpy.data.lights.new(name,"AREA");ld.energy=power;ld.size=.4
     lo=bpy.data.objects.new(name,ld);sc.collection.objects.link(lo);lo.location=pos;lo.rotation_euler=(-lo.location).to_track_quat("-Z","Y").to_euler()
 def render(name,angle,target=Vector((0,0,0)),size=.27):
-    t=math.radians(angle);cd.ortho_scale=size
-    cam.location=target+Vector((math.sin(t)*.6,-math.cos(t)*.6,0))
-    cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+    cd.ortho_scale=size
+    if angle=="source":
+        direction=Vector(R@np.array([0.,-1.,0.])).normalized()
+        cam.location=target+direction*.6
+        cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+    else:
+        t=math.radians(angle);cam.location=target+Vector((math.sin(t)*.6,-math.cos(t)*.6,0))
+        cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
     path=out/(name+".jpg");sc.render.filepath=str(path)
     try:
         bpy.ops.render.render(write_still=True)
@@ -384,6 +389,23 @@ for label,centerid,corners,irisids in [("R",468,(33,133),[469,470,471,472]),("L"
             for l in lid.data.loops:
                 v=lid.data.vertices[l.vertex_index].co
                 uv.data[l.index].uv=source_uv(v)
+        # Separate lash ribbon on the upper lid rim, including identical blink deformation.
+        upper=next(l for l in lids if l.name.startswith("upper_lid"))
+        lashmat=material("Source dark lash "+label,(.052,.032,.025),.53)
+        basekey=upper.data.shape_keys.key_blocks["Basis"];blinkkey=upper.data.shape_keys.key_blocks[1]
+        nu,nv=81,15;stride=nu*nv
+        def lash_positions(key):
+            vs=[]
+            for i in range(1,nu-1):
+                t=2*i/(nu-1)-1;rim=key.data[stride+i*nv].co.copy();adj=key.data[stride+i*nv+1].co.copy()
+                toward=(adj-rim).normalized();width=.00045+.0011*max(0.,1-t*t)**.55
+                rim.y-=.00032;tip=rim+toward*width;tip.y-=.00016
+                vs.extend([tuple(rim),tuple(tip)])
+            return vs
+        lv=lash_positions(basekey);lf=[(i*2,i*2+1,i*2+3,i*2+2) for i in range(nu-3)]
+        lashes=mesh("upper_lid_"+label+"_lashes",lv,lf,lashmat)
+        lashes.shape_key_add(name="Basis");lk=lashes.shape_key_add(name="blink_"+label)
+        for vv,co in zip(lk.data,lash_positions(blinkkey)):vv.co=co
         created.extend(set(sc.objects)-before)
         a["parts"][label]={"status":"SEPARATE_PROTOTYPE","iris_source_size":list(crop.size),"iris_source_sha256":sha(path),"lid_source_uv":True,"pigment":iris_audit,**qa}
     except Exception as exc:
@@ -410,6 +432,6 @@ integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save,s
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
 a["head_glb_reimported"]=True
-a["status"]="P317_ANATOMICAL_REFIT_REVIEW" if material_refit else ("P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW")
+a["status"]="P318_SOURCE_DETAIL_REVIEW" if material_refit else ("P315_SKULL_PRIOR_MOTION_REVIEW" if skull_first else "PARTIAL_MOTION_INTEGRATION_REVIEW")
 a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","true scalp shape and independent hair with motion","ear nose lip anatomy and socket seams","dental collision, part texture and voice sync","source-validated expressions and visemes","final quality and deployment"]
 save();print("SINGLE SOURCE BLENDER AUDIT",json.dumps(a),flush=True)

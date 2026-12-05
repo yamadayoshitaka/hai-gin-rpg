@@ -43,11 +43,18 @@ def materials(source,p,oval,out,profile):
     for mask,weight in [(brow,.95),(lip,.90)]:
         m=ndi.gaussian_filter(mask.astype(float),.8)*weight
         skin=skin*(1-m[:,:,None])+a*m[:,:,None]
+    # Keep source-supported nose, philtrum and cheek detail, not just a median swatch.
+    # Mask out eye apertures, hair and the silhouette; use a bounded high-pass residual.
+    detailmask=face&(~eye_d)&(~hair)&(~brow)&(~lip)&(facew>fwidth*.035)
+    sig2=max(2.,fwidth*.018);smooth=np.stack([ndi.gaussian_filter(a[:,:,j],sig2) for j in range(3)],2)
+    residual=np.clip(a-smooth,-.115,.085)
+    weight=ndi.gaussian_filter(detailmask.astype(float),1.4)*.80
+    skin+=residual*weight[:,:,None]
     skin=np.clip(skin,0,1)
     path=out/"source_material_separated.png";Image.fromarray(np.uint8(skin*255)).save(path)
     lid=np.broadcast_to(base,a.shape).copy();lid=base+(local-base)*conf[:,:,None]*.4
     lpath=out/"source_lid_skin_only.png";Image.fromarray(np.uint8(np.clip(lid,0,1)*255)).save(lpath)
-    return path,lpath,{"observed_skin_pixels":int(good.sum()),"removed_eye_pixels":int(eye_d.sum()),"hair_mask_pixels":int(hair.sum()),"skin_base_srgb":base.tolist(),"missing_regions":"estimated local skin color; no independent views"}
+    return path,lpath,{"observed_skin_pixels":int(good.sum()),"removed_eye_pixels":int(eye_d.sum()),"hair_mask_pixels":int(hair.sum()),"skin_base_srgb":base.tolist(),"observed_detail_preserved":True,"detail_pixels":int(detailmask.sum()),"missing_regions":"estimated local skin color; no independent views"}
 def iris(source,p,centerid,ids,out,label):
     a=np.asarray(source.convert("RGB"),float)/255;cp=p[centerid,:2]
     rad=max(2,float(np.median(np.linalg.norm(p[ids,:2]-cp,axis=1))))

@@ -27,6 +27,7 @@ def eye_fit(head,created,report):
                 hit,n,idx,d=ht.ray_cast(Vector((q.x,-1,q.z)),Vector((0,1,0)),2.)
                 distances.append(float(hit.y-q.y) if hit is not None else .02)
             return min(distances),sum(d>=-.0003 for d in distances)/len(distances)
+        lids += [o for o in created if o.name=="upper_lid_"+label+"_lashes"]
         original=globe.location.copy();lid_orig=[x.location.copy() for x in lids]
         best=probe();history=[{"shift_m":0.,"front_clearance_m":best[0],"visible_sample_fraction":best[1]}];bestshift=0.
         # Bound displacement. Preserve eye/lid closure geometry with rigid shift.

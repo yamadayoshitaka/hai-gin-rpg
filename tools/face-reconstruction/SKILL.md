@@ -289,3 +289,7 @@ Run `.github/workflows/p317-material-refit.yml` on the single-source validation 
 
 ### P317-R1 Blender capability fallback
 Ubuntu distribution Blender lacks OpenImageDenoiser in the observed runner. Default FACE_ENABLE_OIDN=0; use CPU Cycles with 48 review samples (64 otherwise). If explicitly enabled and a denoiser capability error occurs, record it in audit and retry the same frame once without denoising. Other errors remain failures. Verify the JPG exists; do not mark quality approved solely from render success.
+
+
+### P318 source-identity review (experimental)
+P317-R1 visual rejection: generic face, flat pigmentation, eye borders, bob-like scalp cover and long neck. Preserve source-supported face detail, add independent moving upper-lash ribbons, infer swept-back updo and shorter neck. Produce source_pose_comparison.jpg alongside actual Blender multi-angle/action review; source camera is approximate. No independent side/rear references means no visual release approval or deployment. Keep CPU denoiser fallback and 30-minute timeout.
