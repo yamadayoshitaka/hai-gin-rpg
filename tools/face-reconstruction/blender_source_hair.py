@@ -42,7 +42,8 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         hit,normal,idx,dist=headtree.ray_cast(center+direction*.4,-direction,.5)
         if hit is not None:return hit+direction*clearance
         return center+Vector((direction.x*rx,direction.y*ry,direction.z*rz))
-    refit=bool(a.get("front_texture_refit"))
+    refit=bool(a.get("front_texture_refit") or a.get("material_separation"))
+    separated=bool(a.get("material_separation"))
     root_gaps=[]
     hair=[]
     def make(name,vs,fs,uv,mat,motion_weights=None):
@@ -83,6 +84,14 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         for i in range(N):
             n=(i+1)%N;fs.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
     fs.append(tuple(range(N-1,-1,-1)))
+    if separated:
+        # Smooth the underlying sampled cap independently of the visible locks.
+        vgrid=np.asarray(vs).reshape(M+1,N,3)
+        for _ in range(5):
+            nxt=vgrid.copy()
+            nxt[1:-1]=.50*vgrid[1:-1]+.125*(vgrid[:-2]+vgrid[2:]+np.roll(vgrid,1,axis=1)[1:-1]+np.roll(vgrid,-1,axis=1)[1:-1])
+            vgrid=nxt
+        vs=vgrid.reshape(-1,3).tolist()
     cap=make("hair_scalp_inferred",vs,fs,uv,hm)
     # Swept tubes following the real visible hairstyle. The source depth
     # profile is an explicit estimate; root is anchored, tip motion tapered.
@@ -115,6 +124,8 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
                 if t>.22 and points[j].z<center.z+rz*.38:
                     lim=center.x+sign*rx*.86
                     points[j].x=max(points[j].x,lim) if sign>0 else min(points[j].x,lim)
+            if separated:
+                for _ in range(5):points=[points[0]]+[points[j-1]*.23+points[j]*.54+points[j+1]*.23 for j in range(1,len(points)-1)]+[points[-1]]
             root_gaps.append(float((points[0]-target).length))
         else:
             points=[scalp_point(c-center,.0045) for c in points]
@@ -166,7 +177,7 @@ def build(sc,head,p,world,source,scale,texmat,out,cid,a):
         path=out/"skin_hair_removed_inferred.png";Image.fromarray(raw).save(path)
         cleaned=bpy.data.images.load(str(path));cleaned.pack()
         mat=head.data.materials[0]
-        if not refit:
+        if not refit and not separated:
             for node in mat.node_tree.nodes:
                 if node.type=="TEX_IMAGE":node.image=cleaned
         # P313 face is already hair-free; never replace its registered UV texture with the oblique original.
