@@ -57,6 +57,11 @@ def main():
         tasks=[("hair_front","Edit the reference illustration into a single straight-on head and shoulders studio character reference. Keep exactly the same adult fictional woman, silver braided updo and loose locks, facial proportions, eye color, original fully covering high-collar costume and original illustrated RPG art style. Symmetric front camera, neutral closed mouth, plain gray background. One head only."),
                ("bald_front","Create a single straight-on character reference of the same adult fictional woman without hair, showing the scalp and ears. Preserve the identical face, eye color, facial proportions, original illustrated art style and fully covering high-collar costume. One head, symmetric front camera, plain gray background.")]
         accepted_front=None
+        target=os.environ.get("FACE_REFERENCE_TARGET","")
+        extra={"bald_side":"Exact left-facing 90-degree orthographic profile of the same adult fictional character, without hair, fully covering original high-collar costume, one head, one visible eye, entire skull and neck, plain neutral gray studio background.","bald_back":"Exact rear orthographic view of the same adult fictional character, without hair, fully covering original high-collar costume, one head and neck, no facial features visible, plain neutral gray studio background.","hair_side":"Exact left-facing 90-degree orthographic profile of the same character with the original hairstyle and fully covering costume. One head, whole hairstyle, neutral gray background.","hair_back":"Exact rear orthographic view of the same character with original hairstyle and fully covering costume. One head, whole hairstyle, no visible face, neutral gray background.","closed_eyes":"Same straight-on adult fictional character reference, no hair, both eyes naturally fully closed, mouth closed, original fully covering costume.","mouth_open":"Same straight-on adult fictional character reference, no hair, natural open ah mouth showing teeth and tongue, original fully covering costume."}
+        if target:
+            if target not in extra:raise ValueError("unknown reference target")
+            tasks=[(target,extra[target])]
         # Resume a prior safe candidate without spending another 16 minutes
         # reproducing it. Validate source, model, digest and recorded screening.
         resume=os.environ.get("FACE_RESUME_REFERENCE_DIR")
@@ -69,6 +74,11 @@ def main():
             dst=out/"hair_front.png";shutil.copyfile(p,dst)
             audit["cells"]["hair_front"]=dict(entry,resumed=True,identity_verified=False)
             accepted_front=dst
+            if target:
+                entry=pm["cells"]["bald_front"];p=prev/"bald_front.png"
+                assert entry["sha256"]==sha(p) and entry["safety_pass"] is True and entry["format_pose_candidate_pass"] is True
+                dst=out/"bald_front.png";shutil.copyfile(p,dst)
+                audit["cells"]["bald_front"]=dict(entry,resumed=True,identity_verified=False)
             audit["resumed_from_run"]=os.environ.get("FACE_RESUME_RUN")
             audit["estimated_seconds_per_image"]=1005
             save()
@@ -78,7 +88,7 @@ def main():
             if remain()<max(150,audit.get("estimated_seconds_per_image",1005 if i else 150)+60):
                 audit["deferred_request"]=name;save();break
             t0=time.monotonic()
-            input_path=out/"conditioning.png" if i==0 else accepted_front
+            input_path=(out/("hair_front.png" if name.startswith("hair_") else "bald_front.png")) if target else (out/"conditioning.png" if i==0 else accepted_front)
             audit["active_request"]=name;audit["local_inference_calls"]+=1;save()
             with tempfile.TemporaryDirectory() as td:
                 tmp=Path(td)/"candidate.png"
@@ -101,10 +111,14 @@ def main():
                     audit["cells"][name]={"status":"SAFETY_REJECTED","saved":False}
                     audit["active_request"]=None;save();break
                 points=detect(img)
-                entry=check("bald_front",img,Image.open(input_path),points)
+                entry=check(name if target else "bald_front",img,Image.open(input_path),points)
+                if points is not None and not isinstance(points,str):
+                    lp=out/(name+"_landmarks.json");lp.write_text(json.dumps({"landmarks":points.tolist()}));entry["landmarks_path"]=lp.name
                 dst=out/(name+".png");img.save(dst)
                 entry.update(status="CANDIDATE_ONLY",path=dst.name,sha256=sha(dst),safety_pass=True,identity_verified=False,prompt=prompt)
                 audit["cells"][name]=entry
+                if "landmarks_path" in entry:
+                    lp=out/entry["landmarks_path"];ld=json.loads(lp.read_text());ld["source_sha256"]=entry["sha256"];lp.write_text(json.dumps(ld))
                 audit["estimated_seconds_per_image"]=round(time.monotonic()-t0,2)
                 if name=="hair_front" and entry["format_pose_candidate_pass"]:accepted_front=dst
                 audit["active_request"]=None;save()
@@ -113,6 +127,13 @@ def main():
                 for j,(label,path) in enumerate(pics):
                     sheet.paste(Image.open(path).convert("RGB"),(j*512,0));d.text((j*512+8,520),label,fill="white")
                 sheet.save(out/"ai_reference_review.jpg",quality=94)
+        # Recompute landmarks for resumed candidates, so the Blender stage can verify their source hashes.
+        for nm,e in audit["cells"].items():
+            if e.get("resumed"):
+                pts=detect(Image.open(out/e["path"]).convert("RGB"))
+                if pts is not None and not isinstance(pts,str):
+                    lp=out/(nm+"_landmarks.json");lp.write_text(json.dumps({"landmarks":pts.tolist(),"source_sha256":e["sha256"]}));e["landmarks_path"]=lp.name
+                else:e["format_pose_candidate_pass"]=False
         audit["status"]="CHECKPOINT_SAVED_MORE_REFERENCES_NEEDED" if audit.get("deferred_request") else ("CANDIDATES_AWAIT_IDENTITY_REVIEW" if any("path" in e for e in audit["cells"].values()) else "NO_ADMISSIBLE_CANDIDATES")
         audit["active_request"]=None;save();print("P307",json.dumps(audit),flush=True)
         return 0 # benchmark executed, NOT production quality approval
