@@ -124,7 +124,7 @@ def run(a):
             qa=json.loads((review/"audit.json").read_text())
             if qa["source_sha256"]!=audit["input_sha256"] or not qa["glb_reimported"]:
                 raise RuntimeError("P300 neutral regression evidence incomplete")
-            audit["neutral_review"]={"selected":qa["selected"],"metrics":qa["selected_metrics"],"failed_gates":qa["failed_gates"],"glb_sha256":qa["glb_sha256"],"glb_reimported":qa["glb_reimported"],"checkpoint_sha256":digest(review/"iris_P300_EDITABLE_INCOMPLETE.blend")}
+            audit["neutral_review"]={"surface_regression":{k:v for k,v in qa.get("surface_regression",{}).items() if k!="trials"},"selected":qa["selected"],"metrics":qa["selected_metrics"],"failed_gates":qa["failed_gates"],"glb_sha256":qa["glb_sha256"],"glb_reimported":qa["glb_reimported"],"checkpoint_sha256":digest(review/"iris_P300_EDITABLE_INCOMPLETE.blend")}
             audit["status"]="NEUTRAL_REVIEW_READY_FULL_MASTER_INCOMPLETE"
             audit["stages"].update(p297_full_master="PARTIAL",final_quality_gate="NOT_PASSED",viewer_delta="NOT_RUN")
             audit["restart_stage"]=qa["restart_stage"]
@@ -137,7 +137,7 @@ def run(a):
                 assert tq["glb_reimported"] and tq["source_sha256"]==audit["input_sha256"]
                 audit["texture_review"]=tq
                 audit["status"]="TEXTURE_REVIEW_READY_FULL_MASTER_INCOMPLETE"
-                audit["restart_stage"]="camera/landmarks, anatomical integration, groom and action master"
+                audit["restart_stage"]="camera/landmarks, inspect ridge and texture correction, anatomical integration, groom and action master"
                 audit["remaining"]=tq["remaining"]
                 save()
             print("P300 recovery audit:",json.dumps(audit),flush=True)
