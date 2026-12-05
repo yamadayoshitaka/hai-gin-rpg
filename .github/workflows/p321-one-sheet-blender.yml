@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/p321-one-sheet-blender.yml'
       - 'tools/face-reconstruction/p321_*.py'
+      - 'tools/face-reconstruction/p245-original/**'
       - 'assets/face-jobs/lucia/lucia_sheet.png'
 permissions:
   contents: read
@@ -16,6 +17,12 @@ jobs:
   reconstruct:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env:
+      P245_METHOD_REFERENCE: https://www.youtube.com/watch?v=EVMbcXb9b6s
+      P245_METHOD_LOCK: tools/face-reconstruction/p245-original/method-lock.json
+      FACE_SOURCE: assets/face-jobs/lucia/lucia_sheet.png
+      FACE_CHARACTER: lucia
+      FACE_OUTPUT: work/p321
     defaults:
       run:
         shell: bash
@@ -32,6 +39,11 @@ jobs:
             echo "ERROR missing sole input" | tee -a work/p321/run.log
             exit 1
           fi
+      - name: Enforce original heroine production method before reconstruction
+        id: method_lock
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/face-reconstruction/p321_method_lock.py preflight 2>&1 | tee -a work/p321/run.log
       - name: Install and verify actual Blender and numeric dependencies
         run: |
           set -euo pipefail
@@ -48,22 +60,23 @@ jobs:
           set -euo pipefail
           date +%s > work/p321/start_epoch
           timeout 60s /usr/bin/python3 tools/face-reconstruction/p321_split.py 2>&1 | tee -a work/p321/run.log
-      - name: Actual Blender reconstruction and candidate regression
+      - name: Run only the recovered P245 production pipeline in Blender
         id: blender
         run: |
           set -euo pipefail
           elapsed=$(( $(date +%s) - $(cat work/p321/start_epoch) ))
           budget=$(( 1650 - elapsed ))
           test "$budget" -gt 0
-          timeout -s TERM -k 15s "${budget}s" xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p321_blender.py 2>&1 | tee -a work/p321/run.log
+          timeout -s TERM -k 15s "${budget}s" xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p321_method_lock.py -- build 2>&1 | tee -a work/p321/run.log
       - name: Validate artifacts and explicitly reject incomplete quality
         id: gate
         run: |
           set -euo pipefail
-          /usr/bin/python3 tools/face-reconstruction/p321_gate.py 2>&1 | tee -a work/p321/run.log
+          /usr/bin/python3 tools/face-reconstruction/p321_method_lock.py gate 2>&1 | tee -a work/p321/run.log
       - name: Always record step outcomes and preserve failure evidence
         if: always()
         env:
+          METHOD_LOCK: ${{ steps.method_lock.outcome }}
           SPLIT: ${{ steps.split.outcome }}
           BLENDER: ${{ steps.blender.outcome }}
           GATE: ${{ steps.gate.outcome }}
@@ -76,7 +89,7 @@ jobs:
           from pathlib import Path
           p=Path("work/p321/audit.json")
           a=json.loads(p.read_text()) if p.exists() else {}
-          a["workflow_steps"]={k:os.environ.get(k) for k in ["SPLIT","BLENDER","GATE"]}
+          a["workflow_steps"]={k:os.environ.get(k) for k in ["METHOD_LOCK","SPLIT","BLENDER","GATE"]}
           a["run_id"]=os.environ["GITHUB_RUN_ID"]
           a["commit"]=os.environ["GITHUB_SHA"]
           if os.environ["SPLIT"]!="success" or os.environ["BLENDER"]!="success":

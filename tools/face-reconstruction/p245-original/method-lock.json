@@ -1,0 +1,30 @@
+{
+  "status": "recovery_incomplete",
+  "reference_url": "https://www.youtube.com/watch?v=EVMbcXb9b6s",
+  "reference_video_content_verified": false,
+  "source_policy": "Only target character sheet; split into 34 cells; no other character mesh; no additional image API. Preserve native detail and report interpolation.",
+  "donor_mesh_allowed": false,
+  "extra_image_api_allowed": false,
+  "recovered_asset": "P224_引継ぎ.zip (17,756,544 bytes; original reproduce/core.py, run.py, alternate.py, refs.py; archived recovery, not a complete P245 generator)",
+  "missing": [
+    "P235 original p235_restore.py",
+    "P236 original p236_groom.py",
+    "P238/P241 original build code",
+    "P244 original eyelid reconstruction code",
+    "P245 original jaw and action build code",
+    "Blender-compatible adapter with actual stage evidence"
+  ],
+  "sources": {},
+  "entrypoint": null,
+  "required_order": [
+    "split native regions and calibrate source",
+    "new target-only contour constrained head",
+    "regional continuous relief and jaw/neck",
+    "visibility Z-buffer and normal^7 image projection",
+    "separate hair and facial anatomical parts; genuine eye and mouth openings",
+    "P244 moving eyelids joined to socket",
+    "P245 expressions weak/medium/strong; five vowels, blink, wink, gaze, jaw/oral and hair motion",
+    "actual Blender renders, GLB reimport and independent regression gates"
+  ],
+  "no_fallback": "No P321 signed-distance or generic head substitution. Do not claim same method until provenance and actual implementation are verified."
+}
