@@ -1,0 +1,36 @@
+name: P291 Iris traced contour Blender reconstruction
+on:
+  push:
+    branches: [p289-iris-blender-neutral]
+    paths:
+      - 'tools/face-reconstruction/p291_iris_trace_blender.py'
+      - '.github/workflows/p291-iris-trace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install actual Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb
+          blender --version
+      - name: Build traced control cage, continuous surface, renders and interim GLB in Blender
+        run: |
+          xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p291_iris_trace_blender.py -- assets/face-jobs/iris/P285_iris_materials.zip work/p291
+      - name: Verify interim status
+        run: |
+          test -s work/p291/iris_P291_TRACE_REVIEW.blend
+          test -s work/p291/iris_P291_TRACE_INCOMPLETE.glb
+          jq -e '.glb_reimported and (.nonmanifold_edges == 0) and (.render_count == 6) and (.texture_applied == false) and (.releaseApproved == false)' work/p291/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P291-iris-trace-review
+          path: work/p291/
+          if-no-files-found: warn
+          retention-days: 14
