@@ -13,10 +13,20 @@ O=Path("work/p321").resolve()
 A=O/"audit.json"; a=json.loads(A.read_text())
 R=O/"regression.json"; reg={"attempts":[],"quality_pass":False}
 start=time.monotonic()
+def json_native(value):
+    if isinstance(value,np.generic):return value.item()
+    if isinstance(value,np.ndarray):return value.tolist()
+    raise TypeError("Unsupported audit value: "+type(value).__name__)
 def save():
     a["elapsed_blender_s"]=round(time.monotonic()-start,2)
-    A.write_text(json.dumps(a,indent=2,ensure_ascii=False))
-    R.write_text(json.dumps(reg,indent=2,ensure_ascii=False))
+    # Serialize both documents before replacing either checkpoint.
+    payloads=[(p,json.dumps(data,indent=2,ensure_ascii=False,default=json_native,allow_nan=False)) for p,data in ((A,a),(R,reg))]
+    for p,payload in payloads:
+        tmp=p.with_suffix(p.suffix+".tmp")
+        tmp.write_text(payload,encoding="utf-8")
+        tmp.replace(p)
+# Regression guard for the exact failing NumPy bool and numerical values.
+assert json.loads(json.dumps({"accepted":np.bool_(True),"score":np.float32(.5),"count":np.int64(36)},default=json_native)) == {"accepted":True,"score":.5,"count":36}
 def stage(n,detail=None):
     a["stages"][n]="done"
     if detail is not None:a[n]=detail
@@ -198,8 +208,8 @@ def main():
                 budget();g=candidate(sigma,angular,relief)
                 scores=[project_grid(g,c) for c in refs]
                 rough=float(np.sqrt(np.mean(np.diff(g[:,:,:2],n=2,axis=0)**2)))
-                score=(min(scores)+.18*np.mean(scores)-3*rough)
-                accept=best is None or score>best[0]
+                score=float(min(scores)+.18*np.mean(scores)-3*rough)
+                accept=bool(best is None or score>best[0])
                 reg["attempts"].append(dict(sigma=sigma,angular=angular,relief=relief,projected_iou=dict(zip([c["name"] for c in refs],scores)),roughness=rough,accepted=accept))
                 if accept:best=(score,g)
     save()
