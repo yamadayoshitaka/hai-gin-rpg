@@ -90,7 +90,7 @@ uvnode=nt.nodes.new("ShaderNodeUVMap");uvnode.uv_map=uv.name
 nt.links.new(uvnode.outputs["UV"],node.inputs["Vector"]);nt.links.new(node.outputs["Color"],bs.inputs["Base Color"])
 me.materials.clear();me.materials.append(mat)
 # Retain all source images and the neutral checkpoint. Set distinct review camera.
-scene.render.film_transparent=False;scene.render.engine="CYCLES";scene.cycles.samples=32;scene.cycles.use_denoising=True
+scene.render.film_transparent=False;scene.render.engine="CYCLES";scene.cycles.samples=64;scene.cycles.use_denoising=False
 scene.view_settings.view_transform="AgX"
 scene.view_settings.exposure=-.25
 scene.render.resolution_x=512;scene.render.resolution_y=512;scene.render.resolution_percentage=100
