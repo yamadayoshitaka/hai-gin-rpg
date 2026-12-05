@@ -18,7 +18,7 @@ def main():
         deadline_epoch=float(os.environ.get("FACE_DEADLINE_EPOCH",time.time()+1800))
         deadline=time.monotonic()+max(0,deadline_epoch-time.time())
         os.environ["FACE_DEADLINE_MONOTONIC"]=str(deadline)
-        manifest={"schema":"P310","character":cid,"source_sha256":source_hash,"paid_api_calls":0,"cells":{},"candidate_failures":{},"identity_verified":False,"camera_calibrated":False,"releaseApproved":False,"required_geometry":["bald_front","bald_side","bald_back"],"requested_adaptive":["hair_front","bald_front","bald_side","bald_back","hair_side","hair_back","closed_eyes","mouth_open"]}
+        manifest={"schema":"P310","character":cid,"source_sha256":source_hash,"paid_api_calls":0,"cells":{},"candidate_failures":{},"identity_verified":False,"camera_calibrated":False,"releaseApproved":False,"required_geometry":["bald_front","bald_side","bald_back","bald_side_right"],"required_hair_views":["hair_front","hair_side","hair_back","hair_side_right"],"requested_adaptive":["hair_front","bald_front","bald_side","bald_back","bald_side_right","hair_side","hair_back","hair_side_right","closed_eyes","mouth_open"]}
         for mp in sorted(base.rglob("reference_manifest.json")):
             m=json.loads(mp.read_text())
             if m.get("source_sha256")!=source_hash or m.get("paid_api_calls")!=0:raise ValueError("checkpoint provenance mismatch")
@@ -42,6 +42,7 @@ def main():
             e=manifest["cells"].get(n,{})
             return e.get("format_pose_candidate_pass") is True and e.get("safety_pass") is True and (n=="bald_back" or bool(e.get("landmarks_path")))
         manifest["missing_geometry_references"]=[n for n in manifest["required_geometry"] if not valid(n)]
+        manifest["missing_hair_views"]=[n for n in manifest["required_hair_views"] if not manifest["cells"].get(n,{}).get("format_pose_candidate_pass")]
         manifest["missing_optional_references"]=[n for n in manifest["requested_adaptive"] if n not in manifest["required_geometry"] and not manifest["cells"].get(n,{}).get("format_pose_candidate_pass")]
         manifest["status"]="GEOMETRY_CANDIDATES_READY" if not manifest["missing_geometry_references"] else "REFERENCE_GAPS_REMAIN"
         path=refs/"reference_manifest.json";path.write_text(json.dumps(manifest,indent=2))
@@ -54,8 +55,10 @@ def main():
         audit["references"]=manifest;save()
         preview=os.environ.get("FACE_PARTIAL_RENDER_REVIEW")=="1"
         audit["preview_only"]=preview
-        if manifest["missing_geometry_references"] and not (preview and valid("bald_front")):
+        if (manifest["missing_geometry_references"] or manifest["missing_hair_views"]) and not (preview and valid("bald_front")):
             audit["status"]="REFERENCE_QUALITY_HOLD";audit["stages"]["blender"]={"status":"BLOCKED","reason":"Required candidate not accepted; no fallback to distorted single-image mesh"};save();return 2
+        if not preview:
+            audit["status"]="FOUR_VIEW_HULL_REQUIRED";audit["stages"]["blender"]={"status":"BLOCKED","reason":"P314 production must reconstruct from four actual silhouette masks; legacy front/one-side fit is review-only and cannot consume all four contours yet"};save();return 2
         if deadline-time.monotonic()<180:
             audit["status"]="CHECKPOINT_SAVED_DEADLINE";audit["stages"]["blender"]={"status":"DEFERRED","reason":"Insufficient remaining shared time"};save();return 2
         tools=Path(__file__).resolve().parent
