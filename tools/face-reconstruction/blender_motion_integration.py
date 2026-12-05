@@ -27,6 +27,8 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
         if faces:bmesh.ops.delete(bm,geom=faces,context="FACES_ONLY")
     bm.to_mesh(head.data);bm.free();head.data.update()
     report["removed_aperture_faces"]=openings
+    from blender_geometry_regression import eye_fit,run as geometric_regression
+    eye_fit(head,created,report);save()
     # Base face morphs use image-derived eye/mouth centers, with localized
     # smooth weights. These are test morphs, not source-validated expressions.
     mouth=(pos(13)+pos(14))/2;chin=pos(152);mw=max((pos(61)-pos(291)).length,.015)
@@ -127,6 +129,24 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
     hair,report["hair"]=build(sc,head,p,world,source,scale,texmat,out,cid,a)
     other=add_anatomy(sc,head,p,world)
     report["ears_neck"]={"objects":[o.name for o in other],"source":"inferred","seam_quality_pass":False}
+    # Evaluate actual surface intersections and retain best bounded motions.
+    amp=geometric_regression(head,keys,lo,jaw_home,specs,ut+lt,hair,report,save)
+    for name,gain in amp.items():
+        k=keys[name]
+        for kv,bv in zip(k.data,basis.data):kv.co=bv.co+(kv.co-bv.co)*gain
+        chosen=report["geometric_regression"]["viseme_trials"][name]["chosen"]
+        offset=.003*(1-gain) if chosen and chosen["method"]%2 else 0.
+        strip=jawtracks[name].strips[0]
+        for fc in strip.action.fcurves:
+            if fc.data_path=="location" and fc.array_index in (1,2):
+                ax=fc.array_index
+                for pt in fc.keyframe_points:
+                    if ax==2:
+                        pt.co.y=jaw_home.z+(pt.co.y-jaw_home.z)*gain
+                        pt.handle_left.y=jaw_home.z+(pt.handle_left.y-jaw_home.z)*gain
+                        pt.handle_right.y=jaw_home.z+(pt.handle_right.y-jaw_home.z)*gain
+                    elif abs(pt.co.x-8)<.01:
+                        pt.co.y+=offset;pt.handle_left.y+=offset;pt.handle_right.y+=offset
     hair_tracks={};root_errors=[]
     for ob in hair:
         if ob.data.shape_keys:
@@ -152,13 +172,16 @@ def integrate(sc,head,created,p,world,source,scale,orig,texmat,render,out,cid,a,
         for n,k in keys.items():k.value=float(n==name)
         for ob in created:
             if ob.name in eye_tracks:ob.data.shape_keys.key_blocks[1].value=float(name=="blink")
-        lo.location=jaw_home+Vector((0,0,-specs.get(name,(0,))[0]*.75))
+        gain=amp.get(name,1.)
+        selected=report["geometric_regression"]["viseme_trials"].get(name,{}).get("chosen")
+        dy=.003*(1-gain) if selected and selected["method"]%2 else 0.
+        lo.location=jaw_home+Vector((0,dy,-specs.get(name,(0,))[0]*.75*gain))
         for ob in hair:
             if ob.data.shape_keys:
                 ob.data.shape_keys.key_blocks["HairSway"].value=float(name=="HairSway")
                 ob.data.shape_keys.key_blocks["HairSwayOpposite"].value=float(name=="HairSwayOpposite")
         bpy.context.view_layer.update()
-        path=render("integrated_"+name+"_"+str(angle),angle)
+        path=render("integrated_"+name+"_"+str(angle),angle,Vector((0,0,-.02)),.40)
         with Image.open(path) as im:sheet.paste(im,(i%4*512,i//4*512))
         draw.text((i%4*512+12,i//4*512+12),name+" "+str(angle),fill="white")
         sheet.save(out/"integrated_review.jpg",quality=94)
