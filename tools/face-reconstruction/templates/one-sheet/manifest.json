@@ -13,7 +13,7 @@
   "generation": "ChatGPT-side image generation; CI consumes a committed image, no image API",
   "native_resolution": "resampling cannot restore missing observed detail",
   "schedule": "off",
-  "workflow": ".github/workflows/p331-full-head.yml",
+  "workflow": ".github/workflows/p332-full-head.yml",
   "angular_interpolation": {
     "step_degrees": 1,
     "aggregate_relative_weight": 0.35,
@@ -36,5 +36,20 @@
     "assembled_render_step": 15,
     "texture": "continuous source weighted UV",
     "observed_views_unchanged": true
+  },
+  "continuous_surface": {
+    "sample_rays": [
+      176,
+      240
+    ],
+    "max_fairing_iterations": 48,
+    "features_protected": true,
+    "actual_hull_only": true
+  },
+  "crown_coverage": {
+    "closed_top": true,
+    "max_iterations": 12,
+    "ray_samples": 1153,
+    "estimated_hairline": true
   }
 }
