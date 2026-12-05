@@ -7,6 +7,7 @@ from mathutils import Vector
 from PIL import Image,ImageDraw
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from p232_anatomy import material,build_eye
 src,inp,out,cid=sys.argv[sys.argv.index("--")+1:]
 src,inp,out=map(Path,(src,inp,out));out.mkdir(parents=True,exist_ok=True)
@@ -198,10 +199,12 @@ if created:
     a["parts_glb_sha256"]=sha(pg)
     bp=out/(cid+"_head_and_separate_parts_INCOMPLETE.blend");bpy.ops.wm.save_as_mainfile(filepath=str(bp));a["parts_blend_sha256"]=sha(bp)
     save()
+from blender_motion_integration import integrate
+integrate(sc,ob,created,p,world,source,scale,orig,texmat,render,out,cid,a,save)
 # Verify actual head GLB in a clean scene.
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
 m=[x for x in bpy.context.scene.objects if x.type=="MESH"];assert m and any(x.data.uv_layers for x in m)
 a["head_glb_reimported"]=True
-a["status"]="PARTIAL_SINGLE_SOURCE_REVIEW"
-a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","head/hair separation and true scalp shape","ear nose lip anatomy and socket integration","mouth teeth tongue and per-part materials","all expressions and visemes","final quality and deployment"]
+a["status"]="PARTIAL_MOTION_INTEGRATION_REVIEW"
+a["remaining"]=["independent multi-view references and calibration","source-certified four direction scores","true scalp shape and independent hair with motion","ear nose lip anatomy and socket seams","dental collision, part texture and voice sync","source-validated expressions and visemes","final quality and deployment"]
 save();print("SINGLE SOURCE BLENDER AUDIT",json.dumps(a),flush=True)
