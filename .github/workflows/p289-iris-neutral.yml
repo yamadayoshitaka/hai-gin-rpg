@@ -1,0 +1,56 @@
+name: P289 Iris neutral Blender review
+on:
+  push:
+    branches: [p289-iris-blender-neutral]
+    paths:
+      - 'tools/face-reconstruction/p289_iris_neutral_blender.py'
+      - '.github/workflows/p289-iris-neutral.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: p289-iris-neutral
+  cancel-in-progress: true
+jobs:
+  iris:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Resume existing Iris materials (no generation API)
+        run: |
+          python tools/face-reconstruction/p287_bridge.py iris work/p289/input --resume-zip assets/face-jobs/iris/P285_iris_materials.zip
+      - name: Install Blender and system image libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+          blender --version
+      - name: Build real neutral head, UV image and render in Blender
+        run: |
+          xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p289_iris_neutral_blender.py -- work/p289/input/checked work/p289/review
+      - name: Verify actual Blender outputs, preserve incomplete status
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('work/p289/review')
+          a=json.loads((p/'audit.json').read_text())
+          g=p/'iris_P289_NEUTRAL_INCOMPLETE.glb'
+          assert a['glb_reimported'] and a['blend_reopened'] and a['uv_image_exported']
+          assert a['stage']=='NEUTRAL_INCOMPLETE' and not a['releaseApproved']
+          assert hashlib.sha256(g.read_bytes()).hexdigest()==a['glb_sha256']
+          assert (p/'iris_P289_neutral.blend').stat().st_size>0
+          assert (p/'iris_P289_neutral_review.jpg').stat().st_size>0
+          print('Neutral stage review only. No viewer or game registration.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P289-iris-neutral-incomplete
+          path: work/p289/review/
+          if-no-files-found: warn
+          retention-days: 14
