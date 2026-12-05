@@ -1,6 +1,17 @@
-name: Lucia single-original Blender generalization review
+name: P301 common single-source Blender motion review
 on:
   workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        default: lucia
+        required: true
+        type: string
+      kind:
+        description: Character or humanoid mob
+        default: character
+        type: choice
+        options: [character, mob]
   push:
     branches: [single-source-lucia-blender-test]
     paths:
@@ -8,43 +19,45 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lucia-single-source-review
+  group: p301-single-source-review
   cancel-in-progress: false
 jobs:
-  lucia:
+  production:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      KIND: ${{ inputs.kind || 'character' }}
+      OPENAI_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install actual Blender and landmark inference
+      - name: Install Blender and landmark inference
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y blender xvfb python3-numpy python3-pil
           python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python<4.12' scipy Pillow
           blender --version
-      - name: One original only, no prior character model or paid API
+      - name: Validate shared batch
         run: |
-          mkdir -p work/lucia
-          python -m py_compile tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py
-          timeout --signal=TERM --kill-after=10s 30m bash -e -c '
-            python tools/face-reconstruction/single_source_landmarks.py assets/face-jobs/lucia/source.webp work/lucia/intake
-            xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/blender_single_source_review.py -- assets/face-jobs/lucia/source.webp work/lucia/intake work/lucia/review lucia
-          ' 2>&1 | tee work/lucia/production.log
-        shell: bash
-      - name: Record actual quality state
+          python -m py_compile tools/face-reconstruction/p298_batch.py tools/face-reconstruction/single_source_landmarks.py tools/face-reconstruction/blender_single_source_review.py tools/face-reconstruction/blender_motion_integration.py
+          python tools/face-reconstruction/p298_batch.py self-test
+      - name: Run common batch once from registered original
+        run: |
+          python tools/face-reconstruction/p298_batch.py single-source --character "$CHARACTER" --kind "$KIND" --max-api-calls 0 --output work/p301
+      - name: Record quality and failure cause
         if: always()
         run: |
-          if test -f work/lucia/review/audit.json; then
-            cat work/lucia/review/audit.json
-            cat work/lucia/review/audit.json >> "$GITHUB_STEP_SUMMARY"
+          if test -f work/p301/batch_audit.json; then
+            cat work/p301/batch_audit.json
+            cat work/p301/batch_audit.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lucia-single-source-review
-          path: work/lucia/
+          name: p301-single-source-review
+          path: work/p301/
           if-no-files-found: warn
           retention-days: 14
