@@ -1,0 +1,60 @@
+name: P290 single-process Blender master review
+on:
+  push:
+    branches: [p289-iris-blender-neutral]
+    paths:
+      - 'tools/face-reconstruction/p290_blender_master.py'
+      - '.github/workflows/p290-blender-master.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p290-iris-master
+  cancel-in-progress: false
+jobs:
+  master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Restore checked original images without generation
+        run: python tools/face-reconstruction/p287_bridge.py iris work/p290/input --resume-zip assets/face-jobs/iris/P285_iris_materials.zip
+      - name: Download actual R2 checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          name: P289-iris-neutral-incomplete
+          run-id: 47459780853
+          github-token: ${{ github.token }}
+          path: work/p290/previous
+      - name: Install actual Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb python3-numpy python3-pil
+          blender --version
+      - name: Single Blender process, checkpoint, correction, comparison and export
+        run: xvfb-run -a blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python tools/face-reconstruction/p290_blender_master.py -- work/p290/input/checked work/p290/previous work/p290/review
+      - name: Confirm interim outputs without granting full pipeline approval
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('work/p290/review')
+          a=json.loads((p/'pipeline_audit.json').read_text())
+          assert a['status']=='PARTIAL_REVIEW_ONLY'
+          assert not a['full_pipeline_pass'] and not a['releaseApproved']
+          assert all(s['status']=='executed' for s in a['stages'].values())
+          assert (p/'iris_P290_regression_review.jpg').stat().st_size>0
+          print('P290 INTERIM ONLY: anatomy/groom/actions/full-quality review not implemented.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P290-iris-master-interim
+          path: work/p290/review/
+          if-no-files-found: warn
+          retention-days: 14
