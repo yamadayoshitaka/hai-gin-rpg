@@ -38,37 +38,37 @@ frontlo,fronthi=edges["front"]
 left,right=edges["side90"];otherleft,otherright=edges["side270"]
 rows=np.arange(512.)
 width=(fronthi-frontlo)/2
-earrows=np.arange(164,254)
-width[earrows]=np.interp(earrows,[164,180,200,220,240,253],[111,110,107,104,99,103])
-# Use opposite profiles together, align their image center by mirror convention.
+# Continuous head width excluding protruding ears.
+earrows=np.arange(158,261)
+width[earrows]=np.interp(earrows,[158,170,185,200,215,230,245,260],[112,111,109,106,103,99,96,95])
 near=.5*(left-295+217-otherright)
 far=.5*(right-295+217-otherleft)
-# Reduce small segmentation jitter without replacing measured major contours.
-def sm(v,r=2):
+def sm(v,r=4):
     q=np.pad(v,(r,r),mode="edge")
-    return np.convolve(q,np.ones(2*r+1)/(2*r+1),mode="valid")
-width=sm(width);near=sm(near);far=sm(far)
-# Local front relief widths follow the Iris nose, lip and chin observations.
-# In contrast to an elliptical hull, nasal protrusion is narrow, and mouth
-# and chin use broad relief. Eye recess estimates are restricted to the face.
+    k=np.arange(-r,r+1,dtype=float)
+    k=np.exp(-.5*(k/max(r/2,1))**2);k/=k.sum()
+    return np.convolve(q,k,mode="valid")
+width=sm(width,9);near=sm(near,5);far=sm(far,12)
+base=sm(near,38)
 scale=.00065
 top=10.;bottom=405.;h=225;w=256
 def curve(y,t):
     rad=np.interp(y,rows,width)
     f=np.interp(y,rows,near)
+    basef=np.interp(y,rows,base)
     b=np.interp(y,rows,far)
-    mid=(f+b)/2
-    dep=(b-f)/2
+    mid=(basef+b)/2
+    dep=(b-basef)/2
     x=rad*np.sin(t)
     c=np.cos(t)
-    nose=np.interp(y,[top,176,193,216,236,248,257,270,bottom],[0,0,5,19,39,26,3,0,0])
-    lip=np.interp(y,[top,255,272,287,296,310,bottom],[0,0,8,4,6,0,0])
-    # Remove broad spreading of the profile protrusion, retaining it at x=0.
-    relief=(nose*(1-np.exp(-(x/23.)**2))+lip*(1-np.exp(-(x/48.)**4)))*np.maximum(c,0)**3
-    # Bilateral orbital recession derived from the observed eye centers.
-    eye=np.exp(-((y-186.)/17.)**2)*np.exp(-((np.abs(x)-53.)/23.)**2)*7.*np.maximum(c,0)**3
-    d=mid-dep*c+relief+eye
-    return np.stack((x*scale,d*scale,(bottom-y)*scale),axis=-1)
+    nose=np.exp(-((y-234.)/29.)**2)
+    lip=np.exp(-((y-282.)/19.)**2)
+    jaw=np.exp(-((y-341.)/22.)**2)
+    front=np.maximum(c,0)
+    k=4+12*nose+4*lip-1.5*jaw
+    d=mid-dep*c+(f-basef)*front**k
+    eye=np.exp(-((y-186.)/17.)**2)*np.exp(-((np.abs(x)-53.)/23.)**2)*7.*front**3
+    return np.stack((x*scale,(d+eye)*scale,(bottom-y)*scale),axis=-1)
 ys=np.linspace(top,bottom,h+1)
 ts=np.linspace(0,2*np.pi,w,endpoint=False)
 grid=curve(*np.meshgrid(ys,ts,indexing="ij"))
@@ -115,8 +115,9 @@ for name,angle,center in [("front",0,256),("front45",45,270),("side90",90,295),(
     im=images[name]
     rgb=(im[iy,ix]*(1-dx)+im[iy,ix+1]*dx)*(1-dy)+(im[iy+1,ix]*(1-dx)+im[iy+1,ix+1]*dx)*dy
     # Angle convention of the source image: front at 0, left-facing profile 90.
-    weight=np.maximum(np.cos(tt-a),0)**8*np.where(inside,1,.08)
-    if name in ("front45","front315"):weight*=.18
+    weight=np.maximum(np.cos(tt-a),0)**10*np.where(inside,1,.015)
+    if name in ("front45","front315"):weight*=.08
+    if name=="front":weight*=2.5
     cols+=rgb*weight[:,:,None];weights+=weight
 atlas=np.clip(cols/np.maximum(weights[:,:,None],1e-9),0,255).astype(np.uint8)
 texture=out/"iris_neutral_projected.png";Image.fromarray(atlas).save(texture)
@@ -128,20 +129,22 @@ tex=mat.node_tree.nodes.new("ShaderNodeTexImage");tex.image=img
 mat.node_tree.links.new(tex.outputs["Color"],bs.inputs["Base Color"]);me.materials.append(mat)
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
-scene.cycles.samples=24
+scene.cycles.samples=32
 scene.cycles.use_denoising=False
 scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="JPEG";scene.render.image_settings.quality=92
 scene.world=bpy.data.worlds.new("ReviewWorld");scene.world.use_nodes=True
 scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.22,.22,.22,1)
-scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.6
+scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.35
 scene.view_settings.view_transform="Standard"
 target=Vector((0,-.012,.13))
-for name,pos,power,size in [("Key",(-.35,-.55,.55),18,.55),("Fill",(.45,-.35,.28),9,.5),("Rim",(.2,.45,.4),12,.4)]:
+for name,pos,power,size in [("Key",(-.35,-.55,.55),3.5,.55),("Fill",(.45,-.35,.28),1.6,.5),("Rim",(.2,.45,.4),2.4,.4)]:
     l=bpy.data.lights.new(name,"AREA");l.energy=power;l.shape="DISK";l.size=size
     o=bpy.data.objects.new(name,l);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(target-o.location).to_track_quat("-Z","Y").to_euler()
 camera=bpy.data.cameras.new("Review");camera.type="ORTHO";camera.ortho_scale=.36
 cam=bpy.data.objects.new("Review",camera);scene.collection.objects.link(cam);scene.camera=cam
+scene.view_settings.exposure=-.3
+bpy.ops.wm.save_as_mainfile(filepath=str((out/"iris_neutral_checkpoint.blend").resolve()))
 renders=[]
 for a in (0,45,90,180,270,315):
     t=math.radians(a);cam.location=(math.sin(t)*.85,-math.cos(t)*.85,.13)
