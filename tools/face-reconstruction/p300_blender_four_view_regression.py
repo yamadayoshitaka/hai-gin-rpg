@@ -1,0 +1,247 @@
+"""P300 P294 extended quality loop. Runs ONLY inside Blender.
+Input: actual P291 editable trace cage. Geometry only, no fake complete approval.
+Four-view pixel masks are segmented from the original images once; camera
+registration is fixed before candidate tests. Approximate registration is
+NOT certified calibration. No personal identity or part/action approval.
+"""
+import bpy,bmesh,sys,math,json,hashlib,zipfile
+from pathlib import Path
+from mathutils import Vector
+import numpy as np
+from PIL import Image,ImageFilter
+src,previous,out=map(lambda p:Path(p).resolve(),sys.argv[sys.argv.index("--")+1:])
+out.mkdir(parents=True,exist_ok=True)
+audit={"stage":"P300_NEUTRAL_REGRESSION","blender":bpy.app.version_string,"releaseApproved":False,"full_pipeline_pass":False,"trials":[],"parts":"NOT_IMPLEMENTED","actions":"NOT_IMPLEMENTED","landmarks":"NOT_CALIBRATED","visual_pass":False,"camera_calibrated":False}
+def save():
+    (out/"audit.json").write_text(json.dumps(audit,indent=2))
+save()
+with zipfile.ZipFile(src) as z:
+    cells=[n for n in z.namelist() if n.startswith("candidate/iris/") and n.endswith(".png")]
+    audit["input_cells"]=len(cells);assert len(cells)==40
+    refs={}
+    for angle,name in [(0,"front"),(90,"side90"),(180,"back"),(270,"side270")]:
+        import io
+        im=Image.open(io.BytesIO(z.read(f"candidate/iris/01_bald/{name}.png"))).convert("RGB").resize((512,512))
+        refs[angle]=np.array(im)
+audit["source_sha256"]=hashlib.sha256(src.read_bytes()).hexdigest()
+checkpoint=previous/"iris_P291_trace_checkpoint.blend"
+assert checkpoint.is_file()
+bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
+scene=bpy.context.scene
+ob=next(o for o in bpy.data.objects if o.type=="MESH")
+assert len(ob.data.vertices)==128*140+1
+# Native subdivision remains live; each candidate replaces the control cage.
+for m in ob.modifiers:
+    if m.type=="SUBSURF":m.levels=1;m.render_levels=1
+W=128;H=140
+original=np.array([tuple(v.co) for v in ob.data.vertices],dtype=float)
+angles=(0,90,180,270)
+S=512;SCALE=.00065
+# All masks are provisional: skin segmentation, neck cropped at a fixed row
+# to avoid the clothing. No per-candidate or per-view resizing.
+def refmask(rgb):
+    r,g,b=rgb.astype(float).transpose(2,0,1)
+    mask=(r-b>13)&(r-g>3)&(r>88)&(g>60)
+    # Fill internal eyes/nostrils; the foreground silhouette is the purpose.
+    for y in range(S):
+        q=np.flatnonzero(mask[y])
+        if len(q)>5:mask[y,q[0]:q[-1]+1]=True
+    mask[400:]=False
+    return mask
+targets={a:refmask(refs[a]) for a in angles}
+for a,m in targets.items():
+    assert m.sum()>3000
+    Image.fromarray(m.astype(np.uint8)*255).save(out/f"reference_mask_{a:03}.png")
+# Source centers estimated from image grid. These are fixed assumptions,
+# not an accurate photogrammetric calibration.
+centers={0:256,90:278,180:256,270:234}
+def boundary(m):
+    padded=np.pad(m,1)
+    inner=padded[1:-1,1:-1]&padded[:-2,1:-1]&padded[2:,1:-1]&padded[1:-1,:-2]&padded[1:-1,2:]
+    return m&~inner
+def dilate(m,r):
+    return np.asarray(Image.fromarray(m.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(2*r+1)))>0
+def score(m,t):
+    m=m.copy();m[400:]=False
+    union=(m|t).sum();inter=(m&t).sum()
+    x,y=boundary(m),boundary(t)
+    tol=max(1,round((np.ptp(np.flatnonzero(t.any(axis=0)))+1)*.01))
+    p=float((x&dilate(y,tol)).sum()/max(x.sum(),1));r=float((y&dilate(x,tol)).sum()/max(y.sum(),1))
+    return {"iou":float(inter/max(union,1)),"f1":2*p*r/max(p+r,1e-12),"tolerance_px":tol}
+def setmesh(arr):
+    for v,co in zip(ob.data.vertices,arr):v.co=tuple(co)
+    ob.data.update();bpy.context.view_layer.update()
+# Render actual evaluated mesh with transparent background. Alpha is the mask,
+# independent of baked shadows or colors. Use Cycles CPU (headless).
+scene.render.engine="CYCLES";scene.cycles.samples=2;scene.cycles.use_denoising=False
+scene.render.film_transparent=True
+scene.render.resolution_x=S;scene.render.resolution_y=S;scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="PNG";scene.render.image_settings.color_mode="RGBA"
+camdata=bpy.data.cameras.new("P294 fixed reference camera");camdata.type="ORTHO";camdata.ortho_scale=S*SCALE
+cam=bpy.data.objects.new("P294 fixed reference camera",camdata);scene.collection.objects.link(cam);scene.camera=cam
+for o in scene.objects:
+    if o.type!="MESH" and o!=cam:o.hide_render=True
+# Align fixed world origin to the estimated reference centers; project
+# positive world x right at front, positive world y right at 90.
+def camera(a):
+    t=math.radians(a);right=Vector((math.cos(t),math.sin(t),0))
+    center=right*((256-centers[a])*SCALE)+Vector((0,0,(420-256)*SCALE))
+    cam.location=center+Vector((math.sin(t)*.85,-math.cos(t)*.85,0))
+    cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+def evaluate(tag):
+    values={}
+    for a in angles:
+        camera(a)
+        path=out/f"mask_{tag}_{a:03}.png"
+        scene.render.filepath=str(path);bpy.ops.render.render(write_still=True)
+        m=np.array(Image.open(path).convert("RGBA"))[:,:,3]>127
+        values[str(a)]=score(m,targets[a])
+        # Red reference-only, cyan mesh-only, gray intersection.
+        image=refs[a].copy();image[targets[a]&~m]=[225,72,72];image[m&~targets[a]]=[55,190,220];image[m&targets[a]]=(image[m&targets[a]]*.6+np.array([120,120,120])*.4).astype(np.uint8)
+        Image.fromarray(image).save(out/f"overlay_{tag}_{a:03}.jpg",quality=92)
+    return values
+def objective(d):
+    return min(min(v["iou"],v["f1"]) for v in d.values())
+base=evaluate("00_base");best=original.copy();best_scores=base;best_tag="00_base"
+audit["baseline"]=base;save()
+# Local silhouette constraints: compare horizontal envelopes by height in
+# the two opposing views; no changing the camera. Correction is bounded
+# and constrained to outer contour supports, not indiscriminate scaling.
+def envelope(m):
+    lo=np.full(S,np.nan);hi=lo.copy()
+    for y in range(S):
+        q=np.flatnonzero(m[y])
+        if len(q)>5:lo[y],hi[y]=q[0],q[-1]
+    for arr in (lo,hi):
+        ok=np.flatnonzero(np.isfinite(arr))
+        arr[:]=np.interp(np.arange(S),ok,arr[ok])
+        arr[:]=np.convolve(np.pad(arr,(8,8),mode="edge"),np.ones(17)/17,mode="valid")
+    return lo,hi
+env={a:envelope(targets[a]) for a in angles}
+# Rebuild control cage candidate from measured envelope constraints,
+# using native Blender BMesh smoothing on its jaw/neck transition.
+def candidate(gain,relax):
+    arr=best.copy();coords=arr[:-1].reshape(H,W,3)
+    t=np.arange(W)*2*np.pi/W
+    for j in range(H):
+        row=coords[j]
+        for k,p in enumerate(row):
+            y=int(np.clip(round(420-p[2]/SCALE),18,390))
+            if j<3 or p[2]<(420-395)*SCALE:continue
+            x,d=p[:2]
+            sx=math.sin(t[k]);cx=math.cos(t[k])
+            # Only outer supports move toward reference; central facial relief
+            # and features are protected by small angular weights.
+            desired_x=((env[0][1][y] if sx>=0 else env[0][0][y])-centers[0])*SCALE
+            desired_d=((env[90][1][y] if d>=0 else env[90][0][y])-centers[90])*SCALE
+            dx=np.clip(desired_x-x,-.004,.004)*abs(sx)**8*gain
+            dd=np.clip(desired_d-d,-.004,.004)*abs(cx)**10*gain
+            p[0]+=dx;p[1]+=dd
+    setmesh(arr)
+    bm=bmesh.new();bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    selected=[v for v in bm.verts if .023<v.co.z<.097 and abs(v.co.x)>.017]
+    for _ in range(5):
+        if selected:bmesh.ops.smooth_vert(bm,verts=selected,factor=relax,use_axis_x=True,use_axis_y=True,use_axis_z=False)
+    assert all(e.is_manifold for e in bm.edges)
+    bm.to_mesh(ob.data);bm.free();ob.data.update();bpy.context.view_layer.update()
+    return np.array([tuple(v.co) for v in ob.data.vertices])
+# Bounded internal loop: candidates are actually rendered and rejected if
+# any view falls by >0.5 percentage points. Never silently declare 90%.
+for i,(gain,relax) in enumerate(((.25,.2),(.5,.3),(.75,.35),(.35,.15)),1):
+    tag=f"{i:02}_candidate"
+    arr=candidate(gain,relax)
+    d=evaluate(tag)
+    preserve=all(d[a][m]>=best_scores[a][m]-.005 for a in d for m in ("iou","f1"))
+    accepted=bool(preserve and objective(d)>objective(best_scores)+1e-5)
+    audit["trials"].append({"tag":tag,"gain":gain,"relax":relax,"metrics":d,"accepted":accepted})
+    if accepted:best=arr.copy();best_scores=d;best_tag=tag
+    setmesh(best);save()
+# P300: measure the signed contour error from actual renders, using all four
+# fixed views. Opposite views constrain the same support in world coordinates.
+# This is a distinct candidate family, not a repeat of the absolute envelope fit.
+def residual_envelope(mask,target):
+    result=[]
+    for m in (mask,target):
+        lo=np.full(S,np.nan);hi=lo.copy()
+        for yy in range(18,390):
+            q=np.flatnonzero(m[yy])
+            if len(q)>5:lo[yy],hi[yy]=q[0],q[-1]
+        result.append((lo,hi))
+    rows=[]
+    for i in (0,1):
+        delta=result[1][i]-result[0][i]
+        ok=np.flatnonzero(np.isfinite(delta))
+        if len(ok)<20:raise ValueError("insufficient common silhouette rows")
+        v=np.zeros(S);v[ok]=np.clip(delta[ok],-12,12)
+        v=np.convolve(v,np.ones(9)/9,mode="same")
+        rows.append(v)
+    return rows
+def residual_candidate(gain,relax,tag):
+    residual={}
+    for a in angles:
+        with Image.open(out/f"mask_{tag}_{a:03}.png") as im:
+            m=np.array(im.convert("RGBA"))[:,:,3]>127
+        residual[a]=residual_envelope(m,targets[a])
+    arr=best.copy()
+    for row in arr[:-1].reshape(H,W,3):
+        xmid=(row[:,0].max()+row[:,0].min())/2
+        ymid=(row[:,1].max()+row[:,1].min())/2
+        xr=max(np.ptp(row[:,0])/2,1e-6);yr=max(np.ptp(row[:,1])/2,1e-6)
+        for p in row:
+            yy=int(round(420-p[2]/SCALE))
+            if not 18<=yy<390:continue
+            nx=float(np.clip((p[0]-xmid)/xr,-1,1));ny=float(np.clip((p[1]-ymid)/yr,-1,1))
+            ix=1 if nx>=0 else 0;iy=1 if ny>=0 else 0
+            dx=(residual[0][ix][yy]-residual[180][1-ix][yy])/2
+            dy=(residual[90][iy][yy]-residual[270][1-iy][yy])/2
+            p[0]+=gain*SCALE*dx*abs(nx)**6
+            p[1]+=gain*SCALE*dy*abs(ny)**8
+    setmesh(arr)
+    bm=bmesh.new();bm.from_mesh(ob.data)
+    selected=[v for v in bm.verts if .023<v.co.z<.097 and abs(v.co.x)>.017]
+    if selected:bmesh.ops.smooth_vert(bm,verts=selected,factor=relax,use_axis_x=True,use_axis_y=True,use_axis_z=False)
+    assert all(e.is_manifold for e in bm.edges)
+    bm.to_mesh(ob.data);bm.free();ob.data.update();bpy.context.view_layer.update()
+    return np.array([tuple(v.co) for v in ob.data.vertices])
+for i,(gain,relax) in enumerate(((.35,.08),(.65,.08),(.85,.05),(.5,.05)),5):
+    tag=f"{i:02}_residual"
+    arr=residual_candidate(gain,relax,best_tag)
+    d=evaluate(tag)
+    preserve=all(d[a][m]>=best_scores[a][m]-.005 for a in d for m in ("iou","f1"))
+    accepted=bool(preserve and objective(d)>objective(best_scores)+1e-5)
+    audit["trials"].append({"tag":tag,"method":"four_view_signed_render_residual","gain":gain,"relax":relax,"metrics":d,"accepted":accepted})
+    if accepted:best=arr.copy();best_scores=d;best_tag=tag
+    setmesh(best);save()
+audit["selected"]=best_tag;audit["selected_metrics"]=best_scores
+audit["failed_gates"]=[{"direction":a,"metric":k,"actual":v[k],"threshold":.9,"gap":.9-v[k],"observed":"fixed provisional rendered silhouette mismatch","cause_hypothesis":"camera registration and/or contour geometry","cause_confirmed":False,"evidence":f"overlay_{best_tag}_{int(a):03}.jpg"} for a,v in best_scores.items() for k in ("iou","f1") if v[k]<.9]
+audit["restart_stage"]="camera calibration and landmark-constrained neutral reconstruction"
+audit["provisional_four_view_mask_pass"]=all(v["iou"]>=.9 and v["f1"]>=.9 for v in best_scores.values())
+audit["status"]="INCOMPLETE";audit["remaining"]=["certified camera calibration","landmarks","ears/eyes/mouth/anatomy","UV and hair","actual actions and combined regression","visual approval","final export and viewer"]
+setmesh(best)
+# Restore visible neutral review material/lighting; packed image references
+# remain. Preserve the editable mesh and candidate comparison sheet.
+scene.render.film_transparent=False;scene.cycles.samples=16
+scene.world=bpy.data.worlds.new("P294 neutral inspection world");scene.world.use_nodes=True
+scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.25,.25,.25,1)
+scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.5
+scene.view_settings.view_transform="Standard"
+for name,pos,power in [("Key",(-.35,-.55,.5),4),("Fill",(.45,-.35,.3),2.5),("Rim",(.1,.45,.4),3)]:
+    l=bpy.data.lights.new(name,"AREA");l.energy=power;l.shape="DISK";l.size=.5
+    o=bpy.data.objects.new(name,l);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(Vector((0,0,.135))-o.location).to_track_quat("-Z","Y").to_euler()
+bpy.ops.wm.save_as_mainfile(filepath=str(out/"iris_P300_EDITABLE_INCOMPLETE.blend"))
+sheet=Image.new("RGB",(4*S,2*S))
+for i,a in enumerate(angles):
+    camera(a);scene.render.filepath=str(out/f"neutral_{a:03}.png");bpy.ops.render.render(write_still=True)
+    with Image.open(out/f"neutral_{a:03}.png") as im:sheet.paste(im.convert("RGB"),(i*S,0))
+    with Image.open(out/f"overlay_{best_tag}_{a:03}.jpg") as im:sheet.paste(im,(i*S,S))
+sheet.save(out/"iris_P300_four_view_review.jpg",quality=93)
+# Export only interim neutral head. This cannot pass P293 part/action gate.
+bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob
+g=out/"iris_P300_NEUTRAL_INCOMPLETE.glb"
+bpy.ops.export_scene.gltf(filepath=str(g),export_format="GLB",use_selection=True,export_apply=True)
+audit["glb_sha256"]=hashlib.sha256(g.read_bytes()).hexdigest()
+bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(g))
+assert len([o for o in bpy.data.objects if o.type=="MESH"])==1
+audit["glb_reimported"]=True
+save();print("P300 AUDIT",json.dumps(audit))
