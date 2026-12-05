@@ -1,0 +1,71 @@
+name: P324 direct image boundary extrusion - Lucia neutral review
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p324-boundary-head.yml'
+      - 'tools/face-reconstruction/p324_boundary.py'
+permissions:
+  contents: read
+concurrency:
+  group: p324-lucia
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil xvfb xauth
+          blender --version
+          /usr/bin/python3 -m py_compile tools/face-reconstruction/p324_boundary.py
+      - name: Split original sheet
+        run: |
+          set -euo pipefail
+          test -s assets/face-jobs/lucia/lucia_sheet.png
+          /usr/bin/python3 tools/face-reconstruction/p321_split.py
+      - name: Trace and extrude boundaries in Blender
+        run: |
+          set -euo pipefail
+          timeout -s TERM -k 15s 1650s xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p324_boundary.py 2>&1 | tee work/p321/run.log
+      - name: Validate neutral stage outputs and report actual quality
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 - <<'PY'
+          import json, os, struct
+          from pathlib import Path
+          from PIL import Image
+          p=Path("work/p321")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["neutral_processing_complete"] and a["experiment"]=="P324"
+          for n in ("boundary_trace_review.jpg","bald_review.jpg","source_overlay_review.jpg","neutral_head.blend","neutral_head.glb"):
+              q=p/n
+              assert q.is_file() and q.stat().st_size>0,n
+              if q.suffix==".jpg":
+                  with Image.open(q) as im:im.verify()
+          with (p/"neutral_head.glb").open("rb") as f:
+              magic,ver,total=struct.unpack("<4sII",f.read(12))
+              assert magic==b"glTF" and ver==2 and total==(p/"neutral_head.glb").stat().st_size
+          a["run_id"]=os.environ["GITHUB_RUN_ID"];a["commit"]=os.environ["GITHUB_SHA"]
+          (p/"audit.json").write_text(json.dumps(a,indent=2))
+          lines=["# P324 neutral-stage review","Artifact generation verified; final model NOT approved.","Boundary pass: "+str(a["boundary_pass"]),"Selected: "+a["selected_candidate"],"", "|View|IoU|F1|","|---|---:|---:|"]
+          for c in a["real_render_results"]:
+              if c["candidate"]==a["selected_candidate"]:
+                  for m in c["metrics"]:lines.append("|"+m["view"]+"|"+format(m["iou"],".2%")+"|"+format(m["f1"],".2%")+"|")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\n".join(lines)+"\n")
+          print("\n".join(lines))
+          # This job is a neutral evidence-generation job, not a release job.
+          # Boundary quality and visual/anatomical approval remain separate, explicitly false when unverified.
+          PY
+      - name: Save actual or partial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p324-lucia-boundary-neutral
+          path: work/p321/
+          if-no-files-found: warn
+          retention-days: 14
