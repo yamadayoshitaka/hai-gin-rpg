@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw,ImageOps
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 O=Path("work/p361"); E=O/"p366"; E.mkdir(parents=True,exist_ok=True)
-A={"revision":"P368","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
+A={"revision":"P369","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
 def save(): (E/"audit.json").write_text(json.dumps(A,indent=2))
 def material(name,color):
     m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
@@ -95,6 +95,31 @@ def main():
                 if valid:break
             else:raise RuntimeError("render failed after isolated retries: "+name)
         A["render_in_progress"]=None;save()
+    # P369: common dimensional checks are performed on actual mesh coordinates.
+    # The source reference uses original pixels and a normalized height of 1.
+    A["assy"]={"unit":"normalized crown-to-source-bottom height; native px for traced landmarks","stages":[],"tolerance_relative":.10,"seam_tolerance_normalized":.003,"physical_scale_verified":False}
+    assy_items=[]
+    def world_vertices(o):
+        bpy.context.view_layer.update()
+        return np.array([tuple(o.matrix_world@v.co) for v in o.data.vertices],dtype=float)
+    def measure(o):
+        vv=world_vertices(o)
+        return {"min":vv.min(axis=0).tolist(),"max":vv.max(axis=0).tolist(),"size":np.ptp(vv,axis=0).tolist(),"bbox_center":((vv.max(axis=0)+vv.min(axis=0))/2).tolist()}
+    def assay_stage(o,target,checks):
+        current=measure(o)
+        record={"part":o.name,"before_assy_target":target,"after_assy_actual":current,"checks":checks,"passed":all(x["passed"] for x in checks.values())}
+        A["assy"]["stages"].append(record);save()
+        # Save each actual assembly stage including rejected candidates.
+        scene.display.shading.color_type="TEXTURE"
+        fn="assy_%02d_%s.jpg"%(len(A["assy"]["stages"]),o.name)
+        render(0,0,fn)
+        assy_items.append((Image.open(E/fn).copy(),o.name+" "+("PASS" if record["passed"] else "FAIL")))
+        montage(assy_items,E/"assy_stage_review.jpg",cols=3)
+        bpy.ops.wm.save_as_mainfile(filepath=str((E/"assy_latest_checkpoint.blend").resolve()),copy=True,relative_remap=False,compress=True)
+        if not record["passed"]:raise RuntimeError("Assy dimension or seam gate failed: "+o.name)
+    def check(target,actual,tol):
+        err=abs(float(actual)-float(target))
+        return {"target":float(target),"actual":float(actual),"absolute_error":err,"tolerance":float(tol),"passed":bool(err<=tol)}
     allparts=[];eye_info={};original_count=len(head.data.vertices)
     for side,lm in raw.items():
         xx=np.linspace(lm["upper"][0][0],lm["upper"][-1][0],97)
@@ -144,6 +169,13 @@ def main():
         mod=head.modifiers.new("Socket_"+side,"BOOLEAN");mod.operation="DIFFERENCE";mod.solver="EXACT";mod.object=cutter
         before=len(head.data.vertices);bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cutter,do_unlink=True)
         assert len(head.data.vertices)!=before,"socket did not change mesh"
+        ev=measure(eye);orbital_max=0.
+        # Verify measured globe dimensions and center against pre-Assy target.
+        eye_checks={axis:check(2*radius,ev["size"][i],.10*2*radius) for i,axis in enumerate(("diameter_x","diameter_y","diameter_z"))}
+        for i,axis in enumerate(("center_x","center_y","center_z")):
+            eye_checks[axis]=check((centerx,yc,centerz)[i],ev["bbox_center"][i],.002)
+        eye_checks["outside_orbit_protrusion"]=check(0,max(0,max(constraints)-.0018-yc),.001)
+        assay_stage(eye,{"diameter":2*radius,"center":[centerx,yc,centerz],"source_opening_width":width,"source_opening_height":float(max(low-up)/h),"diameter_basis":"inferred from native opening width; not directly observed"},eye_checks)
         lids=[]
         for label,curve,sign in (("upper",up,1),("lower",low,-1)):
             vv=[];ff=[];uv=[]; clearance=[]
@@ -177,6 +209,22 @@ def main():
             for f in lid.data.polygons:
                 for li in f.loop_indices:ul.data[li].uv=uv[lid.data.loops[li].vertex_index]
             lids.append(lid);allparts.append(lid)
+            actual=world_vertices(lid)
+            # Mesh preserves source vertex order through BMesh conversion;
+            # validate by locating nearest actual vertex to each intended rim.
+            from scipy.spatial import cKDTree
+            kd=cKDTree(actual)
+            intended=np.asarray(vv,dtype=float).reshape(len(xx),8,3)
+            inner_actual=actual[kd.query(intended[:,0,:])[1]]
+            outer_actual=actual[kd.query(intended[:,-1,:])[1]]
+            expected_xz=np.array([world(px,py) for px,py in zip(xx,curve)])
+            rim_error=np.linalg.norm(inner_actual[:,[0,2]]-expected_xz,axis=1)
+            seam=np.array([abs(float(y)-surface(float(x),float(z))) for x,y,z in outer_actual])
+            inner_clear=np.linalg.norm(inner_actual-np.array([centerx,yc,centerz]),axis=1)-radius
+            checks={"native_lid_rim_max_error":check(0,float(rim_error.max()),.75/h),
+                    "outer_skin_seam_max_gap":check(0,float(seam.max()),.003),
+                    "sampled_globe_penetration":check(0,max(0,-min(clearance)),.001)}
+            assay_stage(lid,{"rim_native_xy":list(zip(xx.tolist(),curve.tolist())),"outer_seam_basis":"original head skin surface","eye_side":side},checks)
             A["parts"].append({"name":lid.name,"vertices":len(vv),"min_sampled_globe_clearance":min(clearance),"closed_solid":False,"surface_patch":True})
         A["parts"].append({"name":eye.name,"vertices":len(eye.data.vertices),"radius":radius,"center":[centerx,yc,centerz]})
         eye_info[side]={"source_width":width,"source_height":float(max(low-up)/h),"center":[centerx,yc,centerz],"radius":radius}
@@ -243,9 +291,61 @@ def main():
         for a in (0,35 if side=="R" else -35):
             file="fit_"+side+"_"+str(a)+".jpg";render(a,0,file,.30,tuple(info["center"]));items.append((Image.open(E/file),side+" "+str(a)))
     montage(items,E/"eyelid_fit_review.jpg")
-    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P368 actual visible-eye mask vs native trace",fill="white")
+    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P369 actual visible-eye mask vs native trace",fill="white")
     for i,(s,m) in enumerate(measurements.items()):dr.text((10,45+i*40),"%s IoU %.1f%%  width error %.1f%%  height error %.1f%%"%(s,100*m["visible_eye_iou"],100*m["width_error"],100*m["height_error"]),fill="white")
     chart.save(E/"eye_dimension_review.jpg",quality=95)
+    # Measure spacing and center from actual rendered aperture masks.
+    def region_center(mask,sl,offset):
+        yy,xx=np.where(mask[:,sl])
+        return np.array([xx.mean()+offset,yy.mean()]) if len(xx) else None
+    ref_centers=[region_center(rm,s,o) for s,o in ((slice(0,256),0),(slice(256,512),256))]
+    mod_centers=[region_center(gm,s,o) for s,o in ((slice(0,256),0),(slice(256,512),256))]
+    refdist=float(np.linalg.norm(ref_centers[1]-ref_centers[0])) if all(v is not None for v in ref_centers) else 0.
+    mdist=float(np.linalg.norm(mod_centers[1]-mod_centers[0])) if all(v is not None for v in mod_centers) else 0.
+    A["assy"]["eye_spacing"]=check(refdist,mdist,.10*refdist)
+    A["assy"]["eye_center_checks"]={side:check(0,m["center_error_render_px"] if m["center_error_render_px"] is not None else 512,2.5) for side,m in measurements.items()}
+    # Actual assembled head silhouette, across all five observed directions.
+    # Unlike the pre-Assy P365 gate, this re-renders the seven-object model.
+    saved_mats={o.name:list(o.data.materials) for o in [head]+allparts}
+    for o in [head]+allparts:
+        for i in range(len(o.data.materials)):o.data.materials[i]=white
+    scene.display.shading.light="FLAT";scene.display.shading.color_type="MATERIAL";scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.world.color=(0,0,0)
+    scene.render.image_settings.file_format="PNG"
+    srcdims=json.loads((O/"source_dimensions.json").read_text())["views"]
+    head_metrics={};head_items=[]
+    for n,a in (("front",0),("left45",45),("left90",90),("back",180),("right90",270)):
+        sq=p["prepare"](Image.open(native/("bald_"+n+".png")),"bald")
+        sh=sq["bottom"]-sq["top"];scx=float(np.median(sq["center"][145:365]));sk=1.24*sh/512
+        st=(sk,0,scx-sk*256,0,sk,sq["top"]+sh/2-sk*256)
+        sm=np.asarray(Image.open(O/"part_masks"/(n+"_base_shape.png")).convert("L").transform((512,512),Image.Transform.AFFINE,st,Image.Resampling.NEAREST))>127
+        filename="assy_head_mask_"+n+".png";render(a,0,filename)
+        mm=np.asarray(Image.open(E/filename).convert("RGB")).max(axis=2)>127
+        iou=float((sm&mm).sum()/max(1,(sm|mm).sum()))
+        dims={}
+        for label,dim in srcdims[n]["stations"].items():
+            row=int(np.clip(round(256+(.5-dim["z"])*512/1.24),0,511))
+            def width_at(mask):
+                ids=np.flatnonzero(mask[row])
+                return float((ids[-1]-ids[0]+1)*1.24/512) if len(ids) else 0.
+            target=width_at(sm);dims[label]=check(target,width_at(mm),.10*target)
+        head_metrics[n]={"iou":iou,"dimensions":dims,"passed":iou>=.90 and all(v["passed"] for v in dims.values())}
+        overlay=np.zeros((512,512,3),np.uint8);overlay[sm&mm]=[180,180,180];overlay[sm&~mm]=[255,70,70];overlay[mm&~sm]=[60,160,255]
+        head_items.append((Image.fromarray(overlay),n+" "+str(round(iou*100,1))+"%"))
+    montage(head_items,E/"assy_head_overlay_review.jpg",cols=3)
+    A["assy"]["assembled_head"]=head_metrics
+    A["assy"]["passed"]=all(s["passed"] for s in A["assy"]["stages"]) and len(A["assy"]["stages"])==6 and A["assy"]["eye_spacing"]["passed"] and all(v["passed"] for v in A["assy"]["eye_center_checks"].values()) and all(v["passed"] for v in head_metrics.values())
+    chart=Image.new("RGB",(1200,100+len(A["assy"]["stages"])*65+len(head_metrics)*42),(32,32,35));dd=ImageDraw.Draw(chart);dd.text((12,12),"P369 ASSEMBLY DIMENSION AND JOINT CHECKS",fill="white");yy=45
+    for stage in A["assy"]["stages"]:
+        dd.text((12,yy),stage["part"]+" : "+("PASS" if stage["passed"] else "FAIL"),fill="white");yy+=18
+        dd.text((12,yy),"  ".join(k+"="+str(round(v["absolute_error"],5)) for k,v in stage["checks"].items()),fill="white");yy+=47
+    for n,v in head_metrics.items():
+        dd.text((12,yy),n+" assembled IoU %.2f%% ; stations %d/%d"%(100*v["iou"],sum(x["passed"] for x in v["dimensions"].values()),len(v["dimensions"])),fill="white");yy+=42
+    dd.text((12,yy),"Eye spacing error: %.3f render px"%A["assy"]["eye_spacing"]["absolute_error"],fill="white")
+    chart.save(E/"assy_dimension_comparison.jpg",quality=95)
+    for o in [head]+allparts:
+        for i,m in enumerate(saved_mats[o.name]):o.data.materials[i]=m
+    scene.render.image_settings.file_format="JPEG";scene.display.shading.light="STUDIO";scene.display.shading.color_type="TEXTURE";scene.world.color=(.1,.1,.1);scene.display.shading.show_shadows=True;scene.display.shading.show_cavity=True
+    save()
     A["actual_visible_eye_test"]=measurements;A["eye_gate"]=all(m["visible_eye_iou"]>=.90 and m["width_error"]<=.10 and m["height_error"]<=.10 for m in measurements.values())
     A["limitations"]=["Manual pixel traces on 123x154 source","Globe depth and radius inferred","Lid surface clearance is sampled vertices only, not full collision certification","Back/top/bottom lack references","No blink or face anatomy approval"]
     bpy.ops.object.select_all(action="DESELECT")
