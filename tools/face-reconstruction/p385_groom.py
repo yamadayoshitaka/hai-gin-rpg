@@ -113,7 +113,7 @@ def build(headV,headF,hairdata,views,mesh,material,O,montage,style):
             family="temple" if f<.28 else ("side" if f<.70 else "occipital")
             pts=[]
             for t in np.linspace(0,1,18):
-                th=theta+(math.pi/2*sign+math.pi/2-theta)*t if sign==1 else theta+(-3*math.pi/2-theta)*t
+                th=theta+((math.pi/2 if sign==1 else -3*math.pi/2)-theta)*t
                 ph=phi*(1-t)+1.48*t-.72*math.sin(math.pi*t)
                 pts.append(scalp(th,ph,.003+.005*math.sin(math.pi*t)))
             tube(family+"_"+str(sign)+"_"+str(j),pts,root_width*(.85+.20*math.sin(f*math.pi)),.0024,N=72)
@@ -172,9 +172,21 @@ def build(headV,headF,hairdata,views,mesh,material,O,montage,style):
         # Simplified ribbon: measured location in rear reference if present,
         # independent folded loops and two tapered cloth tails.
         r=tie+np.array([0,.004,-.007])
+        ribbon_length=.16; ribbon_width=.037
+        ribbon_measure=None
+        if "back" in data:
+            hd=data["back"];rgb=hd["rgb"].astype(float);yy,xx=np.indices(rgb.shape[:2]);v=views["back"]
+            z=1-(yy*hd["scale"]+hd["offset"][1]-v["q"]["top"])/v["h"]
+            x=(xx*hd["scale"]+hd["offset"][0]-v["cx"])/v["h"]
+            blue=(rgb[:,:,2]>rgb[:,:,0]+12)&(rgb[:,:,2]>rgb[:,:,1]+5)&(rgb.mean(axis=2)<155)&(abs(x)<.17)&(z<rear_z+.05)&(z>rear_z-.27)&hd["mask"]
+            if blue.sum()>=12:
+                ribbon_length=float(np.clip(np.quantile(z[blue],.95)-np.quantile(z[blue],.05),.035,.21))
+                ribbon_width=float(np.clip((np.quantile(x[blue],.95)-np.quantile(x[blue],.05))/2,.018,.065))
+                ribbon_measure={"native_mask_pixels":int(blue.sum()),"observed_x_bounds":[float(x[blue].min()),float(x[blue].max())],"observed_z_bounds":[float(z[blue].min()),float(z[blue].max())],"inferred_anchor":r.tolist(),"tail_length":ribbon_length,"half_width":ribbon_width}
+        measure["ribbon_proxy"]=ribbon_measure
         for s in (-1,1):
-            tube("ribbon_loop_"+str(s),[r,r+[s*.037,.008,.018],r+[s*.051,.012,-.009],r+[s*.022,.008,-.017],r],.013,.003,mat=1,N=30)
-            tube("ribbon_tail_"+str(s),[r,r+[s*.020,.010,-.04],r+[s*.025,.014,-.095],r+[s*.032,.02,-.16]],.012,.002,movable=True,mat=1,N=40)
+            tube("ribbon_loop_"+str(s),[r,r+[s*ribbon_width,.008,.018],r+[s*ribbon_width*1.28,.012,-.009],r+[s*.022,.008,-.017],r],.013,.003,mat=1,N=30)
+            tube("ribbon_tail_"+str(s),[r,r+[s*.020,.010,-ribbon_length*.25],r+[s*.025,.014,-ribbon_length*.60],r+[s*.032,.02,-ribbon_length]],.012,.002,movable=True,mat=1,N=40)
         tube("ribbon_knot",[r+[-.012,0,0],r+[0,.012,.003],r+[.012,0,0]],.012,.007,mat=1,N=16)
     obj=mesh("Character_hair",np.array(vv),ff,hairmat);obj.data.materials.append(ribbonmat)
     uv=obj.data.uv_layers.new(name="Strand direction")
