@@ -1,4 +1,4 @@
-name: P368 Lucia orbital depth and eyelid correction
+name: P369 Lucia per-part Assy dimensional validation
 on:
   workflow_dispatch:
   push:
@@ -27,11 +27,14 @@ jobs:
           from pathlib import Path
           p=Path("work/p361/p366")
           a=json.loads((p/"audit.json").read_text())
-          assert a["revision"]=="P368" and a["base_gate"] and a["status"]=="review_only"
+          assert a["revision"]=="P369" and a["base_gate"] and a["status"]=="review_only"
           assert a["assembly_checkpoint_saved"]
-          assert len(a["render_attempts"])==23 and all(v[-1]["valid_image"] for v in a["render_attempts"].values())
+          assert len(a["render_attempts"])==34 and all(v[-1]["valid_image"] for v in a["render_attempts"].values())
           assert len(a["parts"])==6 and len({v["name"] for v in a["parts"]})==6
           for n in ("head_with_eyes_clay_review.jpg","head_with_eyes_texture_review.jpg","eye_parts_source_review.jpg","eye_parts_overlay_review.jpg","eyelid_fit_review.jpg","eye_dimension_review.jpg","head_with_eyes_INCOMPLETE.glb","head_with_eyes_INCOMPLETE.blend"):
+              assert (p/n).stat().st_size>0
+          assert len(a["assy"]["stages"])==6 and a["assy"]["passed"], "Assy dimensional or joint check failed"
+          for n in ("assy_stage_review.jpg","assy_head_overlay_review.jpg","assy_dimension_comparison.jpg"):
               assert (p/n).stat().st_size>0
           assert a["eye_gate"], "eye visibility or dimension gate failed; inspect diagnostic JPGs"
           assert all(v["min_sampled_globe_clearance"]>=-.001 for v in a["parts"] if "min_sampled_globe_clearance" in v), "sampled eyelid penetration"
@@ -40,7 +43,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p368-lucia-eyes-lids
+          name: p369-lucia-assy-dimensions
           path: |
             work/p361/p366/
             work/p361/source_dimension_review.jpg
