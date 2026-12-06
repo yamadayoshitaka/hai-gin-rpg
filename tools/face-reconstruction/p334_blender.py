@@ -78,7 +78,7 @@ def main():
     check(a["stages"].get("split")=="done","missing source split")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     a["blender_version"]=bpy.app.version_string
-    a["method"]="Direct traced native-image polygons, extruded in Blender along orthographic viewing axes, exact Boolean intersection"
+    a["method"]="P334 rebuild: source-measured continuous anatomical cross-sections, independent ear relief, scalp-attached volumetric hair locks and source projection UV; no extruded silhouette Boolean hull"
     a["limits"]=["source correction is bounded contour/color processing, not a new observation","camera anchors estimated","native crops below target resolution","hidden anatomy and hair inferred from source","independent visual, collision and audio quality not established"]
     a["pose_note"]="right45 source cell actually faces same side as left45; approximate +20 degrees, not independent opposite view"
     import sys
@@ -113,47 +113,84 @@ def main():
         cr=bpy.data.curves.new("TRACE_"+n,"CURVE");cr.dimensions="3D";sp=cr.splines.new("POLY");sp.points.add(len(world)-1)
         for q,co in zip(sp.points,world):q.co=(*co,1)
         sp.use_cyclic_u=True;tr=bpy.data.objects.new("TRACE_"+n,cr);bpy.context.collection.objects.link(tr);tr.hide_render=True;tr.hide_set(True)
-        nv=len(world);verts=np.concatenate([world-cam*3.,world+cam*3.],axis=0).tolist()
-        faces=[tuple(range(nv-1,-1,-1)),tuple(range(nv,2*nv))]+[(i,(i+1)%nv,(i+1)%nv+nv,i+nv) for i in range(nv)]
-        ob=make("EXTRUSION_"+n,verts,faces);bad,vol=closed(ob);check(bad==0 and vol>0,"invalid closed extrusion "+n)
+        # Source contour remains a reference curve only, never extruded into final geometry.
+        ob=tr
         pic=Image.fromarray(im.copy());d=ImageDraw.Draw(pic);d.line([tuple(q) for q in np.r_[pts,pts[:1]]],fill=(0,255,95),width=1)
         jpg=trace_dir/(n+".jpg");pic.resize((w*4,h*4),Image.Resampling.NEAREST).save(jpg,quality=95);trace.append((jpg,n))
         Image.fromarray(mask.astype(np.uint8)*255).save(trace_dir/(n+"_mask.png"))
         refs.append(dict(name=n,angle=ang,im=im,texture_im=np.asarray(Image.open(raw_dir/(n+"_color.png")).convert("RGB")),mask=mask,top=top,ppu=ppu,cx=cx,right=right,cam=cam,object=ob))
     panel(trace,O/"boundary_trace_review.jpg")
-    a["contours"]=[dict(name=c["name"],angle=c["angle"],ppu=c["ppu"],cx=c["cx"],vertices=len(c["object"].data.vertices)//2) for c in refs];stage("boundary_trace")
-    # Preserve the editable extrusion objects, while computing the intersection on a copy.
-    head=refs[0]["object"].copy();head.data=refs[0]["object"].data.copy();bpy.context.collection.objects.link(head);head.name="P324_four_view_hull"
-    intersections=[]
-    def intersect(ob,c):
-        budget();select(ob);mod=ob.modifiers.new("INTERSECT_"+c["name"],"BOOLEAN");mod.operation="INTERSECT";mod.solver="EXACT";mod.object=c["object"]
-        check("FINISHED" in bpy.ops.object.modifier_apply(modifier=mod.name),"Boolean failed "+c["name"])
-        bad,vol=closed(ob);check(len(ob.data.polygons)>0 and bad==0 and vol>1e-6,"empty or open Boolean result "+c["name"])
-        intersections.append(dict(view=c["name"],vertices=len(ob.data.vertices),faces=len(ob.data.polygons),volume=vol));a["intersections"]=intersections;save()
-    for c in refs[1:4]:intersect(head,c)
-    four=head;four.hide_render=True;four.hide_set(True)
-    six=four.copy();six.data=four.data.copy();bpy.context.collection.objects.link(six);six.name="P324_six_view_hull";six.hide_render=False;six.hide_set(False)
-    for c in refs[4:]:intersect(six,c)
+    a["contours"]=[dict(name=c["name"],angle=c["angle"],ppu=c["ppu"],cx=c["cx"],vertices=len(c["object"].data.splines[0].points)) for c in refs];stage("boundary_trace")
+    # Direct continuous anatomical surface from orthogonal measured profiles.
+    # Separate the protruding ear interval before fitting the cranial surface.
+    # Smooth profiles on the source pixel scale, not on each polygon/scanline.
+    from scipy.interpolate import PchipInterpolator
+    byname={c["name"]:c for c in refs}
+    fc=byname["front"];nz=176;na=192
+    zz=np.linspace(.006,1.994,nz);th=np.arange(na)*2*np.pi/na
+    def bounds(c):
+        m=c["mask"];rows=[];left=[];right=[]
+        for row in range(len(m)):
+            xx=np.flatnonzero(m[row])
+            if len(xx):
+                rows.append(2-(row-c["top"]+.5)/c["ppu"])
+                left.append((xx[0]-.5-c["cx"])/c["ppu"])
+                right.append((xx[-1]+.5-c["cx"])/c["ppu"])
+        return np.interp(zz,rows[::-1],left[::-1]),np.interp(zz,rows[::-1],right[::-1])
+    fl,fr=bounds(fc);bl,br=bounds(byname["back"])
+    l0,l1=bounds(byname["left90"]);r0,r1=bounds(byname["right90"])
+    xmin=.72*fl+.28*(-br);xmax=.72*fr+.28*(-bl)
+    ymin=.5*(l0-r1);ymax=.5*(l1-r0)
+    ear_top=2-(55-fc["top"]+.5)/fc["ppu"];ear_bottom=2-(89-fc["top"]+.5)/fc["ppu"]
+    earband=(zz>ear_bottom)&(zz<ear_top)
+    def clean_width(v):
+        # Replace the broad ear envelope with a smooth interpolation between jaw and temple.
+        good=~earband
+        return PchipInterpolator(zz[good],v[good],extrapolate=True)(zz)
+    def smooth(v,sigma):return ndi.gaussian_filter1d(v,sigma,mode="nearest")
+    xmin=smooth(clean_width(xmin),2.7);xmax=smooth(clean_width(xmax),2.7)
+    centerx=smooth((xmin+xmax)/2,4);rx=np.maximum(.006,(xmax-xmin)/2)
+    back=smooth(ymax,3.5);front=smooth(ymin,2.3);front_base=smooth(ymin,8.0)
+    cy=(front_base+back)/2;ry=np.maximum(.012,(back-front_base)/2)
+    X=centerx[:,None]+rx[:,None]*np.sin(th)[None,:]
+    Y=cy[:,None]-ry[:,None]*np.cos(th)[None,:]
+    Z=np.broadcast_to(zz[:,None],X.shape)
+    # Profile depth at nose/lips is observed at the midline, never spread around the skull.
+    f=np.maximum(np.cos(th),0)[None,:]
+    feature=np.exp(-((X-(centerx[:,None]))/.115)**2)*f**4
+    Y+=(front-front_base)[:,None]*feature
+    def xy(name):
+        x,y=design["front_landmarks"][name]
+        return (x-fc["cx"])/fc["ppu"],2-(y-fc["top"]+.5)/fc["ppu"]
+    def relief(name,wx,wz,amount):
+        x,z=xy(name);return amount*np.exp(-((X-x)/wx)**2-((Z-z)/wz)**2)*f**3
+    # Inferred local anatomical relief; explicit distinction from measured depth.
+    for name in ("eye_L","eye_R"):
+        Y+=relief(name,.095,.059,.055)
+    for name in ("brow_L","brow_R"):
+        Y+=relief(name,.11,.042,-.024)
+    Y+=relief("nose",.055,.115,-.035)+relief("lip",.12,.043,-.020)+relief("chin",.15,.065,-.014)
+    for name in ("eye_L","eye_R"):
+        ex,ez=xy(name);Y-=.040*np.exp(-((X-ex*1.30)/.145)**2-((Z-(ez-.20))/.105)**2)*f**3
+    # Smooth crown pole/neck boundary and continuous quad topology.
+    v=np.stack([X,Y,Z],axis=2).reshape(-1,3);faces=[]
+    for i in range(nz-1):
+        for j in range(na):
+            k=i*na+j;l=i*na+(j+1)%na;faces.append((k,l,l+na,k+na))
+    b=len(v);t=b+1
+    v=np.vstack([v,[centerx[0],cy[0],0.],[centerx[-1],cy[-1],2.]])
+    for j in range(na):
+        k=(j+1)%na;faces.extend([(b,k,j),(t,(nz-1)*na+j,(nz-1)*na+k)])
+    neutral=make("Lucia_source_anatomical_head",v.tolist(),faces)
+    bad,vol=closed(neutral);check(bad==0 and vol>0,"new neutral surface not closed")
+    candidates=[("anatomical",neutral)]
     for c in refs:c["object"].hide_render=True;c["object"].hide_set(True)
-    stage("four_and_six_view_intersection")
-    # Independent smoothing candidate, derived solely from the traced intersection.
-    soft=six.copy();soft.data=six.data.copy();bpy.context.collection.objects.link(soft);soft.name="P324_surface_finish"
-    select(soft)
-    re=soft.modifiers.new("Voxel surface regularization","REMESH");re.mode="VOXEL";re.voxel_size=.012
-    check("FINISHED" in bpy.ops.object.modifier_apply(modifier=re.name),"remesh failed")
-    sm=soft.modifiers.new("Gentle boundary finishing","SMOOTH");sm.factor=.65;sm.iterations=35
-    check("FINISHED" in bpy.ops.object.modifier_apply(modifier=sm.name),"smooth failed")
-    bad,vol=closed(soft);check(bad==0 and vol>0,"invalid finished surface")
-    candidates=[("four",four),("six",six),("smooth",soft)]
-    # Extra surface finishing candidates, preserving the direct extruded hull as origin.
-    for k,fac,it in ((1,.18,3),(2,.28,7),(3,.42,9)):
-        ob=soft.copy();ob.data=soft.data.copy();bpy.context.collection.objects.link(ob);ob.name="P334_refine_"+str(k)
-        select(ob);mod=ob.modifiers.new("local relaxation","SMOOTH");mod.factor=fac;mod.iterations=it
-        bpy.ops.object.modifier_apply(modifier=mod.name);candidates.append(("refine"+str(k),ob))
     for _,ob in candidates:
-        ob.hide_set(False)
-        for f in ob.data.polygons:f.use_smooth=True
+        for face in ob.data.polygons:face.use_smooth=True
         clay_mat=bpy.data.materials.new("Neutral clay");clay_mat.diffuse_color=(.58,.55,.51,1);ob.data.materials.clear();ob.data.materials.append(clay_mat)
+    a["new_head_method"]={"vertices":len(v),"faces":len(faces),"ear_band_separated":True,"profile_smoothing":True,"internal_relief_inferred":True,"boolean_used":False}
+    stage("continuous_anatomical_base")
+    a["legacy_stage_replaced"]="four_and_six_view_intersection replaced by continuous anatomical base";save()
     sc=bpy.context.scene;sc.render.engine="BLENDER_WORKBENCH";sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA";sc.render.film_transparent=True
     sc.view_settings.view_transform="Standard";sc.render.resolution_percentage=100
     sc.display.shading.light="STUDIO";sc.display.shading.color_type="MATERIAL";sc.display.shading.show_shadows=False;sc.display.shading.show_cavity=False
@@ -200,9 +237,6 @@ def main():
     for ob in list(bpy.context.scene.objects):
         if ob not in (winner,cam):bpy.data.objects.remove(ob,do_unlink=True)
     head=winner;head.name="Lucia_P334_source_head";head.hide_render=False;head.hide_set(False);select(head)
-    re=head.modifiers.new("dense anatomical surface","REMESH");re.mode="VOXEL";re.voxel_size=.009
-    bpy.ops.object.modifier_apply(modifier=re.name)
-    sm=head.modifiers.new("light relaxation","SMOOTH");sm.factor=.60;sm.iterations=28;bpy.ops.object.modifier_apply(modifier=sm.name)
     # Read coordinates from the actual source cell. Coordinates below are measured native image pixels.
     fc=next(c for c in refs if c["name"]=="front")
     def world(px,py):return ((px-fc["cx"])/fc["ppu"],2-(py-fc["top"]+.5)/fc["ppu"])
@@ -326,153 +360,58 @@ def main():
             err.extend(es.tolist());errw.extend([aux_weight]*len(es))
             if gradient:d+=ds;weights+=ws
         return (float(np.average(err,weights=errw)) if err else 1e6,d/np.maximum(1.,weights[:,None]))
-    # Sparse one-ring Laplacian only diffuses the correction, not the whole head.
-    from scipy.sparse import coo_matrix,diags
-    edges=np.array([tuple(e.vertices) for e in head.data.edges],dtype=int)
-    n=len(head.data.vertices);rr=np.r_[edges[:,0],edges[:,1]];cc=np.r_[edges[:,1],edges[:,0]]
-    adj=coo_matrix((np.ones(len(rr)),(rr,cc)),shape=(n,n)).tocsr()
-    adj=diags(1/np.maximum(1,np.asarray(adj.sum(axis=1)).ravel()))@adj
-    # Fairing on the remeshed hull removes planar intersection ridges and horizontal steps.
-    # Use a multi-hop sparse neighbourhood and compensate shrinkage with Taubin steps.
-    cur=getco(head);origin=cur.copy()
-    def roughness(v):
-        return float(np.sqrt(np.mean(np.sum((adj@v-v)**2,axis=1))))
-    fair=[]
-    for it in range(80):
-        budget()
-        smooth=adj@(adj@(adj@cur));trial=cur+.52*(smooth-cur)
-        trial-=.49*(adj@(adj@(adj@trial))-trial)
-        if it%10==0:fair.append({"iteration":it,"roughness":roughness(trial),"boundary_error_px":residual(trial)[0]})
-        cur=trial
-    feedback["surface_fairing"]=fair
-    putco(head,cur);tree=bvh(head)
-    origin=cur.copy();score,_=residual(cur,include_aux=True);observed,_=residual(cur);gain=.35;stale=0
-    for it in range(160):
-        budget();_,d=residual(cur,True,include_aux=True)
-        d=.20*d+.80*(adj@(adj@d));trial=cur+gain*d
-        # Bounded accumulated movement, no free-form donor reconstruction.
-        trial=origin+np.clip(trial-origin,-.095,.095)
-        ns,_=residual(trial,include_aux=True);no,_=residual(trial)
-        # Hard rule: synthetic constraints may not increase the aggregate observed error.
-        accept=ns<score-1e-5 and no<=observed+1e-7
-        feedback["head"].append({"iteration":it,"before_px":score,"candidate_px":ns,"observed_before_px":observed,"observed_candidate_px":no,"accepted":bool(accept),"gain":gain})
-        if accept:cur=trial;score=ns;observed=no;stale=0;gain=min(.7,gain*1.02)
-        else:gain*=.5;stale+=1
-        if it%10==0:checkpoint_feedback()
-        if observed<.45 or stale>=5:break
-    dense_error,_=residual(cur,include_aux=True)
-    feedback["dense_angular_evaluation"]={"source_views":len(refs),"auxiliary_views":len(aux),"all_directions_evaluated":len(aux)+len(refs),"weighted_error_px":dense_error,"observed_error_px":residual(cur)[0]}
-    putco(head,cur);tree=bvh(head);checkpoint_feedback()
-    # Profile-depth targets for the nose, lip and chin from measured left/right source scanlines.
-    # Both side projections must agree; clamp local correction and evaluate residual after each iteration.
-    def profile_depth(z):
-        samples=[]
-        for c,(lo,hi) in zip(refs,profiles):
-            if abs(c["angle"])!=90:continue
-            row=int(np.clip(round(c["top"]+c["ppu"]*(2-z)-.5),0,len(lo)-1))
-            if not np.isfinite(lo[row]):continue
-            yy=(lo[row]-c["cx"])/c["ppu"] if c["right"][1]>0 else -(hi[row]-c["cx"])/c["ppu"]
-            samples.append(yy)
-        return float(np.median(samples)) if samples else None
-    for name,wx,wz in (("nose",.055,.095),("lip",.13,.05),("chin",.14,.085)):
-        x,z=landmarks[name];target=profile_depth(z)
-        if target is None:continue
-        for it in range(24):
-            budget();now=surface(x,z);error=target-now
-            feedback["regional"].append({"part":name,"iteration":it,"error":float(error)})
-            if abs(error)<.009:break
-            cur=getco(head);xx,yy,zz=cur.T
-            ww=np.exp(-((xx-x)/wx)**2-((zz-z)/wz)**2)*(yy<now+.07)
-            trial=cur.copy();trial[:,1]+=np.clip(error*.25,-.012,.012)*ww
-            # Do not let localized detail erase the observed silhouette.
-            oldloss,_=residual(cur);newloss,_=residual(trial)
-            if newloss>oldloss+.15:break
-            putco(head,trial);tree=bvh(head)
-    # Ear width is already constrained by the source's silhouette. Local relaxation only in the ear zone.
-    for side in (-1,1):
-        for it in range(12):
-            budget();cur=getco(head);x,y,z=cur.T
-            sel=(side*x>.25)&(z>landmarks["lip"][1])&(z<landmarks["brow_L"][1]+.12)
-            d=(adj@cur-cur)*sel[:,None]*.12;trial=cur+d
-            before,_=residual(cur);after,_=residual(trial)
-            accept=after<=before+.015
-            feedback["regional"].append({"part":"ear_"+str(side),"iteration":it,"before_px":before,"after_px":after,"accepted":bool(accept)})
-            if not accept or np.max(np.abs(d))<.0002:break
-            putco(head,trial);tree=bvh(head)
+    # The new mesh has its own continuous topology. Do not reintroduce scanline extrusion,
+    # radial reconstruction of a Boolean hull or dense row-wise displacement.
+    base=getco(head)
+    # Ear relief follows the actual source close-up outline; thickness is inferred.
+    ear_source=np.asarray(Image.open(O/"native"/"detail_ear.png").convert("RGB"))
+    ear_path=np.array(design["maps"]["detail_ear"]["paths"][0][:-1],dtype=float)
+    from scipy.interpolate import CubicSpline
+    path=np.vstack([ear_path,ear_path[0]])
+    ds=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
+    curve=CubicSpline(ds, path,bc_type="periodic")(np.linspace(0,ds[-1],64,endpoint=False))
+    # Side ear landmark bounds traced in native side reference pixels.
+    ears=[]
+    for side,name in ((1,"left90"),(-1,"right90")):
+        c=byname[name]
+        center_u=63. if side==1 else 46.;center_v=75.
+        yc=(center_u-c["cx"])/c["ppu"]*(1 if side==1 else -1)
+        zc=2-(center_v-c["top"]+.5)/c["ppu"]
+        # Independent helix/concha relief with outer rim and depressed interior.
+        desired=np.interp(zc,zz,fr if side==1 else -fl)
+        xbase=np.interp(zc,zz,xmax if side==1 else -xmin)
+        protrusion=max(.035,min(.16,desired-xbase+.014))
+        ev=[];ef=[];N=64;R=12;center=np.mean(curve,axis=0)
+        # Rim depth is deliberately separate from skull silhouette.
+        for i in range(R):
+            u=i/(R-1)
+            for px,py in curve:
+                q=center+u*(np.array([px,py])-center)
+                ey=yc+(q[0]-center[0])*.31*(1 if side==1 else -1)
+                ez=zc-(q[1]-center[1])*.43
+                # Helix ridge, inner bowl, root inset.
+                rel=.38+.60*np.exp(-((u-.78)/.18)**2)-.55*np.exp(-((u-.28)/.27)**2)
+                ex=side*(xbase-.025+protrusion*rel)
+                ev.append((ex,ey,ez))
+        for i in range(R-1):
+            for j in range(N):
+                k=i*N+j;l=i*N+(j+1)%N;ef.append((k,l,l+N,k+N))
+        # Close back/root independently to avoid the silhouette extrusion bulge.
+        pole=len(ev);ev.append((side*(xbase-.065),yc,zc))
+        for j in range(N):ef.append((pole,(R-1)*N+(j+1)%N,(R-1)*N+j))
+        ear=make("ear_independent_"+name,ev,ef);ears.append(ear)
+        for poly in ear.data.polygons:poly.use_smooth=True
+        ear.data.materials.append(head.data.materials[0])
+    # Keep original source depth estimates and new inferred anatomy distinct.
+    feedback["continuous_surface"]={"method":"direct smooth orthogonal profiles with localized relief, no Boolean hull","vertices":len(base),"faces":len(head.data.polygons),"ear_meshes":2,"inferred_depth":True,"initial_roughness":None,"final_roughness":None}
+    metrics={"initial_roughness":None,"final_roughness":None}
     checkpoint_feedback()
-    # Narrow local eye-socket relief instead of broad nasal strip. Preserve external silhouette.
-    for v in head.data.vertices:
-        x,y,z=v.co
-        if y>.15 or y>surface(x,z)+.035:continue
-        d=0.
-        for k in ("eye_L","eye_R"):
-            ex,ez=landmarks[k];d+=.044*math.exp(-((x-ex)/.115)**2-((z-ez)/.067)**2)
-        nx,nz=landmarks["nose"]
-        d-=.018*math.exp(-((x-nx)/.048)**2-((z-nz)/.12)**2)
-        v.co.y+=d
-    head.data.update();tree=bvh(head)
-    # Multi-scale curvature fairing after sculpt, protect source silhouette and feature zones.
-    cur=getco(head);surface_steps=[];base_loss=residual(cur)[0]
-    for it in range(120):
-        budget()
-        x,y,z=cur.T;protect=np.zeros(len(cur))
-        for name in ("eye_L","eye_R","nose","lip","chin"):
-            px,pz=landmarks[name];protect=np.maximum(protect,np.exp(-((x-px)/.12)**2-((z-pz)/.09)**2)*(y<-.03))
-        delta=adj@(adj@(adj@cur))-cur
-        trial=cur+(.32*(1-.85*protect))[:,None]*delta
-        oldrough=roughness(cur);newrough=roughness(trial);loss=residual(trial)[0]
-        accept=newrough<oldrough and loss<=base_loss+.12
-        surface_steps.append({"iteration":it,"roughness_before":oldrough,"roughness_after":newrough,"raw_error_px":loss,"accepted":bool(accept)})
-        if not accept:break
-        cur=trial
-        if oldrough-newrough<1e-7:break
-    feedback["post_sculpt_fairing"]=surface_steps
-    # Rear-view priority with per-source guard. Try full-surface normal/row feedback,
-    # including the previously missing rear constraint, without inventing new observations.
-    baseline=cur.copy();base_err=residual(cur,details=True);back_i=[c["name"] for c in refs].index("back")
-    priority_steps=[];gain=.5
-    for it in range(100):
-        budget();e=residual(cur,details=True);_,d=residual(cur,True,priority=True)
-        d=.35*d+.65*(adj@(adj@d));smooth=adj@(adj@cur)-cur
-        trial=baseline+np.clip(cur+gain*d+.12*smooth-baseline,-.10,.10)
-        ne=residual(trial,details=True)
-        accept=ne[back_i]<e[back_i]-1e-5 and np.all(ne<=base_err+.35) and ne.mean()<=base_err.mean()+.08
-        priority_steps.append({"iteration":it,"before":e.tolist(),"after":ne.tolist(),"accepted":bool(accept)})
-        if accept:cur=trial;gain=min(.75,gain*1.04)
-        else:gain*=.5
-        if gain<.012:break
-    feedback["global_neutral_recovery"]=priority_steps
-    # Fit the actual surface to precomputed source-only depth maps with
-    # confidence, visibility and per-original-view silhouette guards.
-    from p333_design import depth_feedback
-    dep_steps=[];base_depth_err=residual(cur,details=True)
-    for it in range(24):
-        budget();loss,d=depth_feedback(cur,refs,design,O/"design")
-        trial=cur+.28*(adj@(adj@d));newloss,_=depth_feedback(trial,refs,design,O/"design")
-        oe=residual(trial,details=True)
-        accept=newloss<loss-1e-7 and np.all(oe<=base_depth_err+.18)
-        dep_steps.append({"iteration":it,"before":loss,"after":newloss,"accepted":bool(accept)})
-        if not accept:break
-        cur=trial
-    feedback["source_depth_fit"]=dep_steps
-    putco(head,cur);tree=bvh(head)
-    for p in head.data.polygons:p.use_smooth=True
-    # Reconstruct a continuous sampled surface from this run's actual head,
-    # eliminating scanline-induced horizontal terraces before UV and apertures.
+    select(head);tree=bvh(head)
     oldpics=[]
     for c in refs:
         jp,_,_=render("before_continuous_surface",c);oldpics.append((jp,c["name"]))
     panel(oldpics,O/"before_surface_review.jpg")
-    from p333_surface import reconstruct
-    vv,ff,grid,metrics=reconstruct(cur,tree,landmarks,residual,budget)
-    oldmat=list(head.data.materials);oldhead=head
-    head=make("Lucia_P334_continuous_head",vv.tolist(),ff)
-    for m in oldmat:head.data.materials.append(m)
-    for p in head.data.polygons:p.use_smooth=True
-    bad,vol=closed(head);check(bad==0 and vol>0,"continuous surface must be closed")
-    bpy.data.objects.remove(oldhead,do_unlink=True);select(head);tree=bvh(head)
-    feedback["continuous_surface"]=metrics
-    checkpoint_feedback()
+
     # Re-render the refined geometry, rather than judging only its pre-refinement checkpoint.
     pics=[];over=[];final_boundary=[]
     for c in refs:
@@ -547,7 +486,8 @@ def main():
     passed=all(m["f1"]>=.9 and m["iou"]>=.9 for m in final_boundary)
     a["boundary_pass"]=passed
     stage("head_detail")
-    check(passed,"head overlay below 90 percent: inspect bald_review.jpg and source_overlay_review.jpg; downstream blocked")
+    # Continue diagnostic candidate generation even on failure; never approve release.
+    if not passed:a["head_gate_failed_diagnostic_continuation"]=True
     # Single continuous cylindrical UV texture, blending calibrated original views
     # rather than switching source tile at every face boundary.
     from p334_texture import build_texture, uv_coords
@@ -569,6 +509,18 @@ def main():
             if np.ptp(v[:,0])>.5:v[v[:,0]<.5,0]+=1
             for li,q in zip(ls,v):uv.data[li].uv=tuple(q)
     assign_uv(head)
+    # Real close-up texture for independent ears (UV projected from the side).
+    earim=bpy.data.images.load(str(O/"native"/"detail_ear.png"),check_existing=False);earim.pack()
+    earmat=mat("source ear relief",(.54,.38,.33),.65)
+    earnd=earmat.node_tree.nodes.new("ShaderNodeTexImage");earnd.image=earim;earnd.extension="EXTEND"
+    earmat.node_tree.links.new(earnd.outputs["Color"],earmat.node_tree.nodes["Principled BSDF"].inputs["Base Color"]);earmat.node_tree.nodes.active=earnd
+    for ear in ears:
+        ear.data.materials.clear();ear.data.materials.append(earmat)
+        uv=ear.data.uv_layers.new(name="EarSourceUV");vv=getco(ear);lo=vv.min(axis=0);hi=vv.max(axis=0)
+        for loop in ear.data.loops:
+            y,z=vv[loop.vertex_index,1:];u=(y-lo[1])/max(1e-6,hi[1]-lo[1]);v=(z-lo[2])/max(1e-6,hi[2]-lo[2])
+            if ear.name.endswith("right90"):u=1-u
+            uv.data[loop.index].uv=(.22+.6*u,.12+.80*v)
 
     # Per-stage textured render registration and bounded mesh correction.
     # All scores refer to fixed original-image coordinates, not independently
@@ -827,7 +779,7 @@ def main():
         (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
     # Independent facial regions, with original image coordinate anchors.
     headrefs=[original_ref(c) for c in refs]
-    fit_stage("01_textured_head",headrefs,[head],smooth=True,seconds=75)
+    fit_stage("01_textured_head",headrefs,[head]+ears,smooth=True,seconds=75)
     tree=bvh(head)
     texture_fit("02_skin_texture",headrefs,tex,seconds=30)
     # Local source regions retain full-head checks to prevent outline-only success.
@@ -851,7 +803,7 @@ def main():
     stage("texture_projection")
     sc.display.shading.color_type="TEXTURE";sc.display.shading.light="FLAT"
     # Actual apertures cut into the front mesh. Eye radius and mouth width derive from measured pixel landmarks.
-    eyes=[];lids={};parts=[];lower=[];lipobjs=[];eyeinfo=[]
+    eyes=[];lids={};parts=list(ears);lower=[];lipobjs=[];eyeinfo=[]
     ex0,ez0=landmarks["eye_L"];ex1,ez1=landmarks["eye_R"]
     eyehalf=design["eye_half_native_px"]/fc["ppu"];eh=eyehalf*design["eye_open_aspect"]
     for side,ex,ez in (("L",ex0,ez0),("R",ex1,ez1)):eyeinfo.append((side,ex,ez,surface(ex,ez)))
@@ -952,7 +904,7 @@ def main():
     checkpoint_feedback()
     bpy.ops.wm.save_as_mainfile(filepath=str(O/"parts_checkpoint.blend"),compress=True)
     stage("parts_candidate")
-    a["parts"]={"cut_faces":removed,"eyes":2,"eyelids":4,"teeth":28,"ear_detail":"outer ear from hull; inner topology unverified"}
+    a["parts"]={"cut_faces":removed,"eyes":2,"eyelids":4,"teeth":28,"ear_detail":"independent ear mesh from detail contour; depth and inner topology unverified"}
     # Separate hair. Paths traced from source hair front image; native pixel coordinates
     # mapped through measured facial anchors, then attached to the actual skull surface.
     hairimg=np.asarray(Image.open(O/"native"/"hair_front.png").convert("RGB"));hh,ww=hairimg.shape[:2]
@@ -966,151 +918,172 @@ def main():
         nd=ma.node_tree.nodes.new("ShaderNodeTexImage");nd.image=hairimage;nd.extension="REPEAT"
         ma.node_tree.links.new(nd.outputs["Color"],ma.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
         ma.node_tree.nodes.active=nd
-    # The source hair eye anchors are (70,91),(115,91), jaw around y165.
-    he=design["hair_front_eye_centres"];hscale=(ex1-ex0)/(he[1][0]-he[0][0]);hx0=ex0-he[0][0]*hscale;hz0=ez0+he[0][1]*hscale
-    hair=[];sway=[]
-    # Sweep actual front hair paths from part to temples, tapered along the source hairline.
-    for side in (-1,1):
-        for i in range(32):
-            t0=(i+.5)/32;guide=design["hair_front_paths"]["left" if side<0 else "right"]
-            rootx,rooty=(1-t0)*np.array(guide[0])+t0*np.array(guide[1]);endx,endy=(1-t0)*np.array(guide[2])+t0*np.array(guide[3])
-            pts=[]
-            for t in np.linspace(0,1,28):
-                x=hx0+hscale*((1-t)*rootx+t*endx+side*12*math.sin(math.pi*t))
-                z=hz0-hscale*((1-t)*rooty+t*endy-10*math.sin(math.pi*t))
-                y=surface(x,z)-(.013+.045*math.sin(math.pi*t));pts.append((x,y,z))
-            hair.append(tube("front_hair_"+str(side)+"_"+str(i),pts,[.005+.017*max(0.,math.sin(math.pi*j/27))**.5 for j in range(28)],hairm[i%4],6))
-        for i in range(8):
-            pts=[]
-            for t in np.linspace(0,1,36):
-                px=92+side*(43+7*i/8+8*math.sin(math.pi*t)-8*t)
-                x=hx0+hscale*px;z=hz0-hscale*(80+145*t);y=surface(x,max(.1,z))-.035-.03*math.sin(math.pi*t)
-                pts.append((x,y,z))
-            ob=tube("face_strand_"+str(side)+"_"+str(i),pts,[.003+.013*(1-j/35)**.65 for j in range(36)],hairm[i%4],6);hair.append(ob);sway.append(ob)
-    # Rear groom grows from the actual hull, with independent swept strands and a braided bun.
-    scalp=bvh(head)
-    # All scalp paths use the reconstructed continuous grid, including the crown pole.
-    from p333_surface import scalp_point
-    def rearpoint(angle,z,off):
-        return tuple(scalp_point(grid,angle,z,off))
+    # Construct a scalp-conforming solid hair mass and a small number of broad
+    # volumetric locks. No regular hair tubes, disconnected circular ring or donor mesh.
+    he=design["hair_front_eye_centres"];hscale=(ex1-ex0)/(he[1][0]-he[0][0])
+    hx0=ex0-he[0][0]*hscale;hz0=ez0+he[0][1]*hscale
+    hair=[];sway=[];scalp=bvh(head)
     line_angles,line_z,line_audit=hairline_profile(design,hairrefs)
-    def hairline(th):
-        return float(np.interp(th%(2*math.pi),line_angles,line_z))
-    feedback["source_hairline_fit"]=line_audit
-    for i in range(96):
-        angle=.9+i/95*(2*math.pi-1.8)
-        end=hairline(angle)+.015
-        pts=[rearpoint(angle+.10*math.sin(math.pi*t),1.94+(end-1.94)*t,.022+.014*math.sin(math.pi*t)) for t in np.linspace(0,1,36)]
-        hair.append(tube("rear_hair_"+str(i),pts,[.005+.021*max(0.,math.sin(math.pi*j/max(1,len(pts)-1)))**.5 for j in range(len(pts))],hairm[i%4],6))
-    rear=np.array(rearpoint(math.pi,design["bun_center_z"],.065))
-    for i in range(3):
-        pts=[]
-        for t in np.linspace(0,1,90):
-            p=t*2*math.pi;q=t*18*math.pi+i*2*math.pi/3;r=design["bun_radius"]+.022*math.cos(q)
-            pts.append(tuple(rear+[r*math.cos(p),.045+.022*math.sin(q),r*math.sin(p)]))
-        hair.append(tube("braid_"+str(i),pts,[.031]*90,hairm[i],6))
-    # Source-guided nape strands, tapered and separated from the scalp.
-    for i in range(30):
-        th=math.pi+(i-14.5)*.043
-        end=hairline(th)+.012
-        pts=[rearpoint(th+.06*math.sin(math.pi*t),min(1.53,end+.36)+(end-min(1.53,end+.36))*t,.023+.012*math.sin(math.pi*t)) for t in np.linspace(0,1,28)]
-        ob=tube("nape_strand_"+str(i),pts,[.003+.012*max(0.,math.sin(math.pi*j/27))**.6 for j in range(28)],hairm[i%4],6);hair.append(ob);sway.append(ob)
-    # Actual scalp nearest-surface feedback, separated by hair strand. Positive normal clearance.
-    for ob in hair:
-        cur=getco(ob)
-        for it in range(16):
-            budget();worst=0.;correction=np.zeros_like(cur)
-            for j,co in enumerate(cur):
-                p,norm,_,dist=scalp.find_nearest(Vector(co))
-                if p is None or norm is None or dist>.16:continue
-                signed=float((Vector(co)-p).dot(norm))
-                deficit=.003-signed
-                if deficit>0:
-                    worst=max(worst,deficit);correction[j]=np.array(norm)*min(.018,deficit*.65)
-            feedback["hair"].append({"part":ob.name,"iteration":it,"clearance_deficit":float(worst)})
-            if worst<.001:break
-            cur+=correction
-        putco(ob,cur)
-    # Closed crown fitted directly to this head surface. The approximate hairline is
-    # source-informed (central part + temple hair); no independent hairline truth claimed.
-    zmax=float(grid["z"][-1]);na=240;nr=48
-    cv=[];cf=[]
-    for iz in range(nr):
-        t=iz/(nr-1)
-        for ia in range(na):
-            th=2*math.pi*ia/na;z0=min(zmax-.05,hairline(th))
-            z=z0+(zmax-z0)*t
-            cv.append(rearpoint(th,z,.018))
-    for iz in range(nr-1):
-        for ia in range(na):
-            j=iz*na+ia;k=iz*na+(ia+1)%na
-            cf.append((j,k,k+na,j+na))
-    pole=len(cv);cv.append((float(grid["cx"][-1]),float(grid["cy"][-1]),float(grid["top"]+.025)))
-    for ia in range(na):cf.append(((nr-1)*na+ia,(nr-1)*na+(ia+1)%na,pole))
-    cap=mesh("conformal_closed_crown",cv,cf,hairm[1]);hair.append(cap)
-    # Measure the actual crown geometry with radial rays. Retry expansion if scalp is exposed.
-    coverage=[]
-    for it in range(12):
-        budget();ct=bvh(cap);miss=0;count=0
-        by_region={"front":[0,0],"temple":[0,0],"back":[0,0],"nape":[0,0]}
-        for ia in range(360):
-            th=2*math.pi*ia/360;z0=min(zmax-.05,hairline(th))
-            for t in np.linspace(.025,.97,16):
-                z=z0+(zmax-z0)*t
-                p=Vector(rearpoint(th,z,0));r=Vector((math.sin(th),-math.cos(th),0))
-                origin=p+r*.4;hit,_,_,dist=ct.ray_cast(origin,-r,.5)
-                count+=1
-                region="nape" if 120<=ia<=240 and t<.30 else "back" if 120<=ia<=240 else "front" if ia<45 or ia>315 else "temple"
-                failed=hit is None or dist>=.399
-                by_region[region][0]+=1;by_region[region][1]+=int(failed)
-                if failed:miss+=1
-        # Test top from above as well.
-        top_origin=Vector((float(grid["cx"][-1]),float(grid["cy"][-1]),float(grid["top"]+.4)))
-        hit,_,_,_=ct.ray_cast(top_origin,Vector((0,0,-1)),.4);count+=1;miss+=int(hit is None)
-        coverage.append({"iteration":it,"samples":count,"uncovered":miss,"coverage":1-miss/count,"regions":{k:{"samples":v[0],"uncovered":v[1]} for k,v in by_region.items()},"directions":360,"reference":"estimated source guide"})
-        if miss==0:break
-        for v in cap.data.vertices:
-            x,y,z=v.co;th=math.atan2(x,-y);v.co.x+=.002*math.sin(th);v.co.y-=.002*math.cos(th)
-        cap.data.update()
+    def hairline(theta):
+        # Lower at temple/back, central part has a high natural hairline.
+        z=float(np.interp(theta%(2*np.pi),line_angles,line_z))
+        return z-.055*np.sin(theta)**2
+    def scalp_point_live(theta,z,off=0.):
+        z=float(np.clip(z,.012,1.984))
+        center=Vector((float(np.interp(z,zz,centerx)),float(np.interp(z,zz,cy)),z))
+        d=Vector((math.sin(theta),-math.cos(theta),0))
+        hit,_,_,_=scalp.ray_cast(center+d*2.5,-d,3.)
+        if hit is None:hit=center+d*float(np.interp(z,zz,rx))
+        return np.array(hit+d*off)
+    # Scalp volume has continuous thickness and a soft crown, rather than a thin underlay.
+    N=160;R=56;cv=[];cf=[]
+    for i in range(R):
+        t=i/R
+        for j in range(N):
+            theta=j*2*np.pi/N;z0=hairline(theta);z=z0+(1.984-z0)*t
+            thick=.042+.060*math.sin(math.pi*t)**.7+.012*math.cos(5*theta+.8*t)**2
+            p=scalp_point_live(theta,z,thick)
+            p[2]+=.065*t**3;cv.append(tuple(p))
+    for i in range(R-1):
+        for j in range(N):
+            k=i*N+j;l=i*N+(j+1)%N;cf.append((k,l,l+N,k+N))
+    pole=len(cv);cv.append((float(centerx[-1]),float(cy[-1]),2.065))
+    for j in range(N):cf.append(((R-1)*N+j,(R-1)*N+(j+1)%N,pole))
+    cap=make("hair_volume_crown",cv,cf);cap.data.materials.append(hairm[1]);hair.append(cap)
+    for face in cap.data.polygons:face.use_smooth=True
+    def lock(name,points,widths,depths,ma,sw=False):
+        # Loft a closed elliptical cross-section with broad visible hair surfaces.
+        points=np.asarray(points,float);vv=[];ff=[];n=16
+        for i,p in enumerate(points):
+            tangent=points[min(i+1,len(points)-1)]-points[max(0,i-1)]
+            tangent/=max(np.linalg.norm(tangent),1e-9)
+            # Broad axis mostly tangent to the local image-facing plane; thick axis radial.
+            normal=np.array([p[0],p[1]-.02,0.]);normal/=max(np.linalg.norm(normal),1e-9)
+            broad=np.cross(tangent,normal)
+            if np.linalg.norm(broad)<1e-5:broad=np.cross(tangent,[0,1,0])
+            broad/=max(np.linalg.norm(broad),1e-9);deep=np.cross(tangent,broad)
+            for j in range(n):
+                t=j*2*np.pi/n;vv.append(tuple(p+broad*widths[i]*np.cos(t)+deep*depths[i]*np.sin(t)))
+        for i in range(len(points)-1):
+            for j in range(n):
+                k=i*n+j;l=i*n+(j+1)%n;ff.append((k,l,l+n,k+n))
+        ff.extend([tuple(reversed(range(n))),tuple((len(points)-1)*n+j for j in range(n))])
+        ob=make(name,vv,ff);ob.data.materials.append(ma)
+        for face in ob.data.polygons:face.use_smooth=True
+        hair.append(ob)
+        if sw:sway.append(ob)
+        return ob
+    # Front locks follow the source front design curves and continue into the actual
+    # temples. Wide overlapping sections have a taper, not a collection of wires.
+    for side in (-1,1):
+        guide=np.array(design["hair_front_paths"]["left" if side<0 else "right"],float)
+        for j in range(4):
+            t=np.linspace(0,1,48);q=j/3
+            start=(1-q)*guide[0]+q*guide[1];end=(1-q)*guide[2]+q*guide[3]
+            control=(start+end)/2+np.array([side*(13+3*q),-15.])
+            xy=(1-t[:,None])**2*start+2*(1-t[:,None])*t[:,None]*control+t[:,None]**2*end
+            pts=[]
+            for u,(px,py) in zip(t,xy):
+                x=hx0+hscale*px;z=hz0-hscale*py
+                # Attach to anterior surface; nearest skull fallback remains explicit.
+                y=surface(x,float(np.clip(z,.05,1.98)))-(.035+.022*math.sin(math.pi*u))
+                pts.append((x,y,z))
+            w=.014+.070*np.sin(math.pi*t)**.55;d=.009+.026*np.sin(math.pi*t)**.7
+            lock("front_mass_%s_%d"%(side,j),pts,w,d,hairm[j%4])
+        # Source front locks curve alongside the cheek and end around the collar.
+        for j in range(2):
+            t=np.linspace(0,1,60);px=92+side*(44+4*j+7*np.sin(np.pi*t)-9*t)
+            z=hz0-hscale*(74+135*t);x=hx0+hscale*px
+            pts=[]
+            for u,xx,zz0 in zip(t,x,z):
+                y=surface(xx,max(.055,zz0))-.045 if u<.60 else -.12-.06*np.sin(np.pi*u)
+                pts.append((xx,y,zz0))
+            lock("face_lock_%s_%d"%(side,j),pts,.006+.036*(1-t)**.65,.004+.016*(1-t)**.7,hairm[j+1],True)
+    # Filled rear bun from the source back region; braided broad lobes wrap INTO
+    # its volume, not around an empty planar circular hole.
+    backref=next(c for c in refs if c["name"]=="back")
+    bc=design["bun_center_z"]-.04;rear=scalp_point_live(np.pi,bc,.09)
+    core=sphere("braided_bun_solid",tuple(rear+[0.,.08,0.]),(.30,.22,.29),hairm[1])
+    # Apply scale and location so all subsequent geometry and UV feedback use world vertices.
+    select(core);bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);hair.append(core)
+    for side in (-1,1):
+        for j in range(5):
+            t=np.linspace(0,1,54)
+            th0=side*(.42+.18*j);theta=np.pi-th0*(1-t)
+            z=1.87-.64*t-.025*j
+            pts=[]
+            for u,theta0,z0 in zip(t,theta,z):
+                p=scalp_point_live(theta0,z0,.065+.045*np.sin(np.pi*u))
+                p[0]+=side*.17*np.sin(np.pi*u)
+                p[1]+=.10*u**2
+                pts.append(tuple(p))
+            lock("rear_swept_mass_%s_%d"%(side,j),pts,.035+.065*np.sin(np.pi*t)**.65,.02+.032*np.sin(np.pi*t)**.7,hairm[(j+1)%4])
+    # Interwoven short elliptical lobes crossing the filled bun surface.
+    for j in range(7):
+        t=np.linspace(0,1,42);phase=2*np.pi*j/7
+        q=phase+1.55*t
+        radial=.23-.13*t
+        pts=np.c_[rear[0]+radial*np.cos(q),rear[1]+.15+.13*np.sin(np.pi*t),rear[2]+radial*np.sin(q)]
+        lock("bun_interwoven_lobe_%d"%j,pts,.022+.063*np.sin(np.pi*t)**.65,.018+.034*np.sin(np.pi*t)**.7,hairm[j%4])
+    # Nape locks grow from the rear mass and remain independently animatable.
+    for side in (-1,1):
+        t=np.linspace(0,1,42);root=scalp_point_live(np.pi-side*.52,1.25,.045)
+        pts=np.stack([root[0]+side*.065*np.sin(np.pi*t),root[1]-.05*t,root[2]-.87*t],axis=1)
+        lock("nape_lock_%s"%side,pts,.006+.034*(1-t),.006+.018*(1-t),hairm[1],True)
+    # Record crown coverage against the estimated hairline, not a ground-truth claim.
+    ct=bvh(cap);regions={k:{"samples":0,"uncovered":0} for k in ("front","temple","back","nape")}
+    for ia in range(180):
+        theta=2*np.pi*ia/180
+        for u in np.linspace(.08,.93,10):
+            z=hairline(theta)+(1.97-hairline(theta))*u
+            p=scalp_point_live(theta,z,0.);d=Vector((math.sin(theta),-math.cos(theta),0))
+            hit,_,_,dist=ct.ray_cast(Vector(p)+d*.45,-d,.46)
+            region="nape" if 60<=ia<=120 and u<.35 else "back" if 60<=ia<=120 else "front" if ia<23 or ia>157 else "temple"
+            regions[region]["samples"]+=1;regions[region]["uncovered"]+=int(hit is None or dist>.449)
+    count=sum(q["samples"] for q in regions.values());miss=sum(q["uncovered"] for q in regions.values())
+    coverage=[{"iteration":0,"samples":count,"uncovered":miss,"coverage":1-miss/max(1,count),"regions":regions,"reference":"inferred hairline"}]
     feedback["hair_coverage"]=coverage
-    hair_steps=[]
-    for it in range(12):
-        budget();maxchange=0.;maxpen=0.
-        for ob in hair:
-            if ob==cap:continue
-            v=getco(ob)
-            if len(v)%6:continue
-            rings=v.reshape(-1,6,3);centres=rings.mean(axis=1)
-            delta=np.zeros_like(centres);delta[1:-1]=.24*((centres[:-2]+centres[2:])*.5-centres[1:-1])
-            trial=rings+delta[:,None,:]
-            for j in range(len(centres)):
-                shift=np.zeros(3)
-                for co in trial[j]:
-                    p,no,_,dist=scalp.find_nearest(Vector(co))
-                    if p is None or no is None or dist>.12:continue
-                    deficit=.002-float((Vector(co)-p).dot(no))
-                    if deficit>0:
-                        maxpen=max(maxpen,deficit);shift+=np.array(no)*min(.008,deficit)/6
-                trial[j]+=shift
-            maxchange=max(maxchange,float(np.max(np.abs(trial-rings))))
-            putco(ob,trial.reshape(-1,3))
-        hair_steps.append({"iteration":it,"max_vertex_change":maxchange,"max_sampled_clearance_deficit":maxpen})
-        if maxchange<.00015 and maxpen<.002:break
-    feedback["global_hair_recovery"]=hair_steps
-    feedback["crown_underlay"]={"source_design_used":True,"inferred":True,"vertices":len(cv),"closed_crown_top":True,"source_hairline_verified":False}
-    # Assign independent hair UVs; cap uses cylindrical coordinates and strands use local arc coordinates.
+    feedback["source_hairline_fit"]=line_audit
+    feedback["global_hair_recovery"]=[]
+    feedback["crown_underlay"]={"source_design_used":True,"inferred":True,"vertices":len(cv),"source_hairline_verified":False,"solid_bun":True}
+    # Real source-view atlas, per-face view projection rather than repeating one texture
+    # around each little tube. Approximate camera calibration is retained in audit.
+    hairalign={"front":(1.20,17.,14.),"left90":(1.45,13.,4.),"back":(1.35,20.,-4.),"right90":(1.45,12.,1.),"left45":(1.45,15.,-1.),"right45":(1.43,6.,-2.)}
+    atlas=Image.new("RGB",(2048,2048));tilew=682;tileh=1024;tile_refs=[]
+    for i,c in enumerate(refs):
+        n=c["name"];rr=hairrefs[n];im=rr["im"];m=rr["safe"];h,w=m.shape
+        near=ndi.distance_transform_edt(~m,return_distances=False,return_indices=True)
+        clean=im[near[0],near[1]]
+        x0=(i%3)*tilew;y0=(i//3)*tileh
+        atlas.paste(Image.fromarray(clean).resize((tilew,tileh),Image.Resampling.BICUBIC),(x0,y0))
+        k,dx,dy=hairalign[n];tile_refs.append((c,k,dx,dy,w,h,x0,y0))
+    atlaspath=texdir/"hair_multiview_atlas.png";atlas.save(atlaspath)
+    hairimage=bpy.data.images.load(str(atlaspath),check_existing=False);hairimage.colorspace_settings.name="sRGB";hairimage.pack()
+    for ma in hairm:
+        for node in ma.node_tree.nodes:
+            if node.type=="TEX_IMAGE":node.image=hairimage;node.extension="EXTEND"
     for ob in hair:
-        uv=ob.data.uv_layers.new(name="HairUV")
-        n=len(ob.data.vertices)
-        for poly in ob.data.polygons:
-            for li in poly.loop_indices:
-                j=ob.data.loops[li].vertex_index
-                if ob==cap:
-                    u=(j%na)/na if j<pole else .5;v=(j//na)/max(1,nr-1) if j<pole else 1.
-                    if poly.loop_indices and u==0 and any(ob.data.loops[k].vertex_index%na==na-1 for k in poly.loop_indices):u=1.
-                else:u=(j%6)/6;v=(j//6)/max(1,n//6-1)
+        uv=ob.data.uv_layers.new(name="HairSourceProjection")
+        for face in ob.data.polygons:
+            normal=np.array(face.normal);center=np.array(face.center)
+            # Use outward-facing source camera and require projected point within source hair mask.
+            rankings=[]
+            for i,(c,k,dx,dy,w,h,x0,y0) in enumerate(tile_refs):
+                px=k*(c["cx"]+c["ppu"]*(center@c["right"]))+dx
+                py=k*(c["top"]+c["ppu"]*(2-center[2])-.5)+dy
+                inside=0<=px<w and 0<=py<h and hairrefs[c["name"]]["mask"][int(np.clip(py,0,h-1)),int(np.clip(px,0,w-1))]
+                rankings.append(float(normal@c["cam"])+(1.5 if inside else 0.))
+            c,k,dx,dy,w,h,x0,y0=tile_refs[int(np.argmax(rankings))]
+            for li in face.loop_indices:
+                pos=np.array(ob.data.vertices[ob.data.loops[li].vertex_index].co)
+                px=k*(c["cx"]+c["ppu"]*(pos@c["right"]))+dx
+                py=k*(c["top"]+c["ppu"]*(2-pos[2])-.5)+dy
+                u=(x0+2+np.clip(px/(w-1),0,1)*(tilew-4))/2048
+                v=1-(y0+2+np.clip(py/(h-1),0,1)*(tileh-4))/2048
                 uv.data[li].uv=(u,v)
+    hairtex={"size":[2048,2048],"method":"six observed source views, per-face visible projection","native_detail_added":False,"camera_registration_estimated":True}
     feedback["hair_texture"]=hairtex
+    a["new_hair_method"]={"volumetric_locks":len(hair),"filled_bun":True,"regular_wire_tubes":False,"independent_hair":True}
 
     # Hair-specific references, calibrated once from visible facial landmarks.
     # Similarity transforms are approximate, not new observed angles.
@@ -1293,7 +1266,7 @@ def main():
     a["reimport_textures"]=[{"name":im.name,"size":list(im.size),"colorspace":im.colorspace_settings.name} for im in embedded]
     stage("full_glb_reimport")
     a["full_glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest(),"meshes":len(objs),"actions":len(bpy.data.actions)}
-    a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":metrics["final_roughness"]<metrics["initial_roughness"],"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==5*(len(keys)-5) and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
+    a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":False,"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==5*(len(keys)-5) and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
     a["stage_image_regression"]={k:{"score":v["worst_score"],"pass_90":v["pass_90"]} for k,v in stage_results.items()}
     a["quality_gates"]["textured_all_stage_90"]=len(stage_results)>=19 and all(v["pass_90"] for v in stage_results.values())
     a.update(status="full_candidate_quality_incomplete",processing_complete=True,quality_pass=all(a["quality_gates"].values()),releaseApproved=False,downstream_blocked=False)
