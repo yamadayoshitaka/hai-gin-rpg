@@ -569,6 +569,214 @@ def main():
             if np.ptp(v[:,0])>.5:v[v[:,0]<.5,0]+=1
             for li,q in zip(ls,v):uv.data[li].uv=tuple(q)
     assign_uv(head)
+
+    # Per-stage textured render registration and bounded mesh correction.
+    # All scores refer to fixed original-image coordinates, not independently
+    # rescaled candidate crops. Approximate camera registration is explicitly flagged.
+    from skimage.registration import optical_flow_tvl1
+    from mathutils import Matrix
+    ovroot=O/"stage_overlays";ovroot.mkdir(exist_ok=True)
+    stage_results={}
+    def boxmask(im,box):
+        h,w=im.shape[:2];m=np.zeros((h,w),bool)
+        x0,y0,x1,y1=box
+        m[max(0,int(y0)):min(h,int(math.ceil(y1))),max(0,int(x0)):min(w,int(math.ceil(x1)))]=True
+        return m
+    def original_ref(c,roi=None):
+        q=dict(c);q["roi"]=dict(roi or {"head":c["mask"]});q["registration"]="bald estimated orthographic";return q
+    def remap_ref(c,filename,k,dx,dy,regions):
+        im=np.asarray(Image.open(O/"native"/(filename+".png")).convert("RGB"))
+        q=dict(c);q.update(name=filename,im=im,ppu=c["ppu"]*k,cx=c["cx"]*k+dx,top=(c["top"]-.5)*k+dy+.5,
+                          roi=regions(im),registration="fixed approximate source landmark similarity")
+        return q
+    def rgbgray(im):
+        return np.asarray(im,dtype=np.float32)@np.array([.2126,.7152,.0722],dtype=np.float32)/255.
+    def edge_map(g,roi):
+        e=np.hypot(ndi.sobel(ndi.gaussian_filter(g,.65),0),ndi.sobel(ndi.gaussian_filter(g,.65),1))
+        v=e[roi];threshold=max(.055,float(np.percentile(v,75))) if v.size else 1.
+        return (e>=threshold)&roi
+    def image_scores(src,dst,roi,alpha):
+        if roi.sum()<12:return {"score":0.,"color":0.,"edge_f1":0.,"pixels":int(roi.sum())}
+        a0=rgbgray(src);b0=rgbgray(dst)
+        aa=edge_map(a0,roi);bb=edge_map(b0,roi)
+        p=float((bb&ndi.binary_dilation(aa,iterations=1)).sum()/max(1,bb.sum()))
+        re=float((aa&ndi.binary_dilation(bb,iterations=1)).sum()/max(1,aa.sum()))
+        ef=2*p*re/max(1e-9,p+re)
+        color=float(1-np.mean(abs(src.astype(float)[roi]-dst.astype(float)[roi]))/255.)
+        visible=float((alpha&roi).sum()/roi.sum())
+        return {"score":float(min(color,ef,visible)),"color":color,"edge_f1":ef,"visible":visible,"pixels":int(roi.sum())}
+    def capture_stage(tag,refs2,lighting="STUDIO",write=False):
+        sc.render.engine="BLENDER_WORKBENCH";sc.view_settings.view_transform="Standard";sc.view_settings.exposure=0
+        sc.display.shading.light=lighting;sc.display.shading.color_type="TEXTURE"
+        sc.render.film_transparent=True;sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA"
+        scores={};frames=[]
+        folder=ovroot/tag;folder.mkdir(exist_ok=True)
+        for c in refs2:
+            budget();h,w=c["im"].shape[:2];scale=2
+            sc.render.resolution_x=w*scale;sc.render.resolution_y=h*scale
+            target=c["right"]*((w-1)/2-c["cx"])/c["ppu"]+np.array([0.,0.,2-((h-1)/2-c["top"]+.5)/c["ppu"]])
+            cam.data.ortho_scale=max(w,h)/c["ppu"];cam.location=Vector(target+c["cam"]*6)
+            cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
+            tmp=folder/"current.png";sc.render.filepath=str(tmp)
+            check("FINISHED" in bpy.ops.render.render(write_still=True),"stage textured render failed")
+            with Image.open(tmp) as im:rgba=np.asarray(im.convert("RGBA").resize((w,h),Image.Resampling.LANCZOS))
+            alpha=rgba[:,:,3]>127
+            # Neutralize background only outside rendered foreground.
+            dst=np.where(alpha[:,:,None],rgba[:,:,:3],c["im"]).astype(np.uint8)
+            active=np.zeros((h,w),bool)
+            for name,roi in c["roi"].items():
+                roi=np.asarray(roi,bool);active|=roi
+                scores[c["name"]+"/"+name]=image_scores(c["im"],dst,roi,alpha)
+            frames.append((c,dst,alpha,active))
+        if write:write_stage(tag,frames,scores)
+        return scores,frames
+    def write_stage(tag,frames,scores):
+        folder=ovroot/tag;folder.mkdir(exist_ok=True);items=[]
+        for c,dst,alpha,roi in frames:
+            src=c["im"];h,w=src.shape[:2]
+            diff=np.uint8(np.clip(abs(src.astype(float)-dst.astype(float))*3,0,255))
+            diff[~roi]=0;blend=np.uint8(.5*src+.5*dst)
+            boundary=roi^ndi.binary_erosion(roi);blend[boundary]=[40,240,90]
+            for label,im in (("source",src),("render",dst),("overlay",blend),("difference",diff)):
+                p=folder/(c["name"]+"_"+label+".jpg");Image.fromarray(im).resize((w*2,h*2),Image.Resampling.BICUBIC).save(p,quality=95)
+                items.append((p,c["name"]+" "+label))
+        panel(items,O/(tag+"_overlay_review.jpg"),cols=4,cell=260)
+        (folder/"scores.json").write_text(json.dumps(scores,indent=2))
+    def scorekey(scores):
+        v=[q["score"] for q in scores.values()];return (min(v),float(np.mean(v))) if v else (0.,0.)
+    def snap(objs,key=None):
+        return [np.array([tuple(q.co) for q in (key.data if key is not None else ob.data.vertices)],dtype=float) for ob in objs]
+    def restore(objs,values,key=None):
+        for ob,old in zip(objs,values):
+            if key is not None:
+                for q,v in zip(key.data,old):q.co=Vector(v)
+            else:
+                now=getco(ob);change=old-now
+                # Keep existing blink basis/close geometry coherent with neutral edits.
+                if ob.data.shape_keys:
+                    for sk in ob.data.shape_keys.key_blocks:
+                        for q,delta in zip(sk.data,change):q.co+=Vector(delta)
+                putco(ob,old)
+        bpy.context.view_layer.update()
+    def fit_delta(objs,frames,base,key=None):
+        # World-space displacement inferred from textured image registration,
+        # visibility against all scene meshes. This cannot infer hidden anatomy.
+        allworld=[]
+        for ob in bpy.context.scene.objects:
+            if ob.type!="MESH" or ob.hide_render or ob.hide_get():continue
+            vv=getco(ob);M=np.array(ob.matrix_world);allworld.append(vv@M[:3,:3].T+M[:3,3])
+        scenepts=np.concatenate(allworld,axis=0)
+        result=[]
+        flows=[]
+        for c,dst,alpha,roi in frames:
+            sg=rgbgray(c["im"]);dg=rgbgray(dst)
+            # Actual renderer -> original source optical flow; background cannot drive vertices.
+            f=optical_flow_tvl1(dg,sg,attachment=10,tightness=.3,num_warp=3,num_iter=8)
+            h,w=roi.shape
+            u=c["cx"]+c["ppu"]*(scenepts@c["right"]);v=c["top"]+c["ppu"]*(2-scenepts[:,2])-.5
+            xx=np.rint(u).astype(int);yy=np.rint(v).astype(int);good=(xx>=0)&(xx<w)&(yy>=0)&(yy<h)
+            zb=np.full((h,w),-np.inf);np.maximum.at(zb,(yy[good],xx[good]),scenepts[good]@c["cam"])
+            zb=ndi.maximum_filter(zb,size=3)
+            flows.append((c,f,alpha,roi,zb))
+        for ob,local in zip(objs,base):
+            M=np.array(ob.matrix_world);world=local@M[:3,:3].T+M[:3,3]
+            d=np.zeros_like(world);weight=np.zeros(len(world))
+            for c,f,alpha,roi,zb in flows:
+                h,w=roi.shape;u=c["cx"]+c["ppu"]*(world@c["right"]);v=c["top"]+c["ppu"]*(2-world[:,2])-.5
+                xx=np.rint(u).astype(int).clip(0,w-1);yy=np.rint(v).astype(int).clip(0,h-1)
+                active=(u>=0)&(u<w)&(v>=0)&(v<h)&roi[yy,xx]&alpha[yy,xx]
+                depth=world@c["cam"];active &= depth>=zb[yy,xx]-.06
+                dx=np.clip(f[1,yy,xx]/c["ppu"],-.04,.04);dz=np.clip(-f[0,yy,xx]/c["ppu"],-.04,.04)
+                d+=active[:,None]*(dx[:,None]*c["right"]+dz[:,None]*np.array([0.,0.,1.]));weight+=active
+            d=d/np.maximum(weight[:,None],1.)
+            # Smooth displacement, not source image, along actual mesh edges.
+            e=np.array([tuple(x.vertices) for x in ob.data.edges],dtype=int)
+            if len(e):
+                rr=np.r_[e[:,0],e[:,1]];cc=np.r_[e[:,1],e[:,0]]
+                sums=np.zeros_like(d);counts=np.zeros(len(d));np.add.at(sums,rr,d[cc]);np.add.at(counts,rr,1.)
+                d=.65*d+.35*sums/np.maximum(counts[:,None],1.)
+            result.append(d@np.linalg.inv(M[:3,:3]).T)
+        return result
+    def fit_stage(tag,refs2,objs,lighting="STUDIO",key=None,smooth=False,seconds=70):
+        started=time.monotonic();history=[]
+        bs,bf=capture_stage(tag,refs2,lighting,True)
+        base=snap(objs,key);origin=[v.copy() for v in base];gain=.5;stale=0
+        # Limit wall-clock per stage, and preserve export/review time in the shared budget.
+        for it in range(10000):
+            if scorekey(bs)[0]>=.90 or stale>=3 or gain<.04 or time.monotonic()-started>=seconds or time.monotonic()-start>1320:break
+            delta=fit_delta(objs,bf,base,key)
+            trial=[]
+            for ob,v,o,d in zip(objs,base,origin,delta):
+                if smooth and it==0:
+                    e=np.array([tuple(x.vertices) for x in ob.data.edges],dtype=int)
+                    rr=np.r_[e[:,0],e[:,1]];cc=np.r_[e[:,1],e[:,0]]
+                    sums=np.zeros_like(v);counts=np.zeros(len(v));np.add.at(sums,rr,v[cc]);np.add.at(counts,rr,1.)
+                    lap=sums/np.maximum(counts[:,None],1.)-v
+                    d=d+.6*lap
+                # Bound cumulative motion in world units, including scaled eye/teeth objects.
+                M=np.array(ob.matrix_world)[:3,:3];dd=(v+gain*d-o)@M.T
+                dd*=np.minimum(1.,.09/np.maximum(np.linalg.norm(dd,axis=1),1e-9))[:,None]
+                trial.append(o+dd@np.linalg.inv(M).T)
+            restore(objs,trial,key)
+            ns,nf=capture_stage(tag,refs2,lighting)
+            # Do not trade one region's degradation for another's improvement.
+            guard=all(ns[n]["score"]>=q["score"]-.005 and (q["score"]<.90 or ns[n]["score"]>=.90) for n,q in bs.items())
+            accept=guard and scorekey(ns)>scorekey(bs)
+            history.append({"iteration":it,"accepted":bool(accept),"before":bs,"candidate":ns})
+            if accept:
+                base=trial;bs,bf=ns,nf;stale=0;gain=min(.7,gain*1.08);write_stage(tag,bf,bs)
+            else:
+                restore(objs,base,key);stale+=1;gain*=.5
+            stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":history,"registration":[c["registration"] for c in refs2],"metric":"minimum RGB similarity, local edge F1 and visible coverage; not 3D ground truth"}
+            (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
+        restore(objs,base,key);write_stage(tag,bf,bs)
+        stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":history,"registration":[c["registration"] for c in refs2],"metric":"minimum RGB similarity, local edge F1 and visible coverage; not 3D ground truth"}
+        (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
+        return bs
+    def texture_fit(tag,refs2,im,seconds=50):
+        t0=time.monotonic();bs,bf=capture_stage(tag,refs2,"FLAT",True);hist=[]
+        pix=np.empty(len(im.pixels),dtype=np.float32);im.pixels.foreach_get(pix);base=pix.reshape(-1,4).copy()
+        gain=.25
+        for it in range(10000):
+            if scorekey(bs)[0]>=.90 or gain<.04 or time.monotonic()-t0>seconds or time.monotonic()-start>1320:break
+            diffs=[]
+            for c,dst,alpha,roi in bf:
+                valid=roi&alpha
+                if valid.any():diffs.append(np.median(c["im"][valid].astype(float)-dst[valid].astype(float),axis=0)/255.)
+            if not diffs:break
+            delta=np.clip(np.median(diffs,axis=0)*gain,-.025,.025)
+            trial=base.copy();trial[:,:3]=np.clip(trial[:,:3]+delta,0,1);im.pixels.foreach_set(trial.ravel());im.update()
+            ns,nf=capture_stage(tag,refs2,"FLAT")
+            accept=scorekey(ns)>scorekey(bs) and all(ns[n]["score"]>=q["score"]-.005 and (q["score"]<.90 or ns[n]["score"]>=.90) for n,q in bs.items())
+            hist.append({"iteration":it,"accepted":bool(accept),"before":bs,"candidate":ns})
+            if accept:base=trial;bs,bf=ns,nf;write_stage(tag,bf,bs)
+            else:im.pixels.foreach_set(base.ravel());im.update();gain*=.5
+        im.pixels.foreach_set(base.ravel());im.update();im.pack()
+        write_stage(tag,bf,bs)
+        stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":hist,"registration":[c["registration"] for c in refs2],"metric":"fixed source RGB and edge score; global color correction only"}
+        (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
+    # Independent facial regions, with original image coordinate anchors.
+    headrefs=[original_ref(c) for c in refs]
+    fit_stage("01_textured_head",headrefs,[head],smooth=True,seconds=75)
+    tree=bvh(head)
+    texture_fit("02_skin_texture",headrefs,tex,seconds=30)
+    # Local source regions retain full-head checks to prevent outline-only success.
+    partrefs=[]
+    for c in refs:
+        im=c["im"];h,w=im.shape[:2];roi={"head":c["mask"]}
+        if c["name"]=="front":
+            for nm,(x,y) in design["front_landmarks"].items():
+                if nm in ("eye_L","eye_R","nose","lip","chin"):
+                    rr=12 if nm in ("lip","nose") else 10
+                    roi[nm]=boxmask(im,(x-rr,y-rr,x+rr,y+rr))&c["mask"]
+            roi["ear_L"]=boxmask(im,(4,50,31,94))&c["mask"];roi["ear_R"]=boxmask(im,(93,50,122,94))&c["mask"]
+        elif c["name"] in ("left90","right90"):
+            x=.62*w if c["name"]=="left90" else .38*w
+            roi["ear"]=boxmask(im,(x-.12*w,.35*h,x+.12*w,.66*h))&c["mask"]
+            x=.17*w if c["name"]=="left90" else .83*w
+            roi["profile_features"]=boxmask(im,(x-.17*w,.36*h,x+.17*w,.73*h))&c["mask"]
+        partrefs.append(original_ref(c,roi))
+
     checkpoint_feedback()
     stage("texture_projection")
     sc.display.shading.color_type="TEXTURE";sc.display.shading.light="FLAT"
@@ -658,6 +866,19 @@ def main():
         part_steps.append({"iteration":it,"max_rim_gap_before":max(before),"max_rim_gap_after":max(after)})
         if max(after)<.002:break
     feedback["global_parts_recovery"]=part_steps
+
+    fit_stage("03_face_parts",partrefs,[head]+parts,seconds=75)
+    # Keep per-part reference images with actual calibrated full-head renders.
+    # Detail source crops have no measured camera; never certify their 3D match.
+    detail_items=[]
+    front_render=Image.open(ovroot/"03_face_parts"/"front_render.jpg").convert("RGB")
+    for label,box in (("eye",(35,52,55,76)),("eyelid",(35,52,55,76)),("nose",(52,68,79,98)),("lips",(49,89,81,112)),("mouth",(49,89,81,112)),("ear",(5,50,31,94))):
+        source=O/"native"/("detail_"+label+".png")
+        p=ovroot/("detail_"+label+"_actual.jpg")
+        front_render.crop(tuple(int(q*2) for q in box)).save(p,quality=95)
+        detail_items.extend([(source,label+" source (unregistered)"),(p,label+" actual")])
+    panel(detail_items,O/"04_face_detail_review.jpg",cols=2,cell=250)
+    tree=bvh(head)
     checkpoint_feedback()
     bpy.ops.wm.save_as_mainfile(filepath=str(O/"parts_checkpoint.blend"),compress=True)
     stage("parts_candidate")
@@ -820,6 +1041,31 @@ def main():
                 else:u=(j%6)/6;v=(j//6)/max(1,n//6-1)
                 uv.data[li].uv=(u,v)
     feedback["hair_texture"]=hairtex
+
+    # Hair-specific references, calibrated once from visible facial landmarks.
+    # Similarity transforms are approximate, not new observed angles.
+    hairalign={"front":(1.20,17.,14.),"left90":(1.45,13.,4.),"back":(1.35,20.,-4.),"right90":(1.45,12.,1.),"left45":(1.45,15.,-1.),"right45":(1.43,6.,-2.)}
+    haircases=[]
+    for c in refs:
+        n=c["name"];k,dx,dy=hairalign[n]
+        def hairregions(im,n=n):
+            h,w=im.shape[:2]
+            mask=hairrefs[n]["mask"].copy()
+            mask &= boxmask(im,(0,0,w,.80*h))
+            roi={"hair":mask}
+            if n=="back":
+                roi["bun"]=boxmask(im,(.26*w,.24*h,.76*w,.59*h))&mask
+                roi["nape"]=boxmask(im,(.18*w,.47*h,.82*w,.78*h))&mask
+            if n=="front":
+                roi["hairline"]=boxmask(im,(.15*w,.06*h,.85*w,.40*h))&mask
+            return roi
+        haircases.append(remap_ref(c,"hair_"+n,k,dx,dy,hairregions))
+    fit_stage("05_hair_geometry",haircases,hair,seconds=100)
+    texture_fit("06_hair_texture",haircases,hairimage,seconds=35)
+    back_render=Image.open(ovroot/"05_hair_geometry"/"hair_back_render.jpg").convert("RGB")
+    h,w=back_render.height,back_render.width
+    braidactual=ovroot/"braid_actual.jpg";back_render.crop((int(.26*w),int(.20*h),int(.76*w),int(.60*h))).save(braidactual,quality=95)
+    panel([(O/"native"/"detail_braid.png","braid source (unregistered)"),(braidactual,"actual bun"),(O/"native"/"detail_ornament.png","ornament source"),(braidactual,"actual rear assembly")],O/"07_hair_detail_review.jpg",cols=2,cell=280)
     checkpoint_feedback()
     for ob in sway:
         ob.shape_key_add(name="Basis");k=ob.shape_key_add(name="hair_sway")
@@ -833,6 +1079,7 @@ def main():
     for n,op,sp,ro,sm in [("A",.075,.0,0,0),("I",.024,.14,0,0),("U",.027,0,.18,0),("E",.055,.1,0,0),("O",.065,0,.14,0)]:specs[n]=(op,sp,ro,sm)
     for n,op,sp,ro,sm in [("joy",.015,.13,0,.045),("anger",.012,-.04,0,-.026),("sad",.012,0,0,-.04),("fun",.07,.15,0,.055)]:
         for suf,factor in (("",.35),("_mid",.65),("_strong",1.)):specs[n+suf]=tuple(v*factor for v in (op,sp,ro,sm))
+    for n,op,sp,ro,sm in [("surprise",.075,0.,.11,0.),("confusion",.012,-.025,0.,-.01),("shy",.012,.04,0.,.012),("resolve",.009,-.035,0.,-.012)]:specs[n]=(op,sp,ro,sm)
     head.shape_key_add(name="Basis");keys={}
     coords=np.array([tuple(v.co) for v in head.data.vertices])
     for n,(op,sp,ro,sm) in specs.items():
@@ -882,6 +1129,28 @@ def main():
             eye.rotation_euler=(.14 if "gaze_up" in names else -.14 if "gaze_down" in names else 0,0,.18 if "gaze_right" in names else -.18 if "gaze_left" in names else 0)
         for ob in sway:ob.data.shape_keys.key_blocks["hair_sway"].value=float("hair_sway" in names)
         bpy.context.view_layer.update()
+
+    # Refine the actual shape keys against photographed pose regions, with neutral
+    # vertex coordinates untouched. Registration is fixed per original crop.
+    motion_map={"joy_strong":"expr_joy","anger_strong":"expr_anger","sad_strong":"expr_sadness","fun_strong":"expr_fun",
+                "surprise":"expr_surprise","confusion":"expr_confusion","shy":"expr_shy","resolve":"expr_resolve",
+                **{v:"viseme_"+v for v in "AIUEO"}}
+    for n,filename in motion_map.items():
+        if n not in keys:continue
+        pose([n])
+        im=np.asarray(Image.open(O/"native"/(filename+".png")).convert("RGB"));h,w=im.shape[:2]
+        # Approximate fixed eye-center alignment, not candidate-dependent fitting.
+        k=.84 if filename.startswith("expr_") else 1.02
+        dx=w*.5-k*(45+82)/2
+        dy=(.405*h if filename.startswith("expr_") else .36*h)-k*64
+        def motionregions(im,filename=filename):
+            h,w=im.shape[:2];out={"mouth":boxmask(im,(.26*w,.57*h,.74*w,.86*h))}
+            if filename.startswith("expr_"):out["eyes_brows"]=boxmask(im,(.15*w,.25*h,.85*w,.56*h))
+            return out
+        q=remap_ref(fc,filename,k,dx,dy,motionregions)
+        fit_stage("08_motion_"+n,[q],[head],key=keys[n],seconds=16)
+        pose([])
+    pose([])
     for e in [n for n in keys if n not in "AIUEO"]:
         for vowel in "AIUEO":
             budget();pose([e,vowel]);ev=head.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh()
@@ -950,7 +1219,9 @@ def main():
     a["reimport_textures"]=[{"name":im.name,"size":list(im.size),"colorspace":im.colorspace_settings.name} for im in embedded]
     stage("full_glb_reimport")
     a["full_glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest(),"meshes":len(objs),"actions":len(bpy.data.actions)}
-    a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":metrics["final_roughness"]<metrics["initial_roughness"],"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==60 and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
+    a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":metrics["final_roughness"]<metrics["initial_roughness"],"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==5*(len(keys)-5) and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
+    a["stage_image_regression"]={k:{"score":v["worst_score"],"pass_90":v["pass_90"]} for k,v in stage_results.items()}
+    a["quality_gates"]["textured_all_stage_90"]=len(stage_results)>=18 and all(v["pass_90"] for v in stage_results.values())
     a.update(status="full_candidate_quality_incomplete",processing_complete=True,quality_pass=all(a["quality_gates"].values()),releaseApproved=False,downstream_blocked=False)
     save()
     print("P334 full candidate exported; quality gates",a["quality_gates"],flush=True)
