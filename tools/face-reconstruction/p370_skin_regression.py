@@ -1,0 +1,563 @@
+"""P366 eye assembly on P365 base. Blender only, one eye then its lids, then other eye.
+Original native landmarks are manually read, not calibrated 3D. No release approval."""
+import bpy, bmesh, math, json, runpy, traceback, os, subprocess, tempfile
+from pathlib import Path
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from PIL import Image,ImageDraw,ImageOps
+import numpy as np
+from scipy.interpolate import PchipInterpolator
+O=Path("work/p361"); E=O/"p370"; E.mkdir(parents=True,exist_ok=True)
+A={"revision":"P370","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
+def save(): (E/"audit.json").write_text(json.dumps(A,indent=2))
+def material(name,color):
+    m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
+    b=m.node_tree.nodes.get("Principled BSDF");b.inputs["Base Color"].default_value=(*color,1);b.inputs["Roughness"].default_value=.48
+    return m
+def mesh(name,verts,faces,mats):
+    m=bpy.data.meshes.new(name);m.from_pydata(verts,[],faces);m.update()
+    o=bpy.data.objects.new(name,m);bpy.context.collection.objects.link(o)
+    for mat in mats:m.materials.append(mat)
+    bm=bmesh.new();bm.from_mesh(m);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(m);bm.free()
+    for f in m.polygons:f.use_smooth=True
+    return o
+def montage(items,path,cols=4,cell=400):
+    im=Image.new("RGB",(cols*cell,math.ceil(len(items)/cols)*(cell+24)),(32,32,35));d=ImageDraw.Draw(im)
+    for i,(pic,label) in enumerate(items):
+        pic=ImageOps.contain(pic.convert("RGB"),(cell,cell));x=i%cols*cell;y=i//cols*(cell+24)
+        im.paste(pic,(x+(cell-pic.width)//2,y+(cell-pic.height)//2));d.text((x+5,y+cell+3),label,fill="white")
+    im.save(path,quality=95)
+def main():
+    base=json.loads((O/"audit.json").read_text())
+    assert base["revision"]=="P365" and base["dimension_test"]["passed"]
+    assert all(v["rendered_mask_iou"]>=.90 and v["jaw_region_iou"]>=.90 for v in base["actual_render_overlay"]["views"].values())
+    bpy.ops.wm.open_mainfile(filepath=str((O/"head_base_INCOMPLETE.blend").resolve()))
+    head=bpy.data.objects["Lucia_head_base_ONLY"]
+    A["base_gate"]=True;A["base_dimension_test"]=base["dimension_test"];save()
+    p=runpy.run_path("tools/face-reconstruction/p360_image_strip.py",run_name="p366_source")
+    native=Path("work/p360/native")
+    src=Image.open(native/"bald_front.png").convert("RGB"); q=p["prepare"](src,"bald")
+    h=q["bottom"]-q["top"];cx=float(np.median(q["center"][145:365])); assert src.size==(123,154)
+    # Points in actual front native crop, image left/right (not anatomical side).
+    raw={"L":{"upper":[(35,65),(39,62),(44,61),(49,62),(54,65)],"lower":[(35,65),(39,67),(44,68),(49,67),(54,65)],"iris":[45,64]},"R":{"upper":[(75,65),(79,62),(84,61),(89,62),(94,65)],"lower":[(75,65),(79,67),(84,68),(89,67),(94,65)],"iris":[84,64]}}
+    # L/R names here correspond to the viewer image; explicitly recorded.
+    A["landmarks_native"]=raw;A["coordinate_convention"]="L/R are image sides; physical depths inferred";A["native_reference_height_px"]=int(h)
+    ref=src.resize((492,616),Image.Resampling.NEAREST);dr=ImageDraw.Draw(ref)
+    for side,lm in raw.items():
+        for key,col in (("upper",(255,190,70)),("lower",(60,230,200))):
+            dr.line([(x*4,y*4) for x,y in lm[key]],fill=col,width=2)
+        x,y=lm["iris"];dr.ellipse((x*4-4,y*4-4,x*4+4,y*4+4),outline="white",width=2)
+    montage([(ref,"front native manually traced landmarks"),(Image.open(native/"detail_eye.png"),"iris detail"),(Image.open(native/"detail_eyelid.png"),"lid detail")],E/"eye_parts_source_review.jpg",cols=3)
+    # P370: correct underlying surface before sockets and independent lids.
+    # Verify the radial UV grid rather than assuming a mesh with donor anatomy.
+    from scipy.ndimage import gaussian_filter, map_coordinates, distance_transform_edt, binary_erosion
+    H,N=192,384
+    points=np.asarray([tuple(v.co) for v in head.data.vertices],dtype=np.float64)
+    assert len(points)==H*N+2
+    grid=points[:H*N].reshape(H,N,3).copy()
+    assert np.max(np.abs(grid[:,:,2]-np.linspace(0,1,H)[:,None]))<1e-5
+    uv_layer=head.data.uv_layers.active
+    for poly in list(head.data.polygons)[::389]:
+        for li in poly.loop_indices:
+            vi=head.data.loops[li].vertex_index
+            if vi>=H*N:continue
+            uv=uv_layer.data[li].uv
+            assert abs(float(uv.y)-(vi//N)/(H-1))<1e-5
+            assert abs(((float(uv.x)-(vi%N)/N+.5)%1)-.5)<1e-5
+    angles=p["ANGLES"];viewdata={}
+    for n,a in angles.items():
+        sq=p["prepare"](Image.open(native/("bald_"+n+".png")),"bald")
+        sh=sq["bottom"]-sq["top"];scx=float(np.median(sq["center"][145:365]))
+        m=np.asarray(Image.open(O/"part_masks"/(n+"_base_shape.png")).convert("L"))>127
+        sk=np.asarray(Image.open(O/"part_masks"/(n+"_head_skin.png")).convert("L"))>127
+        l=[];r=[]
+        for z0 in np.linspace(0,1,H):
+            row=int(np.clip(round(sq["top"]+sh*(1-z0)),0,m.shape[0]-1))
+            xx=np.flatnonzero(m[row]);l.append((xx[0]-scx)/sh if len(xx) else np.nan);r.append((xx[-1]-scx)/sh if len(xx) else np.nan)
+        l=np.array(l);r=np.array(r);ok=np.isfinite(l)&np.isfinite(r);ix=np.arange(H)
+        l=np.interp(ix,ix[ok],l[ok]);r=np.interp(ix,ix[ok],r[ok])
+        viewdata[n]={"q":sq,"h":sh,"cx":scx,"a":a,"d":np.array([math.cos(math.radians(a)),math.sin(math.radians(a))]),"base":m,"skin":sk,"lo":l,"hi":r}
+    def profiles(g):
+        out={}
+        for n,v in viewdata.items():
+            pr=g[:,:,:2]@v["d"];l=pr.min(axis=1);r=pr.max(axis=1)
+            i=np.maximum(0,np.minimum(r,v["hi"])-np.maximum(l,v["lo"])).sum()
+            u=(np.maximum(r,v["hi"])-np.minimum(l,v["lo"])).sum()
+            out[n]=float(i/max(u,1e-9))
+        return out
+    def roughness(g):
+        xy=g[:,:,:2];angular=np.roll(xy,1,axis=1)-2*xy+np.roll(xy,-1,axis=1)
+        axial=xy[:-2]-2*xy[1:-1]+xy[2:]
+        return float(np.mean(angular**2)+np.mean(axial**2))
+    initial=profiles(grid);base_rough=roughness(grid);best=grid.copy();best_r=base_rough;trials=[]
+    # Preserve measured row extents while reducing angular ridges and abrupt
+    # movement of section centers. Keep the aperture fitting later in Assy.
+    for sz,st,mix in ((1.2,3.,.45),(2.,5.,.65),(3.,8.,.8),(4.,10.,.9)):
+        cand=grid.copy()
+        for axis in (0,1):
+            old=grid[:,:,axis];sm=gaussian_filter(old,(sz,st),mode=("nearest","wrap"))
+            v=(1-mix)*old+mix*sm
+            # Smooth size changes gently, not a pointwise exact fit to noise.
+            oldmid=(old.max(axis=1)+old.min(axis=1))/2
+            oldspan=np.ptp(old,axis=1)
+            from scipy.ndimage import gaussian_filter1d
+            targetspan=.85*oldspan+.15*gaussian_filter1d(oldspan,sz)
+            targetmid=.70*oldmid+.30*gaussian_filter1d(oldmid,sz)
+            vm=(v.max(axis=1)+v.min(axis=1))/2
+            v=(v-vm[:,None])*targetspan[:,None]/np.maximum(np.ptp(v,axis=1)[:,None],1e-8)+targetmid[:,None]
+            cand[:,:,axis]=v
+        cand[0]=grid[0];cand[-1]=grid[-1]
+        pp=profiles(cand);rr=roughness(cand)
+        keep=all(pp[n]>=max(.90,initial[n]-.006) for n in pp) and rr<best_r
+        trials.append({"sigma_z":sz,"sigma_angle":st,"blend":mix,"profile_proxy_iou":pp,"roughness":rr,"accepted":keep})
+        if keep:best=cand;best_r=rr
+    for i,co in enumerate(best.reshape(-1,3)):head.data.vertices[i].co=tuple(co)
+    head.data.vertices[H*N].co=tuple(best[0].mean(axis=0))
+    head.data.vertices[H*N+1].co=(float(best[-1,:,0].mean()),float(best[-1,:,1].mean()),1.0002)
+    head.data.update()
+    A["surface_regression"]={"baseline_profile_proxy_iou":initial,"corrected_profile_proxy_iou":profiles(best),"baseline_roughness":base_rough,"corrected_roughness":best_r,"trials":trials,"changed":bool(best_r<base_rough),"metric_note":"profile proxy only; actual five-view Assy rerender gate retained"}
+    save()
+    # Replace hard rectangular masks and nearest-colour filling with
+    # confidence-weighted skin extrapolation. Deferred parts are never baked
+    # as substitutes for their eventual meshes. The source stays unchanged.
+    clean_views={};clean_items=[]
+    for n,v in viewdata.items():
+        sq=v["q"];rgb=sq["rgb"].astype(np.float32);hh,ww=rgb.shape[:2]
+        Y0,X0=np.mgrid[0:hh,0:ww];Y0=Y0/max(hh-1,1);X0=X0/max(ww-1,1)
+        safe=v["skin"].copy() & sq["mask"]
+        # Additional source-space exclusion for residual lips and nasal
+        # shadows in the current native sheet (manually estimated regions).
+        if n=="front":
+            safe &= ~((((X0-.53)/.15)**2+((Y0-.65)/.065)**2)<1)
+            safe &= ~((((X0-.53)/.105)**2+((Y0-.53)/.13)**2)<1)
+        elif n=="left45":
+            safe &= ~((((X0-.28)/.17)**2+((Y0-.63)/.075)**2)<1)
+        elif n=="left90":
+            safe &= ~((((X0-.10)/.14)**2+((Y0-.62)/.08)**2)<1)
+        elif n=="right90":
+            safe &= ~((((X0-.90)/.14)**2+((Y0-.62)/.08)**2)<1)
+        # Reject dark residuals likely to be part edges, not broad skin.
+        if safe.any():
+            lum=rgb.mean(axis=2);lo=float(np.percentile(lum[safe],12))
+            safe &= lum>=max(65,lo*.70)
+        safe=binary_erosion(safe,iterations=1)
+        assert safe.sum()>100,n+" insufficient source skin"
+        # Normalized Gaussian interpolation at several scales, preserving
+        # observed pixels, then feather boundaries over 1.5 native pixels.
+        est=np.zeros_like(rgb);found=np.zeros(safe.shape,bool)
+        for sigma in (2.,4.,8.,16.,32.,64.):
+            w=gaussian_filter(safe.astype(np.float32),sigma)
+            use=(~found)&(w>.025)
+            for ch in range(3):
+                g=gaussian_filter(rgb[:,:,ch]*safe,sigma)
+                est[:,:,ch][use]=g[use]/w[use]
+            found|=use
+        est[~found]=np.median(rgb[safe],axis=0)
+        alpha=np.clip(distance_transform_edt(safe)/1.5,0,1).astype(np.float32)
+        clean=rgb*alpha[:,:,None]+est*(1-alpha[:,:,None])
+        clean=np.clip(clean,0,255).astype(np.uint8)
+        clean_path=E/("skin_source_"+n+".png");Image.fromarray(clean).save(clean_path)
+        clean_views[n]={"rgb":clean.astype(np.float32),"safe":safe,"path":clean_path,"observed_fraction":float(safe.sum()/max(1,sq["mask"].sum()))}
+        clean_items.extend([(Image.fromarray(sq["rgb"]),n+" original"),(Image.fromarray(safe.astype(np.uint8)*255),n+" observed skin"),(Image.fromarray(clean),n+" skin extrapolation")])
+    montage(clean_items,E/"skin_source_review.jpg",cols=3,cell=360)
+    # Actual corrected radial geometry determines the 4K UV projection.
+    # Normals weight front-facing views; observed source skin is preferred.
+    W,T=4096,1024
+    radial=np.arange(W)*N/W;vertical=np.linspace(H-1,0,T)
+    yi,xi=np.meshgrid(vertical,radial,indexing="ij")
+    X=map_coordinates(best[:,:,0],[yi,xi],order=1,mode="grid-wrap").astype(np.float32)
+    Y=map_coordinates(best[:,:,1],[yi,xi],order=1,mode="grid-wrap").astype(np.float32)
+    Z=yi.astype(np.float32)/(H-1)
+    tangent=np.roll(best,-1,axis=1)-np.roll(best,1,axis=1)
+    dz=np.gradient(best,axis=0);norm=np.cross(tangent,dz)
+    norm/=np.maximum(np.linalg.norm(norm,axis=2,keepdims=True),1e-9)
+    NX=map_coordinates(norm[:,:,0],[yi,xi],order=1,mode="grid-wrap").astype(np.float32)
+    NY=map_coordinates(norm[:,:,1],[yi,xi],order=1,mode="grid-wrap").astype(np.float32)
+    accum=np.zeros((T,W,3),np.float32);den=np.zeros((T,W),np.float32);observed=np.zeros((T,W),np.float32)
+    for n,v in viewdata.items():
+        sq=v["q"];a=math.radians(v["a"]);d=v["d"];sh=v["h"];scx=v["cx"]
+        sx=scx+sh*(X*d[0]+Y*d[1]);sy=sq["top"]+sh*(1-Z)
+        normal=np.maximum(0,NX*math.sin(a)-NY*math.cos(a))
+        # Retain weak angular fallback near crown where horizontal normal vanishes.
+        az=np.maximum(0,np.cos(radial*2*np.pi/N-a))[None,:]
+        facing=(.85*normal+.15*az)**5
+        # Source mask excludes all background and deferred parts. Inferred
+        # cleaned skin is lower confidence, but blends without hard seams.
+        sv=map_coordinates(clean_views[n]["safe"].astype(np.float32),[sy,sx],order=1,mode="constant",cval=0)
+        bv=map_coordinates(v["base"].astype(np.float32),[sy,sx],order=1,mode="constant",cval=0)
+        w=(.08+.92*sv)*facing*(.15+.85*bv)
+        for ch in range(3):
+            color=map_coordinates(clean_views[n]["rgb"][:,:,ch],[sy,sx],order=1,mode="nearest")
+            accum[:,:,ch]+=w*color
+        den+=w;observed+=w*sv
+    valid=den>1e-8
+    accum[valid]/=den[valid,None]
+    accum[~valid]=np.median(clean_views["front"]["rgb"][clean_views["front"]["safe"]],axis=0)
+    # Seam-aware low-amplitude smoothing only where little skin was observed.
+    confidence=np.clip(observed/np.maximum(den,1e-8),0,1)
+    for ch in range(3):
+        smooth=gaussian_filter(accum[:,:,ch],(6,12),mode=("nearest","wrap"))
+        amount=.55*(1-confidence)
+        accum[:,:,ch]=(1-amount)*accum[:,:,ch]+amount*smooth
+    atlas=E/"skin_corrected_4k.png";Image.fromarray(np.uint8(np.clip(accum,0,255))).save(atlas)
+    Image.fromarray(np.uint8(confidence*255)).save(E/"skin_confidence.png")
+    old_skin_nodes=[n for n in head.data.materials[0].node_tree.nodes if n.type=="TEX_IMAGE"]
+    assert len(old_skin_nodes)==1
+    skin_node=old_skin_nodes[0];old_skin_image=skin_node.image
+    new_skin_image=bpy.data.images.load(str(atlas.resolve()));new_skin_image.pack();skin_node.image=new_skin_image
+    A["skin_reprojection"]={"size":[W,T],"observed_fraction_by_view":{n:v["observed_fraction"] for n,v in clean_views.items()},"uv_high_confidence_fraction":float((confidence>.75).mean()),"source":"original native images; inferred skin shown separately in confidence map","native_detail_not_4k":True,"not_calibrated_albedo":True}
+    save()
+    verts=[v.co.copy() for v in head.data.vertices]; polys=[tuple(f.vertices) for f in head.data.polygons]
+    tree=BVHTree.FromPolygons(verts,polys,all_triangles=False)
+    def surface(x,z):
+        hit=tree.ray_cast(Vector((float(x),-3,float(z))),Vector((0,1,0)),6)[0]
+        if hit is None:raise ValueError("head ray missed")
+        return float(hit.y)
+    def world(px,py):return ((px-cx)/h,1-(py-q["top"])/h)
+    skin=head.data.materials[0]
+    sclera=material("Sclera",(.77,.72,.68));iris=material("Iris grey green",(.17,.23,.23));pupil=material("Pupil",(.018,.021,.025));limbal=material("Iris rim",(.055,.075,.075))
+    scene=bpy.context.scene;cam=scene.camera;scene.render.engine="BLENDER_WORKBENCH";scene.render.resolution_x=512;scene.render.resolution_y=512;scene.render.resolution_percentage=100
+    scene.render.image_settings.file_format="JPEG";scene.render.image_settings.quality=95
+    def render(a,e,name,zoom=1.24,center=(0,0,.5)):
+        aa=math.radians(a);ee=math.radians(e);c=Vector(center)
+        cam.location=c+Vector((math.sin(aa)*math.cos(ee),-math.cos(aa)*math.cos(ee),math.sin(ee)))*3
+        cam.rotation_euler=(c-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.type="ORTHO";cam.data.ortho_scale=zoom
+        # Isolate each Workbench render in a fresh Blender process.
+        # A native GPU/driver crash must not destroy the assembled model.
+        output=(E/name).resolve()
+        scene.render.filepath=str(output)
+        scene.render.threads_mode="FIXED";scene.render.threads=2
+        A["render_in_progress"]=name;save()
+        with tempfile.TemporaryDirectory(prefix="p367_render_") as td:
+            checkpoint=Path(td)/"view.blend"
+            bpy.ops.wm.save_as_mainfile(filepath=str(checkpoint),copy=True,relative_remap=False,compress=True)
+            env=os.environ.copy()
+            env.update(LIBGL_ALWAYS_SOFTWARE="1",LP_NUM_THREADS="2",OMP_NUM_THREADS="2",MESA_SHADER_CACHE_DISABLE="true")
+            attempts=[]
+            for attempt in range(1,4):
+                if output.exists():output.unlink()
+                expr="import bpy; bpy.context.scene.render.filepath="+repr(str(output))+"; bpy.ops.render.render(write_still=True)"
+                try:
+                    r=subprocess.run([bpy.app.binary_path,"-b",str(checkpoint),"-t","2","--python-exit-code","1","--python-expr",expr],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+                    rc=r.returncode;log=r.stdout.decode("utf-8",errors="replace")
+                except subprocess.TimeoutExpired as exc:
+                    rc=124;log=str(exc)
+                (E/("render_"+Path(name).stem+"_attempt"+str(attempt)+".log")).write_text(log)
+                valid=False
+                if rc==0 and output.is_file():
+                    try:
+                        with Image.open(output) as im:im.verify()
+                        valid=True
+                    except Exception:pass
+                attempts.append({"attempt":attempt,"returncode":rc,"valid_image":valid})
+                A.setdefault("render_attempts",{})[name]=attempts;save()
+                if valid:break
+            else:raise RuntimeError("render failed after isolated retries: "+name)
+        A["render_in_progress"]=None;save()
+    # P369: common dimensional checks are performed on actual mesh coordinates.
+    # The source reference uses original pixels and a normalized height of 1.
+    A["assy"]={"unit":"normalized crown-to-source-bottom height; native px for traced landmarks","stages":[],"tolerance_relative":.10,"seam_tolerance_normalized":.003,"physical_scale_verified":False}
+    assy_items=[]
+    def world_vertices(o):
+        bpy.context.view_layer.update()
+        return np.array([tuple(o.matrix_world@v.co) for v in o.data.vertices],dtype=float)
+    def measure(o):
+        vv=world_vertices(o)
+        return {"min":vv.min(axis=0).tolist(),"max":vv.max(axis=0).tolist(),"size":np.ptp(vv,axis=0).tolist(),"bbox_center":((vv.max(axis=0)+vv.min(axis=0))/2).tolist()}
+    def assay_stage(o,target,checks):
+        current=measure(o)
+        record={"part":o.name,"before_assy_target":target,"after_assy_actual":current,"checks":checks,"passed":all(x["passed"] for x in checks.values())}
+        A["assy"]["stages"].append(record);save()
+        # Save each actual assembly stage including rejected candidates.
+        scene.display.shading.color_type="TEXTURE"
+        fn="assy_%02d_%s.jpg"%(len(A["assy"]["stages"]),o.name)
+        render(0,0,fn)
+        assy_items.append((Image.open(E/fn).copy(),o.name+" "+("PASS" if record["passed"] else "FAIL")))
+        montage(assy_items,E/"assy_stage_review.jpg",cols=3)
+        bpy.ops.wm.save_as_mainfile(filepath=str((E/"assy_latest_checkpoint.blend").resolve()),copy=True,relative_remap=False,compress=True)
+        if not record["passed"]:raise RuntimeError("Assy dimension or seam gate failed: "+o.name)
+    def check(target,actual,tol):
+        err=abs(float(actual)-float(target))
+        return {"target":float(target),"actual":float(actual),"absolute_error":err,"tolerance":float(tol),"passed":bool(err<=tol)}
+    allparts=[];eye_info={};original_count=len(head.data.vertices)
+    for side,lm in raw.items():
+        xx=np.linspace(lm["upper"][0][0],lm["upper"][-1][0],97)
+        up=PchipInterpolator(*np.array(lm["upper"]).T)(xx)
+        low=PchipInterpolator(*np.array(lm["lower"]).T)(xx)
+        centerx,centerz=world(*lm["iris"]);width=(xx[-1]-xx[0])/h;radius=width*.57
+        # Fit globe depth using the entire surrounding orbital skin, not
+        # the center ray alone. Positive Y is inward in the front view.
+        upper=PchipInterpolator(xx,up);lower=PchipInterpolator(xx,low)
+        edge0,edge1=float(xx[0]),float(xx[-1])
+        constraints=[]
+        for dx in np.linspace(-.995*radius,.995*radius,57):
+            for dz in np.linspace(-.995*radius,.995*radius,57):
+                rr=dx*dx+dz*dz
+                if rr>=radius*radius:continue
+                x=centerx+dx;zz=centerz+dz
+                px=cx+x*h;py=q["top"]+(1-zz)*h
+                # Eye opening is a separate mask; globe must be behind the
+                # original skin at all other points. Small margin for raster.
+                inside=edge0<=px<=edge1 and float(upper(px))<=py<=float(lower(px))
+                if inside:continue
+                try:hy=surface(x,zz)
+                except ValueError:continue
+                constraints.append(hy+math.sqrt(radius*radius-rr)+.0018)
+        assert constraints,"no surrounding orbital constraints"
+        old_y=surface(centerx,centerz)+radius-.012
+        yc=max(old_y,max(constraints))
+        A.setdefault("orbital_depth_fit",{})[side]={"old_center_y":old_y,"new_center_y":yc,"inward_shift":yc-old_y,"outside_opening_samples":len(constraints),"max_allowed_outside_protrusion":0.0,"depth_is_inferred":True}
+        save()
+        # Globe: spherical mesh oriented towards -Y, iris and pupil as regions
+        # of actual globe geometry (not separate decals or extra eyeballs).
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=64,radius=radius,location=(centerx,yc,centerz))
+        eye=bpy.context.object;eye.name="Lucia_eye_"+side;eye.rotation_euler=(math.pi/2,0,0)
+        for m in (sclera,iris,pupil,limbal):eye.data.materials.append(m)
+        for face in eye.data.polygons:
+            face.use_smooth=True
+            local=face.center;ang=math.acos(max(-1,min(1,local.z/radius)))
+            face.material_index=2 if ang<.14 else 1 if ang<.36 else 3 if ang<.40 else 0
+        allparts.append(eye)
+        # Aperture cutter uses the traced upper/lower contour; no whole-face cut.
+        ring=[world(x,y) for x,y in zip(xx,up)]+[world(x,y) for x,y in zip(xx[-2:0:-1],low[-2:0:-1])]
+        M=len(ring);cv=[(x,y,z) for y in (-2,yc+radius+.012) for x,z in ring]
+        cf=[tuple(reversed(range(M))),tuple(range(M,2*M))]
+        cf.extend((i,(i+1)%M,(i+1)%M+M,i+M) for i in range(M))
+        cutter=mesh("temporary socket cutter",cv,cf,[])
+        bpy.ops.object.select_all(action="DESELECT");head.select_set(True);bpy.context.view_layer.objects.active=head
+        mod=head.modifiers.new("Socket_"+side,"BOOLEAN");mod.operation="DIFFERENCE";mod.solver="EXACT";mod.object=cutter
+        before=len(head.data.vertices);bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cutter,do_unlink=True)
+        assert len(head.data.vertices)!=before,"socket did not change mesh"
+        ev=measure(eye);orbital_max=0.
+        # Verify measured globe dimensions and center against pre-Assy target.
+        eye_checks={axis:check(2*radius,ev["size"][i],.10*2*radius) for i,axis in enumerate(("diameter_x","diameter_y","diameter_z"))}
+        for i,axis in enumerate(("center_x","center_y","center_z")):
+            eye_checks[axis]=check((centerx,yc,centerz)[i],ev["bbox_center"][i],.002)
+        eye_checks["outside_orbit_protrusion"]=check(0,max(0,max(constraints)-.0018-yc),.001)
+        assay_stage(eye,{"diameter":2*radius,"center":[centerx,yc,centerz],"source_opening_width":width,"source_opening_height":float(max(low-up)/h),"diameter_basis":"inferred from native opening width; not directly observed"},eye_checks)
+        lids=[]
+        for label,curve,sign in (("upper",up,1),("lower",low,-1)):
+            vv=[];ff=[];uv=[]; clearance=[]
+            for k,(px,py) in enumerate(zip(xx,curve)):
+                x,z=world(px,py)
+                # Taper outer skin bridge near canthi. Inner lid hugs globe.
+                taper=max(.15,math.sin(math.pi*k/(len(xx)-1))**.6)
+                for j in range(8):
+                    s=j/7;zz=z+sign*.022*taper*s
+                    rr=(x-centerx)**2+(zz-centerz)**2
+                    sy=yc-math.sqrt(max(0,radius**2-rr))-.0015 if rr<radius**2 else yc-.0015
+                    hy=surface(x,zz)-.0008
+                    # Outer edge must actually meet the head skin. Inner edge
+                    # rests on the globe, and intermediate points clear it.
+                    # Beyond the globe footprint there is no reason to pull
+                    # a lid vertex forward to the globe center plane.
+                    if rr>=radius**2:sy=hy
+                    blend=s*s*(3-2*s)
+                    yy=(1-blend)*sy+blend*hy
+                    if rr<radius**2:yy=min(yy,sy)
+                    vv.append((float(x),float(yy),float(zz)))
+                    uv.append((float((cx+x*h)/(src.width-1)),float(1-(q["top"]+(1-zz)*h)/(src.height-1))))
+                    clearance.append(float(np.linalg.norm(np.array([x-centerx,yy-yc,zz-centerz]))-radius))
+            for i in range(len(xx)-1):
+                for j in range(7):a=i*8+j;ff.append((a,a+8,a+9,a+1))
+            # Skin from the original front image, independent upper/lower meshes.
+            lm_mat=material("Lid skin "+side+" "+label,(.57,.38,.32))
+            ns=lm_mat.node_tree.nodes;nt=ns.new("ShaderNodeTexImage");nt.image=bpy.data.images.load(str(clean_views["front"]["path"].resolve()),check_existing=True);nt.image.pack();ns.active=nt
+            lm_mat.node_tree.links.new(nt.outputs["Color"],ns.get("Principled BSDF").inputs["Base Color"])
+            lid=mesh("Lucia_lid_"+side+"_"+label,vv,ff,[lm_mat]);ul=lid.data.uv_layers.new(name="Front source")
+            for f in lid.data.polygons:
+                for li in f.loop_indices:ul.data[li].uv=uv[lid.data.loops[li].vertex_index]
+            lids.append(lid);allparts.append(lid)
+            actual=world_vertices(lid)
+            # Mesh preserves source vertex order through BMesh conversion;
+            # validate by locating nearest actual vertex to each intended rim.
+            from scipy.spatial import cKDTree
+            kd=cKDTree(actual)
+            intended=np.asarray(vv,dtype=float).reshape(len(xx),8,3)
+            inner_actual=actual[kd.query(intended[:,0,:])[1]]
+            outer_actual=actual[kd.query(intended[:,-1,:])[1]]
+            expected_xz=np.array([world(px,py) for px,py in zip(xx,curve)])
+            rim_error=np.linalg.norm(inner_actual[:,[0,2]]-expected_xz,axis=1)
+            seam=np.array([abs(float(y)-surface(float(x),float(z))) for x,y,z in outer_actual])
+            inner_clear=np.linalg.norm(inner_actual-np.array([centerx,yc,centerz]),axis=1)-radius
+            checks={"native_lid_rim_max_error":check(0,float(rim_error.max()),.75/h),
+                    "outer_skin_seam_max_gap":check(0,float(seam.max()),.003),
+                    "sampled_globe_penetration":check(0,max(0,-min(clearance)),.001)}
+            assay_stage(lid,{"rim_native_xy":list(zip(xx.tolist(),curve.tolist())),"outer_seam_basis":"original head skin surface","eye_side":side},checks)
+            A["parts"].append({"name":lid.name,"vertices":len(vv),"min_sampled_globe_clearance":min(clearance),"closed_solid":False,"surface_patch":True})
+        A["parts"].append({"name":eye.name,"vertices":len(eye.data.vertices),"radius":radius,"center":[centerx,yc,centerz]})
+        eye_info[side]={"source_width":width,"source_height":float(max(low-up)/h),"center":[centerx,yc,centerz],"radius":radius}
+        save()
+        # Keep the actual partial model even if the next image cannot render.
+        bpy.ops.wm.save_as_mainfile(filepath=str((E/("eye_"+side+"_checkpoint.blend")).resolve()),copy=True,relative_remap=False,compress=True)
+        scene.display.shading.color_type="TEXTURE";render(0,0,"eye_"+side+"_stage.jpg",.30,(centerx,yc,centerz))
+    A["eye_measurements"]=eye_info;A["head_vertices_before_socket"]=original_count;A["head_vertices_after_socket"]=len(head.data.vertices)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in [head]+allparts:o.select_set(True)
+    bpy.context.view_layer.objects.active=head
+    bpy.ops.wm.save_as_mainfile(filepath=str((E/"head_with_eyes_INCOMPLETE.blend").resolve()),copy=True,relative_remap=False,compress=True)
+    bpy.ops.export_scene.gltf(filepath=str((E/"head_with_eyes_INCOMPLETE.glb").resolve()),export_format="GLB",use_selection=True)
+    A["assembly_checkpoint_saved"]=True;save()
+    # Same eight-direction review as previous batch.
+    directions=[("front",0,0),("left45",45,0),("left90",90,0),("back",180,0),("right90",270,0),("right45",315,0),("top",0,89),("bottom",0,-89)]
+    for kind in ("clay","texture"):
+        scene.display.shading.color_type="SINGLE" if kind=="clay" else "TEXTURE"
+        scene.display.shading.single_color=(.65,.50,.42)
+        items=[]
+        for n,a,e in directions:
+            file=kind+"_"+n+".jpg";render(a,e,file);items.append((Image.open(E/file),n))
+        montage(items,E/("head_with_eyes_"+kind+"_review.jpg"))
+    # Actual front rendering: assign white to globes, black to head/lids.
+    # Mask visible eye opening (occlusion included), not projected vertices.
+    mats={o.name:list(o.data.materials) for o in [head]+allparts}
+    black=material("diagnostic black",(0,0,0));white=material("diagnostic white",(1,1,1))
+    for o in [head]+allparts:
+        for i in range(len(o.data.materials)):o.data.materials[i]=white if o.name.startswith("Lucia_eye_") else black
+    scene.display.shading.light="FLAT";scene.display.shading.color_type="MATERIAL";scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.world.color=(0,0,0)
+    scene.render.image_settings.file_format="PNG";render(0,0,"visible_eye_mask.png")
+    gm=np.asarray(Image.open(E/"visible_eye_mask.png").convert("RGB")).max(axis=2)>127
+    S=512;k=1.24*h/S;transform=(k,0,cx-k*S/2,0,k,q["top"]+h/2-k*S/2)
+    registered=src.transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.BICUBIC)
+    rawmask=Image.new("L",src.size);d=ImageDraw.Draw(rawmask)
+    for lm in raw.values():d.polygon(lm["upper"]+list(reversed(lm["lower"])),fill=255)
+    rm_native=np.asarray(rawmask.transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+    # Evaluate the continuous traced aperture on the render pixel grid.
+    # Also retain original nearest-pixel metric for comparison to P367.
+    precise=Image.new("L",(S*4,S*4));draw=ImageDraw.Draw(precise)
+    for lm in raw.values():
+        ax=np.linspace(lm["upper"][0][0],lm["upper"][-1][0],193)
+        au=PchipInterpolator(*np.array(lm["upper"]).T)(ax)
+        al=PchipInterpolator(*np.array(lm["lower"]).T)(ax)
+        def pp(px,py):return ((px-transform[2])/k*4,(py-transform[5])/k*4)
+        draw.polygon([pp(x,y) for x,y in zip(ax,au)]+[pp(x,y) for x,y in zip(ax[::-1],al[::-1])],fill=255)
+    rm=np.asarray(precise.resize((S,S),Image.Resampling.LANCZOS))>127
+    rgb=np.asarray(registered).copy();rgb[rm&~gm]=[255,70,70];rgb[gm&~rm]=[60,160,255];rgb[rm&gm]=[60,220,140]
+    over=Image.fromarray(rgb);over.save(E/"eye_parts_overlay_review.jpg",quality=95)
+    measurements={}
+    for side,sl in (("L",slice(0,256)),("R",slice(256,512))):
+        r=rm[:,sl];g=gm[:,sl];yy,xx=np.where(g);ry,rx=np.where(r)
+        iou=float((r&g).sum()/max(1,(r|g).sum()))
+        def ext(x):return int(x.max()-x.min()+1) if len(x) else 0
+        rn=rm_native[:,sl]
+        native_iou=float((rn&g).sum()/max(1,(rn|g).sum()))
+        measurements[side]={"native_raster_iou_p367_comparison":native_iou,"visible_eye_iou":iou,"width_error":abs(ext(xx)-ext(rx))/max(1,ext(rx)),"height_error":abs(ext(yy)-ext(ry))/max(1,ext(ry)),"center_error_render_px":float(math.hypot(xx.mean()-rx.mean(),yy.mean()-ry.mean())) if len(xx) and len(rx) else None}
+    for o in [head]+allparts:
+        for i,m in enumerate(mats[o.name]):o.data.materials[i]=m
+    scene.render.image_settings.file_format="JPEG";scene.display.shading.light="STUDIO";scene.display.shading.color_type="TEXTURE"
+    scene.world.color=(.1,.1,.1);scene.display.shading.show_shadows=True;scene.display.shading.show_cavity=True
+    items=[]
+    for side,info in eye_info.items():
+        for a in (0,35 if side=="R" else -35):
+            file="fit_"+side+"_"+str(a)+".jpg";render(a,0,file,.30,tuple(info["center"]));items.append((Image.open(E/file),side+" "+str(a)))
+    montage(items,E/"eyelid_fit_review.jpg")
+    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P370 actual visible-eye mask vs native trace",fill="white")
+    for i,(s,m) in enumerate(measurements.items()):dr.text((10,45+i*40),"%s IoU %.1f%%  width error %.1f%%  height error %.1f%%"%(s,100*m["visible_eye_iou"],100*m["width_error"],100*m["height_error"]),fill="white")
+    chart.save(E/"eye_dimension_review.jpg",quality=95)
+    # Measure spacing and center from actual rendered aperture masks.
+    def region_center(mask,sl,offset):
+        yy,xx=np.where(mask[:,sl])
+        return np.array([xx.mean()+offset,yy.mean()]) if len(xx) else None
+    ref_centers=[region_center(rm,s,o) for s,o in ((slice(0,256),0),(slice(256,512),256))]
+    mod_centers=[region_center(gm,s,o) for s,o in ((slice(0,256),0),(slice(256,512),256))]
+    refdist=float(np.linalg.norm(ref_centers[1]-ref_centers[0])) if all(v is not None for v in ref_centers) else 0.
+    mdist=float(np.linalg.norm(mod_centers[1]-mod_centers[0])) if all(v is not None for v in mod_centers) else 0.
+    A["assy"]["eye_spacing"]=check(refdist,mdist,.10*refdist)
+    A["assy"]["eye_center_checks"]={side:check(0,m["center_error_render_px"] if m["center_error_render_px"] is not None else 512,2.5) for side,m in measurements.items()}
+    # Actual assembled head silhouette, across all five observed directions.
+    # Unlike the pre-Assy P365 gate, this re-renders the seven-object model.
+    saved_mats={o.name:list(o.data.materials) for o in [head]+allparts}
+    for o in [head]+allparts:
+        for i in range(len(o.data.materials)):o.data.materials[i]=white
+    scene.display.shading.light="FLAT";scene.display.shading.color_type="MATERIAL";scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.world.color=(0,0,0)
+    scene.render.image_settings.file_format="PNG"
+    srcdims=json.loads((O/"source_dimensions.json").read_text())["views"]
+    head_metrics={};head_items=[]
+    for n,a in (("front",0),("left45",45),("left90",90),("back",180),("right90",270)):
+        sq=p["prepare"](Image.open(native/("bald_"+n+".png")),"bald")
+        sh=sq["bottom"]-sq["top"];scx=float(np.median(sq["center"][145:365]));sk=1.24*sh/512
+        st=(sk,0,scx-sk*256,0,sk,sq["top"]+sh/2-sk*256)
+        sm=np.asarray(Image.open(O/"part_masks"/(n+"_base_shape.png")).convert("L").transform((512,512),Image.Transform.AFFINE,st,Image.Resampling.NEAREST))>127
+        filename="assy_head_mask_"+n+".png";render(a,0,filename)
+        mm=np.asarray(Image.open(E/filename).convert("RGB")).max(axis=2)>127
+        iou=float((sm&mm).sum()/max(1,(sm|mm).sum()))
+        dims={}
+        for label,dim in srcdims[n]["stations"].items():
+            row=int(np.clip(round(256+(.5-dim["z"])*512/1.24),0,511))
+            def width_at(mask):
+                ids=np.flatnonzero(mask[row])
+                return float((ids[-1]-ids[0]+1)*1.24/512) if len(ids) else 0.
+            target=width_at(sm);dims[label]=check(target,width_at(mm),.10*target)
+        head_metrics[n]={"iou":iou,"dimensions":dims,"passed":iou>=.90 and all(v["passed"] for v in dims.values())}
+        overlay=np.zeros((512,512,3),np.uint8);overlay[sm&mm]=[180,180,180];overlay[sm&~mm]=[255,70,70];overlay[mm&~sm]=[60,160,255]
+        head_items.append((Image.fromarray(overlay),n+" "+str(round(iou*100,1))+"%"))
+    montage(head_items,E/"assy_head_overlay_review.jpg",cols=3)
+    A["assy"]["assembled_head"]=head_metrics
+    A["assy"]["passed"]=all(s["passed"] for s in A["assy"]["stages"]) and len(A["assy"]["stages"])==6 and A["assy"]["eye_spacing"]["passed"] and all(v["passed"] for v in A["assy"]["eye_center_checks"].values()) and all(v["passed"] for v in head_metrics.values())
+    chart=Image.new("RGB",(1200,100+len(A["assy"]["stages"])*65+len(head_metrics)*42),(32,32,35));dd=ImageDraw.Draw(chart);dd.text((12,12),"P370 ASSEMBLY DIMENSION AND JOINT CHECKS",fill="white");yy=45
+    for stage in A["assy"]["stages"]:
+        dd.text((12,yy),stage["part"]+" : "+("PASS" if stage["passed"] else "FAIL"),fill="white");yy+=18
+        dd.text((12,yy),"  ".join(k+"="+str(round(v["absolute_error"],5)) for k,v in stage["checks"].items()),fill="white");yy+=47
+    for n,v in head_metrics.items():
+        dd.text((12,yy),n+" assembled IoU %.2f%% ; stations %d/%d"%(100*v["iou"],sum(x["passed"] for x in v["dimensions"].values()),len(v["dimensions"])),fill="white");yy+=42
+    dd.text((12,yy),"Eye spacing error: %.3f render px"%A["assy"]["eye_spacing"]["absolute_error"],fill="white")
+    chart.save(E/"assy_dimension_comparison.jpg",quality=95)
+    for o in [head]+allparts:
+        for i,m in enumerate(saved_mats[o.name]):o.data.materials[i]=m
+    scene.render.image_settings.file_format="JPEG";scene.display.shading.light="STUDIO";scene.display.shading.color_type="TEXTURE";scene.world.color=(.1,.1,.1);scene.display.shading.show_shadows=True;scene.display.shading.show_cavity=True
+    save()
+    # Measure local appearance using actual flat-lit renders of the same
+    # assembled geometry before/after texture correction. These are
+    # diagnostic RGB errors, not a claim of photorealism or a calibrated albedo.
+    skin_node.image=new_skin_image
+    lid_nodes=[n for o in allparts if o.name.startswith("Lucia_lid_") for n in o.data.materials[0].node_tree.nodes if n.type=="TEX_IMAGE"]
+    clean_lid_images=[n.image for n in lid_nodes]
+    raw_lid=bpy.data.images.load(str((native/"bald_front.png").resolve()),check_existing=True);raw_lid.pack()
+    scene.display.shading.color_type="TEXTURE";scene.display.shading.light="FLAT";scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.world.color=(.1,.1,.1)
+    scene.render.image_settings.file_format="PNG"
+    appearance={};review_items=[]
+    for n,v in viewdata.items():
+        sq=v["q"];sh=v["h"];scx=v["cx"];sk=1.24*sh/512
+        tr=(sk,0,scx-sk*256,0,sk,sq["top"]+sh/2-sk*256)
+        rawref=Image.fromarray(sq["rgb"]).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.BICUBIC)
+        target=Image.fromarray(clean_views[n]["rgb"].astype(np.uint8)).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.BICUBIC)
+        safe=np.asarray(Image.fromarray(clean_views[n]["safe"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
+        mm=np.asarray(Image.open(E/("assy_head_mask_"+n+".png")).convert("RGB")).max(axis=2)>127
+        safe &= binary_erosion(mm,iterations=2)
+        assert safe.sum()>100
+        skin_node.image=old_skin_image
+        for node in lid_nodes:node.image=raw_lid
+        render(v["a"],0,"skin_before_"+n+".png")
+        skin_node.image=new_skin_image
+        for node,im in zip(lid_nodes,clean_lid_images):node.image=im
+        render(v["a"],0,"skin_after_"+n+".png")
+        old=Image.open(E/("skin_before_"+n+".png")).convert("RGB");new=Image.open(E/("skin_after_"+n+".png")).convert("RGB")
+        targetarr=np.asarray(rawref,dtype=np.float32)
+        be=np.abs(np.asarray(old,dtype=np.float32)-targetarr).mean(axis=2)/255
+        ae=np.abs(np.asarray(new,dtype=np.float32)-targetarr).mean(axis=2)/255
+        y,x=np.mgrid[0:512,0:512];z=1-(tr[5]+y*sk-sq["top"])/sh
+        zones={"crown":z>.75,"forehead":(z>.60)&(z<=.75),"midface":(z>.37)&(z<=.60),"jaw_neck":z<=.37}
+        local={}
+        for label,mask in zones.items():
+            m=safe&mask
+            if m.sum()>50:local[label]={"pixels":int(m.sum()),"before_mae":float(be[m].mean()),"after_mae":float(ae[m].mean())}
+        appearance[n]={"observed_skin_pixels":int(safe.sum()),"before_mae":float(be[safe].mean()),"after_mae":float(ae[safe].mean()),"regions":local}
+        heat=np.zeros((512,512,3),np.uint8);heat[safe,0]=np.uint8(np.clip(ae[safe]*510,0,255));heat[safe,1]=np.uint8(np.clip((be[safe]-ae[safe])*510,0,255))
+        overlay=Image.blend(rawref,new,.5)
+        review_items.extend([(rawref,n+" original"),(old,n+" previous UV / same geometry"),(new,n+" corrected UV"),(overlay,n+" 50% overlay"),(Image.fromarray(heat),n+" observed error red / improvement green")])
+        save()
+    montage(review_items,E/"skin_appearance_overlay_review.jpg",cols=5,cell=384)
+    before=float(np.mean([v["before_mae"] for v in appearance.values()]));after=float(np.mean([v["after_mae"] for v in appearance.values()]))
+    A["appearance_regression"]={"views":appearance,"mean_before_mae":before,"mean_after_mae":after,"improved":bool(after<before),"per_view_nonregression":bool(all(v["after_mae"]<=v["before_mae"]+.015 for v in appearance.values())),"same_geometry_for_texture_ab_test":True,"not_anatomical_approval":True}
+    scene.render.image_settings.file_format="JPEG";scene.display.shading.light="STUDIO";scene.display.shading.color_type="TEXTURE";scene.world.color=(.1,.1,.1);scene.display.shading.show_shadows=True;scene.display.shading.show_cavity=True
+    save()
+    A["actual_visible_eye_test"]=measurements;A["eye_gate"]=all(m["visible_eye_iou"]>=.90 and m["width_error"]<=.10 and m["height_error"]<=.10 for m in measurements.values())
+    A["limitations"]=["Manual pixel traces on 123x154 source","Globe depth and radius inferred","Lid surface clearance is sampled vertices only, not full collision certification","Back/top/bottom lack references","No blink or face anatomy approval"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in [head]+allparts:o.select_set(True)
+    bpy.context.view_layer.objects.active=head
+    bpy.ops.wm.save_as_mainfile(filepath=str((E/"head_with_eyes_INCOMPLETE.blend").resolve()),compress=True)
+    bpy.ops.export_scene.gltf(filepath=str((E/"head_with_eyes_INCOMPLETE.glb").resolve()),export_format="GLB",use_selection=True)
+    A["status"]="review_only";save()
+try:main()
+except Exception as e:
+    A["error"]=str(e);save();traceback.print_exc();raise
