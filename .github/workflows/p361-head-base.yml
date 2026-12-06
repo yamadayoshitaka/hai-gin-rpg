@@ -1,4 +1,4 @@
-name: P362 Lucia corrected head base only
+name: P363 Lucia sequential source and separated head base
 on:
   workflow_dispatch:
   push:
@@ -30,9 +30,23 @@ jobs:
           for n in ("clay_review.jpg","texture_review.jpg","source_mesh_review.jpg","surface_overlay_review.jpg","surface_projected_4k.png","head_base_INCOMPLETE.blend","head_base_INCOMPLETE.glb"):
               assert (p/n).stat().st_size>0
           PY
+      - name: Gate sequential source fitting
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p361")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["revision"]=="P363"
+          steps=a["sequential_geometry"]["steps"]
+          assert steps and all(a["source_parts"]["views"][v]["partition_complete"] for v in a["source_parts"]["views"])
+          for s in steps:
+              assert (p/("step_%02d_%s_overlay.jpg"%(s["step"],s["added"]))).stat().st_size>0
+          assert len(steps)==5 and all(s["passed_90"] and s["prior_views_retained"] for s in steps), "sequential base contour gate failed; diagnostics uploaded"
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p362-lucia-corrected-head-base
+          name: p363-lucia-sequential-head-base
           path: work/p361/
           retention-days: 14
