@@ -203,7 +203,7 @@ def main():
         for k in range(j+1,H):
             t=(k-j)/(H-1-j);fade=smoothstep(t)
             ellipse=mid+np.stack((np.sin(theta)*rxry[0],-np.cos(theta)*rxry[1]),axis=1)
-            cap=(1-t)*mid+t*apex+math.sqrt(max(0,1-t*t))*(ellipse-mid)
+            cap=(1-t)*mid+t*apex+math.sqrt(max(1e-7,1-t*t))*(ellipse-mid)
             cand[k,:,:2]=(1-fade)*best[k,:,:2]+fade*cap
         pp=profiles(cand);ok=all(pp[n]>=max(.90,initial[n]-.008) for n in pp)
         crown_trials.append({"start_z":begin,"accepted":bool(ok),"profile_proxy_iou":pp})
