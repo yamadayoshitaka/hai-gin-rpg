@@ -1,0 +1,42 @@
+name: P360 Lucia image-only angular strip
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths: ['.github/workflows/p360-image-strip.yml', 'tools/face-reconstruction/p360_image_strip.py']
+permissions:
+  contents: read
+jobs:
+  image-strip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and source image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil xvfb xauth
+      - name: Run independent image experiment
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p360_image_strip.py
+      - name: Validate actual image outputs
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          p=Path("work/p360")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["image_processing_complete"] and len(a["cells"])==34 and not a["mesh_generated"]
+          for k in ("bald","hair"):
+              for n in ("raw_order.jpg","aligned.jpg","360_strip.png","360_strip.jpg","360_review.jpg","360_source_map.png","360_confidence.png"):
+                  with Image.open(p/(k+"_"+n)) as im:im.verify()
+              with Image.open(p/(k+"_360_strip.png")) as im:assert im.size==(4096,1024)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p360-lucia-image-strip
+          path: work/p360/
+          retention-days: 14
