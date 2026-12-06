@@ -478,10 +478,76 @@ def main():
     for c in refs:
         jpg,op,m=render("refined_head",c);pics.append((jpg,c["name"]));over.append((op,c["name"]));final_boundary.append(m)
     panel(pics,O/"bald_review.jpg");panel(over,O/"source_overlay_review.jpg")
+    # Regress actual rendered masks, not only projected vertex extrema.
+    # Keep the original cameras fixed. A single failing observed direction blocks downstream.
+    overlay_history=[]
+    regdir=O/"render_overlay_regression";regdir.mkdir(exist_ok=True)
+    def overlay_score(ms):
+        return (min(min(m["iou"],m["f1"]) for m in ms),float(np.mean([min(m["iou"],m["f1"]) for m in ms])))
+    def actual_overlay(tag):
+        pics=[];over=[];ms=[];masks=[]
+        for c in refs:
+            jp,op,m=render(tag,c);pics.append((jp,c["name"]));over.append((op,c["name"]));ms.append(m)
+            with Image.open(rd/(tag+"_"+c["name"]+".png")) as im:
+                h,w=c["mask"].shape
+                masks.append(np.asarray(im.convert("RGBA").resize((w,h)))[:,:,3]>127)
+        return pics,over,ms,masks
+    def overlay_delta(v,masks,ms):
+        d=np.zeros_like(v);weights=np.zeros(len(v))
+        for c,pr,m in zip(refs,masks,ms):
+            h,w=pr.shape;src=c["mask"]
+            pe=pr^ndi.binary_erosion(pr);se=src^ndi.binary_erosion(src)
+            if not pe.any() or not se.any():continue
+            dp,ip=ndi.distance_transform_edt(~pe,return_indices=True)
+            ds,isrc=ndi.distance_transform_edt(~se,return_indices=True)
+            u=c["cx"]+c["ppu"]*(v@c["right"]);q=c["top"]+c["ppu"]*(2-v[:,2])-.5
+            xx=np.rint(u).astype(int).clip(0,w-1);yy=np.rint(q).astype(int).clip(0,h-1)
+            py=ip[0,yy,xx];px=ip[1,yy,xx]
+            ty=isrc[0,py,px];tx=isrc[1,py,px]
+            visible=(u>=0)&(u<w)&(q>=0)&(q<h)
+            weight=np.exp(-.5*(dp[yy,xx]/1.8)**2)*visible*(1+4*max(0,.90-m["f1"]))
+            dx=np.clip((tx-px)/c["ppu"],-.045,.045)
+            dz=np.clip(-(ty-py)/c["ppu"],-.045,.045)
+            d+=weight[:,None]*(dx[:,None]*c["right"]+dz[:,None]*np.array([0.,0.,1.]))
+            weights+=weight
+        return d/np.maximum(weights[:,None],1.)
+    from scipy.sparse import coo_matrix,diags
+    e=np.array([tuple(q.vertices) for q in head.data.edges],dtype=int)
+    nv=len(head.data.vertices);rr=np.r_[e[:,0],e[:,1]];cc=np.r_[e[:,1],e[:,0]]
+    adj2=coo_matrix((np.ones(len(rr)),(rr,cc)),shape=(nv,nv)).tocsr()
+    adj2=diags(1/np.maximum(1,np.asarray(adj2.sum(axis=1)).ravel()))@adj2
+    cur=getco(head);origin2=cur.copy();gain=.55
+    bp,bo,bm,bmask=actual_overlay("overlay_initial")
+    for it in range(10000):
+        budget()
+        if overlay_score(bm)[0]>=.90:break
+        d=overlay_delta(cur,bmask,bm);d=.45*d+.55*(adj2@(adj2@d))
+        if np.max(np.abs(d))<1e-6 or gain<.012:break
+        trial=origin2+np.clip(cur+gain*d-origin2,-.14,.14)
+        putco(head,trial);bpy.context.view_layer.update()
+        pp,oo,mm,ma=actual_overlay("overlay_%04d"%it)
+        # Do not allow an already passing view to become failing.
+        guard=all(min(n["iou"],n["f1"])>=.90 or min(b["iou"],b["f1"])<.90 for b,n in zip(bm,mm))
+        accept=guard and overlay_score(mm)>overlay_score(bm)
+        overlay_history.append({"iteration":it,"before":bm,"candidate":mm,"accepted":bool(accept),"gain":gain})
+        (regdir/"history.json").write_text(json.dumps(overlay_history,indent=2))
+        if accept:
+            cur=trial;bp,bo,bm,bmask=pp,oo,mm,ma;gain=min(.75,gain*1.04)
+        else:
+            putco(head,cur);gain*=.5
+        panel(bp,O/"bald_review.jpg");panel(bo,O/"source_overlay_review.jpg")
+        a["render_overlay_regression"]={"iterations":len(overlay_history),"worst_score":overlay_score(bm)[0],"views":bm}
+        save()
+    putco(head,cur);tree=bvh(head)
+    pics,over,final_boundary=bp,bo,bm
+    panel(pics,O/"bald_review.jpg");panel(over,O/"source_overlay_review.jpg")
+    a["render_overlay_regression"]={"iterations":len(overlay_history),"worst_score":overlay_score(bm)[0],"views":bm}
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"head_overlay_checkpoint.blend"),compress=True)
     a["refined_boundary"]=final_boundary
     passed=all(m["f1"]>=.9 and m["iou"]>=.9 for m in final_boundary)
     a["boundary_pass"]=passed
     stage("head_detail")
+    check(passed,"head overlay below 90 percent: inspect bald_review.jpg and source_overlay_review.jpg; downstream blocked")
     # Single continuous cylindrical UV texture, blending calibrated original views
     # rather than switching source tile at every face boundary.
     from p334_texture import build_texture, uv_coords
