@@ -367,7 +367,83 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str((O/"head_base_INCOMPLETE.blend").resolve()),compress=True)
     bpy.ops.export_scene.gltf(filepath=str((O/"head_base_INCOMPLETE.glb").resolve()),export_format="GLB",use_selection=True)
     A.update(status="review_only",quality_pass=False,reason="Anatomical identity and missing directions unverified; manual review before next part")
+    # The ear assets are deliberately not merged with the head. Start only
+    # after the actual rendered base and jaw contour gates have passed.
+    ear_ok=all(v["rendered_mask_iou"]>=.90 and v["jaw_region_iou"]>=.90 for v in overlay_metrics.values()) and len(accepted)==len(order)
+    A["ear_stage"]={"started":False,"base_render_and_jaw_gate":ear_ok,"merged_into_head":False,"candidates":[]}
     save()
+    if not ear_ok:return
+    # Source-derived individual ear shell candidate. The side image supplies
+    # the 2D outline and color; the front image supplies attachment/protrusion.
+    # Interior relief and thickness are inferred, not measured 3D.
+    from scipy.ndimage import map_coordinates as sample
+    qfront=data["front"]
+    front_view=next(v for v in views if v[0]=="front")
+    _,_,_,_,_,_,fc,fh=front_view
+    for sign,side,viewname,part,fp in ((-1,"L","right90","ear_L","ear_L"),(1,"R","left90","ear_R","ear_R")):
+        A["ear_stage"]["started"]=True;save()
+        n,aa,d,_,_,q,cx,h=next(v for v in views if v[0]==viewname)
+        hh,ww=q["rgb"].shape[:2]
+        poly=np.array(ear_polys[n][part])*np.array([ww-1,hh-1])
+        center=poly.mean(axis=0)
+        poly=np.vstack((poly,poly[0]))
+        arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(poly,axis=0),axis=1))]
+        tt=np.linspace(0,arc[-1],96,endpoint=False)
+        ring=np.stack([np.interp(tt,arc,poly[:,k]) for k in range(2)],axis=1)
+        ring=gaussian_filter1d(ring,1.1,axis=0,mode="wrap")
+        frontpoly=np.array(ear_polys["front"][fp])*np.array([qfront["rgb"].shape[1]-1,qfront["rgb"].shape[0]-1])
+        outer=(frontpoly[:,0].min()-fc)/fh if sign<0 else (frontpoly[:,0].max()-fc)/fh
+        attach=(frontpoly[:,0].max()-fc)/fh if sign<0 else (frontpoly[:,0].min()-fc)/fh
+        thickness=max(.007,abs(outer-attach))
+        ev=[];ef=[];euv=[];K=12;M=96
+        # Closed shell: front surface with a broad helix rim, recessed center,
+        # and backside. Each ear has its own mesh and its own UV.
+        for layer in range(2):
+            for j in range(K):
+                rj=(j+1)/K
+                pp=center[None,:]+(ring-center[None,:])*rj
+                for px,py in pp:
+                    zz=float(1-(py-q["top"])/h)
+                    yy=float((px-cx)/h/d[1])
+                    relief=.48+.42*math.exp(-((rj-.83)/.15)**2)-.22*math.exp(-((rj-.45)/.23)**2)
+                    x=attach+sign*thickness*(relief if layer==0 else .04)
+                    ev.append((float(x),yy,zz));euv.append((float(px/(ww-1)),float(1-py/(hh-1))))
+        for layer in range(2):
+            off=layer*K*M
+            for j in range(K-1):
+                for k in range(M):
+                    kn=(k+1)%M
+                    ef.append((off+j*M+k,off+j*M+kn,off+(j+1)*M+kn,off+(j+1)*M+k))
+            # Inner hole is capped with a polygon; outer rims joined below.
+            ef.append(tuple(off+k for k in range(M)))
+        for k in range(M):
+            kn=(k+1)%M;i=(K-1)*M
+            ef.append((i+k,i+kn,K*M+i+kn,K*M+i+k))
+        em=bpy.data.meshes.new("Lucia isolated ear "+side);em.from_pydata(ev,[],ef);em.update()
+        eo=bpy.data.objects.new("Lucia_ear_"+side+"_INCOMPLETE",em);bpy.context.collection.objects.link(eo)
+        eu=em.uv_layers.new(name="Profile source UV")
+        for face in em.polygons:
+            face.use_smooth=True
+            for li in face.loop_indices:eu.data[li].uv=euv[em.loops[li].vertex_index]
+        eb=bmesh.new();eb.from_mesh(em);bad_ear=sum(not e.is_manifold for e in eb.edges);bmesh.ops.recalc_face_normals(eb,faces=list(eb.faces));eb.to_mesh(em);eb.free()
+        assert bad_ear==0
+        et=bpy.data.materials.new("Ear "+side+" source preview");et.use_nodes=True
+        en=et.node_tree.nodes;ei=en.new("ShaderNodeTexImage");ei.image=bpy.data.images.load(str((src/"native"/("bald_"+n+".png")).resolve()));ei.image.pack();en.active=ei
+        et.node_tree.links.new(ei.outputs["Color"],en.get("Principled BSDF").inputs["Base Color"]);em.materials.append(et)
+        # Preserve one independent object per output; no joining or automatic integration.
+        obj.hide_render=True
+        scene.display.shading.color_type="TEXTURE"
+        render(aa,0,"ear_"+side+"_profile.jpg")
+        obj.hide_render=False
+        bpy.ops.object.select_all(action="DESELECT");eo.select_set(True);bpy.context.view_layer.objects.active=eo
+        bpy.ops.export_scene.gltf(filepath=str((O/("ear_"+side+"_INCOMPLETE.glb")).resolve()),export_format="GLB",use_selection=True)
+        A["ear_stage"]["candidates"].append({"side":side,"source":n,"vertices":len(em.vertices),"nonmanifold_edges":bad_ear,"inferred_thickness":True,"quality_pass":False,"integrated":False})
+        save()
+        bpy.data.objects.remove(eo,do_unlink=True)
+        # User requested one part at a time: stop after first candidate until
+        # its real geometry and identity are visually verified.
+        break
+
 try:main()
 except Exception as e:
     A["error"]=str(e);save();traceback.print_exc();raise
