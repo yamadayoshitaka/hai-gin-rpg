@@ -10,7 +10,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
 O=Path("work/p361"); O.mkdir(parents=True,exist_ok=True)
-A={"revision":"P362","stage":"head_base_only","status":"failure","releaseApproved":False,"quality_pass":False,"mesh_generated":False,"image_generation_api_calls":0}
+A={"revision":"P363","stage":"head_base_only","status":"failure","releaseApproved":False,"quality_pass":False,"mesh_generated":False,"image_generation_api_calls":0}
 start=time.monotonic()
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2))
 def main():
@@ -21,6 +21,52 @@ def main():
     H,N=192,384
     z=np.linspace(0,1,H); t=np.arange(N)*2*np.pi/N
     xy=np.stack([np.sin(t),-np.cos(t)],axis=-1)
+    # P363: independent source-space regions, manually anchored to this fixed
+    # Lucia sheet. These are approximate review masks, not verified landmarks.
+    # Each tuple is a normalized bounding rectangle on the NATIVE crop.
+    boxes={
+      "front":{"ear_L":(.15,.41,.29,.65),"ear_R":(.72,.41,.84,.65),"nose":(.43,.40,.58,.63),"eye_L":(.28,.38,.45,.51),"eye_R":(.55,.38,.73,.51),"lips":(.38,.65,.63,.75)},
+      "left45":{"ear_R":(.68,.40,.84,.64),"nose":(.06,.42,.32,.65),"eye_L":(.07,.37,.20,.50),"eye_R":(.22,.37,.45,.51),"lips":(.12,.65,.40,.75)},
+      "left90":{"ear_R":(.49,.41,.69,.65),"nose":(.00,.40,.23,.62),"eye_R":(.03,.37,.22,.50),"lips":(.03,.63,.25,.73)},
+      "back":{"ear_L":(.07,.40,.21,.66),"ear_R":(.81,.40,.98,.66)},
+      "right90":{"ear_L":(.32,.41,.52,.65),"nose":(.78,.40,1.,.62),"eye_L":(.78,.37,.96,.50),"lips":(.77,.63,.98,.73)}
+    }
+    masks_dir=O/"part_masks";masks_dir.mkdir(exist_ok=True)
+    source_items=[];region_audit={}
+    for n in angles:
+        q=data[n];rgb=q["rgb"];h0,w0=rgb.shape[:2]
+        labels=np.zeros((h0,w0),np.uint8); parts={}
+        # Fixed precedence yields disjoint regions; retain the original pixels.
+        for i,(part,b) in enumerate(boxes[n].items(),1):
+            x0,y0,x1,y1=b
+            m=np.zeros((h0,w0),bool);m[round(y0*h0):round(y1*h0),round(x0*w0):round(x1*w0)]=True
+            m &= q["mask"] & (labels==0);labels[m]=i;parts[part]=int(m.sum())
+            Image.fromarray(m.astype(np.uint8)*255).save(masks_dir/(n+"_"+part+".png"))
+        skin=q["mask"]&(labels==0)
+        Image.fromarray(skin.astype(np.uint8)*255).save(masks_dir/(n+"_head_skin.png"))
+        q["skin_only"]=skin
+        # Geometry excludes ears, and on profile views only the anterior
+        # nose tip region. Preserve the underlying eye/mouth skin in geometry.
+        shape=q["mask"].copy()
+        for i,(part,b) in enumerate(boxes[n].items(),1):
+            if part.startswith("ear") and n in ("front","back"):
+                shape[labels==i]=False
+            if part=="nose" and n in ("left90","right90"):
+                # Only the outermost nasal protrusion, not the entire midface.
+                edge=int(w0*(.12 if n=="left90" else .88))
+                mm=(labels==i)&(np.arange(w0)[None,:]<edge if n=="left90" else np.arange(w0)[None,:]>edge)
+                shape[mm]=False
+        q["base_shape"]=shape
+        Image.fromarray(shape.astype(np.uint8)*255).save(masks_dir/(n+"_base_shape.png"))
+        palette=np.array([[0,0,0],[255,95,70],[65,160,255],[220,180,55],[180,90,230],[45,200,130],[245,125,200]],np.uint8)
+        vis=rgb.copy()
+        for i in range(1,len(boxes[n])+1):
+            m=labels==i;vis[m]=(.45*rgb[m]+.55*palette[i]).astype(np.uint8)
+        source_items.extend([(Image.fromarray(rgb),n+" raw"),(Image.fromarray(vis),n+" separated regions"),(Image.fromarray(shape.astype(np.uint8)*255),n+" base target")])
+        region_audit[n]={"part_pixels":parts,"skin_pixels":int(skin.sum()),"partition_complete":bool((skin.sum()+sum(parts.values()))==q["mask"].sum()),"manual_approximate_masks":True}
+    p["montage"](source_items,O/"source_part_separation.jpg",cols=3,cell=384)
+    A["source_parts"]={"views":region_audit,"right45":"excluded: duplicate-facing oblique","hair":"deferred separate object","eyelid_brow_lash_mouth_internals":"deferred independent detailed segmentation"}
+    save()
     # P362: decouple skull width from ear protrusions. The center of every
     # cross section moves independently (especially chin/neck in side views).
     from scipy.ndimage import median_filter, map_coordinates
@@ -46,72 +92,95 @@ def main():
             w=w-mix*np.maximum(0,w-baseline)
             l=c-w;r=c+w
         targets.extend([(d,r,n),(-d,-l,n)])
-    # Independent width/depth from cardinal silhouettes, not a radial visual hull.
-    card={n:(l,r) for n,a,d,l,r,q,cx,h in views if n in ("left90","right90")}
-    front_targets=[(d,b) for d,b,n in targets if n in ("front","back")]
-    xp=np.mean([b for d,b in front_targets if d[0]>.9],axis=0)
-    xn=-np.mean([b for d,b in front_targets if d[0]<-.9],axis=0)
-    yp=(card["left90"][1]-card["right90"][0])/2
-    yn=(card["left90"][0]-card["right90"][1])/2
-    # Limit the anterior narrow nose/lip spikes: they are separate geometry later.
-    yn=.60*gaussian_filter1d(yn,5)+.40*gaussian_filter1d(yn,2)
-    yp=gaussian_filter1d(yp,4)
-    C=np.stack([(xp+xn)/2,(yp+yn)/2],axis=1)
-    C=gaussian_filter1d(C,3,axis=0)
-    rx=np.maximum(.005,gaussian_filter1d((xp-xn)/2,4))
-    ry=np.maximum(.005,gaussian_filter1d((yp-yn)/2,4))
-    # Smooth rounded crown with a pole rather than a flat fan at full radius.
-    cap=z>.84
-    for rr in (rx,ry):
-        anchor=float(np.interp(.84,z,rr))
-        taper=anchor*np.sqrt(np.maximum(0,1-((z[cap]-.84)/.16)**2))
-        blend=np.clip((z[cap]-.84)/.055,0,1)
-        rr[cap]=(1-blend)*rr[cap]+blend*taper
-        rr[-1]=.0001
-    # Elliptic cross sections keep ear and jaw profiles anatomically local.
+    # Start from FRONT ONLY. Add each camera to the model once in angular
+    # order and retain all preceding camera constraints during optimization.
+    # Build profile targets directly from separated masks.
+    order=("front","left45","left90","back","right90")
+    target_views={}
+    for n,a,d,l,r,q,cx,h in views:
+        lo=[];hi=[]
+        for zz in z:
+            row=int(np.clip(round(q["top"]+h*(1-zz)),0,q["rgb"].shape[0]-1))
+            xs=np.flatnonzero(q["base_shape"][row])
+            lo.append((xs[0]-cx)/h if len(xs) else np.nan)
+            hi.append((xs[-1]-cx)/h if len(xs) else np.nan)
+        lo=np.array(lo);hi=np.array(hi);valid=np.isfinite(lo)&np.isfinite(hi)
+        assert valid.sum()>.7*H,n+" insufficient base mask"
+        lo=gaussian_filter1d(np.interp(z,z[valid],lo[valid]),2.5)
+        hi=gaussian_filter1d(np.interp(z,z[valid],hi[valid]),2.5)
+        target_views[n]=(d,lo,hi)
+    d,l,r=target_views["front"]
+    rx=np.maximum(.002,(r-l)/2);ry=rx*1.02
+    C=np.stack([(l+r)/2,np.zeros(H)],axis=1)
     R=1/np.sqrt((xy[None,:,0]/rx[:,None])**2+(xy[None,:,1]/ry[:,None])**2)
-    prior=R.copy()
-    raw_targets=[(d,r,n) for n,a,d,l,r,q,cx,h in views]+[(-d,-l,n) for n,a,d,l,r,q,cx,h in views]
-    # Use cardinal corrected profiles as main targets. Oblique reference has
-    # unmatched ear and facial features; it is evaluated but not a hard hull.
-    fit=[(d,b,n) for d,b,n in targets if n!="left45"]
-    def projection(r,d):
-        return r*(xy@d)[None,:]+(C@d)[:,None]
-    def score(r):
+    history=[];active=[];accepted=[]
+    def projected(rad,cent,d):
+        return rad*(xy@d)[None,:]+(cent@d)[:,None]
+    def metrics(rad,cent,n):
+        d,l,r=target_views[n];pp=projected(rad,cent,d);lo=pp.min(axis=1);hi=pp.max(axis=1)
+        inter=np.maximum(0,np.minimum(r,hi)-np.maximum(l,lo)).sum()
+        union=(np.maximum(r,hi)-np.minimum(l,lo)).sum()
+        return float(inter/max(union,1e-9))
+    def loss(rad,cent,names):
         vals=[]
-        for n,a,d,l,u,q,cx,h in views:
-            pp=projection(r,d);lo=pp.min(axis=1);hi=pp.max(axis=1)
-            overlap=np.maximum(0,np.minimum(u,hi)-np.maximum(l,lo)).sum()
-            union=(np.maximum(u,hi)-np.minimum(l,lo)).sum()
-            vals.append(float(overlap/max(union,1e-9)))
-        return vals
-    def loss(r):
-        e=[]
-        for d,b,n in fit:
-            pred=projection(r,d).max(axis=1)
-            e.append(float(np.mean((pred-b)**2)))
-        # Prevent angular ridges, especially in the jaw and ear area.
-        return float(np.mean(e)+.15*np.mean((r-prior)**2)+.3*np.mean((r-np.roll(r,1,axis=1))**2))
-    history=[];prev=score(R);cost=loss(R)
-    for i in range(1000):
-        if time.monotonic()-start>1150:break
-        delta=np.zeros_like(R);weight=np.zeros_like(R)
-        for d,b,n in fit:
-            dd=xy@d;proj=projection(R,d);ids=np.argmax(proj,axis=1)
-            err=b-proj.max(axis=1)
-            w=np.exp(-(np.angle(np.exp(1j*(t[None,:]-t[ids,None])))/.48)**2)
-            delta+=w*err[:,None]*np.maximum(dd[None,:],0);weight+=w
-        improved=False
-        for step in (.25,.10,.04):
-            trial=gaussian_filter(R+step*delta/np.maximum(weight,1),(1.2,3.0),mode=("nearest","wrap"))
-            trial=np.clip(trial,prior*.82,prior*1.18)
-            trial[-1]=prior[-1]
-            now=loss(trial)
-            if now<cost-1e-10:
-                R=trial;cost=now;prev=score(R);improved=True;break
-        history.append({"iteration":i+1,"corrected_profile_loss":cost,"raw_profile_proxy_iou":prev,"accepted":improved})
-        if not improved:break
-    A["surface_correction"]={"method":"moving-center elliptical sections with bounded smooth profile regression","ear_exclusion":"front/back interpolated skull contour over attachment zone","crown":"elliptic pole taper","jaw_neck":"independent sagittal center and smooth depth","separate_ear_mesh":False,"before_raw_profile_iou":score(prior),"after_raw_profile_iou":prev}
+        for n in names:
+            d,l,r=target_views[n];pp=projected(rad,cent,d)
+            vals.append(np.mean((pp.min(axis=1)-l)**2+(pp.max(axis=1)-r)**2))
+        return float(np.mean(vals)+.4*np.mean((rad-np.roll(rad,1,axis=1))**2))
+    def review(rad,cent,names,filename):
+        ims=[]
+        for n in names:
+            d,l,r=target_views[n];pp=projected(rad,cent,d);lo=pp.min(axis=1);hi=pp.max(axis=1)
+            im=Image.new("RGB",(512,512),(35,35,38));dr=ImageDraw.Draw(im)
+            def curve(x):return [(float(256+410*v),float(461-410*k)) for v,k in zip(x,z)]
+            dr.line(curve(l),fill=(255,190,50),width=3);dr.line(curve(r),fill=(255,190,50),width=3)
+            dr.line(curve(lo),fill=(50,230,220),width=2);dr.line(curve(hi),fill=(50,230,220),width=2)
+            dr.text((12,10),"base contour %.1f%%"%(metrics(rad,cent,n)*100),fill="white")
+            ims.append((im,n+" yellow=source cyan=model"))
+        p["montage"](ims,O/filename,cols=min(3,len(ims)),cell=384)
+    for idx,n in enumerate(order):
+        active.append(n);before={k:metrics(R,C,k) for k in active};oldR=R.copy();oldC=C.copy()
+        cost=loss(R,C,active);iters=0
+        for i in range(200):
+            if time.monotonic()-start>1050:break
+            delta=np.zeros_like(R);weight=np.zeros_like(R);shift=np.zeros_like(C)
+            for k in active:
+                d,l,r=target_views[k];pp=projected(R,C,d)
+                low=pp.min(axis=1);high=pp.max(axis=1)
+                shift+=((l+r-low-high)/2)[:,None]*d[None,:]
+                for dd,bound in ((d,r),(-d,-l)):
+                    dot=xy@dd;proj=projected(R,C,dd);ids=np.argmax(proj,axis=1)
+                    err=bound-proj.max(axis=1)
+                    ww=np.exp(-(np.angle(np.exp(1j*(t[None,:]-t[ids,None])))/.45)**2)
+                    delta+=ww*err[:,None]*np.maximum(dot[None,:],0);weight+=ww
+            improved=False
+            for step in (.25,.10,.04):
+                tc=gaussian_filter1d(C+step*.55*shift/len(active),1.4,axis=0)
+                tr=np.clip(gaussian_filter(R+step*.65*delta/np.maximum(weight,1),(1.0,2.2),mode=("nearest","wrap")),.0001,.55)
+                # Taper crown without a hard full-width cap.
+                tr[-1]=.0001
+                v=loss(tr,tc,active)
+                # Do not improve a new view by substantially degrading earlier views.
+                keep=all(metrics(tr,tc,k)>=before[k]-.02 for k in active[:-1])
+                if v<cost-1e-10 and keep:
+                    R,C,cost=tr,tc,v;improved=True;break
+            iters=i+1
+            if not improved:break
+        after={k:metrics(R,C,k) for k in active}
+        ok=all(v>=.90 for v in after.values())
+        review(R,C,active,"step_%02d_%s_overlay.jpg"%(idx+1,n))
+        history.append({"step":idx+1,"added":n,"before":before,"after":after,"iterations":iters,"passed_90":ok,"prior_views_retained":all(after[k]>=before[k]-.02 for k in active[:-1])})
+        A["sequential_geometry"]={"steps":history,"metric":"separated silhouette projection IoU; not full anatomical quality","gate":.90}
+        save()
+        if not ok:
+            # Save the diagnostic for this rejected stage. Do not add any
+            # further source views or generate other anatomical parts.
+            A["blocked_at_view"]=n
+            break
+        accepted.append(n)
+    prev=[metrics(R,C,n) for n in order]
+    A["surface_correction"]={"method":"sequential view fitting from front only with per-view regression and retention gate","accepted_views":accepted,"attempted_views":active,"full_view_fit_complete":len(accepted)==len(order),"independent_parts":"source masks only; head base geometry only"}
+    # Retain even failed stage as an explicitly incomplete head base review.
     # Build the actual closed surface, with independently moving section centers.
     bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
     verts=[(float(C[j,0]+R[j,k]*xy[k,0]),float(C[j,1]+R[j,k]*xy[k,1]),float(z[j])) for j in range(H) for k in range(N)]
@@ -128,7 +197,7 @@ def main():
         uvs.extend([((k/N,0),((k+1)/N,0),(k/N,0)),((k/N,1),(k/N,1),((k+1)/N,1))])
     mesh=bpy.data.meshes.new("Lucia head base closed surface");mesh.from_pydata(verts,[],faces);mesh.update()
     obj=bpy.data.objects.new("Lucia_head_base_ONLY",mesh);bpy.context.collection.objects.link(obj)
-    uv=mesh.uv_layers.new(name="P362 surface projected UV")
+    uv=mesh.uv_layers.new(name="P363 separated skin UV")
     for poly,coords in zip(mesh.polygons,uvs):
         poly.use_smooth=True
         for li,co in zip(poly.loop_indices,coords):uv.data[li].uv=co
@@ -138,7 +207,7 @@ def main():
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
     assert bad==0
     mat=bpy.data.materials.new("Head base clay");mat.diffuse_color=(.63,.48,.40,1);obj.data.materials.append(mat)
-    tex=bpy.data.materials.new("P362 provisional projected appearance");tex.use_nodes=True
+    tex=bpy.data.materials.new("P363 provisional separated skin appearance");tex.use_nodes=True
     nodes=tex.node_tree.nodes;bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.65
     # Project the original images onto the corrected surface rather than
     # stretching the old strip. UV samples use the same calibrated cameras.
@@ -152,11 +221,12 @@ def main():
     Y=np.interp(zz,z,C[:,1])[:,None]-radius*np.cos(u)[None,:]
     accum=np.zeros((T,W,3),np.float32);den=np.zeros((T,W),np.float32)
     for n,a,d,l,r,q,cx,h in views:
+        if n not in active:continue
         aa=math.radians(a);diff=np.angle(np.exp(1j*(u-aa)))
         ids=np.flatnonzero(abs(diff)<math.pi/2)
         sx=cx+h*(X[:,ids]*d[0]+Y[:,ids]*d[1])
         sy=np.broadcast_to(q["top"]+h*(1-zz[:,None]),sx.shape)
-        m=map_coordinates(q["mask"].astype(np.float32),[sy,sx],order=1,mode="constant",cval=0)
+        m=map_coordinates(q["skin_only"].astype(np.float32),[sy,sx],order=1,mode="constant",cval=0)
         w=np.cos(diff[ids])[None,:]**8*np.clip((m-.2)/.7,0,1)
         rgb=np.stack([map_coordinates(q["rgb"][:,:,k].astype(np.float32),[sy,sx],order=1,mode="nearest") for k in range(3)],axis=-1)
         accum[:,ids]+=rgb*w[:,:,None];den[:,ids]+=w
