@@ -1,0 +1,480 @@
+"""P380 experimental full-head assembly from the single existing character sheet.
+All geometry creation, mesh splitting, UV and shape-key work executes in Blender.
+Source evidence, inferred geometry and failed checks remain distinct.
+"""
+import bpy,bmesh,math,os,json,runpy,traceback,subprocess,tempfile
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw,ImageOps
+from scipy import ndimage as ndi
+from scipy.spatial import cKDTree
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+O=Path("work/p380");O.mkdir(parents=True,exist_ok=True)
+P=Path("work/p379");N=Path("work/p360/native")
+A={"revision":"P380","status":"failure","releaseApproved":False,"quality_pass":False,"parts":{},"stages":{},"errors":[]}
+def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
+def stage(name):A["stages"][name]="done";save()
+def material(name,col):
+    m=bpy.data.materials.new(name);m.diffuse_color=(*col,1);m.use_nodes=True
+    p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*col,1);p.inputs["Roughness"].default_value=.65
+    return m
+def mesh(name,verts,faces,mat=None):
+    m=bpy.data.meshes.new(name);m.from_pydata(np.asarray(verts).tolist(),[],faces);m.update()
+    o=bpy.data.objects.new(name,m);bpy.context.collection.objects.link(o)
+    if mat:m.materials.append(mat)
+    for p in m.polygons:p.use_smooth=True
+    return o
+def montage(items,name,cols=4,cell=320):
+    if not items:return
+    im=Image.new("RGB",(cols*cell,math.ceil(len(items)/cols)*(cell+24)),(32,32,35));d=ImageDraw.Draw(im)
+    for i,(p,label) in enumerate(items):
+        p=ImageOps.contain(p.convert("RGB"),(cell-4,cell-4));x=i%cols*cell;y=i//cols*(cell+24)
+        im.paste(p,(x+(cell-p.width)//2,y+(cell-p.height)//2));d.text((x+4,y+cell+3),label,fill="white")
+    im.save(O/name,quality=95)
+def export(name):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in bpy.context.scene.objects:
+        if o.type=="MESH" and o.name.startswith("Character_"):o.select_set(True)
+    bpy.ops.wm.save_as_mainfile(filepath=str((O/(name+".blend")).resolve()),copy=True,compress=True)
+    bpy.ops.export_scene.gltf(filepath=str((O/(name+".glb")).resolve()),export_format="GLB",use_selection=True,export_morph=True,export_animations=True)
+def main():
+    source=P/"anatomical_head_INCOMPLETE.blend";assert source.is_file(),"P379 base export missing"
+    base=json.loads((P/"audit.json").read_text());A["base_geometry_gate"]=base.get("geometry_gate",False);A["base_render_metrics"]=base.get("actual_render_silhouettes",{})
+    bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
+    head=bpy.data.objects.get("Character_head") or bpy.data.objects.get("Character_UNSPLIT_REVIEW");neck=bpy.data.objects.get("Character_neck")
+    assert head and neck,"separated head/neck required"
+    subprocess.run([os.environ["LANDMARK_PYTHON"],"tools/face-reconstruction/p380_detect_actions.py",str(N),str(O)],check=True,timeout=240)
+    D=json.loads((O/"action_source_landmarks.json").read_text())
+    src=runpy.run_path("tools/face-reconstruction/p372_common_input.py",run_name="p380_source")
+    views={}
+    for n,a in src["ANGLES"].items():
+        q=src["prepare"](Image.open(N/("bald_"+n+".png")),"bald")
+        views[n]={"q":q,"a":a,"h":q["bottom"]-q["top"],"cx":float(np.median(q["center"][145:365]))}
+    v=views["front"];h=v["h"];cx=v["cx"];top=v["q"]["top"]
+    lm=np.array(D["bald_front"]["points"],float);target=np.stack(((lm[:,0]-cx)/h,1-(lm[:,1]-top)/h),axis=1)
+    A["input"]={"file":os.environ["FACE_SHEET"],"native_front_size":D["bald_front"]["size"],"source_only":True,"image_generation_api_calls":0}
+    stage("source_measurements")
+    scene=bpy.context.scene;cam=scene.camera
+    scene.render.engine="BLENDER_WORKBENCH";scene.render.resolution_x=scene.render.resolution_y=512;scene.render.resolution_percentage=100
+    scene.view_settings.view_transform="Standard";scene.display.shading.background_type="WORLD";scene.world.color=(.13,.13,.13)
+    def render(name,a=0,e=0,kind="TEXTURE",flat=False,center=(0,0,.5),zoom=1.24):
+        c=Vector(center);aa,ee=math.radians(a),math.radians(e);cam.location=c+Vector((math.sin(aa)*math.cos(ee),-math.cos(aa)*math.cos(ee),math.sin(ee)))*3
+        cam.rotation_euler=(c-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.type="ORTHO";cam.data.ortho_scale=zoom
+        scene.display.shading.light="FLAT" if flat else "STUDIO";scene.display.shading.color_type=kind;scene.display.shading.single_color=(.72,.57,.49)
+        scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.render.image_settings.file_format="PNG" if name.endswith(".png") else "JPEG";scene.render.image_settings.quality=95
+        output=(O/name).resolve()
+        with tempfile.TemporaryDirectory() as td:
+            cp=Path(td)/"view.blend";bpy.ops.wm.save_as_mainfile(filepath=str(cp),copy=True,compress=True)
+            env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE="1",LP_NUM_THREADS="2",OMP_NUM_THREADS="2",MESA_SHADER_CACHE_DISABLE="true")
+            expr="import bpy;bpy.context.scene.render.filepath="+repr(str(output))+";bpy.ops.render.render(write_still=True)"
+            for i in range(3):
+                try:
+                    if output.exists():output.unlink()
+                    r=subprocess.run([bpy.app.binary_path,"-b",str(cp),"-t","2","--python-exit-code","1","--python-expr",expr],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+                    (O/(Path(name).stem+"_render.log")).write_bytes(r.stdout)
+                    if r.returncode==0 and output.is_file():
+                        with Image.open(output) as im:im.verify()
+                        return Image.open(output).copy()
+                except Exception as exc:print("retry",exc,flush=True)
+        raise RuntimeError("render failed: "+name)
+    # Real before/after back comparison and a smooth, small cranial/neck
+    # contour fit. Apply identical height-dependent transform to both rims.
+    def vertices(o):return np.array([tuple(o.matrix_world@v.co) for v in o.data.vertices],float)
+    old={o.name:vertices(o) for o in (head,neck)}
+    vv=np.concatenate(list(old.values()));zz=np.linspace(.02,.98,97)
+    def extrema(z,axis,points):
+        lo=[];hi=[]
+        for y in z:
+            m=abs(points[:,2]-y)<.016;p=points[m]@axis
+            lo.append(float(p.min()) if len(p) else np.nan);hi.append(float(p.max()) if len(p) else np.nan)
+        def fill(x):
+            x=np.array(x);ok=np.isfinite(x);return ndi.gaussian_filter1d(np.interp(z,z[ok],x[ok]),1.5)
+        return fill(lo),fill(hi)
+    def desired(n):
+        v=views[n];q=v["q"];t=(1-zz)*1023;ix=np.arange(1024)
+        l=(q["center"]-q["radius"]-v["cx"])/v["h"];r=(q["center"]+q["radius"]-v["cx"])/v["h"]
+        return np.interp(t,ix,l),np.interp(t,ix,r)
+    fl,fr=desired("front");bl,br=desired("back");tl=(fl-br)/2;tr=(fr-bl)/2
+    l,r=extrema(zz,np.array([1.,0,0]),vv);ratio=np.clip((tr-tl)/np.maximum(r-l,.01),.88,1.12);shift=np.clip((tl+tr-l-r)/2,-.015,.015)
+    def transform(v,strength):
+        z=v[:,2];x=v[:,0];y=v[:,1];rear=np.clip((y+.02)/.20,0,1);rear=rear*rear*(3-2*rear)
+        w=strength*rear;out=v.copy();mid=np.interp(z,zz,(l+r)/2)
+        out[:,0]=x+w*((x-mid)*(np.interp(z,zz,ratio)-1)+np.interp(z,zz,shift))
+        return out
+    def proxy(points):
+        scores={}
+        for n,v in views.items():
+            a=math.radians(v["a"]);axis=np.array([math.cos(a),math.sin(a),0]);a0,b0=extrema(zz,axis,points);c,d=desired(n)
+            scores[n]=float(np.maximum(0,np.minimum(b0,d)-np.maximum(a0,c)).sum()/max(1e-9,(np.maximum(b0,d)-np.minimum(a0,c)).sum()))
+        return scores
+    baseline=proxy(vv);best=0;score=baseline["back"];trials=[]
+    for s in (.2,.4,.6,.8,1.):
+        m=proxy(transform(vv,s));ok=m["back"]>score and all(m[n]>=baseline[n]-.006 for n in m)
+        trials.append({"strength":s,"proxy":m,"accepted":bool(ok)})
+        if ok:best=s;score=m["back"]
+    for o in (head,neck):
+        pts=transform(old[o.name],best);inv=o.matrix_world.inverted()
+        for v,p in zip(o.data.vertices,pts):v.co=inv@Vector(p)
+        o.data.update()
+    A["rear_fit"]={"baseline_proxy":baseline,"selected_strength":best,"trials":trials,"not_actual_render_iou":True}
+    stage("rear_contour")
+    render("bald_before_parts_front.jpg");render("bald_before_parts_back.jpg",180)
+    export("bald_corrected_INCOMPLETE")
+    # Actual surface points from frontal rays. Never count detector-inferred
+    # hidden landmarks as measured depth.
+    headV=vertices(head);headF=[tuple(p.vertices) for p in head.data.polygons]
+    tree=BVHTree.FromPolygons([Vector(x) for x in headV],headF,all_triangles=False)
+    lm3=[];hitflags=[]
+    for x,z in target[:468]:
+        hit,_,_,_=tree.ray_cast(Vector((float(x),-3,float(z))),Vector((0,1,0)),6)
+        if hit is None:hit,_,_,_=tree.find_nearest(Vector((float(x),-.15,float(z))));hitflags.append(False)
+        else:hitflags.append(True)
+        lm3.append(tuple(hit))
+    lm3=np.array(lm3);assert sum(hitflags)>=380
+    # Distinct face sets are cut out of the existing actual skin topology.
+    # All source vertices are retained and shared boundaries are coincident.
+    # These are skin patches, not standalone closed organ volumes.
+    eyeL=[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246]
+    eyeR=[263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466]
+    upperL=[33,246,161,160,159,158,157,173,133];lowerL=[33,7,163,144,145,153,154,155,133]
+    upperR=[263,466,388,387,386,385,384,398,362];lowerR=[263,249,390,373,374,380,381,382,362]
+    lipU=[61,185,40,39,37,0,267,269,270,409,291,308,415,310,311,312,13,82,81,80,191,78]
+    lipD=[61,146,91,181,84,17,314,405,321,375,291,308,324,318,402,317,14,87,178,88,95,78]
+    nose=[1,2,4,5,6,19,94,97,98,327,326,168,195,197,64,294,49,279,48,278,115,344,220,440]
+    region_ids={"lid_upper_L":upperL,"lid_lower_L":lowerL,"lid_upper_R":upperR,"lid_lower_R":lowerR,"lip_upper":lipU,"lip_lower":lipD,"nose":nose}
+    source_ranges={};region_centers={}
+    for k,ids in region_ids.items():
+        pts=lm3[ids];source_ranges[k]={"native_points":lm[ids,:2].tolist(),"native_width_px":float(np.ptp(lm[ids,0])),"native_height_px":float(np.ptp(lm[ids,1])),"depth_inferred":True}
+        region_centers[k]=cKDTree(pts)
+    cent=np.array([headV[list(f)].mean(axis=0) for f in headF]);label=np.full(len(headF),"skin",object)
+    # Limit patch masks to the face, so backside or inner-mouth faces
+    # cannot be selected by an image-plane bounding box alone.
+    thresholds={"lid_upper_L":.014,"lid_lower_L":.014,"lid_upper_R":.014,"lid_lower_R":.014,"lip_upper":.019,"lip_lower":.019,"nose":.027}
+    bestd=np.full(len(cent),np.inf)
+    for k,tree0 in region_centers.items():
+        d=tree0.query(cent)[0]/thresholds[k]
+        ok=(d<1)&(d<bestd)&(cent[:,1]<.035)
+        label[ok]=k;bestd[ok]=d[ok]
+    # Ear skin patches: use measured lateral extent and ear region from
+    # the actual generic head. Boundaries are approximate pending ear trace.
+    for side,sgn in (("L",-1),("R",1)):
+        x=sgn*cent[:,0];z=cent[:,2]
+        ear=(x>np.quantile(abs(headV[:,0]),.90))&(z>target[152,1]+.06)&(z<target[168,1]+.045)&(cent[:,1]>-.035)
+        label[ear]="ear_"+side
+    # Morph displacement is computed on the complete mesh before splitting
+    # so every shared boundary uses precisely the same displacement.
+    stable=[1,4,6,33,133,263,362,168,197,234,454,10]
+    groups={
+      "mouth":sorted(set(lipU+lipD+[13,14,17,0,61,291,78,308,152,199,175,200])),
+      "eyes":sorted(set(eyeL+eyeR)),
+      "brows":[70,63,105,66,107,55,65,52,53,46,336,296,334,293,300,285,295,282,283,276],
+      "cheek":[50,101,205,187,123,116,280,330,425,411,352,345,206,426,216,436]}
+    actions={"joy":"expr_joy","anger":"expr_anger","sadness":"expr_sadness","fun":"expr_fun","surprise":"expr_surprise","confusion":"expr_confusion","shy":"expr_shy","resolve":"expr_resolve",**{k:"viseme_"+k for k in "AIUEO"}}
+    def align(a):
+        # Fit a 2D similarity from relatively stable points. No full face
+        # affine warp that would erase the desired facial movement.
+        x=a[stable,:2];y=lm[stable,:2];xm=x.mean(axis=0);ym=y.mean(axis=0)
+        u,s,vt=np.linalg.svd((x-xm).T@(y-ym));r=u@vt
+        if np.linalg.det(r)<0:u[:,-1]*=-1;r=u@vt
+        scale=float(np.sum(s)/max(1e-9,np.sum((x-xm)**2)))
+        return (a[:,:2]-xm)@r*scale+ym,float(np.sqrt(np.mean(np.sum(((x-xm)@r*scale+ym-y)**2,axis=1))))
+    morphs={};action_records={}
+    allids=sorted(set(sum(groups.values(),[])))
+    for name,cell in actions.items():
+        if not D.get(cell,{}).get("detected"):
+            action_records[name]={"passed":False,"reason":"source landmark detection failed"};continue
+        a=np.array(D[cell]["points"]);aligned,err=align(a)
+        delta=(aligned-lm[:,:2])/h;delta[:,1]*=-1
+        use=groups["mouth"] if name in "AIUEO" and len(name)==1 else allids
+        # Use smooth compact local transfer, preserving the skull and seam.
+        pts=lm3[use];d=delta[use];mag=np.linalg.norm(d,axis=1);d*=np.minimum(1,.10/np.maximum(mag,1e-8))[:,None]
+        ds,ids=cKDTree(pts).query(headV,k=min(12,len(pts)));weights=np.exp(-.5*(ds/.028)**2)
+        move=np.sum(d[ids]*weights[:,:,None],axis=1)/np.maximum(weights.sum(axis=1),.25)[:,None]
+        disp=np.zeros_like(headV);disp[:,0]=move[:,0];disp[:,2]=move[:,1]
+        # An inferred jaw recession for opening, only around lower mouth.
+        gap=(aligned[14,1]-aligned[13,1]-(lm[14,1]-lm[13,1]))/h
+        if gap>0:
+            lower=np.exp(-((headV[:,0]-lm3[152,0])/.10)**2-((headV[:,2]-lm3[152,2])/.065)**2-((headV[:,1]-lm3[152,1])/.09)**2)
+            disp[:,1]+=.16*gap*lower
+        # Protect the fixed cervical interface.
+        seam=base["head_neck"].get("seam_z",.12);w=np.clip((headV[:,2]-seam)/.07,0,1);disp*=w[:,None]
+        maximum=float(np.max(np.linalg.norm(disp,axis=1)));valid=bool(maximum>.0005 and np.isfinite(disp).all() and err/h<.10)
+        action_records[name]={"source_cell":cell,"stable_alignment_error_native_px":err,"max_displacement":maximum,"passed":valid,"source_depth_inferred":True}
+        if valid:morphs[name]=disp
+    # Blink from the measured eyelid curves; keep corners anchored.
+    for side,upper,lower in (("L",upperL,lowerL),("R",upperR,lowerR)):
+        ids=upper+lower;pts=lm3[ids];mid=(lm3[upper]+lm3[lower])/2
+        delta=np.concatenate((mid-lm3[upper],mid-lm3[lower]),axis=0)
+        ds,ix=cKDTree(pts).query(headV,k=6);w=np.exp(-.5*(ds/.013)**2)
+        disp=np.sum(delta[ix]*w[:,:,None],axis=1)/np.maximum(w.sum(axis=1),.3)[:,None]
+        morphs["blink_"+side]=disp;action_records["blink_"+side]={"passed":bool(np.max(abs(disp))>.0001),"source":"neutral lid closure approximation"}
+    oldmat=list(head.data.materials);uv=head.data.uv_layers.active
+    uvdata=[tuple(x.uv) for x in uv.data] if uv else None
+    mats=[p.material_index for p in head.data.polygons]
+    loopids=[list(p.loop_indices) for p in head.data.polygons]
+    pieces={};part_items=[]
+    # No overlapping duplicate facial patches: each original polygon is
+    # assigned exactly once, and all morphs share original vertex indices.
+    for k in ("skin",*region_ids,"ear_L","ear_R"):
+        fs=np.flatnonzero(label==k)
+        if not len(fs):
+            A["parts"][k]={"passed":False,"reason":"no assigned surface faces"};continue
+        ids=sorted(set(i for j in fs for i in headF[j]));mapping={i:j for j,i in enumerate(ids)}
+        faces=[tuple(mapping[i] for i in headF[j]) for j in fs]
+        ob=mesh("Character_"+k,headV[ids],faces)
+        for m in oldmat:ob.data.materials.append(m)
+        nu=ob.data.uv_layers.new(name="Original skin UV") if uvdata else None
+        for p,j in zip(ob.data.polygons,fs):
+            p.material_index=mats[j]
+            if nu:
+                for li,oi in zip(p.loop_indices,loopids[j]):nu.data[li].uv=uvdata[oi]
+        ob.shape_key_add(name="Basis")
+        for name,disp in morphs.items():
+            kb=ob.shape_key_add(name=name)
+            for i,p in enumerate(kb.data):p.co=Vector(headV[ids[i]]+disp[ids[i]])
+        pieces[k]=(ob,ids)
+        A["parts"][k]={"vertices":len(ids),"faces":int(len(fs)),"bbox":np.ptp(headV[ids],axis=0).tolist(),"source_dimensions":source_ranges.get(k),"type":"independent open skin topology patch","passed":bool(len(fs)>=3)}
+    bpy.data.objects.remove(head,do_unlink=True)
+    # Verify every seam, including each morph, using exact shared indices.
+    seen={};gap=0.;morphgap=0.;shared=0
+    for k,(ob,ids) in pieces.items():
+        for j,i in enumerate(ids):
+            if i in seen:
+                other,oi=seen[i];gap=max(gap,(ob.data.vertices[j].co-other.data.vertices[oi].co).length);shared+=1
+                for name in morphs:
+                    morphgap=max(morphgap,(ob.data.shape_keys.key_blocks[name].data[j].co-other.data.shape_keys.key_blocks[name].data[oi].co).length)
+            else:seen[i]=(ob,j)
+    A["patch_assy"]={"original_faces":len(headF),"assigned_faces":int(sum(v["faces"] for v in A["parts"].values() if "faces" in v)),"shared_vertex_checks":shared,"neutral_max_gap":gap,"morph_max_gap":morphgap,"passed":bool(gap<1e-6 and morphgap<1e-6 and shared>0)}
+    A["actions"]=action_records;stage("independent_skin_patches")
+    # Inner mouth, teeth and tongue are inferred from native lip aperture,
+    # not a second painted mouth over the original face.
+    lipc=lm3[[13,14]].mean(axis=0);mouthw=float(abs(target[291,0]-target[61,0]));mouthh=max(.008,float(abs(target[14,1]-target[13,1])))
+    oral=material("Oral mucosa",(.12,.027,.034));tooth=material("Tooth enamel",(.86,.81,.70));tongue=material("Tongue",(.42,.12,.15))
+    def sphere(name,center,scale,mat):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,location=tuple(center));o=bpy.context.object;o.name=name;o.scale=scale
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(mat)
+        for p in o.data.polygons:p.use_smooth=True
+        return o
+    cavity=sphere("Character_oral_cavity",(lipc[0],lipc[1]+.033,lipc[2]),(mouthw*.47,.038,max(.014,mouthh*.90)),oral)
+    # Two arches, each with separate teeth within the oral cavity.
+    # Depth, teeth count visible and occlusion cannot be verified in the
+    # low-resolution source, so mark as inferred and review-only.
+    teeth=[]
+    for row,sgn in (("upper",1),("lower",-1)):
+        for i in range(8):
+            u=(i-3.5)/4.;x=lipc[0]+u*mouthw*.43;y=lipc[1]+.015+.018*u*u;z=lipc[2]+sgn*.010
+            o=sphere("Character_teeth_"+row+"_"+str(i+1),(x,y,z),(mouthw*.053,.008,.010 if row=="upper" else .007),tooth);teeth.append(o)
+    t=sphere("Character_tongue",(lipc[0],lipc[1]+.030,lipc[2]-.010),(mouthw*.30,.024,.009),tongue)
+    for ob in [cavity,t]+[o for o in teeth if "_lower_" in o.name]:
+        ob.shape_key_add(name="Basis")
+        for name,disp in morphs.items():
+            kb=ob.shape_key_add(name=name);dy=float(np.mean(disp[cKDTree(headV).query(lm3[[14,17,152]],k=4)[1],2]))
+            for p,vv0 in zip(kb.data,ob.data.vertices):p.co=vv0.co+Vector((0,0,dy*(.5 if ob==cavity else 1.)))
+    A["parts"]["oral_cavity"]={"passed":True,"type":"inferred interior","native_mouth_width_px":mouthw*h,"native_opening_height_px":mouthh*h}
+    A["parts"]["teeth"]={"passed":True,"count":len(teeth),"type":"provisional dental arches, not verified against source"}
+    A["parts"]["tongue"]={"passed":True,"type":"inferred interior"}
+    # Brows and lashes are separate slender curves fitted to actual
+    # surface landmarks. Convert to mesh for GLB export.
+    browmat=material("Brow hair",(.075,.047,.035));lashmat=material("Lashes",(.026,.020,.018))
+    def strand(name,pts,radii,mat):
+        curve=bpy.data.curves.new(name,"CURVE");curve.dimensions="3D";curve.resolution_u=8;curve.bevel_depth=.001;curve.bevel_resolution=2
+        sp=curve.splines.new("POLY");sp.points.add(len(pts)-1)
+        for p,v,r in zip(sp.points,pts,radii):p.co=(*v,1);p.radius=float(r)
+        ob=bpy.data.objects.new(name,curve);scene.collection.objects.link(ob);curve.materials.append(mat)
+        bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.convert(target="MESH")
+        ob=bpy.context.object
+        # Transfer face displacement to each new attachment vertex.
+        v=np.array([tuple(x.co) for x in ob.data.vertices]);ds,ix=cKDTree(headV).query(v,k=4);w=1/np.maximum(ds,1e-5);w/=w.sum(axis=1,keepdims=True)
+        ob.shape_key_add(name="Basis")
+        for name,disp in morphs.items():
+            kb=ob.shape_key_add(name=name);mv=np.sum(disp[ix]*w[:,:,None],axis=1)
+            for p,b,d in zip(kb.data,v,mv):p.co=Vector(b+d)
+        return ob
+    for side,brows,upper in (("L",[70,63,105,66,107],upperL),("R",[300,293,334,296,336],upperR)):
+        p=lm3[brows].copy();p[:,1]-=.0018;ob=strand("Character_brow_"+side,p,[.3,1.6,2.2,1.4,.25],browmat)
+        A["parts"]["brow_"+side]={"passed":True,"vertices":len(ob.data.vertices),"type":"source landmark curve, not individual hairs"}
+        p=lm3[upper].copy();p[:,1]-=.0015;ob=strand("Character_lash_"+side,p,[.25]+[.85]*(len(p)-2)+[.25],lashmat)
+        A["parts"]["lash_"+side]={"passed":True,"vertices":len(ob.data.vertices),"type":"source landmark curve, not individual lashes"}
+    stage("oral_brows_lashes")
+    # Save actual facial assembly before the independent hair stage.
+    export("face_parts_INCOMPLETE")
+    render("face_parts_front.jpg");render("face_parts_side.jpg",90)
+    # Hair: carve a volumetric silhouette hull from the original multi-view
+    # hair crops, with head geometry excluded from the interior. Use the
+    # two reliable face-aligned views, and additional views when registered.
+    hairdata=[]
+    for n,a in src["ANGLES"].items():
+        im=Image.open(N/("hair_"+n+".png")).convert("RGB");q=src["prepare"](im,"hair");bw=v0=views[n]
+        # Skin landmark-based similarity if a reliable face is visible.
+        key="hair_"+n;bkey="bald_"+n
+        if D.get(key,{}).get("detected") and D.get(bkey,{}).get("detected"):
+            aa=np.array(D[key]["points"]);bb=np.array(D[bkey]["points"])
+            si=[1,4,6,33,133,263,362,168,197,234,454]
+            xa=aa[si,:2];xb=bb[si,:2];centerA=xa.mean(axis=0);centerB=xb.mean(axis=0)
+            sc=float(np.sqrt(np.sum((xb-centerB)**2)/max(1e-8,np.sum((xa-centerA)**2))))
+            off=centerB-centerA*sc
+            err=float(np.sqrt(np.mean(np.sum((xa*sc+off-xb)**2,axis=1)))/v0["h"])
+            if not .2<sc<2.5 or err>.10:continue
+            reg="face landmarks"
+        else:
+            # Back/profile registration is uncertain. Match silhouette
+            # width around cranial level; do not treat hair height as skin height.
+            qh=q["bottom"]-q["top"];sc=v0["h"]/max(1,qh)*1.12
+            hc=float(np.median(q["center"][145:365]));off=np.array([v0["cx"]-hc*sc,v0["q"]["top"]-q["top"]*sc-.07*v0["h"]])
+            err=None;reg="estimated silhouette registration"
+        raw=np.array(im);m=q["mask"].copy()
+        # Exclude shoulder/armor band; long hair below this band is not
+        # recoverable from these crops without additional segmentation.
+        m[int(im.height*.84):]=False
+        hairdata.append({"name":n,"angle":a,"rgb":raw,"mask":m,"scale":sc,"offset":off,"registration":reg,"error":err})
+    assert len(hairdata)>=3,"not enough hair source views"
+    from skimage.measure import marching_cubes
+    step=.009;gx=np.arange(-.50,.501,step);gy=np.arange(-.55,.551,step);gz=np.arange(.14,1.26,step)
+    X,Y,Z=np.meshgrid(gx,gy,gz,indexing="ij");occupancy=np.ones(X.shape,bool)
+    # Register each original hair silhouette to the bald head coordinates.
+    for hd in hairdata:
+        v0=views[hd["name"]];ang=math.radians(hd["angle"]);u=X*math.cos(ang)+Y*math.sin(ang)
+        sx=(v0["cx"]+u*v0["h"]-hd["offset"][0])/hd["scale"]
+        sy=(v0["q"]["top"]+(1-Z)*v0["h"]-hd["offset"][1])/hd["scale"]
+        m=ndi.map_coordinates(hd["mask"].astype(np.uint8),[sy,sx],order=0,mode="constant",cval=0)>0
+        occupancy&=m
+    # Remove everything below the hairline on the front and remove the
+    # interior scalp volume using the fitted head's actual cross sections.
+    crownZ=float(target[10,1]);forehead=crownZ+.045
+    frontgate=(Y<-.055)&(Z<forehead)
+    occupancy&=~frontgate
+    # A radial skin approximation is used only to carve out the hair's
+    # internal volume; actual surface is the multi-view silhouette hull.
+    inner=np.zeros_like(occupancy)
+    for j,z in enumerate(gz):
+        sel=abs(headV[:,2]-z)<.022
+        if sel.sum()<8:continue
+        p=headV[sel];mid=(p.min(axis=0)+p.max(axis=0))/2;rad=np.maximum((p.max(axis=0)-p.min(axis=0))/2-.007,.008)
+        inner[:,:,j]=((X[:,:,j]-mid[0])/rad[0])**2+((Y[:,:,j]-mid[1])/rad[1])**2<1
+    occupancy&=~inner
+    occupancy=ndi.binary_closing(occupancy,iterations=1)
+    lab,count=ndi.label(occupancy);counts=np.bincount(lab.ravel());counts[0]=0
+    if counts.max()<100:raise RuntimeError("hair hull empty after source constraints")
+    keep=np.flatnonzero(counts>=max(100,counts.max()*.025));occupancy=np.isin(lab,keep)
+    field=ndi.gaussian_filter(occupancy.astype(np.float32),.85)
+    hv,hf,_,_=marching_cubes(field,level=.40,spacing=(step,step,step));hv+=np.array([gx[0],gy[0],gz[0]])
+    hmat=material("Hair projected source",(.28,.22,.18));hair=mesh("Character_hair",hv,hf.tolist(),hmat)
+    bm=bmesh.new();bm.from_mesh(hair.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(hair.data);bm.free()
+    # Color from original images, weighted by view direction. Vertex
+    # colors are retained in GLB; no texture synthesized by an image API.
+    hv=np.array([tuple(x.co) for x in hair.data.vertices]);norm=np.array([tuple(x.normal) for x in hair.data.vertices])
+    acc=np.zeros((len(hv),3));den=np.zeros(len(hv))
+    for hd in hairdata:
+        v0=views[hd["name"]];ang=math.radians(hd["angle"]);axis=np.array([math.cos(ang),math.sin(ang),0]);out=np.array([math.sin(ang),-math.cos(ang),0])
+        sx=(v0["cx"]+(hv@axis)*v0["h"]-hd["offset"][0])/hd["scale"];sy=(v0["q"]["top"]+(1-hv[:,2])*v0["h"]-hd["offset"][1])/hd["scale"]
+        mask=ndi.map_coordinates(hd["mask"].astype(float),[sy,sx],order=1,mode="constant",cval=0)
+        w=np.maximum(0,norm@out)**5*mask**4
+        for ch in range(3):acc[:,ch]+=w*ndi.map_coordinates(hd["rgb"][:,:,ch].astype(float),[sy,sx],order=1,mode="nearest")
+        den+=w
+    fallback=np.median(hairdata[0]["rgb"][hairdata[0]["mask"]],axis=0)
+    col=np.tile(fallback,(len(hv),1)).astype(float);ok=den>1e-7;col[ok]=acc[ok]/den[ok,None];col/=255
+    ca=hair.data.color_attributes.new(name="HairOriginalColor",type="FLOAT_COLOR",domain="POINT")
+    for a,c in zip(ca.data,col):
+        linear=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4);a.color=(*linear,1)
+    nodes=hmat.node_tree.nodes;vc=nodes.new("ShaderNodeVertexColor");vc.layer_name=ca.name;hmat.node_tree.links.new(vc.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
+    # Hair motion is an independent shape-key test, not a validated physics rig.
+    hair.shape_key_add(name="Basis")
+    for k,sign in (("hair_sway_L",-1),("hair_sway_R",1)):
+        kb=hair.shape_key_add(name=k)
+        for p,vv0 in zip(kb.data,hv):
+            w=float(np.clip((.80-vv0[2])/.45,0,1))**2;p.co=Vector(vv0+np.array([sign*.025*w,0,0]))
+    A["parts"]["hair"]={"passed":True,"vertices":len(hv),"faces":len(hf),"observed_color_fraction":float(ok.mean()),"source_views":[{k:v for k,v in d.items() if k in ("name","registration","error")} for d in hairdata],"type":"volumetric silhouette hull with source colors; strand detail and long hair not validated","sway_test":True}
+    stage("hair")
+    # Actual source comparison and render montage. Hair uses Workbench
+    # vertex color view for a separate check; GLB carries material colors.
+    export("complete_candidate_INCOMPLETE")
+    items=[]
+    for n,a,e in (("front",0,0),("left45",45,0),("left90",90,0),("back",180,0),("right90",270,0),("right45",315,0),("top",0,89),("bottom",0,-89)):
+        items.append((render("complete_"+n+".jpg",a,e),n))
+        montage(items,"complete_texture_review.jpg")
+    # Hair-only review from all angles.
+    hidden=[]
+    for ob in scene.objects:
+        if ob.type=="MESH" and ob!=hair:hidden.append(ob);ob.hide_render=True
+    hi=[]
+    for n,a in (("front",0),("left45",45),("left90",90),("back",180),("right90",270)):
+        hi.append((render("hair_only_"+n+".jpg",a,kind="VERTEX"),n))
+        montage(hi,"hair_review.jpg",cols=3)
+    for ob in hidden:ob.hide_render=False
+    # Bald neutral render with hair hidden, source overlay and measured IoU.
+    hair.hide_render=True;over=[];metrics={}
+    white=material("Diagnostic white",(1,1,1));saved={}
+    for n,v0 in views.items():
+        a=v0["a"];k=1.24*v0["h"]/512;tr=(k,0,v0["cx"]-k*256,0,k,v0["q"]["top"]+v0["h"]/2-k*256)
+        ref=Image.open(N/("bald_"+n+".png")).convert("RGB").transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.BICUBIC)
+        got=render("bald_final_"+n+".jpg",a,flat=True)
+        over.extend([(ref,n+" original"),(got,n+" actual"),(Image.blend(ref,got,.25),"25% model"),(Image.blend(ref,got,.5),"50% model"),(Image.blend(ref,got,.75),"75% model")]);montage(over,"transparent_bald_review.jpg",cols=5,cell=300)
+        saved={}
+        for ob in scene.objects:
+            if ob.type=="MESH" and not ob.hide_render:
+                saved[ob.name]=list(ob.data.materials)
+                for i in range(len(ob.data.materials)):ob.data.materials[i]=white
+        scene.world.color=(0,0,0)
+        # render sets background mode, not world color.
+        mi=render("mask_"+n+".png",a,kind="MATERIAL",flat=True)
+        scene.world.color=(.13,.13,.13)
+        for name,ms in saved.items():
+            ob=bpy.data.objects[name]
+            for i,m in enumerate(ms):ob.data.materials[i]=m
+        mask=np.asarray(mi.convert("RGB")).max(axis=2)>127
+        tgt=np.asarray(Image.fromarray(v0["q"]["mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
+        metrics[n]={"iou":float((mask&tgt).sum()/max(1,(mask|tgt).sum()))}
+    A["actual_bald_silhouettes"]=metrics;stage("neutral_renders")
+    # Every detected action is rendered and exported as an actual shape-key
+    # animation clip, not a source image or a label-only placeholder.
+    animobs=[ob for ob in scene.objects if ob.type=="MESH" and ob.data.shape_keys and ob!=hair]
+    action_review=[]
+    for name in actions:
+        if name not in morphs:continue
+        for ob in animobs:
+            kb=ob.data.shape_keys.key_blocks.get(name)
+            if kb:kb.value=1.
+        pic=render("action_"+name+".jpg",center=(0,-.02,.60),zoom=.86)
+        original=Image.open(N/(actions[name]+".png")).convert("RGB")
+        action_review.extend([(original,name+" source"),(pic,name+" actual morph")]);montage(action_review,"expression_viseme_review.jpg",cols=4,cell=280)
+        for ob in animobs:
+            kb=ob.data.shape_keys.key_blocks.get(name)
+            if kb:kb.value=0.
+    for name in ("blink_L","blink_R"):
+        for ob in animobs:
+            kb=ob.data.shape_keys.key_blocks.get(name)
+            if kb:kb.value=1.
+        render(name+".jpg",center=(0,-.02,.66),zoom=.62)
+        for ob in animobs:
+            kb=ob.data.shape_keys.key_blocks.get(name)
+            if kb:kb.value=0.
+    hair.hide_render=False
+    # One preview timeline, with named markers for individual action ranges.
+    # All mesh shape keys remain independently addressable by runtime.
+    frame=1;fps=30;scene.render.fps=fps;clips={}
+    for name in list(morphs)+["hair_sway_L","hair_sway_R"]:
+        clips[name]={"start_frame":frame,"peak_frame":frame+6,"end_frame":frame+12}
+        scene.timeline_markers.new(name,frame=frame)
+        for ob in scene.objects:
+            if ob.type!="MESH" or not ob.data.shape_keys:continue
+            kb=ob.data.shape_keys.key_blocks.get(name)
+            if not kb:continue
+            for f,val in ((frame,0.),(frame+6,1.),(frame+12,0.)):
+                kb.value=val;kb.keyframe_insert(data_path="value",frame=f)
+        frame+=14
+    scene.frame_start=1;scene.frame_end=frame;scene.frame_set(1)
+    A["animation"]={"fps":fps,"clips":clips,"format":"shape keys and preview timeline","voice_sync":"runtime viseme names and timing metadata only; no audio alignment executed"}
+    (O/"viseme_mapping.json").write_text(json.dumps({"visemes":{n:clips[n] for n in "AIUEO" if n in clips},"runtime":"set morph weights from voice phoneme timestamps; no audio provided"},indent=2))
+    export("complete_candidate_INCOMPLETE")
+    stage("animations_exported")
+    A["status"]="review_only";A["quality_pass"]=False
+    A["checks"]={"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":True,"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
+    A["limitations"]=["Open facial skin patches share neutral and morph boundaries; not closed independently sculpted organs.","Eye globe visibility and actual source aperture still require validation.","Hair hull and oral interior are inferred. No strand-level likeness or collision approval.","Source views have uncalibrated relative depth and low native resolution.","Voice synchronization not tested without audio.","No automatic publication of unapproved candidate."]
+    save()
+    # Stage completion is distinct from quality. The workflow must remain
+    # failure/review-only when any required verification is missing.
+    if not all(A["checks"].values()):raise RuntimeError("full pipeline rendered; final quality or required verification incomplete")
+try:main()
+except Exception as exc:
+    A["errors"].append(str(exc));save();traceback.print_exc();raise
