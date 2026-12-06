@@ -58,6 +58,8 @@ def sphere(n,loc,sc,m):
     for p in ob.data.polygons:p.use_smooth=True
     return ob
 def tube(n,points,radii,m,segments=8):
+    if len(points)<2 or len(points)!=len(radii):
+        raise ValueError(f"{n}: invalid strand samples: points={len(points)}, radii={len(radii)}")
     v=[];f=[];points=[Vector(p) for p in points]
     for i,p in enumerate(points):
         t=(points[min(i+1,len(points)-1)]-points[max(0,i-1)]).normalized()
@@ -642,7 +644,7 @@ def main():
         angle=.9+i/95*(2*math.pi-1.8)
         end=hairline(angle)+.015
         pts=[rearpoint(angle+.10*math.sin(math.pi*t),1.94+(end-1.94)*t,.022+.014*math.sin(math.pi*t)) for t in np.linspace(0,1,36)]
-        hair.append(tube("rear_hair_"+str(i),pts,[.005+.021*max(0.,math.sin(math.pi*j/31))**.5 for j in range(32)],hairm[i%4],6))
+        hair.append(tube("rear_hair_"+str(i),pts,[.005+.021*max(0.,math.sin(math.pi*j/max(1,len(pts)-1)))**.5 for j in range(len(pts))],hairm[i%4],6))
     rear=np.array(rearpoint(math.pi,design["bun_center_z"],.065))
     for i in range(3):
         pts=[]
@@ -655,7 +657,7 @@ def main():
         th=math.pi+(i-14.5)*.043
         end=hairline(th)+.012
         pts=[rearpoint(th+.06*math.sin(math.pi*t),min(1.53,end+.36)+(end-min(1.53,end+.36))*t,.023+.012*math.sin(math.pi*t)) for t in np.linspace(0,1,28)]
-        ob=tube("nape_strand_"+str(i),pts,[.003+.012*math.sin(math.pi*j/27)**.6 for j in range(28)],hairm[i%4],6);hair.append(ob);sway.append(ob)
+        ob=tube("nape_strand_"+str(i),pts,[.003+.012*max(0.,math.sin(math.pi*j/27))**.6 for j in range(28)],hairm[i%4],6);hair.append(ob);sway.append(ob)
     # Actual scalp nearest-surface feedback, separated by hair strand. Positive normal clearance.
     for ob in hair:
         cur=getco(ob)
