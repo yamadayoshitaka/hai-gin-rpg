@@ -5,6 +5,7 @@ The hidden surfaces and regional depth remain estimates.
 import bpy,bmesh,math,json
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter1d
 from pathlib import Path
 
 def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
@@ -17,6 +18,8 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
         return PchipInterpolator(stations,np.interp(stations,zz,a),extrapolate=False)
     cx=curve((xmin+xmax)/2);rx=curve(np.maximum(.025,(xmax-xmin)/2))
     fy=curve(front);by=curve(back)
+    # Smooth the broad sagittal surface separately from narrow central facial relief.
+    broad=curve(gaussian_filter1d(front,6.0,mode='nearest'))
     # Create a closed, entirely new six-patch quad control mesh; shared border vertices.
     N=20;verts=[];faces=[];lookup={}
     def vi(key):
@@ -44,9 +47,11 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
     ax=u[:,0]/np.maximum(h,.60);ay=u[:,1]/np.maximum(h,.60)
     X=cx(zk)+rx(zk)*ax
     # Side profile provides sparse sagittal targets. Face shape is broader than an ellipsoid.
-    F=fy(zk);B=by(zk);C=(F+B)/2;R=np.maximum(.04,(B-F)/2)
+    F=fy(zk);B=by(zk);S=broad(zk);C=(S+B)/2;R=np.maximum(.04,(B-S)/2)
     anterior=np.maximum(-ay,0)
-    Y=C+R*(np.maximum(ay,0)-anterior**.70)
+    # Restrict sagittal nose/lip/chin depth to the anterior midline instead of extruding it across cheeks.
+    mid=np.exp(-(ax/.37)**2)*anterior**3
+    Y=C+R*(np.maximum(ay,0)-anterior**1.04)+(F-S)*mid
     # Explicit regional sculpt layers in the anatomical cage, independent of silhouette edges.
     # Gaussian falloffs correspond to broad Grab/Inflate/Draw-like vertex displacements,
     # not simulated interactive brush strokes.
@@ -62,8 +67,8 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
         Y+=layer("zygoma_"+side,ex*1.20,ez-.19,.155,.125,-.052)
         Y+=layer("temple_"+side,ex*1.55,ez+.04,.13,.19,.022)
     nx,nz=lm["nose"];mx,mz=lm["lip"];jx,jz=lm["chin"]
-    Y+=layer("nasal_bridge",nx,nz+.11,.050,.135,-.065)
-    Y+=layer("nasal_tip",nx,nz,.073,.054,-.048)
+    Y+=layer("nasal_bridge",nx,nz+.11,.050,.135,-.035)
+    Y+=layer("nasal_tip",nx,nz,.073,.054,-.020)
     for sign in (-1,1):Y+=layer("nasal_ala_"+str(sign),nx+sign*.066,nz-.018,.037,.033,-.035)
     Y+=layer("philtrum",mx,mz+.055,.038,.046,.012)
     Y+=layer("orbicularis_oris",mx,mz,.155,.068,-.040)

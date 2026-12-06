@@ -15,7 +15,8 @@ def hair_source(o,design):
         # Exclude light skin/background outliers using robust source guide color.
         vals=im[core].astype(float);median=np.median(vals,axis=0);dist=np.linalg.norm(im.astype(float)-median,axis=2)
         limit=max(18.,float(np.percentile(dist[core],80)))
-        safe=core&(dist<=limit)
+        # Preserve the observed dark braid and hair highlights; only reject extreme color outliers.
+        safe=core&(dist<=max(limit*1.55,45.))
         if not safe.any():safe=core
         refs[name]={"im":im,"mask":m,"safe":safe,"median":np.median(im[safe],axis=0)}
     base=np.median([v["median"] for v in refs.values()],axis=0)/255.

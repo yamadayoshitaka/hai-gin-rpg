@@ -396,6 +396,17 @@ def main():
         jp,_,_=render("before_continuous_surface",c);oldpics.append((jp,c["name"]))
     panel(oldpics,O/"before_surface_review.jpg")
 
+    # Initial fairing before silhouette optimization; fixed boundary and bounded displacement.
+    e0=np.array([tuple(e.vertices) for e in head.data.edges],dtype=int)
+    rr0=np.r_[e0[:,0],e0[:,1]];cc0=np.r_[e0[:,1],e0[:,0]]
+    v0=getco(head);v1=v0.copy();ct0=np.bincount(rr0,minlength=len(v0))
+    for _ in range(14):
+        sm=np.zeros_like(v1);np.add.at(sm,rr0,v1[cc0]);lap=sm/np.maximum(ct0[:,None],1)-v1
+        wt=np.clip((v0[:,2]-.025)/.15,0,1)
+        v1+=.38*wt[:,None]*lap
+    disp=v1-v0;disp*=np.minimum(1,.022/np.maximum(np.linalg.norm(disp,axis=1),1e-8))[:,None]
+    putco(head,v0+disp);tree=bvh(head)
+    feedback["continuous_surface"]["bounded_fairing_max_displacement"]=float(np.linalg.norm(disp,axis=1).max())
     # Re-render the refined geometry, rather than judging only its pre-refinement checkpoint.
     pics=[];over=[];final_boundary=[]
     for c in refs:
@@ -443,7 +454,7 @@ def main():
     bp,bo,bm,bmask=actual_overlay("overlay_initial")
     for it in range(1000):
         budget()
-        if overlay_score(bm)[0]>=.90 or time.monotonic()-RUN_STARTED_AT>220:break
+        if overlay_score(bm)[0]>=.90 or time.monotonic()-RUN_STARTED_AT>280:break
         d=overlay_delta(cur,bmask,bm)
         for _ in range(8):d=.25*d+.75*(adj2@d)
         if np.max(np.abs(d))<1e-6 or gain<.012:break
@@ -973,16 +984,26 @@ def main():
             # Broad smooth lobes; the strand pattern belongs in the projected color, not the mesh.
             p=scalp_point_live(theta,z,thick)
             p[2]+=.065*t**3;cv.append(tuple(p))
+    # Ray misses near the crown can create spikes. Smooth the radial shell in both directions,
+    # taper the final rings to the measured crown instead of leaving a raised rim.
+    grid=np.asarray(cv).reshape(R,N,3)
+    center=np.mean(grid[-4:],axis=(0,1));center[2]=float(getco(head)[:,2].max()+.065)
+    for axis in (0,1):
+        grid=ndi.gaussian_filter1d(grid,1.6 if axis==0 else 2.2,axis=axis,mode="nearest" if axis==0 else "wrap")
+    for i in range(R-10,R):
+        w=((i-(R-10))/10)**1.6
+        grid[i]=(1-w)*grid[i]+w*center
+    cv=grid.reshape(-1,3).tolist()
     for i in range(R-1):
         for j in range(N):
             k=i*N+j;l=i*N+(j+1)%N;cf.append((k,l,l+N,k+N))
-    pole=len(cv);cv.append((float(base_center_x[-1]),float(base_center_y[-1]),2.065))
+    pole=len(cv);cv.append(tuple(center))
     for j in range(N):cf.append(((R-1)*N+j,(R-1)*N+(j+1)%N,pole))
     cap=make("hair_volume_crown",cv,cf);cap.data.materials.append(hairm[1]);hair.append(cap)
     for face in cap.data.polygons:face.use_smooth=True
     def lock(name,points,widths,depths,ma,sw=False):
         # Sculpted ribbon with a broad open section, solidified after construction.
-        points=np.asarray(points,float);vv=[];ff=[];n=9
+        points=np.asarray(points,float);points=ndi.gaussian_filter1d(points,2.2,axis=0,mode="nearest");vv=[];ff=[];n=9
         for i,p in enumerate(points):
             tangent=points[min(i+1,len(points)-1)]-points[max(0,i-1)]
             tangent/=max(np.linalg.norm(tangent),1e-9)
@@ -999,6 +1020,7 @@ def main():
         ob=make(name,vv,ff);ob.data.materials.append(ma)
         select(ob);sol=ob.modifiers.new("ribbon thickness","SOLIDIFY");sol.thickness=.008
         bpy.ops.object.modifier_apply(modifier=sol.name)
+        sub=ob.modifiers.new("Continuous lock surface","SUBSURF");sub.levels=1;bpy.ops.object.modifier_apply(modifier=sub.name)
         for face in ob.data.polygons:face.use_smooth=True
         hair.append(ob)
         if sw:sway.append(ob)
@@ -1018,7 +1040,7 @@ def main():
                 # Attach to anterior surface; nearest skull fallback remains explicit.
                 y=surface(x,float(np.clip(z,.05,1.98)))-(.035+.022*math.sin(math.pi*u))
                 pts.append((x,y,z))
-            w=.055+.105*np.sin(math.pi*t)**.55;d=.004+.014*np.sin(math.pi*t)**.7
+            w=.012+.095*np.sin(math.pi*t)**.65;d=.006+.023*np.sin(math.pi*t)**.7
             lock("front_mass_%s_%d"%(side,j),pts,w,d,hairm[j%4])
         # Source front locks curve alongside the cheek and end around the collar.
         for j in range(1):
@@ -1026,9 +1048,11 @@ def main():
             z=hz0-hscale*(74+135*t);x=hx0+hscale*px
             pts=[]
             for u,xx,zz0 in zip(t,x,z):
-                y=surface(xx,max(.055,zz0))-.045 if u<.60 else -.12-.06*np.sin(np.pi*u)
+                # Smooth release from cheek into the hanging lock, rather than an abrupt depth jump.
+                blend=float(np.clip((u-.38)/.40,0,1));blend=blend*blend*(3-2*blend)
+                y=(1-blend)*(surface(xx,max(.055,zz0))-.045)+blend*(-.12-.06*np.sin(np.pi*u))
                 pts.append((xx,y,zz0))
-            lock("face_lock_%s_%d"%(side,j),pts,.006+.036*(1-t)**.65,.004+.016*(1-t)**.7,hairm[j+1],True)
+            lock("face_lock_%s_%d"%(side,j),pts,.004+.049*(1-t)**.75,.004+.020*(1-t)**.7,hairm[j+1],True)
     # A continuous source-guided crown replaces rear sweeps and cylindrical braid geometry.
     # Estimate bun dimensions from the rear hair guide; a solid form carries projected braid color.
     backref=next(c for c in refs if c["name"]=="back")

@@ -26,7 +26,15 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix="",size=4096):
             if q is None or not q.is_file():raise FileNotFoundError("missing 4K working view "+str(q))
             with Image.open(q) as im:
                 if max(im.size)<4096:raise ValueError("working image below 4K "+str(q))
-                color=np.asarray(im.convert("RGB"))
+                color=np.asarray(im.convert("RGB")).copy()
+            if prefix=="bald_":
+                # Preserve conservative illumination normalization from source correction;
+                # restore its low frequency gain on the 4K source rather than discarding it.
+                raw=np.maximum(c["im"].astype(np.float32),12.)
+                gain=np.clip(c["texture_im"].astype(np.float32)/raw,.78,1.28)
+                for channel in range(3):
+                    field=np.asarray(Image.fromarray(gain[:,:,channel],mode="F").resize((color.shape[1],color.shape[0]),Image.Resampling.BILINEAR))
+                    color[:,:,channel]=np.uint8(np.clip(color[:,:,channel]*field,0,255))
         prepared.append((c,m,edge,zb,color,near))
     W=H=int(size);out=np.zeros((H,W,3),np.float32);support=np.zeros((H,W),bool)
     for y0 in range(0,H,16):
@@ -44,7 +52,13 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix="",size=4096):
             visible=(u>=0)&(u<w)&(vv>=0)&(vv<h)&m[j,i]
             dep=pos@c["cam"];vis=np.exp(-np.maximum(0,zb[j,i]-dep)**2/.055**2)
             weight=np.maximum(0,n@c["cam"])**4*visible*vis*np.clip(edge[j,i]/4,0,1)
-            if c["name"]=="front" and prefix=="bald_":weight*=1+5*(abs(pos[:,0])<.30)*(pos[:,1]<-.10)
+            if prefix=="bald_":
+                # Prioritize original frontal facial features; avoid blending contradictory oblique images into eyes/lips.
+                front_region=(abs(pos[:,0])<.34)*(pos[:,1]<-.10)*(pos[:,2]>.55)*(pos[:,2]<1.65)
+                if c["name"]=="front":weight*=1+12*front_region
+                elif c["name"]=="right45":weight*=.35
+            elif prefix=="hair_" and c["name"]=="back":
+                weight*=1+3*(pos[:,1]>.15)
             # Keep real 4K samples; clamp only unsafe edge pixels to observed interior.
             su=np.where(edge[j,i]>1,u,near[1,j,i]);sv=np.where(edge[j,i]>1,vv,near[0,j,i])
             coords=[(sv+.5)*color.shape[0]/h-.5,(su+.5)*color.shape[1]/w-.5]
