@@ -1,0 +1,38 @@
+name: P361 Lucia head base only
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths: ['.github/workflows/p361-head-base.yml', 'tools/face-reconstruction/p361_head_base.py']
+permissions:
+  contents: read
+jobs:
+  head-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil xvfb xauth
+      - name: Sculpt isolated head base in Blender
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p361_head_base.py
+      - name: Validate outputs, not anatomical approval
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p361")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["mesh_generated"] and a["nonmanifold_edges"]==0 and a["status"]=="review_only"
+          assert not a["releaseApproved"] and not a["quality_pass"]
+          for n in ("clay_review.jpg","texture_review.jpg","source_mesh_review.jpg","head_base_INCOMPLETE.blend","head_base_INCOMPLETE.glb"):
+              assert (p/n).stat().st_size>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p361-lucia-head-base-only
+          path: work/p361/
+          retention-days: 14
