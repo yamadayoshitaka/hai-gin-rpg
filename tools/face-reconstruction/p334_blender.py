@@ -602,7 +602,7 @@ def main():
         p=float((bb&ndi.binary_dilation(aa,iterations=1)).sum()/max(1,bb.sum()))
         re=float((aa&ndi.binary_dilation(bb,iterations=1)).sum()/max(1,aa.sum()))
         ef=2*p*re/max(1e-9,p+re)
-        color=float(1-np.mean(abs(src.astype(float)[roi]-dst.astype(float)[roi]))/255.)
+        color=float(np.sum(np.where(alpha[roi],1-np.mean(abs(src.astype(float)[roi]-dst.astype(float)[roi]),axis=1)/255.,0.))/roi.sum())
         visible=float((alpha&roi).sum()/roi.sum())
         return {"score":float(min(color,ef,visible)),"color":color,"edge_f1":ef,"visible":visible,"pixels":int(roi.sum())}
     def capture_stage(tag,refs2,lighting="STUDIO",write=False):
@@ -621,8 +621,9 @@ def main():
             check("FINISHED" in bpy.ops.render.render(write_still=True),"stage textured render failed")
             with Image.open(tmp) as im:rgba=np.asarray(im.convert("RGBA").resize((w,h),Image.Resampling.LANCZOS))
             alpha=rgba[:,:,3]>127
-            # Neutralize background only outside rendered foreground.
-            dst=np.where(alpha[:,:,None],rgba[:,:,:3],c["im"]).astype(np.uint8)
+            # Never copy reference pixels into candidate output. Missing areas remain missing.
+            dst=np.where(alpha[:,:,None],rgba[:,:,:3],np.array([45,45,48],dtype=np.uint8)).astype(np.uint8)
+            Image.fromarray(rgba).save(folder/(c["name"]+"_actual_rgba.png"))
             active=np.zeros((h,w),bool)
             for name,roi in c["roi"].items():
                 roi=np.asarray(roi,bool);active|=roi
@@ -635,7 +636,7 @@ def main():
         for c,dst,alpha,roi in frames:
             src=c["im"];h,w=src.shape[:2]
             diff=np.uint8(np.clip(abs(src.astype(float)-dst.astype(float))*3,0,255))
-            diff[~roi]=0;blend=np.uint8(.5*src+.5*dst)
+            diff[~roi]=0;diff[roi&~alpha]=[255,0,255];blend=np.uint8(.5*src+.5*dst)
             boundary=roi^ndi.binary_erosion(roi);blend[boundary]=[40,240,90]
             for label,im in (("source",src),("render",dst),("overlay",blend),("difference",diff)):
                 p=folder/(c["name"]+"_"+label+".jpg");Image.fromarray(im).resize((w*2,h*2),Image.Resampling.BICUBIC).save(p,quality=95)
@@ -658,7 +659,7 @@ def main():
                         for q,delta in zip(sk.data,change):q.co+=Vector(delta)
                 putco(ob,old)
         bpy.context.view_layer.update()
-    def fit_delta(objs,frames,base,key=None):
+    def fit_delta(objs,frames,base,key=None,mode="flow"):
         # World-space displacement inferred from textured image registration,
         # visibility against all scene meshes. This cannot infer hidden anatomy.
         allworld=[]
@@ -671,7 +672,31 @@ def main():
         for c,dst,alpha,roi in frames:
             sg=rgbgray(c["im"]);dg=rgbgray(dst)
             # Actual renderer -> original source optical flow; background cannot drive vertices.
-            f=optical_flow_tvl1(dg,sg,attachment=10,tightness=.3,num_warp=3,num_iter=8)
+            if mode=="edge":
+                # Nearest observed feature edges in the same fixed camera, including missing regions.
+                se=edge_map(sg,roi);de=edge_map(dg,roi)&alpha
+                f=np.zeros((2,*roi.shape),dtype=float)
+                if se.any() and de.any():
+                    _,nearest=ndi.distance_transform_edt(~se,return_indices=True)
+                    dist,near_render=ndi.distance_transform_edt(~de,return_indices=True)
+                    yy,xx=near_render;weight=np.exp(-dist**2/18.)
+                    f[0]=(nearest[0,yy,xx]-yy)*weight
+                    f[1]=(nearest[1,yy,xx]-xx)*weight
+            elif mode=="silhouette":
+                # Only full-head references have observed silhouette masks.
+                f=np.zeros((2,*roi.shape),dtype=float)
+                if "head" in c["roi"]:
+                    se=c["roi"]["head"]^ndi.binary_erosion(c["roi"]["head"])
+                    de=alpha^ndi.binary_erosion(alpha)
+                    if se.any() and de.any():
+                        _,nearest=ndi.distance_transform_edt(~se,return_indices=True)
+                        dist,nr=ndi.distance_transform_edt(~de,return_indices=True)
+                        yy,xx=nr;weight=np.exp(-dist**2/18.)
+                        f[0]=(nearest[0,yy,xx]-yy)*weight;f[1]=(nearest[1,yy,xx]-xx)*weight
+            elif mode=="fair":
+                f=np.zeros((2,*roi.shape),dtype=float)
+            else:
+                f=optical_flow_tvl1(dg,sg,attachment=10,tightness=.3,num_warp=3,num_iter=8)
             h,w=roi.shape
             u=c["cx"]+c["ppu"]*(scenepts@c["right"]);v=c["top"]+c["ppu"]*(2-scenepts[:,2])-.5
             xx=np.rint(u).astype(int);yy=np.rint(v).astype(int);good=(xx>=0)&(xx<w)&(yy>=0)&(yy<h)
@@ -701,18 +726,24 @@ def main():
         started=time.monotonic();history=[]
         bs,bf=capture_stage(tag,refs2,lighting,True)
         base=snap(objs,key);origin=[v.copy() for v in base];gain=.5;stale=0
+        write_stage(tag+"_before",bf,bs)
+        modes=["flow","edge","fair","reverse_flow","silhouette","reverse_edge"] if smooth else ["flow","edge","reverse_flow","reverse_edge"]
         # Limit wall-clock per stage, and preserve export/review time in the shared budget.
         for it in range(10000):
-            if scorekey(bs)[0]>=.90 or stale>=3 or gain<.04 or time.monotonic()-started>=seconds or time.monotonic()-start>1320:break
-            delta=fit_delta(objs,bf,base,key)
+            if scorekey(bs)[0]>=.90 or stale>=len(modes)*2 or time.monotonic()-started>=seconds or time.monotonic()-start>1320:break
+            mode=modes[stale%len(modes)]
+            direction=-1 if mode.startswith("reverse_") else 1
+            delta=fit_delta(objs,bf,base,key,mode.replace("reverse_",""))
+            delta=[direction*d for d in delta]
+            gain=max(.10,.5*(.55**(stale//len(modes))))
             trial=[]
             for ob,v,o,d in zip(objs,base,origin,delta):
-                if smooth and it==0:
+                if mode=="fair" and key is None:
                     e=np.array([tuple(x.vertices) for x in ob.data.edges],dtype=int)
                     rr=np.r_[e[:,0],e[:,1]];cc=np.r_[e[:,1],e[:,0]]
                     sums=np.zeros_like(v);counts=np.zeros(len(v));np.add.at(sums,rr,v[cc]);np.add.at(counts,rr,1.)
                     lap=sums/np.maximum(counts[:,None],1.)-v
-                    d=d+.6*lap
+                    d=d+1.2*lap
                 # Bound cumulative motion in world units, including scaled eye/teeth objects.
                 M=np.array(ob.matrix_world)[:3,:3];dd=(v+gain*d-o)@M.T
                 dd*=np.minimum(1.,.09/np.maximum(np.linalg.norm(dd,axis=1),1e-9))[:,None]
@@ -722,38 +753,77 @@ def main():
             # Do not trade one region's degradation for another's improvement.
             guard=all(ns[n]["score"]>=q["score"]-.005 and (q["score"]<.90 or ns[n]["score"]>=.90) for n,q in bs.items())
             accept=guard and scorekey(ns)>scorekey(bs)
-            history.append({"iteration":it,"accepted":bool(accept),"before":bs,"candidate":ns})
+            history.append({"iteration":it,"method":mode,"gain":gain,"accepted":bool(accept),"before":bs,"candidate":ns})
             if accept:
-                base=trial;bs,bf=ns,nf;stale=0;gain=min(.7,gain*1.08);write_stage(tag,bf,bs)
+                base=trial;bs,bf=ns,nf;stale=0;write_stage(tag,bf,bs)
             else:
-                restore(objs,base,key);stale+=1;gain*=.5
+                restore(objs,base,key);stale+=1
             stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":history,"registration":[c["registration"] for c in refs2],"metric":"minimum RGB similarity, local edge F1 and visible coverage; not 3D ground truth"}
             (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
-        restore(objs,base,key);write_stage(tag,bf,bs)
+        restore(objs,base,key);bs,bf=capture_stage(tag,refs2,lighting,True)
         stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":history,"registration":[c["registration"] for c in refs2],"metric":"minimum RGB similarity, local edge F1 and visible coverage; not 3D ground truth"}
         (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
         return bs
+    def local_uv_residual(im,frames):
+        # Map visible rendered pixel residuals back to texture coordinates, not to reference image.
+        W,H=map(int,im.size);resolution=256
+        sums=np.zeros((resolution,resolution,3),dtype=np.float32);count=np.zeros((resolution,resolution),dtype=np.float32)
+        objects=[]
+        for ob in bpy.context.scene.objects:
+            if ob.type!="MESH" or ob.hide_render or ob.hide_get() or not ob.data.uv_layers.active:continue
+            if not any(m and m.use_nodes and any(n.type=="TEX_IMAGE" and n.image==im for n in m.node_tree.nodes) for m in ob.data.materials):continue
+            me=ob.data;uv=me.uv_layers.active.data
+            li=np.empty(len(me.loops),dtype=np.int32);me.loops.foreach_get("vertex_index",li)
+            coords=np.empty(len(uv)*2,dtype=np.float32);uv.foreach_get("uv",coords);coords=coords.reshape(-1,2)
+            M=np.array(ob.matrix_world);v=getco(ob)@M[:3,:3].T+M[:3,3]
+            objects.append((v,li,coords))
+        if not objects:return np.zeros((H,W,3),dtype=np.float32)
+        allworld=np.concatenate([q[0] for q in objects],axis=0)
+        for c,dst,alpha,roi in frames:
+            h,w=roi.shape
+            x=np.rint(c["cx"]+c["ppu"]*(allworld@c["right"])).astype(int)
+            y=np.rint(c["top"]+c["ppu"]*(2-allworld[:,2])-.5).astype(int)
+            good=(x>=0)&(x<w)&(y>=0)&(y<h);zb=np.full((h,w),-np.inf)
+            np.maximum.at(zb,(y[good],x[good]),allworld[good]@c["cam"]);zb=ndi.maximum_filter(zb,size=3)
+            for v,li,coords in objects:
+                x=np.rint(c["cx"]+c["ppu"]*(v@c["right"])).astype(int);y=np.rint(c["top"]+c["ppu"]*(2-v[:,2])-.5).astype(int)
+                good=(x>=0)&(x<w)&(y>=0)&(y<h);x=x.clip(0,w-1);y=y.clip(0,h-1)
+                good &= roi[y,x]&alpha[y,x]&(v@c["cam"]>=zb[y,x]-.045)
+                valid=good[li];ids=li[valid];q=coords[valid]
+                u=np.floor((q[:,0]%1)*resolution).astype(int).clip(0,resolution-1);vv=np.floor(q[:,1]*resolution).astype(int).clip(0,resolution-1)
+                residual=(c["im"][y[ids],x[ids]].astype(float)-dst[y[ids],x[ids]].astype(float))/255.
+                np.add.at(sums,(vv,u),residual);np.add.at(count,(vv,u),1.)
+        den=ndi.gaussian_filter(count,2,mode=("nearest","wrap"))
+        sm=np.stack([ndi.gaussian_filter(sums[:,:,j],2,mode=("nearest","wrap")) for j in range(3)],axis=-1)
+        correction=sm/np.maximum(den[:,:,None],.05)
+        return np.stack([np.asarray(Image.fromarray(correction[:,:,j].astype(np.float32)).resize((W,H),Image.Resampling.BILINEAR)) for j in range(3)],axis=-1)
     def texture_fit(tag,refs2,im,seconds=50):
         t0=time.monotonic();bs,bf=capture_stage(tag,refs2,"FLAT",True);hist=[]
         pix=np.empty(len(im.pixels),dtype=np.float32);im.pixels.foreach_get(pix);base=pix.reshape(-1,4).copy()
-        gain=.25
+        gain=.25;stale=0;write_stage(tag+"_before",bf,bs)
         for it in range(10000):
-            if scorekey(bs)[0]>=.90 or gain<.04 or time.monotonic()-t0>seconds or time.monotonic()-start>1320:break
+            if scorekey(bs)[0]>=.90 or stale>=6 or time.monotonic()-t0>seconds or time.monotonic()-start>1320:break
             diffs=[]
             for c,dst,alpha,roi in bf:
                 valid=roi&alpha
                 if valid.any():diffs.append(np.median(c["im"][valid].astype(float)-dst[valid].astype(float),axis=0)/255.)
             if not diffs:break
-            delta=np.clip(np.median(diffs,axis=0)*gain,-.025,.025)
+            mode=("local_uv","global_color","reverse_local")[stale%3]
+            gain=.25*(.5**(stale//3))
+            if mode=="global_color":
+                delta=np.clip(np.median(diffs,axis=0)*gain,-.025,.025)
+            else:
+                delta=local_uv_residual(im,bf).reshape(-1,3)
+                delta=np.clip(delta*gain*(-1 if mode=="reverse_local" else 1),-.045,.045)
             trial=base.copy();trial[:,:3]=np.clip(trial[:,:3]+delta,0,1);im.pixels.foreach_set(trial.ravel());im.update()
             ns,nf=capture_stage(tag,refs2,"FLAT")
             accept=scorekey(ns)>scorekey(bs) and all(ns[n]["score"]>=q["score"]-.005 and (q["score"]<.90 or ns[n]["score"]>=.90) for n,q in bs.items())
-            hist.append({"iteration":it,"accepted":bool(accept),"before":bs,"candidate":ns})
-            if accept:base=trial;bs,bf=ns,nf;write_stage(tag,bf,bs)
-            else:im.pixels.foreach_set(base.ravel());im.update();gain*=.5
+            hist.append({"iteration":it,"method":mode,"accepted":bool(accept),"before":bs,"candidate":ns})
+            if accept:base=trial;bs,bf=ns,nf;stale=0;write_stage(tag,bf,bs)
+            else:im.pixels.foreach_set(base.ravel());im.update();stale+=1
         im.pixels.foreach_set(base.ravel());im.update();im.pack()
-        write_stage(tag,bf,bs)
-        stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":hist,"registration":[c["registration"] for c in refs2],"metric":"fixed source RGB and edge score; global color correction only"}
+        bs,bf=capture_stage(tag,refs2,"FLAT",True)
+        stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":hist,"registration":[c["registration"] for c in refs2],"metric":"fixed source RGB and edge score; local UV residual and global color candidates"}
         (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
     # Independent facial regions, with original image coordinate anchors.
     headrefs=[original_ref(c) for c in refs]
@@ -1158,7 +1228,11 @@ def main():
             reg["combination_tests"].append({"expression":e,"vowel":vowel,"finite":bool(np.isfinite(vv).all()),"max_displacement":float(np.linalg.norm(vv-coords,axis=1).max())})
     (O/"regression.json").write_text(json.dumps(reg,indent=2))
     checkpoint_feedback()
-    pose([]);sc.display.shading.light="STUDIO";sc.display.shading.color_type="TEXTURE"
+    pose([])
+    final_scores,final_frames=capture_stage("09_final_assembly",haircases,"STUDIO",True)
+    stage_results["09_final_assembly"]={"scores":final_scores,"worst_score":scorekey(final_scores)[0],"pass_90":scorekey(final_scores)[0]>=.90,"history":[],"registration":[c["registration"] for c in haircases],"metric":"final neutral hair-region image recheck"}
+    (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
+    sc.display.shading.light="STUDIO";sc.display.shading.color_type="TEXTURE"
     def portrait(tag,c):
         budget();sc.render.resolution_x=512;sc.render.resolution_y=512
         target=np.array([0.,0.,.98]);cam.data.ortho_scale=2.65;cam.location=Vector(target+c["cam"]*6);cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
@@ -1221,7 +1295,7 @@ def main():
     a["full_glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest(),"meshes":len(objs),"actions":len(bpy.data.actions)}
     a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":metrics["final_roughness"]<metrics["initial_roughness"],"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==5*(len(keys)-5) and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
     a["stage_image_regression"]={k:{"score":v["worst_score"],"pass_90":v["pass_90"]} for k,v in stage_results.items()}
-    a["quality_gates"]["textured_all_stage_90"]=len(stage_results)>=18 and all(v["pass_90"] for v in stage_results.values())
+    a["quality_gates"]["textured_all_stage_90"]=len(stage_results)>=19 and all(v["pass_90"] for v in stage_results.values())
     a.update(status="full_candidate_quality_incomplete",processing_complete=True,quality_pass=all(a["quality_gates"].values()),releaseApproved=False,downstream_blocked=False)
     save()
     print("P334 full candidate exported; quality gates",a["quality_gates"],flush=True)
