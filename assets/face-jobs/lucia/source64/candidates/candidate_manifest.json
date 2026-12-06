@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "character": "lucia",
+  "template": "P335/source64",
+  "status": "candidate_only",
+  "native_cell_minimum": 512,
+  "complete_64": false,
+  "releaseApproved": false,
+  "images": [
+    {
+      "name": "front_views.webp",
+      "git_blob": "11882ee24052299f8da9934e6055bfb16daff695",
+      "sha256": "6fd33368f699b55c917fec6ea5a78511195957867261145cffb85b74f2ec29e9",
+      "size": [
+        1254,
+        1254
+      ],
+      "role": "high resolution hair and face appearance; duplicate oblique angle, not full formal page"
+    },
+    {
+      "name": "overview_A.webp",
+      "git_blob": "1f78fed68e968daae5396beddb29016f5426eaaf",
+      "sha256": "8a05a1822b5f3aa762a36cbaa6f78f87386e18a0d07b8e02ecfe28b354a5d621",
+      "size": [
+        1536,
+        1024
+      ],
+      "role": "low resolution overview; not valid source64 page"
+    },
+    {
+      "name": "overview_B.webp",
+      "git_blob": "85ed4c5486ed691aa9270c17b6382ddbf2afec59",
+      "sha256": "274cba222e4b203340c4fa09d5c0387b503c68e6f6399192e418bd0ab98f975c",
+      "size": [
+        1254,
+        1254
+      ],
+      "role": "low resolution rear braid volume reference; not valid source64 page"
+    },
+    {
+      "name": "ears.webp",
+      "git_blob": "cf4d1b3dc8c5f9ef8db9be8163b9141b686f4811",
+      "sha256": "a665958af6aa6937dbf5c26c72ba52b669ec3d110e7ab7ef40cc34807dc05af1",
+      "size": [
+        1254,
+        1254
+      ],
+      "role": "ear anatomy detail; left/right camera identity not independently verified"
+    }
+  ],
+  "guide": {
+    "ear_profile_trace_normalized": [
+      [
+        0.57,
+        0.03
+      ],
+      [
+        0.78,
+        0.12
+      ],
+      [
+        0.92,
+        0.31
+      ],
+      [
+        0.92,
+        0.54
+      ],
+      [
+        0.77,
+        0.75
+      ],
+      [
+        0.62,
+        0.92
+      ],
+      [
+        0.39,
+        0.99
+      ],
+      [
+        0.19,
+        0.89
+      ],
+      [
+        0.13,
+        0.69
+      ],
+      [
+        0.19,
+        0.47
+      ],
+      [
+        0.25,
+        0.23
+      ],
+      [
+        0.39,
+        0.06
+      ]
+    ],
+    "ear_reference_cell": "ears.webp top right",
+    "ear_trace_method": "manual approximate contour from candidate, not calibrated depth",
+    "ear_anchors": [
+      {
+        "side": 1,
+        "view": "left90",
+        "ear_center": [
+          64,
+          75
+        ],
+        "ear_width": 15,
+        "ear_height": 28,
+        "front_attachment_x": 101
+      },
+      {
+        "side": -1,
+        "view": "right90",
+        "ear_center": [
+          43,
+          75
+        ],
+        "ear_width": 16,
+        "ear_height": 28,
+        "front_attachment_x": 28
+      }
+    ],
+    "hair_color_patches": [
+      {
+        "name": "front",
+        "box": [
+          820,
+          35,
+          960,
+          125
+        ]
+      },
+      {
+        "name": "left90",
+        "box": [
+          960,
+          720,
+          1080,
+          810
+        ]
+      }
+    ],
+    "bun_reference": "overview_B.webp rear view; solid convex braided bun rather than floating ring; dimensions estimated from prior guide and visible reference"
+  }
+}

@@ -308,3 +308,6 @@ P333の実Blenderマスターを継承。登録済み原画・設計シート・
 
 ## P335 SOURCE64 固定原画プロンプト・受付契約（2026-12-06）
 既存34セルに後方斜め、頭頂、独立髪、うなじ、左右耳3方向、編み込み/お団子、顎首、目鼻唇の30セルを追加。templates/source64/manifest.json、PROMPT_TEMPLATE.md、CHATGPT_HANDOFF.md、レイアウトSVGを参照。キャラ差分はassets/face-jobs/characters/<id>_profile.json、本人原画未取得時は停止。ChatGPT ImagesでRGB生成、原寸512px/セルを下限、2シートまたは16ページ。全実PNGとハッシュ付きready.jsonを登録して受付Actionsを起動。p335_source64.pyはプロンプト展開、64セル分割と形式検査、証跡を実装。画像転送・本人性/角度内容検査・全補足資料を使うBlenderアダプタは未接続。P334を誤って汎用P335として起動しない。原画・P245公開資産維持、スケジュールOFF、未合格公開禁止。
+
+## P335 リュシア補足候補の実データ転送と試作（2026-12-06）
+ChatGPT Images生成の4実画像をGit blob SHA-1照合で登録（front_views、overview_A/B、ears）。64セル正式入力は未完成、overviewは解像度/配置不足、耳の左右校正未検証。既存34セルと候補を使う専用Blender試作 p335_candidate_blender.py では、耳原画の暫定輪郭・既存正側面の耳位置から独立耳メッシュ、局所頭部膨らみ抑制、髪色実画像サンプル、後頭部の閉じた立体お団子と毛束を追加。P334全工程を継承、実行結果未確認、品質ゲートはsource64_complete=falseで必ず未合格。既存モデル・原画維持、公開なし、スケジュールOFF。正式64セル・汎用Blender接続とは区別する。

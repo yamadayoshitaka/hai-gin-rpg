@@ -8,3 +8,6 @@
 
 ## P335 個別セル回収方式（2026-12-06）
 ChatGPT Imagesが指定ページ順を守らない場合、画像を原寸のまま切り出し、内容確認済みのセルだけを個別PNGとして蓄積できる。manifestのindividual_cellsは64個の名前付きPNGを要求する。個別セルのready.jsonはlayout=individual_cells、pagesに全64個の実SHA256、cell_mapping_reviewed=trueを記録。候補段階はcandidates/へ隔離し、ready.jsonを作らない。左右・角度が不確実な候補を正式セルとして登録しない。WebP等は拡大せずPNGに変換可能。形式検査は独立内容品質保証ではない。生成上限・原画同一性を維持する。
+
+## P335 リュシア補足候補の実データ転送と試作（2026-12-06）
+ChatGPT Images生成の4実画像をGit blob SHA-1照合で登録（front_views、overview_A/B、ears）。64セル正式入力は未完成、overviewは解像度/配置不足、耳の左右校正未検証。既存34セルと候補を使う専用Blender試作 p335_candidate_blender.py では、耳原画の暫定輪郭・既存正側面の耳位置から独立耳メッシュ、局所頭部膨らみ抑制、髪色実画像サンプル、後頭部の閉じた立体お団子と毛束を追加。P334全工程を継承、実行結果未確認、品質ゲートはsource64_complete=falseで必ず未合格。既存モデル・原画維持、公開なし、スケジュールOFF。正式64セル・汎用Blender接続とは区別する。
