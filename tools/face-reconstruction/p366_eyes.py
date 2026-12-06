@@ -1,6 +1,6 @@
 """P366 eye assembly on P365 base. Blender only, one eye then its lids, then other eye.
 Original native landmarks are manually read, not calibrated 3D. No release approval."""
-import bpy, bmesh, math, json, runpy, traceback
+import bpy, bmesh, math, json, runpy, traceback, os, subprocess, tempfile
 from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw,ImageOps
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 O=Path("work/p361"); E=O/"p366"; E.mkdir(parents=True,exist_ok=True)
-A={"revision":"P366","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
+A={"revision":"P367","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
 def save(): (E/"audit.json").write_text(json.dumps(A,indent=2))
 def material(name,color):
     m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
@@ -63,7 +63,38 @@ def main():
         aa=math.radians(a);ee=math.radians(e);c=Vector(center)
         cam.location=c+Vector((math.sin(aa)*math.cos(ee),-math.cos(aa)*math.cos(ee),math.sin(ee)))*3
         cam.rotation_euler=(c-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.type="ORTHO";cam.data.ortho_scale=zoom
-        scene.render.filepath=str((E/name).resolve());bpy.ops.render.render(write_still=True)
+        # Isolate each Workbench render in a fresh Blender process.
+        # A native GPU/driver crash must not destroy the assembled model.
+        output=(E/name).resolve()
+        scene.render.filepath=str(output)
+        scene.render.threads_mode="FIXED";scene.render.threads=2
+        A["render_in_progress"]=name;save()
+        with tempfile.TemporaryDirectory(prefix="p367_render_") as td:
+            checkpoint=Path(td)/"view.blend"
+            bpy.ops.wm.save_as_mainfile(filepath=str(checkpoint),copy=True,relative_remap=False,compress=True)
+            env=os.environ.copy()
+            env.update(LIBGL_ALWAYS_SOFTWARE="1",LP_NUM_THREADS="2",OMP_NUM_THREADS="2",MESA_SHADER_CACHE_DISABLE="true")
+            attempts=[]
+            for attempt in range(1,4):
+                if output.exists():output.unlink()
+                expr="import bpy; bpy.context.scene.render.filepath="+repr(str(output))+"; bpy.ops.render.render(write_still=True)"
+                try:
+                    r=subprocess.run([bpy.app.binary_path,"-b",str(checkpoint),"-t","2","--python-exit-code","1","--python-expr",expr],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+                    rc=r.returncode;log=r.stdout.decode("utf-8",errors="replace")
+                except subprocess.TimeoutExpired as exc:
+                    rc=124;log=str(exc)
+                (E/("render_"+Path(name).stem+"_attempt"+str(attempt)+".log")).write_text(log)
+                valid=False
+                if rc==0 and output.is_file():
+                    try:
+                        with Image.open(output) as im:im.verify()
+                        valid=True
+                    except Exception:pass
+                attempts.append({"attempt":attempt,"returncode":rc,"valid_image":valid})
+                A.setdefault("render_attempts",{})[name]=attempts;save()
+                if valid:break
+            else:raise RuntimeError("render failed after isolated retries: "+name)
+        A["render_in_progress"]=None;save()
     allparts=[];eye_info={};original_count=len(head.data.vertices)
     for side,lm in raw.items():
         xx=np.linspace(lm["upper"][0][0],lm["upper"][-1][0],97)
@@ -121,8 +152,16 @@ def main():
         A["parts"].append({"name":eye.name,"vertices":len(eye.data.vertices),"radius":radius,"center":[centerx,yc,centerz]})
         eye_info[side]={"source_width":width,"source_height":float(max(low-up)/h),"center":[centerx,yc,centerz],"radius":radius}
         save()
+        # Keep the actual partial model even if the next image cannot render.
+        bpy.ops.wm.save_as_mainfile(filepath=str((E/("eye_"+side+"_checkpoint.blend")).resolve()),copy=True,relative_remap=False,compress=True)
         scene.display.shading.color_type="TEXTURE";render(0,0,"eye_"+side+"_stage.jpg",.30,(centerx,yc,centerz))
     A["eye_measurements"]=eye_info;A["head_vertices_before_socket"]=original_count;A["head_vertices_after_socket"]=len(head.data.vertices)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in [head]+allparts:o.select_set(True)
+    bpy.context.view_layer.objects.active=head
+    bpy.ops.wm.save_as_mainfile(filepath=str((E/"head_with_eyes_INCOMPLETE.blend").resolve()),copy=True,relative_remap=False,compress=True)
+    bpy.ops.export_scene.gltf(filepath=str((E/"head_with_eyes_INCOMPLETE.glb").resolve()),export_format="GLB",use_selection=True)
+    A["assembly_checkpoint_saved"]=True;save()
     # Same eight-direction review as previous batch.
     directions=[("front",0,0),("left45",45,0),("left90",90,0),("back",180,0),("right90",270,0),("right45",315,0),("top",0,89),("bottom",0,-89)]
     for kind in ("clay","texture"):
@@ -163,7 +202,7 @@ def main():
         for a in (0,35 if side=="R" else -35):
             file="fit_"+side+"_"+str(a)+".jpg";render(a,0,file,.30,tuple(info["center"]));items.append((Image.open(E/file),side+" "+str(a)))
     montage(items,E/"eyelid_fit_review.jpg")
-    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P366 actual visible-eye mask vs native trace",fill="white")
+    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P367 actual visible-eye mask vs native trace",fill="white")
     for i,(s,m) in enumerate(measurements.items()):dr.text((10,45+i*40),"%s IoU %.1f%%  width error %.1f%%  height error %.1f%%"%(s,100*m["visible_eye_iou"],100*m["width_error"],100*m["height_error"]),fill="white")
     chart.save(E/"eye_dimension_review.jpg",quality=95)
     A["actual_visible_eye_test"]=measurements;A["eye_gate"]=all(m["visible_eye_iou"]>=.90 and m["width_error"]<=.10 and m["height_error"]<=.10 for m in measurements.values())
