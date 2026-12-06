@@ -4,7 +4,7 @@ The hidden surfaces and regional depth remain estimates.
 """
 import bpy,bmesh,math,json
 import numpy as np
-from scipy.interpolate import PchipInterpolator
+from scipy.interpolate import PchipInterpolator, UnivariateSpline
 from scipy.ndimage import gaussian_filter1d
 from pathlib import Path
 
@@ -14,12 +14,14 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
     eyez=(lm["eye_L"][1]+lm["eye_R"][1])/2
     nz=lm["nose"][1];mz=lm["lip"][1];cz=lm["chin"][1]
     stations=np.unique(np.clip([.035,.17,.32,.46,cz-.06,cz, mz, nz,eyez,eyez+.13,1.66,1.82,1.93,1.985],.025,1.985))
-    def curve(a):
-        return PchipInterpolator(stations,np.interp(stations,zz,a),extrapolate=False)
-    cx=curve((xmin+xmax)/2);rx=curve(np.maximum(.025,(xmax-xmin)/2))
-    fy=curve(front);by=curve(back)
-    # Smooth the broad sagittal surface separately from narrow central facial relief.
-    broad=curve(gaussian_filter1d(front,6.0,mode='nearest'))
+    # C2 continuous regularized splines: prevent each native scanline or ear/jaw
+    # station from imposing a hard transverse ridge. Retain central profile separately.
+    def curve(a,blur=3.5,tol=.018):
+        vals=np.interp(stations,zz,gaussian_filter1d(a,blur,mode="nearest"))
+        return UnivariateSpline(stations,vals,k=3,s=len(stations)*tol**2,ext=3)
+    cx=curve((xmin+xmax)/2,5,.012);rx=curve(np.maximum(.025,(xmax-xmin)/2),5,.020)
+    fy=curve(front,2,.010);by=curve(back,7,.023)
+    broad=curve(front,12,.024)
     # Create a closed, entirely new six-patch quad control mesh; shared border vertices.
     N=20;verts=[];faces=[];lookup={}
     def vi(key):
@@ -45,13 +47,13 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
     zk=np.clip(Z,stations[0],stations[-1])
     h=np.sqrt(u[:,0]**2+u[:,1]**2)
     ax=u[:,0]/np.maximum(h,.60);ay=u[:,1]/np.maximum(h,.60)
-    X=cx(zk)+rx(zk)*ax
+    X=cx(zk)+np.maximum(.015,rx(zk))*ax
     # Side profile provides sparse sagittal targets. Face shape is broader than an ellipsoid.
-    F=fy(zk);B=by(zk);S=broad(zk);C=(S+B)/2;R=np.maximum(.04,(B-S)/2)
+    F=fy(zk);S=broad(zk);B=np.maximum(by(zk),S+.08);C=(S+B)/2;R=np.maximum(.04,(B-S)/2)
     anterior=np.maximum(-ay,0)
     # Restrict sagittal nose/lip/chin depth to the anterior midline instead of extruding it across cheeks.
     mid=np.exp(-(ax/.37)**2)*anterior**3
-    Y=C+R*(np.maximum(ay,0)-anterior**1.04)+(F-S)*mid
+    Y=C+R*ay+np.clip(F-S,-.13,.13)*mid
     # Explicit regional sculpt layers in the anatomical cage, independent of silhouette edges.
     # Gaussian falloffs correspond to broad Grab/Inflate/Draw-like vertex displacements,
     # not simulated interactive brush strokes.
@@ -76,6 +78,7 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
     Y+=layer("chin",jx,jz,.15,.09,-.030)
     # Preserve continuous neck and jaw rather than repeating bands.
     v=np.c_[X,Y,Z]
+    # Keep the chin/neck transition smooth without flattening the central nose and lips.
     me=bpy.data.meshes.new("Lucia anatomical control topology");me.from_pydata(v.tolist(),[],faces);me.validate(verbose=False);me.update()
     bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free()
     ob=bpy.data.objects.new("Lucia_anatomical_quad_sculpt",me);bpy.context.collection.objects.link(ob)
@@ -85,7 +88,7 @@ def sculpt_head(zz,xmin,xmax,front,back,lm,out,budget):
     bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob
     for p in me.polygons:p.use_smooth=True
     # Store genuine cage for editable sculpt and topology review, before applying subdivision.
-    audit={"control_vertices":len(me.vertices),"control_quads":sum(len(p.vertices)==4 for p in me.polygons),"anatomical_regions":list(regions),"height_stations":stations.tolist(),"donor_mesh":False,"interactive_sculpt_brush_used":False,"explicit_eye_mouth_edge_loops":False,"inferred_depth":True}
+    audit={"control_vertices":len(me.vertices),"control_quads":sum(len(p.vertices)==4 for p in me.polygons),"anatomical_regions":list(regions),"height_stations":stations.tolist(),"donor_mesh":False,"interactive_sculpt_brush_used":False,"explicit_eye_mouth_edge_loops":False,"inferred_depth":True,"profile_model":"regularized C2 cubic splines with independent localized facial relief"}
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(out)/"anatomical_control_cage.blend"),compress=True)
     sub=ob.modifiers.new("Anatomical surface subdivision","SUBSURF");sub.subdivision_type="CATMULL_CLARK";sub.levels=2;sub.render_levels=2
     bpy.ops.object.modifier_apply(modifier=sub.name)

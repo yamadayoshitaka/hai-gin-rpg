@@ -78,7 +78,7 @@ def main():
     check(a["stages"].get("split")=="done","missing source split")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     a["blender_version"]=bpy.app.version_string
-    a["method"]="P334 P235-documented constrained fairing and P245-style neutral preservation trial; not recovered original P245 implementation"
+    a["method"]="P334 C2 spline neutral, source-conforming ear roots, transported hair frames and triangle UV projection; not recovered original P245 implementation"
     a["limits"]=["source correction is bounded contour/color processing, not a new observation","camera anchors estimated","native crops below target resolution","hidden anatomy and hair inferred from source","independent visual, collision and audio quality not established"]
     a["pose_note"]="right45 source cell actually faces same side as left45; approximate +20 degrees, not independent opposite view"
     import sys
@@ -373,7 +373,11 @@ def main():
                 ez=zc-(q[1]-center[1])*.43
                 # Helix ridge, inner bowl, root inset.
                 rel=.38+.60*np.exp(-((u-.78)/.18)**2)-.55*np.exp(-((u-.28)/.27)**2)
-                ex=side*(xbase-.025+protrusion*rel)
+                # Sample the actual skull at this point, rather than a flat ear root plane.
+                local,_,_,_=tree.ray_cast(Vector((side*2.5,ey,ez)),Vector((-side,0,0)),4.)
+                localx=abs(local.x) if local is not None else xbase
+                root=xbase*.25+localx*.75
+                ex=side*(root-.027+protrusion*rel)
                 ev.append((ex,ey,ez))
         for i in range(R-1):
             for j in range(N):
@@ -634,7 +638,7 @@ def main():
     normals=np.array([tuple(v.normal) for v in head.data.vertices])
     # Temporary 1K UV material for part registration only. Final 4K is built after parts.
     texpath=texdir/"skin_registration_preview.png"
-    texmetrics=build_texture(getco(head),normals,refs,texpath,budget,highres=O/"highres",prefix="bald_",size=1024)
+    texmetrics=build_texture(getco(head),normals,refs,texpath,budget,highres=O/"highres",prefix="bald_",size=1024,objects=[head])
     feedback["texture"].append(texmetrics)
     tex=bpy.data.images.load(str(texpath));tex.colorspace_settings.name="sRGB";tex.pack()
     skin=mat("Lucia fused source skin",(.54,.38,.33),.67)
@@ -1074,7 +1078,7 @@ def main():
     # Recompute 360-degree UV texture from the actual fitted geometry, not from a flat panorama.
     head.data.update()
     skinatlas=texdir/"skin_4k_atlas.png"
-    skinmetrics=build_texture(getco(head),np.array([tuple(v.normal) for v in head.data.vertices]),refs,skinatlas,budget,highres=O/"highres",prefix="bald_")
+    skinmetrics=build_texture(getco(head),np.array([tuple(v.normal) for v in head.data.vertices]),refs,skinatlas,budget,highres=O/"highres",prefix="bald_",objects=[head])
     feedback["texture"].append(skinmetrics)
     finaltex=bpy.data.images.load(str(skinatlas),check_existing=False);finaltex.colorspace_settings.name="sRGB";finaltex.pack()
     for material in bpy.data.materials:
@@ -1145,16 +1149,25 @@ def main():
     cap=make("hair_volume_crown",cv,cf);cap.data.materials.append(hairm[1]);hair.append(cap)
     for face in cap.data.polygons:face.use_smooth=True
     def lock(name,points,widths,depths,ma,sw=False):
-        # Sculpted ribbon with a broad open section, solidified after construction.
-        points=np.asarray(points,float);points=ndi.gaussian_filter1d(points,2.2,axis=0,mode="nearest");vv=[];ff=[];n=9
+        # Smooth centerline plus parallel-transported cross section: no frame flips.
+        from scipy.interpolate import CubicSpline
+        points=np.asarray(points,float);points=ndi.gaussian_filter1d(points,3.4,axis=0,mode="nearest")
+        tt=np.linspace(0,1,len(points));points=CubicSpline(tt,points,axis=0)(tt)
+        vv=[];ff=[];n=13;previous=None
         for i,p in enumerate(points):
             tangent=points[min(i+1,len(points)-1)]-points[max(0,i-1)]
             tangent/=max(np.linalg.norm(tangent),1e-9)
             # Broad axis mostly tangent to the local image-facing plane; thick axis radial.
             normal=np.array([p[0],p[1]-.02,0.]);normal/=max(np.linalg.norm(normal),1e-9)
-            broad=np.cross(tangent,normal)
+            if previous is None:
+                broad=np.cross(tangent,normal)
+            else:
+                broad=previous-tangent*np.dot(previous,tangent)
             if np.linalg.norm(broad)<1e-5:broad=np.cross(tangent,[0,1,0])
-            broad/=max(np.linalg.norm(broad),1e-9);deep=np.cross(tangent,broad)
+            if np.linalg.norm(broad)<1e-5:broad=np.cross(tangent,[1,0,0])
+            broad/=max(np.linalg.norm(broad),1e-9)
+            if previous is not None and np.dot(broad,previous)<0:broad=-broad
+            previous=broad.copy();deep=np.cross(tangent,broad)
             for j in range(n):
                 u=2*j/(n-1)-1;vv.append(tuple(p+broad*widths[i]*u+deep*depths[i]*(1-u*u)))
         for i in range(len(points)-1):
@@ -1266,15 +1279,18 @@ def main():
     stage("hair_geometry_before_atlas")
     vv=np.concatenate([getco(o) for o in hair]);nn=np.concatenate([np.array([tuple(v.normal) for v in o.data.vertices]) for o in hair])
     atlaspath=texdir/"hair_4k_atlas.png"
-    hairtex=build_texture(vv,nn,hairproj,atlaspath,budget,highres=O/"highres",prefix="hair_")
+    from p334_triangle_atlas import pack_hair_uv
+    hair_uv_audit=pack_hair_uv(hair,budget)
+    hairtex=build_texture(vv,nn,hairproj,atlaspath,budget,highres=O/"highres",prefix="hair_",objects=hair)
+    hairtex["object_uv_tiles"]=hair_uv_audit
     hairimage=bpy.data.images.load(str(atlaspath),check_existing=False);hairimage.colorspace_settings.name="sRGB";hairimage.pack()
     for ma in hairm:
         nd=ma.node_tree.nodes.new("ShaderNodeTexImage");nd.image=hairimage;nd.extension="REPEAT"
         ma.node_tree.links.new(nd.outputs["Color"],ma.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
         ma.node_tree.nodes.active=nd
-    for ob in hair:
-        assign_uv(ob)
+    # Preserve independent packed UV islands; never overwrite with global cylindrical UV.
     feedback["hair_texture"]=hairtex
+    (O/"triangle_projection_audit.json").write_text(json.dumps({"skin":skinmetrics,"hair":hairtex},indent=2))
     a["new_hair_method"]={"volumetric_locks":len(hair),"filled_bun":True,"regular_wire_tubes":False,"independent_hair":True}
 
     stage("hair_4k_atlas_uv_complete")
@@ -1290,8 +1306,8 @@ def main():
         if label in ("nape","bun"):
             back=subset_cases(cases,(label,))
             if back:cases=back
-        if objects and cases:fit_stage("05_hair_"+label,cases,objects,seconds=8)
-    fit_stage("05_hair_geometry",haircases,hair,seconds=30)
+        if objects and cases:fit_stage("05_hair_"+label,cases,[],seconds=0)
+    fit_stage("05_hair_geometry",haircases,[],seconds=0)
     # ROI uses source hair mask; isolate hair objects during texture-only regression.
     hidden=[(o,o.hide_render,o.hide_get()) for o in sc.objects if o.type=="MESH" and o not in hair]
     try:

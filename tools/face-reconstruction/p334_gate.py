@@ -28,6 +28,11 @@ try:
     assert retopo["before_shape_keys"] and retopo["before_uv"] and retopo["iterations"]
     assert a["stages"].get("local_retopology")=="done"
     a["quality_gates"]["local_retopology_improved"]=retopo["accepted_count"]>0 and retopo["selected"]["nonmanifold_edges"]==0
+    proj=json.loads((O/"triangle_projection_audit.json").read_text())
+    assert all(proj[k]["triangle_count"]>0 and proj[k]["uv_raster_fraction"]>0 for k in ("skin","hair"))
+    tiles=proj["hair"]["object_uv_tiles"]
+    assert len(tiles)>1 and len({tuple(q["tile"]) for q in tiles})==len(tiles)
+    a["quality_gates"]["triangle_uv_projection_evidence"]=all(proj[k]["source_supported_fraction"]>0 for k in ("skin","hair"))
     fair=json.loads((O/"p235_style_fairing.json").read_text())
     assert fair["candidate_count"]==20 and len(fair["actual_render_checks"])==4
     assert all(len(q["views"])==6 for q in fair["actual_render_checks"])
