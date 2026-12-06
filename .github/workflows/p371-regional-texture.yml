@@ -1,0 +1,60 @@
+name: P371 Lucia regional texture regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths: ['.github/workflows/p371-regional-texture.yml', 'tools/face-reconstruction/p371_regional_texture.py']
+permissions:
+  contents: read
+jobs:
+  eye-assembly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil xvfb xauth
+      - name: Reconstruct unchanged P365 base from original
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p361_head_base.py
+      - name: Correct surface and reproject skin, then assemble eyes and lids
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p371_regional_texture.py
+      - name: Validate actual models and eye tests
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p361/p371")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["revision"]=="P371" and a["base_gate"] and a["status"]=="review_only"
+          assert a["assembly_checkpoint_saved"]
+          assert len(a["render_attempts"])==77 and all(v[-1]["valid_image"] for v in a["render_attempts"].values())
+          assert len(a["parts"])==6 and len({v["name"] for v in a["parts"]})==6
+          for n in ("head_with_eyes_clay_review.jpg","head_with_eyes_texture_review.jpg","eye_parts_source_review.jpg","eye_parts_overlay_review.jpg","eyelid_fit_review.jpg","eye_dimension_review.jpg","head_with_eyes_INCOMPLETE.glb","head_with_eyes_INCOMPLETE.blend"):
+              assert (p/n).stat().st_size>0
+          assert len(a["assy"]["stages"])==6 and a["assy"]["passed"], "Assy dimensional or joint check failed"
+          for n in ("assy_stage_review.jpg","assy_head_overlay_review.jpg","assy_dimension_comparison.jpg"):
+              assert (p/n).stat().st_size>0
+          assert a["eye_gate"], "eye visibility or dimension gate failed; inspect diagnostic JPGs"
+          assert all(v["min_sampled_globe_clearance"]>=-.001 for v in a["parts"] if "min_sampled_globe_clearance" in v), "sampled eyelid penetration"
+          for n in ("skin_source_review.jpg","skin_corrected_4k.png","skin_confidence.png","skin_appearance_overlay_review.jpg"):
+              assert (p/n).stat().st_size>0
+          assert a["surface_regression"]["changed"], "no accepted surface smoothing candidate"
+          assert a["appearance_regression"]["improved"] and a["appearance_regression"]["per_view_nonregression"], "skin appearance regression failed"
+          assert a["regional_texture_regression"]["candidate_count"]==5 and a["regional_texture_regression"]["passed"], "regional texture regression failed"
+          assert a["appearance_regression"]["regional_nonregression"]
+          for n in ("skin_selected_4k.png","skin_regional_comparison.jpg"):
+              assert (p/n).stat().st_size>0
+          assert not a["releaseApproved"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p371-lucia-regional-texture
+          path: |
+            work/p361/p371/
+            work/p361/source_dimension_review.jpg
+            work/p361/dimension_comparison.jpg
+            work/p361/surface_overlay_review.jpg
+          retention-days: 14
