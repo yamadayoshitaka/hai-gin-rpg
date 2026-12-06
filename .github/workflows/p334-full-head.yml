@@ -18,7 +18,7 @@ concurrency:
 jobs:
   reconstruct:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install and validate Blender
@@ -45,7 +45,7 @@ jobs:
       - name: One Blender master from source contours to all animation stages
         run: |
           set -euo pipefail
-          timeout -s TERM -k 15s 1650s xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p334_blender.py 2>&1 | tee work/p321/run.log
+          timeout -s TERM -k 15s 1500s xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p334_blender.py 2>&1 | tee work/p321/run.log
       - name: Require complete artifacts and actual quality
         id: gate
         run: /usr/bin/python3 tools/face-reconstruction/p334_gate.py

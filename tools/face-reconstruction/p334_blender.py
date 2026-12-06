@@ -87,6 +87,9 @@ def main():
     correct_source()
     correction=json.loads((O/"source_correction.json").read_text())
     stage("source_correction")
+    from p334_resolution import prepare
+    a["high_resolution_inputs"]=prepare(O)
+    save()
     from p333_design import load_design
     design=load_design(O/"design")
     check(design["source_sha256"]==hashlib.sha256(Path("assets/face-jobs/lucia/lucia_sheet.png").read_bytes()).hexdigest(),"registered guide does not match original")
@@ -460,7 +463,7 @@ def main():
     adj2=diags(1/np.maximum(1,np.asarray(adj2.sum(axis=1)).ravel()))@adj2
     cur=getco(head);origin2=cur.copy();gain=.55
     bp,bo,bm,bmask=actual_overlay("overlay_initial")
-    for it in range(10000):
+    for it in range(1000):
         budget()
         if overlay_score(bm)[0]>=.90:break
         d=overlay_delta(cur,bmask,bm);d=.45*d+.55*(adj2@(adj2@d))
@@ -684,7 +687,7 @@ def main():
         write_stage(tag+"_before",bf,bs)
         modes=["flow","edge","fair","reverse_flow","silhouette","reverse_edge"] if smooth else ["flow","edge","reverse_flow","reverse_edge"]
         # Limit wall-clock per stage, and preserve export/review time in the shared budget.
-        for it in range(10000):
+        for it in range(1000):
             if scorekey(bs)[0]>=.90 or stale>=len(modes)*2 or time.monotonic()-started>=seconds or time.monotonic()-RUN_STARTED_AT>1320:break
             mode=modes[stale%len(modes)]
             direction=-1 if mode.startswith("reverse_") else 1
@@ -718,6 +721,7 @@ def main():
         restore(objs,base,key);bs,bf=capture_stage(tag,refs2,lighting,True)
         stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":history,"registration":[c["registration"] for c in refs2],"metric":"minimum RGB similarity, local edge F1 and visible coverage; not 3D ground truth"}
         (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
+        write_stage(tag+"_after",bf,bs)
         return bs
     def local_uv_residual(im,frames):
         # Map visible rendered pixel residuals back to texture coordinates, not to reference image.
@@ -756,7 +760,7 @@ def main():
         t0=time.monotonic();bs,bf=capture_stage(tag,refs2,"FLAT",True);hist=[]
         pix=np.empty(len(im.pixels),dtype=np.float32);im.pixels.foreach_get(pix);base=pix.reshape(-1,4).copy()
         gain=.25;stale=0;write_stage(tag+"_before",bf,bs)
-        for it in range(10000):
+        for it in range(1000):
             if scorekey(bs)[0]>=.90 or stale>=6 or time.monotonic()-t0>seconds or time.monotonic()-RUN_STARTED_AT>1320:break
             diffs=[]
             for c,dst,alpha,roi in bf:
@@ -780,9 +784,10 @@ def main():
         bs,bf=capture_stage(tag,refs2,"FLAT",True)
         stage_results[tag]={"scores":bs,"worst_score":scorekey(bs)[0],"pass_90":scorekey(bs)[0]>=.90,"history":hist,"registration":[c["registration"] for c in refs2],"metric":"fixed source RGB and edge score; local UV residual and global color candidates"}
         (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
+        write_stage(tag+"_after",bf,bs)
     # Independent facial regions, with original image coordinate anchors.
     headrefs=[original_ref(c) for c in refs]
-    fit_stage("01_textured_head",headrefs,[head]+ears,smooth=True,seconds=75)
+    fit_stage("01_textured_head",headrefs,[head]+ears,smooth=True,seconds=65)
     tree=bvh(head)
     texture_fit("02_skin_texture",headrefs,tex,seconds=30)
     # Local source regions retain full-head checks to prevent outline-only success.
@@ -892,7 +897,26 @@ def main():
         if max(after)<.002:break
     feedback["global_parts_recovery"]=part_steps
 
-    fit_stage("03_face_parts",partrefs,[head]+parts,seconds=75)
+    # Fit independent mesh groups against fixed region crops. Nose/lip surface remains
+    # on head for current morph topology; never claim independently meshed.
+    def subset_cases(cases,names):
+        out=[]
+        for c in cases:
+            roi={k:v for k,v in c["roi"].items() if k in names and np.any(v)}
+            if roi:out.append(dict(c,roi=roi))
+        return out
+    partgroups=[
+        ("eye",eyes+[o for o in parts if o.name.startswith(("iris_","pupil_"))],("eye_L","eye_R")),
+        ("eyelid",[o for o in parts if o.name in lids],("eye_L","eye_R")),
+        ("nose_surface",[head],("nose","profile_features")),
+        ("lip_surface",[head],("lip",)),
+        ("oral",[o for o in parts if o.name.startswith(("oral_cavity","tooth_","tongue"))],("lip",)),
+        ("ear",ears,("ear","ear_L","ear_R"))]
+    for label,objects,names in partgroups:
+        cases=subset_cases(partrefs,names)
+        if objects and cases:fit_stage("03_part_"+label,cases,objects,seconds=8)
+    a["independent_nose_lip_mesh"]=False
+    fit_stage("03_face_parts",partrefs,[head]+parts,seconds=35)
     # Keep per-part reference images with actual calibrated full-head renders.
     # Detail source crops have no measured camera; never certify their 3D match.
     detail_items=[]
@@ -991,7 +1015,7 @@ def main():
                 # Attach to anterior surface; nearest skull fallback remains explicit.
                 y=surface(x,float(np.clip(z,.05,1.98)))-(.035+.022*math.sin(math.pi*u))
                 pts.append((x,y,z))
-            w=.014+.070*np.sin(math.pi*t)**.55;d=.009+.026*np.sin(math.pi*t)**.7
+            w=.030+.085*np.sin(math.pi*t)**.55;d=.006+.018*np.sin(math.pi*t)**.7
             lock("front_mass_%s_%d"%(side,j),pts,w,d,hairm[j%4])
         # Source front locks curve alongside the cheek and end around the collar.
         for j in range(2):
@@ -1022,12 +1046,14 @@ def main():
                 pts.append(tuple(p))
             lock("rear_swept_mass_%s_%d"%(side,j),pts,.035+.065*np.sin(np.pi*t)**.65,.02+.032*np.sin(np.pi*t)**.7,hairm[(j+1)%4])
     # Interwoven short elliptical lobes crossing the filled bun surface.
-    for j in range(7):
-        t=np.linspace(0,1,42);phase=2*np.pi*j/7
-        q=phase+1.55*t
-        radial=.23-.13*t
-        pts=np.c_[rear[0]+radial*np.cos(q),rear[1]+.15+.13*np.sin(np.pi*t),rear[2]+radial*np.sin(q)]
-        lock("bun_interwoven_lobe_%d"%j,pts,.022+.063*np.sin(np.pi*t)**.65,.018+.034*np.sin(np.pi*t)**.7,hairm[j%4])
+    # Broad interleaved diagonal sweeps instead of periodic radial rings.
+    for j in range(5):
+        t=np.linspace(0,1,42)
+        x=(j-2)*.072+.12*(t-.5)
+        z=.22-.42*t+.028*np.sin(np.pi*t+j*.7)
+        y=.16+.07*np.sqrt(np.maximum(0.,1-(x/.32)**2-(z/.30)**2))
+        pts=np.c_[rear[0]+x,rear[1]+y,rear[2]+z]
+        lock("bun_interwoven_lobe_%d"%j,pts,.045+.065*np.sin(np.pi*t)**.65,.012+.025*np.sin(np.pi*t)**.7,hairm[j%4])
     # Nape locks grow from the rear mass and remain independently animatable.
     for side in (-1,1):
         t=np.linspace(0,1,42);root=scalp_point_live(np.pi-side*.52,1.25,.045)
@@ -1106,8 +1132,27 @@ def main():
                 roi["hairline"]=boxmask(im,(.15*w,.06*h,.85*w,.40*h))&mask
             return roi
         haircases.append(remap_ref(c,"hair_"+n,k,dx,dy,hairregions))
-    fit_stage("05_hair_geometry",haircases,hair,seconds=100)
-    texture_fit("06_hair_texture",haircases,hairimage,seconds=35)
+    # Region-specific regression with the rest of the head retained for occlusion.
+    hairgroups=[
+        ("front",[o for o in hair if o.name.startswith("front_mass")],("front","left45","right45")),
+        ("side",[o for o in hair if o.name.startswith("face_lock")],("left90","right90","front")),
+        ("rear",[o for o in hair if o.name.startswith("rear_swept_mass")],("back","left90","right90")),
+        ("nape",[o for o in hair if o.name.startswith("nape_lock")],("back","left90","right90")),
+        ("bun",[o for o in hair if o.name.startswith(("braided_bun","bun_interwoven"))],("back","left90","right90"))]
+    for label,objects,angles in hairgroups:
+        cases=[c for c in haircases if c["name"].removeprefix("hair_") in angles]
+        if label in ("nape","bun"):
+            back=subset_cases(cases,(label,))
+            if back:cases=back
+        if objects and cases:fit_stage("05_hair_"+label,cases,objects,seconds=8)
+    fit_stage("05_hair_geometry",haircases,hair,seconds=45)
+    # ROI uses source hair mask; isolate hair objects during texture-only regression.
+    hidden=[(o,o.hide_render,o.hide_get()) for o in sc.objects if o.type=="MESH" and o not in hair]
+    try:
+        for o,_,_ in hidden:o.hide_render=True;o.hide_set(True)
+        texture_fit("06_hair_texture",haircases,hairimage,seconds=30)
+    finally:
+        for o,hr,hs in hidden:o.hide_render=hr;o.hide_set(hs)
     back_render=Image.open(ovroot/"05_hair_geometry"/"hair_back_render.jpg").convert("RGB")
     h,w=back_render.height,back_render.width
     braidactual=ovroot/"braid_actual.jpg";back_render.crop((int(.26*w),int(.20*h),int(.76*w),int(.60*h))).save(braidactual,quality=95)
@@ -1206,6 +1251,8 @@ def main():
     checkpoint_feedback()
     pose([])
     final_scores,final_frames=capture_stage("09_final_assembly",haircases,"STUDIO",True)
+    write_stage("09_final_assembly_before",final_frames,final_scores)
+    write_stage("09_final_assembly_after",final_frames,final_scores)
     stage_results["09_final_assembly"]={"scores":final_scores,"worst_score":scorekey(final_scores)[0],"pass_90":scorekey(final_scores)[0]>=.90,"history":[],"registration":[c["registration"] for c in haircases],"metric":"final neutral hair-region image recheck"}
     (O/"stage_image_regression.json").write_text(json.dumps(stage_results,indent=2));save()
     sc.display.shading.light="STUDIO";sc.display.shading.color_type="TEXTURE"
@@ -1270,6 +1317,7 @@ def main():
     stage("full_glb_reimport")
     a["full_glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest(),"meshes":len(objs),"actions":len(bpy.data.actions)}
     a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":False,"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==5*(len(keys)-5) and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
+    a["quality_gates"]["independent_nose_lip_mesh"]=False
     a["stage_image_regression"]={k:{"score":v["worst_score"],"pass_90":v["pass_90"]} for k,v in stage_results.items()}
     a["quality_gates"]["textured_all_stage_90"]=len(stage_results)>=19 and all(v["pass_90"] for v in stage_results.values())
     a.update(status="full_candidate_quality_incomplete",processing_complete=True,quality_pass=all(a["quality_gates"].values()),releaseApproved=False,downstream_blocked=False)

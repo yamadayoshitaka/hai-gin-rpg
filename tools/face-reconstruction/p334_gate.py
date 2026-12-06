@@ -31,10 +31,18 @@ try:
         assert len(a["refined_boundary"])==6
         actual=json.loads((O/"stage_image_regression.json").read_text())
         expected={"01_textured_head","02_skin_texture","03_face_parts","05_hair_geometry","06_hair_texture","09_final_assembly"}
+        expected|={"03_part_"+n for n in ("eye","eyelid","nose_surface","lip_surface","oral","ear")}
+        expected|={"05_hair_"+n for n in ("front","side","rear","nape","bun")}
         expected|={"08_motion_"+n for n in ("joy_strong","anger_strong","sad_strong","fun_strong","surprise","confusion","shy","resolve","A","I","U","E","O")}
         assert expected<=set(actual), "missing textured stage evidence"
         for n in expected:
             assert actual[n]["scores"] and (O/(n+"_overlay_review.jpg")).is_file(),n
+            assert (O/(n+"_before_overlay_review.jpg")).is_file(),n+" before"
+            assert (O/(n+"_after_overlay_review.jpg")).is_file(),n+" after"
+            assert len(actual[n].get("history",[]))<=1000,n+" iteration limit"
+        high=a.get("high_resolution_inputs",{})
+        assert high.get("count")==34 and high.get("min_output_side",0)>=1024
+        a["quality_gates"]["independent_nose_lip_mesh"]=bool(a.get("independent_nose_lip_mesh"))
         a["quality_gates"]["textured_all_stage_90"]=all(actual[n]["pass_90"] and actual[n]["worst_score"]>=.90 for n in expected)
         a["quality_gates"]["independent_360_actual_views"]=False # 354 inferred, not independent observations
         a["quality_gates"]["crown_360_sampled"]=feedback["hair_coverage"][-1].get("directions")==360
