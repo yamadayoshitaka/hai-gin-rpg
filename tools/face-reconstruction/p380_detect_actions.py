@@ -1,0 +1,27 @@
+"""P380 local image measurements for expression, viseme and hair registration."""
+import json,sys
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw
+import mediapipe as mp
+native=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
+names=["bald_front","bald_left45","bald_left90","bald_right90","hair_front","hair_left45","hair_left90","hair_right90"]+["expr_"+n for n in ("joy","anger","sadness","fun","surprise","confusion","shy","resolve")]+["viseme_"+n for n in "AIUEO"]
+result={}
+with mp.solutions.face_mesh.FaceMesh(static_image_mode=True,max_num_faces=1,refine_landmarks=True,min_detection_confidence=.30) as det:
+    for name in names:
+        im=Image.open(native/(name+".png")).convert("RGB");w,h=im.size;hits=[]
+        for edge,pad in ((640,24),(896,48),(512,12)):
+            scale=(edge-2*pad)/max(w,h);rw,rh=round(w*scale),round(h*scale);x0=(edge-rw)//2;y0=(edge-rh)//2
+            pic=Image.new("RGB",(edge,edge),(42,42,45));pic.paste(im.resize((rw,rh),Image.Resampling.LANCZOS),(x0,y0))
+            r=det.process(np.asarray(pic))
+            if r.multi_face_landmarks:
+                a=np.array([[(v.x*edge-x0)*w/rw,(v.y*edge-y0)*h/rh,v.z*edge*w/rw] for v in r.multi_face_landmarks[0].landmark])
+                if len(a)==478 and np.isfinite(a).all():hits.append(a)
+        result[name]={"detected":bool(hits),"size":[w,h],"trials":len(hits)}
+        if hits:
+            a=np.median(np.stack(hits),axis=0);result[name]["points"]=a.tolist()
+            vis=im.resize((w*3,h*3));d=ImageDraw.Draw(vis)
+            for x,y,z in a:d.ellipse((x*3-1,y*3-1,x*3+1,y*3+1),fill=(70,230,190))
+            vis.save(out/(name+"_landmarks.jpg"),quality=92)
+(out/"action_source_landmarks.json").write_text(json.dumps(result,indent=2))
+print("P380 detections", {n:v["detected"] for n,v in result.items()},flush=True)
