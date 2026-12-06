@@ -1,0 +1,7 @@
+# P335 ChatGPT → GitHub → Blender 受付契約
+
+起動例「source64でリュシアを作って、そのままバッチ実行」。対象IDだけ変更。まずmanifest.json、PROMPT_TEMPLATE.md、本人profileを取得し、本人原画の実画像を読み込む。原画未登録の人物は停止。固定レイアウトSVGは配置のみ。各ページ用プロンプトは p335_source64.py prompts --character ID --layout two_sheets で展開可能。ChatGPT Imagesで生成（API追加課金なし、生成上限厳守）。実画像の解像度とセル配置を検査。足りなければ compact_pages を使用し、生成予算不足なら未完のまま保存。
+
+実PNGを assets/face-jobs/ID/source64/ に保存。全ページのSHA256と本人原画SHA256を記入したready.jsonを最後に同一コミット、または最後のコミットで登録する。画像へのURLだけでは不可。GitHub Actionsはready.json変更で受付を起動。手動も可、scheduleなし。画像バイナリの受け渡しは現チャットで実転送が可能な場合のみ実行し、できない場合はユーザーによるPNGアップロードを必要とする。チャット側の画像生成はGitHub runnerから直接呼べない。
+
+受付は64セルの形式・ハッシュ・空白・完全重複・原寸を検査し、原画保持・個別PNG・JPG・監査JSONを保存。内容品質（本人性、角度、耳、髪型）、全64セルを使う設計・深度・Blender造形アダプタは未接続。受付成功を3D成功扱いしない。P334は34セル専用なのでそのまま呼ばない。P335の次工程は補足資料の拘束を実装し、合格後のみP245品質ゲートと公開へ接続する。既存公開モデル・P334原画は変更しない。

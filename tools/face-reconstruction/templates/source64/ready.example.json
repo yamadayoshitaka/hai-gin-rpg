@@ -1,0 +1,11 @@
+{
+  "character_id": "lucia",
+  "template_id": "source64",
+  "generator": "ChatGPT Images",
+  "identity_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "layout": "two_sheets",
+  "pages": {
+    "sheet_A.png": "REPLACE_WITH_ACTUAL_SHA256",
+    "sheet_B.png": "REPLACE_WITH_ACTUAL_SHA256"
+  }
+}

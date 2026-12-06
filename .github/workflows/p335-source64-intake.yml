@@ -1,0 +1,61 @@
+name: P335 SOURCE64 intake and schema check
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        required: true
+        default: lucia
+      mode:
+        description: Intake or prompt preview
+        type: choice
+        options: [validate, prompts, self-test]
+        default: validate
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p335-source64-intake.yml'
+      - 'tools/face-reconstruction/p335_source64.py'
+      - 'tools/face-reconstruction/templates/source64/**'
+      - 'assets/face-jobs/characters/**'
+      - 'assets/face-jobs/*/source64/ready.json'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Pillow
+        run: python3 -m pip install Pillow
+      - name: Verify template and route input
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          CHARACTER: ${{ inputs.character }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          script=tools/face-reconstruction/p335_source64.py
+          python3 "$script" self-test
+          if [ "$EVENT" = workflow_dispatch ]; then
+            python3 "$script" "$MODE" --character "$CHARACTER" --out work/p335/"$CHARACTER"
+          else
+            while IFS= read -r path; do
+              if [[ "$path" =~ ^assets/face-jobs/([a-z0-9_-]+)/source64/ready\.json$ ]] && [ -f "$path" ]; then
+                id="${BASH_REMATCH[1]}"
+                python3 "$script" validate --character "$id" --out work/p335/"$id"
+              fi
+            done < <(git diff --name-only "$BEFORE" HEAD)
+            python3 "$script" prompts --character lucia --out work/p335/prompt_preview
+          fi
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p335-source64-intake
+          path: work/p335/
+          if-no-files-found: warn
