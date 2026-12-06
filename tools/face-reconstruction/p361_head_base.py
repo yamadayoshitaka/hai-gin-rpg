@@ -132,6 +132,55 @@ def main():
     for n in angles:
         items.extend([(Image.open(src/"native"/("bald_"+n+".png")).copy(),n+" source"),(Image.open(O/("clay_"+n+".jpg")).copy(),n+" clay")])
     p["montage"](items,O/"source_mesh_review.jpg",cols=2,cell=384)
+    # Fixed-camera overlay against the original native images; no per-view
+    # resizing of the model after rendering. Texture appearance and geometry
+    # are evaluated separately; the reference contains yet-unbuilt parts.
+    from scipy.ndimage import binary_erosion
+    from PIL import ImageChops
+    overlay_items=[]; overlay_metrics={}
+    scene.render.image_settings.file_format="PNG"
+    scene.render.image_settings.color_mode="RGB"
+    scene.display.shading.light="FLAT"
+    scene.display.shading.show_shadows=False
+    scene.display.shading.show_cavity=False
+    scene.display.shading.background_type="WORLD"
+    scene.world.color=(0,0,0)
+    for n,a,d,l,u,q,cx,h in views:
+        # Reference mapped into exactly the orthographic camera pixel frame.
+        S=512; k=1.24*h/S
+        transform=(k,0,cx-k*S/2,0,k,q["top"]+h/2-k*S/2)
+        ref=Image.fromarray(q["rgb"]).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.BICUBIC,fillcolor=(0,0,0))
+        rm=np.asarray(Image.fromarray(q["mask"].astype(np.uint8)*255).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+        obj.data.materials[0]=mat;mat.diffuse_color=(1,1,1,1)
+        scene.display.shading.color_type="MATERIAL"
+        render(a,0,"overlay_mask_"+n+".png")
+        gm=np.asarray(Image.open(O/("overlay_mask_"+n+".png")).convert("RGB")).max(axis=2)>127
+        obj.data.materials[0]=tex;scene.display.shading.color_type="TEXTURE"
+        render(a,0,"overlay_texture_"+n+".png")
+        pic=Image.open(O/("overlay_texture_"+n+".png")).convert("RGB")
+        inter=rm&gm;union=rm|gm
+        iou=float(inter.sum()/max(1,union.sum()))
+        # The intersection alone cannot reward missing coverage.
+        ra=np.asarray(ref,dtype=np.float32);pa=np.asarray(pic,dtype=np.float32)
+        mae=float(np.abs(ra[inter]-pa[inter]).mean()/255) if inter.any() else 1.
+        rgb=np.asarray(Image.blend(ref,pic,.5)).copy()
+        rgb[rm&~gm]=[255,70,70];rgb[gm&~rm]=[60,160,255]
+        border_r=rm&~binary_erosion(rm);border_g=gm&~binary_erosion(gm)
+        rgb[border_r]=[255,190,50];rgb[border_g]=[60,255,220]
+        rgb[border_r&border_g]=[255,255,255]
+        over=Image.fromarray(rgb)
+        over.save(O/("overlay_"+n+".jpg"),quality=96)
+        overlay_items.extend([(ref,n+" registered source"),(pic,n+" flat texture"),(over,n+" overlap IoU "+str(round(iou*100,1))+"%")])
+        overlay_metrics[n]={"rendered_mask_iou":iou,"intersection_rgb_mae":mae,"reference_only_pixels":int((rm&~gm).sum()),"mesh_only_pixels":int((gm&~rm).sum())}
+    p["montage"](overlay_items,O/"surface_overlay_review.jpg",cols=3,cell=384)
+    A["actual_render_overlay"]={"views":overlay_metrics,"min_mask_iou":min(v["rendered_mask_iou"] for v in overlay_metrics.values()),"mask_target":.90,"all_observed_mask_target_met":all(v["rendered_mask_iou"]>=.90 for v in overlay_metrics.values()),"unobserved_views":["right45","top","bottom"],"notes":["Fixed orthographic registration based on native crop, no post-render fit.","Red=source only; blue=mesh only; yellow=source outline; cyan=mesh outline.","RGB MAE is diagnostic only; baked features, original shading and source background are not verified albedo.","No anatomical approval from overlap alone."]}
+    save()
+    mat.diffuse_color=(.63,.48,.40,1)
+    scene.render.image_settings.file_format="JPEG"
+    scene.display.shading.light="STUDIO"
+    scene.display.shading.show_shadows=True
+    scene.display.shading.show_cavity=True
+    scene.world.color=(.10,.10,.10)
     bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
     bpy.ops.wm.save_as_mainfile(filepath=str((O/"head_base_INCOMPLETE.blend").resolve()),compress=True)
     bpy.ops.export_scene.gltf(filepath=str((O/"head_base_INCOMPLETE.glb").resolve()),export_format="GLB",use_selection=True)
