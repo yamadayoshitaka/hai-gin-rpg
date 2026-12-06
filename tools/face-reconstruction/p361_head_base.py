@@ -10,7 +10,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
 O=Path("work/p361"); O.mkdir(parents=True,exist_ok=True)
-A={"revision":"P364","stage":"head_base_only","status":"failure","releaseApproved":False,"quality_pass":False,"mesh_generated":False,"image_generation_api_calls":0}
+A={"revision":"P365","stage":"head_base_only","status":"failure","releaseApproved":False,"quality_pass":False,"mesh_generated":False,"image_generation_api_calls":0}
 start=time.monotonic()
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2))
 def main():
@@ -141,6 +141,46 @@ def main():
         lo=gaussian_filter1d(np.interp(z,z[valid],lo[valid]),2.5)
         hi=gaussian_filter1d(np.interp(z,z[valid],hi[valid]),2.5)
         target_views[n]=(d,lo,hi)
+    # P365: derive dimensional constraints from the original native pixels.
+    # All values are ratios of the observed crown-to-crop-bottom length;
+    # no metric scale, invented centimetres, or 4K pseudo-precision.
+    stations={"cranial_width":.82,"temple_width":.68,"cheek_width":.52,"jaw_width":.30,"chin_neck_width":.20,"neck_width":.10}
+    source_dims={};measure_items=[]
+    for n,a,d,l,r,q,cx,h in views:
+        im=Image.fromarray(q["rgb"]).resize((q["rgb"].shape[1]*4,q["rgb"].shape[0]*4),Image.Resampling.NEAREST)
+        draw=ImageDraw.Draw(im);rows={}
+        for label,zz in stations.items():
+            j=int(np.clip(round(q["top"]+h*(1-zz)),0,q["rgb"].shape[0]-1))
+            raw=np.flatnonzero(q["mask"][j]);base=np.flatnonzero(q["base_shape"][j])
+            if not len(raw) or not len(base):continue
+            x0,x1=int(base[0]),int(base[-1]);w=x1-x0+1
+            rows[label]={"native_row":j,"raw_width_px":int(raw[-1]-raw[0]+1),"base_width_px":w,"base_width_ratio":w/h,"center_ratio":((x0+x1)/2-cx)/h,"z":zz}
+            draw.line((x0*4,j*4,x1*4,j*4),fill=(80,255,190),width=2)
+            draw.text((max(0,x0*4),max(0,j*4-13)),label.split("_")[0]+" "+str(w)+"px",fill="white",stroke_width=1,stroke_fill="black")
+        parts={}
+        for part in boxes[n]:
+            m=np.asarray(Image.open(masks_dir/(n+"_"+part+".png")))>0
+            yy,xx=np.where(m)
+            if not len(xx):continue
+            parts[part]={"native_bbox_px":[int(xx.min()),int(yy.min()),int(xx.max()),int(yy.max())],"width_px":int(xx.max()-xx.min()+1),"height_px":int(yy.max()-yy.min()+1),"width_ratio":float((xx.max()-xx.min()+1)/h),"height_ratio":float((yy.max()-yy.min()+1)/h),"center_x_ratio":float(((xx.min()+xx.max())/2-cx)/h),"center_z_ratio":float(1-((yy.min()+yy.max())/2-q["top"])/h),"measurement_basis":"approximate separated source mask"}
+            if part.startswith("ear"):
+                draw.rectangle((int(xx.min())*4,int(yy.min())*4,int(xx.max())*4,int(yy.max())*4),outline=(255,190,60),width=2)
+        if n in ("left90","right90"):
+            # Difference of raw silhouette and ear/nose-separated base in
+            # the nose band estimates protrusion, not a calibrated 3D depth.
+            gaps=[]
+            for j in range(round(.435*q["rgb"].shape[0]),round(.625*q["rgb"].shape[0])):
+                raw=np.flatnonzero(q["mask"][j]);base=np.flatnonzero(q["base_shape"][j])
+                if len(raw) and len(base):
+                    gaps.append((int(base[0]-raw[0]) if n=="left90" else int(raw[-1]-base[-1]),j))
+            if gaps:
+                gap,j=max(gaps);parts["nose_profile_projection"]={"native_px":max(0,gap),"ratio":max(0,gap)/h,"row":j,"measurement_basis":"raw edge minus interpolated base; approximate"}
+        source_dims[n]={"native_size":list(q["rgb"].shape[:2][::-1]),"reference_height_px":int(h),"stations":rows,"parts":parts}
+        measure_items.append((im,n+" native measurement"))
+    p["montage"](measure_items,O/"source_dimension_review.jpg",cols=3,cell=480)
+    A["source_dimensions"]={"views":source_dims,"unit":"native px and normalized ratio","physical_scale_verified":False,"limitations":"station positions and part masks approximate; source views not calibrated cameras"}
+    (O/"source_dimensions.json").write_text(json.dumps(A["source_dimensions"],indent=2))
+    save()
     d,l,r=target_views["front"]
     rx=np.maximum(.002,(r-l)/2);ry=rx*1.02
     C=np.stack([(l+r)/2,np.zeros(H)],axis=1)
@@ -158,7 +198,15 @@ def main():
         for n in names:
             d,l,r=target_views[n];pp=projected(rad,cent,d)
             region=1+1.8*np.exp(-((z-.28)/.12)**2)+.7*np.exp(-((z-.50)/.10)**2)
-            vals.append(np.mean(region*((pp.min(axis=1)-l)**2+(pp.max(axis=1)-r)**2)))
+            base_loss=np.mean(region*((pp.min(axis=1)-l)**2+(pp.max(axis=1)-r)**2))
+            dimloss=[]
+            for name,dim in source_dims[n]["stations"].items():
+                j=int(round(dim["z"]*(H-1)))
+                width=pp[j].max()-pp[j].min()
+                # Native silhouette edge-to-edge distance, not inclusive pixel count.
+                target=(dim["base_width_px"]-1)/source_dims[n]["reference_height_px"]
+                dimloss.append((width-target)**2)
+            vals.append(base_loss+.35*np.mean(dimloss) if dimloss else base_loss)
         return float(np.mean(vals)+.4*np.mean((rad-np.roll(rad,1,axis=1))**2))
     def review(rad,cent,names,filename):
         ims=[]
@@ -353,9 +401,29 @@ def main():
         jaw_band=np.broadcast_to(jaw_rm.any(axis=1)[:,None],gm.shape)
         raw_iou=float((raw_rm&gm).sum()/max(1,(raw_rm|gm).sum()))
         jaw_iou=float((jaw_rm&gm).sum()/max(1,(jaw_rm|(gm&jaw_band)).sum()))
-        overlay_metrics[n]={"rendered_mask_iou":iou,"raw_full_reference_iou":raw_iou,"jaw_region_iou":jaw_iou,"intersection_rgb_mae":mae,"reference_only_pixels":int((rm&~gm).sum()),"mesh_only_pixels":int((gm&~rm).sum())}
+        dimensions={}
+        for name,dim in source_dims[n]["stations"].items():
+            row=int(round(S/2+(0.5-dim["z"])*S/1.24))
+            row=int(np.clip(row,0,S-1))
+            xs=np.flatnonzero(gm[row]);refxs=np.flatnonzero(rm[row])
+            measured=float((xs[-1]-xs[0]+1)*1.24/S) if len(xs) else 0.
+            target=float((refxs[-1]-refxs[0]+1)*1.24/S) if len(refxs) else 0.
+            dimensions[name]={"source_ratio":target,"render_ratio":measured,"relative_error":abs(measured-target)/max(target,1e-6),"source_native_px":dim["base_width_px"]}
+        overlay_metrics[n]={"dimensions":dimensions,"rendered_mask_iou":iou,"raw_full_reference_iou":raw_iou,"jaw_region_iou":jaw_iou,"intersection_rgb_mae":mae,"reference_only_pixels":int((rm&~gm).sum()),"mesh_only_pixels":int((gm&~rm).sum())}
     p["montage"](overlay_items,O/"surface_overlay_review.jpg",cols=3,cell=384)
     A["actual_render_overlay"]={"comparison_target":"separated smooth head base, full source separately scored","views":overlay_metrics,"min_mask_iou":min(v["rendered_mask_iou"] for v in overlay_metrics.values()),"mask_target":.90,"all_observed_mask_target_met":all(v["rendered_mask_iou"]>=.90 for v in overlay_metrics.values()),"unobserved_views":["right45","top","bottom"],"notes":["Fixed orthographic registration based on native crop, no post-render fit.","Red=source only; blue=mesh only; yellow=source outline; cyan=mesh outline.","RGB MAE is diagnostic only; baked features, original shading and source background are not verified albedo.","No anatomical approval from overlap alone."]}
+    dim_rows=[]
+    for n,v in overlay_metrics.items():
+        for label,m in v["dimensions"].items():
+            dim_rows.append((n,label,m))
+    dim_pass=bool(dim_rows) and all(m["relative_error"]<=.10 for _,_,m in dim_rows)
+    A["dimension_test"]={"tolerance":.10,"passed":dim_pass,"count":len(dim_rows),"worst_relative_error":max(m["relative_error"] for _,_,m in dim_rows) if dim_rows else None,"basis":"rendered width versus registered native base mask"}
+    chart=Image.new("RGB",(1000,80+len(dim_rows)*28),(32,32,35));dr=ImageDraw.Draw(chart)
+    dr.text((15,15),"P365 SOURCE vs BLENDER - normalized width / depth",fill="white")
+    dr.text((15,43),"view / station                          source          model           error",fill="white")
+    for i,(n,label,m) in enumerate(dim_rows):
+        dr.text((15,75+i*28),"%s / %-20s          %.4f          %.4f          %.1f%%"%(n,label,m["source_ratio"],m["render_ratio"],100*m["relative_error"]),fill=(115,235,170) if m["relative_error"]<=.10 else (255,105,90))
+    chart.save(O/"dimension_comparison.jpg",quality=95)
     save()
     mat.diffuse_color=(.63,.48,.40,1)
     scene.render.image_settings.file_format="JPEG"
@@ -369,7 +437,7 @@ def main():
     A.update(status="review_only",quality_pass=False,reason="Anatomical identity and missing directions unverified; manual review before next part")
     # The ear assets are deliberately not merged with the head. Start only
     # after the actual rendered base and jaw contour gates have passed.
-    ear_ok=all(v["rendered_mask_iou"]>=.90 and v["jaw_region_iou"]>=.90 for v in overlay_metrics.values()) and len(accepted)==len(order)
+    ear_ok=all(v["rendered_mask_iou"]>=.90 and v["jaw_region_iou"]>=.90 for v in overlay_metrics.values()) and len(accepted)==len(order) and dim_pass
     A["ear_stage"]={"started":False,"base_render_and_jaw_gate":ear_ok,"merged_into_head":False,"candidates":[]}
     save()
     if not ear_ok:return
@@ -391,9 +459,14 @@ def main():
         tt=np.linspace(0,arc[-1],96,endpoint=False)
         ring=np.stack([np.interp(tt,arc,poly[:,k]) for k in range(2)],axis=1)
         ring=gaussian_filter1d(ring,1.1,axis=0,mode="wrap")
+        measured_ear=source_dims[n]["parts"][part]
+        ex0,ey0,ex1,ey1=measured_ear["native_bbox_px"]
+        ring=(ring-ring.min(axis=0))/np.maximum(ring.max(axis=0)-ring.min(axis=0),1e-6)*np.array([ex1-ex0,ey1-ey0])+np.array([ex0,ey0])
+        center=ring.mean(axis=0)
         frontpoly=np.array(ear_polys["front"][fp])*np.array([qfront["rgb"].shape[1]-1,qfront["rgb"].shape[0]-1])
-        outer=(frontpoly[:,0].min()-fc)/fh if sign<0 else (frontpoly[:,0].max()-fc)/fh
-        attach=(frontpoly[:,0].max()-fc)/fh if sign<0 else (frontpoly[:,0].min()-fc)/fh
+        fx0,fy0,fx1,fy1=source_dims["front"]["parts"][fp]["native_bbox_px"]
+        outer=(fx0-fc)/fh if sign<0 else (fx1-fc)/fh
+        attach=(fx1-fc)/fh if sign<0 else (fx0-fc)/fh
         thickness=max(.007,abs(outer-attach))
         ev=[];ef=[];euv=[];K=12;M=96
         # Closed shell: front surface with a broad helix rim, recessed center,
@@ -437,7 +510,7 @@ def main():
         obj.hide_render=False
         bpy.ops.object.select_all(action="DESELECT");eo.select_set(True);bpy.context.view_layer.objects.active=eo
         bpy.ops.export_scene.gltf(filepath=str((O/("ear_"+side+"_INCOMPLETE.glb")).resolve()),export_format="GLB",use_selection=True)
-        A["ear_stage"]["candidates"].append({"side":side,"source":n,"vertices":len(em.vertices),"nonmanifold_edges":bad_ear,"inferred_thickness":True,"quality_pass":False,"integrated":False})
+        A["ear_stage"]["candidates"].append({"side":side,"source":n,"vertices":len(em.vertices),"nonmanifold_edges":bad_ear,"inferred_thickness":True,"source_measurement":measured_ear,"model_bbox_normalized":(np.max(ev,axis=0)-np.min(ev,axis=0)).tolist(),"quality_pass":False,"integrated":False})
         save()
         bpy.data.objects.remove(eo,do_unlink=True)
         # User requested one part at a time: stop after first candidate until
