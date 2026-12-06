@@ -1,4 +1,4 @@
-name: P386 full character face hair and action assembly
+name: P387 input preflight and gated Blender assembly
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +16,8 @@ on:
     paths:
       - '.github/workflows/p386-full-assembly.yml'
       - 'tools/face-reconstruction/p386_*.py'
+      - 'tools/face-reconstruction/p387_preflight.py'
+      - 'assets/face-jobs/**'
 permissions:
   contents: read
 jobs:
@@ -72,6 +74,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install preflight dependencies only
+        run: python -m pip install pillow numpy scipy
+      - name: P387 input preflight (before Blender installation)
+        id: preflight
+        run: python tools/face-reconstruction/p387_preflight.py
+      - name: Upload input preflight results even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p387-${{ matrix.character }}-preflight
+          path: |
+            work/p387/preflight_review.jpg
+            work/p387/preflight_mask_review.jpg
+            work/p387/preflight_report.json
+            work/p387/preflight_fail_reasons.txt
+            work/p387/audit.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install Blender and isolated local landmark detector
         run: |
           sudo apt-get update
@@ -92,14 +112,14 @@ jobs:
         continue-on-error: true
         run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p379_anatomical_fit.py
       - name: Blender full assembly from saved anatomy, even on quality rejection
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
         id: full
         continue-on-error: true
         run: |
           test -s work/p379/anatomical_head_INCOMPLETE.blend
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p386_full_assembly.py
       - name: Validate actual outputs and retain unapproved quality status
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
         run: |
           /usr/bin/python3 - <<'PY'
           from pathlib import Path
@@ -113,7 +133,7 @@ jobs:
           assert all(a["checks"].values()),"output generated, final quality approval incomplete"
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && steps.preflight.outcome == 'success' }}
         with:
           name: p386-${{ matrix.character }}-full-review
           path: |
