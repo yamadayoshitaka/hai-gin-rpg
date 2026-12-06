@@ -43,8 +43,8 @@ def foreground(im):
     if k:
         keep=np.flatnonzero(counts>=max(9,m.size*.0005));keep=keep[keep!=0];m=np.isin(lab,keep)
     return m
-R={"revision":"P387","input_image":str(S),"cells":{},"fail_reasons":[],"review_reasons":[],"semantic_checks":{"status":"UNVERIFIED","note":"Pixel proxies cannot certify angles, hair-only semantics, hidden geometry or identity."}}
-items=[]; masks=[]
+R={"revision":"P388","input_image":str(S),"cells":{},"fail_reasons":[],"review_reasons":[],"semantic_checks":{"status":"UNVERIFIED","note":"Pixel proxies cannot certify angles, hair-only semantics, hidden geometry or identity."}}
+items=[]; masks=[]; adapter_path=None
 def fail(s):R["fail_reasons"].append(s)
 def review(s):R["review_reasons"].append(s)
 try:
@@ -55,7 +55,7 @@ try:
     # V2 preserves exact legacy 1536x1024 top coordinates; append 6 and 8 cells.
     # All content must fit inside the cell, no labels or borders in the crop.
     ratio=W/H
-    if abs(ratio-1536/1664)<.004:
+    if W*1664==H*1536:
         R["format"]="V2_48"
         for i,n in enumerate(N):q["H_"+n]=(i*256+4,1032,(i+1)*256-4,1344)
         for i,n in enumerate(P):q["P_"+n]=(i*192+4,1360,(i+1)*192-4,1656)
@@ -100,10 +100,13 @@ try:
             for j in range(i):
                 m=names[j];b=np.asarray(Image.open(cropdir/(m+".png")).convert("L").resize((64,64)),float)/255
                 if np.mean(np.abs(a-b))<.015:fail(n+" duplicates "+m)
-        # A hash-bound external review is needed for semantic checks and precise registration.
-        # No automatically inferred mask can be promoted to an explicit reference.
-        # P386 cannot consume the extended grid until a registration adapter exists.
-        fail("V2 semantic view/identity/part review and registered hair-only adapter not implemented; no Blender launch")
+        if not R["fail_reasons"]:
+            from p388_adapter import make_adapter
+            adapter_path,record=make_adapter(im,boxes(),cropdir,O)
+            R["adapter"]=record
+            review("Angle, identity and semantic part geometry are unverified. Six dedicated references registered; eight part panels are not yet registered as per-view masks. Diagnostic Blender only.")
+        else:
+            R["adapter"]={"status":"SKIPPED","reason":"input pixel gate failed"}
     R["format_ok"]=R.get("format")=="V2_48" and len(q)==48
 except Exception as e:
     fail(type(e).__name__+": "+str(e));R["exception"]=traceback.format_exc()
@@ -111,10 +114,16 @@ finally:
     status="FAIL" if R["fail_reasons"] else "REVIEW_ONLY" if R["review_reasons"] else "OK"
     R.update(overall_status=status,review_only=status=="REVIEW_ONLY",releaseApproved=False)
     (O/"preflight_report.json").write_text(json.dumps(R,indent=2,ensure_ascii=False))
-    (O/"audit.json").write_text(json.dumps({"revision":"P387","preflight":R,"releaseApproved":False,"blender_started":False},indent=2))
+    (O/"audit.json").write_text(json.dumps({"revision":"P388","preflight":R,"releaseApproved":False,"blender_started":False},indent=2))
     (O/"preflight_fail_reasons.txt").write_text("\n".join(R["fail_reasons"]+R["review_reasons"])+"\n")
     if not items:
         items=[("INPUT UNAVAILABLE",Image.new("RGB",(200,200),(45,45,45)),"FAIL")]
     montage(items,"preflight_review.jpg");montage(masks or items,"preflight_mask_review.jpg")
     print(status, len(R["fail_reasons"]), "fail reasons")
-sys.exit(0 if status=="OK" else 1)
+if status!="FAIL" and adapter_path is not None:
+    env=os.environ.get("GITHUB_ENV")
+    if env:
+        with open(env,"a") as f:
+            f.write("ORIGINAL_FACE_SHEET="+str(S)+"\nFACE_SHEET="+str(adapter_path)+"\nPREFLIGHT_STATUS="+status+"\n")
+    sys.exit(0)
+sys.exit(1)

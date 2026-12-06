@@ -1,4 +1,4 @@
-name: P387 input preflight and gated Blender assembly
+name: P388 input preflight and registered hair adapter
 on:
   workflow_dispatch:
     inputs:
@@ -17,6 +17,7 @@ on:
       - '.github/workflows/p386-full-assembly.yml'
       - 'tools/face-reconstruction/p386_*.py'
       - 'tools/face-reconstruction/p387_preflight.py'
+      - 'tools/face-reconstruction/p388_adapter.py'
       - 'assets/face-jobs/**'
 permissions:
   contents: read
@@ -76,20 +77,24 @@ jobs:
           python-version: '3.11'
       - name: Install preflight dependencies only
         run: python -m pip install pillow numpy scipy
-      - name: P387 input preflight (before Blender installation)
+      - name: Test registration transport and reject clipped synthetic input
+        run: python tools/face-reconstruction/p388_adapter.py
+      - name: P388 input preflight (before Blender installation)
         id: preflight
         run: python tools/face-reconstruction/p387_preflight.py
       - name: Upload input preflight results even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p387-${{ matrix.character }}-preflight
+          name: p388-${{ matrix.character }}-preflight
           path: |
             work/p387/preflight_review.jpg
             work/p387/preflight_mask_review.jpg
             work/p387/preflight_report.json
             work/p387/preflight_fail_reasons.txt
             work/p387/audit.json
+            work/p387/adapter_report.json
+            work/p387/adapter_registration_review.jpg
           if-no-files-found: error
           retention-days: 14
       - name: Install Blender and isolated local landmark detector
@@ -125,6 +130,9 @@ jobs:
           from pathlib import Path
           import json
           p=Path("work/p386");a=json.loads((p/"audit.json").read_text())
+          a["preflight"]=json.loads(Path("work/p387/preflight_report.json").read_text())
+          a["review_only"]=True
+          (p/"audit.json").write_text(json.dumps(a,indent=2))
           print(json.dumps({"stages":a.get("stages"),"checks":a.get("checks"),"errors":a.get("errors")},indent=2))
           assert a["revision"]=="P386" and not a["releaseApproved"]
           for n in ("complete_candidate_INCOMPLETE.glb","complete_candidate_INCOMPLETE.blend","complete_texture_review.jpg","hair_review.jpg","expression_viseme_review.jpg","transparent_bald_review.jpg","eye_aperture_review.jpg","viseme_mapping.json","mouth_aperture_review.jpg","open_with_hair_review.jpg","hair_source_mask_review.jpg","hair_projected_uv.png","source_dimensions.json","actual_hair_dimensions.json","actual_neck_dimensions.json","actual_mouth_dimensions.json","skin_color_review.jpg","hair_dimension_review.jpg","hair_parts_review.jpg","hair_sway_review.jpg","hair_transparent_review.jpg","hair_regression_iterations.jpg","hair_sway_audit.json","hair_part_dimensions.json","hair_groom_dimensions.json","hair_guide_measurement_review.jpg","measurement_review.jpg","hairline_review.jpg","fringe_review.jpg","sideburn_review.jpg","side_locks_review.jpg","braid_review.jpg","bun_review.jpg","ribbon_review.jpg","assembly_review.jpg","stage_transparent_review.jpg","stage_regression.json","hairline_dimensions.json","hairline_source_review.jpg"):
