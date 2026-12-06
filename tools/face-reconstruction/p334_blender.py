@@ -78,7 +78,7 @@ def main():
     check(a["stages"].get("split")=="done","missing source split")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     a["blender_version"]=bpy.app.version_string
-    a["method"]="P334 V2: rounded implicit multi-view signed-distance volume, local anatomical sculpt, continuous texel-space projection, unified sculpted hair shell and independent flexible ribbons"
+    a["method"]="P334 V3: target-only anatomical quad control cage, localized sculpt layers, Blender Catmull-Clark subdivision and constrained regression; separate hair shell"
     a["limits"]=["source correction is bounded contour/color processing, not a new observation","camera anchors estimated","native crops below target resolution","hidden anatomy and hair inferred from source","independent visual, collision and audio quality not established"]
     a["pose_note"]="right45 source cell actually faces same side as left45; approximate +20 degrees, not independent opposite view"
     import sys
@@ -155,39 +155,13 @@ def main():
     centerx=smooth((xmin+xmax)/2,4);rx=np.maximum(.006,(xmax-xmin)/2)
     back=smooth(ymax,3.5);front=smooth(ymin,2.3);front_base=smooth(ymin,8.0)
     cy=(front_base+back)/2;ry=np.maximum(.012,(back-front_base)/2)
-    X=centerx[:,None]+rx[:,None]*np.sin(th)[None,:]
-    Y=cy[:,None]-ry[:,None]*np.cos(th)[None,:]
-    Z=np.broadcast_to(zz[:,None],X.shape)
-    # Profile depth at nose/lips is observed at the midline, never spread around the skull.
-    f=np.maximum(np.cos(th),0)[None,:]
-    feature=np.exp(-((X-(centerx[:,None]))/.115)**2)*f**4
-    Y+=(front-front_base)[:,None]*feature
     def xy(name):
         x,y=design["front_landmarks"][name]
         return (x-fc["cx"])/fc["ppu"],2-(y-fc["top"]+.5)/fc["ppu"]
-    def relief(name,wx,wz,amount):
-        x,z=xy(name);return amount*np.exp(-((X-x)/wx)**2-((Z-z)/wz)**2)*f**3
-    # Inferred local anatomical relief; explicit distinction from measured depth.
-    for name in ("eye_L","eye_R"):
-        Y+=relief(name,.095,.059,.055)
-    for name in ("brow_L","brow_R"):
-        Y+=relief(name,.11,.042,-.024)
-    Y+=relief("nose",.055,.115,-.035)+relief("lip",.12,.043,-.020)+relief("chin",.15,.065,-.014)
-    for name in ("eye_L","eye_R"):
-        ex,ez=xy(name);Y-=.040*np.exp(-((X-ex*1.30)/.145)**2-((Z-(ez-.20))/.105)**2)*f**3
-    # Smooth crown pole/neck boundary and continuous quad topology.
-    v=np.stack([X,Y,Z],axis=2).reshape(-1,3);faces=[]
-    for i in range(nz-1):
-        for j in range(na):
-            k=i*na+j;l=i*na+(j+1)%na;faces.append((k,l,l+na,k+na))
-    b=len(v);t=b+1
-    v=np.vstack([v,[centerx[0],cy[0],0.],[centerx[-1],cy[-1],2.]])
-    for j in range(na):
-        k=(j+1)%na;faces.extend([(b,k,j),(t,(nz-1)*na+j,(nz-1)*na+k)])
-    from p334_implicit import build_head
-    v,faces,implicit=build_head(refs,zz,base_x=(xmin,xmax),landmarks={n:xy(n) for n in design["front_landmarks"]},budget=budget)
-    neutral=make("Lucia_implicit_sculpt_head",v.tolist(),faces.tolist())
-    a["implicit_reconstruction"]=implicit
+    from p334_anatomical_cage import sculpt_head
+    neutral,sculpt_audit=sculpt_head(zz,xmin,xmax,front,back,{n:xy(n) for n in design["front_landmarks"]},O,budget)
+    v=np.array([tuple(q.co) for q in neutral.data.vertices]);faces=[tuple(p.vertices) for p in neutral.data.polygons]
+    a["anatomical_sculpt"]=sculpt_audit
     bad,vol=closed(neutral);check(bad==0 and vol>0,"new neutral surface not closed")
     candidates=[("anatomical",neutral)]
     for c in refs:c["object"].hide_render=True;c["object"].hide_set(True)
@@ -197,7 +171,7 @@ def main():
     base_z=zz.copy();base_center_x=centerx.copy();base_center_y=cy.copy();base_rx=rx.copy()
     a["new_head_method"]={"vertices":len(v),"faces":len(faces),"ear_band_separated":True,"profile_smoothing":True,"internal_relief_inferred":True,"boolean_used":False}
     stage("continuous_anatomical_base")
-    a["legacy_stage_replaced"]="P334 radial cross-section faces replaced by implicit volumetric isosurface";save()
+    a["legacy_stage_replaced"]="implicit isosurface replaced by anatomical quad control cage with regional sculpt layers and Blender subdivision";save()
     sc=bpy.context.scene;sc.render.engine="BLENDER_WORKBENCH";sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA";sc.render.film_transparent=True
     sc.view_settings.view_transform="Standard";sc.render.resolution_percentage=100
     sc.display.shading.light="STUDIO";sc.display.shading.color_type="MATERIAL";sc.display.shading.show_shadows=False;sc.display.shading.show_cavity=False
@@ -413,7 +387,7 @@ def main():
         for poly in ear.data.polygons:poly.use_smooth=True
         ear.data.materials.append(head.data.materials[0])
     # Keep original source depth estimates and new inferred anatomy distinct.
-    feedback["continuous_surface"]={"method":"implicit multi-view distance field with local front sculpt, no radial ring topology","vertices":len(base),"faces":len(head.data.polygons),"ear_meshes":2,"inferred_depth":True,"initial_roughness":None,"final_roughness":None}
+    feedback["continuous_surface"]={"method":"anatomical quad cage and Catmull-Clark subdivision, no implicit field or radial ring mesh","vertices":len(base),"faces":len(head.data.polygons),"ear_meshes":2,"inferred_depth":True,"initial_roughness":None,"final_roughness":None}
     metrics={"initial_roughness":None,"final_roughness":None}
     checkpoint_feedback()
     select(head);tree=bvh(head)
@@ -469,14 +443,15 @@ def main():
     bp,bo,bm,bmask=actual_overlay("overlay_initial")
     for it in range(1000):
         budget()
-        if overlay_score(bm)[0]>=.90:break
-        d=overlay_delta(cur,bmask,bm);d=.45*d+.55*(adj2@(adj2@d))
+        if overlay_score(bm)[0]>=.90 or time.monotonic()-RUN_STARTED_AT>220:break
+        d=overlay_delta(cur,bmask,bm)
+        for _ in range(8):d=.25*d+.75*(adj2@d)
         if np.max(np.abs(d))<1e-6 or gain<.012:break
-        trial=origin2+np.clip(cur+gain*d-origin2,-.14,.14)
+        trial=origin2+np.clip(cur+gain*d-origin2,-.045,.045)
         putco(head,trial);bpy.context.view_layer.update()
         pp,oo,mm,ma=actual_overlay("overlay_%04d"%it)
         # Do not allow an already passing view to become failing.
-        guard=all(min(n["iou"],n["f1"])>=.90 or min(b["iou"],b["f1"])<.90 for b,n in zip(bm,mm))
+        guard=all(min(n["iou"],n["f1"])>=min(b["iou"],b["f1"])-.005 and (min(n["iou"],n["f1"])>=.90 or min(b["iou"],b["f1"])<.90) for b,n in zip(bm,mm))
         accept=guard and overlay_score(mm)>overlay_score(bm)
         overlay_history.append({"iteration":it,"before":bm,"candidate":mm,"accepted":bool(accept),"gain":gain})
         (regdir/"history.json").write_text(json.dumps(overlay_history,indent=2))
@@ -709,7 +684,8 @@ def main():
                     d=d+1.2*lap
                 # Bound cumulative motion in world units, including scaled eye/teeth objects.
                 M=np.array(ob.matrix_world)[:3,:3];dd=(v+gain*d-o)@M.T
-                dd*=np.minimum(1.,.09/np.maximum(np.linalg.norm(dd,axis=1),1e-9))[:,None]
+                limit=.025 if ob==head and key is None else .065
+                dd*=np.minimum(1.,limit/np.maximum(np.linalg.norm(dd,axis=1),1e-9))[:,None]
                 trial.append(o+dd@np.linalg.inv(M).T)
             restore(objs,trial,key)
             ns,nf=capture_stage(tag,refs2,lighting)
@@ -1039,28 +1015,19 @@ def main():
     bc=design["bun_center_z"]-.04;rear=scalp_point_live(np.pi,bc,.065)
     core=sphere("braided_bun_solid",tuple(rear+[0.,.055,0.]),(.255,.16,.245),hairm[1])
     select(core);bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);hair.append(core)
-    # Fuse front ribbons and solid bun into the crown. Flexible face/nape ribbons remain independent.
-    cap.hide_set(False);select(cap)
-    fused=[o for o in hair if o==cap or o.name.startswith(("front_mass","braided_bun"))]
-    for ob in fused:ob.select_set(True)
-    bpy.context.view_layer.objects.active=cap
-    bpy.ops.object.join()
-    # Close the crown's lower open edge before remeshing, preserving a separate scalp shell.
-    bm=bmesh.new();bm.from_mesh(cap.data)
-    edges=[e for e in bm.edges if e.is_boundary]
-    if edges:bmesh.ops.holes_fill(bm,edges=edges,sides=0)
-    bm.to_mesh(cap.data);bm.free();cap.data.update()
-    rem=cap.modifiers.new("Unified sculpt volume","REMESH");rem.mode="VOXEL";rem.voxel_size=.010;rem.use_smooth_shade=True
-    bpy.ops.object.modifier_apply(modifier=rem.name)
-    sm=cap.modifiers.new("Surface fairing","SMOOTH");sm.factor=.55;sm.iterations=5
-    bpy.ops.object.modifier_apply(modifier=sm.name)
+    # Keep a hollow, independently removable scalp shell instead of closing it
+    # with a planar face through the skull and voxel-fusing it into a solid.
+    select(cap)
+    sub=cap.modifiers.new("Smooth sculpted crown","SUBSURF");sub.levels=1
+    bpy.ops.object.modifier_apply(modifier=sub.name)
+    sol=cap.modifiers.new("Scalp shell thickness","SOLIDIFY");sol.thickness=.009;sol.offset=-1
+    bpy.ops.object.modifier_apply(modifier=sol.name)
     for face in cap.data.polygons:face.use_smooth=True
-    hair=[cap]+[o for o in sway]
     for side in (-1,1):
         t=np.linspace(0,1,42);root=scalp_point_live(np.pi-side*.52,1.25,.035)
         pts=np.stack([root[0]+side*.065*np.sin(np.pi*t),root[1]-.05*t,root[2]-.60*t],axis=1)
         lock("nape_lock_%s"%side,pts,.010+.055*(1-t),.004+.012*(1-t),hairm[1],True)
-    a["hair_sculpt"]={"method":"voxel-fused crown, front sheets and solid bun; independent broad flexible ribbons","source_braid_geometry_estimated":True}
+    a["hair_sculpt"]={"method":"subdivided thin scalp shell, sculpted front sheets, separate bun and flexible ribbons; no planar cap through skull","source_braid_geometry_estimated":True}
     # Record crown coverage against the estimated hairline, not a ground-truth claim.
     ct=bvh(cap);regions={k:{"samples":0,"uncovered":0} for k in ("front","temple","back","nape")}
     for ia in range(180):
@@ -1115,11 +1082,11 @@ def main():
         haircases.append(remap_ref(c,"hair_"+n,k,dx,dy,hairregions))
     # Region-specific regression with the rest of the head retained for occlusion.
     hairgroups=[
-        ("front",[cap],("front","left45","right45")),
+        ("front",[cap]+[o for o in hair if o.name.startswith("front_mass")],("front","left45","right45")),
         ("side",[o for o in hair if o.name.startswith("face_lock")],("left90","right90","front")),
         ("rear",[cap],("back","left90","right90")),
         ("nape",[cap]+[o for o in hair if o.name.startswith("nape_lock")],("back","left90","right90")),
-        ("bun",[cap],("back","left90","right90"))]
+        ("bun",[core],("back","left90","right90"))]
     for label,objects,angles in hairgroups:
         cases=[c for c in haircases if c["name"].removeprefix("hair_") in angles]
         if label in ("nape","bun"):
