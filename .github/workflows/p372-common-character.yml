@@ -1,0 +1,114 @@
+name: P372 common character jaw and Assy reconstruction
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Single character or all available matching sheets
+        type: choice
+        options: [single, all]
+        default: single
+      character:
+        description: Character directory under assets/face-jobs
+        type: string
+        default: lucia
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths: ['.github/workflows/p372-common-character.yml', 'tools/face-reconstruction/p372_common_*.py']
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.scan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        env:
+          MODE: ${{ inputs.mode || 'single' }}
+          CHARACTER: ${{ inputs.character || 'lucia' }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re
+          from pathlib import Path
+          root=Path("assets/face-jobs")
+          mode=os.environ["MODE"]
+          name=os.environ["CHARACTER"]
+          assert mode in ("single","all")
+          if mode=="single":
+              assert re.fullmatch(r"[A-Za-z0-9_-]+",name)
+              dirs=[root/name]
+          else:
+              dirs=sorted(p for p in root.iterdir() if p.is_dir())
+          jobs=[]
+          for d in dirs:
+              if not re.fullmatch(r"[A-Za-z0-9_-]+",d.name):continue
+              files=sorted(d.glob("*_sheet.png"))
+              if not files:
+                  if mode=="single":raise SystemExit("Missing input sheet: "+str(d))
+                  print("No sheet:",d);continue
+              preferred=d/(d.name+"_sheet.png")
+              if preferred.is_file():path=preferred
+              elif len(files)==1:path=files[0]
+              else:raise SystemExit("Ambiguous sheet selection: "+str(d))
+              jobs.append({"character":d.name,"sheet":str(path)})
+          assert jobs,"No matching input sheets found"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("matrix="+json.dumps({"include":jobs},separators=(",",":"))+"\n")
+          PY
+  reconstruct:
+    needs: inputs
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.inputs.outputs.matrix) }}
+    env:
+      FACE_SHEET: ${{ matrix.sheet }}
+      CHARACTER_ID: ${{ matrix.character }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil xvfb xauth
+      - name: Reconstruct head base from selected original sheet
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p372_common_base.py
+      - name: Correct surface and reproject skin, then assemble eyes and lids
+        run: xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p372_common_assy.py
+      - name: Validate actual models and eye tests
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p361/p372")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["revision"]=="P372" and a["base_gate"] and a["status"]=="review_only"
+          assert a["assembly_checkpoint_saved"]
+          assert len(a["render_attempts"])==44 and all(v[-1]["valid_image"] for v in a["render_attempts"].values())
+          assert len(a["parts"])==6 and len({v["name"] for v in a["parts"]})==6
+          for n in ("head_with_eyes_clay_review.jpg","head_with_eyes_texture_review.jpg","eye_parts_source_review.jpg","eye_parts_overlay_review.jpg","eyelid_fit_review.jpg","eye_dimension_review.jpg","head_with_eyes_INCOMPLETE.glb","head_with_eyes_INCOMPLETE.blend"):
+              assert (p/n).stat().st_size>0
+          assert len(a["assy"]["stages"])==6 and a["assy"]["passed"], "Assy dimensional or joint check failed"
+          for n in ("assy_stage_review.jpg","assy_head_overlay_review.jpg","assy_dimension_comparison.jpg"):
+              assert (p/n).stat().st_size>0
+          assert a["eye_gate"], "eye visibility or dimension gate failed; inspect diagnostic JPGs"
+          assert all(v["min_sampled_globe_clearance"]>=-.001 for v in a["parts"] if "min_sampled_globe_clearance" in v), "sampled eyelid penetration"
+          for n in ("skin_source_review.jpg","skin_corrected_4k.png","skin_confidence.png","skin_appearance_overlay_review.jpg"):
+              assert (p/n).stat().st_size>0
+          assert a["jaw_regression"]["changed"], "jaw reconstruction failed to improve local curvature within tolerances"
+          assert (p/"jaw_neck_source_mesh_review.jpg").stat().st_size>0
+          assert a["surface_regression"]["changed"], "no accepted surface smoothing candidate"
+          assert a["appearance_regression"]["improved"] and a["appearance_regression"]["per_view_nonregression"], "skin appearance regression failed"
+          assert not a["releaseApproved"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p372-${{ matrix.character }}-review
+          path: |
+            work/p361/p372/
+            work/p361/source_dimension_review.jpg
+            work/p361/dimension_comparison.jpg
+            work/p361/surface_overlay_review.jpg
+          retention-days: 14
