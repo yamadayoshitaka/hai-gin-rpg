@@ -10,7 +10,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
 O=Path("work/p361"); O.mkdir(parents=True,exist_ok=True)
-A={"revision":"P363","stage":"head_base_only","status":"failure","releaseApproved":False,"quality_pass":False,"mesh_generated":False,"image_generation_api_calls":0}
+A={"revision":"P364","stage":"head_base_only","status":"failure","releaseApproved":False,"quality_pass":False,"mesh_generated":False,"image_generation_api_calls":0}
 start=time.monotonic()
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2))
 def main():
@@ -31,6 +31,17 @@ def main():
       "back":{"ear_L":(.07,.40,.21,.66),"ear_R":(.81,.40,.98,.66)},
       "right90":{"ear_L":(.32,.41,.52,.65),"nose":(.78,.40,1.,.62),"eye_L":(.78,.37,.96,.50),"lips":(.77,.63,.98,.73)}
     }
+    # Manually traced ear outlines from the actual native source sheet.
+    # Names describe image side in front/back and visible side in profile.
+    ear_polys={
+      "front":{"ear_L":[(.24,.40),(.20,.39),(.17,.41),(.16,.46),(.18,.53),(.21,.58),(.25,.58),(.27,.54),(.25,.47)],"ear_R":[(.84,.40),(.88,.39),(.91,.41),(.90,.48),(.87,.55),(.84,.58),(.81,.57),(.81,.50)]},
+      "left45":{"ear_R":[(.76,.39),(.82,.39),(.86,.43),(.86,.48),(.83,.54),(.78,.58),(.74,.56),(.73,.48),(.74,.43)]},
+      "left90":{"ear_R":[(.53,.39),(.59,.38),(.64,.41),(.65,.45),(.63,.51),(.59,.56),(.54,.58),(.49,.56),(.49,.51),(.51,.45)]},
+      "back":{"ear_L":[(.13,.40),(.10,.39),(.08,.41),(.09,.48),(.12,.55),(.16,.58),(.19,.57),(.18,.50)],"ear_R":[(.90,.39),(.94,.39),(.96,.42),(.95,.49),(.92,.55),(.88,.58),(.85,.57),(.86,.49)]},
+      "right90":{"ear_L":[(.37,.39),(.42,.38),(.47,.41),(.49,.46),(.49,.52),(.46,.56),(.41,.58),(.36,.55),(.34,.50),(.34,.44)]}
+    }
+    from scipy.interpolate import PchipInterpolator
+    from scipy.ndimage import binary_fill_holes
     masks_dir=O/"part_masks";masks_dir.mkdir(exist_ok=True)
     source_items=[];region_audit={}
     for n in angles:
@@ -39,31 +50,52 @@ def main():
         # Fixed precedence yields disjoint regions; retain the original pixels.
         for i,(part,b) in enumerate(boxes[n].items(),1):
             x0,y0,x1,y1=b
-            m=np.zeros((h0,w0),bool);m[round(y0*h0):round(y1*h0),round(x0*w0):round(x1*w0)]=True
+            if part in ear_polys[n]:
+                canvas=Image.new("L",(w0,h0));ImageDraw.Draw(canvas).polygon([(round(x*(w0-1)),round(y*(h0-1))) for x,y in ear_polys[n][part]],fill=255)
+                m=np.asarray(canvas)>0
+            else:
+                m=np.zeros((h0,w0),bool);m[round(y0*h0):round(y1*h0),round(x0*w0):round(x1*w0)]=True
             m &= q["mask"] & (labels==0);labels[m]=i;parts[part]=int(m.sum())
             Image.fromarray(m.astype(np.uint8)*255).save(masks_dir/(n+"_"+part+".png"))
         skin=q["mask"]&(labels==0)
         Image.fromarray(skin.astype(np.uint8)*255).save(masks_dir/(n+"_head_skin.png"))
         q["skin_only"]=skin
-        # Geometry excludes ears, and on profile views only the anterior
-        # nose tip region. Preserve the underlying eye/mouth skin in geometry.
-        shape=q["mask"].copy()
-        for i,(part,b) in enumerate(boxes[n].items(),1):
-            if part.startswith("ear") and n in ("front","back"):
-                shape[labels==i]=False
-            if part=="nose" and n in ("left90","right90"):
-                # Only the outermost nasal protrusion, not the entire midface.
-                edge=int(w0*(.12 if n=="left90" else .88))
-                mm=(labels==i)&(np.arange(w0)[None,:]<edge if n=="left90" else np.arange(w0)[None,:]>edge)
-                shape[mm]=False
+        # Reconstruct a smooth underlying skull contour rather than leaving
+        # rectangular gaps. Use source jaw/neck unchanged outside ear band.
+        raw=q["mask"];rows=np.arange(h0);lo=np.full(h0,np.nan);hi=lo.copy()
+        for j in rows:
+            xs=np.flatnonzero(raw[j])
+            if len(xs):lo[j]=xs[0];hi[j]=xs[-1]
+        good=np.isfinite(lo)
+        L=np.interp(rows,rows[good],lo[good]);U=np.interp(rows,rows[good],hi[good])
+        def replace_edge(v,y0,y1):
+            j0=int(y0*h0);j1=int(y1*h0)
+            anchors=np.r_[np.arange(max(0,j0-9),j0+1),np.arange(j1,min(h0,j1+10))]
+            smooth=PchipInterpolator(anchors,v[anchors])(rows[j0:j1+1])
+            blend=np.sin(np.linspace(0,np.pi,j1-j0+1))**.35
+            out=v.copy();out[j0:j1+1]=v[j0:j1+1]*(1-blend)+smooth*blend
+            return out
+        if n in ("front","back"):
+            L=replace_edge(L,.365,.625);U=replace_edge(U,.365,.625)
+        if n=="left90":L=replace_edge(L,.435,.625)
+        if n=="right90":U=replace_edge(U,.435,.625)
+        # Left oblique nose is kept as a diagnostic uncertainty, not a cut box.
+        # Jaw is an anatomical subregion of head skin; preserve its contour.
+        L=gaussian_filter1d(L,.8);U=gaussian_filter1d(U,.8)
+        shape=(np.arange(w0)[None,:]>=L[:,None])&(np.arange(w0)[None,:]<=U[:,None])&good[:,None]
+        shape=binary_fill_holes(shape)
+        # Keep a separate jaw target region for local scoring.
+        jaw=shape&(rows[:,None]>=round(.60*h0))&(rows[:,None]<=round(.80*h0))
+        Image.fromarray(jaw.astype(np.uint8)*255).save(masks_dir/(n+"_jaw_target.png"))
         q["base_shape"]=shape
+        q["jaw_target"]=jaw
         Image.fromarray(shape.astype(np.uint8)*255).save(masks_dir/(n+"_base_shape.png"))
         palette=np.array([[0,0,0],[255,95,70],[65,160,255],[220,180,55],[180,90,230],[45,200,130],[245,125,200]],np.uint8)
         vis=rgb.copy()
         for i in range(1,len(boxes[n])+1):
             m=labels==i;vis[m]=(.45*rgb[m]+.55*palette[i]).astype(np.uint8)
         source_items.extend([(Image.fromarray(rgb),n+" raw"),(Image.fromarray(vis),n+" separated regions"),(Image.fromarray(shape.astype(np.uint8)*255),n+" base target")])
-        region_audit[n]={"part_pixels":parts,"skin_pixels":int(skin.sum()),"partition_complete":bool((skin.sum()+sum(parts.values()))==q["mask"].sum()),"manual_approximate_masks":True}
+        region_audit[n]={"part_pixels":parts,"skin_pixels":int(skin.sum()),"partition_complete":bool((skin.sum()+sum(parts.values()))==q["mask"].sum()),"manual_approximate_masks":True,"ear_polygon_traced":True,"jaw_target_pixels":int(jaw.sum())}
     p["montage"](source_items,O/"source_part_separation.jpg",cols=3,cell=384)
     A["source_parts"]={"views":region_audit,"right45":"excluded: duplicate-facing oblique","hair":"deferred separate object","eyelid_brow_lash_mouth_internals":"deferred independent detailed segmentation"}
     save()
@@ -125,7 +157,8 @@ def main():
         vals=[]
         for n in names:
             d,l,r=target_views[n];pp=projected(rad,cent,d)
-            vals.append(np.mean((pp.min(axis=1)-l)**2+(pp.max(axis=1)-r)**2))
+            region=1+1.8*np.exp(-((z-.28)/.12)**2)+.7*np.exp(-((z-.50)/.10)**2)
+            vals.append(np.mean(region*((pp.min(axis=1)-l)**2+(pp.max(axis=1)-r)**2)))
         return float(np.mean(vals)+.4*np.mean((rad-np.roll(rad,1,axis=1))**2))
     def review(rad,cent,names,filename):
         ims=[]
@@ -151,6 +184,7 @@ def main():
                 for dd,bound in ((d,r),(-d,-l)):
                     dot=xy@dd;proj=projected(R,C,dd);ids=np.argmax(proj,axis=1)
                     err=bound-proj.max(axis=1)
+                    err*=1+.65*np.exp(-((z-.28)/.12)**2)
                     ww=np.exp(-(np.angle(np.exp(1j*(t[None,:]-t[ids,None])))/.45)**2)
                     delta+=ww*err[:,None]*np.maximum(dot[None,:],0);weight+=ww
             improved=False
@@ -197,7 +231,7 @@ def main():
         uvs.extend([((k/N,0),((k+1)/N,0),(k/N,0)),((k/N,1),(k/N,1),((k+1)/N,1))])
     mesh=bpy.data.meshes.new("Lucia head base closed surface");mesh.from_pydata(verts,[],faces);mesh.update()
     obj=bpy.data.objects.new("Lucia_head_base_ONLY",mesh);bpy.context.collection.objects.link(obj)
-    uv=mesh.uv_layers.new(name="P363 separated skin UV")
+    uv=mesh.uv_layers.new(name="P364 separated skin UV")
     for poly,coords in zip(mesh.polygons,uvs):
         poly.use_smooth=True
         for li,co in zip(poly.loop_indices,coords):uv.data[li].uv=co
@@ -207,7 +241,7 @@ def main():
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
     assert bad==0
     mat=bpy.data.materials.new("Head base clay");mat.diffuse_color=(.63,.48,.40,1);obj.data.materials.append(mat)
-    tex=bpy.data.materials.new("P363 provisional separated skin appearance");tex.use_nodes=True
+    tex=bpy.data.materials.new("P364 provisional separated skin appearance");tex.use_nodes=True
     nodes=tex.node_tree.nodes;bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.65
     # Project the original images onto the corrected surface rather than
     # stretching the old strip. UV samples use the same calibrated cameras.
@@ -293,7 +327,9 @@ def main():
         S=512; k=1.24*h/S
         transform=(k,0,cx-k*S/2,0,k,q["top"]+h/2-k*S/2)
         ref=Image.fromarray(q["rgb"]).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.BICUBIC,fillcolor=(0,0,0))
-        rm=np.asarray(Image.fromarray(q["mask"].astype(np.uint8)*255).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+        raw_rm=np.asarray(Image.fromarray(q["mask"].astype(np.uint8)*255).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+        rm=np.asarray(Image.fromarray(q["base_shape"].astype(np.uint8)*255).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+        jaw_rm=np.asarray(Image.fromarray(q["jaw_target"].astype(np.uint8)*255).transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
         obj.data.materials[0]=mat;mat.diffuse_color=(1,1,1,1)
         scene.display.shading.color_type="MATERIAL"
         render(a,0,"overlay_mask_"+n+".png")
@@ -314,9 +350,12 @@ def main():
         over=Image.fromarray(rgb)
         over.save(O/("overlay_"+n+".jpg"),quality=96)
         overlay_items.extend([(ref,n+" registered source"),(pic,n+" flat texture"),(over,n+" overlap IoU "+str(round(iou*100,1))+"%")])
-        overlay_metrics[n]={"rendered_mask_iou":iou,"intersection_rgb_mae":mae,"reference_only_pixels":int((rm&~gm).sum()),"mesh_only_pixels":int((gm&~rm).sum())}
+        jaw_band=np.broadcast_to(jaw_rm.any(axis=1)[:,None],gm.shape)
+        raw_iou=float((raw_rm&gm).sum()/max(1,(raw_rm|gm).sum()))
+        jaw_iou=float((jaw_rm&gm).sum()/max(1,(jaw_rm|(gm&jaw_band)).sum()))
+        overlay_metrics[n]={"rendered_mask_iou":iou,"raw_full_reference_iou":raw_iou,"jaw_region_iou":jaw_iou,"intersection_rgb_mae":mae,"reference_only_pixels":int((rm&~gm).sum()),"mesh_only_pixels":int((gm&~rm).sum())}
     p["montage"](overlay_items,O/"surface_overlay_review.jpg",cols=3,cell=384)
-    A["actual_render_overlay"]={"views":overlay_metrics,"min_mask_iou":min(v["rendered_mask_iou"] for v in overlay_metrics.values()),"mask_target":.90,"all_observed_mask_target_met":all(v["rendered_mask_iou"]>=.90 for v in overlay_metrics.values()),"unobserved_views":["right45","top","bottom"],"notes":["Fixed orthographic registration based on native crop, no post-render fit.","Red=source only; blue=mesh only; yellow=source outline; cyan=mesh outline.","RGB MAE is diagnostic only; baked features, original shading and source background are not verified albedo.","No anatomical approval from overlap alone."]}
+    A["actual_render_overlay"]={"comparison_target":"separated smooth head base, full source separately scored","views":overlay_metrics,"min_mask_iou":min(v["rendered_mask_iou"] for v in overlay_metrics.values()),"mask_target":.90,"all_observed_mask_target_met":all(v["rendered_mask_iou"]>=.90 for v in overlay_metrics.values()),"unobserved_views":["right45","top","bottom"],"notes":["Fixed orthographic registration based on native crop, no post-render fit.","Red=source only; blue=mesh only; yellow=source outline; cyan=mesh outline.","RGB MAE is diagnostic only; baked features, original shading and source background are not verified albedo.","No anatomical approval from overlap alone."]}
     save()
     mat.diffuse_color=(.63,.48,.40,1)
     scene.render.image_settings.file_format="JPEG"
