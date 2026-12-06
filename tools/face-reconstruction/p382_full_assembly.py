@@ -758,6 +758,38 @@ def main():
             hi.append((render("hair_only_"+n+".jpg",a,kind="VERTEX"),n))
             montage(hi,"hair_review.jpg",cols=3)
         for ob in hidden:ob.hide_render=False
+    # Actual hair coverage and assembled cranial silhouette. Source
+    # hair-color segmentation remains a proxy, not strand ground truth.
+    hair_measure={};hair_diag=[]
+    if hair is not None and A["parts"].get("hair",{}).get("passed"):
+        white_h=material("Hair diagnostic white",(1,1,1));black_h=material("Hair diagnostic black",(0,0,0))
+        saved={}
+        for ob in scene.objects:
+            if ob.type=="MESH" and not ob.hide_render:
+                saved[ob.name]=list(ob.data.materials)
+                for i in range(len(ob.data.materials)):ob.data.materials[i]=white_h if ob==hair else black_h
+        scene.world.color=(0,0,0)
+        for hd in hairdata:
+            n=hd["name"];v0=views[n];k=1.24*v0["h"]/512;sc=hd["scale"];off=hd["offset"]
+            affine=(k/sc,0,(v0["cx"]-k*256-off[0])/sc,0,k/sc,(v0["q"]["top"]+v0["h"]/2-k*256-off[1])/sc)
+            target_mask=np.asarray(Image.fromarray(hd["color_mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,affine,Image.Resampling.NEAREST))>127
+            actual=np.asarray(render("hair_visible_mask_"+n+".png",hd["angle"],kind="MATERIAL",flat=True).convert("RGB")).max(axis=2)>127
+            actual_rows=[];ref_rows=[];errors=[]
+            for y in range(512):
+                srcx=np.flatnonzero(target_mask[y]);gotx=np.flatnonzero(actual[y])
+                if len(srcx):ref_rows.append([y,int(srcx.min()),int(srcx.max()),int(len(srcx))])
+                if len(gotx):actual_rows.append([y,int(gotx.min()),int(gotx.max()),int(len(gotx))])
+                if len(srcx)>3:errors.append(abs((int(gotx.max()-gotx.min()) if len(gotx) else 0)-int(srcx.max()-srcx.min()))/max(4,int(srcx.max()-srcx.min())))
+            iou=float((actual&target_mask).sum()/max(1,(actual|target_mask).sum()))
+            hair_measure[n]={"visible_mask_iou_proxy":iou,"row_span_mean_relative_error":float(np.mean(errors)) if errors else None,"source_rows":ref_rows,"model_rows":actual_rows}
+            rgb=np.zeros((512,512,3),np.uint8);rgb[actual&target_mask]=[75,220,150];rgb[target_mask&~actual]=[255,70,70];rgb[actual&~target_mask]=[70,155,255]
+            hair_diag.append((Image.fromarray(rgb),n+" hair proxy %.1f%%"%(100*iou)))
+        scene.world.color=(.13,.13,.13)
+        for name,ms in saved.items():
+            for i,m in enumerate(ms):bpy.data.objects[name].data.materials[i]=m
+        montage(hair_diag,"hair_dimension_review.jpg",cols=3)
+    (O/"actual_hair_dimensions.json").write_text(json.dumps(hair_measure,indent=2))
+    A["hair_dimension_comparison"]={n:{k:v for k,v in d.items() if k not in ("source_rows","model_rows")} for n,d in hair_measure.items()};save()
     # Bald neutral render with hair hidden, source overlay and measured IoU.
     if hair is not None:hair.hide_render=True
     over=[];metrics={}
@@ -782,7 +814,19 @@ def main():
         mask=np.asarray(mi.convert("RGB")).max(axis=2)>127
         tgt=np.asarray(Image.fromarray(v0["q"]["mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
         metrics[n]={"iou":float((mask&tgt).sum()/max(1,(mask|tgt).sum()))}
-    A["actual_bald_silhouettes"]=metrics;stage("neutral_renders")
+        # Rows of the real neck render in the same camera coordinates.
+        neckrows=[]
+        for z0 in stations:
+            yy=int(round(256+(.5-z0)*512/1.24));yy=int(np.clip(yy,0,511))
+            sx=np.flatnonzero(tgt[yy]);gx0=np.flatnonzero(mask[yy])
+            if len(sx):
+                sw=int(sx.max()-sx.min()+1);gw=int(gx0.max()-gx0.min()+1) if len(gx0) else 0
+                neckrows.append({"z":float(z0),"source_width_render_px":sw,"actual_width_render_px":gw,"relative_error":abs(gw-sw)/sw})
+        metrics[n]["neck_rows"]=neckrows
+        metrics[n]["neck_mean_width_error"]=float(np.mean([d["relative_error"] for d in neckrows])) if neckrows else None
+
+    A["actual_bald_silhouettes"]=metrics
+    (O/"actual_neck_dimensions.json").write_text(json.dumps({n:d["neck_rows"] for n,d in metrics.items()},indent=2));stage("neutral_renders")
     black=material("Diagnostic black",(0,0,0));saved={}
     for ob in scene.objects:
         if ob.type=="MESH" and not ob.hide_render:
@@ -890,7 +934,7 @@ def main():
     export("complete_candidate_INCOMPLETE")
     stage("animations_exported")
     A["status"]="review_only";A["quality_pass"]=False
-    A["checks"]={"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":bool(A["parts"].get("hair",{}).get("passed",False)),"eye_aperture_90":all(v["visible_iou"]>=.90 for v in eye_metrics.values()),"mouth_aperture_90":len(mouthmetrics)==5 and all(v["visible_mouth_iou"]>=.90 for v in mouthmetrics.values()),"oral_slit":A["oral_slit"]["passed"],"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
+    A["checks"]={"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":bool(A["parts"].get("hair",{}).get("passed",False)),"eye_aperture_90":all(v["visible_iou"]>=.90 for v in eye_metrics.values()),"mouth_aperture_90":len(mouthmetrics)==5 and all(v["visible_mouth_iou"]>=.90 for v in mouthmetrics.values()),"oral_slit":A["oral_slit"]["passed"],"neck_width_10pct":all(d["neck_mean_width_error"] is not None and d["neck_mean_width_error"]<=.10 for d in metrics.values()),"skin_color_nonregression":A["skin_color"]["after_mae"]<=A["skin_color"]["before_mae"]+.005,"hair_mask_proxy_90":len(hair_measure)>=3 and all(d["visible_mask_iou_proxy"]>=.90 for d in hair_measure.values()),"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
     A["limitations"]=["Open facial skin patches share neutral and morph boundaries; not closed independently sculpted organs.","Eye globe visibility and actual source aperture still require validation.","Hair hull and oral interior are inferred. No strand-level likeness or collision approval.","Source views have uncalibrated relative depth and low native resolution.","Voice synchronization not tested without audio.","No automatic publication of unapproved candidate."]
     save()
     # Stage completion is distinct from quality. The workflow must remain
