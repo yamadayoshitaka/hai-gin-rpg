@@ -462,10 +462,75 @@ def main():
         field=ndi.gaussian_filter(field.astype(np.float32),2.0)
         if float(field.max())<=0:raise RuntimeError("hair shell empty after smooth signed-distance reconstruction")
         hv,hf,_,_=marching_cubes(field,level=0,spacing=(step,step,step));hv+=np.array([gx[0],gy[0],gz[0]])
+        # Source-guided surface locks. Braided bands are enabled for the
+        # demonstrated braided source, not forced on all character styles.
+        # These are inferred guide meshes with physical volume and taper.
+        partsV=[hv];partsF=[hf];guide_count=0
+        def scalp_pos(z,a,offset=0.):
+            ri=float(np.interp(z,gz,rx));rj=float(np.interp(z,gz,ry));ri=max(.004,ri);rj=max(.004,rj)
+            rr0=1/math.sqrt((math.cos(a)/ri)**2+(math.sin(a)/rj)**2)
+            r=float(ndi.map_coordinates(outer,[[np.interp(z,gz,np.arange(len(gz)))],[a%(2*np.pi)*len(angles)/(2*np.pi)]],order=1,mode="wrap")[0])
+            if r<rr0+.001:return None
+            return np.array([np.interp(z,gz,hx)+(r+offset)*math.cos(a),np.interp(z,gz,hy)+(r+offset)*math.sin(a),z])
+        def tube(points,width,depth):
+            global_dummy=0
+            pts=np.array(points);n=len(pts)
+            if n<12:return
+            vv=[];ff=[];sides=8
+            for i,p in enumerate(pts):
+                tangent=pts[min(n-1,i+1)]-pts[max(0,i-1)];tangent/=max(1e-9,np.linalg.norm(tangent))
+                normal=np.array([p[0]-np.interp(p[2],gz,hx),p[1]-np.interp(p[2],gz,hy),0.])
+                normal-=tangent*np.dot(normal,tangent);normal/=max(1e-9,np.linalg.norm(normal))
+                cross=np.cross(tangent,normal);t=i/max(1,n-1);taper=max(.15,math.sin(math.pi*t)**.35)
+                for j in range(sides):
+                    a=2*math.pi*j/sides;vv.append(p+taper*(cross*width*math.cos(a)+normal*depth*math.sin(a)))
+            for i in range(n-1):
+                for j in range(sides):
+                    k=(j+1)%sides;a=i*sides+j;b=i*sides+k;ff.extend(((a,b,b+sides),(a,b+sides,a+sides)))
+            # Closed tapered ends.
+            ff.extend((0,j+1,j) for j in range(1,sides-1));start=(n-1)*sides
+            ff.extend((start,start+j,start+j+1) for j in range(1,sides-1))
+            offset=sum(len(v) for v in partsV);partsV.append(np.array(vv));partsF.append(np.array(ff,int)+offset)
+        # Guide lines vary around the crown and flow toward the rear.
+        for sign in (-1,1):
+            for j in range(14):
+                a0=(-math.pi/2)+(sign*(.20+j*.12));a1=math.pi/2+sign*(.35+j*.035)
+                # Pick the shortest angular path from the front to rear.
+                da=(a1-a0+math.pi)%(2*math.pi)-math.pi
+                points=[]
+                for t in np.linspace(0,1,50):
+                    z=.96-.30*t+.035*math.sin(math.pi*t);p=scalp_pos(z,a0+da*t,.002)
+                    if p is not None:points.append(p)
+                if len(points)>=38:
+                    tube(points,.007,.0025);guide_count+=1
+        style=os.environ.get("HAIR_STYLE","auto")
+        braid_count=0
+        if style=="braided":
+            # Two three-strand bands. Their location follows the source's
+            # visible side-to-back braid and the measured shell radius.
+            for sign in (-1,1):
+                a0=-math.pi/2+sign*.95;a1=math.pi/2+sign*.25
+                da=(a1-a0+math.pi)%(2*math.pi)-math.pi
+                basepts=[]
+                for t in np.linspace(0,1,78):
+                    p=scalp_pos(.88-.24*t,a0+da*t,.007)
+                    if p is not None:basepts.append(p)
+                if len(basepts)<55:continue
+                pp=np.array(basepts);n=len(pp)
+                for k in range(3):
+                    points=[]
+                    for i,p in enumerate(pp):
+                        tangent=pp[min(n-1,i+1)]-pp[max(0,i-1)];tangent/=max(1e-8,np.linalg.norm(tangent))
+                        normal=np.array([p[0]-np.interp(p[2],gz,hx),p[1]-np.interp(p[2],gz,hy),0.]);normal-=tangent*np.dot(normal,tangent);normal/=max(1e-8,np.linalg.norm(normal))
+                        cross=np.cross(tangent,normal);phase=2*math.pi*(4.5*i/(n-1)+k/3)
+                        points.append(p+.014*math.cos(phase)*cross+.009*math.sin(phase)*normal)
+                    tube(points,.010,.006);braid_count+=1
+        hv=np.concatenate(partsV);hf=np.concatenate(partsF)
+        A["hair_guides"]={"style":style,"surface_lock_count":guide_count,"braid_strand_count":braid_count,"inferred_guide_geometry":True,"source_detail":"detail_braid.png","not_strand_identity_approved":True}
         hmat=material("Hair projected source",(.28,.22,.18));hair=mesh("Character_hair",hv,hf.tolist(),hmat)
         bm=bmesh.new();bm.from_mesh(hair.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(hair.data);bm.free()
         bpy.ops.object.select_all(action="DESELECT");hair.select_set(True);bpy.context.view_layer.objects.active=hair
-        mod=hair.modifiers.new("Rounded source hull","SMOOTH");mod.factor=.65;mod.iterations=12;bpy.ops.object.modifier_apply(modifier=mod.name)
+        mod=hair.modifiers.new("Rounded source hull","SMOOTH");mod.factor=.42;mod.iterations=6;bpy.ops.object.modifier_apply(modifier=mod.name)
         # Color from original images, weighted by view direction. Vertex
         # colors are retained in GLB; no texture synthesized by an image API.
         hv=np.array([tuple(x.co) for x in hair.data.vertices]);norm=np.array([tuple(x.normal) for x in hair.data.vertices])
@@ -505,7 +570,7 @@ def main():
             kb=hair.shape_key_add(name=k)
             for p,vv0 in zip(kb.data,hv):
                 w=float(np.clip((.80-vv0[2])/.45,0,1))**2;p.co=Vector(vv0+np.array([sign*.025*w,0,0]))
-        A["parts"]["hair"]={"passed":True,"vertices":len(hv),"faces":len(hf),"observed_color_fraction":float(ok.mean()),"source_views":[{k:v for k,v in d.items() if k in ("name","registration","error")} for d in hairdata],"type":"smooth signed-distance rounded shell, source hair-color UV; strand details not validated","sway_test":True}
+        A["parts"]["hair"]={"passed":True,"vertices":len(hv),"faces":len(hf),"observed_color_fraction":float(ok.mean()),"source_views":[{k:v for k,v in d.items() if k in ("name","registration","error")} for d in hairdata],"type":"rounded shell with tapered guide locks and optional three-strand bands, source hair-color UV; strand details not validated","sway_test":True}
         stage("hair")
     except Exception as exc:
         A["parts"]["hair"]={"passed":False,"reason":str(exc)};A["errors"].append("hair: "+str(exc));save();traceback.print_exc()
