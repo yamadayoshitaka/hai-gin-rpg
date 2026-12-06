@@ -15,6 +15,12 @@ try:
         with Image.open(O/"textures"/n) as im:assert im.size==(4096,4096),n
     for n in ("parts_candidate","skin_4k_atlas_uv_complete","hair_geometry_before_atlas","hair_4k_atlas_uv_complete"):
         assert a["stages"].get(n)=="done",n
+    for n in ("retopology_before_clay.jpg","retopology_after_clay.jpg","retopology_before_overlay.jpg","retopology_after_overlay.jpg","retopology_regression.json","retopology_checkpoint.blend"):
+        assert (O/n).is_file() and (O/n).stat().st_size>0,n
+    retopo=json.loads((O/"retopology_regression.json").read_text())
+    assert retopo["before_shape_keys"] and retopo["before_uv"] and retopo["iterations"]
+    assert a["stages"].get("local_retopology")=="done"
+    a["quality_gates"]["local_retopology_improved"]=retopo["accepted_count"]>0 and retopo["selected"]["nonmanifold_edges"]==0
     fair=json.loads((O/"p235_style_fairing.json").read_text())
     assert fair["candidate_count"]==20 and len(fair["actual_render_checks"])==4
     assert all(len(q["views"])==6 for q in fair["actual_render_checks"])

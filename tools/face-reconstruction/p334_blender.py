@@ -513,6 +513,50 @@ def main():
         a["render_overlay_regression"]={"iterations":len(overlay_history),"worst_score":overlay_score(bm)[0],"views":bm}
         save()
     putco(head,cur);tree=bvh(head)
+    # New connectivity and local surface re-fit BEFORE any UV or facial shape keys.
+    from p334_local_retopology import rebuild,measure
+    retopo_start=time.monotonic()
+    retopo_records=[]
+    initial_topology=measure(head.data)
+    before_pics=list(bp);before_over=list(bo)
+    panel(before_pics,O/"retopology_before_clay.jpg")
+    panel(before_over,O/"retopology_before_overlay.jpg")
+    for iteration in range(6):
+        budget()
+        if time.monotonic()-retopo_start>105:break
+        mode=("jaw_neck","cheek_temple","source_residual")[iteration%3]
+        old=head.data;old_metric=measure(old);oldco=getco(head)
+        delta=overlay_delta(oldco,bmask,bm)
+        def source_delta(v):
+            return overlay_delta(v,bmask,bm)
+        candidate,detail=rebuild(head,delta,landmarks,mode,budget,source_delta)
+        if candidate is None:
+            retopo_records.append({"iteration":iteration,"region":mode,"accepted":False,"reason":"no patch edges"});continue
+        # A true topology change is required; guard continuity and silhouette on all observed views.
+        head.data=candidate;bpy.context.view_layer.update()
+        pp,oo,mm,ma=actual_overlay("retopo_%02d"%iteration)
+        metric=measure(candidate)
+        changed=(metric["vertices"]!=old_metric["vertices"] or metric["faces"]!=old_metric["faces"])
+        guards=all(min(n["iou"],n["f1"])>=min(o["iou"],o["f1"])-.005 and (min(o["iou"],o["f1"])<.90 or min(n["iou"],n["f1"])>=.90) for o,n in zip(bm,mm))
+        volume_ok=abs(metric["volume"]/max(old_metric["volume"],1e-9)-1)<.025
+        smooth_ok=metric["mean_dihedral"]<=old_metric["mean_dihedral"] and metric["p95_dihedral"]<=old_metric["p95_dihedral"]*1.02
+        improved=overlay_score(mm)>overlay_score(bm) or metric["mean_dihedral"]<old_metric["mean_dihedral"]*.98
+        accept=bool(changed and guards and volume_ok and metric["nonmanifold_edges"]==0 and smooth_ok and improved)
+        retopo_records.append({"iteration":iteration,**detail,"before":old_metric,"candidate":metric,"before_views":bm,"candidate_views":mm,"topology_changed":changed,"accepted":accept})
+        if accept:
+            bpy.data.meshes.remove(old);bp,bo,bm,bmask=pp,oo,mm,ma
+        else:
+            head.data=old;bpy.data.meshes.remove(candidate);bpy.context.view_layer.update()
+        (O/"retopology_regression.json").write_text(json.dumps({"initial":initial_topology,"selected":measure(head.data),"iterations":retopo_records},indent=2))
+        panel(bp,O/"retopology_after_clay.jpg");panel(bo,O/"retopology_after_overlay.jpg")
+    tree=bvh(head)
+    final_topology=measure(head.data)
+    retopo_report={"initial":initial_topology,"selected":final_topology,"iterations":retopo_records,"accepted_count":sum(x["accepted"] for x in retopo_records),"before_shape_keys":head.data.shape_keys is None,"before_uv":len(head.data.uv_layers)==0}
+    (O/"retopology_regression.json").write_text(json.dumps(retopo_report,indent=2))
+    panel(bp,O/"retopology_after_clay.jpg");panel(bo,O/"retopology_after_overlay.jpg")
+    feedback["local_retopology"]=retopo_report;checkpoint_feedback()
+    a["local_retopology"]=retopo_report;stage("local_retopology")
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"retopology_checkpoint.blend"),compress=True)
     pics,over,final_boundary=bp,bo,bm
     panel(pics,O/"bald_review.jpg");panel(over,O/"source_overlay_review.jpg")
     a["render_overlay_regression"]={"iterations":len(overlay_history),"worst_score":overlay_score(bm)[0],"views":bm}
