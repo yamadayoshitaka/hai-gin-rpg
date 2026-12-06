@@ -89,7 +89,7 @@ def main():
     stage("source_correction")
     from p334_resolution import prepare
     a["high_resolution_inputs"]=prepare(O)
-    save()
+    stage("source_4k_restoration")
     from p333_design import load_design
     design=load_design(O/"design")
     check(design["source_sha256"]==hashlib.sha256(Path("assets/face-jobs/lucia/lucia_sheet.png").read_bytes()).hexdigest(),"registered guide does not match original")
@@ -108,7 +108,7 @@ def main():
         pts=np.c_[contour[:,1],contour[:,0]]
         world=(pts[:,0,None]-cx)/ppu*right[None,:]+np.c_[np.zeros(len(pts)),np.zeros(len(pts)),2-(pts[:,1]-top+.5)/ppu]
         # Import the source image in the actual scene as a calibrated Blender image empty.
-        ref=bpy.data.objects.new("SOURCE_"+n,None);bpy.context.collection.objects.link(ref);ref.empty_display_type="IMAGE";ref.data=bpy.data.images.load(str(p),check_existing=False);ref.data.pack()
+        ref=bpy.data.objects.new("SOURCE_"+n,None);bpy.context.collection.objects.link(ref);ref.empty_display_type="IMAGE";ref.data=bpy.data.images.load(str(O/"highres"/p.name),check_existing=False)
         ref.empty_display_size=max(w,h)/ppu;ref.empty_image_depth="BACK"
         target=right*((w-1)/2-cx)/ppu+np.array([0.,0.,2-((h-1)/2-top+.5)/ppu])
         ref.location=Vector(target-cam*2.8);ref.rotation_euler=Vector(cam).to_track_quat("Z","Y").to_euler();ref.hide_render=True
@@ -496,7 +496,7 @@ def main():
             for li,q in zip(ls,v):uv.data[li].uv=tuple(q)
     assign_uv(head)
     # Real close-up texture for independent ears (UV projected from the side).
-    earim=bpy.data.images.load(str(O/"native"/"detail_ear.png"),check_existing=False);earim.pack()
+    earim=bpy.data.images.load(str(O/"highres"/"detail_ear.png"),check_existing=False);earim.pack()
     earmat=mat("source ear relief",(.54,.38,.33),.65)
     earnd=earmat.node_tree.nodes.new("ShaderNodeTexImage");earnd.image=earim;earnd.extension="EXTEND"
     earmat.node_tree.links.new(earnd.outputs["Color"],earmat.node_tree.nodes["Principled BSDF"].inputs["Base Color"]);earmat.node_tree.nodes.active=earnd
@@ -1254,18 +1254,22 @@ def main():
             for owner in (ob,ob.data.shape_keys):
                 if owner and owner.animation_data:
                     for tr in owner.animation_data.nla_tracks:tr.mute=False
+    # P245 is the requested dimensional reference, not a donor mesh. Never guess its dimensions.
+    a["heroine_scale"]={"reference":"commander-female_P245_ACTION_REVIEW.glb","status":"blocked_reference_bytes_unavailable","verified":False,"applied":False,"candidate_units":"unscaled reconstruction units"}
+    save()
     bpy.ops.wm.save_as_mainfile(filepath=str(O/"Lucia_P334_REVIEW.blend"),compress=True)
     gp=O/"Lucia_P334_REVIEW.glb";check("FINISHED" in bpy.ops.export_scene.gltf(filepath=str(gp),export_format="GLB",use_selection=True,export_morph=True,export_animation_mode="NLA_TRACKS"),"GLB export failed")
     stage("full_glb_export")
     bpy.ops.wm.read_factory_settings(use_empty=True);check("FINISHED" in bpy.ops.import_scene.gltf(filepath=str(gp)),"full GLB import failed")
     objs=[ob for ob in bpy.context.scene.objects if ob.type=="MESH"];check(len(objs)>1 and any(ob.data.shape_keys for ob in objs),"missing parts/morphs after import")
-    embedded=[im for im in bpy.data.images if im.packed_file and im.size[0]>=2048]
+    embedded=[im for im in bpy.data.images if im.packed_file and min(im.size)>=4096]
     check(len(embedded)>=2,"skin/hair embedded images missing after GLB import")
     a["reimport_textures"]=[{"name":im.name,"size":list(im.size),"colorspace":im.colorspace_settings.name} for im in embedded]
     stage("full_glb_reimport")
     a["full_glb"]={"bytes":gp.stat().st_size,"sha256":hashlib.sha256(gp.read_bytes()).hexdigest(),"meshes":len(objs),"actions":len(bpy.data.actions)}
     a["quality_gates"]={"boundary_90":passed,"surface_roughness_improved":False,"sampled_crown_coverage":coverage[-1]["coverage"]>=.99,"sampled_nape_coverage":coverage[-1]["regions"]["nape"]["uncovered"]==0,"source_hairline_independent":False,"full_stage_rollback_verified":False,"pbr_visual_verified":False,"opposite_oblique_reference_verified":False,"native_detail":not a["review_only"],"finite_60_combinations":len(reg["combination_tests"])==5*(len(keys)-5) and all(t["finite"] for t in reg["combination_tests"]),"anatomy_independent":False,"visual_independent":False,"audio_sync_verified":False,"collision_verified":False}
     a["quality_gates"]["independent_nose_lip_mesh"]=False
+    a["quality_gates"]["heroine_p245_face_size_verified"]=False
     a["stage_image_regression"]={k:{"score":v["worst_score"],"pass_90":v["pass_90"]} for k,v in stage_results.items()}
     a["quality_gates"]["textured_all_stage_90"]=len(stage_results)>=19 and all(v["pass_90"] for v in stage_results.values())
     a.update(status="full_candidate_quality_incomplete",processing_complete=True,quality_pass=all(a["quality_gates"].values()),releaseApproved=False,downstream_blocked=False)

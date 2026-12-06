@@ -4,6 +4,7 @@ from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 from PIL import Image
 from p334_texture import uv_coords
+from p334_resolution import enhance
 def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
     uv=uv_coords(v);p=uv.copy();p[:,0]*=2
     tree=cKDTree(np.concatenate([p,p+[-2,0],p+[2,0]]))
@@ -23,11 +24,11 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
         q=highres/(prefix+c["name"]+".png") if highres else None
         if q and q.is_file():
             with Image.open(q) as im:wh=im.size
-            color=np.asarray(Image.fromarray(color).resize(wh,Image.Resampling.LANCZOS))
+            color=np.asarray(enhance(Image.fromarray(color),wh))
         prepared.append((c,m,edge,zb,color))
-    W=H=2048;out=np.zeros((H,W,3),np.float32);support=np.zeros((H,W),bool)
-    for y0 in range(0,H,32):
-        budget();y1=min(H,y0+32);yy,xx=np.mgrid[y0:y1,0:W]
+    W=H=4096;out=np.zeros((H,W,3),np.float32);support=np.zeros((H,W),bool)
+    for y0 in range(0,H,16):
+        budget();y1=min(H,y0+16);yy,xx=np.mgrid[y0:y1,0:W]
         q=np.c_[2*(xx.ravel()+.5)/W,1-(yy.ravel()+.5)/H]
         dis,idx=tree.query(q,k=4,workers=2)
         wt=1/np.maximum(dis,.00015)**2;wt/=wt.sum(axis=1)[:,None]
@@ -50,7 +51,10 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
     if not support.any():raise ValueError("no supported projected texture pixels")
     # Fill genuinely unseen texels from closest observed atlas texel, mark it as inferred.
     budget();near=ndi.distance_transform_edt(~support,return_distances=False,return_indices=True)
-    out[~support]=out[near[0][~support],near[1][~support]]
+    for y0 in range(0,H,128):
+        budget();sl=slice(y0,min(H,y0+128));missing=~support[sl]
+        tile=out[sl];tile[missing]=out[near[0,sl][missing],near[1,sl][missing]]
+    del near
     for k in range(8):
         f=.5*(1-k/8);a=out[:,k].copy();b=out[:,-1-k].copy()
         out[:,k]=a+f*(b-a);out[:,-1-k]=b+f*(a-b)

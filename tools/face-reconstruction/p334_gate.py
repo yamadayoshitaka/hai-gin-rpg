@@ -41,7 +41,9 @@ try:
             assert (O/(n+"_after_overlay_review.jpg")).is_file(),n+" after"
             assert len(actual[n].get("history",[]))<=1000,n+" iteration limit"
         high=a.get("high_resolution_inputs",{})
-        assert high.get("count")==34 and high.get("min_output_side",0)>=1024
+        assert high.get("count")==34 and high.get("min_long_side",0)>=4096
+        assert (O/"high_resolution_review.jpg").is_file()
+        assert all(max(x["output"])>=4096 and x["native_roundtrip_rgb_mae"]<=8 for x in high["cells"].values())
         a["quality_gates"]["independent_nose_lip_mesh"]=bool(a.get("independent_nose_lip_mesh"))
         a["quality_gates"]["textured_all_stage_90"]=all(actual[n]["pass_90"] and actual[n]["worst_score"]>=.90 for n in expected)
         a["quality_gates"]["independent_360_actual_views"]=False # 354 inferred, not independent observations
@@ -60,6 +62,9 @@ try:
     assert set("AIUEO")<=names and {"blink","hair_sway"}<=names,"missing exported motion clips: "+str(names)
     assert len(doc.get("textures",[]))>=2 and len(doc.get("meshes",[]))>1
     assert len(a.get("reimport_textures",[]))>=2
+    assert all(min(x["size"])>=4096 for x in a["reimport_textures"])
+    assert a["heroine_scale"]["reference"]=="commander-female_P245_ACTION_REVIEW.glb"
+    assert a["quality_gates"]["heroine_p245_face_size_verified"]==a["heroine_scale"]["verified"]
     assert all("bufferView" in im for im in doc.get("images",[])), "external texture reference"
     if not anatomical:assert feedback["hair_coverage"][-1]["directions"]==360
     else:assert feedback["hair_coverage"][-1]["samples"]>0

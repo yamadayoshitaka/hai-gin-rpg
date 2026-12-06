@@ -1,0 +1,5 @@
+# P334 4K restoration and heroine scale contract
+- Blender master only: source crops 34, long edge 4096 preserving aspect, bounded denoise and luminance sharpening, native reference retained for all comparisons. Independent new detail is not claimed.
+- Skin/hair UV 4096x4096 dense per-texel projection, embedded/reimport checks. Ear detail uses 4K working crop.
+- Face scale reference: actual commander-female_P245_ACTION_REVIEW.glb only; measure neutral skull crown-to-chin, width and depth (exclude neck/hair); apply uniform scale to whole model, preserving identity, relative positions and animated deformations; verify GLB reimport. Do not independently stretch axes. Reference file listed in Library but raw bytes inaccessible in current turn; no measured dimensions. Current run produces unscaled diagnostic candidate, gate false, no deployment. Scaling implementation pending verified reference.
+- Existing quality gates preserved. 30-minute existing workflow and schedule off unchanged. Source data unchanged.
