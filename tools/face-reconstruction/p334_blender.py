@@ -188,6 +188,7 @@ def main():
     for _,ob in candidates:
         for face in ob.data.polygons:face.use_smooth=True
         clay_mat=bpy.data.materials.new("Neutral clay");clay_mat.diffuse_color=(.58,.55,.51,1);ob.data.materials.clear();ob.data.materials.append(clay_mat)
+    base_z=zz.copy();base_center_x=centerx.copy();base_center_y=cy.copy();base_rx=rx.copy()
     a["new_head_method"]={"vertices":len(v),"faces":len(faces),"ear_band_separated":True,"profile_smoothing":True,"internal_relief_inferred":True,"boolean_used":False}
     stage("continuous_anatomical_base")
     a["legacy_stage_replaced"]="four_and_six_view_intersection replaced by continuous anatomical base";save()
@@ -378,13 +379,13 @@ def main():
         yc=(center_u-c["cx"])/c["ppu"]*(1 if side==1 else -1)
         zc=2-(center_v-c["top"]+.5)/c["ppu"]
         # Independent helix/concha relief with outer rim and depressed interior.
-        desired=np.interp(zc,zz,fr if side==1 else -fl)
-        xbase=np.interp(zc,zz,xmax if side==1 else -xmin)
+        desired=np.interp(zc,base_z,fr if side==1 else -fl)
+        xbase=np.interp(zc,base_z,xmax if side==1 else -xmin)
         protrusion=max(.035,min(.16,desired-xbase+.014))
         ev=[];ef=[];N=64;R=12;center=np.mean(curve,axis=0)
         # Rim depth is deliberately separate from skull silhouette.
         for i in range(R):
-            u=i/(R-1)
+            u=(i+1)/R
             for px,py in curve:
                 q=center+u*(np.array([px,py])-center)
                 ey=yc+(q[0]-center[0])*.31*(1 if side==1 else -1)
@@ -397,8 +398,10 @@ def main():
             for j in range(N):
                 k=i*N+j;l=i*N+(j+1)%N;ef.append((k,l,l+N,k+N))
         # Close back/root independently to avoid the silhouette extrusion bulge.
+        centerpole=len(ev);ev.append((side*(xbase-.025+protrusion*.10),yc,zc))
         pole=len(ev);ev.append((side*(xbase-.065),yc,zc))
-        for j in range(N):ef.append((pole,(R-1)*N+(j+1)%N,(R-1)*N+j))
+        for j in range(N):
+            ef.append((centerpole,(j+1)%N,j));ef.append((pole,(R-1)*N+j,(R-1)*N+(j+1)%N))
         ear=make("ear_independent_"+name,ev,ef);ears.append(ear)
         for poly in ear.data.polygons:poly.use_smooth=True
         ear.data.materials.append(head.data.materials[0])
@@ -930,10 +933,10 @@ def main():
         return z-.055*np.sin(theta)**2
     def scalp_point_live(theta,z,off=0.):
         z=float(np.clip(z,.012,1.984))
-        center=Vector((float(np.interp(z,zz,centerx)),float(np.interp(z,zz,cy)),z))
+        center=Vector((float(np.interp(z,base_z,base_center_x)),float(np.interp(z,base_z,base_center_y)),z))
         d=Vector((math.sin(theta),-math.cos(theta),0))
         hit,_,_,_=scalp.ray_cast(center+d*2.5,-d,3.)
-        if hit is None:hit=center+d*float(np.interp(z,zz,rx))
+        if hit is None:hit=center+d*float(np.interp(z,base_z,base_rx))
         return np.array(hit+d*off)
     # Scalp volume has continuous thickness and a soft crown, rather than a thin underlay.
     N=160;R=56;cv=[];cf=[]
@@ -947,7 +950,7 @@ def main():
     for i in range(R-1):
         for j in range(N):
             k=i*N+j;l=i*N+(j+1)%N;cf.append((k,l,l+N,k+N))
-    pole=len(cv);cv.append((float(centerx[-1]),float(cy[-1]),2.065))
+    pole=len(cv);cv.append((float(base_center_x[-1]),float(base_center_y[-1]),2.065))
     for j in range(N):cf.append(((R-1)*N+j,(R-1)*N+(j+1)%N,pole))
     cap=make("hair_volume_crown",cv,cf);cap.data.materials.append(hairm[1]);hair.append(cap)
     for face in cap.data.polygons:face.use_smooth=True
