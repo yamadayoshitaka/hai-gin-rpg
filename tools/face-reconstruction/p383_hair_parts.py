@@ -42,7 +42,8 @@ def fit(hair,headV,hairdata,views,render,O,scene,material,montage):
         if len(ys)<5:return np.zeros(512),np.zeros(512),np.zeros(512,bool)
         yy=np.arange(512);return ndi.gaussian_filter1d(np.interp(yy,ys,L),3),ndi.gaussian_filter1d(np.interp(yy,ys,R),3),(yy>=min(ys))&(yy<=max(ys))
     trials=[];review=[];bestmask,bestscores=observe("initial");baseline=bestscores.copy()
-    for it in range(3):
+    for it in range(8):
+        if all(x>=.90 for x in bestscores.values()):break
         step=np.zeros_like(p);w=np.zeros(len(p))
         for hd in hairdata:
             n=hd["name"];a=math.radians(hd["angle"]);axis=np.array([math.cos(a),math.sin(a),0.])
@@ -53,9 +54,17 @@ def fit(hair,headV,hairdata,views,render,O,scene,material,montage):
             step+=(good*(wl*dl+wr*dr)*1.24/512)[:,None]*axis;w+=good*(wl+wr)
         move=step/np.maximum(w,1)[:,None]
         # Protect the scalp contact. Limit total displacement to 3% head height.
-        cand=p+.65*move;delta=cand-orig;mag=np.linalg.norm(delta,axis=1);cand=orig+delta*np.minimum(1,.03/np.maximum(mag,1e-9))[:,None]
+        cand=p+(.65 if it%2==0 else .32)*move;delta=cand-orig;mag=np.linalg.norm(delta,axis=1);cand=orig+delta*np.minimum(1,.03/np.maximum(mag,1e-9))[:,None]
         apply(cand);m,s=observe(str(it+1));ok=np.mean(list(s.values()))>np.mean(list(bestscores.values())) and all(s[n]>=bestscores[n]-.006 for n in s)
-        trials.append({"iteration":it+1,"actual_visible_mask_iou":s,"accepted":bool(ok)})
+        region={}
+        for n,r in targets.items():
+            g=m[n];zs=(.5-(np.arange(512)-256)*1.24/512)
+            region[n]={}
+            for label,lo,hi in (("crown",.90,1.30),("upper",.75,.90),("temple",.55,.75),("nape",.35,.55),("tips",.0,.35)):
+                mask=(zs>=lo)&(zs<hi);x=r[mask];y=g[mask];union=int((x|y).sum())
+                region[n][label]={"iou":float((x&y).sum()/union) if union else None,"source_area_px":int(x.sum()),"actual_area_px":int(y.sum())}
+        trials.append({"iteration":it+1,"actual_visible_mask_iou":s,"regional_measurements":region,"accepted":bool(ok)})
+        (O/"hair_regression_audit.json").write_text(json.dumps({"baseline":baseline,"trials":trials},indent=2))
         if ok:p=cand;bestmask=m;bestscores=s
         else:apply(p)
         for n,r in targets.items():
@@ -131,8 +140,46 @@ def split_rig(hair,scene,mesh,headV,O,render,montage):
                 b=rig.pose.bones[n];b.rotation_mode="XYZ";b.rotation_euler=(0,0,s*(.035+.025*i))
         bpy.context.view_layer.update()
     items=[]
-    pose(0);items.append((render("hair_sway_neutral.jpg"),"neutral"))
-    pose(-1);items.append((render("hair_sway_left.jpg"),"left pose"))
-    pose(1);items.append((render("hair_sway_right.jpg"),"right pose"))
+    # Check the actual deformed mesh against the bald head/neck surface.
+    # Nearest oriented-surface test is only a penetration proxy; no shoulder.
+    from mathutils.bvhtree import BVHTree
+    sv=[];sf=[]
+    for ob in scene.objects:
+        if ob.type=="MESH" and ob not in parts and ob.name.startswith(("Character_skin","Character_neck","Character_ear","Character_nose","Character_lid","Character_lip")):
+            off=len(sv);sv.extend([ob.matrix_world@v.co for v in ob.data.vertices]);sf.extend([tuple(off+i for i in p.vertices) for p in ob.data.polygons])
+    tree=BVHTree.FromPolygons(sv,sf,all_triangles=False) if sf else None
+    def penetration():
+        if tree is None:return {}
+        dg=bpy.context.evaluated_depsgraph_get();out={}
+        for ob in moving:
+            ev=ob.evaluated_get(dg);m=ev.to_mesh()
+            try:
+                count=0;worst=0.;sampled=0
+                stride=max(1,len(m.vertices)//600)
+                for i in range(0,len(m.vertices),stride):
+                    v=m.vertices[i]
+                    p=ev.matrix_world@v.co;hit,n,_,d=tree.find_nearest(p)
+                    if hit is None:continue
+                    sampled+=1;dep=-float((p-hit).dot(n))
+                    if dep>.003:count+=1;worst=max(worst,dep)
+                out[ob.name]={"sampled":sampled,"penetration_proxy_count":count,"max_depth":worst}
+            finally:ev.to_mesh_clear()
+        return out
+    pose(0);base=penetration();items.append((render("hair_sway_neutral.jpg"),"neutral"))
+    trial=[];safe=0.
+    for amp in (1.,.7,.4,.2):
+        checks=[]
+        for sign in (-1,1):
+            pose(sign*amp);checks.append(penetration())
+        ok=bool(base) and all(all(d["penetration_proxy_count"]<=base[n]["penetration_proxy_count"]+1 and d["max_depth"]<=base[n]["max_depth"]+.002 for n,d in check.items()) for check in checks)
+        trial.append({"amplitude":amp,"poses":checks,"nonregression_proxy":ok})
+        if ok:safe=amp;break
+    # If no safe amplitude exists, retain the diagnostic pose but do not
+    # claim collision clearance. Runtime movement amplitude stays zero.
+    review_amp=safe if safe else .2
+    pose(-review_amp);items.append((render("hair_sway_left.jpg"),"left pose"))
+    pose(review_amp);items.append((render("hair_sway_right.jpg"),"right pose"))
+    (O/"hair_sway_audit.json").write_text(json.dumps({"baseline":base,"trials":trial,"selected_amplitude":safe,"collision_proxy_only":True,"shoulder_unavailable":True},indent=2))
+    rig["safe_sway_amplitude_proxy"]=safe
     pose(0);montage(items,"hair_sway_review.jpg",cols=3)
     return parts,rig,chains,report
