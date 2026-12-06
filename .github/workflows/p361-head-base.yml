@@ -1,4 +1,4 @@
-name: P361 Lucia head base only
+name: P362 Lucia corrected head base only
 on:
   workflow_dispatch:
   push:
@@ -27,12 +27,12 @@ jobs:
           a=json.loads((p/"audit.json").read_text())
           assert a["mesh_generated"] and a["nonmanifold_edges"]==0 and a["status"]=="review_only"
           assert not a["releaseApproved"] and not a["quality_pass"]
-          for n in ("clay_review.jpg","texture_review.jpg","source_mesh_review.jpg","head_base_INCOMPLETE.blend","head_base_INCOMPLETE.glb"):
+          for n in ("clay_review.jpg","texture_review.jpg","source_mesh_review.jpg","surface_overlay_review.jpg","surface_projected_4k.png","head_base_INCOMPLETE.blend","head_base_INCOMPLETE.glb"):
               assert (p/n).stat().st_size>0
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p361-lucia-head-base-only
+          name: p362-lucia-corrected-head-base
           path: work/p361/
           retention-days: 14
