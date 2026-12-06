@@ -1,0 +1,113 @@
+name: P377 anatomical multi-view character fitting
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Single character or all matching character sheets
+        type: choice
+        options: [single, all]
+        default: single
+      character:
+        description: Character directory
+        type: string
+        default: lucia
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p377-anatomical-fit.yml'
+      - 'tools/face-reconstruction/p377_*.py'
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.scan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        env:
+          MODE: ${{ inputs.mode || 'single' }}
+          CHARACTER: ${{ inputs.character || 'lucia' }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re
+          from pathlib import Path
+          root=Path("assets/face-jobs")
+          mode=os.environ["MODE"];name=os.environ["CHARACTER"]
+          assert mode in ("single","all")
+          if mode=="single":
+              assert re.fullmatch(r"[A-Za-z0-9_-]+",name)
+              dirs=[root/name]
+          else:
+              dirs=sorted(p for p in root.iterdir() if p.is_dir())
+          jobs=[]
+          for d in dirs:
+              if not re.fullmatch(r"[A-Za-z0-9_-]+",d.name):continue
+              files=sorted(d.glob("*_sheet.png"));preferred=d/(d.name+"_sheet.png")
+              if preferred.is_file():p=preferred
+              elif len(files)==1:p=files[0]
+              elif not files and mode=="all":continue
+              else:raise SystemExit("Missing or ambiguous sheet: "+str(d))
+              jobs.append({"character":d.name,"sheet":str(p)})
+          assert jobs
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("matrix="+json.dumps({"include":jobs},separators=(",",":"))+"\n")
+          PY
+  reconstruct:
+    needs: inputs
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.inputs.outputs.matrix) }}
+    env:
+      FACE_SHEET: ${{ matrix.sheet }}
+      CHARACTER_ID: ${{ matrix.character }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Blender and isolated local landmark detector
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil xvfb xauth libgl1
+          python -m venv "$RUNNER_TEMP/face-landmark"
+          "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
+          echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
+      - name: Retrieve pinned generic anatomy assets, not character meshes
+        run: |
+          mkdir -p work/p376-assets
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj' -o work/p376-assets/makehuman_base.obj
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/google-ai-edge/mediapipe/22803c54d4a88d1da72a3081f5e2465c53765f26/mediapipe/modules/face_geometry/data/canonical_face_model.obj' -o work/p376-assets/canonical_face_model.obj
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/google-ai-edge/mediapipe/22803c54d4a88d1da72a3081f5e2465c53765f26/LICENSE' -o work/p376-assets/mediapipe_LICENSE.txt
+          sha256sum work/p376-assets/*.obj | tee work/p376-assets/checksums.txt
+          grep -q 'CC0' work/p376-assets/makehuman_base.obj
+      - name: Blender anatomical surface fitting from original images and actual multi-view review
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p377_anatomical_fit.py
+      - name: Validate actual Blender artifacts
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path("work/p377");a=json.loads((p/"audit.json").read_text())
+          assert a["revision"]=="P377" and a["geometry_gate"] and a["render_count"]==31 and a["landmark_count"]==468
+          assert a["pre_split_checkpoint"] and a["head_neck"]["passed"] and a["image_generation_api_calls"]==0 and not a["releaseApproved"]
+          for n in ("before_split_review.jpg","fitted_before_split_INCOMPLETE.glb","fitted_before_split_INCOMPLETE.blend","anatomical_head_INCOMPLETE.glb","anatomical_head_INCOMPLETE.blend","anatomical_texture_review.jpg","anatomical_clay_review.jpg","transparent_original_review.jpg","dense_landmark_overlay.jpg","original_projection_2048.png","silhouette_regression_review.jpg","landmarks.json"):
+              assert (p/n).stat().st_size>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p377-${{ matrix.character }}-anatomical-review
+          path: |
+            work/p377/
+            work/p360/split_review.jpg
+            work/p376-assets/checksums.txt
+            work/p376-assets/mediapipe_LICENSE.txt
+          retention-days: 14
+          if-no-files-found: warn
