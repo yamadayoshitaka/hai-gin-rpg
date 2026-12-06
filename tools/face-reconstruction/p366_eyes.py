@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw,ImageOps
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 O=Path("work/p361"); E=O/"p366"; E.mkdir(parents=True,exist_ok=True)
-A={"revision":"P367","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
+A={"revision":"P368","status":"failure","quality_pass":False,"releaseApproved":False,"parts":[]}
 def save(): (E/"audit.json").write_text(json.dumps(A,indent=2))
 def material(name,color):
     m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
@@ -101,7 +101,29 @@ def main():
         up=PchipInterpolator(*np.array(lm["upper"]).T)(xx)
         low=PchipInterpolator(*np.array(lm["lower"]).T)(xx)
         centerx,centerz=world(*lm["iris"]);width=(xx[-1]-xx[0])/h;radius=width*.57
-        yc=surface(centerx,centerz)+radius-.012
+        # Fit globe depth using the entire surrounding orbital skin, not
+        # the center ray alone. Positive Y is inward in the front view.
+        upper=PchipInterpolator(xx,up);lower=PchipInterpolator(xx,low)
+        edge0,edge1=float(xx[0]),float(xx[-1])
+        constraints=[]
+        for dx in np.linspace(-.995*radius,.995*radius,57):
+            for dz in np.linspace(-.995*radius,.995*radius,57):
+                rr=dx*dx+dz*dz
+                if rr>=radius*radius:continue
+                x=centerx+dx;zz=centerz+dz
+                px=cx+x*h;py=q["top"]+(1-zz)*h
+                # Eye opening is a separate mask; globe must be behind the
+                # original skin at all other points. Small margin for raster.
+                inside=edge0<=px<=edge1 and float(upper(px))<=py<=float(lower(px))
+                if inside:continue
+                try:hy=surface(x,zz)
+                except ValueError:continue
+                constraints.append(hy+math.sqrt(radius*radius-rr)+.0018)
+        assert constraints,"no surrounding orbital constraints"
+        old_y=surface(centerx,centerz)+radius-.012
+        yc=max(old_y,max(constraints))
+        A.setdefault("orbital_depth_fit",{})[side]={"old_center_y":old_y,"new_center_y":yc,"inward_shift":yc-old_y,"outside_opening_samples":len(constraints),"max_allowed_outside_protrusion":0.0,"depth_is_inferred":True}
+        save()
         # Globe: spherical mesh oriented towards -Y, iris and pupil as regions
         # of actual globe geometry (not separate decals or extra eyeballs).
         bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=64,radius=radius,location=(centerx,yc,centerz))
@@ -134,7 +156,14 @@ def main():
                     rr=(x-centerx)**2+(zz-centerz)**2
                     sy=yc-math.sqrt(max(0,radius**2-rr))-.0015 if rr<radius**2 else yc-.0015
                     hy=surface(x,zz)-.0008
-                    yy=(1-s)*sy+s*min(hy,sy) 
+                    # Outer edge must actually meet the head skin. Inner edge
+                    # rests on the globe, and intermediate points clear it.
+                    # Beyond the globe footprint there is no reason to pull
+                    # a lid vertex forward to the globe center plane.
+                    if rr>=radius**2:sy=hy
+                    blend=s*s*(3-2*s)
+                    yy=(1-blend)*sy+blend*hy
+                    if rr<radius**2:yy=min(yy,sy)
                     vv.append((float(x),float(yy),float(zz)))
                     uv.append((float((cx+x*h)/(src.width-1)),float(1-(q["top"]+(1-zz)*h)/(src.height-1))))
                     clearance.append(float(np.linalg.norm(np.array([x-centerx,yy-yc,zz-centerz]))-radius))
@@ -184,7 +213,17 @@ def main():
     registered=src.transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.BICUBIC)
     rawmask=Image.new("L",src.size);d=ImageDraw.Draw(rawmask)
     for lm in raw.values():d.polygon(lm["upper"]+list(reversed(lm["lower"])),fill=255)
-    rm=np.asarray(rawmask.transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+    rm_native=np.asarray(rawmask.transform((S,S),Image.Transform.AFFINE,transform,Image.Resampling.NEAREST))>127
+    # Evaluate the continuous traced aperture on the render pixel grid.
+    # Also retain original nearest-pixel metric for comparison to P367.
+    precise=Image.new("L",(S*4,S*4));draw=ImageDraw.Draw(precise)
+    for lm in raw.values():
+        ax=np.linspace(lm["upper"][0][0],lm["upper"][-1][0],193)
+        au=PchipInterpolator(*np.array(lm["upper"]).T)(ax)
+        al=PchipInterpolator(*np.array(lm["lower"]).T)(ax)
+        def pp(px,py):return ((px-transform[2])/k*4,(py-transform[5])/k*4)
+        draw.polygon([pp(x,y) for x,y in zip(ax,au)]+[pp(x,y) for x,y in zip(ax[::-1],al[::-1])],fill=255)
+    rm=np.asarray(precise.resize((S,S),Image.Resampling.LANCZOS))>127
     rgb=np.asarray(registered).copy();rgb[rm&~gm]=[255,70,70];rgb[gm&~rm]=[60,160,255];rgb[rm&gm]=[60,220,140]
     over=Image.fromarray(rgb);over.save(E/"eye_parts_overlay_review.jpg",quality=95)
     measurements={}
@@ -192,7 +231,9 @@ def main():
         r=rm[:,sl];g=gm[:,sl];yy,xx=np.where(g);ry,rx=np.where(r)
         iou=float((r&g).sum()/max(1,(r|g).sum()))
         def ext(x):return int(x.max()-x.min()+1) if len(x) else 0
-        measurements[side]={"visible_eye_iou":iou,"width_error":abs(ext(xx)-ext(rx))/max(1,ext(rx)),"height_error":abs(ext(yy)-ext(ry))/max(1,ext(ry)),"center_error_render_px":float(math.hypot(xx.mean()-rx.mean(),yy.mean()-ry.mean())) if len(xx) and len(rx) else None}
+        rn=rm_native[:,sl]
+        native_iou=float((rn&g).sum()/max(1,(rn|g).sum()))
+        measurements[side]={"native_raster_iou_p367_comparison":native_iou,"visible_eye_iou":iou,"width_error":abs(ext(xx)-ext(rx))/max(1,ext(rx)),"height_error":abs(ext(yy)-ext(ry))/max(1,ext(ry)),"center_error_render_px":float(math.hypot(xx.mean()-rx.mean(),yy.mean()-ry.mean())) if len(xx) and len(rx) else None}
     for o in [head]+allparts:
         for i,m in enumerate(mats[o.name]):o.data.materials[i]=m
     scene.render.image_settings.file_format="JPEG";scene.display.shading.light="STUDIO";scene.display.shading.color_type="TEXTURE"
@@ -202,7 +243,7 @@ def main():
         for a in (0,35 if side=="R" else -35):
             file="fit_"+side+"_"+str(a)+".jpg";render(a,0,file,.30,tuple(info["center"]));items.append((Image.open(E/file),side+" "+str(a)))
     montage(items,E/"eyelid_fit_review.jpg")
-    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P367 actual visible-eye mask vs native trace",fill="white")
+    chart=Image.new("RGB",(900,190),(32,32,35));dr=ImageDraw.Draw(chart);dr.text((10,10),"P368 actual visible-eye mask vs native trace",fill="white")
     for i,(s,m) in enumerate(measurements.items()):dr.text((10,45+i*40),"%s IoU %.1f%%  width error %.1f%%  height error %.1f%%"%(s,100*m["visible_eye_iou"],100*m["width_error"],100*m["height_error"]),fill="white")
     chart.save(E/"eye_dimension_review.jpg",quality=95)
     A["actual_visible_eye_test"]=measurements;A["eye_gate"]=all(m["visible_eye_iou"]>=.90 and m["width_error"]<=.10 and m["height_error"]<=.10 for m in measurements.values())
