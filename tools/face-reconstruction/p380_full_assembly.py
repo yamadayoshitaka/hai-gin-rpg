@@ -212,6 +212,7 @@ def main():
     oldmat=list(head.data.materials);uv=head.data.uv_layers.active
     uvdata=[tuple(x.uv) for x in uv.data] if uv else None
     mats=[p.material_index for p in head.data.polygons]
+    original_normals=[tuple(v.normal) for v in head.data.vertices]
     loopids=[list(p.loop_indices) for p in head.data.polygons]
     pieces={};part_items=[]
     # No overlapping duplicate facial patches: each original polygon is
@@ -229,6 +230,7 @@ def main():
             p.material_index=mats[j]
             if nu:
                 for li,oi in zip(p.loop_indices,loopids[j]):nu.data[li].uv=uvdata[oi]
+        ob.data.normals_split_custom_set_from_vertices([original_normals[i] for i in ids])
         ob.shape_key_add(name="Basis")
         for name,disp in morphs.items():
             kb=ob.shape_key_add(name=name)
@@ -300,92 +302,96 @@ def main():
     # Save actual facial assembly before the independent hair stage.
     export("face_parts_INCOMPLETE")
     render("face_parts_front.jpg");render("face_parts_side.jpg",90)
-    # Hair: carve a volumetric silhouette hull from the original multi-view
-    # hair crops, with head geometry excluded from the interior. Use the
-    # two reliable face-aligned views, and additional views when registered.
-    hairdata=[]
-    for n,a in src["ANGLES"].items():
-        im=Image.open(N/("hair_"+n+".png")).convert("RGB");q=src["prepare"](im,"hair");bw=v0=views[n]
-        # Skin landmark-based similarity if a reliable face is visible.
-        key="hair_"+n;bkey="bald_"+n
-        if D.get(key,{}).get("detected") and D.get(bkey,{}).get("detected"):
-            aa=np.array(D[key]["points"]);bb=np.array(D[bkey]["points"])
-            si=[1,4,6,33,133,263,362,168,197,234,454]
-            xa=aa[si,:2];xb=bb[si,:2];centerA=xa.mean(axis=0);centerB=xb.mean(axis=0)
-            sc=float(np.sqrt(np.sum((xb-centerB)**2)/max(1e-8,np.sum((xa-centerA)**2))))
-            off=centerB-centerA*sc
-            err=float(np.sqrt(np.mean(np.sum((xa*sc+off-xb)**2,axis=1)))/v0["h"])
-            if not .2<sc<2.5 or err>.10:continue
-            reg="face landmarks"
-        else:
-            # Back/profile registration is uncertain. Match silhouette
-            # width around cranial level; do not treat hair height as skin height.
-            qh=q["bottom"]-q["top"];sc=v0["h"]/max(1,qh)*1.12
-            hc=float(np.median(q["center"][145:365]));off=np.array([v0["cx"]-hc*sc,v0["q"]["top"]-q["top"]*sc-.07*v0["h"]])
-            err=None;reg="estimated silhouette registration"
-        raw=np.array(im);m=q["mask"].copy()
-        # Exclude shoulder/armor band; long hair below this band is not
-        # recoverable from these crops without additional segmentation.
-        m[int(im.height*.84):]=False
-        hairdata.append({"name":n,"angle":a,"rgb":raw,"mask":m,"scale":sc,"offset":off,"registration":reg,"error":err})
-    assert len(hairdata)>=3,"not enough hair source views"
-    from skimage.measure import marching_cubes
-    step=.009;gx=np.arange(-.50,.501,step);gy=np.arange(-.55,.551,step);gz=np.arange(.14,1.26,step)
-    X,Y,Z=np.meshgrid(gx,gy,gz,indexing="ij");occupancy=np.ones(X.shape,bool)
-    # Register each original hair silhouette to the bald head coordinates.
-    for hd in hairdata:
-        v0=views[hd["name"]];ang=math.radians(hd["angle"]);u=X*math.cos(ang)+Y*math.sin(ang)
-        sx=(v0["cx"]+u*v0["h"]-hd["offset"][0])/hd["scale"]
-        sy=(v0["q"]["top"]+(1-Z)*v0["h"]-hd["offset"][1])/hd["scale"]
-        m=ndi.map_coordinates(hd["mask"].astype(np.uint8),[sy,sx],order=0,mode="constant",cval=0)>0
-        occupancy&=m
-    # Remove everything below the hairline on the front and remove the
-    # interior scalp volume using the fitted head's actual cross sections.
-    crownZ=float(target[10,1]);forehead=crownZ+.045
-    frontgate=(Y<-.055)&(Z<forehead)
-    occupancy&=~frontgate
-    # A radial skin approximation is used only to carve out the hair's
-    # internal volume; actual surface is the multi-view silhouette hull.
-    inner=np.zeros_like(occupancy)
-    for j,z in enumerate(gz):
-        sel=abs(headV[:,2]-z)<.022
-        if sel.sum()<8:continue
-        p=headV[sel];mid=(p.min(axis=0)+p.max(axis=0))/2;rad=np.maximum((p.max(axis=0)-p.min(axis=0))/2-.007,.008)
-        inner[:,:,j]=((X[:,:,j]-mid[0])/rad[0])**2+((Y[:,:,j]-mid[1])/rad[1])**2<1
-    occupancy&=~inner
-    occupancy=ndi.binary_closing(occupancy,iterations=1)
-    lab,count=ndi.label(occupancy);counts=np.bincount(lab.ravel());counts[0]=0
-    if counts.max()<100:raise RuntimeError("hair hull empty after source constraints")
-    keep=np.flatnonzero(counts>=max(100,counts.max()*.025));occupancy=np.isin(lab,keep)
-    field=ndi.gaussian_filter(occupancy.astype(np.float32),.85)
-    hv,hf,_,_=marching_cubes(field,level=.40,spacing=(step,step,step));hv+=np.array([gx[0],gy[0],gz[0]])
-    hmat=material("Hair projected source",(.28,.22,.18));hair=mesh("Character_hair",hv,hf.tolist(),hmat)
-    bm=bmesh.new();bm.from_mesh(hair.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(hair.data);bm.free()
-    # Color from original images, weighted by view direction. Vertex
-    # colors are retained in GLB; no texture synthesized by an image API.
-    hv=np.array([tuple(x.co) for x in hair.data.vertices]);norm=np.array([tuple(x.normal) for x in hair.data.vertices])
-    acc=np.zeros((len(hv),3));den=np.zeros(len(hv))
-    for hd in hairdata:
-        v0=views[hd["name"]];ang=math.radians(hd["angle"]);axis=np.array([math.cos(ang),math.sin(ang),0]);out=np.array([math.sin(ang),-math.cos(ang),0])
-        sx=(v0["cx"]+(hv@axis)*v0["h"]-hd["offset"][0])/hd["scale"];sy=(v0["q"]["top"]+(1-hv[:,2])*v0["h"]-hd["offset"][1])/hd["scale"]
-        mask=ndi.map_coordinates(hd["mask"].astype(float),[sy,sx],order=1,mode="constant",cval=0)
-        w=np.maximum(0,norm@out)**5*mask**4
-        for ch in range(3):acc[:,ch]+=w*ndi.map_coordinates(hd["rgb"][:,:,ch].astype(float),[sy,sx],order=1,mode="nearest")
-        den+=w
-    fallback=np.median(hairdata[0]["rgb"][hairdata[0]["mask"]],axis=0)
-    col=np.tile(fallback,(len(hv),1)).astype(float);ok=den>1e-7;col[ok]=acc[ok]/den[ok,None];col/=255
-    ca=hair.data.color_attributes.new(name="HairOriginalColor",type="FLOAT_COLOR",domain="POINT")
-    for a,c in zip(ca.data,col):
-        linear=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4);a.color=(*linear,1)
-    nodes=hmat.node_tree.nodes;vc=nodes.new("ShaderNodeVertexColor");vc.layer_name=ca.name;hmat.node_tree.links.new(vc.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
-    # Hair motion is an independent shape-key test, not a validated physics rig.
-    hair.shape_key_add(name="Basis")
-    for k,sign in (("hair_sway_L",-1),("hair_sway_R",1)):
-        kb=hair.shape_key_add(name=k)
-        for p,vv0 in zip(kb.data,hv):
-            w=float(np.clip((.80-vv0[2])/.45,0,1))**2;p.co=Vector(vv0+np.array([sign*.025*w,0,0]))
-    A["parts"]["hair"]={"passed":True,"vertices":len(hv),"faces":len(hf),"observed_color_fraction":float(ok.mean()),"source_views":[{k:v for k,v in d.items() if k in ("name","registration","error")} for d in hairdata],"type":"volumetric silhouette hull with source colors; strand detail and long hair not validated","sway_test":True}
-    stage("hair")
+    hair=None
+    try:
+        # Hair: carve a volumetric silhouette hull from the original multi-view
+        # hair crops, with head geometry excluded from the interior. Use the
+        # two reliable face-aligned views, and additional views when registered.
+        hairdata=[]
+        for n,a in src["ANGLES"].items():
+            im=Image.open(N/("hair_"+n+".png")).convert("RGB");q=src["prepare"](im,"hair");bw=v0=views[n]
+            # Skin landmark-based similarity if a reliable face is visible.
+            key="hair_"+n;bkey="bald_"+n
+            if D.get(key,{}).get("detected") and D.get(bkey,{}).get("detected"):
+                aa=np.array(D[key]["points"]);bb=np.array(D[bkey]["points"])
+                si=[1,4,6,33,133,263,362,168,197,234,454]
+                xa=aa[si,:2];xb=bb[si,:2];centerA=xa.mean(axis=0);centerB=xb.mean(axis=0)
+                sc=float(np.sqrt(np.sum((xb-centerB)**2)/max(1e-8,np.sum((xa-centerA)**2))))
+                off=centerB-centerA*sc
+                err=float(np.sqrt(np.mean(np.sum((xa*sc+off-xb)**2,axis=1)))/v0["h"])
+                if not .2<sc<2.5 or err>.10:continue
+                reg="face landmarks"
+            else:
+                # Back/profile registration is uncertain. Match silhouette
+                # width around cranial level; do not treat hair height as skin height.
+                qh=q["bottom"]-q["top"];sc=v0["h"]/max(1,qh)*1.12
+                hc=float(np.median(q["center"][145:365]));off=np.array([v0["cx"]-hc*sc,v0["q"]["top"]-q["top"]*sc-.07*v0["h"]])
+                err=None;reg="estimated silhouette registration"
+            raw=np.array(im);m=q["mask"].copy()
+            # Exclude shoulder/armor band; long hair below this band is not
+            # recoverable from these crops without additional segmentation.
+            m[int(im.height*.84):]=False
+            hairdata.append({"name":n,"angle":a,"rgb":raw,"mask":m,"scale":sc,"offset":off,"registration":reg,"error":err})
+        assert len(hairdata)>=3,"not enough hair source views"
+        from skimage.measure import marching_cubes
+        step=.009;gx=np.arange(-.50,.501,step);gy=np.arange(-.55,.551,step);gz=np.arange(.14,1.26,step)
+        X,Y,Z=np.meshgrid(gx,gy,gz,indexing="ij");occupancy=np.ones(X.shape,bool)
+        # Register each original hair silhouette to the bald head coordinates.
+        for hd in hairdata:
+            v0=views[hd["name"]];ang=math.radians(hd["angle"]);u=X*math.cos(ang)+Y*math.sin(ang)
+            sx=(v0["cx"]+u*v0["h"]-hd["offset"][0])/hd["scale"]
+            sy=(v0["q"]["top"]+(1-Z)*v0["h"]-hd["offset"][1])/hd["scale"]
+            m=ndi.map_coordinates(hd["mask"].astype(np.uint8),[sy,sx],order=0,mode="constant",cval=0)>0
+            occupancy&=m
+        # Remove everything below the hairline on the front and remove the
+        # interior scalp volume using the fitted head's actual cross sections.
+        crownZ=float(target[10,1]);forehead=crownZ+.045
+        frontgate=(Y<-.055)&(Z<forehead)
+        occupancy&=~frontgate
+        # A radial skin approximation is used only to carve out the hair's
+        # internal volume; actual surface is the multi-view silhouette hull.
+        inner=np.zeros_like(occupancy)
+        for j,z in enumerate(gz):
+            sel=abs(headV[:,2]-z)<.022
+            if sel.sum()<8:continue
+            p=headV[sel];mid=(p.min(axis=0)+p.max(axis=0))/2;rad=np.maximum((p.max(axis=0)-p.min(axis=0))/2-.007,.008)
+            inner[:,:,j]=((X[:,:,j]-mid[0])/rad[0])**2+((Y[:,:,j]-mid[1])/rad[1])**2<1
+        occupancy&=~inner
+        occupancy=ndi.binary_closing(occupancy,iterations=1)
+        lab,count=ndi.label(occupancy);counts=np.bincount(lab.ravel());counts[0]=0
+        if counts.max()<100:raise RuntimeError("hair hull empty after source constraints")
+        keep=np.flatnonzero(counts>=max(100,counts.max()*.025));occupancy=np.isin(lab,keep)
+        field=ndi.gaussian_filter(occupancy.astype(np.float32),.85)
+        hv,hf,_,_=marching_cubes(field,level=.40,spacing=(step,step,step));hv+=np.array([gx[0],gy[0],gz[0]])
+        hmat=material("Hair projected source",(.28,.22,.18));hair=mesh("Character_hair",hv,hf.tolist(),hmat)
+        bm=bmesh.new();bm.from_mesh(hair.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(hair.data);bm.free()
+        # Color from original images, weighted by view direction. Vertex
+        # colors are retained in GLB; no texture synthesized by an image API.
+        hv=np.array([tuple(x.co) for x in hair.data.vertices]);norm=np.array([tuple(x.normal) for x in hair.data.vertices])
+        acc=np.zeros((len(hv),3));den=np.zeros(len(hv))
+        for hd in hairdata:
+            v0=views[hd["name"]];ang=math.radians(hd["angle"]);axis=np.array([math.cos(ang),math.sin(ang),0]);out=np.array([math.sin(ang),-math.cos(ang),0])
+            sx=(v0["cx"]+(hv@axis)*v0["h"]-hd["offset"][0])/hd["scale"];sy=(v0["q"]["top"]+(1-hv[:,2])*v0["h"]-hd["offset"][1])/hd["scale"]
+            mask=ndi.map_coordinates(hd["mask"].astype(float),[sy,sx],order=1,mode="constant",cval=0)
+            w=np.maximum(0,norm@out)**5*mask**4
+            for ch in range(3):acc[:,ch]+=w*ndi.map_coordinates(hd["rgb"][:,:,ch].astype(float),[sy,sx],order=1,mode="nearest")
+            den+=w
+        fallback=np.median(hairdata[0]["rgb"][hairdata[0]["mask"]],axis=0)
+        col=np.tile(fallback,(len(hv),1)).astype(float);ok=den>1e-7;col[ok]=acc[ok]/den[ok,None];col/=255
+        ca=hair.data.color_attributes.new(name="HairOriginalColor",type="FLOAT_COLOR",domain="POINT")
+        for a,c in zip(ca.data,col):
+            linear=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4);a.color=(*linear,1)
+        nodes=hmat.node_tree.nodes;vc=nodes.new("ShaderNodeVertexColor");vc.layer_name=ca.name;hmat.node_tree.links.new(vc.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
+        # Hair motion is an independent shape-key test, not a validated physics rig.
+        hair.shape_key_add(name="Basis")
+        for k,sign in (("hair_sway_L",-1),("hair_sway_R",1)):
+            kb=hair.shape_key_add(name=k)
+            for p,vv0 in zip(kb.data,hv):
+                w=float(np.clip((.80-vv0[2])/.45,0,1))**2;p.co=Vector(vv0+np.array([sign*.025*w,0,0]))
+        A["parts"]["hair"]={"passed":True,"vertices":len(hv),"faces":len(hf),"observed_color_fraction":float(ok.mean()),"source_views":[{k:v for k,v in d.items() if k in ("name","registration","error")} for d in hairdata],"type":"volumetric silhouette hull with source colors; strand detail and long hair not validated","sway_test":True}
+        stage("hair")
+    except Exception as exc:
+        A["parts"]["hair"]={"passed":False,"reason":str(exc)};A["errors"].append("hair: "+str(exc));save();traceback.print_exc()
     # Actual source comparison and render montage. Hair uses Workbench
     # vertex color view for a separate check; GLB carries material colors.
     export("complete_candidate_INCOMPLETE")
@@ -393,17 +399,19 @@ def main():
     for n,a,e in (("front",0,0),("left45",45,0),("left90",90,0),("back",180,0),("right90",270,0),("right45",315,0),("top",0,89),("bottom",0,-89)):
         items.append((render("complete_"+n+".jpg",a,e),n))
         montage(items,"complete_texture_review.jpg")
-    # Hair-only review from all angles.
-    hidden=[]
-    for ob in scene.objects:
-        if ob.type=="MESH" and ob!=hair:hidden.append(ob);ob.hide_render=True
-    hi=[]
-    for n,a in (("front",0),("left45",45),("left90",90),("back",180),("right90",270)):
-        hi.append((render("hair_only_"+n+".jpg",a,kind="VERTEX"),n))
-        montage(hi,"hair_review.jpg",cols=3)
-    for ob in hidden:ob.hide_render=False
+    if hair is not None:
+        # Hair-only review from all angles.
+        hidden=[]
+        for ob in scene.objects:
+            if ob.type=="MESH" and ob!=hair:hidden.append(ob);ob.hide_render=True
+        hi=[]
+        for n,a in (("front",0),("left45",45),("left90",90),("back",180),("right90",270)):
+            hi.append((render("hair_only_"+n+".jpg",a,kind="VERTEX"),n))
+            montage(hi,"hair_review.jpg",cols=3)
+        for ob in hidden:ob.hide_render=False
     # Bald neutral render with hair hidden, source overlay and measured IoU.
-    hair.hide_render=True;over=[];metrics={}
+    if hair is not None:hair.hide_render=True
+    over=[];metrics={}
     white=material("Diagnostic white",(1,1,1));saved={}
     for n,v0 in views.items():
         a=v0["a"];k=1.24*v0["h"]/512;tr=(k,0,v0["cx"]-k*256,0,k,v0["q"]["top"]+v0["h"]/2-k*256)
@@ -426,6 +434,27 @@ def main():
         tgt=np.asarray(Image.fromarray(v0["q"]["mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
         metrics[n]={"iou":float((mask&tgt).sum()/max(1,(mask|tgt).sum()))}
     A["actual_bald_silhouettes"]=metrics;stage("neutral_renders")
+    black=material("Diagnostic black",(0,0,0));saved={}
+    for ob in scene.objects:
+        if ob.type=="MESH" and not ob.hide_render:
+            saved[ob.name]=list(ob.data.materials)
+            for i in range(len(ob.data.materials)):ob.data.materials[i]=white if ob.name.startswith("Character_eye_") else black
+    scene.world.color=(0,0,0)
+    eye_mask=np.asarray(render("visible_eye_mask.png",kind="MATERIAL",flat=True).convert("RGB")).max(axis=2)>127
+    scene.world.color=(.13,.13,.13)
+    for name,ms in saved.items():
+        for i,m in enumerate(ms):bpy.data.objects[name].data.materials[i]=m
+    eye_metrics={};refmask=Image.new("L",(512,512));dr=ImageDraw.Draw(refmask)
+    for side,ids in (("L",eyeL),("R",eyeR)):
+        d=ImageDraw.Draw(refmask)
+        d.polygon([(float(256+target[i,0]*512/1.24),float(256+(.5-target[i,1])*512/1.24)) for i in ids],fill=255)
+    rm=np.array(refmask)>127
+    for side,sl in (("L",slice(0,256)),("R",slice(256,512))):
+        g=eye_mask[:,sl];r=rm[:,sl]
+        eye_metrics[side]={"visible_iou":float((g&r).sum()/max(1,(g|r).sum())),"actual_area_px":int(g.sum()),"reference_area_px":int(r.sum())}
+    rgba=np.zeros((512,512,3),np.uint8);rgba[rm&eye_mask]=[80,230,150];rgba[rm&~eye_mask]=[255,75,75];rgba[eye_mask&~rm]=[70,155,255]
+    Image.fromarray(rgba).save(O/"eye_aperture_review.jpg",quality=96)
+    A["eye_aperture"]=eye_metrics;save()
     # Every detected action is rendered and exported as an actual shape-key
     # animation clip, not a source image or a label-only placeholder.
     animobs=[ob for ob in scene.objects if ob.type=="MESH" and ob.data.shape_keys and ob!=hair]
@@ -449,11 +478,11 @@ def main():
         for ob in animobs:
             kb=ob.data.shape_keys.key_blocks.get(name)
             if kb:kb.value=0.
-    hair.hide_render=False
+    if hair is not None:hair.hide_render=False
     # One preview timeline, with named markers for individual action ranges.
     # All mesh shape keys remain independently addressable by runtime.
     frame=1;fps=30;scene.render.fps=fps;clips={}
-    for name in list(morphs)+["hair_sway_L","hair_sway_R"]:
+    for name in list(morphs)+(["hair_sway_L","hair_sway_R"] if hair is not None else []):
         clips[name]={"start_frame":frame,"peak_frame":frame+6,"end_frame":frame+12}
         scene.timeline_markers.new(name,frame=frame)
         for ob in scene.objects:
@@ -469,7 +498,7 @@ def main():
     export("complete_candidate_INCOMPLETE")
     stage("animations_exported")
     A["status"]="review_only";A["quality_pass"]=False
-    A["checks"]={"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":True,"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
+    A["checks"]={"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":bool(A["parts"].get("hair",{}).get("passed",False)),"eye_aperture_90":all(v["visible_iou"]>=.90 for v in eye_metrics.values()),"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
     A["limitations"]=["Open facial skin patches share neutral and morph boundaries; not closed independently sculpted organs.","Eye globe visibility and actual source aperture still require validation.","Hair hull and oral interior are inferred. No strand-level likeness or collision approval.","Source views have uncalibrated relative depth and low native resolution.","Voice synchronization not tested without audio.","No automatic publication of unapproved candidate."]
     save()
     # Stage completion is distinct from quality. The workflow must remain
