@@ -78,7 +78,7 @@ def main():
     check(a["stages"].get("split")=="done","missing source split")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     a["blender_version"]=bpy.app.version_string
-    a["method"]="P334 rebuild: source-measured continuous anatomical cross-sections, independent ear relief, scalp-attached volumetric hair locks and source projection UV; no extruded silhouette Boolean hull"
+    a["method"]="P334 V2: rounded implicit multi-view signed-distance volume, local anatomical sculpt, continuous texel-space projection, unified sculpted hair shell and independent flexible ribbons"
     a["limits"]=["source correction is bounded contour/color processing, not a new observation","camera anchors estimated","native crops below target resolution","hidden anatomy and hair inferred from source","independent visual, collision and audio quality not established"]
     a["pose_note"]="right45 source cell actually faces same side as left45; approximate +20 degrees, not independent opposite view"
     import sys
@@ -184,7 +184,10 @@ def main():
     v=np.vstack([v,[centerx[0],cy[0],0.],[centerx[-1],cy[-1],2.]])
     for j in range(na):
         k=(j+1)%na;faces.extend([(b,k,j),(t,(nz-1)*na+j,(nz-1)*na+k)])
-    neutral=make("Lucia_source_anatomical_head",v.tolist(),faces)
+    from p334_implicit import build_head
+    v,faces,implicit=build_head(refs,zz,base_x=(xmin,xmax),landmarks={n:xy(n) for n in design["front_landmarks"]},budget=budget)
+    neutral=make("Lucia_implicit_sculpt_head",v.tolist(),faces.tolist())
+    a["implicit_reconstruction"]=implicit
     bad,vol=closed(neutral);check(bad==0 and vol>0,"new neutral surface not closed")
     candidates=[("anatomical",neutral)]
     for c in refs:c["object"].hide_render=True;c["object"].hide_set(True)
@@ -194,7 +197,7 @@ def main():
     base_z=zz.copy();base_center_x=centerx.copy();base_center_y=cy.copy();base_rx=rx.copy()
     a["new_head_method"]={"vertices":len(v),"faces":len(faces),"ear_band_separated":True,"profile_smoothing":True,"internal_relief_inferred":True,"boolean_used":False}
     stage("continuous_anatomical_base")
-    a["legacy_stage_replaced"]="four_and_six_view_intersection replaced by continuous anatomical base";save()
+    a["legacy_stage_replaced"]="P334 radial cross-section faces replaced by implicit volumetric isosurface";save()
     sc=bpy.context.scene;sc.render.engine="BLENDER_WORKBENCH";sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA";sc.render.film_transparent=True
     sc.view_settings.view_transform="Standard";sc.render.resolution_percentage=100
     sc.display.shading.light="STUDIO";sc.display.shading.color_type="MATERIAL";sc.display.shading.show_shadows=False;sc.display.shading.show_cavity=False
@@ -383,8 +386,9 @@ def main():
         zc=2-(center_v-c["top"]+.5)/c["ppu"]
         # Independent helix/concha relief with outer rim and depressed interior.
         desired=np.interp(zc,base_z,fr if side==1 else -fl)
-        xbase=np.interp(zc,base_z,xmax if side==1 else -xmin)
-        protrusion=max(.035,min(.16,desired-xbase+.014))
+        hit,_,_,_=tree.ray_cast(Vector((side*2.5,yc,zc)),Vector((-side,0,0)),4.)
+        xbase=abs(hit.x) if hit is not None else np.interp(zc,base_z,xmax if side==1 else -xmin)
+        protrusion=max(.020,min(.085,desired-xbase+.010))
         ev=[];ef=[];N=64;R=12;center=np.mean(curve,axis=0)
         # Rim depth is deliberately separate from skull silhouette.
         for i in range(R):
@@ -402,14 +406,14 @@ def main():
                 k=i*N+j;l=i*N+(j+1)%N;ef.append((k,l,l+N,k+N))
         # Close back/root independently to avoid the silhouette extrusion bulge.
         centerpole=len(ev);ev.append((side*(xbase-.025+protrusion*.10),yc,zc))
-        pole=len(ev);ev.append((side*(xbase-.065),yc,zc))
+        pole=len(ev);ev.append((side*(xbase-.045),yc,zc))
         for j in range(N):
             ef.append((centerpole,(j+1)%N,j));ef.append((pole,(R-1)*N+j,(R-1)*N+(j+1)%N))
         ear=make("ear_independent_"+name,ev,ef);ears.append(ear)
         for poly in ear.data.polygons:poly.use_smooth=True
         ear.data.materials.append(head.data.materials[0])
     # Keep original source depth estimates and new inferred anatomy distinct.
-    feedback["continuous_surface"]={"method":"direct smooth orthogonal profiles with localized relief, no Boolean hull","vertices":len(base),"faces":len(head.data.polygons),"ear_meshes":2,"inferred_depth":True,"initial_roughness":None,"final_roughness":None}
+    feedback["continuous_surface"]={"method":"implicit multi-view distance field with local front sculpt, no radial ring topology","vertices":len(base),"faces":len(head.data.polygons),"ear_meshes":2,"inferred_depth":True,"initial_roughness":None,"final_roughness":None}
     metrics={"initial_roughness":None,"final_roughness":None}
     checkpoint_feedback()
     select(head);tree=bvh(head)
@@ -496,12 +500,13 @@ def main():
     if not passed:a["head_gate_failed_diagnostic_continuation"]=True
     # Single continuous cylindrical UV texture, blending calibrated original views
     # rather than switching source tile at every face boundary.
-    from p334_texture import build_texture, uv_coords
+    from p334_projection import build_texture
+    from p334_texture import uv_coords
     texdir=O/"textures";texdir.mkdir(exist_ok=True)
     head.data.update()
     normals=np.array([tuple(v.normal) for v in head.data.vertices])
     texpath=texdir/"skin_projection.png"
-    texmetrics=build_texture(getco(head),normals,refs,texpath,budget)
+    texmetrics=build_texture(getco(head),normals,refs,texpath,budget,highres=O/"highres",prefix="bald_")
     feedback["texture"].append(texmetrics)
     tex=bpy.data.images.load(str(texpath));tex.colorspace_settings.name="sRGB";tex.pack()
     skin=mat("Lucia fused source skin",(.54,.38,.33),.67)
@@ -968,7 +973,8 @@ def main():
         t=i/R
         for j in range(N):
             theta=j*2*np.pi/N;z0=hairline(theta);z=z0+(1.984-z0)*t
-            thick=.042+.060*math.sin(math.pi*t)**.7+.012*math.cos(5*theta+.8*t)**2
+            thick=.028+.050*math.sin(math.pi*t)**.7
+            # Broad smooth lobes; the strand pattern belongs in the projected color, not the mesh.
             p=scalp_point_live(theta,z,thick)
             p[2]+=.065*t**3;cv.append(tuple(p))
     for i in range(R-1):
@@ -979,8 +985,8 @@ def main():
     cap=make("hair_volume_crown",cv,cf);cap.data.materials.append(hairm[1]);hair.append(cap)
     for face in cap.data.polygons:face.use_smooth=True
     def lock(name,points,widths,depths,ma,sw=False):
-        # Loft a closed elliptical cross-section with broad visible hair surfaces.
-        points=np.asarray(points,float);vv=[];ff=[];n=16
+        # Sculpted ribbon with a broad open section, solidified after construction.
+        points=np.asarray(points,float);vv=[];ff=[];n=9
         for i,p in enumerate(points):
             tangent=points[min(i+1,len(points)-1)]-points[max(0,i-1)]
             tangent/=max(np.linalg.norm(tangent),1e-9)
@@ -990,12 +996,13 @@ def main():
             if np.linalg.norm(broad)<1e-5:broad=np.cross(tangent,[0,1,0])
             broad/=max(np.linalg.norm(broad),1e-9);deep=np.cross(tangent,broad)
             for j in range(n):
-                t=j*2*np.pi/n;vv.append(tuple(p+broad*widths[i]*np.cos(t)+deep*depths[i]*np.sin(t)))
+                u=2*j/(n-1)-1;vv.append(tuple(p+broad*widths[i]*u+deep*depths[i]*(1-u*u)))
         for i in range(len(points)-1):
-            for j in range(n):
-                k=i*n+j;l=i*n+(j+1)%n;ff.append((k,l,l+n,k+n))
-        ff.extend([tuple(reversed(range(n))),tuple((len(points)-1)*n+j for j in range(n))])
+            for j in range(n-1):
+                k=i*n+j;l=i*n+j+1;ff.append((k,l,l+n,k+n))
         ob=make(name,vv,ff);ob.data.materials.append(ma)
+        select(ob);sol=ob.modifiers.new("ribbon thickness","SOLIDIFY");sol.thickness=.008
+        bpy.ops.object.modifier_apply(modifier=sol.name)
         for face in ob.data.polygons:face.use_smooth=True
         hair.append(ob)
         if sw:sway.append(ob)
@@ -1004,8 +1011,8 @@ def main():
     # temples. Wide overlapping sections have a taper, not a collection of wires.
     for side in (-1,1):
         guide=np.array(design["hair_front_paths"]["left" if side<0 else "right"],float)
-        for j in range(4):
-            t=np.linspace(0,1,48);q=j/3
+        for j in range(1):
+            t=np.linspace(0,1,48);q=.5
             lock_start=(1-q)*guide[0]+q*guide[1];lock_end=(1-q)*guide[2]+q*guide[3]
             control=(lock_start+lock_end)/2+np.array([side*(13+3*q),-15.])
             xy=(1-t[:,None])**2*lock_start+2*(1-t[:,None])*t[:,None]*control+t[:,None]**2*lock_end
@@ -1015,10 +1022,10 @@ def main():
                 # Attach to anterior surface; nearest skull fallback remains explicit.
                 y=surface(x,float(np.clip(z,.05,1.98)))-(.035+.022*math.sin(math.pi*u))
                 pts.append((x,y,z))
-            w=.030+.085*np.sin(math.pi*t)**.55;d=.006+.018*np.sin(math.pi*t)**.7
+            w=.055+.105*np.sin(math.pi*t)**.55;d=.004+.014*np.sin(math.pi*t)**.7
             lock("front_mass_%s_%d"%(side,j),pts,w,d,hairm[j%4])
         # Source front locks curve alongside the cheek and end around the collar.
-        for j in range(2):
+        for j in range(1):
             t=np.linspace(0,1,60);px=92+side*(44+4*j+7*np.sin(np.pi*t)-9*t)
             z=hz0-hscale*(74+135*t);x=hx0+hscale*px
             pts=[]
@@ -1026,39 +1033,34 @@ def main():
                 y=surface(xx,max(.055,zz0))-.045 if u<.60 else -.12-.06*np.sin(np.pi*u)
                 pts.append((xx,y,zz0))
             lock("face_lock_%s_%d"%(side,j),pts,.006+.036*(1-t)**.65,.004+.016*(1-t)**.7,hairm[j+1],True)
-    # Filled rear bun from the source back region; braided broad lobes wrap INTO
-    # its volume, not around an empty planar circular hole.
+    # A continuous source-guided crown replaces rear sweeps and cylindrical braid geometry.
+    # Estimate bun dimensions from the rear hair guide; a solid form carries projected braid color.
     backref=next(c for c in refs if c["name"]=="back")
-    bc=design["bun_center_z"]-.04;rear=scalp_point_live(np.pi,bc,.09)
-    core=sphere("braided_bun_solid",tuple(rear+[0.,.08,0.]),(.30,.22,.29),hairm[1])
-    # Apply scale and location so all subsequent geometry and UV feedback use world vertices.
+    bc=design["bun_center_z"]-.04;rear=scalp_point_live(np.pi,bc,.065)
+    core=sphere("braided_bun_solid",tuple(rear+[0.,.055,0.]),(.255,.16,.245),hairm[1])
     select(core);bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);hair.append(core)
+    # Fuse front ribbons and solid bun into the crown. Flexible face/nape ribbons remain independent.
+    cap.hide_set(False);select(cap)
+    fused=[o for o in hair if o==cap or o.name.startswith(("front_mass","braided_bun"))]
+    for ob in fused:ob.select_set(True)
+    bpy.context.view_layer.objects.active=cap
+    bpy.ops.object.join()
+    # Close the crown's lower open edge before remeshing, preserving a separate scalp shell.
+    bm=bmesh.new();bm.from_mesh(cap.data)
+    edges=[e for e in bm.edges if e.is_boundary]
+    if edges:bmesh.ops.holes_fill(bm,edges=edges,sides=0)
+    bm.to_mesh(cap.data);bm.free();cap.data.update()
+    rem=cap.modifiers.new("Unified sculpt volume","REMESH");rem.mode="VOXEL";rem.voxel_size=.010;rem.use_smooth_shade=True
+    bpy.ops.object.modifier_apply(modifier=rem.name)
+    sm=cap.modifiers.new("Surface fairing","SMOOTH");sm.factor=.55;sm.iterations=5
+    bpy.ops.object.modifier_apply(modifier=sm.name)
+    for face in cap.data.polygons:face.use_smooth=True
+    hair=[cap]+[o for o in sway]
     for side in (-1,1):
-        for j in range(5):
-            t=np.linspace(0,1,54)
-            th0=side*(.42+.18*j);theta=np.pi-th0*(1-t)
-            z=1.87-.64*t-.025*j
-            pts=[]
-            for u,theta0,z0 in zip(t,theta,z):
-                p=scalp_point_live(theta0,z0,.065+.045*np.sin(np.pi*u))
-                p[0]+=side*.17*np.sin(np.pi*u)
-                p[1]+=.10*u**2
-                pts.append(tuple(p))
-            lock("rear_swept_mass_%s_%d"%(side,j),pts,.035+.065*np.sin(np.pi*t)**.65,.02+.032*np.sin(np.pi*t)**.7,hairm[(j+1)%4])
-    # Interwoven short elliptical lobes crossing the filled bun surface.
-    # Broad interleaved diagonal sweeps instead of periodic radial rings.
-    for j in range(5):
-        t=np.linspace(0,1,42)
-        x=(j-2)*.072+.12*(t-.5)
-        z=.22-.42*t+.028*np.sin(np.pi*t+j*.7)
-        y=.16+.07*np.sqrt(np.maximum(0.,1-(x/.32)**2-(z/.30)**2))
-        pts=np.c_[rear[0]+x,rear[1]+y,rear[2]+z]
-        lock("bun_interwoven_lobe_%d"%j,pts,.045+.065*np.sin(np.pi*t)**.65,.012+.025*np.sin(np.pi*t)**.7,hairm[j%4])
-    # Nape locks grow from the rear mass and remain independently animatable.
-    for side in (-1,1):
-        t=np.linspace(0,1,42);root=scalp_point_live(np.pi-side*.52,1.25,.045)
-        pts=np.stack([root[0]+side*.065*np.sin(np.pi*t),root[1]-.05*t,root[2]-.87*t],axis=1)
-        lock("nape_lock_%s"%side,pts,.006+.034*(1-t),.006+.018*(1-t),hairm[1],True)
+        t=np.linspace(0,1,42);root=scalp_point_live(np.pi-side*.52,1.25,.035)
+        pts=np.stack([root[0]+side*.065*np.sin(np.pi*t),root[1]-.05*t,root[2]-.60*t],axis=1)
+        lock("nape_lock_%s"%side,pts,.010+.055*(1-t),.004+.012*(1-t),hairm[1],True)
+    a["hair_sculpt"]={"method":"voxel-fused crown, front sheets and solid bun; independent broad flexible ribbons","source_braid_geometry_estimated":True}
     # Record crown coverage against the estimated hairline, not a ground-truth claim.
     ct=bvh(cap);regions={k:{"samples":0,"uncovered":0} for k in ("front","temple","back","nape")}
     for ia in range(180):
@@ -1075,42 +1077,21 @@ def main():
     feedback["source_hairline_fit"]=line_audit
     feedback["global_hair_recovery"]=[]
     feedback["crown_underlay"]={"source_design_used":True,"inferred":True,"vertices":len(cv),"source_hairline_verified":False,"solid_bun":True}
-    # Real source-view atlas, per-face view projection rather than repeating one texture
-    # around each little tube. Approximate camera calibration is retained in audit.
+    # Blend all calibrated views at every atlas texel. No hard per-face tile switching.
     hairalign={"front":(1.20,17.,14.),"left90":(1.45,13.,4.),"back":(1.35,20.,-4.),"right90":(1.45,12.,1.),"left45":(1.45,15.,-1.),"right45":(1.43,6.,-2.)}
-    atlas=Image.new("RGB",(2048,2048));tilew=682;tileh=1024;tile_refs=[]
-    for i,c in enumerate(refs):
-        n=c["name"];rr=hairrefs[n];im=rr["im"];m=rr["safe"];h,w=m.shape
-        near=ndi.distance_transform_edt(~m,return_distances=False,return_indices=True)
-        clean=im[near[0],near[1]]
-        x0=(i%3)*tilew;y0=(i//3)*tileh
-        atlas.paste(Image.fromarray(clean).resize((tilew,tileh),Image.Resampling.BICUBIC),(x0,y0))
-        k,dx,dy=hairalign[n];tile_refs.append((c,k,dx,dy,w,h,x0,y0))
-    atlaspath=texdir/"hair_multiview_atlas.png";atlas.save(atlaspath)
+    hairproj=[]
+    for c in refs:
+        n=c["name"];k,dx,dy=hairalign[n];rr=hairrefs[n]
+        hairproj.append(dict(c,cx=k*c["cx"]+dx,ppu=k*c["ppu"],top=k*(c["top"]-.5)+dy+.5,mask=rr["safe"],texture_im=rr["im"]))
+    vv=np.concatenate([getco(o) for o in hair]);nn=np.concatenate([np.array([tuple(v.normal) for v in o.data.vertices]) for o in hair])
+    atlaspath=texdir/"hair_multiview_atlas.png"
+    hairtex=build_texture(vv,nn,hairproj,atlaspath,budget,highres=O/"highres",prefix="hair_")
     hairimage=bpy.data.images.load(str(atlaspath),check_existing=False);hairimage.colorspace_settings.name="sRGB";hairimage.pack()
     for ma in hairm:
         for node in ma.node_tree.nodes:
-            if node.type=="TEX_IMAGE":node.image=hairimage;node.extension="EXTEND"
+            if node.type=="TEX_IMAGE":node.image=hairimage;node.extension="REPEAT"
     for ob in hair:
-        uv=ob.data.uv_layers.new(name="HairSourceProjection")
-        for face in ob.data.polygons:
-            normal=np.array(face.normal);center=np.array(face.center)
-            # Use outward-facing source camera and require projected point within source hair mask.
-            rankings=[]
-            for i,(c,k,dx,dy,w,h,x0,y0) in enumerate(tile_refs):
-                px=k*(c["cx"]+c["ppu"]*(center@c["right"]))+dx
-                py=k*(c["top"]+c["ppu"]*(2-center[2])-.5)+dy
-                inside=0<=px<w and 0<=py<h and hairrefs[c["name"]]["mask"][int(np.clip(py,0,h-1)),int(np.clip(px,0,w-1))]
-                rankings.append(float(normal@c["cam"])+(1.5 if inside else 0.))
-            c,k,dx,dy,w,h,x0,y0=tile_refs[int(np.argmax(rankings))]
-            for li in face.loop_indices:
-                pos=np.array(ob.data.vertices[ob.data.loops[li].vertex_index].co)
-                px=k*(c["cx"]+c["ppu"]*(pos@c["right"]))+dx
-                py=k*(c["top"]+c["ppu"]*(2-pos[2])-.5)+dy
-                u=(x0+2+np.clip(px/(w-1),0,1)*(tilew-4))/2048
-                v=1-(y0+2+np.clip(py/(h-1),0,1)*(tileh-4))/2048
-                uv.data[li].uv=(u,v)
-    hairtex={"size":[2048,2048],"method":"six observed source views, per-face visible projection","native_detail_added":False,"camera_registration_estimated":True}
+        assign_uv(ob)
     feedback["hair_texture"]=hairtex
     a["new_hair_method"]={"volumetric_locks":len(hair),"filled_bun":True,"regular_wire_tubes":False,"independent_hair":True}
 
@@ -1134,18 +1115,18 @@ def main():
         haircases.append(remap_ref(c,"hair_"+n,k,dx,dy,hairregions))
     # Region-specific regression with the rest of the head retained for occlusion.
     hairgroups=[
-        ("front",[o for o in hair if o.name.startswith("front_mass")],("front","left45","right45")),
+        ("front",[cap],("front","left45","right45")),
         ("side",[o for o in hair if o.name.startswith("face_lock")],("left90","right90","front")),
-        ("rear",[o for o in hair if o.name.startswith("rear_swept_mass")],("back","left90","right90")),
-        ("nape",[o for o in hair if o.name.startswith("nape_lock")],("back","left90","right90")),
-        ("bun",[o for o in hair if o.name.startswith(("braided_bun","bun_interwoven"))],("back","left90","right90"))]
+        ("rear",[cap],("back","left90","right90")),
+        ("nape",[cap]+[o for o in hair if o.name.startswith("nape_lock")],("back","left90","right90")),
+        ("bun",[cap],("back","left90","right90"))]
     for label,objects,angles in hairgroups:
         cases=[c for c in haircases if c["name"].removeprefix("hair_") in angles]
         if label in ("nape","bun"):
             back=subset_cases(cases,(label,))
             if back:cases=back
         if objects and cases:fit_stage("05_hair_"+label,cases,objects,seconds=8)
-    fit_stage("05_hair_geometry",haircases,hair,seconds=45)
+    fit_stage("05_hair_geometry",haircases,hair,seconds=30)
     # ROI uses source hair mask; isolate hair objects during texture-only regression.
     hidden=[(o,o.hide_render,o.hide_get()) for o in sc.objects if o.type=="MESH" and o not in hair]
     try:

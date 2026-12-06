@@ -1,0 +1,58 @@
+"""P334 V2: sample source pixels at dense atlas texel surface coordinates, not interpolated vertex colors."""
+import numpy as np
+from scipy import ndimage as ndi
+from scipy.spatial import cKDTree
+from PIL import Image
+from p334_texture import uv_coords
+def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
+    uv=uv_coords(v);p=uv.copy();p[:,0]*=2
+    tree=cKDTree(np.concatenate([p,p+[-2,0],p+[2,0]]))
+    xyz=np.tile(v,(3,1));norm=np.tile(normals,(3,1))
+    prepared=[]
+    for c in refs:
+        budget();m=c["mask"];h,w=m.shape
+        x=c["cx"]+c["ppu"]*(v@c["right"]);y=c["top"]+c["ppu"]*(2-v[:,2])-.5
+        xx=np.rint(x).astype(int);yy=np.rint(y).astype(int);inside=(xx>=0)&(xx<w)&(yy>=0)&(yy<h)
+        zb=np.full((h,w),-np.inf);np.maximum.at(zb,(yy[inside],xx[inside]),v[inside]@c["cam"]);zb=ndi.maximum_filter(zb,size=5)
+        edge=ndi.distance_transform_edt(m)
+        safe=ndi.binary_erosion(m,iterations=1)
+        if not safe.any():safe=m
+        near=ndi.distance_transform_edt(~safe,return_distances=False,return_indices=True)
+        color=c["texture_im"][near[0],near[1]]
+        # Preserve native raw geometry and resample corrected/masked colors at working resolution.
+        q=highres/(prefix+c["name"]+".png") if highres else None
+        if q and q.is_file():
+            with Image.open(q) as im:wh=im.size
+            color=np.asarray(Image.fromarray(color).resize(wh,Image.Resampling.LANCZOS))
+        prepared.append((c,m,edge,zb,color))
+    W=H=2048;out=np.zeros((H,W,3),np.float32);support=np.zeros((H,W),bool)
+    for y0 in range(0,H,32):
+        budget();y1=min(H,y0+32);yy,xx=np.mgrid[y0:y1,0:W]
+        q=np.c_[2*(xx.ravel()+.5)/W,1-(yy.ravel()+.5)/H]
+        dis,idx=tree.query(q,k=4,workers=2)
+        wt=1/np.maximum(dis,.00015)**2;wt/=wt.sum(axis=1)[:,None]
+        pos=(xyz[idx]*wt[:,:,None]).sum(axis=1);n=(norm[idx]*wt[:,:,None]).sum(axis=1)
+        n/=np.maximum(1e-6,np.linalg.norm(n,axis=1))[:,None]
+        rgb=np.zeros_like(pos);weights=np.zeros(len(pos))
+        for c,m,edge,zb,color in prepared:
+            h,w=m.shape
+            u=c["cx"]+c["ppu"]*(pos@c["right"]);vv=c["top"]+c["ppu"]*(2-pos[:,2])-.5
+            i=np.rint(u).astype(int).clip(0,w-1);j=np.rint(vv).astype(int).clip(0,h-1)
+            visible=(u>=0)&(u<w)&(vv>=0)&(vv<h)&m[j,i]
+            dep=pos@c["cam"];vis=np.exp(-np.maximum(0,zb[j,i]-dep)**2/.055**2)
+            weight=np.maximum(0,n@c["cam"])**4*visible*vis*np.clip(edge[j,i]/4,0,1)
+            if c["name"]=="front" and prefix=="bald_":weight*=1+5*(abs(pos[:,0])<.30)*(pos[:,1]<-.10)
+            coords=[(vv+.5)*color.shape[0]/h-.5,(u+.5)*color.shape[1]/w-.5]
+            vals=np.stack([ndi.map_coordinates(color[:,:,k],coords,order=1,mode="nearest") for k in range(3)],axis=1)
+            rgb+=vals*weight[:,None];weights+=weight
+        ok=weights>1e-7;rgb[ok]/=weights[ok,None]
+        out[y0:y1]=rgb.reshape(y1-y0,W,3);support[y0:y1]=ok.reshape(y1-y0,W)
+    if not support.any():raise ValueError("no supported projected texture pixels")
+    # Fill genuinely unseen texels from closest observed atlas texel, mark it as inferred.
+    budget();near=ndi.distance_transform_edt(~support,return_distances=False,return_indices=True)
+    out[~support]=out[near[0][~support],near[1][~support]]
+    for k in range(8):
+        f=.5*(1-k/8);a=out[:,k].copy();b=out[:,-1-k].copy()
+        out[:,k]=a+f*(b-a);out[:,-1-k]=b+f*(a-b)
+    Image.fromarray(np.uint8(np.clip(out,0,255))).save(path)
+    return {"method":"dense per-texel multiview sampling, normal and visibility weights","size":[W,H],"source_supported_fraction":float(support.mean()),"source_views":len(refs),"native_detail_added":False,"unseen_texels_inferred":True}
