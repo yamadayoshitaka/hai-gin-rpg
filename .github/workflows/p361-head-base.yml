@@ -1,4 +1,4 @@
-name: P364 Lucia jaw and ear boundary correction
+name: P365 Lucia source dimensional regression
 on:
   workflow_dispatch:
   push:
@@ -37,7 +37,7 @@ jobs:
           from pathlib import Path
           p=Path("work/p361")
           a=json.loads((p/"audit.json").read_text())
-          assert a["revision"]=="P364"
+          assert a["revision"]=="P365"
           steps=a["sequential_geometry"]["steps"]
           assert steps and all(a["source_parts"]["views"][v]["partition_complete"] for v in a["source_parts"]["views"])
           for s in steps:
@@ -45,6 +45,10 @@ jobs:
           assert len(steps)==5 and all(s["passed_90"] and s["prior_views_retained"] for s in steps), "sequential base contour gate failed; diagnostics uploaded"
           ov=a["actual_render_overlay"]["views"]
           assert len(ov)==5 and all(v["rendered_mask_iou"]>=.90 and v["jaw_region_iou"]>=.90 for v in ov.values()), "actual rendered head or jaw gate failed; diagnostics uploaded"
+          assert (p/"source_dimensions.json").stat().st_size>0
+          assert (p/"source_dimension_review.jpg").stat().st_size>0
+          assert (p/"dimension_comparison.jpg").stat().st_size>0
+          assert a["dimension_test"]["passed"], "source dimensional regression gate failed; diagnostics uploaded"
           assert a["ear_stage"]["started"] and len(a["ear_stage"]["candidates"])==1, "first independent ear candidate missing"
           assert (p/"ear_L_INCOMPLETE.glb").stat().st_size>0 and (p/"ear_L_profile.jpg").stat().st_size>0
           assert not a["ear_stage"]["merged_into_head"] and not a["quality_pass"]
@@ -52,6 +56,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p364-lucia-jaw-ear-correction
+          name: p365-lucia-source-dimensions
           path: work/p361/
           retention-days: 14
