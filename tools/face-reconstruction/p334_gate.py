@@ -17,7 +17,14 @@ try:
         assert a["stages"].get(n)=="done",n
     for n in ("retopology_before_clay.jpg","retopology_after_clay.jpg","retopology_before_overlay.jpg","retopology_after_overlay.jpg","retopology_regression.json","retopology_checkpoint.blend"):
         assert (O/n).is_file() and (O/n).stat().st_size>0,n
+    for n in ("local_patch_review.jpg","local_patch_scores.json","local_patch_candidate_summary.json","retopology_before.blend"):
+        assert (O/n).is_file() and (O/n).stat().st_size>0,n
     retopo=json.loads((O/"retopology_regression.json").read_text())
+    patches=json.loads((O/"local_patch_scores.json").read_text())
+    candidates=json.loads((O/"local_patch_candidate_summary.json").read_text())
+    assert retopo["patch_count"]==len(patches)==36 and len({q["id"] for q in patches})==36
+    assert retopo["candidate_count"]==len(candidates) and candidates
+    a["quality_gates"]["micro_patch_density_verified"]=any(q["accepted"] and q["area_density_ratio"]>=9.0 for q in patches)
     assert retopo["before_shape_keys"] and retopo["before_uv"] and retopo["iterations"]
     assert a["stages"].get("local_retopology")=="done"
     a["quality_gates"]["local_retopology_improved"]=retopo["accepted_count"]>0 and retopo["selected"]["nonmanifold_edges"]==0

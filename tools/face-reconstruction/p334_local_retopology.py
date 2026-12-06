@@ -44,17 +44,17 @@ def region(v,d,landmarks,mode):
         mask=(mag>=max(.005,float(np.percentile(mag,82))))&(z>.04)&(z<1.98)
     return mask
 
-def rebuild(ob,delta,landmarks,mode,budget,source_delta):
+def rebuild(ob,delta,landmarks,mode,budget,source_delta,cuts=1,gain=.22,fair=.40,steps=12,mask_override=None):
     budget()
-    me=ob.data.copy();v=coords(me);mask=region(v,delta,landmarks,mode)
+    me=ob.data.copy();v=coords(me);mask=region(v,delta,landmarks,mode) if mask_override is None else np.asarray(mask_override,bool)
     bm=bmesh.new();bm.from_mesh(me);bm.verts.ensure_lookup_table();bm.verts.index_update()
     # Split long interior edges in the selected patch, not the whole head.
     edges=[e for e in bm.edges if all(mask[q.index] for q in e.verts)]
     if not edges:
         bm.free();bpy.data.meshes.remove(me);return None,{}
-    limit=float(np.percentile([e.calc_length() for e in edges],55))
+    limit=float(np.percentile([e.calc_length() for e in edges],15 if cuts>=2 else 55))
     selected=[e for e in edges if e.calc_length()>=limit]
-    bmesh.ops.subdivide_edges(bm,edges=selected,cuts=1,use_grid_fill=True)
+    bmesh.ops.subdivide_edges(bm,edges=selected,cuts=cuts,use_grid_fill=True)
     bm.verts.index_update();bm.verts.ensure_lookup_table()
     # Re-triangulate only the patch including newly created vertices and optimize diagonals.
     vv=np.array([tuple(q.co) for q in bm.verts])
@@ -63,6 +63,7 @@ def rebuild(ob,delta,landmarks,mode,budget,source_delta):
     near=cKDTree(v).query(vv,k=1)[1]
     inside=mask[near]
     patch=[f for f in bm.faces if all(inside[q.index] for q in f.verts)]
+    before_patch_count=len(patch)
     tri=bmesh.ops.triangulate(bm,faces=patch,quad_method="BEAUTY",ngon_method="BEAUTY")
     faces=[f for f in tri.get("faces",[]) if f.is_valid and len(f.verts)==3]
     inner=[e for e in bm.edges if e.is_manifold and all(inside[q.index] for q in e.verts) and all(len(f.verts)==3 for f in e.link_faces)]
@@ -78,16 +79,16 @@ def rebuild(ob,delta,landmarks,mode,budget,source_delta):
     wt=active.copy()
     for i in range(4):wt=np.minimum(active,.5*wt+.5*(adj@wt))
     origin=v.copy()
-    for i in range(12):
+    for i in range(steps):
         budget()
         d=source_delta(v)
         for j in range(5):d=.3*d+.7*(adj@d)
         lap=adj@v-v
-        v+=wt[:,None]*(.22*d+.40*lap)
+        v+=wt[:,None]*(gain*d+fair*lap)
         shift=v-origin
         shift*=np.minimum(1,.045/np.maximum(np.linalg.norm(shift,axis=1),1e-9))[:,None]
         v=origin+shift
     me.vertices.foreach_set("co",np.asarray(v,dtype=np.float32).ravel())
     for f in me.polygons:f.use_smooth=True
     me.update()
-    return me,{"region":mode,"split_edges":len(selected),"retriangulated_faces":len(patch),"affected_vertices":int(active.sum()),"max_displacement":float(np.linalg.norm(v-origin,axis=1).max())}
+    return me,{"region":mode,"cuts":cuts,"gain":gain,"fair":fair,"split_edges":len(selected),"retriangulated_faces":before_patch_count,"affected_vertices":int(active.sum()),"max_displacement":float(np.linalg.norm(v-origin,axis=1).max())}

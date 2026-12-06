@@ -513,45 +513,103 @@ def main():
         a["render_overlay_regression"]={"iterations":len(overlay_history),"worst_score":overlay_score(bm)[0],"views":bm}
         save()
     putco(head,cur);tree=bvh(head)
-    # New connectivity and local surface re-fit BEFORE any UV or facial shape keys.
+    # 36 micro-patches instead of three broad regions; actual topology changes before UV/morphs.
     from p334_local_retopology import rebuild,measure
+    from p334_micro_patch import setup,stats,patch_ids,roi_scores
     retopo_start=time.monotonic()
-    retopo_records=[]
+    retopo_records=[];candidate_summary=[];selected_regions=[]
     initial_topology=measure(head.data)
     before_pics=list(bp);before_over=list(bo)
     panel(before_pics,O/"retopology_before_clay.jpg")
     panel(before_over,O/"retopology_before_overlay.jpg")
-    for iteration in range(6):
+    bpy.ops.wm.save_as_mainfile(filepath=str(O/"retopology_before.blend"),compress=True)
+    frame=setup(head.data);lo,hi,center,*_=frame
+    def source_delta(v):return overlay_delta(v,bmask,bm)
+    initial_stats=stats(head.data,frame,source_delta)
+    initial_rois={q["id"]:roi_scores(getco(head),frame,q["id"],refs,bmask) for q in initial_stats}
+    # Screen every patch. Only high residual/roughness regions become reconstruction candidates.
+    def priority(q):
+        return q["residual_rms"]/.012+q["normal_jump_rms"]/.22
+    ranked=sorted((q for q in initial_stats if q["vertices"]>=20),key=priority,reverse=True)
+    variants=((2,.18,.38),(3,.16,.32),(2,.30,.30),(3,.10,.48),(3,.28,.24))
+    # Candidate budget is bounded so downstream rendering/export still fits in 30 minutes.
+    for patch in ranked[:12]:
         budget()
-        if time.monotonic()-retopo_start>105:break
-        mode=("jaw_neck","cheek_temple","source_residual")[iteration%3]
-        old=head.data;old_metric=measure(old);oldco=getco(head)
-        delta=overlay_delta(oldco,bmask,bm)
-        def source_delta(v):
-            return overlay_delta(v,bmask,bm)
-        candidate,detail=rebuild(head,delta,landmarks,mode,budget,source_delta)
-        if candidate is None:
-            retopo_records.append({"iteration":iteration,"region":mode,"accepted":False,"reason":"no patch edges"});continue
-        # A true topology change is required; guard continuity and silhouette on all observed views.
-        head.data=candidate;bpy.context.view_layer.update()
-        pp,oo,mm,ma=actual_overlay("retopo_%02d"%iteration)
-        metric=measure(candidate)
-        changed=(metric["vertices"]!=old_metric["vertices"] or metric["faces"]!=old_metric["faces"])
-        guards=all(min(n["iou"],n["f1"])>=min(o["iou"],o["f1"])-.005 and (min(o["iou"],o["f1"])<.90 or min(n["iou"],n["f1"])>=.90) for o,n in zip(bm,mm))
-        volume_ok=abs(metric["volume"]/max(old_metric["volume"],1e-9)-1)<.025
-        smooth_ok=metric["mean_dihedral"]<=old_metric["mean_dihedral"] and metric["p95_dihedral"]<=old_metric["p95_dihedral"]*1.02
-        improved=overlay_score(mm)>overlay_score(bm) or metric["mean_dihedral"]<old_metric["mean_dihedral"]*.98
-        accept=bool(changed and guards and volume_ok and metric["nonmanifold_edges"]==0 and smooth_ok and improved)
-        retopo_records.append({"iteration":iteration,**detail,"before":old_metric,"candidate":metric,"before_views":bm,"candidate_views":mm,"topology_changed":changed,"accepted":accept})
-        if accept:
+        if time.monotonic()-retopo_start>160 or time.monotonic()-RUN_STARTED_AT>580:break
+        pid=patch["id"];mode=patch["name"];old=head.data;old_metric=measure(old);oldco=getco(head)
+        current=stats(old,frame,source_delta)[pid]
+        if current["residual_rms"]<.003 and current["normal_jump_rms"]<.12:continue
+        mask=patch_ids(oldco,lo,hi,center)==pid
+        delta=source_delta(oldco);before_roi=roi_scores(oldco,frame,pid,refs,bmask)
+        trials=[]
+        for vi,(cuts,gain,fairing) in enumerate(variants):
+            if time.monotonic()-retopo_start>155 or time.monotonic()-RUN_STARTED_AT>575:break
+            candidate,detail=rebuild(head,delta,landmarks,mode,budget,source_delta,cuts=cuts,gain=gain,fair=fairing,steps=5,mask_override=mask)
+            if candidate is None:
+                candidate_summary.append({"patch":mode,"variant":vi,"status":"no_patch_edges"});continue
+            metric=measure(candidate);local=stats(candidate,frame,source_delta)[pid]
+            ratio=current["median_face_area"]/max(local["median_face_area"],1e-12)
+            # Normal jump uses fixed spatial samples instead of rewarding mere subdivision.
+            valid=metric["nonmanifold_edges"]==0 and abs(metric["volume"]/max(old_metric["volume"],1e-9)-1)<.025
+            rank=local["residual_rms"]/.012+local["normal_jump_rms"]/.22
+            record={"patch":mode,"variant":vi,**detail,"local_before":current,"local_candidate":local,"area_density_ratio":ratio,"valid":bool(valid),"screen_score":rank,"status":"screened"}
+            candidate_summary.append(record)
+            if valid:trials.append((rank,vi,candidate,metric,local,record))
+            else:bpy.data.meshes.remove(candidate)
+        if not trials:continue
+        # Real six-direction overlay for the best two numerical candidates.
+        trials.sort(key=lambda x:x[0]);best=None
+        for rank,vi,candidate,metric,local,record in trials[:2]:
+            budget()
+            head.data=candidate;bpy.context.view_layer.update()
+            pp,oo,mm,ma=actual_overlay("micro_%02d_%d"%(pid,vi))
+            after_roi=roi_scores(oldco,frame,pid,refs,ma)
+            guards=all(min(n["iou"],n["f1"])>=min(o["iou"],o["f1"])-.005 and (min(o["iou"],o["f1"])<.90 or min(n["iou"],n["f1"])>=.90) for o,n in zip(bm,mm))
+            roi_guard=sum(q["error_pixels"] for q in after_roi)<=sum(q["error_pixels"] for q in before_roi)+2
+            smooth_ok=local["normal_jump_rms"]<=current["normal_jump_rms"]*1.02
+            improvement=overlay_score(mm)>overlay_score(bm) or local["normal_jump_rms"]<current["normal_jump_rms"]*.98
+            changed=metric["vertices"]!=old_metric["vertices"] or metric["faces"]!=old_metric["faces"]
+            acceptable=bool(changed and guards and roi_guard and smooth_ok and improvement)
+            record.update(status="rendered",acceptable=acceptable,roi_before=before_roi,roi_after=after_roi,views_before=bm,views_after=mm)
+            score=(overlay_score(mm)[0],-local["normal_jump_rms"],-rank)
+            if acceptable and (best is None or score>best[0]):best=(score,vi,candidate,pp,oo,mm,ma,record,metric)
+            head.data=old;bpy.context.view_layer.update()
+        if best is not None:
+            _,vi,winner,pp,oo,mm,ma,record,metric=best
+            head.data=winner;bpy.context.view_layer.update()
             bpy.data.meshes.remove(old);bp,bo,bm,bmask=pp,oo,mm,ma
-        else:
-            head.data=old;bpy.data.meshes.remove(candidate);bpy.context.view_layer.update()
-        (O/"retopology_regression.json").write_text(json.dumps({"initial":initial_topology,"selected":measure(head.data),"iterations":retopo_records},indent=2))
+            record["status"]="accepted";selected_regions.append(pid)
+            retopo_records.append({"region":mode,"accepted":True,"variant":vi,"before":old_metric,"candidate":metric,"area_density_ratio":record["area_density_ratio"]})
+        else:retopo_records.append({"region":mode,"accepted":False,"reason":"no candidate passed actual render and local continuity guards"})
+        for _,vi,candidate,_,_,record in trials:
+            if best is None or candidate!=best[2]:
+                if record["status"]=="rendered":record["status"]="rolled_back"
+                bpy.data.meshes.remove(candidate)
+        (O/"local_patch_candidate_summary.json").write_text(json.dumps(candidate_summary,indent=2))
         panel(bp,O/"retopology_after_clay.jpg");panel(bo,O/"retopology_after_overlay.jpg")
-    tree=bvh(head)
-    final_topology=measure(head.data)
-    retopo_report={"initial":initial_topology,"selected":final_topology,"iterations":retopo_records,"accepted_count":sum(x["accepted"] for x in retopo_records),"before_shape_keys":head.data.shape_keys is None,"before_uv":len(head.data.uv_layers)==0}
+    tree=bvh(head);final_topology=measure(head.data)
+    final_stats=stats(head.data,frame,source_delta)
+    final_rois={q["id"]:roi_scores(getco(head),frame,q["id"],refs,bmask) for q in final_stats}
+    patch_results=[]
+    for q,r in zip(initial_stats,final_stats):
+        patch_results.append({"id":q["id"],"name":q["name"],"before":q,"after":r,"roi_before":initial_rois[q["id"]],"roi_after":final_rois[q["id"]],"area_density_ratio":q["median_face_area"]/max(r["median_face_area"],1e-12),"accepted":q["id"] in selected_regions})
+    (O/"local_patch_scores.json").write_text(json.dumps(patch_results,indent=2))
+    (O/"local_patch_candidate_summary.json").write_text(json.dumps(candidate_summary,indent=2))
+    # Actual before/after clay crop pairs at the fixed native-source ROI, one pair per patch.
+    patch_items=[];patch_dir=O/"micro_patch_crops";patch_dir.mkdir(exist_ok=True)
+    for q in patch_results:
+        rois=q["roi_before"]
+        if not rois:continue
+        roi=max(rois,key=lambda r:r["error_pixels"])
+        k=next(i for i,c in enumerate(refs) if c["name"]==roi["view"])
+        h,w=refs[k]["mask"].shape
+        for label,collection in (("before",before_pics),("after",bp)):
+            with Image.open(collection[k][0]) as im:
+                x0,y0,x1,y1=roi["roi"];box=(int(x0*im.width/w),int(y0*im.height/h),max(1,int(x1*im.width/w)),max(1,int(y1*im.height/h)))
+                path=patch_dir/("%02d_%s.jpg"%(q["id"],label));im.convert("RGB").crop(box).save(path,quality=95)
+            patch_items.append((path,"%02d %s %s"%(q["id"],q["name"],label)))
+    panel(patch_items,O/"local_patch_review.jpg",cols=6,cell=210)
+    retopo_report={"initial":initial_topology,"selected":final_topology,"iterations":retopo_records,"accepted_count":len(selected_regions),"patch_count":36,"candidate_count":len(candidate_summary),"candidate_limit":60,"target_face_area_ratio":.1,"before_shape_keys":head.data.shape_keys is None,"before_uv":len(head.data.uv_layers)==0}
     (O/"retopology_regression.json").write_text(json.dumps(retopo_report,indent=2))
     panel(bp,O/"retopology_after_clay.jpg");panel(bo,O/"retopology_after_overlay.jpg")
     feedback["local_retopology"]=retopo_report;checkpoint_feedback()
