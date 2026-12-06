@@ -37,6 +37,7 @@ def validate(cid,out):
         if ready["identity_sha256"]!=sha(q):raise ValueError("identity source hash mismatch")
         if ready.get("generator")!="ChatGPT Images":raise ValueError("unexpected generation provenance")
         l=M["layouts"][ready["layout"]];records=ready["pages"]
+        if ready["layout"]=="individual_cells" and ready.get("cell_mapping_reviewed") is not True:raise ValueError("individual cell mapping must be explicitly reviewed")
         if set(records)!=set(l["files"]):raise ValueError("missing or unexpected page")
         native=out/"native";native.mkdir(exist_ok=True)
         seen={};cells=[];review=Image.new("RGB",(8*180,8*202),(32,32,36));d=ImageDraw.Draw(review)
