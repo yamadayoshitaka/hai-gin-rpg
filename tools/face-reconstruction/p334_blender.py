@@ -14,7 +14,7 @@ from scipy.spatial import cKDTree
 O=Path("work/p321").resolve()
 A=O/"audit.json"; a=json.loads(A.read_text())
 a.update(experiment="P334",status="running",quality_pass=False,releaseApproved=False,prior_glb_imported=False)
-start=time.monotonic()
+RUN_STARTED_AT=time.monotonic()
 views=[("front",0,446),("left90",90,678),("back",180,795),("right90",-90,907),("left45",45,563),("right45",20,1015)]
 def save():
     A.write_text(json.dumps(a,indent=2,ensure_ascii=False,default=lambda x:x.item() if isinstance(x,np.generic) else x.tolist()))
@@ -23,7 +23,7 @@ def check(ok,msg):
 def stage(n):
     a["stages"][n]="done";save()
 def budget():
-    check(time.monotonic()-start<1550,"neutral production time budget exceeded")
+    check(time.monotonic()-RUN_STARTED_AT<1550,"neutral production time budget exceeded")
 def make(n,verts,faces):
     m=bpy.data.meshes.new(n);m.from_pydata(verts,[],faces);m.validate(verbose=False);m.update()
     ob=bpy.data.objects.new(n,m);bpy.context.collection.objects.link(ob)
@@ -685,7 +685,7 @@ def main():
         modes=["flow","edge","fair","reverse_flow","silhouette","reverse_edge"] if smooth else ["flow","edge","reverse_flow","reverse_edge"]
         # Limit wall-clock per stage, and preserve export/review time in the shared budget.
         for it in range(10000):
-            if scorekey(bs)[0]>=.90 or stale>=len(modes)*2 or time.monotonic()-started>=seconds or time.monotonic()-start>1320:break
+            if scorekey(bs)[0]>=.90 or stale>=len(modes)*2 or time.monotonic()-started>=seconds or time.monotonic()-RUN_STARTED_AT>1320:break
             mode=modes[stale%len(modes)]
             direction=-1 if mode.startswith("reverse_") else 1
             delta=fit_delta(objs,bf,base,key,mode.replace("reverse_",""))
@@ -757,7 +757,7 @@ def main():
         pix=np.empty(len(im.pixels),dtype=np.float32);im.pixels.foreach_get(pix);base=pix.reshape(-1,4).copy()
         gain=.25;stale=0;write_stage(tag+"_before",bf,bs)
         for it in range(10000):
-            if scorekey(bs)[0]>=.90 or stale>=6 or time.monotonic()-t0>seconds or time.monotonic()-start>1320:break
+            if scorekey(bs)[0]>=.90 or stale>=6 or time.monotonic()-t0>seconds or time.monotonic()-RUN_STARTED_AT>1320:break
             diffs=[]
             for c,dst,alpha,roi in bf:
                 valid=roi&alpha
@@ -982,9 +982,9 @@ def main():
         guide=np.array(design["hair_front_paths"]["left" if side<0 else "right"],float)
         for j in range(4):
             t=np.linspace(0,1,48);q=j/3
-            start=(1-q)*guide[0]+q*guide[1];end=(1-q)*guide[2]+q*guide[3]
-            control=(start+end)/2+np.array([side*(13+3*q),-15.])
-            xy=(1-t[:,None])**2*start+2*(1-t[:,None])*t[:,None]*control+t[:,None]**2*end
+            lock_start=(1-q)*guide[0]+q*guide[1];lock_end=(1-q)*guide[2]+q*guide[3]
+            control=(lock_start+lock_end)/2+np.array([side*(13+3*q),-15.])
+            xy=(1-t[:,None])**2*lock_start+2*(1-t[:,None])*t[:,None]*control+t[:,None]**2*lock_end
             pts=[]
             for u,(px,py) in zip(t,xy):
                 x=hx0+hscale*px;z=hz0-hscale*py
