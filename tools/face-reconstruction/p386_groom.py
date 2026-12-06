@@ -2,7 +2,7 @@
 swept tapered volumes, overlapping curved cards, three-strand braids and cloth ribbon.
 Hair-only images or legacy inferred masks drive geometry; hidden depth remains inferred.
 """
-import bpy,math,json,numpy as np
+import bpy,math,json,os,numpy as np
 from PIL import Image,ImageDraw
 from scipy.interpolate import PchipInterpolator
 from scipy import ndimage as ndi
@@ -29,7 +29,9 @@ def build(headV,headF,hairdata,views,mesh,material,O,montage,style):
     def scalp(theta,phi,offset=.006):
         d=np.array([math.sin(phi)*math.cos(theta),math.sin(phi)*math.sin(theta),math.cos(phi)])
         hit,n,_,_=tree.ray_cast(Vector(center+d*2),Vector(-d),3)
-        if hit is None:raise RuntimeError("scalp guide ray missed fitted head")
+        if hit is None:
+            hit,_,_,_=tree.find_nearest(Vector(center+d*np.array([rx,ry,.27])))
+            if hit is None:raise RuntimeError("scalp guide has no head surface")
         p=np.array(hit);return p+d*offset
     from pathlib import Path
     source_dir=Path(os.environ["FACE_SHEET"]).parent/"hair_only"
