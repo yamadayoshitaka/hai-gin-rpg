@@ -13,7 +13,7 @@
   "generation": "ChatGPT-side image generation; CI consumes a committed image, no image API",
   "native_resolution": "resampling cannot restore missing observed detail",
   "schedule": "off",
-  "workflow": ".github/workflows/p333-full-head.yml",
+  "workflow": ".github/workflows/p334-full-head.yml",
   "angular_interpolation": {
     "step_degrees": 1,
     "aggregate_relative_weight": 0.35,
@@ -34,7 +34,7 @@
     "parts_iterations": 24,
     "hair_iterations": 12,
     "assembled_render_step": 15,
-    "texture": "continuous source weighted UV",
+    "texture": "2048x2048 source-weighted skin and separate hair atlas; native detail limited",
     "observed_views_unchanged": true
   },
   "continuous_surface": {
@@ -49,8 +49,10 @@
   "crown_coverage": {
     "closed_top": true,
     "max_iterations": 12,
-    "ray_samples": 1153,
-    "estimated_hairline": true
+    "ray_samples": 5761,
+    "estimated_hairline": true,
+    "directions": 360,
+    "nape_region": true
   },
   "design_sheet": {
     "path": "assets/face-jobs/lucia/design/lucia_design_sheet.png",
@@ -60,5 +62,10 @@
     "panels": 60,
     "depth_estimated": true,
     "topology_2d_guide": true
+  },
+  "p334": {
+    "registered_design": true,
+    "studio_pbr": true,
+    "independent_quality_required": true
   }
 }

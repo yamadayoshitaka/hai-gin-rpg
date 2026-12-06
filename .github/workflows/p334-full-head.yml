@@ -1,0 +1,62 @@
+name: P334 Lucia one-run boundary to full animated head
+on:
+  workflow_dispatch:
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p334-full-head.yml'
+      - 'tools/face-reconstruction/p334_*.py'
+      - 'tools/face-reconstruction/p334_publish.sh'
+      - 'assets/face-jobs/lucia/lucia_sheet.png'
+      - 'tools/face-reconstruction/templates/one-sheet/manifest.json'
+      - 'assets/face-jobs/lucia/design/**'
+permissions:
+  contents: write
+concurrency:
+  group: p334-lucia
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and validate Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil xvfb xauth
+          blender --version
+          /usr/bin/python3 -m py_compile tools/face-reconstruction/p334_*.py
+          bash -n tools/face-reconstruction/p334_publish.sh
+          /usr/bin/python3 tools/face-reconstruction/p333_angles.py
+      - name: Split sole original image
+        run: |
+          set -euo pipefail
+          test -s assets/face-jobs/lucia/lucia_sheet.png
+          /usr/bin/python3 tools/face-reconstruction/p326_intake.py
+          /usr/bin/python3 tools/face-reconstruction/p321_split.py
+      - name: Validate registered design and regenerate only depth work data
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/face-reconstruction/p333_design.py
+          cmp work/p321/design/guide.json assets/face-jobs/lucia/design/guide.json
+          cp assets/face-jobs/lucia/design/lucia_design_sheet.png assets/face-jobs/lucia/design/guide.json work/p321/design/
+      - name: One Blender master from source contours to all animation stages
+        run: |
+          set -euo pipefail
+          timeout -s TERM -k 15s 1650s xvfb-run -a blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p334_blender.py 2>&1 | tee work/p321/run.log
+      - name: Require complete artifacts and actual quality
+        id: gate
+        run: /usr/bin/python3 tools/face-reconstruction/p334_gate.py
+      - name: Publish verified character-only registry delta
+        if: steps.gate.outputs.quality_pass == 'true'
+        run: bash tools/face-reconstruction/p334_publish.sh
+      - name: Preserve actual and partial outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p334-lucia-full-head
+          path: work/p321/
+          if-no-files-found: warn
+          retention-days: 14

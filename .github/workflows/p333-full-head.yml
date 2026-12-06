@@ -1,14 +1,6 @@
 name: P333 Lucia one-run boundary to full animated head
 on:
   workflow_dispatch:
-  push:
-    branches: [p321-lucia-one-sheet-reconstruction]
-    paths:
-      - '.github/workflows/p333-full-head.yml'
-      - 'tools/face-reconstruction/p333_*.py'
-      - 'tools/face-reconstruction/p333_publish.sh'
-      - 'assets/face-jobs/lucia/lucia_sheet.png'
-      - 'tools/face-reconstruction/templates/one-sheet/manifest.json'
 permissions:
   contents: write
 concurrency:
