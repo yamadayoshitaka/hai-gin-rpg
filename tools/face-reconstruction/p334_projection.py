@@ -5,7 +5,7 @@ from scipy.spatial import cKDTree
 from PIL import Image
 from p334_texture import uv_coords
 from p334_resolution import enhance
-def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
+def build_texture(v,normals,refs,path,budget,highres=None,prefix="",size=4096):
     uv=uv_coords(v);p=uv.copy();p[:,0]*=2
     tree=cKDTree(np.concatenate([p,p+[-2,0],p+[2,0]]))
     xyz=np.tile(v,(3,1));norm=np.tile(normals,(3,1))
@@ -22,11 +22,13 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
         color=c["texture_im"][near[0],near[1]]
         # Preserve native raw geometry and resample corrected/masked colors at working resolution.
         q=highres/(prefix+c["name"]+".png") if highres else None
-        if q and q.is_file():
-            with Image.open(q) as im:wh=im.size
-            color=np.asarray(enhance(Image.fromarray(color),wh))
-        prepared.append((c,m,edge,zb,color))
-    W=H=4096;out=np.zeros((H,W,3),np.float32);support=np.zeros((H,W),bool)
+        if highres is not None:
+            if q is None or not q.is_file():raise FileNotFoundError("missing 4K working view "+str(q))
+            with Image.open(q) as im:
+                if max(im.size)<4096:raise ValueError("working image below 4K "+str(q))
+                color=np.asarray(im.convert("RGB"))
+        prepared.append((c,m,edge,zb,color,near))
+    W=H=int(size);out=np.zeros((H,W,3),np.float32);support=np.zeros((H,W),bool)
     for y0 in range(0,H,16):
         budget();y1=min(H,y0+16);yy,xx=np.mgrid[y0:y1,0:W]
         q=np.c_[2*(xx.ravel()+.5)/W,1-(yy.ravel()+.5)/H]
@@ -35,7 +37,7 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
         pos=(xyz[idx]*wt[:,:,None]).sum(axis=1);n=(norm[idx]*wt[:,:,None]).sum(axis=1)
         n/=np.maximum(1e-6,np.linalg.norm(n,axis=1))[:,None]
         rgb=np.zeros_like(pos);weights=np.zeros(len(pos))
-        for c,m,edge,zb,color in prepared:
+        for c,m,edge,zb,color,near in prepared:
             h,w=m.shape
             u=c["cx"]+c["ppu"]*(pos@c["right"]);vv=c["top"]+c["ppu"]*(2-pos[:,2])-.5
             i=np.rint(u).astype(int).clip(0,w-1);j=np.rint(vv).astype(int).clip(0,h-1)
@@ -43,7 +45,9 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix=""):
             dep=pos@c["cam"];vis=np.exp(-np.maximum(0,zb[j,i]-dep)**2/.055**2)
             weight=np.maximum(0,n@c["cam"])**4*visible*vis*np.clip(edge[j,i]/4,0,1)
             if c["name"]=="front" and prefix=="bald_":weight*=1+5*(abs(pos[:,0])<.30)*(pos[:,1]<-.10)
-            coords=[(vv+.5)*color.shape[0]/h-.5,(u+.5)*color.shape[1]/w-.5]
+            # Keep real 4K samples; clamp only unsafe edge pixels to observed interior.
+            su=np.where(edge[j,i]>1,u,near[1,j,i]);sv=np.where(edge[j,i]>1,vv,near[0,j,i])
+            coords=[(sv+.5)*color.shape[0]/h-.5,(su+.5)*color.shape[1]/w-.5]
             vals=np.stack([ndi.map_coordinates(color[:,:,k],coords,order=1,mode="nearest") for k in range(3)],axis=1)
             rgb+=vals*weight[:,None];weights+=weight
         ok=weights>1e-7;rgb[ok]/=weights[ok,None]

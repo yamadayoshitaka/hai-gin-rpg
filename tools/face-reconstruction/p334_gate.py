@@ -9,6 +9,12 @@ try:
         q=O/n;assert q.is_file() and q.stat().st_size>0,n
         if q.suffix==".jpg":
             with Image.open(q) as im:im.verify()
+    for n in ("high_resolution_review.jpg","high_resolution.json","final_8_direction_review.jpg","textures/skin_4k_atlas.png","textures/hair_4k_atlas.png"):
+        assert (O/n).is_file() and (O/n).stat().st_size>0,n
+    for n in ("skin_4k_atlas.png","hair_4k_atlas.png"):
+        with Image.open(O/"textures"/n) as im:assert im.size==(4096,4096),n
+    for n in ("parts_candidate","skin_4k_atlas_uv_complete","hair_geometry_before_atlas","hair_4k_atlas_uv_complete"):
+        assert a["stages"].get(n)=="done",n
     src=json.loads((O/"source_correction.json").read_text())
     assert src["raw_preserved"] and len(src["views"])==6 and all(x["iterations"] for x in src["views"].values())
     interp=json.loads((O/"angle_interpolation.json").read_text())
@@ -31,6 +37,7 @@ try:
         assert len(a["refined_boundary"])==6
         actual=json.loads((O/"stage_image_regression.json").read_text())
         expected={"01_textured_head","02_skin_texture","03_face_parts","05_hair_geometry","06_hair_texture","09_final_assembly"}
+        expected|={"04_skin_post_projection","05_hair_pre_atlas_geometry"}
         expected|={"03_part_"+n for n in ("eye","eyelid","nose_surface","lip_surface","oral","ear")}
         expected|={"05_hair_"+n for n in ("front","side","rear","nape","bun")}
         expected|={"08_motion_"+n for n in ("joy_strong","anger_strong","sad_strong","fun_strong","surprise","confusion","shy","resolve","A","I","U","E","O")}

@@ -480,15 +480,16 @@ def main():
     texdir=O/"textures";texdir.mkdir(exist_ok=True)
     head.data.update()
     normals=np.array([tuple(v.normal) for v in head.data.vertices])
-    texpath=texdir/"skin_projection.png"
-    texmetrics=build_texture(getco(head),normals,refs,texpath,budget,highres=O/"highres",prefix="bald_")
+    # Temporary 1K UV material for part registration only. Final 4K is built after parts.
+    texpath=texdir/"skin_registration_preview.png"
+    texmetrics=build_texture(getco(head),normals,refs,texpath,budget,highres=O/"highres",prefix="bald_",size=1024)
     feedback["texture"].append(texmetrics)
     tex=bpy.data.images.load(str(texpath));tex.colorspace_settings.name="sRGB";tex.pack()
     skin=mat("Lucia fused source skin",(.54,.38,.33),.67)
     node=skin.node_tree.nodes.new("ShaderNodeTexImage");node.image=tex;node.extension="REPEAT";skin.node_tree.links.new(node.outputs["Color"],skin.node_tree.nodes["Principled BSDF"].inputs["Base Color"]);skin.node_tree.nodes.active=node
     head.data.materials.clear();head.data.materials.append(skin)
     def assign_uv(ob):
-        uv=ob.data.uv_layers.new(name="FusedUV")
+        uv=ob.data.uv_layers.get("FusedUV") or ob.data.uv_layers.new(name="FusedUV")
         values=uv_coords(getco(ob))
         for poly in ob.data.polygons:
             ls=list(poly.loop_indices);v=np.array([values[ob.data.loops[i].vertex_index] for i in ls])
@@ -545,7 +546,7 @@ def main():
         return {"score":float(min(color,ef,visible)),"color":color,"edge_f1":ef,"visible":visible,"pixels":int(roi.sum())}
     def capture_stage(tag,refs2,lighting="STUDIO",write=False):
         sc.render.engine="BLENDER_WORKBENCH";sc.view_settings.view_transform="Standard";sc.view_settings.exposure=0
-        sc.display.shading.light=lighting;sc.display.shading.color_type="TEXTURE"
+        sc.display.shading.light="STUDIO" if lighting=="GEOMETRY" else lighting;sc.display.shading.color_type="SINGLE" if lighting=="GEOMETRY" else "TEXTURE"
         sc.render.film_transparent=True;sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA"
         scores={};frames=[]
         folder=ovroot/tag;folder.mkdir(exist_ok=True)
@@ -565,7 +566,12 @@ def main():
             active=np.zeros((h,w),bool)
             for name,roi in c["roi"].items():
                 roi=np.asarray(roi,bool);active|=roi
-                scores[c["name"]+"/"+name]=image_scores(c["im"],dst,roi,alpha)
+                if lighting=="GEOMETRY":
+                    rb=roi^ndi.binary_erosion(roi);pb=alpha^ndi.binary_erosion(alpha)
+                    re=float((rb&ndi.binary_dilation(pb,iterations=2)).sum()/max(1,rb.sum()));pr=float((pb&ndi.binary_dilation(rb,iterations=2)).sum()/max(1,pb.sum()))
+                    f1=2*re*pr/max(1e-9,re+pr);iou=float((roi&alpha).sum()/max(1,(roi|alpha).sum()))
+                    scores[c["name"]+"/"+name]={"score":min(iou,f1),"iou":iou,"edge_f1":f1,"pixels":int(roi.sum())}
+                else:scores[c["name"]+"/"+name]=image_scores(c["im"],dst,roi,alpha)
             frames.append((c,dst,alpha,active))
         if write:write_stage(tag,frames,scores)
         return scores,frames
@@ -665,7 +671,7 @@ def main():
         bs,bf=capture_stage(tag,refs2,lighting,True)
         base=snap(objs,key);origin=[v.copy() for v in base];gain=.5;stale=0
         write_stage(tag+"_before",bf,bs)
-        modes=["flow","edge","fair","reverse_flow","silhouette","reverse_edge"] if smooth else ["flow","edge","reverse_flow","reverse_edge"]
+        modes=["silhouette","fair","reverse_silhouette"] if lighting=="GEOMETRY" else (["flow","edge","fair","reverse_flow","silhouette","reverse_edge"] if smooth else ["flow","edge","reverse_flow","reverse_edge"])
         # Limit wall-clock per stage, and preserve export/review time in the shared budget.
         for it in range(1000):
             if scorekey(bs)[0]>=.90 or stale>=len(modes)*2 or time.monotonic()-started>=seconds or time.monotonic()-RUN_STARTED_AT>1320:break
@@ -770,7 +776,7 @@ def main():
     headrefs=[original_ref(c) for c in refs]
     fit_stage("01_textured_head",headrefs,[head]+ears,smooth=True,seconds=65)
     tree=bvh(head)
-    texture_fit("02_skin_texture",headrefs,tex,seconds=30)
+    # Final 4K texture regression is deferred until after facial part geometry.
     # Local source regions retain full-head checks to prevent outline-only success.
     partrefs=[]
     for c in refs:
@@ -789,7 +795,7 @@ def main():
         partrefs.append(original_ref(c,roi))
 
     checkpoint_feedback()
-    stage("texture_projection")
+    stage("registration_preview_texture")
     sc.display.shading.color_type="TEXTURE";sc.display.shading.light="FLAT"
     # Actual apertures cut into the front mesh. Eye radius and mouth width derive from measured pixel landmarks.
     eyes=[];lids={};parts=list(ears);lower=[];lipobjs=[];eyeinfo=[]
@@ -912,20 +918,34 @@ def main():
     checkpoint_feedback()
     bpy.ops.wm.save_as_mainfile(filepath=str(O/"parts_checkpoint.blend"),compress=True)
     stage("parts_candidate")
+    # Recompute 360-degree UV texture from the actual fitted geometry, not from a flat panorama.
+    head.data.update()
+    skinatlas=texdir/"skin_4k_atlas.png"
+    skinmetrics=build_texture(getco(head),np.array([tuple(v.normal) for v in head.data.vertices]),refs,skinatlas,budget,highres=O/"highres",prefix="bald_")
+    feedback["texture"].append(skinmetrics)
+    finaltex=bpy.data.images.load(str(skinatlas),check_existing=False);finaltex.colorspace_settings.name="sRGB";finaltex.pack()
+    for material in bpy.data.materials:
+        if material.use_nodes:
+            for nd in material.node_tree.nodes:
+                if nd.type=="TEX_IMAGE" and nd.image==tex:nd.image=finaltex
+    tex=finaltex
+    assign_uv(head)
+    for ob in parts:
+        if ob.name in lids:assign_uv(ob)
+    texture_fit("02_skin_texture",headrefs,tex,seconds=30)
+    fit_stage("04_skin_post_projection",partrefs,[head]+parts,seconds=25)
+    tex.filepath_raw=str(skinatlas);tex.file_format="PNG";tex.save();tex.pack()
+    stage("skin_4k_atlas_uv_complete")
     a["parts"]={"cut_faces":removed,"eyes":2,"eyelids":4,"teeth":28,"ear_detail":"independent ear mesh from detail contour; depth and inner topology unverified"}
     # Separate hair. Paths traced from source hair front image; native pixel coordinates
     # mapped through measured facial anchors, then attached to the actual skull surface.
     hairimg=np.asarray(Image.open(O/"native"/"hair_front.png").convert("RGB"));hh,ww=hairimg.shape[:2]
     from p334_quality import hair_source, hairline_profile, hair_atlas, stage_evidence
     hairbase,hairrefs=hair_source(O,design)
-    hairtex=hair_atlas(hairrefs,texdir/"hair_projection.png")
-    hairimage=bpy.data.images.load(str(texdir/"hair_projection.png"));hairimage.colorspace_settings.name="sRGB";hairimage.pack()
+    # No preliminary panorama: construct hair geometry first.
     feedback["hair_source"]={k:{"pixels":int(v["mask"].sum()),"size":list(v["mask"].shape)} for k,v in hairrefs.items()}
     hairm=[mat("source_hair_"+str(i),tuple(np.clip(hairbase**2.2*f,.01,.9)),.55) for i,f in enumerate((.68,.85,1.,1.18))]
-    for ma in hairm:
-        nd=ma.node_tree.nodes.new("ShaderNodeTexImage");nd.image=hairimage;nd.extension="REPEAT"
-        ma.node_tree.links.new(nd.outputs["Color"],ma.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
-        ma.node_tree.nodes.active=nd
+    # Hair materials remain plain until geometry has been fitted.
     # Construct a scalp-conforming solid hair mass and a small number of broad
     # volumetric locks. No regular hair tubes, disconnected circular ring or donor mesh.
     he=design["hair_front_eye_centres"];hscale=(ex1-ex0)/(he[1][0]-he[0][0])
@@ -1050,18 +1070,6 @@ def main():
     for c in refs:
         n=c["name"];k,dx,dy=hairalign[n];rr=hairrefs[n]
         hairproj.append(dict(c,cx=k*c["cx"]+dx,ppu=k*c["ppu"],top=k*(c["top"]-.5)+dy+.5,mask=rr["safe"],texture_im=rr["im"]))
-    vv=np.concatenate([getco(o) for o in hair]);nn=np.concatenate([np.array([tuple(v.normal) for v in o.data.vertices]) for o in hair])
-    atlaspath=texdir/"hair_multiview_atlas.png"
-    hairtex=build_texture(vv,nn,hairproj,atlaspath,budget,highres=O/"highres",prefix="hair_")
-    hairimage=bpy.data.images.load(str(atlaspath),check_existing=False);hairimage.colorspace_settings.name="sRGB";hairimage.pack()
-    for ma in hairm:
-        for node in ma.node_tree.nodes:
-            if node.type=="TEX_IMAGE":node.image=hairimage;node.extension="REPEAT"
-    for ob in hair:
-        assign_uv(ob)
-    feedback["hair_texture"]=hairtex
-    a["new_hair_method"]={"volumetric_locks":len(hair),"filled_bun":True,"regular_wire_tubes":False,"independent_hair":True}
-
     # Hair-specific references, calibrated once from visible facial landmarks.
     # Similarity transforms are approximate, not new observed angles.
     hairalign={"front":(1.20,17.,14.),"left90":(1.45,13.,4.),"back":(1.35,20.,-4.),"right90":(1.45,12.,1.),"left45":(1.45,15.,-1.),"right45":(1.43,6.,-2.)}
@@ -1080,6 +1088,29 @@ def main():
                 roi["hairline"]=boxmask(im,(.15*w,.06*h,.85*w,.40*h))&mask
             return roi
         haircases.append(remap_ref(c,"hair_"+n,k,dx,dy,hairregions))
+    # Fit observed hair silhouette with the skin hidden before baking any texture.
+    geometrycases=[dict(c,roi={"head":hairrefs[c["name"].removeprefix("hair_")]["mask"]}) for c in haircases]
+    hidden_geom=[(o,o.hide_render,o.hide_get()) for o in sc.objects if o.type=="MESH" and o not in hair]
+    try:
+        for ob,_,_ in hidden_geom:ob.hide_render=True;ob.hide_set(True)
+        fit_stage("05_hair_pre_atlas_geometry",geometrycases,hair,lighting="GEOMETRY",smooth=True,seconds=35)
+    finally:
+        for ob,hr,hs in hidden_geom:ob.hide_render=hr;ob.hide_set(hs)
+    stage("hair_geometry_before_atlas")
+    vv=np.concatenate([getco(o) for o in hair]);nn=np.concatenate([np.array([tuple(v.normal) for v in o.data.vertices]) for o in hair])
+    atlaspath=texdir/"hair_4k_atlas.png"
+    hairtex=build_texture(vv,nn,hairproj,atlaspath,budget,highres=O/"highres",prefix="hair_")
+    hairimage=bpy.data.images.load(str(atlaspath),check_existing=False);hairimage.colorspace_settings.name="sRGB";hairimage.pack()
+    for ma in hairm:
+        nd=ma.node_tree.nodes.new("ShaderNodeTexImage");nd.image=hairimage;nd.extension="REPEAT"
+        ma.node_tree.links.new(nd.outputs["Color"],ma.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+        ma.node_tree.nodes.active=nd
+    for ob in hair:
+        assign_uv(ob)
+    feedback["hair_texture"]=hairtex
+    a["new_hair_method"]={"volumetric_locks":len(hair),"filled_bun":True,"regular_wire_tubes":False,"independent_hair":True}
+
+    stage("hair_4k_atlas_uv_complete")
     # Region-specific regression with the rest of the head retained for occlusion.
     hairgroups=[
         ("front",[cap]+[o for o in hair if o.name.startswith("front_mass")],("front","left45","right45")),
@@ -1101,6 +1132,7 @@ def main():
         texture_fit("06_hair_texture",haircases,hairimage,seconds=30)
     finally:
         for o,hr,hs in hidden:o.hide_render=hr;o.hide_set(hs)
+    hairimage.filepath_raw=str(atlaspath);hairimage.file_format="PNG";hairimage.save();hairimage.pack()
     back_render=Image.open(ovroot/"05_hair_geometry"/"hair_back_render.jpg").convert("RGB")
     h,w=back_render.height,back_render.width
     braidactual=ovroot/"braid_actual.jpg";back_render.crop((int(.26*w),int(.20*h),int(.76*w),int(.60*h))).save(braidactual,quality=95)
@@ -1238,6 +1270,7 @@ def main():
         th=math.radians(k);c={"cam":np.array([math.sin(th),-math.cos(th),0.])}
         full.append((portrait("assembly_%03d"%k,c),"%03d deg"%k))
     panel(full,O/"global_assembly_review.jpg",cols=6,cell=260)
+    panel([q for i,q in enumerate(full) if i%3==0],O/"final_8_direction_review.jpg",cols=4,cell=360)
     e,_,_=dense_support_feedback(getco(head),aux_dirs,aux_lo,aux_hi,ap,cx,top,aux_weight,False)
     feedback["final_assembly_audit"]={"rendered_angles":24,"evaluated_auxiliary_directions":len(e),"auxiliary_support_error_px":float(e.mean()),"full_collision_verified":False}
     checkpoint_feedback();stage("global_assembly_review")
