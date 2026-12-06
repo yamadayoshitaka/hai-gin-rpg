@@ -78,7 +78,7 @@ def main():
     check(a["stages"].get("split")=="done","missing source split")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     a["blender_version"]=bpy.app.version_string
-    a["method"]="P334 V3: target-only anatomical quad control cage, localized sculpt layers, Blender Catmull-Clark subdivision and constrained regression; separate hair shell"
+    a["method"]="P334 P235-documented constrained fairing and P245-style neutral preservation trial; not recovered original P245 implementation"
     a["limits"]=["source correction is bounded contour/color processing, not a new observation","camera anchors estimated","native crops below target resolution","hidden anatomy and hair inferred from source","independent visual, collision and audio quality not established"]
     a["pose_note"]="right45 source cell actually faces same side as left45; approximate +20 degrees, not independent opposite view"
     import sys
@@ -407,6 +407,45 @@ def main():
     disp=v1-v0;disp*=np.minimum(1,.022/np.maximum(np.linalg.norm(disp,axis=1),1e-8))[:,None]
     putco(head,v0+disp);tree=bvh(head)
     feedback["continuous_surface"]["bounded_fairing_max_displacement"]=float(np.linalg.norm(disp,axis=1).max())
+    # Reconstruct the documented P235 constrained fairing strategy: twenty independent
+    # surface candidates, regularized before any source texture or facial aperture.
+    # Only target mesh vertices generated in this run are used.
+    from scipy.sparse import coo_matrix,diags
+    rr=np.r_[e0[:,0],e0[:,1]];cc=np.r_[e0[:,1],e0[:,0]]
+    adj=coo_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(v0),len(v0))).tocsr()
+    adj=diags(1/np.maximum(1,np.asarray(adj.sum(axis=1)).ravel()))@adj
+    def fair_score(v):
+        lap=adj@v-v
+        return float(np.sqrt(np.mean(np.sum(lap**2,axis=1))))
+    original=getco(head);rough0=fair_score(original);candidates=[]
+    for i in range(20):
+        budget()
+        v=original.copy()
+        gain=.14+.07*(i%5)
+        for j in range(3+3*(i//5)):
+            _,delta=residual(v,gradient=True,include_aux=False)
+            for _ in range(6):delta=.25*delta+.75*(adj@delta)
+            v+=gain*delta+.32*(adj@v-v)
+            # Bound each candidate to the target-only initial surface.
+            d=v-original;d*=np.minimum(1,.075/np.maximum(np.linalg.norm(d,axis=1),1e-9))[:,None]
+            v=original+d
+        err,_=residual(v,include_aux=False)
+        candidates.append((float(err),fair_score(v),i,v))
+    # Assess the baseline and three Pareto candidates with actual six-view Blender masks.
+    shortlist=sorted(candidates,key=lambda q:q[0]+16*q[1])[:3]
+    records=[];best=None;baseline_rough=rough0
+    for err,rough,i,v in [(float(residual(original)[0]),rough0,-1,original)]+shortlist:
+        putco(head,v);bpy.context.view_layer.update()
+        pm=[render("p235_candidate_%s"%i,c)[2] for c in refs]
+        worst=min(min(m["iou"],m["f1"]) for m in pm)
+        score=(worst,-rough)
+        records.append({"candidate":i,"support_error":err,"laplacian_rms":rough,"worst_view":worst,"views":pm})
+        if rough<=baseline_rough*1.08 and (best is None or score>best[0]):best=(score,v.copy(),i)
+    check(best is not None,"no acceptable constrained fairing candidate")
+    putco(head,best[1]);tree=bvh(head)
+    feedback["p235_style_fairing"]={"selected":best[2],"candidate_count":20,"actual_render_checks":records,"baseline_roughness":rough0,"selected_roughness":fair_score(best[1]),"exact_p245_code_recovered":False}
+    (O/"p235_style_fairing.json").write_text(json.dumps(feedback["p235_style_fairing"],indent=2))
+    checkpoint_feedback()
     # Re-render the refined geometry, rather than judging only its pre-refinement checkpoint.
     pics=[];over=[];final_boundary=[]
     for c in refs:
@@ -785,7 +824,8 @@ def main():
         write_stage(tag+"_after",bf,bs)
     # Independent facial regions, with original image coordinate anchors.
     headrefs=[original_ref(c) for c in refs]
-    fit_stage("01_textured_head",headrefs,[head]+ears,smooth=True,seconds=65)
+    # P245 preserves the neutral face. Do not drive the entire surface with texture optical flow.
+    fit_stage("01_textured_head",headrefs,[],seconds=0)
     tree=bvh(head)
     # Final 4K texture regression is deferred until after facial part geometry.
     # Local source regions retain full-head checks to prevent outline-only success.
@@ -914,7 +954,7 @@ def main():
         cases=subset_cases(partrefs,names)
         if objects and cases:fit_stage("03_part_"+label,cases,objects,seconds=8)
     a["independent_nose_lip_mesh"]=False
-    fit_stage("03_face_parts",partrefs,[head]+parts,seconds=35)
+    fit_stage("03_face_parts",partrefs,parts,seconds=35)
     # Keep per-part reference images with actual calibrated full-head renders.
     # Detail source crops have no measured camera; never certify their 3D match.
     detail_items=[]
@@ -944,7 +984,8 @@ def main():
     for ob in parts:
         if ob.name in lids:assign_uv(ob)
     texture_fit("02_skin_texture",headrefs,tex,seconds=30)
-    fit_stage("04_skin_post_projection",partrefs,[head]+parts,seconds=25)
+    # Freeze the fitted head once the final atlas exists; adjust only texture and record real overlay.
+    fit_stage("04_skin_post_projection",partrefs,[],seconds=0)
     tex.filepath_raw=str(skinatlas);tex.file_format="PNG";tex.save();tex.pack()
     stage("skin_4k_atlas_uv_complete")
     a["parts"]={"cut_faces":removed,"eyes":2,"eyelids":4,"teeth":28,"ear_detail":"independent ear mesh from detail contour; depth and inner topology unverified"}

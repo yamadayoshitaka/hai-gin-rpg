@@ -51,11 +51,11 @@ def build_texture(v,normals,refs,path,budget,highres=None,prefix="",size=4096):
             i=np.rint(u).astype(int).clip(0,w-1);j=np.rint(vv).astype(int).clip(0,h-1)
             visible=(u>=0)&(u<w)&(vv>=0)&(vv<h)&m[j,i]
             dep=pos@c["cam"];vis=np.exp(-np.maximum(0,zb[j,i]-dep)**2/.055**2)
-            weight=np.maximum(0,n@c["cam"])**4*visible*vis*np.clip(edge[j,i]/4,0,1)
+            weight=np.maximum(0,n@c["cam"])**7*visible*vis*np.clip(edge[j,i]/4,0,1)
             if prefix=="bald_":
-                # Prioritize original frontal facial features; avoid blending contradictory oblique images into eyes/lips.
+                # P235 documented frontal priority and normal^7 visibility weighting. Avoid double facial images.
                 front_region=(abs(pos[:,0])<.34)*(pos[:,1]<-.10)*(pos[:,2]>.55)*(pos[:,2]<1.65)
-                if c["name"]=="front":weight*=1+12*front_region
+                if c["name"]=="front":weight*=1+24*front_region
                 elif c["name"]=="right45":weight*=.35
             elif prefix=="hair_" and c["name"]=="back":
                 weight*=1+3*(pos[:,1]>.15)

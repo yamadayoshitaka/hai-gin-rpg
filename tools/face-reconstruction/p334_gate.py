@@ -15,6 +15,9 @@ try:
         with Image.open(O/"textures"/n) as im:assert im.size==(4096,4096),n
     for n in ("parts_candidate","skin_4k_atlas_uv_complete","hair_geometry_before_atlas","hair_4k_atlas_uv_complete"):
         assert a["stages"].get(n)=="done",n
+    fair=json.loads((O/"p235_style_fairing.json").read_text())
+    assert fair["candidate_count"]==20 and len(fair["actual_render_checks"])==4
+    assert all(len(q["views"])==6 for q in fair["actual_render_checks"])
     src=json.loads((O/"source_correction.json").read_text())
     assert src["raw_preserved"] and len(src["views"])==6 and all(x["iterations"] for x in src["views"].values())
     interp=json.loads((O/"angle_interpolation.json").read_text())
