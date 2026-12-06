@@ -1,4 +1,4 @@
-name: P366 Lucia independent eyes and lids
+name: P367 Lucia eyes and lids isolated rendering
 on:
   workflow_dispatch:
   push:
@@ -27,7 +27,9 @@ jobs:
           from pathlib import Path
           p=Path("work/p361/p366")
           a=json.loads((p/"audit.json").read_text())
-          assert a["base_gate"] and a["status"]=="review_only"
+          assert a["revision"]=="P367" and a["base_gate"] and a["status"]=="review_only"
+          assert a["assembly_checkpoint_saved"]
+          assert len(a["render_attempts"])==23 and all(v[-1]["valid_image"] for v in a["render_attempts"].values())
           assert len(a["parts"])==6 and len({v["name"] for v in a["parts"]})==6
           for n in ("head_with_eyes_clay_review.jpg","head_with_eyes_texture_review.jpg","eye_parts_source_review.jpg","eye_parts_overlay_review.jpg","eyelid_fit_review.jpg","eye_dimension_review.jpg","head_with_eyes_INCOMPLETE.glb","head_with_eyes_INCOMPLETE.blend"):
               assert (p/n).stat().st_size>0
@@ -38,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p366-lucia-eyes-lids
+          name: p367-lucia-eyes-lids
           path: |
             work/p361/p366/
             work/p361/source_dimension_review.jpg
