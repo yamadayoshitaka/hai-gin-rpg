@@ -17,11 +17,33 @@ try:
     assert len({int(x["angle"]) for x in interp["synthetic_angles"]}|{int(x) for x in interp["observed_angles"]})==360
     assert all((O/x["image"]).is_file() for x in interp["synthetic_angles"])
     feedback=json.loads((O/"part_feedback.json").read_text())
-    assert feedback["dense_angular_evaluation"]["all_directions_evaluated"]==360
-    assert all(k in feedback for k in ("global_neutral_recovery","global_parts_recovery","global_hair_recovery","final_assembly_audit","continuous_surface","hair_coverage"))
+    # The new anatomical method no longer runs the old Boolean-hull recovery.
+    # Validate the evidence actually generated, without converting missing checks to success.
+    anatomical=a.get("new_head_method",{}).get("boolean_used") is False
+    assert all(k in feedback for k in ("global_parts_recovery","global_hair_recovery","final_assembly_audit","continuous_surface","hair_coverage"))
+    if anatomical:
+        assert a["stages"].get("continuous_anatomical_base")=="done"
+        assert a["new_head_method"]["ear_band_separated"]
+        assert a.get("new_hair_method",{}).get("filled_bun") is True
+        assert (O/"anatomical_review.jpg").is_file()
+        final=feedback["final_assembly_audit"]
+        assert final["evaluated_auxiliary_directions"]==354 and final["rendered_angles"]==24
+        assert len(a["refined_boundary"])==6
+        actual=json.loads((O/"stage_image_regression.json").read_text())
+        expected={"01_textured_head","02_skin_texture","03_face_parts","05_hair_geometry","06_hair_texture","09_final_assembly"}
+        expected|={"08_motion_"+n for n in ("joy_strong","anger_strong","sad_strong","fun_strong","surprise","confusion","shy","resolve","A","I","U","E","O")}
+        assert expected<=set(actual), "missing textured stage evidence"
+        for n in expected:
+            assert actual[n]["scores"] and (O/(n+"_overlay_review.jpg")).is_file(),n
+        a["quality_gates"]["textured_all_stage_90"]=all(actual[n]["pass_90"] and actual[n]["worst_score"]>=.90 for n in expected)
+        a["quality_gates"]["independent_360_actual_views"]=False # 354 inferred, not independent observations
+        a["quality_gates"]["crown_360_sampled"]=feedback["hair_coverage"][-1].get("directions")==360
+    else:
+        assert feedback["dense_angular_evaluation"]["all_directions_evaluated"]==360
+        assert "global_neutral_recovery" in feedback and "source_depth_fit" in feedback
     design=json.loads((O/"design/guide.json").read_text())
     assert design["designed_cells"]==20 and design["depth_is_estimated"] and len(design["sheet_cells"])==60
-    assert "source_depth_fit" in feedback and a["stages"]["source_design_loaded"]=="done"
+    assert a["stages"]["source_design_loaded"]=="done"
     q=O/"Lucia_P334_REVIEW.glb"
     with q.open("rb") as f:
         magic,ver,total=struct.unpack("<4sII",f.read(12));assert magic==b"glTF" and ver==2 and total==q.stat().st_size
@@ -31,7 +53,8 @@ try:
     assert len(doc.get("textures",[]))>=2 and len(doc.get("meshes",[]))>1
     assert len(a.get("reimport_textures",[]))>=2
     assert all("bufferView" in im for im in doc.get("images",[])), "external texture reference"
-    assert feedback["hair_coverage"][-1]["directions"]==360
+    if not anatomical:assert feedback["hair_coverage"][-1]["directions"]==360
+    else:assert feedback["hair_coverage"][-1]["samples"]>0
     a["glb_manifest"]={"meshes":len(doc["meshes"]),"animations":len(names),"names":sorted(names)}
     a["run_id"]=os.environ["GITHUB_RUN_ID"];a["commit"]=os.environ["GITHUB_SHA"]
     a["artifact_gate"]=True
@@ -39,7 +62,12 @@ try:
     a["releaseApproved"]=False
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("quality_pass="+str(a["quality_pass"]).lower()+"\n")
     print("QUALITY",a["quality_gates"],"ANIMATIONS",sorted(names))
-    if not a["quality_pass"]:sys.exit(2)
+    if not a["quality_pass"]:
+        a["status"]="full_candidate_quality_incomplete"
+        a.pop("error",None)
+        a["failed_quality_gates"]=[k for k,v in a["quality_gates"].items() if not v]
+        print("QUALITY INCOMPLETE:",a["failed_quality_gates"],flush=True)
+        sys.exit(2)
 except Exception as e:
     a.update(status="failure",error=str(e),quality_pass=False,releaseApproved=False);raise
 finally:p.write_text(json.dumps(a,indent=2))
