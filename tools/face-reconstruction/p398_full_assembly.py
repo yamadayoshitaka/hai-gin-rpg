@@ -56,11 +56,11 @@ def finalize_animation(scene,morphs,hair_rig,hair_chains):
         for name,sign in (("hair_sway_L",-1),("hair_sway_R",1)):
             clips[name]={"start_frame":frame,"peak_frame":frame+6,"end_frame":frame+12}
             scene.timeline_markers.new(name,frame=frame)
-            for names,_,_ in hair_chains.values():
+            for part,(names,_,_) in hair_chains.items():
                 for i,n in enumerate(names):
                     b=hair_rig.pose.bones[n];b.rotation_mode="XYZ"
                     for f,s in ((frame,0),(frame+6,sign),(frame+12,0)):
-                        b.rotation_euler=(0,0,s*float(hair_rig.get("safe_sway_amplitude_proxy",0.))*(.035+.025*i));b.keyframe_insert(data_path="rotation_euler",frame=f)
+                        b.rotation_euler=(0,0,s*float(hair_rig.get("safe_sway_by_part",{}).get(part,0.))*(.035+.025*i));b.keyframe_insert(data_path="rotation_euler",frame=f)
             frame+=14
     scene.frame_start=1;scene.frame_end=frame;scene.frame_set(1)
     A["animation"]={"fps":fps,"clips":clips,"format":"shape keys and preview timeline","voice_sync":"runtime viseme names and timing metadata only; no audio alignment executed"}
@@ -147,8 +147,9 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
             eo.to_mesh_clear()
             result[ob.name]={"penetrating_vertices_proxy":bad,"near_surface_vertices":checked,"worst_signed":worst}
         return result
-    def rotate(amp,sign):
-        for names,_,_ in chains.values():
+    def rotate(amplitudes,sign):
+        for part,(names,_,_) in chains.items():
+            amp=float(amplitudes.get(part,0.)) if isinstance(amplitudes,dict) else float(amplitudes)
             for i,n in enumerate(names):
                 pb=rig.pose.bones[n];pb.rotation_mode="XYZ";pb.rotation_euler=(0,0,sign*amp*(.035+.025*i))
         bpy.context.view_layer.update()
@@ -157,20 +158,48 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
         setpose(name);audit["neutral_and_morph_clearance"][name]=inspect_pose(trees[name],inspect)
     base=sum(x["penetrating_vertices_proxy"] for q in audit["neutral_and_morph_clearance"].values() for x in q.values())
     audit["sway_trials"]=[]
-    chosen=0.
-    for amp in (1.,.5,.25,.125,.0625,.03125):
-        trial={};ok=True
+    # Determine the highest passing amplitude for each independent chain.
+    # A failing rear crown must not silence every free-hanging lock.
+    chosen={n:0. for n in chains}
+    pending=set(chains)
+    for amp in (1.,.5,.25,.125,.0625,.03125,.015625,.0078125):
+        if not pending:break
+        trial={};bad=set()
         for name in pose_names:
             setpose(name)
             for sign in (-1,1):
-                rotate(amp,sign);q=inspect_pose(trees[name],inspect)
-                trial[name+str(sign)]=q
-                ok=ok and all(x["penetrating_vertices_proxy"]==0 for x in q.values())
-        audit["sway_trials"].append({"amplitude":amp,"poses":trial,"passed":bool(ok)})
-        if ok:chosen=amp;break
-    rotate(0,0);setpose("neutral");rig["safe_sway_amplitude_proxy"]=chosen
-    audit["sway_amplitude"]=chosen;audit["pose_penetrations_proxy"]=base
-    audit["passed_proxy"]=bool(base==0 and chosen>0)
+                rotate({n:amp if n in pending else chosen[n] for n in chains},sign)
+                q=inspect_pose(trees[name],inspect);trial[name+str(sign)]=q
+                bad.update(n for n,x in q.items() if x["penetrating_vertices_proxy"]>0)
+        passed=sorted(pending-bad)
+        for n in passed:chosen[n]=amp
+        pending.difference_update(passed)
+        audit["sway_trials"].append({"amplitude":amp,"poses":trial,"new_passing_chains":passed,"passed":not bad})
+    # Joint regression at the exact exported amplitudes. Test intermediate
+    # poses as well as extrema, rather than extrapolating individual tests.
+    combined={}
+    for name in pose_names:
+        setpose(name)
+        for sign in (-1,-.5,.5,1):
+            rotate(chosen,sign)
+            combined[name+str(sign)]=inspect_pose(trees[name],inspect)
+    rotate(0.,0);setpose("neutral")
+    combined_bad=sum(x["penetrating_vertices_proxy"] for q in combined.values() for x in q.values())
+    audit["sway_combined"]=combined
+    audit["sway_combined_penetrations_proxy"]=combined_bad
+    audit["sway_amplitude_by_part"]=chosen
+    audit["unresolved_chains"]=sorted(pending)
+    # Reject trivial barely-moving solutions. The smaller threshold on
+    # attached posterior edge is an explicit design limit, not a waiver
+    # of penetration checks. Actual simulation remains unverified.
+    minimums={lookup[n].name:(.0625 if n=="rear_base" else .125) for n in moving}
+    audit["minimum_amplitudes"]=minimums
+    audit["all_mandatory_motion_minimum"]=all(chosen.get(n,0.)>=m for n,m in minimums.items())
+    rig["safe_sway_by_part"]=chosen
+    rig["safe_sway_amplitude_proxy"]=min(chosen.values(),default=0.)
+    audit["sway_amplitude"]=float(rig["safe_sway_amplitude_proxy"])
+    audit["pose_penetrations_proxy"]=base
+    audit["passed_proxy"]=bool(base==0 and combined_bad==0 and not pending and audit["all_mandatory_motion_minimum"])
     (O/"p398_modular_hair_audit.json").write_text(json.dumps(audit,indent=2,allow_nan=False))
     items=[]
     for label,angle in (("front",0),("left30",30),("right30",330),("left90",90),("right90",270),("back",180)):

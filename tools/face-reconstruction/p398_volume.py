@@ -952,7 +952,12 @@ def rig(parts,movable,scene):
         for v in o.data.vertices:
             t=float(np.clip((top-v.co.z)/max(.001,top-bot),0,1))
             # Keep scalp-attached upper section pinned. Only distal hair sways.
-            t=float(np.clip((t-.28)/.72,0,1));t=t*t*(3-2*t)*3
+            # Rear crown is scalp-attached over most of its length.
+            # Keep that region rigid; allow only the distal posterior edge
+            # to move, with lower leverage than genuinely hanging locks.
+            pin=.78 if o.name.endswith("_rear_base") else .28
+            t=float(np.clip((t-pin)/(1-pin),0,1));t=t*t*(3-2*t)*3
+            if o.name.endswith("_rear_base"):t*=.42
             i=min(2,int(t));f=t-i;groups[i].add([v.index],1-f,"REPLACE");groups[i+1].add([v.index],f,"REPLACE")
     # No dynamic clearance validation yet; animation amplitude is zero until
     # a safe motion is evaluated. Bones remain accessible in GLB.
