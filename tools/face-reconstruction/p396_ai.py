@@ -38,7 +38,7 @@ def main():
     for n,prompts in PROMPTS.items():
         t0=time.monotonic();im=Image.open(ROOT/(n+".png")).convert("RGBA");src=np.asarray(im)
         m=src[:,:,3]>127;h,w=m.shape;ys,xs=np.where(m);assert len(xs)>50
-        x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
+        x0,x1,y0,y1=map(int,(xs.min(),xs.max()+1,ys.min(),ys.max()+1))
         # Neutral background avoids magenta bleeding into SR predictions.
         rgb=src[:,:,:3].copy();rgb[~m]=[32,35,40]
         x=torch.from_numpy(rgb.copy()).permute(2,0,1)[None].float()/255
@@ -53,12 +53,13 @@ def main():
         for label in labels:
             l,t,r,b=prompts[label]
             box=[(x0+(x1-x0)*l)*4,(y0+(y1-y0)*t)*4,(x0+(x1-x0)*r)*4,(y0+(y1-y0)*b)*4]
-            boxes.append(box)
+            boxes.append([float(q) for q in box])
             seed=np.zeros((H,W),bool);a,c,d,e=[int(round(q)) for q in box];seed[max(0,c):min(H,e),max(0,a):min(W,d)]=True;seeds.append(seed)
         inputs=processor(images=enhanced,input_boxes=[boxes],return_tensors="pt")
         with torch.inference_mode(): outputs=model(**inputs,multimask_output=True)
         raw=processor.post_process_masks(outputs.pred_masks.cpu(),inputs["original_sizes"])[0].numpy()
         conf=outputs.iou_scores.detach().cpu().numpy()[0]
+        print(n,"SAM2 output",raw.shape,conf.shape,flush=True)
         assert raw.ndim==4 and raw.shape[0]==len(labels),(n,raw.shape)
         alpha=np.asarray(Image.fromarray(m.astype(np.uint8)*255).resize((W,H),Image.Resampling.LANCZOS))>127
         allowed=ndi.binary_dilation(alpha,iterations=5)
