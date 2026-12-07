@@ -1284,7 +1284,6 @@ def main():
         A["hair_source_evidence"]={"explicit_hair_only":False,"original_full_portraits_only":True,"observed_azimuth_fraction":0.0}
         A["hair_stage_regression"]={}
         stage("hair")
-        if not fast:A["hair360"]=p391["hair360"](hair_parts,{d["name"]:d for d in hairdata},views,scene,render,material,montage,O);save()
     except Exception as exc:
         A["parts"]["hair"]={"passed":False,"reason":str(exc)};A["errors"].append("hair: "+str(exc));save();traceback.print_exc()
     assert hair is not None and hair_parts and A["parts"]["hair"]["passed"],"hair assembly failed"
@@ -1292,9 +1291,22 @@ def main():
     if fast:
         finalize_animation(scene,morphs,hair_rig,hair_chains)
         A["status"]="candidate_unverified";A["final_tests"]="hair_review_only_full_face_tests_not_run";A["quality_pass"]=False;save();return
-    # Actual source comparison and render montage. Hair uses Workbench
-    # vertex color view for a separate check; GLB carries material colors.
-    export("complete_candidate_INCOMPLETE")
+    # Preserve a fully animated unapproved candidate before expensive FULL
+    # inspection. No test failure or timeout may imply release approval.
+    finalize_animation(scene,morphs,hair_rig,hair_chains)
+    stage("full_checkpoint_exported")
+    # The keyframe timeline starts at zero; detach actions during manual
+    # pose inspection so dependency-graph updates cannot overwrite morphs.
+    animation_bindings=[]
+    for ob in scene.objects:
+        ids=[ob]
+        if ob.type=="MESH" and ob.data.shape_keys:ids.append(ob.data.shape_keys)
+        for datablock in ids:
+            ad=datablock.animation_data
+            if ad is not None and ad.action is not None:
+                animation_bindings.append((ad,ad.action));ad.action=None
+    A["hair360"]=p391["hair360"](hair_parts,{d["name"]:d for d in hairdata},views,scene,render,material,montage,O);stage("hair360_rendered")
+    # Actual source comparison and render montage.
     items=[]
     for n,a,e in (("front",0,0),("left45",45,0),("left90",90,0),("back",180,0),("right90",270,0),("right45",315,0),("top",0,89),("bottom",0,-89)):
         items.append((render("complete_"+n+".jpg",a,e),n))
@@ -1323,7 +1335,7 @@ def main():
         for hd in hairdata:
             n=hd["name"];v0=views[n];k=1.24*v0["h"]/512;sc=hd["scale"];off=hd["offset"]
             affine=(k/sc,0,(v0["cx"]-k*256-off[0])/sc,0,k/sc,(v0["q"]["top"]+v0["h"]/2-k*256-off[1])/sc)
-            target_mask=np.asarray(Image.fromarray(hd["color_mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,affine,Image.Resampling.NEAREST))>127
+            target_mask,_=p391["target_mask"](hd,v0)
             actual=np.asarray(render("hair_visible_mask_"+n+".png",hd["angle"],kind="MATERIAL",flat=True).convert("RGB")).max(axis=2)>127
             actual_rows=[];ref_rows=[];errors=[]
             for y in range(512):
@@ -1489,7 +1501,9 @@ def main():
     (O/"actual_mouth_dimensions.json").write_text(json.dumps(mouthmetrics,indent=2));save()
     if hair is not None:hide_hair(False)
     A["combined_pose_audit"]=p391["pose_metrics"](skin,morphs,O,scene,render,montage,material,N,actions,D);save()
-    finalize_animation(scene,morphs,hair_rig,hair_chains)
+    for ad,action in animation_bindings:ad.action=action
+    scene.frame_set(1)
+    export("complete_candidate_INCOMPLETE");stage("full_inspection_completed")
     A["status"]="review_only";A["quality_pass"]=False
     A["checks"]={"explicit_hair_input":bool(A.get("hair_source_evidence",{}).get("explicit_hair_only")),"hairline_observed":A.get("hair_source_evidence",{}).get("observed_azimuth_fraction",0)>=.95,"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":bool(A["parts"].get("hair",{}).get("passed",False)),"hair_bone_chains":bool(hair_chains),"hair_sway_proxy":hair_rig is not None and float(hair_rig.get("safe_sway_amplitude_proxy",0.))>0,"hair_regression_nonregression":len(A.get("hair_stage_regression",{}))==8 and all(not d["accepted"] or d["trial"]>d["local_mask_proxy_before"] for d in A["hair_stage_regression"].values()),"eye_aperture_90":all(v["visible_iou"]>=.90 for v in eye_metrics.values()),"mouth_aperture_90":len(mouthmetrics)==5 and all(v["visible_mouth_iou"]>=.90 for v in mouthmetrics.values()),"oral_slit":A["oral_slit"]["passed"],"neck_width_10pct":all(d["neck_mean_width_error"] is not None and d["neck_mean_width_error"]<=.10 for d in metrics.values()),"skin_color_nonregression":A["skin_color"]["after_mae"]<=A["skin_color"]["before_mae"]+.005,"hair_mask_proxy_90":len(hair_measure)>=3 and all(d["visible_mask_iou_proxy"]>=.90 for d in hair_measure.values()),"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
     A["checks"]["blink_both_render_closed"]=A.get("blink_metrics",{}).get("blink",{}).get("remaining_ratio",1.)<=.05

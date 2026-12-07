@@ -77,10 +77,23 @@ def correct_collision(hair,skin,O):
         if not r["corrected"]:break
     after=scan();rec={"before":before,"trials":trials,"after":after,"oriented_surface_proxy":True,"not_exact_volume_collision":True}
     (O/"p391_hair_collision.json").write_text(json.dumps(rec,indent=2));return rec
+def measured_hair_mask(hd):
+    # P398 stores the registered, face/ear-excluded source mask under
+    # clean_mask; older P391 callers provide color_mask. Preserve the
+    # current source evidence, never substitute an empty or generated mask.
+    for key in ("clean_mask","color_mask","mask"):
+        value=hd.get(key)
+        if value is None:continue
+        mask=np.asarray(value,dtype=bool)
+        if mask.ndim!=2 or mask.shape!=hd["rgb"].shape[:2] or not mask.any():
+            raise ValueError(str(hd.get("name","unknown"))+": invalid "+key)
+        return mask,key
+    raise ValueError(str(hd.get("name","unknown"))+": no registered hair mask")
+
 def target_mask(hd,v):
     k=1.24*v["h"]/512;sc=hd["scale"];off=hd["offset"]
     af=(k/sc,0,(v["cx"]-k*256-off[0])/sc,0,k/sc,(v["q"]["top"]+v["h"]/2-k*256-off[1])/sc)
-    m=np.asarray(Image.fromarray(hd["color_mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.NEAREST))>127
+    m=np.asarray(Image.fromarray(measured_hair_mask(hd)[0].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.NEAREST))>127
     ref=Image.fromarray(hd["rgb"]).convert("RGB").transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.BICUBIC)
     return m,ref
 def hair360(parts,data,views,scene,render,material,montage,O):
@@ -89,7 +102,7 @@ def hair360(parts,data,views,scene,render,material,montage,O):
     prev={ob:ob.hide_render for ob in scene.objects if ob.type=="MESH"}
     for ob in prev:ob.hide_render=ob not in parts
     stored={ob:list(ob.data.materials) for ob in parts}
-    world=tuple(scene.world.color);pics=[];over=[];scores={}
+    world=tuple(scene.world.color);pics=[];over=[];scores={};mask_keys={n:measured_hair_mask(hd)[1] for n,hd in data.items()}
     white=material("P391 silhouette white",(1,1,1));black=material("P391 ribbon mask exclusion",(0,0,0))
     try:
         for deg in range(0,360,30):
@@ -114,7 +127,7 @@ def hair360(parts,data,views,scene,render,material,montage,O):
             for i,m in enumerate(ms):ob.data.materials[i]=m
         scene.world.color=world
     montage(pics,"hair_overlay_360_review.jpg",cols=4,cell=300);montage(over,"hair_isolated_overlay_review.jpg",cols=4,cell=300)
-    rec={"observed_iou":scores,"azimuth_visual_samples":12,"elevation_visual_samples":2,"unobserved_angles_not_scored":True,"all_observed_90":bool(scores and all(x>=.9 for x in scores.values()))}
+    rec={"observed_iou":scores,"source_mask_keys":mask_keys,"azimuth_visual_samples":12,"elevation_visual_samples":2,"unobserved_angles_not_scored":True,"all_observed_90":bool(scores and all(x>=.9 for x in scores.values()))}
     (O/"p391_hair360.json").write_text(json.dumps(rec,indent=2));return rec
 def close_mouth(headV,morphs,slit_boundary,midx,half,slit_mid,mouth_y):
     # A dedicated closure target on the same outer skin. Runtime combines

@@ -198,7 +198,9 @@ jobs:
           for n in ("hair_overlay_360_review.jpg","hair_isolated_overlay_review.jpg","p391_texture_audit.json","p391_hair_collision.json","p391_hair360.json","p391_combined_audit.json","combined_expression_open_review.jpg","expression_overlay_review.jpg"):
               assert (p/n).stat().st_size>0,n
           assert a.get("stages",{}).get("animations_exported")=="done"
-          assert all(a["checks"].values()),"output generated, final quality approval incomplete"
+          assert a.get("stages",{}).get("full_inspection_completed")=="done","FULL inspection incomplete; checkpoint GLB is unapproved"
+          failed=[k for k,v in a.get("checks",{}).items() if not v]
+          assert a.get("checks") and not failed,("output generated, final quality approval incomplete",failed)
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.preflight.outcome == 'success' && steps.ai.outcome == 'success' && (env.P392_MODE == 'FAST' || env.P392_MODE == 'FULL') }}
@@ -239,6 +241,13 @@ jobs:
             work/p386/p398_ear_*.json
             work/p386/p398_ear_*.jpg
             work/p386/p398_ear_*.png
+            work/p386/p391_hair360.json
+            work/p386/hair_overlay_360_review.jpg
+            work/p386/hair_isolated_overlay_review.jpg
+            work/p386/complete_texture_review.jpg
+            work/p386/expression_viseme_review.jpg
+            work/p386/eye_aperture_review.jpg
+            work/p386/mouth_aperture_review.jpg
             work/p386/p398_speech_*.jpg
             work/p386/p398_speech_*.json
             work/p386/p398_inner_lip_audit.json
