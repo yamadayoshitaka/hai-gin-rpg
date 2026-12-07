@@ -168,9 +168,11 @@ jobs:
           a["review_only"]=True
           (p/"audit.json").write_text(json.dumps(a,indent=2))
           print(json.dumps({"stages":a.get("stages"),"checks":a.get("checks"),"errors":a.get("errors")},indent=2))
-          assert a["revision"]=="P398" and not a["releaseApproved"]
+          assert a.get("revision")=="P398" and not a.get("releaseApproved"),"unexpected candidate state"
+          if a.get("stages",{}).get("animations_exported")!="done":
+              raise SystemExit("Assembly incomplete: "+str(a.get("stages",{}))+"; inspect assembly logs and partial review artifacts")
           if os.environ.get("P392_MODE")=="FAST":
-              assert a["stages"]["animations_exported"]=="done" and a["status"]=="candidate_unverified" and not a["quality_pass"]
+              assert a.get("stages",{}).get("animations_exported")=="done" and a["status"]=="candidate_unverified" and not a["quality_pass"]
               pth=p/"complete_candidate_INCOMPLETE.glb"
               with pth.open("rb") as f:
                   magic,version,total=struct.unpack("<4sII",f.read(12));assert magic==b"glTF" and version==2 and total==pth.stat().st_size
@@ -195,7 +197,7 @@ jobs:
               assert (p/n).stat().st_size>0,n
           for n in ("hair_overlay_360_review.jpg","hair_isolated_overlay_review.jpg","p391_texture_audit.json","p391_hair_collision.json","p391_hair360.json","p391_combined_audit.json","combined_expression_open_review.jpg","expression_overlay_review.jpg"):
               assert (p/n).stat().st_size>0,n
-          assert a["stages"]["animations_exported"]=="done"
+          assert a.get("stages",{}).get("animations_exported")=="done"
           assert all(a["checks"].values()),"output generated, final quality approval incomplete"
           PY
       - uses: actions/upload-artifact@v4

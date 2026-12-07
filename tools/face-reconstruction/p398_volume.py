@@ -117,8 +117,16 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     attach_normal(mat,fiber,"p398_bundle")
     # Separate front/side lock palettes from their original image regions,
     # including the pale hair whose color resembles facial skin.
-    def lock_material(label):
-        mask=np.asarray(Image.open(ROOT/("front_"+label+".png")).convert("L"))>127
+    def lock_material(label, source_mask=None):
+        # The central fringe owns paths extracted from the measured left
+        # and right fringe. It does not require a separately labelled image.
+        if source_mask is not None:
+            mask=np.asarray(source_mask,bool).copy()
+        else:
+            path=ROOT/("front_"+label+".png")
+            if not path.is_file():
+                raise FileNotFoundError(str(path))
+            mask=np.asarray(Image.open(path).convert("L"))>127
         mask&=~data["front"]["face_exclusion"]
         pix=data["front"]["rgb"][mask].astype(float)
         if len(pix)<20:return mat
@@ -807,7 +815,31 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                 ids=sorted(range(len(out[i])),key=lambda j:abs(float(np.median(out[i][j][0][:max(3,len(out[i][j][0])//2),0]))))[:3]
                 middle.extend(out[i][j] for j in ids)
                 out[i]=[q for j,q in enumerate(out[i]) if j not in ids]
-            add("fringe_center",middle,mat0=lock_material("fringe_center"),move=False)
+            # Derive color support from the observed fringe masks, using
+            # the actual six central guide projections instead of inventing
+            # an independent input mask. Preserve all three geometry parts.
+            assert middle and all(out),"central fringe guide partition incomplete"
+            front=data["front"];vv=views["front"]
+            observed=np.zeros(front["clean_mask"].shape,bool)
+            for side in ("left","right"):
+                observed|=np.asarray(Image.open(ROOT/("front_fringe_"+side+".png")).convert("L"))>127
+            support=Image.new("L",(observed.shape[1],observed.shape[0]))
+            draw=ImageDraw.Draw(support)
+            for path,radius in middle:
+                p=np.asarray(path,float)
+                x=(vv["cx"]+p[:,0]*vv["h"]-front["offset"][0])/front["scale"]
+                y=(vv["q"]["top"]+(1-p[:,2])*vv["h"]-front["offset"][1])/front["scale"]
+                width=max(2,int(round(2*radius*vv["h"]/front["scale"])))
+                draw.line(list(zip(x.tolist(),y.tolist())),fill=255,width=width)
+            central=observed&(np.asarray(support)>0)&~front["face_exclusion"]
+            if central.sum()<20:
+                # Color-only fallback; the geometry remains measured.
+                central=observed&~front["face_exclusion"]
+            Image.fromarray(central.astype(np.uint8)*255).save(O/"p398_fringe_center_source.png")
+            add("fringe_center",middle,mat0=lock_material("fringe_center",central),move=False)
+            records["fringe_center"]["source_mask"]="derived from observed bilateral fringe and central guide projections"
+            records["fringe_center"]["source_pixels"]=int(central.sum())
+            records["fringe_center"]["independent_input_required"]=False
         add(prefix+"_left",out[0],mat0=lock_material(prefix+"_left"),move=mode!="fringe");add(prefix+"_right",out[1],mat0=lock_material(prefix+"_right"),move=mode!="fringe")
         records[prefix+"_left"]["paired_source_tip_z"]=target
         records[prefix+"_right"]["paired_source_tip_z"]=target
