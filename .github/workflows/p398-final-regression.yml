@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      RESUME_RUN: ${{ inputs.run_id || '47824353917' }}
+      RESUME_RUN: ${{ inputs.run_id || '47826685460' }}
       CHARACTER_ID: ${{ inputs.character || 'lucia' }}
       LIBGL_ALWAYS_SOFTWARE: '1'
       OPENBLAS_NUM_THREADS: '2'
@@ -66,7 +66,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
-      - name: Run bounded final mesh regression from exact checkpoint
+      - name: Run next bounded final mesh regression from latest accepted checkpoint
         id: resume
         timeout-minutes: 25
         run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/final_mesh_regression.py

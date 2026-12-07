@@ -103,9 +103,11 @@ def main():
     rig=bpy.data.objects.get("Character_hair_rig");assert rig is not None
     actions={"joy":"expr_joy","anger":"expr_anger","sadness":"expr_sadness","fun":"expr_fun","surprise":"expr_surprise","confusion":"expr_confusion","shy":"expr_shy","resolve":"expr_resolve",**{k:"viseme_"+k for k in "AIUEO"}}
     previous_checks=dict(A.get("checks",{}));previous_errors=A.get("errors",[])
+    A["stages"].pop("final_regression_completed",None)
     A["errors"]=[];A["checks"]=dict(previous_checks);A["quality_pass"]=False;A["releaseApproved"]=False
     A["status"]="regression_in_progress"
     R={"source_run":os.environ["RESUME_RUN"],"checkpoint_sha256":hashlib.sha256(glb.read_bytes()).hexdigest(),"target_iou":.90,"baseline_checks":previous_checks,"prior_errors":previous_errors,"trials":[],"accepted":[],"skipped_or_unverified":[]}
+    A.setdefault("regression_history",[]).append({k:v for k,v in A.get("final_mesh_regression",{}).items() if k in ("source_run","accepted","elapsed_seconds","remaining_failed_gates","last_saved_glb_sha256")})
     A["final_mesh_regression"]=R
     # The budget reserves time for exports and artifact uploads. No failed
     # score is treated as an exception; no acceptance based on a proxy alone.
@@ -228,16 +230,53 @@ def main():
         # support; the back of the head, neck, and ear are untouched.
         d*=np.clip((.045-wp[:,1])/.065,0,1)[:,None]
         return bound(smooth(local_delta(ob,d),graphs[ob]),maxd)
+    # Column-wise aperture contour correspondence. Moving the actual
+    # upper/lower lip or eyelid in the image plane (not resizing the eye
+    # or teeth) expands missing aperture and closes excess independently.
+    def aperture_columns(ob,P,got,ref,maxd=.007):
+        W=world(ob,P);px,py,_=project(W,0);d=np.zeros_like(W)
+        # Separate left and right apertures when present.
+        lab,count=ndi.label(ref)
+        for index in range(1,count+1):
+            r=lab==index
+            if r.sum()<12:continue
+            xs=np.flatnonzero(r.any(axis=0));lo=int(xs[0]);hi=int(xs[-1])
+            g=got.copy();g[:,:max(0,lo-9)]=False;g[:,min(512,hi+10):]=False
+            ys=np.flatnonzero(r.any(axis=1));g[:max(0,int(ys[0])-12),:]=False;g[min(512,int(ys[-1])+13):,:]=False
+            gx=np.flatnonzero(g.any(axis=0))
+            if len(gx)<3:continue
+            def edges(m,cols):
+                return np.array([np.flatnonzero(m[:,c])[[0,-1]] for c in cols],float)
+            re=edges(r,xs);ge=edges(g,gx)
+            top=np.interp(px,gx,ge[:,0]);bot=np.interp(px,gx,ge[:,1])
+            rt=np.interp(px,xs,re[:,0]);rb=np.interp(px,xs,re[:,1])
+            span=max(3.,float(hi-lo))
+            hor=np.exp(-.5*((px-np.clip(px,lo,hi))/5.)**2)
+            # Soft support around actual rendered aperture edges.
+            wt=np.exp(-.5*((py-top)/4.)**2)*hor
+            wb=np.exp(-.5*((py-bot)/4.)**2)*hor
+            vz=-(wt*(rt-top)+wb*(rb-bot))/np.maximum(1.,wt+wb)*1.24/512
+            d[:,2]+=vz
+            # Align the canthi / mouth corners without translating the head.
+            mid=(lo+hi)*.5;gm=(gx[0]+gx[-1])*.5
+            dy=np.minimum(abs(py-top),abs(py-bot))
+            corner=np.exp(-.5*(dy/5.)**2)*hor
+            shift=np.clip(mid-gm+(px-gm)*(span/max(3.,gx[-1]-gx[0])-1.),-5.,5.)
+            d[:,0]+=shift*corner*1.24/512*.55
+        d*=np.clip((.035-W[:,1])/.065,0,1)[:,None]
+        return bound(smooth(local_delta(ob,d),graphs[ob],2),maxd)
     hidehair(True);pose()
     got=mask("eye_neutral",eye_prefix);score=eye_score(got);start_score=dict(score);start_eye=got.copy()
     before_skin=snap(skin)
     for it in range(1,5):
         if min(score.values())>=.90 or not budget():break
-        old=snap(skin);d=delta_aperture(skin,old["Basis"],got,eye_ref)
+        old=snap(skin);d=aperture_columns(skin,old["Basis"],got,eye_ref,maxd=.006)
         best=None
-        for strength in (.7,1.4):
+        for strength in (.18,.38,.72,1.):
             cand={k:P+d*strength for k,P in old.items()}
-            if strain(skin,old["Basis"],cand["Basis"])>.08:continue
+            st=strain(skin,old["Basis"],cand["Basis"])
+            if st>.08:
+                record("eye_aperture",it,score,score,False,"strain guard before render",strength=strength,strain=st);continue
             put(skin,cand);pose();g=mask("eye_trial",eye_prefix);v=eye_score(g)
             ok=safe_scores(score,v) and sum(v.values())>sum(score.values())+.001
             record("eye_aperture",it,score,v,ok,"actual bilateral rendered IoU",strength=strength)
@@ -278,9 +317,10 @@ def main():
     for it in range(1,4):
         if max(blink.values())<=.05 or not budget():break
         base=snap(skin);best=None
-        for strength in (1.18,1.42,1.75):
+        for strength in (1.06,1.12,1.22,1.38):
             cand={k:v.copy() for k,v in base.items()}
             for n in ("blink_L","blink_R"):
+                if blink[n]<=.05:continue
                 delta=base[n]-base["Basis"];cand[n]=base["Basis"]+bound(delta*strength,.075)
             cand["blink"]=cand["blink_L"]+cand["blink_R"]-base["Basis"]
             if strain(skin,base["blink"],cand["blink"])>.10:continue
@@ -303,13 +343,15 @@ def main():
         for it in range(1,5):
             if score>=.90 or not budget():break
             old={ob:snap(ob) for ob in lip_objects if name in ob.data.shape_keys.key_blocks}
-            ds={ob:delta_aperture(ob,S[name],g,ref,maxd=.009) for ob,S in old.items()}
+            ds={ob:aperture_columns(ob,S[name],g,ref,maxd=.006) for ob,S in old.items()}
             best=None
-            for strength in (.65,1.3):
+            for strength in (.18,.38,.72,1.):
                 cands={}
                 for ob,S in old.items():
                     P=S[name]+strength*ds[ob];cands[ob]=P
-                if any(strain(ob,old[ob][name],P)>.09 for ob,P in cands.items()):continue
+                st=max((strain(ob,old[ob][name],P) for ob,P in cands.items()),default=0.)
+                if st>.09:
+                    record("viseme_"+name,it,score,score,False,"strain guard before render",strength=strength,strain=st);continue
                 for ob,P in cands.items():setcoords(ob.data.shape_keys.key_blocks[name].data,P);ob.data.update()
                 pose({name:1});ng=mask("vowel_trial_"+name,oral_prefix);v=iou(ng,ref)
                 ok=v>score+.001
@@ -323,6 +365,35 @@ def main():
         mouth_reviews.extend([(diag(first,ref),name+" BEFORE %.1f%%"%(score0*100)),(diag(g,ref),name+" AFTER %.1f%%"%(score*100))]);pose()
     A["mouth_aperture"]=mouth_metrics;A["checks"]["mouth_aperture_90"]=all(v["visible_mouth_iou"]>=.90 for v in mouth_metrics.values())
     montage(mouth_reviews,"regression_mouth_review.jpg",cols=2,cell=420)
+    # Fit expression-specific blink cancellation to the evaluated eye
+    # region. Retain the underlying expression and independently fitted
+    # vowel. Use actual combined rendered eye/closed-mouth scores.
+    hidehair(False);pose()
+    blink_neutral=mask("combined_neutral_eye",eye_prefix)
+    base_eye=max(1,int(blink_neutral.sum()))
+    for emo in ("joy","anger","sadness","fun"):
+        if not budget():break
+        n="blink_fix_"+emo
+        if n not in keys or emo not in keys:continue
+        state={emo:1,"A":1,"blink":1,n:1,"blink_fix_A":1}
+        pose(state);orig=mask("combined_blink_"+emo,eye_prefix);score=float(orig.sum()/base_eye)
+        if score<=.05:continue
+        base=snap(skin);P=base["Basis"];W=world(skin,P)
+        eye_centers=[target[left].mean(axis=0),target[right].mean(axis=0)]
+        weight=np.maximum.reduce([np.exp(-.5*((W[:,0]-c[0])/.045)**2-.5*((W[:,2]-c[1])/.035)**2) for c in eye_centers])
+        weight*=np.clip((.04-W[:,1])/.06,0,1)
+        want=-(base[emo]-P)*weight[:,None]
+        best=None
+        for strength in (.35,.7,1.):
+            trial=base[n]*(1-strength)+(P+want)*strength
+            setcoords(keys[n].data,trial);skin.data.update();pose(state)
+            ng=mask("combined_blink_trial_"+emo,eye_prefix);v=float(ng.sum()/base_eye)
+            ok=v<score-.002 and strain(skin,base[n],trial)<=.08
+            record("combined_blink_"+emo,1,score,v,ok,"expression-specific closure residual",strength=strength)
+            if ok and (best is None or v<best[0]):best=(v,trial.copy())
+            setcoords(keys[n].data,base[n]);skin.data.update()
+        if best is not None:setcoords(keys[n].data,best[1]);skin.data.update()
+        pose()
     # Recheck combined closure on the changed shape keys, not cached images.
     hidehair(False);pose()
     combined=p391["pose_metrics"](skin,{k.name:None for k in keys if k.name!="Basis"},O,scene,render,montage,material,N,actions,D)
@@ -384,6 +455,8 @@ def main():
         pose();return out
     trees=collision_trees()
     movable=[ob for ob in hair_parts if not ob.name.endswith("_ribbon")]
+    # Preserve the measured pinna and frontal fringe; only adjust outer
+    # crown, rear and lower free-hanging locks in this pass.
     roots={ob:float(np.quantile(coords(ob.data.vertices)[:,2],.90)) for ob in movable}
     def collision_count():
         ret={}
@@ -415,9 +488,36 @@ def main():
             if "growth_surface" not in ob.name:
                 # Preserve rig roots and attached hairline endpoints.
                 root=np.clip((roots[ob]-P[:,2])/.055,0,1);d*=root[:,None]
-            deltas[ob]=bound(smooth(local_delta(ob,d),graphs[ob],3),.014)
+            # Attenuate movement in all known ear regions and frontal
+            # hairline. Reject any new near-surface penetration per point
+            # before actual multi-view validation.
+            for n in ("left90","right90"):
+                v=views[n];ex=np.asarray(Image.open(O/("p398_ear_"+n+"_roi.png")).convert("L"))>0
+                ang=math.radians(v["a"]);ax=np.array([math.cos(ang),math.sin(ang),0.]);dr=np.array([math.sin(ang),-math.cos(ang),0.])
+                px=v["cx"]+(W@ax)*v["h"];py=v["q"]["top"]+(1-W[:,2])*v["h"]
+                distance=ndi.distance_transform_edt(~ex)
+                near=ndi.map_coordinates(distance,[py,px],order=1,mode="constant",cval=100.)
+                d*=np.where(W@dr>.02,np.clip((near-2)/8,0,1),1)[:,None]
+            if "fringe" in ob.name or "ear_cover" in ob.name or "ear_back" in ob.name:d*=0.0
+            local=bound(smooth(local_delta(ob,d),graphs[ob],3),.010)
+            # Per-vertex backtracking only for changed points. Never move
+            # a valid vertex into the skin while chasing silhouette IoU.
+            for j in np.flatnonzero(np.linalg.norm(local,axis=1)>.0001):
+                p=Vector(W[j]);wd=Vector(np.array(ob.matrix_world,float)[:3,:3]@local[j])
+                factor=1.
+                for tree in trees.values():
+                    hit,no,_,dist=tree.find_nearest(p)
+                    if hit is None or dist>.065:continue
+                    before=float((p-hit).dot(no))
+                    for trial in (factor,factor*.5,factor*.25,0.):
+                        q=p+wd*trial;h,nn,_,dd=tree.find_nearest(q)
+                        after=float((q-h).dot(nn)) if h is not None and dd<.065 else .065
+                        if after>=min(before,-.001)-.0001:
+                            factor=trial;break
+                local[j]*=factor
+            deltas[ob]=local
         best=None
-        for strength in (.65,1.2):
+        for strength in (.25,.5,.85):
             if not budget():break
             for ob,P in backups.items():setcoords(ob.data.vertices,P+deltas[ob]*strength);ob.data.update()
             nv,ni,ns=hair_measure();ne=ear_scores(nv);nh=iou(nv["front"]&roi,refs["front"]&roi);nc=collision_count()
@@ -451,7 +551,7 @@ def main():
     R["remaining_failed_gates"]=[k for k,v in A["checks"].items() if not v]
     R["stop_reason"]="budget_or_plateau_or_target"
     A["status"]="review_only";A["quality_pass"]=False;A["releaseApproved"]=False
-    stage("final_regression_completed");checkpoint("final_regression")
+    checkpoint("final_regression");stage("final_regression_completed")
     print("REMAINING QUALITY GATES",R["remaining_failed_gates"],flush=True)
 try:main()
 except Exception as exc:
