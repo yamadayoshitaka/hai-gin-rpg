@@ -496,61 +496,68 @@ def main():
     yy,xx=np.indices((512,512));wx=(xx-256)*1.24/512;zz=.5-(yy-256)*1.24/512
     roi=(abs(wx)<=max(abs(target[234,0]),abs(target[454,0]))*.97)&(zz>=float(np.mean(target[[33,133,263,362],1]))+.015)&(zz<=float(np.max(target[[10,109,338],1]))+.035)
     hairline=iou(vis["front"]&roi,refs["front"]&roi)
-    # Compare each proposed hair trial with the pass-entry values as
-    # well as the immediately preceding iteration; do not accumulate drift.
-    for it in range(1,5):
-        if min(score.values())>=.90 or not budget():break
-        backups={ob:coords(ob.data.vertices) for ob in movable};deltas={}
-        for ob,P in backups.items():
-            W=world(ob,P);d=np.zeros_like(W);weight=np.zeros(len(W))
-            for n,v in views.items():
-                for g in (vis[n],isol[n]):
-                    dv,w=residual(W,g,refs[n],v["a"],band=5.,step=8.)
-                    d+=dv;weight+=w
-            d/=np.maximum(1,weight)[:,None]
-            if "growth_surface" not in ob.name:
-                # Preserve rig roots and attached hairline endpoints.
-                root=np.clip((roots[ob]-P[:,2])/.055,0,1);d*=root[:,None]
-            # Attenuate movement in all known ear regions and frontal
-            # hairline. Reject any new near-surface penetration per point
-            # before actual multi-view validation.
-            for n in ("left90","right90"):
-                v=views[n];ex=np.asarray(Image.open(O/("p398_ear_"+n+"_roi.png")).convert("L"))>0
-                ang=math.radians(v["a"]);ax=np.array([math.cos(ang),math.sin(ang),0.]);dr=np.array([math.sin(ang),-math.cos(ang),0.])
-                px=v["cx"]+(W@ax)*v["h"];py=v["q"]["top"]+(1-W[:,2])*v["h"]
-                distance=ndi.distance_transform_edt(~ex)
-                near=ndi.map_coordinates(distance,[py,px],order=1,mode="constant",cval=100.)
-                d*=np.where(W@dr>.02,np.clip((near-2)/8,0,1),1)[:,None]
-            if "fringe" in ob.name or "ear_cover" in ob.name or "ear_back" in ob.name:d*=0.0
-            local=bound(smooth(local_delta(ob,d),graphs[ob],3),.010)
-            # Per-vertex backtracking only for changed points. Never move
-            # a valid vertex into the skin while chasing silhouette IoU.
-            for j in np.flatnonzero(np.linalg.norm(local,axis=1)>.0001):
-                p=Vector(W[j]);wd=Vector(np.array(ob.matrix_world,float)[:3,:3]@local[j])
-                factor=1.
-                for tree in trees.values():
-                    hit,no,_,dist=tree.find_nearest(p)
-                    if hit is None or dist>.065:continue
-                    before=float((p-hit).dot(no))
-                    for trial in (factor,factor*.5,factor*.25,0.):
-                        q=p+wd*trial;h,nn,_,dd=tree.find_nearest(q)
-                        after=float((q-h).dot(nn)) if h is not None and dd<.065 else .065
-                        if after>=min(before,-.001)-.0001:
-                            factor=trial;break
-                local[j]*=factor
-            deltas[ob]=local
+    # Reconstruct complete hair bundles, not scattered vertex offsets.
+    bundle=runpy.run_path("tools/face-reconstruction/p399_hair_bundle_refit.py")
+    records=json.loads((O/"p394_surface_parts.json").read_text())
+    measurements=json.loads((O/"p399_feature_measurements.json").read_text())
+    B={"method":"re-fit guide curves and ellipse radii, then regenerate indexed swept sections","trials":[],"layout_skips":{},"accepted_groups":[],"source_hidden_depth_inferred":True}
+    R["bundle_refit"]=B
+    cache={}
+    # Group order changes on each internal phase, prioritizing weak
+    # back/side views without discarding the approved frontal boundary.
+    groups=[("posterior",("rear_base","crown","nape")),("side",("sideburn","ear_back","ear_cover")),("front",("fringe",)),("braid",("braid",))]
+    index=int(os.environ.get("PASS_INDEX","1"))
+    groups=groups[(index-1)%len(groups):]+groups[:(index-1)%len(groups)]
+    initial_ear=dict(ear);initial_hairline=hairline
+    initial_collision=dict(base_collision)
+    for gi,(group,prefixes) in enumerate(groups):
+        if not budget() or min(score.values())>=.90:break
+        selected=[]
+        for ob in movable:
+            part=ob.name.removeprefix("Character_hair_")
+            if not part.startswith(prefixes):continue
+            rec=records.get(part,{})
+            if not bundle["valid_layout"](ob,rec):
+                B["layout_skips"][part]="not an indexed swept bundle"
+                continue
+            selected.append((ob,part,rec))
+        if not selected:continue
+        backups={ob:coords(ob.data.vertices) for ob,_,_ in selected}
+        F=bundle["fields"](views,refs,vis,isol)
         best=None
-        for strength in (.12,.25,.5,.85):
+        for strength in (.55,1.10):
             if not budget():break
-            for ob,P in backups.items():setcoords(ob.data.vertices,P+deltas[ob]*strength);ob.data.update()
-            nv,ni,ns=hair_measure();ne=ear_scores(nv);nh=iou(nv["front"]&roi,refs["front"]&roi);nc=collision_count()
-            ok=safe_scores(score,ns,.002) and safe_scores(initial,ns,.002) and sum(ns.values())>sum(score.values())+.002 and safe_scores(ear,ne,.002) and min(ne.values())>=.90 and nh>=hairline-.002 and all(nc[n]<=base_collision[n] for n in nc)
-            record("hair_multi_view",it,score,ns,ok,"actual multi-view IoU, ear/hairline and sampled collision guards",strength=strength,ear_before=ear,ear_after=ne,hairline_before=hairline,hairline_after=nh,sampled_penetrations_before=sum(base_collision.values()),sampled_penetrations_after=sum(nc.values()))
-            if ok and (best is None or sum(ns.values())>sum(best[2].values())):best=(nv,ni,ns,ne,nh,nc,strength)
-            for ob,P in backups.items():setcoords(ob.data.vertices,P);ob.data.update()
-        if best is None:break
-        vis,isol,score,ear,hairline,base_collision,strength=best
-        for ob,P in backups.items():setcoords(ob.data.vertices,P+deltas[ob]*strength);ob.data.update()
+            proposals={};reports={}
+            for ob,part,rec in selected:
+                regfields=bundle["regional_fields"](part,views,reg,measurements,cache)
+                P,info=bundle["propose"](ob,backups[ob],rec,F,regfields,trees,strength)
+                reports[part]=info
+                if P is not None:proposals[ob]=P
+            if not proposals:continue
+            if max(reports[part].get("maximum_displacement",0.) for _,part,_ in selected)<1e-5:continue
+            try:
+                for ob,P in proposals.items():setcoords(ob.data.vertices,P);ob.data.update()
+                nv,ni,ns=hair_measure();ne=ear_scores(nv);nh=iou(nv["front"]&roi,refs["front"]&roi);nc=collision_count()
+                # Full-view measurements, preserved ear visibility, and
+                # collision guards, not merely the guide-fit objective.
+                ok=(safe_scores(score,ns,.002) and safe_scores(initial,ns,.002)
+                    and sum(ns.values())>sum(score.values())+.002
+                    and safe_scores(ear,ne,.002) and safe_scores(initial_ear,ne,.002)
+                    and min(ne.values())>=.90 and nh>=max(hairline,initial_hairline)-.002
+                    and all(nc[n]<=min(base_collision[n],initial_collision[n]) for n in nc))
+                B["trials"].append({"group":group,"strength":strength,"guides":reports,"accepted_candidate":bool(ok),
+                    "before":score,"after":ns,"ear_before":ear,"ear_after":ne,
+                    "hairline_before":hairline,"hairline_after":nh,"collision_before":base_collision,"collision_after":nc})
+                record("bundle_"+group,gi+1,score,ns,ok,"complete swept bundle regenerated; actual multiview, ears, hairline, and collision guards",strength=strength)
+                if ok and (best is None or sum(ns.values())>sum(best[2].values())):best=(nv,ni,ns,ne,nh,nc,proposals,reports)
+            finally:
+                for ob,P in backups.items():setcoords(ob.data.vertices,P);ob.data.update()
+        if best is not None:
+            vis,isol,score,ear,hairline,base_collision,proposals,reports=best
+            for ob,P in proposals.items():setcoords(ob.data.vertices,P);ob.data.update()
+            B["accepted_groups"].append({"group":group,"parts":reports,"measured_scores":score})
+            save()
+    (O/"p399_bundle_refit_audit.json").write_text(json.dumps(B,indent=2))
     A["hair360"]["observed_iou"]={n:score["isolated_"+n] for n in refs}
     A["hair360"]["all_observed_90"]=all(v>=.90 for v in A["hair360"]["observed_iou"].values())
     A["hair_dimension_comparison"]={n:{"visible_mask_iou_proxy":score["visible_"+n]} for n in refs}
