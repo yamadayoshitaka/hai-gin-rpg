@@ -60,6 +60,13 @@ def register(views,headV,O,montage,D):
             elif n in ("left90","right90"):
                 nose=pp[1,0];jaw=pp[152,0];mid=float(np.median(pp[oval,0]))
                 face&=(xx<mid if nose<mid else xx>mid)
+        reviewed=np.zeros(m.shape,bool)
+        for label in ("fringe_left","fringe_right","sideburn_left","sideburn_right","sideburn_check","ear_cover","nape"):
+            pp=ROOT/(n+"_"+label+".png")
+            if pp.is_file():reviewed|=np.asarray(Image.open(pp).convert("L"))>127
+        audit_ai=json.loads((ROOT/"ai_audit.json").read_text())
+        if audit_ai.get("manual_original_boundary_hints"):
+            face&=~reviewed
         m=ndi.binary_closing(raw&~face,iterations=3)
         m&=~face
         out.append({"name":n,"angle":v["a"],"rgb":np.asarray(im),"mask":m,"clean_mask":m,"face_exclusion":face,"scale":scale,"offset":off})
@@ -108,6 +115,27 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         nm=nodes.new("ShaderNodeNormalMap");nm.space="TANGENT";nm.inputs["Strength"].default_value=.8
         links.new(nt.outputs["Color"],nm.inputs["Color"]);links.new(nm.outputs["Normal"],nodes.get("Principled BSDF").inputs["Normal"])
     attach_normal(mat,fiber,"p398_bundle")
+    # Separate front/side lock palettes from their original image regions,
+    # including the pale hair whose color resembles facial skin.
+    def lock_material(label):
+        mask=np.asarray(Image.open(ROOT/("front_"+label+".png")).convert("L"))>127
+        mask&=~data["front"]["face_exclusion"]
+        pix=data["front"]["rgb"][mask].astype(float)
+        if len(pix)<20:return mat
+        ll=pix.mean(axis=1);keep=(ll>=np.quantile(ll,.25))&(ll<=np.quantile(ll,.95))
+        rgb=np.median(pix[keep],axis=0)
+        # Sample real row-wise tones, suppress sharp face-shadow changes.
+        im=data["front"]["rgb"];rows=np.flatnonzero(mask.any(axis=1));vals=[]
+        for y in rows:vals.append(float(np.median(im[y][mask[y]].mean(axis=1))))
+        tones=np.interp(np.linspace(rows[0],rows[-1],size),rows,vals)
+        tones=ndi.gaussian_filter1d(tones,12)-float(rgb.mean())
+        col=np.uint8(np.clip(rgb[None,None,:]+(fiber+np.clip(tones[:,None],-25,25)*.35)[:,:,None],0,255))
+        path=O/("p399_"+label+"_color.png");Image.fromarray(col).save(path)
+        m0=mat.copy();m0.name="P399 "+label+" original color"
+        for nd in m0.node_tree.nodes:
+            if nd.type=="TEX_IMAGE" and nd.image and nd.image.name.endswith("p397_fiber.png"):
+                nd.image=bpy.data.images.load(str(path.resolve()));nd.image.pack()
+        return m0
     if "Anisotropic IOR Level" in bs.inputs:bs.inputs["Anisotropic IOR Level"].default_value=.55
     elif "Anisotropic" in bs.inputs:bs.inputs["Anisotropic"].default_value=.55
     def axis_for(n):
@@ -239,6 +267,13 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # Actual ears have a local outward spike. Use smooth scalp radius
     # from adjacent azimuths so the hair cover never becomes a grey ear.
     earz=float(np.mean(lm3[[234,454],2]))
+    # Regional nape measurements from profile/back masks; preserve a
+    # separate hairline control instead of assigning skin neck to hair.
+    nape_values=[source_dims[n]["nape"]["world_bounds"][2] for n in data if "nape" in source_dims[n]]
+    if nape_values:
+        nape_z=float(np.clip(np.median(nape_values),chin+.055,ztop-.24))
+        nape_w=np.maximum(0,np.sin(angles))**2
+        boundary=(1-nape_w*.75)*boundary+nape_w*.75*nape_z
     # The scalp apex is measured, not an open ring. Radial sampling follows
     # the head and yields a thin continuous undercoat rather than tubes
     # spaced apart. Root flow is then grown over this same surface.
@@ -301,6 +336,21 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     ridge=(.5+.5*np.cos(phase))**2
     taper=np.sin(np.pi*(.05+.94*T))**.55
     outer+=normalgrid*(np.minimum(extra,.047)*taper+.0045*ridge*taper)[:,:,None]
+    # Project the actual reviewed ear-overlap and nape masks into the
+    # continuous groom, adding localized cover instead of a global cap.
+    regional=np.zeros((R,N))
+    for n,hd in data.items():
+        ax,dr=axis_for(n);vv=views[n]
+        px=(vv["cx"]+(outer@ax)*vv["h"]-hd["offset"][0])/hd["scale"]
+        py=(vv["q"]["top"]+(1-outer[:,:,2])*vv["h"]-hd["offset"][1])/hd["scale"]
+        for label in ("ear_cover","nape"):
+            q=ROOT/(n+"_"+label+".png")
+            if not q.is_file():continue
+            m=np.asarray(Image.open(q).convert("L"),dtype=np.float32)/255
+            val=ndi.map_coordinates(m,[py,px],order=1,mode="constant",cval=0)
+            regional=np.maximum(regional,val*np.maximum(0,normalgrid@dr))
+    regional=ndi.gaussian_filter(regional,(3,5),mode=("nearest","wrap"))
+    outer+=normalgrid*(regional*.012)[:,:,None]
     # Enforce scalp clearance after surface smoothing.
     signed=np.sum((outer-scalpgrid)*normalgrid,axis=2)
     outer+=normalgrid*np.maximum(.003-signed,0)[:,:,None]*(1-.85*earband)[:,:,None]
@@ -318,12 +368,16 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         accum+=rgb*wt[:,:,None];weight+=wt
     observed_rgb=np.where(weight[:,:,None]>.01,accum/np.maximum(weight[:,:,None],1e-8),med)
     source_lum=observed_rgb.mean(axis=2);hp=source_lum-ndi.gaussian_filter(source_lum,(2,3),mode=("nearest","wrap"))
+    # Preserve bounded original tonal variation rather than a uniform
+    # grey sheet. Pixels from explicitly recovered wisps remain available.
+    tonal=ndi.gaussian_filter(source_lum,(2,3),mode=("nearest","wrap"))-float(med.mean())
     texsize=2048
     signal=np.asarray(Image.fromarray(hp.astype(np.float32)).resize((texsize,texsize),Image.Resampling.BICUBIC))
     tu=np.arange(texsize,dtype=np.float32)[None,:]/texsize;tv=np.arange(texsize,dtype=np.float32)[:,None]/texsize
     groove=5*np.cos(2*np.pi*(240*tu+.3*np.sin(7*tv)))+2*np.cos(2*np.pi*(487*tu+.1*np.sin(15*tv)))
     height=np.clip(signal,-15,15)*.30+groove
-    shade=np.clip(signal,-18,18)*.40+groove*.55
+    tone=np.asarray(Image.fromarray(tonal.astype(np.float32)).resize((texsize,texsize),Image.Resampling.BICUBIC))
+    shade=np.clip(signal,-18,18)*.55+np.clip(tone,-35,35)*.42+groove*.55
     col=np.uint8(np.clip(med[None,None,:]+shade[:,:,None],0,255))
     # Image pixels are top-down and UV V runs crown-to-nape (top-to-bottom).
     cp=O/"p398_crown_color.png";Image.fromarray(col).save(cp)
@@ -392,7 +446,9 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         U=(xx*hd["scale"]+hd["offset"][0]-vv["cx"])/vv["h"]
         Z=1-(yy*hd["scale"]+hd["offset"][1]-vv["q"]["top"])/vv["h"]
         half=float(np.quantile(abs(headV[:,0]),.985))
-        m&=(Z<ztop+lift+.035)&(Z>(eye-.24 if isfringe else chin-.43))&(abs(U)<half+.095)
+        # Reviewed tips are explicitly measured down to the original
+        # source cell bottom. No previous arbitrary short cutoff.
+        m&=(Z<ztop+lift+.035)&(Z>(eye-.29 if isfringe else chin-.60))&(abs(U)<half+.11)
         if isfringe:m&=(sgn*U>-.025)
         else:m&=(sgn*U>half*.52)
         # Search ALL connected components, retaining local overlap between
@@ -496,13 +552,14 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             vals=[]
             for p,r in guides:
                 p=p.copy();t=np.linspace(0,1,len(p))
-                correction=float(np.clip(target-p[-1,2],-.065,.065))
+                correction=float(np.clip(target-p[-1,2],-.085,.085))
                 p[:,2]+=correction*t**2
                 vals.append((p,r))
             out.append(vals)
-        add(prefix+"_left",out[0],move=True);add(prefix+"_right",out[1],move=True)
+        add(prefix+"_left",out[0],mat0=lock_material(prefix+"_left"),move=True);add(prefix+"_right",out[1],mat0=lock_material(prefix+"_right"),move=True)
         records[prefix+"_left"]["paired_source_tip_z"]=target
         records[prefix+"_right"]["paired_source_tip_z"]=target
+        records[prefix+"_left"]["original_tip_z"]=a.tolist();records[prefix+"_right"]["original_tip_z"]=b.tolist()
     paired("fringe",14,"fringe")
     paired("sideburn",14,"loose")
     # Side/back source sets bun extent; interleaved three-strand braids
