@@ -10,7 +10,7 @@ on:
       run_id:
         description: Previous FULL or regression run (checkpoint mode only)
         type: string
-        default: '47838252426'
+        default: '47848023411'
       character:
         description: Character directory
         type: string
@@ -186,7 +186,7 @@ jobs:
     uses: ./.github/workflows/p398-one-shot-pass.yml
     with:
       character: ${{ inputs.character || 'lucia' }}
-      source_run: ${{ (inputs.start_from == 'source' && format('{0}',github.run_id)) || inputs.run_id || '47838252426' }}
+      source_run: ${{ (inputs.start_from == 'source' && format('{0}',github.run_id)) || inputs.run_id || '47848023411' }}
       source_artifact: ${{ inputs.start_from == 'source' && format('one-shot-{0}-initial',inputs.character || 'lucia') || format('p398-{0}-full-review',inputs.character || 'lucia') }}
       pass_index: 1
   pass2:
@@ -263,7 +263,7 @@ jobs:
           path: |
             work/p386/audit.json
             work/p386/regression_*review.jpg
-            work/p386/p399_bundle_refit_audit.json
+            work/p386/p400_hair_regrow_audit.json
             work/p386/p398_ear_*.jpg
             work/p386/p391_combined_audit.json
             work/p386/combined_expression_open_review.jpg

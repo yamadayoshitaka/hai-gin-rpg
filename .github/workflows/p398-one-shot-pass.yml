@@ -126,7 +126,7 @@ jobs:
           if int(os.environ["PASS_INDEX"])==1:history=[]
           plateau=(history[-1]["plateau"] if history else 0)+1 if delta<=.002 else 0
           history.append({"pass":int(os.environ["PASS_INDEX"]),"metric_delta_sum":delta,"plateau":plateau,"remaining_gates":[k for k,v in a["checks"].items() if not v]})
-          more=required and plateau<2 and int(os.environ["PASS_INDEX"])<3
+          more=required and int(os.environ["PASS_INDEX"])<3  # alternate independent source-fit profiles before stopping
           history[-1]["continue"]=more
           history[-1]["performed"]=True
           a["one_shot_history"]=history

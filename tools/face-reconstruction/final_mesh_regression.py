@@ -496,68 +496,99 @@ def main():
     yy,xx=np.indices((512,512));wx=(xx-256)*1.24/512;zz=.5-(yy-256)*1.24/512
     roi=(abs(wx)<=max(abs(target[234,0]),abs(target[454,0]))*.97)&(zz>=float(np.mean(target[[33,133,263,362],1]))+.015)&(zz<=float(np.max(target[[10,109,338],1]))+.035)
     hairline=iou(vis["front"]&roi,refs["front"]&roi)
-    # Reconstruct complete hair bundles, not scattered vertex offsets.
-    bundle=runpy.run_path("tools/face-reconstruction/p399_hair_bundle_refit.py")
+    # P400: fresh scalp and locks from source observations, not old vertices.
+    regrow=runpy.run_path("tools/face-reconstruction/p400_hair_regrow.py")
     records=json.loads((O/"p394_surface_parts.json").read_text())
     measurements=json.loads((O/"p399_feature_measurements.json").read_text())
-    B={"method":"re-fit guide curves and ellipse radii, then regenerate indexed swept sections","trials":[],"layout_skips":{},"accepted_groups":[],"source_hidden_depth_inferred":True}
-    R["bundle_refit"]=B
-    cache={}
-    # Group order changes on each internal phase, prioritizing weak
-    # back/side views without discarding the approved frontal boundary.
-    groups=[("posterior",("rear_base","crown","nape")),("side",("sideburn","ear_back","ear_cover")),("front",("fringe",)),("braid",("braid",))]
-    index=int(os.environ.get("PASS_INDEX","1"))
-    groups=groups[(index-1)%len(groups):]+groups[:(index-1)%len(groups)]
+    scalp_audit=json.loads((O/"p394_scalp_surface.json").read_text())
+    ear_masks={}
+    for n in ("left90","right90"):
+        v=views[n];k=1.24*v["h"]/512
+        af=(k,0,v["cx"]-k*256,0,k,v["q"]["top"]+v["h"]/2-k*256)
+        ear_masks[n]=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L").transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.NEAREST))>0
+    generator=regrow["Regrow"](skin,views,refs,reg,measurements,scalp_audit["hairline_z"],trees,ear_masks)
+    B={"method":"P400 de novo scalp meridians, root guides and section sweeps","trials":[],"accepted_groups":[],"source_hidden_depth_inferred":True,"unchanged_parts":["braid_left","braid_right","rear_hair_bun","ribbon"]}
+    R["hair_regrow"]=B
     initial_ear=dict(ear);initial_hairline=hairline
-    initial_collision=dict(base_collision)
-    for gi,(group,prefixes) in enumerate(groups):
-        if not budget() or min(score.values())>=.90:break
-        selected=[]
+    # Different topology requires normalized collision measurements, not
+    # raw counts from differently sized vertex arrays.
+    def clearance_metrics():
+        out={}
+        dg=bpy.context.evaluated_depsgraph_get()
         for ob in movable:
-            part=ob.name.removeprefix("Character_hair_")
-            if not part.startswith(prefixes):continue
-            rec=records.get(part,{})
-            if not bundle["valid_layout"](ob,rec):
-                B["layout_skips"][part]="not an indexed swept bundle"
-                continue
-            selected.append((ob,part,rec))
+            W=world(ob,coords(ob.data.vertices));cut=np.quantile(W[:,2],.90)
+            ids=np.flatnonzero(W[:,2]<cut);ids=ids[np.linspace(0,len(ids)-1,min(3000,len(ids))).astype(int)] if len(ids) else ids
+            bad=0
+            for tree in trees.values():
+                for p in W[ids]:
+                    v=Vector(p);hit,no,_,dist=tree.find_nearest(v)
+                    if hit is not None and dist<=.045 and (v-hit).dot(no)<-.001:bad+=1
+            out[ob.name]=float(bad/max(1,len(ids)*len(trees)))
+        return out
+    base_rates=clearance_metrics();initial_rates=dict(base_rates)
+    groups=[("scalp_and_rear",("growth_surface","crown_left","crown_right","rear_base")),("nape",("nape",)),("sideburns",("sideburn_left","sideburn_right")),("ear_back",("ear_back_left","ear_back_right")),("ear_cover",("ear_cover_left","ear_cover_right")),("fringe",("fringe_center","fringe_left","fringe_right"))]
+    # Recompute a new source-driven shell every phase. Use alternate
+    # volume fits when the prior one did not pass. No repeating identical trials.
+    phase=int(os.environ.get("PASS_INDEX","1"))
+    scales=(.78,1.05) if phase==1 else (.60,1.24) if phase==2 else (.9,1.38)
+    lookup={ob.name.removeprefix("Character_hair_"):ob for ob in movable}
+    for gi,(group,names) in enumerate(groups):
+        if not budget():break
+        selected=[(part,lookup[part]) for part in names if part in lookup]
         if not selected:continue
-        backups={ob:coords(ob.data.vertices) for ob,_,_ in selected}
-        F=bundle["fields"](views,refs,vis,isol)
-        best=None
-        for strength in (.55,1.10):
+        backups={ob:ob.data for part,ob in selected};best=None
+        for strength in scales:
             if not budget():break
-            proposals={};reports={}
-            for ob,part,rec in selected:
-                regfields=bundle["regional_fields"](part,views,reg,measurements,cache)
-                P,info=bundle["propose"](ob,backups[ob],rec,F,regfields,trees,strength)
-                reports[part]=info
-                if P is not None:proposals[ob]=P
-            if not proposals:continue
-            if max(reports[part].get("maximum_displacement",0.) for _,part,_ in selected)<1e-5:continue
+            reports={};new={};tag=str(phase)+"_"+group+"_"+str(strength)
+            if group=="scalp_and_rear" or generator.shell is None:
+                reports["shell"]=generator.build_shell(strength)
             try:
-                for ob,P in proposals.items():setcoords(ob.data.vertices,P);ob.data.update()
-                nv,ni,ns=hair_measure();ne=ear_scores(nv);nh=iou(nv["front"]&roi,refs["front"]&roi);nc=collision_count()
-                # Full-view measurements, preserved ear visibility, and
-                # collision guards, not merely the guide-fit objective.
-                ok=(safe_scores(score,ns,.002) and safe_scores(initial,ns,.002)
-                    and sum(ns.values())>sum(score.values())+.002
-                    and safe_scores(ear,ne,.002) and safe_scores(initial_ear,ne,.002)
-                    and min(ne.values())>=.90 and nh>=max(hairline,initial_hairline)-.002
-                    and all(nc[n]<=min(base_collision[n],initial_collision[n]) for n in nc))
-                B["trials"].append({"group":group,"strength":strength,"guides":reports,"accepted_candidate":bool(ok),
-                    "before":score,"after":ns,"ear_before":ear,"ear_after":ne,
-                    "hairline_before":hairline,"hairline_after":nh,"collision_before":base_collision,"collision_after":nc})
-                record("bundle_"+group,gi+1,score,ns,ok,"complete swept bundle regenerated; actual multiview, ears, hairline, and collision guards",strength=strength)
-                if ok and (best is None or sum(ns.values())>sum(best[2].values())):best=(nv,ni,ns,ne,nh,nc,proposals,reports)
+                for part,ob in selected:
+                    if part=="growth_surface":new[ob]=generator.shell_mesh(ob,tag)
+                    elif part in ("crown_left","crown_right","rear_base"):new[ob]=generator.ribbons(ob,part,tag)
+                    else:
+                        pair,info=generator.lock(ob,part,records.get(part,{}).get("guide_count",12),strength,tag);reports[part]=info
+                        if pair is not None:new[ob]=pair
+                if not new:continue
+                for ob,(me,t) in new.items():regrow["install"](ob,me,t)
+                bpy.context.view_layer.update()
+                nv,ni,ns=hair_measure();ne=ear_scores(nv);nh=iou(nv["front"]&roi,refs["front"]&roi);nc=clearance_metrics()
+                checks={"view_nonregression":safe_scores(initial,ns,.002) and safe_scores(score,ns,.002),
+                        "improvement":sum(ns.values())>sum(score.values())+.002,
+                        "ear":safe_scores(initial_ear,ne,.002) and min(ne.values())>=.90,
+                        "hairline":nh>=max(hairline,initial_hairline)-.002,
+                        "clearance":all(nc[n]<=min(base_rates[n],initial_rates[n])+.0005 for n in nc)}
+                ok=all(checks.values())
+                B["trials"].append({"group":group,"scale":strength,"reports":reports,"before":dict(score),"after":ns,"ear_before":ear,"ear_after":ne,"hairline_before":hairline,"hairline_after":nh,"clearance_before":base_rates,"clearance_after":nc,"checks":checks,"accepted_candidate":ok,"new_vertices":{ob.name:len(me.vertices) for ob,(me,_) in new.items()}})
+                record("regrow_"+group,gi+1,score,ns,ok,"independently generated meshes from skin and original measured masks",strength=strength,guards=checks)
+                if ok and (best is None or sum(ns.values())>sum(best[2].values())):
+                    if best is not None:
+                        for me,_ in best[6].values():
+                            if me.users==0:bpy.data.meshes.remove(me)
+                    best=(nv,ni,ns,ne,nh,nc,new,reports,generator.shell.copy(),generator.shell_top.copy())
             finally:
-                for ob,P in backups.items():setcoords(ob.data.vertices,P);ob.data.update()
+                for ob,me in backups.items():ob.data=me
+                bpy.context.view_layer.update()
+                keep=set(me for me,_ in best[6].values()) if best is not None else set()
+                for me,_ in new.values():
+                    if me not in keep and me.users==0:bpy.data.meshes.remove(me)
         if best is not None:
-            vis,isol,score,ear,hairline,base_collision,proposals,reports=best
-            for ob,P in proposals.items():setcoords(ob.data.vertices,P);ob.data.update()
-            B["accepted_groups"].append({"group":group,"parts":reports,"measured_scores":score})
+            vis,isol,score,ear,hairline,base_rates,new,reports,sh,top=best
+            for ob,(me,t) in new.items():regrow["install"](ob,me,t)
+            bpy.context.view_layer.update()
+            for ob,me in backups.items():
+                if me.users==0:bpy.data.meshes.remove(me)
+            generator.shell=sh;generator.shell_top=top
+            B["accepted_groups"].append({"group":group,"measured_scores":score,"reports":reports})
             save()
-    (O/"p399_bundle_refit_audit.json").write_text(json.dumps(B,indent=2))
+        elif group=="scalp_and_rear":
+            # Independent guide generation still uses the measured scalp;
+            # no old hair vertex positions are used even after rollback.
+            generator.shell=None
+    roots={ob:float(np.quantile(coords(ob.data.vertices)[:,2],.90)) for ob in movable}
+    base_collision=collision_count()
+    B["final_sampled_penetration_rates"]=base_rates
+    (O/"p400_hair_regrow_audit.json").write_text(json.dumps(B,indent=2))
     A["hair360"]["observed_iou"]={n:score["isolated_"+n] for n in refs}
     A["hair360"]["all_observed_90"]=all(v>=.90 for v in A["hair360"]["observed_iou"].values())
     A["hair_dimension_comparison"]={n:{"visible_mask_iou_proxy":score["visible_"+n]} for n in refs}
@@ -571,6 +602,7 @@ def main():
     A["checks"]["frontal_hairline_90"]=hairline>=.90
     R["hair_sampled_clearance"]={"per_part":base_collision,"poses":["neutral","A","joy"],"not_full_sway_proof":True}
     A["checks"]["hair_collision_proxy_clear"]=sum(base_collision.values())==0
+    A["checks"]["modular_sway_reverified"]=False
     montage([(diag(first[n],refs[n]),n+" BEFORE %.1f%%"%(initial["visible_"+n]*100)) for n in refs]+[(diag(vis[n],refs[n]),n+" AFTER %.1f%%"%(score["visible_"+n]*100)) for n in refs],"regression_hair_review.jpg",cols=5,cell=320)
     pose();hidehair(False)
     pics=[]
