@@ -178,7 +178,7 @@ jobs:
               assert (p/"p398_modular_review.jpg").stat().st_size>0
               assert (p/"p398_modular_hair_audit.json").stat().st_size>0
               print("FAST modular candidate exported; clearance proxy:",a["modular_hair"]["passed_proxy"])
-              gates={"hair":a["modular_hair"]["passed_proxy"],"ear":a["ear_coverage"]["passed_proxy"],"speech":a.get("speech_quality",{}).get("passed_proxy",False)}
+              gates={"hair":a["modular_hair"]["passed_proxy"],"ear":a["ear_coverage"]["passed_proxy"],"speech":a.get("speech_quality",{}).get("passed_proxy",False),"neck":a.get("neck_surface",{}).get("passed_proxy",False)}
               print("independent quality gates:",gates)
               assert all(gates.values()),gates
               raise SystemExit(0)

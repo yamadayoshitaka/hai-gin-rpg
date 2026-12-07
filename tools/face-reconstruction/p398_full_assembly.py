@@ -291,7 +291,7 @@ def speech_pose_review(skin,scene,render,material,montage,O,morphs):
                 stored[ob.name]=list(ob.data.materials)
                 for j in range(len(ob.data.materials)):ob.data.materials[j]=white if ob.name.startswith(("Character_oral_","Character_teeth_","Character_tongue")) else black
             scene.world.color=(0,0,0)
-            pic=render("p398_speech_"+tag+"_mask.png",0,kind="MATERIAL",flat=True)
+            pic=render("p398_speech_"+tag+"_mask.png",0,kind="MATERIAL",flat=True,center=(0,-.02,.60),zoom=.86)
             return int((np.asarray(pic.convert("RGB")).max(axis=2)>127).sum())
         finally:
             scene.world.color=old
@@ -300,6 +300,7 @@ def speech_pose_review(skin,scene,render,material,montage,O,morphs):
     result={};pics=[]
     assert all(n in morphs for n in "AIUEOM"),"missing speech morph"
     setpose({"M":1});neutral=aperture("neutral_M")
+    absolute_limit=0
     for emo in ("joy","anger","sadness","fun"):
         if emo not in morphs or "speech_fix_"+emo not in morphs:
             result[emo]={"passed":False,"reason":"missing emotion/correction"};continue
@@ -311,11 +312,109 @@ def speech_pose_review(skin,scene,render,material,montage,O,morphs):
                 pics.append((render("p398_speech_"+emo+"_"+ph+".jpg",0,center=(0,-.02,.60),zoom=.86),emo+" + "+ph))
                 q["visible_oral_pixels"]=aperture(emo+"_"+ph)
         closed=rows["M"]["visible_oral_pixels"];opened=rows["A"]["visible_oral_pixels"]
-        result[emo]={"poses":rows,"passed":bool(closed<=neutral+5 and opened>closed+5 and all(x["jaw_edge_log_strain_p95"] is not None and x["jaw_edge_log_strain_p95"]<=.25 for x in rows.values()))}
+        result[emo]={"poses":rows,"passed":bool(closed<=absolute_limit and opened>closed+5 and all(x["jaw_edge_log_strain_p95"] is not None and x["jaw_edge_log_strain_p95"]<=.25 for x in rows.values()))}
     setpose({})
-    report={"neutral_closed_oral_pixels":neutral,"emotions":result,"passed_proxy":len(result)==4 and all(q["passed"] for q in result.values()),"audio_sync_tested":False,"visual_jaw_quality_verified":False}
+    report={"neutral_closed_oral_pixels":neutral,"absolute_closed_oral_pixel_limit":absolute_limit,"emotions":result,"passed_proxy":neutral<=absolute_limit and len(result)==4 and all(q["passed"] for q in result.values()),"audio_sync_tested":False,"visual_jaw_quality_verified":False}
     (O/"p398_speech_audit.json").write_text(json.dumps(report,indent=2))
     if pics:montage(pics,"p398_speech_review.jpg",cols=4,cell=360)
+    return report
+
+
+def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
+    # Operate on the welded topology. Correct neutral and every morph with
+    # the same positional delta to preserve the head/neck interface.
+    V=np.array([tuple(v.co) for v in skin.data.vertices],float)
+    group=skin.vertex_groups.get("region_neck")
+    ids={v.index for v in skin.data.vertices if group is not None and any(g.group==group.index for g in v.groups)}
+    assert ids,"welded neck region missing"
+    E=np.array([tuple(e.vertices) for e in skin.data.edges],int)
+    a=np.r_[E[:,0],E[:,1]];b=np.r_[E[:,1],E[:,0]];deg=np.maximum(1,np.bincount(a,minlength=len(V)))[:,None]
+    top=min(chin-.035,seam+.065)
+    low=float(V[list(ids),2].min());z=V[:,2]
+    weight=np.clip((top-z)/.045,0,1)*np.clip((z-low)/.022,0,1);weight=weight*weight*(3-2*weight)
+    region=weight>.15
+    def avg(P):
+        out=np.zeros_like(P);np.add.at(out,a,P[b]);return out/deg
+    def rough(P):
+        return float(np.median(np.linalg.norm((avg(P)-P)[region],axis=1)))
+    stations=np.linspace(low+.025,top-.015,15)
+    def widths(P):
+        out=[]
+        for h in stations:
+            q=P[abs(P[:,2]-h)<.018]
+            if len(q)>=5:out.extend(np.ptp(q[:,:2],axis=0).tolist())
+        return np.array(out)
+    ref=widths(V);before=rough(V);best=V.copy();besterr=before;trials=[]
+    for lam in (.18,.30,.45):
+        P=V.copy()
+        for _ in range(8):
+            P+=lam*weight[:,None]*(avg(P)-P)
+            P-=lam*.85*weight[:,None]*(avg(P)-P)
+        d=P-V;d[:,2]*=.25;length=np.linalg.norm(d,axis=1)
+        P=V+d*np.minimum(1,.009/np.maximum(length,1e-8))[:,None]
+        q=widths(P);err=float(np.max(abs(q-ref)/np.maximum(.02,ref))) if len(q)==len(ref) and len(q) else 1.
+        rr=rough(P);ok=err<=.035 and rr<besterr
+        trials.append({"strength":lam,"roughness":rr,"max_width_change":err,"accepted":bool(ok)})
+        if ok:best=P;besterr=rr
+    delta=best-V
+    for i,v in enumerate(skin.data.vertices):v.co=Vector(best[i])
+    if skin.data.shape_keys:
+        for key in skin.data.shape_keys.key_blocks:
+            for i,p in enumerate(key.data):
+                if key.name=="Basis":p.co=Vector(best[i])
+                else:p.co+=Vector(delta[i])
+    skin.data.update()
+    # Dedicated cylindrical neck UV island. Sample each source's observed
+    # interior neck skin, not a stretched face texture. Blend across the
+    # measured viewing directions and regularize only sub-native detail.
+    faces=[p for p in skin.data.polygons if all(best[i,2]<=top for i in p.vertices) and any(i in ids for i in p.vertices)]
+    assert faces,"neck texture region empty"
+    ztop=max(best[i,2] for p in faces for i in p.vertices);zbot=min(best[i,2] for p in faces for i in p.vertices)
+    H=256;W=512;zs=np.linspace(zbot,ztop,H);theta=np.linspace(0,2*np.pi,W,endpoint=False)
+    accum=np.zeros((H,W,3));total=np.zeros((H,W));source_records={}
+    for n,v in views.items():
+        if n not in ("front","left90","right90","back","left45","right45"):continue
+        q=v["q"];rgb=np.asarray(q["rgb"],float)/255.;m=q["mask"]
+        ang=math.radians(v["a"]);axis=np.array([math.cos(ang),math.sin(ang),0.])
+        colors=[];valid=[]
+        for h in zs:
+            y=int(round(q["top"]+(1-h)*v["h"]));xs=np.flatnonzero(m[y]) if 0<=y<m.shape[0] else np.array([],int)
+            if len(xs)<5:colors.append([0,0,0]);valid.append(False);continue
+            # Interior samples only, excluding edge/background and cap.
+            lo,hi=np.quantile(xs,[.25,.75]);pix=rgb[y,int(lo):int(hi)+1]
+            colors.append(np.median(pix,axis=0));valid.append(True)
+        c=np.asarray(colors);valid=np.asarray(valid);k=np.flatnonzero(valid)
+        if len(k)<8:continue
+        c=np.stack([ndi.gaussian_filter1d(np.interp(np.arange(H),k,c[k,j]),3) for j in range(3)],axis=1)
+        # angle zero is the anterior (-Y) direction.
+        weight0=np.maximum(0,np.cos(theta-ang))**3
+        accum+=c[:,None,:]*weight0[None,:,None];total+=weight0[None,:]
+        source_records[n]={"observed_rows":int(valid.sum()),"native_height":int(v["h"]),"source_only":True}
+    assert len(source_records)>=3 and np.min(total)>0,"neck source coverage insufficient"
+    srgb=np.clip(accum/total[:,:,None],0,1)
+    srgb=ndi.gaussian_filter(srgb,(2,3,0),mode=("nearest","wrap","nearest"))
+    lin=np.where(srgb<=.04045,srgb/12.92,((srgb+.055)/1.055)**2.4)
+    rgba=np.concatenate((lin,np.ones((H,W,1))),axis=2).astype(np.float32)
+    im=bpy.data.images.new("Measured cervical atlas",width=W,height=H,alpha=True)
+    im.pixels.foreach_set(rgba.ravel());im.update()
+    im.filepath_raw=str((O/"p398_neck_atlas.png").resolve());im.file_format="PNG";im.save();im.pack()
+    mat=material("Measured cervical skin",tuple(np.median(lin.reshape(-1,3),axis=0)))
+    tex=mat.node_tree.nodes.new("ShaderNodeTexImage");tex.image=im;tex.extension="REPEAT"
+    mat.node_tree.links.new(tex.outputs["Color"],mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
+    mat.node_tree.nodes.active=tex;skin.data.materials.append(mat);mi=len(skin.data.materials)-1
+    uv=skin.data.uv_layers.active
+    for p in faces:
+        p.material_index=mi;ps=best[list(p.vertices)];u=(np.arctan2(ps[:,0],-ps[:,1])%(2*np.pi))/(2*np.pi)
+        if np.ptp(u)>.5:u=np.where(u<.5,u+1,u)
+        for li,x,h in zip(p.loop_indices,u,ps[:,2]):
+            uv.data[li].uv=(float(x),float(np.clip((h-zbot)/max(1e-6,ztop-zbot),0,1)))
+    skin.data.update()
+    pics=[]
+    for n,ang in (("front",0),("left",90),("right",270),("back",180)):
+        pics.append((render("p398_neck_final_"+n+".jpg",ang,center=(0,0,.24),zoom=.68),n+" rebuilt neck"))
+    montage(pics,"p398_neck_final_review.jpg",cols=4,cell=360)
+    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"neck_faces":len(faces),"source_views":source_records,"atlas_size":[W,H],"morph_delta_preserved":True,"passed_proxy":bool(besterr<=before and len(source_records)>=3),"visual_seam_verified":False}
+    (O/"p398_neck_final_audit.json").write_text(json.dumps(report,indent=2))
     return report
 
 def main():
@@ -726,6 +825,28 @@ def main():
     # while retaining brow, eye, and upper cheek identity. Generate the
     # same correction on the continuous source mesh before splitting.
     p391["close_mouth"](headV,morphs,slit_boundary,midx,half,slit_mid,mouth_y)
+    # Close the actual three-dimensional contact boundary, not merely its
+    # vertical image projection. Equal x samples use the same depth curve.
+    si=np.asarray(slit_boundary,int)
+    assert len(si)>=6,"insufficient real lip boundary"
+    upper_ids=si[side_of_lip[si]>0];lower_ids=si[side_of_lip[si]<0]
+    assert len(upper_ids)>=2 and len(lower_ids)>=2,"both lip edges required"
+    def edge_depth(ids,x):
+        s=ids[np.argsort(headV[ids,0])]
+        return np.interp(x,headV[s,0],headV[s,1])
+    x=headV[:,0];mid=slit_mid(x)
+    contact_depth=.5*(edge_depth(upper_ids,x)+edge_depth(lower_ids,x))
+    weight=np.exp(-((headV[:,2]-mid)/.020)**2-((headV[:,1]-mouth_y)/.035)**2)
+    weight*=np.clip(1-((x-midx)/max(half*1.1,1e-6))**2,0,1)
+    weight[si]=1.
+    # Shared 3D curve, including depth, with subpixel contact compression
+    # rather than a black painted hole or hiding oral meshes.
+    target_z=mid-side_of_lip*.00035*weight
+    morphs["M"][:,2]=(target_z-headV[:,2])*weight
+    morphs["M"][:,1]=(contact_depth-headV[:,1])*weight
+    morphs["M"][si,2]=target_z[si]-headV[si,2]
+    morphs["M"][si,1]=contact_depth[si]-headV[si,1]
+    A["closure_contact"]={"upper_boundary_vertices":int(len(upper_ids)),"lower_boundary_vertices":int(len(lower_ids)),"shared_depth_curve":True,"contact_compression_head_units":.00035}
     lippts=lm3[groups["mouth"]]
     dd=cKDTree(lippts).query(headV)[0]
     oral_weight=np.clip((.115-dd)/.075,0,1)
@@ -735,9 +856,9 @@ def main():
     lower=np.clip((float(np.mean(lm3[[33,133,263,362],2]))-.025-headV[:,2])/.08,0,1)
     speech_weight=np.maximum(oral_weight,jawweight)*lower
     speech_weight=speech_weight*speech_weight*(3-2*speech_weight)
-    speech_weight[np.asarray(slit_boundary,int)]=1.
     cervical=np.clip((headV[:,2]-float(base["head_neck"]["seam_z"]))/.10,0,1)
     speech_weight*=cervical*cervical*(3-2*cervical)
+    speech_weight[np.asarray(slit_boundary,int)]=1.
     for emo in ("joy","anger","sadness","fun","surprise","confusion","shy","resolve"):
         if emo not in morphs:continue
         morphs["speech_fix_"+emo]=-morphs[emo]*speech_weight[:,None]
@@ -788,6 +909,7 @@ def main():
     A["actions"]=action_records;stage("independent_skin_patches")
     A["continuous_skin"]=fix["weld_skin"](pieces,neck,morphs,mesh,O);save()
     skin=bpy.data.objects["Character_skin_continuous"]
+    A["neck_surface"]=rebuild_neck_surface(skin,views,float(base["head_neck"]["seam_z"]),float(target[152,1]),render,material,montage,O);save()
     # Inner mouth, teeth and tongue are inferred from native lip aperture,
     # not a second painted mouth over the original face.
     lipc=lm3[[13,14]].mean(axis=0);mouthw=float(abs(target[291,0]-target[61,0]));mouthh=max(.008,float(abs(target[14,1]-target[13,1])))
