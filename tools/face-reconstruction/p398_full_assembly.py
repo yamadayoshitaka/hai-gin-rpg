@@ -477,95 +477,105 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
                 else:
                     p.co=Vector(best[i])+ (p.co-Vector(V[i]))*(1.-profile_weight[i])
     skin.data.update()
-    # Dedicated cylindrical neck UV island. Sample each source's observed
-    # interior neck skin, not a stretched face texture. Blend across the
-    # measured viewing directions and regularize only sub-native detail.
-    faces=[p for p in skin.data.polygons if float(best[list(p.vertices),2].mean())<=top]
-    assert faces,"neck texture region empty"
-    ztop=max(best[i,2] for p in faces for i in p.vertices);zbot=min(best[i,2] for p in faces for i in p.vertices)
-    H=256;W=512;zs=np.linspace(zbot,ztop,H);theta=np.linspace(0,2*np.pi,W,endpoint=False)
-    accum=np.zeros((H,W,3));total=np.zeros((H,W));source_records={}
-    for n,v in views.items():
-        if n not in ("front","left90","right90","back","left45","right45"):continue
-        q=v["q"];rgb=np.asarray(q["rgb"],float)/255.;m=q["mask"]
-        ang=math.radians(v["a"]);axis=np.array([math.cos(ang),math.sin(ang),0.])
-        colors=[];valid=[]
-        for h in zs:
-            y=int(round(q["top"]+(1-h)*v["h"]));xs=np.flatnonzero(m[y]) if 0<=y<m.shape[0] else np.array([],int)
-            if len(xs)<5:colors.append([0,0,0]);valid.append(False);continue
-            # Interior samples only, excluding edge/background and cap.
-            lo,hi=np.quantile(xs,[.25,.75]);pix=rgb[y,int(lo):int(hi)+1]
-            colors.append(np.median(pix,axis=0));valid.append(True)
-        c=np.asarray(colors);valid=np.asarray(valid);k=np.flatnonzero(valid)
-        if len(k)<8:continue
-        c=np.stack([ndi.gaussian_filter1d(np.interp(np.arange(H),k,c[k,j]),3) for j in range(3)],axis=1)
-        # angle zero is the anterior (-Y) direction.
-        weight0=np.maximum(0,np.cos(theta-ang))**3
-        accum+=c[:,None,:]*weight0[None,:,None];total+=weight0[None,:]
-        source_records[n]={"observed_rows":int(valid.sum()),"native_height":int(v["h"]),"source_only":True}
-    assert len(source_records)>=3 and np.min(total)>0,"neck source coverage insufficient"
-    srgb=np.clip(accum/total[:,:,None],0,1)
-    srgb=ndi.gaussian_filter(srgb,(2,3,0),mode=("nearest","wrap","nearest"))
-    lin=np.where(srgb<=.04045,srgb/12.92,((srgb+.055)/1.055)**2.4)
-    # Match the original adjacent skin material at the upper seam. Sample
-    # existing UVs only at the transition, not the damaged lower-neck atlas.
-    selected={p.index for p in faces};boundary=set()
-    for p in skin.data.polygons:
-        if p.index not in selected:boundary.update(p.vertices)
-    region_vertices={i for p in faces for i in p.vertices}
-    boundary&=region_vertices
-    uv0=skin.data.uv_layers.active; samples=[];cache={}
-    if uv0:
-        for p in skin.data.polygons:
-            if p.index in selected:continue
-            mat0=skin.data.materials[p.material_index]
-            if not mat0 or not mat0.use_nodes:continue
-            tex0=next((n.image for n in mat0.node_tree.nodes if n.type=="TEX_IMAGE" and n.image),None)
-            if tex0 is None:continue
-            if tex0.name not in cache:
-                iw,ih=tex0.size;buf=np.empty(iw*ih*4,np.float32);tex0.pixels.foreach_get(buf);cache[tex0.name]=buf.reshape(ih,iw,4)
-            arr=cache[tex0.name];ih,iw=arr.shape[:2]
-            for li in p.loop_indices:
-                j=skin.data.loops[li].vertex_index
-                if j not in boundary:continue
-                u0,v0=uv0.data[li].uv
-                col=arr[int(round(np.clip(v0,0,1)*(ih-1))),int(round(np.clip(u0,0,1)*(iw-1))),:3]
-                if np.isfinite(col).all() and float(col.mean())>.035:
-                    th=math.atan2(best[j,0],-best[j,1])%(2*np.pi);samples.append((th,col.copy()))
-    if len(samples)>=8:
-        angles0=np.array([p[0] for p in samples]);colors0=np.array([p[1] for p in samples])
-        diff=np.angle(np.exp(1j*(theta[:,None]-angles0[None,:])))
-        weights=np.exp(-.5*(diff/.18)**2);target_color=(weights@colors0)/np.maximum(weights.sum(axis=1,keepdims=True),1e-8)
-        good=weights.sum(axis=1)>.05
-        target_color[~good]=lin[-1,~good]
-        target_color=ndi.gaussian_filter1d(target_color,2,axis=0,mode="wrap")
-        blend=np.clip((zs-(ztop-.045))/.045,0,1);blend=blend*blend*(3-2*blend)
-        lin=lin*(1-blend[:,None,None])+target_color[None,:,:]*blend[:,None,None]
-    # Clamp abrupt dark lower rows only against measured neighboring skin
-    # color so a shadowed source collar is not reintroduced as skin.
-    med=np.median(lin[H//3:2*H//3],axis=0);floor=.65*med
-    strength=np.clip((ztop-zs)/max(.06,ztop-zbot),0,1)[:,None,None]
-    lin=lin*(1-strength)+np.maximum(lin,floor[None,:,:])*strength
-    rgba=np.concatenate((lin,np.ones((H,W,1))),axis=2).astype(np.float32)
-    im=bpy.data.images.new("Measured cervical atlas",width=W,height=H,alpha=True)
-    im.pixels.foreach_set(rgba.ravel());im.update()
-    im.filepath_raw=str((O/"p398_neck_atlas.png").resolve());im.file_format="PNG";im.save();im.pack()
-    mat=material("Measured cervical skin",tuple(np.median(lin.reshape(-1,3),axis=0)))
-    tex=mat.node_tree.nodes.new("ShaderNodeTexImage");tex.image=im;tex.extension="REPEAT"
-    mat.node_tree.links.new(tex.outputs["Color"],mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
-    mat.node_tree.nodes.active=tex;skin.data.materials.append(mat);mi=len(skin.data.materials)-1
+    # Bake a continuous correction into the existing UV atlas, keeping the
+    # skin material and UV seam locations unchanged. No new material strip.
+    # PNGs are encoded sRGB; avoid writing linear values into byte images.
     uv=skin.data.uv_layers.active
-    for p in faces:
-        p.material_index=mi;ps=best[list(p.vertices)];u=(np.arctan2(ps[:,0],-ps[:,1])%(2*np.pi))/(2*np.pi)
-        if np.ptp(u)>.5:u=np.where(u<.5,u+1,u)
-        for li,x,h in zip(p.loop_indices,u,ps[:,2]):
-            uv.data[li].uv=(float(x),float(np.clip((h-zbot)/max(1e-6,ztop-zbot),0,1)))
+    assert uv,"skin UV absent"
+    skin.data.calc_loop_triangles()
+    atlas_records=[]
+    groups={}
+    for p in skin.data.polygons:
+        mat0=skin.data.materials[p.material_index]
+        if not mat0 or not mat0.use_nodes:continue
+        node=next((q for q in mat0.node_tree.nodes if q.type=="TEX_IMAGE" and q.image),None)
+        if node is not None:groups.setdefault(node.image.name,{"im":node.image,"nodes":{},"faces":set()})
+        else:continue
+        groups[node.image.name]["faces"].add(p.index);groups[node.image.name]["nodes"][mat0.name]=node
+    # Neutral 4K source samples; derive a neck tone from observed skin
+    # and use a smooth height field with a broad upper transition.
+    tex_colors=[];tex_angles=[]
+    for n,v in views.items():
+        path=Path("work/p398_input_restore")/("bald_"+n+"_skin4k.jpg")
+        if not path.is_file():continue
+        q=v["q"];pic=np.asarray(Image.open(path).convert("RGB"));hh,ww=pic.shape[:2]
+        y0=int(np.clip((q["top"]+(1-(low+top)/2)*v["h"])*hh/q["rgb"].shape[0],0,hh-1))
+        x0=int(np.clip(v["cx"]*ww/q["rgb"].shape[1],0,ww-1))
+        yy=max(2,int(hh*.018));xx=max(2,int(ww*.022))
+        roi=pic[max(0,y0-yy):min(hh,y0+yy+1),max(0,x0-xx):min(ww,x0+xx+1)].reshape(-1,3).astype(float)/255
+        valid=(roi[:,0]>roi[:,2]+.035)&(roi.mean(axis=1)>.32)&(roi.mean(axis=1)<.93)
+        if valid.sum()>15:
+            tex_colors.append(np.median(roi[valid],axis=0));tex_angles.append(math.radians(v["a"]))
+    assert len(tex_colors)>=3,"neutral neck texture evidence insufficient"
+    colors=np.array(tex_colors);angs=np.array(tex_angles)
+    neutral=np.median(colors,axis=0)
+    # Normalize lighting variation rather than bake dark shadows back in.
+    colors=.65*neutral+.35*np.clip(colors,neutral-.07,neutral+.07)
+    blend_top=chin+.015
+    def neck_color(pos):
+        angle=np.arctan2(pos[:,0],-pos[:,1])
+        weight=np.exp(3*(np.cos(angle[:,None]-angs[None,:])-1))
+        rgb=(weight@colors)/np.maximum(weight.sum(axis=1,keepdims=True),1e-8)
+        return rgb
+    def mix_weight(pos):
+        # Posterior transition higher than anterior, preserving jaw/lips.
+        front=np.clip(-pos[:,1]/.12,0,1)
+        ztop=blend_top+.045*(1-front)
+        t=np.clip((ztop-pos[:,2])/.085,0,1)
+        return t*t*(3-2*t)
+    for key,rec in groups.items():
+        im=rec["im"];path=Path(bpy.path.abspath(im.filepath_raw))
+        if not path.is_file():
+            path=O/("p398_neck_original_"+str(len(atlas_records))+".png");im.save_render(str(path.resolve()))
+        original=np.asarray(Image.open(path).convert("RGB"),dtype=np.uint8)
+        h,w=original.shape[:2];out=original.copy()
+        occupied=np.zeros((h,w),bool);affected=np.zeros((h,w),bool)
+        count=0
+        for tri in skin.data.loop_triangles:
+            if tri.polygon_index not in rec["faces"]:continue
+            u=np.array([tuple(uv.data[i].uv) for i in tri.loops],float)
+            u[:,0]*=w-1;u[:,1]=(1-u[:,1])*(h-1)
+            lo=np.maximum(0,np.floor(u.min(axis=0)).astype(int));hi=np.minimum([w-1,h-1],np.ceil(u.max(axis=0)).astype(int))
+            if np.any(hi<lo):continue
+            matrix=np.stack((u[1]-u[0],u[2]-u[0]),axis=1)
+            if abs(np.linalg.det(matrix))<1e-8:continue
+            x,y=np.meshgrid(np.arange(lo[0],hi[0]+1),np.arange(lo[1],hi[1]+1));pt=np.stack((x.ravel(),y.ravel()),axis=1)
+            b2=(pt-u[0])@np.linalg.inv(matrix).T
+            bary=np.column_stack((1-b2.sum(axis=1),b2));good=(bary>=-1e-5).all(axis=1)
+            if not good.any():continue
+            pt=pt[good];bary=bary[good];px=pt[:,0];py=pt[:,1];occupied[py,px]=True
+            p0=best[np.array(tri.vertices)];pos=bary@p0
+            mix=mix_weight(pos)
+            active=mix>1e-4
+            if not active.any():continue
+            px=px[active];py=py[active];pos=pos[active];mix=mix[active]
+            base=original[py,px].astype(float)/255.
+            target=neck_color(pos)
+            out[py,px]=np.uint8(np.clip((base*(1-mix[:,None])+target*mix[:,None])*255+.5,0,255))
+            affected[py,px]=True;count+=len(px)
+        assert count>0,"no neck UV pixels baked"
+        # Pad only unoccupied texels around corrected islands.
+        d,idx=ndi.distance_transform_edt(~affected,return_indices=True);pad=(d<=5)&~occupied
+        out[pad]=out[idx[0][pad],idx[1][pad]]
+        path=O/("p398_neck_baked_skin_"+str(len(atlas_records))+".png");Image.fromarray(out).save(path)
+        baked=bpy.data.images.load(str(path.resolve()),check_existing=False);baked.pack()
+        for node in rec["nodes"].values():node.image=baked
+        atlas_records.append({"image":str(path),"corrected_pixels":count,"atlas_size":[w,h]})
+    assert atlas_records,"no skin texture atlas"
     skin.data.update()
-    pics=[]
+    pics=[];seam_errors=[]
     for n,ang in (("front",0),("left",90),("right",270),("back",180)):
-        pics.append((render("p398_neck_final_"+n+".jpg",ang,center=(0,0,.24),zoom=.68),n+" rebuilt neck"))
+        shaded=render("p398_neck_final_"+n+".jpg",ang,center=(0,0,.24),zoom=.68)
+        flat=render("p398_neck_flat_"+n+".png",ang,flat=True,center=(0,0,.24),zoom=.68)
+        pics.append((shaded,n+" rebuilt neck"))
+        rgb=np.asarray(flat.convert("RGB"),float)/255.
+        y=int(round(256+(.24-top)*512/.68))
+        lo=max(2,y-8);hi=min(510,y+8)
+        if hi>lo:
+            # central skin band away from silhouette; adjacent-row color jump.
+            q=rgb[lo:hi,232:280];seam_errors.append(float(np.quantile(np.linalg.norm(np.diff(q,axis=0),axis=2),.90)))
     montage(pics,"p398_neck_final_review.jpg",cols=4,cell=360)
-    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"neck_faces":len(faces),"source_views":source_records,"atlas_size":[W,H],"neck_morph_fade":True,"source_profile_error_before":initial_error,"source_profile_error_after":best_loss,"transition_samples":len(samples),"transition_matched":len(samples)>=8,"passed_proxy":bool(best_loss<=.10 and best_loss<=initial_error and len(source_records)>=3 and len(samples)>=8),"visual_seam_verified":False}
+    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"source_profile_error_before":initial_error,"source_profile_error_after":best_loss,"source_views":len(tex_colors),"atlas_records":atlas_records,"single_existing_uv":True,"flat_render_seam_jump_p90":seam_errors,"passed_proxy":bool(best_loss<=.10 and best_loss<=initial_error and len(seam_errors)==4 and max(seam_errors)<=.16),"visual_seam_verified":False}
     (O/"p398_neck_final_audit.json").write_text(json.dumps(report,indent=2))
     return report
 
@@ -1208,6 +1218,9 @@ def main():
         hair=hair_parts[0]
         A["parts"]["hair"]={"passed":True,"type":"continuous groom surface, overlapping curved locks, exported normal maps from original full portraits","parts":len(hair_parts)}
         A["hair_part_dimensions"]=records
+        bend_parts={n:[g for g in records[n].get("guide_measurements",[]) if "sharp_turns_over_80" in g] for n in records if n.startswith(("ear_cover_","ear_back_"))}
+        A["ear_guide_curvature"]={"parts":{n:{"guides":len(gs),"sharp_turns":sum(g["sharp_turns_over_80"] for g in gs),"max_turn":max((g["max_turn_degrees"] for g in gs),default=0.)} for n,gs in bend_parts.items()},"passed_proxy":bool(len(bend_parts)==4 and all(gs and all(g["sharp_turns_over_80"]==0 for g in gs) for gs in bend_parts.values()))}
+        (O/"p398_ear_guide_curvature.json").write_text(json.dumps(A["ear_guide_curvature"],indent=2));save()
         A["hair_collision"]={"parts":{n:r.get("collision",{}) for n,r in records.items()},"continuous_depth_field":False}
         A["hair_regression"]=p393["regression"](hair_parts,hairdata,views,scene,render,material,montage,O)
         # The groom is constructed against its source boundary, not carved after assembly.

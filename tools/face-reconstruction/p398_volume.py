@@ -358,7 +358,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                     if length<1e-6:continue
                     g*=min(9.,pad-sd[i,k]+.25)/length
                     shift[j]=(ax*g[0]+np.array([0.,0.,-g[1]]))/vv["h"]
-                shift=ndi.gaussian_filter1d(shift,.65,axis=0)
+                shift=ndi.gaussian_filter1d(shift,1.8,axis=0)
                 shift*=np.clip(t/.08,0,1)[:,None]
                 P+=shift
         return P
@@ -374,7 +374,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                 near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
                 if near is not None and float((P[j]-near)@dr)<-.003:continue
                 out[j]=min(out[j],max(.0008,(d[j]-.45)/vv["h"]))
-        return np.minimum(out,ndi.gaussian_filter1d(out,.8))
+        return np.minimum(out,ndi.minimum_filter1d(ndi.gaussian_filter1d(out,1.5),size=3))
     def add(name,guides,mat0=mat,move=False):
         V=[];F=[];UV=[];stats=[];radial=12
         for path,radius in guides:
@@ -385,7 +385,19 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             P=source_constrain_guide(P,rr)
             raw=P.copy();new=clear(P,rr*.55);delta=ndi.gaussian_filter1d(new-raw,1.7,axis=0)
             dn=np.linalg.norm(delta,axis=1);P=raw+delta*np.minimum(1,.025/np.maximum(1e-7,dn))[:,None]
-            P=source_constrain_guide(P,rr);rr=source_safe_radii(P,rr)
+            P=source_constrain_guide(P,rr)
+            if name.startswith(("ear_cover_","ear_back_","braid_")):
+                root0=P[0].copy()
+                for _ in range(4):
+                    Q=ndi.gaussian_filter1d(P,1.3,axis=0,mode="nearest")
+                    Q[0]=root0
+                    P=source_constrain_guide(Q,rr)
+                    P[0]=root0
+                P=ndi.gaussian_filter1d(P,1.1,axis=0,mode="nearest");P[0]=root0
+            rr=source_safe_radii(P,rr)
+            seg=np.diff(P,axis=0);unit=seg/np.maximum(1e-9,np.linalg.norm(seg,axis=1))[:,None]
+            turns=np.degrees(np.arccos(np.clip(np.sum(unit[1:]*unit[:-1],axis=1),-1,1)))
+            bend={"max_turn_degrees":float(turns.max()) if len(turns) else 0.,"sharp_turns_over_80":int((turns[1:-1]>80).sum()),"minimum_radius":float(rr.min())}
             prev=None;off=len(V)
             for i,(p,r) in enumerate(zip(P,rr)):
                 tan=P[min(i+1,len(P)-1)]-P[max(i-1,0)];tan/=max(1e-8,np.linalg.norm(tan))
@@ -401,7 +413,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                         l=(k+1)%radial;f=off+(i-1)*radial+k;g=off+(i-1)*radial+l
                         F.append((f,g,g+radial,f+radial))
             F.extend([tuple(off+k for k in range(radial-1,-1,-1)),tuple(off+(len(P)-1)*radial+k for k in range(radial))])
-            stats.append({"centerline_length":float(np.linalg.norm(np.diff(P,axis=0),axis=1).sum()),"radius":float(radius),"root":P[0].tolist(),"tip":P[-1].tolist()})
+            stats.append({"centerline_length":float(np.linalg.norm(np.diff(P,axis=0),axis=1).sum()),"radius":float(radius),"root":P[0].tolist(),"tip":P[-1].tolist(),**bend})
         assert V and F,name
         ob=mesh("Character_hair_"+name,np.asarray(V),F,mat0)
         bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(ob.data);bm.free()
@@ -856,6 +868,25 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         assert len(xx)>30,(n,label,"regional source missing")
         low,high=np.quantile(yy,[.04,.96]);rows=np.unique(np.round(np.linspace(low,high,48)).astype(int))
         rows=[(int(y),np.flatnonzero(mask[y])) for y in rows if mask[y].sum()>=2]
+        if label=="ear_cover":
+            # Follow one connected source interval per row. Do not hop
+            # from the front to the back of an exposed ear across a gap.
+            runs=[(y,[q for q in np.split(xs,np.flatnonzero(np.diff(xs)>1)+1) if len(q)>=2]) for y,xs in rows]
+            states=[];best=None
+            for y,rr0 in runs:
+                current=[]
+                for run in rr0:
+                    candidates=[]
+                    for cost,seq in states:
+                        yp,rp=seq[-1]
+                        gap=max(0,int(run[0])-int(rp[-1]),int(rp[0])-int(run[-1]))
+                        if 0<y-yp<=max(12,mask.shape[0]//12) and gap<=max(4,(y-yp)*2):
+                            candidates.append((cost+1+.003*len(run)-.03*gap,seq+[(y,run)]))
+                    candidate=max(candidates,key=lambda x:x[0]) if candidates else (1.+.003*len(run),[(y,run)])
+                    current.append(candidate)
+                    if best is None or candidate[0]>best[0]:best=candidate
+                states=current
+            if best is not None and len(best[1])>=6:rows=best[1]
         assert len(rows)>=6,(n,label,"regional mask too short")
         flat=outer.reshape(-1,3);proj=flat@axis;front=(flat-center)@d
         result=[]
@@ -869,7 +900,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             if label=="ear_cover":
                 assert side*d[0]>.9,(n,side,"profile direction mismatch")
             widths=[np.ptp(xs)*hd["scale"]/views[n]["h"] for _,xs in rows]
-            radius=float(np.clip(np.quantile(widths,.65)/(count*.8),.004,.012))
+            radius=float(np.clip(np.quantile(widths,.55)/(count*1.4),.003,.014))
             path=[root]
             for k,(u,z) in enumerate(uv):
                 t=(k+1)/len(uv)
@@ -901,7 +932,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             result.append((p,radius))
         return result,{"source_view":n,"source_mask":label,"pixel_area":int(mask.sum()),"pixel_bounds":list(map(int,bbox(mask))),"observed_rows":len(rows),"depth_inferred":True}
     for side,sgn,n in (("left",-1,"right90"),("right",1,"left90")):
-        for name,view,label,count,fall in (("ear_cover_"+side,n,"ear_cover",18,0.012),("ear_back_"+side,"back","sideburn_"+("right" if side=="left" else "left"),18,.015)):
+        for name,view,label,count,fall in (("ear_cover_"+side,n,"ear_cover",7,0.),("ear_back_"+side,"back","sideburn_"+("right" if side=="left" else "left"),18,.015)):
             guides,measurement=regional_guides(view,label,count,sgn,fall)
             add(name,guides,move=name.startswith("ear_back"));records[name]["independent_source_measurement"]=measurement
     guides,measurement=regional_guides("back","nape",32,0,.008)
