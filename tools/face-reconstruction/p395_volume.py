@@ -162,7 +162,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # from the actual scalp surface (ray intersection), not a convex hull.
     # Hair source affects outer thickness and lower coverage; no hair
     # strand paths are procedurally generated from the head.
-    N=144;R=58;theta=np.linspace(-math.pi/2,3*math.pi/2,N,endpoint=False)
+    N_mesh=144;measurement_factor=10;N=N_mesh*measurement_factor;R=58;theta=np.linspace(-math.pi/2,3*math.pi/2,N,endpoint=False)
     inner=np.empty((R,N,3));outer=np.empty_like(inner);edge=[];thickness=np.empty((R,N));hits=0
     def edgez(th):
         facing=-math.sin(th)
@@ -195,22 +195,28 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             thickness[i,j]=ext
             outer[i,j]=p+normal*ext
     # Smooth thickness only, not the measured attachment surface.
-    sm=ndi.gaussian_filter(thickness,(1.2,1.8),mode=("nearest","wrap"))
+    sm=ndi.gaussian_filter(thickness,(1.2,1.8*measurement_factor),mode=("nearest","wrap"))
     # Bulk follows the measured source envelope; keep the liner thinner near
     # the hairline so it does not appear as a single thick cap.
     tgrid=np.linspace(0,1,R)[:,None];sm=.009+(sm-.009)*(1-.55*tgrid**4)
     # Local source luminance variation is a small relief cue, not a new
     # measured depth. Sample the front/side/back images by facing azimuth.
     relief=np.zeros((R,N));validrel=np.zeros((R,N),bool)
+    bands={}
+    for n,hd in data.items():
+        lum=hd["rgb"].astype(float).mean(axis=2);bands[n]=ndi.gaussian_filter(lum,1.2)-ndi.gaussian_filter(lum,4.0)
     for j,th in enumerate(theta):
-        d=np.array([math.cos(th),math.sin(th),0.]);n=max(data,key=lambda k:float(direction(k)[1]@d));hd=data[n]
-        lum=hd["rgb"].astype(float).mean(axis=2);band=ndi.gaussian_filter(lum,1.2)-ndi.gaussian_filter(lum,4.0)
+        d=np.array([math.cos(th),math.sin(th),0.]);n=max(data,key=lambda k:float(direction(k)[1]@d));hd=data[n];band=bands[n]
         for i in range(R):
             x,y=proj(n,outer[i,j]);xx=int(round(x));yy=int(round(y))
             if 0<=yy<band.shape[0] and 0<=xx<band.shape[1] and hd["clean_mask"][yy,xx]:relief[i,j]=float(np.clip(band[yy,xx]/255,-.15,.15))*.035;validrel[i,j]=True
-    sm+=ndi.gaussian_filter(relief,(.8,.8),mode=("nearest","wrap"))*np.sin(np.pi*tgrid)**.5
+    sm+=ndi.gaussian_filter(relief,(.8,.8*measurement_factor),mode=("nearest","wrap"))*np.sin(np.pi*tgrid)**.5
     delta=outer-inner;delta/=np.maximum(np.linalg.norm(delta,axis=2,keepdims=True),1e-8)
     outer=inner+delta*np.maximum(.005,sm-.0015)[:,:,None]
+    # Preserve mobile mesh size: dense observations influence the smoothed
+    # thickness/relief field, then export at the original topology density.
+    measured_samples=R*N;dense_circumference=inner[-1].tolist()
+    inner=inner[:,::measurement_factor].copy();outer=outer[:,::measurement_factor].copy();sm=sm[:,::measurement_factor].copy();N=N_mesh
     # Close the top and lower rim with quads; no horizontal shelf.
     V=np.concatenate((outer.reshape(-1,3),inner.reshape(-1,3)))
     F=[];uvs=[];size=R*N
@@ -237,8 +243,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             uv.data[li].uv=(u,1-i/(R-1))
     parts.append(ob);movable[ob.name]=False
     crown_tree=BVHTree.FromPolygons([Vector(v) for v in outer.reshape(-1,3)],[tuple(f) for f in F if all(i<size for i in f)],all_triangles=False)
-    records["crown"]={"outer_thickness_min_max":[float(sm.min()),float(sm.max())],"method":"actual full scalp ray surface inner liner; source-supported outer volume","ray_hits":hits,"samples":R*N,"hairline_heights":{"front":front_edge,"side":side_edge,"nape":rear_edge},"collision":scan(V),"inner_clearance":.0015}
-    (O/"p394_scalp_surface.json").write_text(json.dumps({"anchors":{"forehead":forehead,"eye":eyez,"ear":earz,"chin":chin,"front_edge":front_edge,"side_edge":side_edge,"nape":rear_edge},"circumference_xyz":inner[-1].tolist(),"surface_samples":R*N,"actual_hit_count":hits,"nape_is_inferred":True},indent=2))
+    records["crown"]={"outer_thickness_min_max":[float(sm.min()),float(sm.max())],"method":"actual full scalp ray surface inner liner; source-supported outer volume","ray_hits":hits,"samples":measured_samples,"baseline_samples":R*N,"measurement_factor":measurement_factor,"mesh_samples":R*N,"hairline_heights":{"front":front_edge,"side":side_edge,"nape":rear_edge},"collision":scan(V),"inner_clearance":.0015}
+    (O/"p394_scalp_surface.json").write_text(json.dumps({"anchors":{"forehead":forehead,"eye":eyez,"ear":earz,"chin":chin,"front_edge":front_edge,"side_edge":side_edge,"nape":rear_edge},"circumference_xyz":dense_circumference,"surface_samples":measured_samples,"baseline_samples":R*N,"measurement_factor":measurement_factor,"mesh_samples":R*N,"actual_hit_count":hits,"nape_is_inferred":True},indent=2))
     # Independent relief contours are curved through the full head surface.
     # Each pixel-space cross section has a real ray-measured depth. Below
     # the attachment band the free locks extend smoothly from their roots.
@@ -257,14 +263,14 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         if name.startswith("side_lock"):top=max(top,side_edge+.025)
         if name.startswith("braid"):top=max(top,side_edge+.075);bot=max(bot,side_edge-.07)
         assert top>bot+.008,(name,box)
-        G=65;W=65;us=np.linspace(lo,hi,W);zs=np.linspace(top,bot,G)
+        G=65;W=(65-1)*measurement_factor+1;us=np.linspace(lo,hi,W);zs=np.linspace(top,bot,G)
         depths=np.full((G,W),np.nan);actual=np.zeros((G,W),bool)
         for iy,z in enumerate(zs):
             for ix,u in enumerate(us):
                 p,_=surface(axis,d,float(u),float(z))
                 if p is not None:depths[iy,ix]=float(p@d);actual[iy,ix]=True
         assert actual.any(),name+" has no attachment surface in registered projection"
-        indices=ndi.distance_transform_edt(~actual,return_distances=False,return_indices=True)
+        indices=ndi.distance_transform_edt(~actual,sampling=(1.0,1.0/measurement_factor),return_distances=False,return_indices=True)
         filled=depths[indices[0],indices[1]]
         # All roots follow the measured surface. For long hanging regions,
         # continue the root field along a smooth free curve, but keep actual
@@ -272,7 +278,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         # Fringe and braid remain curved for the entire attached length.
         fraction=.96 if attached_all else (.58 if name=="fringe" else .32)
         anchor=max(3,min(G-2,int(fraction*(G-1))))
-        root_field=ndi.gaussian_filter(filled,(1.0,1.0))
+        root_field=ndi.gaussian_filter(filled,(1.0,1.0*measurement_factor))
         field=root_field.copy()
         for iy in range(anchor+1,G):
             t=(iy-anchor)/max(1,G-1-anchor)
@@ -295,7 +301,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                         field[iy,ix]=max(field[iy,ix],float(p@d)-.002)
         field=np.where(exists,np.maximum(field,collision),field)
         # Smooth variation but never fall below the collision surface.
-        field=ndi.gaussian_filter(field,.75)
+        field=ndi.gaussian_filter(field,(.75,.75*measurement_factor))
         field=np.where(exists,np.maximum(field,collision),field)
         # Liner and hair parts overlap slightly at attachment, but no
         # inward motion through skin. Preserve the source shape in UV.
@@ -319,7 +325,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                     iy=int(round(t[j]*(G-1)));ix=int(round(u[j]*(W-1)))
                     residual[iy,ix]=max(residual[iy,ix],min(.025,(-signed+.0015)/facing));num+=1
             if not num:break
-            correction=ndi.maximum_filter(residual,size=5);correction=ndi.gaussian_filter(correction,.9)
+            correction=ndi.maximum_filter(residual,size=(5,4*measurement_factor+1));correction=ndi.gaussian_filter(correction,(.9,.9*measurement_factor))
             field+=correction;dv=ndi.map_coordinates(correction,[t*(G-1),u*(W-1)],order=1,mode="nearest")
             V+=dv[:,None]*d
             trials.append({"iteration":it+1,"violating_samples":num,"max_field_adjustment":float(correction.max())})
@@ -327,7 +333,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         rootstats=scan(roots) if len(roots) else {"count":0,"p50_distance":None}
         mat=texture(name,rgb,m,O,material);ob=obj_from(name,V,F,np.stack((u,1-t),axis=1),mat,mesh)
         parts.append(ob);movable[ob.name]=move
-        records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"surface_hits":int(actual.sum()),"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
+        records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
     panel("fringe","front",region(data,views,"front",.06,0,.94,.53),.022,move=False,attached_all=True)
     panel("sideburn_left","front",region(data,views,"front",0,.26,.33,1),.009)
     panel("sideburn_right","front",region(data,views,"front",.67,.26,1,1),.009)
