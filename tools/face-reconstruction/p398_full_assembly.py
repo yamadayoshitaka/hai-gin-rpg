@@ -329,9 +329,9 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
     assert ids,"welded neck region missing"
     E=np.array([tuple(e.vertices) for e in skin.data.edges],int)
     a=np.r_[E[:,0],E[:,1]];b=np.r_[E[:,1],E[:,0]];deg=np.maximum(1,np.bincount(a,minlength=len(V)))[:,None]
-    top=min(chin-.035,seam+.065)
+    top=min(chin-.015,seam+.14)
     low=float(V[list(ids),2].min());z=V[:,2]
-    weight=np.clip((top-z)/.045,0,1)*np.clip((z-low)/.022,0,1);weight=weight*weight*(3-2*weight)
+    weight=np.clip((top-z)/.05,0,1)*np.clip((z-low)/.010,0,1);weight=weight*weight*(3-2*weight)
     region=weight>.15
     def avg(P):
         out=np.zeros_like(P);np.add.at(out,a,P[b]);return out/deg
@@ -367,7 +367,7 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
     # Dedicated cylindrical neck UV island. Sample each source's observed
     # interior neck skin, not a stretched face texture. Blend across the
     # measured viewing directions and regularize only sub-native detail.
-    faces=[p for p in skin.data.polygons if all(best[i,2]<=top for i in p.vertices) and any(i in ids for i in p.vertices)]
+    faces=[p for p in skin.data.polygons if float(best[list(p.vertices),2].mean())<=top]
     assert faces,"neck texture region empty"
     ztop=max(best[i,2] for p in faces for i in p.vertices);zbot=min(best[i,2] for p in faces for i in p.vertices)
     H=256;W=512;zs=np.linspace(zbot,ztop,H);theta=np.linspace(0,2*np.pi,W,endpoint=False)
@@ -394,6 +394,45 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
     srgb=np.clip(accum/total[:,:,None],0,1)
     srgb=ndi.gaussian_filter(srgb,(2,3,0),mode=("nearest","wrap","nearest"))
     lin=np.where(srgb<=.04045,srgb/12.92,((srgb+.055)/1.055)**2.4)
+    # Match the original adjacent skin material at the upper seam. Sample
+    # existing UVs only at the transition, not the damaged lower-neck atlas.
+    selected={p.index for p in faces};boundary=set()
+    for p in skin.data.polygons:
+        if p.index not in selected:boundary.update(p.vertices)
+    region_vertices={i for p in faces for i in p.vertices}
+    boundary&=region_vertices
+    uv0=skin.data.uv_layers.active; samples=[];cache={}
+    if uv0:
+        for p in skin.data.polygons:
+            if p.index in selected:continue
+            mat0=skin.data.materials[p.material_index]
+            if not mat0 or not mat0.use_nodes:continue
+            tex0=next((n.image for n in mat0.node_tree.nodes if n.type=="TEX_IMAGE" and n.image),None)
+            if tex0 is None:continue
+            if tex0.name not in cache:
+                iw,ih=tex0.size;buf=np.empty(iw*ih*4,np.float32);tex0.pixels.foreach_get(buf);cache[tex0.name]=buf.reshape(ih,iw,4)
+            arr=cache[tex0.name];ih,iw=arr.shape[:2]
+            for li in p.loop_indices:
+                j=skin.data.loops[li].vertex_index
+                if j not in boundary:continue
+                u0,v0=uv0.data[li].uv
+                col=arr[int(round(np.clip(v0,0,1)*(ih-1))),int(round(np.clip(u0,0,1)*(iw-1))),:3]
+                if np.isfinite(col).all() and float(col.mean())>.035:
+                    th=math.atan2(best[j,0],-best[j,1])%(2*np.pi);samples.append((th,col.copy()))
+    if len(samples)>=8:
+        angles0=np.array([p[0] for p in samples]);colors0=np.array([p[1] for p in samples])
+        diff=np.angle(np.exp(1j*(theta[:,None]-angles0[None,:])))
+        weights=np.exp(-.5*(diff/.18)**2);target_color=(weights@colors0)/np.maximum(weights.sum(axis=1,keepdims=True),1e-8)
+        good=weights.sum(axis=1)>.05
+        target_color[~good]=lin[-1,~good]
+        target_color=ndi.gaussian_filter1d(target_color,2,axis=0,mode="wrap")
+        blend=np.clip((zs-(ztop-.045))/.045,0,1);blend=blend*blend*(3-2*blend)
+        lin=lin*(1-blend[:,None,None])+target_color[None,:,:]*blend[:,None,None]
+    # Clamp abrupt dark lower rows only against measured neighboring skin
+    # color so a shadowed source collar is not reintroduced as skin.
+    med=np.median(lin[H//3:2*H//3],axis=0);floor=.65*med
+    strength=np.clip((ztop-zs)/max(.06,ztop-zbot),0,1)[:,None,None]
+    lin=lin*(1-strength)+np.maximum(lin,floor[None,:,:])*strength
     rgba=np.concatenate((lin,np.ones((H,W,1))),axis=2).astype(np.float32)
     im=bpy.data.images.new("Measured cervical atlas",width=W,height=H,alpha=True)
     im.pixels.foreach_set(rgba.ravel());im.update()
@@ -413,9 +452,55 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
     for n,ang in (("front",0),("left",90),("right",270),("back",180)):
         pics.append((render("p398_neck_final_"+n+".jpg",ang,center=(0,0,.24),zoom=.68),n+" rebuilt neck"))
     montage(pics,"p398_neck_final_review.jpg",cols=4,cell=360)
-    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"neck_faces":len(faces),"source_views":source_records,"atlas_size":[W,H],"morph_delta_preserved":True,"passed_proxy":bool(besterr<=before and len(source_records)>=3),"visual_seam_verified":False}
+    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"neck_faces":len(faces),"source_views":source_records,"atlas_size":[W,H],"morph_delta_preserved":True,"transition_samples":len(samples),"transition_matched":len(samples)>=8,"passed_proxy":bool(besterr<=before and len(source_records)>=3 and len(samples)>=8),"visual_seam_verified":False}
     (O/"p398_neck_final_audit.json").write_text(json.dumps(report,indent=2))
     return report
+
+
+def build_inner_lip_surface(headV,headF,edge_count,band,morphs,side_of_lip,slit_mid,oldmat,uvdata,loopids,mats,mesh,O):
+    # Reconstruct the missing mucosal return surface from the actual
+    # retained cut boundary. The upper/lower edges remain separate in A-I-U-E-O.
+    boundary_edges={k for k,e in edge_count.items() if e[0]>0 and e[1]>0}
+    ids=sorted({i for e in boundary_edges for i in e});idx={j:i for i,j in enumerate(ids)}
+    assert len(ids)>=6,"oral rim topology missing"
+    V=np.asarray(headV)[ids].copy();sign=np.asarray(side_of_lip)[ids]
+    # The inner edge returns slightly behind the visible lip edge. It is
+    # not a separate face covering the mouth or an oral visibility toggle.
+    offset=np.zeros_like(V);offset[:,1]=.0035;offset[:,2]=-sign*.0017
+    vertices=np.concatenate((V,V+offset));faces=[];uvs=[];material_ids=[]
+    for j,face in enumerate(headF):
+        if band[j]:continue
+        for k,u in enumerate(face):
+            v=face[(k+1)%len(face)]
+            if tuple(sorted((u,v))) not in boundary_edges:continue
+            i0,i1=idx[u],idx[v];faces.append((i1,i0,i0+len(ids),i1+len(ids)))
+            material_ids.append(mats[j])
+            if uvdata:
+                a=uvdata[loopids[j][k]];b=uvdata[loopids[j][(k+1)%len(face)]]
+                uvs.append((b,a,a,b))
+    assert faces,"no retained oral boundary faces"
+    ob=mesh("Character_lip_inner_rim",vertices,faces)
+    for m in oldmat:ob.data.materials.append(m)
+    uv=ob.data.uv_layers.new(name="Lip return source UV") if uvdata else None
+    for j,p in enumerate(ob.data.polygons):
+        p.material_index=material_ids[j]
+        if uv:
+            for i,xy in zip(p.loop_indices,uvs[j]):uv.data[i].uv=xy
+    ob.shape_key_add(name="Basis")
+    for name,disp in morphs.items():
+        D=np.asarray(disp)[ids];outer=V+D;inner=V+offset+D
+        if name=="M":
+            # A true shared contact curve across both inner rims. The
+            # small overlap addresses discrete edge tessellation; the
+            # outer lips retain the measured target and the oral cavity
+            # remains present in all poses.
+            inner[:,2]=slit_mid(outer[:,0])-sign*.0025
+            inner[:,1]=outer[:,1]+.0015
+        kb=ob.shape_key_add(name=name)
+        for i,p in enumerate(np.concatenate((outer,inner))):kb.data[i].co=Vector(p)
+    rec={"boundary_vertices":len(ids),"rim_faces":len(faces),"upper_vertices":int((sign>0).sum()),"lower_vertices":int((sign<0).sum()),"source_uv_preserved":bool(uv),"closure_from_geometry":True}
+    (O/"p398_inner_lip_audit.json").write_text(json.dumps(rec,indent=2))
+    return rec
 
 def main():
     fast=os.environ.get("P392_MODE","FAST")=="FAST"
@@ -908,6 +993,7 @@ def main():
     A["patch_assy"]={"original_faces":len(headF),"intentional_oral_slit_removed_faces":removed,"assigned_faces":int(sum(v["faces"] for v in A["parts"].values() if "faces" in v)),"shared_vertex_checks":shared,"neutral_max_gap":gap,"morph_max_gap":morphgap,"passed":bool(gap<1e-6 and morphgap<1e-6 and shared>0 and sum(v["faces"] for v in A["parts"].values() if "faces" in v)+removed==len(headF))}
     A["actions"]=action_records;stage("independent_skin_patches")
     A["continuous_skin"]=fix["weld_skin"](pieces,neck,morphs,mesh,O);save()
+    A["inner_lip_surface"]=build_inner_lip_surface(headV,headF,edge_count,band,morphs,side_of_lip,slit_mid,oldmat,uvdata,loopids,mats,mesh,O);save()
     skin=bpy.data.objects["Character_skin_continuous"]
     A["neck_surface"]=rebuild_neck_surface(skin,views,float(base["head_neck"]["seam_z"]),float(target[152,1]),render,material,montage,O);save()
     # Inner mouth, teeth and tongue are inferred from native lip aperture,
@@ -981,6 +1067,7 @@ def main():
         A["hair_collision"]={"parts":{n:r.get("collision",{}) for n,r in records.items()},"continuous_depth_field":False}
         A["hair_regression"]=p393["regression"](hair_parts,hairdata,views,scene,render,material,montage,O)
         A["ear_part_fit"]=p393["fit_observed_ear_boundaries"](hair_parts,views,O);save()
+        A["ear_topology"]=p393["conform_measured_ear_topology"](hair_parts,views,O);save()
         hair_rig,hair_chains=p393["rig"](hair_parts,movable,scene)
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
         A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains);save()

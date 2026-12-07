@@ -787,7 +787,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         result=[]
         for j in range(count):
             frac=(j+.5)/count
-            uv=np.array([coord(n,float(np.quantile(xs,frac)),y) for y,xs in rows])
+            uv=np.array([coord(n,float(xs[min(len(xs)-1,int(frac*len(xs)))]),y) for y,xs in rows])
             uv=ndi.gaussian_filter1d(uv,1.5,axis=0)
             cost=((proj-uv[0,0])/.045)**2+((flat[:,2]-uv[0,1])/.055)**2+np.where(front>0,0,100)
             if side:cost+=np.where(side*flat[:,0]>.09,0,10000)
@@ -1190,6 +1190,51 @@ def fit_observed_ear_boundaries(parts,views,O):
         result[n]=rec
     (O/"p398_ear_part_fit.json").write_text(json.dumps(result,indent=2))
     return result
+
+
+def conform_measured_ear_topology(parts,views,O):
+    # The regional guide solver already fits measured masks. Resolve any
+    # residual topology outside those masks using source pixels and actual
+    # depth, not an arbitrary ear-exposure target. Keep raw masks/audit.
+    evidence=json.loads((O/"p398_ear_source_audit.json").read_text())
+    skin=bpy.data.objects["Character_skin_continuous"]
+    st=BVHTree.FromPolygons([skin.matrix_world@x.co for x in skin.data.vertices],[tuple(x.vertices) for x in skin.data.polygons],all_triangles=False)
+    report={}
+    for n,angle in (("left90",90),("right90",270)):
+        if not evidence.get(n,{}).get("reliable"):continue
+        vv=views[n];aa=math.radians(angle);ax=np.array([math.cos(aa),math.sin(aa),0.]);dr=np.array([math.sin(aa),-math.cos(aa),0.])
+        observed=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L"))>0
+        samples=[]
+        for y,x in np.argwhere(observed):
+            for dx,dy in ((0.,0.),(-.3,0.),(.3,0.),(0.,-.3),(0.,.3)):
+                u=(x+dx-vv["cx"])/vv["h"];z=1-(y+dy-vv["q"]["top"])/vv["h"]
+                origin=Vector(ax*u+dr*3+np.array([0.,0.,z]))
+                hit,_,_,depth=st.ray_cast(origin,Vector(-dr),6)
+                if hit is not None:samples.append((origin,depth))
+        result={}
+        for ob in parts:
+            original=len(ob.data.polygons);removed=0
+            for iteration in range(4):
+                if not len(ob.data.polygons):break
+                bt=BVHTree.FromPolygons([ob.matrix_world@x.co for x in ob.data.vertices],[tuple(x.vertices) for x in ob.data.polygons],all_triangles=False)
+                invalid=set()
+                for origin,depth in samples:
+                    hit,_,idx,d=bt.ray_cast(origin,Vector(-dr),max(.001,depth-.001))
+                    if hit is not None and idx is not None:invalid.add(idx)
+                if not invalid:break
+                # Don't discard an entire strand/part or unobserved areas.
+                if len(invalid)>=len(ob.data.polygons)*.85:break
+                bm=bmesh.new();bm.from_mesh(ob.data);bm.faces.ensure_lookup_table()
+                bmesh.ops.delete(bm,geom=[bm.faces[i] for i in sorted(invalid)],context="FACES_ONLY")
+                loose=[x for x in bm.verts if not x.link_faces]
+                if loose:bmesh.ops.delete(bm,geom=loose,context="VERTS")
+                bm.normal_update();bm.to_mesh(ob.data);bm.free();ob.data.update()
+                removed+=len(invalid)
+            result[ob.name]={"source_contradicting_faces_clipped":removed,"faces_before":original,"faces_after":len(ob.data.polygons),"source_samples":len(samples)}
+            assert len(ob.data.polygons)>0,(n,ob.name,"source-constrained hair part empty")
+        report[n]=result
+    (O/"p398_ear_topology_audit.json").write_text(json.dumps(report,indent=2))
+    return report
 
 def rig(parts,movable,scene):
     arm=bpy.data.armatures.new("P393 independent hair rig");rig=bpy.data.objects.new("Character_hair_rig",arm);scene.collection.objects.link(rig)

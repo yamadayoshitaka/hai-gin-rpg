@@ -223,6 +223,7 @@ jobs:
             work/p386/p398_ear_*.png
             work/p386/p398_speech_*.jpg
             work/p386/p398_speech_*.json
+            work/p386/p398_inner_lip_audit.json
             work/p386/viseme_mapping.json
             work/p386/p398_neck_audit.json
             work/p386/p399_feature_measurements.json
