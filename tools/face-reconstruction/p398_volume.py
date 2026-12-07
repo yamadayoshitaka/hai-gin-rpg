@@ -263,7 +263,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # Upper crown height is independently measured from each registered
     # crown mask instead of using the bald apex as finished hair height.
     caps=[source_dims[n]["crown"]["world_bounds"][3] for n in data if "crown" in source_dims[n]]
-    lift=float(np.clip(np.median(caps)-ztop,.025,.105))
+    crown_height_lift=float(np.clip(np.median(caps)-ztop,.025,.105))
     # Actual ears have a local outward spike. Use smooth scalp radius
     # from adjacent azimuths so the hair cover never becomes a grey ear.
     earz=float(np.mean(lm3[[234,454],2]))
@@ -314,7 +314,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     mirrored=outer[:,mirror].copy();mirrored[:,:,0]*=-1
     outer=.72*outer+.28*mirrored
     topfade=(1-np.linspace(0,1,R)[:,None])**2
-    outer[:,:,2]+=lift*topfade
+    outer[:,:,2]+=crown_height_lift*topfade
     # Measure source silhouette support at 13 radial depth samples in
     # near-tangent registered views. Do not use frontal face pixels to
     # inflate the entire surface. Missing depth stays explicitly inferred.
@@ -387,7 +387,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     crownmat.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].default_value=.50
     attach_normal(crownmat,height,"p398_crown")
     V=outer.reshape(-1,3).tolist();uvs=[(j/N,1-i/(R-1)) for i in range(R) for j in range(N)]
-    pole=len(V);V.append((apex+np.array([0,0,lift+.008])).tolist());uvs.append((.5,1.))
+    pole=len(V);V.append((apex+np.array([0,0,crown_height_lift+.008])).tolist());uvs.append((.5,1.))
     F=[]
     for j in range(N):
         k=(j+1)%N;F.append((pole,k,j))
@@ -419,8 +419,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             ri=tgrid*(R-1);ci=((theta_grid+math.pi/2)%(2*np.pi))/(2*np.pi)*N
             p=np.stack([ndi.map_coordinates(outer[:,:,k],[ri,ci],order=1,mode="grid-wrap") for k in range(3)],axis=2)
             nn=np.stack([ndi.map_coordinates(normalgrid[:,:,k],[ri,ci],order=1,mode="grid-wrap") for k in range(3)],axis=2)
-            lift=(.0004+.0028*(1-qgrid*qgrid)**2)*np.sin(np.pi*tgrid)**.55
-            p+=nn*lift[:,:,None]
+            ribbon_lift=(.0004+.0028*(1-qgrid*qgrid)**2)*np.sin(np.pi*tgrid)**.55
+            p+=nn*ribbon_lift[:,:,None]
             off=len(vs);vs.extend(p.reshape(-1,3).tolist());uvs2.extend(np.stack(((qgrid+1)/2,1-tgrid),axis=2).reshape(-1,2).tolist())
             for i in range(L-1):
                 for k in range(K-1):
@@ -436,6 +436,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # 3. Track one connected visible run per row and pin its root onto
     # the scalp. A gap is not crossed by a guide. Front hair depth comes
     # from the growth surface, not a distant fallback plane.
+    assert np.ndim(crown_height_lift)==0, "crown height must be scalar before lock measurement"
     def mask_guides(n,label,count,mode):
         m=np.asarray(Image.open(ROOT/(n+"_"+label+".png")).convert("L"))>127
         m&=~data[n]["face_exclusion"]
@@ -448,7 +449,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         half=float(np.quantile(abs(headV[:,0]),.985))
         # Reviewed tips are explicitly measured down to the original
         # source cell bottom. No previous arbitrary short cutoff.
-        m&=(Z<ztop+lift+.035)&(Z>(eye-.29 if isfringe else chin-.60))&(abs(U)<half+.11)
+        m&=(Z<ztop+crown_height_lift+.035)&(Z>(eye-.29 if isfringe else chin-.60))&(abs(U)<half+.11)
         if isfringe:m&=(sgn*U>-.025)
         else:m&=(sgn*U>half*.52)
         # Search ALL connected components, retaining local overlap between
@@ -641,7 +642,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             hit,_,_,dist=growth_tree.find_nearest(Vector(g["root"]))
             if hit is not None:ds.append(float(dist))
         rootgaps[name]={"max_gap":max(ds) if ds else None,"mean_gap":float(np.mean(ds)) if ds else None}
-    (O/"p394_scalp_surface.json").write_text(json.dumps({"method":"continuous ray sampled scalp domain before bundles","root_guide_groups":6,"head_top":ztop,"no_independent_hair_source":True,"hairline_z":boundary.tolist(),"azimuth_samples":N,"vertical_samples":R,"hairline_samples_per_azimuth":120,"radial_depth_trials":32,"crown_lift_from_source":lift,"surface_projection_coverage":float(np.mean(weight>.01)),"source_supported_fraction":float(np.mean(observed)),"apex_closed":True,"root_gaps":rootgaps},indent=2))
+    (O/"p394_scalp_surface.json").write_text(json.dumps({"method":"continuous ray sampled scalp domain before bundles","root_guide_groups":6,"head_top":ztop,"no_independent_hair_source":True,"hairline_z":boundary.tolist(),"azimuth_samples":N,"vertical_samples":R,"hairline_samples_per_azimuth":120,"radial_depth_trials":32,"crown_lift_from_source":crown_height_lift,"surface_projection_coverage":float(np.mean(weight>.01)),"source_supported_fraction":float(np.mean(observed)),"apex_closed":True,"root_gaps":rootgaps},indent=2))
     (O/"p394_surface_parts.json").write_text(json.dumps(records,indent=2))
     return parts,movable,records
 def fit_face(head,neck,target,seam,O):
