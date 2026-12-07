@@ -63,8 +63,8 @@ def finalize_animation(scene,morphs,hair_rig,hair_chains):
                         b.rotation_euler=(0,0,s*float(hair_rig.get("safe_sway_by_part",{}).get(part,0.))*(.035+.025*i));b.keyframe_insert(data_path="rotation_euler",frame=f)
             frame+=14
     scene.frame_start=1;scene.frame_end=frame;scene.frame_set(1)
-    A["animation"]={"fps":fps,"clips":clips,"format":"shape keys and preview timeline","voice_sync":"runtime viseme names and timing metadata only; no audio alignment executed"}
-    (O/"viseme_mapping.json").write_text(json.dumps({"visemes":{n:clips[n] for n in "AIUEO" if n in clips},"runtime":"set morph weights from voice phoneme timestamps; no audio provided"},indent=2))
+    A["animation"]={"fps":fps,"clips":clips,"format":"shape keys and preview timeline","voice_sync":"VOICEVOX phoneme-time runtime contract; no actual dialogue audio alignment executed in this run"}
+    (O/"viseme_mapping.json").write_text(json.dumps({"visemes":{n:clips[n] for n in "AIUEOM" if n in clips},"emotion_corrections":{n:"speech_fix_"+n for n in morphs if "speech_fix_"+n in morphs},"runtime":"audio clock drives normalized vowel and closure M; apply speech_fix_emotion at emotion weight; no audio provided"},indent=2))
     export("complete_candidate_INCOMPLETE")
     stage("animations_exported")
 
@@ -249,6 +249,59 @@ def ear_render_quality(hair_parts,views,scene,render,material,montage,O):
     report={"views":result,"passed_proxy":len(result)==2 and all(x["passed"] for x in result.values()),"verified_anatomy":False}
     (O/"p398_ear_render_audit.json").write_text(json.dumps(report,indent=2))
     if items:montage(items,"p398_ear_overlap_review.jpg",cols=2,cell=420)
+    return report
+
+
+def speech_pose_review(skin,scene,render,material,montage,O,morphs):
+    anim=[ob for ob in scene.objects if ob.type=="MESH" and ob.data.shape_keys]
+    def setpose(weights):
+        for ob in anim:
+            for k in list(ob.data.shape_keys.key_blocks)[1:]:k.value=float(weights.get(k.name,0.))
+        bpy.context.view_layer.update()
+    edges=np.array([tuple(e.vertices) for e in skin.data.edges]);V=np.array([tuple(v.co) for v in skin.data.vertices])
+    L=np.linalg.norm(V[edges[:,0]]-V[edges[:,1]],axis=1)
+    low=(V[edges,2].mean(axis=1)<.57)&(L>1e-5)
+    def strain():
+        dg=bpy.context.evaluated_depsgraph_get();ev=skin.evaluated_get(dg);me=ev.to_mesh()
+        try:
+            P=np.array([tuple(v.co) for v in me.vertices]);T=np.linalg.norm(P[edges[:,0]]-P[edges[:,1]],axis=1)
+            q=np.abs(np.log(np.maximum(T[low],1e-6)/L[low]))
+            return {"jaw_edge_log_strain_p95":float(np.quantile(q,.95)) if len(q) else None,"jaw_edge_log_strain_max":float(q.max()) if len(q) else None}
+        finally:ev.to_mesh_clear()
+    white=material("Speech oral diagnostic",(1,1,1));black=material("Speech exterior diagnostic",(0,0,0))
+    def aperture(tag):
+        stored={};old=tuple(scene.world.color)
+        try:
+            for ob in scene.objects:
+                if ob.type!="MESH" or ob.hide_render:continue
+                stored[ob.name]=list(ob.data.materials)
+                for j in range(len(ob.data.materials)):ob.data.materials[j]=white if ob.name.startswith(("Character_oral_","Character_teeth_","Character_tongue")) else black
+            scene.world.color=(0,0,0)
+            pic=render("p398_speech_"+tag+"_mask.png",0,kind="MATERIAL",flat=True)
+            return int((np.asarray(pic.convert("RGB")).max(axis=2)>127).sum())
+        finally:
+            scene.world.color=old
+            for name,ms in stored.items():
+                for j,m in enumerate(ms):bpy.data.objects[name].data.materials[j]=m
+    result={};pics=[]
+    assert all(n in morphs for n in "AIUEOM"),"missing speech morph"
+    setpose({"M":1});neutral=aperture("neutral_M")
+    for emo in ("joy","anger","sadness","fun"):
+        if emo not in morphs or "speech_fix_"+emo not in morphs:
+            result[emo]={"passed":False,"reason":"missing emotion/correction"};continue
+        rows={}
+        for ph in "AIUEOM":
+            setpose({emo:1,"speech_fix_"+emo:1,ph:1})
+            q=strain();rows[ph]=q
+            if ph in ("A","M"):
+                pics.append((render("p398_speech_"+emo+"_"+ph+".jpg",0,center=(0,-.02,.60),zoom=.86),emo+" + "+ph))
+                q["visible_oral_pixels"]=aperture(emo+"_"+ph)
+        closed=rows["M"]["visible_oral_pixels"];opened=rows["A"]["visible_oral_pixels"]
+        result[emo]={"poses":rows,"passed":bool(closed<=neutral+5 and opened>closed+5 and all(x["jaw_edge_log_strain_p95"] is not None and x["jaw_edge_log_strain_p95"]<=.25 for x in rows.values()))}
+    setpose({})
+    report={"neutral_closed_oral_pixels":neutral,"emotions":result,"passed_proxy":len(result)==4 and all(q["passed"] for q in result.values()),"audio_sync_tested":False,"visual_jaw_quality_verified":False}
+    (O/"p398_speech_audit.json").write_text(json.dumps(report,indent=2))
+    if pics:montage(pics,"p398_speech_review.jpg",cols=4,cell=360)
     return report
 
 def main():
@@ -655,7 +708,30 @@ def main():
     eyeweight=np.clip(np.linalg.norm(morphs["blink"],axis=1)/.015,0,1)
     for n in ("joy","anger","sadness","fun","A","I","U","E","O"):
         if n in morphs:morphs["blink_fix_"+n]=-morphs[n]*eyeweight[:,None]
+    # Speech override cancels the oral/jaw component of EVERY emotion,
+    # while retaining brow, eye, and upper cheek identity. Generate the
+    # same correction on the continuous source mesh before splitting.
     p391["close_mouth"](headV,morphs,slit_boundary,midx,half,slit_mid,mouth_y)
+    lippts=lm3[groups["mouth"]]
+    dd=cKDTree(lippts).query(headV)[0]
+    oral_weight=np.clip((.115-dd)/.075,0,1)
+    jawdist=cKDTree(lm3[[152,172,136,150,149,176,148,377,400,378,379,365,397]]).query(headV)[0]
+    jawweight=np.clip((.085-jawdist)/.05,0,1)
+    # Restrict speech override to lower face; preserve expression above it.
+    lower=np.clip((float(np.mean(lm3[[33,133,263,362],2]))-.025-headV[:,2])/.08,0,1)
+    speech_weight=np.maximum(oral_weight,jawweight)*lower
+    speech_weight=speech_weight*speech_weight*(3-2*speech_weight)
+    speech_weight[np.asarray(slit_boundary,int)]=1.
+    cervical=np.clip((headV[:,2]-float(base["head_neck"]["seam_z"]))/.10,0,1)
+    speech_weight*=cervical*cervical*(3-2*cervical)
+    for emo in ("joy","anger","sadness","fun","surprise","confusion","shy","resolve"):
+        if emo not in morphs:continue
+        morphs["speech_fix_"+emo]=-morphs[emo]*speech_weight[:,None]
+        morphs["close_"+emo]=morphs["speech_fix_"+emo].copy()
+    # Smooth jaw displacement across its boundary on the welded topology,
+    # retaining measured lip edge and zero displacement at the neck seam.
+    A["speech_morph_contract"]={"emotion_keys":[n for n in actions if "speech_fix_"+n in morphs],"vowels":list("AIUEO"),"closure":"M","runtime":"emotion + speech_fix_emotion + normalized visemes; M fills nonvowel/rest weight","audio_alignment_verified":False}
+    save()
     oldmat=list(head.data.materials);uv=head.data.uv_layers.active
     uvdata=[tuple(x.uv) for x in uv.data] if uv else None
     mats=[p.material_index for p in head.data.polygons]
@@ -780,6 +856,7 @@ def main():
         A["parts"]["hair"]={"passed":False,"reason":str(exc)};A["errors"].append("hair: "+str(exc));save();traceback.print_exc()
     assert hair is not None and hair_parts and A["parts"]["hair"]["passed"],"hair assembly failed"
     if fast:
+        A["speech_quality"]=speech_pose_review(skin,scene,render,material,montage,O,morphs);save()
         finalize_animation(scene,morphs,hair_rig,hair_chains)
         A["status"]="candidate_unverified";A["final_tests"]="hair_review_only_full_face_tests_not_run";A["quality_pass"]=False;save();return
     # Actual source comparison and render montage. Hair uses Workbench

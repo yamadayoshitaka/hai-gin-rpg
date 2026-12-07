@@ -170,6 +170,39 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         yy,xx=np.indices((H,W),dtype=float);px=(xx-hd["offset"][0])/(hd["scale"]*4);py=(yy-hd["offset"][1])/(hd["scale"]*4)
         valid=(px>=0)&(px<raw.shape[1]-1)&(py>=0)&(py<raw.shape[0]-1)
         aligned=np.stack([ndi.map_coordinates(raw[:,:,k],[py,px],order=1,mode="nearest") for k in range(3)],axis=2)
+        # Native structural registration: compare gradients of the
+        # approximate pinna search region with the original hairy image.
+        # A weak or ambiguous peak must remain unverified.
+        def gradients(im):
+            gy,gx=np.gradient(ndi.gaussian_filter(im.mean(axis=2),.7))
+            return gx,gy
+        gx,gy=gradients(rgb);ax0,ay0=gradients(aligned)
+        mag=np.hypot(gx,gy);edge=ndi.binary_erosion(roi)&(mag>=np.quantile(mag[roi],.50))
+        ey,ex=np.where(edge)
+        if len(ex)<12:ey,ex=np.where(roi)
+        g0=np.r_[gx[ey,ex],gy[ey,ex]];norm0=np.linalg.norm(g0)
+        cx0=float(ex.mean());cy0=float(ey.mean());span=max(3,int(round(vv["h"]*.12)))
+        trials=[]
+        for ss in (.85,.925,1.,1.075,1.15):
+            X0=cx0+(ex-cx0)*ss;Y0=cy0+(ey-cy0)*ss
+            for dx in range(-span,span+1):
+                for dy in range(-span,span+1):
+                    X=X0+dx;Y=Y0+dy
+                    if np.any((X<1)|(X>W-2)|(Y<1)|(Y>H-2)):continue
+                    g=np.r_[ndi.map_coordinates(ax0,[Y,X],order=1),ndi.map_coordinates(ay0,[Y,X],order=1)]
+                    corr=float(g@g0/max(1e-6,np.linalg.norm(g)*norm0))
+                    trials.append((corr-.015*(abs(dx)+abs(dy))/span-.05*abs(ss-1),corr,ss,dx,dy))
+        trials.sort(reverse=True)
+        score,corr,ss,dx,dy=trials[0] if trials else (0.,0.,1.,0,0)
+        others=[q[0] for q in trials if abs(q[3]-dx)+abs(q[4]-dy)>=max(3,span*.45)]
+        margin=float(score-max(others)) if others else 0.
+        local_ok=bool(corr>=.42 and margin>=.025 and len(ex)>=12 and abs(dx)<span and abs(dy)<span)
+        alignment={"correlation":corr,"peak_margin":margin,"shift_native_px":[dx,dy],"scale":ss,"accepted":local_ok}
+        if local_ok:
+            X=cx0+(xx-cx0)*ss+dx;Y=cy0+(yy-cy0)*ss+dy
+            px=(X-hd["offset"][0])/(hd["scale"]*4);py=(Y-hd["offset"][1])/(hd["scale"]*4)
+            valid=(px>=0)&(px<raw.shape[1]-1)&(py>=0)&(py<raw.shape[0]-1)
+            aligned=np.stack([ndi.map_coordinates(raw[:,:,k],[py,px],order=1,mode="nearest") for k in range(3)],axis=2)
         # Learn skin and hair chromaticity from this character/view. The
         # paired bald ear is skin evidence; the interior crown is hair.
         crown=np.asarray(Image.open(ROOT/(n+"_crown.png")).convert("L"))>127
@@ -191,11 +224,11 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         exposed=candidate&(dist_skin+.65<dist_hair)&(dist_skin<3.0)
         covered=candidate&(dist_hair+.65<dist_skin)&(dist_hair<3.0)
         # Source registration based on crown only is not independent ear evidence.
-        registered=hd.get("registration_method")=="matching face landmarks"
+        registered=local_ok or hd.get("registration_method")=="matching face landmarks"
         decided=exposed|covered;fraction=float(decided.sum()/max(1,roi.sum()))
         reliable=bool(registered and fraction>=.65 and roi.sum()>=20)
         ear_data[n]={"roi":roi,"exposed":exposed,"covered":covered,"reliable":reliable,"side":side}
-        known=int(decided.sum());ear_report[n]={"status":"measured_proxy" if reliable else "insufficient_source_evidence","reliable":reliable,"side":side,"native_ear_search_pixels":int(roi.sum()),"native_visible_skin_pixels":int(exposed.sum()),"native_hair_pixels":int(covered.sum()),"native_undecided_pixels":int(roi.sum()-known),"decided_fraction":fraction,"source_visible_fraction_of_decided":float(exposed.sum()/max(1,known)),"registration":hd.get("registration_method"),"anatomical_region_is_approximate":True,"native_ear_bbox":list(bbox(roi)),"source_bald_skin_palette":sc.tolist(),"source_hair_palette":hc.tolist()}
+        known=int(decided.sum());ear_report[n]={"status":"measured_proxy" if reliable else "insufficient_source_evidence","reliable":reliable,"side":side,"native_ear_search_pixels":int(roi.sum()),"native_visible_skin_pixels":int(exposed.sum()),"native_hair_pixels":int(covered.sum()),"native_undecided_pixels":int(roi.sum()-known),"decided_fraction":fraction,"source_visible_fraction_of_decided":float(exposed.sum()/max(1,known)),"registration":hd.get("registration_method"),"local_registration":alignment,"anatomical_region_is_approximate":True,"native_ear_bbox":list(bbox(roi)),"source_bald_skin_palette":sc.tolist(),"source_hair_palette":hc.tolist()}
         rgb8=np.uint8(np.clip(aligned,0,255));overlay=rgb8.copy()
         overlay[roi&~decided]=[235,175,45];overlay[exposed]=[65,225,135];overlay[covered]=[220,70,115]
         ear_pics.extend([(Image.fromarray(rgb.astype(np.uint8)),n+" native bald"),(Image.fromarray(rgb8),n+" aligned hairy"),(Image.fromarray(overlay),n+" green skin / pink hair / amber uncertain")])
@@ -206,6 +239,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         if reliable:
             hy,hx=np.indices(hd["mask"].shape,dtype=float)
             bx=hx*hd["scale"]+hd["offset"][0];by=hy*hd["scale"]+hd["offset"][1]
+            if local_ok:
+                bx=cx0+(bx-cx0-dx)/ss;by=cy0+(by-cy0-dy)/ss
             protect=ndi.map_coordinates(exposed.astype(float),[by,bx],order=0,mode="constant",cval=0)>.5
             hd["ear_exposure_mask"]=protect
             hd["clean_mask"]&=~protect;hd["mask"]&=~protect
@@ -1040,7 +1075,7 @@ def rig(parts,movable,scene):
             # Rear crown is scalp-attached over most of its length.
             # Keep that region rigid; allow only the distal posterior edge
             # to move, with lower leverage than genuinely hanging locks.
-            pin=.78 if o.name.endswith("_rear_base") else .28
+            pin=.78 if o.name.endswith("_rear_base") else (.46 if "_ear_back_" in o.name else .28)
             t=float(np.clip((t-pin)/(1-pin),0,1));t=t*t*(3-2*t)*3
             if o.name.endswith("_rear_base"):t*=.42
             i=min(2,int(t));f=t-i;groups[i].add([v.index],1-f,"REPLACE");groups[i+1].add([v.index],f,"REPLACE")
