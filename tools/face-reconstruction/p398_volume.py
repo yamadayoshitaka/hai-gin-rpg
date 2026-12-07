@@ -335,6 +335,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         good=np.r_[True,np.diff(d)>1e-6];p=p[good];d=d[good];assert len(d)>=2
         t=d/d[-1];tt=np.linspace(0,1,steps);return PchipInterpolator(t,p,axis=0)(tt)
     ear_fields={n:(ndi.distance_transform_edt(~ed["exposed"])-ndi.distance_transform_edt(ed["exposed"]),ndi.distance_transform_edt(ed["exposed"],return_indices=True)[1]) for n,ed in ear_data.items() if ed["reliable"] and ed["exposed"].any()}
+    ear_gradients={n:np.gradient(sd.astype(float)) for n,(sd,_) in ear_fields.items()}
     def source_constrain_guide(P,rr):
         # Fit the entire swept radius before generating mesh faces.
         # Boundary follows the actual source: visible ear skin only.
@@ -342,16 +343,16 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         for _ in range(4):
             for n,(sd,idx) in ear_fields.items():
                 ax,dr=axis_for(n);vv=views[n];uv=native_project(n,P)
-                gy,gx=np.gradient(sd.astype(float))
+                gy,gx=ear_gradients[n]
                 shift=np.zeros_like(P)
                 for j,(u,y) in enumerate(uv):
                     i,k=int(round(y)),int(round(u))
                     if not (1<=i<sd.shape[0]-1 and 1<=k<sd.shape[1]-1):continue
                     if (P[j]-center)@dr<=.025:continue
-                    near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
-                    if near is not None and float((P[j]-near)@dr)<-.003:continue
                     pad=float(rr[j]*vv["h"])+.65
                     if sd[i,k]>=pad:continue
+                    near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
+                    if near is not None and float((P[j]-near)@dr)<-.003:continue
                     g=np.array([gx[i,k],gy[i,k]]);length=np.linalg.norm(g)
                     if length<1e-6:
                         g=np.array([idx[1,i,k]-u,idx[0,i,k]-y]);length=np.linalg.norm(g)
@@ -1242,7 +1243,10 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
                 o.data.materials[i]=white if o in parts and not o.name.endswith("_ribbon") else black
         scene.world.color=(0,0,0)
         masks,scores=measure("before");initial=dict(scores);initial_masks=dict(masks)
+        source_fields={n:np.gradient(ndi.gaussian_filter(ndi.distance_transform_edt(~ref)-ndi.distance_transform_edt(ref),1.1)) for n,ref in expected.items()}
+        source_distances={n:ndi.distance_transform_edt(~ref)-ndi.distance_transform_edt(ref) for n,ref in expected.items()}
         for attempt in range(4):
+            edge_fields={n:ndi.distance_transform_edt(got)-ndi.distance_transform_edt(~got) for n,got in masks.items()}
             backup={o:np.array([tuple(v.co) for v in o.data.vertices]) for o in movable}
             changed=0
             for o,V in backup.items():
@@ -1254,10 +1258,10 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
                     px=256+(V@axis)*512/1.24;py=256+(.5-V[:,2])*512/1.24
                     # Signed distance to source boundary; only move visible
                     # silhouette-near excess vertices, never internal roots.
-                    sd=ndi.distance_transform_edt(~ref)-ndi.distance_transform_edt(ref)
-                    gy,gx=np.gradient(ndi.gaussian_filter(sd,1.1));coords=[py,px]
+                    sd=source_distances[n]
+                    gy,gx=source_fields[n];coords=[py,px]
                     err=ndi.map_coordinates(sd,coords,order=1,mode="nearest")
-                    edge=ndi.distance_transform_edt(got)-ndi.distance_transform_edt(~got)
+                    edge=edge_fields[n]
                     on=abs(ndi.map_coordinates(edge,coords,order=1,mode="nearest"))<3.5
                     w=on&(abs(err)>1.2)&(abs(err)<36)&(px>=1)&(px<511)&(py>=1)&(py<511)
                     dx=ndi.map_coordinates(gx,coords,order=1,mode="nearest");dy=ndi.map_coordinates(gy,coords,order=1,mode="nearest")

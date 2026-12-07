@@ -70,7 +70,7 @@ jobs:
     env:
       FACE_SHEET: ${{ matrix.sheet }}
       CHARACTER_ID: ${{ matrix.character }}
-      P392_MODE: ${{ inputs.quality_mode || 'FAST' }}
+      P392_MODE: ${{ inputs.quality_mode || 'FULL' }}
       LIBGL_ALWAYS_SOFTWARE: '1'
       OPENBLAS_NUM_THREADS: '2'
       OMP_NUM_THREADS: '2'
@@ -189,7 +189,7 @@ jobs:
               assert (p/"p398_modular_review.jpg").stat().st_size>0
               assert (p/"p398_modular_hair_audit.json").stat().st_size>0
               print("FAST modular candidate exported; clearance proxy:",a["modular_hair"]["passed_proxy"])
-              gates={"hair":a["modular_hair"]["passed_proxy"],"ear":a["ear_coverage"]["passed_proxy"],"speech":a.get("speech_quality",{}).get("passed_proxy",False),"neck":a.get("neck_surface",{}).get("passed_proxy",False),"frontal_hairline":a.get("frontal_hairline",{}).get("passed_proxy",False),"groom_components":a.get("groom_components",{}).get("passed_proxy",False),"ear_guide_curvature":a.get("ear_guide_curvature",{}).get("passed_proxy",False)}
+              gates={"hair":a["modular_hair"]["passed_proxy"],"ear":a["ear_coverage"]["passed_proxy"],"speech":a.get("speech_quality",{}).get("passed_proxy",False),"neck":a.get("neck_surface",{}).get("passed_proxy",False),"frontal_hairline":a.get("frontal_hairline",{}).get("passed_proxy",False),"groom_components":a.get("groom_components",{}).get("passed_proxy",False),"ear_guide_curvature":a.get("ear_guide_curvature",{}).get("passed_proxy",False),"ear_geometry":a.get("ear_geometry",{}).get("passed_proxy",False),"ear_texture":a.get("ear_texture",{}).get("passed_proxy",False)}
               print("independent quality gates:",gates)
               assert all(gates.values()),gates
               raise SystemExit(0)
@@ -201,7 +201,7 @@ jobs:
           assert all(a["checks"].values()),"output generated, final quality approval incomplete"
           PY
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.preflight.outcome == 'success' && steps.ai.outcome == 'success' && env.P392_MODE == 'FAST' }}
+        if: ${{ always() && steps.preflight.outcome == 'success' && steps.ai.outcome == 'success' && (env.P392_MODE == 'FAST' || env.P392_MODE == 'FULL') }}
         with:
           name: p398-${{ matrix.character }}-GLB
           path: |

@@ -2,7 +2,7 @@
 All geometry creation, mesh splitting, UV and shape-key work executes in Blender.
 Source evidence, inferred geometry and failed checks remain distinct.
 """
-import bpy,bmesh,math,os,json,runpy,traceback,subprocess,tempfile
+import bpy,bmesh,math,os,json,runpy,traceback,subprocess,tempfile,time
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageOps
@@ -14,7 +14,11 @@ O=Path("work/p386");O.mkdir(parents=True,exist_ok=True)
 P=Path("work/p379");N=Path("work/p360/native")
 A={"revision":"P398","status":"failure","releaseApproved":False,"quality_pass":False,"parts":{},"stages":{},"errors":[]}
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
-def stage(name):A["stages"][name]="done";save()
+_started=time.monotonic();_previous_stage=_started
+def stage(name):
+    global _previous_stage
+    now=time.monotonic();A.setdefault("stage_timing_seconds",{})[name]=round(now-_previous_stage,3);A["elapsed_seconds"]=round(now-_started,3);_previous_stage=now
+    A["stages"][name]="done";save()
 def material(name,col):
     m=bpy.data.materials.new(name);m.diffuse_color=(*col,1);m.use_nodes=True
     p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*col,1);p.inputs["Roughness"].default_value=.65
@@ -694,7 +698,7 @@ def main():
         scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.render.image_settings.file_format="PNG" if name.endswith(".png") else "JPEG";scene.render.image_settings.quality=95
         output=(O/name).resolve()
         with tempfile.TemporaryDirectory() as td:
-            cp=Path(td)/"view.blend";bpy.ops.wm.save_as_mainfile(filepath=str(cp),copy=True,compress=True)
+            rt=time.monotonic();cp=Path(td)/"view.blend";bpy.ops.wm.save_as_mainfile(filepath=str(cp),copy=True,compress=False)
             env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE="1",LP_NUM_THREADS="2",OMP_NUM_THREADS="2",MESA_SHADER_CACHE_DISABLE="true")
             expr="import bpy;bpy.context.scene.render.filepath="+repr(str(output))+";bpy.ops.render.render(write_still=True)"
             for i in range(3):
@@ -704,6 +708,7 @@ def main():
                     (O/(Path(name).stem+"_render.log")).write_bytes(r.stdout)
                     if r.returncode==0 and output.is_file():
                         with Image.open(output) as im:im.verify()
+                        A.setdefault("render_timing_seconds",{})[name]=round(time.monotonic()-rt,3)
                         return Image.open(output).copy()
                 except Exception as exc:print("retry",exc,flush=True)
         raise RuntimeError("render failed: "+name)
@@ -890,6 +895,8 @@ def main():
     montage(npre+nafter,"p398_neck_review.jpg",cols=3,cell=420)
     A["posterior_neck"]={"stations":240,"z_range":[zlo,zhi],"source_posterior":want.tolist(),"initial_profile":c1.tolist(),"excess_before":eb,"excess_after":best,"selected_strength":chosen,"both_rims_same_mapping":True,"render_comparison_saved":True}
     (O/"p398_neck_audit.json").write_text(json.dumps(A["posterior_neck"],indent=2));save()
+    earfix=runpy.run_path("tools/face-reconstruction/p398_ear_repair.py")
+    A["ear_geometry"]=earfix["repair_geometry"](head,target,O);save()
     headV=vertices(head);headF=[tuple(p.vertices) for p in head.data.polygons]
     tree=BVHTree.FromPolygons([Vector(x) for x in headV],headF,all_triangles=False)
     lm3=[];hitflags=[]
@@ -1157,6 +1164,7 @@ def main():
     A["inner_lip_surface"]=build_inner_lip_surface(headV,headF,edge_count,band,morphs,side_of_lip,slit_mid,oldmat,uvdata,loopids,mats,mesh,O);save()
     skin=bpy.data.objects["Character_skin_continuous"]
     A["neck_surface"]=rebuild_neck_surface(skin,views,float(base["head_neck"]["seam_z"]),float(target[152,1]),render,material,montage,O);save()
+    A["ear_texture"]=earfix["repair_texture"](skin,views,render,montage,O);save()
     # Inner mouth, teeth and tongue are inferred from native lip aperture,
     # not a second painted mouth over the original face.
     lipc=lm3[[13,14]].mean(axis=0);mouthw=float(abs(target[291,0]-target[61,0]));mouthh=max(.008,float(abs(target[14,1]-target[13,1])))
@@ -1248,6 +1256,30 @@ def main():
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
         A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views);save()
         A["ear_coverage"]=ear_render_quality(hair_parts,views,scene,render,material,montage,O);save()
+        # Final overlap failure: allow one bounded mesh regression, preserving
+        # all parts. Verify actual renders and collision/sway again, rollback
+        # if the measured score or clearance gets worse.
+        if not A["ear_coverage"]["passed_proxy"]:
+            before=A["ear_coverage"];old_hair=A["modular_hair"]
+            backup={ob.name:np.array([tuple(x.co) for x in ob.data.vertices]) for ob in hair_parts}
+            def ear_score(rec):return min((x.get("agreement_on_observed_pixels",0.) for x in rec["views"].values()),default=0.)
+            p393["fit_observed_ear_boundaries"](hair_parts,views,O)
+            trial=ear_render_quality(hair_parts,views,scene,render,material,montage,O)
+            accepted=False
+            if ear_score(trial)>ear_score(before):
+                check=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views)
+                trial=ear_render_quality(hair_parts,views,scene,render,material,montage,O)
+                accepted=bool(check["passed_proxy"] and ear_score(trial)>ear_score(before) and all(trial["views"][n].get("agreement_on_observed_pixels",0.)>=x.get("agreement_on_observed_pixels",0.)-.002 for n,x in before["views"].items()))
+            if accepted:
+                A["ear_coverage"]=trial;A["modular_hair"]=check
+            else:
+                for ob in hair_parts:
+                    for x,p in zip(ob.data.vertices,backup[ob.name]):x.co=Vector(p)
+                    ob.data.update()
+                A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views)
+                A["ear_coverage"]=ear_render_quality(hair_parts,views,scene,render,material,montage,O)
+            A["final_ear_regression"]={"before":ear_score(before),"trial":ear_score(trial),"retained":ear_score(A["ear_coverage"]),"accepted":accepted}
+            save()
         A["frontal_hairline"]=frontal_hairline_quality(hair_parts,hairdata,views,lm3,scene,render,material,montage,O);save()
         A["hair_source_evidence"]={"explicit_hair_only":False,"original_full_portraits_only":True,"observed_azimuth_fraction":0.0}
         A["hair_stage_regression"]={}
@@ -1256,8 +1288,8 @@ def main():
     except Exception as exc:
         A["parts"]["hair"]={"passed":False,"reason":str(exc)};A["errors"].append("hair: "+str(exc));save();traceback.print_exc()
     assert hair is not None and hair_parts and A["parts"]["hair"]["passed"],"hair assembly failed"
+    A["speech_quality"]=speech_pose_review(skin,scene,render,material,montage,O,morphs);save()
     if fast:
-        A["speech_quality"]=speech_pose_review(skin,scene,render,material,montage,O,morphs);save()
         finalize_animation(scene,morphs,hair_rig,hair_chains)
         A["status"]="candidate_unverified";A["final_tests"]="hair_review_only_full_face_tests_not_run";A["quality_pass"]=False;save();return
     # Actual source comparison and render montage. Hair uses Workbench
@@ -1461,6 +1493,10 @@ def main():
     A["status"]="review_only";A["quality_pass"]=False
     A["checks"]={"explicit_hair_input":bool(A.get("hair_source_evidence",{}).get("explicit_hair_only")),"hairline_observed":A.get("hair_source_evidence",{}).get("observed_azimuth_fraction",0)>=.95,"all_bald_iou_90":all(v["iou"]>=.90 for v in metrics.values()),"patch_assy":A["patch_assy"]["passed"],"all_required_morphs":all(action_records.get(n,{}).get("passed",False) for n in actions),"all_patch_regions":all(A["parts"].get(n,{}).get("passed",False) for n in list(region_ids)+["ear_L","ear_R"]),"hair_generated":bool(A["parts"].get("hair",{}).get("passed",False)),"hair_bone_chains":bool(hair_chains),"hair_sway_proxy":hair_rig is not None and float(hair_rig.get("safe_sway_amplitude_proxy",0.))>0,"hair_regression_nonregression":len(A.get("hair_stage_regression",{}))==8 and all(not d["accepted"] or d["trial"]>d["local_mask_proxy_before"] for d in A["hair_stage_regression"].values()),"eye_aperture_90":all(v["visible_iou"]>=.90 for v in eye_metrics.values()),"mouth_aperture_90":len(mouthmetrics)==5 and all(v["visible_mouth_iou"]>=.90 for v in mouthmetrics.values()),"oral_slit":A["oral_slit"]["passed"],"neck_width_10pct":all(d["neck_mean_width_error"] is not None and d["neck_mean_width_error"]<=.10 for d in metrics.values()),"skin_color_nonregression":A["skin_color"]["after_mae"]<=A["skin_color"]["before_mae"]+.005,"hair_mask_proxy_90":len(hair_measure)>=3 and all(d["visible_mask_iou_proxy"]>=.90 for d in hair_measure.values()),"identity_approved":False,"oral_collision_verified":False,"hair_strand_quality_verified":False}
     A["checks"]["blink_both_render_closed"]=A.get("blink_metrics",{}).get("blink",{}).get("remaining_ratio",1.)<=.05
+    A["checks"]["ear_geometry_intersection_clear"]=A["ear_geometry"]["passed_proxy"]
+    A["checks"]["ear_texture_projection"]=A["ear_texture"]["passed_proxy"]
+    A["checks"]["ear_coverage_90"]=A["ear_coverage"]["passed_proxy"]
+    A["checks"]["speech_closure"]=A["speech_quality"]["passed_proxy"]
     A["checks"]["continuous_skin_visual_verified"]=False
     A["checks"]["hair360_observed_90"]=A.get("hair360",{}).get("all_observed_90",False)
     A["checks"]["hair_collision_proxy_clear"]=A.get("hair_collision",{}).get("after",{}).get("penetrating_vertices_proxy",-1)==0
