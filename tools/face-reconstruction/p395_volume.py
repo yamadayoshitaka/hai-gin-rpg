@@ -58,7 +58,34 @@ def texture(name,rgb,m,O,material):
             k=ndi.distance_transform_edt(bad,return_distances=False,return_indices=True);arr=arr[k[0],k[1]]
     size=2048 if focused or name=="scalp_liner" else 1024
     im=Image.fromarray(np.uint8(np.clip(arr,0,255))).resize((size,size),Image.Resampling.LANCZOS)
-    if focused:im=im.filter(ImageFilter.UnsharpMask(radius=1.2,percent=45,threshold=3))
+    if not ornament:
+        # Common calibrated hair chroma from a clean source strand crop,
+        # not the baked pink/dark shadow of a projected side panel.
+        detail=np.array(Image.open(ROOT/"strand_texture.png").convert("RGB"),float)
+        dr,dg,db=detail.transpose(2,0,1)
+        good=(dr>dg)&(dg>=db*.95)&(dr-dg<48)&(dg>85)&(dg<245)
+        assert good.sum()>20,"insufficient hair palette evidence"
+        pal=np.median(detail[good],axis=0)
+        lo,hi=np.quantile(detail[good].mean(axis=1),[.12,.92])
+        a=np.asarray(im,dtype=np.float32);lum=a.mean(axis=2)
+        # Remove low-frequency baked shading, preserve source strand relief.
+        low=np.array(Image.fromarray(np.uint8(np.clip(lum,0,255))).resize((64,64),Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(radius=3)).resize((size,size),Image.Resampling.BILINEAR),dtype=np.float32)
+        lum=np.clip(.45*lum+.55*(lum-low+float(pal.mean())),lo-12,hi+12)
+        # Fine longitudinal fiber shading: derived amplitude from source
+        # high-frequency detail; procedural phase is explicitly inferred.
+        rng=np.random.default_rng(395)
+        u=np.arange(size,dtype=np.float32)[None,:]/size;v=np.arange(size,dtype=np.float32)[:,None]/size
+        count=120 if name=="scalp_liner" else (64 if focused else 75)
+        phase=2*np.pi*(count*u+.22*np.sin(v*5+u*8)+.12*np.sin(v*11))
+        fiber=(np.sin(phase)*.65+np.sin(phase*1.91+.7)*.35)
+        amp=float(np.clip(np.std(detail[good].mean(axis=1))*.20,2.5,8.))
+        lum+=amp*fiber
+        # Constrain RGB differences to the observed hair palette rather than
+        # simply desaturating the visible red patch. Ribbon stays untouched.
+        chroma=pal-pal.mean()
+        out=lum[:,:,None]+chroma[None,None,:]
+        im=Image.fromarray(np.uint8(np.clip(out,0,255)))
+    if focused:im=im.filter(ImageFilter.UnsharpMask(radius=1.2,percent=35,threshold=3))
     p=O/("p393_tex_"+name+".png");im.save(p)
     mat=material("P393 isolated "+name,(.65,.49,.39));nodes=mat.node_tree.nodes;bs=nodes.get("Principled BSDF")
     tx=nodes.new("ShaderNodeTexImage");tx.image=bpy.data.images.load(str(p.resolve()),check_existing=False);tx.image.pack();tx.interpolation="Linear";tx.extension="EXTEND";nodes.active=tx
@@ -344,6 +371,16 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     sm+=ndi.gaussian_filter(relief,(.8,.8*measurement_factor),mode=("nearest","wrap"))*np.sin(np.pi*tgrid)**.5
     delta=outer-inner;delta/=np.maximum(np.linalg.norm(delta,axis=2,keepdims=True),1e-8)
     outer=inner+delta*np.maximum(.0007,sm-.0015)[:,:,None]
+    # Suppress ray-switch ridges at the cranial pole and above the ears.
+    # Smooth only the exposed surface, preserve its measured overall size.
+    rawouter=outer.copy()
+    for c in range(3):
+        smoothed=ndi.gaussian_filter(outer[:,:,c],(1.5,2.5*measurement_factor),mode=("nearest","wrap"))
+        w=(.45+.35*(1-tgrid))*(1-.65*tgrid**4)
+        outer[:,:,c]=outer[:,:,c]*(1-w)+smoothed*w
+    # Keep surface outside the scalp attachment after smoothing.
+    along=np.sum((outer-inner)*delta,axis=2)
+    outer+=delta*np.maximum(.0007-along,0)[:,:,None]
     # Preserve mobile mesh size: dense observations influence the smoothed
     # thickness/relief field, then export at the original topology density.
     measured_samples=R*N;dense_circumference=inner[-1].tolist()
@@ -357,24 +394,39 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             for j in range(N):
                 k=(j+1)%N;f=(off+i*N+j,off+i*N+k,off+(i+1)*N+k,off+(i+1)*N+j)
                 F.append(f if layer==0 else f[::-1])
-        F.append(tuple(off+j for j in (range(N-1,-1,-1) if layer==0 else range(N))))
+        # Top ring is closed below with explicit nondegenerate pole fans.
     for j in range(N):
         k=(j+1)%N;i=(R-1)*N
         F.append((i+j,i+k,size+i+k,size+i+j))
+    # Explicit centered pole triangles replace the nonplanar n-gons that
+    # produced spike fans and collapsed UVs in the top-down viewer.
+    poleids=[]
+    for layer,ring in ((0,outer[0]),(1,inner[0])):
+        center0=ring.mean(axis=0);center0[2]=max(float(ring[:,2].max()),float(ztop+(.009 if layer==0 else .001)))
+        idx=len(V);V=np.vstack((V,center0));poleids.append(idx)
+        for j in range(N):
+            k=(j+1)%N
+            f=(idx,j,k) if layer==0 else (idx,size+k,size+j)
+            F.append(f)
     # Source strand crop, with each longitudinal section of UV running
     # crown-to-hairline. No ribbon/background pixels enter this material.
     cr,cm=clean(Image.open(ROOT/"strand_texture.png").convert("RGBA"))
     mat=texture("scalp_liner",cr,cm,O,material)
     ob=mesh("Character_hair_crown",V,F,mat);normals(ob);uv=ob.data.uv_layers.new(name="Scalp longitudinal UV")
     for p in ob.data.polygons:
-        js=[ob.data.loops[li].vertex_index%size%N for li in p.loop_indices];seam=max(js)-min(js)>N/2
-        for li,j in zip(p.loop_indices,js):
-            v=ob.data.loops[li].vertex_index%size;i=v//N;u=(j+N if seam and j<N/2 else j)/N
-            # Repeat only inside same clean texture.
-            uv.data[li].uv=(u,1-i/(R-1))
+        ids=[ob.data.loops[li].vertex_index for li in p.loop_indices]
+        js=[idx%size%N for idx in ids if idx not in poleids];seam=max(js)-min(js)>N/2
+        us=[(j+N if seam and j<N/2 else j)/N for j in js]
+        for li,idx in zip(p.loop_indices,ids):
+            if idx in poleids:uv.data[li].uv=(sum(us)/len(us),1.)
+            else:
+                v=idx%size;i=v//N;j=v%N;u=(j+N if seam and j<N/2 else j)/N
+                uv.data[li].uv=(u,1-i/(R-1))
     parts.append(ob);movable[ob.name]=False
-    crown_tree=BVHTree.FromPolygons([Vector(v) for v in outer.reshape(-1,3)],[tuple(f) for f in F if all(i<size for i in f)],all_triangles=False)
-    records["crown"]={"outer_thickness_min_max":[float(sm.min()),float(sm.max())],"method":"actual full scalp ray surface inner liner; source-supported outer volume","ray_hits":hits,"samples":measured_samples,"baseline_samples":R*N,"measurement_factor":measurement_factor,"mesh_samples":R*N,"hairline_heights":{"front":front_edge,"side":side_edge,"nape":rear_edge},"collision":scan(V),"inner_clearance":.0015}
+    cv=list(outer.reshape(-1,3))+[V[poleids[0]]]
+    cf=[tuple(size if i==poleids[0] else i for i in f) for f in F if all(i<size or i==poleids[0] for i in f)]
+    crown_tree=BVHTree.FromPolygons([Vector(v) for v in cv],cf,all_triangles=False)
+    records["crown"]={"pole_fan_rebuilt":True,"outer_surface_smoothed":True,"outer_thickness_min_max":[float(sm.min()),float(sm.max())],"method":"actual full scalp ray surface inner liner; source-supported outer volume","ray_hits":hits,"samples":measured_samples,"baseline_samples":R*N,"measurement_factor":measurement_factor,"mesh_samples":R*N,"hairline_heights":{"front":front_edge,"side":side_edge,"nape":rear_edge},"collision":scan(V),"inner_clearance":.0015}
     (O/"p394_scalp_surface.json").write_text(json.dumps({"anchors":{"forehead":forehead,"eye":eyez,"ear":earz,"chin":chin,"front_edge":front_edge,"side_edge":side_edge,"nape":rear_edge},"circumference_xyz":dense_circumference,"surface_samples":measured_samples,"baseline_samples":R*N,"measurement_factor":measurement_factor,"mesh_samples":R*N,"actual_hit_count":hits,"nape_is_inferred":True,"boundary_method":"registered crown mask continuity and lateral scalp ear guards; hidden roots inferred","ear_upper_surface_proxy":ear_heights,"boundary_z":boundary.tolist(),"source_supported_fraction":float(np.mean(supported)),"rim_thickness":.0007},indent=2))
     # Independent relief contours are curved through the full head surface.
     # Each pixel-space cross section has a real ray-measured depth. Below
