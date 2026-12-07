@@ -1,0 +1,118 @@
+name: P398 resume saved FULL inspection
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Previous P398 run ID containing full-review checkpoint and completed mouth tests
+        required: true
+        type: string
+      character:
+        description: Character directory
+        default: lucia
+        type: string
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p398-resume.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p398-resume-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RESUME_RUN: ${{ inputs.run_id || '47818188610' }}
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source run and input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN" --jq '.head_branch' | grep -Fx 'p321-lucia-one-sheet-reconstruction'
+          echo "FACE_SHEET=assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_sheet.png" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: p398-${{ env.CHARACTER_ID }}-full-review
+          run-id: ${{ env.RESUME_RUN }}
+          github-token: ${{ github.token }}
+          path: restored
+      - name: Restore exact saved artifacts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, json
+          r=Path("restored")
+          for name,required in (("p386","audit.json"),("p397_input","input_audit.json")):
+              hits=[p.parent for p in r.rglob(required) if p.parent.name==name]
+              assert len(hits)==1,(name,hits)
+              shutil.copytree(hits[0],Path("work")/name,dirs_exist_ok=True)
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          assert a["revision"]=="P398" and not a["releaseApproved"]
+          assert set(a.get("mouth_aperture",{}))==set("AIUEO"),"checkpoint too early for final combined-test resume"
+          assert Path("work/p386/complete_candidate_INCOMPLETE.blend").is_file()
+          assert Path("work/p386/complete_candidate_INCOMPLETE.glb").is_file()
+          PY
+      - name: Install Blender only (no AI, no landmarks, no mesh rebuild)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+      - name: Resume remaining final combined expression and speech inspection
+        id: resume
+        continue-on-error: true
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/resume_full_inspection.py
+      - name: Upload preserved candidate GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p398-${{ env.CHARACTER_ID }}-GLB
+          path: work/p386/complete_candidate_INCOMPLETE.glb
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload resume checkpoint and all actual inspection results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p398-${{ env.CHARACTER_ID }}-full-review
+          path: |
+            work/p386/
+            work/p397_input/input_audit.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload compact resume audit and JPGs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p398-${{ env.CHARACTER_ID }}-audit
+          path: |
+            work/p386/audit.json
+            work/p386/p391_combined_audit.json
+            work/p386/combined_expression_open_review.jpg
+            work/p386/expression_overlay_review.jpg
+            work/p386/p398_ear_*.jpg
+            work/p386/p398_modular_review.jpg
+            work/p386/p398_neck_final_review.jpg
+            work/p386/complete_texture_review.jpg
+            work/p386/expression_viseme_review.jpg
+          retention-days: 14
+      - name: Validate actual completion and retain unapproved quality state
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          assert a.get("stages",{}).get("full_inspection_completed")=="done",a.get("errors")
+          failed=[k for k,v in a.get("checks",{}).items() if not v]
+          print("Failed quality gates:",failed)
+          assert a.get("checks") and not failed,("quality review incomplete",failed)
+          PY
