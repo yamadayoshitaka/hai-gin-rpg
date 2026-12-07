@@ -1,0 +1,94 @@
+name: P403 assembled hair original overlay regression target 95
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        type: string
+        default: lucia
+      p402_run:
+        type: string
+        default: '47943079505'
+      source_run:
+        type: string
+        default: '47929821139'
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p403-hair-overlay.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      P403_FIT_SECONDS: '540'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p402-${{ env.CHARACTER_ID }}-models
+          run-id: ${{ inputs.p402_run || '47943079505' }}
+          github-token: ${{ github.token }}
+          path: restored_p402
+      - uses: actions/download-artifact@v4
+        with:
+          name: p398-${{ env.CHARACTER_ID }}-full-review
+          run-id: ${{ inputs.source_run || '47929821139' }}
+          github-token: ${{ github.token }}
+          path: restored
+      - name: Restore exact original source measurements
+        run: |
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          echo "FACE_SHEET=assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_sheet.png" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          for n,required in (("p386","audit.json"),("p397_input","input_audit.json")):
+              hits=[p.parent for p in Path("restored").rglob(required) if p.parent.name==n]
+              assert len(hits)==1,(n,hits)
+              shutil.copytree(hits[0],Path("work")/n,dirs_exist_ok=True)
+          PY
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+      - name: Real Blender original overlay and shared seam regression
+        timeout-minutes: 23
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p403_hair_overlay.py
+      - name: Validate measured results, never equate execution success with 95 percent
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path("work/p403");a=json.loads((p/"audit.json").read_text())
+          assert a["status"]=="diagnostic_complete" and not a["releaseApproved"]
+          assert a["target_met_observed"]==all(x>=.95 for x in a["final_iou"].values())
+          for n in ("overlay_before_after.jpg","horizontal_360_review.jpg","vertical_360_review.jpg","P403_hair_parts_REVIEW.glb","P403_hair_parts_REVIEW.blend"):
+              assert (p/n).stat().st_size>20,n
+          print(json.dumps({k:a[k] for k in ("baseline_iou","final_iou","target_met_observed","stop_reason","seam_max_error")},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p403-${{ env.CHARACTER_ID }}-review
+          path: |
+            work/p403/*.jpg
+            work/p403/audit.json
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p403-${{ env.CHARACTER_ID }}-models
+          path: |
+            work/p403/*.glb
+            work/p403/*.blend
+            work/p403/accepted_shared_vertices.npz
+          retention-days: 7
+          if-no-files-found: warn
