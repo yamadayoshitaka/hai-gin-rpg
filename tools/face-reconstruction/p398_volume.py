@@ -218,11 +218,49 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         sc=np.median(s,axis=0);hc=np.median(h,axis=0)
         sd=np.maximum(np.median(abs(s-sc),axis=0)*1.4826,2.5);hh=np.maximum(np.median(abs(h-hc),axis=0)*1.4826,2.5)
         feat=features(aligned);dist_skin=np.sqrt(np.mean(((feat-sc)/sd)**2,axis=-1));dist_hair=np.sqrt(np.mean(((feat-hc)/hh)**2,axis=-1))
-        # Do not infer skin simply from missing hair segmentation. Require
-        # positive skin evidence and a margin over the competing class.
+        # Compare native local anatomy, independently of palette. Ear
+        # cartilage gradients are a positive observation when they agree
+        # across the two sources after registration. Hair-over-ear is not
+        # a default label for unmatched pixels.
+        def local_stats(x,y,sigma=1.6):
+            mx=ndi.gaussian_filter(x,sigma);my=ndi.gaussian_filter(y,sigma)
+            vx=np.maximum(ndi.gaussian_filter(x*x,sigma)-mx*mx,0.)
+            vy=np.maximum(ndi.gaussian_filter(y*y,sigma)-my*my,0.)
+            corr=(ndi.gaussian_filter(x*y,sigma)-mx*my)/np.sqrt(np.maximum(vx*vy,1e-6))
+            return np.clip(corr,-1,1),np.sqrt(vx),np.sqrt(vy)
+        gray0=rgb.mean(axis=2);gray1=aligned.mean(axis=2)
+        local_corr,texture0,texture1=local_stats(gray0,gray1)
+        g1x,g1y=gradients(aligned)
+        grad_agree=ndi.gaussian_filter(gx*g1x+gy*g1y,1.4)/np.sqrt(np.maximum(ndi.gaussian_filter(gx*gx+gy*gy,1.4)*ndi.gaussian_filter(g1x*g1x+g1y*g1y,1.4),1e-6))
+        structure=(local_corr>.48)&(grad_agree>.40)&(texture0>2.)&(texture1>2.)
+        # Transfer actual skin palette using high-confidence structurally
+        # matched points, compensating exposure changes between cells.
+        matched=roi&valid&structure if local_ok else np.zeros_like(roi)
+        if matched.sum()>=12:
+            shift=np.median((feat-features(rgb))[matched],axis=0)
+            paired=np.sqrt(np.mean(((feat-features(rgb)-shift)/np.maximum(sd,3.))**2,axis=-1))
+            skin_transfer=np.sqrt(np.mean(((feat-(sc+shift))/sd)**2,axis=-1))
+        else:
+            shift=np.zeros(4);paired=np.full(roi.shape,99.);skin_transfer=dist_skin
+        # Use independent SAM hair-region evidence only in conjunction
+        # with appearance. A fixed character hint is not proof of hair.
+        sam=np.asarray(Image.open(ROOT/(n+"_union.png")).convert("L"))>127
+        sam_here=ndi.map_coordinates(sam.astype(float),[py*4,px*4],order=1,mode="constant",cval=0)
         candidate=roi&valid
-        exposed=candidate&(dist_skin+.65<dist_hair)&(dist_skin<3.0)
-        covered=candidate&(dist_hair+.65<dist_skin)&(dist_hair<3.0)
+        seed_skin=candidate&(((skin_transfer+.65<dist_hair)&(skin_transfer<3.0))|(matched&(paired<2.4)))
+        seed_hair=candidate&(dist_hair+.65<skin_transfer)&(dist_hair<3.0)&(sam_here>.80)&~matched
+        # Propagate confident seeds only through compatible native pixels;
+        # competing/unsupported pixels remain unknown.
+        allow_skin=candidate&(skin_transfer<3.5)&((paired<2.4)|(skin_transfer+.15<dist_hair))&~seed_hair
+        allow_hair=candidate&(dist_hair<3.0)&(sam_here>.8)&(dist_hair+.25<skin_transfer)&~matched&~seed_skin
+        skin_region=ndi.binary_propagation(seed_skin,mask=allow_skin|seed_skin)
+        hair_region=ndi.binary_propagation(seed_hair,mask=allow_hair|seed_hair)
+        exposed=skin_region&~hair_region
+        covered=hair_region&~skin_region
+        alignment["structural_skin_seed_pixels"]=int(matched.sum())
+        alignment["skin_color_transfer"]=shift.tolist()
+        alignment["native_skin_seed_pixels"]=int(seed_skin.sum())
+        alignment["native_hair_seed_pixels"]=int(seed_hair.sum())
         # Source registration based on crown only is not independent ear evidence.
         registered=local_ok or hd.get("registration_method")=="matching face landmarks"
         decided=exposed|covered;fraction=float(decided.sum()/max(1,roi.sum()))
@@ -728,6 +766,11 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                 if hit is not None:
                     want=float(hit@d)+radius+.012
                     if label=="ear_cover":dep=max(want,dep-.008)
+                    elif label.startswith("sideburn") and n=="back":
+                        # Set posterior free-lock depth from the observed head
+                        # surface and allow a finite swept clearance envelope.
+                        want+=.016*min(1,t*3)
+                        dep=max(want,dep-.006)
                     else:dep+=float(np.clip(want-dep,-.008,.012))*.8
                 p=axis*u+d*dep+np.array([0,0,z-fall*t*t])
                 if side and n=="back":p[0]=side*max(.065,abs(p[0]))
@@ -735,6 +778,15 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                 p=root*(1-min(1,t*8))+p*min(1,t*8)
                 path.append(p)
             p=ndi.gaussian_filter1d(np.asarray(path),1.1,axis=0);p[0]=root
+            if label.startswith("sideburn") and n=="back":
+                # Correct free-hanging posterior paths before sweeping their
+                # cross-sections; retain the scalp-connected root.
+                t=np.linspace(0,1,len(p));margin=(np.sin(np.pi*np.minimum(1,t*2)/2)**2)*.012
+                for k in range(1,len(p)):
+                    hit=ray(axis,d,float(p[k]@axis),float(p[k,2]),tree)
+                    if hit is not None:
+                        p[k]+=d*max(0.,float(hit@d)+radius+margin[k]-float(p[k]@d))
+                p=ndi.gaussian_filter1d(p,.65,axis=0);p[0]=root
             result.append((p,radius))
         return result,{"source_view":n,"source_mask":label,"pixel_area":int(mask.sum()),"pixel_bounds":list(map(int,bbox(mask))),"observed_rows":len(rows),"depth_inferred":True}
     for side,sgn,n in (("left",-1,"right90"),("right",1,"left90")):

@@ -120,8 +120,9 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
                     p=ob.matrix_world@vert.co;hit,no,_,dist=tree.find_nearest(p)
                     if hit is None or dist>.045:continue
                     signed=(p-hit).dot(no)
-                    if signed<.002:
-                        delta=min(.012,.003-signed)
+                    margin=.008 if "_ear_back_" in ob.name else .002
+                    if signed<margin:
+                        delta=min(.012,margin+.001-signed)
                         if "ear_cover" in ob.name:
                             # Move laterally, not along inconsistent normals on open ear patches.
                             sgn=-1 if ob.name.endswith("_left") else 1
@@ -130,7 +131,7 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
                             no=d
                         new=ob.matrix_world.inverted()@(p+no*delta)
                         v=np.array(tuple(new))-orig[vert.index];length=np.linalg.norm(v)
-                        vert.co=Vector(orig[vert.index]+v*min(1,(.065 if "ear_cover" in ob.name else .035)/max(length,1e-8)))
+                        vert.co=Vector(orig[vert.index]+v*min(1,(.065 if "ear_cover" in ob.name else (.045 if "_ear_back_" in ob.name else .035))/max(length,1e-8)))
             ob.data.update()
         audit["correction"][ob.name]["max_displacement"]=float(max(np.linalg.norm(np.array([tuple(v.co) for v in ob.data.vertices])-orig,axis=1)))
     def inspect_pose(tree,objects):
