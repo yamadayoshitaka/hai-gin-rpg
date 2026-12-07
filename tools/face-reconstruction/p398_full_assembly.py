@@ -126,7 +126,7 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains,views):
         return False
     for ob in inspect:
         orig=np.array([tuple(v.co) for v in ob.data.vertices]);cut=audit["correction"][ob.name]["root_exclusion_z"]
-        for _ in range(6):
+        for _ in range(10 if "_ear_back_" in ob.name else 6):
             for vert in ob.data.vertices:
                 if orig[vert.index,2]>=cut:continue
                 if ob.name.endswith(("rear_base","ribbon")):continue
@@ -148,6 +148,36 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains,views):
                         proposed=Vector(orig[vert.index]+v*min(1,(.065 if "ear_cover" in ob.name else (.045 if "_ear_back_" in ob.name else .035))/max(length,1e-8)))
                         # Do not move a previously compatible hair vertex
                         # into positively observed ear skin during collision repair.
+                        if "_ear_back_" in ob.name:
+                            # Select a feasible 3D displacement against the
+                            # entire evaluated head envelope, rather than
+                            # pushing laterally into the measured ear opening.
+                            start=ob.matrix_world@vert.co
+                            initial=ob.matrix_world@Vector(orig[vert.index])
+                            def clearance(q):
+                                values=[]
+                                for t in trees.values():
+                                    h,n,_,d=t.find_nearest(q)
+                                    if h is not None and d<=.045:values.append(float((q-h).dot(n)))
+                                return min(values,default=.045)
+                            current=clearance(start)
+                            if current<margin:
+                                side=-1 if ob.name.endswith("_left") else 1
+                                directions=[no,Vector((0,1,0)),Vector((side*.35,1,0)),Vector((side*.5,1,-.25)),Vector((0,1,-.5)),Vector((0,1,.5)),Vector((side,0,0))]
+                                best=None
+                                for direction in directions:
+                                    if direction.length<1e-8:continue
+                                    d=direction.normalized()
+                                    for step in (.004,.008,.012,.020,.032):
+                                        q=start+d*step
+                                        if (q-initial).length>.055:continue
+                                        if exposes(q) and not exposes(start):continue
+                                        c=clearance(q)
+                                        if c<=current+1e-5:continue
+                                        score=min(c,.012)-.12*(q-initial).length
+                                        if best is None or score>best[0]:best=(score,q)
+                                if best is not None:proposed=ob.matrix_world.inverted()@best[1]
+                                else:continue
                         if ("_ear_cover_" in ob.name or "_ear_back_" in ob.name) and not exposes(p) and exposes(ob.matrix_world@proposed):
                             continue
                         vert.co=proposed

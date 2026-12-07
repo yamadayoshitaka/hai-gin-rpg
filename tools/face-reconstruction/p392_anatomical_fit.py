@@ -360,17 +360,24 @@ def main():
     for n,v in views.items():
         a=math.radians(v["angle"]);q=v["q"];rawviews.append((v,np.array([math.cos(a),math.sin(a),0]),np.array([math.sin(a),-math.cos(a),0]),q["rgb"].astype(np.float32),q["mask"].astype(np.float32)))
     restore=Path("work/p398_input_restore")
-    audit_restore=json.loads((restore/"input_restore_audit.json").read_text())
-    assert audit_restore["passed"],"restored input not available"
-    corrected=[]
-    angle_names={0:"front",45:"left45",90:"left90",180:"back",270:"right90"}
-    for v,axis,cam,rgb,mask in rawviews:
-        n="bald_"+angle_names[v["angle"]]
-        image=Image.open(restore/(n+"_skin4k.jpg")).convert("RGB")
-        assert max(image.size)==4096
-        corrected.append((v,axis,cam,np.asarray(image),mask))
-    rawviews=corrected
-    A["input_skin_restore"]={"source":str(restore),"actual_4k_sampling":True,"neutral_views_only":True,"native_masks_preserved":True};save()
+    if (restore/"input_restore_audit.json").is_file():
+        audit_restore=json.loads((restore/"input_restore_audit.json").read_text())
+        assert audit_restore["passed"],"restored input not available"
+        corrected=[]
+        angle_names={0:"front",45:"left45",90:"left90",180:"back",270:"right90"}
+        for v,axis,cam,rgb,mask in rawviews:
+            n="bald_"+angle_names[v["angle"]]
+            image=Image.open(restore/(n+"_skin4k.jpg")).convert("RGB")
+            assert max(image.size)==4096
+            corrected.append((v,axis,cam,np.asarray(image),mask))
+        rawviews=corrected
+        A["input_skin_restore"]={"source":str(restore),"actual_4k_sampling":True,"neutral_views_only":True,"native_masks_preserved":True}
+    else:
+        # Older workflows share this script but do not run P398 AI.
+        # Their legacy path is explicit, not a P398 4K pass.
+        rawviews=p392["corrected_views"](rawviews,L,O)
+        A["input_skin_restore"]={"actual_4k_sampling":False,"legacy_workflow":True}
+    save()
     fallback=np.median(front["q"]["rgb"][front["q"]["mask"]],axis=0)
     # Barycentric UV rasterization. Source color itself is not blurred.
     for t in m.loop_triangles:
