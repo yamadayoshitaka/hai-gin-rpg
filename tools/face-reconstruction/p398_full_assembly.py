@@ -97,7 +97,7 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
         return BVHTree.FromPolygons(vv,ff,all_triangles=False)
     for name in ("A","joy"):
         assert any(o.data.shape_keys.key_blocks.get(name) is not None for o in anim),name
-    inspect=[lookup[n] for n in sorted(required) if n.startswith(("fringe","sideburn","ear_cover","ear_back","nape"))]
+    inspect=[lookup[n] for n in sorted(required) if n.startswith(("fringe","sideburn","ear_cover","ear_back","nape")) or n in ("rear_base","ribbon")]
     # Fix the shared neutral hair against all three evaluated facial shapes.
     # Preserve root attachment and cap individual movement; residuals fail
     # the audit rather than being relabeled as a successful clearance test.
@@ -112,18 +112,25 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
     setpose("neutral")
     for ob in inspect:
         orig=np.array([tuple(v.co) for v in ob.data.vertices]);cut=audit["correction"][ob.name]["root_exclusion_z"]
-        for _ in range(3):
+        for _ in range(6):
             for vert in ob.data.vertices:
                 if orig[vert.index,2]>=cut:continue
+                if ob.name.endswith(("rear_base","ribbon")):continue
                 for tree in trees.values():
                     p=ob.matrix_world@vert.co;hit,no,_,dist=tree.find_nearest(p)
                     if hit is None or dist>.045:continue
                     signed=(p-hit).dot(no)
                     if signed<.002:
-                        delta=min(.008,.002-signed)
+                        delta=min(.012,.003-signed)
+                        if "ear_cover" in ob.name:
+                            # Move laterally, not along inconsistent normals on open ear patches.
+                            sgn=-1 if ob.name.endswith("_left") else 1
+                            d=Vector((sgn,0,0));q,_,_,_=tree.ray_cast(p+d*.5,-d,1.)
+                            if q is not None:delta=max(delta,min(.025,float((q-p).dot(d))+.006))
+                            no=d
                         new=ob.matrix_world.inverted()@(p+no*delta)
                         v=np.array(tuple(new))-orig[vert.index];length=np.linalg.norm(v)
-                        vert.co=Vector(orig[vert.index]+v*min(1,.025/max(length,1e-8)))
+                        vert.co=Vector(orig[vert.index]+v*min(1,(.065 if "ear_cover" in ob.name else .035)/max(length,1e-8)))
             ob.data.update()
         audit["correction"][ob.name]["max_displacement"]=float(max(np.linalg.norm(np.array([tuple(v.co) for v in ob.data.vertices])-orig,axis=1)))
     def inspect_pose(tree,objects):
@@ -151,7 +158,7 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
     base=sum(x["penetrating_vertices_proxy"] for q in audit["neutral_and_morph_clearance"].values() for x in q.values())
     audit["sway_trials"]=[]
     chosen=0.
-    for amp in (1.,.5,.25):
+    for amp in (1.,.5,.25,.125,.0625,.03125):
         trial={};ok=True
         for name in pose_names:
             setpose(name)

@@ -565,8 +565,15 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                 ids=sorted(range(len(out[i])),key=lambda j:abs(float(out[i][j][0][-1,0])))[:3]
                 middle.extend(out[i][j] for j in ids)
                 out[i]=[q for j,q in enumerate(out[i]) if j not in ids]
-            add("fringe_center",middle,mat0=mat,move=True)
-        add(prefix+"_left",out[0],mat0=lock_material(prefix+"_left"),move=True);add(prefix+"_right",out[1],mat0=lock_material(prefix+"_right"),move=True)
+            # Create a distinct central sweep from the inner source roots.
+            short=[]
+            for p,r in middle:
+                p=p.copy();end=max(8,int(len(p)*.60))
+                p=p[:end].copy()
+                p[:,0]=p[0,0]+(p[:,0]-p[0,0])*.58
+                short.append((p,r*1.10))
+            add("fringe_center",short,mat0=mat,move=False)
+        add(prefix+"_left",out[0],mat0=lock_material(prefix+"_left"),move=mode!="fringe");add(prefix+"_right",out[1],mat0=lock_material(prefix+"_right"),move=mode!="fringe")
         records[prefix+"_left"]["paired_source_tip_z"]=target
         records[prefix+"_right"]["paired_source_tip_z"]=target
         records[prefix+"_left"]["original_tip_z"]=a.tolist();records[prefix+"_right"]["original_tip_z"]=b.tolist()
@@ -589,8 +596,10 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             uv=np.array([coord(n,float(np.quantile(xs,frac)),y) for y,xs in rows])
             uv=ndi.gaussian_filter1d(uv,1.5,axis=0)
             cost=((proj-uv[0,0])/.045)**2+((flat[:,2]-uv[0,1])/.055)**2+np.where(front>0,0,100)
-            if side:cost+=np.where(side*flat[:,0]>0,0,100)
+            if side:cost+=np.where(side*flat[:,0]>.09,0,10000)
             root=flat[int(np.argmin(cost))].copy();dep=float(root@d)
+            if label=="ear_cover":
+                assert side*d[0]>.9,(n,side,"profile direction mismatch")
             widths=[np.ptp(xs)*hd["scale"]/views[n]["h"] for _,xs in rows]
             radius=float(np.clip(np.quantile(widths,.65)/(count*.8),.004,.012))
             path=[root]
@@ -598,19 +607,21 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                 t=(k+1)/len(uv)
                 hit=ray(axis,d,float(u),float(z),tree)
                 if hit is not None:
-                    want=float(hit@d)+radius+.009
-                    dep+=float(np.clip(want-dep,-.008,.012))*.8
+                    want=float(hit@d)+radius+.012
+                    if label=="ear_cover":dep=max(want,dep-.008)
+                    else:dep+=float(np.clip(want-dep,-.008,.012))*.8
                 p=axis*u+d*dep+np.array([0,0,z-fall*t*t])
-                if side and n=="back":p[0]=side*abs(p[0])
+                if side and n=="back":p[0]=side*max(.065,abs(p[0]))
+                if label=="ear_cover":p[0]=side*max(.11,side*p[0])
                 p=root*(1-min(1,t*8))+p*min(1,t*8)
                 path.append(p)
             p=ndi.gaussian_filter1d(np.asarray(path),1.1,axis=0);p[0]=root
             result.append((p,radius))
         return result,{"source_view":n,"source_mask":label,"pixel_area":int(mask.sum()),"pixel_bounds":list(map(int,bbox(mask))),"observed_rows":len(rows),"depth_inferred":True}
-    for side,sgn,n in (("left",-1,"left90"),("right",1,"right90")):
-        for name,view,label,count,fall in (("ear_cover_"+side,n,"ear_cover",18,0.012),("ear_back_"+side,"back","sideburn_"+side,18,.015)):
+    for side,sgn,n in (("left",-1,"right90"),("right",1,"left90")):
+        for name,view,label,count,fall in (("ear_cover_"+side,n,"ear_cover",18,0.012),("ear_back_"+side,"back","sideburn_"+("right" if side=="left" else "left"),18,.015)):
             guides,measurement=regional_guides(view,label,count,sgn,fall)
-            add(name,guides,move=True);records[name]["independent_source_measurement"]=measurement
+            add(name,guides,move=name.startswith("ear_back"));records[name]["independent_source_measurement"]=measurement
     guides,measurement=regional_guides("back","nape",32,0,.008)
     add("nape",guides,move=True);records["nape"]["independent_source_measurement"]=measurement
 
@@ -939,7 +950,10 @@ def rig(parts,movable,scene):
         if o.name not in chains:rootvg.add(list(range(len(o.data.vertices))),1,"REPLACE");continue
         names,top,bot=chains[o.name];groups=[rootvg]+[o.vertex_groups.new(name=n) for n in names]
         for v in o.data.vertices:
-            t=float(np.clip((top-v.co.z)/max(.001,top-bot),0,1))*3;i=min(2,int(t));f=t-i;groups[i].add([v.index],1-f,"REPLACE");groups[i+1].add([v.index],f,"REPLACE")
+            t=float(np.clip((top-v.co.z)/max(.001,top-bot),0,1))
+            # Keep scalp-attached upper section pinned. Only distal hair sways.
+            t=float(np.clip((t-.28)/.72,0,1));t=t*t*(3-2*t)*3
+            i=min(2,int(t));f=t-i;groups[i].add([v.index],1-f,"REPLACE");groups[i+1].add([v.index],f,"REPLACE")
     # No dynamic clearance validation yet; animation amplitude is zero until
     # a safe motion is evaluated. Bones remain accessible in GLB.
     rig["safe_sway_amplitude_proxy"]=0.
