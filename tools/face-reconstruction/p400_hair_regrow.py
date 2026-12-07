@@ -42,27 +42,83 @@ def mesh_data(ob,V,F,uv,t,tag):
             u,v=uv[j];layer.data[li].uv=(u+1 if seam and u<.5 else u,v)
     return me,np.asarray(t,float)
 def install(ob,me,t):
+    # Blender's mesh replacement may reset the vertex group definitions.
+    # Save the original names BEFORE switching data; reconstruct them in
+    # the original order on the new mesh, using the retained armature as
+    # authority for missing named channels. Never modify the old mesh's
+    # vertex weights: a rejected candidate must be exactly reversible.
+    old_names=[g.name for g in ob.vertex_groups]
+    rig=next((m.object for m in ob.modifiers if m.type=="ARMATURE" and m.object is not None),None)
+    if rig is None and ob.parent is not None and ob.parent.type=="ARMATURE":rig=ob.parent
+    assert rig is not None and rig.type=="ARMATURE",(ob.name,"missing retained armature")
+    assert "hair_root" in rig.data.bones,(ob.name,"missing root bone")
+    channels=[ob.name+"_sway_"+str(i) for i in range(3)]
+    has_chain=[n in rig.data.bones for n in channels]
+    assert not any(has_chain) or all(has_chain),(ob.name,"incomplete sway chain")
+    required_moving={"sideburn_left","sideburn_right","ear_back_left","ear_back_right","rear_base","nape","ribbon"}
+    if ob.name.removeprefix("Character_hair_") in required_moving:
+        assert all(has_chain),(ob.name,"required sway chain missing")
+    names=list(dict.fromkeys(old_names+["hair_root"]+(channels if all(has_chain) else [])))
+    assert len(t)==len(me.vertices) and len(t)>0,(ob.name,"weight parameter mismatch")
+    assert np.isfinite(t).all()
     ob.data=me
-    root=ob.vertex_groups.get("hair_root")
-    assert root is not None,ob.name
-    names=[ob.vertex_groups.get(ob.name+"_sway_"+str(i)) for i in range(3)]
+    # New meshes have no deform groups in recent Blender versions.
+    for n in names:
+        if ob.vertex_groups.get(n) is None:ob.vertex_groups.new(name=n)
+    root=ob.vertex_groups["hair_root"]
     idx=np.arange(len(me.vertices))
-    if not all(names):
-        root.add(idx.tolist(),1.,"REPLACE");return
-    # Root-to-tip rather than global Z weighting. Existing bone names
-    # and animation channels are retained; only regenerated weights change.
-    pin=.78 if ob.name.endswith("_rear_base") else (.46 if "_ear_back_" in ob.name else .28)
-    q=np.clip((t-pin)/(1-pin),0,1);q=q*q*(3-2*q)*3
-    if ob.name.endswith("_rear_base"):q*=.42
-    ii=np.minimum(2,q.astype(int));ff=q-ii
-    groups=[root]+names
-    for j in range(3):
-        ids=idx[ii==j];f=ff[ii==j]
-        for v in np.unique(np.round(f,3)):
-            use=ids[np.round(f,3)==v].tolist()
-            if 1-v>0:groups[j].add(use,float(1-v),"REPLACE")
-            if v>0:groups[j+1].add(use,float(v),"REPLACE")
+    # Re-installing a selected trial is deterministic, even if its new
+    # mesh already has weights from the earlier evaluation.
+    for g in ob.vertex_groups:g.remove(idx.tolist())
+    if not all(has_chain):
+        root.add(idx.tolist(),1.,"REPLACE")
+    else:
+        groups=[root]+[ob.vertex_groups[n] for n in channels]
+        pin=.78 if ob.name.endswith("_rear_base") else (.46 if "_ear_back_" in ob.name else .28)
+        q=np.clip((t-pin)/(1-pin),0,1);q=q*q*(3-2*q)*3
+        if ob.name.endswith("_rear_base"):q*=.42
+        ii=np.minimum(2,q.astype(int));ff=np.round(q-ii,3)
+        for j in range(3):
+            ids=idx[ii==j];f=ff[ii==j]
+            for v in np.unique(f):
+                use=ids[f==v].tolist()
+                if 1-v>0:groups[j].add(use,float(1-v),"REPLACE")
+                if v>0:groups[j+1].add(use,float(v),"REPLACE")
     me.update()
+    # Validate every vertex, including fixed growth surface; don't hide
+    # missing weights by marking the geometry trial successful.
+    valid={g.index for g in ob.vertex_groups if g.name in rig.data.bones}
+    for v in me.vertices:
+        weights=[g.weight for g in v.groups if g.group in valid]
+        if not weights or abs(sum(weights)-1.)>1e-4:
+            raise RuntimeError((ob.name,"invalid normalized skin weights",v.index,weights))
+    print("P400 weights verified",ob.name,len(me.vertices),"moving",all(has_chain),flush=True)
+def smoke_test():
+    # Real Blender data swap + restoration test; checks both rigid scalp
+    # and mandatory moving lock before the expensive source reconstruction.
+    arm=bpy.data.armatures.new("P400_test_armature")
+    rig=bpy.data.objects.new("P400_test_rig",arm)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active=rig;rig.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    for n in ["hair_root"]+["Character_hair_sideburn_left_sway_"+str(i) for i in range(3)]:
+        bone=arm.edit_bones.new(n);bone.head=(0,0,0);bone.tail=(0,0,1)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for name in ("Character_hair_growth_surface","Character_hair_sideburn_left"):
+        old=bpy.data.meshes.new(name+"_old");old.from_pydata([(0,0,0),(1,0,0),(0,1,0)],[],[(0,1,2)])
+        ob=bpy.data.objects.new(name,old);bpy.context.collection.objects.link(ob);ob.parent=rig
+        mod=ob.modifiers.new("Hair sway","ARMATURE");mod.object=rig
+        root=ob.vertex_groups.new(name="hair_root");root.add([0,1,2],1.,"REPLACE")
+        if name.endswith("sideburn_left"):
+            for i in range(3):ob.vertex_groups.new(name=name+"_sway_"+str(i))
+        old_weights=[[(g.group,g.weight) for g in v.groups] for v in old.vertices]
+        new=bpy.data.meshes.new(name+"_new");new.from_pydata([(0,0,0),(1,0,0),(1,1,0),(0,1,0)],[],[(0,1,2,3)])
+        install(ob,new,np.array([0.,.33,.67,1.]))
+        ob.data=old
+        assert old_weights==[[(g.group,g.weight) for g in v.groups] for v in old.vertices]
+        assert ob.vertex_groups.get("hair_root") is not None
+        install(ob,new,np.array([0.,.33,.67,1.]))
+    print("P400 real Blender mesh swap/weight/rollback smoke test passed",flush=True)
 class Regrow:
     def __init__(self,skin,views,refs,reg,measurements,boundary,trees,ears):
         self.views=views;self.refs=refs;self.trees=trees;self.tree=trees["neutral"];self.ears=ears

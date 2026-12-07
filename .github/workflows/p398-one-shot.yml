@@ -19,6 +19,8 @@ on:
     branches: [p321-lucia-one-sheet-reconstruction]
     paths:
       - '.github/workflows/p398-one-shot.yml'
+      - '.github/workflows/p398-one-shot-pass.yml'
+      - 'tools/face-reconstruction/p400_hair_regrow.py'
 permissions:
   contents: read
   actions: read

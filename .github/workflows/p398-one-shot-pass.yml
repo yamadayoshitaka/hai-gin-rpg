@@ -84,6 +84,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+      - name: Verify actual Blender mesh swap and weight rollback
+        if: ${{ steps.gate.outputs.proceed == 'true' }}
+        timeout-minutes: 2
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr 'import runpy;runpy.run_path("tools/face-reconstruction/p400_hair_regrow.py")["smoke_test"]()'
       - name: Complete baseline if needed, then run adaptive regression
         if: ${{ steps.gate.outputs.proceed == 'true' }}
         timeout-minutes: 24
