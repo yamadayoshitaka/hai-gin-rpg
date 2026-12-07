@@ -429,25 +429,53 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
             q=P[abs(P[:,2]-h)<.018]
             if len(q)>=5:out.extend(np.ptp(q[:,:2],axis=0).tolist())
         return np.array(out)
-    ref=widths(V);before=rough(V);best=V.copy();besterr=before;trials=[]
-    for lam in (.18,.30,.45):
-        P=V.copy()
+    # Refit the welded cervical outline to measured front and both side
+    # widths, not to the already bulging mesh. Use smooth cross-sections
+    # with continuous blending to the jaw, no stacked ring geometry.
+    before=rough(V);trials=[]
+    def limits(n,h):
+        q=views[n]["q"];vv=views[n]
+        center=(np.interp(1-h,np.linspace(0,1,len(q["center"])),q["center"])-vv["cx"])/vv["h"]
+        radius=np.interp(1-h,np.linspace(0,1,len(q["radius"])),q["radius"])/vv["h"]
+        return center-radius,center+radius
+    levels=np.linspace(low,top,96)
+    xl,xr=limits("front",levels)
+    l0,r0=limits("left90",levels);l1,r1=limits("right90",levels)
+    yl=(l0-r1)/2;yr=(r0-l1)/2
+    centers=np.column_stack(((xl+xr)/2,(yl+yr)/2));radii=np.column_stack(((xr-xl)/2,(yr-yl)/2))
+    centers=ndi.gaussian_filter1d(centers,2.5,axis=0);radii=np.maximum(.01,ndi.gaussian_filter1d(radii,2.5,axis=0))
+    # Determine each vertex's original radial direction using measured
+    # centers. Preserve interior bottom cap points and the jaw contour.
+    C=np.column_stack([np.interp(z,levels,centers[:,i]) for i in range(2)])
+    R0=np.column_stack([np.interp(z,levels,radii[:,i]) for i in range(2)])
+    rel=(V[:,:2]-C)/R0;rad=np.linalg.norm(rel,axis=1)
+    target=C+R0*rel/np.maximum(rad,.20)[:,None]
+    # Interior vertices of a closed base cap must remain interior.
+    interior=(z<low+.012)&(rad<.65);target[interior]=V[interior,:2]
+    profile_weight=np.clip((top-z)/.065,0,1);profile_weight=profile_weight*profile_weight*(3-2*profile_weight)
+    desired=V.copy();desired[:,:2]=V[:,:2]+(target-V[:,:2])*profile_weight[:,None]
+    def fit_error(P):
+        rr=np.linalg.norm((P[:,:2]-C)/R0,axis=1);active=(profile_weight>.85)&(~interior)&(rad>.50)
+        return float(np.quantile(abs(rr[active]-1),.95)) if active.any() else 1.
+    initial_error=fit_error(V);best=V.copy();besterr=before;best_loss=initial_error
+    for strength in (.65,.85,1.):
+        P=V+(desired-V)*strength
         for _ in range(8):
-            P+=lam*weight[:,None]*(avg(P)-P)
-            P-=lam*.85*weight[:,None]*(avg(P)-P)
-        d=P-V;d[:,2]*=.25;length=np.linalg.norm(d,axis=1)
-        P=V+d*np.minimum(1,.009/np.maximum(length,1e-8))[:,None]
-        q=widths(P);err=float(np.max(abs(q-ref)/np.maximum(.02,ref))) if len(q)==len(ref) and len(q) else 1.
-        rr=rough(P);ok=err<=.035 and rr<besterr
-        trials.append({"strength":lam,"roughness":rr,"max_width_change":err,"accepted":bool(ok)})
-        if ok:best=P;besterr=rr
+            P+=.18*profile_weight[:,None]*(avg(P)-P)
+            P-=.15*profile_weight[:,None]*(avg(P)-P)
+        P[:,2]=V[:,2]
+        rr=rough(P);loss=fit_error(P);ok=bool(loss<best_loss)
+        trials.append({"strength":strength,"roughness":rr,"source_profile_radial_error_p95":loss,"accepted":ok})
+        if ok:best=P;besterr=rr;best_loss=loss
+    (O/"p398_neck_profile_audit.json").write_text(json.dumps({"before":initial_error,"after":best_loss,"source_views":["front","left90","right90"],"cross_sections":96,"jaw_blend_top":top,"source_radii":radii.tolist(),"source_centers":centers.tolist(),"elliptic_hidden_depth_inferred":True},indent=2))
     delta=best-V
     for i,v in enumerate(skin.data.vertices):v.co=Vector(best[i])
     if skin.data.shape_keys:
         for key in skin.data.shape_keys.key_blocks:
             for i,p in enumerate(key.data):
                 if key.name=="Basis":p.co=Vector(best[i])
-                else:p.co+=Vector(delta[i])
+                else:
+                    p.co=Vector(best[i])+ (p.co-Vector(V[i]))*(1.-profile_weight[i])
     skin.data.update()
     # Dedicated cylindrical neck UV island. Sample each source's observed
     # interior neck skin, not a stretched face texture. Blend across the
@@ -537,7 +565,7 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
     for n,ang in (("front",0),("left",90),("right",270),("back",180)):
         pics.append((render("p398_neck_final_"+n+".jpg",ang,center=(0,0,.24),zoom=.68),n+" rebuilt neck"))
     montage(pics,"p398_neck_final_review.jpg",cols=4,cell=360)
-    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"neck_faces":len(faces),"source_views":source_records,"atlas_size":[W,H],"morph_delta_preserved":True,"transition_samples":len(samples),"transition_matched":len(samples)>=8,"passed_proxy":bool(besterr<=before and len(source_records)>=3 and len(samples)>=8),"visual_seam_verified":False}
+    report={"roughness_before":before,"roughness_after":besterr,"trials":trials,"neck_faces":len(faces),"source_views":source_records,"atlas_size":[W,H],"neck_morph_fade":True,"source_profile_error_before":initial_error,"source_profile_error_after":best_loss,"transition_samples":len(samples),"transition_matched":len(samples)>=8,"passed_proxy":bool(best_loss<=.10 and best_loss<=initial_error and len(source_records)>=3 and len(samples)>=8),"visual_seam_verified":False}
     (O/"p398_neck_final_audit.json").write_text(json.dumps(report,indent=2))
     return report
 
@@ -1182,8 +1210,8 @@ def main():
         A["hair_part_dimensions"]=records
         A["hair_collision"]={"parts":{n:r.get("collision",{}) for n,r in records.items()},"continuous_depth_field":False}
         A["hair_regression"]=p393["regression"](hair_parts,hairdata,views,scene,render,material,montage,O)
-        A["ear_part_fit"]=p393["fit_observed_ear_boundaries"](hair_parts,views,O);save()
-        A["ear_topology"]=p393["conform_measured_ear_topology"](hair_parts,views,O);save()
+        # The groom is constructed against its source boundary, not carved after assembly.
+        A["groom_components"]=p393["inspect_groom_components"](hair_parts,O);save()
         hair_rig,hair_chains=p393["rig"](hair_parts,movable,scene)
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
         A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views);save()

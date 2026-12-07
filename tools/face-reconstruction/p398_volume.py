@@ -326,35 +326,47 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         p=np.asarray(points,float);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
         good=np.r_[True,np.diff(d)>1e-6];p=p[good];d=d[good];assert len(d)>=2
         t=d/d[-1];tt=np.linspace(0,1,steps);return PchipInterpolator(t,p,axis=0)(tt)
+    ear_fields={n:(ndi.distance_transform_edt(~ed["exposed"])-ndi.distance_transform_edt(ed["exposed"]),ndi.distance_transform_edt(ed["exposed"],return_indices=True)[1]) for n,ed in ear_data.items() if ed["reliable"] and ed["exposed"].any()}
     def source_constrain_guide(P,rr):
-        # Project the swept guide, with its radius, into each observed
-        # profile. Move the guide to the measured hair-side boundary, not
-        # to an arbitrary exposed fraction or a fixed anatomical cutout.
-        P=P.copy()
-        for n,ed in ear_data.items():
-            if not ed["reliable"] or not ed["exposed"].any():continue
-            ax,dr=axis_for(n);vv=views[n];m=ed["exposed"]
-            # The nearest admissible point is outside the positively
-            # observed skin region plus the measured cross-section radius.
-            dt,idx=ndi.distance_transform_edt(m,return_indices=True)
-            uv=native_project(n,P);shift=np.zeros_like(P)
-            for j,(u,y) in enumerate(uv):
-                i,k=int(round(y)),int(round(u))
-                if not (0<=i<m.shape[0] and 0<=k<m.shape[1] and m[i,k]):continue
-                if (P[j]-center)@dr<=.025:continue
-                near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
-                if near is not None and float((P[j]-near)@dr)<-.002:continue
-                du=float(idx[1,i,k]-u);dy=float(idx[0,i,k]-y)
-                norm=max(1.,math.hypot(du,dy));pad=float(rr[j]*vv["h"])+.8
-                du+=du/norm*pad;dy+=dy/norm*pad
-                shift[j]=(ax*du+np.array([0.,0.,-dy]))/vv["h"]
-            # Continuous guide correction, preserving the root and
-            # avoiding discontinuous point-by-point holes in the strand.
-            shift=ndi.gaussian_filter1d(shift,.75,axis=0)
-            t=np.linspace(0,1,len(P));shift*=np.clip(t/.12,0,1)[:,None]
-            length=np.linalg.norm(shift,axis=1)
-            P+=shift*np.minimum(1,.085/np.maximum(length,1e-8))[:,None]
+        # Fit the entire swept radius before generating mesh faces.
+        # Boundary follows the actual source: visible ear skin only.
+        P=P.copy();t=np.linspace(0,1,len(P))
+        for _ in range(4):
+            for n,(sd,idx) in ear_fields.items():
+                ax,dr=axis_for(n);vv=views[n];uv=native_project(n,P)
+                gy,gx=np.gradient(sd.astype(float))
+                shift=np.zeros_like(P)
+                for j,(u,y) in enumerate(uv):
+                    i,k=int(round(y)),int(round(u))
+                    if not (1<=i<sd.shape[0]-1 and 1<=k<sd.shape[1]-1):continue
+                    if (P[j]-center)@dr<=.025:continue
+                    near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
+                    if near is not None and float((P[j]-near)@dr)<-.003:continue
+                    pad=float(rr[j]*vv["h"])+.65
+                    if sd[i,k]>=pad:continue
+                    g=np.array([gx[i,k],gy[i,k]]);length=np.linalg.norm(g)
+                    if length<1e-6:
+                        g=np.array([idx[1,i,k]-u,idx[0,i,k]-y]);length=np.linalg.norm(g)
+                    if length<1e-6:continue
+                    g*=min(9.,pad-sd[i,k]+.25)/length
+                    shift[j]=(ax*g[0]+np.array([0.,0.,-g[1]]))/vv["h"]
+                shift=ndi.gaussian_filter1d(shift,.65,axis=0)
+                shift*=np.clip(t/.08,0,1)[:,None]
+                P+=shift
         return P
+    def source_safe_radii(P,rr):
+        # Narrow a full cross-section smoothly when measured exposed skin
+        # constrains its width. Never delete individual mesh faces.
+        out=rr.copy()
+        for n,(sd,_) in ear_fields.items():
+            ax,dr=axis_for(n);vv=views[n];uv=native_project(n,P)
+            d=ndi.map_coordinates(sd,[uv[:,1],uv[:,0]],order=1,mode="constant",cval=1000.)
+            facing=(P-center)@dr>.025
+            for j in np.flatnonzero(facing&(d<rr*vv["h"]+.6)):
+                near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
+                if near is not None and float((P[j]-near)@dr)<-.003:continue
+                out[j]=min(out[j],max(.0008,(d[j]-.45)/vv["h"]))
+        return np.minimum(out,ndi.gaussian_filter1d(out,.8))
     def add(name,guides,mat0=mat,move=False):
         V=[];F=[];UV=[];stats=[];radial=12
         for path,radius in guides:
@@ -365,6 +377,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             P=source_constrain_guide(P,rr)
             raw=P.copy();new=clear(P,rr*.55);delta=ndi.gaussian_filter1d(new-raw,1.7,axis=0)
             dn=np.linalg.norm(delta,axis=1);P=raw+delta*np.minimum(1,.025/np.maximum(1e-7,dn))[:,None]
+            P=source_constrain_guide(P,rr);rr=source_safe_radii(P,rr)
             prev=None;off=len(V)
             for i,(p,r) in enumerate(zip(P,rr)):
                 tan=P[min(i+1,len(P)-1)]-P[max(i-1,0)];tan/=max(1e-8,np.linalg.norm(tan))
@@ -486,6 +499,22 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         nape_z=float(np.clip(np.median(nape_values),chin+.055,ztop-.24))
         nape_w=np.maximum(0,np.sin(angles))**2
         boundary=(1-nape_w*.75)*boundary+nape_w*.75*nape_z
+    # Techno-cut base: resolve the exposed pinna as a continuous raised
+    # boundary of the emission domain BEFORE creating scalp or fringe mesh.
+    # No hardcoded open-ear cut for a character whose source covers it.
+    original_boundary=boundary.copy();ear_floor=boundary.copy();ear_columns=[]
+    for j,theta in enumerate(angles):
+        d=np.array([math.cos(theta),math.sin(theta),0.])
+        levels=np.linspace(float(boundary[j]),ztop-.035,56)
+        pts=np.array([scalp_point(theta,float(z))+d*.012 for z in levels])
+        conflict=protect_ear_points(pts)
+        if conflict.any():
+            z=float(levels[np.flatnonzero(conflict)[-1]])+.014
+            ear_floor[j]=min(ztop-.035,max(boundary[j],z));ear_columns.append(j)
+    floor=ndi.maximum_filter1d(ear_floor,size=5,mode="wrap")
+    boundary=np.maximum(ear_floor,ndi.gaussian_filter1d(floor,2.5,mode="wrap"))
+    boundary=np.minimum(boundary,ztop-.035)
+    (O/"p398_base_hairline_audit.json").write_text(json.dumps({"stage":"before_fringe","method":"measured forehead, pinna perimeter, nape; continuous raised root boundary","azimuths":N,"ear_constrained_columns":len(ear_columns),"source_supported_fraction":float(np.mean(observed)),"max_boundary_adjustment":float(np.max(abs(boundary-original_boundary))),"hairline_z":boundary.tolist(),"no_post_cut":True},indent=2))
     # The scalp apex is measured, not an open ring. Radial sampling follows
     # the head and yields a thin continuous undercoat rather than tubes
     # spaced apart. Root flow is then grown over this same surface.
@@ -604,8 +633,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     for j in range(N):
         k=(j+1)%N;F.append((pole,k,j))
         for i in range(R-1):F.append((i*N+j,i*N+k,(i+1)*N+k,(i+1)*N+j))
-    va=np.asarray(V);fc=np.array([va[list(f)].mean(axis=0) for f in F]);keep=~protect_ear_points(fc)
-    F=[f for f,k in zip(F,keep) if k]
+    va=np.asarray(V);fc=np.array([va[list(f)].mean(axis=0) for f in F]);base_conflicts=int(protect_ear_points(fc).sum())
+    # No cutouts: keep a connected scalp surface, diagnose any residual conflict.
     ob=mesh("Character_hair_growth_surface",np.array(V),F,crownmat)
     bm0=bmesh.new();bm0.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm0,faces=list(bm0.faces));bm0.to_mesh(ob.data);bm0.free()
     for p in ob.data.polygons:p.use_smooth=True
@@ -618,6 +647,9 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             elif seam and u<.5:u+=1
             uv.data[i].uv=(u,v)
     parts.append(ob);movable[ob.name]=False
+    # Export an actual pre-fringe boundary diagnostic and report residuals.
+    audit=json.loads((O/"p398_base_hairline_audit.json").read_text());audit["base_surface_ear_conflict_faces"]=base_conflicts;audit["base_surface_faces"]=len(F)
+    (O/"p398_base_hairline_audit.json").write_text(json.dumps(audit,indent=2))
     growth_tree=BVHTree.FromPolygons([Vector(p) for p in V],F,all_triangles=False)
     records["growth_surface"]={"method":"continuous measured scalp emission domain","vertices":len(V),"faces":len(F),"hairline_z":boundary.tolist(),"source_supported_fraction":float(np.mean(observed)),"apex_closed":True,"source":"original full portraits","surface_projection_coverage":float(np.mean(weight>.01)),"radial_samples":32,"ridge_count":56,"hidden_boundary_inferred":True}
     # 2. Rounded overlapping hair SURFACES, not circular cords. Their
@@ -641,8 +673,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
                     h=off+i*K+k;fs.append((h,h+1,h+K+1,h+K))
             guide=p[:,K//2];guidestat.append({"root":guide[0].tolist(),"tip":guide[-1].tolist(),"centerline_length":float(np.linalg.norm(np.diff(guide,axis=0),axis=1).sum())})
         partname="rear_base" if side=="rear_base" else "crown_"+side
-        vv0=np.asarray(vs);fc=np.array([vv0[list(f)].mean(axis=0) for f in fs]);keep=~protect_ear_points(fc)
-        fs=[f for f,k in zip(fs,keep) if k]
+        # Each crown ribbon follows the already fitted continuous scalp domain.
+        # Keep intact ribbon topology; no individual polygon clipping.
         o=mesh("Character_hair_"+partname,np.array(vs),fs,mat)
         bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
         for poly in o.data.polygons:poly.use_smooth=True
@@ -1246,6 +1278,31 @@ def conform_measured_ear_topology(parts,views,O):
         report[n]=result
     (O/"p398_ear_topology_audit.json").write_text(json.dumps(report,indent=2))
     return report
+
+
+def inspect_groom_components(parts,O):
+    report={}
+    for ob in parts:
+        bm=bmesh.new();bm.from_mesh(ob.data)
+        loose=[p for p in bm.verts if not p.link_faces]
+        loose_count=len(loose)
+        if loose:bmesh.ops.delete(bm,geom=loose,context="VERTS")
+        unseen=set(bm.faces);areas=[];sizes=[]
+        while unseen:
+            seed=unseen.pop();stack=[seed];area=0.;count=0
+            while stack:
+                f=stack.pop();area+=f.calc_area();count+=1
+                for e in f.edges:
+                    for p in e.link_faces:
+                        if p in unseen:unseen.remove(p);stack.append(p)
+            areas.append(float(area));sizes.append(count)
+        # Only truly degenerate disconnected components are faults.
+        tiny=sum(1 for x,c in zip(areas,sizes) if x<1e-7 or c<3)
+        bm.normal_update();bm.to_mesh(ob.data);bm.free();ob.data.update()
+        report[ob.name]={"loose_vertices_removed":loose_count,"connected_components":len(areas),"tiny_components":tiny,"min_component_area":min(areas,default=0.),"post_cut_faces":0}
+    result={"parts":report,"passed_proxy":bool(all(x["tiny_components"]==0 for x in report.values()))}
+    (O/"p398_groom_components_audit.json").write_text(json.dumps(result,indent=2))
+    return result
 
 def rig(parts,movable,scene):
     arm=bpy.data.armatures.new("P393 independent hair rig");rig=bpy.data.objects.new("Character_hair_rig",arm);scene.collection.objects.link(rig)
