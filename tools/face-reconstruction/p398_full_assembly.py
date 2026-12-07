@@ -261,6 +261,42 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains,views):
     return audit
 
 
+
+def frontal_hairline_quality(parts,hairdata,views,lm3,scene,render,material,montage,O):
+    hd=next(x for x in hairdata if x["name"]=="front");v=views["front"]
+    k=1.24*v["h"]/512;sc=hd["scale"];off=hd["offset"]
+    af=(k/sc,0,(v["cx"]-k*256-off[0])/sc,0,k/sc,(v["q"]["top"]+v["h"]/2-k*256-off[1])/sc)
+    ref=np.asarray(Image.fromarray(hd["clean_mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.NEAREST))>127
+    # Restrict to the forehead/fringe band of this character, bounded by
+    # the measured brow and temple landmarks, not a fixed image crop.
+    yy,xx=np.indices(ref.shape);wx=(xx-256)*1.24/512;z=.5-(yy-256)*1.24/512
+    eye=float(np.mean(lm3[[33,133,263,362],2]));top=float(np.max(lm3[[10,109,338],2]))
+    width=float(max(abs(lm3[234,0]),abs(lm3[454,0])))*.97
+    roi=(abs(wx)<=width)&(z>=eye+.015)&(z<=top+.035)
+    white=material("Frontal hairline diagnostic hair",(1,1,1));black=material("Frontal hairline diagnostic skin",(0,0,0))
+    stored={};old=tuple(scene.world.color)
+    try:
+        for ob in scene.objects:
+            if ob.type!="MESH" or ob.hide_render:continue
+            stored[ob.name]=list(ob.data.materials)
+            for i in range(len(ob.data.materials)):ob.data.materials[i]=white if ob in parts and not ob.name.endswith("_ribbon") else black
+        scene.world.color=(0,0,0)
+        mask=render("p398_frontal_hairline_mask.png",0,kind="MATERIAL",flat=True)
+        got=np.asarray(mask.convert("RGB")).max(axis=2)>127
+    finally:
+        scene.world.color=old
+        for name,ms in stored.items():
+            for i,m in enumerate(ms):bpy.data.objects[name].data.materials[i]=m
+    intersection=int((got&ref&roi).sum());union=int(((got|ref)&roi).sum())
+    score=intersection/max(1,union)
+    rgb=np.zeros((512,512,3),np.uint8);rgb[got&ref&roi]=[65,215,125];rgb[ref&~got&roi]=[240,70,70];rgb[got&~ref&roi]=[65,140,245]
+    source=Image.fromarray(hd["rgb"]).transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.BICUBIC)
+    actual=render("p398_frontal_hairline.jpg",0)
+    montage([(source,"registered source"),(actual,"final model"),(Image.fromarray(rgb),"green match / red missing / blue excess")],"p398_frontal_hairline_review.jpg",cols=3,cell=440)
+    report={"forehead_fringe_iou":score,"source_hair_pixels":int((ref&roi).sum()),"missing_pixels":int((ref&~got&roi).sum()),"extra_pixels":int((got&~ref&roi).sum()),"whole_front_iou":float((got&ref).sum()/max(1,(got|ref).sum())),"passed_proxy":bool(union>=100 and score>=.90),"mask_source_is_estimated":True,"native_hair_root_visibility_verified":False}
+    (O/"p398_frontal_hairline_audit.json").write_text(json.dumps(report,indent=2))
+    return report
+
 def ear_render_quality(hair_parts,views,scene,render,material,montage,O):
     source=json.loads((O/"p398_ear_source_audit.json").read_text())
     white=material("Ear coverage diagnostic hair",(1,1,1));black=material("Ear coverage diagnostic skin",(0,0,0))
@@ -1152,6 +1188,7 @@ def main():
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
         A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views);save()
         A["ear_coverage"]=ear_render_quality(hair_parts,views,scene,render,material,montage,O);save()
+        A["frontal_hairline"]=frontal_hairline_quality(hair_parts,hairdata,views,lm3,scene,render,material,montage,O);save()
         A["hair_source_evidence"]={"explicit_hair_only":False,"original_full_portraits_only":True,"observed_azimuth_fraction":0.0}
         A["hair_stage_regression"]={}
         stage("hair")

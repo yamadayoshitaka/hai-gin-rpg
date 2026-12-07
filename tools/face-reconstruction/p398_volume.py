@@ -449,6 +449,29 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     mirror=(-np.arange(N))%N
     # Do not average away measured asymmetric ear coverage.
     boundary=np.asarray(boundary)
+    front_crown=np.asarray(Image.open(ROOT/"front_crown.png").convert("L"))>127
+    front_crown&=~data["front"]["face_exclusion"]
+    front_hd=data["front"];front_view=views["front"]
+    # Follow connected crown columns. Hanging fringe is a separate observation.
+    # Fit only the anterior azimuths with reliable crown-to-forehead evidence.
+    front_observed=[]
+    for j,theta in enumerate(angles):
+        facing=max(0.,-math.sin(theta))
+        if facing<.60:continue
+        p=scalp_point(theta,float(boundary[j]));u=float(p[0])
+        px=int(round((front_view["cx"]+u*front_view["h"]-front_hd["offset"][0])/front_hd["scale"]))
+        if not 2<=px<front_crown.shape[1]-2:continue
+        rows=np.flatnonzero(front_crown[:,px-2:px+3].sum(axis=1)>=3)
+        if len(rows)<12:continue
+        runs=np.split(rows,np.flatnonzero(np.diff(rows)>1)+1);run=max(runs,key=len)
+        if len(run)<12:continue
+        _,z=coord("front",px,float(run[-1]))
+        if not eye+.05<z<ztop-.025:continue
+        strength=min(1.,(facing-.60)/.35)*.80
+        before=float(boundary[j]);boundary[j]=(1-strength)*before+strength*np.clip(z,before-.075,before+.075)
+        front_observed.append({"azimuth":float(theta),"source_x4x":px,"source_edge_y4x":int(run[-1]),"source_z":float(z),"before":before,"after":float(boundary[j])})
+    boundary=ndi.gaussian_filter1d(boundary,2,mode="wrap")
+    (O/"p398_frontal_growth_audit.json").write_text(json.dumps({"method":"registered crown lower edge separate from fringe","observations":front_observed,"hidden_roots_inferred":True},indent=2))
     # Upper crown height is independently measured from each registered
     # crown mask instead of using the bald apex as finished hair height.
     caps=[source_dims[n]["crown"]["world_bounds"][3] for n in data if "crown" in source_dims[n]]
@@ -739,33 +762,20 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     def paired(prefix,count,mode):
         left=mask_guides("front",prefix+"_left",count,mode)
         right=mask_guides("front",prefix+"_right",count,mode)
-        # Equalize overall bilateral visible lock envelopes using paired
-        # source measurements; individual bends remain source-derived.
+        # Preserve each independently measured source tip. No bilateral
+        # equalization or imposed extra length on asymmetric characters.
         a=np.array([float(p[-1,2]) for p,r in left]);b=np.array([float(p[-1,2]) for p,r in right])
-        target=float(np.median(np.r_[a,b]));out=[]
-        for guides in (left,right):
-            vals=[]
-            for p,r in guides:
-                p=p.copy();t=np.linspace(0,1,len(p))
-                correction=float(np.clip(target-p[-1,2],-.085,.085))
-                p[:,2]+=correction*t**2
-                if mode=="fringe":p[:,2]-=.025*t**2
-                vals.append((p,r))
-            out.append(vals)
+        target=float(np.median(np.r_[a,b]));out=[left,right]
         if prefix=="fringe":
             middle=[]
             for i in range(2):
-                ids=sorted(range(len(out[i])),key=lambda j:abs(float(out[i][j][0][-1,0])))[:3]
+                # Central strands retain the observed full path; assign
+                # ownership based on the root/upper projection, not a fixed
+                # shortening ratio. All three parts remain independent.
+                ids=sorted(range(len(out[i])),key=lambda j:abs(float(np.median(out[i][j][0][:max(3,len(out[i][j][0])//2),0]))))[:3]
                 middle.extend(out[i][j] for j in ids)
                 out[i]=[q for j,q in enumerate(out[i]) if j not in ids]
-            # Create a distinct central sweep from the inner source roots.
-            short=[]
-            for p,r in middle:
-                p=p.copy();end=max(8,int(len(p)*.60))
-                p=p[:end].copy()
-                p[:,0]=p[0,0]+(p[:,0]-p[0,0])*.58
-                short.append((p,r*1.10))
-            add("fringe_center",short,mat0=mat,move=False)
+            add("fringe_center",middle,mat0=lock_material("fringe_center"),move=False)
         add(prefix+"_left",out[0],mat0=lock_material(prefix+"_left"),move=mode!="fringe");add(prefix+"_right",out[1],mat0=lock_material(prefix+"_right"),move=mode!="fringe")
         records[prefix+"_left"]["paired_source_tip_z"]=target
         records[prefix+"_right"]["paired_source_tip_z"]=target
@@ -1206,8 +1216,8 @@ def conform_measured_ear_topology(parts,views,O):
         observed=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L"))>0
         samples=[]
         for y,x in np.argwhere(observed):
-            for dx in (-.35,0.,.35):
-                for dy in (-.35,0.,.35):
+            for dx in (-.42,-.21,0.,.21,.42):
+                for dy in (-.42,-.21,0.,.21,.42):
                     u=(x+dx-vv["cx"])/vv["h"];z=1-(y+dy-vv["q"]["top"])/vv["h"]
                     origin=Vector(ax*u+dr*3+np.array([0.,0.,z]))
                     hit,_,_,depth=st.ray_cast(origin,Vector(-dr),6)
@@ -1215,7 +1225,7 @@ def conform_measured_ear_topology(parts,views,O):
         result={}
         for ob in parts:
             original=len(ob.data.polygons);removed=0
-            for iteration in range(12 if "_ear_cover_" in ob.name or "_ear_back_" in ob.name else 4):
+            for iteration in range(16 if "_ear_cover_" in ob.name or "_ear_back_" in ob.name else 4):
                 if not len(ob.data.polygons):break
                 bt=BVHTree.FromPolygons([ob.matrix_world@x.co for x in ob.data.vertices],[tuple(x.vertices) for x in ob.data.polygons],all_triangles=False)
                 invalid=set()
