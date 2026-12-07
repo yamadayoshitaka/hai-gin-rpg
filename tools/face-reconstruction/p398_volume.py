@@ -615,6 +615,60 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     # Enforce scalp clearance after surface smoothing.
     signed=np.sum((outer-scalpgrid)*normalgrid,axis=2)
     outer+=normalgrid*np.maximum(.003-signed,0)[:,:,None]*(1-.85*earband)[:,:,None]
+    # Final continuous emission boundary, BEFORE any mesh is constructed.
+    # The earlier anatomical boundary is valid on the scalp, but smoothing,
+    # symmetric averaging and radial volume can reintroduce pinna overlap.
+    # Reparameterize complete meridians on the final groom, not individual
+    # polygons or isolated vertices. All subsequent ribbons and roots use
+    # this same corrected domain.
+    def ear_clearance_mask(P,margin):
+        bad=np.zeros(P.shape[:-1],bool)
+        for n,(sd,_) in ear_fields.items():
+            ax,dr=axis_for(n);uv=native_project(n,P)
+            md=ndi.map_coordinates(sd,[uv[...,1],uv[...,0]],order=1,mode="constant",cval=1000.)
+            bad|=(md<margin)&(((P-center)@dr)>.025)
+        return bad
+    before_vertices=int(ear_clearance_mask(outer,.5).sum())
+    initial_outer=outer.copy()
+    original_scalpgrid=scalpgrid.copy();original_normals=normalgrid.copy()
+    limit=np.ones(N)
+    base_trials=[]
+    for margin in (.65,1.10,1.55):
+        # Look at vertices and both adjacent transverse cell centers.
+        mid=(outer+np.roll(outer,-1,axis=1))*.5
+        cell=(mid[1:]+mid[:-1])*.5
+        bv=ear_clearance_mask(outer,margin)
+        bc=ear_clearance_mask(cell,margin)
+        bv[:-1]|=bc|np.roll(bc,1,axis=1)
+        bv[1:]|=bc|np.roll(bc,1,axis=1)
+        if not bv.any():
+            base_trials.append({"margin_native_px":margin,"conflict_samples":0,"changed_columns":0})
+            break
+        proposed=limit.copy()
+        for j in range(N):
+            rows=np.flatnonzero(bv[:,j])
+            if rows.size:
+                safe=max(3,int(rows[0])-3)
+                proposed[j]=limit[j]*safe/(R-1)
+        # Widen the correction locally to avoid a serrated boundary.
+        # Keep the upper crown intact and never re-expand a constrained row.
+        band=ndi.minimum_filter1d(proposed,size=5,mode="wrap")
+        limit=np.minimum(proposed,ndi.gaussian_filter1d(band,2.2,mode="wrap"))
+        limit=np.clip(limit,.04,1.)
+        rcoords=np.linspace(0,1,R)[:,None]*limit[None,:]*(R-1)
+        ccoords=np.broadcast_to(np.arange(N,dtype=float)[None,:],rcoords.shape)
+        def resample(field):
+            return np.stack([ndi.map_coordinates(field[:,:,k],[rcoords,ccoords],order=1,mode="grid-wrap") for k in range(3)],axis=2)
+        outer=resample(initial_outer);scalpgrid=resample(original_scalpgrid)
+        normalgrid=resample(original_normals)
+        normalgrid/=np.maximum(1e-8,np.linalg.norm(normalgrid,axis=2))[:,:,None]
+        base_trials.append({"margin_native_px":margin,"conflict_samples":int(bv.sum()),"changed_columns":int((limit<.9999).sum()),"minimum_remaining_fraction":float(limit.min())})
+    after_vertices=int(ear_clearance_mask(outer,.5).sum())
+    # Report final measured endpoint height, not the pre-volume approximation.
+    boundary=outer[-1,:,2].copy()
+    base_audit=json.loads((O/"p398_base_hairline_audit.json").read_text())
+    base_audit.update({"final_boundary_method":"pre-mesh complete meridian resampling after volume smoothing","final_boundary_trials":base_trials,"pre_resample_conflict_vertices":before_vertices,"post_resample_conflict_vertices":after_vertices,"final_hairline_z":boundary.tolist()})
+    (O/"p398_base_hairline_audit.json").write_text(json.dumps(base_audit,indent=2))
     # Project actual original portrait colors onto the measured surface.
     # Only AI-labeled hair pixels participate. Blend across camera angles,
     # use high-frequency source variation and neutral source palette.

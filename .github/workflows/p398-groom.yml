@@ -230,6 +230,7 @@ jobs:
             work/p386/p398_modular_*.jpg
             work/p386/p398_modular_hair_audit.json
             work/p386/p398_base_hairline_audit.json
+            work/p386/p398_rear_base_boundary_audit.json
             work/p386/p398_groom_components_audit.json
             work/p386/p398_neck_profile_audit.json
             work/p386/p398_neck_final_audit.json
