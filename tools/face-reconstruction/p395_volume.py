@@ -5,7 +5,7 @@ Runs inside Blender."""
 import bpy,bmesh,math,os,json
 import numpy as np
 from pathlib import Path
-from PIL import Image,ImageDraw
+from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
@@ -51,9 +51,20 @@ def panel_volume(m):
     # 2D signed distance produces a real closed, rounded relief of the
     # observed silhouette, including the negative spaces between locks.
     # No fixed number of hair strands or generated tube centers.
+    # Correct native pixel stair steps in a 4K working mask INSIDE Blender.
+    # Supersampling is interpolation, not new source evidence. Preserve
+    # isolated tips and use a continuous antialiased signed-distance field.
     W,H=112,112
-    mm=np.asarray(Image.fromarray(m.astype(np.uint8)*255).resize((W,H),Image.Resampling.NEAREST))>127
-    mm=np.pad(mm,2);s=ndi.distance_transform_edt(mm)-ndi.distance_transform_edt(~mm)
+    hi=Image.fromarray(m.astype(np.uint8)*255).resize((4096,4096),Image.Resampling.LANCZOS)
+    hi=hi.filter(ImageFilter.GaussianBlur(radius=5.0))
+    alpha=np.asarray(hi.resize((W,H),Image.Resampling.LANCZOS),dtype=float)/255.
+    alpha=np.pad(alpha,2);mm=alpha>=.5
+    assert mm.any(),"corrected hair silhouette is empty"
+    s=ndi.distance_transform_edt(mm)-ndi.distance_transform_edt(~mm)
+    s=np.sign(s)*np.maximum(abs(s)-.5,0)
+    edge=ndi.binary_dilation(mm)^ndi.binary_erosion(mm)
+    s[edge]=np.clip((alpha[edge]-.5)*2,-1.,1.)
+    s=ndi.gaussian_filter(s,.52)
     # Cross-section depth goes to zero at the original silhouette boundary.
     depth=np.sqrt(np.clip(s/max(1,np.quantile(s[mm],.85)),0,1))*.87+.08
     zz=np.linspace(-1,1,21)
@@ -104,10 +115,63 @@ def fit_face(head,neck,target,seam,O):
     final=np.linalg.norm(out-avg(out),axis=1)
     region=w>.6;accepted=bool(region.any() and np.median(final[region])<=np.median(initial[region]))
     if not accepted:out=V.copy()
+    # Fit the lower frontal outline to the native jaw landmark curve.
+    # Narrow only where the source is narrower; preserve chin height,
+    # mouth and seam. Never impose a universal V-shaped jaw.
+    jc=target[152];jawids=([148,176,149,150,136,172],[377,400,378,379,365,397])
+    jaw_before=[];jaw_after=[];baseout=out.copy()
+    for ids in jawids:
+        raw=target[[152]+list(ids)];side=1 if np.median(raw[1:,0])>jc[0] else -1
+        order=np.argsort(raw[:,1]);z0=raw[order,1];width=np.abs(raw[order,0]-jc[0])
+        zlo=float(jc[1]+.018);zhi=float(min(z0.max()-.008,jc[1]+.16))
+        if zhi<=zlo:continue
+        zs=np.linspace(zlo,zhi,97);want=np.interp(zs,z0,width)
+        def widths(arr):
+            ret=[]
+            for z in zs:
+                sel=(abs(arr[:,2]-z)<.012)&(arr[:,1]<.015)&(side*(arr[:,0]-jc[0])>0)
+                ret.append(float(np.quantile(side*(arr[sel,0]-jc[0]),.98)) if sel.sum()>3 else np.nan)
+            ret=np.array(ret);valid=np.isfinite(ret)
+            if valid.sum()<5:return None
+            return np.interp(zs,zs[valid],ret[valid])
+        got=widths(out)
+        if got is None:continue
+        dz=out[:,2];dx=side*(out[:,0]-jc[0])
+        ratio=np.clip(want/np.maximum(got,.015),.85,1.03)
+        band=np.clip((dz-jc[1])/.025,0,1)*np.clip((zhi+.025-dz)/.045,0,1)*np.clip((dz-seam)/.045,0,1)
+        lateral=np.clip((dx-.025)/.045,0,1);anterior=np.clip((.055-out[:,1])/.065,0,1)
+        cand=out.copy();cand[:,0]=out[:,0]+side*dx*(np.interp(dz,zs,ratio)-1)*band*lateral*anterior
+        g1=widths(cand);e0=float(np.mean(abs(got-want)));e1=float(np.mean(abs(g1-want))) if g1 is not None else e0+1
+        jaw_before.append(e0);jaw_after.append(min(e0,e1))
+        if e1<e0:out=cand
+    # Remove high-frequency chin-underjaw and neck folds while anchoring
+    # the lip landmarks, head/neck shared rim and planar bottom.
+    chinzone=np.exp(-.5*((out[:,2]-jc[1]+.018)/.052)**2)*np.clip((out[:,2]-seam)/.04,0,1)
+    chinzone*=1-np.exp(-.5*(d/.010)**2)
+    for _ in range(8):
+        for lam in (.42,-.43):
+            diff=avg(out)-out;mag=np.linalg.norm(diff,axis=1)
+            out+=lam*chinzone[:,None]*diff*np.minimum(1,.002/np.maximum(mag,1e-9))[:,None]
+    nv=np.array([tuple(neck.matrix_world@v.co) for v in neck.data.vertices]);ne=set()
+    for p in neck.data.polygons:
+        f=list(p.vertices)
+        for a0,b0 in zip(f,f[1:]+f[:1]):ne.add((a0,b0));ne.add((b0,a0))
+    ni,nj=np.array(sorted(ne)).T;nd=np.maximum(1,np.bincount(ni,minlength=len(nv)))[:,None]
+    nw=np.clip((seam-nv[:,2])/.035,0,1)*np.clip(nv[:,2]/.025,0,1);nn=nv.copy()
+    for _ in range(12):
+        for lam in (.45,-.46):
+            av=np.zeros_like(nn);np.add.at(av,ni,nn[nj]);df=av/nd-nn;mag=np.linalg.norm(df,axis=1)
+            nn+=lam*nw[:,None]*df*np.minimum(1,.002/np.maximum(mag,1e-9))[:,None]
+    # The existing cap is not reconstructed here; hold the cut plane.
+    nn[nv[:,2]<.002,2]=nv[nv[:,2]<.002,2]
+    invn=neck.matrix_world.inverted()
+    for v,p in zip(neck.data.vertices,nn):v.co=invn@Vector(p)
+    neck.data.update()
+    final=np.linalg.norm(out-avg(out),axis=1)
     inv=head.matrix_world.inverted()
     for v,q in zip(head.data.vertices,out):v.co=inv@Vector(q)
     head.data.update()
-    rec={"method":"feature anchored nonshrinking Taubin mesh smoothing","accepted":accepted,"vertices":len(V),"before_median_laplacian":float(np.median(initial[region])) if region.any() else None,"after_median_laplacian":float(np.median(final[region])) if region.any() else None,"max_displacement":float(np.max(np.linalg.norm(out-V,axis=1))),"feature_hits":{k:len(p) for k,p in pts.items()},"visual_verified":False}
+    rec={"method":"feature anchored nonshrinking Taubin mesh smoothing","accepted":accepted,"vertices":len(V),"before_median_laplacian":float(np.median(initial[region])) if region.any() else None,"after_median_laplacian":float(np.median(final[region])) if region.any() else None,"max_displacement":float(np.max(np.linalg.norm(out-V,axis=1))),"feature_hits":{k:len(p) for k,p in pts.items()},"visual_verified":False,"jaw_native_curve_error_before":jaw_before,"jaw_native_curve_error_after":jaw_after,"neck_smoothed_vertices":int((nw>0).sum()),"neck_shared_rim_fixed":True}
     (O/"p393_mesh_correction.json").write_text(json.dumps(rec,indent=2));return rec
 def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     """Hair shape from independent images, attachment from actual head surface.
@@ -297,7 +361,13 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         # Side-view camera direction now follows the actual view calibration
         # (left90 is +X, right90 is -X); never use a hardcoded opposite side.
         # Preserve measured lower endpoints; only ensure roots reach scalp.
-        if name=="fringe":top=max(top,front_edge+.025)
+        if name=="fringe":
+            top=max(top,front_edge+.025)
+            # Fringe tips should not inherit the long side-lock bbox.
+            # Upper brow landmarks are a conservative lower limit; the
+            # registered source extent remains the primary measurement.
+            brow_z=float(np.median(lm3[[70,63,105,66,107,300,293,334,296,336],2]))
+            bot=max(bot,brow_z-.008)
         if name.startswith("sideburn"):top=max(top,side_edge+.012)
         if name=="rear_hair":top=max(top,rear_edge+.065)
         if name.startswith("side_lock"):top=max(top,side_edge+.012)
@@ -387,7 +457,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         rootstats=scan(roots) if len(roots) else {"count":0,"p50_distance":None}
         mat=texture(name,rgb,m,O,material);ob=obj_from(name,V,F,np.stack((u,1-t),axis=1),mat,mesh)
         parts.append(ob);movable[ob.name]=move
-        records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"gravity_free_lock":hanging,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
+        records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"working_mask":[4096,4096],"mask_interpolated":True,"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"gravity_free_lock":hanging,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
     panel("fringe","front",region(data,views,"front",.06,0,.94,.53),.014,move=True,attached_all=False)
     panel("sideburn_left","front",region(data,views,"front",0,.26,.33,1),.009)
     panel("sideburn_right","front",region(data,views,"front",.67,.26,1,1),.009)
@@ -405,34 +475,99 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     (O/"p394_surface_parts.json").write_text(json.dumps(records,indent=2))
     return parts,movable,records
 def regression(parts,hairdata,views,scene,render,material,montage,O):
-    # Actual Blender hair-only silhouettes at the observed calibrated
-    # angles; no head visibility can hide missing or excess hair.
+    # Actual multi-view Blender renders, image-overlap residuals, geometry
+    # correction trials and rollback. No acceptance from a proxy alone.
     prev={o:o.hide_render for o in scene.objects if o.type=="MESH"};mats={o:list(o.data.materials) for o in parts}
     world=tuple(scene.world.color);white=material("P393 mask white",(1,1,1));black=material("P393 mask black",(0,0,0))
-    items=[];scores={}
+    items=[];scores={};expected={};affines={};original={}
+    for hd in hairdata:
+        n=hd["name"];v=views[n];k=1.24*v["h"]/512;sc=hd["scale"];off=hd["offset"]
+        af=(k/sc,0,(v["cx"]-k*256-off[0])/sc,0,k/sc,(v["q"]["top"]+v["h"]/2-k*256-off[1])/sc)
+        affines[n]=af
+        expected[n]=np.asarray(Image.fromarray(hd["clean_mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.NEAREST))>127
+    def measure(tag):
+        masks={};scs={}
+        for hd in hairdata:
+            n=hd["name"]
+            got=np.asarray(render("p393_hair_mask_"+tag+"_"+n+".png",hd["angle"],kind="MATERIAL",flat=True).convert("RGB")).max(axis=2)>127
+            masks[n]=got;ref=expected[n];scs[n]=float((got&ref).sum()/max(1,(got|ref).sum()))
+        return masks,scs
+    def diagnostic(mask,ref):
+        rgb=np.zeros((512,512,3),np.uint8);rgb[mask&ref]=[70,220,145];rgb[ref&~mask]=[255,70,70];rgb[mask&~ref]=[70,155,255]
+        return Image.fromarray(rgb)
+    movable=[o for o in parts if any(k in o.name for k in ("fringe","sideburn","side_lock","rear_hair"))]
+    skin=bpy.data.objects.get("Character_skin_continuous")
+    assert skin is not None
+    tree=BVHTree.FromPolygons([skin.matrix_world@v.co for v in skin.data.vertices],[tuple(p.vertices) for p in skin.data.polygons],all_triangles=False)
+    def penetrations(o,arr):
+        count=0
+        for p in arr[::max(1,len(arr)//1500)]:
+            hit,n,_,_=tree.find_nearest(Vector(p))
+            if hit is not None and (Vector(p)-hit).dot(n)<-.001:count+=1
+        return count
+    def setv(o,V):
+        for v,p in zip(o.data.vertices,V):v.co=Vector(p)
+        o.data.update()
+    trials=[]
     try:
         for o in prev:o.hide_render=o not in parts
         for o in parts:
             for i in range(len(o.data.materials)):o.data.materials[i]=black if o.name.endswith("_ribbon") else white
         scene.world.color=(0,0,0)
+        masks,scores=measure("before");initial=dict(scores);initial_masks=dict(masks)
+        for attempt in range(2):
+            backup={o:np.array([tuple(v.co) for v in o.data.vertices]) for o in movable}
+            changed=0
+            for o,V in backup.items():
+                delta=np.zeros_like(V);weights=np.zeros(len(V))
+                for hd in hairdata:
+                    n=hd["name"];ref=expected[n];got=masks[n]
+                    if not ref.any() or not got.any():continue
+                    a=math.radians(hd["angle"]);axis=np.array([math.cos(a),math.sin(a),0.])
+                    px=256+(V@axis)*512/1.24;py=256+(.5-V[:,2])*512/1.24
+                    # Signed distance to source boundary; only move visible
+                    # silhouette-near excess vertices, never internal roots.
+                    sd=ndi.distance_transform_edt(~ref)-ndi.distance_transform_edt(ref)
+                    gy,gx=np.gradient(ndi.gaussian_filter(sd,1.1));coords=[py,px]
+                    err=ndi.map_coordinates(sd,coords,order=1,mode="nearest")
+                    edge=ndi.distance_transform_edt(got)-ndi.distance_transform_edt(~got)
+                    on=abs(ndi.map_coordinates(edge,coords,order=1,mode="nearest"))<3.5
+                    w=on&(err>1.2)&(err<36)&(px>=1)&(px<511)&(py>=1)&(py<511)
+                    dx=ndi.map_coordinates(gx,coords,order=1,mode="nearest");dy=ndi.map_coordinates(gy,coords,order=1,mode="nearest")
+                    step=np.minimum(err,4.)*512**-1*1.24*.65
+                    delta+=(-dx[:,None]*axis+dy[:,None]*np.array([0,0,1.]))*(step*w)[:,None];weights+=w
+                z=V[:,2];root=np.clip((z.max()-z)/max(.001,np.ptp(z))/.25,0,1)
+                root=np.clip((root-.35)/.65,0,1)
+                move=delta/np.maximum(1,weights)[:,None]*root[:,None]
+                cand=V+move
+                if penetrations(o,cand)<=penetrations(o,V) and np.max(np.linalg.norm(move,axis=1))>1e-6:
+                    setv(o,cand);changed+=1
+            if not changed:trials.append({"iteration":attempt+1,"accepted":False,"reason":"no collision-safe correction"});break
+            nextmask,nextscores=measure("trial"+str(attempt+1))
+            ok=bool(np.mean(list(nextscores.values()))>np.mean(list(scores.values()))+.0001 and all(nextscores[n]>=scores[n]-.001 for n in scores))
+            trials.append({"iteration":attempt+1,"before":scores,"trial":nextscores,"accepted":ok})
+            if ok:masks,scores=nextmask,nextscores
+            else:
+                for o,V in backup.items():setv(o,V)
+                break
         for hd in hairdata:
-            n=hd["name"];v=views[n];k=1.24*v["h"]/512;sc=hd["scale"];off=hd["offset"]
-            af=(k/sc,0,(v["cx"]-k*256-off[0])/sc,0,k/sc,(v["q"]["top"]+v["h"]/2-k*256-off[1])/sc)
-            expected=np.asarray(Image.fromarray(hd["clean_mask"].astype(np.uint8)*255).transform((512,512),Image.Transform.AFFINE,af,Image.Resampling.NEAREST))>127
-            got=np.asarray(render("p393_hair_mask_"+n+".png",hd["angle"],kind="MATERIAL",flat=True).convert("RGB")).max(axis=2)>127
-            score=float((got&expected).sum()/max(1,(got|expected).sum()))
-            # Render-based bounded whole-assembly translation trial in the
-            # horizontal plane is deliberately not accepted unless every
-            # available view and collision are checked; report only here.
-            diag=np.zeros((512,512,3),np.uint8);diag[got&expected]=[70,220,145];diag[expected&~got]=[255,70,70];diag[got&~expected]=[70,155,255]
-            items.append((Image.fromarray(diag),n+" %.1f%%"%(100*score)));scores[n]=score
+            n=hd["name"];items.extend([(diagnostic(initial_masks[n],expected[n]),n+" BEFORE %.1f%%"%(100*initial[n])),(diagnostic(masks[n],expected[n]),n+" AFTER %.1f%%"%(100*scores[n]))])
     finally:
         for o,x in prev.items():o.hide_render=x
         for o,ms in mats.items():
             for i,m in enumerate(ms):o.data.materials[i]=m
         scene.world.color=world
-    montage(items,"p393_hair_overlay.jpg",cols=5,cell=300)
-    (O/"p393_hair_iou.json").write_text(json.dumps(scores,indent=2));return scores
+    # Also compare the actual textured assembled render and registered
+    # hair-only source at the same camera and scale.
+    for hd in hairdata:
+        if hd["name"] not in ("front","left90","right90","back"):continue
+        n=hd["name"];actual=render("p395_hair_textured_"+n+".jpg",hd["angle"],flat=True).convert("RGB")
+        ref=Image.fromarray(hd["rgb"]).convert("RGB").transform((512,512),Image.Transform.AFFINE,affines[n],Image.Resampling.BICUBIC)
+        overlay=Image.composite(Image.blend(actual,ref,.5),actual,Image.fromarray(expected[n].astype(np.uint8)*255))
+        items.extend([(ref,n+" SOURCE"),(actual,n+" MODEL"),(overlay,n+" 50% OVERLAY")])
+    montage(items,"p393_hair_overlay.jpg",cols=4,cell=320)
+    (O/"p393_hair_iou.json").write_text(json.dumps({"before":initial,"after":scores,"trials":trials,"source":"registered independent hair images","quality90":all(v>=.9 for v in scores.values())},indent=2))
+    return scores
 def rig(parts,movable,scene):
     arm=bpy.data.armatures.new("P393 independent hair rig");rig=bpy.data.objects.new("Character_hair_rig",arm);scene.collection.objects.link(rig)
     bpy.ops.object.select_all(action="DESELECT");rig.select_set(True);bpy.context.view_layer.objects.active=rig;bpy.ops.object.mode_set(mode="EDIT")
