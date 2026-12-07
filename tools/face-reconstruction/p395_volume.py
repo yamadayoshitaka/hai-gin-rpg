@@ -110,8 +110,11 @@ def panel_volume(m):
     # Supersampling is interpolation, not new source evidence. Preserve
     # isolated tips and use a continuous antialiased signed-distance field.
     W,H=144,144
-    hi=Image.fromarray(m.astype(np.uint8)*255).resize((4096,4096),Image.Resampling.LANCZOS)
-    hi=hi.filter(ImageFilter.GaussianBlur(radius=max(5.,4096/max(m.shape)*.55)))
+    # Pad before interpolation: hair tips may extend to the crop boundary.
+    # Clipping a marching-cubes vertex to [0,1] creates flat, jagged rims.
+    pad=3;mh,mw=m.shape
+    hi=Image.fromarray(np.pad(m.astype(np.uint8)*255,pad)).resize((4096,4096),Image.Resampling.LANCZOS)
+    hi=hi.filter(ImageFilter.GaussianBlur(radius=max(5.,4096/max(m.shape)*.70)))
     alpha=np.asarray(hi.resize((W,H),Image.Resampling.LANCZOS),dtype=float)/255.
     alpha=np.pad(alpha,2);mm=alpha>=.5
     assert mm.any(),"corrected hair silhouette is empty"
@@ -119,13 +122,15 @@ def panel_volume(m):
     s=np.sign(s)*np.maximum(abs(s)-.5,0)
     edge=ndi.binary_dilation(mm)^ndi.binary_erosion(mm)
     s[edge]=np.clip((alpha[edge]-.5)*2,-1.,1.)
-    s=ndi.gaussian_filter(s,.52)
+    s=ndi.gaussian_filter(s,.85)
     # Rounded elliptic section with continuously tapered contour.
     scale=max(1.,float(np.quantile(s[mm],.85)))
     zz=np.linspace(-1.15,1.15,23)
     field=np.minimum(s,scale)[:,:,None]-scale*zz[None,None,:]**2
     v,f,_,_=marching_cubes(field.astype(np.float32),0,allow_degenerate=False)
-    u=np.clip((v[:,1]-2)/(W-1),0,1);t=np.clip((v[:,0]-2)/(H-1),0,1);q=np.interp(v[:,2],np.arange(len(zz)),zz)
+    u=((v[:,1]-2+.5)/W*(mw+2*pad)-pad-.5)/max(1,mw-1)
+    t=((v[:,0]-2+.5)/H*(mh+2*pad)-pad-.5)/max(1,mh-1)
+    q=np.interp(v[:,2],np.arange(len(zz)),zz)
     return np.stack((u,t,q),axis=1),f
 def bbox(m):
     y,x=np.nonzero(m);return int(x.min()),int(y.min()),int(x.max()+1),int(y.max()+1)
@@ -137,6 +142,48 @@ def region(data,views,n,x0,y0,x1,y1):
     if sel.sum()<20:raise RuntimeError("empty observed region "+n+str((x0,y0,x1,y1)))
     x,y,X,Y=bbox(sel);lo,top=view_coord(hd,views[n],x,y);hi,bot=view_coord(hd,views[n],X,Y)
     return (lo,hi,bot,top)
+def assembled_component(data,views,n,name,region_bounds):
+    """Measured visible silhouette on the assembled hair reference.
+    Normalized semantic windows separate overlapping components; occluded
+    roots and the attribution of touching pixels remain inferred."""
+    hd=data[n];m=hd["clean_mask"].copy();x,y,X,Y=bbox(m);w=X-x;h=Y-y
+    yy,xx=np.indices(m.shape);u=(xx-x)/max(1,w-1);t=(yy-y)/max(1,h-1)
+    l,top,r,bot=region_bounds
+    # Do not truncate long tips using a common height or an isolated panel.
+    sel=m&(u>=l)&(u<=r)&(t>=top)&(t<=bot)
+    if name=="fringe":
+        # Upper/front fringe has a short central V and longer outer locks.
+        # Exclude the braided outer sides, and follow the continuous first
+        # visible run from the crown down each column, not a rectangular slab.
+        sel[:]=False
+        for col in range(x,X):
+            v=(col-x)/max(1,w-1)
+            if not l<=v<=r:continue
+            ys=np.flatnonzero(m[:,col]&(t[:,col]>=top)&(t[:,col]<=bot))
+            if not len(ys):continue
+            runs=np.split(ys,np.flatnonzero(np.diff(ys)>2)+1)
+            # The upper connected run is the observable frontal hair; lower
+            # separated components are the hanging sideburns.
+            runs=[a for a in runs if len(a)>=3]
+            if not runs:continue
+            a=runs[0]
+            if (a[0]-y)/max(1,h-1)>.32:continue
+            sel[a,col]=m[a,col]
+        # Remove the outer braid corners. The inner tips stay source-derived.
+        sel&=(abs(u-.5)<=.34-.055*np.clip((.22-t)/.22,0,1))
+    lab,_=ndi.label(sel);counts=np.bincount(lab.ravel());counts[0]=0
+    sel=np.isin(lab,np.flatnonzero(counts>=max(10,int(sel.sum()*.008))))
+    assert sel.sum()>35,(name,"insufficient assembled source mask")
+    x0,y0,x1,y1=bbox(sel)
+    lo,zhi=view_coord(hd,views[n],x0,y0);hi,zlo=view_coord(hd,views[n],x1,y1)
+    # Each row includes actual visible intervals, not a filled bounding box.
+    rows=[]
+    for k in range(y0,y1):
+        ids=np.flatnonzero(sel[k])
+        if len(ids):
+            runs=np.split(ids,np.flatnonzero(np.diff(ids)>1)+1)
+            rows.append([int(k),[[int(a[0]),int(a[-1])] for a in runs]])
+    return sel[y0:y1,x0:x1],(lo,hi,zlo,zhi),{"view":n,"native_box":[x0,y0,x1,y1],"visible_rows":rows,"native_height_pixels":y1-y0,"native_width_pixels":x1-x0,"semantic_window":list(region_bounds),"occluded_root_inferred":True}
 def fit_face(head,neck,target,seam,O):
     # Actual geometry repair, not just texture shading. Smooth high
     # frequency bumps while anchoring detected feature curves and the rim.
@@ -433,10 +480,14 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # the attachment band the free locks extend smoothly from their roots.
     # A smooth shared depth field is fitted rather than moving mesh vertices
     # independently, and the same field applies to both sides of the relief.
-    def panel(name,n,box,depth,move=True,file=None,attached_all=False):
+    def panel(name,n,box,depth,move=True,file=None,attached_all=False,assembled_window=None):
         rgb,m=clean(Image.open(file or ROOT/("part_"+name+".png")).convert("RGBA"))
         x,y,X,Y=bbox(m);rgb=rgb[y:Y,x:X];m=m[y:Y,x:X]
-        q,F=panel_volume(m);lo,hi,bot,top=box
+        observed_component=None
+        geom_mask=m
+        if assembled_window is not None:
+            geom_mask,box,observed_component=assembled_component(data,views,n,name,assembled_window)
+        q,F=panel_volume(geom_mask);lo,hi,bot,top=box
         axis,d=direction(n)
         # Fit independent component mask to assembled dedicated hair view.
         # Preserve the reference hair proportions, not the portrait hairstyle.
@@ -457,14 +508,16 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                         overlap=(obs&part).sum()
                         score=.55*overlap/max(1,part.sum())+.45*overlap/max(1,(obs|part).sum())-.12*(abs(sx-1)+abs(sz-1))-.15*(abs(dx)+abs(dz))
                         if best is None or score>best[0]:best=(float(score),c-w/2,c+w/2,z0-h/2,z0+h/2)
-        if name!="ribbon":_,lo,hi,bot,top=best
+        if name!="ribbon" and observed_component is None:_,lo,hi,bot,top=best
+        # Observed assembled extent overrides isolated-part fit; no arbitrary
+        # brow clipping and no 10% shrink/expand of the measured tip.
         assert top>bot+.008,(name,box)
         width=hi-lo
         if name.startswith("braid"):depth=float(np.clip(width*.13,.012,.032))
         elif name.startswith("sideburn"):depth=float(np.clip(width*.12,.004,.015))
         elif name=="fringe":depth=float(np.clip(width*.055,.009,.022))
         elif name!="ribbon":depth=float(np.clip(width*.09,.009,.036))
-        placement={"seed_box":source_box,"hair_reference_fit":best[0] if name!="ribbon" else None,"target_length":float(top-bot),"target_width":float(hi-lo),"inferred_half_depth":depth}
+        placement={"seed_box":source_box,"hair_reference_fit":best[0] if name!="ribbon" else None,"target_length":float(top-bot),"target_width":float(hi-lo),"inferred_half_depth":depth,"length_basis":"assembled_visible_mask" if observed_component is not None else "independent_template_fit","assembled_measurement":observed_component}
         G=65;W=(65-1)*measurement_factor+1;us=np.linspace(lo,hi,W);zs=np.linspace(top,bot,G)
         depths=np.full((G,W),np.nan);actual=np.zeros((G,W),bool)
         for iy,z in enumerate(zs):
@@ -521,7 +574,11 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             field=np.where(exists,np.maximum(field,collision),field)
         # Liner and hair parts overlap slightly at attachment, but no
         # inward motion through skin. Preserve the source shape in UV.
-        u,t,k=q.T;horiz=lo+(hi-lo)*u;z=top-(top-bot)*t
+        u,t,k=q.T
+        # Normalize the smooth boundary to measured source dimensions
+        # without clipping individual points at the ends.
+        u=(u-u.min())/max(1e-6,np.ptp(u));t=(t-t.min())/max(1e-6,np.ptp(t))
+        horiz=lo+(hi-lo)*u;z=top-(top-bot)*t
         base=ndi.map_coordinates(field,[t*(G-1),u*(W-1)],order=1,mode="nearest")
         # Root inner face near skin; braid has real rounded thickness
         # around the actual side surface instead of a suspended plate.
@@ -570,12 +627,12 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         ob["target_length"]=float(top-bot);ob["target_width"]=float(hi-lo)
         parts.append(ob);movable[ob.name]=move
         records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"working_mask":[4096,4096],"mesh_grid":[144,144],"mask_interpolated":True,"assembly_dimensions":placement,"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"gravity_free_lock":hanging,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
-    panel("fringe","front",region(data,views,"front",.06,0,.94,.53),.014,move=True,attached_all=False)
-    panel("sideburn_left","front",region(data,views,"front",0,.26,.33,1),.009)
-    panel("sideburn_right","front",region(data,views,"front",.67,.26,1,1),.009)
-    panel("side_lock_left","left90",region(data,views,"left90",.53,.35,1,1),.018)
-    panel("side_lock_right","right90",region(data,views,"right90",0,.35,.47,1),.018)
-    panel("rear_hair","back",region(data,views,"back",.05,.35,.95,1),.036)
+    panel("fringe","front",region(data,views,"front",.16,0,.84,.65),.014,move=True,attached_all=False,assembled_window=(.16,0,.84,.65))
+    panel("sideburn_left","front",region(data,views,"front",0,.36,.34,1),.009,assembled_window=(0,.36,.34,1))
+    panel("sideburn_right","front",region(data,views,"front",.66,.36,1,1),.009,assembled_window=(.66,.36,1,1))
+    panel("side_lock_left","left90",region(data,views,"left90",.53,.35,1,1),.018,assembled_window=(.53,.35,1,1))
+    panel("side_lock_right","right90",region(data,views,"right90",0,.35,.47,1),.018,assembled_window=(0,.35,.47,1))
+    panel("rear_hair","back",region(data,views,"back",.05,.35,.95,1),.036,assembled_window=(.02,.42,.98,1))
     panel("braid_left","left90",region(data,views,"left90",.12,.08,.95,.42),.021,attached_all=True)
     panel("braid_right","right90",region(data,views,"right90",.05,.08,.88,.42),.021,attached_all=True)
     rp=Image.open(ROOT/"ribbon_detail.png").convert("RGBA");r=np.asarray(rp).copy();rr,gg,bb=r[:,:,:3].astype(float).transpose(2,0,1)
@@ -668,7 +725,7 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
                     length=float(np.ptp(cand[:,2]));want=float(o["target_length"])
                     f=float(np.clip(want/max(.001,length),.96,1.04))
                     cand[:,2]+=(cand[:,2]-float(cand[:,2].max()))*(f-1)*root
-                if penetrations(o,cand)<=penetrations(o,V) and np.max(np.linalg.norm(move,axis=1))>1e-6:
+                if penetrations(o,cand)<=penetrations(o,V) and np.max(np.linalg.norm(cand-V,axis=1))>1e-6:
                     setv(o,cand);changed+=1
             if not changed:trials.append({"iteration":attempt+1,"accepted":False,"reason":"no collision-safe correction"});break
             nextmask,nextscores=measure("trial"+str(attempt+1))
@@ -703,7 +760,12 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
             close.append((im,n+" close-up"))
         montage(close,"p395_closeup_review.jpg",cols=2,cell=768)
     finally:scene.render.resolution_x=rx;scene.render.resolution_y=ry
-    (O/"p393_hair_iou.json").write_text(json.dumps({"before":initial,"after":scores,"trials":trials,"source":"registered independent hair images","quality90":all(v>=.9 for v in scores.values())},indent=2))
+    final_dims={}
+    for o in parts:
+        if "target_length" not in o:continue
+        V=np.array([tuple(v.co) for v in o.data.vertices])
+        final_dims[o.name]={"target_length":float(o["target_length"]),"actual_length":float(np.ptp(V[:,2])),"relative_length_error":float(abs(np.ptp(V[:,2])-o["target_length"])/max(.001,o["target_length"]))}
+    (O/"p393_hair_iou.json").write_text(json.dumps({"before":initial,"after":scores,"trials":trials,"source":"registered assembled hair images","final_dimensions":final_dims,"quality90":all(v>=.9 for v in scores.values())},indent=2))
     return scores
 def rig(parts,movable,scene):
     arm=bpy.data.armatures.new("P393 independent hair rig");rig=bpy.data.objects.new("Character_hair_rig",arm);scene.collection.objects.link(rig)
