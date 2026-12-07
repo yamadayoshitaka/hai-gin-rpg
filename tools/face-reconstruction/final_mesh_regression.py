@@ -268,8 +268,11 @@ def main():
     hidehair(True);pose()
     got=mask("eye_neutral",eye_prefix);score=eye_score(got);start_score=dict(score);start_eye=got.copy()
     before_skin=snap(skin)
+    # Once a previous pass has fitted neutral eyes, optimize closure
+    # first rather than repeatedly invalidating the accepted eye shape.
+    freeze_neutral=os.environ.get("FREEZE_NEUTRAL_EYES","0")=="1"
     for it in range(1,5):
-        if min(score.values())>=.90 or not budget():break
+        if freeze_neutral or min(score.values())>=.90 or not budget():break
         old=snap(skin);d=aperture_columns(skin,old["Basis"],got,eye_ref,maxd=.006)
         best=None
         for strength in (.18,.38,.72,1.):
@@ -321,7 +324,25 @@ def main():
             cand={k:v.copy() for k,v in base.items()}
             for n in ("blink_L","blink_R"):
                 if blink[n]<=.05:continue
-                delta=base[n]-base["Basis"];cand[n]=base["Basis"]+bound(delta*strength,.075)
+                delta=base[n]-base["Basis"]
+                cand[n]=base["Basis"]+bound(delta*strength,.075)
+                # New proposal: residual-guided closure only where actual
+                # open pixels remain. Move upper/lower lid toward the
+                # measured closure arc and advance locally over the globe.
+                P=world(skin,cand[n]);px,py,_=project(P,0)
+                rem=bi[n]&split[n[-1]]
+                if rem.any():
+                    cols=np.flatnonzero(rem.any(axis=0))
+                    top=np.array([np.flatnonzero(rem[:,i])[0] for i in cols])
+                    bot=np.array([np.flatnonzero(rem[:,i])[-1] for i in cols])
+                    t=np.interp(px,cols,top);bb=np.interp(px,cols,bot)
+                    mid=(t+bb)*.5
+                    taper=np.exp(-.5*((px-np.clip(px,cols[0],cols[-1]))/4.)**2)
+                    taper*=np.clip((.035-P[:,1])/.065,0,1)
+                    edge=np.exp(-.5*(np.minimum(abs(py-t),abs(py-bb))/3.5)**2)*taper
+                    d=np.zeros_like(P);d[:,2]=(py-mid)*1.24/512*edge*.6
+                    d[:,1]=-.0025*edge
+                    cand[n]+=bound(smooth(local_delta(skin,d),graphs[skin],2),.0045)
             cand["blink"]=cand["blink_L"]+cand["blink_R"]-base["Basis"]
             if strain(skin,base["blink"],cand["blink"])>.10:continue
             put(skin,cand);v,imgs=blink_measure()
@@ -475,6 +496,8 @@ def main():
     yy,xx=np.indices((512,512));wx=(xx-256)*1.24/512;zz=.5-(yy-256)*1.24/512
     roi=(abs(wx)<=max(abs(target[234,0]),abs(target[454,0]))*.97)&(zz>=float(np.mean(target[[33,133,263,362],1]))+.015)&(zz<=float(np.max(target[[10,109,338],1]))+.035)
     hairline=iou(vis["front"]&roi,refs["front"]&roi)
+    # Compare each proposed hair trial with the pass-entry values as
+    # well as the immediately preceding iteration; do not accumulate drift.
     for it in range(1,5):
         if min(score.values())>=.90 or not budget():break
         backups={ob:coords(ob.data.vertices) for ob in movable};deltas={}
@@ -517,11 +540,11 @@ def main():
                 local[j]*=factor
             deltas[ob]=local
         best=None
-        for strength in (.25,.5,.85):
+        for strength in (.12,.25,.5,.85):
             if not budget():break
             for ob,P in backups.items():setcoords(ob.data.vertices,P+deltas[ob]*strength);ob.data.update()
             nv,ni,ns=hair_measure();ne=ear_scores(nv);nh=iou(nv["front"]&roi,refs["front"]&roi);nc=collision_count()
-            ok=safe_scores(score,ns,.002) and sum(ns.values())>sum(score.values())+.002 and safe_scores(ear,ne,.002) and min(ne.values())>=.90 and nh>=hairline-.002 and all(nc[n]<=base_collision[n] for n in nc)
+            ok=safe_scores(score,ns,.002) and safe_scores(initial,ns,.002) and sum(ns.values())>sum(score.values())+.002 and safe_scores(ear,ne,.002) and min(ne.values())>=.90 and nh>=hairline-.002 and all(nc[n]<=base_collision[n] for n in nc)
             record("hair_multi_view",it,score,ns,ok,"actual multi-view IoU, ear/hairline and sampled collision guards",strength=strength,ear_before=ear,ear_after=ne,hairline_before=hairline,hairline_after=nh,sampled_penetrations_before=sum(base_collision.values()),sampled_penetrations_after=sum(nc.values()))
             if ok and (best is None or sum(ns.values())>sum(best[2].values())):best=(nv,ni,ns,ne,nh,nc,strength)
             for ob,P in backups.items():setcoords(ob.data.vertices,P);ob.data.update()

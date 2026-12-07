@@ -1,0 +1,125 @@
+name: P398 one-shot internal regression phase
+on:
+  workflow_call:
+    inputs:
+      character:
+        required: true
+        type: string
+      source_run:
+        required: true
+        type: string
+      source_artifact:
+        required: true
+        type: string
+      pass_index:
+        required: true
+        type: number
+    outputs:
+      more:
+        value: ${{ jobs.regress.outputs.more }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      more: ${{ steps.decision.outputs.more }}
+    env:
+      CHARACTER_ID: ${{ inputs.character }}
+      RESUME_RUN: ${{ inputs.source_run }}
+      PASS_INDEX: ${{ inputs.pass_index }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      REGRESSION_SECONDS: '1000'
+      FREEZE_NEUTRAL_EYES: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate input
+        run: |
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
+          echo "FACE_SHEET=assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_sheet.png" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.source_artifact }}
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: restored
+      - name: Restore exact saved candidate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil,json
+          for name,required in (("p386","audit.json"),("p397_input","input_audit.json")):
+              hits=[p.parent for p in Path("restored").rglob(required) if p.parent.name==name]
+              assert len(hits)==1,(name,hits)
+              shutil.copytree(hits[0],Path("work")/name,dirs_exist_ok=True)
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          assert a["revision"]=="P398" and not a["releaseApproved"]
+          assert set(a.get("mouth_aperture",{}))==set("AIUEO")
+          assert Path("work/p386/complete_candidate_INCOMPLETE.blend").is_file()
+          assert Path("work/p386/complete_candidate_INCOMPLETE.glb").is_file()
+          PY
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+      - name: Complete baseline if needed, then run adaptive regression
+        timeout-minutes: 24
+        run: |
+          if ! python3 -c 'import json;assert json.load(open("work/p386/audit.json"))["stages"].get("full_inspection_completed")=="done"'; then
+            xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/resume_full_inspection.py || true
+            python3 -c 'import json;assert json.load(open("work/p386/audit.json"))["stages"].get("full_inspection_completed")=="done"'
+          fi
+          cp work/p386/audit.json "$RUNNER_TEMP/before_regression.json"
+          # Only the initial source fit may adjust neutral apertures.
+          if [[ "$PASS_INDEX" == "1" ]] && ! python3 -c 'import json;assert json.load(open("work/p386/audit.json")).get("final_mesh_regression")'; then
+            export FREEZE_NEUTRAL_EYES=0
+          fi
+          xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/final_mesh_regression.py
+      - name: Decide automatically whether another pass is useful
+        id: decision
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          before=json.loads((Path(os.environ["RUNNER_TEMP"])/"before_regression.json").read_text())
+          assert a["stages"].get("final_regression_completed")=="done"
+          assert not a["releaseApproved"] and not a["quality_pass"]
+          def metrics(q):
+              z={}
+              for k,v in q.get("eye_aperture",{}).items():z["eye_"+k]=v["visible_iou"]
+              for k,v in q.get("mouth_aperture",{}).items():z["mouth_"+k]=v["visible_mouth_iou"]
+              for k,v in q.get("hair_dimension_comparison",{}).items():z["hair_"+k]=v["visible_mask_iou_proxy"]
+              for k,v in q.get("hair360",{}).get("observed_iou",{}).items():z["isolated_"+k]=v
+              for k,v in q.get("blink_metrics",{}).items():z["closure_"+k]=1-v.get("remaining_ratio_target_side",v["remaining_ratio"])
+              for k,v in q.get("combined_pose_audit",{}).get("poses",{}).items():z["combined_"+k]=1-v["closed_eye_ratio"]
+              return z
+          old=metrics(before);new=metrics(a)
+          delta=sum(new[k]-old[k] for k in old.keys()&new.keys())
+          required=any(v<(.95 if k.startswith(("closure_","combined_")) else .90) for k,v in new.items())
+          history=before.get("one_shot_history",[])
+          # Reset previous invocation's plateau counter.
+          if int(os.environ["PASS_INDEX"])==1:history=[]
+          plateau=(history[-1]["plateau"] if history else 0)+1 if delta<=.002 else 0
+          history.append({"pass":int(os.environ["PASS_INDEX"]),"metric_delta_sum":delta,"plateau":plateau,"remaining_gates":[k for k,v in a["checks"].items() if not v]})
+          a["one_shot_history"]=history
+          Path("work/p386/audit.json").write_text(json.dumps(a,indent=2))
+          more=required and plateau<2 and int(os.environ["PASS_INDEX"])<3
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("more="+str(more).lower()+"\n")
+          print(history[-1], "continue=", more)
+          PY
+      - name: Save next checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-shot-${{ env.CHARACTER_ID }}-pass-${{ env.PASS_INDEX }}
+          path: |
+            work/p386/
+            work/p397_input/input_audit.json
+          retention-days: 3
+          if-no-files-found: error
