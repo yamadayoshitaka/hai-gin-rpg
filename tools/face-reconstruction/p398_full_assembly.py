@@ -68,7 +68,7 @@ def finalize_animation(scene,morphs,hair_rig,hair_chains):
     export("complete_candidate_INCOMPLETE")
     stage("animations_exported")
 
-def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
+def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains,views):
     required={"fringe_center","fringe_left","fringe_right","sideburn_left","sideburn_right","ear_cover_left","ear_cover_right","ear_back_left","ear_back_right","rear_base","braid_left","braid_right","rear_hair_bun","nape","ribbon"}
     lookup={o.name.removeprefix("Character_hair_"):o for o in parts}
     assert required<=set(lookup),sorted(required-set(lookup))
@@ -110,6 +110,20 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
     for name in pose_names:
         setpose(name);trees[name]=envelope()
     setpose("neutral")
+    ear_constraints=[]
+    source=json.loads((O/"p398_ear_source_audit.json").read_text())
+    for n,angle in (("left90",90),("right90",270)):
+        if not source.get(n,{}).get("reliable"):continue
+        mask=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L"))>0
+        aa=math.radians(angle)
+        ear_constraints.append((views[n],mask,np.array([math.cos(aa),math.sin(aa),0.]),np.array([math.sin(aa),-math.cos(aa),0.])))
+    def exposes(p):
+        p=np.asarray(tuple(p),float)
+        for v,mask,ax,dr in ear_constraints:
+            if p@dr<=.025:continue
+            x=int(round(v["cx"]+(p@ax)*v["h"]));y=int(round(v["q"]["top"]+(1-p[2])*v["h"]))
+            if 0<=y<mask.shape[0] and 0<=x<mask.shape[1] and mask[y,x]:return True
+        return False
     for ob in inspect:
         orig=np.array([tuple(v.co) for v in ob.data.vertices]);cut=audit["correction"][ob.name]["root_exclusion_z"]
         for _ in range(6):
@@ -131,7 +145,12 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
                             no=d
                         new=ob.matrix_world.inverted()@(p+no*delta)
                         v=np.array(tuple(new))-orig[vert.index];length=np.linalg.norm(v)
-                        vert.co=Vector(orig[vert.index]+v*min(1,(.065 if "ear_cover" in ob.name else (.045 if "_ear_back_" in ob.name else .035))/max(length,1e-8)))
+                        proposed=Vector(orig[vert.index]+v*min(1,(.065 if "ear_cover" in ob.name else (.045 if "_ear_back_" in ob.name else .035))/max(length,1e-8)))
+                        # Do not move a previously compatible hair vertex
+                        # into positively observed ear skin during collision repair.
+                        if ("_ear_cover_" in ob.name or "_ear_back_" in ob.name) and not exposes(p) and exposes(ob.matrix_world@proposed):
+                            continue
+                        vert.co=proposed
             ob.data.update()
         audit["correction"][ob.name]["max_displacement"]=float(max(np.linalg.norm(np.array([tuple(v.co) for v in ob.data.vertices])-orig,axis=1)))
     def inspect_pose(tree,objects):
@@ -467,17 +486,21 @@ def build_inner_lip_surface(headV,headF,edge_count,band,morphs,side_of_lip,slit_
     # The inner edge returns slightly behind the visible lip edge. It is
     # not a separate face covering the mouth or an oral visibility toggle.
     offset=np.zeros_like(V);offset[:,1]=.0035;offset[:,2]=-sign*.0017
-    vertices=np.concatenate((V,V+offset));faces=[];uvs=[];material_ids=[]
+    deep=offset.copy();deep[:,1]=.009;deep[:,2]=-sign*.003
+    vertices=np.concatenate((V,V+offset,V+deep));faces=[];uvs=[];material_ids=[]
     for j,face in enumerate(headF):
         if band[j]:continue
         for k,u in enumerate(face):
             v=face[(k+1)%len(face)]
             if tuple(sorted((u,v))) not in boundary_edges:continue
-            i0,i1=idx[u],idx[v];faces.append((i1,i0,i0+len(ids),i1+len(ids)))
-            material_ids.append(mats[j])
-            if uvdata:
-                a=uvdata[loopids[j][k]];b=uvdata[loopids[j][(k+1)%len(face)]]
-                uvs.append((b,a,a,b))
+            i0,i1=idx[u],idx[v]
+            for row in range(2):
+                s=row*len(ids);t=(row+1)*len(ids)
+                faces.append((i1+s,i0+s,i0+t,i1+t))
+                material_ids.append(mats[j])
+                if uvdata:
+                    a=uvdata[loopids[j][k]];b=uvdata[loopids[j][(k+1)%len(face)]]
+                    uvs.append((b,a,a,b))
     assert faces,"no retained oral boundary faces"
     ob=mesh("Character_lip_inner_rim",vertices,faces)
     for m in oldmat:ob.data.materials.append(m)
@@ -488,16 +511,18 @@ def build_inner_lip_surface(headV,headF,edge_count,band,morphs,side_of_lip,slit_
             for i,xy in zip(p.loop_indices,uvs[j]):uv.data[i].uv=xy
     ob.shape_key_add(name="Basis")
     for name,disp in morphs.items():
-        D=np.asarray(disp)[ids];outer=V+D;inner=V+offset+D
+        D=np.asarray(disp)[ids];outer=V+D;inner=V+offset+D;rear=V+deep+D
         if name=="M":
             # A true shared contact curve across both inner rims. The
             # small overlap addresses discrete edge tessellation; the
             # outer lips retain the measured target and the oral cavity
             # remains present in all poses.
-            inner[:,2]=slit_mid(outer[:,0])-sign*.0025
-            inner[:,1]=outer[:,1]+.0015
+            inner[:,2]=slit_mid(outer[:,0])-sign*.006
+            inner[:,1]=outer[:,1]+.002
+            rear[:,2]=slit_mid(outer[:,0])-sign*.010
+            rear[:,1]=outer[:,1]+.007
         kb=ob.shape_key_add(name=name)
-        for i,p in enumerate(np.concatenate((outer,inner))):kb.data[i].co=Vector(p)
+        for i,p in enumerate(np.concatenate((outer,inner,rear))):kb.data[i].co=Vector(p)
     rec={"boundary_vertices":len(ids),"rim_faces":len(faces),"upper_vertices":int((sign>0).sum()),"lower_vertices":int((sign<0).sum()),"source_uv_preserved":bool(uv),"closure_from_geometry":True}
     (O/"p398_inner_lip_audit.json").write_text(json.dumps(rec,indent=2))
     return rec
@@ -931,7 +956,20 @@ def main():
     morphs["M"][:,1]=(contact_depth-headV[:,1])*weight
     morphs["M"][si,2]=target_z[si]-headV[si,2]
     morphs["M"][si,1]=contact_depth[si]-headV[si,1]
-    A["closure_contact"]={"upper_boundary_vertices":int(len(upper_ids)),"lower_boundary_vertices":int(len(lower_ids)),"shared_depth_curve":True,"contact_compression_head_units":.00035}
+    # Diffuse the displacement around the exact contact rim instead of
+    # collapsing individual neighbor vertices into a ragged lip edge.
+    edges=np.array(sorted({tuple(sorted((u,f[(j+1)%len(f)]))) for f in headF for j,u in enumerate(f)}),int)
+    ea=np.r_[edges[:,0],edges[:,1]];eb=np.r_[edges[:,1],edges[:,0]]
+    deg=np.maximum(1,np.bincount(ea,minlength=len(headV)))[:,None]
+    boundary_dist=cKDTree(headV[si]).query(headV)[0]
+    relax=np.clip((.025-boundary_dist)/.020,0,1)
+    relax[si]=0.
+    D0=morphs["M"].copy()
+    for _ in range(14):
+        mean=np.zeros_like(D0);np.add.at(mean,ea,morphs["M"][eb]);mean/=deg
+        morphs["M"]+=.45*relax[:,None]*(mean-morphs["M"])
+        morphs["M"][si]=D0[si]
+    A["closure_contact"]={"upper_boundary_vertices":int(len(upper_ids)),"lower_boundary_vertices":int(len(lower_ids)),"shared_depth_curve":True,"contact_compression_head_units":.00035,"rim_displacement_relaxation_steps":14}
     lippts=lm3[groups["mouth"]]
     dd=cKDTree(lippts).query(headV)[0]
     oral_weight=np.clip((.115-dd)/.075,0,1)
@@ -1015,11 +1053,23 @@ def main():
             u=(i-3.5)/4.;x=lipc[0]+u*mouthw*.43;y=lipc[1]+.034+.018*u*u;z=lipc[2]+sgn*.010
             o=sphere("Character_teeth_"+row+"_"+str(i+1),(x,y,z),(mouthw*.048,.007,.0075 if row=="upper" else .006),tooth);teeth.append(o)
     t=sphere("Character_tongue",(lipc[0],lipc[1]+.042,lipc[2]-.015),(mouthw*.30,.024,.009),tongue)
-    for ob in [cavity,t]+[o for o in teeth if "_lower_" in o.name]:
+    for ob in [cavity,t]+teeth:
         ob.shape_key_add(name="Basis")
         for name,disp in morphs.items():
             kb=ob.shape_key_add(name=name);dy=float(np.mean(disp[cKDTree(headV).query(lm3[[14,17,152]],k=4)[1],2]))
-            for p,vv0 in zip(kb.data,ob.data.vertices):p.co=vv0.co+Vector((0,0,dy*(.5 if ob==cavity else 1.)))
+            # Upper teeth remain attached to the maxilla. In closure
+            # reserve actual depth behind the measured inner lip contact;
+            # never toggle or scale the oral structures out of existence.
+            zmove=0. if "_upper_" in ob.name else dy*(.5 if ob==cavity else 1.)
+            for p,vv0 in zip(kb.data,ob.data.vertices):
+                co=vv0.co+Vector((0,0,zmove))
+                if name=="M":
+                    world=ob.matrix_world@co
+                    depth=float(.5*(edge_depth(upper_ids,world.x)+edge_depth(lower_ids,world.x)))+.011
+                    if world.y<depth:
+                        world.y=depth
+                        co=ob.matrix_world.inverted()@world
+                p.co=co
     A["parts"]["oral_cavity"]={"passed":True,"type":"inferred interior","native_mouth_width_px":mouthw*h,"native_opening_height_px":mouthh*h}
     A["parts"]["teeth"]={"passed":True,"count":len(teeth),"type":"provisional dental arches, not verified against source"}
     A["parts"]["tongue"]={"passed":True,"type":"inferred interior"}
@@ -1070,7 +1120,7 @@ def main():
         A["ear_topology"]=p393["conform_measured_ear_topology"](hair_parts,views,O);save()
         hair_rig,hair_chains=p393["rig"](hair_parts,movable,scene)
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
-        A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains);save()
+        A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views);save()
         A["ear_coverage"]=ear_render_quality(hair_parts,views,scene,render,material,montage,O);save()
         A["hair_source_evidence"]={"explicit_hair_only":False,"original_full_portraits_only":True,"observed_azimuth_fraction":0.0}
         A["hair_stage_regression"]={}

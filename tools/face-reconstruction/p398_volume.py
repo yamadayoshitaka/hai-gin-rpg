@@ -1206,15 +1206,16 @@ def conform_measured_ear_topology(parts,views,O):
         observed=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L"))>0
         samples=[]
         for y,x in np.argwhere(observed):
-            for dx,dy in ((0.,0.),(-.3,0.),(.3,0.),(0.,-.3),(0.,.3)):
-                u=(x+dx-vv["cx"])/vv["h"];z=1-(y+dy-vv["q"]["top"])/vv["h"]
-                origin=Vector(ax*u+dr*3+np.array([0.,0.,z]))
-                hit,_,_,depth=st.ray_cast(origin,Vector(-dr),6)
-                if hit is not None:samples.append((origin,depth))
+            for dx in (-.35,0.,.35):
+                for dy in (-.35,0.,.35):
+                    u=(x+dx-vv["cx"])/vv["h"];z=1-(y+dy-vv["q"]["top"])/vv["h"]
+                    origin=Vector(ax*u+dr*3+np.array([0.,0.,z]))
+                    hit,_,_,depth=st.ray_cast(origin,Vector(-dr),6)
+                    if hit is not None:samples.append((origin,depth))
         result={}
         for ob in parts:
             original=len(ob.data.polygons);removed=0
-            for iteration in range(4):
+            for iteration in range(12 if "_ear_cover_" in ob.name or "_ear_back_" in ob.name else 4):
                 if not len(ob.data.polygons):break
                 bt=BVHTree.FromPolygons([ob.matrix_world@x.co for x in ob.data.vertices],[tuple(x.vertices) for x in ob.data.polygons],all_triangles=False)
                 invalid=set()
