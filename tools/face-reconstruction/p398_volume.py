@@ -531,7 +531,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         if conflict.any():
             z=float(levels[np.flatnonzero(conflict)[-1]])+.014
             ear_floor[j]=min(ztop-.035,max(boundary[j],z));ear_columns.append(j)
-    floor=ndi.maximum_filter1d(ear_floor,size=5,mode="wrap")
+    floor=ndi.maximum_filter1d(ear_floor,size=9,mode="wrap")
     boundary=np.maximum(ear_floor,ndi.gaussian_filter1d(floor,2.5,mode="wrap"))
     boundary=np.minimum(boundary,ztop-.035)
     (O/"p398_base_hairline_audit.json").write_text(json.dumps({"stage":"before_fringe","method":"measured forehead, pinna perimeter, nape; continuous raised root boundary","azimuths":N,"ear_constrained_columns":len(ear_columns),"source_supported_fraction":float(np.mean(observed)),"max_boundary_adjustment":float(np.max(abs(boundary-original_boundary))),"hairline_z":boundary.tolist(),"no_post_cut":True},indent=2))
@@ -675,6 +675,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     # 2. Rounded overlapping hair SURFACES, not circular cords. Their
     # transverse profile blends into the common scalp surface. 48 per
     # side, 80 longitudinal samples, 13 cross-section samples.
+    rear_stats=[]
     for side,slots in (("left",[(-1,j) for j in range(28)]),("right",[(1,j) for j in range(28)]),("rear_base",[(s,j) for s in (-1,1) for j in range(28,48)])):
         vs=[];fs=[];uvs2=[];guidestat=[];K=13;L=80
         for sgn,j in slots:
@@ -687,6 +688,35 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             nn=np.stack([ndi.map_coordinates(normalgrid[:,:,k],[ri,ci],order=1,mode="grid-wrap") for k in range(3)],axis=2)
             ribbon_lift=(.0004+.0028*(1-qgrid*qgrid)**2)*np.sin(np.pi*tgrid)**.55
             p+=nn*ribbon_lift[:,:,None]
+            # Reparameterize the entire ribbon before mesh creation.
+            # Scalp smoothing and outward lift can move the distal edge
+            # back into the measured pinna opening. Reserve a native-pixel
+            # margin and shorten full transverse rows, never cut polygons.
+            if side=="rear_base":
+                def sample_ribbon(tg):
+                    ag=theta+sgn*.17*np.sin(np.pi*tg)+qgrid*(.045+.020*np.sin(np.pi*tg))
+                    ri0=tg*(R-1);ci0=((ag+math.pi/2)%(2*np.pi))/(2*np.pi)*N
+                    pp=np.stack([ndi.map_coordinates(outer[:,:,k],[ri0,ci0],order=1,mode="grid-wrap") for k in range(3)],axis=2)
+                    nn0=np.stack([ndi.map_coordinates(normalgrid[:,:,k],[ri0,ci0],order=1,mode="grid-wrap") for k in range(3)],axis=2)
+                    return pp+nn0*((.0004+.0028*(1-qgrid*qgrid)**2)*np.sin(np.pi*tg)**.55)[:,:,None]
+                def conflicts(pp):
+                    bad=np.zeros(pp.shape[:2],bool)
+                    for n,(sd,_) in ear_fields.items():
+                        ax,dr=axis_for(n);uv=native_project(n,pp)
+                        margin=ndi.map_coordinates(sd,[uv[...,1],uv[...,0]],order=1,mode="constant",cval=1000.)
+                        bad|=(margin<1.5)&(((pp-center)@dr)>.025)
+                    return bad
+                # First collision along root-to-tip growth determines a
+                # coherent end boundary shared by the full ribbon width.
+                bad=conflicts(p);rows=np.flatnonzero(bad.any(axis=1))
+                end=float(tt[-1])
+                if len(rows):
+                    end=max(.075,float(tt[max(0,int(rows[0])-3)]))
+                    tgrid=np.broadcast_to(np.linspace(.025,end,L)[:,None],qgrid.shape).copy()
+                    p=sample_ribbon(tgrid)
+                # Keep continuity at the scalp but avoid abrupt thickness
+                # at the new edge. Residual intrusion is reported.
+                rear_stats.append({"slot":int(j),"side":int(sgn),"end_fraction":end,"before_conflict_vertices":int(bad.sum()),"after_conflict_vertices":int(conflicts(p).sum())})
             off=len(vs);vs.extend(p.reshape(-1,3).tolist());uvs2.extend(np.stack(((qgrid+1)/2,1-tgrid),axis=2).reshape(-1,2).tolist())
             for i in range(L-1):
                 for k in range(K-1):
@@ -702,6 +732,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         for li,loop in enumerate(o.data.loops):uv.data[li].uv=uvs2[loop.vertex_index]
         parts.append(o);movable[o.name]=(side=="rear_base")
         records[partname]={"method":"overlapping curved groom surface ribbons","guide_count":len(slots),"vertices":len(vs),"faces":len(fs),"guide_measurements":guidestat}
+    (O/"p398_rear_base_boundary_audit.json").write_text(json.dumps({"method":"whole ribbon root-to-tip reparameterization before meshing","ribbons":rear_stats,"before_conflict_vertices":sum(x["before_conflict_vertices"] for x in rear_stats),"after_conflict_vertices":sum(x["after_conflict_vertices"] for x in rear_stats)},indent=2))
     # 3. Track one connected visible run per row and pin its root onto
     # the scalp. A gap is not crossed by a guide. Front hair depth comes
     # from the growth surface, not a distant fallback plane.

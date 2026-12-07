@@ -443,31 +443,50 @@ def rebuild_neck_surface(skin,views,seam,chin,render,material,montage,O):
     l0,r0=limits("left90",levels);l1,r1=limits("right90",levels)
     yl=(l0-r1)/2;yr=(r0-l1)/2
     centers=np.column_stack(((xl+xr)/2,(yl+yr)/2));radii=np.column_stack(((xr-xl)/2,(yr-yl)/2))
-    centers=ndi.gaussian_filter1d(centers,2.5,axis=0);radii=np.maximum(.01,ndi.gaussian_filter1d(radii,2.5,axis=0))
-    # Determine each vertex's original radial direction using measured
-    # centers. Preserve interior bottom cap points and the jaw contour.
-    C=np.column_stack([np.interp(z,levels,centers[:,i]) for i in range(2)])
-    R0=np.column_stack([np.interp(z,levels,radii[:,i]) for i in range(2)])
+    # Match only the representative source thickness. Do not copy row
+    # noise or localized protrusions into the cervical surface.
+    mid=(levels>=low+.20*(top-low))&(levels<=low+.60*(top-low))
+    if not mid.any():mid=np.ones(len(levels),bool)
+    radius=np.maximum(.01,np.median(radii[mid],axis=0))
+    center0=np.median(centers[mid],axis=0)
+    # Very mild linear taper from the observed lower to middle width.
+    # Limit it to 5 percent; jaw transition remains anatomical.
+    low_width=np.median(radii[:max(3,len(radii)//5)],axis=0)
+    taper=np.clip(low_width/radius-1.,-.05,.05)
+    s=np.clip((z-low)/max(.001,top-low),0,1)
+    C=np.broadcast_to(center0,(len(V),2)).copy()
+    R0=radius[None,:]*(1+(1-s[:,None])*taper[None,:])
     rel=(V[:,:2]-C)/R0;rad=np.linalg.norm(rel,axis=1)
-    target=C+R0*rel/np.maximum(rad,.20)[:,None]
-    # Interior vertices of a closed base cap must remain interior.
-    interior=(z<low+.012)&(rad<.65);target[interior]=V[interior,:2]
-    profile_weight=np.clip((top-z)/.065,0,1);profile_weight=profile_weight*profile_weight*(3-2*profile_weight)
-    desired=V.copy();desired[:,:2]=V[:,:2]+(target-V[:,:2])*profile_weight[:,None]
+    phi=np.arctan2(rel[:,1],rel[:,0])
+    interior=(z<low+.010)&(rad<.65)
+    # Use a wider, continuous jaw/neck transition instead of a sudden
+    # ridge below the chin. No change to lip and face anatomy above top.
+    span=min(.095,max(.035,(top-low)*.46))
+    profile_weight=np.clip((top-z)/span,0,1)
+    profile_weight=profile_weight*profile_weight*(3-2*profile_weight)
+    active=(profile_weight>.95)&(~interior)&(rad>.45)
+    assert active.any(),"missing cervical surface samples"
     def fit_error(P):
-        rr=np.linalg.norm((P[:,:2]-C)/R0,axis=1);active=(profile_weight>.85)&(~interior)&(rad>.50)
-        return float(np.quantile(abs(rr[active]-1),.95)) if active.any() else 1.
-    initial_error=fit_error(V);best=V.copy();besterr=before;best_loss=initial_error
-    for strength in (.65,.85,1.):
-        P=V+(desired-V)*strength
-        for _ in range(8):
-            P+=.18*profile_weight[:,None]*(avg(P)-P)
-            P-=.15*profile_weight[:,None]*(avg(P)-P)
-        P[:,2]=V[:,2]
-        rr=rough(P);loss=fit_error(P);ok=bool(loss<best_loss)
-        trials.append({"strength":strength,"roughness":rr,"source_profile_radial_error_p95":loss,"accepted":ok})
-        if ok:best=P;besterr=rr;best_loss=loss
-    (O/"p398_neck_profile_audit.json").write_text(json.dumps({"before":initial_error,"after":best_loss,"source_views":["front","left90","right90"],"cross_sections":96,"jaw_blend_top":top,"source_radii":radii.tolist(),"source_centers":centers.tolist(),"elliptic_hidden_depth_inferred":True},indent=2))
+        rr=np.linalg.norm((P[:,:2]-C)/R0,axis=1)
+        return float(np.quantile(abs(rr[active]-1),.95))
+    initial_error=fit_error(V)
+    best=V.copy()
+    # Smooth angular coordinate and vertical spacing on the existing
+    # welded topology, then project side-wall vertices exactly to the
+    # smooth elliptical profile. Preserve the base cap and jaw.
+    P=V.copy()
+    for _ in range(18):
+        P+=.22*profile_weight[:,None]*(avg(P)-P)
+        P[:,2]=np.clip(P[:,2],low,top) * profile_weight + V[:,2]*(1-profile_weight)
+        p=(P[:,:2]-C)/R0
+        direction=p/np.maximum(np.linalg.norm(p,axis=1),1e-6)[:,None]
+        direction[rad<.12]=np.column_stack((np.cos(phi),np.sin(phi)))[rad<.12]
+        target=C+R0*direction
+        target[interior]=V[interior,:2]
+        P[:,:2]=P[:,:2]*(1-profile_weight[:,None])+target*profile_weight[:,None]
+    best=P;besterr=rough(best);best_loss=fit_error(best)
+    trials.append({"method":"width-only elliptic fairing","roughness":besterr,"source_profile_radial_error_p95":best_loss,"accepted":True})
+    (O/"p398_neck_profile_audit.json").write_text(json.dumps({"before":initial_error,"after":best_loss,"source_views":["front","left90","right90"],"method":"smooth width-only ellipse; preserved welded jaw transition","representative_source_width":(2*radius).tolist(),"radius_taper_fraction":taper.tolist(),"center":center0.tolist(),"jaw_blend_top":top,"jaw_blend_span":span,"elliptic_hidden_depth_inferred":True},indent=2))
     delta=best-V
     for i,v in enumerate(skin.data.vertices):v.co=Vector(best[i])
     if skin.data.shape_keys:
