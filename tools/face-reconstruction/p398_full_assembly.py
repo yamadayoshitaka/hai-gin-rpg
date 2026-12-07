@@ -240,7 +240,20 @@ def ear_render_quality(hair_parts,views,scene,render,material,montage,O):
             got=ndi.map_coordinates(mask.astype(float),[ry,rx],order=0,mode="constant",cval=0)>.5
             known=expected|covered;match=int(((expected&~got)|(covered&got)).sum());score=float(match/max(1,known.sum()))
             # Visibility proxy measures correct overlap, not required exposed area.
-            result[n]={"passed":bool(score>=.90),"agreement_on_observed_pixels":score,"source_exposed_pixels":int(expected.sum()),"render_exposed_on_observed":int((known&~got).sum()),"source_covered_pixels":int(covered.sum()),"false_hair_occlusion":int((expected&got).sum()),"false_ear_exposure":int((covered&~got).sum()),"method":"native source classified visibility vs actual Blender hair mask","anatomical_region_approximate":True}
+            # Attribute each actually occluded source pixel to its foremost
+            # Blender object. Report overlaps per part, rather than guessing
+            # which part covered the ear from its name.
+            dg=bpy.context.evaluated_depsgraph_get();aa=math.radians(angle)
+            ax=np.array([math.cos(aa),math.sin(aa),0.]);dr=np.array([math.sin(aa),-math.cos(aa),0.])
+            occluders={};exposure_objects={}
+            for y,x in np.argwhere(expected):
+                u=(x-v["cx"])/v["h"];z=1-(y-v["q"]["top"])/v["h"]
+                origin=Vector(ax*u+dr*3+np.array([0.,0.,z]))
+                hit,loc,normal,index,ob,matrix=scene.ray_cast(dg,origin,Vector(-dr),distance=6.)
+                name=ob.name if hit and ob else "no_geometry"
+                dest=occluders if name.startswith("Character_hair_") else exposure_objects
+                dest[name]=dest.get(name,0)+1
+            result[n]={"occluding_parts_by_source_pixel":occluders,"exposed_geometry_by_source_pixel":exposure_objects,"passed":bool(score>=.90),"agreement_on_observed_pixels":score,"source_exposed_pixels":int(expected.sum()),"render_exposed_on_observed":int((known&~got).sum()),"source_covered_pixels":int(covered.sum()),"false_hair_occlusion":int((expected&got).sum()),"false_ear_exposure":int((covered&~got).sum()),"method":"native source classified visibility vs actual Blender hair mask","anatomical_region_approximate":True}
             rgb=np.zeros((*roi.shape,3),np.uint8);rgb[known]=[55,160,95];rgb[expected&got]=[235,65,60];rgb[covered&~got]=[65,130,240];rgb[roi&~known]=[240,170,55]
             items.extend([(pic,n+" actual hair mask"),(Image.fromarray(rgb).resize((roi.shape[1]*4,roi.shape[0]*4),Image.Resampling.NEAREST),n+" visibility residual")])
     finally:
@@ -845,6 +858,7 @@ def main():
         A["hair_part_dimensions"]=records
         A["hair_collision"]={"parts":{n:r.get("collision",{}) for n,r in records.items()},"continuous_depth_field":False}
         A["hair_regression"]=p393["regression"](hair_parts,hairdata,views,scene,render,material,montage,O)
+        A["ear_part_fit"]=p393["fit_observed_ear_boundaries"](hair_parts,views,O);save()
         hair_rig,hair_chains=p393["rig"](hair_parts,movable,scene)
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
         A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains);save()

@@ -282,6 +282,13 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             protect=ndi.map_coordinates(exposed.astype(float),[by,bx],order=0,mode="constant",cval=0)>.5
             hd["ear_exposure_mask"]=protect
             hd["clean_mask"]&=~protect;hd["mask"]&=~protect
+            # Preserve measured masks separately from the unmodified SAM output.
+            for path in ROOT.glob(n+"_*.png"):
+                label=path.stem[len(n)+1:]
+                if label not in ("ear_cover","crown","braid","sideburn_left","sideburn_right","nape","bun"):continue
+                mask=np.asarray(Image.open(path).convert("L"))>127
+                corrected=mask&~protect
+                Image.fromarray(corrected.astype(np.uint8)*255).save(O/("p398_ear_"+n+"_part_"+label+".png"))
     (O/"p398_ear_source_audit.json").write_text(json.dumps(ear_report,indent=2))
     if ear_pics:montage(ear_pics,"p398_ear_source_review.jpg",cols=3,cell=400)
     def protect_ear_points(xyz):
@@ -319,6 +326,35 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         p=np.asarray(points,float);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
         good=np.r_[True,np.diff(d)>1e-6];p=p[good];d=d[good];assert len(d)>=2
         t=d/d[-1];tt=np.linspace(0,1,steps);return PchipInterpolator(t,p,axis=0)(tt)
+    def source_constrain_guide(P,rr):
+        # Project the swept guide, with its radius, into each observed
+        # profile. Move the guide to the measured hair-side boundary, not
+        # to an arbitrary exposed fraction or a fixed anatomical cutout.
+        P=P.copy()
+        for n,ed in ear_data.items():
+            if not ed["reliable"] or not ed["exposed"].any():continue
+            ax,dr=axis_for(n);vv=views[n];m=ed["exposed"]
+            # The nearest admissible point is outside the positively
+            # observed skin region plus the measured cross-section radius.
+            dt,idx=ndi.distance_transform_edt(m,return_indices=True)
+            uv=native_project(n,P);shift=np.zeros_like(P)
+            for j,(u,y) in enumerate(uv):
+                i,k=int(round(y)),int(round(u))
+                if not (0<=i<m.shape[0] and 0<=k<m.shape[1] and m[i,k]):continue
+                if (P[j]-center)@dr<=.025:continue
+                near=ray(ax,dr,float(P[j]@ax),float(P[j,2]),tree)
+                if near is not None and float((P[j]-near)@dr)<-.002:continue
+                du=float(idx[1,i,k]-u);dy=float(idx[0,i,k]-y)
+                norm=max(1.,math.hypot(du,dy));pad=float(rr[j]*vv["h"])+.8
+                du+=du/norm*pad;dy+=dy/norm*pad
+                shift[j]=(ax*du+np.array([0.,0.,-dy]))/vv["h"]
+            # Continuous guide correction, preserving the root and
+            # avoiding discontinuous point-by-point holes in the strand.
+            shift=ndi.gaussian_filter1d(shift,.75,axis=0)
+            t=np.linspace(0,1,len(P));shift*=np.clip(t/.12,0,1)[:,None]
+            length=np.linalg.norm(shift,axis=1)
+            P+=shift*np.minimum(1,.085/np.maximum(length,1e-8))[:,None]
+        return P
     def add(name,guides,mat0=mat,move=False):
         V=[];F=[];UV=[];stats=[];radial=12
         for path,radius in guides:
@@ -326,6 +362,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
             rr=np.maximum(.0008,float(radius)*(.77+.23*np.sin(np.pi*np.clip(t/.92,0,1))**.45)*(1-.91*t**7))
             # Apply bounded, smoothed clearance only after establishing a
             # continuous root-to-tip path. Never snap isolated points outward.
+            P=source_constrain_guide(P,rr)
             raw=P.copy();new=clear(P,rr*.55);delta=ndi.gaussian_filter1d(new-raw,1.7,axis=0)
             dn=np.linalg.norm(delta,axis=1);P=raw+delta*np.minimum(1,.025/np.maximum(1e-7,dn))[:,None]
             prev=None;off=len(V)
@@ -814,7 +851,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
     for side,sgn in (("left",-1),("right",1)):
         # Determine observed side braid vertical endpoints; use true
         # 3D centerline on scalp, not an image-plane emboss.
-        n="left90" if sgn<0 else "right90";m=np.asarray(Image.open(ROOT/(n+"_braid.png")).convert("L"))>127
+        n="right90" if sgn<0 else "left90";m=np.asarray(Image.open(ROOT/(n+"_braid.png")).convert("L"))>127
+        if "ear_exposure_mask" in data[n]:m&=~data[n]["ear_exposure_mask"]
         x,y,X,Y=bbox(m);_,bt=coord(n,x,y);_,bb=coord(n,X,Y)
         zhi=float(np.clip(bt,ztop-.23,ztop-.05));zlo=float(np.clip(bb,chin+.14,zhi-.02))
         paths=[]
@@ -1099,6 +1137,60 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
         final_dims[o.name]={"target_length":float(o["target_length"]),"actual_length":float(np.ptp(V[:,2])),"relative_length_error":float(abs(np.ptp(V[:,2])-o["target_length"])/max(.001,o["target_length"]))}
     (O/"p393_hair_iou.json").write_text(json.dumps({"before":initial,"after":scores,"trials":trials,"source":"face-excluded SAM2 masks from original full portraits; visible occlusion rendered","source_feature_measurements":"p399_feature_measurements.json","final_dimensions":final_dims,"quality90":all(v>=.9 for v in scores.values())},indent=2))
     return scores
+
+def fit_observed_ear_boundaries(parts,views,O):
+    # All post-regression geometry is checked against the same native
+    # source evidence. This is a source-constrained deformation, not an
+    # ear visibility percentage or a character-specific mesh deletion.
+    evidence=json.loads((O/"p398_ear_source_audit.json").read_text())
+    result={}
+    for n,angle in (("left90",90),("right90",270)):
+        if not evidence.get(n,{}).get("reliable"):continue
+        mask=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L"))>0
+        if not mask.any():continue
+        vv=views[n];aa=math.radians(angle);ax=np.array([math.cos(aa),math.sin(aa),0.]);dr=np.array([math.sin(aa),-math.cos(aa),0.])
+        dist,idx=ndi.distance_transform_edt(mask,return_indices=True)
+        # Use actual skin depth so a hair strand behind the visible ear
+        # is not deformed just because its projected coordinates overlap.
+        skin=bpy.data.objects["Character_skin_continuous"]
+        sv=[skin.matrix_world@x.co for x in skin.data.vertices]
+        sf=[tuple(x.vertices) for x in skin.data.polygons]
+        st=BVHTree.FromPolygons(sv,sf,all_triangles=False)
+        rec={}
+        for ob in parts:
+            V=np.array([tuple(ob.matrix_world@x.co) for x in ob.data.vertices]);orig=V.copy()
+            if not len(V):continue
+            for it in range(3):
+                px=vv["cx"]+(V@ax)*vv["h"];py=vv["q"]["top"]+(1-V[:,2])*vv["h"]
+                ii=np.rint(py).astype(int);jj=np.rint(px).astype(int)
+                valid=(ii>=0)&(ii<mask.shape[0])&(jj>=0)&(jj<mask.shape[1])&((V@dr)>.02)
+                ids=np.flatnonzero(valid);ids=ids[mask[ii[ids],jj[ids]]]
+                shift=np.zeros_like(V);count=0
+                for j in ids:
+                    p=V[j];hit,_,_,_=st.ray_cast(Vector(p+dr*2),Vector(-dr),4)
+                    if hit is None or float((p-np.array(hit))@dr)<-.002:continue
+                    y,x=ii[j],jj[j];du=float(idx[1,y,x]-px[j]);dy=float(idx[0,y,x]-py[j]);norm=max(1.,math.hypot(du,dy))
+                    shift[j]=(ax*du+np.array([0,0,-dy]))*(1+.8/norm)/vv["h"];count+=1
+                if it==0:rec[ob.name]={"source_overlap_vertices_before":count}
+                if not count:break
+                # Smooth over the mesh graph; do not create a disconnected
+                # edge or erase a part. Bound movement in normalized head units.
+                e=np.array([tuple(x.vertices) for x in ob.data.edges],int)
+                if len(e):
+                    ea=np.r_[e[:,0],e[:,1]];eb=np.r_[e[:,1],e[:,0]]
+                    deg=np.maximum(1,np.bincount(ea,minlength=len(V)))[:,None]
+                    for _ in range(2):
+                        mean=np.zeros_like(shift);np.add.at(mean,ea,shift[eb]);mean/=deg
+                        shift=.70*shift+.30*mean
+                new=V+shift;delta=new-orig;length=np.linalg.norm(delta,axis=1)
+                V=orig+delta*np.minimum(1,.065/np.maximum(length,1e-8))[:,None]
+            for j,x in enumerate(ob.data.vertices):x.co=ob.matrix_world.inverted()@Vector(V[j])
+            ob.data.update()
+            rec.setdefault(ob.name,{})["max_adjustment"]=float(np.linalg.norm(V-orig,axis=1).max())
+        result[n]=rec
+    (O/"p398_ear_part_fit.json").write_text(json.dumps(result,indent=2))
+    return result
+
 def rig(parts,movable,scene):
     arm=bpy.data.armatures.new("P393 independent hair rig");rig=bpy.data.objects.new("Character_hair_rig",arm);scene.collection.objects.link(rig)
     bpy.ops.object.select_all(action="DESELECT");rig.select_set(True);bpy.context.view_layer.objects.active=rig;bpy.ops.object.mode_set(mode="EDIT")
