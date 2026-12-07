@@ -108,7 +108,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: p398-${{ matrix.character }}-AI
-          path: work/p397_ai/
+          path: |
+            work/p397_ai/
+            work/p398_input_restore/input_restore_audit.json
+            work/p398_input_restore/input_restore_review.jpg
           if-no-files-found: warn
           retention-days: 14
       - name: Upload source inspection
@@ -155,6 +158,9 @@ jobs:
           ai=json.loads(Path("work/p397_ai/ai_audit.json").read_text())
           assert ai["status"]=="inference_complete" and len(ai["views"])==6
           assert ai["hair_only_inputs"]==0
+          restore=json.loads(Path("work/p398_input_restore/input_restore_audit.json").read_text())
+          assert restore["passed"] and len(restore["cells"])==19
+          a["input_restore"]=restore
           a["ai_hair"]=ai
           a["review_only"]=True
           (p/"audit.json").write_text(json.dumps(a,indent=2))
@@ -225,6 +231,8 @@ jobs:
             work/p386/p398_speech_*.json
             work/p386/p398_inner_lip_audit.json
             work/p386/viseme_mapping.json
+            work/p386/action_source_landmarks.json
+            work/p379/audit.json
             work/p386/p398_neck_audit.json
             work/p386/p399_feature_measurements.json
             work/p386/p399_clean_*.png

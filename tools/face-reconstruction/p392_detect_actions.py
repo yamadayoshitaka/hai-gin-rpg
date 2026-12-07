@@ -19,7 +19,26 @@ with mp.solutions.face_mesh.FaceMesh(static_image_mode=True,max_num_faces=1,refi
                 if len(a)==478 and np.isfinite(a).all():hits.append(a)
         result[name]={"detected":bool(hits),"size":[w,h],"trials":len(hits)}
         if hits:
-            a=np.median(np.stack(hits),axis=0);result[name]["points"]=a.tolist()
+            a=np.median(np.stack(hits),axis=0)
+            path=Path("work/p398_input_restore")/(name+"_geometry4k.jpg")
+            if name.startswith(("expr_","viseme_")) and path.is_file():
+                high=Image.open(path).convert("RGB");restored=[]
+                for edge,pad in ((896,48),(1280,64)):
+                    scale=(edge-2*pad)/max(w,h);rw,rh=round(w*scale),round(h*scale);x0=(edge-rw)//2;y0=(edge-rh)//2
+                    pic=Image.new("RGB",(edge,edge),(42,42,45));pic.paste(high.resize((rw,rh),Image.Resampling.LANCZOS),(x0,y0))
+                    r=det.process(np.asarray(pic))
+                    if r.multi_face_landmarks:
+                        q=np.array([[(v.x*edge-x0)*w/rw,(v.y*edge-y0)*h/rh,v.z*edge*w/rw] for v in r.multi_face_landmarks[0].landmark])
+                        if len(q)==478 and np.isfinite(q).all():restored.append(q)
+                if restored:
+                    q=np.median(np.stack(restored),axis=0)
+                    critical=[61,291,0,17,13,14,152,172,136,150,149,176,148,377,400,378,379,365,397]
+                    drift=np.linalg.norm(q[critical,:2]-a[critical,:2],axis=1)
+                    ok=bool(np.quantile(drift,.95)<=max(1.5,h*.018))
+                    result[name]["restoration_check"]={"native_critical_p95_px":float(np.quantile(drift,.95)),"accepted":ok,"native_reference_preserved":True}
+                    if ok:a=.65*a+.35*q
+                else:result[name]["restoration_check"]={"accepted":False,"reason":"no restored landmarks"}
+            result[name]["points"]=a.tolist()
             vis=im.resize((w*3,h*3));d=ImageDraw.Draw(vis)
             for x,y,z in a:d.ellipse((x*3-1,y*3-1,x*3+1,y*3+1),fill=(70,230,190))
             vis.save(out/(name+"_landmarks.jpg"),quality=92)

@@ -156,5 +156,7 @@ def main():
     for i,(n,im) in enumerate(review):
         im.thumbnail((470,510));x=i%3*480;y=i//3*540;canvas.paste(im,(x+(480-im.width)//2,y));draw.text((x+10,y+516),n,fill="white")
     canvas.save(OUT/"ai_parts_review.jpg",quality=94)
+    from p398_input_restore import restore_sheet
+    restore_sheet(source,sheet,sr)
     report["status"]="inference_complete";report["manual_original_boundary_hints"]=source.name=="lucia_sheet.png";report["color_only_hair_gate"]=False;save()
 if __name__=="__main__":main()

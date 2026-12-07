@@ -359,7 +359,18 @@ def main():
     rawviews=[]
     for n,v in views.items():
         a=math.radians(v["angle"]);q=v["q"];rawviews.append((v,np.array([math.cos(a),math.sin(a),0]),np.array([math.sin(a),-math.cos(a),0]),q["rgb"].astype(np.float32),q["mask"].astype(np.float32)))
-    rawviews=p392["corrected_views"](rawviews,L,O)
+    restore=Path("work/p398_input_restore")
+    audit_restore=json.loads((restore/"input_restore_audit.json").read_text())
+    assert audit_restore["passed"],"restored input not available"
+    corrected=[]
+    angle_names={0:"front",45:"left45",90:"left90",180:"back",270:"right90"}
+    for v,axis,cam,rgb,mask in rawviews:
+        n="bald_"+angle_names[v["angle"]]
+        image=Image.open(restore/(n+"_skin4k.jpg")).convert("RGB")
+        assert max(image.size)==4096
+        corrected.append((v,axis,cam,np.asarray(image),mask))
+    rawviews=corrected
+    A["input_skin_restore"]={"source":str(restore),"actual_4k_sampling":True,"neutral_views_only":True,"native_masks_preserved":True};save()
     fallback=np.median(front["q"]["rgb"][front["q"]["mask"]],axis=0)
     # Barycentric UV rasterization. Source color itself is not blurred.
     for t in m.loop_triangles:
@@ -381,7 +392,8 @@ def main():
             facial=(pos[:,2]>chinZ)&(pos[:,2]<eyeZ+.09)&(pos[:,1]<0)
             if v["angle"]==0:weight[facial]*=3.0
             elif v["angle"] in (90,270):weight[facial]*=.60
-            for ch in range(3):acc[:,ch]+=weight*ndi.map_coordinates(rgb[:,:,ch],[sy,sx],order=1,mode="nearest")
+            rx=(sx+.5)*rgb.shape[1]/mask.shape[1]-.5;ry=(sy+.5)*rgb.shape[0]/mask.shape[0]-.5
+            for ch in range(3):acc[:,ch]+=weight*ndi.map_coordinates(rgb[:,:,ch],[ry,rx],order=1,mode="nearest",output=np.float32)
             den+=weight
         hit=den>1e-6;col=np.tile(fallback,(len(w),1)).astype(float);col[hit]=acc[hit]/den[hit,None]
         atlas[pt[:,1],pt[:,0]]=col;covered[pt[:,1],pt[:,0]]=True;observed[pt[:,1],pt[:,0]]=hit
