@@ -172,7 +172,13 @@ jobs:
               assert any("normalTexture" in m for m in g.get("materials",[])),"exported tangent normal map missing"
               assert (p/"p398_neck_review.jpg").is_file() and (p/"p398_neck_audit.json").is_file(),"posterior neck inspection missing"
               assert (p/"p394_scalp_surface.json").is_file() and (p/"p394_surface_parts.json").is_file() and (p/"p395_expression_mesh.json").is_file()
-              print("FAST candidate export validated; final render tests not run")
+              required={"fringe_center","fringe_left","fringe_right","sideburn_left","sideburn_right","ear_cover_left","ear_cover_right","ear_back_left","ear_back_right","rear_base","braid_left","braid_right","rear_hair_bun","nape","ribbon"}
+              exported={n.get("name","").removeprefix("Character_hair_") for n in g.get("nodes",[]) if "mesh" in n}
+              assert required<=exported,required-exported
+              assert (p/"p398_modular_review.jpg").stat().st_size>0
+              assert (p/"p398_modular_hair_audit.json").stat().st_size>0
+              print("FAST modular candidate exported; clearance proxy:",a["modular_hair"]["passed_proxy"])
+              assert a["modular_hair"]["passed_proxy"],"hair clearance or sway not verified"
               raise SystemExit(0)
           for n in ("complete_candidate_INCOMPLETE.glb","complete_candidate_INCOMPLETE.blend","complete_texture_review.jpg","hair_review.jpg","expression_viseme_review.jpg","transparent_bald_review.jpg","eye_aperture_review.jpg","viseme_mapping.json","mouth_aperture_review.jpg","open_with_hair_review.jpg","hair_source_mask_review.jpg","hair_projected_uv.png","source_dimensions.json","actual_hair_dimensions.json","actual_neck_dimensions.json","actual_mouth_dimensions.json","skin_color_review.jpg","hair_dimension_review.jpg","hair_parts_review.jpg","hair_sway_review.jpg","hair_transparent_review.jpg","hair_regression_iterations.jpg","hair_sway_audit.json","hair_part_dimensions.json","hair_groom_dimensions.json","hair_guide_measurement_review.jpg","measurement_review.jpg","hairline_review.jpg","fringe_review.jpg","sideburn_review.jpg","side_locks_review.jpg","braid_review.jpg","bun_review.jpg","ribbon_review.jpg","assembly_review.jpg","stage_transparent_review.jpg","stage_regression.json","hairline_dimensions.json","hairline_source_review.jpg"):
               assert (p/n).stat().st_size>0,n
@@ -208,6 +214,8 @@ jobs:
             work/p386/p397_fiber.png
             work/p386/p398_*.png
             work/p386/p398_neck_*.jpg
+            work/p386/p398_modular_*.jpg
+            work/p386/p398_modular_hair_audit.json
             work/p386/p398_neck_audit.json
             work/p386/p399_feature_measurements.json
             work/p386/p399_clean_*.png

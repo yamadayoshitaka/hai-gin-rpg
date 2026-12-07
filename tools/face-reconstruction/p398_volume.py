@@ -98,7 +98,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # Reference palette and procedural fine fibers. The same longitudinal
     # parameterization drives an exported tangent-space normal map.
     fiber=5*np.sin(2*np.pi*(76*u+.13*np.sin(7*t)))+2.8*np.sin(2*np.pi*(173*u+.1*np.cos(5*t)))
-    tex=np.uint8(np.clip(med[None,None,:]+fiber[:,:,None],0,255))
+    tex=np.uint8(np.clip(med[None,None,:]+(fiber+(-11+22*t+5*np.sin(np.pi*t)))[:,:,None],0,255))
     texpath=O/"p397_fiber.png";Image.fromarray(tex).save(texpath)
     mat=material("P397 source sampled hair fibers",tuple((med/255).tolist()))
     bs=mat.node_tree.nodes.get("Principled BSDF");tx=mat.node_tree.nodes.new("ShaderNodeTexImage");tx.image=bpy.data.images.load(str(texpath.resolve()));tx.image.pack()
@@ -129,7 +129,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         for y in rows:vals.append(float(np.median(im[y][mask[y]].mean(axis=1))))
         tones=np.interp(np.linspace(rows[0],rows[-1],size),rows,vals)
         tones=ndi.gaussian_filter1d(tones,12)-float(rgb.mean())
-        col=np.uint8(np.clip(rgb[None,None,:]+(fiber+np.clip(tones[:,None],-25,25)*.35)[:,:,None],0,255))
+        col=np.uint8(np.clip(rgb[None,None,:]+(fiber+np.clip(tones[:,None],-25,25)*.55-9+18*t)[:,:,None],0,255))
         path=O/("p399_"+label+"_color.png");Image.fromarray(col).save(path)
         m0=mat.copy();m0.name="P399 "+label+" original color"
         for nd in m0.node_tree.nodes:
@@ -409,9 +409,9 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # 2. Rounded overlapping hair SURFACES, not circular cords. Their
     # transverse profile blends into the common scalp surface. 48 per
     # side, 80 longitudinal samples, 13 cross-section samples.
-    for side,sgn in (("left",-1),("right",1)):
+    for side,slots in (("left",[(-1,j) for j in range(28)]),("right",[(1,j) for j in range(28)]),("rear_base",[(s,j) for s in (-1,1) for j in range(28,48)])):
         vs=[];fs=[];uvs2=[];guidestat=[];K=13;L=80
-        for j in range(48):
+        for sgn,j in slots:
             f=(j+.5)/48;theta=-math.pi/2+sgn*(.035+3.07*f)
             tt=np.linspace(.025,.985,L);q=np.linspace(-1,1,K)
             tgrid,qgrid=np.meshgrid(tt,q,indexing="ij")
@@ -426,13 +426,14 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                 for k in range(K-1):
                     h=off+i*K+k;fs.append((h,h+1,h+K+1,h+K))
             guide=p[:,K//2];guidestat.append({"root":guide[0].tolist(),"tip":guide[-1].tolist(),"centerline_length":float(np.linalg.norm(np.diff(guide,axis=0),axis=1).sum())})
-        o=mesh("Character_hair_crown_"+side,np.array(vs),fs,mat)
+        partname="rear_base" if side=="rear_base" else "crown_"+side
+        o=mesh("Character_hair_"+partname,np.array(vs),fs,mat)
         bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
         for poly in o.data.polygons:poly.use_smooth=True
         uv=o.data.uv_layers.new(name="Crown lock longitudinal UV")
         for li,loop in enumerate(o.data.loops):uv.data[li].uv=uvs2[loop.vertex_index]
-        parts.append(o);movable[o.name]=False
-        records["crown_"+side]={"method":"overlapping curved groom surface ribbons","guide_count":48,"vertices":len(vs),"faces":len(fs),"guide_measurements":guidestat}
+        parts.append(o);movable[o.name]=(side=="rear_base")
+        records[partname]={"method":"overlapping curved groom surface ribbons","guide_count":len(slots),"vertices":len(vs),"faces":len(fs),"guide_measurements":guidestat}
     # 3. Track one connected visible run per row and pin its root onto
     # the scalp. A gap is not crossed by a guide. Front hair depth comes
     # from the growth surface, not a distant fallback plane.
@@ -555,14 +556,64 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                 p=p.copy();t=np.linspace(0,1,len(p))
                 correction=float(np.clip(target-p[-1,2],-.085,.085))
                 p[:,2]+=correction*t**2
+                if mode=="fringe":p[:,2]-=.025*t**2
                 vals.append((p,r))
             out.append(vals)
+        if prefix=="fringe":
+            middle=[]
+            for i in range(2):
+                ids=sorted(range(len(out[i])),key=lambda j:abs(float(out[i][j][0][-1,0])))[:3]
+                middle.extend(out[i][j] for j in ids)
+                out[i]=[q for j,q in enumerate(out[i]) if j not in ids]
+            add("fringe_center",middle,mat0=mat,move=True)
         add(prefix+"_left",out[0],mat0=lock_material(prefix+"_left"),move=True);add(prefix+"_right",out[1],mat0=lock_material(prefix+"_right"),move=True)
         records[prefix+"_left"]["paired_source_tip_z"]=target
         records[prefix+"_right"]["paired_source_tip_z"]=target
         records[prefix+"_left"]["original_tip_z"]=a.tolist();records[prefix+"_right"]["original_tip_z"]=b.tolist()
-    paired("fringe",14,"fringe")
-    paired("sideburn",14,"loose")
+    paired("fringe",20,"fringe")
+    paired("sideburn",24,"loose")
+    # Regional source masks are measured independently; profile defines the
+    # ear cover, back defines falling locks and nape. Hidden depth is inferred.
+    def regional_guides(n,label,count,side=0,fall=0.):
+        mask=np.asarray(Image.open(ROOT/(n+"_"+label+".png")).convert("L"))>127
+        hd=data[n];axis,d=axis_for(n)
+        yy,xx=np.where(mask)
+        assert len(xx)>30,(n,label,"regional source missing")
+        low,high=np.quantile(yy,[.04,.96]);rows=np.unique(np.round(np.linspace(low,high,48)).astype(int))
+        rows=[(int(y),np.flatnonzero(mask[y])) for y in rows if mask[y].sum()>=2]
+        assert len(rows)>=6,(n,label,"regional mask too short")
+        flat=outer.reshape(-1,3);proj=flat@axis;front=(flat-center)@d
+        result=[]
+        for j in range(count):
+            frac=(j+.5)/count
+            uv=np.array([coord(n,float(np.quantile(xs,frac)),y) for y,xs in rows])
+            uv=ndi.gaussian_filter1d(uv,1.5,axis=0)
+            cost=((proj-uv[0,0])/.045)**2+((flat[:,2]-uv[0,1])/.055)**2+np.where(front>0,0,100)
+            if side:cost+=np.where(side*flat[:,0]>0,0,100)
+            root=flat[int(np.argmin(cost))].copy();dep=float(root@d)
+            widths=[np.ptp(xs)*hd["scale"]/views[n]["h"] for _,xs in rows]
+            radius=float(np.clip(np.quantile(widths,.65)/(count*.8),.004,.012))
+            path=[root]
+            for k,(u,z) in enumerate(uv):
+                t=(k+1)/len(uv)
+                hit=ray(axis,d,float(u),float(z),tree)
+                if hit is not None:
+                    want=float(hit@d)+radius+.009
+                    dep+=float(np.clip(want-dep,-.008,.012))*.8
+                p=axis*u+d*dep+np.array([0,0,z-fall*t*t])
+                if side and n=="back":p[0]=side*abs(p[0])
+                p=root*(1-min(1,t*8))+p*min(1,t*8)
+                path.append(p)
+            p=ndi.gaussian_filter1d(np.asarray(path),1.1,axis=0);p[0]=root
+            result.append((p,radius))
+        return result,{"source_view":n,"source_mask":label,"pixel_area":int(mask.sum()),"pixel_bounds":list(map(int,bbox(mask))),"observed_rows":len(rows),"depth_inferred":True}
+    for side,sgn,n in (("left",-1,"left90"),("right",1,"right90")):
+        for name,view,label,count,fall in (("ear_cover_"+side,n,"ear_cover",18,0.012),("ear_back_"+side,"back","sideburn_"+side,18,.015)):
+            guides,measurement=regional_guides(view,label,count,sgn,fall)
+            add(name,guides,move=True);records[name]["independent_source_measurement"]=measurement
+    guides,measurement=regional_guides("back","nape",32,0,.008)
+    add("nape",guides,move=True);records["nape"]["independent_source_measurement"]=measurement
+
     # Side/back source sets bun extent; interleaved three-strand braids
     # follow true 3D helical crossovers along the curved scalp.
     bm=np.asarray(Image.open(ROOT/"back_bun.png").convert("L"))>127;x,y,X,Y=bbox(bm)
@@ -636,7 +687,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     # continuous growth surface, including previously floating fringe.
     rootgaps={}
     for name,rec in records.items():
-        if not name.startswith(("fringe","sideburn","crown")):continue
+        if not name.startswith(("fringe","sideburn","crown","ear_cover","ear_back","nape","rear_base")):continue
         ds=[]
         for g in rec["guide_measurements"]:
             hit,_,_,dist=growth_tree.find_nearest(Vector(g["root"]))

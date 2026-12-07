@@ -67,6 +67,113 @@ def finalize_animation(scene,morphs,hair_rig,hair_chains):
     (O/"viseme_mapping.json").write_text(json.dumps({"visemes":{n:clips[n] for n in "AIUEO" if n in clips},"runtime":"set morph weights from voice phoneme timestamps; no audio provided"},indent=2))
     export("complete_candidate_INCOMPLETE")
     stage("animations_exported")
+
+def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
+    required={"fringe_center","fringe_left","fringe_right","sideburn_left","sideburn_right","ear_cover_left","ear_cover_right","ear_back_left","ear_back_right","rear_base","braid_left","braid_right","rear_hair_bun","nape","ribbon"}
+    lookup={o.name.removeprefix("Character_hair_"):o for o in parts}
+    assert required<=set(lookup),sorted(required-set(lookup))
+    moving={"sideburn_left","sideburn_right","ear_back_left","ear_back_right","rear_base","nape","ribbon"}
+    assert all(lookup[n].name in chains for n in moving),"missing mandatory sway chain"
+    assert all(len(lookup[n].data.vertices)>0 and lookup[n].data.uv_layers for n in required)
+    # Build the actual evaluated skin envelope for neutral and morph poses,
+    # including separately assembled facial regions. Signed nearest-surface
+    # distance is a local proxy; open patches and between-frame contacts
+    # cannot be certified by it.
+    faces=[o for o in scene.objects if o.type=="MESH" and o not in parts and (o.name.startswith(("Character_skin","Character_lid","Character_lip","Character_nose","Character_ear","Character_neck")))]
+    assert faces,"face collision surfaces missing"
+    anim=[o for o in scene.objects if o.type=="MESH" and o not in parts and o.data.shape_keys]
+    pose_names=["neutral","A","joy"]
+    def setpose(name,value=1.):
+        for o in anim:
+            for kb in list(o.data.shape_keys.key_blocks)[1:]:kb.value=value if kb.name==name else 0.
+        bpy.context.view_layer.update()
+    def envelope():
+        dg=bpy.context.evaluated_depsgraph_get();vv=[];ff=[]
+        for ob in faces:
+            eo=ob.evaluated_get(dg);me=eo.to_mesh();off=len(vv)
+            vv.extend(eo.matrix_world@v.co for v in me.vertices)
+            ff.extend(tuple(off+i for i in p.vertices) for p in me.polygons)
+            eo.to_mesh_clear()
+        return BVHTree.FromPolygons(vv,ff,all_triangles=False)
+    for name in ("A","joy"):
+        assert any(o.data.shape_keys.key_blocks.get(name) is not None for o in anim),name
+    inspect=[lookup[n] for n in sorted(required) if n.startswith(("fringe","sideburn","ear_cover","ear_back","nape"))]
+    # Fix the shared neutral hair against all three evaluated facial shapes.
+    # Preserve root attachment and cap individual movement; residuals fail
+    # the audit rather than being relabeled as a successful clearance test.
+    audit={"parts":sorted(required),"moving":sorted(moving),"pose_names":pose_names,"clearance_target_head_units":.002,"method":"evaluated BVH nearest normal, sampled poses, not continuous collision proof","correction":{}}
+    for ob in inspect:
+        coords=np.array([tuple(v.co) for v in ob.data.vertices])
+        cutoff=float(np.quantile(coords[:,2],.90))
+        audit["correction"][ob.name]={"root_exclusion_z":cutoff,"max_displacement":0.}
+    trees={}
+    for name in pose_names:
+        setpose(name);trees[name]=envelope()
+    setpose("neutral")
+    for ob in inspect:
+        orig=np.array([tuple(v.co) for v in ob.data.vertices]);cut=audit["correction"][ob.name]["root_exclusion_z"]
+        for _ in range(3):
+            for vert in ob.data.vertices:
+                if orig[vert.index,2]>=cut:continue
+                for tree in trees.values():
+                    p=ob.matrix_world@vert.co;hit,no,_,dist=tree.find_nearest(p)
+                    if hit is None or dist>.045:continue
+                    signed=(p-hit).dot(no)
+                    if signed<.002:
+                        delta=min(.008,.002-signed)
+                        new=ob.matrix_world.inverted()@(p+no*delta)
+                        v=np.array(tuple(new))-orig[vert.index];length=np.linalg.norm(v)
+                        vert.co=Vector(orig[vert.index]+v*min(1,.025/max(length,1e-8)))
+            ob.data.update()
+        audit["correction"][ob.name]["max_displacement"]=float(max(np.linalg.norm(np.array([tuple(v.co) for v in ob.data.vertices])-orig,axis=1)))
+    def inspect_pose(tree,objects):
+        dg=bpy.context.evaluated_depsgraph_get();result={}
+        for ob in objects:
+            eo=ob.evaluated_get(dg);me=eo.to_mesh();bad=0;worst=0.;checked=0
+            cut=audit["correction"].get(ob.name,{}).get("root_exclusion_z",float("inf"))
+            for i,v in enumerate(me.vertices):
+                if ob.data.vertices[i].co.z>=cut:continue
+                p=eo.matrix_world@v.co;hit,no,_,dist=tree.find_nearest(p)
+                if hit is None or dist>.045:continue
+                checked+=1;s=float((p-hit).dot(no));worst=min(worst,s)
+                bad+=int(s<-.001)
+            eo.to_mesh_clear()
+            result[ob.name]={"penetrating_vertices_proxy":bad,"near_surface_vertices":checked,"worst_signed":worst}
+        return result
+    def rotate(amp,sign):
+        for names,_,_ in chains.values():
+            for i,n in enumerate(names):
+                pb=rig.pose.bones[n];pb.rotation_mode="XYZ";pb.rotation_euler=(0,0,sign*amp*(.035+.025*i))
+        bpy.context.view_layer.update()
+    audit["neutral_and_morph_clearance"]={}
+    for name in pose_names:
+        setpose(name);audit["neutral_and_morph_clearance"][name]=inspect_pose(trees[name],inspect)
+    base=sum(x["penetrating_vertices_proxy"] for q in audit["neutral_and_morph_clearance"].values() for x in q.values())
+    audit["sway_trials"]=[]
+    chosen=0.
+    for amp in (1.,.5,.25):
+        trial={};ok=True
+        for name in pose_names:
+            setpose(name)
+            for sign in (-1,1):
+                rotate(amp,sign);q=inspect_pose(trees[name],inspect)
+                trial[name+str(sign)]=q
+                ok=ok and all(x["penetrating_vertices_proxy"]==0 for x in q.values())
+        audit["sway_trials"].append({"amplitude":amp,"poses":trial,"passed":bool(ok)})
+        if ok:chosen=amp;break
+    rotate(0,0);setpose("neutral");rig["safe_sway_amplitude_proxy"]=chosen
+    audit["sway_amplitude"]=chosen;audit["pose_penetrations_proxy"]=base
+    audit["passed_proxy"]=bool(base==0 and chosen>0)
+    (O/"p398_modular_hair_audit.json").write_text(json.dumps(audit,indent=2,allow_nan=False))
+    items=[]
+    for label,angle in (("front",0),("left30",30),("right30",330),("left90",90),("right90",270),("back",180)):
+        items.append((render("p398_modular_"+label+".jpg",angle),label))
+    for label,pose in (("open","A"),("smile","joy")):
+        setpose(pose);items.append((render("p398_modular_"+label+".jpg",0),label))
+    setpose("neutral")
+    montage(items,"p398_modular_review.jpg",cols=4,cell=384)
+    return audit
+
 def main():
     fast=os.environ.get("P392_MODE","FAST")=="FAST"
     A["mode"]="FAST" if fast else "FULL";p392=runpy.run_path("tools/face-reconstruction/p392_detail.py");p393=runpy.run_path("tools/face-reconstruction/p398_volume.py")
@@ -577,7 +684,7 @@ def main():
         hairdata=p393["register"](views,headV,O,montage,D)
         A["p397_ai_original"]=json.loads(Path("work/p397_ai/ai_audit.json").read_text());save()
         hair_parts,movable,records=p393["build"](headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3)
-        assert len(hair_parts)>=9,"required independent hair parts missing"
+        assert len(hair_parts)>=15,"required independent hair parts missing"
         hair=hair_parts[0]
         A["parts"]["hair"]={"passed":True,"type":"continuous groom surface, overlapping curved locks, exported normal maps from original full portraits","parts":len(hair_parts)}
         A["hair_part_dimensions"]=records
@@ -585,6 +692,7 @@ def main():
         A["hair_regression"]=p393["regression"](hair_parts,hairdata,views,scene,render,material,montage,O)
         hair_rig,hair_chains=p393["rig"](hair_parts,movable,scene)
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
+        A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains);save()
         A["hair_source_evidence"]={"explicit_hair_only":False,"original_full_portraits_only":True,"observed_azimuth_fraction":0.0}
         A["hair_stage_regression"]={}
         stage("hair")
@@ -594,7 +702,7 @@ def main():
     assert hair is not None and hair_parts and A["parts"]["hair"]["passed"],"hair assembly failed"
     if fast:
         finalize_animation(scene,morphs,hair_rig,hair_chains)
-        A["status"]="candidate_unverified";A["final_tests"]="not_run";A["quality_pass"]=False;save();return
+        A["status"]="candidate_unverified";A["final_tests"]="hair_review_only_full_face_tests_not_run";A["quality_pass"]=False;save();return
     # Actual source comparison and render montage. Hair uses Workbench
     # vertex color view for a separate check; GLB carries material colors.
     export("complete_candidate_INCOMPLETE")
