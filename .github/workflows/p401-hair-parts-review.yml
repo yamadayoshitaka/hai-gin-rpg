@@ -1,0 +1,90 @@
+name: P401 hair global volume and independent part review
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character directory
+        type: string
+        default: lucia
+      source_run:
+        description: Completed full-review checkpoint run
+        type: string
+        default: '47929821139'
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p401-hair-parts-review.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore latest verified head and measured original regions
+        uses: actions/download-artifact@v4
+        with:
+          name: p398-${{ env.CHARACTER_ID }}-full-review
+          run-id: ${{ inputs.source_run || '47929821139' }}
+          github-token: ${{ github.token }}
+          path: restored
+      - name: Verify and restore prerequisites
+        run: |
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          echo "FACE_SHEET=assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_sheet.png" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil,json
+          for name,required in (("p386","audit.json"),("p397_input","input_audit.json")):
+              hits=[p.parent for p in Path("restored").rglob(required) if p.parent.name==name]
+              assert len(hits)==1,(name,hits)
+              shutil.copytree(hits[0],Path("work")/name,dirs_exist_ok=True)
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          assert a["stages"].get("final_regression_completed")=="done"
+          PY
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+      - name: Reconstruct global volume, split parts and render on real head
+        timeout-minutes: 23
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p401_hair_parts_review.py
+      - name: Confirm real diagnostic outputs
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p401")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["status"]=="diagnostic_complete" and not a["releaseApproved"]
+          for n in ("global_360_review.jpg","parts_360_review.jpg","individual_parts_on_head.jpg","cross_sections.jpg","original_views.jpg","P401_hair_parts_REVIEW.glb","P401_hair_parts_REVIEW.blend"):
+              assert (p/n).stat().st_size>20,n
+          PY
+      - name: Upload actual renders and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p401-${{ env.CHARACTER_ID }}-review
+          path: |
+            work/p401/*.jpg
+            work/p401/audit.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload diagnostic GLB and BLEND
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p401-${{ env.CHARACTER_ID }}-models
+          path: |
+            work/p401/*.glb
+            work/p401/*.blend
+            work/p401/volume_labels.npz
+          if-no-files-found: warn
+          retention-days: 7
