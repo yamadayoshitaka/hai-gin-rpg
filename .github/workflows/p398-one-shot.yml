@@ -10,7 +10,7 @@ on:
       run_id:
         description: Previous FULL or regression run (checkpoint mode only)
         type: string
-        default: '47829330788'
+        default: '47834483462'
       character:
         description: Character directory
         type: string
@@ -186,12 +186,12 @@ jobs:
     uses: ./.github/workflows/p398-one-shot-pass.yml
     with:
       character: ${{ inputs.character || 'lucia' }}
-      source_run: ${{ (inputs.start_from == 'source' && format('{0}',github.run_id)) || inputs.run_id || '47829330788' }}
+      source_run: ${{ (inputs.start_from == 'source' && format('{0}',github.run_id)) || inputs.run_id || '47834483462' }}
       source_artifact: ${{ inputs.start_from == 'source' && format('one-shot-{0}-initial',inputs.character || 'lucia') || format('p398-{0}-full-review',inputs.character || 'lucia') }}
       pass_index: 1
   pass2:
     needs: pass1
-    if: ${{ needs.pass1.result == 'success' && needs.pass1.outputs.more == 'true' }}
+    if: ${{ always() && !cancelled() && needs.pass1.result == 'success' }}
     uses: ./.github/workflows/p398-one-shot-pass.yml
     with:
       character: ${{ inputs.character || 'lucia' }}
@@ -200,7 +200,7 @@ jobs:
       pass_index: 2
   pass3:
     needs: pass2
-    if: ${{ needs.pass2.result == 'success' && needs.pass2.outputs.more == 'true' }}
+    if: ${{ always() && !cancelled() && needs.pass2.result == 'success' }}
     uses: ./.github/workflows/p398-one-shot-pass.yml
     with:
       character: ${{ inputs.character || 'lucia' }}
@@ -233,7 +233,13 @@ jobs:
               magic,version,size=struct.unpack("<4sII",f.read(12))
           assert magic==b"glTF" and version==2 and size==g.stat().st_size
           failed=[k for k,v in a["checks"].items() if not v]
-          text="## One-shot completed, candidate not release-approved\n\nPasses: "+os.environ["FINAL_PASS"]+"\n\nRemaining gates:\n"+"\n".join("- "+k for k in failed)
+          history=a.get("one_shot_history",[])
+          assert len(history)==int(os.environ["FINAL_PASS"]),("missing phase audit",history)
+          for i in range(len(history)-1):
+              if history[i]["continue"]:assert history[i+1]["performed"],"required regression phase skipped"
+          assert not history[-1]["continue"],"required regression not continued"
+          count=sum(bool(h.get("performed")) for h in history)
+          text="## One-shot completed, candidate not release-approved\n\nActual regression passes: "+str(count)+"\n\nRemaining gates:\n"+"\n".join("- "+k for k in failed)
           print(text)
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write(text)
           PY

@@ -63,11 +63,29 @@ jobs:
           assert Path("work/p386/complete_candidate_INCOMPLETE.blend").is_file()
           assert Path("work/p386/complete_candidate_INCOMPLETE.glb").is_file()
           PY
+      - name: Read durable continuation decision
+        id: gate
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          n=int(os.environ["PASS_INDEX"])
+          h=a.get("one_shot_history",[])
+          proceed=True
+          if n>1:
+              assert h and h[-1]["pass"]==n-1,("missing prior decision",h)
+              proceed=h[-1]["continue"]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("proceed="+str(proceed).lower()+"\n")
+          print("durable continuation decision:",n,proceed)
+          PY
       - name: Install Blender
+        if: ${{ steps.gate.outputs.proceed == 'true' }}
         run: |
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
       - name: Complete baseline if needed, then run adaptive regression
+        if: ${{ steps.gate.outputs.proceed == 'true' }}
         timeout-minutes: 24
         run: |
           if ! python3 -c 'import json;assert json.load(open("work/p386/audit.json"))["stages"].get("full_inspection_completed")=="done"'; then
@@ -81,6 +99,7 @@ jobs:
           fi
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/final_mesh_regression.py
       - name: Decide automatically whether another pass is useful
+        if: ${{ steps.gate.outputs.proceed == 'true' }}
         id: decision
         run: |
           python3 - <<'PY'
@@ -107,11 +126,23 @@ jobs:
           if int(os.environ["PASS_INDEX"])==1:history=[]
           plateau=(history[-1]["plateau"] if history else 0)+1 if delta<=.002 else 0
           history.append({"pass":int(os.environ["PASS_INDEX"]),"metric_delta_sum":delta,"plateau":plateau,"remaining_gates":[k for k,v in a["checks"].items() if not v]})
+          more=required and plateau<2 and int(os.environ["PASS_INDEX"])<3
+          history[-1]["continue"]=more
+          history[-1]["performed"]=True
           a["one_shot_history"]=history
           Path("work/p386/audit.json").write_text(json.dumps(a,indent=2))
-          more=required and plateau<2 and int(os.environ["PASS_INDEX"])<3
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("more="+str(more).lower()+"\n")
           print(history[-1], "continue=", more)
+          PY
+      - name: Carry forward verified candidate if regression is no longer required
+        if: ${{ steps.gate.outputs.proceed == 'false' }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path("work/p386/audit.json");a=json.loads(p.read_text())
+          a["one_shot_history"].append({"pass":int(os.environ["PASS_INDEX"]),"continue":False,"performed":False,"reason":"previous phase reached target or plateau"})
+          p.write_text(json.dumps(a,indent=2))
           PY
       - name: Save next checkpoint
         if: always()
