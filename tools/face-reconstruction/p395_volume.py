@@ -54,9 +54,9 @@ def panel_volume(m):
     # Correct native pixel stair steps in a 4K working mask INSIDE Blender.
     # Supersampling is interpolation, not new source evidence. Preserve
     # isolated tips and use a continuous antialiased signed-distance field.
-    W,H=112,112
+    W,H=144,144
     hi=Image.fromarray(m.astype(np.uint8)*255).resize((4096,4096),Image.Resampling.LANCZOS)
-    hi=hi.filter(ImageFilter.GaussianBlur(radius=5.0))
+    hi=hi.filter(ImageFilter.GaussianBlur(radius=max(5.,4096/max(m.shape)*.55)))
     alpha=np.asarray(hi.resize((W,H),Image.Resampling.LANCZOS),dtype=float)/255.
     alpha=np.pad(alpha,2);mm=alpha>=.5
     assert mm.any(),"corrected hair silhouette is empty"
@@ -65,10 +65,10 @@ def panel_volume(m):
     edge=ndi.binary_dilation(mm)^ndi.binary_erosion(mm)
     s[edge]=np.clip((alpha[edge]-.5)*2,-1.,1.)
     s=ndi.gaussian_filter(s,.52)
-    # Cross-section depth goes to zero at the original silhouette boundary.
-    depth=np.sqrt(np.clip(s/max(1,np.quantile(s[mm],.85)),0,1))*.87+.08
-    zz=np.linspace(-1,1,21)
-    field=np.minimum(s[:,:,None],(depth[:,:,None]-abs(zz)[None,None,:])*8)
+    # Rounded elliptic section with continuously tapered contour.
+    scale=max(1.,float(np.quantile(s[mm],.85)))
+    zz=np.linspace(-1.15,1.15,23)
+    field=np.minimum(s,scale)[:,:,None]-scale*zz[None,None,:]**2
     v,f,_,_=marching_cubes(field.astype(np.float32),0,allow_degenerate=False)
     u=np.clip((v[:,1]-2)/(W-1),0,1);t=np.clip((v[:,0]-2)/(H-1),0,1);q=np.interp(v[:,2],np.arange(len(zz)),zz)
     return np.stack((u,t,q),axis=1),f
@@ -358,21 +358,33 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         x,y,X,Y=bbox(m);rgb=rgb[y:Y,x:X];m=m[y:Y,x:X]
         q,F=panel_volume(m);lo,hi,bot,top=box
         axis,d=direction(n)
-        # Side-view camera direction now follows the actual view calibration
-        # (left90 is +X, right90 is -X); never use a hardcoded opposite side.
-        # Preserve measured lower endpoints; only ensure roots reach scalp.
-        if name=="fringe":
-            top=max(top,front_edge+.025)
-            # Fringe tips should not inherit the long side-lock bbox.
-            # Upper brow landmarks are a conservative lower limit; the
-            # registered source extent remains the primary measurement.
-            brow_z=float(np.median(lm3[[70,63,105,66,107,300,293,334,296,336],2]))
-            bot=max(bot,brow_z-.008)
-        if name.startswith("sideburn"):top=max(top,side_edge+.012)
-        if name=="rear_hair":top=max(top,rear_edge+.065)
-        if name.startswith("side_lock"):top=max(top,side_edge+.012)
-        if name.startswith("braid"):top=max(top,side_edge+.075);bot=max(bot,side_edge-.07)
+        # Fit independent component mask to assembled dedicated hair view.
+        # Preserve the reference hair proportions, not the portrait hairstyle.
+        source_box=list(box);hd=data[n];v0=views[n]
+        part=np.asarray(Image.fromarray(m.astype(np.uint8)*255).resize((96,96),Image.Resampling.LANCZOS))>=128
+        ty,tx=np.indices(part.shape);tx=tx/95.;ty=ty/95.
+        targetmask=hd["clean_mask"].astype(float)
+        sw=hi-lo;sh=top-bot;cx0=(lo+hi)/2;cz0=(top+bot)/2
+        best=None
+        for sx in (.9,1.,1.1):
+            for sz in (.9,1.,1.1):
+                for dx in (-.04,0.,.04):
+                    for dz in (-.04,0.,.04):
+                        w=sw*sx;h=sh*sz;c=cx0+dx*sw;z0=cz0+dz*sh
+                        xx=(v0["cx"]+(c+(tx-.5)*w)*v0["h"]-hd["offset"][0])/hd["scale"]
+                        yy=(v0["q"]["top"]+(1-(z0+(.5-ty)*h))*v0["h"]-hd["offset"][1])/hd["scale"]
+                        obs=ndi.map_coordinates(targetmask,[yy,xx],order=1,mode="constant",cval=0)>.5
+                        overlap=(obs&part).sum()
+                        score=.55*overlap/max(1,part.sum())+.45*overlap/max(1,(obs|part).sum())-.12*(abs(sx-1)+abs(sz-1))-.15*(abs(dx)+abs(dz))
+                        if best is None or score>best[0]:best=(float(score),c-w/2,c+w/2,z0-h/2,z0+h/2)
+        if name!="ribbon":_,lo,hi,bot,top=best
         assert top>bot+.008,(name,box)
+        width=hi-lo
+        if name.startswith("braid"):depth=float(np.clip(width*.13,.012,.032))
+        elif name.startswith("sideburn"):depth=float(np.clip(width*.12,.004,.015))
+        elif name=="fringe":depth=float(np.clip(width*.055,.009,.022))
+        elif name!="ribbon":depth=float(np.clip(width*.09,.009,.036))
+        placement={"seed_box":source_box,"hair_reference_fit":best[0] if name!="ribbon" else None,"target_length":float(top-bot),"target_width":float(hi-lo),"inferred_half_depth":depth}
         G=65;W=(65-1)*measurement_factor+1;us=np.linspace(lo,hi,W);zs=np.linspace(top,bot,G)
         depths=np.full((G,W),np.nan);actual=np.zeros((G,W),bool)
         for iy,z in enumerate(zs):
@@ -453,11 +465,30 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             field+=correction;dv=ndi.map_coordinates(correction,[t*(G-1),u*(W-1)],order=1,mode="nearest")
             V+=dv[:,None]*d
             trials.append({"iteration":it+1,"violating_samples":num,"max_field_adjustment":float(correction.max())})
+        # Nonshrinking mesh smoothing with length, width and collision checks.
+        before_smooth=scan(V);start=V.copy()
+        edges=np.concatenate((F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]),axis=0)
+        edges=np.unique(np.concatenate((edges,edges[:,::-1]),axis=0),axis=0)
+        ii,jj=edges.T;deg=np.maximum(1,np.bincount(ii,minlength=len(V)))[:,None]
+        def mean_neighbour(P):
+            avg=np.zeros_like(P);np.add.at(avg,ii,P[jj]);return avg/deg
+        rough0=float(np.mean(np.linalg.norm(V-mean_neighbour(V),axis=1)))
+        weight=.25+.75*np.clip(t/.18,0,1)
+        for _ in range(8):
+            for lam in (.48,-.49):V+=lam*(mean_neighbour(V)-V)*weight[:,None]
+            disp=V-start;length=np.linalg.norm(disp,axis=1)
+            V=start+disp*np.minimum(1,.0018/np.maximum(length,1e-9))[:,None]
+        rough1=float(np.mean(np.linalg.norm(V-mean_neighbour(V),axis=1)))
+        post=scan(V);ex=np.ptp(start,axis=0)
+        ok=bool(rough1<rough0 and post["count"]<=before_smooth["count"] and np.all(abs(np.ptp(V,axis=0)-ex)<=np.maximum(.0015,ex*.015)))
+        if not ok:V=start
+        placement["smooth"]={"accepted":ok,"roughness_before":rough0,"roughness_after":rough1 if ok else rough0}
+        placement["actual_length"]=float(np.ptp(V[:,2]));placement["actual_width"]=float(np.ptp(V@axis));placement["actual_depth_extent"]=float(np.ptp(V@d))
         after=scan(V);roots=V[(t<.18)&(k<-.25)]
         rootstats=scan(roots) if len(roots) else {"count":0,"p50_distance":None}
         mat=texture(name,rgb,m,O,material);ob=obj_from(name,V,F,np.stack((u,1-t),axis=1),mat,mesh)
         parts.append(ob);movable[ob.name]=move
-        records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"working_mask":[4096,4096],"mask_interpolated":True,"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"gravity_free_lock":hanging,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
+        records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"working_mask":[4096,4096],"mesh_grid":[144,144],"mask_interpolated":True,"assembly_dimensions":placement,"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"gravity_free_lock":hanging,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
     panel("fringe","front",region(data,views,"front",.06,0,.94,.53),.014,move=True,attached_all=False)
     panel("sideburn_left","front",region(data,views,"front",0,.26,.33,1),.009)
     panel("sideburn_right","front",region(data,views,"front",.67,.26,1,1),.009)
