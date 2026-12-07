@@ -23,19 +23,47 @@ def clean(im):
     assert m.sum()>50,"no usable independent silhouette"
     return arr[:,:,:3],m
 def texture(name,rgb,m,O,material):
-    # Fill padding only from the same part, never from other views or ribbon.
-    safe=ndi.binary_erosion(m,iterations=2)
-    if safe.sum()<20:safe=m
+    # Only dedicated hair pixels may enter the hair material. Remove
+    # saturated background and mixed edge pixels BEFORE resizing.
+    x=rgb.astype(float);r,g,b=x.transpose(2,0,1)
+    ornament=name=="ribbon"
+    pink=(r-g>15)&(b-g>8)&(b>r*.53)
+    edge=ndi.binary_erosion(m,iterations=2)
+    safe=edge&~pink
+    if not ornament:
+        safe&=(r>=b*.92)&(g>=b*.86)&(r-g<65)&(x.mean(axis=2)>42)
+    if safe.sum()<20:safe=m&~pink
+    assert safe.sum()>=10,"no uncontaminated texture pixels "+name
     ix=ndi.distance_transform_edt(~safe,return_distances=False,return_indices=True)
-    arr=rgb[ix[0],ix[1]]
-    # Remove residual chroma contamination along antialiased magenta edges.
-    r,g,b=arr.astype(float).transpose(2,0,1);bad=(r>g+12)&(b>g+5)&(b>r*.56)
-    if bad.any() and (~bad).any():
-        j=ndi.distance_transform_edt(bad,return_distances=False,return_indices=True);arr=arr[j[0],j[1]]
-    p=O/("p393_tex_"+name+".png");Image.fromarray(arr).resize((1024,1024),Image.Resampling.LANCZOS).save(p)
+    arr=rgb[ix[0],ix[1]].astype(float)
+    focused=name=="fringe" or name.startswith(("sideburn","side_lock"))
+    # Preserve the source shading and broad strand pattern. Transfer only
+    # fine hair-direction luminance detail from a separate clean hair crop.
+    # No skin texture, no new image API, no arbitrary pink desaturation.
+    if focused:
+        detail=np.array(Image.open(ROOT/"strand_texture.png").convert("RGB"),float)
+        dr,dg,db=detail.transpose(2,0,1)
+        good=(dr>=dg)&(dg>=db*.87)&(dr-dg<60)&(dg>50)&~((dr-dg>15)&(db-dg>8))
+        if good.sum()>20:
+            di=ndi.distance_transform_edt(~good,return_distances=False,return_indices=True)
+            d=detail[di[0],di[1]].mean(axis=2)
+            d=ndi.gaussian_filter(d,(1.3,.55))-ndi.gaussian_filter(d,(4.,3.))
+            noise=np.array(Image.fromarray(d.astype(np.float32)).resize((arr.shape[1],arr.shape[0]),Image.Resampling.BICUBIC))
+            arr+=np.clip(noise,-12,12)[:,:,None]*.65
+    # A second chroma guard also catches mixed fringe/rim pixels.
+    if not ornament:
+        ar,ag,ab=arr.transpose(2,0,1)
+        bad=(ar-ag>15)&(ab-ag>8)&(ab>ar*.53)
+        if bad.any() and (~bad).any():
+            k=ndi.distance_transform_edt(bad,return_distances=False,return_indices=True);arr=arr[k[0],k[1]]
+    size=2048 if focused or name=="scalp_liner" else 1024
+    im=Image.fromarray(np.uint8(np.clip(arr,0,255))).resize((size,size),Image.Resampling.LANCZOS)
+    if focused:im=im.filter(ImageFilter.UnsharpMask(radius=1.2,percent=45,threshold=3))
+    p=O/("p393_tex_"+name+".png");im.save(p)
     mat=material("P393 isolated "+name,(.65,.49,.39));nodes=mat.node_tree.nodes;bs=nodes.get("Principled BSDF")
-    tx=nodes.new("ShaderNodeTexImage");tx.image=bpy.data.images.load(str(p.resolve()),check_existing=False);tx.image.pack();tx.interpolation="Linear";nodes.active=tx
-    mat.node_tree.links.new(tx.outputs["Color"],bs.inputs["Base Color"]);bs.inputs["Roughness"].default_value=.62
+    tx=nodes.new("ShaderNodeTexImage");tx.image=bpy.data.images.load(str(p.resolve()),check_existing=False);tx.image.pack();tx.interpolation="Linear";tx.extension="EXTEND";nodes.active=tx
+    mat.node_tree.links.new(tx.outputs["Color"],bs.inputs["Base Color"]);bs.inputs["Roughness"].default_value=.58
+    mat["source_texture_only"]=True;mat["texture_size"]=size;mat["excluded_native_pixels"]=int((m&~safe).sum())
     return mat
 def normals(ob):
     bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(ob.data);bm.free()
@@ -474,7 +502,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             avg=np.zeros_like(P);np.add.at(avg,ii,P[jj]);return avg/deg
         rough0=float(np.mean(np.linalg.norm(V-mean_neighbour(V),axis=1)))
         weight=.25+.75*np.clip(t/.18,0,1)
-        for _ in range(8):
+        for _ in range(16 if name=="fringe" or name.startswith(("sideburn","side_lock")) else 8):
             for lam in (.48,-.49):V+=lam*(mean_neighbour(V)-V)*weight[:,None]
             disp=V-start;length=np.linalg.norm(disp,axis=1)
             V=start+disp*np.minimum(1,.0018/np.maximum(length,1e-9))[:,None]
@@ -487,6 +515,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         after=scan(V);roots=V[(t<.18)&(k<-.25)]
         rootstats=scan(roots) if len(roots) else {"count":0,"p50_distance":None}
         mat=texture(name,rgb,m,O,material);ob=obj_from(name,V,F,np.stack((u,1-t),axis=1),mat,mesh)
+        ob["target_length"]=float(top-bot);ob["target_width"]=float(hi-lo)
         parts.append(ob);movable[ob.name]=move
         records[name]={"method":"independent silhouette mesh, continuous ray sampled scalp depth field","native_panel":list(m.shape[::-1]),"working_mask":[4096,4096],"mesh_grid":[144,144],"mask_interpolated":True,"assembly_dimensions":placement,"box":[lo,hi,bot,top],"vertices":len(V),"faces":len(F),"attached_fraction":fraction,"gravity_free_lock":hanging,"surface_hits":int(actual.sum()),"measurement_grid":[G,W],"baseline_grid":[65,65],"horizontal_interval_factor":measurement_factor,"root_distance":rootstats,"collision":{"before":before,"after":after,"field_trials":trials},"depth_inferred":depth}
     panel("fringe","front",region(data,views,"front",.06,0,.94,.53),.014,move=True,attached_all=False)
@@ -570,7 +599,23 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
                 z=V[:,2];root=np.clip((z.max()-z)/max(.001,np.ptp(z))/.25,0,1)
                 root=np.clip((root-.35)/.65,0,1)
                 move=delta/np.maximum(1,weights)[:,None]*root[:,None]
+                # Smooth the correction field itself so render feedback
+                # cannot create new serrated silhouettes.
+                ee=np.array([tuple(e.vertices) for e in o.data.edges],dtype=int)
+                ii,jj=np.concatenate((ee,ee[:,::-1]),axis=0).T
+                deg=np.maximum(1,np.bincount(ii,minlength=len(V)))[:,None]
+                for _ in range(5):
+                    av=np.zeros_like(move);np.add.at(av,ii,move[jj])
+                    move=.35*move+.65*av/deg
+                move*=root[:,None]
                 cand=V+move
+                if o.get("target_length") and attempt==1:
+                    # Bounded tip-only correction against the measured
+                    # component length; the multi-view render gate below
+                    # and the collision check decide whether to retain it.
+                    length=float(np.ptp(cand[:,2]));want=float(o["target_length"])
+                    f=float(np.clip(want/max(.001,length),.96,1.04))
+                    cand[:,2]+=(cand[:,2]-float(cand[:,2].max()))*(f-1)*root
                 if penetrations(o,cand)<=penetrations(o,V) and np.max(np.linalg.norm(move,axis=1))>1e-6:
                     setv(o,cand);changed+=1
             if not changed:trials.append({"iteration":attempt+1,"accepted":False,"reason":"no collision-safe correction"});break
@@ -597,6 +642,15 @@ def regression(parts,hairdata,views,scene,render,material,montage,O):
         overlay=Image.composite(Image.blend(actual,ref,.5),actual,Image.fromarray(expected[n].astype(np.uint8)*255))
         items.extend([(ref,n+" SOURCE"),(actual,n+" MODEL"),(overlay,n+" 50% OVERLAY")])
     montage(items,"p393_hair_overlay.jpg",cols=4,cell=320)
+    rx,ry=scene.render.resolution_x,scene.render.resolution_y
+    try:
+        scene.render.resolution_x=scene.render.resolution_y=1024
+        close=[]
+        for a,n,c in ((0,"fringe",(0,0,.81)),(90,"side_left",(0,0,.64)),(270,"side_right",(0,0,.64)),(0,"hairline",(0,0,.88))):
+            im=render("closeup_"+n+".jpg",a,center=c,zoom=.68)
+            close.append((im,n+" close-up"))
+        montage(close,"p395_closeup_review.jpg",cols=2,cell=768)
+    finally:scene.render.resolution_x=rx;scene.render.resolution_y=ry
     (O/"p393_hair_iou.json").write_text(json.dumps({"before":initial,"after":scores,"trials":trials,"source":"registered independent hair images","quality90":all(v>=.9 for v in scores.values())},indent=2))
     return scores
 def rig(parts,movable,scene):
