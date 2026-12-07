@@ -179,6 +179,7 @@ jobs:
               assert (p/"p398_modular_hair_audit.json").stat().st_size>0
               print("FAST modular candidate exported; clearance proxy:",a["modular_hair"]["passed_proxy"])
               assert a["modular_hair"]["passed_proxy"],"hair clearance or sway not verified"
+              assert a["ear_coverage"]["passed_proxy"],"ear source visibility or render overlap unverified"
               raise SystemExit(0)
           for n in ("complete_candidate_INCOMPLETE.glb","complete_candidate_INCOMPLETE.blend","complete_texture_review.jpg","hair_review.jpg","expression_viseme_review.jpg","transparent_bald_review.jpg","eye_aperture_review.jpg","viseme_mapping.json","mouth_aperture_review.jpg","open_with_hair_review.jpg","hair_source_mask_review.jpg","hair_projected_uv.png","source_dimensions.json","actual_hair_dimensions.json","actual_neck_dimensions.json","actual_mouth_dimensions.json","skin_color_review.jpg","hair_dimension_review.jpg","hair_parts_review.jpg","hair_sway_review.jpg","hair_transparent_review.jpg","hair_regression_iterations.jpg","hair_sway_audit.json","hair_part_dimensions.json","hair_groom_dimensions.json","hair_guide_measurement_review.jpg","measurement_review.jpg","hairline_review.jpg","fringe_review.jpg","sideburn_review.jpg","side_locks_review.jpg","braid_review.jpg","bun_review.jpg","ribbon_review.jpg","assembly_review.jpg","stage_transparent_review.jpg","stage_regression.json","hairline_dimensions.json","hairline_source_review.jpg"):
               assert (p/n).stat().st_size>0,n
@@ -216,6 +217,9 @@ jobs:
             work/p386/p398_neck_*.jpg
             work/p386/p398_modular_*.jpg
             work/p386/p398_modular_hair_audit.json
+            work/p386/p398_ear_*.json
+            work/p386/p398_ear_*.jpg
+            work/p386/p398_ear_*.png
             work/p386/p398_neck_audit.json
             work/p386/p399_feature_measurements.json
             work/p386/p399_clean_*.png

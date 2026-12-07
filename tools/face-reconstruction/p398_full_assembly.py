@@ -210,6 +210,47 @@ def modular_hair_quality(parts,movable,scene,render,montage,O,rig,chains):
     montage(items,"p398_modular_review.jpg",cols=4,cell=384)
     return audit
 
+
+def ear_render_quality(hair_parts,views,scene,render,material,montage,O):
+    source=json.loads((O/"p398_ear_source_audit.json").read_text())
+    white=material("Ear coverage diagnostic hair",(1,1,1));black=material("Ear coverage diagnostic skin",(0,0,0))
+    stored={};items=[];result={}
+    oldworld=tuple(scene.world.color)
+    try:
+        for ob in scene.objects:
+            if ob.type!="MESH" or ob.hide_render:continue
+            stored[ob.name]=list(ob.data.materials)
+            for i in range(len(ob.data.materials)):ob.data.materials[i]=white if ob in hair_parts else black
+        scene.world.color=(0,0,0)
+        for n,angle in (("left90",90),("right90",270)):
+            d=source.get(n,{})
+            if not d.get("reliable"):
+                result[n]={"passed":False,"reason":"source visibility unverified","source":d};continue
+            v=views[n]
+            pic=render("p398_ear_mask_"+n+".png",angle,kind="MATERIAL",flat=True)
+            mask=np.asarray(pic.convert("RGB")).max(axis=2)>127
+            # Render camera has orthographic scale 1.24, center z=.5.
+            roi=np.asarray(Image.open(O/("p398_ear_"+n+"_roi.png")).convert("L"))>0
+            expected=np.asarray(Image.open(O/("p398_ear_"+n+"_exposed.png")).convert("L"))>0
+            covered=np.asarray(Image.open(O/("p398_ear_"+n+"_covered.png")).convert("L"))>0
+            yy,xx=np.indices(roi.shape,dtype=float)
+            rx=256+(xx-v["cx"])/v["h"]*512/1.24
+            ry=256+((yy-v["q"]["top"])/v["h"]-.5)*512/1.24
+            got=ndi.map_coordinates(mask.astype(float),[ry,rx],order=0,mode="constant",cval=0)>.5
+            known=expected|covered;match=int(((expected&~got)|(covered&got)).sum());score=float(match/max(1,known.sum()))
+            # Visibility proxy measures correct overlap, not required exposed area.
+            result[n]={"passed":bool(score>=.90),"agreement_on_observed_pixels":score,"source_exposed_pixels":int(expected.sum()),"render_exposed_on_observed":int((known&~got).sum()),"source_covered_pixels":int(covered.sum()),"false_hair_occlusion":int((expected&got).sum()),"false_ear_exposure":int((covered&~got).sum()),"method":"native source classified visibility vs actual Blender hair mask","anatomical_region_approximate":True}
+            rgb=np.zeros((*roi.shape,3),np.uint8);rgb[known]=[55,160,95];rgb[expected&got]=[235,65,60];rgb[covered&~got]=[65,130,240];rgb[roi&~known]=[240,170,55]
+            items.extend([(pic,n+" actual hair mask"),(Image.fromarray(rgb).resize((roi.shape[1]*4,roi.shape[0]*4),Image.Resampling.NEAREST),n+" visibility residual")])
+    finally:
+        scene.world.color=oldworld
+        for name,ms in stored.items():
+            for i,m in enumerate(ms):bpy.data.objects[name].data.materials[i]=m
+    report={"views":result,"passed_proxy":len(result)==2 and all(x["passed"] for x in result.values()),"verified_anatomy":False}
+    (O/"p398_ear_render_audit.json").write_text(json.dumps(report,indent=2))
+    if items:montage(items,"p398_ear_overlap_review.jpg",cols=2,cell=420)
+    return report
+
 def main():
     fast=os.environ.get("P392_MODE","FAST")=="FAST"
     A["mode"]="FAST" if fast else "FULL";p392=runpy.run_path("tools/face-reconstruction/p392_detail.py");p393=runpy.run_path("tools/face-reconstruction/p398_volume.py")
@@ -492,6 +533,7 @@ def main():
         x=sgn*cent[:,0];z=cent[:,2]
         ear=(x>np.quantile(abs(headV[:,0]),.90))&(z>target[152,1]+.06)&(z<target[168,1]+.045)&(cent[:,1]>-.035)
         label[ear]="ear_"+side
+    ear_faces={side:[headF[j] for j in np.flatnonzero(label=="ear_"+side)] for side in ("L","R")}
     # Create a genuine narrow oral slit through the visible lip contact
     # surface, not an extra painted patch. Remove only source-local faces.
     inner_upper=[61,78,191,80,81,82,13,312,311,310,415,308,291]
@@ -719,7 +761,7 @@ def main():
         # two reliable face-aligned views, and additional views when registered.
         hairdata=p393["register"](views,headV,O,montage,D)
         A["p397_ai_original"]=json.loads(Path("work/p397_ai/ai_audit.json").read_text());save()
-        hair_parts,movable,records=p393["build"](headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3)
+        hair_parts,movable,records=p393["build"](headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces)
         assert len(hair_parts)>=15,"required independent hair parts missing"
         hair=hair_parts[0]
         A["parts"]["hair"]={"passed":True,"type":"continuous groom surface, overlapping curved locks, exported normal maps from original full portraits","parts":len(hair_parts)}
@@ -729,6 +771,7 @@ def main():
         hair_rig,hair_chains=p393["rig"](hair_parts,movable,scene)
         A["hair_bones"]={"chains":len(hair_chains),"bones":1+3*len(hair_chains),"physics_verified":False}
         A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains);save()
+        A["ear_coverage"]=ear_render_quality(hair_parts,views,scene,render,material,montage,O);save()
         A["hair_source_evidence"]={"explicit_hair_only":False,"original_full_portraits_only":True,"observed_azimuth_fraction":0.0}
         A["hair_stage_regression"]={}
         stage("hair")

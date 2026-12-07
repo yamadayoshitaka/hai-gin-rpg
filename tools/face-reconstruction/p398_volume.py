@@ -69,14 +69,14 @@ def register(views,headV,O,montage,D):
             face&=~reviewed
         m=ndi.binary_closing(raw&~face,iterations=3)
         m&=~face
-        out.append({"name":n,"angle":v["a"],"rgb":np.asarray(im),"mask":m,"clean_mask":m,"face_exclusion":face,"scale":scale,"offset":off})
+        out.append({"name":n,"angle":v["a"],"rgb":np.asarray(im),"mask":m,"clean_mask":m,"face_exclusion":face,"scale":scale,"offset":off,"registration_method":method})
         audit[n]={"scale":scale,"offset":off.tolist(),"method":method,"face_pixels_removed":int((raw&face).sum()),"mirrored_face_exclusion":mirrored}
         Image.fromarray(m.astype(np.uint8)*255).save(O/("p399_clean_"+n+".png"))
         pics.append((im,n+" full portrait"))
     assert all(n in audit for n in ("front","left90","right90","back"))
     (O/"p397_registration.json").write_text(json.dumps(audit,indent=2));montage(pics,"p397_original_views.jpg")
     return out
-def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
+def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3,ear_faces):
     data={d["name"]:d for d in hairdata}
     parts=[];movable={};records={};guide_images=[]
     tree=BVHTree.FromPolygons([skin.matrix_world@v.co for v in skin.data.vertices],[tuple(p.vertices) for p in skin.data.polygons],all_triangles=False)
@@ -143,6 +143,83 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     def coord(n,x,y):
         d=data[n];v=views[n]
         return (x*d["scale"]+d["offset"][0]-v["cx"])/v["h"],1-(y*d["scale"]+d["offset"][1]-v["q"]["top"])/v["h"]
+
+    # Estimate actual source ear visibility from paired native bald/hairy
+    # images in the same coordinate system. An anatomical patch supplies a
+    # search region only, not a prescribed exposed fraction or fixed ear shape.
+    ear_data={};ear_report={};ear_pics=[]
+    def native_project(n,xyz):
+        ax,dr=axis_for(n);vv=views[n]
+        p=np.asarray(xyz,float)
+        return np.stack((vv["cx"]+(p@ax)*vv["h"],vv["q"]["top"]+(1-p[...,2])*vv["h"]),axis=-1)
+    for n,side in (("left90","R"),("right90","L")):
+        hd=data[n];vv=views[n];rgb=np.asarray(vv["q"]["rgb"],float);H,W=rgb.shape[:2]
+        fs=ear_faces.get(side,[])
+        roi_img=Image.new("L",(W,H));drw=ImageDraw.Draw(roi_img)
+        if not len(fs):
+            ear_report[n]={"status":"missing_anatomical_region","reliable":False};continue
+        pp=native_project(n,headV)
+        for face in fs:drw.polygon([tuple(pp[j]) for j in face],fill=255)
+        roi=np.asarray(roi_img)>0
+        roi=ndi.binary_dilation(roi,iterations=2)&vv["q"]["mask"]
+        if roi.sum()<12:
+            ear_report[n]={"status":"insufficient_native_ear_pixels","reliable":False,"native_pixels":int(roi.sum())};continue
+        # Transfer hairy original into bald native coordinates, never use
+        # upscaled pixels as independent observations.
+        raw=np.asarray(Image.open(ROOT/(n+"_original.png")).convert("RGB"),float)
+        yy,xx=np.indices((H,W),dtype=float);px=(xx-hd["offset"][0])/(hd["scale"]*4);py=(yy-hd["offset"][1])/(hd["scale"]*4)
+        valid=(px>=0)&(px<raw.shape[1]-1)&(py>=0)&(py<raw.shape[0]-1)
+        aligned=np.stack([ndi.map_coordinates(raw[:,:,k],[py,px],order=1,mode="nearest") for k in range(3)],axis=2)
+        # Learn skin and hair chromaticity from this character/view. The
+        # paired bald ear is skin evidence; the interior crown is hair.
+        crown=np.asarray(Image.open(ROOT/(n+"_crown.png")).convert("L"))>127
+        crown=ndi.binary_erosion(crown,iterations=5)
+        rawc=ndi.zoom(crown.astype(float),(raw.shape[0]/crown.shape[0],raw.shape[1]/crown.shape[1]),order=0)>.5
+        if rawc.shape!=raw.shape[:2]:rawc=np.asarray(Image.fromarray(crown.astype(np.uint8)*255).resize((raw.shape[1],raw.shape[0]),Image.Resampling.NEAREST))>127
+        def features(x):
+            x=np.asarray(x,float);total=np.maximum(x.sum(axis=-1,keepdims=True),1)
+            return np.concatenate((x/total*150,x.mean(axis=-1,keepdims=True)*.35),axis=-1)
+        s=features(rgb[roi]);h=features(raw[rawc])
+        if len(h)<12:
+            ear_report[n]={"status":"insufficient_hair_palette","reliable":False};continue
+        sc=np.median(s,axis=0);hc=np.median(h,axis=0)
+        sd=np.maximum(np.median(abs(s-sc),axis=0)*1.4826,2.5);hh=np.maximum(np.median(abs(h-hc),axis=0)*1.4826,2.5)
+        feat=features(aligned);dist_skin=np.sqrt(np.mean(((feat-sc)/sd)**2,axis=-1));dist_hair=np.sqrt(np.mean(((feat-hc)/hh)**2,axis=-1))
+        # Do not infer skin simply from missing hair segmentation. Require
+        # positive skin evidence and a margin over the competing class.
+        candidate=roi&valid
+        exposed=candidate&(dist_skin+.65<dist_hair)&(dist_skin<3.0)
+        covered=candidate&(dist_hair+.65<dist_skin)&(dist_hair<3.0)
+        # Source registration based on crown only is not independent ear evidence.
+        registered=hd.get("registration_method")=="matching face landmarks"
+        decided=exposed|covered;fraction=float(decided.sum()/max(1,roi.sum()))
+        reliable=bool(registered and fraction>=.65 and roi.sum()>=20)
+        ear_data[n]={"roi":roi,"exposed":exposed,"covered":covered,"reliable":reliable,"side":side}
+        known=int(decided.sum());ear_report[n]={"status":"measured_proxy" if reliable else "insufficient_source_evidence","reliable":reliable,"side":side,"native_ear_search_pixels":int(roi.sum()),"native_visible_skin_pixels":int(exposed.sum()),"native_hair_pixels":int(covered.sum()),"native_undecided_pixels":int(roi.sum()-known),"decided_fraction":fraction,"source_visible_fraction_of_decided":float(exposed.sum()/max(1,known)),"registration":hd.get("registration_method"),"anatomical_region_is_approximate":True,"native_ear_bbox":list(bbox(roi)),"source_bald_skin_palette":sc.tolist(),"source_hair_palette":hc.tolist()}
+        rgb8=np.uint8(np.clip(aligned,0,255));overlay=rgb8.copy()
+        overlay[roi&~decided]=[235,175,45];overlay[exposed]=[65,225,135];overlay[covered]=[220,70,115]
+        ear_pics.extend([(Image.fromarray(rgb.astype(np.uint8)),n+" native bald"),(Image.fromarray(rgb8),n+" aligned hairy"),(Image.fromarray(overlay),n+" green skin / pink hair / amber uncertain")])
+        for label,mask in (("roi",roi),("exposed",exposed),("covered",covered)):
+            Image.fromarray(mask.astype(np.uint8)*255).save(O/("p398_ear_"+n+"_"+label+".png"))
+        # Use source-visible ear as negative hair evidence only when the
+        # source registration and classifier have enough coverage.
+        if reliable:
+            hy,hx=np.indices(hd["mask"].shape,dtype=float)
+            bx=hx*hd["scale"]+hd["offset"][0];by=hy*hd["scale"]+hd["offset"][1]
+            protect=ndi.map_coordinates(exposed.astype(float),[by,bx],order=0,mode="constant",cval=0)>.5
+            hd["ear_exposure_mask"]=protect
+            hd["clean_mask"]&=~protect;hd["mask"]&=~protect
+    (O/"p398_ear_source_audit.json").write_text(json.dumps(ear_report,indent=2))
+    if ear_pics:montage(ear_pics,"p398_ear_source_review.jpg",cols=3,cell=400)
+    def protect_ear_points(xyz):
+        p=np.asarray(xyz,float);shape=p.shape[:-1];out=np.zeros(shape,bool)
+        for n,ed in ear_data.items():
+            if not ed["reliable"]:continue
+            ax,dr=axis_for(n);uv=native_project(n,p)
+            m=ndi.map_coordinates(ed["exposed"].astype(float),[uv[...,1],uv[...,0]],order=0,mode="constant",cval=0)>.5
+            # Only the camera-facing half of the head can hide this ear.
+            out|=m&(((p-center)@dr)>.025)
+        return out
     def ray(axis,dir,u,z,tree0=scalp):
         p=axis*u+dir*2+np.array([0,0,z]);hit,n,_,_=tree0.ray_cast(Vector(p),Vector(-dir),4)
         return np.array(hit) if hit is not None else None
@@ -221,6 +298,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
             if name in ("original","ai4x","union"):continue
             m=np.asarray(Image.open(p).convert("L"))>127
             m&=~hd["face_exclusion"]
+            if "ear_exposure_mask" in hd:m&=~hd["ear_exposure_mask"]
             if not m.any():continue
             x,y,X,Y=bbox(m);rows=[]
             for row in range(y,Y):
@@ -259,7 +337,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         boundary.append(best);observed.append(valid)
     boundary=ndi.gaussian_filter1d(np.asarray(boundary),8,mode="wrap")
     mirror=(-np.arange(N))%N
-    boundary=.5*(boundary+boundary[mirror])
+    # Do not average away measured asymmetric ear coverage.
+    boundary=np.asarray(boundary)
     # Upper crown height is independently measured from each registered
     # crown mask instead of using the bald apex as finished hair height.
     caps=[source_dims[n]["crown"]["world_bounds"][3] for n in data if "crown" in source_dims[n]]
@@ -392,6 +471,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     for j in range(N):
         k=(j+1)%N;F.append((pole,k,j))
         for i in range(R-1):F.append((i*N+j,i*N+k,(i+1)*N+k,(i+1)*N+j))
+    va=np.asarray(V);fc=np.array([va[list(f)].mean(axis=0) for f in F]);keep=~protect_ear_points(fc)
+    F=[f for f,k in zip(F,keep) if k]
     ob=mesh("Character_hair_growth_surface",np.array(V),F,crownmat)
     bm0=bmesh.new();bm0.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm0,faces=list(bm0.faces));bm0.to_mesh(ob.data);bm0.free()
     for p in ob.data.polygons:p.use_smooth=True
@@ -427,6 +508,8 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
                     h=off+i*K+k;fs.append((h,h+1,h+K+1,h+K))
             guide=p[:,K//2];guidestat.append({"root":guide[0].tolist(),"tip":guide[-1].tolist(),"centerline_length":float(np.linalg.norm(np.diff(guide,axis=0),axis=1).sum())})
         partname="rear_base" if side=="rear_base" else "crown_"+side
+        vv0=np.asarray(vs);fc=np.array([vv0[list(f)].mean(axis=0) for f in fs]);keep=~protect_ear_points(fc)
+        fs=[f for f,k in zip(fs,keep) if k]
         o=mesh("Character_hair_"+partname,np.array(vs),fs,mat)
         bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(o.data);bm.free()
         for poly in o.data.polygons:poly.use_smooth=True
@@ -584,6 +667,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
     def regional_guides(n,label,count,side=0,fall=0.):
         mask=np.asarray(Image.open(ROOT/(n+"_"+label+".png")).convert("L"))>127
         hd=data[n];axis,d=axis_for(n)
+        if "ear_exposure_mask" in hd:mask&=~hd["ear_exposure_mask"]
         yy,xx=np.where(mask)
         assert len(xx)>30,(n,label,"regional source missing")
         low,high=np.quantile(yy,[.04,.96]);rows=np.unique(np.round(np.linspace(low,high,48)).astype(int))
@@ -706,6 +790,7 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         rootgaps[name]={"max_gap":max(ds) if ds else None,"mean_gap":float(np.mean(ds)) if ds else None}
     (O/"p394_scalp_surface.json").write_text(json.dumps({"method":"continuous ray sampled scalp domain before bundles","root_guide_groups":6,"head_top":ztop,"no_independent_hair_source":True,"hairline_z":boundary.tolist(),"azimuth_samples":N,"vertical_samples":R,"hairline_samples_per_azimuth":120,"radial_depth_trials":32,"crown_lift_from_source":crown_height_lift,"surface_projection_coverage":float(np.mean(weight>.01)),"source_supported_fraction":float(np.mean(observed)),"apex_closed":True,"root_gaps":rootgaps},indent=2))
     (O/"p394_surface_parts.json").write_text(json.dumps(records,indent=2))
+    records["ear_source_measurements"]=ear_report
     return parts,movable,records
 def fit_face(head,neck,target,seam,O):
     # Actual geometry repair, not just texture shading. Smooth high
