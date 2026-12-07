@@ -237,19 +237,47 @@ def build(headV,headF,skin,hairdata,views,mesh,material,O,montage,lm3):
         m&=(Z<ztop+.025)&(Z>(eye-.13 if isfringe else chin-.19))&(abs(U)<half+.055)
         if isfringe:m&=(sgn*U>-.025)
         else:m&=(sgn*U>half*.52)
-        labs,_=ndi.label(ndi.binary_closing(m,iterations=2));counts=np.bincount(labs.ravel());counts[0]=0
+        # Search ALL connected components, retaining local overlap between
+        # successive native-resolution scanline runs. Dynamic programming
+        # avoids committing to a tiny top fragment or jumping across holes.
+        labs,_=ndi.label(ndi.binary_closing(m,iterations=2),structure=np.ones((3,3),int))
+        counts=np.bincount(labs.ravel());counts[0]=0
         assert counts.max()>30,(label,"no anatomical source component")
-        m=(labs==counts.argmax())
-        x,y,X,Y=bbox(m);rows=[];last=None
-        for row in np.linspace(y,Y-1,45):
-            ix=np.flatnonzero(m[int(round(row))])
-            if len(ix)<3:continue
-            runs=[a for a in np.split(ix,np.flatnonzero(np.diff(ix)>1)+1) if len(a)>=3]
-            if not runs:continue
-            run=max(runs,key=len) if last is None else min(runs,key=lambda a:abs(float(a.mean())-last))
-            if last is not None and abs(float(run.mean())-last)>max(8,.16*(X-x)):break
-            rows.append((row,run));last=float(run.mean())
-        assert len(rows)>=4,(n,label,"no continuous measured guide")
+        best=None
+        for labid in np.argsort(counts)[-12:][::-1]:
+            if counts[labid]<30:continue
+            cm=labs==labid;x,y,X,Y=bbox(cm)
+            tracks=[];prev=[];step=max(1,int(round((Y-y)/100)))
+            for row in range(y,Y,step):
+                ix=np.flatnonzero(cm[row])
+                runs=[a for a in np.split(ix,np.flatnonzero(np.diff(ix)>1)+1) if len(a)>=2]
+                curr=[]
+                for run in runs:
+                    # Match overlapping intervals; adjacent boundaries may
+                    # move by a few pixels, but no distant bridge is allowed.
+                    candidates=[]
+                    for score,seq in prev:
+                        py,pr=seq[-1];gap=row-py
+                        distance=max(0,int(run[0])-int(pr[-1]),int(pr[0])-int(run[-1]))
+                        if gap<=step*3 and distance<=max(3,step*2):
+                            dc=abs(float(run.mean())-float(pr.mean()))
+                            if dc<=max(8,2.5*step+.45*(len(pr)+len(run))):
+                                candidates.append((score+step+.025*len(run)-.12*dc,seq+[(row,run)]))
+                    node=max(candidates,key=lambda q:q[0]) if candidates else (step+.025*len(run),[(row,run)])
+                    curr.append(node);tracks.append(node)
+                prev=curr+[p for p in prev if row-p[1][-1][0]<step*3]
+            for score,seq in tracks:
+                if len(seq)<4:continue
+                span=seq[-1][0]-seq[0][0]
+                val=score+.4*span
+                if best is None or val>best[0]:best=(val,seq,int(labid))
+        assert best is not None,(n,label,"no connected anatomical scanline path")
+        _,rows,selected=best
+        # Resample the validated track, not the entire component bbox.
+        # Keep actual endpoint locations, without inventing missing length.
+        ids=np.unique(np.round(np.linspace(0,len(rows)-1,min(45,len(rows)))).astype(int))
+        rows=[rows[i] for i in ids]
+        print("P397 connected guide",n,label,"rows",len(rows),"span",rows[-1][0]-rows[0][0],flush=True)
         # Select a root on the actual growth surface near the first
         # visible sample. Follow the scalp for attached hair; free tips
         # retain depth and smooth gravity direction.
