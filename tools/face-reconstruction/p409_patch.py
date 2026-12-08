@@ -11,7 +11,7 @@ def edit(name,pairs):
         s=s.replace(a,b,1)
     p.write_text(s);py_compile.compile(str(p),doraise=True)
 def section(name,start,end,new):
-    p=D/name;s=p.read_text();assert s.count(start)==1 and s.count(end)==1
+    p=D/name;s=p.read_text();assert s.count(start)==1 and s.count(end)==1,(name,start[:100],s.count(start),end[:100],s.count(end))
     i=s.index(start);j=s.index(end,i);p.write_text(s[:i]+new+s[j:])
     py_compile.compile(str(p),doraise=True)
 ten="((640,32),(896,64),(512,12),(1024,48),(1280,64),(704,40),(768,36),(960,56),(1152,48),(1344,72))"
@@ -37,9 +37,9 @@ edit("p398_full_assembly.py",[
 # Old geometry is used only to calculate registration, scalp seeds and a
 # temporary rig in this same invocation. All old hair is deleted in P409.
 section("p398_full_assembly.py",
-'        A["modular_hair"]=modular_hair_quality(',
+'\n        A["modular_hair"]=modular_hair_quality(hair_parts,movable,scene,render,montage,O,hair_rig,hair_chains,views);save()\n',
 '        A["hair_source_evidence"]={"explicit_hair_only":False',
-'''        A["modular_hair"]={"deferred_to_p409_final_hair":True,"passed_proxy":False}
+'''\n        A["modular_hair"]={"deferred_to_p409_final_hair":True,"passed_proxy":False}
         A["ear_coverage"]={"deferred_to_p409_final_hair":True,"passed_proxy":False}
         A["frontal_hairline"]={"deferred_to_p409_final_hair":True}
 ''')
