@@ -1,4 +1,4 @@
-name: P409 original sheet full head reconstruction and optimized assembly
+name: P409 original sheet full head reconstruction and optimized assembly (anchor fix)
 on:
   workflow_dispatch:
     inputs:
