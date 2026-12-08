@@ -1,4 +1,4 @@
-name: P442 Lucia isolated hair outlines anchored to corrected scalp and independent motion
+name: P442R1 Lucia hair rig index fix and pre-rig JPG preservation
 on:
   workflow_dispatch:
   push:

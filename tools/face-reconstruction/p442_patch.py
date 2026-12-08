@@ -14,6 +14,8 @@ replace('    projector.finish(parts,O,A)','''    projector.finish(parts,O,A)
     undecorated=[ob for ob in parts if not ob.name.endswith("_ribbon")]
     p440["render"](scene,O,montage,"hair_without_ribbon",undecorated)
     p442rig=runpy.run_path("tools/face-reconstruction/p442_rig.py")
+    p440["render"](scene,O,montage,"hair_pre_rig",parts)
+    p440["render"](scene,O,montage,"assembly_pre_rig")
     p442rig["run"](scene,skin,parts,movable,O,A,save)''')
 replace('"p441_visual_candidate_INCOMPLETE.blend"','"p442_visual_candidate_INCOMPLETE.blend"')
 # Output files use the current revision even though renderer is reused.
