@@ -11,6 +11,7 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import factorized
 
+_CACHE={}
 MOVING=("sideburn","ear_back","ribbon","nape","rear_base")
 ROOTED=("sideburn","ear_back","fringe","ear_cover","nape","ribbon","braid")
 def points(ob):
@@ -57,10 +58,12 @@ def envelope(skin):
     bpy.context.view_layer.update()
     return result
 def prepare(meshes,skin,params,phase):
-    start=time.monotonic();env=envelope(skin);neutral=env[0][1];base=neutral[0][1]
+    start=time.monotonic();key=skin.as_pointer();cached=key in _CACHE
+    if not cached:_CACHE[key]=envelope(skin)
+    env=_CACHE[key];neutral=env[0][1];base=neutral[0][1]
     bun=next(o for o in meshes if "rear_hair_bun" in o.name)
     growth=next(o for o in meshes if "growth_surface" in o.name)
-    out={"phase":phase,"pose_envelope":[n for n,_ in env],"parts":{}}
+    out={"phase":phase,"pose_envelope":[n for n,_ in env],"pose_envelope_cache_hit":cached,"parts":{}}
     for ob in meshes:
         p,f=geometry(ob);orig=p.copy();t=np.asarray(params[ob]).reshape(-1);assert len(t)==len(p)
         ed=np.array([tuple(e.vertices) for e in ob.data.edges],int)
@@ -78,7 +81,7 @@ def prepare(meshes,skin,params,phase):
         free=t>.12 if rooted or "rear_base" in ob.name or "crown" in ob.name else np.ones(len(p),bool)
         anchors=[]
         if rooted:
-            target=trees(skin)[0][1] if "ribbon" not in ob.name else bvh(*geometry(bun))
+            target=base if "ribbon" not in ob.name else bvh(*geometry(bun))
             if "braid" in ob.name:target=bvh(*geometry(growth))
             for ci in range(nc):
                 ids=np.flatnonzero((labels==ci)&root)
