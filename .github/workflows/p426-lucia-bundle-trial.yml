@@ -67,13 +67,27 @@ jobs:
           python tools/face-reconstruction/p427_regression_patch.py
           python tools/face-reconstruction/p428_calibration_patch.py
           python tools/face-reconstruction/p429_front_width_patch.py
+      - name: Check existing Blender runtime before installing
+        id: blender-preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -x /usr/bin/blender ]] && command -v xvfb-run >/dev/null && command -v xauth >/dev/null && timeout 60 /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage, cv2; print('Blender runtime imports OK')"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+            echo 'Existing Blender and dependencies verified; installation skipped.'
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo 'Blender or required runtime dependencies missing/unusable; installing.'
+          fi
       - name: Restore cached Blender package downloads
+        if: steps.blender-preflight.outputs.ready != 'true'
         id: blender-cache
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/lucia-blender-debs
           key: ubuntu-24.04-${{ runner.arch }}-lucia-blender-apt-v1
       - name: Install Blender runtime from cache or bounded downloads
+        if: steps.blender-preflight.outputs.ready != 'true'
         timeout-minutes: 10
         shell: bash
         run: |
@@ -96,12 +110,20 @@ jobs:
           /usr/bin/blender --version
           /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage, cv2; print('Blender runtime imports OK')"
       - name: Save Blender downloads for subsequent reviews
-        if: steps.blender-cache.outputs.cache-hit != 'true'
+        if: steps.blender-preflight.outputs.ready != 'true' && steps.blender-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         continue-on-error: true
         with:
           path: ~/.cache/lucia-blender-debs
           key: ${{ steps.blender-cache.outputs.cache-primary-key }}
+      - name: Verify Blender executable and actual headless startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/blender --version
+          command -v xvfb-run
+          command -v xauth
+          timeout 60 xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy, numpy, scipy, PIL, skimage, cv2; print('BLENDER_RUNTIME_READY', bpy.app.version_string)"
       - name: Restore P430 accepted head and face checkpoints
         uses: actions/download-artifact@v4
         with:
