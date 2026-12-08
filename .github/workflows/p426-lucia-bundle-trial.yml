@@ -1,4 +1,4 @@
-name: P426 Lucia bundle Blender trial (review only)
+name: P427 Lucia contour regression Blender trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/p426-lucia-bundle-trial.yml'
       - 'tools/face-reconstruction/p426_bundle_trial.py'
+      - 'tools/face-reconstruction/p427_regression_patch.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
   contents: read
@@ -34,6 +35,7 @@ jobs:
           python tools/face-reconstruction/p426_bundle_trial.py
           python tools/face-reconstruction/p423_green_pipeline.py intake
           python tools/face-reconstruction/p423_green_pipeline.py anatomy
+          python tools/face-reconstruction/p427_regression_patch.py
       - name: Install actual Blender and isolated landmark recognition
         run: |
           sudo apt-get update
@@ -70,7 +72,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p426-bundle-cells
+          name: p427-bundle-cells
           path: |
             work/p425/
             work/p412/
@@ -80,7 +82,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p426-blender-review
+          name: p427-blender-review
           path: |
             work/p379/
             work/p386/
