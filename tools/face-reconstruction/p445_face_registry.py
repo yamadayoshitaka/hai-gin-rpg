@@ -5,6 +5,9 @@ import argparse, hashlib, json, os, re, shutil, struct, sys, time, urllib.reques
 from pathlib import Path
 
 REGISTRY = Path("face-registry/manifest.json")
+# Transport chunks stay below GitHub per-file limits; the model has no 100 MB quality gate.
+CHUNK_BYTES = 48 * 1024 * 1024
+SINGLE_FILE_BYTES = 90 * 1024 * 1024
 RAW = "https://raw.githubusercontent.com/yamadayoshitaka/hai-gin-rpg/face-viewer-registry/"
 REQUIRED = ("source_gate", "four_view_geometry_gate", "face_parts_gate",
             "hair_geometry_gate", "closed_mouth_gate", "audio_alignment_gate",
@@ -27,8 +30,8 @@ def digest(p):
 def inspect_glb(p):
     p = Path(p)
     size = p.stat().st_size
-    if not 20 <= size < 100_000_000:
-        raise ValueError("GLB outside registry size limit")
+    if not 20 <= size <= 0xffffffff:
+        raise ValueError("GLB outside intrinsic unsigned 32-bit format length")
     with p.open("rb") as f:
         magic, version, length = struct.unpack("<4sII", f.read(12))
         n, kind = struct.unpack("<I4s", f.read(8))
@@ -133,9 +136,38 @@ def prepare(args):
     rel = "face-registry/models/" + args.character + "/review.glb"
     target = root / rel
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(args.glb, target)
-    data["characters"][args.character] = dict(actual, path=rel, version=args.version,
+    parts_dir = target.parent / "review-parts"
+    item = dict(actual, path=rel, version=args.version,
         filename=args.character+"_"+args.version+"_REVIEW.glb", releaseApproved=False)
+    if actual["bytes"] <= SINGLE_FILE_BYTES:
+        shutil.copyfile(args.glb, target)
+        if digest(target) != actual["sha256"]:
+            raise ValueError("copied GLB hash mismatch")
+        if parts_dir.exists():
+            shutil.rmtree(parts_dir)
+    else:
+        # Content-addressed chunk paths; no lossy transformation or compression.
+        if target.exists():
+            target.unlink()
+        if parts_dir.exists():
+            shutil.rmtree(parts_dir)
+        folder = parts_dir / actual["sha256"]
+        folder.mkdir(parents=True)
+        parts = []
+        h = hashlib.sha256()
+        total = 0
+        with Path(args.glb).open("rb") as f:
+            for i, b in enumerate(iter(lambda: f.read(CHUNK_BYTES), b"")):
+                part = folder / ("part-%04d.bin" % i)
+                part.write_bytes(b)
+                h.update(b)
+                total += len(b)
+                parts.append({"path": part.relative_to(root).as_posix(),
+                              "bytes": len(b), "sha256": digest(part)})
+        if total != actual["bytes"] or h.hexdigest() != actual["sha256"]:
+            raise ValueError("split GLB hash mismatch")
+        item["parts"] = parts
+    data["characters"][args.character] = item
     manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True)+"\n")
     print("Registry candidate verified", rel, actual)
 
@@ -153,9 +185,24 @@ def verify(args):
                 raise ValueError("unexpected remote path")
             h = hashlib.sha256()
             n = 0
-            with urllib.request.urlopen(RAW+item["path"]+suffix, timeout=45) as r:
-                for b in iter(lambda:r.read(1024*1024), b""):
-                    h.update(b); n += len(b)
+            parts = item.get("parts")
+            if parts is None:
+                parts = [{"path":item["path"], "bytes":expected["bytes"], "sha256":expected["sha256"]}]
+            elif not isinstance(parts, list) or not parts:
+                raise ValueError("invalid remote parts")
+            else:
+                prefix = "face-registry/models/"+args.character+"/review-parts/"+expected["sha256"]+"/"
+                for i, part in enumerate(parts):
+                    if part["path"] != prefix+("part-%04d.bin" % i) or not 0 < part["bytes"] <= CHUNK_BYTES:
+                        raise ValueError("invalid part path or size")
+            for part in parts:
+                ph = hashlib.sha256()
+                pn = 0
+                with urllib.request.urlopen(RAW+part["path"]+suffix, timeout=60) as r:
+                    for b in iter(lambda:r.read(1024*1024), b""):
+                        h.update(b); ph.update(b); n += len(b); pn += len(b)
+                if pn != part["bytes"] or ph.hexdigest() != part["sha256"]:
+                    raise ValueError("remote part differs")
             if n != expected["bytes"] or h.hexdigest() != expected["sha256"]:
                 raise ValueError("remote GLB differs")
             print("PUBLIC_REGISTRY_HASH_VERIFIED", item["path"], h.hexdigest())
