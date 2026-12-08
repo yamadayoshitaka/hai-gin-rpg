@@ -1,0 +1,71 @@
+name: P413 Lucia actual Blender four-view anatomy trial
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p413-lucia-anatomy-trial.yml'
+      - 'tools/face-reconstruction/p413_anatomy_adapter.py'
+permissions:
+  contents: read
+concurrency:
+  group: p413-lucia-review
+  cancel-in-progress: false
+jobs:
+  anatomy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SHEET: assets/face-jobs/lucia/lucia_6x6.webp
+      CHARACTER_ID: lucia
+      P392_MODE: FULL
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check exact original and prepare four-view adapter
+        run: |
+          python -m pip install pillow numpy opencv-python-headless
+          python tools/face-reconstruction/p412_intake.py "$FACE_SHEET"
+          python tools/face-reconstruction/p413_anatomy_adapter.py
+      - name: Install actual Blender and isolated landmark recognition
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
+          python -m venv "$RUNNER_TEMP/face-landmark"
+          "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
+          echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
+      - name: Retrieve pinned generic anatomy topology
+        run: |
+          mkdir -p work/p376-assets
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj' -o work/p376-assets/makehuman_base.obj
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/google-ai-edge/mediapipe/22803c54d4a88d1da72a3081f5e2465c53765f26/mediapipe/modules/face_geometry/data/canonical_face_model.obj' -o work/p376-assets/canonical_face_model.obj
+          grep -q 'CC0' work/p376-assets/makehuman_base.obj
+      - name: Real Blender source fitting, UV and rendering
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p392_anatomical_fit.py
+      - name: Verify diagnostic outputs without promoting trial
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path("work/p379")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["status"]=="review_only"
+          assert set(a["actual_render_silhouettes"])=={"front","left90","back","right90"}
+          for f in ("anatomical_head_INCOMPLETE.blend","anatomical_head_INCOMPLETE.glb","anatomical_texture_review.jpg","anatomical_clay_review.jpg","silhouette_regression_review.jpg"):
+              assert (p/f).stat().st_size>20,f
+          PY
+      - name: Retain audit, actual renders and partial checkpoints even on rejection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p413-lucia-anatomy-review
+          path: |
+            work/p412/
+            work/p379/
+          if-no-files-found: error
+          retention-days: 7
