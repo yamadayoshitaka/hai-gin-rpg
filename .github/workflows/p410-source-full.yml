@@ -6,10 +6,6 @@ on:
         description: Character source (Lucia calibrated trial only)
         type: string
         default: lucia
-  push:
-    branches: [p321-lucia-one-sheet-reconstruction]
-    paths:
-      - '.github/workflows/p410-source-full.yml'
 permissions:
   contents: read
   actions: read
@@ -254,6 +250,8 @@ jobs:
             work/p410/*.jpg
             work/p410/audit.json
             work/p410/viseme_mapping.json
+            work/p410/frames.json
+            work/p410/release_validation.json
             work/p386/p409_*review.jpg
             work/p386/p409_*dense.json
             work/p386/transparent_bald_review.jpg
@@ -272,3 +270,83 @@ jobs:
             work/p410/*.blend
           retention-days: 7
           if-no-files-found: warn
+
+  release_eligibility:
+    needs: final_hair
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      eligible: ${{ steps.gate.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p410-${{ inputs.character || 'lucia' }}-review
+          path: release-review
+      - name: Fail closed on diagnostic or unverified model
+        id: gate
+        run: |
+          set -euo pipefail
+          audit="$(find release-review -path '*/p410/audit.json' -print -quit)"
+          test -n "$audit"
+          if python3 tools/face-reconstruction/p411_release_gate.py upstream "$audit" && test -s "$(dirname "$audit")/release_validation.json" && test -s "$(dirname "$audit")/frames.json"; then
+            echo eligible=true >> "$GITHUB_OUTPUT"
+          else
+            echo eligible=false >> "$GITHUB_OUTPUT"
+            echo 'NOT PUBLISHED: quality or optimized model verification incomplete' >> "$GITHUB_STEP_SUMMARY"
+          fi
+  publish_verified_face:
+    needs: release_eligibility
+    if: ${{ needs.release_eligibility.outputs.eligible == 'true' }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: face-viewer-registry-publish
+      cancel-in-progress: false
+    env:
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p410-${{ inputs.character || 'lucia' }}-review
+          path: release-review
+      - uses: actions/download-artifact@v4
+        with:
+          name: p410-${{ inputs.character || 'lucia' }}-models
+          path: release-model
+      - name: Verify optimized bytes, publish only model and registry entry
+        run: |
+          set -euo pipefail
+          review="$(dirname "$(find release-review -path '*/p410/audit.json' -print -quit)")"
+          model="$(find release-model -name P411_verified_release.glb -print -quit)"
+          test -s "$model"
+          gh auth setup-git
+          git clone --depth=1 --filter=blob:none --no-checkout --single-branch --branch face-viewer-registry "https://github.com/$GITHUB_REPOSITORY.git" registry-checkout
+          git -C registry-checkout sparse-checkout init --no-cone
+          git -C registry-checkout sparse-checkout set /face-registry/manifest.json "/face-registry/models/$CHARACTER_ID/review.glb"
+          git -C registry-checkout checkout face-viewer-registry
+          python3 tools/face-reconstruction/p411_publish.py "$model" "$review" registry-checkout "$CHARACTER_ID"
+          git -C registry-checkout config user.name 'github-actions[bot]'
+          git -C registry-checkout config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C registry-checkout add -- face-registry/manifest.json "face-registry/models/$CHARACTER_ID/review.glb"
+          if ! git -C registry-checkout diff --cached --quiet; then
+            git -C registry-checkout commit -m "Publish verified face $CHARACTER_ID"
+            git -C registry-checkout push origin HEAD:face-viewer-registry
+          fi
+          sha="$(sha256sum "$model" | cut -d' ' -f1)"
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/face-viewer-registry/face-registry"
+          for attempt in $(seq 1 8); do
+            if curl -fsSL --max-time 45 "$url/models/$CHARACTER_ID/review.glb?v=$GITHUB_RUN_ID-$attempt" -o /tmp/p411-remote.glb &&
+              test "$(sha256sum /tmp/p411-remote.glb | cut -d' ' -f1)" = "$sha" &&
+              curl -fsSL --max-time 15 "$url/manifest.json?v=$GITHUB_RUN_ID-$attempt" -o /tmp/p411-remote.json &&
+              python3 -c 'import json,sys; assert json.load(open("/tmp/p411-remote.json"))["characters"][sys.argv[1]]["sha256"]==sys.argv[2]' "$CHARACTER_ID" "$sha"; then
+              echo 'Verified registry delta; no Pages rebuild' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 4
+          done
+          exit 1
