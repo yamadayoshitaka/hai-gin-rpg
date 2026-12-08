@@ -1,0 +1,60 @@
+name: P417 Lucia independent native groom assembly
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p417-lucia-groom-trial.yml'
+      - 'tools/face-reconstruction/p417_groom_trial.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p417-lucia-groom-review
+  cancel-in-progress: false
+jobs:
+  hair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SHEET: assets/face-jobs/lucia/lucia_6x6.webp
+      CHARACTER_ID: lucia
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p414-lucia-anatomy-review
+          run-id: 47988510571
+          github-token: ${{ github.token }}
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          name: p415-lucia-face-review
+          run-id: 47991790961
+          github-token: ${{ github.token }}
+          path: work/p386
+      - name: Restore exact same-source reference coordinates
+        run: |
+          test -s work/p386/complete_candidate_INCOMPLETE.blend
+          test -s work/p386/audit.json
+          python3 tools/face-reconstruction/p413_anatomy_adapter.py
+          python3 -m py_compile tools/face-reconstruction/p417_groom_trial.py
+      - name: Install actual Blender and local image dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
+      - name: Generate independent groom meshes and trial hair sway
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
+      - name: Retain only candidate outputs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p417-lucia-groom-review
+          path: |
+            work/p417/
+          if-no-files-found: error
+          retention-days: 7
