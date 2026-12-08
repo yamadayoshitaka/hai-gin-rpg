@@ -1,4 +1,4 @@
-name: P429 Lucia frontal width Blender trial (review only)
+name: P430 Lucia isolated frontal width Blender trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -76,7 +76,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p429-bundle-cells
+          name: p430-bundle-cells
           path: |
             work/p425/
             work/p412/
@@ -86,7 +86,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p429-blender-review
+          name: p430-blender-review
           path: |
             work/p379/
             work/p386/
