@@ -559,9 +559,14 @@
     },
     {
       "number": 13,
-      "status": "FAIL_CONTENT",
-      "reason": "visible ear/skin",
-      "registered": false
+      "status": "REVIEW_REQUIRED",
+      "reason": "Obvious skin/ear/neck/collar contamination removed in visual review; exact geometry differs; final content review required",
+      "registered": false,
+      "size": [
+        617,
+        616
+      ],
+      "sha256": "13fe1e0afbd275e09a3c42afea5cb37cb5626ad39ca2bcdf123dce5b4fa46a5f"
     },
     {
       "number": 14,
@@ -571,21 +576,36 @@
     },
     {
       "number": 15,
-      "status": "FAIL_CONTENT",
-      "reason": "ear/neck/collar",
-      "registered": false
+      "status": "REVIEW_REQUIRED",
+      "reason": "Obvious skin/ear/neck/collar contamination removed in visual review; exact geometry differs; final content review required",
+      "registered": false,
+      "size": [
+        613,
+        616
+      ],
+      "sha256": "3e299ae18e8d6c42e8f4d57e417bc22d9e1131031ff38515ae6c50ed4860c9f2"
     },
     {
       "number": 16,
-      "status": "FAIL_CONTENT",
-      "reason": "ears/collar",
-      "registered": false
+      "status": "REVIEW_REQUIRED",
+      "reason": "Obvious skin/ear/neck/collar contamination removed in visual review; exact geometry differs; final content review required",
+      "registered": false,
+      "size": [
+        617,
+        615
+      ],
+      "sha256": "4113d376bc6c569c2d7ea9dd8d57ead5547f314f7f076294132460404f7e5e49"
     },
     {
       "number": 17,
-      "status": "FAIL_CONTENT",
-      "reason": "skin at hairline",
-      "registered": false
+      "status": "REVIEW_REQUIRED",
+      "reason": "Obvious skin/ear/neck/collar contamination removed in visual review; exact geometry differs; final content review required",
+      "registered": false,
+      "size": [
+        613,
+        615
+      ],
+      "sha256": "85706b3acf9f6782adefeeeeae2d5c8005b96aae0aec4c709d130e5bc4d9abb4"
     },
     {
       "number": 18,
@@ -702,12 +722,22 @@
       "registered": false
     }
   ],
-  "next_repair_cells": [
-    13,
-    15,
-    16,
-    17
-  ],
-  "notes": "All 9 output files measured in local workspace, all 36 effective short edges >=512px; no formal content acceptance or binary upload yet. Full audit and source/candidates preserved in local ZIP. New source lineage kept separate from prior attempts. No Blender run.",
-  "schedule": false
+  "next_repair_cells": [],
+  "notes": "Repaired four groom cells, all 36 candidate PNGs packaged without resampling, measured 612–619 px short edge. Visual review confirms removal of obvious non-hair contamination; source vs generated geometry still differs (e.g. mouth opening, face details), exact content gate not certified. Package local only, binary upload and workflow dispatch not available through current connection; no Blender run.",
+  "schedule": false,
+  "repair_output": {
+    "sha256": "2a332da24746c5d1939120eff0779eb8e656aa171aa3ac0d53b2bda434f442ea",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      13,
+      15,
+      16,
+      17
+    ]
+  },
+  "min_effective_short_edge": 612,
+  "max_effective_short_edge": 619
 }
