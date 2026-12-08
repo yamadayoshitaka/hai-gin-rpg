@@ -20,6 +20,8 @@ def section(path,start,end,new):
 def compile_py(path):py_compile.compile(str(path),doraise=True)
 def verify():
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==SHA,"green source checksum mismatch"
+    # Fail closed even when an adapter is invoked directly.
+    subprocess.run([sys.executable,str(D/"p424_native_gate.py")],check=True)
 def intake():
     import cv2,numpy as np
     from PIL import Image,ImageDraw
@@ -29,10 +31,11 @@ def intake():
     for p in (native,hi,masks):p.mkdir(parents=True,exist_ok=True)
     review=Image.new("RGB",(6*230,6*250),(34,34,40));draw=ImageDraw.Draw(review)
     detector=cv2.CascadeClassifier(cv2.data.haarcascades+"haarcascade_frontalface_default.xml");assert not detector.empty()
-    report={"revision":"P423","source_sha256":SHA,"source_size":list(im.size),"layout":"6x6 actual divider coordinates","cells":{},"review_only":True,"releaseApproved":False,"native_detail_recovered":False,"working_long_edge":2048,"missing_independent_observations":["left45","right45","side_open_mouth","oral_internal","fun_expression"],"texture_policy":"2048 resampling is not independent detail; native masks and landmarks retained"}
+    report={"revision":"P423","source_sha256":SHA,"source_size":list(im.size),"layout":"6x6 actual divider coordinates","cells":{},"review_only":True,"releaseApproved":False,"native_detail_recovered":False,"independent_native_cells_required":True,"native_gate_manifest_sha256":json.loads(Path("work/p424/audit.json").read_text())["manifest_sha256"],"working_long_edge":2048,"missing_independent_observations":["left45","right45","side_open_mouth","oral_internal","fun_expression"],"texture_policy":"2048 resampling is not independent detail; native masks and landmarks retained"}
     for i,row in enumerate(ROWS):
         for j,n in enumerate(row):
-            box=(X[j][0],Y[i][0],X[j][1],Y[i][1]);crop=im.crop(box);crop.save(native/(n+".png"))
+            box=(X[j][0],Y[i][0],X[j][1],Y[i][1]);candidate=Path("assets/face-jobs/lucia/green_native")/(n+".png")
+            crop=Image.open(candidate).convert("RGB");assert min(crop.size)>=512;crop.save(native/(n+".png"))
             a=np.asarray(crop).astype(np.float32);r,g,b=a.transpose(2,0,1);ex=g-np.maximum(r,b)
             alpha=np.clip((95-ex)/70,0,1);alpha[(g>125)&(ex>95)]=0;alpha[(g<70)|(ex<25)]=1
             rgb=a.copy();rgb[:,:,1]=np.where((alpha<1)&(alpha>0),np.minimum(g,np.maximum(r,b)+15),g)

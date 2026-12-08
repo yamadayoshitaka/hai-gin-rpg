@@ -1,4 +1,4 @@
-name: P423 Lucia green 36-cell Blender pipeline
+name: P424 Lucia native source gated Blender pipeline
 on:
   workflow_dispatch:
   push:
@@ -7,11 +7,13 @@ on:
       - '.github/workflows/p423-lucia-green-pipeline.yml'
       - 'tools/face-reconstruction/p423_green_pipeline.py'
       - 'assets/face-jobs/lucia/lucia_green_6x6.webp'
+      - 'tools/face-reconstruction/p424_native_gate.py'
+      - 'assets/face-jobs/lucia/green_native/**'
 permissions:
   contents: read
 concurrency:
   group: p423-lucia-green
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   anatomy:
     runs-on: ubuntu-24.04
@@ -31,6 +33,7 @@ jobs:
       - name: Check exact original and prepare four-view adapter
         run: |
           python -m pip install pillow "numpy<2" "opencv-python-headless==4.11.0.86"
+          python tools/face-reconstruction/p424_native_gate.py
           python tools/face-reconstruction/p423_green_pipeline.py intake
           python tools/face-reconstruction/p423_green_pipeline.py anatomy
       - name: Install actual Blender and isolated landmark recognition
@@ -70,7 +73,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: p423-green-cells
-          path: work/p412/
+          path: |
+            work/p424/
+            work/p412/
           if-no-files-found: error
           retention-days: 7
       - name: Retain actual Blender checkpoints and reviews
