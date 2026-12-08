@@ -1,4 +1,4 @@
-name: P445 Lucia final quality gate and face viewer registry
+name: P446 Lucia lossless large GLB review registry
 on:
   workflow_dispatch:
   push:
@@ -177,7 +177,7 @@ jobs:
       - name: Final quality and exact GLB publication gate
         id: final-quality
         run: |
-          python tools/face-reconstruction/p445_face_registry.py gate --character lucia --version P445 --audit work/p417/audit.json --intake work/p425/audit.json --production work/p424/audit.json --glb work/p417/p444_assembly_animated_INCOMPLETE.glb --output work/p445/final_gate.json
+          python tools/face-reconstruction/p445_face_registry.py gate --character lucia --version P446 --audit work/p417/audit.json --intake work/p425/audit.json --production work/p424/audit.json --glb work/p417/p444_assembly_animated_INCOMPLETE.glb --output work/p445/final_gate.json
       - name: Save final gate evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -256,15 +256,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python tools/face-reconstruction/p445_face_registry.py prepare --character lucia --version P445 --report work/approved/final_gate.json --glb work/approved/review.glb --registry-root registry
+          python tools/face-reconstruction/p445_face_registry.py prepare --character lucia --version P446 --report work/approved/final_gate.json --glb work/approved/review.glb --registry-root registry
           git -C registry config user.name 'github-actions[bot]'
           git -C registry config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C registry add -- face-registry/manifest.json face-registry/models/lucia/review.glb
+          git -C registry add -A -- face-registry/manifest.json face-registry/models/lucia
           if ! git -C registry diff --cached --quiet; then
-            git -C registry commit -m 'Publish quality-approved Lucia P445 face viewer review'
+            git -C registry commit -m 'Publish quality-approved Lucia P446 face viewer review'
             git -C registry push origin HEAD:face-viewer-registry
           fi
       - name: Verify public viewer registry and downloaded GLB hash
         run: |
-          python tools/face-reconstruction/p445_face_registry.py verify --character lucia --version P445 --report work/approved/final_gate.json
+          python tools/face-reconstruction/p445_face_registry.py verify --character lucia --version P446 --report work/approved/final_gate.json
           echo 'Face viewer: https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html' >> "$GITHUB_STEP_SUMMARY"
