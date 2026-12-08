@@ -187,13 +187,53 @@
     },
     {
       "number": 18,
-      "status": "MISSING_CANDIDATE",
-      "registered": false
+      "status": "FAIL_CONTENT",
+      "registered": false,
+      "source_crop_size": [
+        203,
+        204
+      ],
+      "source_crop_sha256": "007c1fde563963c90b3f464751b25a6edfe734a9d5f08cf07e62f126c77eacbc",
+      "attempts": [
+        {
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "c1a73b7808c24a65dbb27b0fae52dfba779facac4e3efc006d1c832096e4273f",
+          "reason": "ribbon shape and bun structure changed"
+        }
+      ],
+      "exclusive_edit_reference_verified": false
     },
     {
       "number": 19,
-      "status": "MISSING_CANDIDATE",
-      "registered": false
+      "status": "FAIL_CONTENT",
+      "registered": false,
+      "source_crop_size": [
+        205,
+        204
+      ],
+      "source_crop_sha256": "293686a8f605f29f804b95f0faab2728e9fdf9029a46a5d6157de9b534719119",
+      "attempts": [
+        {
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "71e1bfb5118ecaf1fff80900773051bf6dd3fb89b4113cf3cbc71aab6cc773a0",
+          "reason": "neutral face replaced with isolated hair"
+        },
+        {
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "a0bc23ff8fb0176dba6f8f779388f66a9b08f415861c9c1ba442dbc3edc0d924",
+          "reason": "neutral face replaced with top hair"
+        }
+      ],
+      "exclusive_edit_reference_verified": false
     },
     {
       "number": 20,
@@ -281,10 +321,11 @@
       "registered": false
     }
   ],
-  "next_missing_candidate": 18,
+  "next_missing_candidate": 20,
   "next_formal_unverified": 1,
   "closed_mouth_gate": "NOT_RUN",
   "audio_alignment_gate": "NOT_RUN",
   "expression_transition_gate": "NOT_RUN",
-  "schedule": false
+  "schedule": false,
+  "resume_note": "18 and 19 attempted; all outputs measured 1254x1254 but rejected; exclusive reference isolation not verified. Preserve 0 formal passes. No Blender run."
 }
