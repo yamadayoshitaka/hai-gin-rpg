@@ -1,0 +1,28 @@
+name: P425 Lucia candidate bundle preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - 'assets/face-jobs/lucia/chroma36-input.zip'
+permissions:
+  contents: read
+jobs:
+  candidate-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow numpy
+      - name: Validate candidate archive without promoting unreviewed images
+        run: python tools/face-reconstruction/p425_candidate_bundle.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p425-candidate-preflight
+          path: work/p425/
+          if-no-files-found: warn
+          retention-days: 7
