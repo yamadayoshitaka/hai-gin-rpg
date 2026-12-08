@@ -1,4 +1,4 @@
-name: P413 Lucia actual Blender four-view anatomy trial
+name: P414 Lucia visible-profile calibration and neck regression
 on:
   workflow_dispatch:
   push:
@@ -32,6 +32,7 @@ jobs:
           python -m pip install pillow "numpy<2" "opencv-python-headless==4.11.0.86"
           python tools/face-reconstruction/p412_intake.py "$FACE_SHEET"
           python tools/face-reconstruction/p413_anatomy_adapter.py
+          python tools/face-reconstruction/p414_quality_patch.py
       - name: Install actual Blender and isolated landmark recognition
         run: |
           sudo apt-get update
@@ -56,14 +57,14 @@ jobs:
           a=json.loads((p/"audit.json").read_text())
           assert a["status"]=="review_only"
           assert set(a["actual_render_silhouettes"])=={"front","left90","back","right90"}
-          for f in ("anatomical_head_INCOMPLETE.blend","anatomical_head_INCOMPLETE.glb","anatomical_texture_review.jpg","anatomical_clay_review.jpg","silhouette_regression_review.jpg"):
+          for f in ("anatomical_head_INCOMPLETE.blend","anatomical_head_INCOMPLETE.glb","anatomical_texture_review.jpg","anatomical_clay_review.jpg","silhouette_regression_review.jpg","albedo_review.jpg"):
               assert (p/f).stat().st_size>20,f
           PY
       - name: Retain audit, actual renders and partial checkpoints even on rejection
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p413-lucia-anatomy-review
+          name: p414-lucia-anatomy-review
           path: |
             work/p412/
             work/p379/
