@@ -1,0 +1,29 @@
+name: P412 Lucia 6x6 native intake review
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - 'assets/face-jobs/lucia/lucia_6x6.webp'
+permissions:
+  contents: read
+jobs:
+  native-intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow numpy opencv-python-headless
+      - name: Validate and split original native source
+        run: python tools/face-reconstruction/p412_intake.py assets/face-jobs/lucia/lucia_6x6.webp
+      - name: Retain evidence; no model or publication claim
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p412-lucia-native-intake
+          path: work/p412/
+          if-no-files-found: error
+          retention-days: 7
