@@ -1,0 +1,73 @@
+name: P415 Lucia facial parts and native expression regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p415-lucia-face-stage.yml'
+      - 'tools/face-reconstruction/p415_face_adapter.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p415-lucia-face-review
+  cancel-in-progress: false
+jobs:
+  face:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SHEET: assets/face-jobs/lucia/lucia_6x6.webp
+      CHARACTER_ID: lucia
+      P392_MODE: FULL
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p414-lucia-anatomy-review
+          run-id: 47988510571
+          github-token: ${{ github.token }}
+          path: work
+      - name: Restore verified P414 and prepare real native action references
+        run: |
+          test -s work/p379/anatomical_head_INCOMPLETE.blend
+          test -s work/p379/audit.json
+          test -s work/p412/audit.json
+          python3 tools/face-reconstruction/p413_anatomy_adapter.py
+          python3 tools/face-reconstruction/p415_face_adapter.py
+      - name: Install Blender and isolated landmark recognition
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
+          python3 -m venv "$RUNNER_TEMP/face-landmark"
+          "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
+          echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
+      - name: Real Blender facial assembly and motion tests
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p398_full_assembly.py
+      - name: Verify unapproved checkpoint and frame definitions
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p386")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["revision"]=="P415" and a["status"]=="review_only" and not a["releaseApproved"]
+          assert a["stages"]["face_stage_review_complete"]=="done"
+          assert a["patch_assy"]["passed"]
+          f=json.loads((p/"frames.json").read_text())
+          assert set("AIUEOM")<=set(f["clips"])
+          for n in ("complete_candidate_INCOMPLETE.blend","complete_candidate_INCOMPLETE.glb","expression_viseme_review.jpg","blink_closure_review.jpg","face_parts_front.jpg","face_parts_side.jpg"):
+              assert (p/n).stat().st_size>20,n
+          PY
+      - name: Retain actual facial checkpoint and diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p415-lucia-face-review
+          path: |
+            work/p386/
+          if-no-files-found: error
+          retention-days: 7
