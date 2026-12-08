@@ -1,4 +1,4 @@
-name: P435 Lucia bounded part repair Blender trial (review only)
+name: P436 Lucia final head calibrated groom trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -12,6 +12,7 @@ on:
       - 'tools/face-reconstruction/p431_groom_calibration.py'
       - 'tools/face-reconstruction/p433_visibility_groom_patch.py'
       - 'tools/face-reconstruction/p435_part_repair_patch.py'
+      - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
   contents: read
@@ -89,6 +90,7 @@ jobs:
           python tools/face-reconstruction/p431_groom_calibration.py
           python tools/face-reconstruction/p433_visibility_groom_patch.py
           python tools/face-reconstruction/p435_part_repair_patch.py
+          python tools/face-reconstruction/p436_final_head_registration.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Record non-release speech status
         run: |
@@ -103,7 +105,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p435-bundle-cells
+          name: p436-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -115,7 +117,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p435-blender-review
+          name: p436-blender-review
           path: |
             work/p417/
           if-no-files-found: ignore
