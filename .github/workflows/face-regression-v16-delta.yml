@@ -1,0 +1,88 @@
+name: Face regression viewer v1.6 isolated delta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/face-regression-v16-delta.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify viewer code and controls
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('face-regression-viewer.html').read_text()
+          assert '顔面回帰ビューア v1.6' in s
+          for k in ('characterSelect','loadCharacter','removeCharacter','restoreCharacters','extraActions','blinkLeft','blinkRight'):
+              assert f'id="{k}"' in s
+          for k in ('neutral','joy','anger','sad','fun','surprise','blink','confusion','shy','resolve'):
+              assert f'data-emotion="{k}"' in s
+          for k in 'AIUEOM':
+              assert f'data-viseme="{k}"' in s
+          assert 'id="modelButtons"' not in s and 'cacheDelete' in s
+          Path('/tmp/face-v16.mjs').write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s).group(1))
+          PY
+          node --check /tmp/face-v16.mjs
+      - name: Restore exactly the verified live Pages baseline; replace viewer only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v16-base pages-dist
+          gh run download 47349131918 -n github-pages-47349131918-1 -D /tmp/v16-base
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          curl -fsSL --retry 3 "$root/release.json?verify=$GITHUB_SHA" -o /tmp/v16-live-release.json
+          curl -fsSL --retry 3 "$root/face-regression-viewer.html?verify=$GITHUB_SHA" -o /tmp/v16-live-viewer.html
+          python3 - <<'PY'
+          import tarfile,json,hashlib,shutil
+          from pathlib import Path
+          out=Path('pages-dist')
+          with tarfile.open('/tmp/v16-base/artifact.tar','r:*') as t:
+              for m in t:
+                  assert m.isfile() or m.isdir(),m.name
+                  t.extract(m,out,filter='data')
+          old=json.loads((out/'release.json').read_text())
+          live=json.loads(Path('/tmp/v16-live-release.json').read_text())
+          assert old==live,'Live release differs from baseline; refuse stale-site overwrite'
+          p=out/'face-regression-viewer.html'
+          assert p.read_bytes()==Path('/tmp/v16-live-viewer.html').read_bytes(),'Live face viewer differs from baseline'
+          assert (out/'src/p245-face-action.mjs').is_file(),'Missing existing action module'
+          shutil.copy2('face-regression-viewer.html',p)
+          assert p.read_bytes()==Path('face-regression-viewer.html').read_bytes()
+          print('PASS verified live baseline preserved, one viewer HTML replaced')
+          PY
+          rm -rf /tmp/v16-base
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-face-v16-delta
+          path: pages-dist
+      - name: Publish only the verified viewer update
+        uses: actions/deploy-pages@v5
+        id: deployment
+        with:
+          artifact_name: github-pages-face-v16-delta
+      - name: Verify exact public viewer bytes
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/v16-public.html && cmp -s /tmp/v16-public.html face-regression-viewer.html; then
+              echo 'PASS public face viewer v1.6'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
