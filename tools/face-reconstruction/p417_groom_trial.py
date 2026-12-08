@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 O=Path("work/p417");O.mkdir(parents=True,exist_ok=True)
 N=Path("work/p412/native")
 F=Path("work/p386")
-A={"revision":"P421","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
+A={"revision":"P422","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
 def stage(n): A["stages"][n]="done";save()
 def montage(items,name,cols=4,cell=320):
@@ -121,19 +121,23 @@ def main():
         assert best is not None and best[0]>.65,(n,"hair registration failed")
         score,gs,gt=best;factor=gs*scale;offset=gt*scale+shift
         # Map raw isolated hair mask into native bald reference frame.
-        mat=np.array([[factor,0,offset[0]],[0,factor,offset[1]]],float)
-        size=(bald.shape[1],bald.shape[0])
+        # Preserve source hair beyond the bald crop; no clipped crown.
+        padding=48
+        mat=np.array([[factor,0,offset[0]+padding],[0,factor,offset[1]+padding]],float)
+        size=(bald.shape[1]+2*padding,bald.shape[0]+2*padding)
+        cx+=padding;top+=padding
+        bald_canvas=np.pad(bald,((padding,padding),(padding,padding),(0,0)),mode="edge")
         reg=cv2.warpAffine(gm.astype(np.uint8),mat,size,flags=cv2.INTER_NEAREST)>0
         reg_rgb=cv2.warpAffine(groom,mat,size,flags=cv2.INTER_LINEAR)
         ribbon=cv2.warpAffine((blue(groom)&gm).astype(np.uint8),mat,size,flags=cv2.INTER_NEAREST)>0
         assert reg.sum()>100
         # Separate visible assembly evidence from independent geometry.
-        amat=np.array([[scale,0,shift[0]],[0,scale,shift[1]]],float)
+        amat=np.array([[scale,0,shift[0]+padding],[0,scale,shift[1]+padding]],float)
         attached_reg=cv2.warpAffine(attached,amat,size,flags=cv2.INTER_LINEAR)
         attached_fg=cv2.warpAffine(mask(attached).astype(np.uint8),amat,size,flags=cv2.INTER_NEAREST)>0
         rgb=attached_reg.astype(np.float32)/255.
-        bald_rgb=bald.astype(np.float32)/255.
-        skin_mask=np.asarray(q["mask"],bool)
+        bald_rgb=bald_canvas.astype(np.float32)/255.
+        skin_mask=np.pad(np.asarray(q["mask"],bool),padding,constant_values=False)
         chroma=rgb[:,:,0]-rgb[:,:,2]
         bald_chroma=bald_rgb[:,:,0]-bald_rgb[:,:,2]
         difference=np.linalg.norm(rgb-bald_rgb,axis=2)
@@ -149,11 +153,11 @@ def main():
         Image.fromarray(reg_rgb).save(O/(n+"_registered.png"))
         overlay=attached.copy()
         # Review in bald coordinate space (same as mesh projection).
-        overlay=bald.copy();overlay[reg]=(.38*overlay[reg]+.62*reg_rgb[reg]).astype(np.uint8)
+        overlay=bald_canvas.copy();overlay[reg]=(.38*overlay[reg]+.62*reg_rgb[reg]).astype(np.uint8)
         pics.extend([(Image.fromarray(groom),n+" isolated"),(Image.fromarray(overlay),n+" registered on bald")])
         rad=math.radians(angle);axis=np.array([math.cos(rad),math.sin(rad),0.])
         views[n]={"a":angle,"h":h,"cx":cx,"top":top,"axis":axis,"mask":reg,"rgb":reg_rgb,"ribbon":ribbon,"distance":ndi.distance_transform_edt(~reg),"assembly_mask":assembly_mask,"assembly_uncertain":uncertain}
-        A.setdefault("registration",{})[n]={"raw_native_size":list(groom.shape[:2][::-1]),"scale":factor,"offset":offset.tolist(),"masked_correlation_proxy":score,"portrait_landmark_median_px":err,"native_hair_pixels":int(gm.sum()),"registered_hair_pixels":int(reg.sum()),"attached_hair_candidate_pixels":int(assembly_mask.sum()),"attached_uncertain_pixels":int(uncertain.sum()),"attached_mask_is_estimated_not_ground_truth":True,"not_independent_camera_calibration":True}
+        A.setdefault("registration",{})[n]={"raw_native_size":list(groom.shape[:2][::-1]),"scale":factor,"offset":offset.tolist(),"masked_correlation_proxy":score,"portrait_landmark_median_px":err,"native_hair_pixels":int(gm.sum()),"registered_hair_pixels":int(reg.sum()),"padding_native_px":padding,"registered_area_vs_scaled_native":float(reg.sum()/max(1,gm.sum()*factor**2)),"attached_hair_candidate_pixels":int(assembly_mask.sum()),"attached_uncertain_pixels":int(uncertain.sum()),"attached_mask_is_estimated_not_ground_truth":True,"not_independent_camera_calibration":True}
     import cv2
     def bbox(m):
         yy,xx=np.where(m);return np.array([xx.min(),yy.min(),xx.max(),yy.max()],float)
@@ -182,7 +186,21 @@ def main():
     # not identical opaque full-object silhouettes. A rear braid must not
     # be removed because the front has an empty face opening.
     step=.006
-    xs=np.arange(-.43,.431,step);ys=np.arange(-.50,.601,step);zs=np.arange(-.075,1.211,step)
+    # Derive domain from all four padded observed projections, including
+    # hair extending above the bald head. Limit only pathological bounds.
+    bounds={}
+    for n,v in views.items():
+        yy,xx=np.where(v["mask"])
+        u=(xx-v["cx"])/v["h"];z=1-(yy-v["top"])/v["h"]
+        sign=1 if n in ("front","left90") else -1
+        bounds[n]=(float((u*sign).min()),float((u*sign).max()),float(z.min()),float(z.max()))
+    def grid_range(lo,hi,limit):
+        assert hi-lo>.05 and hi-lo<limit,(lo,hi,"invalid registered extent")
+        return np.arange(lo-.025,hi+.025+step,step)
+    xs=grid_range(min(bounds[n][0] for n in ("front","back")),max(bounds[n][1] for n in ("front","back")),1.6)
+    ys=grid_range(min(bounds[n][0] for n in ("left90","right90")),max(bounds[n][1] for n in ("left90","right90")),1.8)
+    zs=grid_range(min(v[2] for v in bounds.values()),max(v[3] for v in bounds.values()),1.9)
+    A["unclipped_domain"]={n:list(b) for n,b in bounds.items()}
     X,Y,Z=np.meshgrid(xs,ys,zs,indexing="ij",sparse=True)
     shape=(len(xs),len(ys),len(zs))
     distances={}
@@ -223,7 +241,58 @@ def main():
     ratio=float(trial.sum()/max(1,before_polar))
     if ratio>=.85:occ=trial
     A["polar_geometry_constraint"]={"candidate_retained_fraction":ratio,"applied":ratio>=.85,"tolerance_native_px":8,"nominal_registration_only":True}
-    del distances,fb,lr,other
+    # Rounded cross-sections derived independently at each height.
+    # Rectangular visual hulls are not realistic hair. Fit a smooth family
+    # of cross sections; select with source-projection overlap, not volume
+    # retention. Preserve short locks and the measured front opening.
+    base_occ=occ.copy()
+    levels=[]
+    for k,z in enumerate(zs):
+        ii,jj=np.where(base_occ[:,:,k])
+        levels.append([float(xs[ii].min()),float(xs[ii].max()),float(ys[jj].min()),float(ys[jj].max())] if len(ii)>8 else [np.nan]*4)
+    levels=np.array(levels);ok=np.isfinite(levels[:,0]);assert ok.sum()>10
+    for j in range(4):
+        levels[:,j]=ndi.gaussian_filter1d(np.interp(zs,zs[ok],levels[ok,j]),1.8)
+    mx=(levels[:,0]+levels[:,1])/2;my=(levels[:,2]+levels[:,3])/2
+    rx=np.maximum(step,(levels[:,1]-levels[:,0])/2);ry=np.maximum(step,(levels[:,3]-levels[:,2])/2)
+    nx=abs((X-mx[None,None,:])/rx[None,None,:]);ny=abs((Y-my[None,None,:])/ry[None,None,:])
+    # Compare opposite source masks in identical world-coordinate grids.
+    # Opaque isolated hair has identical opposing projections after mirror.
+    # Disagreement is retained as an explicit source limitation.
+    expected={"front":distances["front"][:,0,:]<=.5,"back":distances["back"][:,0,:]<=.5,"left90":distances["left90"][0,:,:]<=.5,"right90":distances["right90"][0,:,:]<=.5}
+    def jacc(a,b):return float((a&b).sum()/max(1,(a|b).sum()))
+    consistency={}
+    for a,b in (("front","back"),("left90","right90")):
+        j=jacc(expected[a],expected[b])
+        consistency[a+"_"+b]={"source_iou":j,"max_possible_min_iou_bound":(1+j)/2,"not_a_quality_pass":True}
+    A["opposite_source_consistency"]=consistency
+    def fit_score(q):
+        f=q.any(axis=1);l=q.any(axis=0)
+        p=q.any(axis=2)
+        scores={n:jacc(f if n in ("front","back") else l,v) for n,v in expected.items()}
+        # Use independently registered polar outer envelopes as soft evidence.
+        pp=[]
+        xx,yy=np.meshgrid(xs,ys,indexing="ij")
+        for v in polar.values():
+            dd=ndi.map_coordinates(v["distance"],[v["cy"]-v["sign"]*v["sy"]*yy,v["cx"]+v["sx"]*xx],order=1,mode="constant",cval=100.)
+            pp.append(jacc(p,dd<=2.))
+        return .65*float(np.mean(list(scores.values())))+.35*float(np.mean(pp)),scores,pp
+    # Preserve source evidence; require at least 90% of baseline side
+    # projection accuracy while reducing excessive rectangular corners.
+    baseline,bscores,bpolar=fit_score(base_occ);trials=[];best=base_occ;bestval=baseline
+    for exponent in (2.,2.5,3.,4.):
+        for expand in (1.03,1.12):
+            rounded=(nx/expand)**exponent+(ny/expand)**exponent<=1.
+            q=base_occ & rounded
+            # Thin hanging locks are governed by source rather than skull ellipse.
+            q|=base_occ & (Z<.38)
+            score,scores,ps=fit_score(q)
+            eligible=all(scores[n]>=bscores[n]-.035 for n in ("left90","right90"))
+            trials.append({"exponent":exponent,"expand":expand,"score":score,"horizontal":scores,"polar":ps,"eligible":eligible})
+            if eligible and score>bestval:best=q;bestval=score
+    occ=best
+    A["rounded_cross_sections"]={"baseline_score":baseline,"selected_score":bestval,"accepted":bestval>baseline,"trials":trials,"source_projection_proxy_only":True}
+    del distances,fb,lr,other,nx,ny,base_occ
     A["visibility_hull"]={"method":"near hemisphere front/back and lateral intersection; bounded opposite lateral tolerance","independent_depth_inferred":True,"near_view_tolerance_native_px":[1.35,1.8],"opposite_lateral_tolerance_native_px":6.}
     idx=np.argwhere(occ);assert len(idx)>200,"insufficient four-view groom hull"
     points=np.column_stack((xs[idx[:,0]],ys[idx[:,1]],zs[idx[:,2]]))
@@ -365,15 +434,15 @@ def main():
         changed=0;remaining=0
         for v in ob.data.vertices:
             p0=np.array(v.co);p=p0.copy()
-            if signed(neutral,p)>.035:continue
-            for _ in range(2):
+            if signed(neutral,p)>.065:continue
+            for _ in range(4):
                 for f,tr in trees:
                     hit,n,_,d=tr.find_nearest(Vector(p))
                     if hit is None:continue
                     gap=float((Vector(p)-hit).dot(n))
-                    if gap<.003:
-                        q=np.array(hit+n*.003);delta=q-p0
-                        p=p0+delta*min(1.,.015/max(1e-8,np.linalg.norm(delta)))
+                    if gap<.005:
+                        q=np.array(hit+n*.005);delta=q-p0
+                        p=p0+delta*min(1.,.020/max(1e-8,np.linalg.norm(delta)))
             if np.linalg.norm(p-p0)>1e-7:v.co=Vector(p);changed+=1
             if any(signed(tr,p)<-.0015 for _,tr in trees):remaining+=1
         ob.data.update();corrections[ob.name]={"adjusted_vertices":changed,"remaining_near_vertex_contacts":remaining,"max_displacement":float(np.max(np.linalg.norm(np.array([tuple(v.co) for v in ob.data.vertices])-initial,axis=1)))}
@@ -470,8 +539,8 @@ def main():
     A["checks"]["attached_mask_proxy_95"]=all(q["attached_visible_iou_proxy"]>=.95 for q in metrics.values())
     A["checks"]["polar_proxy_95"]=all(q["iou_proxy"]>=.95 for q in polar_metrics.values())
     stage("hair_review_complete")
-    print("P417_DIAGNOSTICS="+json.dumps({"parts":A["parts"],"hair_iou":metrics,"checks":A["checks"],"safe_sway":safe},allow_nan=False),flush=True)
-    if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear","attached_mask_proxy_95","polar_proxy_95")):raise RuntimeError("P421 provisional hair quality gate failed; inspect actual rendered reviews")
+    print("P417_DIAGNOSTICS="+json.dumps({"parts":A["parts"],"hair_iou":metrics,"checks":A["checks"],"safe_sway":safe,"opposite_source_consistency":A["opposite_source_consistency"],"rounded_cross_sections":A["rounded_cross_sections"],"static_remaining":zero_worst},allow_nan=False),flush=True)
+    if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear","attached_mask_proxy_95","polar_proxy_95")):raise RuntimeError("P422 provisional hair quality gate failed; inspect actual rendered reviews")
 try:main()
 except Exception as e:
     A["error"]=str(e);save();traceback.print_exc();raise
