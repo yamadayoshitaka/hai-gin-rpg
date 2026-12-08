@@ -1,4 +1,4 @@
-name: P431 Lucia calibrated groom checkpoint trial (review only)
+name: P432 Lucia calibrated groom checkpoint trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -52,7 +52,7 @@ jobs:
       - name: Restore P430 accepted head and face checkpoints
         uses: actions/download-artifact@v4
         with:
-          name: p431-blender-review
+          name: p430-blender-review
           run-id: 48041675102
           github-token: ${{ github.token }}
           path: work/p430-restore
@@ -99,7 +99,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p431-bundle-cells
+          name: p432-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -111,7 +111,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p430-blender-review
+          name: p432-blender-review
           path: |
             work/p417/
           if-no-files-found: ignore
