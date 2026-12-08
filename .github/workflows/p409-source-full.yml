@@ -1,0 +1,269 @@
+name: P409 original sheet full head reconstruction and optimized assembly
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character source (Lucia calibrated trial only)
+        type: string
+        default: lucia
+  push:
+    branches: [p321-lucia-one-sheet-reconstruction]
+    paths:
+      - '.github/workflows/p409-source-full.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p409-source-full-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source_prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SHEET: assets/face-jobs/${{ inputs.character || 'lucia' }}/${{ inputs.character || 'lucia' }}_sheet.png
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      P392_MODE: FULL
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and compile isolated P409 source changes
+        run: python3 tools/face-reconstruction/p409_patch.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install preflight dependencies only
+        run: python -m pip install pillow numpy scipy
+      - name: Validate original portrait sheet only
+        id: preflight
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os,json,hashlib
+          from PIL import Image
+          p=Path(os.environ["FACE_SHEET"]);assert p.is_file()
+          im=Image.open(p);assert abs(im.width/im.height-1.5)<.015
+          out=Path("work/p397_input");out.mkdir(parents=True,exist_ok=True)
+          (out/"input_audit.json").write_text(json.dumps({"source":str(p),"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"size":im.size,"hair_only_inputs":0}))
+          PY
+      - name: Cache local AI weights and pip downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+            work/p396_weights
+          key: p409-ai-ubuntu24-torch260-sam21
+      - name: Install isolated CPU AI runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/hair-ai"
+          "$RUNNER_TEMP/hair-ai/bin/pip" install --disable-pip-version-check torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/hair-ai/bin/pip" install --disable-pip-version-check "numpy<2" scipy pillow "transformers==4.57.1" "spandrel==0.4.1"
+          mkdir -p work/p396_weights
+          test -s work/p396_weights/RealESRGAN_x4plus.pth || curl -fLsS --retry 3 'https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth' -o work/p396_weights/RealESRGAN_x4plus.pth
+      - name: Run actual local AI restoration and SAM2 part segmentation
+        id: ai
+        run: |
+          "$RUNNER_TEMP/hair-ai/bin/python" tools/face-reconstruction/p398_ai.py
+      - name: Upload AI inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-AI
+          path: |
+            work/p397_ai/
+            work/p398_input_restore/input_restore_audit.json
+            work/p398_input_restore/input_restore_review.jpg
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload source inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-input
+          path: work/p397_input/
+          retention-days: 14
+      - name: Install Blender and isolated local landmark detector
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
+          python -m venv "$RUNNER_TEMP/face-landmark"
+          "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
+          echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
+      - name: Retrieve pinned generic anatomy assets, not character meshes
+        run: |
+          mkdir -p work/p376-assets
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj' -o work/p376-assets/makehuman_base.obj
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/google-ai-edge/mediapipe/22803c54d4a88d1da72a3081f5e2465c53765f26/mediapipe/modules/face_geometry/data/canonical_face_model.obj' -o work/p376-assets/canonical_face_model.obj
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/google-ai-edge/mediapipe/22803c54d4a88d1da72a3081f5e2465c53765f26/LICENSE' -o work/p376-assets/mediapipe_LICENSE.txt
+          sha256sum work/p376-assets/*.obj | tee work/p376-assets/checksums.txt
+          grep -q 'CC0' work/p376-assets/makehuman_base.obj
+      - name: Blender anatomical surface fitting from original images and actual multi-view review
+        id: base
+        continue-on-error: true
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p392_anatomical_fit.py
+      - name: Verify and upload exact anatomy and source data
+        run: |
+          test -s work/p379/anatomical_head_INCOMPLETE.blend
+          test -s work/p379/p409_landmarks_dense.json
+          python3 -c 'import json; a=json.load(open("work/p379/audit.json")); assert a.get("status")=="review_only" and len(a["actual_render_silhouettes"])==5'
+          test -s work/p397_input/input_audit.json
+          test -s work/p397_ai/ai_audit.json
+          test -s work/p398_input_restore/input_restore_audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-source-prepared
+          path: |
+            work/p379/
+            work/p397_input/
+            work/p397_ai/
+            work/p398_input_restore/
+            work/p360/native/
+          retention-days: 3
+          if-no-files-found: error
+  source_assembly:
+    needs: source_prepare
+    if: ${{ needs.source_prepare.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SHEET: assets/face-jobs/${{ inputs.character || 'lucia' }}/${{ inputs.character || 'lucia' }}_sheet.png
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      P392_MODE: FULL
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and compile isolated P409 source changes
+        run: python3 tools/face-reconstruction/p409_patch.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-source-prepared
+          path: work
+      - name: Restore source prerequisites
+        run: |
+          test -s work/p379/anatomical_head_INCOMPLETE.blend
+          test -s work/p397_input/input_audit.json
+          test -s work/p397_ai/ai_audit.json
+          test -s work/p398_input_restore/input_restore_audit.json
+      - name: Install Blender and landmark detector
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
+          python -m venv "$RUNNER_TEMP/face-landmark"
+          "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
+          echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
+      - name: Construct fresh full face and run actual face inspections
+        timeout-minutes: 25
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p398_full_assembly.py
+      - name: Retain initial checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-initial
+          path: |
+            work/p386/
+            work/p397_input/input_audit.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Confirm checkpoint has all aperture tests
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p386");a=json.loads((p/"audit.json").read_text())
+          assert set(a.get("mouth_aperture",{}))==set("AIUEO"),"initial checkpoint too early; technical failure, not quality rejection"
+          assert a.get("stages",{}).get("full_inspection_completed")=="done"
+          assert a.get("p409_intermediate_face_complete") is True
+          assert len(a["p409_face_precision"]["views"])>0
+          assert (p/"p394_scalp_surface.json").is_file()
+          assert (p/"complete_candidate_INCOMPLETE.blend").is_file() and (p/"complete_candidate_INCOMPLETE.glb").is_file()
+          PY
+  final_hair:
+    needs: source_assembly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      FACE_SHEET: assets/face-jobs/${{ inputs.character || 'lucia' }}/${{ inputs.character || 'lucia' }}_sheet.png
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply isolated changes and compile
+        run: |
+          python3 tools/face-reconstruction/p409_patch.py
+          python3 -m py_compile tools/face-reconstruction/p409_precision.py tools/face-reconstruction/p409_full_pipeline.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-initial
+          path: work
+      - name: Verify same-run fresh face only
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          a=json.loads(Path("work/p386/audit.json").read_text())
+          assert a["p409_intermediate_face_complete"] and a["stages"]["full_inspection_completed"]=="done"
+          assert hashlib.sha256(Path(os.environ["FACE_SHEET"]).read_bytes()).hexdigest()==json.loads(Path("work/p397_input/input_audit.json").read_text())["sha256"]
+          PY
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
+      - name: Reconstruct new hair, repair attachment and clearance, fit, texture, rig, and inspect
+        timeout-minutes: 25
+        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p409_full_pipeline.py
+      - name: Verify every final stage, without promoting review candidate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,struct
+          p=Path("work/p409");a=json.loads((p/"audit.json").read_text())
+          assert a["status"]=="diagnostic_complete" and not a["releaseApproved"]
+          assert a["source_only"] and not a["old_face_mesh_used"]
+          assert a["hair_95_is_advisory"]
+          assert a["assembly_before_fit"] and a["assembly_after_fit"]
+          assert all(a["stages"].get(s)=="done" for s in ("recognition","initial_geometry","bald_registration","mesh_regression","assembly_inspection","original_uv_textures","morph_sway_checks","rotation_review","export"))
+          for f in ("overlay_review.jpg","horizontal_360_review.jpg","vertical_360_review.jpg","expression_sway_review.jpg","P409_full_head_REVIEW.blend","P409_full_head_REVIEW.glb"):
+              assert (p/f).stat().st_size>20,f
+          g=p/"P409_full_head_REVIEW.glb"
+          with g.open("rb") as f: magic,version,size=struct.unpack("<4sII",f.read(12))
+          assert magic==b"glTF" and version==2 and size==g.stat().st_size
+          print("Hair static/dynamic geometry gate:",a["hair_geometry_gate"],"Observed IoU (advisory):",a["final_iou"])
+          PY
+      - name: Upload actual final and face review images and audits
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-review
+          path: |
+            work/p409/*.jpg
+            work/p409/audit.json
+            work/p409/viseme_mapping.json
+            work/p386/p409_*review.jpg
+            work/p386/p409_*dense.json
+            work/p386/transparent_bald_review.jpg
+            work/p386/eye_aperture_review.jpg
+            work/p386/*mouth*review.jpg
+            work/p386/audit.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Upload final review model
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p409-${{ env.CHARACTER_ID }}-models
+          path: |
+            work/p409/*.glb
+            work/p409/*.blend
+          retention-days: 7
+          if-no-files-found: warn
