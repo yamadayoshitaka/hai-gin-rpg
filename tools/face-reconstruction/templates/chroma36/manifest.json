@@ -254,44 +254,7 @@
       "mode": "enhance_cells",
       "initial_mode": "generate_full_sheet",
       "cell_numbering": "row-major 1-based",
-      "initial_ranges": [
-        [
-          1,
-          4
-        ],
-        [
-          5,
-          8
-        ],
-        [
-          9,
-          12
-        ],
-        [
-          13,
-          16
-        ],
-        [
-          17,
-          20
-        ],
-        [
-          21,
-          24
-        ],
-        [
-          25,
-          28
-        ],
-        [
-          29,
-          32
-        ],
-        [
-          33,
-          36
-        ]
-      ],
+      "initial_ranges": null,
       "content_lock": true,
       "require_actual_edit_reference": true,
       "require_unscaled_source_crops": true,
@@ -302,7 +265,96 @@
       "split_failed_range": true,
       "resume": "first_missing_or_failed_cell",
       "progress_manifest": "assets/face-jobs/<id>/chroma36/progress.json",
-      "registration_before_pass": false
+      "registration_before_pass": false,
+      "group_layout": {
+        "rows": 2,
+        "columns": 2,
+        "groups": [
+          {
+            "group": 1,
+            "cells": [
+              1,
+              2,
+              7,
+              8
+            ]
+          },
+          {
+            "group": 2,
+            "cells": [
+              3,
+              4,
+              9,
+              10
+            ]
+          },
+          {
+            "group": 3,
+            "cells": [
+              5,
+              6,
+              11,
+              12
+            ]
+          },
+          {
+            "group": 4,
+            "cells": [
+              13,
+              14,
+              19,
+              20
+            ]
+          },
+          {
+            "group": 5,
+            "cells": [
+              15,
+              16,
+              21,
+              22
+            ]
+          },
+          {
+            "group": 6,
+            "cells": [
+              17,
+              18,
+              23,
+              24
+            ]
+          },
+          {
+            "group": 7,
+            "cells": [
+              25,
+              26,
+              31,
+              32
+            ]
+          },
+          {
+            "group": 8,
+            "cells": [
+              27,
+              28,
+              33,
+              34
+            ]
+          },
+          {
+            "group": 9,
+            "cells": [
+              29,
+              30,
+              35,
+              36
+            ]
+          }
+        ],
+        "mode": "user_single_attachment",
+        "fallback": "split only rejected group into two or one cells; preserve identity"
+      }
     }
   },
   "supplemental": [
