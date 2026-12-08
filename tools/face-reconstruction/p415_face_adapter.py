@@ -59,6 +59,43 @@ try:main()
 except Exception as exc:
     A["errors"].append(str(exc));save();traceback.print_exc();raise
 '''
+# P416: P414 has native neutral images, not the legacy mandatory 4K files.
+# Sample the real neck band using the registered silhouette. Do not upscale
+# to fake independent evidence or replace absent samples with a generic color.
+start='    # Neutral 4K source samples; derive a neck tone from observed skin'
+end='    colors=np.array(tex_colors);angs=np.array(tex_angles)'
+assert s.count(start)==1 and s.count(end)==1
+a0=s.index(start);b0=s.index(end,a0)
+s=s[:a0]+'''    # Derive neck tone from native registered skin in several cross sections.
+    tex_colors=[];tex_angles=[];source_records={}
+    for n,v in views.items():
+        q=v["q"];pic=np.asarray(q["rgb"],float)/255.;hh,ww=pic.shape[:2]
+        yy,xx=np.indices((hh,ww))
+        nz=1-(yy-q["top"])/v["h"]
+        center=np.interp(np.clip(1-nz,0,1),np.linspace(0,1,len(q["center"])),q["center"])
+        rad=np.interp(np.clip(1-nz,0,1),np.linspace(0,1,len(q["radius"])),q["radius"])
+        # Use the central cervical skin band, excluding the crop boundary,
+        # jaw, background and isolated highlights; no synthetic resolution.
+        interior=ndi.binary_erosion(q["mask"],iterations=1)
+        neck_band=(nz>=low+.12*(top-low))&(nz<=low+.78*(top-low))
+        inner=abs(xx-center)<=np.maximum(2,rad*.55)
+        lum=pic.mean(axis=2)
+        valid=neck_band&inner&interior&(pic[:,:,0]>pic[:,:,2]+.025)&(lum>.24)&(lum<.97)
+        count=int(valid.sum())
+        rec={"native_size":[ww,hh],"native_skin_pixels":count,"native_reference":True,"new_detail_inferred":False}
+        if count>=12:
+            vals=pic[valid];tone=np.median(vals,axis=0)
+            rec["median_srgb"]=tone.tolist()
+            tex_colors.append(tone);tex_angles.append(math.radians(v["a"]))
+        source_records[n]=rec
+    (O/"p416_neck_native_samples.json").write_text(json.dumps({"views":source_records,"accepted_views":len(tex_colors),"required_views":3,"native_resolution_not_resampled":True},indent=2))
+    assert len(tex_colors)>=3,"neutral neck native texture evidence insufficient; inspect p416_neck_native_samples.json"
+'''+s[b0:]
+# Retain a recoverable checkpoint before neck UV baking and before speech checks.
+old='    A["neck_surface"]=rebuild_neck_surface(skin,views,'
+assert s.count(old)==1
+s=s.replace(old,'    export("face_topology_before_neck_INCOMPLETE");stage("face_topology_checkpoint")\n'+old,1)
+s=s.replace('stage("oral_brows_lashes")','stage("oral_brows_lashes");export("face_parts_before_motion_review_INCOMPLETE")',1)
 p.write_text(s)
 for p in (D/"p392_detect_actions.py",D/"p398_full_assembly.py"):py_compile.compile(str(p),doraise=True)
 print("P415 face-only adapter compiled; source and checkpoint verified")
