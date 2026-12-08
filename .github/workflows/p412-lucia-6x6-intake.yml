@@ -5,6 +5,8 @@ on:
     branches: [lucia-6x6-intake-20261208]
     paths:
       - 'assets/face-jobs/lucia/lucia_6x6.webp'
+      - '.github/workflows/p412-lucia-6x6-intake.yml'
+      - 'tools/face-reconstruction/p412_intake.py'
 permissions:
   contents: read
 jobs:
@@ -16,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install pillow numpy opencv-python-headless
+      - run: python -m pip install pillow "numpy<2" "opencv-python-headless==4.11.0.86"
       - name: Validate and split original native source
         run: python tools/face-reconstruction/p412_intake.py assets/face-jobs/lucia/lucia_6x6.webp
       - name: Retain evidence; no model or publication claim
