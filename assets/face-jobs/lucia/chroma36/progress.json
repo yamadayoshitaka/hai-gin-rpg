@@ -1,331 +1,713 @@
 {
   "character": "lucia",
   "template": "chroma36-v1",
-  "approved_sheet_sha256": "c537d1888c366142e1204ddc876dc37a195c67d1157b24cbd38000db3111fa52",
-  "approved_sheet_size": [
-    1254,
-    1254
+  "status": "REVIEW_REQUIRED",
+  "candidate_sheet_sha256": "e06710dcfc2fdefdc2b63709876a10c9a81f6fdfdbdfb78d8c6b6219b5ff1945",
+  "candidate_sheet_size": [
+    1536,
+    1536
   ],
-  "source_crop_count": 36,
-  "status": "NEEDS_IMAGE_EDIT",
+  "previous_sheet_progress": {
+    "character": "lucia",
+    "template": "chroma36-v1",
+    "approved_sheet_sha256": "c537d1888c366142e1204ddc876dc37a195c67d1157b24cbd38000db3111fa52",
+    "approved_sheet_size": [
+      1254,
+      1254
+    ],
+    "source_crop_count": 36,
+    "status": "NEEDS_IMAGE_EDIT",
+    "formal_pass_count": 0,
+    "registered_count": 0,
+    "blender_allowed": false,
+    "source_bytes_registered": false,
+    "candidate_bytes_registered": false,
+    "review": "Native candidate dimensions measured with conservative divider exclusion for groups. Foreground IoU is unaligned diagnostic only, not formal acceptance. Actual exclusive edit reference unverified; candidate geometry/color/accessory differences visible.",
+    "cells": [
+      {
+        "number": 1,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          875,
+          875
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8305,
+        "registered": false
+      },
+      {
+        "number": 2,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          875,
+          875
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8339,
+        "registered": false
+      },
+      {
+        "number": 3,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          875,
+          875
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8812,
+        "registered": false
+      },
+      {
+        "number": 4,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          875,
+          875
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.866,
+        "registered": false
+      },
+      {
+        "number": 5,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.9369,
+        "registered": false
+      },
+      {
+        "number": 6,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.9514,
+        "registered": false
+      },
+      {
+        "number": 7,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.9249,
+        "registered": false
+      },
+      {
+        "number": 8,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.9332,
+        "registered": false
+      },
+      {
+        "number": 9,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8282,
+        "registered": false
+      },
+      {
+        "number": 10,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8536,
+        "registered": false
+      },
+      {
+        "number": 11,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.7553,
+        "registered": false
+      },
+      {
+        "number": 12,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          615,
+          615
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.7791,
+        "registered": false
+      },
+      {
+        "number": 13,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          1254,
+          1254
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8719,
+        "registered": false
+      },
+      {
+        "number": 14,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          1254,
+          1254
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.7463,
+        "registered": false
+      },
+      {
+        "number": 15,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          1254,
+          1254
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.682,
+        "registered": false
+      },
+      {
+        "number": 16,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          1254,
+          1254
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.8606,
+        "registered": false
+      },
+      {
+        "number": 17,
+        "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
+        "candidate_native_crop_size": [
+          1254,
+          1254
+        ],
+        "unaligned_foreground_iou_diagnostic": 0.9768,
+        "registered": false
+      },
+      {
+        "number": 18,
+        "status": "FAIL_CONTENT",
+        "registered": false,
+        "source_crop_size": [
+          203,
+          204
+        ],
+        "source_crop_sha256": "007c1fde563963c90b3f464751b25a6edfe734a9d5f08cf07e62f126c77eacbc",
+        "attempts": [
+          {
+            "size": [
+              1254,
+              1254
+            ],
+            "sha256": "c1a73b7808c24a65dbb27b0fae52dfba779facac4e3efc006d1c832096e4273f",
+            "reason": "ribbon shape and bun structure changed"
+          }
+        ],
+        "exclusive_edit_reference_verified": false
+      },
+      {
+        "number": 19,
+        "status": "FAIL_CONTENT",
+        "registered": false,
+        "source_crop_size": [
+          205,
+          204
+        ],
+        "source_crop_sha256": "293686a8f605f29f804b95f0faab2728e9fdf9029a46a5d6157de9b534719119",
+        "attempts": [
+          {
+            "size": [
+              1254,
+              1254
+            ],
+            "sha256": "71e1bfb5118ecaf1fff80900773051bf6dd3fb89b4113cf3cbc71aab6cc773a0",
+            "reason": "neutral face replaced with isolated hair"
+          },
+          {
+            "size": [
+              1254,
+              1254
+            ],
+            "sha256": "a0bc23ff8fb0176dba6f8f779388f66a9b08f415861c9c1ba442dbc3edc0d924",
+            "reason": "neutral face replaced with top hair"
+          }
+        ],
+        "exclusive_edit_reference_verified": false
+      },
+      {
+        "number": 20,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 21,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 22,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 23,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 24,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 25,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 26,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 27,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 28,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 29,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 30,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 31,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 32,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 33,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 34,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 35,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      },
+      {
+        "number": 36,
+        "status": "MISSING_CANDIDATE",
+        "registered": false
+      }
+    ],
+    "next_missing_candidate": 20,
+    "next_formal_unverified": 1,
+    "closed_mouth_gate": "NOT_RUN",
+    "audio_alignment_gate": "NOT_RUN",
+    "expression_transition_gate": "NOT_RUN",
+    "schedule": false,
+    "resume_note": "18 and 19 attempted; all outputs measured 1254x1254 but rejected; exclusive reference isolation not verified. Preserve 0 formal passes. No Blender run."
+  },
+  "group_count": 9,
+  "coverage_count": 36,
+  "minimum_resolution_count": 36,
+  "preferred_resolution_count": 0,
   "formal_pass_count": 0,
   "registered_count": 0,
   "blender_allowed": false,
   "source_bytes_registered": false,
   "candidate_bytes_registered": false,
-  "review": "Native candidate dimensions measured with conservative divider exclusion for groups. Foreground IoU is unaligned diagnostic only, not formal acceptance. Actual exclusive edit reference unverified; candidate geometry/color/accessory differences visible.",
+  "groups": [
+    {
+      "group": 1,
+      "cells": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 615,
+      "output_sha256": "fdb0e43a596a491fae17ccc028bd71c7bf770960e5a492f636d3a57af54c538e"
+    },
+    {
+      "group": 2,
+      "cells": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 618,
+      "output_sha256": "9b3d57223b6ffb1724fe556a026cf38fccac3de62253b2a288821d95c4122543"
+    },
+    {
+      "group": 3,
+      "cells": [
+        5,
+        6,
+        11,
+        12
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 613,
+      "output_sha256": "bddb42dd02e2f6e8521ee6ca7591fa9c4a6e5ea743a2b478d2a5e69ebb6cd588"
+    },
+    {
+      "group": 4,
+      "cells": [
+        13,
+        14,
+        19,
+        20
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 619,
+      "output_sha256": "2f95399c645ab4d28a03da614bbfa461b81398a23c1c3ae0040f83de79863d69"
+    },
+    {
+      "group": 5,
+      "cells": [
+        15,
+        16,
+        21,
+        22
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 614,
+      "output_sha256": "88506e43b5e7bbdec409daed89cc79e90771d761496bb73f1a88a65473c6df2b"
+    },
+    {
+      "group": 6,
+      "cells": [
+        17,
+        18,
+        23,
+        24
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 615,
+      "output_sha256": "406d8fcfc346fb391967377fa78df636e7eb7f8abb391fbd84aeec9a08640391"
+    },
+    {
+      "group": 7,
+      "cells": [
+        25,
+        26,
+        31,
+        32
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 614,
+      "output_sha256": "9faecdea5dae41b285992ca823db5d47408e7b4a0d553f9af16a9c94c34c0d4d"
+    },
+    {
+      "group": 8,
+      "cells": [
+        27,
+        28,
+        33,
+        34
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 612,
+      "output_sha256": "36d8d5d7461023e93bb3f6bf66c3d2ee5e956b2be1f69a493cf7654c924d6157"
+    },
+    {
+      "group": 9,
+      "cells": [
+        29,
+        30,
+        35,
+        36
+      ],
+      "output_size": [
+        1254,
+        1254
+      ],
+      "min_effective_short_edge": 614,
+      "output_sha256": "05e97caa81d1dd29ebf22b897c535dc04a9ae425b98dc992c6cd9f4b069d2e53"
+    }
+  ],
   "cells": [
     {
       "number": 1,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        875,
-        875
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8305,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 2,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        875,
-        875
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8339,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 3,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        875,
-        875
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8812,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 4,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        875,
-        875
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.866,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 5,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.9369,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 6,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.9514,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 7,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.9249,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 8,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.9332,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 9,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8282,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 10,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8536,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 11,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.7553,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 12,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        615,
-        615
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.7791,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 13,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        1254,
-        1254
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8719,
+      "status": "FAIL_CONTENT",
+      "reason": "visible ear/skin",
       "registered": false
     },
     {
       "number": 14,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        1254,
-        1254
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.7463,
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 15,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        1254,
-        1254
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.682,
+      "status": "FAIL_CONTENT",
+      "reason": "ear/neck/collar",
       "registered": false
     },
     {
       "number": 16,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        1254,
-        1254
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.8606,
+      "status": "FAIL_CONTENT",
+      "reason": "ears/collar",
       "registered": false
     },
     {
       "number": 17,
-      "status": "UNVERIFIED_CONTENT_AND_EDIT_REFERENCE",
-      "candidate_native_crop_size": [
-        1254,
-        1254
-      ],
-      "unaligned_foreground_iou_diagnostic": 0.9768,
+      "status": "FAIL_CONTENT",
+      "reason": "skin at hairline",
       "registered": false
     },
     {
       "number": 18,
-      "status": "FAIL_CONTENT",
-      "registered": false,
-      "source_crop_size": [
-        203,
-        204
-      ],
-      "source_crop_sha256": "007c1fde563963c90b3f464751b25a6edfe734a9d5f08cf07e62f126c77eacbc",
-      "attempts": [
-        {
-          "size": [
-            1254,
-            1254
-          ],
-          "sha256": "c1a73b7808c24a65dbb27b0fae52dfba779facac4e3efc006d1c832096e4273f",
-          "reason": "ribbon shape and bun structure changed"
-        }
-      ],
-      "exclusive_edit_reference_verified": false
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
+      "registered": false
     },
     {
       "number": 19,
-      "status": "FAIL_CONTENT",
-      "registered": false,
-      "source_crop_size": [
-        205,
-        204
-      ],
-      "source_crop_sha256": "293686a8f605f29f804b95f0faab2728e9fdf9029a46a5d6157de9b534719119",
-      "attempts": [
-        {
-          "size": [
-            1254,
-            1254
-          ],
-          "sha256": "71e1bfb5118ecaf1fff80900773051bf6dd3fb89b4113cf3cbc71aab6cc773a0",
-          "reason": "neutral face replaced with isolated hair"
-        },
-        {
-          "size": [
-            1254,
-            1254
-          ],
-          "sha256": "a0bc23ff8fb0176dba6f8f779388f66a9b08f415861c9c1ba442dbc3edc0d924",
-          "reason": "neutral face replaced with top hair"
-        }
-      ],
-      "exclusive_edit_reference_verified": false
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
+      "registered": false
     },
     {
       "number": 20,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 21,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 22,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 23,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 24,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 25,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 26,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 27,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 28,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 29,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 30,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 31,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 32,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 33,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 34,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 35,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     },
     {
       "number": 36,
-      "status": "MISSING_CANDIDATE",
+      "status": "REVIEW_REQUIRED",
+      "reason": null,
       "registered": false
     }
   ],
-  "next_missing_candidate": 20,
-  "next_formal_unverified": 1,
-  "closed_mouth_gate": "NOT_RUN",
-  "audio_alignment_gate": "NOT_RUN",
-  "expression_transition_gate": "NOT_RUN",
-  "schedule": false,
-  "resume_note": "18 and 19 attempted; all outputs measured 1254x1254 but rejected; exclusive reference isolation not verified. Preserve 0 formal passes. No Blender run."
+  "next_repair_cells": [
+    13,
+    15,
+    16,
+    17
+  ],
+  "notes": "All 9 output files measured in local workspace, all 36 effective short edges >=512px; no formal content acceptance or binary upload yet. Full audit and source/candidates preserved in local ZIP. New source lineage kept separate from prior attempts. No Blender run.",
+  "schedule": false
 }
