@@ -1,4 +1,4 @@
-name: P442R1 Lucia hair rig index fix and pre-rig JPG preservation
+name: P443 Lucia single-view scalp projection review
 on:
   workflow_dispatch:
   push:
@@ -27,6 +27,8 @@ on:
       - 'tools/face-reconstruction/p442_face_detail.py'
       - 'tools/face-reconstruction/p442_rig.py'
       - 'tools/face-reconstruction/p442_patch.py'
+      - 'tools/face-reconstruction/p443_single_projection.py'
+      - 'tools/face-reconstruction/p443_patch.py'
       - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
@@ -127,7 +129,7 @@ jobs:
           print("P431_RESTORE_OK",src)
           PY
           rm -rf work/p430-restore
-      - name: Dense face and native curve hair only visual preview
+      - name: Independent six-view scalp projection, no hair construction
         run: |
           python tools/face-reconstruction/p423_green_pipeline.py groom
           python tools/face-reconstruction/p431_groom_calibration.py
@@ -139,12 +141,13 @@ jobs:
           python tools/face-reconstruction/p440_patch.py
           python tools/face-reconstruction/p441_patch.py
           python tools/face-reconstruction/p442_patch.py
+          python tools/face-reconstruction/p443_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Keep exact native cells and 2048px transparent working images
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p442-bundle-cells
+          name: p443-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -156,11 +159,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p442-blender-review
+          name: p443-blender-review
           path: |
-            work/p417/p442_*.jpg
-            work/p417/p442_hair_animated_INCOMPLETE.glb
-            work/p417/p442_visual_candidate_INCOMPLETE.blend
+            work/p417/p443_*.jpg
+            work/p417/p443_projection_INCOMPLETE.blend
             work/p417/audit.json
           if-no-files-found: ignore
           retention-days: 7
