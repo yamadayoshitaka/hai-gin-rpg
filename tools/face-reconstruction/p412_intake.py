@@ -34,7 +34,7 @@ def main():
             required=(j==0 and i<2) or i in (3,4)
             found=[]
             if required:
-                found=face.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=3,minSize=(35,35)).tolist() if gray.size else []
+                found=[list(map(int,b)) for b in face.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=3,minSize=(35,35))] if gray.size else []
                 if not found:
                     big=cv2.resize(gray,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
                     found=[[round(int(q)/2) for q in b] for b in face.detectMultiScale(big,1.05,3,minSize=(70,70))]
@@ -46,6 +46,8 @@ def main():
     report['shape_trial_candidate']=all(c['shape_trial_candidate'] for c in checks)
     report['status']='intake_complete' if report['shape_trial_candidate'] else 'intake_needs_review'
     review.save(out/'split_review.jpg',quality=94);(out/'audit.json').write_text(json.dumps(report,indent=2))
+    requests=[{"id":v,"reason":"missing independent observation","role":"geometry_or_action","reference_sha256":digest} for v in report["missing_independent_observations"]]
+    (out/"image_requests.json").write_text(json.dumps({"character":"lucia","source_sha256":digest,"reuse_existing":True,"requests":requests,"texture_requests_deferred_until_quality_test":True,"provider":"chatgpt_images","api_calls":0},indent=2))
     print(json.dumps({k:v for k,v in report.items() if k!='cells'},indent=2))
     if not report['shape_trial_candidate']:raise SystemExit(2)
 if __name__=='__main__':main()
