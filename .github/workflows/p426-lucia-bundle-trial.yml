@@ -1,4 +1,4 @@
-name: P433 Lucia visibility-aware groom trial (review only)
+name: P434 Lucia continuous locks Blender trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -11,6 +11,7 @@ on:
       - 'tools/face-reconstruction/p429_front_width_patch.py'
       - 'tools/face-reconstruction/p431_groom_calibration.py'
       - 'tools/face-reconstruction/p433_visibility_groom_patch.py'
+      - 'tools/face-reconstruction/p434_continuous_locks_patch.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
   contents: read
@@ -87,6 +88,7 @@ jobs:
           python tools/face-reconstruction/p423_green_pipeline.py groom
           python tools/face-reconstruction/p431_groom_calibration.py
           python tools/face-reconstruction/p433_visibility_groom_patch.py
+          python tools/face-reconstruction/p434_continuous_locks_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Record non-release speech status
         run: |
@@ -101,7 +103,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p433-bundle-cells
+          name: p434-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -113,7 +115,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p433-blender-review
+          name: p434-blender-review
           path: |
             work/p417/
           if-no-files-found: ignore
