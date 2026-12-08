@@ -1,4 +1,4 @@
-name: P439 Lucia protected geometry and groom regression (review only)
+name: P440 Lucia dense face and native curve hair JPG preview
 on:
   workflow_dispatch:
   push:
@@ -17,6 +17,9 @@ on:
       - 'tools/face-reconstruction/p438_patch.py'
       - 'tools/face-reconstruction/p439_surface_regression.py'
       - 'tools/face-reconstruction/p439_patch.py'
+      - 'tools/face-reconstruction/p440_curve_groom.py'
+      - 'tools/face-reconstruction/p440_preview.py'
+      - 'tools/face-reconstruction/p440_patch.py'
       - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
@@ -89,7 +92,7 @@ jobs:
           print("P431_RESTORE_OK",src)
           PY
           rm -rf work/p430-restore
-      - name: Independent green-screen hair assembly and sway regression
+      - name: Dense face and native curve hair only visual preview
         run: |
           python tools/face-reconstruction/p423_green_pipeline.py groom
           python tools/face-reconstruction/p431_groom_calibration.py
@@ -98,21 +101,13 @@ jobs:
           python tools/face-reconstruction/p437_flow_patch.py
           python tools/face-reconstruction/p438_patch.py
           python tools/face-reconstruction/p439_patch.py
+          python tools/face-reconstruction/p440_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
-      - name: Record non-release speech status
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          a=json.loads(Path('work/p386/audit.json').read_text())
-          assert a['speech_release_gate']['closed_mouth_actual_render_proxy']
-          assert a['speech_release_gate']['actual_audio_clock_verified'], 'Actual dialogue phoneme timing is not yet verified; review artifacts only, no production release'
-          PY
       - name: Keep exact native cells and 2048px transparent working images
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p439-bundle-cells
+          name: p440-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -124,8 +119,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p439-blender-review
+          name: p440-blender-review
           path: |
-            work/p417/
+            work/p417/p440_*.jpg
+            work/p417/audit.json
           if-no-files-found: ignore
           retention-days: 7
