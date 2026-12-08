@@ -246,7 +246,8 @@ def main():
                         # Deterministic subsampling for the candidate search;
                         # final inspection below is still a sampled proxy.
                         stride=max(1,len(me.vertices)//1600)
-                        for v in me.vertices[::stride]:
+                        for vi in range(0,len(me.vertices),int(stride)):
+                            v=me.vertices[vi]
                             d=signed(tree,ev.matrix_world@v.co);tested+=1;min_d=min(min_d,d);count+=d<-.0015
                     finally:ev.to_mesh_clear()
                 worst=max(worst,count);trials.append({"frame":f,"direction":sign,"penetration_samples":int(count),"tested":tested,"minimum_signed_distance":min_d})
