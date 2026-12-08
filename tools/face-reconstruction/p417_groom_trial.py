@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 O=Path("work/p417");O.mkdir(parents=True,exist_ok=True)
 N=Path("work/p412/native")
 F=Path("work/p386")
-A={"revision":"P419","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
+A={"revision":"P420","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
 def stage(n): A["stages"][n]="done";save()
 def montage(items,name,cols=4,cell=320):
@@ -60,7 +60,8 @@ def main():
     A["input"]={"sha256":source["source_sha256"],"base_face_stage":"P416","old_hair_used":False}
     src=runpy.run_path("tools/face-reconstruction/p372_common_input.py",run_name="p417_source")
     VIEWS={"front":("front",0),"left90":("left_facing",90),"back":("back",180),"right90":("right_facing",270)}
-    views={};pics=[]
+    views={};pics=[];polar={}
+    A["source_roles"]={"groom":"independent geometry and UV evidence","bald":"head fitting coordinate basis","hair_head":"attachment and visible coverage evidence","detail_ribbon":"ornament reference pending separate fit"}
     for n,(label,angle) in VIEWS.items():
         bald=load("bald_"+label);attached=load("hair_head_"+label);groom=load("groom_"+label)
         gm=mask(groom);q=src["prepare"](Image.fromarray(bald),"bald");h=float(q["bottom"]-q["top"]);cx=float(np.median(q["center"][145:365]));top=float(q["top"])
@@ -108,6 +109,24 @@ def main():
         reg_rgb=cv2.warpAffine(groom,mat,size,flags=cv2.INTER_LINEAR)
         ribbon=cv2.warpAffine((blue(groom)&gm).astype(np.uint8),mat,size,flags=cv2.INTER_NEAREST)>0
         assert reg.sum()>100
+        # Separate visible assembly evidence from independent geometry.
+        amat=np.array([[scale,0,shift[0]],[0,scale,shift[1]]],float)
+        attached_reg=cv2.warpAffine(attached,amat,size,flags=cv2.INTER_LINEAR)
+        attached_fg=cv2.warpAffine(mask(attached).astype(np.uint8),amat,size,flags=cv2.INTER_NEAREST)>0
+        rgb=attached_reg.astype(np.float32)/255.
+        bald_rgb=bald.astype(np.float32)/255.
+        skin_mask=np.asarray(q["mask"],bool)
+        chroma=rgb[:,:,0]-rgb[:,:,2]
+        bald_chroma=bald_rgb[:,:,0]-bald_rgb[:,:,2]
+        difference=np.linalg.norm(rgb-bald_rgb,axis=2)
+        near=ndi.binary_dilation(reg,iterations=5)
+        support=(chroma<.075)|blue(attached_reg)|((bald_chroma-chroma)>.045)
+        certain=attached_fg&near&((~skin_mask)|(support&(difference>.06))|blue(attached_reg))
+        uncertain=attached_fg&near&skin_mask&~certain
+        assembly_mask=ndi.binary_closing(certain,iterations=1)&attached_fg
+        Image.fromarray(np.uint8(assembly_mask)*255).save(O/(n+"_attached_mask.png"))
+        Image.fromarray(np.uint8(uncertain)*255).save(O/(n+"_attached_uncertain.png"))
+        Image.fromarray(attached_reg).save(O/(n+"_attached_registered.png"))
         Image.fromarray(np.uint8(reg)*255).save(O/(n+"_mask.png"))
         Image.fromarray(reg_rgb).save(O/(n+"_registered.png"))
         overlay=attached.copy()
@@ -115,12 +134,32 @@ def main():
         overlay=bald.copy();overlay[reg]=(.38*overlay[reg]+.62*reg_rgb[reg]).astype(np.uint8)
         pics.extend([(Image.fromarray(groom),n+" isolated"),(Image.fromarray(overlay),n+" registered on bald")])
         rad=math.radians(angle);axis=np.array([math.cos(rad),math.sin(rad),0.])
-        views[n]={"a":angle,"h":h,"cx":cx,"top":top,"axis":axis,"mask":reg,"rgb":reg_rgb,"ribbon":ribbon,"distance":ndi.distance_transform_edt(~reg)}
-        A.setdefault("registration",{})[n]={"raw_native_size":list(groom.shape[:2][::-1]),"scale":factor,"offset":offset.tolist(),"masked_correlation_proxy":score,"portrait_landmark_median_px":err,"native_hair_pixels":int(gm.sum()),"registered_hair_pixels":int(reg.sum()),"not_independent_camera_calibration":True}
-    for n in ("top","underside"):
-        im=load("groom_"+n);m=mask(im);Image.fromarray(np.uint8(m)*255).save(O/(n+"_native_mask.png"));pics.append((Image.fromarray(im),n+" preserved observation"))
+        views[n]={"a":angle,"h":h,"cx":cx,"top":top,"axis":axis,"mask":reg,"rgb":reg_rgb,"ribbon":ribbon,"distance":ndi.distance_transform_edt(~reg),"assembly_mask":assembly_mask,"assembly_uncertain":uncertain}
+        A.setdefault("registration",{})[n]={"raw_native_size":list(groom.shape[:2][::-1]),"scale":factor,"offset":offset.tolist(),"masked_correlation_proxy":score,"portrait_landmark_median_px":err,"native_hair_pixels":int(gm.sum()),"registered_hair_pixels":int(reg.sum()),"attached_hair_candidate_pixels":int(assembly_mask.sum()),"attached_uncertain_pixels":int(uncertain.sum()),"attached_mask_is_estimated_not_ground_truth":True,"not_independent_camera_calibration":True}
+    import cv2
+    def bbox(m):
+        yy,xx=np.where(m);return np.array([xx.min(),yy.min(),xx.max(),yy.max()],float)
+    for n,sign in (("top",1),("underside",-1)):
+        g=load("groom_"+n);b=load("bald_"+n);att=load("hair_head_"+n)
+        gm=mask(g);bm=mask(b);am=mask(att)
+        gb=bbox(gm);ab=bbox(am);bb=bbox(bm)
+        gs=float(np.clip((ab[2]-ab[0])/max(1,gb[2]-gb[0]),.65,1.55))
+        off=(ab[:2]+ab[2:])/2-gs*(gb[:2]+gb[2:])/2
+        ss=float(b.shape[1]/att.shape[1]);oo=np.array([(b.shape[1]-att.shape[1]*ss)/2,(b.shape[0]-att.shape[0]*ss)/2])
+        tf=np.array([[gs*ss,0,off[0]*ss+oo[0]],[0,gs*ss,off[1]*ss+oo[1]]],float)
+        pm=cv2.warpAffine(gm.astype(np.uint8),tf,(b.shape[1],b.shape[0]),flags=cv2.INTER_NEAREST)>0
+        lo=np.quantile(head[:,:2],.005,axis=0);hi=np.quantile(head[:,:2],.995,axis=0)
+        sx=(bb[2]-bb[0])/max(.01,hi[0]-lo[0]);sy=(bb[3]-bb[1])/max(.01,hi[1]-lo[1])
+        cx=(bb[0]+bb[2])/2-sx*(lo[0]+hi[0])/2
+        cy=(bb[1]+bb[3])/2+sign*sy*(lo[1]+hi[1])/2
+        envelope=ndi.binary_fill_holes(ndi.binary_closing(pm,iterations=3))
+        polar[n]={"mask":pm,"distance":ndi.distance_transform_edt(~envelope),"sx":float(sx),"sy":float(sy),"cx":float(cx),"cy":float(cy),"sign":sign}
+        Image.fromarray(np.uint8(pm)*255).save(O/(n+"_registered_mask.png"))
+        Image.fromarray(np.uint8(envelope)*255).save(O/(n+"_envelope.png"))
+        Image.fromarray(np.uint8(gm)*255).save(O/(n+"_native_mask.png"))
+        pics.extend([(Image.fromarray(g),n+" isolated"),(Image.fromarray(np.uint8(pm)*255),n+" polar registered candidate")])
     montage(pics,"hair_registration_review.jpg");stage("source_registration")
-    A["top_bottom_fit"]="native images retained; calibrated polar registration pending"
+    A["top_bottom_fit"]={"method":"nominal polar envelope, source bald bbox to actual mesh projection","parameters":{n:{k:v for k,v in p.items() if k not in ("mask","distance")} for n,p in polar.items()},"camera_calibration_verified":False}
     # Opposing views of a hollow hairstyle are visibility observations,
     # not identical opaque full-object silhouettes. A rear braid must not
     # be removed because the front has an empty face opening.
@@ -149,6 +188,17 @@ def main():
     # Require two corresponding near-side views. The opposing silhouette
     # supplies a soft constraint rather than cutting out occluded locks.
     occ=(fb<=1.35)&(lr<=1.8)&(other<=6.)
+    before_polar=int(occ.sum())
+    polar_support=np.ones(shape[:2],bool)
+    for n,pv in polar.items():
+        xx,yy=np.meshgrid(xs,ys,indexing="ij")
+        px=pv["cx"]+pv["sx"]*xx;py=pv["cy"]-pv["sign"]*pv["sy"]*yy
+        dd=ndi.map_coordinates(pv["distance"],[py,px],order=1,mode="constant",cval=100.)
+        polar_support&=dd<=8.
+    trial=occ&polar_support[:,:,None]
+    ratio=float(trial.sum()/max(1,before_polar))
+    if ratio>=.85:occ=trial
+    A["polar_geometry_constraint"]={"candidate_retained_fraction":ratio,"applied":ratio>=.85,"tolerance_native_px":8,"nominal_registration_only":True}
     del distances,fb,lr,other
     A["visibility_hull"]={"method":"near hemisphere front/back and lateral intersection; bounded opposite lateral tolerance","independent_depth_inferred":True,"near_view_tolerance_native_px":[1.35,1.8],"opposite_lateral_tolerance_native_px":6.}
     idx=np.argwhere(occ);assert len(idx)>200,"insufficient four-view groom hull"
@@ -243,6 +293,10 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str((O/(name+".blend")).resolve()),copy=True,compress=True)
         bpy.ops.export_scene.gltf(filepath=str((O/(name+".glb")).resolve()),export_format="GLB",use_selection=True,export_morph=True,export_animations=True)
     export("hair_assembly_INCOMPLETE")
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in parts:ob.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str((O/"hair_only_static_INCOMPLETE.glb").resolve()),export_format="GLB",use_selection=True,export_morph=False,export_animations=False)
+    A["hair_only_asset"]="hair_only_static_INCOMPLETE.glb";save()
     # Static geometry stage is retained independently from motion.
     stage("static_candidate_exported")
     rigmod=runpy.run_path("tools/face-reconstruction/p398_volume.py")
@@ -360,20 +414,40 @@ def main():
                 for j,m in enumerate(ms):ob.data.materials[j]=m
         k=1.40*v["h"]/512;tr=(k,0,v["cx"]-k*256,0,k,v["top"]+(1-.55)*v["h"]-k*256)
         expected=np.asarray(Image.fromarray(np.uint8(v["mask"])*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
-        iou=float((got&expected).sum()/max(1,(got|expected).sum()))
-        diag=np.zeros((512,512,3),np.uint8);diag[got&expected]=[185,185,185];diag[expected&~got]=[255,65,65];diag[got&~expected]=[65,155,255]
-        diags.append((Image.fromarray(diag),n+" IoU %.1f%%"%(100*iou)));metrics[n]={"iou":iou,"isolated_iou":float((isolated&expected).sum()/max(1,(isolated|expected).sum())),"registered_reference_proxy":True,"assembled_visible_hair":True}
+        att=np.asarray(Image.fromarray(np.uint8(v["assembly_mask"])*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
+        iou=float((isolated&expected).sum()/max(1,(isolated|expected).sum()))
+        aiou=float((got&att).sum()/max(1,(got|att).sum()))
+        for obs,ref,title,score in ((isolated,expected,"isolated",iou),(got,att,"attached proxy",aiou)):
+            diag=np.zeros((512,512,3),np.uint8);diag[obs&ref]=[185,185,185];diag[ref&~obs]=[255,65,65];diag[obs&~ref]=[65,155,255]
+            diags.append((Image.fromarray(diag),n+" "+title+" %.1f%%"%(100*score)))
+        metrics[n]={"iou":iou,"isolated_iou":iou,"attached_visible_iou_proxy":aiou,"registered_reference_proxy":True,"assembly_mask_not_ground_truth":True}
     for n,a,e in (("left45",45,0),("right45",315,0),("top",0,89),("under",0,-89)):
         pics.append((render("assembled_"+n+".jpg",a,e),n+" uncalibrated view"))
+    polar_metrics={}
+    for n,pv in polar.items():
+        for ob in others:ob.hide_render=True
+        try:got=np.asarray(render("hair_isolated_mask_"+n+".png",0,89.9*pv["sign"],flat=True).convert("RGB")).max(axis=2)>127
+        finally:
+            for ob,state in hidden.items():ob.hide_render=state
+        kx=1.40*pv["sx"]/512;ky=1.40*pv["sy"]/512
+        tr=(kx,0,pv["cx"]-kx*256,0,ky,pv["cy"]-ky*256)
+        ref=np.asarray(Image.fromarray(np.uint8(pv["mask"])*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
+        score=float((got&ref).sum()/max(1,(got|ref).sum()))
+        polar_metrics[n]={"iou_proxy":score,"nominal_uncalibrated":True}
+        diag=np.zeros((512,512,3),np.uint8);diag[got&ref]=[185,185,185];diag[ref&~got]=[255,65,65];diag[got&~ref]=[65,155,255]
+        diags.append((Image.fromarray(diag),n+" polar proxy %.1f%%"%(100*score)))
+    A["polar_render_metrics"]=polar_metrics
     montage(pics,"hair_assembly_review.jpg");montage(diags,"hair_overlap_review.jpg")
     A["rendered_hair_iou"]=metrics
     scene.frame_set(1);export("complete_candidate_INCOMPLETE")
     A["status"]="review_only";A["checks"]={"four_horizontal_hair_iou_95":all(q["iou"]>=.95 for q in metrics.values()),"all_requested_parts":all(A["parts"].get(n,{}).get("generated",False) for n in names.values()),"sampled_nonzero_sway_clear":safe>0 and worst==0,"braid_fiber_geometry_verified":False,"top_bottom_registration_verified":False,"full_release_verified":False}
     A["checks"]["static_shape_stage_pass"]=A["checks"]["four_horizontal_hair_iou_95"] and A["checks"]["all_requested_parts"]
     A["checks"]["motion_stage_pass"]=A["checks"]["sampled_nonzero_sway_clear"]
+    A["checks"]["attached_mask_proxy_95"]=all(q["attached_visible_iou_proxy"]>=.95 for q in metrics.values())
+    A["checks"]["polar_proxy_95"]=all(q["iou_proxy"]>=.95 for q in polar_metrics.values())
     stage("hair_review_complete")
     print("P417_DIAGNOSTICS="+json.dumps({"parts":A["parts"],"hair_iou":metrics,"checks":A["checks"],"safe_sway":safe},allow_nan=False),flush=True)
-    if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear")):raise RuntimeError("P417 provisional hair quality gate failed; inspect actual rendered reviews")
+    if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear","attached_mask_proxy_95","polar_proxy_95")):raise RuntimeError("P417 provisional hair quality gate failed; inspect actual rendered reviews")
 try:main()
 except Exception as e:
     A["error"]=str(e);save();traceback.print_exc();raise
