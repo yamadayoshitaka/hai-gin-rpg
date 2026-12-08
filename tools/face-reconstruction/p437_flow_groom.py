@@ -37,22 +37,48 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
     # Choose the lower scalp edge by observing the corresponding source
     # coverage along an actual ray-sampled surface. The search is bounded
     # by a broad anatomical prior; unknown occluded roots are inferred.
-    def edge_prior(phi):
-        c=math.cos(phi)
-        return 1.02+.34*(1-c)/2+.16*max(0,-c)
-    angles=np.arange(96)*2*math.pi/96
-    edges=[];edge_observed=[]
+    # Measure a continuous scalp boundary and radial thickness against
+    # calibrated native hair observations, not the old shallow fixed cap.
+    angles=np.arange(120)*2*math.pi/120
+    edges=[];edge_observed=[];profiles=[]
     for phi in angles:
-        prior=edge_prior(phi)
         v=views[min(views,key=lambda n:abs(math.atan2(math.sin(phi-math.radians(views[n]["a"])),math.cos(phi-math.radians(views[n]["a"])))))]
-        cand=np.linspace(max(.64,prior-.30),min(1.76,prior+.30),37)
-        flags=[source_value(v,shell(phi,t,.025*H)) for t in cand]
-        good=np.flatnonzero(flags)
-        selected=float(cand[good[-1]]) if len(good) else prior
-        edges.append(.70*selected+.30*prior);edge_observed.append(bool(len(good)))
-    edges=ndi.gaussian_filter1d(edges,2.2,mode="wrap")
+        direction=math.cos(phi)
+        limit=1.62+.56*(1-direction)/2
+        cand=np.linspace(.18,limit,72)
+        flags=[];thick=[]
+        for t in cand:
+            p,no=scalp(phi,t)
+            offsets=np.linspace(.006*H,.16*H,21)
+            votes=[source_value(v,p+no*d) and not source_value(v,p+no*d,"ribbon") for d in offsets]
+            idx=np.flatnonzero(votes)
+            flags.append(bool(len(idx)))
+            # Use first foreground run beginning near scalp; do not jump
+            # across an unobserved gap to a bow or another free lock.
+            if len(idx) and idx[0]<=4:
+                end=idx[0]
+                while end+1<len(votes) and votes[end+1]:end+=1
+                thick.append(float(offsets[end]))
+            else:thick.append(.018*H)
+        f=ndi.binary_closing(np.array(flags),structure=np.ones(5,bool))
+        good=np.flatnonzero(f)
+        # Source evidence must continue from the crown. Infer only
+        # short occluded intervals and avoid cutting a visible back panel.
+        stop=0
+        for j in range(len(cand)):
+            if f[j]:stop=j
+            elif j-stop>7 and j>12:break
+        selected=float(cand[stop]) if stop>8 else float(cand[max(9,len(cand)//2)])
+        # Near the front opening don't cover the central forehead.
+        if direction>.65:selected=min(selected,1.13+.33*(1-direction))
+        edges.append(selected);edge_observed.append(stop>8)
+        profiles.append(np.interp(np.linspace(0,selected,40),cand,np.array(thick)))
+    edges=ndi.gaussian_filter1d(edges,2.0,mode="wrap")
+    profiles=ndi.gaussian_filter(np.asarray(profiles),(2.,1.6),mode=("wrap","nearest"))
     def edge(phi):
         return float(np.interp(phi%(2*math.pi),np.r_[angles,2*math.pi],np.r_[edges,edges[0]]))
+    def thick_at(i,t):
+        return float(np.interp(t,np.linspace(0,1,40),profiles[i]))
     # Source-derived strand color strip, continuous UV along every sweep.
     # No directional projection onto individual polygons.
     v=views["back"];rgb=v["rgb"];r,g,b=rgb.astype(np.int16).transpose(2,0,1)
@@ -142,7 +168,7 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
         for i,phi in enumerate(angles):
             for j in range(rings):
                 t=j/(rings-1);theta=.018+(edge(phi)-.018)*t
-                data["v"].append(shell(phi,theta,offset));data["uv"].append((i/N,t))
+                data["v"].append(shell(phi,theta,offset if layer==0 else np.clip(thick_at(i,t)*.84,.018*H,.115*H)));data["uv"].append((i/N,t))
     count=N*rings
     for layer in (0,1):
         off=layer*count
@@ -184,8 +210,8 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
                     if sign<0:hi=min(hi,-.012*H)
                     else:lo=max(lo,.012*H)
                     if hi>lo:
-                        cx=float(np.clip(prior_x,lo,hi));w=min((hi-lo)/2,.062*H)
-                        cand.append((abs(cx-prior_x),cx,w))
+                        cx=float((lo+hi)/2);w=min((hi-lo)/2,.13*H)
+                        cand.append((abs(cx-prior_x)-.18*w,cx,w))
             if cand:
                 _,cx,w=min(cand);observed+=1
             else:cx=prior_x;w=.022*H
@@ -199,8 +225,8 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
                     if hi>lo:
                         cy=float(np.clip(prior_y,lo,hi));syc.append((abs(cy-prior_y),cy))
             cy=min(syc)[1] if syc else prior_y
-            p.append(np.array([.7*cx+.3*prior_x,.65*cy+.35*prior_y,z]))
-            width.append(float(np.clip(w,.006*H,.055*H))*(.30+.70*(1-t)**.4))
+            p.append(np.array([.93*cx+.07*prior_x,.80*cy+.20*prior_y,z]))
+            width.append(float(np.clip(w,.006*H,.13*H))*(.60+.40*(1-t)**.4))
         path=ndi.gaussian_filter1d(np.asarray(p),1.3,axis=0,mode="nearest");path[0]=root
         width=ndi.gaussian_filter1d(width,1.2);width[-1]=.002*H
         A.setdefault("p437_front_observations",{})[kind+str(sign)]={"source_rows":observed,"root":root.tolist(),"tip":path[-1].tolist(),"hidden_depth_inferred":True}
@@ -208,7 +234,14 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
     for sign,suffix in ((-1,"L"),(1,"R")):
         for kind in ("fringe","sideburn"):
             path,width=frontal_guide(sign,kind);data=newdata()
-            sweep(data,path,width,np.maximum(np.asarray(width)*.48,.0014*H))
+            # Wide front panels comprise several overlapping continuous
+            # locks whose sum follows the measured source width.
+            width=np.asarray(width)
+            if kind=="fringe":
+                for j in (-1,0,1):
+                    q=path.copy();q[:,0]+=j*width*.46
+                    sweep(data,q,width*.52,np.maximum(width*.28,.0014*H))
+            else:sweep(data,path,width,np.maximum(width*.42,.0014*H))
             mesh(kind+"_"+suffix,data,hair,True)
     # Rear flows run from the parting toward a shared nape anchor.
     data=newdata()
@@ -221,7 +254,7 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
     mesh("rear_base",data,hair)
     # Three interwoven strands per braid, following the actual scalp.
     for sign,suffix in ((-1,"L"),(1,"R")):
-        t=np.linspace(0,1,65);ph=sign*(.75+2.23*t);theta=.82+.60*t
+        t=np.linspace(0,1,65);ph=sign*(.75+2.23*t);theta=np.array([edge(a) for a in ph])-.16+.06*np.sin(math.pi*t)
         path=np.array([shell(a,b,.052*H) for a,b in zip(ph,theta)])
         # Braid axis terminates at the rear knot, and each strand winds
         # continuously through the same guide instead of being sliced.
@@ -234,7 +267,7 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
                 phase=2*math.pi*(5.2*t[i]+strand/3)
                 pts.append(p+(.028*H)*(a*math.cos(phase)+b*math.sin(phase)))
             taper=(.75+.25*np.sin(math.pi*t))*H
-            sweep(data,pts,.025*taper,.022*taper,radial=True)
+            sweep(data,pts,.038*taper,.028*taper,radial=True)
         mesh("braid_"+suffix,data,hair)
     # Independent nape locks, joined to actual rear scalp root.
     data=newdata()
@@ -298,7 +331,7 @@ def build(scene,head,neutral,views,polar,load,mask,blue,O,A,save):
     # explicitly distinguish this method from the retired hull scores.
     A["opposite_source_consistency"]={"method":"not an opaque intersection; actual assembled render is authoritative","unverified":True}
     A["rounded_cross_sections"]={"method":"continuous swept elliptical rings and scalp surface","source_projection_proxy_only":False}
-    A["p437_flow_contract"]={"visual_hull_used":False,"spatial_partition_used":False,"source_pixels_changed":False,"new_image_generation":False,"source_calibrated_final_head":True,"source_fiber_tile":str(texpath),"scalp_center":center.tolist(),"head_height":H,"observed_scalp_edge_samples":int(sum(edge_observed)),"independent_braid_strands_per_side":3,"limitations":["Depth and hidden scalp boundary are inferred.","A thin scalp underlayer is a coverage support, not finished hair fibers.","Bow relief is not independently calibrated from every view.","95% render and sampled collision gates remain unchanged."]}
+    A["p437_flow_contract"]={"visual_hull_used":False,"spatial_partition_used":False,"source_pixels_changed":False,"new_image_generation":False,"source_calibrated_final_head":True,"source_fiber_tile":str(texpath),"scalp_center":center.tolist(),"head_height":H,"observed_scalp_edge_samples":int(sum(edge_observed)),"measured_radial_profiles":profiles.tolist(),"revision":"P438","independent_braid_strands_per_side":3,"limitations":["Depth and hidden scalp boundary are inferred.","A thin scalp underlayer is a coverage support, not finished hair fibers.","Bow relief is not independently calibrated from every view.","95% render and sampled collision gates remain unchanged."]}
     assert len(parts)==11
     save()
     return parts,movable,names

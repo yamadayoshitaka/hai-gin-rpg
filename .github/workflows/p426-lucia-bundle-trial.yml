@@ -1,4 +1,4 @@
-name: P437 Lucia continuous flow groom trial (review only)
+name: P438 Lucia face surface and measured groom trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -13,6 +13,8 @@ on:
       - 'tools/face-reconstruction/p433_visibility_groom_patch.py'
       - 'tools/face-reconstruction/p437_flow_groom.py'
       - 'tools/face-reconstruction/p437_flow_patch.py'
+      - 'tools/face-reconstruction/p438_face_surface.py'
+      - 'tools/face-reconstruction/p438_patch.py'
       - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
@@ -92,6 +94,7 @@ jobs:
           python tools/face-reconstruction/p433_visibility_groom_patch.py
           python tools/face-reconstruction/p436_final_head_registration.py
           python tools/face-reconstruction/p437_flow_patch.py
+          python tools/face-reconstruction/p438_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Record non-release speech status
         run: |
@@ -106,7 +109,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p437-bundle-cells
+          name: p438-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -118,7 +121,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p437-blender-review
+          name: p438-blender-review
           path: |
             work/p417/
           if-no-files-found: ignore
