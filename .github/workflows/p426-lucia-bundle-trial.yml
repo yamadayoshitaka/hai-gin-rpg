@@ -1,4 +1,4 @@
-name: P430 Lucia isolated frontal width Blender trial (review only)
+name: P431 Lucia calibrated groom checkpoint trial (review only)
 on:
   workflow_dispatch:
   push:
@@ -9,9 +9,11 @@ on:
       - 'tools/face-reconstruction/p427_regression_patch.py'
       - 'tools/face-reconstruction/p428_calibration_patch.py'
       - 'tools/face-reconstruction/p429_front_width_patch.py'
+      - 'tools/face-reconstruction/p431_groom_calibration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: p426-lucia-bundle-trial
   cancel-in-progress: true
@@ -47,21 +49,42 @@ jobs:
           python -m venv "$RUNNER_TEMP/face-landmark"
           "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
           echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
-      - name: Retrieve pinned generic anatomy topology
+      - name: Restore P430 accepted head and face checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          name: p431-blender-review
+          run-id: 48041675102
+          github-token: ${{ github.token }}
+          path: work/p430-restore
+      - name: Verify restored source and accepted geometry, retain only required checkpoints
         run: |
-          mkdir -p work/p376-assets
-          curl -fLsS --retry 3 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj' -o work/p376-assets/makehuman_base.obj
-          curl -fLsS --retry 3 'https://raw.githubusercontent.com/google-ai-edge/mediapipe/22803c54d4a88d1da72a3081f5e2465c53765f26/mediapipe/modules/face_geometry/data/canonical_face_model.obj' -o work/p376-assets/canonical_face_model.obj
-          grep -q 'CC0' work/p376-assets/makehuman_base.obj
-      - name: Real Blender source fitting, UV and rendering
-        run: xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p392_anatomical_fit.py
-      - name: Face components and source-based closure regression
-        run: |
-          python tools/face-reconstruction/p423_green_pipeline.py face
-          xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p398_full_assembly.py
+          python - <<'PY'
+          import json,shutil,hashlib
+          from pathlib import Path
+          restore=Path("work/p430-restore")
+          for n in ("p379","p386"):
+              s=restore/n
+              assert s.is_dir(), str(s)
+              dest=Path("work")/n
+              dest.mkdir(exist_ok=True)
+              for p in s.iterdir():
+                  if p.suffix in (".json",".blend") and not p.name.endswith(".blend1"):
+                      shutil.copy2(p,dest/p.name)
+          a=json.loads(Path("work/p379/audit.json").read_text())
+          f=json.loads(Path("work/p386/audit.json").read_text())
+          src=hashlib.sha256(Path("work/p425/source.png").read_bytes()).hexdigest()
+          assert a["geometry_gate"] and a["p413_source_sha256"]==src
+          assert min(v["iou"] for v in a["actual_render_silhouettes"].values())>=.90
+          assert f["p415_source_contract"]["source_sha256"]==src and f["patch_assy"]["passed"]
+          assert f["stages"]["face_stage_review_complete"]=="done"
+          assert Path("work/p386/complete_candidate_INCOMPLETE.blend").is_file()
+          print("P431_RESTORE_OK",src)
+          PY
+          rm -rf work/p430-restore
       - name: Independent green-screen hair assembly and sway regression
         run: |
           python tools/face-reconstruction/p423_green_pipeline.py groom
+          python tools/face-reconstruction/p431_groom_calibration.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Record non-release speech status
         run: |
@@ -76,10 +99,12 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p430-bundle-cells
+          name: p431-bundle-cells
           path: |
-            work/p425/
-            work/p412/
+            work/p425/audit.json
+            work/p425/trial_gate.json
+            work/p412/audit.json
+            work/p412/split_review.jpg
           if-no-files-found: error
           retention-days: 7
       - name: Retain actual Blender checkpoints and reviews
@@ -88,8 +113,6 @@ jobs:
         with:
           name: p430-blender-review
           path: |
-            work/p379/
-            work/p386/
             work/p417/
           if-no-files-found: ignore
           retention-days: 7
