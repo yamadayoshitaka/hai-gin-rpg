@@ -60,13 +60,41 @@ jobs:
           python tools/face-reconstruction/p427_regression_patch.py
           python tools/face-reconstruction/p428_calibration_patch.py
           python tools/face-reconstruction/p429_front_width_patch.py
-      - name: Install actual Blender and isolated landmark recognition
+      - name: Restore cached Blender package downloads
+        id: blender-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/lucia-blender-debs
+          key: ubuntu-24.04-${{ runner.arch }}-lucia-blender-apt-v1
+      - name: Install Blender runtime from cache or bounded downloads
+        timeout-minutes: 10
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1
-          python -m venv "$RUNNER_TEMP/face-landmark"
-          "$RUNNER_TEMP/face-landmark/bin/pip" install --disable-pip-version-check "numpy<2" "mediapipe==0.10.21" pillow
-          echo "LANDMARK_PYTHON=$RUNNER_TEMP/face-landmark/bin/python" >> "$GITHUB_ENV"
+          set -euo pipefail
+          packages=(blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1)
+          cache="$HOME/.cache/lucia-blender-debs"
+          mkdir -p "$cache"
+          opts=(-o "Dir::Cache::archives=$cache/" -o Acquire::Retries=1 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 --no-install-recommends)
+          # Restore only the runtime needed by the existing-face review.
+          # No MediaPipe setup: all landmarks are restored from P430.
+          if ! sudo timeout 240 apt-get "${opts[@]}" -y --download-only install "${packages[@]}"; then
+            sudo timeout 100 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 update
+            sudo timeout 180 apt-get "${opts[@]}" -y --download-only install "${packages[@]}"
+          fi
+          # Preserve downloads independently of apt post-install cleanup.
+          sudo mkdir -p /var/cache/apt/archives
+          sudo find "$cache" -maxdepth 1 -name '*.deb' -exec cp -n {} /var/cache/apt/archives/ \;
+          sudo timeout 150 apt-get -y --no-install-recommends --no-download install "${packages[@]}"
+          sudo chown -R "$(id -u):$(id -g)" "$cache"
+          /usr/bin/blender --version
+          /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage, cv2; print('Blender runtime imports OK')"
+      - name: Save Blender downloads for subsequent reviews
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/lucia-blender-debs
+          key: ${{ steps.blender-cache.outputs.cache-primary-key }}
       - name: Restore P430 accepted head and face checkpoints
         uses: actions/download-artifact@v4
         with:
