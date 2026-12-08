@@ -12,182 +12,218 @@
       {
         "id": "hair_head_front",
         "row": 1,
-        "column": 1
+        "column": 1,
+        "number": 1
       },
       {
         "id": "hair_head_left_facing",
         "row": 1,
-        "column": 2
+        "column": 2,
+        "number": 2
       },
       {
         "id": "hair_head_right_facing",
         "row": 1,
-        "column": 3
+        "column": 3,
+        "number": 3
       },
       {
         "id": "hair_head_back",
         "row": 1,
-        "column": 4
+        "column": 4,
+        "number": 4
       },
       {
         "id": "hair_head_top",
         "row": 1,
-        "column": 5
+        "column": 5,
+        "number": 5
       },
       {
         "id": "hair_head_underside",
         "row": 1,
-        "column": 6
+        "column": 6,
+        "number": 6
       },
       {
         "id": "bald_front",
         "row": 2,
-        "column": 1
+        "column": 1,
+        "number": 7
       },
       {
         "id": "bald_left_facing",
         "row": 2,
-        "column": 2
+        "column": 2,
+        "number": 8
       },
       {
         "id": "bald_right_facing",
         "row": 2,
-        "column": 3
+        "column": 3,
+        "number": 9
       },
       {
         "id": "bald_back",
         "row": 2,
-        "column": 4
+        "column": 4,
+        "number": 10
       },
       {
         "id": "bald_top",
         "row": 2,
-        "column": 5
+        "column": 5,
+        "number": 11
       },
       {
         "id": "bald_underside",
         "row": 2,
-        "column": 6
+        "column": 6,
+        "number": 12
       },
       {
         "id": "groom_front",
         "row": 3,
-        "column": 1
+        "column": 1,
+        "number": 13
       },
       {
         "id": "groom_left_facing",
         "row": 3,
-        "column": 2
+        "column": 2,
+        "number": 14
       },
       {
         "id": "groom_right_facing",
         "row": 3,
-        "column": 3
+        "column": 3,
+        "number": 15
       },
       {
         "id": "groom_back",
         "row": 3,
-        "column": 4
+        "column": 4,
+        "number": 16
       },
       {
         "id": "groom_top",
         "row": 3,
-        "column": 5
+        "column": 5,
+        "number": 17
       },
       {
         "id": "groom_underside",
         "row": 3,
-        "column": 6
+        "column": 6,
+        "number": 18
       },
       {
         "id": "expression_neutral",
         "row": 4,
-        "column": 1
+        "column": 1,
+        "number": 19
       },
       {
         "id": "expression_joy",
         "row": 4,
-        "column": 2
+        "column": 2,
+        "number": 20
       },
       {
         "id": "expression_anger",
         "row": 4,
-        "column": 3
+        "column": 3,
+        "number": 21
       },
       {
         "id": "expression_sad",
         "row": 4,
-        "column": 4
+        "column": 4,
+        "number": 22
       },
       {
         "id": "expression_surprise",
         "row": 4,
-        "column": 5
+        "column": 5,
+        "number": 23
       },
       {
         "id": "expression_closed",
         "row": 4,
-        "column": 6
+        "column": 6,
+        "number": 24
       },
       {
         "id": "viseme_A",
         "row": 5,
-        "column": 1
+        "column": 1,
+        "number": 25
       },
       {
         "id": "viseme_I",
         "row": 5,
-        "column": 2
+        "column": 2,
+        "number": 26
       },
       {
         "id": "viseme_U",
         "row": 5,
-        "column": 3
+        "column": 3,
+        "number": 27
       },
       {
         "id": "viseme_E",
         "row": 5,
-        "column": 4
+        "column": 4,
+        "number": 28
       },
       {
         "id": "viseme_O",
         "row": 5,
-        "column": 5
+        "column": 5,
+        "number": 29
       },
       {
         "id": "viseme_M",
         "row": 5,
-        "column": 6
+        "column": 6,
+        "number": 30
       },
       {
         "id": "detail_eyes",
         "row": 6,
-        "column": 1
+        "column": 1,
+        "number": 31
       },
       {
         "id": "detail_nose",
         "row": 6,
-        "column": 2
+        "column": 2,
+        "number": 32
       },
       {
         "id": "detail_lips",
         "row": 6,
-        "column": 3
+        "column": 3,
+        "number": 33
       },
       {
         "id": "detail_ears",
         "row": 6,
-        "column": 4
+        "column": 4,
+        "number": 34
       },
       {
         "id": "detail_brow_lashes",
         "row": 6,
-        "column": 5
+        "column": 5,
+        "number": 35
       },
       {
         "id": "detail_ribbon_or_accessory",
         "row": 6,
-        "column": 6
+        "column": 6,
+        "number": 36
       }
     ]
   },
@@ -209,7 +245,65 @@
     ],
     "resampling_qualifies": false,
     "register_after_content_review": true,
-    "blender_before_gate": false
+    "blender_before_gate": false,
+    "phase1_prompt": "PROMPT_TEMPLATE.md",
+    "phase2_prompt": "ENHANCE_PROMPT.md",
+    "runbook": "RUNBOOK.md",
+    "enhance": {
+      "template_id": "chroma36-enhance-v1",
+      "mode": "enhance_cells",
+      "initial_mode": "generate_full_sheet",
+      "cell_numbering": "row-major 1-based",
+      "initial_ranges": [
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          33,
+          36
+        ]
+      ],
+      "content_lock": true,
+      "require_actual_edit_reference": true,
+      "require_unscaled_source_crops": true,
+      "require_approved_sheet_sha256": true,
+      "require_content_review": true,
+      "require_native_output_provenance": true,
+      "required_pass_count": 36,
+      "split_failed_range": true,
+      "resume": "first_missing_or_failed_cell",
+      "progress_manifest": "assets/face-jobs/<id>/chroma36/progress.json",
+      "registration_before_pass": false
+    }
   },
   "supplemental": [
     "left45",
