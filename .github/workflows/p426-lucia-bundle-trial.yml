@@ -1,4 +1,4 @@
-name: P440 Lucia dense face and native curve hair JPG preview
+name: P441 Lucia six-view scalp projection and curve-card hair preview
 on:
   workflow_dispatch:
   push:
@@ -20,6 +20,9 @@ on:
       - 'tools/face-reconstruction/p440_curve_groom.py'
       - 'tools/face-reconstruction/p440_preview.py'
       - 'tools/face-reconstruction/p440_patch.py'
+      - 'tools/face-reconstruction/p441_projection.py'
+      - 'tools/face-reconstruction/p441_card_groom.py'
+      - 'tools/face-reconstruction/p441_patch.py'
       - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
@@ -102,12 +105,13 @@ jobs:
           python tools/face-reconstruction/p438_patch.py
           python tools/face-reconstruction/p439_patch.py
           python tools/face-reconstruction/p440_patch.py
+          python tools/face-reconstruction/p441_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Keep exact native cells and 2048px transparent working images
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p440-bundle-cells
+          name: p441-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -119,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p440-blender-review
+          name: p441-blender-review
           path: |
             work/p417/p440_*.jpg
             work/p417/audit.json
