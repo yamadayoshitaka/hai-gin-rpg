@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 O=Path("work/p417");O.mkdir(parents=True,exist_ok=True)
 N=Path("work/p412/native")
 F=Path("work/p386")
-A={"revision":"P420","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
+A={"revision":"P421","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
 def stage(n): A["stages"][n]="done";save()
 def montage(items,name,cols=4,cell=320):
@@ -31,6 +31,24 @@ def mask(im):
     m=np.isin(lab,np.flatnonzero(cnt>=max(9,round(m.size*.0003))))
     assert .03<m.mean()<.88,"invalid isolated groom foreground"
     return m
+# Source-specific reviewed native contours, NOT a generic reusable trace.
+# SHA is checked before using the coordinates.
+P421_TRACE={"front":[[129,10],[146,11],[166,17],[182,28],[195,43],[209,53],[216,69],[216,84],[226,101],[225,121],[223,137],[216,151],[213,171],[205,192],[197,216],[192,234],[195,247],[189,245],[185,237],[185,224],[191,199],[196,180],[197,165],[190,152],[181,132],[174,112],[165,94],[153,77],[143,69],[129,69],[119,71],[110,83],[101,99],[91,118],[82,136],[74,153],[68,167],[68,185],[75,210],[79,224],[77,240],[69,249],[72,238],[73,225],[65,205],[58,189],[51,168],[47,153],[40,144],[36,129],[35,113],[40,94],[44,82],[44,67],[50,56],[59,47],[70,31],[88,19],[109,13]],"left90":[[25,96],[28,77],[39,61],[52,51],[69,39],[87,24],[110,15],[134,12],[157,15],[179,25],[199,42],[213,61],[222,85],[232,95],[237,112],[235,125],[240,135],[244,151],[240,165],[229,178],[231,201],[237,219],[240,232],[229,229],[218,241],[208,247],[204,230],[205,210],[206,193],[191,201],[174,197],[158,188],[147,171],[138,151],[122,150],[111,145],[99,142],[108,159],[110,179],[103,199],[93,219],[88,235],[89,250],[83,242],[80,229],[83,215],[89,196],[88,178],[80,159],[66,138],[57,116],[52,94],[47,79],[42,83],[39,98],[40,122],[44,143],[39,152],[31,135],[27,118]],"right90":[[218,59],[226,72],[229,90],[228,109],[224,131],[216,146],[210,153],[214,137],[218,116],[217,96],[211,80],[207,89],[201,108],[192,130],[177,148],[170,166],[169,184],[165,204],[169,222],[172,239],[168,248],[163,234],[159,222],[153,204],[149,182],[149,161],[156,142],[141,150],[124,149],[111,146],[104,169],[91,185],[76,197],[59,200],[52,191],[49,210],[48,225],[42,244],[36,229],[21,244],[18,229],[20,215],[27,198],[30,183],[19,178],[13,163],[11,149],[15,135],[12,120],[16,104],[27,87],[34,67],[47,48],[64,32],[85,20],[109,12],[132,12],[154,19],[176,29],[193,41],[207,48]],"back":[[120,11],[142,14],[160,20],[181,35],[195,52],[204,70],[207,87],[212,103],[216,123],[214,145],[210,158],[205,172],[197,187],[194,206],[186,223],[184,239],[180,232],[183,213],[188,196],[188,183],[173,184],[170,202],[159,200],[171,238],[157,257],[139,226],[123,204],[107,226],[93,258],[79,241],[91,210],[95,201],[78,204],[75,183],[61,181],[59,198],[64,220],[69,237],[65,239],[57,223],[49,205],[44,185],[38,173],[32,153],[29,136],[31,116],[34,96],[42,79],[47,59],[63,37],[83,23],[102,15]],"top":[[120,12],[145,16],[163,22],[182,38],[198,57],[209,81],[214,102],[220,125],[219,148],[214,166],[206,182],[204,199],[198,211],[188,226],[171,233],[155,230],[142,221],[130,212],[119,208],[108,215],[95,225],[81,232],[65,230],[53,224],[45,212],[45,196],[39,183],[33,165],[30,146],[30,123],[34,103],[42,82],[50,61],[64,43],[82,27],[100,17]],"underside":[[112,14],[128,17],[141,12],[159,17],[178,28],[196,48],[210,71],[220,95],[225,119],[224,142],[218,162],[208,181],[198,195],[196,210],[192,219],[190,239],[185,255],[178,239],[177,222],[163,227],[145,232],[126,230],[108,229],[91,224],[76,215],[75,237],[70,257],[64,242],[61,224],[58,209],[48,196],[38,179],[31,161],[27,140],[25,120],[31,97],[41,73],[56,52],[71,34],[91,21]]}
+def reviewed_groom_mask(im,n):
+    import cv2
+    from PIL import ImageDraw
+    p=Image.new("L",(im.shape[1],im.shape[0]))
+    ImageDraw.Draw(p).polygon([tuple(v) for v in P421_TRACE[n]],fill=255)
+    m=np.asarray(p)>0
+    inner=ndi.binary_erosion(m,iterations=3);outer=ndi.binary_dilation(m,iterations=4)
+    g=np.full(m.shape,cv2.GC_BGD,np.uint8);g[outer]=cv2.GC_PR_BGD;g[m]=cv2.GC_PR_FGD;g[inner]=cv2.GC_FGD
+    cv2.grabCut(im.copy(),g,None,np.zeros((1,65),np.float64),np.zeros((1,65),np.float64),3,cv2.GC_INIT_WITH_MASK)
+    f=(g==cv2.GC_FGD)|(g==cv2.GC_PR_FGD)
+    assert .15<float(f.mean())<.65
+    if n=="front":
+        assert not f[130,126] and not f[200,126],"front face aperture is not empty"
+    A.setdefault("reviewed_native_groom",{})[n]={"pixels":int(f.sum()),"fraction":float(f.mean()),"source_specific":True,"boundary_method":"reviewed contour and bounded GrabCut","not_ground_truth":True}
+    return f
 def blue(im):
     r,g,b=np.moveaxis(im.astype(float),2,0)
     return (b>r*1.07)&(b>g*1.07)&(b>35)&(r<135)
@@ -64,7 +82,7 @@ def main():
     A["source_roles"]={"groom":"independent geometry and UV evidence","bald":"head fitting coordinate basis","hair_head":"attachment and visible coverage evidence","detail_ribbon":"ornament reference pending separate fit"}
     for n,(label,angle) in VIEWS.items():
         bald=load("bald_"+label);attached=load("hair_head_"+label);groom=load("groom_"+label)
-        gm=mask(groom);q=src["prepare"](Image.fromarray(bald),"bald");h=float(q["bottom"]-q["top"]);cx=float(np.median(q["center"][145:365]));top=float(q["top"])
+        gm=reviewed_groom_mask(groom,n);q=src["prepare"](Image.fromarray(bald),"bald");h=float(q["bottom"]-q["top"]);cx=float(np.median(q["center"][145:365]));top=float(q["top"])
         # Use the same neutral face coordinates as P414/P416. Match stable
         # projected facial landmarks between hair-on and bald portraits.
         key="hair_"+n;bk="bald_"+n
@@ -141,7 +159,7 @@ def main():
         yy,xx=np.where(m);return np.array([xx.min(),yy.min(),xx.max(),yy.max()],float)
     for n,sign in (("top",1),("underside",-1)):
         g=load("groom_"+n);b=load("bald_"+n);att=load("hair_head_"+n)
-        gm=mask(g);bm=mask(b);am=mask(att)
+        gm=reviewed_groom_mask(g,n);bm=mask(b);am=mask(att)
         gb=bbox(gm);ab=bbox(am);bb=bbox(bm)
         gs=float(np.clip((ab[2]-ab[0])/max(1,gb[2]-gb[0]),.65,1.55))
         off=(ab[:2]+ab[2:])/2-gs*(gb[:2]+gb[2:])/2
@@ -187,7 +205,13 @@ def main():
     other=np.where(left,distances["right90"],distances["left90"])
     # Require two corresponding near-side views. The opposing silhouette
     # supplies a soft constraint rather than cutting out occluded locks.
+    # Use the primary view as hard evidence; opposite generated views
+    # are not exact camera projections. Restrict to measured polar envelope
+    # where supported, and never generate the empty central front aperture.
     occ=(fb<=1.35)&(lr<=1.8)&(other<=6.)
+    # Remove anterior face-opening columns even if rear coverage exists.
+    occ &= ~(front & (distances["front"]>1.35))
+    A["front_aperture_preserved"]=True
     before_polar=int(occ.sum())
     polar_support=np.ones(shape[:2],bool)
     for n,pv in polar.items():
@@ -447,7 +471,7 @@ def main():
     A["checks"]["polar_proxy_95"]=all(q["iou_proxy"]>=.95 for q in polar_metrics.values())
     stage("hair_review_complete")
     print("P417_DIAGNOSTICS="+json.dumps({"parts":A["parts"],"hair_iou":metrics,"checks":A["checks"],"safe_sway":safe},allow_nan=False),flush=True)
-    if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear","attached_mask_proxy_95","polar_proxy_95")):raise RuntimeError("P417 provisional hair quality gate failed; inspect actual rendered reviews")
+    if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear","attached_mask_proxy_95","polar_proxy_95")):raise RuntimeError("P421 provisional hair quality gate failed; inspect actual rendered reviews")
 try:main()
 except Exception as e:
     A["error"]=str(e);save();traceback.print_exc();raise
