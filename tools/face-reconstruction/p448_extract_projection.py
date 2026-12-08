@@ -236,6 +236,60 @@ def run(scene,skin,ref,tree,p,no,maps,combined,sources,O,A,montage,save):
         montage(pics,"p448_projection_comparison.jpg",cols=3,cell=640)
         montage(hairpics,"p448_hair_only_review.jpg",cols=3,cell=640)
         montage(overlays,"p448_overlap_review.jpg",cols=3,cell=640)
+        # P448 textured review: use actual skin/eye/lip/ear materials with
+        # original UVs and the unchanged extracted hair vertex-color shaders.
+        # Workbench cannot display both modes at once. Render actual
+        # materials in Eevee; no geometry, UV, skin or hair edit.
+        face_objects=[o for o in old if o.type=="MESH" and
+                      (o==skin or o.name.startswith("Character_")) and
+                      not o.name.startswith("Character_hair_")]
+        assert skin in face_objects and skin.data.uv_layers.active is not None
+        texture_nodes=[n.image.name for mat in skin.data.materials if mat and mat.use_nodes
+                       for n in mat.node_tree.nodes if n.type=="TEX_IMAGE" and n.image]
+        assert texture_nodes,"skin has no image texture"
+        saved_lights=[(o,o.hide_render) for o in scene.objects if o.type=="LIGHT"]
+        for o,_ in saved_lights:o.hide_render=True
+        lights=[]
+        for name,power,size in (("key",160.,2.0),("fill",85.,2.5),("rim",65.,2.0)):
+            ld=bpy.data.lights.new("P448 review "+name,"AREA")
+            ld.energy=power;ld.shape="DISK";ld.size=size
+            lo=bpy.data.objects.new(ld.name,ld);scene.collection.objects.link(lo);lights.append(lo)
+        world=scene.world
+        original_world=world
+        review_world=bpy.data.worlds.new("P448 material review world")
+        review_world.use_nodes=True
+        review_world.node_tree.nodes.get("Background").inputs["Color"].default_value=(.18,.18,.18,1)
+        review_world.node_tree.nodes.get("Background").inputs["Strength"].default_value=.5
+        scene.world=review_world
+        try:
+            try:scene.render.engine="BLENDER_EEVEE_NEXT"
+            except (TypeError,ValueError):scene.render.engine="BLENDER_EEVEE"
+            if hasattr(scene,"eevee") and hasattr(scene.eevee,"taa_render_samples"):
+                scene.eevee.taa_render_samples=16
+            scene.render.film_transparent=False
+            scene.view_settings.view_transform="Standard"
+            for o in old:o.hide_render=o not in face_objects+parts
+            textured=[]
+            for n in order:
+                d=Vector(tuple(sources[n][2]));cam.location=c+d*3
+                cam.rotation_euler=((0,0,0) if d.z>0 else (math.pi,0,0)) if abs(d.z)>.99 else (-d).to_track_quat("-Z","Y").to_euler()
+                rot=cam.rotation_euler.to_matrix()
+                for light,offset in zip(lights,((-1.0,1.25,1.8),(1.3,.35,1.6),(.2,1.3,-1.5))):
+                    light.location=c+rot@Vector(offset)
+                    light.rotation_euler=(c-light.location).to_track_quat("-Z","Y").to_euler()
+                path=O/("p448_textured_"+n+".jpg")
+                scene.render.filepath=str(path.resolve());bpy.ops.render.render(write_still=True)
+                textured.append((Image.open(path).convert("RGB").copy(),n+" actual skin + extracted hair"))
+            montage(textured,"p448_textured_assembly_review.jpg",cols=3,cell=768)
+            A["p448_textured_review"]={"engine":scene.render.engine,"skin_image_textures":texture_nodes,
+                "face_objects":[o.name for o in face_objects],"hair_objects":len(parts),
+                "hair_geometry_unchanged":True,"face_geometry_unchanged":True,"views":list(order)}
+            save()
+        finally:
+            scene.world=original_world
+            for o,h in saved_lights:o.hide_render=h
+            for o in lights:bpy.data.objects.remove(o,do_unlink=True)
+
         A["p448"]={"method":"copy actual P443 selected scalp faces, connected anatomical patches, native Solidify, source-supported free tip cards","selected_source_faces":selected,"extracted_parts":records,"free_tips":extra,"rejected_tip_candidates":rejected,"six_view_metrics":metrics,"target_iou":.95,"all_six_pass":all(q["visible_hair_mask_iou"]>=.95 for q in metrics.values()),"individual_strand_segmentation_verified":False,"hidden_depth_inferred":True,"releaseApproved":False,"no_new_parametric_groom":True}
         save()
         print("P448_REVIEW="+json.dumps(A["p448"]),flush=True)
