@@ -220,7 +220,7 @@ def build(scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O
     # using contour-based strip geometry (rather than four-corner grid cells).
     me.calc_loop_triangles()
     tri=np.array([tuple(t.vertices) for t in me.loop_triangles],int)
-    free_report=[]
+    free_report=[];free_materials={}
     for n in ("front","left90","right90","back"):
         v,d,m,rgb,pol=sources[n];x,y=coords(v,vv,False);xy=np.rint(np.column_stack((x,y))).astype(np.int32)
         cover=np.zeros(m.shape,np.uint8)
@@ -282,12 +282,31 @@ def build(scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O
             for f in fm.polygons:
                 f.use_smooth=True
                 for li in f.loop_indices:fu.data[li].uv=tex[fm.loops[li].vertex_index]
-            fm.materials.append(rgbmat("p453_free_"+n+"_"+str(j),rgb,m))
+            if n not in free_materials:free_materials[n]=rgbmat("p453_free_"+n,rgb,m)
+            fm.materials.append(free_materials[n])
             mod=fo.modifiers.new("Fine hair wall","SOLIDIFY");mod.thickness=.0014*H;mod.offset=0
             parts.append(fo);records.append({"object":name,"source":n,"region":"free_contour_strip","faces":len(fs),"uv_preserved":True})
             free_report.append({"source":n,"faces":len(fs),"rows":len(st)})
     # Existing accessory detector is optional; no ribbon required for other
     # hairstyles. The accessory itself is not fused into the hair surface.
-    if bow.any():add_card("back",bow,raw,False,True)
-    A["p453_contour"]={"source_views":report,"root_xyz":roots.tolist(),"root_line_inferred":True,"grid":dims.tolist(),"whole_surface_faces":len(me.polygons),"source_supported_faces":int(validbest.sum()),"surface_clearance_adjustments":adjusted,"fine_cards":free_report,"head_faces_copied":0,"smooth_before_tessellation":True,"full_strand_segmentation_done":False,"fps_verified":False,"hidden_depth_inferred":True}
+    accessory_attached=0
+    if bow.any():
+        before=len(parts);add_card("back",bow,raw,False,True)
+        # Fit accessory attachment against the reconstructed hair rather than
+        # the farthest silhouette envelope of a different view.
+        hull=BVHTree.FromPolygons([Vector(p) for p in vv],[tuple(f.vertices) for f in me.polygons])
+        new=parts[before:]
+        if new:
+            points=np.array([tuple(v.co) for a in new for v in a.data.vertices])
+            c=np.median(points,axis=0)
+            hit,no,_,_=hull.ray_cast(Vector(c+np.array([0,2*H,0])),Vector((0,-1,0)),4*H)
+            if hit is None:
+                hit,no,_,_=tree.ray_cast(Vector(c+np.array([0,2*H,0])),Vector((0,-1,0)),4*H)
+            if hit is not None:
+                shift=float(np.clip(hit.y+.006*H-c[1],-.12*H,.12*H))
+                for a in new:
+                    for v in a.data.vertices:v.co.y+=shift
+                    a.data.update()
+                    accessory_attached+=1
+    A["p453_contour"]={"source_views":report,"root_xyz":roots.tolist(),"root_line_inferred":True,"grid":dims.tolist(),"whole_surface_faces":len(me.polygons),"source_supported_faces":int(validbest.sum()),"surface_clearance_adjustments":adjusted,"fine_cards":free_report,"accessory_parts_depth_adjusted":accessory_attached,"head_faces_copied":0,"smooth_before_tessellation":True,"full_strand_segmentation_done":False,"fps_verified":False,"hidden_depth_inferred":True}
     save();print("P453_CONTOUR", {k:v for k,v in A["p453_contour"].items() if k!="root_xyz"},flush=True)
