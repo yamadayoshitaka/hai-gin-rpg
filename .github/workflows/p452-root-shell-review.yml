@@ -154,7 +154,7 @@ jobs:
           assert s.count(a)==1
           s=s.replace(a,'    p451["regress"](scene,parts,faces,tree,H,sources,original_sources,bow,render,white,black,O,A,montage)\n    save()\n'+a)
           s=s.replace('p450_', 'p452_')
-          s=s.replace('    save();print("P449_REVIEW="','    A["p452_mesh_cost"]={"objects":len(parts),"base_vertices":sum(len(o.data.vertices) for o in parts),"base_faces":sum(len(o.data.polygons) for o in parts),"subdivision_levels_added":0,"runtime_fps_verified":False}\n    save();print("P449_REVIEW="')
+          s=s.replace('        save();print("P449_REVIEW="','        A["p452_mesh_cost"]={"objects":len(parts),"base_vertices":sum(len(o.data.vertices) for o in parts),"base_faces":sum(len(o.data.polygons) for o in parts),"subdivision_levels_added":0,"runtime_fps_verified":False}\n        save();print("P449_REVIEW="')
           p.write_text(s)
           py_compile.compile(str(p),doraise=True)
           py_compile.compile('tools/face-reconstruction/p451_hair_regression.py',doraise=True)
