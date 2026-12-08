@@ -1,0 +1,230 @@
+{
+  "template_id": "chroma36-v1",
+  "scope": "all_character_and_npc",
+  "reference_image": "reference.webp",
+  "reference_blob_sha": "abfc25a42f73baccae8ab62290f05dbb715b9bdf",
+  "reference_sha256": "b8171c9c124d863c67edc099324eab6894d349de52060e6e946d9f4f60191e16",
+  "reference_role": "layout and rendering style only; do not transfer Lucia identity, hair, eyes, or accessory",
+  "grid": {
+    "rows": 6,
+    "columns": 6,
+    "cells": [
+      {
+        "id": "hair_head_front",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "hair_head_left_facing",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "hair_head_right_facing",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "hair_head_back",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "hair_head_top",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "hair_head_underside",
+        "row": 1,
+        "column": 6
+      },
+      {
+        "id": "bald_front",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "bald_left_facing",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "bald_right_facing",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "bald_back",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "bald_top",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "id": "bald_underside",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "id": "groom_front",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "groom_left_facing",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "groom_right_facing",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "id": "groom_back",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "id": "groom_top",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "id": "groom_underside",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "id": "expression_neutral",
+        "row": 4,
+        "column": 1
+      },
+      {
+        "id": "expression_joy",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "id": "expression_anger",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "id": "expression_sad",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "id": "expression_surprise",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "id": "expression_closed",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "id": "viseme_A",
+        "row": 5,
+        "column": 1
+      },
+      {
+        "id": "viseme_I",
+        "row": 5,
+        "column": 2
+      },
+      {
+        "id": "viseme_U",
+        "row": 5,
+        "column": 3
+      },
+      {
+        "id": "viseme_E",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "id": "viseme_O",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "id": "viseme_M",
+        "row": 5,
+        "column": 6
+      },
+      {
+        "id": "detail_eyes",
+        "row": 6,
+        "column": 1
+      },
+      {
+        "id": "detail_nose",
+        "row": 6,
+        "column": 2
+      },
+      {
+        "id": "detail_lips",
+        "row": 6,
+        "column": 3
+      },
+      {
+        "id": "detail_ears",
+        "row": 6,
+        "column": 4
+      },
+      {
+        "id": "detail_brow_lashes",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "id": "detail_ribbon_or_accessory",
+        "row": 6,
+        "column": 6
+      }
+    ]
+  },
+  "variables": {
+    "character_id": "required",
+    "character_approved_reference": "required",
+    "character_traits": "from approved reference/profile",
+    "background": "default #00FF00; replace with non-conflicting flat color if needed",
+    "accessory": "character-specific, absent only if appropriate; no invented ribbon"
+  },
+  "generation": {
+    "phase1": "low-resolution integrated sheet matching layout; establish identity and cross-view consistency; freeze hash",
+    "phase2": "reference-locked enhancement of exact approved sheet, no redesign; if full-sheet output too small, edit source crops/groups",
+    "native_min_short_edge": 512,
+    "native_preferred_short_edge": 1024,
+    "full_sheet_preferred_excluding_gutters": [
+      6144,
+      6144
+    ],
+    "resampling_qualifies": false,
+    "register_after_content_review": true,
+    "blender_before_gate": false
+  },
+  "supplemental": [
+    "left45",
+    "right45",
+    "fun_expression",
+    "side_open_mouth",
+    "oral_internal",
+    "additional expression strength/frames where needed"
+  ],
+  "release": {
+    "require_actual_audio_alignment": true,
+    "require_closed_mouth": true,
+    "require_hair_collision_regression": true,
+    "require_full_quality_gate": true,
+    "delta_deploy_after_pass_only": true,
+    "schedule": false
+  }
+}
