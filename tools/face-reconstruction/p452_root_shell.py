@@ -37,12 +37,20 @@ def build(scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O
         hit=sample(v,ndi.binary_dilation(m,iterations=2),surface.reshape(-1,3),pol).reshape(rad.shape)
         support+=hit*facing;weight+=facing
     support/=np.maximum(weight,1e-8)
+    ear_points=[]
+    for vg in skin.vertex_groups:
+        if "ear" in vg.name.lower():
+            ear_points.extend(tuple(skin.matrix_world@p.co) for p in skin.data.vertices if any(g.group==vg.index and g.weight>.5 for g in p.groups))
+    ear_points=np.array(ear_points,float)
+    ear_top=float(np.quantile(ear_points[:,2],.88)) if len(ear_points) else z0+.60*H
+    ear_top=float(np.clip(ear_top,z0+.48*H,z0+.75*H))
     limit=[];root_evidence=[]
     for i,a in enumerate(az):
         # Front high, ear around sides, nape lower; derive actual height
         # from mesh z range and image support, with conservative bounds.
         front=max(0.,float(ca[i]));rear=max(0.,float(-ca[i]))
         floor=z0+H*(.59+.13*front-.13*rear)
+        floor=max(floor,ear_top*(abs(sa[i])**4)+floor*(1-abs(sa[i])**4)+.008*H*abs(sa[i])**4)
         allowed=np.flatnonzero(surface[i,:,2]>=floor)
         end=int(allowed[-1]) if len(allowed) else 50
         hit=np.flatnonzero((support[i]>.47)&(np.arange(len(ph))<=end))
@@ -98,7 +106,12 @@ def build(scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O
     names=[n for n in sources if n!="underside"]
     for n in names:
         v,sd,m,rgb,pol=sources[n]
-        me.materials.append(rgbmat("p452_root_"+n,rgb,m))
+        # Opaque continuous root shell, unlike transparent free cards.
+        mat=rgbmat("p452_root_"+n,rgb,m)
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        for link in list(bs.inputs["Alpha"].links):mat.node_tree.links.remove(link)
+        bs.inputs["Alpha"].default_value=1.
+        me.materials.append(mat)
     centers=np.array([tuple(f.center) for f in me.polygons])
     normals=np.array([tuple(f.normal) for f in me.polygons])
     best=np.full(len(fixed),-1e6);owner=np.zeros(len(fixed),int)
@@ -146,6 +159,6 @@ def build(scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O
         previews.append((pic,n+" inferred root line"))
     if bow.any():add_card("back",bow,raw,False,True)
     montage(previews,"p452_root_line_review.jpg",cols=2,cell=640)
-    A["p452_root"]={"method":"anatomical root from evaluated bald mesh and registered masks; continuous radial outer shell before free parts","root_vertices":len(roots),"root_xyz":roots.tolist(),"root_support_mean":float(np.mean(root_evidence)),"root_line_inferred":True,"shell_vertices":len(verts),"shell_faces":len(fixed),"thickness_min":float(thick.min()),"thickness_max":float(thick.max()),"source_supported_faces":int(supported.sum()),"head_faces_copied":0,"full_strand_segmentation_done":False,"smooth_normals":True,"subdivision_modifier_used":False}
+    A["p452_root"]={"method":"anatomical root from evaluated bald mesh and registered masks; continuous radial outer shell before free parts","root_vertices":len(roots),"root_xyz":roots.tolist(),"root_support_mean":float(np.mean(root_evidence)),"root_line_inferred":True,"ear_group_samples":len(ear_points),"ear_top_world":ear_top,"shell_vertices":len(verts),"shell_faces":len(fixed),"thickness_min":float(thick.min()),"thickness_max":float(thick.max()),"source_supported_faces":int(supported.sum()),"head_faces_copied":0,"full_strand_segmentation_done":False,"smooth_normals":True,"subdivision_modifier_used":False,"opaque_shell_edge_rgb_extrapolation":True,"unsupported_texture_faces":int((~supported).sum())}
     save()
     print("P452_ROOT", {k:v for k,v in A["p452_root"].items() if k!="root_xyz"},flush=True)
