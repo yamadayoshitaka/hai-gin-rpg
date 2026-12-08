@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "character": "lucia",
+  "stage": "source_preflight",
+  "status": "regeneration_required",
+  "source_kind": "chatgpt_images_candidate",
+  "candidate_path": "assets/face-jobs/lucia/recognition-v1/candidate.png",
+  "candidate_uploaded": false,
+  "sha256": "cfd8ad92f20901d6b54f4129aff055078373fa6d6567e478a6c327aa1056622e",
+  "native_size": [
+    1266,
+    1242
+  ],
+  "grid": [
+    6,
+    6
+  ],
+  "nominal_cell_size": [
+    211,
+    207
+  ],
+  "native_min_short_side": 512,
+  "quality_pass": false,
+  "releaseApproved": false,
+  "checks": {
+    "native_resolution": "FAIL",
+    "identity_against_original": "UNVERIFIED",
+    "camera_alignment": "UNVERIFIED",
+    "part_masks": "UNVERIFIED",
+    "legacy_adapter": "UNIMPLEMENTED"
+  },
+  "next": {
+    "stage": "chatgpt_regenerate",
+    "preserve_existing_original": true,
+    "minimum_grid_size": [
+      3072,
+      3072
+    ],
+    "preferred_cell_size": 1024,
+    "alternative": "Generate separate smaller groups at native >=512px per view, then combine as a lossless input atlas; do not upscale to satisfy native resolution.",
+    "required": "Six cardinal views with hair, six bald views, six hair-only views, oblique views and hair bundles, expressions, visemes, facial details; keep the identity of original source.webp.",
+    "paid_api_calls": 0
+  },
+  "notes": "Image bytes not uploaded; measurements obtained from actual chat image. No Blender model generation or deployment authorized by this checkpoint."
+}
