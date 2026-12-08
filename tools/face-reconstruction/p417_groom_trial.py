@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 O=Path("work/p417");O.mkdir(parents=True,exist_ok=True)
 N=Path("work/p412/native")
 F=Path("work/p386")
-A={"revision":"P417","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
+A={"revision":"P419","status":"failure","releaseApproved":False,"quality_pass":False,"target_iou":.95,"stages":{},"parts":{}}
 def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
 def stage(n): A["stages"][n]="done";save()
 def montage(items,name,cols=4,cell=320):
@@ -121,22 +121,41 @@ def main():
         im=load("groom_"+n);m=mask(im);Image.fromarray(np.uint8(m)*255).save(O/(n+"_native_mask.png"));pics.append((Image.fromarray(im),n+" preserved observation"))
     montage(pics,"hair_registration_review.jpg");stage("source_registration")
     A["top_bottom_fit"]="native images retained; calibrated polar registration pending"
-    # Four horizontal views determine the candidate volume. Use actual
-    # bald coordinate calibration and a limited one-pixel tolerance.
+    # Opposing views of a hollow hairstyle are visibility observations,
+    # not identical opaque full-object silhouettes. A rear braid must not
+    # be removed because the front has an empty face opening.
     step=.006
     xs=np.arange(-.43,.431,step);ys=np.arange(-.50,.601,step);zs=np.arange(-.075,1.211,step)
     X,Y,Z=np.meshgrid(xs,ys,zs,indexing="ij",sparse=True)
-    occ=np.ones((len(xs),len(ys),len(zs)),bool)
-    for v in views.values():
-        px=np.broadcast_to(v["cx"]+v["h"]*(X*v["axis"][0]+Y*v["axis"][1]),occ.shape)
-        py=np.broadcast_to(v["top"]+(1-Z)*v["h"],occ.shape)
-        dist=ndi.map_coordinates(v["distance"],[py,px],order=1,mode="constant",cval=100.)
-        occ&=dist<=1.5
+    shape=(len(xs),len(ys),len(zs))
+    distances={}
+    for n,v in views.items():
+        px=np.broadcast_to(v["cx"]+v["h"]*(X*v["axis"][0]+Y*v["axis"][1]),shape)
+        py=np.broadcast_to(v["top"]+(1-Z)*v["h"],shape)
+        distances[n]=ndi.map_coordinates(v["distance"],[py,px],order=1,mode="constant",cval=100.).astype(np.float32)
+    # Estimate the near/far dividing plane from the measured scalp by
+    # height, rather than a fixed front/back split for every head.
+    mids=[]
+    for z0 in zs:
+        sample=head[abs(head[:,2]-z0)<.035,1]
+        mids.append(float((np.quantile(sample,.05)+np.quantile(sample,.95))/2) if len(sample)>20 else np.nan)
+    mids=np.array(mids);valid=np.isfinite(mids);assert valid.sum()>5
+    mids=ndi.gaussian_filter1d(np.interp(zs,zs[valid],mids[valid]),2)
+    front=Y<=mids[None,None,:]
+    left=X>=0
+    fb=np.where(front,distances["front"],distances["back"])
+    lr=np.where(left,distances["left90"],distances["right90"])
+    other=np.where(left,distances["right90"],distances["left90"])
+    # Require two corresponding near-side views. The opposing silhouette
+    # supplies a soft constraint rather than cutting out occluded locks.
+    occ=(fb<=1.35)&(lr<=1.8)&(other<=6.)
+    del distances,fb,lr,other
+    A["visibility_hull"]={"method":"near hemisphere front/back and lateral intersection; bounded opposite lateral tolerance","independent_depth_inferred":True,"near_view_tolerance_native_px":[1.35,1.8],"opposite_lateral_tolerance_native_px":6.}
     idx=np.argwhere(occ);assert len(idx)>200,"insufficient four-view groom hull"
     points=np.column_stack((xs[idx[:,0]],ys[idx[:,1]],zs[idx[:,2]]))
     # Remove genuine skin volume; keep narrow root attachment only.
     clearance=np.array([signed(neutral,p) for p in points])
-    keep=clearance>=.001
+    keep=clearance>=.003
     occ[:]=False;idx=idx[keep];occ[tuple(idx.T)]=True
     lab,_=ndi.label(occ);counts=np.bincount(lab.ravel());counts[0]=0
     occ=np.isin(lab,np.flatnonzero(counts>=25));assert occ.sum()>200
@@ -192,7 +211,7 @@ def main():
             hit,normal,_,_=neutral.find_nearest(Vector(co))
             if hit is not None:
                 d=float((Vector(co)-hit).dot(normal))
-                if d<.0008:vv[j]=np.array(hit+normal*.0008);moved+=1
+                if d<.0025:vv[j]=np.array(hit+normal*.0025);moved+=1
         mesh=bpy.data.meshes.new("Hair_"+name);mesh.from_pydata(vv.tolist(),[],ff.tolist());mesh.update()
         ob=bpy.data.objects.new("Character_hair_"+name,mesh);scene.collection.objects.link(ob);mesh.materials.append(mat)
         bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
@@ -224,6 +243,8 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str((O/(name+".blend")).resolve()),copy=True,compress=True)
         bpy.ops.export_scene.gltf(filepath=str((O/(name+".glb")).resolve()),export_format="GLB",use_selection=True,export_morph=True,export_animations=True)
     export("hair_assembly_INCOMPLETE")
+    # Static geometry stage is retained independently from motion.
+    stage("static_candidate_exported")
     rigmod=runpy.run_path("tools/face-reconstruction/p398_volume.py")
     rig,chains=rigmod["rig"](parts,movable,scene);assert chains,"no movable locks with bone chains"
     frames=json.loads((F/"frames.json").read_text());clips=frames["clips"]
@@ -253,11 +274,41 @@ def main():
                 worst=max(worst,count);trials.append({"frame":f,"direction":sign,"penetration_samples":int(count),"tested":tested,"minimum_signed_distance":min_d})
         return worst,trials
     safe=0.;motion=[];neutral_worst,neutral_checks=check(0.,False)
-    for amp in (.035,.018,.008):
-        worst,checks=check(amp,False);motion.append({"amplitude":amp,"worst_penetration_samples":worst,"checks":checks})
-        if worst==0:safe=amp;break
-    worst,checks=check(safe,True)
-    if worst:safe=0.
+    # Correct neutral and expression contacts before amplitude search.
+    # Use the evaluated skin for each pose, but do not push vertices
+    # beyond a bounded displacement or claim continuous clearance.
+    trees=[]
+    for f in base_frames:
+        scene.frame_set(f);bpy.context.view_layer.update();trees.append((f,tree_for([skin],True)))
+    scene.frame_set(1)
+    corrections={}
+    for ob in parts:
+        initial=np.array([tuple(v.co) for v in ob.data.vertices])
+        changed=0;remaining=0
+        for v in ob.data.vertices:
+            p0=np.array(v.co);p=p0.copy()
+            if signed(neutral,p)>.035:continue
+            for _ in range(2):
+                for f,tr in trees:
+                    hit,n,_,d=tr.find_nearest(Vector(p))
+                    if hit is None:continue
+                    gap=float((Vector(p)-hit).dot(n))
+                    if gap<.003:
+                        q=np.array(hit+n*.003);delta=q-p0
+                        p=p0+delta*min(1.,.015/max(1e-8,np.linalg.norm(delta)))
+            if np.linalg.norm(p-p0)>1e-7:v.co=Vector(p);changed+=1
+            if any(signed(tr,p)<-.0015 for _,tr in trees):remaining+=1
+        ob.data.update();corrections[ob.name]={"adjusted_vertices":changed,"remaining_near_vertex_contacts":remaining,"max_displacement":float(np.max(np.linalg.norm(np.array([tuple(v.co) for v in ob.data.vertices])-initial,axis=1)))}
+    A["contact_correction"]=corrections;save()
+    zero_worst,zero_checks=check(0.,True)
+    # Evaluate actual nonzero candidate motion over all sampled peaks,
+    # retry smaller amplitude if one combined pose fails.
+    worst,checks=zero_worst,zero_checks
+    if zero_worst==0:
+        for amp in (.035,.018,.008,.004):
+            w,c=check(amp,True);motion.append({"amplitude":amp,"worst_penetration_samples":w,"checks":c})
+            if w==0:safe=amp;worst,checks=w,c;break
+    A["static_pose_clearance"]={"before_neutral":neutral_worst,"after_all_pose_peaks":zero_worst,"checks":zero_checks}
     for b in rig.pose.bones:b.rotation_euler=(0,0,0)
     rig["safe_sway_amplitude_proxy"]=safe
     A["motion"]={"chains":len(chains),"neutral_penetration_samples":neutral_worst,"candidate_trials":motion,"evaluated_pose_peak_checks":checks,"safe_sway_amplitude_proxy":safe,"continuous_collision_verified":False,"all_pose_peak_samples_clear":worst==0}
@@ -278,34 +329,48 @@ def main():
     # registered observed horizontal silhouettes, not fabricated obliques.
     cam=scene.camera;scene.render.engine="BLENDER_WORKBENCH";scene.render.resolution_x=scene.render.resolution_y=512;scene.render.resolution_percentage=100
     scene.display.shading.background_type="WORLD";scene.display.shading.show_shadows=False;scene.display.shading.show_cavity=False;scene.display.shading.show_specular_highlight=False
-    def render(name,a,e=0,flat=False):
+    def render(name,a,e=0,flat=False,mask_material=False):
         c=Vector((0,0,.55));aa,ee=math.radians(a),math.radians(e)
         cam.location=c+Vector((math.sin(aa)*math.cos(ee),-math.cos(aa)*math.cos(ee),math.sin(ee)))*3
         cam.rotation_euler=(c-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.type="ORTHO";cam.data.ortho_scale=1.40
-        scene.display.shading.light="FLAT" if flat else "STUDIO";scene.display.shading.color_type="SINGLE" if flat else "TEXTURE"
+        scene.display.shading.light="FLAT" if flat else "STUDIO";scene.display.shading.color_type="MATERIAL" if mask_material else ("SINGLE" if flat else "TEXTURE")
         scene.display.shading.single_color=(1.,1.,1.);scene.world.color=(0,0,0) if flat else (.13,.13,.13)
         scene.view_settings.view_transform="Standard";scene.render.image_settings.file_format="PNG" if flat else "JPEG";scene.render.image_settings.quality=94
         scene.render.filepath=str((O/name).resolve());bpy.ops.render.render(write_still=True);return Image.open(O/name).copy()
     pics=[];metrics={};diags=[]
     others=[o for o in scene.objects if o.type=="MESH" and o not in parts]
     hidden={o:o.hide_render for o in others}
+    # Measure both isolated geometry and visible hair in the assembled
+    # model. Black face occludes rear locks in front, as in the source.
+    white=bpy.data.materials.new("P419 audit white");white.diffuse_color=(1,1,1,1)
+    black=bpy.data.materials.new("P419 audit black");black.diffuse_color=(0,0,0,1)
     for n,v in views.items():
         pics.append((render("assembled_"+n+".jpg",v["a"]),n+" assembly"))
         for ob in others:ob.hide_render=True
-        try:got=np.asarray(render("hair_mask_"+n+".png",v["a"],flat=True).convert("RGB")).max(axis=2)>127
+        try:isolated=np.asarray(render("hair_isolated_mask_"+n+".png",v["a"],flat=True).convert("RGB")).max(axis=2)>127
         finally:
             for ob,state in hidden.items():ob.hide_render=state
+        original={ob:list(ob.data.materials) for ob in parts+others}
+        try:
+            for ob,ms in original.items():
+                for j in range(len(ms)):ob.data.materials[j]=white if ob in parts else black
+            got=np.asarray(render("hair_mask_"+n+".png",v["a"],flat=True,mask_material=True).convert("RGB")).max(axis=2)>127
+        finally:
+            for ob,ms in original.items():
+                for j,m in enumerate(ms):ob.data.materials[j]=m
         k=1.40*v["h"]/512;tr=(k,0,v["cx"]-k*256,0,k,v["top"]+(1-.55)*v["h"]-k*256)
         expected=np.asarray(Image.fromarray(np.uint8(v["mask"])*255).transform((512,512),Image.Transform.AFFINE,tr,Image.Resampling.NEAREST))>127
         iou=float((got&expected).sum()/max(1,(got|expected).sum()))
         diag=np.zeros((512,512,3),np.uint8);diag[got&expected]=[185,185,185];diag[expected&~got]=[255,65,65];diag[got&~expected]=[65,155,255]
-        diags.append((Image.fromarray(diag),n+" IoU %.1f%%"%(100*iou)));metrics[n]={"iou":iou,"registered_reference_proxy":True}
+        diags.append((Image.fromarray(diag),n+" IoU %.1f%%"%(100*iou)));metrics[n]={"iou":iou,"isolated_iou":float((isolated&expected).sum()/max(1,(isolated|expected).sum())),"registered_reference_proxy":True,"assembled_visible_hair":True}
     for n,a,e in (("left45",45,0),("right45",315,0),("top",0,89),("under",0,-89)):
         pics.append((render("assembled_"+n+".jpg",a,e),n+" uncalibrated view"))
     montage(pics,"hair_assembly_review.jpg");montage(diags,"hair_overlap_review.jpg")
     A["rendered_hair_iou"]=metrics
     scene.frame_set(1);export("complete_candidate_INCOMPLETE")
     A["status"]="review_only";A["checks"]={"four_horizontal_hair_iou_95":all(q["iou"]>=.95 for q in metrics.values()),"all_requested_parts":all(A["parts"].get(n,{}).get("generated",False) for n in names.values()),"sampled_nonzero_sway_clear":safe>0 and worst==0,"braid_fiber_geometry_verified":False,"top_bottom_registration_verified":False,"full_release_verified":False}
+    A["checks"]["static_shape_stage_pass"]=A["checks"]["four_horizontal_hair_iou_95"] and A["checks"]["all_requested_parts"]
+    A["checks"]["motion_stage_pass"]=A["checks"]["sampled_nonzero_sway_clear"]
     stage("hair_review_complete")
     print("P417_DIAGNOSTICS="+json.dumps({"parts":A["parts"],"hair_iou":metrics,"checks":A["checks"],"safe_sway":safe},allow_nan=False),flush=True)
     if not all(A["checks"][n] for n in ("four_horizontal_hair_iou_95","all_requested_parts","sampled_nonzero_sway_clear")):raise RuntimeError("P417 provisional hair quality gate failed; inspect actual rendered reviews")
