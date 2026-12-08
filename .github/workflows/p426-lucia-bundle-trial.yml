@@ -1,4 +1,4 @@
-name: P441 Lucia six-view scalp projection and curve-card hair preview
+name: P442 Lucia isolated hair outlines anchored to corrected scalp and independent motion
 on:
   workflow_dispatch:
   push:
@@ -23,6 +23,10 @@ on:
       - 'tools/face-reconstruction/p441_projection.py'
       - 'tools/face-reconstruction/p441_card_groom.py'
       - 'tools/face-reconstruction/p441_patch.py'
+      - 'tools/face-reconstruction/p442_card_groom.py'
+      - 'tools/face-reconstruction/p442_face_detail.py'
+      - 'tools/face-reconstruction/p442_rig.py'
+      - 'tools/face-reconstruction/p442_patch.py'
       - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
 permissions:
@@ -106,12 +110,13 @@ jobs:
           python tools/face-reconstruction/p439_patch.py
           python tools/face-reconstruction/p440_patch.py
           python tools/face-reconstruction/p441_patch.py
+          python tools/face-reconstruction/p442_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Keep exact native cells and 2048px transparent working images
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p441-bundle-cells
+          name: p442-bundle-cells
           path: |
             work/p425/audit.json
             work/p425/trial_gate.json
@@ -123,9 +128,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p441-blender-review
+          name: p442-blender-review
           path: |
-            work/p417/p440_*.jpg
+            work/p417/p442_*.jpg
+            work/p417/p442_hair_animated_INCOMPLETE.glb
+            work/p417/p442_visual_candidate_INCOMPLETE.blend
             work/p417/audit.json
           if-no-files-found: ignore
           retention-days: 7
