@@ -1,0 +1,26 @@
+{
+  "revision": "P425",
+  "execution": "local equivalent of repository P425 file gate, not GitHub Actions",
+  "bundle_bytes": 23229429,
+  "bundle_sha256": "fb849453fdb2b12ad2577a59f3fa19190bafdf5335c804a4c88970f4140b907b",
+  "source_sha256": "e06710dcfc2fdefdc2b63709876a10c9a81f6fdfdbdfb78d8c6b6219b5ff1945",
+  "source_size": [
+    1536,
+    1536
+  ],
+  "zip_crc_pass": true,
+  "required_cells": 36,
+  "file_pass_count": 36,
+  "min_effective_short_edge": 612,
+  "max_effective_short_edge": 619,
+  "green_fraction_range": [
+    0.18233340724550456,
+    0.8592540335270545
+  ],
+  "formal_pass_count": 0,
+  "status": "REVIEW_REQUIRED",
+  "blender_allowed": false,
+  "zip_uploaded": false,
+  "actions_started": false,
+  "schedule": false
+}
