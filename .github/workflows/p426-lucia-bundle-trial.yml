@@ -1,4 +1,4 @@
-name: P446 Lucia lossless large GLB review registry
+name: P447 Lucia direct projection curve cards and ear texture review
 on:
   workflow_dispatch:
   push:
@@ -34,6 +34,7 @@ on:
       - 'tools/face-reconstruction/p444_review_tests.py'
       - 'tools/face-reconstruction/p444_rig.py'
       - 'tools/face-reconstruction/p444_patch.py'
+      - 'tools/face-reconstruction/p447_projection_card_patch.py'
       - 'tools/face-reconstruction/p445_face_registry.py'
       - 'tools/face-reconstruction/p436_final_head_registration.py'
       - 'assets/face-jobs/lucia/chroma36-input.zip'
@@ -173,11 +174,12 @@ jobs:
           python tools/face-reconstruction/p442_patch.py
           python tools/face-reconstruction/p443_patch.py
           python tools/face-reconstruction/p444_patch.py
+          python tools/face-reconstruction/p447_projection_card_patch.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Final quality and exact GLB publication gate
         id: final-quality
         run: |
-          python tools/face-reconstruction/p445_face_registry.py gate --character lucia --version P446 --audit work/p417/audit.json --intake work/p425/audit.json --production work/p424/audit.json --glb work/p417/p444_assembly_animated_INCOMPLETE.glb --output work/p445/final_gate.json
+          python tools/face-reconstruction/p445_face_registry.py gate --character lucia --version P447 --audit work/p417/audit.json --intake work/p425/audit.json --production work/p424/audit.json --glb work/p417/p444_assembly_animated_INCOMPLETE.glb --output work/p445/final_gate.json
       - name: Save final gate evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -212,10 +214,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p444-blender-review
+          name: p447-blender-review
           path: |
             work/p417/p443_*review.jpg
             work/p417/p444_*.jpg
+            work/p417/p438_face_surface_comparison.jpg
+            work/p417/p447_ear_local_texture.png
+            work/p417/p438_face_surface_audit.json
             work/p417/p444_assembly_animated_INCOMPLETE.glb
             work/p417/p444_visual_candidate_INCOMPLETE.blend
             work/p417/audit.json
@@ -256,15 +261,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python tools/face-reconstruction/p445_face_registry.py prepare --character lucia --version P446 --report work/approved/final_gate.json --glb work/approved/review.glb --registry-root registry
+          python tools/face-reconstruction/p445_face_registry.py prepare --character lucia --version P447 --report work/approved/final_gate.json --glb work/approved/review.glb --registry-root registry
           git -C registry config user.name 'github-actions[bot]'
           git -C registry config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git -C registry add -A -- face-registry/manifest.json face-registry/models/lucia
           if ! git -C registry diff --cached --quiet; then
-            git -C registry commit -m 'Publish quality-approved Lucia P446 face viewer review'
+            git -C registry commit -m 'Publish quality-approved Lucia P447 face viewer review'
             git -C registry push origin HEAD:face-viewer-registry
           fi
       - name: Verify public viewer registry and downloaded GLB hash
         run: |
-          python tools/face-reconstruction/p445_face_registry.py verify --character lucia --version P446 --report work/approved/final_gate.json
+          python tools/face-reconstruction/p445_face_registry.py verify --character lucia --version P447 --report work/approved/final_gate.json
           echo 'Face viewer: https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html' >> "$GITHUB_STEP_SUMMARY"
