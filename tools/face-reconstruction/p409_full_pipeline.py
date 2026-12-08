@@ -457,7 +457,7 @@ def main():
     for ob in scene.objects:
         if (ob.type=="MESH" and ob.name.startswith("Character_")) or (ob.type=="ARMATURE" and "hair_root" in ob.data.bones):ob.select_set(True)
     bpy.ops.wm.save_as_mainfile(filepath=str((O/"P409_full_head_REVIEW.blend").resolve()),copy=True,compress=True)
-    bpy.ops.export_scene.gltf(filepath=str((O/"P409_hair_parts_REVIEW.glb").resolve()),export_format="GLB",use_selection=True,export_morph=True,export_animations=True)
+    bpy.ops.export_scene.gltf(filepath=str((O/"P409_full_head_REVIEW.glb").resolve()),export_format="GLB",use_selection=True,export_morph=True,export_animations=True)
     A["stages"]["export"]="done";A["status"]="diagnostic_complete";A["elapsed_seconds"]=time.monotonic()-started;save()
 try:main()
 except Exception as e:
