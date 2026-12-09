@@ -379,25 +379,154 @@ for n,v in views.items():
     v["target"]=np.asarray(im)>0
 # Actual Blender mesh ray evaluation. Native-pixel primary masks are
 # used; secondary 32x56 diagnostics explicitly not calibrated.
-hv=[];hf=[]
-for ob in hair:
-    off=len(hv);hv.extend([ob.matrix_world@v.co for v in ob.data.vertices]);hf.extend([tuple(off+i for i in f.vertices) for f in ob.data.polygons])
-ht=BVHTree.FromPolygons(hv,hf)
-def eval_view(n,v,target,dx=1,dy=1,show_head=True):
-    h,w=target.shape;pred=np.zeros_like(target)
+def hair_bvh():
+    hv=[];hf=[]
+    for ob in hair:
+        off=len(hv);hv.extend([ob.matrix_world@v.co for v in ob.data.vertices]);hf.extend([tuple(off+int(i) for i in f.vertices) for f in ob.data.polygons])
+    return BVHTree.FromPolygons(hv,hf)
+ht=hair_bvh()
+def eval_view(n,v,target,dx=1,dy=1,show_head=True,suffix=""):
+    h,w=target.shape;pred=np.zeros_like(target);skin_visible=np.zeros_like(target)
     for j in range(h):
         for i in range(w):
             start=ray_origin(v,(i*dx,j*dy));dr=Vector(-v["d"])
             hit,_,_,dh=ht.ray_cast(start,dr,4*H)
-            if hit is None:continue
-            if show_head:
-                sh,_,_,ds=tree.ray_cast(start,dr,4*H)
-                if sh is not None and dh>=ds:continue
-            pred[j,i]=True
-    result={"iou":float((pred&target).sum()/max(1,(pred|target).sum())),"missing_px":int((target&~pred).sum()),"extra_px":int((pred&~target).sum()),"target_px":int(target.sum()),"camera_calibrated":False}
-    pic=np.zeros((h,w,3),np.uint8)+35;pic[pred&target]=[160,160,160];pic[target&~pred]=[230,70,55];pic[pred&~target]=[60,145,230]
-    Image.fromarray(pic).save(O/(n+"_fit.png"))
+            sh,_,_,ds=tree.ray_cast(start,dr,4*H)
+            visible=hit is not None and (not show_head or sh is None or dh<ds)
+            pred[j,i]=visible
+            skin_visible[j,i]=sh is not None and (hit is None or dh>=ds)
+    result={"iou":float((pred&target).sum()/max(1,(pred|target).sum())),"missing_px":int((target&~pred).sum()),"extra_px":int((pred&~target).sum()),"exposed_skin_px":int((target&skin_visible).sum()),"target_px":int(target.sum()),"camera_calibrated":False}
+    pic=np.zeros((h,w,3),np.uint8)+35;pic[pred&target]=[160,160,160];pic[target&~pred]=[230,70,55];pic[pred&~target]=[60,145,230];pic[target&skin_visible]=[245,185,35]
+    if suffix is not None:Image.fromarray(pic).save(O/(n+"_fit"+suffix+".png"))
     return result
+primary=("front","back","posx","negx","top")
+# Evaluate assembled primary geometry, including actual exposed scalp,
+# before adding any correction. This is not just guide coverage.
+def assess(suffix):
+    return {n:eval_view(n,views[n],views[n]["target"],show_head=True,suffix=suffix) for n in primary}
+def objective(stats):
+    return float(np.mean([r["iou"]-.65*r["exposed_skin_px"]/max(1,r["target_px"]) for r in stats.values()]))
+A["assembly_before"]=assess("_before")
+A["assembly_iterations"]=[]
+current=A["assembly_before"]
+# Use directions from measured locks, not uniform cap or blind broadening.
+source_pts=[];source_tan=[];source_cols=[]
+for name,(p,w,region,n,rgb) in tracks.items():
+    if region not in ("front","side","crown","rear_crown","gathered","bun"):continue
+    t=np.gradient(p,axis=0)
+    for j in range(0,len(p),3):
+        source_pts.append(p[j]);source_tan.append(unit(t[j]));source_cols.append(rgb)
+source_pts=np.asarray(source_pts);source_tan=np.asarray(source_tan);source_cols=np.asarray(source_cols)
+assert len(source_pts)>0
+kd=cKDTree(source_pts)
+# Source evidence for exposed skin only. Front negative evidence is a
+# veto on visible face points. Side/back negative evidence is also used
+# where the actual scalp is front-facing, not in occluded regions.
+def skin_support(p,n):
+    yes=0;no=0
+    for key in primary:
+        v=views[key]
+        if np.dot(n,v["d"])<.20:continue
+        xy=project(v,p[None])[0]
+        ix,iy=np.rint(xy).astype(int)
+        if not (0<=ix<W and 0<=iy<Hpix):continue
+        sh,_,_,_=tree.ray_cast(ray_origin(v,xy),Vector(-v["d"]),4*H)
+        if sh is None or np.linalg.norm(np.asarray(sh)-p)>.025*H:continue
+        if v["target"][iy,ix]:yes+=1
+        else:
+            if key=="front":return False
+            no+=1
+    return yes>=1 and no==0
+def gap_path(seed,sign):
+    q=np.asarray(seed,float);out=[q]
+    for _ in range(22):
+        hit,no,_,_=tree.find_nearest(Vector(q))
+        if hit is None:break
+        h=np.asarray(hit);n=np.asarray(no)
+        if not skin_support(h,n):break
+        dist,ix=kd.query(h,k=min(5,len(source_pts)))
+        ix=np.atleast_1d(ix);dist=np.atleast_1d(dist)
+        if dist[0]>.11*H:break
+        t=source_tan[ix].copy()
+        if len(out)>1:
+            ref=unit(out[-1]-out[-2])
+        else:ref=source_tan[ix[0]]*sign
+        t*=np.where(t@ref>=0,1.,-1.)[:,None]
+        tangent=np.average(t,axis=0,weights=1/np.maximum(dist,.003*H))
+        tangent-=n*np.dot(n,tangent)
+        if np.linalg.norm(tangent)<1e-6:break
+        trial=h+unit(tangent)*.0045*H
+        sh,sn,_,_=tree.find_nearest(Vector(trial))
+        if sh is None:break
+        q=np.asarray(sh)
+        if not skin_support(q,np.asarray(sn)):break
+        if np.linalg.norm(q-out[-1])<.0015*H:break
+        out.append(q)
+    return out
+def seeds():
+    out=[]
+    for key in primary:
+        v=views[key]
+        # Interior of the traced hair mask. Don't fill boundary ambiguity.
+        target=ndi.binary_erosion(v["target"],iterations=2)
+        yy,xx=np.where(target)
+        for y,x in zip(yy,xx):
+            if x%4 or y%4:continue
+            start=ray_origin(v,(x,y));dr=Vector(-v["d"])
+            sh,sn,_,ds=tree.ray_cast(start,dr,4*H)
+            if sh is None:continue
+            hit,_,_,dh=ht.ray_cast(start,dr,4*H)
+            if hit is not None and dh<ds:continue
+            p=np.asarray(sh);n=np.asarray(sn)
+            if skin_support(p,n):out.append(p)
+    return np.asarray(out,float).reshape(-1,3)
+for rnd in range(3):
+    cand=seeds()
+    if not len(cand):break
+    # Prioritize larger exposed clusters rather than repeating one area.
+    rng.shuffle(cand)
+    previous=len(hair);added_centres=[]
+    for p in cand:
+        if len(hair)-previous>=85:break
+        if added_centres and np.min(np.linalg.norm(np.concatenate(added_centres)-p,axis=1))<.007*H:continue
+        dist,ix=kd.query(p)
+        if dist>.11*H:continue
+        left=gap_path(p,-1);right=gap_path(p,1)
+        path=np.asarray(left[:0:-1]+right,float)
+        if len(path)<9:continue
+        # Every correction is a continuous small lock on supported skin.
+        # No invisible hull or skin-coloured cap is ever exported.
+        width=np.full(len(path),.0078*H)
+        adjusted=[]
+        for q in path:
+            sh,no,_,_=tree.find_nearest(Vector(q))
+            adjusted.append(np.asarray(sh)+np.asarray(no)*(.0050*H) if sh is not None else q)
+        path=np.asarray(adjusted)
+        # Orient the UV sweep using the locally observed normal.
+        sh,no,_,_=tree.find_nearest(Vector(path[len(path)//2]))
+        v={"d":np.asarray(no) if no is not None else np.array([0,0,1.])}
+        rgb=source_cols[ix].astype(int).tolist()
+        sweep("P484_gap_%d_%03d"%(rnd,len(hair)-previous),path,width,"gap_fill",material(rgb,"gap_fill"),v)
+        added_centres.append(path)
+    if len(hair)==previous:break
+    ht=hair_bvh();after=assess(None)
+    # Roll back any batch that does not improve actual exposed-skin /
+    # silhouette objective or visibly spills across the front outline.
+    old_score=objective(current);new_score=objective(after)
+    accept=new_score>old_score+.0003 and after["front"]["extra_px"]<=current["front"]["extra_px"]+max(6,int(.01*current["front"]["target_px"])) and sum(r["exposed_skin_px"] for r in after.values())<sum(r["exposed_skin_px"] for r in current.values())
+    count=len(hair)-previous
+    A["assembly_iterations"].append({"round":rnd+1,"candidate_seeds":len(cand),"new_locks":count,"accepted":bool(accept),"score_before":old_score,"score_candidate":new_score,"candidate_stats":after})
+    if accept:current=after
+    else:
+        for ob in hair[previous:]:bpy.data.objects.remove(ob,do_unlink=True)
+        del hair[previous:];regions["gap_fill"]-=count
+        ht=hair_bvh()
+    print("P484_ASSEMBLY_ROUND",rnd+1,"added",count,"accepted",accept,flush=True);save()
+    if not accept:break
+A["assembly_after"]=current
+A["remaining_exposed_skin_px"]={n:r["exposed_skin_px"] for n,r in current.items()}
+A["assembly_objective_before"]=objective(A["assembly_before"])
+A["assembly_objective_after"]=objective(current)
 for n,v in views.items():
     A["quality_views"][n]=eval_view(n,v,v["target"],show_head=n not in ("top","bottom"))
     print("P484_FIT",n,A["quality_views"][n],flush=True);save()
@@ -442,5 +571,6 @@ bpy.context.view_layer.objects.active=skin
 A.update({"geometry_generated":True,"hair_components":len(hair),"regions":regions,"whole_head_shell_exported":False,"quality_pass":False,"source_rgb_sampled":True,"source_texture_used":False})
 save()
 bpy.ops.export_scene.gltf(filepath=str(O/"P484_assembled_review.glb"),export_format="GLB",use_selection=True,export_animations=False,export_draco_mesh_compression_enable=False)
+A["geometry_review_pass"]=bool(all(r["iou"]>=.90 and r["exposed_skin_px"]/max(1,r["target_px"])<=.01 for r in A["assembly_after"].values()))
 A["completed"]=True;A["failed_parts"]=[n for n,p in A["part_results"].items() if p.get("failed")];save();print("P484_REVIEW_COMPLETE",len(hair),"failed_parts",A["failed_parts"],flush=True)
-if A["failed_parts"]:raise RuntimeError("Measured review exported but one or more annotated parts lack depth support.")
+if A["failed_parts"] or not A["geometry_review_pass"]:raise RuntimeError("Review GLB exported; part support or assembly coverage gate failed.")
