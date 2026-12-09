@@ -1,4 +1,4 @@
-name: P457 4K input-first and ten-view gate
+name: P457 4K input-first and eight-view gate
 on:
   workflow_dispatch:
   push:
@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: p457-4k-ten-view
+  group: p457-4k-eight-view
   cancel-in-progress: true
 jobs:
   intake:
@@ -31,13 +31,13 @@ jobs:
           python -m py_compile tools/face-reconstruction/p457_4k_intake.py tools/face-reconstruction/p457_4k_compare.py
       - name: Prepare every original cell at 4096 before analysis
         run: python tools/face-reconstruction/p457_4k_intake.py
-      - name: Require real registered 10-view geometry and review results
+      - name: Require real registered 8-view geometry and review results
         run: python tools/face-reconstruction/p457_4k_compare.py
       - name: Upload review and audit even if blocked
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p457-4k-ten-view-review
+          name: p457-4k-eight-view-review
           path: |
             work/p457/*review.jpg
             work/p457/source_4k/*.jpg

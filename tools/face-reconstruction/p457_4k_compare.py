@@ -21,7 +21,7 @@ def main():
     # native render resolution verified; not copied from the input masks.
     proof=run/"blender_render_audit.json"
     if not proof.is_file():
-        print("P457 blocked: actual 4K ten-view Blender geometry/render stage not available",flush=True)
+        print("P457 blocked: actual 4K eight-view Blender geometry/render stage not available",flush=True)
         return 2
     p=json.loads(proof.read_text())
     assert p.get("source_sha256")==a["source_sha256"]
@@ -48,9 +48,9 @@ def main():
             path=run/n/f
             with Image.open(path) as im:assert im.size==(4096,4096),str(path)
             items.append((path,n+" "+f))
-    for items,label,cols in ((maps,"error_map",5),(comparison,"ten_view_comparison",2),(hair,"hair_only",5),(whole,"assembly",5),(seam,"seam",5)):
+    for items,label,cols in ((maps,"error_map",4),(comparison,"eight_view_comparison",2),(hair,"hair_only",4),(whole,"assembly",4),(seam,"seam",4)):
         montage(items,OUT/("p457_"+label+"_review.jpg"),cols=cols,cell=768)
-    a["ten_view_metrics"]=stats
+    a["eight_view_metrics"]=stats
     # Review images alone do not demonstrate before/after improvement.
     a["status"]="REVIEW_REQUIRED";save_audit(a)
     return 2

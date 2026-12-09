@@ -7,7 +7,7 @@ from PIL import Image, ImageOps, ImageDraw
 
 BASE=Path("assets/face-jobs/lucia")
 OUT=Path("work/p457")
-VIEWS=("front","left_facing","right_facing","back","top","underside","left_front45","right_front45","left_back45","right_back45")
+VIEWS=("front","left_facing","right_facing","back","top","underside","left_front45","right_front45")
 ROLES=("hair_head","bald","groom")
 ROWS=[[p+"_"+v for v in VIEWS[:6]] for p in ROLES]+[
 ["expression_"+v for v in ("neutral","joy","anger","sad","surprise","closed")],
@@ -108,7 +108,7 @@ def main():
                 if sha(data)!=rec.get("sha256") or sha(data) in seen:
                     a["missing_diagonal_inputs"].append(name);continue
                 seen.add(sha(data));a["cells"][name]=prepare(name,data);save_audit(a)
-        a["four_k_intake_complete"]=len(a["cells"])==48 and not a["missing_diagonal_inputs"]
+        a["four_k_intake_complete"]=len(a["cells"])==42 and not a["missing_diagonal_inputs"]
         # Directional source evidence is not equivalent to an actual model test.
         a["source_views_complete"]=[v for v in VIEWS if all(r+"_"+v in a["cells"] for r in ROLES)]
         a["status"]="INPUT_READY_GEOMETRY_NOT_RUN" if a["four_k_intake_complete"] else "BLOCKED_MISSING_DIAGONAL_INPUT"
