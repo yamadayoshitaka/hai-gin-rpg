@@ -1,0 +1,126 @@
+{
+  "schema": "hair-only-reference-v1",
+  "character": "lucia",
+  "source": {
+    "path": "assets/face-jobs/lucia/lucia_hair_only_10views.png",
+    "sha256": "4d4ec7e20c591733e354f71a7f9a5fe05f3281db9f8fa4c21ed2c8c268186d90",
+    "size_bytes": 1246780,
+    "width": 2172,
+    "height": 724,
+    "image_uploaded_to_repo": false
+  },
+  "status": "approved by user as hair-only design reference; review_only; pending image transfer; not a complete P478 reconstruction input",
+  "views": {
+    "front": {
+      "nominal_box": [
+        3,
+        94,
+        217,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "right_45": {
+      "nominal_box": [
+        223,
+        94,
+        435,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "right": {
+      "nominal_box": [
+        441,
+        94,
+        652,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "right_rear_45": {
+      "nominal_box": [
+        658,
+        94,
+        870,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "back": {
+      "nominal_box": [
+        876,
+        94,
+        1086,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "left_rear_45": {
+      "nominal_box": [
+        1092,
+        94,
+        1302,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "left": {
+      "nominal_box": [
+        1308,
+        94,
+        1519,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "left_45": {
+      "nominal_box": [
+        1525,
+        94,
+        1735,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "top": {
+      "nominal_box": [
+        1741,
+        94,
+        1953,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    },
+    "bottom": {
+      "nominal_box": [
+        1959,
+        94,
+        2169,
+        613
+      ],
+      "label_from_image": true,
+      "angle_verified": false
+    }
+  },
+  "quality": {
+    "minimum_native_short_side": 512,
+    "actual_panel_width_approx": 217,
+    "passed": false,
+    "notes": [
+      "No upscale claim",
+      "Panel angles are labels, not verified cameras",
+      "Hair only, not full head as P478 requires",
+      "Do not automatically execute geometry or overwrite old source"
+    ]
+  }
+}
