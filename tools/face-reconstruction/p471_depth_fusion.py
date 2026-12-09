@@ -61,7 +61,47 @@ for n,(dd,rr,uu) in dirs.items():
     d,right,up=map(lambda x:np.array(x,dtype=float),(dd,rr,uu))
     b=data["bald_mask"];fm=data["full_mask"];hm=data["hair_mask"];dep=data["depth"];rgb=data["rgb"]
     x0,y0,x1,y1=bbox(b);rmin,rmax=float((head@right).min()),float((head@right).max());umin,umax=float((head@up).min()),float((head@up).max())
-    sx=(rmax-rmin)/(x1-x0);sy=(umax-umin)/(y1-y0);MB=data["MB"];MI=np.linalg.inv(np.vstack([MB,[0,0,1]]))[:2]
+    sx=(rmax-rmin)/(x1-x0);sy=(umax-umin)/(y1-y0);MB=data["MB"]
+    if n=="back":
+        # Rear hair obscures most scalp landmarks. Match the visible lower
+        # neck boundaries, not arbitrary same-colour patches inside hair.
+        # Fit source rows relative to bottom foreground anchor; only rows
+        # with uncontaminated visible left/right neck boundaries are usable.
+        fx0,fy0,fx1,fy1=bbox(fm)
+        visible=fm&~ndi.binary_dilation(hm,iterations=2)
+        anchors=[]
+        for j in range(int(fy1-.24*(fy1-fy0)),int(fy1)-2):
+            xx=np.flatnonzero(fm[j])
+            if len(xx)<30:continue
+            l,r=int(xx[0]),int(xx[-1])
+            if visible[j,l:min(r+1,l+8)].mean()<.75 or visible[j,max(l,r-7):r+1].mean()<.75:continue
+            anchors.append((j,l,r))
+        fits=[]
+        for scale in np.linspace(.72,1.28,113):
+            for dy in range(-8,9,2):
+                ty=fy1-scale*y1+dy
+                pairs=[]
+                for j,l,r in anchors:
+                    bj=round((j-ty)/scale)
+                    if not 0<=bj<S:continue
+                    xx=np.flatnonzero(b[bj])
+                    if len(xx)<20:continue
+                    pairs.append((l,r,scale*xx[0],scale*xx[-1]))
+                if len(pairs)<5:continue
+                p=np.asarray(pairs,float)
+                tx=float(np.median(np.r_[p[:,0]-p[:,2],p[:,1]-p[:,3]]))
+                err=float(np.median(np.abs(np.r_[p[:,0]-p[:,2]-tx,p[:,1]-p[:,3]-tx])))
+                # Prefer observed outline support rather than matching the
+                # narrowest part of the neck to an unrelated crown feature.
+                obj=err+2*(1-len(pairs)/max(1,len(anchors)))+.8*abs(dy)/8
+                fits.append((obj,scale,tx,ty,err,len(pairs)))
+        if fits:
+            _,scale,tx,ty,err,count=min(fits,key=lambda q:q[0])
+            A["rear_neck_registration"]={"candidate_matrix":[[float(scale),0.,tx],[0.,float(scale),float(ty)]],"boundary_error_px":err,"matched_rows":count,"available_rows":len(anchors),"old_matrix":MB.tolist()}
+            if err<12 and count>=5:
+                MB=np.array([[scale,0,tx],[0,scale,ty]],float)
+                A["rear_neck_registration"]["used"]=True
+    MI=np.linalg.inv(np.vstack([MB,[0,0,1]]))[:2]
     v={"d":d,"right":right,"up":up,"x0":x0,"y1":y1,"rmin":rmin,"umin":umin,"sx":sx,"sy":sy,"MB":MB,"MI":MI,"fm":fm,"hm":hm,"rgb":rgb,"depth":dep}
     # Fit affine relative inverse-depth scale and shift to true visible
     # skin intersections. Reserve deterministic holdout samples.
@@ -78,7 +118,7 @@ for n,(dd,rr,uu) in dirs.items():
             targets.append(float(np.dot(hit,d)));raw.append(float(dep[int(p[1]),int(p[0])]))
     x=np.array(raw);y=np.array(targets)
     if len(x)<80 or np.std(x)<1e-5 or np.ptp(y)<.025*H:
-        A["calibration"][n]={"accepted":False,"reason":"insufficient skin depth anchors","samples":len(x)};continue
+        A["calibration"][n]={"accepted":False,"reason":"insufficient skin depth anchors","samples":len(x)};print("CALIBRATION",n,A["calibration"][n],flush=True);save();continue
     ix=np.arange(len(x));train=ix%5!=0;test=~train
     X=np.column_stack((x,np.ones(len(x))));keep=train.copy()
     for _ in range(4):
