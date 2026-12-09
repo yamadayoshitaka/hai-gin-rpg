@@ -277,7 +277,6 @@ def bundle(name,p,w,region,n=7):
         # Keep individual scalp fibre radius clear of the real mesh.
         if region in ("front","side","rear","side_overlay","rear_base"):
             path=np.array([skin_clear(x,max(.001,float(rr[i]/H))) for i,x in enumerate(path)])
-            if False:continue
         paths.append(path);radii.append(rr)
     if paths:curveobjs.append(add_curve(name,paths,radii,region))
 for i,(q,w,rg) in enumerate(guides):bundle("P494_"+rg+"_%03d"%i,q,w,rg,7)
@@ -505,6 +504,26 @@ def full_review(assembled=False):
         Image.fromarray(rgb).save(O/(n+("_mounted_projection.jpg" if assembled else "_hair_only_projection.jpg")),quality=95)
     return data
 A["hair_only_full_resolution"]=full_review(False);save()
+# Independent part review from actual mesh projections, before mount.
+part_objects={}
+for ob in hair+access_mesh:part_objects.setdefault(ob["groom_region"],[]).append(ob)
+A["part_geometry_counts"]={k:{"objects":len(obs),"vertices":sum(len(o.data.vertices) for o in obs)} for k,obs in part_objects.items()}
+for k,obs in part_objects.items():
+    ptree=build(obs)
+    selected=("front","right","back","left") if k not in ("bun","accessory","rear_base") else ("back","right","left")
+    panels=[]
+    for n in selected:
+        v=views[n];h,w=v["m"].shape;im=np.zeros((h,w,3),np.uint8)+35
+        for y in range(h):
+            for x in range(w):
+                p,d=ray(v,(x,y));hit,no,_,_=ptree.ray_cast(p,d,4*H)
+                if hit is not None:im[y,x]=np.uint8(np.array([170,160,150] if k!="accessory" else [55,80,125])*(.45+.55*abs(float(no.dot(-d)))))
+        panels.append((n,Image.fromarray(im)))
+    sheet=Image.new("RGB",(sum(p.width for _,p in panels),max(p.height for _,p in panels)+22),(35,35,35));dr=ImageDraw.Draw(sheet);off=0
+    for n,p in panels:dr.text((off+4,4),n,fill="white");sheet.paste(p,(off,22));off+=p.width
+    sheet.save(O/("part_"+k+"_review.jpg"),quality=95)
+save()
+
 export(hair+access_mesh,O/"P494_hair_only_review.glb")
 # Separate mounting regression. No local deletion, no modification of
 # facial geometry or ears, and only a bounded whole-groom transform.
