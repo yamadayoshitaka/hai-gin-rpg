@@ -19,9 +19,14 @@ jobs:
         run: |
           if ! command -v blender || ! command -v xvfb-run || ! command -v xauth; then
             sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends blender xvfb xauth
+            sudo apt-get install -y --no-install-recommends blender xvfb xauth python3-numpy
+          fi
+          if ! blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-numpy
           fi
           blender --version
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GLTF_DEPENDENCIES_OK')"
       - name: Build independent groom from reference guides
         shell: bash
         run: |
@@ -118,9 +123,9 @@ jobs:
           bpy.ops.object.select_all(action="DESELECT")
           for o in scene.objects:
               if o.type=="MESH":o.select_set(True)
-          bpy.ops.export_scene.gltf(filepath=str(out/"lucia_hair_trial.glb"),export_format="GLB",use_selection=True)
           for name,loc in [("front",(0,-4,.74)),("left",(-4,0,.74)),("right",(4,0,.74)),("back",(0,4,.74)),("top",(0,0,4)),("bottom",(0,0,-4)),("diagonal",(2,-3,2))]:
               point(loc);scene.render.filepath=str(out/(name+".jpg"));bpy.ops.render.render(write_still=True)
+          bpy.ops.export_scene.gltf(filepath=str(out/"lucia_hair_trial.glb"),export_format="GLB",use_selection=True,export_draco_mesh_compression_enable=False)
           (out/"audit.json").write_text(json.dumps({"revision":"P464","source":str(src.name),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"source_size":list(im.size),"blender":bpy.app.version_string,"method":"manual guide coordinates; source packed for visual comparison; no automatic reconstruction or verified match","review_only":True,"releaseApproved":False,"mesh_count":sum(o.type=="MESH" for o in scene.objects)},indent=2))
           PY
           xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python /tmp/p464.py
