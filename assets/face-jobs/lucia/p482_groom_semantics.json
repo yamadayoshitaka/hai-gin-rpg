@@ -1,0 +1,33 @@
+{
+  "schema": "groom-semantic-review-v1",
+  "source": "user-approved silver braided hair-only ten-view design",
+  "provenance": "manual visual annotation of displayed reference; not automatic RGB recognition",
+  "style": {
+    "part": "center_front_only",
+    "crown_flow": "swept_back",
+    "rear": "gathered_bun",
+    "braid": true,
+    "ribbon": true,
+    "face_framing": true
+  },
+  "parameters": {
+    "crown_locks_per_side": 25,
+    "fibres_per_lock": 7,
+    "braid_crossings": 6,
+    "fringe_tip_fraction": [
+      0.28,
+      0.38
+    ],
+    "hair_srgb": [
+      0.68,
+      0.63,
+      0.59
+    ],
+    "ribbon_srgb": [
+      0.1,
+      0.17,
+      0.3
+    ]
+  },
+  "review_only": true
+}
