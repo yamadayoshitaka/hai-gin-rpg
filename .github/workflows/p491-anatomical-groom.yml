@@ -20,6 +20,7 @@ on:
       - '.github/workflows/p491-anatomical-groom.yml'
       - 'tools/face-reconstruction/p491_anatomical_groom.py'
       - 'tools/face-reconstruction/p491_head_measure.py'
+      - '.github/actions/setup-blender/**'
       - 'assets/face-jobs/**/p489_ten_view_measurements.zlib.b64'
 permissions:
   contents: read
@@ -46,14 +47,8 @@ jobs:
           test -s "$p"
           echo "GROOM_TEN=$p" >> "$GITHUB_ENV"
           echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
-      - name: Install Blender if needed and verify runtime
-        run: |
-          set -euo pipefail
-          if ! command -v blender || ! env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages'); import numpy,scipy,PIL,skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage
-          fi
-          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages'); import numpy,scipy,PIL,skimage"
+      - name: Reuse or restore verified Blender runtime
+        uses: ./.github/actions/setup-blender
       - name: Restore matching bald head
         uses: actions/download-artifact@v4
         with:
@@ -64,7 +59,7 @@ jobs:
       - name: Build and regress assembled measured hair in Blender
         run: |
           test -s "$GROOM_FACE_BLEND"
-          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages')" --python tools/face-reconstruction/p491_anatomical_groom.py
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p491_anatomical_groom.py
           test -s work/p491/P491_assembled_review.glb
           python -c 'import json; a=json.load(open("work/p491/audit.json")); assert a["completed"] and a["review_only"] and not a["releaseApproved"]'
       - name: Upload review geometry and ten-view comparisons
