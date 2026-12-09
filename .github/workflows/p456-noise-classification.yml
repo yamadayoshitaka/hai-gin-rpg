@@ -8,6 +8,7 @@ on:
       - 'tools/face-reconstruction/p455_adaptive_volume.py'
       - 'tools/face-reconstruction/p455_regression.py'
       - 'tools/face-reconstruction/p456_noise_audit.py'
+      - 'tools/face-reconstruction/p455_mesh_rebuild.py'
 permissions:
   contents: read
   actions: read
