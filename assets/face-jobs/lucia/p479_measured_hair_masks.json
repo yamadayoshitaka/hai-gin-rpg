@@ -1,0 +1,45 @@
+{
+  "schema": "measured-hair-mask-trial-v1",
+  "source_sha256": "4d4ec7e20c591733e354f71a7f9a5fe05f3281db9f8fa4c21ed2c8c268186d90",
+  "source_size": [
+    2172,
+    724
+  ],
+  "mask_size": [
+    32,
+    56
+  ],
+  "crop_y": [
+    80,
+    430
+  ],
+  "panel_inner_widths": [
+    212,
+    210,
+    209,
+    210,
+    208,
+    208,
+    209,
+    208,
+    210,
+    208
+  ],
+  "masks": {
+    "front": "AAAAAAAAAAAAAAAAAA94AAA//wAAf/+AAP//wAH//+AD///wB///+A////gP///4D////B////w////+H////h////wf/+/+P/gH/z/wA/9/8AH/f+AA/3/gAP8/wAD/P8AA/z+AAH8/gAB/P4AAPh+AAD4fAAA+HwAAPh8AADwPAAA8DwAAOAcAADgHAAA4B4AAOAeAAHADgABwA4AAcAKAAGABgABgAIAAYACAAGAAAABgAQAAAAEAACABAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "right_45": "AAAAAAAAAAAAAGAAAA/9AAA//4AAf//gAf//4AP///gH///8B////A////4P///+H////h////4f///+H////h////8/////P////z////9/////f///P3///p////+Pf///D3///wd///4Hf//+B3///Ad///gHf//4Bz//8Acf//AGP//wBj//4AQ//+AMP//gDB//wAwfh8AYD4fAEB+DgBA/gYAQP4DAED+AwAAfgEAQHwBAEBcAQAAGAIAIAACAEAABgAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "right": "AAAAAAAAAAAAAAAAAA/+AAA//wAAf//AA///4A////AP///4H///+D////x////8/////P////7////+/////v////7/////////////////////////////////////f////3////9v////J////yP///8j/7//Af8//wD+H/8A/x//IP4P/wD+D/8Afgf/AH4H/wB+A/8AfAH+AHgAHwA4AQ8AcAEPAHABDwBgAA8AYAAPAGAACwAgAAgAMAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "right_rear_45": "AAAAAAAAAAAAACAAAA/+AAA//wAAf//AAP//8AH///AD///4B////A////wP///+D////h////8f////H////z////8/////P////z////8/////P////z////8/////P////z////8/////P////x////4f///8H////B////gP///4D///8Af//vAH//zwA//44AP/8OAD/+DgA//gwAH/4EAB/+BAA//AQAH/wGAB/4BgA/+AQAP/gAAD78CAA+/AAAHngAAAxwAAAEcAAABGAAAAAAAAAAAAAAAAAAA=",
+    "back": "AAAAAAAAAAAAB2AAAD/8AAD//wAA//+AAf//wAP//+AP///wD///8B////gf///4H////B////w////8P////n////5/////f////3//////////////////////////f////3////9/////f////3////4////8P////D////w////8P////B3///wV///4DP//uAr//zAK//8wBn//MAZ//yACf/8gAD/+AAI//gACP/4gAD/+AAA//wAAf38AAH8/AAB/PwAAPj4AAA48AAAGGAAAAAAAAAAAAAAAAAA=",
+    "left_rear_45": "AAAAAAAAAAAAAAAAAB/wAAB//AAA//8AAf//gAf//8AP///gH///4B////A////4P///+D////x////8f////H////z////+/////v////7////+/////v////7////+/////v////5////+f////n////w////8P////B////wf///8H///+A9///APv//wDx//8AcP//AGA//wBgH/8AIB/8ACAP/ABAC/4AQAv+AAAL/wBAA/8AQAP/AAAH/wAAB88AAAfOAAADxAAAAcwAAACAAAAAAAAAAAAAAAAAA=",
+    "left": "AAAAAAAAAAAAAAAAAB/4AAH//gAD//+AB///wA///+Af///wP///8H////j////4/////P////x////8f////B////x////+f////n////5/////f////3////////////////////9f///+H////w////8H////A/h//wP4P/8B+B/+Afgf/gH4D/4A+A/+APgP/ADwB/wA8AP+APAAfgDgAD4AwAA/AMAAPwCAAB8AgAAfAIAAEQCAABgAQAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "left_45": "AAAAAAAAAAAAAAAAAAf8AAA//wAA///AAf//4AP///AH///4D///+A////wf///8P////j////4////+f////n////9//////////////////////////////////////////3////98H///fA///3wP//88B///PAf//zwD//8cAf//HAH//xwA//8MAP/+BAB4/AYA+HwCAPB+AwDwfgEAYH4BAOB/AQDAfwEAwDYAAIA0AgCAAAIAgAAAAIAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "top": "AAAAAAAAAAAAAAAAAAdgAAA//gAAf/8AAP//gAP//4AH///gB///8A////AP///wD///8B////g////8P////D////w////+P////n////5////+f/////////9/////f////3////5////+f////j////w////8H////B////wf///4D///+A////AH///wB///4AP//+AD///AAf//wAH//4AA//8AAH/8AAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "bottom": "AAAAAAAAAAAAAAAAAB/4AAA//AAAf/8AAP//AAH//4AD///AB///wAf//+AP///wD///+B////g////8P////D////x////+f////n//////////////////////////////////////////////////////////f////3////9////+P////B////wv///8D///+A////gP///wB///8AP//+AD///AA//9wAP/+cADwAHAAsABgACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "notes": [
+    "Actual source segmentation transferred as packed low-resolution masks, not RGB source",
+    "Both labeled profile panels appear to face same direction; right flipped for trial only",
+    "Source not calibrated; lower resolution explicitly review only"
+  ]
+}
