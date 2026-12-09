@@ -1,0 +1,61 @@
+name: P467 actual face and scalp groom assembly
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p467-assemble-groom.yml'
+      - 'tools/face-reconstruction/p467_assemble_groom.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify or install Blender and its required dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth || ! blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+          fi
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GROOM_RUNTIME_OK')"
+      - name: Restore actual existing face
+        uses: actions/download-artifact@v4
+        with:
+          name: p430-blender-review
+          run-id: 48041675102
+          github-token: ${{ github.token }}
+          path: work/p430-restore
+      - name: Restore P466 editable hair
+        uses: actions/download-artifact@v4
+        with:
+          name: p466-scalp-groom-review
+          run-id: 48251899553
+          github-token: ${{ github.token }}
+          path: work/p466-restore
+      - name: Assemble and render
+        run: |
+          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p467_assemble_groom.py
+          test -s work/p467/P467_assembled_review.jpg
+          test -s work/p467/P467_lucia_assembled.glb
+          python -c 'import json; assert json.load(open("work/p467/audit.json"))["completed"]'
+      - name: Upload assembly review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p467-assembled-groom-review
+          path: |
+            work/p467/*.jpg
+            work/p467/*.glb
+            work/p467/audit.json
+          if-no-files-found: warn
+          retention-days: 3
