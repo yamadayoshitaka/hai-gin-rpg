@@ -1,0 +1,36 @@
+name: Setup verified Blender runtime
+description: Reuse installed Blender or restore a portable runtime with scientific Python dependencies.
+runs:
+  using: composite
+  steps:
+    - name: Probe existing Blender
+      id: detect
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/setup.sh" detect
+    - name: Restore Blender runtime cache
+      if: steps.detect.outputs.ready != 'true'
+      id: restore
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/.cache/hai-gin/blender-4.5.3
+        key: hai-gin-blender-4.5.3-${{ runner.os }}-${{ runner.arch }}-ubuntu24-v1
+    - name: Validate cache or install portable runtime
+      if: steps.detect.outputs.ready != 'true'
+      id: setup
+      shell: bash
+      run: timeout 11m bash "$GITHUB_ACTION_PATH/setup.sh" install
+    - name: Save verified runtime before geometry processing
+      if: steps.detect.outputs.ready != 'true' && steps.setup.outputs.mode == 'installed' && steps.restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      continue-on-error: true
+      with:
+        path: ~/.cache/hai-gin/blender-4.5.3
+        key: hai-gin-blender-4.5.3-${{ runner.os }}-${{ runner.arch }}-ubuntu24-v1
+    - name: Report runtime choice
+      shell: bash
+      run: |
+        echo "Existing: ${{ steps.detect.outputs.ready }}"
+        echo "Cache hit: ${{ steps.restore.outputs.cache-hit }}"
+        echo "Setup mode: ${{ steps.setup.outputs.mode }}"
+        echo "Blender: $BLENDER_BIN"
+        "$BLENDER_BIN" --version
