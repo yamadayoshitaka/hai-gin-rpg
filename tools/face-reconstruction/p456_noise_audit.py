@@ -85,8 +85,9 @@ def run(scene,parts,records,faces,tree,H,sources,original_sources,bow,render,whi
         if not cand:continue
         if len(cand)>=len(me.polygons)*.75:skipped+=len(cand);continue
         bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table()
-        for i in cand:
-            f=bm.faces[i]
+        # Resolve face references before mutating the BMesh lookup table.
+        doomed=[bm.faces[i] for i in cand]
+        for f in doomed:
             if f.is_valid:bm.faces.remove(f)
         for e in list(bm.edges):
             if not e.link_faces:bm.edges.remove(e)
