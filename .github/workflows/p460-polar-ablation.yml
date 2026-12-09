@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/p460-polar-ablation.yml'
       - 'tools/face-reconstruction/p460_polar_patch.py'
+      - 'tools/face-reconstruction/p460_render_budget.py'
 permissions:
   contents: read
   actions: read
@@ -201,6 +202,7 @@ jobs:
           python tools/face-reconstruction/p457_4k_adapter.py
           python tools/face-reconstruction/p459_recognition_adapter.py patch
           python tools/face-reconstruction/p460_polar_patch.py
+          python tools/face-reconstruction/p460_render_budget.py
           xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
       - name: Verify six-view JPG results and record actual measured quality
         run: |
