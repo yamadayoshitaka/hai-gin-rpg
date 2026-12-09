@@ -69,28 +69,28 @@ jobs:
           test -s "$p"
           echo "GROOM_SHEET=$p" >> "$GITHUB_ENV"
           echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - name: Install public CPU inference dependencies
         run: |
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
-          python -m pip install transformers==4.51.3 'numpy<2.3' scipy pillow opencv-python-headless==4.11.0.86 safetensors
-          python -c 'import torch,cv2,transformers; print(torch.__version__,torch.cuda.is_available(),cv2.__version__,transformers.__version__)'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-venv
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/p471-ai"
+          "$RUNNER_TEMP/p471-ai/bin/python" -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+          "$RUNNER_TEMP/p471-ai/bin/python" -m pip install transformers==4.51.3 'numpy<2.3' scipy pillow opencv-python-headless==4.11.0.86 safetensors
+          "$RUNNER_TEMP/p471-ai/bin/python" -c 'import torch,cv2,transformers; print(torch.__version__,torch.cuda.is_available(),cv2.__version__,transformers.__version__)'
       - name: Run actual pretrained Depth Anything V2 inference
         run: |
-          python tools/face-reconstruction/p471_depth_analysis.py
+          "$RUNNER_TEMP/p471-ai/bin/python" tools/face-reconstruction/p471_depth_analysis.py
           test -s work/p471/P471_depth_analysis.jpg
           python -c 'import json; a=json.load(open("work/p471/analysis.json")); assert a["inference_complete"] and a["inferred_maps"]==18'
       - name: Verify or install Blender and its required dependencies
         shell: bash
         run: |
           set -euo pipefail
-          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth || ! blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth || ! env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
           fi
-          blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GROOM_RUNTIME_OK')"
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0, '/usr/lib/python3/dist-packages'); import numpy, scipy, PIL, skimage; from skimage.measure import marching_cubes; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GROOM_RUNTIME_OK',sys.version,skimage.__file__)"
       - name: Restore actual matching bald face checkpoint
         uses: actions/download-artifact@v4
         with:
@@ -101,7 +101,7 @@ jobs:
       - name: Calibrate depth to matching scalp and reconstruct only supported surface
         run: |
           test -s "$GROOM_FACE_BLEND"
-          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p471_depth_fusion.py
+          xvfb-run -a env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0, '/usr/lib/python3/dist-packages')" --python tools/face-reconstruction/p471_depth_fusion.py
           test -s work/p471/P471_assembled_depth_review.glb
           python -c 'import json; a=json.load(open("work/p471/audit.json")); assert a["completed"] and a["quality_pass"] and not a["releaseApproved"]'
       - name: Upload actual inference and review including failures
