@@ -1,0 +1,75 @@
+name: P479 ten-view continuous hair review
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        default: lucia
+        required: true
+      face_run:
+        default: "48041675102"
+        required: true
+      face_artifact:
+        default: p430-blender-review
+        required: true
+      face_blend:
+        default: p386/complete_candidate_INCOMPLETE.blend
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p479-continuous-review.yml'
+      - 'tools/face-reconstruction/p479_continuous_review.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      FACE_RUN: ${{ inputs.face_run || '48041675102' }}
+      FACE_BLEND: ${{ inputs.face_blend || 'p386/complete_candidate_INCOMPLETE.blend' }}
+      GROOM_OUT: work/p479
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check measured source and matching checkpoint
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          if [[ "$CHARACTER" != lucia && "$FACE_RUN" == 48041675102 ]]; then exit 1; fi
+          p="assets/face-jobs/$CHARACTER/p479_measured_hair_masks.json"
+          test -s "$p"
+          echo "GROOM_MASKS=$p" >> "$GITHUB_ENV"
+          echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
+      - name: Install Blender if needed and verify runtime
+        run: |
+          set -euo pipefail
+          if ! command -v blender || ! env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages'); import numpy,scipy,PIL; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil
+          fi
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages'); import numpy,scipy,PIL"
+      - name: Restore matching bald head
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.face_artifact || 'p430-blender-review' }}
+          run-id: ${{ inputs.face_run || '48041675102' }}
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Generate actual Blender review mesh using measured ten-view masks
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages')" --python tools/face-reconstruction/p479_continuous_review.py
+          test -s work/p479/P479_assembled_review.glb
+          python -c 'import json; a=json.load(open("work/p479/audit.json")); assert a["completed"] and a["review_only"] and not a["releaseApproved"]'
+      - name: Upload review geometry and ten-view comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p479-continuous-review
+          path: work/p479/
+          if-no-files-found: warn
+          retention-days: 3
