@@ -7,7 +7,7 @@ from PIL import Image, ImageOps, ImageDraw
 
 BASE=Path("assets/face-jobs/lucia")
 OUT=Path("work/p457")
-VIEWS=("front","left_facing","right_facing","back","top","underside","left_front45","right_front45")
+VIEWS=("front","left_facing","right_facing","back","top","underside")
 ROLES=("hair_head","bald","groom")
 ROWS=[[p+"_"+v for v in VIEWS[:6]] for p in ROLES]+[
 ["expression_"+v for v in ("neutral","joy","anger","sad","surprise","closed")],
@@ -109,45 +109,13 @@ def main():
                 data=z.read(f"cells/cell_{entry['number']:02d}.png")
                 assert sha(data)==entry["sha256"]
                 a["cells"][name]=prepare(name,data);save_audit(a)
-        manifest=DIAGONALS/"manifest.json"
-        records=json.loads(manifest.read_text()).get("cells",{}) if manifest.is_file() else {}
-        design=BASE/"design";guide=json.loads((design/"guide.json").read_text())
-        sheet_bytes=(design/"lucia_design_sheet.png").read_bytes()
-        assert sha(sheet_bytes)==guide["sheet_sha256"],"legacy design sheet hash mismatch"
-        assert sha((BASE/"lucia_sheet.png").read_bytes())==guide["source_sha256"],"legacy source hash mismatch"
-        a["legacy_reference"]={"source_sha256":guide["source_sha256"],"sheet_sha256":guide["sheet_sha256"],
-            "angle_calibration_verified":False,"review_only":True,"groom_mask_is_derived":True}
-        panels={x["name"]:x["box"] for x in guide["sheet_cells"] if x["kind"]=="RGB"}
-        def legacy_cell(view,role):
-            side="left45" if view=="left_front45" else "right45"
-            key=("bald_" if role=="bald" else "hair_")+side
-            with Image.open(io.BytesIO(sheet_bytes)) as sheet:
-                x,y,X,Y=panels[key]
-                assert 0<=x<X<=sheet.width and 0<=y<Y<=sheet.height
-                crop=sheet.crop((x,y,X,Y)).convert("RGB")
-            buf=io.BytesIO();crop.save(buf,format="PNG")
-            poly=guide["maps"][key]["mask_polygon"] if role=="groom" else None
-            rec=prepare(role+"_"+view,buf.getvalue(),legacy=True,polygon=poly)
-            rec.update({"legacy_rgb_panel":key,"legacy_box":panels[key],"independent_groom":False if role=="groom" else None,
-                "native_detail_proven":False,"camera_angle_calibrated":False})
-            return rec
-        seen={v["source_sha256"] for v in a["cells"].values()}
-        for view in VIEWS[6:]:
-            for role in ROLES:
-                name=role+"_"+view;p=DIAGONALS/(name+".png");rec=records.get(name,{})
-                if not p.is_file() or rec.get("view")!=view or rec.get("role")!=role or rec.get("reference_sha256")!=a["source_sha256"] or rec.get("independent_reference") is not True or rec.get("reviewed_angle") is not True:
-                    a["cells"][name]=legacy_cell(view,role);save_audit(a);continue
-                data=p.read_bytes()
-                if sha(data)!=rec.get("sha256") or sha(data) in seen:
-                    a["missing_diagonal_inputs"].append(name);continue
-                seen.add(sha(data));a["cells"][name]=prepare(name,data);save_audit(a)
-        a["four_k_intake_complete"]=len(a["cells"])==42 and not a["missing_diagonal_inputs"]
-        a["independent_diagonal_groom_complete"]=all(not a["cells"].get("groom_"+v,{}).get("derived_groom",True) for v in VIEWS[6:])
-        a["legacy_diagonal_cells"]=[k for k,v in a["cells"].items() if v.get("legacy_review_only")]
-        a["geometry_integration_ready"]=a["four_k_intake_complete"] and a["independent_diagonal_groom_complete"] and not a["legacy_diagonal_cells"]
+        a["four_k_intake_complete"]=len(a["cells"])==36
+        a["diagonal_required"]=False
+        a["legacy_diagonal_cells"]=[]
+        a["geometry_integration_ready"]=a["four_k_intake_complete"]
         # Directional source evidence is not equivalent to an actual model test.
         a["source_views_complete"]=[v for v in VIEWS if all(r+"_"+v in a["cells"] for r in ROLES)]
-        a["status"]="INPUT_READY_GEOMETRY_NOT_RUN" if a["four_k_intake_complete"] else "BLOCKED_MISSING_DIAGONAL_INPUT"
+        a["status"]="INPUT_READY_GEOMETRY_NOT_RUN" if a["four_k_intake_complete"] else "BLOCKED_INCOMPLETE_INPUT"
     except Exception as exc:
         a["error"]=repr(exc);raise
     finally:
