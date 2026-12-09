@@ -229,6 +229,10 @@ def run(scene,parts,records,faces,tree,H,sources,original_sources,views,polar,bo
         for items,label,cols in ((assembly,"assembly",3),(hair,"hair_only",3),(compare,"six_view_comparison",2),(error,"error_map",3),(seams,"seam",3)):
             contact(items,label,cols)
         report["quality_pass"]=all(x["iou"]>=.95 for x in selected.values()) and noise(selected)==0 and accepted
+        # Export the same selected geometry and restored textured materials
+        # used by the review, without changing the modeling algorithm.
+        import runpy
+        report["glb_preview"]=runpy.run_path("tools/face-reconstruction/p457_export_preview.py")["export"](scene,faces,parts,P)
         report["status"]="review_complete";report["motion_tested"]=False
         report["seam_overlay_is_proximity_diagnostic"]=True;write()
         A["p457_review"]={"actual_blender_render":True,"resolution":R,"views":selected,"candidate_accepted":accepted,"quality_pass":report["quality_pass"],"releaseApproved":False}

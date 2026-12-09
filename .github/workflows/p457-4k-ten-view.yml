@@ -8,6 +8,7 @@ on:
       - 'tools/face-reconstruction/p457_4k_intake.py'
       - 'tools/face-reconstruction/p457_4k_blender_review.py'
       - 'tools/face-reconstruction/p457_4k_adapter.py'
+      - 'tools/face-reconstruction/p457_export_preview.py'
 permissions:
   contents: read
   actions: read
@@ -231,6 +232,16 @@ jobs:
               with Image.open(p/("p457_"+n+"_review.jpg")) as im:im.verify()
           print("P457 quality:",r["quality_pass"],"release approved:",r["releaseApproved"],"scores:",r["views"])
           PY
+      - name: Upload selected GLB preview separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p457-head-review-glb
+          path: |
+            work/p457/head_review_INCOMPLETE.glb
+            work/p457/glb_audit.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Keep JPG review and audit only
         if: always()
         uses: actions/upload-artifact@v4
