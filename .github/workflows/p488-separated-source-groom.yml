@@ -1,0 +1,88 @@
+name: P488 separated source hair and negative space review
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        default: lucia
+        required: true
+      face_run:
+        default: "48041675102"
+        required: true
+      face_artifact:
+        default: p430-blender-review
+        required: true
+      face_blend:
+        default: p386/complete_candidate_INCOMPLETE.blend
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p488-separated-source-groom.yml'
+      - 'tools/face-reconstruction/p488_separated_source_groom.py'
+      - 'tools/face-reconstruction/p488_source_segmentation.py'
+      - 'assets/face-jobs/**/p483_measured_parts.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      FACE_RUN: ${{ inputs.face_run || '48041675102' }}
+      FACE_BLEND: ${{ inputs.face_blend || 'p386/complete_candidate_INCOMPLETE.blend' }}
+      GROOM_OUT: work/p488
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check measured source and matching checkpoint
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          if [[ "$CHARACTER" != lucia && "$FACE_RUN" == 48041675102 ]]; then exit 1; fi
+          p="assets/face-jobs/$CHARACTER/p479_measured_hair_masks.json"
+          test -s "$p"
+          echo "GROOM_MASKS=$p" >> "$GITHUB_ENV"
+          sem="assets/face-jobs/$CHARACTER/p483_measured_parts.json"
+          test -s "$sem"
+          echo "GROOM_ATLAS=$sem" >> "$GITHUB_ENV"
+          edges="assets/face-jobs/$CHARACTER/p486_three_line_offsets.json"
+          test -s "$edges"
+          echo "GROOM_EDGES=$edges" >> "$GITHUB_ENV"
+          dense="assets/face-jobs/$CHARACTER/p487_dense_rgb_measurements.json"
+          source="assets/face-jobs/$CHARACTER/p487_source_png.b64"
+          test -s "$dense"; test -s "$source"
+          echo "GROOM_DENSE=$dense" >> "$GITHUB_ENV"
+          echo "GROOM_SOURCE=$source" >> "$GITHUB_ENV"
+          echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
+      - name: Install Blender if needed and verify runtime
+        run: |
+          set -euo pipefail
+          if ! command -v blender || ! env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages'); import numpy,scipy,PIL,skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage
+          fi
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages'); import numpy,scipy,PIL,skimage"
+      - name: Restore matching bald head
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.face_artifact || 'p430-blender-review' }}
+          run-id: ${{ inputs.face_run || '48041675102' }}
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Build and regress assembled measured hair in Blender
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0,'/usr/lib/python3/dist-packages')" --python tools/face-reconstruction/p488_separated_source_groom.py
+          test -s work/p488/P488_assembled_review.glb
+          python -c 'import json; a=json.load(open("work/p488/audit.json")); assert a["completed"] and a["review_only"] and not a["releaseApproved"]'
+      - name: Upload review geometry and ten-view comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p488-separated-source-groom
+          path: work/p488/
+          if-no-files-found: warn
+          retention-days: 3
