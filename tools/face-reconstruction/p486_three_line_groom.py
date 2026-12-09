@@ -304,9 +304,9 @@ for name,n,region,pts,rgb in D["parts"]:
         lookup[name]=[name,n,region,np.column_stack((np.interp(yy,ys,xs),yy,old[:,2])).tolist(),rgb]
 for name,n,region,pts,rgb in D["parts"]:
     if region=="depth":continue
-    center,L,R,no=measured_lines(name,pts)
-    wl=np.linalg.norm(center-L,axis=1)*scale
-    wr=np.linalg.norm(R-center,axis=1)*scale
+    center,left_edge,right_edge,no=measured_lines(name,pts)
+    wl=np.linalg.norm(center-left_edge,axis=1)*scale
+    wr=np.linalg.norm(right_edge-center,axis=1)*scale
     width=(wl+wr)*.5
     q=np.column_stack((center,width/scale))
     phase=(ord(name[-1])-ord("a")) if name[-1].isalpha() else int(name[-1]) if name[-1].isdigit() else 0
