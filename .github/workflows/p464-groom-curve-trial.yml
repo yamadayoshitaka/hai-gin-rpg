@@ -1,0 +1,137 @@
+name: P464 Lucia independent groom curve trial
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p464-groom-curve-trial.yml'
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure Blender
+        run: |
+          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender xvfb xauth
+          fi
+          blender --version
+      - name: Build independent groom from reference guides
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/p464
+          test -s assets/face-jobs/lucia/lucia_green_6x6.webp
+          cat > /tmp/p464.py <<'PY'
+          import bpy, math, json, hashlib
+          from pathlib import Path
+          from mathutils import Vector
+          from math import sin, cos, pi
+          out=Path("work/p464").resolve()
+          src=Path("assets/face-jobs/lucia/lucia_green_6x6.webp").resolve()
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          scene=bpy.context.scene
+          im=bpy.data.images.load(str(src)); im.pack()
+          def mat(n,c):
+              m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
+              m.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(*c,1)
+              return m
+          hair=mat("Silver ash",(.37,.33,.30)); light=mat("Silver highlight",(.49,.45,.41)); dark=mat("Root",(.22,.19,.17)); blue=mat("Navy ribbon",(.03,.055,.12)); gold=mat("Clasp",(.48,.39,.25))
+          def sample(points,n=8):
+              p=list(map(Vector,points));q=[]
+              for i in range(len(p)-1):
+                  a,b,c,d=p[max(0,i-1)],p[i],p[i+1],p[min(i+2,len(p)-1)]
+                  for j in range(n):
+                      t=j/n;q.append(.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t))
+              return q+[p[-1]]
+          def mesh(name,v,f,m):
+              me=bpy.data.meshes.new(name);me.from_pydata(v,[],f);me.update()
+              o=bpy.data.objects.new(name,me);scene.collection.objects.link(o);me.materials.append(m)
+              for p in me.polygons:p.use_smooth=True
+              return o
+          def lock(name,points,w,d,m=hair,taper=True):
+              q=sample(points);v=[];f=[];K=20
+              for i,p in enumerate(q):
+                  t=i/(len(q)-1)
+                  axis=(q[min(i+1,len(q)-1)]-q[max(0,i-1)]).normalized()
+                  normal=Vector((p.x,p.y,.25*(p.z-.6)))
+                  normal-=axis*normal.dot(axis)
+                  if normal.length<1e-6:normal=axis.cross(Vector((0,0,1)))
+                  if normal.length<1e-6:normal=axis.cross(Vector((0,1,0)))
+                  normal.normalize();side=axis.cross(normal).normalized()
+                  s=(.45+.55*sin(pi*t)**.4)*min(1,max(.035,(1-t)/.15)) if taper else 1.
+                  for k in range(K):
+                      a=2*pi*k/K
+                      v.append(p+s*(1+.025*cos(5*a))*(side*w*cos(a)+normal*d*sin(a)))
+              for i in range(len(q)-1):
+                  for k in range(K):f.append((i*K+k,i*K+(k+1)%K,(i+1)*K+(k+1)%K,(i+1)*K+k))
+              f.extend([tuple(reversed(range(K))),tuple((len(q)-1)*K+k for k in range(K))])
+              return mesh(name,v,f,m)
+          # Thin scalp-conforming underlayer; all visible locks are separately editable.
+          v=[];f=[];N=96;M=28
+          for j in range(M+1):
+              for k in range(N):
+                  a=2*pi*k/N;end=1.52-.48*max(0,-sin(a))+.43*max(0,sin(a));q=.012+(end-.012)*j/M
+                  v.append((.50*sin(q)*cos(a),.445*sin(q)*sin(a)+.018,.64+.65*cos(q)))
+          for j in range(M):
+              for k in range(N):f.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
+          o=mesh("Root shell",v,f,dark);o.modifiers.new("Thin shell","SOLIDIFY").thickness=.012
+          for s in (-1,1):
+              for j in range(9):
+                  t=j/8
+                  lock(f"Swept_{s}_{j}",[(s*(.018+.025*t),-.18+.39*t,1.29-.035*t),(s*(.23+.13*t),-.27+.38*t,1.24-.06*t),(s*(.46+.035*t),-.18+.42*t,1.04-.12*t),(s*(.46-.035*t),.16+.24*t,.79-.07*t),(s*(.23-.09*t),.40+.07*t,.54+.1*t)],.065,.042,light if j%3==1 else hair)
+              for j in range(4):
+                  t=j/3
+                  lock(f"Framing_{s}_{j}",[(s*(.07+.08*t),-.24,1.25-.04*t),(s*(.29+.08*t),-.39,1.08),(s*(.42+.035*t),-.41,.80),(s*(.39+.045*t),-.43,.50),(s*(.33+.07*t),-.43,.22+.12*t)],.025-.005*t,.016,light)
+              center=sample([(s*.39,-.05,1.11),(s*.49,.10,.98),(s*.46,.28,.82),(s*.34,.43,.66),(s*.10,.49,.52)],10)
+              for strand in range(3):
+                  pts=[]
+                  for i,p in enumerate(center):
+                      t=i/(len(center)-1);a=2*pi*(3*t+strand/3)
+                      axis=(center[min(i+1,len(center)-1)]-center[max(0,i-1)]).normalized();n=Vector((s*.6,.5,.15));n-=axis*n.dot(axis);n.normalize();b=axis.cross(n)
+                      pts.append(p+.053*(n*cos(a)+b*sin(a)))
+                  lock(f"Braid_{s}_{strand}",pts[::3]+[pts[-1]],.064,.05,light if strand==1 else hair,False)
+              for j in range(4):
+                  z=.87-.087*j
+                  lock(f"Nape_weave_{s}_{j}",[(s*.39,.32,z+.07),(s*.24,.47,z+.06),(0,.53,z),(-s*.22,.46,z-.07)],.070,.044,hair,False)
+              lock(f"Ribbon_loop_{s}",[(0,.52,.46),(s*.17,.54,.54),(s*.23,.54,.46),(s*.12,.54,.41),(0,.52,.46)],.055,.015,blue,False)
+              lock(f"Ribbon_tail_{s}",[(0,.54,.44),(s*.075,.55,.30),(s*.13,.55,.15)],.05,.012,blue,False)
+          bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.04,location=(0,.56,.46))
+          bpy.context.object.name="Ribbon clasp";bpy.context.object.data.materials.append(gold)
+          scene.render.engine="BLENDER_WORKBENCH"
+          scene.display.shading.light="STUDIO";scene.display.shading.color_type="MATERIAL";scene.display.shading.show_shadows=True
+          scene.display.shading.show_cavity=True;scene.display.shading.background_type="WORLD"
+          scene.world=bpy.data.worlds.new("Review world");scene.world.color=(.12,.12,.12)
+          scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
+          scene.render.image_settings.file_format="JPEG"
+          bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type="ORTHO";cam.data.ortho_scale=1.6;scene.camera=cam
+          def point(loc):
+              cam.location=loc;cam.rotation_euler=(Vector((0,0,.74))-cam.location).to_track_quat("-Z","Y").to_euler()
+          point((0,-4,.74))
+          bpy.ops.wm.save_as_mainfile(filepath=str(out/"lucia_hair_trial.blend"))
+          bpy.ops.object.select_all(action="DESELECT")
+          for o in scene.objects:
+              if o.type=="MESH":o.select_set(True)
+          bpy.ops.export_scene.gltf(filepath=str(out/"lucia_hair_trial.glb"),export_format="GLB",use_selection=True)
+          for name,loc in [("front",(0,-4,.74)),("left",(-4,0,.74)),("right",(4,0,.74)),("back",(0,4,.74)),("top",(0,0,4)),("bottom",(0,0,-4)),("diagonal",(2,-3,2))]:
+              point(loc);scene.render.filepath=str(out/(name+".jpg"));bpy.ops.render.render(write_still=True)
+          (out/"audit.json").write_text(json.dumps({"revision":"P464","source":str(src.name),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"source_size":list(im.size),"blender":bpy.app.version_string,"method":"manual guide coordinates; source packed for visual comparison; no automatic reconstruction or verified match","review_only":True,"releaseApproved":False,"mesh_count":sum(o.type=="MESH" for o in scene.objects)},indent=2))
+          PY
+          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python /tmp/p464.py
+          test -s work/p464/lucia_hair_trial.glb
+          test -s work/p464/audit.json
+          test "$(find work/p464 -name '*.jpg' | wc -l)" -eq 7
+      - name: Upload review even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p464-groom-review
+          path: work/p464/
+          if-no-files-found: warn
+          retention-days: 3
