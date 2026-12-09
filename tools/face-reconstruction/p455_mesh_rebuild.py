@@ -24,9 +24,21 @@ def clean_sources(sources,A):
     return out
 
 def free_mesh(scene,parts,records,sources,smooth,me,tree,H,z0,mid,coords,sample,feedback,config,rgbmat):
-    vv=np.array([tuple(v.co) for v in me.vertices]);me.calc_loop_triangles()
-    tri=np.array([tuple(t.vertices) for t in me.loop_triangles],int)
-    hull=BVHTree.FromPolygons([Vector(v) for v in vv],[tuple(t) for t in tri],all_triangles=True)
+    # Rebuild tessellation after BMesh edits and validate explicit integer
+    # indices before passing them to Blender's C-level BVH constructor.
+    me.validate(verbose=True,clean_customdata=False)
+    me.update(calc_edges=True)
+    me.calc_loop_triangles()
+    vv=np.array([tuple(v.co) for v in me.vertices],dtype=float)
+    tri=np.array([tuple(int(i) for i in t.vertices) for t in me.loop_triangles],dtype=np.int64).reshape(-1,3)
+    valid=np.all((tri>=0)&(tri<len(vv)),axis=1)
+    valid &= (tri[:,0]!=tri[:,1])&(tri[:,1]!=tri[:,2])&(tri[:,2]!=tri[:,0])
+    rejected=int((~valid).sum());tri=tri[valid]
+    assert len(tri)>0,"No valid triangles in reconstructed shell"
+    # Blender's Python C API may not convert numpy scalar indices reliably.
+    # tolist() produces genuine Python ints rather than np.int64 objects.
+    hull=BVHTree.FromPolygons([Vector(v) for v in vv.tolist()],tri.tolist(),all_triangles=True)
+    print("P456_BVH_VALIDATED",len(vv),len(tri),"invalid triangles excluded",rejected,flush=True)
     report=[];materials={}
     for n in ("front","left90","right90","back"):
         v,d,m,rgb,pol=sources[n];x,y=coords(v,vv,False)
