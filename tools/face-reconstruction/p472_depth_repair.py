@@ -1,0 +1,464 @@
+"""P472 experimental depth-fusion candidate on actual matching bald head.
+Relative depth is calibrated against mesh ray intersections on visible skin.
+No fallback cap, invented strands, or previous hair mesh. Review only.
+"""
+import os,json,math
+from pathlib import Path
+import bpy
+import numpy as np
+from scipy import ndimage as ndi
+from skimage.measure import marching_cubes
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+O=Path(os.environ["GROOM_OUT"]).resolve()
+A=json.loads((O/"analysis.json").read_text())
+assert A["inference_complete"] and A["inferred_maps"]==18
+A.update({"revision":"P472","reconstruction":"relative depth calibration + multi-view depth-band fusion, actual scalp exclusion","geometry_generated":False,"quality_pass":False,"releaseApproved":False,"calibration":{},"quality_views":{}})
+def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
+save()
+bpy.ops.wm.open_mainfile(filepath=str(Path(os.environ["GROOM_FACE_BLEND"]).resolve()))
+scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
+skin=bpy.data.objects[os.environ.get("GROOM_SKIN_OBJECT","Character_skin_continuous")]
+assert skin.type=="MESH"
+faceparts=[o for o in scene.objects if o.type=="MESH" and o.name.startswith("Character_") and not o.name.startswith("Character_hair_")]
+assert skin in faceparts
+dg=bpy.context.evaluated_depsgraph_get();ev=skin.evaluated_get(dg);me=ev.to_mesh()
+head=np.array([tuple(ev.matrix_world@v.co) for v in me.vertices],dtype=float)
+tree=BVHTree.FromPolygons([Vector(x) for x in head],[tuple(p.vertices) for p in me.polygons])
+ev.to_mesh_clear()
+H=float(np.ptp(head[:,2]));assert H>.1
+# Camera-facing direction, right, up. Profile with nose on left is viewed
+# from +X, with +Y on screen right. No assumption of identical image zoom.
+dirs={"front":((0,-1,0),(1,0,0),(0,0,1)),
+      "left":((1,0,0),(0,1,0),(0,0,1)),
+      "right":((-1,0,0),(0,-1,0),(0,0,1)),
+      "back":((0,1,0),(-1,0,0),(0,0,1)),
+      "top":((0,0,1),(1,0,0),(0,1,0)),
+      "bottom":((0,0,-1),(1,0,0),(0,-1,0))}
+S=512
+views={}
+def bbox(m):
+    y,x=np.where(m);return float(x.min()),float(y.min()),float(x.max()),float(y.max())
+def transform(p,M):
+    return p@M[:,:2].T+M[:,2]
+def project(v,q):
+    xy=np.column_stack(((q@v["right"]-v["rmin"])/v["sx"]+v["x0"],v["y1"]-(q@v["up"]-v["umin"])/v["sy"]))
+    return transform(xy,v["MB"])
+def sample(a,xy,order=1,cval=0):
+    return ndi.map_coordinates(a,[xy[:,1],xy[:,0]],order=order,mode="constant",cval=cval,prefilter=False)
+def sdf(m):
+    return (ndi.distance_transform_edt(m)-ndi.distance_transform_edt(~m)).astype(np.float32)
+for n,(dd,rr,uu) in dirs.items():
+    if n in ("top","bottom"):
+        # Polar inputs provide depth diagnostics. They do not share a
+        # trustworthy lower-face registration anchor, so not fused yet.
+        A["calibration"][n]={"accepted":False,"reason":"polar registration not validated"}
+        continue
+    rec=A["views"][n]
+    if not rec["hair_alignment"]["accepted"] or not rec["bald_alignment"]["accepted"]:
+        A["calibration"][n]={"accepted":False,"reason":"source registration gate"};continue
+    data=np.load(O/(n+".npz"))
+    d,right,up=map(lambda x:np.array(x,dtype=float),(dd,rr,uu))
+    b=data["bald_mask"];fm=data["full_mask"];hm=data["hair_mask"];dep=data["depth"];rgb=data["rgb"]
+    x0,y0,x1,y1=bbox(b);rmin,rmax=float((head@right).min()),float((head@right).max());umin,umax=float((head@up).min()),float((head@up).max())
+    sx=(rmax-rmin)/(x1-x0);sy=(umax-umin)/(y1-y0);MB=data["MB"]
+    if n=="back":
+        # Rear hair obscures most scalp landmarks. Match the visible lower
+        # neck boundaries, not arbitrary same-colour patches inside hair.
+        # Fit source rows relative to bottom foreground anchor; only rows
+        # with uncontaminated visible left/right neck boundaries are usable.
+        fx0,fy0,fx1,fy1=bbox(fm)
+        visible=fm&~ndi.binary_dilation(hm,iterations=2)
+        anchors=[]
+        for j in range(int(fy1-.24*(fy1-fy0)),int(fy1)-2):
+            xx=np.flatnonzero(fm[j])
+            if len(xx)<30:continue
+            l,r=int(xx[0]),int(xx[-1])
+            if visible[j,l:min(r+1,l+8)].mean()<.75 or visible[j,max(l,r-7):r+1].mean()<.75:continue
+            anchors.append((j,l,r))
+        fits=[]
+        for scale in np.linspace(.72,1.28,113):
+            for dy in range(-8,9,2):
+                ty=fy1-scale*y1+dy
+                pairs=[]
+                for j,l,r in anchors:
+                    bj=round((j-ty)/scale)
+                    if not 0<=bj<S:continue
+                    xx=np.flatnonzero(b[bj])
+                    if len(xx)<20:continue
+                    pairs.append((l,r,scale*xx[0],scale*xx[-1]))
+                if len(pairs)<5:continue
+                p=np.asarray(pairs,float)
+                tx=float(np.median(np.r_[p[:,0]-p[:,2],p[:,1]-p[:,3]]))
+                err=float(np.median(np.abs(np.r_[p[:,0]-p[:,2]-tx,p[:,1]-p[:,3]-tx])))
+                # Prefer observed outline support rather than matching the
+                # narrowest part of the neck to an unrelated crown feature.
+                obj=err+2*(1-len(pairs)/max(1,len(anchors)))+.8*abs(dy)/8
+                fits.append((obj,scale,tx,ty,err,len(pairs)))
+        if fits:
+            _,scale,tx,ty,err,count=min(fits,key=lambda q:q[0])
+            A["rear_neck_registration"]={"candidate_matrix":[[float(scale),0.,tx],[0.,float(scale),float(ty)]],"boundary_error_px":err,"matched_rows":count,"available_rows":len(anchors),"old_matrix":MB.tolist()}
+            if err<12 and count>=5:
+                MB=np.array([[scale,0,tx],[0,scale,ty]],float)
+                A["rear_neck_registration"]["used"]=True
+    MI=np.linalg.inv(np.vstack([MB,[0,0,1]]))[:2]
+    v={"d":d,"right":right,"up":up,"x0":x0,"y1":y1,"rmin":rmin,"umin":umin,"sx":sx,"sy":sy,"MB":MB,"MI":MI,"fm":fm,"hm":hm,"rgb":rgb,"depth":dep}
+    # Fit affine relative inverse-depth scale and shift to true visible
+    # skin intersections. Reserve deterministic holdout samples.
+    cal=ndi.binary_erosion(fm&~ndi.binary_dilation(hm,iterations=9),iterations=5)
+    iy,ix=np.where(cal);idx=np.arange(0,len(ix),max(1,len(ix)//6000))
+    xy=np.column_stack((ix[idx],iy[idx]));bxy=transform(xy,MI)
+    ok=sample(b.astype(np.float32),bxy)>.95
+    xy=xy[ok];bxy=bxy[ok];targets=[];raw=[]
+    for p,bp in zip(xy,bxy):
+        r=rmin+(bp[0]-x0)*sx;u=umin+(y1-bp[1])*sy
+        start=right*r+up*u+d*(float((head@d).max())+H)
+        hit,no,_,_=tree.ray_cast(Vector(start),Vector(-d),3*H)
+        if hit is not None:
+            targets.append(float(np.dot(hit,d)));raw.append(float(dep[int(p[1]),int(p[0])]))
+    x=np.array(raw);y=np.array(targets)
+    if len(x)<80 or np.std(x)<1e-5 or np.ptp(y)<.025*H:
+        A["calibration"][n]={"accepted":False,"reason":"insufficient skin depth anchors","samples":len(x)};print("CALIBRATION",n,A["calibration"][n],flush=True);save();continue
+    ix=np.arange(len(x));train=ix%5!=0;test=~train
+    X=np.column_stack((x,np.ones(len(x))));keep=train.copy()
+    for _ in range(4):
+        slope,intercept=np.linalg.lstsq(X[keep],y[keep],rcond=None)[0]
+        residual=np.abs(X@np.array([slope,intercept])-y)
+        med=np.median(residual[keep]);new=train&(residual<max(.018*H,2.8*med))
+        if new.sum()<40:break
+        keep=new
+    pred=X@np.array([slope,intercept])
+    mae=float(np.median(np.abs(pred[test]-y[test]))/H)
+    corr=float(np.corrcoef(x[test],y[test])[0,1]);corr=corr if np.isfinite(corr) else 0.
+    accepted=bool(slope>0 and mae<.065 and corr>.30)
+    A["calibration"][n]={"accepted":accepted,"samples":len(x),"fit_samples":int(keep.sum()),"holdout_samples":int(test.sum()),"slope":float(slope),"intercept":float(intercept),"holdout_median_error_over_H":mae,"holdout_correlation":corr}
+    if accepted:
+        v["pred"]=(dep*slope+intercept).astype(np.float32);v["tol"]=max(.018,.9*mae)*H
+        v["hair_sdf"]=sdf(hm)*min(sx,sy);v["full_sdf"]=sdf(fm)*min(sx,sy)
+        views[n]=v
+    print("CALIBRATION",n,A["calibration"][n],flush=True);save()
+
+# Top input is an elevated perspective (nose visible at bottom), not a
+# literal orthographic overhead. Fit elevation to actual bald silhouette.
+from scipy.spatial import ConvexHull
+from PIL import Image,ImageDraw
+def hull_image(points,side=128):
+    p=np.asarray(points);h=ConvexHull(p);im=Image.new("1",(side,side))
+    ImageDraw.Draw(im).polygon([tuple(x) for x in p[h.vertices]],fill=1)
+    return np.asarray(im,dtype=bool)
+td=np.load(O/"top.npz");tb=td["bald_mask"];tf=td["full_mask"];th=td["hair_mask"]
+x0,y0,x1,y1=bbox(tb);right=np.array([1.,0,0])
+# Evaluate shape at a held resolution; use the real head mesh projection
+# and penalize anisotropic stretch. Top source has no common neck anchor.
+target=np.asarray(Image.fromarray(tb.astype(np.uint8)*255).resize((128,128),Image.Resampling.NEAREST))>0
+fits=[]
+for el in np.linspace(42,90,25):
+    a=math.radians(el);d=np.array([0.,-math.cos(a),math.sin(a)]);up=np.array([0.,math.sin(a),math.cos(a)])
+    r=head@right;u=head@up
+    r0,r1=float(r.min()),float(r.max());u0,u1=float(u.min()),float(u.max())
+    sx=(r1-r0)/(x1-x0);sy=(u1-u0)/(y1-y0)
+    if min(sx,sy)<=0:continue
+    p=np.column_stack(((r-r0)/sx+x0,y1-(u-u0)/sy))
+    mask=hull_image(p/4,128);iou=float((mask&target).sum()/max(1,(mask|target).sum()))
+    score=iou-.15*abs(math.log(sx/sy))
+    fits.append((score,el,d,up,r0,u0,sx,sy,iou))
+assert fits
+_,el,d,up,rmin,umin,sx,sy,top_iou=max(fits,key=lambda x:x[0])
+# Register lower visible tip (forehead/nose) instead of a patch anywhere
+# in the crown. Full and bald top view have almost identical source scale.
+fx0,fy0,fx1,fy1=bbox(tf);visible=tf&~ndi.binary_dilation(th,iterations=3)
+anchors=[]
+for j in range(int(fy1-.13*(fy1-fy0)),int(fy1)-1):
+    xx=np.flatnonzero(tf[j])
+    if len(xx)<12:continue
+    l,r=int(xx[0]),int(xx[-1])
+    if visible[j,l:min(r+1,l+5)].mean()<.8 or visible[j,max(l,r-4):r+1].mean()<.8:continue
+    anchors.append((j,l,r))
+fits2=[]
+for sc in np.linspace(.84,1.12,57):
+    ty=fy1-sc*y1
+    rows=[]
+    for j,l,r in anchors:
+        jj=round((j-ty)/sc)
+        if jj<0 or jj>=S:continue
+        xx=np.flatnonzero(tb[jj])
+        if len(xx)<8:continue
+        rows.append((l,r,sc*xx[0],sc*xx[-1]))
+    if len(rows)<6:continue
+    p=np.array(rows);tx=float(np.median(np.r_[p[:,0]-p[:,2],p[:,1]-p[:,3]]))
+    err=float(np.median(np.abs(np.r_[p[:,0]-p[:,2]-tx,p[:,1]-p[:,3]-tx])))
+    fits2.append((err+.6*abs(sc-1),sc,tx,ty,err,len(rows)))
+if fits2:
+    _,sc,tx,ty,top_err,top_rows=min(fits2,key=lambda x:x[0])
+else:
+    sc=1.;tx=(fx0+fx1-x0-x1)*.5;ty=fy1-y1;top_err=999.;top_rows=0
+MB=np.array([[sc,0,tx],[0,sc,ty]],float);MI=np.linalg.inv(np.vstack([MB,[0,0,1]]))[:2]
+tv={"d":d,"right":right,"up":up,"x0":x0,"y1":y1,"rmin":rmin,"umin":umin,"sx":sx,"sy":sy,"MB":MB,"MI":MI,"fm":tf,"hm":th,"rgb":td["rgb"],"depth":td["depth"]}
+top_ok=bool(top_iou>.70 and top_err<12 and top_rows>=6 and A["views"]["top"]["hair_alignment"]["accepted"])
+A["top_registration"]={"elevation_deg":float(el),"bald_convex_silhouette_iou":top_iou,"tip_boundary_error_px":top_err,"tip_rows":top_rows,"matrix":MB.tolist(),"accepted":top_ok}
+def scalp_map(v,size=256):
+    yy,xx=np.mgrid[:size,:size];xy=np.column_stack((xx.ravel()*S/size+.5,yy.ravel()*S/size+.5))
+    bxy=transform(xy,v["MI"]);r=v["rmin"]+(bxy[:,0]-v["x0"])*v["sx"];u=v["umin"]+(v["y1"]-bxy[:,1])*v["sy"]
+    z0=float((head@v["d"]).max())+H;direct=Vector(-v["d"]);out=np.full(len(xy),-5*H,np.float32)
+    for i in range(len(xy)):
+        hit,_,_,_=tree.ray_cast(Vector(r[i]*v["right"]+u[i]*v["up"]+z0*v["d"]),direct,4*H)
+        if hit is not None:out[i]=float(np.dot(hit,v["d"]))
+    return out.reshape(size,size)
+if top_ok:
+    # Fit actual full-image top relative depth using visible skin pixels.
+    # If not reliable, only the top mask and observed skin projection are
+    # used; no metric AI depth is claimed in that case.
+    sm=scalp_map(tv)
+    yy,xx=np.mgrid[:256,:256];xy=np.column_stack((xx.ravel()*2+.5,yy.ravel()*2+.5))
+    valid=(sample(ndi.binary_erosion(visible,iterations=3).astype(np.float32),xy)>.99)&(sm.ravel()>-4*H)
+    raw=sample(tv["depth"],xy)[valid];truth=sm.ravel()[valid]
+    accepted=False;rec={"accepted":False,"samples":int(len(raw)),"role":"top silhouette only"}
+    if len(raw)>=80 and np.std(raw)>1e-5 and np.ptp(truth)>.025*H:
+        k=np.arange(len(raw));train=k%5!=0;test=~train
+        X=np.column_stack((raw,np.ones(len(raw))))
+        slope,intercept=np.linalg.lstsq(X[train],truth[train],rcond=None)[0]
+        mae=float(np.median(np.abs(X[test]@np.array([slope,intercept])-truth[test]))/H)
+        corr=float(np.corrcoef(raw[test],truth[test])[0,1]);corr=corr if np.isfinite(corr) else 0.
+        accepted=bool(slope>0 and mae<.065 and corr>.30)
+        rec.update({"accepted":accepted,"slope":float(slope),"intercept":float(intercept),"holdout_median_error_over_H":mae,"holdout_correlation":corr,"role":"depth plus silhouette" if accepted else "top silhouette only"})
+        if accepted:
+            tv["pred"]=(tv["depth"]*slope+intercept).astype(np.float32)
+            tv["tol"]=max(.018,.9*mae)*H
+            tv["hair_sdf"]=sdf(th)*min(sx,sy);tv["full_sdf"]=sdf(tf)*min(sx,sy)
+            views["top"]=tv
+    A["calibration"]["top"]=rec
+    tv["scalp_map"]=sm
+else:
+    A["calibration"]["top"]={"accepted":False,"reason":"top silhouette registration gate"}
+A["top_mask_used"]=top_ok
+A["accepted_views"]=list(views);save()
+
+# Do not silently invent unobserved rear/front volumes.
+if len(views)<3 or not {"front","back"}.issubset(views):
+    A["blocked_reason"]="Fewer than three calibrated views including front and back. No shape generated."
+    save();raise RuntimeError(A["blocked_reason"])
+# Back-project measured hair depth samples, use only bounded plausible points.
+cloud=[]
+for n,v in views.items():
+    yy,xx=np.where(v["hm"]);sel=np.arange(0,len(xx),max(1,len(xx)//10000));xy=np.column_stack((xx[sel],yy[sel]));bxy=transform(xy,v["MI"])
+    r=v["rmin"]+(bxy[:,0]-v["x0"])*v["sx"];u=v["umin"]+(v["y1"]-bxy[:,1])*v["sy"];depth=v["pred"][yy[sel],xx[sel]]
+    pts=r[:,None]*v["right"]+u[:,None]*v["up"]+depth[:,None]*v["d"]
+    low=head.min(0)-H*np.array([.45,.45,.35]);high=head.max(0)+H*np.array([.45,.45,.30])
+    good=np.all((pts>low)&(pts<high),axis=1)
+    cloud.append(pts[good])
+    A["calibration"][n]["bounded_hair_depth_samples"]=int(good.sum())
+cloud=np.concatenate(cloud);assert len(cloud)>500
+
+# Preserve actual crown bounds even when vertical depth has no samples.
+# Denser grid, limited by voxel count; no upsampling claim for source.
+lo=np.minimum(np.quantile(cloud,.001,axis=0)-.07*H,head.min(0)-.035*H)
+hi=np.maximum(np.quantile(cloud,.999,axis=0)+.07*H,head.max(0)+.065*H)
+step=max(H/205,float(np.max(hi-lo))/220)
+dims=np.ceil((hi-lo)/step).astype(int)+1
+while np.prod(dims)>11000000:
+    step*=1.06;dims=np.ceil((hi-lo)/step).astype(int)+1
+assert min(dims)>8
+axes=[lo[i]+np.arange(dims[i],dtype=np.float32)*step for i in range(3)]
+q=np.stack(np.meshgrid(*axes,indexing="ij"),axis=-1).reshape(-1,3).astype(np.float32)
+A["grid_voxels"]=dims.tolist();A["voxel_pitch_over_H"]=float(step/H)
+# One inconsistent relative-depth view can erase a whole region.
+# Retain strict original candidate as seed; separate conservative
+# multi-view repair pool, constrained by scalp and observed silhouettes.
+outer=np.full(len(q),H,np.float32);free1=np.full(len(q),H,np.float32);free2=free1.copy()
+evidence=np.full(len(q),-H,np.float32);broad=evidence.copy()
+support=np.zeros(len(q),np.uint8);maskcount=support.copy();outside=support.copy()
+allviews=dict(views)
+if top_ok:allviews["top"]=tv
+for n,v in allviews.items():
+    xy=project(v,q)
+    h=sample(sdf(v["hm"])*min(v["sx"],v["sy"]),xy,cval=-H)
+    f=sample(sdf(v["fm"])*min(v["sx"],v["sy"]),xy,cval=-H)
+    maskcount+=(h>-.002*H);outside+=(f<-.018*H)
+    outer=np.minimum(outer,f+.012*H)
+    if n not in views:continue
+    p=sample(v["pred"],xy,cval=-H*5);z=q@v["d"];tol=v["tol"]
+    ev=np.minimum(h+.003*H,max(.022*H,tol*1.6)-np.abs(p-z))
+    evidence=np.maximum(evidence,ev);support+=(ev>0)
+    broad=np.maximum(broad,np.minimum(h+.002*H,max(.058*H,2.5*tol)-np.abs(p-z)))
+    free=p-z+max(.025*H,2*tol)
+    free2=np.minimum(free2,np.maximum(free1,free));free1=np.minimum(free1,free)
+seed=np.minimum(np.minimum(evidence,outer),free1)
+# Build sparse admissible pool. Crown can be repaired without calibrated
+# top depth only if source top hair and vertical hair masks agree.
+crown=np.zeros(len(q),bool)
+if top_ok:
+    xy=project(tv,q)
+    crown=(sample(tv["hm"].astype(np.float32),xy)>.98)&(q[:,2]>head[:,2].min()+.58*H)&(maskcount>=2)
+pool=(outside==0)&(maskcount>=2)&((broad>-.008*H)|crown)&(free2>-.012*H)
+ids=np.flatnonzero(pool|(seed>-.012*H));pts=q[ids]
+A["candidate_voxels"]=int(len(ids));A["depth_supported_voxels_before_scalp"]=int((seed>0).sum())
+A["multiple_depth_support_voxels"]=int(((seed>0)&(support>1)).sum())
+del q,outer,free1,free2,outside,support,pool
+dist=np.full(len(ids),-H,np.float32);sgn=dist.copy()
+for k,p in enumerate(pts):
+    hit,no,_,dd=tree.find_nearest(Vector(p))
+    if hit is not None:
+        dist[k]=dd;sgn[k]=float((Vector(p)-hit).dot(no))
+# Keep only exterior; repair distance limited to scalp, or a genuine
+# calibrated hair-depth sample (hanging strands, nape and ribbon).
+valid=(sgn>.002*H)&((dist<.095*H)|(broad[ids]>.002*H))
+base=(seed[ids]>0)&(sgn>.002*H)
+# Compute actual scalp occlusion maps at 256², then project the sparse
+# candidate set. A voxel visibly crossing an observed skin pixel is
+# vetoed for repair, not silently painted as hair.
+pixmaps={};vismaps={};targetmaps={};bad=np.zeros(len(ids),np.uint8);good=np.zeros(len(ids),np.uint8)
+for n,v in allviews.items():
+    sm=v.get("scalp_map")
+    if sm is None:sm=scalp_map(v)
+    xy=project(v,pts);pix=np.floor(xy/2).astype(np.int32)
+    inside=np.all((pix>=0)&(pix<256),axis=1)
+    ix=np.clip(pix[:,0],0,255);iy=np.clip(pix[:,1],0,255);flat=iy*256+ix
+    front=inside&((pts@v["d"])>sm[iy,ix]+.001*H)
+    # Source mask eroded for veto: tolerate registration at its boundary.
+    hm=sample(v["hm"].astype(np.float32),xy)>.5
+    clear=sample(ndi.binary_erosion(v["fm"]&~ndi.binary_dilation(v["hm"],iterations=4),iterations=2).astype(np.float32),xy)>.95
+    bad+=(front&clear);good+=(front&hm)
+    yy,xx=np.mgrid[:256,:256]
+    targetmaps[n]=sample(v["hm"].astype(np.float32),np.column_stack((xx.ravel()*2+.5,yy.ravel()*2+.5)))>.5
+    pixmaps[n]=flat;vismaps[n]=front
+valid&=(bad==0)&(good>=1)
+# Thin scalp-constrained repair only; prioritize points supported by
+# measured depth and more than one visible source ray.
+repair=valid&~base
+score=(np.clip(broad[ids]/H,-.12,.08)*8+good*.22+maskcount[ids]*.12-np.maximum(0,dist/H-.045)*1.2).astype(np.float32)
+active=base.copy()
+A["repair_iterations"]=[]
+def coverage(active,n):
+    covered=np.zeros(65536,bool);m=active&vismaps[n]
+    covered[pixmaps[n][m]]=True;return covered
+def metrics(active):
+    ret={}
+    for n,t in targetmaps.items():
+        c=coverage(active,n);ret[n]={"iou":float((c&t).sum()/max(1,(c|t).sum())),"missing":int((t&~c).sum()),"extra":int((c&~t).sum())}
+    return ret
+A["voxel_projection_before_repair"]=metrics(active)
+# Remove isolated seed extras only if not required by any observed ray.
+# For each missing image ray choose the strongest supported voxel,
+# grow just one neighbour in the admitted pool, and re-evaluate.
+# Do not accept a regression in aggregate projected silhouette.
+best=float(np.mean([v["iou"] for v in metrics(active).values()]))
+for iteration in range(5):
+    proposal=active.copy()
+    for n,t in targetmaps.items():
+        missing=t&~coverage(proposal,n)
+        can=np.flatnonzero(repair&~proposal&vismaps[n]&missing[pixmaps[n]])
+        if not len(can):continue
+        p=pixmaps[n][can]
+        order=np.lexsort((-score[can],p));p=p[order];can=can[order]
+        selected=can[np.r_[True,p[1:]!=p[:-1]]]
+        proposal[selected]=True
+    # Neighbourhood regularity prevents isolated one-voxel fragments.
+    vol=np.zeros(int(np.prod(dims)),bool);vol[ids[proposal]]=True
+    grow=ndi.binary_dilation(vol.reshape(tuple(dims)),iterations=1).ravel()[ids]
+    proposal|=grow&repair&(good>=1)
+    m=metrics(proposal);avg=float(np.mean([v["iou"] for v in m.values()]))
+    A["repair_iterations"].append({"iteration":iteration+1,"added_voxels":int((proposal&~active).sum()),"projected_iou":avg,"accepted":bool(avg>best+1e-5),"views":m})
+    if avg<=best+1e-5:break
+    active=proposal;best=avg
+A["voxel_projection_after_repair"]=metrics(active)
+A["repair_added_voxels"]=int((active&~base).sum());save()
+# Preserve accepted seed and patch volumes. Smooth only over 1 voxel;
+# re-apply the admitted exterior volume so the mesh cannot fill the
+# whole scalp as a generic helmet.
+field=np.full(int(np.prod(dims)),-step,np.float32)
+field[ids[base]]=np.clip(np.minimum(seed[ids[base]],sgn[base]-.002*H),.25*step,2*step)
+field[ids[active&~base]]=step*1.1
+field=ndi.gaussian_filter(field.reshape(tuple(dims)),.65)
+allowed=np.zeros(field.size,bool);allowed[ids[valid|base]]=True
+field.ravel()[~allowed]=-step
+lab,k=ndi.label(field>0);cnt=np.bincount(lab.ravel());cnt[0]=0
+keep=cnt>=max(8,int((field>0).sum()*.00006));keep[0]=False
+A["removed_small_voxel_components"]=int((~keep[1:]).sum())
+field[(field>0)&~keep[lab]]=-step
+for i in range(3):
+    idx=[slice(None)]*3;idx[i]=0;field[tuple(idx)]=-step;idx[i]=-1;field[tuple(idx)]=-step
+del seed,broad,maskcount,pts,dist,sgn,pixmaps,vismaps,targetmaps
+if (field>0).sum()<200:
+    A["blocked_reason"]="Insufficient consistent hair volume after actual scalp exclusion";save();raise RuntimeError(A["blocked_reason"])
+verts,faces,_,_=marching_cubes(field,0,spacing=(step,step,step),allow_degenerate=False)
+verts+=lo
+cent=verts[faces].mean(1);norm=np.cross(verts[faces[:,1]]-verts[faces[:,0]],verts[faces[:,2]]-verts[faces[:,0]])
+norm/=np.maximum(1e-10,np.linalg.norm(norm,axis=1,keepdims=True))
+def val(p):return ndi.map_coordinates(field,((p-lo)/step).T,order=1,mode="nearest")
+rev=val(cent+norm*step)>val(cent-norm*step);faces[rev]=faces[rev][:,::-1]
+me=bpy.data.meshes.new("Depth-supported hair surface");me.from_pydata(verts.tolist(),[],faces.tolist());me.update()
+ob=bpy.data.objects.new("P472_depth_fused_hair_review",me);scene.collection.objects.link(ob)
+bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob
+if len(me.polygons)>175000:
+    mod=ob.modifiers.new("Review triangle budget","DECIMATE");mod.ratio=175000/len(me.polygons);bpy.ops.object.modifier_apply(modifier=mod.name)
+me=ob.data
+# Blend actual source colour only where depth, view angle and interior
+# hair mask agree. No sampled background or image-edge UV stretching.
+p=np.array([tuple(v.co) for v in me.vertices]);norm=np.array([tuple(v.normal) for v in me.vertices])
+acc=np.zeros((len(p),3));weights=np.zeros(len(p));colors=[]
+for n,v in allviews.items():
+    rgb=v["rgb"].astype(np.float32)/255;rr,gg,bb=np.moveaxis(rgb,2,0)
+    clean=ndi.binary_erosion(v["hm"],iterations=4)&~((gg>rr+.055)&(gg>bb+.055))
+    colors.append(rgb[clean][::12])
+    xy=project(v,p);safe=sample(clean.astype(np.float32),xy)>.99
+    if "pred" in v:
+        dist=np.abs(sample(v["pred"],xy,cval=-H*5)-p@v["d"])
+        depth_weight=np.exp(-(dist/max(.024*H,2*v["tol"]))**2)
+    else:depth_weight=.55
+    w=np.maximum(0,norm@v["d"])**2*depth_weight*safe
+    for i in range(3):acc[:,i]+=w*sample(rgb[:,:,i],xy)
+    weights+=w
+colors=np.concatenate(colors);assert len(colors)>100
+fallback=np.median(colors,axis=0)
+c=np.tile(fallback,(len(p),1));good=weights>.03;c[good]=acc[good]/weights[good,None]
+A["vertex_color_observed_fraction"]=float(good.mean())
+# Workbench-free GLB shader with exported vertex colour.
+col=me.color_attributes.new(name="HairColor",type="FLOAT_COLOR",domain="POINT")
+linear=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
+col.data.foreach_set("color",np.column_stack((linear,np.ones(len(c)))).astype(np.float32).ravel())
+mat=bpy.data.materials.new("Depth supported source color");mat.use_nodes=True
+bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.53
+node=mat.node_tree.nodes.new("ShaderNodeVertexColor");node.layer_name="HairColor";mat.node_tree.links.new(node.outputs["Color"],bs.inputs["Base Color"]);me.materials.append(mat)
+for f in me.polygons:f.use_smooth=True
+# Independent connected components only. Not claimed to be semantic locks.
+bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.mesh.separate(type="LOOSE");bpy.ops.object.mode_set(mode="OBJECT")
+hair=[o for o in scene.objects if o.type=="MESH" and o.name.startswith("P472_depth_fused_hair_review")]
+assert hair
+# Evaluate actual visible hair silhouette, with head occlusion, in every
+# accepted input view. Both a geometric candidate and failure audit remain.
+hv=[];hf=[]
+for o in hair:
+    off=len(hv);hv.extend([o.matrix_world@v.co for v in o.data.vertices]);hf.extend([tuple(off+i for i in f.vertices) for f in o.data.polygons])
+htree=BVHTree.FromPolygons(hv,hf)
+for n,v in allviews.items():
+    size=256;yy,xx=np.mgrid[:size,:size];xy=np.column_stack((xx.ravel()*2+.5,yy.ravel()*2+.5));bxy=transform(xy,v["MI"])
+    r=v["rmin"]+(bxy[:,0]-v["x0"])*v["sx"];u=v["umin"]+(v["y1"]-bxy[:,1])*v["sy"]
+    mask=np.zeros(len(xy),bool);start_depth=float((head@v["d"]).max())+2*H
+    direction=Vector(-v["d"])
+    for i in range(len(xy)):
+        start=Vector(r[i]*v["right"]+u[i]*v["up"]+v["d"]*start_depth)
+        hit,_,_,dh=htree.ray_cast(start,direction,4*H)
+        if hit is None:continue
+        skinhit,_,_,ds=tree.ray_cast(start,direction,4*H)
+        mask[i]=skinhit is None or dh<ds
+    target=sample(v["hm"].astype(np.float32),xy)>.5
+    inter=int((mask&target).sum());union=int((mask|target).sum())
+    iou=float(inter/max(1,union))
+    A["quality_views"][n]={"visible_hair_iou":iou,"target_pixels":int(target.sum()),"rendered_pixels":int(mask.sum()),"missing_pixels":int((target&~mask).sum()),"extra_pixels":int((mask&~target).sum())}
+    from PIL import Image
+    pic=np.zeros((len(xy),3),np.uint8)+38;pic[target&mask]=[150,150,150];pic[target&~mask]=[230,70,55];pic[mask&~target]=[50,140,235]
+    Image.fromarray(pic.reshape(size,size,3)).save(O/(n+"_fit.png"))
+    save()
+# Export assembled review even if visual gate fails. No production release.
+for o in list(scene.objects):
+    if o.type=="MESH" and o not in faceparts+hair:bpy.data.objects.remove(o,do_unlink=True)
+bpy.ops.object.select_all(action="DESELECT")
+for o in faceparts+hair:o.hide_set(False);o.hide_render=False;o.select_set(True)
+bpy.context.view_layer.objects.active=skin
+A["geometry_generated"]=True;A["hair_components"]=len(hair)
+A["quality_pass"]=bool(len(allviews)==5 and all(r["visible_hair_iou"]>=.90 for r in A["quality_views"].values()))
+A["limitations"]=["Relative depth not a calibrated scan; source view inconsistency can block reconstruction","Top uses fitted elevation and validated depth or silhouette-only evidence; bottom diagnostic","Connected components are not recovered semantic hair strands; no braid/ribbon rig or dynamics","Vertex colour only; non-observed points use clean median source colour","Silhouette score is not photorealism or collision certification"]
+save()
+bpy.ops.export_scene.gltf(filepath=str(O/"P472_assembled_depth_review.glb"),export_format="GLB",use_selection=True,export_animations=False,export_draco_mesh_compression_enable=False)
+A["completed"]=True;save()
+if not A["quality_pass"]:raise RuntimeError("Review geometry exported, but source silhouette quality gate failed.")
