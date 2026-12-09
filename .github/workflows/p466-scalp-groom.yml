@@ -1,0 +1,75 @@
+name: P466 generic scalp-first groom
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character directory under assets/face-jobs
+        required: true
+        default: lucia
+      sheet:
+        description: Repository-relative green 6x6 sheet path
+        required: false
+        default: ""
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p466-scalp-groom.yml'
+      - 'tools/face-reconstruction/p466_scalp_groom.py'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      INPUT_SHEET: ${{ inputs.sheet || '' }}
+      GROOM_OUT: work/p466
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve character input
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          p="${INPUT_SHEET:-assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_green_6x6.webp}"
+          if [[ ! -s "$p" && -z "$INPUT_SHEET" ]]; then
+            p="assets/face-jobs/$CHARACTER_ID/green_6x6.png"
+          fi
+          test -s "$p"
+          echo "GROOM_SHEET=$p" >> "$GITHUB_ENV"
+      - name: Verify or install Blender and its required dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth || ! blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+          fi
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GROOM_RUNTIME_OK')"
+      - name: Measure all source views and reconstruct in Blender
+        run: |
+          mkdir -p "$GROOM_OUT"
+          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p466_scalp_groom.py
+      - name: Verify actual review outputs
+        run: |
+          test -s "$GROOM_OUT/review.jpg"
+          test -s "$GROOM_OUT/input_review.jpg"
+          test -s "$GROOM_OUT/groom_review.glb"
+          test -s "$GROOM_OUT/groom_review.blend"
+          python -c 'import json; a=json.load(open("work/p466/audit.json")); assert a["completed"] and len(a["views"])==6 and a["geometry_generated"] and not a["releaseApproved"] and not a["source_projection_texture_used"]'
+      - name: Upload intermediate and final outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p466-scalp-groom-review
+          path: |
+            work/p466/*.jpg
+            work/p466/*.glb
+            work/p466/*.blend
+            work/p466/audit.json
+          if-no-files-found: warn
+          retention-days: 3
