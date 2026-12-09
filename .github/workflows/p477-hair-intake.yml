@@ -1,0 +1,43 @@
+name: P477 mandatory hair reference intake
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character directory containing hair_intake_v1.json
+        default: lucia
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p477-hair-intake.yml'
+      - 'tools/face-reconstruction/p477_intake.py'
+      - 'assets/face-jobs/**/hair_intake_v1.json'
+      - 'assets/face-jobs/**/lucia_silver_braid_reference_20261209.png'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install intake image reader
+        run: python -m pip install pillow numpy
+      - name: Require independent front and rear obliques, six cardinal views, full bald and hair cells
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          python tools/face-reconstruction/p477_intake.py --manifest "assets/face-jobs/$CHARACTER/hair_intake_v1.json" --root . --out work/p477/intake.json
+      - name: Upload intake report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p477-intake-report
+          path: work/p477/intake.json
+          if-no-files-found: error
+          retention-days: 3
