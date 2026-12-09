@@ -1,0 +1,121 @@
+{
+  "schema": "hair-intake-v2",
+  "character": "lucia",
+  "design_reference": {
+    "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+    "sha256": "b38911ca9215c12eca4103746e190880f0f680cf0898a971b9592bae81af0792",
+    "width": 1448,
+    "height": 1086,
+    "status": "approved design; source image upload pending; missing independent views and native detail"
+  },
+  "views": {
+    "front": {
+      "full": {
+        "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+        "box": [
+          55,
+          90,
+          445,
+          515
+        ],
+        "native_size": [
+          390,
+          425
+        ]
+      }
+    },
+    "left_45": {
+      "full": {
+        "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+        "box": [
+          500,
+          90,
+          925,
+          515
+        ],
+        "native_size": [
+          425,
+          425
+        ]
+      }
+    },
+    "left": {
+      "full": {
+        "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+        "box": [
+          955,
+          90,
+          1390,
+          515
+        ],
+        "native_size": [
+          435,
+          425
+        ]
+      }
+    },
+    "left_rear_45": {
+      "full": null
+    },
+    "back": {
+      "full": {
+        "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+        "box": [
+          55,
+          560,
+          445,
+          990
+        ],
+        "native_size": [
+          390,
+          430
+        ]
+      }
+    },
+    "right_rear_45": {
+      "full": null
+    },
+    "right": {
+      "full": {
+        "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+        "box": [
+          500,
+          560,
+          925,
+          990
+        ],
+        "native_size": [
+          425,
+          430
+        ]
+      }
+    },
+    "right_45": {
+      "full": null
+    },
+    "top": {
+      "full": {
+        "path": "assets/face-jobs/lucia/lucia_silver_braid_reference_20261209.png",
+        "box": [
+          955,
+          560,
+          1390,
+          990
+        ],
+        "native_size": [
+          435,
+          430
+        ]
+      }
+    },
+    "bottom": {
+      "full": null
+    }
+  },
+  "head_checkpoint": {
+    "run_id": 48041675102,
+    "artifact": "p430-blender-review",
+    "blend": "p386/complete_candidate_INCOMPLETE.blend",
+    "skin_object": "Character_skin_continuous"
+  }
+}
