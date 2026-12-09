@@ -1,0 +1,494 @@
+"""P492 common scalp-space groom experiment in Blender.
+Ten-view masks/rail candidates provide soft directional evidence; generated
+reference views are not calibrated. Native Blender Curve guides with bevel
+splines, evaluated to mesh for GLB. Not Geometry Nodes Hair Curves.
+"""
+import os,json,math,base64,zlib
+from pathlib import Path
+import bpy,numpy as np
+from scipy import ndimage as ndi
+from scipy.spatial import cKDTree
+from scipy.interpolate import PchipInterpolator
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from PIL import Image,ImageDraw
+O=Path(os.environ["GROOM_OUT"]).resolve();O.mkdir(parents=True,exist_ok=True)
+D=json.loads(zlib.decompress(base64.b64decode(Path(os.environ["GROOM_TEN"]).read_text())))
+assert D["schema"]=="p489-ten-view-boundary-review-v1"
+A={"revision":"P492","review_only":True,"releaseApproved":False,"quality_pass":False,"geometry_generated":False,"completed":False,"limitations":["Native Blender legacy Curve splines, not Geometry Nodes Hair Curves","Camera fit and reversed right profile are estimated from labels and image review","Same physical lock correspondence not verified; common scalp flow uses pooled local observations","Native panel width about 210 px; source RGB not supplied in this stage; colors approximate","No animation or hair physics"]}
+def save(): (O/"audit.json").write_text(json.dumps(A,indent=2,allow_nan=False))
+save()
+bpy.ops.wm.open_mainfile(filepath=os.environ["GROOM_FACE_BLEND"])
+scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
+skin=bpy.data.objects["Character_skin_continuous"]
+faceparts=[o for o in scene.objects if o.type=="MESH" and o.name.startswith("Character_") and not o.name.startswith("Character_hair_")]
+dg=bpy.context.evaluated_depsgraph_get();ev=skin.evaluated_get(dg);me=ev.to_mesh()
+head=np.array([tuple(ev.matrix_world@v.co) for v in me.vertices])
+tree=BVHTree.FromPolygons([Vector(p) for p in head.tolist()],[tuple(p.vertices) for p in me.polygons]);ev.to_mesh_clear()
+lo=head.min(0);hi=head.max(0);H=float(hi[2]-lo[2]);C=(lo+hi)*.5;GC=np.array([C[0],C[1],lo[2]+.69*H])
+def unit(p):return p/max(np.linalg.norm(p),1e-10)
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from p491_head_measure import measure
+M=measure(head,tree,faceparts,dg)
+(O/"head_measurements.json").write_text(json.dumps(M,separators=(",",":")))
+ear={int(k):v for k,v in M["ears"].items()}
+napez=M["nape_transition_z"]
+browz=M["brow_top_z"]
+foreheadz=M["forehead_hairline_candidate_z"]
+A["head_measurement"]={"head_height":H,"head_width":float(hi[0]-lo[0]),"head_depth":float(hi[1]-lo[1]),"ear_outline_samples":{k:len(v["surface_outline"]) for k,v in M["ears"].items()},"nape_samples":len(M["nape_skin_line"]),"head_section_samples":sum(len(x["surface"]) for x in M["head_sections"]),"brow_top_z":browz,"nape_transition_z":napez,"hairline_is_estimated":True}
+print("P492_HEAD_MEASURE",A["head_measurement"],flush=True);save()
+def zone(p):
+    p=np.atleast_2d(p);out=np.full(len(p),"rear",dtype="U16")
+    for sign,e in ear.items():
+        low=np.asarray(e["bbox_low"]);high=np.asarray(e["bbox_high"])
+        side=sign*(p[:,0]-C[0])>=0
+        # Measured ear front and back planes divide regions, not hair
+        # endpoints. Front locks may hang in front of the pinna.
+        out[side&(p[:,1]<high[1]+.025*H)]="side"
+        out[side&(p[:,1]<low[1]+.018*H)]="front"
+    return out
+def anatomical_ok(p):
+    p=np.atleast_2d(p);z=zone(p)
+    good=np.ones(len(p),bool)
+    # Only rear scalp has a nape floor. The forward region retains
+    # measured source evidence below the brow and beside the cheek.
+    good&=~((z=="rear")&(p[:,2]<napez+.010*H))
+    # Preserve original central forehead opening using source mask,
+    # rather than the guessed hairline as a horizontal cutting plane.
+    return good
+def skin_clear(p,lift=.005):
+    q,no,_,_=tree.find_nearest(Vector(p))
+    if q is None:return np.asarray(p)
+    q=np.asarray(q);no=np.asarray(no)
+    signed=float((p-q)@no)
+    return np.asarray(p)+no*max(0,lift*H-signed)
+
+# Smooth continuous scalp proxy derived from the actual restored head.
+nt,na=100,160;rad=np.zeros((nt,na))
+for j,theta in enumerate(np.linspace(0,np.pi,nt)):
+    for k,az in enumerate(np.arange(na)*2*np.pi/na):
+        d=np.array([np.sin(theta)*np.cos(az),np.sin(theta)*np.sin(az),np.cos(theta)])
+        hit,_,_,_=tree.ray_cast(Vector(GC+d*2*H),Vector(-d),4*H)
+        rad[j,k]=max(.04*H,float((np.asarray(hit)-GC)@d)) if hit is not None else .13*H
+rad=ndi.gaussian_filter(rad,(2.0,2.0),mode=("nearest","wrap"))
+def surf(d,lift=0.):
+    d=unit(d);t=np.arccos(np.clip(d[2],-1,1));a=np.arctan2(d[1],d[0])%(2*np.pi)
+    r=float(ndi.map_coordinates(rad,[[t/np.pi*(nt-1)],[a/(2*np.pi)*na]],order=1,mode="grid-wrap")[0])
+    return GC+d*(r+lift*H)
+def sdf(m):return ndi.distance_transform_edt(m)-ndi.distance_transform_edt(~m)
+def decode(m,key):
+    w,h=m["size"];return np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(m[key])),np.uint8))[:w*h].reshape(h,w).astype(bool)
+names=["front","right_45","right","right_rear_45","back","left_rear_45","left","left_45","top","bottom"]
+views={}
+# Head upper scalp dimensions define common world scale. Fit each panel
+# independently for estimated camera translation/scale, excluding tails.
+skull=head[head[:,2]>lo[2]+.57*H]
+for k,n in enumerate(names):
+    m=decode(D["masks"][n],"hair_mask_zlib_b64");acc=decode(D["masks"][n],"accessory_mask_zlib_b64")
+    h,w=m.shape;flip=n=="right"
+    if flip:m=m[:,::-1].copy();acc=acc[:,::-1].copy()
+    yy,xx=np.where(m);assert len(xx)>100
+    if k<8:
+        a=k*np.pi/4;d=np.array([-np.sin(a),-np.cos(a),0.]);r=np.array([np.cos(a),-np.sin(a),0.]);u=np.array([0.,0.,1.])
+    else:
+        d=np.array([0.,0.,1. if n=="top" else -1.]);r=np.array([1.,0.,0.]);u=np.array([0.,1. if n=="top" else -1.,0.])
+    upper=m.copy()
+    if k<8:upper[int(np.quantile(yy,.70)):]=False
+    y2,x2=np.where(upper)
+    px=skull@r;span=float(np.quantile(px,.995)-np.quantile(px,.005))
+    sc=span*1.14/max(1,np.quantile(x2,.99)-np.quantile(x2,.01))
+    cx=float((np.quantile(x2,.01)+np.quantile(x2,.99))*.5)
+    rc=float((np.quantile(px,.005)+np.quantile(px,.995))*.5)
+    if k<8:
+        cy=float(np.quantile(yy,.015));uc=float(hi[2]+.030*H)
+        sy=sc
+    else:
+        pu=skull@u;cy=float((np.quantile(yy,.01)+np.quantile(yy,.99))*.5);uc=float((pu.max()+pu.min())*.5)
+        sy=float((pu.max()-pu.min())*1.18/max(1,np.quantile(yy,.99)-np.quantile(yy,.01)))
+    views[n]={"d":d,"r":r,"u":u,"sc":sc,"sy":sy,"cx":cx,"cy":cy,"rc":rc,"uc":uc,"m":m,"acc":acc,"sdf":sdf(m),"flip":flip}
+A["views"]={n:{"native_size":list(v["m"].shape[::-1]),"mirrored":v["flip"],"world_per_pixel":[v["sc"],v["sy"]],"camera_calibrated":False} for n,v in views.items()}
+def project(v,p):
+    p=np.atleast_2d(p)
+    return np.column_stack(((p@v["r"]-v["rc"])/v["sc"]+v["cx"],v["cy"]+(v["uc"]-p@v["u"])/v["sy"]))
+def ray(v,xy):
+    r=v["rc"]+(xy[0]-v["cx"])*v["sc"];u=v["uc"]-(xy[1]-v["cy"])*v["sy"]
+    return Vector(r*v["r"]+u*v["u"]+v["d"]*(float(GC@v["d"])+2*H)),Vector(-v["d"])
+def sample(im,xy):return ndi.map_coordinates(im,[xy[:,1],xy[:,0]],order=1,mode="constant",cval=-100)
+def hit(v,xy):
+    p,d=ray(v,xy);q,_,_,_=tree.ray_cast(p,d,4*H)
+    return None if q is None else np.asarray(q)
+def scalp_support(p):
+    p=np.atleast_2d(p);normal=p-GC;normal/=np.maximum(1e-9,np.linalg.norm(normal,axis=1,keepdims=True))
+    total=np.zeros(len(p));weights=np.zeros(len(p));neg=np.zeros(len(p))
+    for name,v in views.items():
+        if name=="bottom":continue
+        facing=np.clip((normal@v["d"]-.12)/.65,0,1)
+        s=sample(v["sdf"],project(v,p))
+        total+=facing*np.clip(s/5.,-2.,1.);weights+=facing
+        if name=="front":neg=np.maximum(neg,np.where(facing>.4,np.maximum(0,-s-2),0))
+    score=total/np.maximum(weights,1e-8)-.12*neg
+    return np.where(anatomical_ok(p),score,-10.)
+# Lift candidate centers onto the SAME skull, never independent volumes.
+# Only nearby supported samples contribute to the common tangent field.
+tracks=[];evidence=[];A["candidate_tracks"]=[]
+for tr in D["tracks"]:
+    n=tr["view"];v=views[n];N=tr["station_count"];g=tr["semantic_group"]
+    co=np.frombuffer(zlib.decompress(base64.b64decode(tr["coordinates_i16_halfpx_zlib_b64"])),dtype="<i2").reshape(N,3,2).astype(float)*.5
+    ok=np.unpackbits(np.frombuffer(base64.b64decode(tr["confidence_bits_b64"]),np.uint8))[:N].astype(bool)
+    if v["flip"]:co[:,:,0]=v["m"].shape[1]-1-co[:,:,0]
+    # Middle column is centre; both edges contribute a width estimate.
+    xy=co[:,1,:];w=np.linalg.norm(co[:,2]-co[:,0],axis=1)*v["sc"]*.5
+    # Candidate confidence includes source foreground membership.
+    ok&=sample(v["sdf"],xy)>0
+    xyz=np.full((N,3),np.nan)
+    for i in range(N):
+        if not ok[i]:continue
+        p=hit(v,xy[i])
+        if p is not None:
+            q=surf(p-GC,.010 if g not in ("braid","bun") else .026)
+            if g in ("braid","bun") or anatomical_ok(q)[0]:xyz[i]=q
+    good=np.isfinite(xyz).all(1)
+    A["candidate_tracks"].append({"id":tr["id"],"view":n,"group":g,"supported_2d":int(ok.sum()),"scalp_hits":int(good.sum())})
+    tracks.append((tr["id"],n,g,xy,w,ok,xyz))
+    if g not in ("fringe","sweep","crown","inner_sweep") or good.sum()<24:continue
+    ids=np.flatnonzero(good)
+    for i in ids[1:-1]:
+        if not(good[i-1] and good[i+1]):continue
+        p=xyz[i];t=unit(xyz[i+1]-xyz[i-1]);normal=unit(p-GC);t=unit(t-normal*np.dot(t,normal))
+        if np.linalg.norm(t)<.5:continue
+        evidence.append((p,t,float(np.clip(w[i]/H,.005,.034)),n))
+assert len(evidence)>100,"insufficient shared scalp observations"
+P=np.array([e[0] for e in evidence]);T=np.array([e[1] for e in evidence]);WW=np.array([e[2] for e in evidence]);VN=np.array([e[3] for e in evidence])
+kd=cKDTree(P)
+A["scalp_flow_observations"]=len(P)
+def flow(p,prev=None):
+    dist,idx=kd.query(p,k=min(28,len(P)));normal=unit(p-GC)
+    if dist[0]>.11*H:return None,0,0
+    # Weight each image rather than allowing dense stations in one
+    # image to dominate the common field. Tangents are unoriented lines.
+    w=np.exp(-(dist/(.045*H))**2)
+    for n in set(VN[idx]):
+        mask=VN[idx]==n;w[mask]/=max(1,mask.sum())
+    if w.sum()<1e-8:return None,0,0
+    t=T[idx];M=(t*w[:,None]).T@t
+    _,vec=np.linalg.eigh(M);d=vec[:,-1];d=unit(d-normal*np.dot(d,normal))
+    if prev is not None and d@prev<0:d=-d
+    width=float(np.average(WW[idx],weights=w))
+    return d,width,len(set(VN[idx][dist<.075*H]))
+# Sample scalp in a regular angular grid; use long, shared-flow guides,
+# not disconnected fragments. All paths are in one world-space field.
+cand=[]
+for theta in np.linspace(.055,2.08,38):
+    for az in np.arange(max(8,int(92*np.sin(theta))))*2*np.pi/max(8,int(92*np.sin(theta))):
+        d=np.array([np.sin(theta)*np.cos(az),np.sin(theta)*np.sin(az),np.cos(theta)])
+        p=surf(d,.011);cand.append(p)
+cand=np.array(cand);sup=scalp_support(cand);dist,_=kd.query(cand)
+cand=cand[(sup>.10)&(dist<.075*H)]
+rng=np.random.default_rng(490);rng.shuffle(cand)
+def trace(p,sgn):
+    out=[p];prev=None
+    for step in range(90):
+        t,w,n=flow(out[-1],prev)
+        if t is None:break
+        if prev is None:t*=sgn
+        if prev is not None and t@prev<.45:break
+        q=surf(out[-1]+t*.005*H-GC,.010)
+        if scalp_support(q)[0]<-.12:break
+        if np.linalg.norm(q-out[-1])<.0015*H:break
+        if len(out)>9 and np.min(np.linalg.norm(np.array(out[:-7])-q,axis=1))<.008*H:break
+        prev=unit(q-out[-1]);out.append(q)
+    return out
+guides=[];used=[]
+for p in cand:
+    if len(guides)>=190:break
+    if used and min(np.linalg.norm(np.asarray(used)-p,axis=1))<.012*H:continue
+    a=trace(p,-1);b=trace(p,1);q=np.asarray(a[:0:-1]+b)
+    if len(q)<18:continue
+    q=ndi.gaussian_filter1d(q,3.,axis=0,mode="nearest")
+    q=np.array([skin_clear(surf(x-GC,.010)) for x in q])
+    if not np.all(anatomical_ok(q)):continue
+    if np.linalg.norm(np.diff(q,axis=0),axis=1).sum()<.075*H:continue
+    # Orient visible anterior roots towards the posterior; no claim
+    # that this is the original strand's exact root.
+    if q[0,1]>q[-1,1]:q=q[::-1]
+    w=np.array([np.clip(flow(x)[1],.008,.019)*H for x in q])
+    w=ndi.gaussian_filter1d(w,4.)
+    regions=zone(q);rg=max(set(regions.tolist()),key=lambda x:int((regions==x).sum()))
+    guides.append((q,w,rg));used.extend(q[::2].tolist())
+A["scalp_guides"]=len(guides)
+# Material with small strand-group color variation, not copied baked
+# lighting from a single projection. Approximate silver palette.
+mats=[]
+for i,k in enumerate(np.linspace(.75,1.20,7)):
+    m=bpy.data.materials.new("P492_silver_%d"%i);m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF")
+    rgb=np.clip(np.array([.34,.30,.28])*k,0,1);bs.inputs["Base Color"].default_value=(*rgb,1);bs.inputs["Roughness"].default_value=.42
+    m.diffuse_color=(*rgb,1);mats.append(m)
+def add_curve(name,paths,radii,region):
+    cu=bpy.data.curves.new(name,"CURVE");cu.dimensions="3D";cu.resolution_u=2;cu.bevel_resolution=1
+    cu.bevel_depth=.003*H;cu.use_fill_caps=True
+    for m in mats:cu.materials.append(m)
+    for j,(p,w) in enumerate(zip(paths,radii)):
+        sp=cu.splines.new("POLY");sp.points.add(len(p)-1);sp.material_index=(j+len(name))%len(mats)
+        for pt,x,rr in zip(sp.points,p,w):
+            pt.co=(*x,1);pt.radius=float(max(.00018*H,rr)/cu.bevel_depth)
+    ob=bpy.data.objects.new(name,cu);scene.collection.objects.link(ob);ob["groom_region"]=region
+    return ob
+curveobjs=[]
+def bundle(name,p,w,region,n=7):
+    p=np.asarray(p);w=np.asarray(w)
+    # Arc-length resampling avoids excessive GLB triangles and reduces
+    # unevenly sampled curve kinks. Keep the native groom editable.
+    arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
+    uniq,idx=np.unique(arc,return_index=True)
+    if len(uniq)<4:return
+    npts=int(np.clip(arc[-1]/(.005*H),24,76))
+    ts=np.linspace(0,arc[-1],npts)
+    p=PchipInterpolator(uniq,p[idx],axis=0)(ts);w=np.interp(ts,uniq,w[idx])
+    # Parallel-transport-like continuous normal frame. No independent
+    # left/right depth interpolation that caused P488's crumpled ribbons.
+    axis=np.gradient(p,axis=0);axis/=np.maximum(1e-9,np.linalg.norm(axis,axis=1,keepdims=True))
+    normal=p-GC;normal-=axis*np.sum(normal*axis,axis=1)[:,None];normal/=np.maximum(1e-9,np.linalg.norm(normal,axis=1,keepdims=True))
+    for i in range(1,len(normal)):
+        if normal[i]@normal[i-1]<0:normal[i]*=-1
+    lat=np.cross(axis,normal);lat/=np.maximum(1e-9,np.linalg.norm(lat,axis=1,keepdims=True))
+    t=np.linspace(0,1,len(p));taper=.20+.80*np.minimum(1,np.minimum(t/.08,(1-t)/.20))
+    paths=[];radii=[]
+    for j in range(n):
+        a=2*j/max(1,n-1)-1
+        phase=float(rng.uniform(0,2*np.pi))
+        off=w*(.82*a+.028*np.sin(t*2*np.pi+phase))*taper
+        height=w*(.24*np.sqrt(max(0,1-a*a))+.035*np.sin(t*2*np.pi+phase))
+        path=p+lat*off[:,None]+normal*height[:,None]
+        rr=np.maximum(.00025*H,w*(1.14/n)*taper)
+        # Keep individual scalp fibre radius clear of the real mesh.
+        if region in ("front","side","rear"):
+            path=np.array([skin_clear(x,max(.001,float(rr[i]/H))) for i,x in enumerate(path)])
+            if not np.all(anatomical_ok(path)):continue
+        paths.append(path);radii.append(rr)
+    if paths:curveobjs.append(add_curve(name,paths,radii,region))
+for i,(q,w,rg) in enumerate(guides):bundle("P492_"+rg+"_%03d"%i,q,w,rg,7)
+A["region_guide_counts"]={rg:sum(g[2]==rg for g in guides) for rg in ("front","side","rear")}
+# Build the two side-to-rear braid routes relative to the measured ear
+# top/rear points. The observed braid elevations contribute soft
+# evidence within that anatomical band, rather than fixing generic angles.
+braid=[]
+for tid,n,g,xy,w,ok,xyz in tracks:
+    if g!="braid" or n in ("top","bottom"):continue
+    for p in xyz[np.isfinite(xyz).all(1)]:
+        if p[2]>napez+.025*H and p[1]>C[1]-.10*H:braid.append(p)
+braid=np.asarray(braid).reshape(-1,3)
+braid_ends=[];A["braid_routes"]=[]
+rear_z=max(napez+.13*H,float(np.mean([e["center"][2] for e in ear.values()]))+.025*H)
+rear=tree.ray_cast(Vector([C[0],hi[1]+H,rear_z]),Vector([0,-1,0]),4*H)[0]
+assert rear is not None,"rear gather anchor has no skin support"
+rear=np.asarray(rear);rear_anchor=rear+np.array([0,.020*H,0])
+for sign,e in ear.items():
+    low=np.asarray(e["bbox_low"]);high=np.asarray(e["bbox_high"]);ec=np.asarray(e["center"])
+    # Side start above real pinna; project the interpolated route onto
+    # the actual skull, retaining ear clearance throughout.
+    start=np.array([ec[0],low[1]-.025*H,high[2]+.048*H])
+    a0=math.atan2(start[0]-C[0],start[1]-C[1])
+    t=np.linspace(0,1,105);angs=a0*(1-t)
+    zline=(1-t)*start[2]+t*rear_z+.018*H*np.sin(np.pi*t)
+    if len(braid):
+        ba=np.arctan2(braid[:,0]-C[0],braid[:,1]-C[1])
+        for i,a in enumerate(angs):
+            near=np.abs(ba-a)<.20
+            if near.sum()>5:
+                zline[i]=.65*zline[i]+.35*np.clip(np.median(braid[near,2]),zline[i]-.04*H,zline[i]+.04*H)
+    zline=ndi.gaussian_filter1d(zline,5.)
+    # constrain lateral segment by actual ear top
+    zline=np.maximum(zline,np.where(t<.42,high[2]+.020*H,napez+.08*H))
+    ctr=[]
+    for a,z in zip(angs,zline):
+        d=np.array([np.sin(a),np.cos(a),0.])
+        q=tree.ray_cast(Vector(np.array([C[0],C[1],z])+d*H),Vector(-d),4*H)[0]
+        if q is None:raise RuntimeError("braid route lost scalp support")
+        ctr.append(np.asarray(q)+d*.024*H)
+    ctr=ndi.gaussian_filter1d(np.asarray(ctr),2.4,axis=0,mode="nearest")
+    ctr+=(t**5)[:,None]*(rear_anchor-ctr[-1])
+    braid_ends.append(ctr[-1])
+    axis=np.gradient(ctr,axis=0);axis/=np.maximum(np.linalg.norm(axis,axis=1,keepdims=True),1e-9)
+    normal=ctr-GC;normal-=axis*np.sum(normal*axis,axis=1)[:,None];normal/=np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1e-9);lat=np.cross(axis,normal)
+    amp=.018*H
+    for j in range(3):
+        phase=2*np.pi*(3.0*t+j/3)
+        p=ctr+lat*(amp*np.sin(phase))[:,None]+normal*(amp*np.cos(phase))[:,None]
+        p=np.array([skin_clear(x,.006) for x in p])
+        bundle("P492_braid_%s_%d"%(sign,j),p,np.full(len(p),.014*H),"braid",8)
+    A["braid_routes"].append({"side":sign,"ear_top_z":float(high[2]),"start":ctr[0].tolist(),"end":ctr[-1].tolist(),"scalp_route_samples":len(ctr),"source_elevation_observations":len(braid),"estimated":True})
+# Front bulk locks: preserve front source rail width and full curve
+# including free overhang. Depth candidate optimized against side masks,
+# with actual skin clearance and a root anchored at upper temple.
+A["front_lock_tracks"]=[]
+fv=views["front"]
+for tid,n,g,xy,w,ok,xyz in tracks:
+    if n!="front" or g not in ("fringe","sweep"):continue
+    ids=np.flatnonzero(ok)
+    if len(ids)<24:continue
+    xy0=xy[ids];ww=w[ids]
+    if xy0[0,1]>xy0[-1,1]:xy0=xy0[::-1];ww=ww[::-1]
+    t=np.linspace(0,1,86)
+    q=np.column_stack([np.interp(t,np.linspace(0,1,len(xy0)),xy0[:,k]) for k in range(2)])
+    q=ndi.gaussian_filter1d(q,2.5,axis=0,mode="nearest")
+    x=fv["rc"]+(q[:,0]-fv["cx"])*fv["sc"]
+    z=fv["uc"]-(q[:,1]-fv["cy"])*fv["sy"]
+    sign=-1 if np.median(x)<C[0] else 1
+    e=ear[sign];el=np.asarray(e["bbox_low"])
+    # Source width is measured; keep it broad rather than treating
+    # ear-front locks as thin tendrils.
+    r=np.clip(ndi.gaussian_filter1d(np.interp(t,np.linspace(0,1,len(ww)),ww),3.),.003*H,.035*H)
+    dep=[]
+    for xx,zz in zip(x,z):
+        h0=tree.ray_cast(Vector([xx,lo[1]-H,zz]),Vector([0,1,0]),4*H)[0]
+        dep.append(float(h0.y) if h0 is not None else np.nan)
+    dep=np.array(dep);good=np.isfinite(dep)
+    if good.sum()<6:continue
+    base=ndi.gaussian_filter1d(np.interp(np.arange(len(dep)),np.flatnonzero(good),dep[good]),4.)
+    # Choose continuous depth near the face, with side source agreement.
+    candidates=np.linspace(0,.09*H,15)
+    cost=np.zeros((len(t),len(candidates)))
+    for j,off in enumerate(candidates):
+        p=np.column_stack((x,base-off-.009*H,z))
+        for vn,vv in views.items():
+            if vn in ("front","back","top","bottom") or sign*vv["d"][0]<-.2:continue
+            cost[:,j]+=np.maximum(0,-sample(vv["sdf"],project(vv,p)))/7.
+        cost[:,j]+=(off/(.07*H))**2*.8
+    dp=cost[0].copy();parents=[]
+    for i in range(1,len(t)):
+        penalty=(np.arange(len(candidates))[:,None]-np.arange(len(candidates))[None,:])**2*.25
+        mat=dp[:,None]+penalty;par=mat.argmin(0);parents.append(par);dp=cost[i]+mat.min(0)
+    jj=[int(dp.argmin())]
+    for par in parents[::-1]:jj.append(int(par[jj[-1]]))
+    off=ndi.gaussian_filter1d(candidates[np.array(jj[::-1])],3.)
+    p=np.column_stack((x,base-off-.009*H,z))
+    p=np.array([skin_clear(v,.003) for v in p])
+    # Keep the lock attached to nearby scalp at the upper end.
+    root=surf(p[0]-GC,.012)
+    p+=(1-t)[:,None]**5*(root-p[0])
+    p=np.array([skin_clear(v,.004) for v in p])
+    bundle("P492_earfront_"+tid,p,r,"front",9)
+    A["front_lock_tracks"].append({"id":tid,"side":sign,"source_samples":int(len(ids)),"root":p[0].tolist(),"tip":p[-1].tolist(),"width_min_max":[float(r.min()),float(r.max())],"depth_estimated":True})
+# Front tendrils: root on the real forehead/temple; length and lateral
+# curve from front source, depth limited by actual face and cheek.
+v=views["front"];A["tendril_roots"]=[]
+for tid,n,g,xy,w,ok,xyz in tracks:
+    if n!="front" or g!="tendril":continue
+    ids=np.flatnonzero(ok)
+    if len(ids)<25:continue
+    q=xy[ids];ww=w[ids]
+    if q[0,1]>q[-1,1]:q=q[::-1];ww=ww[::-1]
+    t=np.linspace(0,1,80)
+    q=np.column_stack([np.interp(t,np.linspace(0,1,len(q)),q[:,k]) for k in range(2)])
+    q=ndi.gaussian_filter1d(q,3.,axis=0,mode="nearest")
+    x=v["rc"]+(q[:,0]-v["cx"])*v["sc"]
+    z=v["uc"]-(q[:,1]-v["cy"])*v["sy"]
+    sign=-1 if np.median(x)<C[0] else 1
+    e=ear[sign];ec=np.asarray(e["center"]);low=np.asarray(e["bbox_low"])
+    rootx=float(np.clip(x[0],C[0]-.24*H,C[0]+.24*H))
+    rootz=max(float(z[0]),browz+.095*H)
+    root=tree.ray_cast(Vector([rootx,lo[1]-H,rootz]),Vector([0,1,0]),4*H)[0]
+    if root is None:continue
+    root=np.asarray(root);root[1]-=.008*H
+    # Re-anchor the top of the measured image path, without replacing
+    # its S bend. Keep the tip between jaw and upper neck in this review.
+    x+=(1-t)**3*(root[0]-x[0]);z+=(1-t)**3*(root[2]-z[0])
+    # Preserve source-derived tip length; no ear-height cut.
+    dep=[]
+    for xx,zz in zip(x,z):
+        qh=tree.ray_cast(Vector([xx,lo[1]-H,zz]),Vector([0,1,0]),4*H)[0]
+        dep.append(float(qh.y) if qh is not None else np.nan)
+    dep=np.asarray(dep);good=np.isfinite(dep)
+    if good.sum()<4:continue
+    y=ndi.gaussian_filter1d(np.interp(np.arange(len(dep)),np.flatnonzero(good),dep[good]),5.)-.012*H
+    p=np.column_stack((x,y,z));p+=(1-t)[:,None]**5*(root-p[0])
+    p=np.array([skin_clear(q,.003) for q in p])
+    r=np.clip(ndi.gaussian_filter1d(np.interp(t,np.linspace(0,1,len(ww)),ww),3.),.001*H,.009*H)
+    bundle("P492_"+tid,p,r,"tendril",6)
+    A["tendril_roots"].append({"id":tid,"root":p[0].tolist(),"tip":p[-1].tolist(),"root_surface_distance":float(tree.find_nearest(Vector(p[0]))[3]),"depth_estimated":True})
+# Rear knot is directly connected to the measured posterior skin and
+# braid convergence. No isolated toroidal ornament. A set of continuous
+# gathered locks crosses the bun from root to shared return anchor.
+bunobs=[]
+for tid,n,g,xy,w,ok,xyz in tracks:
+    if g=="bun":bunobs.extend(xyz[np.isfinite(xyz).all(1)].tolist())
+A["bun_observations"]=len(bunobs)
+if braid_ends and bunobs:
+    anchor=rear_anchor.copy();anchor[2]=max(anchor[2]-.035*H,napez+.085*H)
+    sh=tree.ray_cast(Vector([anchor[0],hi[1]+H,anchor[2]]),Vector([0,-1,0]),4*H)[0]
+    assert sh is not None
+    anchor=np.asarray(sh);anchor[1]+=.012*H
+    # Infer bun width from the observed rear samples; bound it by
+    # the measured head width. Its lower edge remains above nape.
+    bp=np.asarray(bunobs);bp=bp[(bp[:,1]>C[1])&(bp[:,2]>napez)]
+    width=float(np.clip(np.quantile(abs(bp[:,0]-C[0]),.8) if len(bp) else .105*H,.075*H,.145*H))
+    height=min(.075*H,(anchor[2]-napez)*.65)
+    for j in range(14):
+        f=(j-6.5)/6.5;t=np.linspace(0,1,72)
+        # Starts at braid convergence, descends over supported rear
+        # hair and returns to the lower knot, with varying lateral bulge.
+        a=rear_anchor+np.array([f*width*.48,0,.006*H])
+        b=anchor+np.array([f*width,.090*H,height*.35])
+        c=anchor+np.array([f*width*.8,.076*H,-height])
+        d=anchor+np.array([f*width*.32,.012*H,-height*.38])
+        p=(1-t)[:,None]**3*a+3*((1-t)**2*t)[:,None]*b+3*((1-t)*t*t)[:,None]*c+t[:,None]**3*d
+        p=np.array([skin_clear(q,.006) for q in p])
+        bundle("P492_bun_%02d"%j,p,np.full(len(p),.011*H),"bun",7)
+    A["bun_anchor"]={"skin_based":anchor.tolist(),"braid_convergence":rear_anchor.tolist(),"width_over_H":width/H,"height_over_H":height/H,"estimated":True}
+# Save native editable curve model before mesh conversion. Preserve
+# independent groups for future rigging; no physics claim.
+assert curveobjs,"no groom curves"
+A["native_curve_objects"]=len(curveobjs);A["native_splines"]=sum(len(o.data.splines) for o in curveobjs)
+A["geometry_generated"]=True
+# Export landmark overlays in each estimated camera using real head
+# surface samples, separately from hair coverage checks.
+for n,v in views.items():
+    im=Image.fromarray(np.uint8(v["m"])*145).convert("RGB");dr=ImageDraw.Draw(im)
+    for points,color in [(M["forehead_skin_line"],(70,230,150)),(M["nape_skin_line"],(255,175,45))]+[(e["surface_outline"],(80,170,255)) for e in ear.values()]:
+        for x,y in project(v,np.asarray(points)):
+            dr.ellipse((x-1,y-1,x+1,y+1),fill=color)
+    im.save(O/(n+"_head_landmarks.png"))
+A["limitations"].append("Three anatomical regions from existing ten-view hair reference measurements. Front is not clipped by ear planes. Original RGB not reloaded in CI; derived source masks/rails used, camera and depth estimated. Ribbon omitted.")
+save()
+for ob in list(scene.objects):
+    if ob.type=="MESH" and ob not in faceparts:bpy.data.objects.remove(ob,do_unlink=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(O/"P492_groom_review.blend"))
+# Convert evaluated curves to meshes for standard glTF (curve data is
+# retained in the saved BLEND). Keep each semantic curve group distinct.
+hair=[];bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
+for ob in curveobjs:
+    ev=ob.evaluated_get(dg);me=bpy.data.meshes.new_from_object(ev,depsgraph=dg)
+    out=bpy.data.objects.new(ob.name+"_mesh",me);scene.collection.objects.link(out)
+    out.matrix_world=ob.matrix_world.copy();out["groom_region"]=ob["groom_region"]
+    for f in me.polygons:f.use_smooth=True
+    hair.append(out)
+# Accessory is deliberately not fabricated in this hair-flow test.
+A["accessory_generated"]=False
+hv=[];hf=[]
+for ob in hair:
+    off=len(hv);hv.extend([ob.matrix_world@v.co for v in ob.data.vertices]);hf.extend([tuple(off+int(i) for i in f.vertices) for f in ob.data.polygons])
+assert hv and hf
+ht=BVHTree.FromPolygons(hv,hf)
+A["quality_views"]={}
+for n,v in views.items():
+    target=v["m"];h,w=target.shape;pred=np.zeros_like(target);alone=np.zeros_like(target);skinvis=np.zeros_like(target)
+    for y in range(h):
+        for x in range(w):
+            p,d=ray(v,(x,y));hit,_,_,dh=ht.ray_cast(p,d,4*H)
+            sh,_,_,ds=tree.ray_cast(p,d,4*H)
+            alone[y,x]=hit is not None
+            pred[y,x]=hit is not None and (sh is None or dh<ds)
+            skinvis[y,x]=sh is not None and (hit is None or dh>=ds)
+    def iou(q):return float((q&target).sum()/max(1,(q|target).sum()))
+    A["quality_views"][n]={"hair_only_iou":iou(alone),"assembled_iou":iou(pred),"exposed_skin_px":int((skinvis&target).sum()),"target_px":int(target.sum()),"camera_calibrated":False}
+    pic=np.zeros((h,w,3),np.uint8)+35;pic[target&pred]=[170,170,170];pic[target&~pred]=[232,65,55];pic[pred&~target]=[55,145,235]
+    Image.fromarray(pic).save(O/(n+"_fit.png"));print("P492_FIT",n,A["quality_views"][n],flush=True);save()
+bpy.ops.object.select_all(action="DESELECT")
+for ob in faceparts+hair:ob.hide_set(False);ob.hide_render=False;ob.select_set(True)
+bpy.context.view_layer.objects.active=skin
+bpy.ops.export_scene.gltf(filepath=str(O/"P492_assembled_review.glb"),export_format="GLB",use_selection=True,export_animations=False,export_draco_mesh_compression_enable=False)
+A["completed"]=True;A["mesh_groups"]=len(hair);A["verified_same_lock_correspondence"]=False;A["quality_pass"]=False;save()
+print("P492_REVIEW_COMPLETE",len(hair),flush=True)
+raise RuntimeError("Review GLB exported; source calibration and physical lock identity not verified.")
