@@ -265,8 +265,19 @@ if ribbon_parts:
             fold=.006*H*math.sin((x-anchor_pixel[0])*.10)
             p=rr*bv["r"]+uu*bv["u"]+(dep+fold)*bv["d"];vs.append(Vector(p))
         tris=tessellate_polygon([vs])
-        def vi(p):return min(range(len(vs)),key=lambda i:(vs[i]-p).length_squared)
+        def vi(p):
+            # Blender versions may return polygon vertex indices rather
+            # than Vector objects from tessellate_polygon.
+            if isinstance(p,(int,np.integer)):
+                i=int(p)
+                if not 0<=i<len(vs):raise ValueError("invalid ribbon triangle vertex index")
+                return i
+            return min(range(len(vs)),key=lambda i:(vs[i]-Vector(p)).length_squared)
         fs=[tuple(vi(p) for p in t) for t in tris]
+        fs=[t for t in fs if len(set(t))==3]
+        if not fs:raise RuntimeError("empty ribbon triangulation: "+name)
+        A.setdefault("ribbon_triangulation",{})[name]={"vertices":len(vs),"triangles":len(fs),"return_type":type(tris[0][0]).__name__}
+        print("P483_RIBBON_TRIANGULATION",name,A["ribbon_triangulation"][name],flush=True);save()
         me=bpy.data.meshes.new("P483_ribbon_"+name);me.from_pydata([tuple(p) for p in vs],[],fs);me.update()
         region="clasp" if name=="clasp" else "ribbon"
         me.materials.append(material([137,108,62] if region=="clasp" else [41,56,87],region))
