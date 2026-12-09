@@ -185,8 +185,9 @@ def project(n,p):
     U=u+(dx*(p[0]-cx)+dy*(p[1]-cy))/unit/s
     V=v+(z-(p[2]-top)/unit)/s
     return U,V
+support_masks={n:data[n]["hair"]["mask"].astype(np.float32) for n in vertical}
 def support(n,p):
-    U,V=project(n,p);return float(map_coordinates(data[n]["hair"]["mask"].astype(float),[[V],[U]],order=1,mode="constant",cval=0)[0])
+    U,V=project(n,p);return float(map_coordinates(support_masks[n],[[V],[U]],order=1,mode="constant",cval=0)[0])
 # Use front inner silhouette, side and rear hair coverage as evidence of
 # hairline. Constrain to upper scalp; don't allow eyebrow/neck contamination.
 face_dir={"front":np.array([0,-1]),"left":np.array([-1,0]),"right":np.array([1,0]),"back":np.array([0,1])}
@@ -278,10 +279,11 @@ A["mean_top_structure_coherence"]=float(np.mean(coh[clean]))
 A["part_is_inferred"]=True
 def part(y):
     return float(np.interp(y,YY,seam))*max(0,1-y*y)**.5
+clean_float=clean.astype(np.float32)
 def flow_slope(x,y):
     u,v=topcoord(x,y);a=float(map_coordinates(ang,[[v],[u]],order=1,mode="nearest")[0])
     c=float(map_coordinates(coh,[[v],[u]],order=1,mode="nearest")[0])
-    ok=float(map_coordinates(clean.astype(float),[[v],[u]],order=1,mode="nearest")[0])
+    ok=float(map_coordinates(clean_float,[[v],[u]],order=1,mode="nearest")[0])
     # dy/dx in normalized coordinates; near vertical directions are ambiguous.
     return float(np.clip(-math.sin(a)/(math.cos(a)+1e-5),-1.2,1.2)*c*ok)
 # Construct an orientation-informed bijective disk warp. Streamline tracks
