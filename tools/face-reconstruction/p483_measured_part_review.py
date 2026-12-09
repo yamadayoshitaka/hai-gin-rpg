@@ -219,8 +219,12 @@ def sweep(name,path,width,region,mat,view,nsub=0):
 for name,n,region,pts,rgb in D["parts"]:
     if region=="depth":continue
     q=path_samples(pts);width=np.maximum(.00045*H,q[:,2]*scale*.93)
-    if region=="tendril":path,info=tendril(name,q,width)
-    else:path,info=lift(views[n],q[:,:2],width,region,int(name[-1]) if region=="braid" else 0)
+    try:
+        if region=="tendril":path,info=tendril(name,q,width)
+        else:path,info=lift(views[n],q[:,:2],width,region,int(name[-1]) if region=="braid" else 0)
+    except RuntimeError as e:
+        A["part_results"][name]={"region":region,"view":n,"failed":True,"reason":str(e)}
+        print("P483_PART_FAILED",name,str(e),flush=True);save();continue
     mat=material(rgb,region)
     ob,norm,lat=sweep("P483_"+name,path,width,region,mat,views[n])
     # A few rounded sub-locks with continuous measured trajectories and
@@ -243,7 +247,15 @@ bv=views["back"];ribbon_parts=D.get("ribbon",{})
 if ribbon_parts:
     anchor_pixel=np.mean(np.asarray(ribbon_parts["clasp"],float),axis=0)
     h,_,_,_=guide.ray_cast(ray_origin(bv,anchor_pixel),Vector(-bv["d"]),4*H)
-    assert h is not None,"ribbon clasp has no supported attachment"
+    if h is None:
+        # Nearest support on the measured lower rear guide; record
+        # this as an estimated attachment rather than a successful fit.
+        candidates=gv[(gv[:,1]>C[1])&(gv[:,2]<lo[2]+.55*H)]
+        if len(candidates)==0:raise RuntimeError("no lower rear guide support for clasp")
+        j=int(np.argmin(np.linalg.norm(project(bv,candidates)-anchor_pixel,axis=1)))
+        h=candidates[j]
+        A["ribbon_attachment_estimated"]=True
+    else:A["ribbon_attachment_estimated"]=False
     dep=float(np.dot(h,bv["d"]))+.008*H
     for name,poly in ribbon_parts.items():
         pts=np.asarray(poly,float);vs=[]
@@ -342,4 +354,5 @@ bpy.context.view_layer.objects.active=skin
 A.update({"geometry_generated":True,"hair_components":len(hair),"regions":regions,"whole_head_shell_exported":False,"quality_pass":False,"source_rgb_sampled":True,"source_texture_used":False})
 save()
 bpy.ops.export_scene.gltf(filepath=str(O/"P483_assembled_review.glb"),export_format="GLB",use_selection=True,export_animations=False,export_draco_mesh_compression_enable=False)
-A["completed"]=True;save();print("P483_REVIEW_COMPLETE",len(hair),flush=True)
+A["completed"]=True;A["failed_parts"]=[n for n,p in A["part_results"].items() if p.get("failed")];save();print("P483_REVIEW_COMPLETE",len(hair),"failed_parts",A["failed_parts"],flush=True)
+if A["failed_parts"]:raise RuntimeError("Measured review exported but one or more annotated parts lack depth support.")
