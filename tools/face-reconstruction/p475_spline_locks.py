@@ -523,7 +523,16 @@ from scipy.interpolate import splprep,splev
 A["reconstruction"]="image-flow lifted to 3D depth guide, independent cubic spline swept locks"
 A["guide_exported"]=False;A["whole_head_shell_exported"]=False
 A["guide_triangles"]=int(len(faces))
-guide=BVHTree.FromPolygons([Vector(v) for v in verts],[tuple(x) for x in faces],all_triangles=True)
+# Blender's BVHTree expects native Python integers, not NumPy scalars.
+verts=np.ascontiguousarray(verts,dtype=np.float64)
+faces=np.ascontiguousarray(faces,dtype=np.int64)
+assert np.isfinite(verts).all() and faces.ndim==2 and faces.shape[1]==3
+assert int(faces.min())>=0 and int(faces.max())<len(verts), "Invalid guide triangle indices"
+A["guide_index_validation"]={"vertices":len(verts),"triangles":len(faces),"min_index":int(faces.min()),"max_index":int(faces.max())}
+save()
+guide=BVHTree.FromPolygons([Vector(v) for v in verts.tolist()],faces.tolist(),all_triangles=True)
+assert guide is not None
+print("GUIDE_BVH_OK",A["guide_index_validation"],flush=True)
 rng=np.random.default_rng(475)
 tri=verts[faces];cross=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);area=np.linalg.norm(cross,axis=1)
 nn=cross/np.maximum(area[:,None],1e-12)
