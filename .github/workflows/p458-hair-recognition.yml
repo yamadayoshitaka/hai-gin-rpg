@@ -1,0 +1,57 @@
+name: P458 commercial-use CPU hair recognition
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character directory id
+        default: lucia
+        required: true
+        type: string
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p458-hair-recognition.yml'
+      - 'tools/face-reconstruction/p458_hair_recognition.py'
+permissions:
+  contents: read
+concurrency:
+  group: p458-hair-recognition
+  cancel-in-progress: true
+jobs:
+  recognition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only libraries
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+          python -m pip install numpy==1.26.4 opencv-python-headless==4.11.0.86 pillow==11.2.1 transformers==4.51.3 huggingface-hub==0.30.2 safetensors==0.5.3
+          python -m py_compile tools/face-reconstruction/p458_hair_recognition.py
+          mkdir -p work/p458
+          python -m pip freeze > work/p458/dependencies.txt
+      - name: Analyze corrected 4K source hair without Blender
+        run: |
+          python tools/face-reconstruction/p458_hair_recognition.py --character "$CHARACTER_ID" --bundle "assets/face-jobs/$CHARACTER_ID/chroma36-input.zip"
+      - name: Upload compact visual review and machine-readable maps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p458-hair-recognition
+          path: |
+            work/p458/*.jpg
+            work/p458/*.png
+            work/p458/*.json
+            work/p458/dependencies.txt
+          if-no-files-found: error
+          retention-days: 3
