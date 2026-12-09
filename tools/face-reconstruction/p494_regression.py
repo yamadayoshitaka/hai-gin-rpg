@@ -65,7 +65,7 @@ def optimize(hair,access,views,ray,H,C,GC,O,A):
     # ribbon has its own source fit afterward.
     states={};cache={}
     for k,obs in groups.items():
-        pts=np.array([tuple(ob.matrix_world@v.co) for ob in obs for v in ob.data.vertices[::max(1,len(ob.data.vertices)//60)]])
+        pts=np.array([tuple(ob.matrix_world@v.co) for ob in obs for v in (ob.data.vertices[i] for i in range(0,len(ob.data.vertices),max(1,len(ob.data.vertices)//60)))])
         center=np.mean(pts,axis=0)
         tree=build(obs)
         sc=np.ones(3);de=np.zeros(3)
@@ -106,7 +106,7 @@ def optimize(hair,access,views,ray,H,C,GC,O,A):
         for ob in access:ob.matrix_world=m@ob.matrix_world
     import bpy
     bpy.context.view_layer.update()
-    atr=build(access);center=np.mean([tuple(ob.matrix_world@v.co) for ob in access for v in ob.data.vertices[::max(1,len(ob.data.vertices)//70)]],axis=0)
+    atr=build(access);center=np.mean([tuple(ob.matrix_world@v.co) for ob in access for v in (ob.data.vertices[i] for i in range(0,len(ob.data.vertices),max(1,len(ob.data.vertices)//70)))],axis=0)
     sc=np.ones(3);de=np.zeros(3);ap=mask_cast(atr,data,sc,de,center,H);ab=score(ap,data,True);best=ab
     for step in (.045,.020):
         for ax in range(3):
