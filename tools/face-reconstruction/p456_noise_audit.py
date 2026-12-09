@@ -54,6 +54,7 @@ def run(scene,parts,records,faces,tree,H,sources,original_sources,bow,render,whi
         return R/2+uu*R/1.35-.5,R/2-vv*R/1.35-.5
     # Face interiors and edges, not just vertices. Conservative pruning:
     # actual rendered false positives must agree with source absence.
+    ref_masks={n:(original_sources[n][2]|bow if n=='back' else original_sources[n][2]).astype(np.float32) for n in order}
     backup={o:o.data.copy() for o in parts};removed=0;skipped=0;affected=[]
     for ob in parts:
         if "ribbon" in ob.name.lower():continue
@@ -68,9 +69,8 @@ def run(scene,parts,records,faces,tree,H,sources,original_sources,bow,render,whi
             normal=np.array(tuple(ob.matrix_world.to_3x3()@f.normal))
             for n in order:
                 v,d,m,rgb,pol=original_sources[n]
-                if n=="back":m=m|bow
                 sx,sy=coords(v,pts,pol)
-                ok=ndi.map_coordinates(m.astype(np.float32),[sy,sx],order=1,mode="constant",cval=0)
+                ok=ndi.map_coordinates(ref_masks[n],[sy,sx],order=1,mode="constant",cval=0)
                 if np.mean(ok>.5)>.35:pos+=1
                 if abs(np.dot(normal,d))<.18:continue
                 x,y=project(n,pts)
@@ -123,7 +123,8 @@ def run(scene,parts,records,faces,tree,H,sources,original_sources,bow,render,whi
         try:
             for o,ms in mats.items():
                 for i in range(len(ms)):o.data.materials[i]=clay
-            neutral=render(n,"noise_neutral",faces+parts,"MATERIAL")
+            scene.display.shading.single_color=(.65,.65,.65)
+            neutral=render(n,"noise_neutral",faces+parts,"SINGLE")
         finally:
             for o,ms in mats.items():
                 for i,m in enumerate(ms):o.data.materials[i]=m
