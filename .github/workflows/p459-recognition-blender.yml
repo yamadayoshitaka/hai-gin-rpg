@@ -1,0 +1,287 @@
+name: P459 recognition-guided Blender hair reconstruction
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p459-recognition-blender.yml'
+      - 'tools/face-reconstruction/p459_recognition_adapter.py'
+      - 'tools/face-reconstruction/p459_guided_hair.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p459-recognition-blender
+  cancel-in-progress: true
+jobs:
+  anatomy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FACE_SHEET: work/p425/source.png
+      CHARACTER_ID: lucia
+      P392_MODE: FULL
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare all 36 original cells at 4K before legacy calibration
+        run: |
+          python -m pip install pillow "numpy<2" "opencv-python-headless==4.11.0.86"
+          python tools/face-reconstruction/p457_4k_intake.py
+          python tools/face-reconstruction/p426_bundle_trial.py
+          python tools/face-reconstruction/p423_green_pipeline.py intake
+          python tools/face-reconstruction/p423_green_pipeline.py anatomy
+          python tools/face-reconstruction/p427_regression_patch.py
+          python tools/face-reconstruction/p428_calibration_patch.py
+          python tools/face-reconstruction/p429_front_width_patch.py
+      - name: Install approved CPU recognition dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+          python -m pip install numpy==1.26.4 opencv-python-headless==4.11.0.86 pillow==11.2.1 transformers==4.51.3 huggingface-hub==0.30.2 safetensors==0.5.3
+      - name: P458 4K hair flow depth regions and path recognition
+        run: |
+          python tools/face-reconstruction/p458_hair_recognition.py --character "$CHARACTER_ID" --bundle "assets/face-jobs/$CHARACTER_ID/chroma36-input.zip"
+          python tools/face-reconstruction/p459_recognition_adapter.py gate
+      - name: Check existing Blender runtime before installing
+        id: blender-preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -x /usr/bin/blender ]] && command -v xvfb-run >/dev/null && command -v xauth >/dev/null && timeout 60 /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage, cv2; print('Blender runtime imports OK')"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+            echo 'Existing Blender and dependencies verified; installation skipped.'
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo 'Blender or required runtime dependencies missing/unusable; installing.'
+          fi
+      - name: Restore cached Blender package downloads
+        if: steps.blender-preflight.outputs.ready != 'true'
+        id: blender-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/lucia-blender-debs
+          key: ubuntu-24.04-${{ runner.arch }}-lucia-blender-apt-v1
+      - name: Install Blender runtime from cache or bounded downloads
+        if: steps.blender-preflight.outputs.ready != 'true'
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(blender python3-numpy python3-scipy python3-pil python3-skimage python3-opencv xvfb xauth libgl1)
+          cache="$HOME/.cache/lucia-blender-debs"
+          mkdir -p "$cache"
+          opts=(-o "Dir::Cache::archives=$cache/" -o Acquire::Retries=1 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 --no-install-recommends)
+          # Restore only the runtime needed by the existing-face review.
+          # No MediaPipe setup: all landmarks are restored from P430.
+          if ! sudo timeout 240 apt-get "${opts[@]}" -y --download-only install "${packages[@]}"; then
+            sudo timeout 100 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 update
+            sudo timeout 180 apt-get "${opts[@]}" -y --download-only install "${packages[@]}"
+          fi
+          # Preserve downloads independently of apt post-install cleanup.
+          sudo mkdir -p /var/cache/apt/archives
+          sudo find "$cache" -maxdepth 1 -name '*.deb' -exec cp -n {} /var/cache/apt/archives/ \;
+          sudo timeout 150 apt-get -y --no-install-recommends --no-download install "${packages[@]}"
+          sudo chown -R "$(id -u):$(id -g)" "$cache"
+          /usr/bin/blender --version
+          /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage, cv2; print('Blender runtime imports OK')"
+      - name: Save Blender downloads for subsequent reviews
+        if: steps.blender-preflight.outputs.ready != 'true' && steps.blender-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/lucia-blender-debs
+          key: ${{ steps.blender-cache.outputs.cache-primary-key }}
+      - name: Verify Blender executable and actual headless startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/blender --version
+          command -v xvfb-run
+          command -v xauth
+          timeout 60 xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy, numpy, scipy, PIL, skimage, cv2; print('BLENDER_RUNTIME_READY', bpy.app.version_string)"
+      - name: Restore P430 accepted head and face checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          name: p430-blender-review
+          run-id: 48041675102
+          github-token: ${{ github.token }}
+          path: work/p430-restore
+      - name: Verify restored source and accepted geometry, retain only required checkpoints
+        run: |
+          python - <<'PY'
+          import json,shutil,hashlib
+          from pathlib import Path
+          restore=Path("work/p430-restore")
+          for n in ("p379","p386"):
+              s=restore/n
+              assert s.is_dir(), str(s)
+              dest=Path("work")/n
+              dest.mkdir(exist_ok=True)
+              for p in s.iterdir():
+                  if p.suffix in (".json",".blend") and not p.name.endswith(".blend1"):
+                      shutil.copy2(p,dest/p.name)
+          a=json.loads(Path("work/p379/audit.json").read_text())
+          f=json.loads(Path("work/p386/audit.json").read_text())
+          src=hashlib.sha256(Path("work/p425/source.png").read_bytes()).hexdigest()
+          assert a["geometry_gate"] and a["p413_source_sha256"]==src
+          assert min(v["iou"] for v in a["actual_render_silhouettes"].values())>=.90
+          assert f["p415_source_contract"]["source_sha256"]==src and f["patch_assy"]["passed"]
+          assert f["stages"]["face_stage_review_complete"]=="done"
+          assert Path("work/p386/complete_candidate_INCOMPLETE.blend").is_file()
+          print("P431_RESTORE_OK",src)
+          PY
+          rm -rf work/p430-restore
+      - name: Regenerate contour volume from measured local errors in Blender
+        run: |
+          python tools/face-reconstruction/p423_green_pipeline.py groom
+          python tools/face-reconstruction/p431_groom_calibration.py
+          python tools/face-reconstruction/p433_visibility_groom_patch.py
+          python tools/face-reconstruction/p436_final_head_registration.py
+          python tools/face-reconstruction/p437_flow_patch.py
+          python tools/face-reconstruction/p438_patch.py
+          python tools/face-reconstruction/p439_patch.py
+          python tools/face-reconstruction/p440_patch.py
+          python tools/face-reconstruction/p441_patch.py
+          python tools/face-reconstruction/p442_patch.py
+          python tools/face-reconstruction/p443_patch.py
+          python tools/face-reconstruction/p444_patch.py
+          python tools/face-reconstruction/p447_projection_card_patch.py
+          python tools/face-reconstruction/p450_cleanup_patch.py
+          python - <<'PY'
+          from pathlib import Path
+          import py_compile
+          p=Path('tools/face-reconstruction/p449_independent_planes.py')
+          s=p.read_text()
+          # Optional accessories: do not fail on a character with no ribbon.
+          s=s.replace('rr,cc=np.where(blue);assert len(rr)>20,"ribbon missing"','rr,cc=np.where(blue)')
+          s=s.replace('    roi[max(0,rr.min()-pad):min(roi.shape[0],rr.max()+pad+1),max(0,cc.min()-pad):min(roi.shape[1],cc.max()+pad+1)]=True','    if len(rr):roi[max(0,rr.min()-pad):min(roi.shape[0],rr.max()+pad+1),max(0,cc.min()-pad):min(roi.shape[1],cc.max()+pad+1)]=True')
+          s=s.replace('    bow=clean_mask(bow,raw,"ribbon")','    if bow.any():bow=clean_mask(bow,raw,"ribbon")')
+          a='    for n in ("front","left90","right90","back","top"):\n        v,d,m,rgb,pol=sources[n]\n        add_card(n,m,rgb)\n    add_card("back",bow,raw,False,True)'
+          assert s.count(a)==1
+          s=s.replace(a,'    import runpy\n    p454=runpy.run_path("tools/face-reconstruction/p455_adaptive_volume.py")\n    p454["build"](scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O,A,rgbmat,coords,sample,add_card,bow,raw,montage,save)\n    p454reg=runpy.run_path("tools/face-reconstruction/p455_regression.py")\n    A["p454_baseline_cleanup"]=p454reg["cleanup"](parts,H)\n    def rebuild(cfg,feedback):\n        p454["build"](scene,skin,parts,records,sources,original_sources,head,tree,H,z0,mid,O,A,rgbmat,coords,sample,add_card,bow,raw,montage,lambda:None,config=cfg,feedback=feedback)\n    save()')
+          a='    results=[];hair=[];overlays=[];compare=[];metrics={}'
+          assert s.count(a)==1
+          s=s.replace(a,'    p454reg["run"](scene,parts,records,faces,tree,H,sources,original_sources,bow,render,white,black,O,A,montage,rebuild,save)\n    save()\n'+a)
+          # Candidate regeneration changes object identities; render must
+          # always see the current scene, never a stale initial object list.
+          s=s.replace('old={o:o.hide_render for o in scene.objects if o.type=="MESH"}','old={o.name:o.hide_render for o in scene.objects if o.type=="MESH"}')
+          s=s.replace('for o in old:o.hide_render=o not in objects','for o in scene.objects:\n            if o.type=="MESH":o.hide_render=o not in objects')
+          s=s.replace('for o,h in old.items():o.hide_render=h','for name,h in old.items():\n            o=bpy.data.objects.get(name)\n            if o is not None:o.hide_render=h')
+          a='    results=[];hair=[];overlays=[];compare=[];metrics={}'
+          assert s.count(a)==1
+          s=s.replace(a,'    runpy.run_path("tools/face-reconstruction/p456_noise_audit.py")["run"](scene,parts,records,faces,tree,H,sources,original_sources,bow,render,white,black,O,A,montage,coords,sample,save)\n'+a)
+          s=s.replace('p450_', 'p456_')
+          s=s.replace('        save();print("P449_REVIEW="','        A["p454_mesh_cost"]={"objects":len(parts),"base_vertices":sum(len(o.data.vertices) for o in parts),"base_faces":sum(len(o.data.polygons) for o in parts),"subdivision_levels_added":0,"runtime_fps_verified":False}\n        save();print("P449_REVIEW="')
+          p.write_text(s)
+          py_compile.compile(str(p),doraise=True)
+          py_compile.compile('tools/face-reconstruction/p455_regression.py',doraise=True)
+          py_compile.compile('tools/face-reconstruction/p455_adaptive_volume.py',doraise=True)
+          py_compile.compile('tools/face-reconstruction/p455_mesh_rebuild.py',doraise=True)
+          py_compile.compile('tools/face-reconstruction/p456_noise_audit.py',doraise=True)
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          import py_compile
+          d=Path("tools/face-reconstruction")
+          q=d/"p417_groom_trial.py"
+          s=q.read_text()
+          anchor='    single["run"](scene,skin,views,polar,projector,O,A,montage,save)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor, '    runpy.run_path("tools/face-reconstruction/p449_independent_planes.py")["run"](scene,skin,views,polar,projector,O,A,montage,save)\n    return')
+          q.write_text(s)
+          for f in (q,d/"p449_independent_planes.py"):py_compile.compile(str(f),doraise=True)
+          PY
+          python tools/face-reconstruction/p457_4k_adapter.py
+          python tools/face-reconstruction/p459_recognition_adapter.py patch
+          xvfb-run -a /usr/bin/blender -b --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p417_groom_trial.py
+      - name: Verify six-view JPG results and record actual measured quality
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          p=Path("work/p417")
+          a=json.loads((p/"audit.json").read_text())["p449"]
+          assert a["head_faces_copied"]==0 and len(a["six_views"])==6 and a["parts"]
+          assert a["skin_image_textures"]
+          b=json.loads((p/"audit.json").read_text())["p454_regression"]
+          assert b["actual_blender_masks"] and len(b["selected"])==6
+          print('Actual regression results:',{k:v for k,v in b.items() if k not in ('regions','trials')})
+          assert json.loads((p/'audit.json').read_text())['p454_contour']['source_constrained_triangulation']
+          assert b['regenerated_surface'] and all('strategy' in t for t in b['trials'])
+          assert len({t['strategy'] for t in b['trials']})==len(b['trials'])
+          assert json.loads((p/"audit.json").read_text())["p454_contour"]["whole_surface_faces"]>100
+          c=json.loads((p/"audit.json").read_text())["p456_noise_audit"]
+          assert c["real_blender_renders"] and len(c["selected"])==6
+          for n in ("textured_assembly","hair_only","source_comparison","overlap","source_cutouts","geometry_texture","noise_classification","skin_only"):
+              with Image.open(p/("p456_"+n+"_review.jpg")) as im:im.verify()
+          for n in ("root_line","transparent_overlap","region_error"):
+              with Image.open(p/("p455_"+n+"_review.jpg")) as im:im.verify()
+          print("Review complete; 95% gate:",a["all_six_pass"],"views:",a["six_views"])
+          PY
+      - name: Verify actual six-view 4K review and record quality separately
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          p=Path("work/p457")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["four_k_intake_complete"] and len(a["cells"])==36
+          r=json.loads((p/"blender_audit.json").read_text())
+          assert r["actual_blender_render"] and r["render_resolution"]==[4096,4096] and len(r["views"])==6
+          for n in ("4k_source","cutout","hair_only","assembly","six_view_comparison","error_map","seam"):
+              with Image.open(p/("p457_"+n+"_review.jpg")) as im:im.verify()
+          print("P457 quality:",r["quality_pass"],"release approved:",r["releaseApproved"],"scores:",r["views"])
+          PY
+      - name: Verify recognition actually supplied geometry
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          p=Path("work/p459")
+          a=json.loads((p/"audit.json").read_text())
+          assert a["geometry_candidate_executed"] and a["actual_render_comparison"]
+          assert a["used_maps"]==["axis","confidence","relative_depth","region_id","paths"]
+          assert a["candidate_objects"]>0 and len(a["candidate_scores"])==6
+          for f in ("p459_candidate_review.jpg","p459_selected_review.jpg"):
+              with Image.open(p/f) as im: im.verify()
+          print("P459 trial accepted:",a["candidate_accepted"],"selected:",a["selected_scores"])
+          PY
+      - name: Upload selected GLB preview separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p459-head-review-glb
+          path: |
+            work/p457/head_review_INCOMPLETE.glb
+            work/p457/glb_audit.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Keep JPG review and audit only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p459-compact-review
+          path: |
+            work/p417/p455_*review.jpg
+            work/p417/p456_*review.jpg
+            work/p417/audit.json
+            work/p457/*review.jpg
+            work/p457/audit.json
+            work/p457/blender_audit.json
+            work/p458/p458_recognition_review.jpg
+            work/p458/audit.json
+            work/p459/*review.jpg
+            work/p459/audit.json
+          if-no-files-found: error
+          retention-days: 3
