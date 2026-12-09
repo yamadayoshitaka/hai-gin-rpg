@@ -1,0 +1,100 @@
+name: P470 generic detailed regional groom
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character directory under assets/face-jobs
+        required: true
+        default: lucia
+      sheet:
+        description: Repository-relative green 6x6 sheet path
+        required: false
+        default: ""
+      face_run:
+        description: Run ID containing the approved bald face checkpoint
+        required: true
+        default: "48041675102"
+      face_artifact:
+        description: Face checkpoint artifact name
+        required: true
+        default: p430-blender-review
+      face_blend:
+        description: Relative BLEND path within face artifact
+        required: true
+        default: p386/complete_candidate_INCOMPLETE.blend
+      required_regions:
+        description: Comma-separated expected hair parts; use only regions present in source
+        required: false
+        default: "front_L,front_R,side_L,side_R,back_L,back_R,tendril_L,tendril_R,sideburn_L,sideburn_R,nape_L,nape_R"
+      skin_object:
+        description: Bald head mesh object
+        required: true
+        default: Character_skin_continuous
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p470-detail-groom.yml'
+      - 'tools/face-reconstruction/p470_detail_groom.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      INPUT_SHEET: ${{ inputs.sheet || '' }}
+      FACE_BLEND: ${{ inputs.face_blend || 'p386/complete_candidate_INCOMPLETE.blend' }}
+      GROOM_SKIN_OBJECT: ${{ inputs.skin_object || 'Character_skin_continuous' }}
+      GROOM_OUT: work/p470
+      GROOM_REQUIRED_REGIONS: ${{ github.event_name == 'push' && 'front_L,front_R,side_L,side_R,back_L,back_R,tendril_L,tendril_R,sideburn_L,sideburn_R,nape_L,nape_R' || inputs.required_regions }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          p="${INPUT_SHEET:-assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_green_6x6.webp}"
+          if [[ ! -s "$p" && -z "$INPUT_SHEET" ]]; then
+            p="assets/face-jobs/$CHARACTER_ID/green_6x6.png"
+          fi
+          test -s "$p"
+          echo "GROOM_SHEET=$p" >> "$GITHUB_ENV"
+          echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
+      - name: Verify or install Blender and its required dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth || ! blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+          fi
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GROOM_RUNTIME_OK')"
+      - name: Restore actual matching bald face checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.face_artifact || 'p430-blender-review' }}
+          run-id: ${{ inputs.face_run || '48041675102' }}
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Fit flow on actual scalp and export assembled GLB
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p470_detail_groom.py
+          test -s work/p470/P470_assembled_groom.glb
+          python -c 'import json; a=json.load(open("work/p470/audit.json")); assert a["completed"] and not a["releaseApproved"] and a["hair_mesh_count"]>1 and not a["full_head_shell_mesh"] and not a["missing_required_regions"]'
+      - name: Upload assembled GLB and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p470-assembled-detail-groom
+          path: |
+            work/p470/*.glb
+            work/p470/audit.json
+          if-no-files-found: warn
+          retention-days: 3
