@@ -1,0 +1,118 @@
+name: P472 AI depth crown and missing-ray repair
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character directory under assets/face-jobs
+        required: true
+        default: lucia
+      sheet:
+        description: Repository-relative green 6x6 sheet path
+        required: false
+        default: ""
+      face_run:
+        description: Run ID for matching bald head
+        required: true
+        default: "48041675102"
+      face_artifact:
+        description: Matching head checkpoint artifact
+        required: true
+        default: p430-blender-review
+      face_blend:
+        description: Relative BLEND file inside checkpoint
+        required: true
+        default: p386/complete_candidate_INCOMPLETE.blend
+      skin_object:
+        description: Existing bald skin mesh
+        required: true
+        default: Character_skin_continuous
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p472-depth-repair.yml'
+      - 'tools/face-reconstruction/p472_depth_repair.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+      CHARACTER_ID: ${{ inputs.character || 'lucia' }}
+      INPUT_SHEET: ${{ inputs.sheet || '' }}
+      FACE_BLEND: ${{ inputs.face_blend || 'p386/complete_candidate_INCOMPLETE.blend' }}
+      GROOM_SKIN_OBJECT: ${{ inputs.skin_object || 'Character_skin_continuous' }}
+      GROOM_OUT: work/p472
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve matching source
+        shell: bash
+        env:
+          FACE_RUN: ${{ inputs.face_run || '48041675102' }}
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER_ID" =~ ^[a-zA-Z0-9_-]+$ ]]
+          if [[ "$CHARACTER_ID" != lucia && "$FACE_RUN" == 48041675102 ]]; then
+            echo "Select the matching character head artifact, not Lucia's head"
+            exit 1
+          fi
+          p="${INPUT_SHEET:-assets/face-jobs/$CHARACTER_ID/${CHARACTER_ID}_green_6x6.webp}"
+          if [[ ! -s "$p" && -z "$INPUT_SHEET" ]]; then
+            p="assets/face-jobs/$CHARACTER_ID/green_6x6.png"
+          fi
+          test -s "$p"
+          echo "GROOM_SHEET=$p" >> "$GITHUB_ENV"
+          echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
+      - name: Install public CPU inference dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-venv
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/p472-ai"
+          "$RUNNER_TEMP/p472-ai/bin/python" -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+          "$RUNNER_TEMP/p472-ai/bin/python" -m pip install transformers==4.51.3 'numpy<2.3' scipy pillow opencv-python-headless==4.11.0.86 safetensors
+          "$RUNNER_TEMP/p472-ai/bin/python" -c 'import torch,cv2,transformers; print(torch.__version__,torch.cuda.is_available(),cv2.__version__,transformers.__version__)'
+      - name: Run actual pretrained Depth Anything V2 inference
+        run: |
+          "$RUNNER_TEMP/p472-ai/bin/python" tools/face-reconstruction/p471_depth_analysis.py
+          test -s work/p472/P471_depth_analysis.jpg
+          python -c 'import json; a=json.load(open("work/p472/analysis.json")); assert a["inference_complete"] and a["inferred_maps"]==18'
+      - name: Verify or install Blender and its required dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v blender || ! command -v xvfb-run || ! command -v xauth || ! env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import numpy, scipy, PIL, skimage; from io_scene_gltf2.blender.exp import gltf2_blender_export"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender python3-numpy python3-scipy python3-pil python3-skimage xvfb xauth libgl1
+          fi
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0, '/usr/lib/python3/dist-packages'); import numpy, scipy, PIL, skimage; from skimage.measure import marching_cubes; from io_scene_gltf2.blender.exp import gltf2_blender_export; print('GROOM_RUNTIME_OK',sys.version,skimage.__file__)"
+      - name: Restore actual matching bald face checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.face_artifact || 'p430-blender-review' }}
+          run-id: ${{ inputs.face_run || '48041675102' }}
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Calibrate depth, fit top view and iteratively repair measured missing coverage
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          xvfb-run -a env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import sys; sys.path.insert(0, '/usr/lib/python3/dist-packages')" --python tools/face-reconstruction/p472_depth_repair.py
+          test -s work/p472/P472_assembled_depth_review.glb
+          python -c 'import json; a=json.load(open("work/p472/audit.json")); assert a["completed"] and a["quality_pass"] and not a["releaseApproved"]'
+      - name: Upload actual inference and review including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p472-depth-repair-review
+          path: |
+            work/p472/*.glb
+            work/p472/*.jpg
+            work/p472/*_fit.png
+            work/p472/*.json
+            work/p472/*.npz
+          if-no-files-found: warn
+          retention-days: 3
