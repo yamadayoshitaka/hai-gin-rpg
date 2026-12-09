@@ -49,7 +49,8 @@ def audit_geometry(parts,tree,H):
         try:
             em.calc_loop_triangles();stats["evaluated_triangles"]+=len(em.loop_triangles)
             stride=max(1,len(em.vertices)//600)
-            for v in em.vertices[::stride]:
+            for vi in range(0,len(em.vertices),int(stride)):
+                v=em.vertices[vi]
                 p=ev.matrix_world@v.co;hit,no,_,dist=tree.find_nearest(p)
                 if hit is not None:
                     stats["sampled_vertices"]+=1
