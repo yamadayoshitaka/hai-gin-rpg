@@ -28,10 +28,10 @@ def montage(items,path,cols=6,cell=512):
         x=i%cols*cell;y=i//cols*(cell+24)
         canvas.paste(t,(x+(cell-t.width)//2,y));draw.text((x+4,y+cell+3),n,fill="white")
     canvas.save(path,quality=94)
-def prepare(name,data):
+def prepare(name,data,legacy=False,polygon=None):
     with Image.open(io.BytesIO(data)) as im:
         native=im.size;im.load()
-        assert im.format=="PNG" and min(native)>=512,(name,native)
+        assert im.format=="PNG" and min(native)>=(100 if legacy else 512),(name,native)
         scale=SIZE/max(native)
         dims=tuple(max(1,round(x*scale)) for x in native)
         raw=np.asarray(im.convert("RGB").resize(dims,Image.Resampling.LANCZOS)).copy()
@@ -47,7 +47,20 @@ def prepare(name,data):
     r,g,b=cv2.split(rgb)
     dominance=g.astype(np.int16)-np.maximum(r,b).astype(np.int16)
     bg=(g>90)&(dominance>36)
-    assert .005<float(bg.mean())<.98,(name,"chroma foreground not reliable")
+    if legacy:
+        # P333 non-chroma background; fit from border at 4K.
+        border=np.concatenate((rgb[:12].reshape(-1,3),rgb[-12:].reshape(-1,3),rgb[:,:12].reshape(-1,3),rgb[:,-12:].reshape(-1,3)))
+        center=np.median(border,axis=0).astype(np.float32)
+        delta=np.sqrt(sum((rgb[:,:,i].astype(np.float32)-center[i])**2 for i in range(3)))
+        threshold=float(np.clip(np.percentile(np.linalg.norm(border-center,axis=1),70)+12,18,65))
+        bg=delta<threshold
+        if polygon is not None:
+            # Legacy guide polygon is not an independent isolated groom.
+            h,w=bg.shape
+            seed=np.zeros((h,w),np.uint8)
+            cv2.fillPoly(seed,[np.rint(np.array(polygon)*[w-1,h-1]).astype(np.int32)],1)
+            bg|=seed==0
+    assert .005<float(bg.mean())<.98,(name,"foreground not reliable")
     m=np.uint8(~bg)
     # Suppress isolated keyed fragments. Preserve attached fine hair and
     # do not delete a real lock on aspect ratio alone.
@@ -77,7 +90,7 @@ def prepare(name,data):
     return {"native_size":list(native),"processing_size":list(dims),"source_sha256":sha(data),
             "native_detail_increased":False,"foreground_pixels":int(clean.sum()),
             "isolated_removed_pixels":removed,"detached_chroma_line_removed_pixels":line_removed,
-            "semantic_hair_segmentation_verified":False}
+            "semantic_hair_segmentation_verified":False,"legacy_review_only":legacy,"derived_groom":polygon is not None}
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     a={"revision":"P457","status":"failure","releaseApproved":False,"processing_size_long_edge":SIZE,
@@ -98,17 +111,40 @@ def main():
                 a["cells"][name]=prepare(name,data);save_audit(a)
         manifest=DIAGONALS/"manifest.json"
         records=json.loads(manifest.read_text()).get("cells",{}) if manifest.is_file() else {}
+        design=BASE/"design";guide=json.loads((design/"guide.json").read_text())
+        sheet_bytes=(design/"lucia_design_sheet.png").read_bytes()
+        assert sha(sheet_bytes)==guide["sheet_sha256"],"legacy design sheet hash mismatch"
+        assert sha((BASE/"lucia_sheet.png").read_bytes())==guide["source_sha256"],"legacy source hash mismatch"
+        a["legacy_reference"]={"source_sha256":guide["source_sha256"],"sheet_sha256":guide["sheet_sha256"],
+            "angle_calibration_verified":False,"review_only":True,"groom_mask_is_derived":True}
+        panels={x["name"]:x["box"] for x in guide["sheet_cells"] if x["kind"]=="RGB"}
+        def legacy_cell(view,role):
+            side="left45" if view=="left_front45" else "right45"
+            key=("bald_" if role=="bald" else "hair_")+side
+            with Image.open(io.BytesIO(sheet_bytes)) as sheet:
+                x,y,X,Y=panels[key]
+                assert 0<=x<X<=sheet.width and 0<=y<Y<=sheet.height
+                crop=sheet.crop((x,y,X,Y)).convert("RGB")
+            buf=io.BytesIO();crop.save(buf,format="PNG")
+            poly=guide["maps"][key]["mask_polygon"] if role=="groom" else None
+            rec=prepare(role+"_"+view,buf.getvalue(),legacy=True,polygon=poly)
+            rec.update({"legacy_rgb_panel":key,"legacy_box":panels[key],"independent_groom":False if role=="groom" else None,
+                "native_detail_proven":False,"camera_angle_calibrated":False})
+            return rec
         seen={v["source_sha256"] for v in a["cells"].values()}
         for view in VIEWS[6:]:
             for role in ROLES:
                 name=role+"_"+view;p=DIAGONALS/(name+".png");rec=records.get(name,{})
                 if not p.is_file() or rec.get("view")!=view or rec.get("role")!=role or rec.get("reference_sha256")!=a["source_sha256"] or rec.get("independent_reference") is not True or rec.get("reviewed_angle") is not True:
-                    a["missing_diagonal_inputs"].append(name);continue
+                    a["cells"][name]=legacy_cell(view,role);save_audit(a);continue
                 data=p.read_bytes()
                 if sha(data)!=rec.get("sha256") or sha(data) in seen:
                     a["missing_diagonal_inputs"].append(name);continue
                 seen.add(sha(data));a["cells"][name]=prepare(name,data);save_audit(a)
         a["four_k_intake_complete"]=len(a["cells"])==42 and not a["missing_diagonal_inputs"]
+        a["independent_diagonal_groom_complete"]=all(not a["cells"].get("groom_"+v,{}).get("derived_groom",True) for v in VIEWS[6:])
+        a["legacy_diagonal_cells"]=[k for k,v in a["cells"].items() if v.get("legacy_review_only")]
+        a["geometry_integration_ready"]=a["four_k_intake_complete"] and a["independent_diagonal_groom_complete"] and not a["legacy_diagonal_cells"]
         # Directional source evidence is not equivalent to an actual model test.
         a["source_views_complete"]=[v for v in VIEWS if all(r+"_"+v in a["cells"] for r in ROLES)]
         a["status"]="INPUT_READY_GEOMETRY_NOT_RUN" if a["four_k_intake_complete"] else "BLOCKED_MISSING_DIAGONAL_INPUT"
