@@ -182,12 +182,25 @@ clo=np.asarray(bounds["lo"]);chi=np.asarray(bounds["hi"])
 scale=float(np.mean((hhi[:2]-hlo[:2])/(chi[:2]-clo[:2]))*1.10)
 shift=np.r_[((hhi+hlo)*.5-scale*(chi+clo)*.5)[:2],hi[2]+.025*H-scale*chi[2]]
 mat=Matrix.Diagonal((scale,scale,scale,1.));mat.translation=Vector(shift)
-with bpy.data.libraries.load(str(O/"P495_source_geometry.blend"),link=False) as (src,dst):dst.objects=names
+# Blender's library loader replaces requested name entries with RNA objects.
+# Keep a separate immutable name manifest and classify loaded objects by
+# their saved semantic property, not by the mutable request list.
+manifest=tuple(names)
+expected_hair=len(hairnames)
+with bpy.data.libraries.load(str(O/"P495_source_geometry.blend"),link=False) as (src,dst):
+    missing=set(manifest)-set(src.objects)
+    assert not missing, "source objects missing: "+str(sorted(missing))
+    dst.objects=list(manifest)
+loaded=list(dst.objects)
+assert len(loaded)==len(manifest), "source object load count mismatch"
 hair=[];access=[]
-for old,ob in zip(names,dst.objects):
-    assert ob is not None
+for ob in loaded:
+    assert ob is not None and ob.type=="MESH", "invalid source mesh"
     scene.collection.objects.link(ob);ob.matrix_world=mat@ob.matrix_world
-    (hair if old in hairnames else access).append(ob)
+    (access if ob.get("groom_region")=="accessory" else hair).append(ob)
+assert len(hair)==expected_hair and len(access)==len(manifest)-expected_hair and hair and access, "source part classification mismatch"
+A["mount_import"]={"hair_objects":len(hair),"accessory_objects":len(access),"manifest_count":len(manifest)}
+print("P495_MOUNT_IMPORT",A["mount_import"],flush=True);save()
 for ob in list(scene.objects):
     if ob.type=="MESH" and ob not in faceparts+hair+access:bpy.data.objects.remove(ob,do_unlink=True)
 bpy.context.view_layer.update()
