@@ -7,7 +7,6 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from scipy import ndimage as ndi
 from PIL import Image,ImageDraw,ImageOps
-import cv2
 R=Path("work/p504");O=R/"result";O.mkdir(parents=True,exist_ok=True)
 records=json.loads((R/"sources.json").read_text())
 bpy.ops.wm.open_mainfile(filepath=os.environ["GROOM_FACE_BLEND"])
@@ -104,10 +103,10 @@ trace_log={}
 def trace_field(key):
     meta=json.loads((R/"source"/key/"trace.json").read_text())
     a=load(key,768);m=a[:,:,3]>=128
-    gray=cv2.cvtColor(a[:,:,:3],cv2.COLOR_RGB2GRAY).astype(np.float32)/255
-    gray=cv2.GaussianBlur(gray,(0,0),1.2)
-    gx=cv2.Sobel(gray,cv2.CV_32F,1,0,ksize=3);gy=cv2.Sobel(gray,cv2.CV_32F,0,1,ksize=3)
-    jxx=cv2.GaussianBlur(gx*gx,(0,0),4);jyy=cv2.GaussianBlur(gy*gy,(0,0),4);jxy=cv2.GaussianBlur(gx*gy,(0,0),4)
+    gray=np.asarray(Image.fromarray(a[:,:,:3]).convert('L'),dtype=np.float32)/255
+    gray=ndi.gaussian_filter(gray,1.2)
+    gx=ndi.sobel(gray,axis=1,mode='nearest');gy=ndi.sobel(gray,axis=0,mode='nearest')
+    jxx=ndi.gaussian_filter(gx*gx,4);jyy=ndi.gaussian_filter(gy*gy,4);jxy=ndi.gaussian_filter(gx*gy,4)
     angle=.5*np.arctan2(2*jxy,jxx-jyy)+np.pi/2
     conf=np.sqrt((jxx-jyy)**2+4*jxy*jxy)/(jxx+jyy+1e-8)
     return a,m,angle,conf,ndi.distance_transform_edt(m),len(meta["loops"])
@@ -141,7 +140,12 @@ def tracks(key,limit,field=None):
         path=ndi.gaussian_filter1d(path,1.5,axis=0)
         xy=np.rint(path).astype(int);xy[:,0]=np.clip(xy[:,0],0,m.shape[1]-1);xy[:,1]=np.clip(xy[:,1],0,m.shape[0]-1)
         if np.mean(occ[xy[:,1],xy[:,0]]>0)>.40:continue
-        for z in xy:cv2.circle(occ,tuple(z),max(3,int((x1-x0)/45)),1,-1)
+        rad=max(3,int((x1-x0)/45))
+        for xx0,yy0 in xy:
+            xl,xr=max(0,xx0-rad),min(occ.shape[1],xx0+rad+1)
+            yl,yr=max(0,yy0-rad),min(occ.shape[0],yy0+rad+1)
+            Y,X=np.ogrid[yl:yr,xl:xr]
+            occ[yl:yr,xl:xr]|=((X-xx0)**2+(Y-yy0)**2<=rad**2).astype(np.uint8)
         out.append((path,dist[xy[:,1],xy[:,0]],a[xy[:,1],xy[:,0],:3]))
     trace_log[key]={"contour_loops_4k":loops,"trace_count":len(out),"field_max_px":768}
     return out
@@ -175,7 +179,7 @@ def part_to_view(region,n):
     x0,x1,y0,y1=bounds[region]
     L=l+(r-l)*x0;T=t+(b-t)*y0;W=(r-l)*(x1-x0);HH=(b-t)*(y1-y0)
     crop=pm[py.min():py.max()+1,px.min():px.max()+1]
-    small=cv2.resize(crop.astype(np.uint8),(48,48),interpolation=cv2.INTER_NEAREST)>0
+    small=np.asarray(Image.fromarray(crop.astype(np.uint8)*255).resize((48,48),Image.Resampling.NEAREST))>0
     sy,sx=np.where(small);pts2=np.column_stack((sx/47,sy/47));best=None
     for scale in (.75,.9,1.0,1.12):
         for dx in (-.10,0,.10):
@@ -297,6 +301,6 @@ for group,ns in [("hair",names),("assy",[n for n in names if "assy/"+n in record
     sheet=Image.new("RGB",(cw*2,ch*math.ceil(len(panels)/2)),(38,38,38))
     for i,p in enumerate(panels):sheet.paste(p,(i%2*cw,i//2*ch))
     sheet.save(O/("P504_"+group+"_source_comparison.jpg"),quality=95)
-a={"revision":"P504","review_only":True,"releaseApproved":False,"candidate_count":len(records),"source_hair_views":10,"part_counts":counts,"scores_estimated_camera":scores,"old_hair_used":False,"bald_prior":"P430 refit using P503 PNG contours","source_detail_recovered":False,"render_type":"actual Blender BVH shaded geometry, not photorealistic textured render","limitations":["4K alpha contour traces; 768px tangent fields; 384px ray comparison","independent source views not camera calibrated","face detail and expression slots measured but not independently fit","no hair physics","accessory depth estimated"],"quality_pass":False,"trace_log":trace_log,"clearance":clearance,"texture_seam_rebake_completed":False,"part_registration_calibrated":False,"head_source_views_available":8,"assy_source_views_available":8,"braid_bun_depth_estimated":True}
+a={"revision":"P505a","review_only":True,"releaseApproved":False,"candidate_count":len(records),"source_hair_views":10,"part_counts":counts,"scores_estimated_camera":scores,"old_hair_used":False,"bald_prior":"P430 refit using P503 PNG contours","source_detail_recovered":False,"render_type":"actual Blender BVH shaded geometry, not photorealistic textured render","limitations":["4K alpha contour traces; 768px tangent fields; 384px ray comparison","independent source views not camera calibrated","face detail and expression slots measured but not independently fit","no hair physics","accessory depth estimated"],"quality_pass":False,"trace_log":trace_log,"clearance":clearance,"texture_seam_rebake_completed":False,"part_registration_calibrated":False,"head_source_views_available":8,"assy_source_views_available":8,"braid_bun_depth_estimated":True}
 (O/"audit.json").write_text(json.dumps(a,indent=2));print("P504_REVIEW_EXPORTED",json.dumps(a),flush=True)
 # Never publish unapproved candidates or claim production quality.
