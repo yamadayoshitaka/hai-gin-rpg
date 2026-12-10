@@ -1,0 +1,77 @@
+name: P502 Blender bald fit and closed hair lock review
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        default: lucia
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p502-blender-three-stage.yml'
+      - 'tools/face-reconstruction/p502_bald_fit.py'
+      - 'tools/face-reconstruction/p502_lock_groom.py'
+      - 'assets/face-jobs/**/three-sheet-v1/p502_contour_summary.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      GROOM_OUT: work/p502/hair
+      P502_HEAD_OUT: work/p502/bald
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify same-character inputs and declare review-only provenance
+        run: |
+          set -euo pipefail
+          test "$CHARACTER" = lucia
+          p="assets/face-jobs/$CHARACTER/three-sheet-v1/p502_contour_summary.json"
+          test -s "$p"
+          test -s "assets/face-jobs/$CHARACTER/p489_ten_view_measurements.zlib.b64"
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path("assets/face-jobs/lucia")
+          a=json.loads((p/"three-sheet-v1/p502_contour_summary.json").read_text())
+          assert a["identity_sha256"]==hashlib.sha256((p/"source.webp").read_bytes()).hexdigest()
+          assert a["review_only"] and len(a["bald"])==6 and len(a["hair"])==10
+          assert all(max(v["size"])==4096 for v in list(a["bald"].values())+list(a["hair"].values()))
+          PY
+          echo "P502_CONTOURS=$p" >> "$GITHUB_ENV"
+          echo "GROOM_TEN=assets/face-jobs/$CHARACTER/p489_ten_view_measurements.zlib.b64" >> "$GITHUB_ENV"
+          echo "GROOM_FACE_BLEND=work/face-restore/p386/complete_candidate_INCOMPLETE.blend" >> "$GITHUB_ENV"
+      - name: Reuse or install verified Blender runtime
+        uses: ./.github/actions/setup-blender
+      - name: Restore matching anatomical prior
+        uses: actions/download-artifact@v4
+        with:
+          name: p430-blender-review
+          run-id: 48041675102
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Stage 1 - actual Blender anatomical fit and independent face-part review
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p502_bald_fit.py
+          test -s work/p502/bald/P502_bald_review.glb
+          test -s work/p502/bald/P502_bald_review.blend
+          echo "GROOM_FACE_BLEND=work/p502/bald/P502_bald_review.blend" >> "$GITHUB_ENV"
+      - name: Stage 2 and 3 - actual Blender solid individual hair locks and separate Assy
+        run: |
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p502_lock_groom.py
+          test -s work/p502/hair/P502_hair_only_review.glb
+          test -s work/p502/hair/P502_assembled_review.glb
+      - name: Retain actual GLB, BLEND, JPG and audit files even on rejection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p502-blender-three-stage-review
+          path: work/p502/
+          if-no-files-found: warn
+          retention-days: 3
