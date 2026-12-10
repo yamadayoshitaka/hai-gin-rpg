@@ -99,7 +99,7 @@ def overlay(archive,out,paths,previous,revision):
                     html=html.replace("<head>","<head>"+photo.group(0),1)
                 dest.write_text(html,encoding="utf-8")
             else:
-                if src.suffix not in (".js",".mjs") and not name.startswith("assets/equipment-studio/"):
+                if src.suffix not in (".js",".mjs") and name != "data/arena-magic-catalog-v1.json" and not name.startswith("assets/equipment-studio/"):
                     raise ValueError("Unexpected public delta file: "+name)
                 # Equipment GLBs are always local and unchanged by assembly.
                 shutil.copy2(src,dest)
