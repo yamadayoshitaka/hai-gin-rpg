@@ -83,7 +83,9 @@ if good.sum()>12:
     d=p2[:,:2]-bc;th=np.arctan2(d[:,1],d[:,0]);rr=np.linalg.norm(d,axis=1)
     desired=np.interp(th,mid,r,period=2*np.pi)
     w=np.clip((p2[:,2]-cut+.035*height)/(.035*height),0,1)**2
-    p2[:,:2]=bc+d*(1+w[:,None]*(desired/np.maximum(rr,1e-6)-1))
+    factor=1+w*(desired/np.maximum(rr,1e-6)-1)
+    assert factor.shape==(len(d),) and np.isfinite(factor).all()
+    p2[:,:2]=bc+d*factor[:,None]
 # Very small overlap avoids a visible background crack at the plane.
 p2[:,2]+=g*.0005*height
 body.data.vertices.foreach_set("co",p2.astype(np.float32).ravel());body.data.update()
