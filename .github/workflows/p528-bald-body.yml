@@ -1,0 +1,149 @@
+name: P528 bald head, fitted full body and corrected mouth
+on:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p528-bald-body.yml'
+      - 'tools/face-reconstruction/p528_*.py'
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        default: lucia
+        required: true
+      request_only:
+        description: Stop before modeling
+        type: boolean
+        default: false
+      review_only:
+        description: Diagnostic quality review
+        type: boolean
+        default: false
+      head_run:
+        description: Approved head workflow run ID
+        default: '48489153856'
+        required: true
+      head_artifact:
+        description: Approved head artifact name
+        default: p516-head-assy-review
+        required: true
+      head_glb:
+        description: Approved normalized head GLB basename
+        default: P516_head_assy.glb
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  carve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      HEAD_RUN: ${{ inputs.head_run || '48489153856' }}
+      HEAD_GLB_NAME: ${{ inputs.head_glb || 'P516_head_assy.glb' }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preflight body and face without hair
+        run: |
+          set -o pipefail
+          mkdir -p work/p528
+          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p528_*.py
+          python -m py_compile tools/face-reconstruction/p528_*.py
+          test -s assets/master-sources/blender/realistic-body-female.glb
+          if [ "$CHARACTER" != lucia ]; then echo 'P528 prototype is bound to Lucia'; exit 1; fi
+      - uses: actions/download-artifact@v4
+        if: ${{ !inputs.request_only }}
+        with:
+          name: ${{ inputs.head_artifact || 'p516-head-assy-review' }}
+          path: work/p528-head
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.head_run || '48489153856' }}
+      - uses: ./.github/actions/setup-blender
+        if: ${{ !inputs.request_only }}
+      - name: Verify OpenCV in Blender
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          mkdir -p work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P528_RUNTIME_OK')" 2>&1 | tee work/p528/runtime.log
+      - name: Prepare registered expression and vowel reference PNGs
+        if: ${{ !inputs.request_only }}
+        run: |
+          python -m pip install 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p528/face_input
+      - name: Build expression morphs, mouth seam and recorded voice timing
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_face_motion.py 2>&1 | tee work/p528/face_motion.log
+          test -s work/p528/P528_full_face_motion.glb
+          test -s work/p528/P528_expression_audit.json
+          test -s work/p528/P528_speech_timeline.json
+          test -s work/p528/P528_mouth_dimension_audit.json
+      - name: Inspect final evaluated GLB for gaps, oral leakage and closed eyelids
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_final_qc.py 2>&1 | tee work/p528/final_qc.log
+          test -s work/p528/P528_final_quality_audit.json
+          test -s work/p528/P528_open_close_geometry_review.jpg
+      - name: Fit bald head to real full body
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_body.py 2>&1 | tee work/p528/body.log
+          test -s work/p528/P528_bald_full_body.glb
+          test -s work/p528/P528_body_audit.json
+      - name: Render actual full body, bald head and source mouth comparison
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_body_review.py 2>&1 | tee work/p528/review.log
+          test -s work/p528/P528_full_body_review.jpg
+          test -s work/p528/P528_bald_head_review.jpg
+          test -s work/p528/P528_mouth_source_lighting_review.jpg
+      - name: Record job outcome
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p work/p528
+          printf '%s\n' "$JOB_STATUS" > work/p528/job_status.txt
+      - name: Preserve diagnostics and exact source PNGs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p528-bald-body-review
+          path: |
+            work/p528/*.jpg
+            work/p528/*.json
+            work/p528/*.log
+            work/p528/*.txt
+            work/p528/*.wav
+            work/p528/request/**
+          if-no-files-found: error
+          retention-days: 3
+      - name: Preserve bald full body GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p528-bald-full-body-glb
+          path: work/p528/P528_bald_full_body.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve bald face GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p528-bald-face-glb
+          path: work/p528/P528_full_face_motion.glb
+          if-no-files-found: ignore
+          retention-days: 3
