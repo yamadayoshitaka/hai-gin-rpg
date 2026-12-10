@@ -13,9 +13,13 @@ def write(p,v):
 def load(p):return json.loads(p.read_text())
 def ctx(character):
     assert re.fullmatch(r"[A-Za-z0-9_-]+",character),"invalid character"
+    from p498_generation_requests import resolve
+    profile,identity=resolve(character)
+    assert profile["id"]==character,"use canonical character id for registration"
+    identity_hash=sha(identity)
     t=load(T);root=ROOT/character/"three-sheet-v1";reg=root/"registry.json"
-    d=load(reg) if reg.exists() else {"schema":t["schema"],"character":character,"template_sha256":sha(T),"slots":{},"sheets":{}}
-    assert d["template_sha256"]==sha(T) and d["character"]==character,"template or identity mismatch"
+    d=load(reg) if reg.exists() else {"schema":t["schema"],"character":character,"template_sha256":sha(T),"identity_sha256":identity_hash,"slots":{},"sheets":{}}
+    assert d["template_sha256"]==sha(T) and d["character"]==character and d.get("identity_sha256")==identity_hash,"template or identity mismatch; explicit migration/review required"
     slots={sheet+"/"+s["id"]:s for sheet,v in t["sheets"].items() for s in v["slots"]}
     return t,root,reg,d,slots
 def imagecheck(p,t):
@@ -106,9 +110,9 @@ def gate(character,out):
                 im=ImageOps.contain(im.convert("RGB"),(cw-10,ch-45));canvas.paste(im,(x+(cw-im.width)//2,y+4))
         draw.text((x+4,y+ch-38),key,fill="white");draw.text((x+4,y+ch-21),rows[key]["state"],fill=(110,220,150) if rows[key]["ready"] else (240,160,90))
     canvas.save(out/"registration_review.jpg",quality=90)
-    report={"character":character,"schema":t["schema"],"template_sha256":sha(T),"ready":all_ready,"status":"READY_FOR_GEOMETRY" if all_ready else "WAITING_FOR_INPUTS","total":len(rows),"ready_count":sum(r["ready"] for r in rows.values()),"slots":rows,"geometry_started":False,"releaseApproved":False}
+    report={"character":character,"schema":t["schema"],"template_sha256":sha(T),"identity_sha256":d["identity_sha256"],"ready":all_ready,"status":"READY_FOR_GEOMETRY" if all_ready else "WAITING_FOR_INPUTS","total":len(rows),"ready_count":sum(r["ready"] for r in rows.values()),"slots":rows,"geometry_started":False,"releaseApproved":False}
     write(out/"intake_report.json",report)
-    if all_ready:write(out/"accepted_input_manifest.json",{"character":character,"root":str(root),"template_sha256":sha(T),"slots":accepted})
+    if all_ready:write(out/"accepted_input_manifest.json",{"character":character,"root":str(root),"template_sha256":sha(T),"identity_sha256":d["identity_sha256"],"slots":accepted})
     else:(out/"accepted_input_manifest.json").unlink(missing_ok=True)
     print(json.dumps({k:v for k,v in report.items() if k!="slots"}))
     return all_ready
