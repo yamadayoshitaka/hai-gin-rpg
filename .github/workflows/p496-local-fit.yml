@@ -1,0 +1,77 @@
+name: P496 source-only local ribbon and nape correction review
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        default: lucia
+        required: true
+      face_run:
+        default: "48041675102"
+        required: true
+      face_artifact:
+        default: p430-blender-review
+        required: true
+      face_blend:
+        default: p386/complete_candidate_INCOMPLETE.blend
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p496-local-fit.yml'
+      - 'tools/face-reconstruction/p496_source_first.py'
+      - 'tools/face-reconstruction/p495_source_geometry.py'
+      - 'tools/face-reconstruction/p496_ribbon.py'
+      - 'tools/face-reconstruction/p496_local_regression.py'
+      - 'tools/face-reconstruction/p494_regression.py'
+      - 'tools/face-reconstruction/p491_head_measure.py'
+      - '.github/actions/setup-blender/**'
+      - 'assets/face-jobs/**/p489_ten_view_measurements.zlib.b64'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      FACE_RUN: ${{ inputs.face_run || '48041675102' }}
+      FACE_BLEND: ${{ inputs.face_blend || 'p386/complete_candidate_INCOMPLETE.blend' }}
+      GROOM_OUT: work/p496
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check measured source and matching checkpoint
+        run: |
+          set -euo pipefail
+          [[ "$CHARACTER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          if [[ "$CHARACTER" != lucia && "$FACE_RUN" == 48041675102 ]]; then exit 1; fi
+          p="assets/face-jobs/$CHARACTER/p489_ten_view_measurements.zlib.b64"
+          test -s "$p"
+          echo "GROOM_TEN=$p" >> "$GITHUB_ENV"
+          echo "GROOM_FACE_BLEND=work/face-restore/$FACE_BLEND" >> "$GITHUB_ENV"
+      - name: Reuse or restore verified Blender runtime
+        uses: ./.github/actions/setup-blender
+      - name: Restore matching bald head
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.face_artifact || 'p430-blender-review' }}
+          run-id: ${{ inputs.face_run || '48041675102' }}
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Build source-only geometry before opening head checkpoint in Blender
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p496_source_first.py
+          test -s work/p496/P496_hair_only_review.glb
+          test -s work/p496/P496_assembled_review.glb
+          python -c 'import json; a=json.load(open("work/p496/audit.json")); assert a["completed"] and a["review_only"] and not a["releaseApproved"]'
+      - name: Upload hair-only, mounted, part and regression reviews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p496-local-fit
+          path: work/p496/
+          if-no-files-found: warn
+          retention-days: 3
