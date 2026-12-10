@@ -62,12 +62,14 @@ def main():
     b=a.model.read_bytes();assert hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()==MODEL_BLOB,"model checksum mismatch"
     cv2.setNumThreads(4)
     sr=cv2.dnn_superres.DnnSuperResImpl_create();sr.readModel(str(a.model));sr.setModel("fsrcnn",4)
-    a.out.mkdir(parents=True,exist_ok=True);records={};thumbs=[]
+    a.out.mkdir(parents=True,exist_ok=True);records={};thumbs=[];blocked={}
     for key,rgba,kind,digest in read_inputs(a):
         h,w=rgba.shape[:2];rgb=rgba[:,:,:3].copy();alpha=rgba[:,:,3].copy()
-        assert min(h,w)>=64,"source too small even for review"
+        if min(h,w)<64:
+            blocked[key]={"reason":"native_short_edge_below_64","native_size":[w,h],"source_sha256":digest,"accepted_for_geometry":False};print("P500_BLOCKED_SLOT",key,blocked[key],flush=True);continue
         if alpha.min()==255:alpha,method=alpha_candidate(rgb,kind)
         else:method="supplied_alpha_candidate"
+        # Preserve source alpha; its semantic correctness still requires review.
         # Do not feed transparent black or green spill to super-res.
         # Fill transparent color from nearest supported foreground.
         fg=alpha>=128
@@ -114,7 +116,7 @@ def main():
     cols=2;sheet=Image.new("RGB",(640*cols,350*math.ceil(len(thumbs)/cols)),(30,34,40))
     for i,im in enumerate(thumbs):sheet.paste(im,(i%cols*640,i//cols*350))
     sheet.save(a.out/"review.jpg",quality=90)
-    report={"revision":"P499","character":a.character,"mode":"registered_bundle_smoke" if a.bundle else "candidate_preprocess","slots":records,"count":len(records),"native_detail_recovered":False,"geometry_started":False,"releaseApproved":False,"geometry_gate":"WAITING_FOR_COMPLETE_SEMANTIC_APPROVAL"}
+    report={"revision":"P499","character":a.character,"mode":"registered_bundle_smoke" if a.bundle else "candidate_preprocess","slots":records,"blocked_slots":blocked,"count":len(records),"native_detail_recovered":False,"geometry_started":False,"releaseApproved":False,"geometry_gate":"WAITING_FOR_COMPLETE_SEMANTIC_APPROVAL"}
     (a.out/"audit.json").write_text(json.dumps(report,indent=2))
     print("P499_PREPROCESS_COMPLETE",len(records),flush=True)
 if __name__=="__main__":main()
