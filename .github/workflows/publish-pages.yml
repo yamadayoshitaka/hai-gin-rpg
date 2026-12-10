@@ -1021,6 +1021,8 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          # A verified delta still uploads the complete Pages artifact; syncing can exceed 10 minutes.
+          timeout: 1200000
       - name: Verify public P54 registry exact bytes
         if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.registry == 'true'
         shell: bash
