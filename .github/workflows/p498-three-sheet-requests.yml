@@ -4,7 +4,7 @@ on:
     inputs:
       character:
         description: Registered character ID or Japanese name
-        default: シオン
+        default: リュシア
         required: true
   push:
     branches: [lucia-6x6-intake-20261208]
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      CHARACTER: ${{ inputs.character || 'シオン' }}
+      CHARACTER: ${{ inputs.character || 'リュシア' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
