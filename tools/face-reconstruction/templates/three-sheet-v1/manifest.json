@@ -1,0 +1,643 @@
+{
+  "schema": "hai-gin-three-sheet-v1",
+  "immutable_slot_contract": true,
+  "minimum_native_short_edge": 512,
+  "target_native_short_edge": 1024,
+  "working_resample_optional": 4096,
+  "identity": "same character across all sheets and replacement cells; human review required",
+  "sheets": {
+    "bald": {
+      "filename": "bald.png",
+      "layout": "reference sheet layout based on generated 1254x1254 design; normalized boxes exclude titles; proportion notes not geometry input",
+      "slots": [
+        {
+          "id": "front",
+          "box": [
+            0.019138755980861243,
+            0.05741626794258373,
+            0.25996810207336524,
+            0.30701754385964913
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left_profile",
+          "box": [
+            0.2671451355661882,
+            0.05741626794258373,
+            0.5007974481658692,
+            0.30701754385964913
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right_profile",
+          "box": [
+            0.5143540669856459,
+            0.05741626794258373,
+            0.7472089314194578,
+            0.30701754385964913
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "back",
+          "box": [
+            0.7575757575757576,
+            0.05741626794258373,
+            0.9848484848484849,
+            0.30701754385964913
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left_45",
+          "box": [
+            0.019138755980861243,
+            0.3269537480063796,
+            0.25996810207336524,
+            0.5582137161084529
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right_45",
+          "box": [
+            0.2671451355661882,
+            0.3269537480063796,
+            0.5007974481658692,
+            0.5582137161084529
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "top",
+          "box": [
+            0.5143540669856459,
+            0.3269537480063796,
+            0.7472089314194578,
+            0.5582137161084529
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "bottom",
+          "box": [
+            0.7575757575757576,
+            0.3269537480063796,
+            0.9848484848484849,
+            0.5582137161084529
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "eyes_open",
+          "box": [
+            0.023125996810207338,
+            0.6116427432216905,
+            0.291866028708134,
+            0.6921850079744817
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "eyes_closed",
+          "box": [
+            0.023125996810207338,
+            0.7161084529505582,
+            0.291866028708134,
+            0.7966507177033493
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "nose_front",
+          "box": [
+            0.3078149920255183,
+            0.6116427432216905,
+            0.4019138755980861,
+            0.7862838915470495
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "nose_side",
+          "box": [
+            0.4098883572567783,
+            0.6116427432216905,
+            0.5055821371610846,
+            0.7862838915470495
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "lips_closed",
+          "box": [
+            0.5215311004784688,
+            0.6116427432216905,
+            0.7352472089314195,
+            0.6929824561403509
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "lips_open",
+          "box": [
+            0.5215311004784688,
+            0.7065390749601276,
+            0.7352472089314195,
+            0.7870813397129187
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "ear_left",
+          "box": [
+            0.748006379585327,
+            0.6116427432216905,
+            0.8580542264752791,
+            0.7894736842105263
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "ear_right",
+          "box": [
+            0.8708133971291866,
+            0.6116427432216905,
+            0.9824561403508771,
+            0.7894736842105263
+          ],
+          "allow_absent": false
+        }
+      ]
+    },
+    "hair": {
+      "filename": "hair.png",
+      "layout": "5 columns x 4 rows; image only per cell; fixed row-major order",
+      "slots": [
+        {
+          "id": "front",
+          "box": [
+            0.005,
+            0.00625,
+            0.195,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right_45",
+          "box": [
+            0.205,
+            0.00625,
+            0.395,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right",
+          "box": [
+            0.40499999999999997,
+            0.00625,
+            0.595,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right_rear_45",
+          "box": [
+            0.605,
+            0.00625,
+            0.795,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "back",
+          "box": [
+            0.805,
+            0.00625,
+            0.9949999999999999,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left_rear_45",
+          "box": [
+            0.005,
+            0.25625,
+            0.195,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left",
+          "box": [
+            0.205,
+            0.25625,
+            0.395,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left_45",
+          "box": [
+            0.40499999999999997,
+            0.25625,
+            0.595,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "top",
+          "box": [
+            0.605,
+            0.25625,
+            0.795,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "bottom",
+          "box": [
+            0.805,
+            0.25625,
+            0.9949999999999999,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "fringe",
+          "box": [
+            0.005,
+            0.50625,
+            0.195,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "side_left",
+          "box": [
+            0.205,
+            0.50625,
+            0.395,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "side_right",
+          "box": [
+            0.40499999999999997,
+            0.50625,
+            0.595,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "rear_base",
+          "box": [
+            0.605,
+            0.50625,
+            0.795,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "nape",
+          "box": [
+            0.805,
+            0.50625,
+            0.9949999999999999,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "braid",
+          "box": [
+            0.005,
+            0.75625,
+            0.195,
+            0.99375
+          ],
+          "allow_absent": true
+        },
+        {
+          "id": "bun",
+          "box": [
+            0.205,
+            0.75625,
+            0.395,
+            0.99375
+          ],
+          "allow_absent": true
+        },
+        {
+          "id": "ribbon",
+          "box": [
+            0.40499999999999997,
+            0.75625,
+            0.595,
+            0.99375
+          ],
+          "allow_absent": true
+        },
+        {
+          "id": "clasp",
+          "box": [
+            0.605,
+            0.75625,
+            0.795,
+            0.99375
+          ],
+          "allow_absent": true
+        },
+        {
+          "id": "roots",
+          "box": [
+            0.805,
+            0.75625,
+            0.9949999999999999,
+            0.99375
+          ],
+          "allow_absent": false
+        }
+      ]
+    },
+    "assy": {
+      "filename": "assy.png",
+      "layout": "6 columns x 4 rows; image only per cell; fixed row-major order",
+      "slots": [
+        {
+          "id": "front",
+          "box": [
+            0.004166666666666667,
+            0.00625,
+            0.1625,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right_45",
+          "box": [
+            0.1708333333333333,
+            0.00625,
+            0.32916666666666666,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "right",
+          "box": [
+            0.33749999999999997,
+            0.00625,
+            0.49583333333333335,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "back",
+          "box": [
+            0.5041666666666667,
+            0.00625,
+            0.6625,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left",
+          "box": [
+            0.6708333333333334,
+            0.00625,
+            0.8291666666666666,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "left_45",
+          "box": [
+            0.8375,
+            0.00625,
+            0.9958333333333332,
+            0.24375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "top",
+          "box": [
+            0.004166666666666667,
+            0.25625,
+            0.1625,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "bottom",
+          "box": [
+            0.1708333333333333,
+            0.25625,
+            0.32916666666666666,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "exploded_face",
+          "box": [
+            0.33749999999999997,
+            0.25625,
+            0.49583333333333335,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "exploded_hair",
+          "box": [
+            0.5041666666666667,
+            0.25625,
+            0.6625,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "hairline_attach",
+          "box": [
+            0.6708333333333334,
+            0.25625,
+            0.8291666666666666,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "ear_nape_attach",
+          "box": [
+            0.8375,
+            0.25625,
+            0.9958333333333332,
+            0.49375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "oral_teeth",
+          "box": [
+            0.004166666666666667,
+            0.50625,
+            0.1625,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "eye_lid_attach",
+          "box": [
+            0.1708333333333333,
+            0.50625,
+            0.32916666666666666,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "joy",
+          "box": [
+            0.33749999999999997,
+            0.50625,
+            0.49583333333333335,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "anger",
+          "box": [
+            0.5041666666666667,
+            0.50625,
+            0.6625,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "sad",
+          "box": [
+            0.6708333333333334,
+            0.50625,
+            0.8291666666666666,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "surprise",
+          "box": [
+            0.8375,
+            0.50625,
+            0.9958333333333332,
+            0.74375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "viseme_A",
+          "box": [
+            0.004166666666666667,
+            0.75625,
+            0.1625,
+            0.99375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "viseme_I",
+          "box": [
+            0.1708333333333333,
+            0.75625,
+            0.32916666666666666,
+            0.99375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "viseme_U",
+          "box": [
+            0.33749999999999997,
+            0.75625,
+            0.49583333333333335,
+            0.99375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "viseme_E",
+          "box": [
+            0.5041666666666667,
+            0.75625,
+            0.6625,
+            0.99375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "viseme_O",
+          "box": [
+            0.6708333333333334,
+            0.75625,
+            0.8291666666666666,
+            0.99375
+          ],
+          "allow_absent": false
+        },
+        {
+          "id": "blink",
+          "box": [
+            0.8375,
+            0.75625,
+            0.9958333333333332,
+            0.99375
+          ],
+          "allow_absent": false
+        }
+      ]
+    }
+  },
+  "stages": [
+    "bald",
+    "hair",
+    "assy"
+  ],
+  "source_priority": {
+    "bald": "bald slots only",
+    "hair": "hair slots plus bald base measurements; no head clipping",
+    "assy": "assy slots for attachment, coverage and interference; do not use assembled silhouette as hair match objective"
+  },
+  "notes": [
+    "An approved absent accessory is a semantic state, never an invented blank image.",
+    "Each slot can be replaced independently with a native image. A template crop may be retained as a candidate even below the resolution gate.",
+    "Three initial sheets are the default, supplemental replacement cells only when needed."
+  ]
+}
