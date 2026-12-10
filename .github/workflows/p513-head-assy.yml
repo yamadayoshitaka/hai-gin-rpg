@@ -1,0 +1,45 @@
+name: P513 facial parts assembly and UV texture integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p513-head-assy.yml'
+      - 'tools/face-reconstruction/p513_*.py'
+permissions:
+  contents: read
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install source intake dependencies
+        run: python -m pip install 'numpy<2' 'opencv-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - name: Verify native PNG and measure at 4K
+        run: |
+          python -m py_compile tools/face-reconstruction/p513_assy.py
+          python tools/face-reconstruction/p503_intake.py --character lucia --out work/p506/intake
+          python tools/face-reconstruction/p506_measure.py
+      - uses: ./.github/actions/setup-blender
+      - name: Reproduce P512 stock and fit facial parts with UV texture
+        run: |
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p513_assy.py
+          test -s work/p513/P513_head_assy.glb
+          test -s work/p513/P513_head_comparison.jpg
+          test -s work/p513/P513_horizontal_360_review.jpg
+          test -s work/p513/P513_vertical_360_review.jpg
+      - name: Preserve assembled head review files even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p513-head-assy-review
+          path: work/p513/
+          if-no-files-found: error
+          retention-days: 3
