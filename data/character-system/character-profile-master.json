@@ -164,8 +164,10 @@
         "arc": "王家の正統性より民の記憶を選ぶ"
       },
       "equipment": {
-        "armor": "none",
-        "weapon": "none"
+        "armor": "regent_original",
+        "weapon": "regent_staff_original",
+        "job": "regent",
+        "status": "art-based-prototype"
       },
       "artReference": "assets/story/characters/lucia/master.webp",
       "aliases": [],
