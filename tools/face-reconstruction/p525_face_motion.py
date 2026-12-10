@@ -1,0 +1,543 @@
+"""P525 independent lip surfaces, oral components, full blink cover and
+reference-coordinate morphs. Inferred invisible anatomy remains review-only."""
+import os,json,math,hashlib,struct,shutil,wave,sys
+from pathlib import Path
+import bpy,bmesh,numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from PIL import Image,ImageDraw
+sys.path.insert(0,str(Path(__file__).parent))
+from p525_head_pbr import finish_head_pbr
+from p525_zone_finish import smooth_skin,seam_groups,synchronize_shapes
+from scipy.spatial import cKDTree
+from p525_source_recognition import measure_opening
+import cv2
+O=Path("work/p525");character=os.environ["CHARACTER"]
+I=O/"face_input/native"
+manifest=json.loads((I/"candidate_manifest.json").read_text())
+assert manifest["character"]==character
+asset=Path("assets/face-jobs")/character/"three-sheet-v1"
+cfg=json.loads((asset/"hair-source-v2/assembly_registration.json").read_text())
+assert cfg["identity_sha256"]==manifest["identity_sha256"]
+names0=["neutral","joy","anger","sad","surprise","blink","A","I","U","E","O"]
+landmark_path=asset/"expression_landmarks.json"
+# Existing landmark traces are optional seeds, not mandatory input.
+slots={"neutral":"front","joy":"joy","anger":"anger","sad":"sad","surprise":"surprise","blink":"blink",**{k:"viseme_"+k for k in "AIUEO"}}
+if landmark_path.exists():
+    land=json.loads(landmark_path.read_text());assert land["character"]==character
+    frames=land["frames"];assert set(names0)<=set(frames)
+else:
+    land={"annotation":"automatic approximate landmarks from source PNG, unapproved"}
+    frames={}
+    detector=cv2.CascadeClassifier(cv2.data.haarcascades+"haarcascade_frontalface_default.xml")
+    for name in names0:
+        slot="assy/"+slots[name];r=manifest["slots"][slot];a=np.asarray(Image.open(I/r["path"]).convert("RGBA"));h,w=a.shape[:2]
+        g=cv2.cvtColor(a[:,:,:3],cv2.COLOR_RGB2GRAY)
+        boxes=detector.detectMultiScale(g,1.08,4,minSize=(max(20,w//9),max(20,h//9))) if not detector.empty() else []
+        if len(boxes):
+            x,y,fw,fh=max(boxes,key=lambda q:q[2]*q[3]);mode="face cascade seed"
+        else:
+            yy,xx=np.where(a[:,:,3]>127);assert len(xx)>100
+            bw=np.ptp(xx);bh=np.ptp(yy);fw=bw*.61;fh=bh*.55;x=(xx.min()+xx.max()-fw)*.5;y=yy.min()+.17*bh;mode="foreground estimate seed"
+        cx=x+fw*.5;ey=y+fh*.40;my=y+fh*.76;mw=fw*.21
+        gap=fh*(.08 if name in ("A","O","surprise") else .035 if name in ("I","U","E","joy") else 0)
+        frames[name]={"slot":slot,"source_sha256":r["sha256"],"eyes":[[cx-fw*.19,ey],[cx+fw*.19,ey]],"mouth":[[cx-mw,my],[cx+mw,my],[cx,my-gap*.5-fh*.025],[cx,my+gap*.5+fh*.025],[cx,my-gap*.5],[cx,my+gap*.5]],"brows":[[cx-fw*.32,ey-fh*.10],[cx-fw*.19,ey-fh*.13],[cx-fw*.06,ey-fh*.10],[cx+fw*.06,ey-fh*.10],[cx+fw*.19,ey-fh*.13],[cx+fw*.32,ey-fh*.10]],"visible_teeth_fraction_estimate":0.,"visible_tongue_fraction_estimate":0.,"native_coordinates":True,"seed_mode":mode}
+# Move stored contact-sheet seeds back to exact native PNG pixels; then
+# remeasure visible aperture in the original (not rendered thumbnail).
+opening_measurements={}
+for j,name in enumerate(names0):
+    fr=frames[name];r=manifest["slots"][fr["slot"]];path=I/r["path"]
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==fr["source_sha256"]
+    im=Image.open(path).convert("RGB");W,H0=im.size
+    if not fr.get("native_coordinates"):
+        thumb=im.copy();thumb.thumbnail((240,260));tw,th=thumb.size
+        ox=j%5*250+(250-tw)//2;oy=j//5*290+25
+        for key in ("eyes","mouth","brows"):
+            ar=np.asarray(fr[key],float);ar=(ar-[ox,oy])*[W/tw,H0/th];fr[key]=ar.tolist()
+        fr["native_coordinates"]=True
+    before=np.asarray(fr["mouth"],float)
+    res=measure_opening(np.asarray(im),before) if name not in ("neutral","blink","anger","sad") else None
+    if res is not None:
+        candidate,report=res
+        # Reject a detected line much smaller than the seeded mouth or
+        # a dark feature far from the actual aperture.
+        seeded_gap=max(1,before[5,1]-before[4,1])
+        gap=candidate[5,1]-candidate[4,1]
+        if .45*seeded_gap<=gap<=2.5*seeded_gap:
+            fr["mouth"]=candidate.tolist();report["accepted_candidate"]=True
+        else:report["accepted_candidate"]=False
+    else:report={"accepted_candidate":False,"reason":"closed pose or low contrast"}
+    report["source_sha256"]=r["sha256"];report["native_mouth_coordinates"]=fr["mouth"];opening_measurements[name]=report
+(O/"P525_source_opening_audit.json").write_text(json.dumps(opening_measurements,indent=2))
+def normalized(frame,key):
+    e=np.array(frame["eyes"],float);d=e[1]-e[0];length=np.linalg.norm(d)
+    assert length>5
+    r=d/length;down=np.array([-r[1],r[0]])
+    p=np.asarray(frame[key],float)-e.mean(0)
+    return np.column_stack((p@r/length,-p@down/length))
+metrics={}
+sheet=Image.new("RGB",(5*250,3*290),(28,33,39));dd=ImageDraw.Draw(sheet)
+for j,name in enumerate(names0):
+    f=frames[name];r=manifest["slots"][f["slot"]];path=I/r["path"]
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==f["source_sha256"]==r["sha256"],("source changed",name)
+    for key,count in [("eyes",2),("mouth",6),("brows",6)]:
+        a=np.asarray(f[key]);assert a.shape==(count,2) and np.isfinite(a).all()
+    m=normalized(f,"mouth");b=normalized(f,"brows")
+    assert m[1,0]>m[0,0] and m[2,1]>=m[3,1] and m[4,1]>=m[5,1]
+    metrics[name]={"source_sha256":r["sha256"],"mouth_eye_normalized":m.tolist(),"brows_eye_normalized":b.tolist(),"teeth_visibility_estimate":f["visible_teeth_fraction_estimate"],"tongue_visibility_estimate":f["visible_tongue_fraction_estimate"]}
+    im=Image.open(path).convert("RGB");im.thumbnail((240,260));x=j%5*250;y=j//5*290
+    sheet.paste(im,(x+(250-im.width)//2,y+25));dd.text((x+5,y+4),name+" | coordinate trace",fill="white")
+    # Data points are in the original review contact-sheet coordinate system.
+    for key,color in [("eyes",(100,200,255)),("mouth",(255,130,60)),("brows",(180,240,90))]:
+        for px,py in f[key]:
+            orig=Image.open(path).size
+            px=x+(250-im.width)//2+px*im.width/orig[0];py=y+25+py*im.height/orig[1]
+            dd.ellipse((px-2,py-2,px+2,py+2),fill=color)
+sheet.save(O/"P525_expression_source_review.jpg",quality=94)
+bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+bpy.ops.import_scene.gltf(filepath=str(O/"P525_head_hair_motion.glb"))
+def find(tag):
+    tag=cfg.get("head_part_tags",{}).get(tag,tag).lower()
+    q=[o for o in bpy.context.scene.objects if o.type=="MESH" and (o.name.lower().endswith("_"+tag) or o.name.lower()==tag)]
+    assert len(q)==1,(tag,[o.name for o in q]);return q[0]
+skin,nose,lips,lidL,lidR,eyeL,eyeR,oral=[find(t) for t in ("skin","nose","lips","lid_l","lid_r","eyeball_l","eyeball_r","oral_cavity")]
+def coords(o):
+    return np.array([tuple(o.matrix_world@v.co) for v in o.data.vertices],np.float32)
+def bounds(o):
+    p=coords(o);return p.min(0),p.max(0)
+def center(o):
+    a,b=bounds(o);return (a+b)*.5
+lo,hi=bounds(skin);H=float(hi[2]-lo[2]);assert .7<H<1.3
+ml,mh=bounds(lips);mc=(ml+mh)*.5;mw=max(float((mh[0]-ml[0])*.5),.01);mz=float(mc[2]);my=float(mc[1])
+eyes=sorted([center(eyeL),center(eyeR)],key=lambda a:a[0]);ec=np.mean(eyes,axis=0);eye_span=float(eyes[1][0]-eyes[0][0])
+nm=normalized(frames["neutral"],"mouth");nb=normalized(frames["neutral"],"brows")
+# Calibrate source dimensions by the actual 3D interocular distance.
+# Keep neutral lip position and match the source ratios in every pose.
+scale=eye_span
+# Trace the closed lip seam into two genuinely independent Blender meshes.
+def split_lip(o,upper):
+    m=o.data.copy();m.name="upper_lip" if upper else "lower_lip";bm=bmesh.new();bm.from_mesh(m)
+    local=o.matrix_world.inverted()@Vector(mc)
+    normal=(o.matrix_world.to_3x3().transposed()@Vector((0,0,1))).normalized()
+    bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.00001,plane_co=local,plane_no=normal,clear_inner=upper,clear_outer=not upper)
+    bm.to_mesh(m);bm.free();m.update()
+    q=bpy.data.objects.new("upper_lip" if upper else "lower_lip",m);bpy.context.collection.objects.link(q);q.matrix_world=o.matrix_world.copy()
+    assert len(m.polygons)>20
+    return q
+upper=split_lip(lips,True);lower=split_lip(lips,False)
+bpy.data.objects.remove(lips,do_unlink=True)
+lp0=coords(upper);lp1=coords(lower)
+# Neutral 3D anchors use actual lip mesh bounds, not preset character size.
+base_m=np.array([[ml[0],mz],[mh[0],mz],[mc[0],mh[2]],[mc[0],ml[2]],[mc[0],mz],[mc[0],mz]],float)
+# Brows are currently painted on the skin. Extract independent surface
+# patches with preserved UVs, rather than layer an invented second eyebrow.
+base_b=np.column_stack((ec[0]+nb[:,0]*eye_span,ec[2]+nb[:,1]*eye_span))
+def split_brow_patches(obj,anchors):
+    p=coords(obj);m=obj.data;polys=m.polygons
+    labels=np.zeros(len(polys),np.int8)
+    centers=np.array([tuple(obj.matrix_world@q.center) for q in polys])
+    # Skin is front-facing in -Y. The eyebrow strip follows three measured
+    # source points and keeps an extra skin margin for smooth deformation.
+    for idx in (0,1):
+        a=anchors[idx*3:idx*3+3];order=np.argsort(a[:,0]);a=a[order]
+        x=centers[:,0];z=np.interp(x,a[:,0],a[:,1])
+        hit=(x>=a[0,0]-.007*H)&(x<=a[-1,0]+.007*H)&(np.abs(centers[:,2]-z)<.022*H)&(centers[:,1]<ec[1]+.01*H)
+        labels[hit]=idx+1
+    if any(np.count_nonzero(labels==k)<10 for k in (1,2)):return [obj],{"split":False,"reason":"not enough source-supported brow faces"}
+    out=[]
+    for k,name in enumerate(("skin","brow_L","brow_R")):
+        data=m.copy();data.name=name;bm=bmesh.new();bm.from_mesh(data);bm.faces.ensure_lookup_table();bm.faces.index_update()
+        remove=[q for q in bm.faces if labels[q.index]!=k]
+        bmesh.ops.delete(bm,geom=remove,context="FACES");bm.to_mesh(data);bm.free();data.update()
+        q=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(q);q.matrix_world=obj.matrix_world.copy();out.append(q)
+    bpy.data.objects.remove(obj,do_unlink=True)
+    return out,{"split":True,"faces":[len(q.data.polygons) for q in out]}
+# Smooth the base skin BEFORE splitting eyebrow patches and morphs. The
+# approved facial feature geometries and exact seam loops stay locked.
+protected=np.concatenate([coords(q) for q in (nose,upper,lower,lidL,lidR,eyeL,eyeR)])
+skin_finish=smooth_skin(skin,protected,H)
+(O/"P525_skin_zone_audit.json").write_text(json.dumps(skin_finish,indent=2))
+skinparts,brow_audit=split_brow_patches(skin,base_b)
+# Shared compact RBF field for the mouth perimeter and six eyebrow
+# points. Boundary vertices of all split skin pieces receive the same field.
+def solve_field(anchors,delta,radius):
+    d=np.linalg.norm(anchors[:,None,:]-anchors[None,:,:],axis=2)/radius
+    K=np.maximum(1-d,0)**4*(4*d+1)
+    return np.linalg.solve(K+np.eye(len(K))*1e-7,delta)
+def eval_field(points,anchors,weights,radius):
+    d=np.linalg.norm(points[:,None,:]-anchors[None,:,:],axis=2)/radius
+    k=np.maximum(1-d,0)**4*(4*d+1)
+    return k@weights
+def target_delta(name,key):
+    neutral=nm if key=="mouth" else nb
+    return (normalized(frames[name],key)-neutral)*scale
+specs={}
+for name in names0:
+    md=target_delta(name,"mouth");bd=target_delta(name,"brows")
+    raw=normalized(frames[name],"mouth")
+    # Width and aperture HEIGHT are absolute source measurements, not
+    # merely differences of the old thumbnail coordinates.
+    target_width=float((raw[1,0]-raw[0,0])*scale)
+    target_gap=float(max(0,raw[4,1]-raw[5,1])*scale)
+    if name in ("neutral","blink","anger","sad"):target_gap=0.
+    if name not in ("neutral","blink"):
+        mx=(md[0,0]+md[1,0])*.5
+        md[0,0]=mx-(target_width-2*mw)*.5;md[1,0]=mx+(target_width-2*mw)*.5
+        cz=(md[4,1]+md[5,1])*.5
+        md[4,1]=cz+target_gap*.5;md[5,1]=cz-target_gap*.5
+    # Source portraits have slightly inconsistent yaw/crop. Clamp large
+    # cross-person shifts, report the residual and do not claim exact 3D.
+    md[:,0]=np.clip(md[:,0],-.065*H,.065*H);md[:,1]=np.clip(md[:,1],-.095*H,.095*H)
+    bd=np.clip(bd,-.035*H,.035*H)
+    if name=="blink":md[:]=0
+    if name in "AIUEO" and len(name)==1:bd[:]=0
+    # Closed seam basis is retained exactly, and negative openings rejected.
+    if md[4,1]<md[5,1]:md[4,1]=md[5,1]=(md[4,1]+md[5,1])*.5
+    anchors=np.vstack((base_m[:4],base_b))
+    desired=np.vstack((md[:4],bd))
+    radius=.13*H
+    weights=solve_field(anchors,desired,radius)
+    outer_fit=eval_field(anchors,anchors,weights,radius)
+    specs[name]={"mouth_delta_xz":md,"brow_delta_xz":bd,"anchors":anchors,"coefficients":weights,"radius":radius,"control_residual":float(np.max(np.linalg.norm(outer_fit-desired,axis=1))),"opening":float(max(0,md[4,1]-md[5,1])),"source_width":target_width,"source_aperture_height":target_gap}
+names=["A","I","U","E","O","M","joy","anger","sad","surprise","fun","blink"]
+def key_delta(o,name,world_delta):
+    if o.data.shape_keys is None:o.shape_key_add(name="Basis")
+    k=o.shape_key_add(name=name,from_mix=False);k.value=0
+    p=np.array([tuple(v.co) for v in o.data.vertices],np.float32)
+    inv=np.array(o.matrix_world.inverted().to_3x3(),np.float32)
+    k.data.foreach_set("co",(p+world_delta@inv.T).astype(np.float32).ravel())
+def lip_envelope(p,upper):
+    x=p[:,0];z=p[:,2];bins=np.linspace(ml[0],mh[0],65)
+    ids=np.clip(np.searchsorted(bins,x)-1,0,len(bins)-2)
+    vals=np.full(len(bins)-1,-np.inf if upper else np.inf)
+    if upper:np.maximum.at(vals,ids,z)
+    else:np.minimum.at(vals,ids,z)
+    good=np.isfinite(vals)
+    return np.interp(x,(bins[:-1]+bins[1:])*.5,np.interp(np.arange(len(vals)),np.flatnonzero(good),vals[good]))
+surface=skinparts+[nose,upper,lower,lidL,lidR]
+for obj in surface:
+    p=coords(obj);xz=p[:,[0,2]]
+    front=np.clip((my+.16*H-p[:,1])/(.075*H),0,1)
+    islip=obj in (upper,lower)
+    if islip:
+        edge=lip_envelope(p,obj==upper);den=np.maximum(np.abs(edge-mz),.001)
+        seamweight=np.clip(1-np.abs(p[:,2]-mz)/den,0,1)**1.7
+        seamweight*=np.clip(1-((p[:,0]-mc[0])/mw)**2,0,1)
+    for name in names:
+        q=np.zeros_like(p)
+        if name not in ("M","blink"):
+            sp=specs["joy" if name=="fun" else name]
+            dxz=eval_field(xz,sp["anchors"],sp["coefficients"],sp["radius"])*front[:,None]
+            q[:,0]=dxz[:,0];q[:,2]=dxz[:,1]
+            if islip:
+                ii=4 if obj==upper else 5
+                base=eval_field(base_m[ii:ii+1],sp["anchors"],sp["coefficients"],sp["radius"])[0]
+                residual=sp["mouth_delta_xz"][ii]-base
+                q[:,0]+=seamweight*residual[0];q[:,2]+=seamweight*residual[1]
+            # Lower jaw and surrounding cheek follow the measured lower
+            # lip displacement, tapering beyond chin and mouth.
+            if obj in skinparts or islip:
+                jaw=np.exp(-((p[:,0]-mc[0])/(.19*H))**2-((p[:,2]-(mz-.12*H))/(.10*H))**2)*front
+                q[:,2]+=min(0,sp["mouth_delta_xz"][3,1])*.55*jaw
+            if name in ("U","O"):
+                q[:,1]-=.008*H*np.exp(-((p[:,0]-mc[0])/(mw*1.2))**2-((p[:,2]-mz)/(.065*H))**2)*front
+        key_delta(obj,name,q)
+# Shared perimeter morphs must remain identical. Exclude only the actual
+# upper/lower inner cut seam from synchronization so it can open.
+def inner_seam(o,p):
+    return (np.abs(p[:,2]-mz)<.0001*H)&(np.abs(p[:,0]-mc[0])<.93*mw) if o in (upper,lower) else np.zeros(len(p),bool)
+groups=seam_groups(surface,.00008*H,inner_seam)
+# Direct dimensional feedback on actual upper/lower lip seam vertices.
+# Correct a smooth local field on the lip, then synchronize shared skin
+# boundaries. Iterate; no synthetic claim of source pixel agreement.
+def seam_center(o,name):
+    p=coords(o);ids=np.flatnonzero((np.abs(p[:,2]-mz)<.00015*H)&(np.abs(p[:,0]-mc[0])<.19*mw))
+    assert len(ids)>0,("no central seam",o.name)
+    k=o.data.shape_keys.key_blocks[name]
+    return float(np.median([float((o.matrix_world@k.data[int(i)].co).z) for i in ids]))
+def actual_width(name):
+    pts=[]
+    for o in (upper,lower):
+        k=o.data.shape_keys.key_blocks[name]
+        pts.extend(float((o.matrix_world@v.co).x) for v in k.data)
+    return max(pts)-min(pts)
+def correct_lip(o,name,dz,width_ratio):
+    p=coords(o);k=o.data.shape_keys.key_blocks[name]
+    x=(p[:,0]-mc[0])/mw
+    z=np.abs(p[:,2]-mz)
+    w=np.clip(1-z/max(.001,np.ptp(p[:,2])),0,1)**1.6*np.clip(1-x*x,0,1)
+    q=np.array([tuple(o.matrix_world@v.co) for v in k.data],np.float32)
+    q[:,2]+=w*dz
+    q[:,0]=mc[0]+(q[:,0]-mc[0])*(1+(width_ratio-1)*.8)
+    inv=o.matrix_world.inverted()
+    for i,v in enumerate(q):k.data[i].co=inv@Vector(v)
+dimension_audit={}
+for name in names:
+    if name in ("M","blink"):continue
+    sp=specs["joy" if name=="fun" else name]
+    goal=float(sp["source_aperture_height"]);width=float(sp["source_width"])
+    start_gap=seam_center(upper,name)-seam_center(lower,name);start_width=actual_width(name)
+    for iteration in range(6):
+        gap=seam_center(upper,name)-seam_center(lower,name);aw=actual_width(name)
+        err=goal-gap;ratio=float(np.clip(width/max(aw,1e-6),.8,1.25))
+        if abs(err)<.0005*H and abs(aw-width)<.001*H:break
+        correct_lip(upper,name,err*.36,ratio);correct_lip(lower,name,-err*.64,ratio)
+        synchronize_shapes(surface,[name],groups)
+    end=seam_center(upper,name)-seam_center(lower,name)
+    dimension_audit[name]={"target_width_H":width/H,"target_opening_H":goal/H,"width_before_H":start_width/H,"opening_before_H":start_gap/H,"width_after_H":actual_width(name)/H,"opening_after_H":end/H,"opening_error_H":abs(end-goal)/H,"width_error_H":abs(actual_width(name)-width)/H,"iterations":iteration+1}
+seam_audit=synchronize_shapes(surface,names,groups)
+(O/"P525_mouth_dimension_audit.json").write_text(json.dumps(dimension_audit,indent=2))
+(O/"P525_face_seam_audit.json").write_text(json.dumps(seam_audit,indent=2))
+# Materials are real PBR, not emission. Source color estimates are sampled
+# from the registered neutral face. Closed eyelid material uses nearby skin.
+source=Image.open(I/manifest["slots"]["assy/front"]["path"]).convert("RGB")
+arr=np.asarray(source).astype(float)/255.
+# Sample a robust skin chroma from the neutral image, without background.
+r,g,b=arr[:,:,0],arr[:,:,1],arr[:,:,2]
+mask=(r>g+.025)&(g>b+.005)&(r>.40)&(g>.28)&(r<.98)
+rgb=np.median(arr[mask],axis=0) if mask.sum()>100 else np.array([.78,.61,.56])
+lin=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4)
+def mat(name,c,roughness):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*c,1);p.inputs["Roughness"].default_value=roughness;p.inputs["Specular IOR Level"].default_value=.22
+    return m
+lidmat=mat("eyelid_skin_source_estimate",lin,.75)
+enamel=mat("teeth_enamel",(.72,.64,.49),.38)
+tonguemat=mat("tongue_mucosa",(.30,.065,.065),.65)
+oralm=mat("oral_interior",(.032,.006,.008),.86)
+def mesh(name,verts,faces,material):
+    me=bpy.data.meshes.new(name);me.from_pydata(np.asarray(verts).tolist(),[],faces);me.update()
+    ob=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(ob);me.materials.append(material)
+    for f in me.polygons:f.use_smooth=True
+    return ob
+def ellipsoid(name,c,r,material,segments=24,rings=12):
+    vertices=[(c[0],c[1],c[2]+r[2])]
+    for j in range(1,rings):
+        ph=np.pi*j/rings
+        for k in range(segments):
+            t=2*np.pi*k/segments
+            vertices.append((c[0]+r[0]*np.sin(ph)*np.cos(t),c[1]+r[1]*np.sin(ph)*np.sin(t),c[2]+r[2]*np.cos(ph)))
+    vertices.append((c[0],c[1],c[2]-r[2]))
+    faces=[]
+    for k in range(segments):faces.append((0,1+k,1+(k+1)%segments))
+    for j in range(rings-2):
+        a=1+j*segments;b=a+segments
+        for k in range(segments):faces.append((a+k,b+k,b+(k+1)%segments,a+(k+1)%segments))
+    for k in range(segments):faces.append((len(vertices)-1,1+(rings-2)*segments+(k+1)%segments,1+(rings-2)*segments+k))
+    q=mesh(name,vertices,faces,material);bm=bmesh.new();bm.from_mesh(q.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(q.data);bm.free();return q
+# Replace the tiny oral sphere with a cavity backing and discrete upper/lower
+# tooth rows and tongue. Interior depth and individual tooth shape inferred.
+# Physical occlusion by the lip surfaces determines visibility.
+bpy.data.objects.remove(oral,do_unlink=True)
+# Original ellipsoid could cross the sloping cheek/jaw surface. A
+# cavity lining is generated from the ACTUAL upper/lower lip cut below.
+oral=ellipsoid("oral_cavity",(mc[0],my+.085*H,mz),(.69*mw,.019*H,.036*H),oralm,40,20)
+teeth=[]
+for row in ("upper","lower"):
+    for i in range(10):
+        t=(i-4.5)/4.5
+        # Teeth are behind the lip line; only visible through the aperture.
+        x=mc[0]+t*mw*.70;y=my+.045*H+.019*H*t*t
+        z=mz+(.016 if row=="upper" else -.017)*H
+        ob=ellipsoid("tooth_"+row+"_%02d"%i,(x,y,z),(.0068*H,.005*H,.010*H),enamel,16,8);teeth.append((ob,row))
+tongue=ellipsoid("tongue",(mc[0],my+.065*H,mz-.024*H),(.57*mw,.021*H,.011*H),tonguemat,32,16)
+for ob,role in teeth+[(tongue,"tongue"),(oral,"cavity")]:
+    p=coords(ob)
+    for name in names:
+        q=np.zeros_like(p)
+        if name not in ("M","blink"):
+            mode="joy" if name=="fun" else name
+            sp=specs[mode];md=sp["mouth_delta_xz"];f=frames[mode]
+            aperture=sp["opening"];vis=float(f["visible_teeth_fraction_estimate"])
+            if role=="upper":
+                q[:,2]=md[4,1]+.012*H*(1-vis)
+            elif role=="lower":
+                q[:,2]=md[5,1]-.012*H*(1-vis)
+            elif role=="tongue":
+                q[:,2]=md[5,1]+.010*H*float(f["visible_tongue_fraction_estimate"]);q[:,1]=-.008*H*float(f["visible_tongue_fraction_estimate"])
+            else:
+                q[:,2]=(md[4,1]+md[5,1])*.5+(p[:,2]-mz)*min(.45,aperture/max(.06*H,.001))
+        key_delta(ob,name,q)
+# Build a closed posterior liner whose front boundary follows the actual
+# cut seam vertices of each lip in every morph. This is not a dark mask
+# covering the cheek. It is recessed and attached to the aperture itself.
+def seam_samples(obj):
+    p=coords(obj);ids=np.flatnonzero(np.abs(p[:,2]-mz)<.00015*H)
+    assert len(ids)>4,("missing actual lip cut",obj.name)
+    # Preserve real seam geometry by taking frontmost vertex per x bin.
+    ids=ids[np.argsort(p[ids,0])]
+    bins=np.rint(p[ids,0]/(.0002*H)).astype(np.int64)
+    out=[]
+    for k in np.unique(bins):
+        v=ids[bins==k];out.append(int(v[np.argmin(p[v,1])]))
+    return np.array(out)
+u_ids=seam_samples(upper);l_ids=seam_samples(lower)
+N=81
+def seam_curve(obj,ids,name):
+    key=obj.data.shape_keys.key_blocks[name]
+    p=np.array([tuple(obj.matrix_world@key.data[int(i)].co) for i in ids],np.float32)
+    # neutral parameterization reused in every frame, so no sliding
+    # correspondence occurs when the mouth narrows.
+    src=coords(obj)[ids,0]
+    x=np.linspace(max(coords(upper)[u_ids,0].min(),coords(lower)[l_ids,0].min()),min(coords(upper)[u_ids,0].max(),coords(lower)[l_ids,0].max()),N)
+    return np.column_stack([np.interp(x,src,p[:,c]) for c in range(3)])
+def liner_pose(name):
+    u=seam_curve(upper,u_ids,name);l=seam_curve(lower,l_ids,name)
+    # Posterior tunnel, confined within lip width and behind the cut.
+    rows=[]
+    for q in (u,l):
+        near=q.copy();near[:,1]+=.0003*H
+        far=q.copy();far[:,1]+=.035*H;far[:,0]=mc[0]+(far[:,0]-mc[0])*.77
+        rows.extend((near,far))
+    return np.concatenate(rows)
+v=liner_pose("Basis");ff=[]
+for r in (0,2):
+    for i in range(N-1):
+        a=r*N+i;b=a+N;ff.append((a,a+1,b+1,b))
+for i in range(N-1):ff.append((N+i,N+i+1,3*N+i+1,3*N+i))
+for i in (0,N-1):ff.append((i,N+i,3*N+i,2*N+i))
+liner=mesh("oral_seam_liner",v,ff,oralm);oralm.use_backface_culling=False
+for name in names:key_delta(liner,name,liner_pose(name)-v)
+# Constrain the actual internal parts behind the exterior at each pose.
+# At the intentional opening, the exterior ray misses; there is no
+# artificial cap in front of teeth. Outside it, recess any protrusion.
+def evaluated_points(o,name):
+    key=o.data.shape_keys.key_blocks.get(name) if o.data.shape_keys else None
+    return np.array([tuple(o.matrix_world@v.co) for v in (key.data if key else o.data.vertices)],np.float32)
+def shell_bvh(name):
+    pts=[];faces=[];off=0
+    for o in surface:
+        p=evaluated_points(o,name);pts.extend(Vector(v) for v in p)
+        faces.extend(tuple(off+i for i in f.vertices) for f in o.data.polygons);off+=len(p)
+    return BVHTree.FromPolygons(pts,faces,all_triangles=False)
+oral_recess={}
+for name in ["Basis"]+names:
+    tree=shell_bvh(name);moved=0;max_move=0.
+    for ob,role in teeth+[(tongue,"tongue"),(oral,"cavity")]:
+        key=ob.data.shape_keys.key_blocks[name]
+        p=evaluated_points(ob,name)
+        # Move individual internal vertices only where the exterior
+        # actually exists in front projection. Clip to behind that surface.
+        for i,q in enumerate(p):
+            hit,_,_,_=tree.ray_cast(Vector((float(q[0]),-2.,float(q[2]))),Vector((0.,1.,0.)),4.)
+            if hit is not None and q[1]<hit.y+.002*H:
+                delta=float(hit.y+.002*H-q[1]);q[1]+=delta
+                key.data[i].co=ob.matrix_world.inverted()@Vector(q);moved+=1;max_move=max(max_move,delta)
+        if name=="Basis":ob.data.update()
+    oral_recess[name]={"corrected_vertices":moved,"max_depth_correction_H":max_move/H}
+(O/"P525_oral_recess_audit.json").write_text(json.dumps(oral_recess,indent=2))
+# Actual lid cover geometry uses the eyeball's frontal aperture and depth.
+# The iris and globe are NOT flattened when blinking.
+covers=[];eye_reports=[]
+for eye,label in [(eyeL,"L"),(eyeR,"R")]:
+    p=coords(eye);el,eh=p.min(0),p.max(0);ex=(el+eh)*.5
+    tree=BVHTree.FromPolygons([Vector(v) for v in p],[tuple(f.vertices) for f in eye.data.polygons],all_triangles=False)
+    # Fit the upper/lower aperture bounds at each horizontal sample.
+    nx=65;nr=18;xs=np.linspace(el[0]-.004*H,eh[0]+.004*H,nx)
+    gx=p[:,0];gz=p[:,2];tops=[];bottoms=[];fronts=[]
+    for x in xs:
+        near=np.abs(gx-x)<(eh[0]-el[0])/25
+        if near.sum()<3:near=np.abs(gx-x)<=np.partition(np.abs(gx-x),min(12,len(gx)-1))[min(12,len(gx)-1)]
+        tops.append(float(gz[near].max()+.004*H));bottoms.append(float(gz[near].min()-.004*H));fronts.append(float(p[near,1].min()-.002*H))
+    tops=np.array(tops);bottoms=np.array(bottoms);fronts=np.array(fronts)
+    seam=bottoms+.32*(tops-bottoms)
+    # Follow the actual front surface; use a slightly forward cover at
+    # aperture extremes where the ray misses the globe.
+    def surface_y(x,z,j):
+        q,no,ix,d=tree.ray_cast(Vector((float(x),-2.,float(z))),Vector((0.,1.,0.)),4.)
+        return min(float(q.y)-.004*H,fronts[j]-.002*H) if q is not None else float(fronts[j]-.002*H)
+    for upper_lid in (True,False):
+        outer=tops if upper_lid else bottoms
+        v0=[];v1=[];faces=[]
+        for j,x in enumerate(xs):
+            for k in range(nr+1):
+                t=k/nr
+                z0=outer[j]+(-1 if upper_lid else 1)*.00035*H*t
+                z1=(1-t)*outer[j]+t*(seam[j]+(-.0015 if upper_lid else .0015)*H)
+                v0.append((x,surface_y(x,z0,j)+.0007*H,z0));v1.append((x,surface_y(x,z1,j),z1))
+        for j in range(nx-1):
+            for k in range(nr):
+                a=j*(nr+1)+k;b=a+nr+1;f=(a,b,b+1,a+1);faces.append(f if upper_lid else f[::-1])
+        ob=mesh(("upper" if upper_lid else "lower")+"_lid_cover_"+label,v0,faces,lidmat)
+        solid=ob.modifiers.new("lid thickness","SOLIDIFY");solid.thickness=.0006*H
+        # Apply before shape key construction would duplicate coordinates;
+        # leave the thin double-sided surface for glTF morph compatibility.
+        ob.modifiers.remove(solid)
+        lidmat.use_backface_culling=False
+        delta=np.asarray(v1,np.float32)-np.asarray(v0,np.float32)
+        key_delta(ob,"blink",delta);covers.append(ob)
+        # The neutral cover is collapsed at the lid rim, not floating in the eye.
+    eye_reports.append({"eye":label,"horizontal_samples":nx,"seam_gap_H":0.,"eyeball_geometry_modified":False,"cover_margin_H":.0025,"visual_closure_verified":False})
+# Blend per-object common normal at actual identical neutral borders.
+report_normals=finish_head_pbr([o for o in bpy.context.scene.objects if o.type=="MESH"])
+(O/"P525_final_head_pbr_audit.json").write_text(json.dumps(report_normals,indent=2))
+# Test actual morph positions. The reported error is projected control
+# residual, not pixel-level full-face correspondence or invisible anatomy.
+frame_report={}
+for name in names0:
+    sp=specs[name]
+    entry={"reference_control_fit_residual_H":sp["control_residual"]/H,"opening_target_H":sp["opening"]/H}
+    if name not in ("neutral","blink"):
+        for ob,k in [(upper,4),(lower,5)]:
+            p=coords(ob);idx=int(np.argmin((p[:,0]-mc[0])**2+(p[:,2]-mz)**2))
+            base=ob.data.shape_keys.key_blocks["Basis"].data[idx].co
+            v=ob.data.shape_keys.key_blocks[name].data[idx].co
+            target=sp["mouth_delta_xz"][k]
+            d=np.array(tuple(ob.matrix_world.to_3x3()@(v-base)))[[0,2]]
+            entry[ob.name+"_seam_control_residual_H"]=float(np.linalg.norm(d-target)/H)
+    frame_report[name]=entry
+# Existing WAV and exact seconds from the audio clock. When a matching
+# timed phoneme JSON is supplied use its vowel/mora timings. Otherwise
+# only amplitude-based opening is claimed, not phoneme recognition.
+voice_cfg=cfg.get("speech_review",{})
+audio=Path(voice_cfg.get("audio","audio/voicevox/clips/b0a6b63deffd0ce9.wav"))
+assert audio.is_file() and audio.suffix.lower()==".wav"
+audio_sha=hashlib.sha256(audio.read_bytes()).hexdigest()
+with wave.open(str(audio),"rb") as g:
+    rate=g.getframerate();channels=g.getnchannels();width=g.getsampwidth();frames=g.getnframes();raw=g.readframes(frames)
+assert width==2,"review requires PCM16 WAV"
+samples=np.frombuffer(raw,dtype="<i2").astype(np.float32).reshape(-1,channels).mean(1)/32768.
+duration=len(samples)/rate;fps=60
+timings=[];timing_path=voice_cfg.get("phoneme_timing_json")
+if timing_path:
+    t=json.loads(Path(timing_path).read_text());assert t["audio_sha256"]==audio_sha
+    for e in t["phonemes"]:
+        assert 0<=e["start"]<e["end"]<=duration+.03
+        timings.append(e)
+energy=[]
+for i in range(math.ceil(duration*fps)+1):
+    t=i/fps;a=max(0,int((t-.012)*rate));b=min(len(samples),int((t+.012)*rate))
+    energy.append(float(np.sqrt(np.mean(samples[a:b]**2))) if b>a else 0.)
+peak=max(float(np.percentile(energy,90)),.005);out=[]
+for i,r in enumerate(energy):
+    t=min(i/fps,duration);level=float(np.clip((r/peak-.075)/.85,0,1));weights={k:0. for k in "AIUEOM"}
+    if timings:
+        for e in timings:
+            if e["start"]<=t<e["end"]:
+                v=e["phoneme"].upper()
+                if v in "AIUEO" and len(v)==1:weights[v]=level
+    else:weights["A"]=level
+    weights["M"]=1-sum(weights[k] for k in "AIUEO")
+    if i==0 or i==len(energy)-1:weights={k:float(k=="M") for k in "AIUEOM"}
+    out.append({"t":t,"weights":weights})
+shutil.copyfile(audio,O/"P525_speech_review.wav")
+(O/"P525_speech_timeline.json").write_text(json.dumps({"audio":"P525_speech_review.wav","audio_sha256":audio_sha,"duration_seconds":duration,"fps":fps,"mode":"provided phoneme timing" if timings else "amplitude preview only","frames":out},indent=2))
+
+# Export exactly the neutral basis with independent lip/teeth/tongue and
+# lid-cover morphs. Animation clips of the hair armature remain.
+bpy.context.scene.frame_set(1)
+for ob in bpy.context.scene.objects:
+    if ob.type=="MESH" and ob.data.shape_keys:
+        for k in ob.data.shape_keys.key_blocks:k.value=0
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.export_scene.gltf(filepath=str(O/"P525_full_face_motion.glb"),export_format="GLB",use_selection=True,export_animations=True,export_skins=True,export_morph=True)
+with (O/"P525_full_face_motion.glb").open("rb") as g:
+    magic,ver,length=struct.unpack("<4sII",g.read(12));assert magic==b"glTF" and ver==2
+    n,tag=struct.unpack("<I4s",g.read(8));j=json.loads(g.read(n))
+morphs=sorted({x for m in j.get("meshes",[]) for x in m.get("extras",{}).get("targetNames",[])})
+assert set(names)<=set(morphs),(names,morphs)
+mesh_names=[m.get("name","") for m in j.get("meshes",[])]
+assert any("upper_lip" in x for x in mesh_names) and any("lower_lip" in x for x in mesh_names) and any("tongue" in x for x in mesh_names)
+report={"character":character,"source_annotation":land["annotation"],"source_measurements":metrics,"frame_control_residuals":frame_report,"exported_morphs":morphs,"lip_meshes":["upper_lip","lower_lip"],"teeth_count":len(teeth),"oral_interior_inferred":True,"brow_patches":brow_audit,"face_seam":seam_audit,"skin_zone_finish":skin_finish,"oral_recess":oral_recess,"eyelid_cover_geometry":eye_reports,"mouth_seal_verified":False,"phoneme_alignment_verified":False,"speech_mode":"timed phonemes" if timings else "amplitude only","duration":duration,"audio_sha256":audio_sha,"skins":len(j.get("skins",[])),"animation_clips":len(j.get("animations",[])),"review_only":True,"releaseApproved":False}
+(O/"P525_expression_audit.json").write_text(json.dumps(report,indent=2))
+print("P525_FACE_MOTION_COMPLETE",morphs,report["speech_mode"],flush=True)
