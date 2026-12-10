@@ -1,0 +1,121 @@
+name: P520 hair-only rounding and clean continuous projection
+on:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p520-hair-intake.yml'
+      - 'tools/face-reconstruction/p520_*.py'
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        default: lucia
+        required: true
+      review_only:
+        description: Explicitly allow incomplete or undersized source for diagnostic carving
+        type: boolean
+        default: false
+      head_run:
+        description: Approved head workflow run ID
+        default: '48489153856'
+        required: true
+      head_artifact:
+        description: Approved head artifact name
+        default: p516-head-assy-review
+        required: true
+      head_glb:
+        description: Approved normalized head GLB basename
+        default: P516_head_assy.glb
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  carve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      HEAD_RUN: ${{ inputs.head_run || '48489153856' }}
+      HEAD_GLB_NAME: ${{ inputs.head_glb || 'P516_head_assy.glb' }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Character independent image request and registration gate
+        env:
+          REVIEW_ONLY: ${{ github.event_name == 'push' || inputs.review_only }}
+        run: |
+          set -o pipefail
+          mkdir -p work/p520
+          echo 'P520 preflight started; no GLB until all required checks complete' > work/p520/status.txt
+          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p520_carve.py 2>&1 | tee work/p520/preflight.log
+          python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p520_carve.py
+          python tools/face-reconstruction/p518_hair_intake.py request --character "$CHARACTER" --out work/p520/request
+          extra=()
+          if [ "$REVIEW_ONLY" = true ]; then extra+=(--review-only); fi
+          python tools/face-reconstruction/p518_hair_intake.py register --character "$CHARACTER" --out work/p520/intake "${extra[@]}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.head_artifact || 'p516-head-assy-review' }}
+          path: work/p520-head
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.head_run || '48489153856' }}
+      - uses: ./.github/actions/setup-blender
+      - name: Verify OpenCV in Blender
+        run: |
+          set -o pipefail
+          mkdir -p work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P520_RUNTIME_OK')" 2>&1 | tee work/p520/runtime.log
+      - name: Carve and round hair before continuous clean color projection
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p520_carve.py 2>&1 | tee work/p520/blender.log
+          test -s work/p520/P520_precarve_alignment.jpg
+          test -s work/p520/P520_head_cavity_dimensions.json
+          test -s work/p520/P520_hair_only.glb
+          test -s work/p520/P520_head_hair_assy.glb
+          test -s work/p520/P520_hair_clean_texture_check.jpg
+          test -s work/p520/P520_texture_audit.json
+          test -s work/p520/P520_hair_comparison.jpg
+          test -s work/p520/audit.json
+      - name: Record job outcome
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p work/p520
+          printf '%s\n' "$JOB_STATUS" > work/p520/job_status.txt
+      - name: Preserve diagnostics and exact source PNGs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p520-hair-carve-review
+          path: |
+            work/p520/*.jpg
+            work/p520/*.json
+            work/p520/*.log
+            work/p520/*.txt
+          if-no-files-found: error
+          retention-days: 3
+      - name: Preserve individual assembled GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p520-head-hair-glb
+          path: work/p520/P520_head_hair_assy.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve individual hair GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p520-hair-only-glb
+          path: work/p520/P520_hair_only.glb
+          if-no-files-found: ignore
+          retention-days: 3
