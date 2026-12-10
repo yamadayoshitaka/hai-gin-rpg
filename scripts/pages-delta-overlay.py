@@ -39,6 +39,34 @@ def overlay(archive,out,paths,previous,revision):
         photo=re.search(r'<meta name="arena-photo-ground"[^>]*>',original)
         if not photo or not (stage/"assets/arena-ground/manifest.json").is_file():
             raise ValueError("Baseline ground-photo manifest missing")
+        # Source-only artwork/template trees are not part of the game payload.
+        # Pin these specific authoring paths to the new revision separately;
+        # all previous runtime relay routes remain on their original SHA.
+        worker=stage/"pages-asset-relay-sw.js"
+        if not worker.is_file():
+            raise ValueError("Baseline asset relay missing")
+        ws=worker.read_text(encoding="utf-8")
+        ws=re.sub(r"\n// AUTHORING_RELAY_BEGIN[\s\S]*?// AUTHORING_RELAY_END\n","\n",ws)
+        if "const ROOT =" not in ws or "const remote =" not in ws:
+            raise ValueError("Unsupported baseline asset relay")
+        marker="\n// AUTHORING_RELAY_BEGIN\nconst AUTHORING_ROOT = 'https://raw.githubusercontent.com/yamadayoshitaka/hai-gin-rpg/"+revision+"/';\nconst AUTHORING_PREFIXES = "+json.dumps(list(scope.AUTHORING_REMOTE_PREFIXES))+";\n// AUTHORING_RELAY_END\n"
+        ws=ws.replace("self.addEventListener('fetch',",marker+"self.addEventListener('fetch',",1)
+        old_guard="if (!OFFLOADED.has(file) && !EXTRA_PREFIXES.some((p) => file.startsWith(p))) return;"
+        new_guard="const authoring = AUTHORING_PREFIXES.some((p) => file.startsWith(p));\n  if (!authoring && !OFFLOADED.has(file) && !EXTRA_PREFIXES.some((p) => file.startsWith(p))) return;"
+        if old_guard in ws:ws=ws.replace(old_guard,new_guard,1)
+        elif new_guard not in ws:raise ValueError("Asset relay guard incompatible")
+        old_remote="const remote = ROOT + file.split"
+        new_remote="const remote = (authoring ? AUTHORING_ROOT : ROOT) + file.split"
+        if old_remote in ws:ws=ws.replace(old_remote,new_remote,1)
+        elif new_remote not in ws:raise ValueError("Asset relay routing incompatible")
+        worker.write_text(ws,encoding="utf-8")
+        removed=0
+        for prefix in scope.AUTHORING_REMOTE_PREFIXES:
+            path=stage/prefix
+            if path.is_dir():
+                removed+=sum(p.stat().st_size for p in path.rglob("*") if p.is_file())
+                shutil.rmtree(path)
+        print("DELTA AUTHORING BYTES OFFLOADED",removed)
         # Runtime binary relay remains pinned to the verified base because no
         # offloaded binary or shared asset changes are allowed on this path.
         # Always replace the two entry pages so the common release-stamp step
@@ -46,14 +74,14 @@ def overlay(archive,out,paths,previous,revision):
         changed=set(paths)|{"body-action-studio.html","glb-viewer.html"}
         report={}
         for name in sorted(changed):
-            if name.startswith(("qa/","docs/","scripts/",".github/")) or name=="tools/face-reconstruction/SKILL.md":
+            if name.startswith(("qa/","docs/","scripts/",".github/")) or scope.authoring_remote(name) or scope.authoring_code(name):
                 continue
             src=ROOT/name
             dest=stage/name
             if not src.is_file() or src.is_symlink():
                 raise ValueError("Deletion or missing source requires full assembly: "+name)
             dest.parent.mkdir(parents=True,exist_ok=True)
-            if name in {"face-reconstruction-scheme.html","face-regression-viewer.html"}:
+            if name in {"face-reconstruction-scheme.html","face-regression-viewer.html"} or name in scope.PROFILE_FILES or name in scope.AUTHORING_DOCS:
                 # Standalone documentation page: no runtime asset relay needed.
                 shutil.copy2(src,dest)
                 if digest(src)!=digest(dest):
@@ -64,7 +92,8 @@ def overlay(archive,out,paths,previous,revision):
                     raise ValueError("Source unexpectedly contains generated relay")
                 if "</head>" not in html:
                     raise ValueError("Missing HTML head: "+name)
-                html=html.replace("</head>",boot.group(0)+"\n</head>",1)
+                updated_boot=re.sub(r"const revision = '[0-9a-f]{40}';","const revision = '"+revision+"';",boot.group(0))
+                html=html.replace("</head>",updated_boot+"\n</head>",1)
                 html=re.sub(r'(<script\s+type=["\']module["\']\s*>)',r'\1\nawait window.__haiGinAssetRelayReady;\n',html)
                 if name=="body-action-studio.html":
                     html=html.replace("<head>","<head>"+photo.group(0),1)
@@ -101,6 +130,9 @@ def self_test():
             glb=baseline/"assets/generated/neutral-face-v121.glb"
             glb.write_bytes(b"glTFunchanged")
             (baseline/"release.json").write_text(json.dumps({"sha":"a"*40}))
+            (baseline/"pages-asset-relay-sw.js").write_text("const ROOT = 'old/';\nself.addEventListener('fetch', (event) => {\nif (!OFFLOADED.has(file) && !EXTRA_PREFIXES.some((p) => file.startsWith(p))) return;\nconst remote = ROOT + file.split('/').join('/');\n});")
+            (baseline/"assets/face-jobs").mkdir(parents=True)
+            (baseline/"assets/face-jobs/old.zip").write_bytes(b"archive")
             (baseline/"body-action-studio.html").write_text('<head><meta name="arena-photo-ground" content="leafy_grass"><script id="pages-asset-relay-bootstrap">/* baseline */</script></head>')
             for page in ("body-action-studio.html","glb-viewer.html"):
                 (ROOT/page).write_text('<head></head><script type="module">const version=750;</script>')
@@ -117,6 +149,9 @@ def self_test():
             html=(out/"body-action-studio.html").read_text()
             assert html.count('id="pages-asset-relay-bootstrap"')==1 and "arena-photo-ground" in html and "await window.__haiGinAssetRelayReady;" in html
             assert json.loads((out/"release.json").read_text())["sha"]=="b"*40
+            assert not (out/"assets/face-jobs").exists()
+            assert "AUTHORING_ROOT" in (out/"pages-asset-relay-sw.js").read_text()
+            assert "const ROOT = 'old/'" in (out/"pages-asset-relay-sw.js").read_text()
             try:
                 overlay(archive,out,["src/game-core-flow.js"],"a"*40,"b"*40)
             except ValueError:

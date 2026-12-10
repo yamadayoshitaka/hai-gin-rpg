@@ -31,6 +31,7 @@ REMOVED_TREE_PREFIXES = (
     "assets/characters/experimental/",
     "assets/story/chapter1-provisional-live/",
     "assets/story/chapter1-chatgpt-inbox/",  # Generation/provenance staging, never game runtime
+    "assets/face-jobs/", "tools/face-reconstruction/templates/",
     # 8 MiB of duplicated review candidates are not shipped as site assets.
     # The Pages service worker sends requests to commit-pinned GitHub raw.
     "assets/story/chapter-drafts/c01/unapproved-native-candidates/",
@@ -67,6 +68,7 @@ OFFLOAD_STORY_WEBP_PREFIX = "assets/story/chapters/c01/"
 REMOTE_ONLY_PREFIXES = (
     "audio/voicevox/clips/", "assets/master-sources/", "assets/ai-reference/",
     "motions/candidates/", "assets/characters/experimental/",
+    "assets/face-jobs/", "tools/face-reconstruction/templates/",
     "assets/story/chapter1-provisional-live/",
     "assets/story/chapter-drafts/c01/unapproved-native-candidates/",
     "assets/story/chapter-drafts/c01/pending-art-review/",
@@ -402,6 +404,8 @@ def main() -> None:
     print(f"PAGES RUNTIME: {file_count} files, {mb:.1f} MiB, "
           f"{offloaded_bytes / 1024 / 1024:.1f} MiB binaries offloaded, source intact.")
     if content_bytes > 90 * 1024 * 1024 or file_count > 1600:
+        for item in sorted((p for p in out.rglob("*") if p.is_file()),key=lambda p:p.stat().st_size,reverse=True)[:25]:
+            print("PAGES LARGE FILE",item.relative_to(out),item.stat().st_size)
         raise RuntimeError(
             f"Pages payload is still too large ({mb:.1f} MiB / {file_count} files). "
             "Refine the package instead of publishing the entire repository."

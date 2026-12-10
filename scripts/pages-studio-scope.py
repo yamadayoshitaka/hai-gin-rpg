@@ -15,8 +15,16 @@ def face_only(paths):
 VIEWER_DELTA = frozenset({"face-regression-viewer.html","scripts/pages-studio-scope.py","scripts/pages-delta-overlay.py",".github/workflows/publish-pages.yml"})
 def viewer_only(paths):
     return "face-regression-viewer.html" in paths and set(paths) <= VIEWER_DELTA
+AUTHORING_REMOTE_PREFIXES=("assets/face-jobs/","tools/face-reconstruction/templates/")
+AUTHORING_WORKFLOWS=frozenset({".github/workflows/face-regression-v16-delta.yml",".github/workflows/heroine-template-export.yml",".github/workflows/p287-image-blender.yml",".github/workflows/p298-character-batch.yml"})
+PROFILE_FILES=frozenset({"data/character-system/README.md","data/character-system/character-profile-master.json"})
+AUTHORING_DOCS=frozenset({"tools/face-reconstruction/IMAGE_TEMPLATE.md","tools/face-reconstruction/SKILL.md"})
+def authoring_remote(path):
+    return path.startswith(AUTHORING_REMOTE_PREFIXES)
+def authoring_code(path):
+    return path in AUTHORING_WORKFLOWS or bool(re.fullmatch(r"tools/face-reconstruction/(?:p284_image_intake|p287_blender_references|p287_bridge|p298_batch)\.py",path))
 def studio_only(paths):
-    return bool(paths) and all(PATTERN.fullmatch(p) or p in {"face-reconstruction-scheme.html", "face-regression-viewer.html", "tools/face-reconstruction/SKILL.md"} for p in paths)
+    return bool(paths) and all(PATTERN.fullmatch(p) or authoring_remote(p) or authoring_code(p) or p in PROFILE_FILES or p in AUTHORING_DOCS or p in {"face-reconstruction-scheme.html", "face-regression-viewer.html"} for p in paths)
 if __name__ == "__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--self-test":
         assert studio_only(["body-action-studio.html","assets/equipment-studio/chest.glb"])
@@ -34,6 +42,8 @@ if __name__ == "__main__":
         assert studio_only(["face-reconstruction-scheme.html","tools/face-reconstruction/SKILL.md"])
         assert not studio_only(["tools/face-reconstruction/unknown.py"])
         assert not studio_only([])
+        assert studio_only(["body-action-studio.html","face-regression-viewer.html","assets/face-jobs/iris/P285_iris_materials.zip","tools/face-reconstruction/templates/commander-female/01_bald.webp","data/character-system/character-profile-master.json",".github/workflows/p298-character-batch.yml"])
+        assert not studio_only(["body-action-studio.html","assets/characters/runtime.glb"])
         assert studio_only(list(VIEWER_DELTA))
         assert viewer_only(list(VIEWER_DELTA))
         assert not viewer_only(["face-regression-viewer.html","glb-viewer.html"])

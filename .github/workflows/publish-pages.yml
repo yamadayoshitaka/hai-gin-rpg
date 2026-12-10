@@ -71,7 +71,1229 @@ jobs:
               face=$(python3 scripts/pages-studio-scope.py --face-only < /tmp/pages-changed-paths)
               viewer=$(python3 scripts/pages-studio-scope.py --viewer-only < /tmp/pages-changed-paths)
               # Assembly algorithm or binary-generation changes require a full build.
-              if grep -Eq '^(scripts/prepare-pages-site\.py|scripts/build-swordsman-equipment-v2\.mjs)$' /tmp/pages-changed-paths; then fast=false; fi
+              if grep -Eq '^scripts/build-swordsman-equipment-v2\.mjs
+              if [[ "$fast" == true ]]; then
+                artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous_run/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages-")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+                if [[ -z "$artifact" ]]; then
+                  echo "::notice::No retained successful Pages archive; using full rebuild."
+                  fast=false
+                  face=false
+                  viewer=false
+                else
+                  mkdir -p /tmp/pages-base
+                  gh run download "$previous_run" -n "$artifact" -D /tmp/pages-base
+                  python3 scripts/pages-delta-overlay.py --archive /tmp/pages-base/artifact.tar --paths /tmp/pages-changed-paths --previous "$previous" --revision "$GITHUB_SHA"
+                  rm -rf /tmp/pages-base
+                fi
+                # Registry-only release: exact diff against last successful deployed SHA.
+                # Never exempt a runtime change from its normal regression suite.
+                if grep -Fxq "face-reconstruction-scheme.html" /tmp/pages-changed-paths && ! grep -Evq '^(face-reconstruction-scheme\.html|tools/face-reconstruction/SKILL\.md|scripts/pages-studio-scope\.py|scripts/pages-delta-overlay\.py|\.github/workflows/publish-pages\.yml)$' /tmp/pages-changed-paths; then
+                  registry=true
+                fi
+              fi
+            fi
+          fi
+          # This specifically requested face-only release must never fall back
+          # to a full rebuild. Other releases retain the existing policy.
+          if git log -1 --format=%s | grep -Fq 'P10 face-only delta'; then
+            if [[ "$fast" != true || "$face" != true ]]; then
+              echo "::error::P10 face-only release requires a verified delta baseline and an exact face-only path set"
+              exit 1
+            fi
+          fi
+          if git log -1 --format=%s | grep -Fq 'P175 viewer-only delta'; then
+            if [[ "$fast" != true || "$viewer" != true ]]; then
+              echo "::error::P175 requires a verified viewer-only delta, no full rebuild"
+              exit 1
+            fi
+          fi
+          echo "viewer=$viewer" >> "$GITHUB_OUTPUT"
+          echo "Viewer-only delta: $viewer" >> "$GITHUB_STEP_SUMMARY"
+          echo "studio=$fast" >> "$GITHUB_OUTPUT"
+          echo "face=$face" >> "$GITHUB_OUTPUT"
+          echo "registry=$registry" >> "$GITHUB_OUTPUT"
+          echo "Registry-only delta: $registry" >> "$GITHUB_STEP_SUMMARY"
+          echo "Face-only delta: $face" >> "$GITHUB_STEP_SUMMARY"
+          echo "Delta assembly: $fast" >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/pages-changed-paths 2>/dev/null || true
+      - name: Reject corrupted public HTML and JavaScript blobs
+        run: node --experimental-vm-modules qa/pages-publication-integrity.cjs
+      - name: P10 face-only GLB and viewer regression
+        if: steps.scope.outputs.face == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/p10-pages-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/p10-male-face.cjs
+          # Check shared body rig contracts without regenerating production models.
+          node qa/body-bone-name-compat.test.mjs
+      - name: Verify P54 registry-only delta
+        if: steps.scope.outputs.registry == 'true'
+        run: |
+          set -euo pipefail
+          cmp face-reconstruction-scheme.html pages-dist/face-reconstruction-scheme.html
+          grep -Fq 'P54 頭部画像融合スキーム' pages-dist/face-reconstruction-scheme.html
+          grep -Fq 'tools/face-reconstruction/SKILL.md' pages-dist/face-reconstruction-scheme.html
+          grep -Fq 'P54画像融合スキーム' tools/face-reconstruction/SKILL.md
+          test -s pages-dist/glb-viewer.html
+          test -s pages-dist/body-action-studio.html
+          echo 'PASS P54 registry-only delta'
+      - name: Verify standalone face viewer six-character registration
+        if: steps.scope.outputs.viewer == 'true'
+        run: |
+          set -euo pipefail
+          cmp face-regression-viewer.html pages-dist/face-regression-viewer.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('face-regression-viewer.html').read_text()
+          assert re.search(r'顔面回帰ビューア v[0-9.]+',s)
+          for c in ['commander-female','commander-male','iris','lucia']:
+              assert f'value="{c}"' in s
+          assert 'id="sendAction"' in s and 'writeHandoff' in s
+          assert 'id="batchFiles"' in s and 'id="batchSave"' in s
+          Path('/tmp/face-viewer-v14.mjs').write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s).group(1))
+          PY
+          node --check /tmp/face-viewer-v14.mjs
+      - name: Check regression-to-action handoff on both entry pages
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for name in ('face-regression-viewer','body-action-studio'):
+              s=Path(name+'.html').read_text()
+              Path('/tmp/'+name+'.mjs').write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s).group(1))
+          assert 'id="sendAction"' in Path('face-regression-viewer.html').read_text()
+          assert 'normalizeRegressionHead' in Path('body-action-studio.html').read_text()
+          PY
+          node --check /tmp/face-regression-viewer.mjs
+          node --check /tmp/body-action-studio.mjs
+      - name: Smoke test full-body joints, demographics and grasp in Chromium
+        if: steps.scope.outputs.face != 'true' && steps.scope.outputs.registry != 'true' && steps.scope.outputs.viewer != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/body-action-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/original-body-motion-v2.test.mjs
+          node qa/body-motion-refinement-v4.test.mjs
+          node qa/body-bone-name-compat.test.mjs
+          node qa/equipment-studio.test.mjs
+          node qa/job-combat-motion-v5.test.mjs
+          node qa/body-action-studio-smoke.cjs
+          node qa/swordsman-arena-v64.cjs
+      - name: Verify changed shared building and navigation modules
+        if: steps.scope.outputs.studio == 'true'
+        run: |
+          if grep -Eq '^src/(building-|castle-upper-rooms|object-catalog|shared-stage-assets|tree-seasons)' /tmp/pages-changed-paths; then
+            node --test qa/building-data-contract.test.mjs qa/building-entry-locks.test.mjs qa/building-floor-navigation.test.mjs qa/spiral-building-structure.test.mjs qa/castle-royal-upper-rooms.test.mjs
+          fi
+      - name: Confirm face-release validation matches face editor version
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/pages-face-release-contract.test.mjs
+      - name: Verify mobile squad commands, training formations, forge, hires and critical ally deaths
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          node --test qa/mobile-formation-command-items.test.mjs qa/inn-roster-first-formation.test.mjs
+          node --test qa/training-ground-forge-critical-roster.test.mjs
+          node --test qa/training-gear-owner-purchase.test.mjs qa/town-facility-squad-gear.test.mjs
+      - name: Verify chained battle orders, no-wander formations, corpse collision and basic commands
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/battle-command-followup.test.mjs qa/battle-signature-command-regression.test.mjs qa/battle-corpse-cell-pingpong.test.mjs qa/battle-ai-wandering-regression.test.mjs
+      - name: Verify bridge direction lock for both teams, all lanes and congested far-bank landing
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/battle-bridge-oneway-traffic.test.mjs
+      - name: Verify published batch PR preview and checkpoint contract
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_0
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node --test qa/batch-work-progress.test.mjs
+      - name: Verify 108 original high-poly master and three level-of-detail contracts
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_1
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node --test qa/creature-master-studio.test.mjs
+      - name: Verify 108-creature reconstruction scope, anatomy and non-destructive model assignments
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_2
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node --test qa/creature-reconstruction-plan.test.mjs
+          node --test qa/creature-web-mesh-catalog.test.mjs
+      - name: Verify opt-in monster mesh adoption, nonhuman scope and rollback
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_3
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node --test qa/creature-mesh-adoption.test.mjs
+      - name: Verify 50 monster and summon reference prompts plus evidence-based 100-point KPI
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_4
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node --test qa/monster-quality-kpi.test.mjs
+          node scripts/monster-quality-status.mjs
+      - name: Verify 20 chapters, story progression and recorded AI voice contract
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_5
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node qa/story-chronicle.test.mjs
+      - name: Verify new game core, town save, shops and 200-stage transitions
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_6
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node --experimental-vm-modules qa/game-core-contract.test.mjs
+          node qa/army-groups.test.mjs
+      - name: Verify continents, gacha, NPC models and fences/flowers
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_7
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node qa/continent-town-gacha-regression.test.mjs
+          node qa/town-tavern-gacha.test.mjs
+      - name: Verify registered Chapter 1 character-art references and 3D viewer linkage
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_8
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node qa/chapter-one-character-art-bridge.test.mjs
+      - name: Verify independent male/female source-derived face meshes
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_9
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          npm install --no-save --package-lock=false three@0.160.1
+          node --test qa/independent-face-masters.test.mjs qa/grey-wolf-runtime.test.mjs
+      - name: Block v117 publication unless donor-indexed facial redesign, eye rigs and normal first frame pass
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/face-v111-initial-cheek-regression.test.mjs qa/face-v112-opaque-skin-contract.test.mjs qa/face-v113-native-first-contract.test.mjs qa/face-v114-natural-eye.test.mjs qa/face-v114-eye-migration.test.mjs qa/face-v115-liner-lash-geometry.test.mjs qa/face-v116-gesture-contract.test.mjs qa/face-v117-reference-portrait.test.mjs
+      - name: Verify m019 Android limb visibility / colour / toe continuity in low and high LOD
+        if: steps.scope.outputs.studio != 'true'
+        # Failures remain visible in the workflow; publishing may proceed.
+        id: qa_m019
+        continue-on-error: true
+        run: node --test qa/m019-salamander-sculpt.test.mjs qa/m019-volcanic-pbr.test.mjs
+      - name: Verify m016/m017 physical four-leg remesh and wet/steel reptile PBR across LODs
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_salamander_lineage
+        # Preserve existing Pages policy but expose failure in Actions.
+        continue-on-error: true
+        run: node --test qa/salamander-lineage-remesh.test.mjs qa/salamander-lineage-surface.test.mjs
+      - name: Verify m018 existing-body three-dragon hydra anatomy and animated heads
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_m018_three_heads
+        # Keep established Pages publication policy; expose QA outcome.
+        continue-on-error: true
+        run: node --test qa/m018-hydra-dragon-heads.test.mjs qa/m050-coral-beast.test.mjs qa/reptile-detail-sculpt.test.mjs
+      - name: Verify 8 concept-matched spiders, slime and octopuses in high and low LOD
+        if: steps.scope.outputs.studio != 'true'
+        # Fail Pages publication if any reference-matched 3D creature regresses.
+        run: node --test qa/monster-concept-trio.test.mjs
+      - name: Verify 16 humanoid monster 2D-reference sculpt and 4 LODs
+        if: steps.scope.outputs.studio != 'true'
+        # Never publish a broken humanoid costume or non-bone-attached overlay.
+        run: node --test qa/monster-humanoid-concept-finish.test.mjs
+      - name: Verify all 5 golems fully replace exposed human skin and clothing
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/monster-golem-full-shell.test.mjs qa/monster-16-cosplay-pigment-regression.test.mjs
+      - name: Verify seven fully armoured monsters, joint-tracking arms and gargoyle/knight isolation
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/monster-humanoid-armor-articulation.test.mjs
+      - name: Verify gargoyle m042 dedicated chiseled mesh, stone PBR, wings, talons and LOD
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/monster-gargoyle-species.test.mjs
+      - name: Verify all 50 species themes, original rigs, monster materials and new battle action routing
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/monster-all-50-theme-actions.test.mjs
+      - name: Verify Kraken and beetle reference-quality geometry, PBR and every family
+        if: steps.scope.outputs.studio != 'true'
+        run: node --test qa/monster-kraken-reference-parity.test.mjs
+      - name: Verify 4 beetle species actual 3D anatomy, PBR and donor preservation
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_m024_concept
+        # Block Pages publication if any 3D beetle cannot be constructed.
+        run: node --test qa/m024-poison-scarab-sculpt.test.mjs qa/scarab-beetle-lineage.test.mjs qa/beetle-four-reference.test.mjs
+      - name: Verify illustrated dialogue, original opening and scene music
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_10
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node --experimental-vm-modules qa/story-cinematic-audio.test.mjs
+          node --experimental-vm-modules qa/stage-manga-continuity.test.mjs
+          node qa/story-chapter-one-three-art-status.test.mjs
+          node qa/story-stage-poster-production.test.mjs
+          node qa/story-panel-one-at-a-time.test.mjs
+          node qa/story-c01-s01-artwork-bytes.test.mjs
+          node qa/story-stage-one-full-batch.test.mjs
+          node qa/story-stage-one-resolution.test.mjs
+          node qa/real-game-c01-manga-integration.test.mjs
+          node --experimental-vm-modules qa/story-cinematic-raster.test.mjs
+      - uses: actions/setup-python@v6
+        if: steps.scope.outputs.studio != 'true'
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements-pages.txt
+      - name: Install image optimizer for slim Pages artifact
+        if: steps.scope.outputs.studio != 'true'
+        run: python -m pip install --disable-pip-version-check -r scripts/requirements-pages.txt
+      - name: Verify relay startup without duplicate page reloads
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_11
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node qa/scene-navigation-startup.test.mjs
+      - name: Inventory all 1400 real chapter-panel pictures and validate gender-safe fallbacks
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_12
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node scripts/build-story-art-coverage.mjs
+          node qa/story-art-coverage.test.mjs
+      - name: Bake original anatomical v120 neutral face GLB (no expressions or hair)
+        if: steps.scope.outputs.studio != 'true'
+        run: python3 scripts/build-neutral-face-v120.py --out assets/generated/neutral-face-v120.glb
+      - name: Bake v121 UV globe eyes and 2048px embedded PBR skin
+        if: steps.scope.outputs.studio != 'true'
+        run: python3 scripts/build-neutral-face-v121.py --out assets/generated/neutral-face-v121.glb
+      - name: Verify approved chapter-one art relay and preserve v121 local GLB
+        if: steps.scope.outputs.studio != 'true'
+        run: python3 qa/pages-approved-story-image-relay.test.py
+      - name: Rebuild immutable v22 GLB baseline and retain source SHA
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin 6f5c061d33e0e9825b0982daf434e4274b1df128
+          git worktree add --detach /tmp/v121-v22-release 6f5c061d33e0e9825b0982daf434e4274b1df128
+          (
+            cd /tmp/v121-v22-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v22-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v22.glb
+          git worktree remove --force /tmp/v121-v22-release
+      - name: Rebuild immutable v23 GLB baseline
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin ba9f4f68bcbff8d113add88220111981d0b9131a
+          git worktree add --detach /tmp/v121-v23-release ba9f4f68bcbff8d113add88220111981d0b9131a
+          (
+            cd /tmp/v121-v23-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v23-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v23.glb
+          git worktree remove --force /tmp/v121-v23-release
+      - name: Rebuild immutable v24 GLB baseline
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin 5fbf21f731f7fa1f0579cab56aa5bf28bf3c3c4a
+          git worktree add --detach /tmp/v121-v24-release 5fbf21f731f7fa1f0579cab56aa5bf28bf3c3c4a
+          (
+            cd /tmp/v121-v24-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v24-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v24.glb
+          git worktree remove --force /tmp/v121-v24-release
+      - name: Rebuild immutable published v25 GLB baseline
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin e204c9baf49ad568ae0c91413f78121e2508d969
+          git worktree add --detach /tmp/v121-v25-release e204c9baf49ad568ae0c91413f78121e2508d969
+          (
+            cd /tmp/v121-v25-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v25-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v25.glb
+          git worktree remove --force /tmp/v121-v25-release
+      - name: Rebuild immutable published v26 GLB baseline
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin 89c96436fb3a117dd588a7b3e2e2fc8abedf92ee
+          git worktree add --detach /tmp/v121-v26-release 89c96436fb3a117dd588a7b3e2e2fc8abedf92ee
+          (
+            cd /tmp/v121-v26-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v26-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v26.glb
+          git worktree remove --force /tmp/v121-v26-release
+      - name: Rebuild immutable published v27 GLB baseline
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin d4bfe46d0407788910f53ee433113053eee94e43
+          git worktree add --detach /tmp/v121-v27-release d4bfe46d0407788910f53ee433113053eee94e43
+          (
+            cd /tmp/v121-v27-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v27-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v27.glb
+          git worktree remove --force /tmp/v121-v27-release
+      - name: Block publication on actual v121 v28 geometry regressions
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          mkdir -p qa/baselines
+          git fetch --no-tags --depth=1 origin 7fa3ed27adac344c46a2076f813a1f723693075b
+          git worktree add --detach /tmp/v121-v20-release 7fa3ed27adac344c46a2076f813a1f723693075b
+          (
+            cd /tmp/v121-v20-release
+            python3 scripts/build-neutral-face-v120.py
+            python3 scripts/build-neutral-face-v121.py
+          )
+          cp /tmp/v121-v20-release/assets/generated/neutral-face-v121.glb qa/baselines/face-v121-v20.glb
+          V21_MODEL=qa/baselines/face-v121-v26.glb python3 qa/face-v121-v21-lip-philtrum-geometry.test.py
+          V23_MODEL=qa/baselines/face-v121-v23.glb python3 qa/face-v121-v23-skin.test.py
+          V24_MODEL=qa/baselines/face-v121-v24.glb python3 qa/face-v121-v24-cheek.test.py
+          python3 qa/face-v121-v25-contour.test.py
+          python3 qa/face-v121-v26-lips.test.py
+          python3 qa/face-v121-v27-mouth.test.py
+          python3 qa/face-v121-v28-reference.test.py
+          node --test qa/face-v121-makeup-contour.test.mjs qa/face-v121-wig-selection.test.mjs
+          git worktree remove --force /tmp/v121-v20-release
+      - name: Render actual v28 and v27 GLBs in 11 matched views
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/face-v121-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node --test qa/face-v121-v21-visual-regression.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.studio != 'true'
+        with:
+          name: face-v121-v28-v27-render-comparison
+          path: qa/screenshots/face-v121/v28/
+          if-no-files-found: ignore
+          retention-days: 10
+      - name: Clean face regression baseline GLBs before assembly
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          rm -f qa/baselines/face-v121-v20.glb qa/baselines/face-v121-v22.glb qa/baselines/face-v121-v23.glb qa/baselines/face-v121-v24.glb qa/baselines/face-v121-v25.glb qa/baselines/face-v121-v26.glb qa/baselines/face-v121-v27.glb
+      - name: Assemble compact game website without master asset archives
+        if: steps.scope.outputs.studio != 'true'
+        run: python scripts/prepare-pages-site.py --out pages-dist
+
+      - name: Stage locally served CC0 ground photo materials (offline fallback retained)
+        if: steps.scope.outputs.studio != 'true'
+        run: python3 scripts/prepare-arena-ground-photos.py
+      - name: Confirm delta retains required baseline assets and changed runtime files
+        if: steps.scope.outputs.studio == 'true'
+        run: |
+          test -s pages-dist/assets/generated/neutral-face-v120.glb
+          test -s pages-dist/assets/generated/neutral-face-v121.glb
+          test -s pages-dist/assets/arena-ground/manifest.json
+          test -s pages-dist/assets/equipment-studio/steel_sword.glb
+          while IFS= read -r p; do
+            case "$p" in src/*.js|src/*.mjs|assets/equipment-studio/*.glb) cmp "$p" "pages-dist/$p";; esac
+          done < /tmp/pages-changed-paths
+      - name: Stage pinned P130 shared face review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/stage-p130-face-review.sh pages-dist
+      - name: Stamp GLB viewer and stage a version-specific cache-bypass route
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          source=Path('glb-viewer.html').read_text(encoding='utf-8')
+          target=Path('pages-dist/glb-viewer.html')
+          html=target.read_text(encoding='utf-8')
+          version=re.search(r'GLB専用モデルビューア (v[0-9.]+)',source).group(1)
+          assert 'GLB専用モデルビューア '+version in html
+          assert '<head>' in html
+          html=html.replace('<head>','<head><meta name="hai-gin-pages-sha" content="'+os.environ['GITHUB_SHA']+'">',1)
+          action=Path('pages-dist/body-action-studio.html').read_text(encoding='utf-8')
+          action_version=re.search(r'全身アクション工房 v([0-9.]+)',action).group(1)
+          html,n=re.subn(r'(id="bodyActionLink" href="\./body-action-studio\.html)(?:\?[^" ]*)?"',lambda m:m.group(1)+'?v='+action_version+'&amp;release='+os.environ['GITHUB_SHA'][:12]+'"',html)
+          assert n==1, 'Viewer action link missing or duplicated'
+          assert "next.searchParams.set('face','1')" in html, 'Face handoff must reuse the same release link'
+          print('Viewer action link:',action_version,os.environ['GITHUB_SHA'][:12])
+          target.write_text(html,encoding='utf-8')
+          (target.parent/('glb-viewer-'+version+'.html')).write_bytes(target.read_bytes())
+          for alias in ('v1.9','v2.0','v2.1','v2.2','v2.3','v2.4','v2.5','v2.6','v2.7','v3.0'):
+              if alias != version:
+                  (target.parent/('glb-viewer-'+alias+'.html')).write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=glb-viewer-'+version+'.html?returnFace=1"><a href="glb-viewer-'+version+'.html?returnFace=1">顔ビューアー</a>',encoding='utf-8')
+          print('GLB viewer staged:',version,os.environ['GITHUB_SHA'])
+          PY
+      - name: Retrieve R53 review-only male candidate artifact
+        if: steps.scope.outputs.studio != 'true'
+        id: r53_review_download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: r53-male-review-package
+          run-id: 45613089085
+          github-token: ${{ github.token }}
+          path: /tmp/r53-male-review
+      - name: Verify and stage isolated R53 review files
+        if: steps.r53_review_download.outcome == 'success' && steps.scope.outputs.studio != 'true'
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,shutil,struct
+          from pathlib import Path
+          src=Path('/tmp/r53-male-review')
+          report=json.loads((src/'male-candidate-audit.json').read_text())
+          ids=[f'male_face_{i:02d}' for i in range(1,11)]
+          records={r['id']:r for r in report['faces']}
+          assert set(records)==set(ids)
+          for ident in ids:
+              r=records[ident]
+              b=(src/(ident+'.glb')).read_bytes()
+              assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+              assert hashlib.sha256(b).hexdigest()==r['sha256']
+              assert r['sourceSex']=='male' and r['new_face_flips']==0 and r['neck_anchor_error_m']==0
+              assert r['visualApproved'] is False
+          assert len({r['geometry_sha256'] for r in records.values()})==10
+          names=['index.html','male-candidate-audit.json']
+          names += ['male_'+tag+'_contact.png' for tag in ('front','side','45')]
+          for ident in ids:
+              names.append(ident+'.glb')
+              names += [ident+'_'+tag+'.png' for tag in ('front','side','45')]
+          for n in names:
+              assert (src/n).is_file(), n
+              if n.endswith('.png'):
+                  assert (src/n).read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+          out=Path('pages-dist/preview/r53-male')
+          out.mkdir(parents=True,exist_ok=True)
+          for n in names:
+              shutil.copy2(src/n,out/n)
+          print('R53 review-only assets staged; no production character adoption')
+          PY
+      - name: Verify R53 shared female ZIP loader
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          node --check src/r53-female-pack.mjs
+          node qa/r53-female-pack.test.mjs
+          test -s pages-dist/src/r53-female-pack.mjs
+          test -s pages-dist/r53-expression-review.html
+      - name: Retrieve R53 expression-study models
+        if: steps.scope.outputs.studio != 'true'
+        id: r53_expression_download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: r53-male-motion-material-review
+          run-id: 45615500518
+          github-token: ${{ github.token }}
+          path: /tmp/r53-expression
+      - name: Verify and stage isolated expression-study GLBs
+        if: steps.r53_expression_download.outcome == 'success' && steps.scope.outputs.studio != 'true'
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,shutil,struct
+          from pathlib import Path
+          src=Path('/tmp/r53-expression')
+          report=json.loads((src/'male-motion-audit.json').read_text())
+          ids=[f'male_face_{i:02d}' for i in range(1,11)]
+          records={r['id']:r for r in report['faces']}
+          assert set(records)==set(ids)
+          names={'jawOpen','viseme_A','viseme_I','viseme_U','viseme_E','viseme_O','smile','blink_L','blink_R','browRaise','browFrown'}
+          for ident in ids:
+              r=records[ident]
+              b=(src/(ident+'.glb')).read_bytes()
+              assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+              assert hashlib.sha256(b).hexdigest()==r['sha256']
+              assert r['sourceSex']=='male' and r['visualApproved'] is False
+              size=struct.unpack_from('<I',b,12)[0]
+              g=json.loads(b[20:20+size])
+              assert g.get('skins') and any(names<=set(m.get('extras',{}).get('targetNames',[])) for m in g['meshes'])
+          out=Path('pages-dist/preview/r53-expression')
+          out.mkdir(parents=True,exist_ok=True)
+          for ident in ids:
+              shutil.copy2(src/(ident+'.glb'),out/(ident+'.glb'))
+          shutil.copy2(src/'male-motion-audit.json',out/'male-motion-audit.json')
+          print('R53 expression-study preview staged, not production assets')
+          PY
+      - name: Import verified open-licensed wig GLBs from public MakeHuman source
+        if: steps.scope.outputs.studio != 'true'
+        run: python3 scripts/import-cc0-wigs.py --out pages-dist/assets/wigs/cc0
+      - name: Verify new wig-only studio and CC0 source models are in the public artifact
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          test -s pages-dist/wig-studio.html
+          test -s pages-dist/src/wig-glb-fit-v1.js
+          test -s pages-dist/assets/wigs/cc0/manifest.json
+          test -s pages-dist/assets/wigs/cc0/hair_long01.glb
+          test -s pages-dist/assets/wigs/cc0/hair_bob01.glb
+          test -s pages-dist/assets/wigs/cc0/hair_ponytail01.glb
+          node --test qa/wig-glb-import.test.mjs
+      - name: Require baked neutral v120 GLB and preview in published Pages artifact
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          test -s pages-dist/face-neutral-v120.html
+          test -s pages-dist/assets/generated/neutral-face-v120.glb
+          python3 - <<'PY'
+          import json,struct,pathlib
+          path=pathlib.Path('pages-dist/assets/generated/neutral-face-v120.glb')
+          blob=path.read_bytes()
+          assert blob[:4]==b'glTF' and len(blob)>400000
+          size=struct.unpack_from('<I',blob,12)[0]
+          obj=json.loads(blob[20:20+size])
+          info=obj['meshes'][0]['extras']
+          assert info['topology']['vertices']==13455
+          assert info['futureExpressionsImplemented'] is False
+          print('PASS baked v120 neutral face:',len(blob),'bytes')
+          PY
+      - name: Require v121 skinhead PBR face and its preview in the Pages artifact
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          test -s pages-dist/face-neutral-v121.html
+          test -s pages-dist/face-v121-parametric-sliders.js
+          test -s pages-dist/face-v121-expression-player.js
+          test -s pages-dist/face-v121-makeup-presets.js
+          grep -q 'face-v121-makeup-presets.js' pages-dist/face-neutral-v121.html
+          # v121 is neutral-only while the lower face is being rebuilt:
+          # legacy adjustment and expression modules must NOT load in the viewer.
+          ! grep -q "import .*face-v121-expression-player.js" pages-dist/face-neutral-v121.html
+          ! grep -q "import .*face-v121-parametric-sliders.js" pages-dist/face-neutral-v121.html
+          ! grep -q 'id="v121-tuning"' pages-dist/face-neutral-v121.html
+          ! grep -q 'id="v121-expressions"' pages-dist/face-neutral-v121.html
+          test -s pages-dist/assets/generated/neutral-face-v121.glb
+          python3 - <<'PY'
+          import json,struct,pathlib
+          blob=pathlib.Path('pages-dist/assets/generated/neutral-face-v121.glb').read_bytes()
+          assert blob[:4]==b'glTF' and len(blob)>800000
+          size=struct.unpack_from('<I',blob,12)[0]
+          obj=json.loads(blob[20:20+size])
+          x=obj['meshes'][0]['extras']
+          assert x['version']==121 and x['topology']['vertices']==13455
+          assert x['futureExpressionsImplemented'] is True and x['hairIncluded'] is False
+          assert x['mouthChinRebuild']['version']=='female-v121-realspace-neutral-lower-face-v16'
+          assert x['referenceFeatureSculpt']['lowerLipFullerAndCornerTapered'] is True
+          assert x['referenceFeatureSculpt']['narrowerNasalWingsAndHeadRealMesh'] is True
+          assert x['referenceFeatureSculpt']['centralNasalDorsumRidgeRealMesh'] is True
+          assert x['referenceFeatureSculpt']['upperLowerVermilionFullnessRealMesh'] is True
+          assert x['referenceFeatureSculpt']['lipFullnessFadesAtCornersAndChin'] is True
+          assert x['referenceFeatureSculpt']['upperLipMShapedCupidBow'] is True
+          assert x['referenceFeatureSculpt']['version']=='v121-natural-reference-lips-v20-20261124'
+          assert x['referenceFeatureSculpt']['anatomicalVermilionBorderRealGeometry'] is True
+          assert x['referenceFeatureSculpt']['upperCupidBowBorderAndLowerRimDefined'] is True
+          assert x['referenceFeatureSculpt']['lipCornerTaperedToOralCommissure'] is True
+          assert x['referenceFeatureSculpt']['noSecondSubLabialRidge'] is True
+          assert x['referenceFeatureSculpt']['outerCheekTrenchSoftened'] is True
+          assert x['referenceFeatureSculpt']['shallowInnerNasolabialFoldSculpted'] is True
+          assert x['referenceFeatureSculpt']['upperVermilionRepositionedWithinBorder'] is True
+          assert x['referenceFeatureSculpt']['philtrumExcludedFromUpperLipGeometry'] is True
+          assert 3.8<=x['referenceFeatureSculpt']['upperLipConvexityMillimeters']<=4.8
+          assert x['referenceFeatureSculpt']['outerCheekVolumetricFairing'] is True
+          assert x['referenceMakeup']['version']=='v121-natural-reference-size-lips-v20-20261124'
+          assert len(x['naturalFoldCleanup']['nasolabialLeftVertexIds'])>8
+          assert len(x['naturalFoldCleanup']['nasolabialRightVertexIds'])>8
+          assert 'reference-anatomy-v28' in pathlib.Path('pages-dist/face-neutral-v121.html').read_text()
+          assert x['mouthChinRebuild']['v25ContinuousContour']['version']=='v25'
+          assert x['mouthChinRebuild']['v26LipAndUnderlip']['version']=='v26'
+          assert x['mouthChinRebuild']['v27CompactMouth']['version']=='v27'
+          assert x['mouthChinRebuild']['v28ReferenceAnatomy']['version']=='v28'
+          assert x['mouthChinRebuild']['v24CheekContour']['version']=='v24'
+          assert x['mouthChinRebuild']['v23SkinFairing']['version']=='v23'
+          assert x['mouthChinRebuild']['v23SkinFairing']['rmsAfter']<x['mouthChinRebuild']['v23SkinFairing']['rmsBefore']
+          assert x['mouthChinRebuild']['v22CornerAndSkin']['taperedVertices'] > 30
+          assert x['mouthChinRebuild']['v22CornerAndSkin']['skinRmsAfter'] < x['mouthChinRebuild']['v22CornerAndSkin']['skinRmsBefore']
+          assert x['referenceFeatureSculpt']['nasalTipAndAlarNarrowed'] is True
+          assert x['referenceFeatureSculpt']['philtrumDistanceShortenedByGeometry'] is True
+          assert x['referenceFeatureSculpt']['philtrumReal3DGrooveNotMakeup'] is True
+          assert x['referenceFeatureSculpt']['oralMouthSealProtected'] is True
+          assert x['referenceFeatureSculpt']['upperLipRaisedTowardNoseMillimeters']>=3.0
+          assert x['mouthChinRebuild']['shortSharperVLineChin'] is True
+          assert x['mouthChinRebuild']['noBroadInvertedUnderlipNormals'] is True
+          assert x['mouthChinRebuild']['repairedExteriorLipNormals']>50
+          assert x['mouthChinRebuild']['upperVermilionLocalEdgeFlips']>0
+          assert x['referenceFeatureSculpt']['upperAndLowerVermilionSeparatedRealMesh'] is True
+          assert x['referenceFeatureSculpt']['lipSizeDefaultRelativeToV19Maximum']==.68
+          assert x['referenceFeatureSculpt']['lipSizeFormerV19Maximum']==1.0
+          assert x['referenceFeatureSculpt']['lipSizeSliderEnabled'] is False
+          assert x['referenceFeatureSculpt']['mouthWidthReducedRealMesh'] is True
+          assert x['referenceFeatureSculpt']['mouthWidthDefaultScale']==.82
+          assert len(obj['images'])==4 and 'normalTexture' in obj['materials'][0]
+          assert len(obj['animations'])==2 and len(obj['meshes'][0]['primitives'][0]['targets'])==11
+          assert obj['meshes'][0]['extras']['referenceMakeup']['skinPBR'] is True
+          assert len(obj['meshes'])==11
+          assert obj['meshes'][0]['extras']['facialExpressionRig']['animatedMeshes']==9
+          assert 'V121_UPPER_EYELINER' in [m['name'] for m in obj['meshes']]
+          assert obj['meshes'][0]['extras']['naturalFoldCleanup']['removedLegacyBrowLidBand'] is True
+          assert len(obj['meshes'][0]['extras']['referenceFeatureSculpt']['lipVermilionVerticesAdjusted'])>30
+          # The legacy sculpt coefficient is not the final surface depth.
+          # Validate the actual packaged GLB with the same ray-based QA as CI.
+          import runpy
+          qa=runpy.run_path('qa/face-v121-v21-lip-philtrum-geometry.test.py')
+          public_model=pathlib.Path('pages-dist/assets/generated/neutral-face-v121.glb')
+          _,attrs,indices=qa['read'](public_model)
+          relief=qa['channel_sections'](attrs['POSITION'],indices)
+          assert min(relief)>.0002 and max(relief)<.0035, ('Invalid real philtrum depth',relief)
+          assert public_model.read_bytes()==pathlib.Path('assets/generated/neutral-face-v121.glb').read_bytes(), 'Published GLB differs from tested GLB'
+          print('PASS actual packaged philtrum cross sections (m):',relief)
+          assert obj['meshes'][0]['extras']['referenceFeatureSculpt']['philtrumNoOvalPit'] is True
+          assert obj['meshes'][0]['extras']['eyeConstruction']['irisAndPupilSeparateMeshes'] is False
+          print('PASS baked v121 bald PBR skin:',len(blob),'bytes')
+          PY
+      # Preview is deliberately isolated from the production v121 model.
+      # It is built from the WIP PR branch only during Pages packaging.
+      - name: Check out unmerged v121 rebuild for isolated review
+        if: steps.scope.outputs.studio != 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: fix/v121-rebuild-neck-bust-lips-20261123
+          path: _preview_v121_source
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            face-neutral-v121.html
+            face-v121-parametric-sliders.js
+            face-v121-expression-player.js
+            face-v121-makeup-presets.js
+          sparse-checkout-cone-mode: false
+      - name: Bake and stage unmerged female v121 3D model review page
+        if: steps.scope.outputs.studio != 'true'
+        working-directory: _preview_v121_source
+        run: |
+          mkdir -p assets/generated
+          cp ../assets/generated/neutral-face-v120.glb assets/generated/neutral-face-v120.glb
+          python3 scripts/build-neutral-face-v121.py --out assets/generated/neutral-face-v121.glb
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, struct, subprocess, shutil
+          source = Path('.')
+          output = Path('../pages-dist/preview/face-v121-wip')
+          (output / 'assets/generated').mkdir(parents=True, exist_ok=True)
+          for name in ['face-v121-parametric-sliders.js',
+                       'face-v121-expression-player.js',
+                       'face-v121-makeup-presets.js']:
+              shutil.copy2(source / name, output / name)
+          model = source / 'assets/generated/neutral-face-v121.glb'
+          blob = model.read_bytes()
+          assert blob[:4] == b'glTF' and len(blob) > 800000, 'WIP model missing'
+          size = struct.unpack_from('<I', blob, 12)[0]
+          gltf = json.loads(blob[20:20 + size])
+          assert gltf['meshes'][0]['extras']['version'] == 121
+          assert gltf['meshes'][0]['primitives'][0]['attributes']['POSITION'] >= 0
+          shutil.copy2(model, output / 'assets/generated/neutral-face-v121.glb')
+          page = (source / 'face-neutral-v121.html').read_text(encoding='utf-8')
+          page = page.replace('<title>', '<title>【作業中 PR #1114】', 1)
+          page = page.replace('</h1>', '【未完成・PR #1114】</h1>', 1)
+          page = page.replace('<nav>', '<nav><a href="../../face-neutral-v121.html">公開版 v121 に戻る</a> ｜ ', 1)
+          for filename in ['face-neutral-v120.html', 'face-mesh-studio.html', 'hair-asset-studio.html']:
+              page = page.replace('./' + filename, '../../' + filename)
+          page = page.replace('</head>', '<meta name="robots" content="noindex"></head>', 1)
+          page = page.replace('<div class="panel">', '<div class="notice">これは未マージの顔再構築モデルです。外観QA不合格・作業中。本番の顔モデルは変更していません。</div><div class="panel">', 1)
+          (output / 'index.html').write_text(page, encoding='utf-8')
+          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          (output / 'build.json').write_text(json.dumps({'source_pr': 1114, 'source_sha': sha,
+              'status': 'wip_visual_review_not_approved',
+              'model_path': 'assets/generated/neutral-face-v121.glb'}, indent=2) + '\n', encoding='utf-8')
+          assert (output / 'index.html').is_file()
+          print('WIP face model preview packaged at preview/face-v121-wip/ from', sha, 'GLB bytes:', len(blob))
+          PY
+      - name: Validate batch center and PR preview are shipped in the same Pages artifact
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_13
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: |
+          node --test qa/pages-batch-center-live-parity.test.mjs
+          node --test qa/batch-main-pages-parity.test.mjs
+      - name: Verify published world map contains the 12 named regions (no stale lock overlay)
+        if: steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=pages-dist/world-map.html
+          test -s "${file}"
+          grep -Fq '12地域共通マップ' "${file}"
+          grep -Fq 'TERRITORIES.map(t=>' "${file}"
+          if grep -Fq '[data-stage-pin]' "${file}"; then
+            echo '::error::Old numeric stage-pin overlay was copied into the Pages archive'
+            exit 1
+          fi
+          echo "PASS: release archive contains the refreshed 12-region map"
+      - name: Require same latest provisional artwork in game, chapter review and deployed release
+        if: steps.scope.outputs.studio != 'true'
+        id: qa_14
+        # Owner permits deployment despite QA failure; leave the outcome visible.
+        continue-on-error: true
+        run: node qa/pages-story-live-parity.test.mjs
+      - name: Record tolerated quality-test failures before publishing
+        if: always() && steps.scope.outputs.studio != 'true'
+        env:
+          QA_0: ${{ steps.qa_0.outcome }}
+          QA_1: ${{ steps.qa_1.outcome }}
+          QA_2: ${{ steps.qa_2.outcome }}
+          QA_3: ${{ steps.qa_3.outcome }}
+          QA_4: ${{ steps.qa_4.outcome }}
+          QA_5: ${{ steps.qa_5.outcome }}
+          QA_6: ${{ steps.qa_6.outcome }}
+          QA_7: ${{ steps.qa_7.outcome }}
+          QA_8: ${{ steps.qa_8.outcome }}
+          QA_9: ${{ steps.qa_9.outcome }}
+          QA_10: ${{ steps.qa_10.outcome }}
+          QA_11: ${{ steps.qa_11.outcome }}
+          QA_12: ${{ steps.qa_12.outcome }}
+          QA_13: ${{ steps.qa_13.outcome }}
+          QA_14: ${{ steps.qa_14.outcome }}
+        shell: bash
+        run: |
+          count=0
+          for key in $(seq 0 14); do
+            value="QA_${key}"
+            result="${!value}"
+            if [ "${result}" = failure ]; then
+              echo "::warning::Optional quality test ${key} failed. Publishing under explicit owner permission."
+              echo "- Optional quality test ${key}: failed (publication permitted)" >> "${GITHUB_STEP_SUMMARY}"
+              count=$((count+1))
+            fi
+          done
+          echo "Optional QA failures: ${count}. Integrity check, build and deployment remain mandatory." >> "${GITHUB_STEP_SUMMARY}"
+      # GitHub Pages can leave the deployment lock active even after the
+      # original deploy-pages job times out. Release the known orphan from
+      # the 2026-11-10 09:53 UTC attempt before creating a new deployment.
+      - name: Release stale Pages deployment lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Clear known timed-out backend jobs before uploading this release.
+          # These IDs are commit-scoped Pages deployment IDs, not Actions run IDs.
+          for stale in \
+            c094e70554f6e601655657887bef1fcc6b9470d5 \
+            49de908d6bc6197e8334b9d0ec2dfab8b6c88e18 \
+            77f657a0972e2af5087fb048f9d202b2721c407a; do
+          endpoint="repos/${GITHUB_REPOSITORY}/pages/deployments/${stale}"
+          echo "Checking previous Pages deployment ${stale}"
+          if state=$(gh api "${endpoint}" --jq '.status' 2>/tmp/pages-status-error); then
+            echo "Pages deployment state: ${state}"
+            case "${state}" in
+              succeed|failed|cancelled|canceled|deployment_cancelled|deployment_succeeded|deployment_failed)
+                echo "Previous Pages deployment is already terminal"
+                ;;
+              *)
+                if gh api -X POST "${endpoint}/cancel"; then
+                  echo "Stale Pages deployment cancelled"
+                else
+                  echo "::warning::Pages cancellation API refused; deployment may still be locked"
+                fi
+                ;;
+            esac
+          else
+            echo "::warning::Could not read stale Pages status; checking whether cancellation is possible"
+            if gh api -X POST "${endpoint}/cancel"; then
+              echo "Stale Pages deployment cancelled"
+            else
+              echo "::warning::Pages cancellation unavailable (status read/cancel both failed)"
+            fi
+          fi
+          done
+      # Isolated review only: do not overwrite live models or game source.
+      - uses: actions/download-artifact@v4
+        if: steps.scope.outputs.studio != 'true'
+        with:
+          pattern: r53-hero-master-head-commander-*
+          run-id: 45762954201
+          github-token: ${{ github.token }}
+          path: /tmp/r53hero/new
+      - uses: actions/download-artifact@v4
+        if: steps.scope.outputs.studio != 'true'
+        with:
+          pattern: r53-hero-master-head-commander-*
+          run-id: 45759294848
+          github-token: ${{ github.token }}
+          path: /tmp/r53hero/previous
+      - uses: actions/download-artifact@v4
+        if: steps.scope.outputs.studio != 'true'
+        with:
+          pattern: r53-hero-anatomy-commander-*
+          run-id: 45746728837
+          github-token: ${{ github.token }}
+          path: /tmp/r53hero/old
+      - name: Stage actual hero comparison renders and isolated mobile 3D viewer
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          python3 scripts/r53-hero-online-pack.py /tmp/r53hero pages-dist/preview/r53-hero
+          npm install --prefix /tmp/r53hero-deps --no-save --package-lock=false three@0.180.0
+          mkdir -p pages-dist/preview/r53-hero/vendor/three
+          cp -r /tmp/r53hero-deps/node_modules/three/build /tmp/r53hero-deps/node_modules/three/examples pages-dist/preview/r53-hero/vendor/three/
+          cp /tmp/r53hero-deps/node_modules/three/LICENSE pages-dist/preview/r53-hero/vendor/three/
+          python3 -m http.server 8768 --bind 127.0.0.1 --directory pages-dist >/tmp/r53hero-http.log 2>&1 &
+          node qa/r53-hero-online.cjs
+      - uses: actions/configure-pages@v6
+      # A re-run must not upload a second artifact with the same name.
+      # Use a different name for each run attempt, not only each run ID.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pages-dist
+          include-hidden-files: true
+          retention-days: 14
+      # Pages artifact metadata can lag immediately after a successful
+      # upload, so deploy-pages@v5 may see zero files. A retry of the
+      # SAME run creates duplicate github-pages artifacts and fails too.
+      # Verify exactly one visible artifact before requesting a deployment.
+      - name: Wait for the Pages upload to become visible in Actions API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq "[.artifacts[] | select(.name == \"${PAGES_ARTIFACT_NAME}\")] | length" 2>/dev/null || echo 0)
+            echo "Attempt ${attempt}: visible Pages artifacts = ${count}"
+            if [[ "${count}" == "1" ]]; then
+              sleep 10
+              exit 0
+            fi
+            if [[ "${count}" != "0" ]]; then
+              echo "::error::Expected exactly one Pages artifact in a fresh workflow run"
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact not visible after upload; aborting deploy safely"
+          exit 1
+      # Serialized releases may trail active editing, but must never roll back
+      # a successful release or publish a commit outside main's history.
+      - name: Publish source in order without starving active development
+        id: latest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          newest=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')
+          relation=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...${newest}" --jq '.status')
+          case "${relation}" in
+            ahead|identical) ;;
+            *)
+              echo "publish=false" >> "${GITHUB_OUTPUT}"
+              echo "::notice::Skipping source outside current main history"
+              exit 0 ;;
+          esac
+          previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/publish-pages.yml/runs?status=success&branch=main&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          if [[ -n "${previous}" && "${previous}" != "${GITHUB_SHA}" ]]; then
+            order=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${previous}...${GITHUB_SHA}" --jq '.status')
+            case "${order}" in
+              ahead|identical) ;;
+              *)
+                echo "publish=false" >> "${GITHUB_OUTPUT}"
+                echo "::notice::Skipping source older than the last successful release"
+                exit 0 ;;
+            esac
+          fi
+          echo "publish=true" >> "${GITHUB_OUTPUT}"
+      - id: deployment
+        if: steps.latest.outputs.publish == 'true'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify public P54 registry exact bytes
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.registry == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://yamadayoshitaka.github.io/hai-gin-rpg/face-reconstruction-scheme.html'
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --connect-timeout 8 --max-time 20 -H 'Cache-Control: no-cache' "$url?verify=$GITHUB_SHA-$attempt" -o /tmp/p54-registry-live.html && cmp -s /tmp/p54-registry-live.html pages-dist/face-reconstruction-scheme.html; then
+              echo 'PASS public P54 registry exact bytes'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::P54 registry not verified on public Pages'
+          exit 1
+      - name: Verify live v121 v25 GLB and HTML match the packaged build
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://yamadayoshitaka.github.io/hai-gin-rpg"
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --connect-timeout 8 --max-time 25 -H 'Cache-Control: no-cache' "$root/face-neutral-v121.html?verify=${GITHUB_SHA:0:12}-$attempt" -o /tmp/v121-public.html &&
+               curl -fsSL --connect-timeout 8 --max-time 60 -H 'Cache-Control: no-cache' "$root/assets/generated/neutral-face-v121.glb?v=121-reference-anatomy-v28-20261124&verify=${GITHUB_SHA:0:12}-$attempt" -o /tmp/v121-public.glb &&
+               grep -Fq '121-reference-anatomy-v28-20261124' /tmp/v121-public.html &&
+               cmp -s /tmp/v121-public.glb pages-dist/assets/generated/neutral-face-v121.glb; then
+              sha256sum /tmp/v121-public.glb
+              echo 'PASS: live v28 face HTML and byte-identical tested GLB'
+              exit 0
+            fi
+            echo "::notice::Live v28 model not yet current (attempt $attempt/18)"
+            sleep 5
+          done
+          echo '::error::Live v28 face does not match the packaged model'
+          exit 1
+
+      - name: Verify public Pages actually serves the refreshed world map
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A successful Actions deployment is insufficient if a prior asset
+          # remains visible through the CDN. Use a unique URL per attempt.
+          for attempt in $(seq 1 18); do
+            url="https://yamadayoshitaka.github.io/hai-gin-rpg/world-map.html?verify=${GITHUB_SHA:0:12}-${attempt}"
+            if curl -fsSL --connect-timeout 8 --max-time 18 \
+              -H 'Cache-Control: no-cache' "${url}" -o /tmp/world-map-public.html; then
+              if grep -Fq '12地域共通マップ' /tmp/world-map-public.html &&
+                 grep -Fq 'TERRITORIES.map(t=>' /tmp/world-map-public.html &&
+                 ! grep -Fq '[data-stage-pin]' /tmp/world-map-public.html; then
+                echo "PASS: public GitHub Pages is serving the latest 12-region map"
+                exit 0
+              fi
+            fi
+            echo "::notice::Pages not yet serving refreshed 12-region map (attempt ${attempt}/18)"
+            sleep 5
+          done
+          echo '::error::Deployment completed but live Pages still served an old map'
+          exit 1
+
+      - name: Verify publicly served tactical page has the latest camera controls
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            url="https://yamadayoshitaka.github.io/hai-gin-rpg/tactics-wireframe.html?verify=${GITHUB_SHA:0:12}-${attempt}"
+            if curl -fsSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' "${url}" -o /tmp/tactics-public.html; then
+              if grep -Fq "name=\"hai-gin-pages-sha\" content=\"${GITHUB_SHA}\"" /tmp/tactics-public.html &&
+                 grep -Fq 'id="battleTeamCameraSwitches"' /tmp/tactics-public.html &&
+                 grep -Fq 'id="overviewCameraChoices"' /tmp/tactics-public.html; then
+                echo "PASS: public tactical battle page has this commit and both camera controls"
+                exit 0
+              fi
+            fi
+            echo "::notice::Battle page still stale (attempt ${attempt}/18)"
+            sleep 5
+          done
+          echo '::error::Public battle page is stale or missing perspective controls'
+          exit 1
+
+      - name: Verify public batch center and PR preview are the latest deployment (HTTP 403 guard)
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            batch_url="https://yamadayoshitaka.github.io/hai-gin-rpg/batch-monitor.html?verify=${GITHUB_SHA:0:12}-${attempt}"
+            preview_url="https://yamadayoshitaka.github.io/hai-gin-rpg/batch-pr-preview.html?verify=${GITHUB_SHA:0:12}-${attempt}"
+            batch_status=$(curl -sSL -o /tmp/batch-public.html -w '%{http_code}' --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' "${batch_url}" || true)
+            preview_status=$(curl -sSL -o /tmp/batch-pr-public.html -w '%{http_code}' --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' "${preview_url}" || true)
+            if [[ "${batch_status}" == 200 && "${preview_status}" == 200 ]] &&
+              grep -Fq "name=\"hai-gin-pages-sha\" content=\"${GITHUB_SHA}\"" /tmp/batch-public.html &&
+              grep -Fq "name=\"hai-gin-pages-sha\" content=\"${GITHUB_SHA}\"" /tmp/batch-pr-public.html &&
+              grep -Fq '<title>灰銀｜統合バッチセンター</title>' /tmp/batch-public.html &&
+              grep -Fq 'id="groups"' /tmp/batch-public.html &&
+              grep -Fq '自動処理を一括停止中' /tmp/batch-public.html &&
+              grep -Fq 'getPrOnDemand(' /tmp/batch-pr-public.html; then
+              echo "PASS: public batch and PR comparison pages both serve exact source SHA ${GITHUB_SHA}"
+              exit 0
+            fi
+            echo "::warning::Batch UI Pages not ready: batch HTTP ${batch_status}, PR HTTP ${preview_status} (attempt ${attempt}/18)"
+            sleep 5
+          done
+          echo '::error::Deployed Pages did not serve the current maintenance center/PR preview for this SHA.'
+          exit 1
+
+      - name: Confirm v119 dual-gender face is public alongside v116 gestures and v117 baseline
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            url="https://yamadayoshitaka.github.io/hai-gin-rpg/face-mesh-studio.html?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            js="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-expression-animation-v48.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            topology="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-muscle-topology-v95.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            local_retopo="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-v106-local-retopo.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            v107="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-v107-natural-smile.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            initial_v110="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-initial-preview-v110.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            v117_sculpt="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-v117-reference-portrait-mesh.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            v119_sculpt="https://yamadayoshitaka.github.io/hai-gin-rpg/src/face-v119-portrait-contours.js?face_verify=${GITHUB_SHA:0:12}-${attempt}"
+            html_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-studio.html -w '%{http_code}' "${url}" || true)
+            js_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-expression.js -w '%{http_code}' "${js}" || true)
+            topology_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-topology.js -w '%{http_code}' "${topology}" || true)
+            local_retopo_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-v106-retopo.js -w '%{http_code}' "${local_retopo}" || true)
+            v107_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-v107.js -w '%{http_code}' "${v107}" || true)
+            initial_v110_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-v110-initial.js -w '%{http_code}' "${initial_v110}" || true)
+            v117_sculpt_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-v117-sculpt.js -w '%{http_code}' "${v117_sculpt}" || true)
+            v119_sculpt_code=$(curl -sSL --connect-timeout 8 --max-time 18 -H 'Cache-Control: no-cache' -o /tmp/public-face-v119-sculpt.js -w '%{http_code}' "${v119_sculpt}" || true)
+            if [[ "${html_code}" == 200 && "${js_code}" == 200 && "${topology_code}" == 200 && "${local_retopo_code}" == 200 && "${v107_code}" == 200 && "${initial_v110_code}" == 200 && "${v117_sculpt_code}" == 200 && "${v119_sculpt_code}" == 200 ]] &&
+               grep -Fq "name=\"hai-gin-pages-sha\" content=\"${GITHUB_SHA}\"" /tmp/public-face-studio.html &&
+               grep -Fq '顔品質 v119' /tmp/public-face-studio.html &&
+               grep -Fq 'v119-portrait-contours' /tmp/public-face-studio.html &&
+               grep -Fq 'portraitV119' /tmp/public-face-studio.html &&
+               grep -Fq 'enableV119PortraitContours:portraitV119' /tmp/public-face-studio.html &&
+               grep -Fq 'sculptV119PortraitContours' /tmp/public-face-v119-sculpt.js &&
+               grep -Fq "['female','male'].includes(gender)" /tmp/public-face-v119-sculpt.js &&
+               grep -Fq 'referencePortraitV117' /tmp/public-face-studio.html &&
+               grep -Fq 'enableV117ReferencePortrait:referencePortraitV117' /tmp/public-face-studio.html &&
+               grep -Fq 'sculptV117ReferencePortrait' /tmp/public-face-v117-sculpt.js &&
+               grep -Fq 'v114-natural-realistic-eyes' /tmp/public-face-studio.html &&
+               grep -Fq 'v=20261123-v115-eye-liner-lashes' /tmp/public-face-studio.html &&
+               grep -Fq 'v97BuildSignature' /tmp/public-face-expression.js &&
+               grep -Fq 'fitTopologyNasalSideProfile' /tmp/public-face-topology.js &&
+               grep -Fq 'refineV106CheekMouthTopology' /tmp/public-face-v106-retopo.js &&
+               grep -Fq 'v110DensityProfile' /tmp/public-face-v106-retopo.js &&
+               grep -Fq 'v111CheekSurface' /tmp/public-face-v106-retopo.js &&
+               grep -Fq "dataset.faceMeshReady='v119'" /tmp/public-face-studio.html &&
+               grep -Fq 'experimentalCheekRetopo' /tmp/public-face-studio.html &&
+               grep -Fq "enableV106LocalRetopo:g==='female'&&experimentalCheekRetopo" /tmp/public-face-studio.html &&
+               grep -Fq 'v113NativeNormalGeometry' /tmp/public-face-studio.html &&
+               grep -Fq 'eyeQualityProbe' /tmp/public-face-studio.html &&
+               grep -Fq 'v115UpperLashRootError' /tmp/public-face-studio.html &&
+               grep -Fq 'orbit.enablePan=true' /tmp/public-face-studio.html &&
+               grep -Fq 'orbit.touches.TWO=THREE.TOUCH.DOLLY_PAN' /tmp/public-face-studio.html &&
+               grep -Fq 'faceTouchHint' /tmp/public-face-studio.html &&
+               grep -Fq 'v115-eye-liner-lashes' /tmp/public-face-studio.html &&
+               grep -Fq 'migrateV114UneditedAutoSavedEyes' /tmp/public-face-studio.html &&
+               grep -Fq 'v114-natural-realistic-eyes' /tmp/public-face-studio.html &&
+               grep -Fq 'V112_SKIN_WIRE_OVERLAY' /tmp/public-face-studio.html &&
+               grep -Fq 'wireOverlayGeometryMatches' /tmp/public-face-studio.html &&
+               grep -Fq 'v110InitialFemaleFaceState' /tmp/public-face-v110-initial.js &&
+               grep -Fq 'v=110-approved-normal-mesh' /tmp/public-face-studio.html &&
+               grep -Fq 'root-contact-v109' /tmp/public-face-studio.html &&
+               grep -Fq 'id="studioTechnicalDetails"' /tmp/public-face-studio.html &&
+               grep -Fq 'id="faceViewerStatus"' /tmp/public-face-studio.html &&
+               grep -Fq '品質・生成ログを表示' /tmp/public-face-studio.html &&
+               grep -Fq 'v107NeutralCheekDepth' /tmp/public-face-v107.js &&
+               grep -Fq 'v107BuildSignature' /tmp/public-face-expression.js; then
+              echo "PASS: public v119 dual-gender portrait and v117 baseline, v116 controls, v115 eye rig (${GITHUB_SHA})"
+              exit 0
+            fi
+            echo "::warning::Face v119 verification failed: HTML ${html_code} JS ${js_code} topology ${topology_code} retopo ${local_retopo_code} v119 ${v119_sculpt_code} (attempt ${attempt}/18)"
+            sleep 5
+          done
+          echo '::error::Pages did not pass v119 face release verification. Check current HTML version, JS modules and Pages source SHA.'
+          exit 1
+
+      - name: Verify publicly accessible R53 hero review and exact image bytes
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://yamadayoshitaka.github.io/hai-gin-rpg/preview/r53-hero"
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 30 "$root/index.html?verify=$GITHUB_SHA-$attempt" -o /tmp/r53-review.html &&
+               grep -Fq 'R53 主人公｜新旧顔比較' /tmp/r53-review.html &&
+               curl -fsSL --max-time 45 "$root/assets/commander-female/master_front.png?verify=$GITHUB_SHA-$attempt" -o /tmp/r53-review.png &&
+               cmp -s /tmp/r53-review.png pages-dist/preview/r53-hero/assets/commander-female/master_front.png; then
+              echo 'PASS public R53 hero image preview'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::R53 preview not verified on public CDN'
+          exit 1
+
+      - name: Verify public GLB viewer exact bytes and versioned fallback
+        if: steps.latest.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://yamadayoshitaka.github.io/hai-gin-rpg"
+          version=$(grep -oE 'GLB専用モデルビューア v[0-9.]+' glb-viewer.html | head -1 | awk '{print $NF}')
+          test -n "$version"
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --connect-timeout 8 --max-time 20 -H 'Cache-Control: no-cache' "$root/glb-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/glb-viewer-live.html &&
+               curl -fsSL --connect-timeout 8 --max-time 20 -H 'Cache-Control: no-cache' "$root/glb-viewer-$version.html?verify=$GITHUB_SHA-$attempt" -o /tmp/glb-viewer-versioned-live.html &&
+               cmp -s /tmp/glb-viewer-live.html pages-dist/glb-viewer.html &&
+               cmp -s /tmp/glb-viewer-versioned-live.html pages-dist/glb-viewer.html; then
+              echo "PASS public GLB viewer $version matches packaged HTML: $GITHUB_SHA"
+              exit 0
+            fi
+            echo "::notice::GLB viewer public bytes not current (attempt $attempt/18)"
+            sleep 5
+          done
+          echo '::error::Public GLB viewer is not byte-identical to the tested release'
+          exit 1
+
+      - name: Verify public standalone face viewer exact bytes
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.viewer == 'true'
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/p175-viewer-live.html && cmp -s /tmp/p175-viewer-live.html pages-dist/face-regression-viewer.html; then
+              echo "PASS public standalone face viewer v1.4"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - name: Verify live P10 face module bytes
+        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.face == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://yamadayoshitaka.github.io/hai-gin-rpg"
+          for attempt in $(seq 1 18); do
+            ok=true
+            for p in src/hero-master-v781.js src/garan-facial-groom-v7916.js src/male-layered-hair-v7913.js; do
+              if ! curl -fsSL --max-time 20 "$root/$p?verify=$GITHUB_SHA-$attempt" -o /tmp/p10-live.js || ! cmp -s /tmp/p10-live.js "pages-dist/$p"; then ok=false; break; fi
+            done
+            if [[ "$ok" == true ]]; then echo "PASS live P10 face module bytes"; exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Verify public full-body action studio and viewer navigation
+        if: steps.latest.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://yamadayoshitaka.github.io/hai-gin-rpg"
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 20 "$root/body-action-studio.html?verify=$GITHUB_SHA-$attempt" -o /tmp/body-action-public.html &&
+               cmp -s /tmp/body-action-public.html pages-dist/body-action-studio.html &&
+               curl -fsSL --max-time 20 "$root/glb-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/action-viewer-public.html &&
+               cmp -s /tmp/action-viewer-public.html pages-dist/glb-viewer.html &&
+               grep -Fq "release=${GITHUB_SHA:0:12}" /tmp/action-viewer-public.html &&
+               curl -fsSL --max-time 20 "$root/face-regression-viewer.html?verify=$GITHUB_SHA-$attempt" -o /tmp/regression-viewer-public.html &&
+               cmp -s /tmp/regression-viewer-public.html pages-dist/face-regression-viewer.html &&
+               curl -fsSL --max-time 20 "$root/equipment-studio.html?verify=$GITHUB_SHA-$attempt" -o /tmp/equipment-studio-public.html &&
+               cmp -s /tmp/equipment-studio-public.html pages-dist/equipment-studio.html &&
+               curl -fsSL --max-time 20 "$root/assets/equipment-studio/steel_sword.glb?verify=$GITHUB_SHA-$attempt" -o /tmp/equipment-sword-public.glb &&
+               cmp -s /tmp/equipment-sword-public.glb pages-dist/assets/equipment-studio/steel_sword.glb; then
+              echo 'PASS public full-body action studio and viewer navigation'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Full-body action studio publication not verified'
+          exit 1
+ /tmp/pages-changed-paths; then fast=false; fi
+              # The paired authoring-offload migration updates both full
+              # and delta assemblers. Other assembly changes still rebuild.
+              if grep -Fxq 'scripts/prepare-pages-site.py' /tmp/pages-changed-paths && ! git log -1 --format=%s | grep -Fq '[pages-authoring-offload]'; then fast=false; fi
               if [[ "$fast" == true ]]; then
                 artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous_run/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages-")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
                 if [[ -z "$artifact" ]]; then
