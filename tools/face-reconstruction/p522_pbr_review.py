@@ -1,0 +1,37 @@
+"""Render actual PBR material and exported normals from the review GLB in Cycles CPU."""
+import bpy,math,json,os
+from pathlib import Path
+from mathutils import Vector
+from PIL import Image,ImageDraw
+O=Path("work/p522")
+bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+# Check the static original, not only the decimated animation copy.
+bpy.ops.import_scene.gltf(filepath=str(O/"P522_head_hair_assy.glb"))
+scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=8
+scene.cycles.use_denoising=False
+scene.render.resolution_x=320;scene.render.resolution_y=320;scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="PNG";scene.render.film_transparent=False
+scene.world.use_nodes=True;bg=scene.world.node_tree.nodes.get("Background");bg.inputs[0].default_value=(.24,.24,.24,1);bg.inputs[1].default_value=.5
+meshes=[q for q in scene.objects if q.type=="MESH"];assert meshes
+points=[q.matrix_world@Vector(c) for q in meshes for c in q.bound_box]
+lo=Vector(tuple(min(p[i] for p in points) for i in range(3)));hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
+center=(lo+hi)*.5;size=max(hi-lo)
+camdata=bpy.data.cameras.new("P522_camera");cam=bpy.data.objects.new("P522_camera",camdata);scene.collection.objects.link(cam);scene.camera=cam;camdata.type="ORTHO";camdata.ortho_scale=size*1.18
+def light(name,position,power,diameter):
+    data=bpy.data.lights.new(name,"AREA");data.energy=power;data.shape="DISK";data.size=diameter
+    ob=bpy.data.objects.new(name,data);scene.collection.objects.link(ob);ob.location=center+Vector(position)*size;ob.rotation_euler=(center-ob.location).to_track_quat("-Z","Y").to_euler();return ob
+key=light("key",(-1.4,-2,1.6),180*size*size,1.2*size)
+fill=light("fill",(1.5,-1,.4),65*size*size,1.7*size)
+rim=light("rim",(0,2,1.3),120*size*size,1.1*size)
+out=Image.new("RGB",(4*320,2*350),(25,30,38));dr=ImageDraw.Draw(out);renders=[]
+for i,(name,d) in enumerate([("front",(0,-1,0)),("right",(1,0,0)),("rear",(0,1,0)),("left",(-1,0,0)),("rear oblique",(1,1,.15)),("forehead",(0,-1,.35)),("underside",(0,-1,-.65)),("crown",(0,1,.65))]):
+    dv=Vector(d).normalized();cam.location=center+dv*size*3;cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+    # Camera-relative grazing key highlights cut ridges on every side.
+    side=dv.cross(Vector((0,0,1))).normalized()
+    key.location=center+(dv*1.8+side*.9+Vector((0,0,1))*1.5)*size
+    key.rotation_euler=(center-key.location).to_track_quat("-Z","Y").to_euler()
+    path=O/("pbr_%02d.png"%i);scene.render.filepath=str(path.resolve());bpy.ops.render.render(write_still=True)
+    im=Image.open(path).convert("RGB");x=i%4*320;y=i//4*350;out.paste(im,(x,y+30));dr.text((x+5,y+7),name+" | PBR",fill="white");renders.append(name)
+out.save(O/"P522_pbr_lighting_review.jpg",quality=94)
+(O/"P522_pbr_audit.json").write_text(json.dumps({"engine":"Cycles CPU","samples":8,"views":renders,"actual_static_glb":True,"visual_approved":False},indent=2))
+print("P522_PBR_COMPLETE",flush=True)

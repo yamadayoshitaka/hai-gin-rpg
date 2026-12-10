@@ -1,0 +1,192 @@
+name: P522 common hair curvature, root and PBR lighting review
+on:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p522-hair-intake.yml'
+      - 'tools/face-reconstruction/p522_*.py'
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        default: lucia
+        required: true
+      request_only:
+        description: Generate image request and stop before modeling
+        type: boolean
+        default: false
+      review_only:
+        description: Explicitly allow incomplete or undersized source for diagnostic carving
+        type: boolean
+        default: false
+      head_run:
+        description: Approved head workflow run ID
+        default: '48489153856'
+        required: true
+      head_artifact:
+        description: Approved head artifact name
+        default: p516-head-assy-review
+        required: true
+      head_glb:
+        description: Approved normalized head GLB basename
+        default: P516_head_assy.glb
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  carve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      HEAD_RUN: ${{ inputs.head_run || '48489153856' }}
+      HEAD_GLB_NAME: ${{ inputs.head_glb || 'P516_head_assy.glb' }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Character independent image request and registration gate
+        env:
+          REVIEW_ONLY: ${{ github.event_name == 'push' || inputs.review_only }}
+        run: |
+          set -o pipefail
+          mkdir -p work/p522
+          echo 'P522 preflight started; no GLB until all required checks complete' > work/p522/status.txt
+          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p522_carve.py tools/face-reconstruction/p522_motion.py tools/face-reconstruction/p522_face_motion.py 2>&1 | tee work/p522/preflight.log
+          python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p522_carve.py tools/face-reconstruction/p522_motion.py tools/face-reconstruction/p522_face_motion.py
+          python tools/face-reconstruction/p522_rounding_test.py 2>&1 | tee work/p522/rounding_test.log
+          python tools/face-reconstruction/p518_hair_intake.py request --character "$CHARACTER" --out work/p522/request
+          if [ '${{ inputs.request_only }}' = true ]; then exit 0; fi
+          if [ "$CHARACTER" != lucia ] && [ "$HEAD_RUN" = 48489153856 ]; then echo 'Select this character approved head, not Lucia'; exit 1; fi
+          extra=()
+          if [ "$REVIEW_ONLY" = true ]; then extra+=(--review-only); fi
+          python tools/face-reconstruction/p518_hair_intake.py register --character "$CHARACTER" --out work/p522/intake "${extra[@]}"
+      - uses: actions/download-artifact@v4
+        if: ${{ !inputs.request_only }}
+        with:
+          name: ${{ inputs.head_artifact || 'p516-head-assy-review' }}
+          path: work/p522-head
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.head_run || '48489153856' }}
+      - uses: ./.github/actions/setup-blender
+        if: ${{ !inputs.request_only }}
+      - name: Verify OpenCV in Blender
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          mkdir -p work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P522_RUNTIME_OK')" 2>&1 | tee work/p522/runtime.log
+      - name: Blender evaluated mesh sampling smoke test
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p522_collision_smoke.py 2>&1 | tee work/p522/collision_smoke.log
+      - name: Carve and round hair before continuous clean color projection
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p522_carve.py 2>&1 | tee work/p522/blender.log
+          test -s work/p522/P522_precarve_alignment.jpg
+          test -s work/p522/P522_head_cavity_dimensions.json
+          test -s work/p522/P522_hair_only.glb
+          test -s work/p522/P522_head_hair_assy.glb
+          test -s work/p522/P522_hair_clean_texture_check.jpg
+          test -s work/p522/P522_texture_audit.json
+          test -s work/p522/P522_hair_comparison.jpg
+          test -s work/p522/audit.json
+          test -s work/p522/P522_hair_clay_review.jpg
+          test -s work/p522/P522_root_source_audit.json
+          test -s work/p522/P522_normal_audit.json
+      - name: Separate actual hair regions and export skinned motion review
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p522_motion.py 2>&1 | tee work/p522/motion.log
+          test -s work/p522/P522_head_hair_motion.glb
+          test -s work/p522/P522_motion_audit.json
+      - name: Prepare registered expression and vowel reference PNGs
+        if: ${{ !inputs.request_only }}
+        run: |
+          python -m pip install 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p522/face_input
+      - name: Build expression morphs, mouth seam and recorded voice timing
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p522_face_motion.py 2>&1 | tee work/p522/face_motion.log
+          test -s work/p522/P522_full_face_motion.glb
+          test -s work/p522/P522_expression_audit.json
+          test -s work/p522/P522_speech_timeline.json
+      - name: Render real PBR lighting from the static assembly
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p522_pbr_review.py 2>&1 | tee work/p522/pbr.log
+          test -s work/p522/P522_pbr_lighting_review.jpg
+      - name: Record job outcome
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p work/p522
+          printf '%s\n' "$JOB_STATUS" > work/p522/job_status.txt
+      - name: Preserve diagnostics and exact source PNGs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p522-hair-carve-review
+          path: |
+            work/p522/*.jpg
+            work/p522/*.json
+            work/p522/*.log
+            work/p522/*.txt
+            work/p522/*.wav
+            work/p522/request/**
+          if-no-files-found: error
+          retention-days: 3
+      - name: Preserve individual assembled GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p522-head-hair-glb
+          path: work/p522/P522_head_hair_assy.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve individual hair GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p522-hair-only-glb
+          path: work/p522/P522_hair_only.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve individual motion assembly
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p522-head-hair-motion-glb
+          path: work/p522/P522_head_hair_motion.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve individual hair motion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p522-hair-motion-glb
+          path: work/p522/P522_hair_motion.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve full facial and hair motion GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p522-full-face-motion-glb
+          path: work/p522/P522_full_face_motion.glb
+          if-no-files-found: ignore
+          retention-days: 3
