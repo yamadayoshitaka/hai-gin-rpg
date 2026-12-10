@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {equipmentDamage,equipmentStats,ELEMENTS} from './equipment-studio-catalog.mjs?v=regent2';
-import {createBattleSimulation} from './arena-simulation-v76.mjs?v=7.9.1-parry';
+import {createBattleSimulation} from './arena-simulation-v76.mjs?v=7.9.2-regent-lod';
 import {createCrowdAudio} from './arena-crowd-audio.mjs?v=7.6.7';
 import {encounterSpecs,spawnFormation,usableItem,itemEffect,openingDialogue,dialogueMora,dialogueShape,nearestOpponent,contactGap,frameDistance} from './arena-encounter-v75.mjs?v=7.6.2';
 import {createHumanLODCache,fitFallenToGround,applyEnemyAppearance} from './arena-enemy-lod.js?v=7.7.3';
