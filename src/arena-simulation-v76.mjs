@@ -30,6 +30,8 @@ export function makeSimulation(stage,loadout=null){
  if(!s.cooldown&&s.skillWait<=0&&s.sp>=18){const down=soldiers.find(v=>v.team!==s.team&&v.hp>0&&v.knock>0&&v.invulnerable<=0&&distance(s,v)<1.85);if(down&&(s.id+s.strikes)%3!==0&&startAttack(s,5,down))continue}if(d<1.83&&!e.knock){
  // A guard has a finite duration. An available strike takes priority over an expired guard.
  if(s.guardUntil>elapsed){s.action='guard';continue}
+ const threat=e.attackTime>0&&1-e.attackTime/attackSpec(e).duration<.55&&e.attackTarget===s.id;
+ if(threat&&elapsed>=(s.guardAfter||0)&&(s.id+e.strikes+e.id)%4===0){s.guardUntil=elapsed+.24;s.guardAfter=elapsed+1.25;s.action='guard';continue}
  if(s.cooldown<=0){const crowded=soldiers.filter(v=>v.team!==s.team&&v.hp>0&&!v.knock&&distance(s,v)<2.1).length,kind=s.skillWait<=0&&s.strikes>=2?(crowded>=2&&s.sp>=30?4:s.sp>=22?3:-1):-1;
  if(kind>=0&&startAttack(s,kind,e))continue;
  const preferred=(s.id+s.strikes)%3;if(startAttack(s,preferred,e)||startAttack(s,0,e))continue}
