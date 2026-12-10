@@ -53,3 +53,49 @@ const freckle=Math.pow(Math.max(0,Math.sin(x*1190+y*650)*Math.sin(y*1000-x*480))
 const shade=1-strength*Math.min(.35,.18*forehead+.21*fold+.21*crow+.17*bag+.16*freckle);const red=c.getX(i),green=c.getY(i),blue=c.getZ(i);c.setXYZ(i,red*shade*(1-.045*strength),green*shade*(1-.015*strength),blue*shade*(1-.025*strength))}
 c.needsUpdate=true}
 export function neckTone(skin){const p=skin.geometry.attributes.position,c=skin.geometry.attributes.color;let n=0,r=0,g=0,b=0;if(c)for(let i=0;i<p.count;i++)if(Math.abs(p.getY(i)-FACE_CUT)<.007){r+=c.getX(i);g+=c.getY(i);b+=c.getZ(i);n++}return n?new T.Color(r/n,g/n,b/n):new T.Color(0xc9a08a)}
+
+// Shared canonical face-regression registry (not the legacy hero-master database).
+const registryBase='https://raw.githubusercontent.com/yamadayoshitaka/hai-gin-rpg/face-viewer-registry/';
+function validateRegistryParts(item,character){
+ if(item.parts===undefined)return;
+ if(!Array.isArray(item.parts)||!item.parts.length)throw Error('分割台帳形式不正');
+ const prefix='face-registry/models/'+character+'/review-parts/'+item.sha256+'/';
+ let sum=0;
+ for(const [i,p] of item.parts.entries()){
+   if(!p||p.path!==prefix+'part-'+String(i).padStart(4,'0')+'.bin'||!Number.isSafeInteger(p.bytes)||p.bytes<=0||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error('分割台帳形式不正');
+   sum+=p.bytes;
+   if(sum>item.bytes)throw Error('分割容量不一致');
+ }
+ if(sum!==item.bytes)throw Error('分割容量不一致');
+}
+async function fetchRegistryGLB(remote,alive=()=>true,progress=()=>{}){
+ if(!remote.parts){const r=await fetch(registryBase+remote.path,{cache:'no-store'});if(!r.ok)throw Error('GLB HTTP '+r.status);return await r.arrayBuffer();}
+ let merged;
+ try{merged=new Uint8Array(remote.bytes);}catch(e){throw Error('端末のメモリ不足: GLB '+(remote.bytes/1048576).toFixed(1)+' MiB');}
+ let offset=0;
+ for(const [i,part] of remote.parts.entries()){
+   if(!alive())throw Error('読み込み中断');
+   progress('分割GLB取得中 '+(i+1)+'/'+remote.parts.length);
+   const r=await fetch(registryBase+part.path,{cache:'no-store'});
+   if(!r.ok)throw Error('分割GLB HTTP '+r.status);
+   const b=await r.arrayBuffer();
+   if(b.byteLength!==part.bytes||await checksum(b)!==part.sha256)throw Error('分割GLB SHA-256/容量不一致 '+(i+1));
+   merged.set(new Uint8Array(b),offset);offset+=b.byteLength;
+ }
+ return merged.buffer;
+}
+
+function regressionCacheOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open('hai-gin-face-review-v11',1);r.onupgradeneeded=()=>r.result.createObjectStore('models');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function regressionCacheRead(id){const db=await regressionCacheOpen();try{return await new Promise((ok,no)=>{const r=db.transaction('models').objectStore('models').get(id);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)})}finally{db.close()}}
+async function checksum(buffer){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),v=>v.toString(16).padStart(2,'0')).join('')}
+function verifyRegressionGLB(buffer){const v=new DataView(buffer);if(buffer.byteLength<20||v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('GLB形式不正')}
+export async function readRegressionFace(character,{alive=()=>true,progress=()=>{}}={}){
+ if(!/^[a-z0-9-]+$/.test(character))throw Error('人物ID不正');let local=null,remote=null,problem='';
+ try{local=await regressionCacheRead(character)}catch(e){problem=e.message}
+ try{const r=await fetch(registryBase+'face-registry/manifest.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const item=(await r.json()).characters?.[character];if(item){if(item.path!=='face-registry/models/'+character+'/review.glb'||!/^P\d+$/.test(item.version)||!Number.isSafeInteger(item.bytes)||item.bytes<20||item.bytes>0xffffffff||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('台帳形式不正');validateRegistryParts(item,character);remote={...item,versionNumber:Number(item.version.slice(1))}}}catch(e){problem=e.message}
+ if(!alive())throw Error('読み込み中断');
+ let buffer,name,version,sha256,location;
+ if(local&&(!remote||local.version>=remote.versionNumber)){({buffer,name,version,sha256}=local);location='端末登録'}else if(remote){buffer=await fetchRegistryGLB(remote,alive,progress);name=remote.filename+' / '+remote.version;version=remote.versionNumber;sha256=remote.sha256;location='共有台帳';if(buffer.byteLength!==remote.bytes)throw Error('GLB容量不一致')}else throw Error('顔回帰ビューアに '+character+' の登録モデルがありません。'+problem);
+ verifyRegressionGLB(buffer);if(await checksum(buffer)!==sha256)throw Error('GLB SHA-256不一致');if(!alive())throw Error('読み込み中断');
+ return {buffer,name,version,sha256,location,blob:new Blob([buffer],{type:'model/gltf-binary'}),base:'',castId:character,preserveMaster:true,hairStyle:'original',source:'face-regression-viewer'};
+}
