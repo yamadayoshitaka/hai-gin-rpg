@@ -47,7 +47,7 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
  const rails=[];
  const cacheKey=mergeGeometries?JSON.stringify([s.x,s.z,s.innerRadius,s.outerRadius,s.steps,s.turns,s.rise,s.startAngle,s.clockwise,plan.floors]):null;
  const cached=cacheKey?SPIRAL_GEOMETRY_CACHE.get(cacheKey):null;
- const treadThickness=Math.min(.24,s.rise/s.steps*.80);
+ const treadThickness=Math.min(.36,s.rise/s.steps*1.02);
  if(!cached)for(const flight of plan.flights)for(const step of flight.steps){
   const sweep=step.endAngle-step.startAngle;
   const shape=new THREE.Shape();
@@ -79,7 +79,7 @@ export function renderSpiralStairBOM(THREE,parent,structure,{mergeGeometries=nul
  const treads=attach(geometries,treadMaterial,'spiral_treads',cached?.treads);
  const balusters=attach(rails,metal,'spiral_balusters',cached?.balusters);
  if(cacheKey&&!cached&&treads&&balusters)SPIRAL_GEOMETRY_CACHE.set(cacheKey,{treads,balusters});
- const pole=new THREE.Mesh(new THREE.CylinderGeometry(s.innerRadius*.85,s.innerRadius*.85,s.rise*(plan.floors-1)+.8,12),metal);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(s.innerRadius*1.01,s.innerRadius*1.01,s.rise*(plan.floors-1)+.8,12),metal);
  pole.name='spiral_center_post';pole.position.set(s.x,s.rise*(plan.floors-1)/2,s.z);pole.castShadow=true;group.add(pole);
  if(structure.cellSize<=1.05){const railPieces=[];for(const flight of plan.flights){const points=flight.steps.map(step=>new THREE.Vector3(s.x+s.outerRadius*Math.cos(step.middleAngle),step.top+(flight.fromFloor-1)*s.rise+.84,s.z+s.outerRadius*Math.sin(step.middleAngle)));if(points.length>2)railPieces.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),Math.max(24,points.length*2),.045,8,false))}if(railPieces.length){const joined=mergeGeometries?.(railPieces,false);if(joined){railPieces.forEach(g=>g.dispose());const rail=new THREE.Mesh(joined,metal);rail.name='spiral_continuous_handrail';rail.castShadow=true;group.add(rail)}else for(const g of railPieces)group.add(new THREE.Mesh(g,metal))}}group.userData.stairBOM=plan;
  return group;
@@ -108,7 +108,7 @@ export function createUpperFloorDecorationPlan(structure){
   const place=(name,material,ww,hh,dd,x,cy,z)=>{if(clear(x,z,ww,dd))add(name,material,ww,hh,dd,x,cy,z)};
   const scale=structure.cellSize<=1.05?.68:Math.max(.75,Math.min(1.45,Math.min(w,d)/23));
   const bench=(x,z)=>{
-   const t=scale;
+   const t=scale;if(!clear(x,z,2.25*t,.8*t))return;
    place('bench_seat','wood',2.25*t,.19*t,.67*t,x,y+.65*t,z);
    for(const sx of [-.75,.75])place('bench_leg','timber',.18*t,.64*t,.18*t,x+sx*t,y+.30*t,z);
    place('bench_back','wood',2.24*t,.79*t,.16*t,x,y+1.0*t,z-.32*t);
@@ -116,7 +116,7 @@ export function createUpperFloorDecorationPlan(structure){
     place('bench_carved_arm','wood',.18*t,.19*t,.62*t,x+side*1.04*t,y+.88*t,z);
   };
   const table=(x,z)=>{
-   const t=scale;
+   const t=scale;if(!clear(x,z,2.8*t,1.6*t))return;
    place('table_top','wood',2.8*t,.19*t,1.6*t,x,y+1.17*t,z);
    for(const sx of [-1,1])for(const sz of [-1,1])
     place('table_leg','timber',.2*t,1.14*t,.2*t,x+sx*1.06*t,y+.55*t,z+sz*.53*t);

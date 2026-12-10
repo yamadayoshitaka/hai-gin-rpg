@@ -1,12 +1,12 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createGroundDetail} from './arena-ground-detail.js?v=7.8.2-prebuilt';
-import {createArenaInteractions,addArenaChairs} from './arena-world-interactions.js?v=7.8.11';
+import {createArenaInteractions,addArenaChairs} from './arena-world-interactions.js?v=7.9.3';
 import {makeTerrainAtlas,terrainTint} from './arena-terrain-material.js?v=7.5.4';
 import {createCatalogBuildingStructure,createInteriorCollisionIndex} from './building-structure.js?v=7.7.3';
 import {buildFloorTravelRoute,buildRoofTravelRoute,roofAccessPlan} from './building-floor-navigation.js?v=7.7.3';
 import {STAGE_PRESETS,applyStageTerrain,stageIdentity,insideStage,selectStageBuildings,selectStageObjects,stageWaterway,stageBridgeRows,stageLandmarks} from './stage-library.js?v=world60-20261117';
-import {OBJECT_CATALOG,createCatalogObject} from './object-catalog.js?v=7.7.3';
+import {OBJECT_CATALOG,createCatalogObject} from './object-catalog.js?v=7.9.3';
 import {tileCanvas,makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena755';
 export const ARENA_STAGES=STAGE_PRESETS.filter(s=>['central-plains','deep-forest','border-town','fallen-ruins','white-pass','royal-castle'].includes(s.id));
 function gameTerrain(selectedStage){
