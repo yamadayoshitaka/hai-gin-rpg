@@ -415,8 +415,8 @@ export function renderCatalogBuildingStructure(THREE,root,structure,{mergeGeomet
   }
   // Bridge the last tread to the slab along the same radial arrival route; retain the rest of the stairwell.
   const s=structure.stair.stair,a=s.startAngle+(s.clockwise?-1:1)*s.turns*2*Math.PI,r=(s.innerRadius+s.outerRadius)/2,end=halfHole/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)))+.12,span=end-r+.12;
-  const landing=new THREE.Mesh(new THREE.BoxGeometry(span,.20,Math.min(.95,s.outerRadius-s.innerRadius)),floorMaterials?.[floor.index]??stone);
-  landing.position.set(s.x+Math.cos(a)*(r+end)/2,floor.baseY-.10,s.z+Math.sin(a)*(r+end)/2);landing.rotation.y=-a;landing.name='floor_'+floor.index+'_slab_landing';landing.castShadow=true;landing.receiveShadow=true;decks.add(landing);
+  const landingWidth=Math.max(.95,Math.min(2.8,(s.outerRadius-s.innerRadius)*.92));const landing=new THREE.Mesh(new THREE.BoxGeometry(span+.25,.20,landingWidth),floorMaterials?.[floor.index]??stone);
+  landing.position.set(s.x+Math.cos(a)*(r+end)/2,floor.baseY,s.z+Math.sin(a)*(r+end)/2);landing.rotation.y=-a;landing.name='floor_'+floor.index+'_slab_landing';landing.castShadow=true;landing.receiveShadow=true;decks.add(landing);
  }
  const furnishings=renderUpperFloorDecorations(THREE,root,structure,{mergeGeometries});
  root.userData.structure=structure;
