@@ -55,6 +55,7 @@ jobs:
           python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
           python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p520_carve.py 2>&1 | tee work/p520/preflight.log
           python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p520_carve.py
+          python tools/face-reconstruction/p520_rounding_test.py 2>&1 | tee work/p520/rounding_test.log
           python tools/face-reconstruction/p518_hair_intake.py request --character "$CHARACTER" --out work/p520/request
           extra=()
           if [ "$REVIEW_ONLY" = true ]; then extra+=(--review-only); fi

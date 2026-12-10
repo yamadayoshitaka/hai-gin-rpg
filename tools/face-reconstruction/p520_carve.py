@@ -445,28 +445,31 @@ p,f=net(field);assert p is not None and len(f)>200
 # Hair-only constrained Taubin relaxation. No head vertex is touched.
 # Limit all cumulative displacement to 2 fine cells; reject candidates
 # which newly enter the cut cavity. Alternating passes reduce shrinkage.
-p=p.astype(np.float32);p0=p.copy();nvert=len(p)
-aa=f.ravel();bb=np.roll(f,-1,axis=1).ravel()
-degree=np.bincount(aa,minlength=nvert)+np.bincount(bb,minlength=nvert)
-degree=np.maximum(degree,1)
-def neighbor_average(q):
-    return np.column_stack([(np.bincount(aa,weights=q[bb,c],minlength=nvert)+np.bincount(bb,weights=q[aa,c],minlength=nvert))/degree for c in range(3)]).astype(np.float32)
-origin=np.array([x[0] for x in ax])
-def in_tool(q):
-    ij=np.clip(np.rint((q-origin)/step).astype(np.int32),0,np.array(occ.shape)-1)
-    return occ[tuple(ij.T)]
-old_inside=in_tool(p0)
-rough0=float(np.mean(np.linalg.norm(neighbor_average(p)-p,axis=1)))
-for gain in (.48,-.49,.48,-.49,.35,-.36):
-    q=p+gain*(neighbor_average(p)-p)
-    delta=q-p0;length=np.linalg.norm(delta,axis=1)
-    q=p0+delta*np.minimum(1.,2*step/np.maximum(length,1e-12))[:,None]
-    bad=in_tool(q)&~old_inside
-    q[bad]=p[bad];p=q.astype(np.float32)
-rough1=float(np.mean(np.linalg.norm(neighbor_average(p)-p,axis=1)))
-smooth_audit={"mean_laplacian_before":rough0,"mean_laplacian_after":rough1,"max_displacement":float(np.linalg.norm(p-p0,axis=1).max()),"new_cavity_vertices":int(np.count_nonzero(in_tool(p)&~old_inside)),"passes":6}
+def round_hair(vertices,faces,cavity,grid_origin,pitch):
+    p=vertices.astype(np.float32)
+    p0=p.copy();nvert=len(p)
+    aa=faces.ravel();bb=np.roll(faces,-1,axis=1).ravel()
+    degree=np.maximum(np.bincount(aa,minlength=nvert)+np.bincount(bb,minlength=nvert),1)
+    def neighbor_average(q):
+        return np.column_stack([(np.bincount(aa,weights=q[bb,c],minlength=nvert)+np.bincount(bb,weights=q[aa,c],minlength=nvert))/degree for c in range(3)]).astype(np.float32)
+    def in_tool(q):
+        ij=np.clip(np.rint((q-grid_origin)/pitch).astype(np.int32),0,np.array(cavity.shape)-1)
+        return cavity[tuple(ij.T)]
+    old_inside=in_tool(p0)
+    rough0=float(np.mean(np.linalg.norm(neighbor_average(p)-p,axis=1)))
+    for gain in (.48,-.49,.48,-.49,.35,-.36):
+        q=p+gain*(neighbor_average(p)-p)
+        delta=q-p0;length=np.linalg.norm(delta,axis=1)
+        q=p0+delta*np.minimum(1.,2*pitch/np.maximum(length,1e-12))[:,None]
+        bad=in_tool(q)&~old_inside
+        q[bad]=p[bad];p=q.astype(np.float32)
+    rough1=float(np.mean(np.linalg.norm(neighbor_average(p)-p,axis=1)))
+    audit={"mean_laplacian_before":rough0,"mean_laplacian_after":rough1,"max_displacement":float(np.linalg.norm(p-p0,axis=1).max()),"new_cavity_vertices":int(np.count_nonzero(in_tool(p)&~old_inside)),"passes":6}
+    assert audit["new_cavity_vertices"]==0
+    return p,audit
+p,smooth_audit=round_hair(p,f,occ,np.array([x[0] for x in ax]),step)
 print("P520_HAIR_ROUNDING",smooth_audit,flush=True)
-del p0,aa,bb,degree,old_inside,q,delta,length,bad;gc.collect()
+gc.collect()
 # Audit collision against cavity occupancy (excluding cut boundary tolerance).
 i=np.clip(np.rint((p-np.array([a[0] for a in ax]))/step).astype(int),0,np.array(field.shape)-1)
 inside=occ[tuple(i.T)]
