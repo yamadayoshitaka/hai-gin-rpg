@@ -24,6 +24,8 @@ jobs:
       - name: Verify immutable native source PNGs
         run: |
           python -m pip install 'numpy<2' 'opencv-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+          python -m pip install 'ruff==0.11.13'
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p517_carve.py
           python -m py_compile tools/face-reconstruction/p517_carve.py
           python tools/face-reconstruction/p503_intake.py --character lucia --out work/p506/intake
       - uses: actions/download-artifact@v4
@@ -35,11 +37,13 @@ jobs:
       - uses: ./.github/actions/setup-blender
       - name: Install OpenCV for Blender Python and verify imports
         run: |
+          set -o pipefail
           mkdir -p work/p517 work/blender-extra
           python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
           env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P517_RUNTIME_OK',cv2.__version__,numpy.__version__,scipy.__version__)" 2>&1 | tee work/p517/runtime.log
       - name: Cut integrated hair from 10 source masks and actual head cavity
         run: |
+          set -o pipefail
           env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p517_carve.py 2>&1 | tee work/p517/blender.log
           test -s work/p517/P517_hair_only.glb
           test -s work/p517/P517_head_hair_assy.glb

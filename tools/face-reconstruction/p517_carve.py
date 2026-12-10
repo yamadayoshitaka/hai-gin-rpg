@@ -202,7 +202,7 @@ def point_score(field,axes,cavity):
     pp=np.column_stack([axes[j][ii[:,j]] for j in range(3)])
     out={}
     for n,v in V.items():
-        uv=project(v,pp);vis=(pdot3(p,v["d"])>=depths(v,pp)-.005)
+        uv=project(v,pp);vis=(dot3(pp,v["d"])>=depths(v,pp)-.005)
         uv=uv[vis];mk=v["mask"];factor=256/max(mk.shape)
         sz=(max(1,round(mk.shape[1]*factor)),max(1,round(mk.shape[0]*factor)))
         pred=np.zeros((sz[1],sz[0]),np.uint8);xy=np.rint(uv*factor).astype(int)
