@@ -1,0 +1,4 @@
+# Pre-carve head/hair registration
+Use the approved head GLB as a read-only machining reference. The actual head is never cut.
+Before carving, register the hair-only PNG against the full-head assembly reference via anatomical landmarks and source hair bounds. Save the measured ratios, scale and position, and actual head/source overlay. For views lacking landmarks, use the front anatomical scale and crown projection; these are diagnostic estimates and must be reviewed. Do not claim a strict pass for unapproved source registration.
+Cut the outer hair stock, protect source-supported scalp contact, and subtract only actual head/ear/eye/oral cavity intervals from the hair. Do not fill a face opening. Output measured Y/Z cross-section machining intervals. Verify the head geometry digest before and after. Per-character assembly_registration.json is required; no Lucia ratios are reused for another character.

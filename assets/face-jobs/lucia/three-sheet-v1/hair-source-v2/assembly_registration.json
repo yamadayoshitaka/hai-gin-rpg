@@ -1,0 +1,138 @@
+{
+  "schema": "hair-assembly-registration-v1",
+  "character": "lucia",
+  "identity_sha256": "87005a46d3b4a23714a25f1f9b2d46fee9a1ce3c6b5af0be78f85a1f1fd2b411",
+  "semantic_approved": false,
+  "reference": "P504 assy source comparison left panels, manual pixel landmarks; diagnostic calibration",
+  "views": {
+    "front": {
+      "hair_bbox_review_px": [
+        24,
+        35,
+        282,
+        351
+      ],
+      "landmarks_review_px": {
+        "eye_L": [
+          113,
+          198
+        ],
+        "eye_R": [
+          201,
+          198
+        ],
+        "mouth": [
+          155,
+          278
+        ]
+      }
+    },
+    "right_45": {
+      "hair_bbox_review_px": [
+        5,
+        38,
+        273,
+        341
+      ],
+      "landmarks_review_px": {}
+    },
+    "right": {
+      "hair_bbox_review_px": [
+        6,
+        35,
+        274,
+        388
+      ],
+      "landmarks_review_px": {
+        "nose": [
+          281,
+          239
+        ],
+        "ear_L": [
+          181,
+          210
+        ],
+        "mouth": [
+          264,
+          267
+        ]
+      }
+    },
+    "right_rear_45": {
+      "hair_bbox_review_px": [
+        5,
+        35,
+        276,
+        370
+      ],
+      "landmarks_review_px": {}
+    },
+    "back": {
+      "hair_bbox_review_px": [
+        22,
+        36,
+        269,
+        389
+      ],
+      "landmarks_review_px": {}
+    },
+    "left_rear_45": {
+      "hair_bbox_review_px": [
+        5,
+        35,
+        276,
+        370
+      ],
+      "landmarks_review_px": {}
+    },
+    "left": {
+      "hair_bbox_review_px": [
+        9,
+        38,
+        273,
+        352
+      ],
+      "landmarks_review_px": {
+        "nose": [
+          5,
+          248
+        ],
+        "ear_R": [
+          143,
+          207
+        ],
+        "mouth": [
+          25,
+          273
+        ]
+      }
+    },
+    "left_45": {
+      "hair_bbox_review_px": [
+        18,
+        38,
+        278,
+        372
+      ],
+      "landmarks_review_px": {}
+    },
+    "top": {
+      "hair_bbox_review_px": [
+        7,
+        37,
+        267,
+        357
+      ],
+      "landmarks_review_px": {}
+    },
+    "bottom": {
+      "hair_bbox_review_px": [
+        8,
+        74,
+        253,
+        362
+      ],
+      "landmarks_review_px": {}
+    }
+  }
+}
