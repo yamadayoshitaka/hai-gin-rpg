@@ -1,0 +1,652 @@
+"""P521 single-volume hair reconstruction; no previous hair mesh or separately
+generated ribbon. Exact P516 GLB is immutable. Registered cameras are estimates.
+Hair-only alpha openings are visibility constraints, not through-cut masks."""
+import json,math,gc,os,hashlib
+from pathlib import Path
+import bpy,bmesh,numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from scipy import ndimage as ndi
+from PIL import Image,ImageDraw
+import cv2
+cv2.setNumThreads(2)
+O=Path("work/p521");O.mkdir(parents=True,exist_ok=True)
+I=O/"intake"
+manifest=json.loads((I/"candidate_manifest.json").read_text())
+bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+path=next(Path("work/p521-head").rglob(os.environ.get("HEAD_GLB_NAME","P516_head_assy.glb")))
+bpy.ops.import_scene.gltf(filepath=str(path))
+head=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+assert len(head)>=8
+def mesh_arrays(obs):
+    pp=[];ff=[];k=0
+    for o in obs:
+        v=np.array([tuple(o.matrix_world@x.co) for x in o.data.vertices],np.float32)
+        pp.append(v);ff.extend(tuple(k+i for i in f.vertices) for f in o.data.polygons);k+=len(v)
+    return np.concatenate(pp),ff
+hp,hf=mesh_arrays(head)
+def head_digest():
+    pp,ff=mesh_arrays(head)
+    h=hashlib.sha256(pp.tobytes())
+    for f in ff:h.update(np.asarray(f,np.int32).tobytes())
+    return h.hexdigest()
+head_before=head_digest()
+# The source reference is explicitly registered to this character.
+# All target ratios below are derived from the approved full-head reference
+# review, not from independent hair-only canvas dimensions.
+cfg_path=Path("assets/face-jobs")/manifest["character"]/"three-sheet-v1/hair-source-v2/assembly_registration.json"
+cfg=json.loads(cfg_path.read_text())
+assert cfg["character"]==manifest["character"] and cfg["identity_sha256"]==manifest["identity_sha256"]
+assert manifest["character"]==os.environ.get("CHARACTER",manifest["character"])
+if manifest["character"]!="lucia":
+    assert str(cfg.get("approved_head_run"))==os.environ.get("HEAD_RUN"),"head artifact is not bound to this character"
+def part_center(tag):
+    tag=cfg.get("head_part_tags",{}).get(tag,tag).lower()
+    oo=[o for o in head if tag in o.name.lower()]
+    assert oo,("required normalized head part missing",tag)
+    q,_=mesh_arrays(oo);return (q.min(0)+q.max(0))*.5
+eyeL=part_center("eyeball_l");eyeR=part_center("eyeball_r")
+earL=part_center("ear_l");earR=part_center("ear_r")
+mouth=part_center("lips")
+nose_tag=cfg.get("head_part_tags",{}).get("nose","nose").lower()
+nose_p,_=mesh_arrays([o for o in head if nose_tag in o.name.lower()])
+nose=nose_p[np.argmin(nose_p[:,1])]
+landmarks={"eye_L":eyeL,"eye_R":eyeR,"ear_L":earL,"ear_R":earR,"mouth":mouth,"nose":nose}
+registration={}
+ht=BVHTree.FromPolygons([Vector(v) for v in hp],hf,all_triangles=False)
+skin=[o for o in head if not any(k in o.name.lower() for k in ("ear_","eyeball","oral"))]
+assert skin
+sp,sf=mesh_arrays(skin);st=BVHTree.FromPolygons([Vector(v) for v in sp],sf,all_triangles=False)
+lo,hi=hp.min(0),hp.max(0);H=float(hi[2]-lo[2])
+assert .8<H<1.2,(lo,hi)
+print("P521_P516_BOUNDS",lo,hi,flush=True)
+expected=["front","right_45","right","right_rear_45","back","left_rear_45","left","left_45","top","bottom"]
+names=[n for n in expected if "hair/"+n in manifest["slots"]]
+assert len(names)>=8 and "front" in names
+V={};raws={};measure={};texture_checks={}
+clean_sheet=Image.open(I/"hair_sheet_original.png").convert("RGB")
+def read(key):
+    r=manifest["slots"][key];im=Image.open(I/r["path"]).convert("RGBA")
+    a=np.asarray(im);return a,r
+# Independent source images share a 519px tall hair-only reference canvas.
+# Establish one isotropic scale from front crown width relative to approved
+# head, then keep the same scale in other cameras; do not stretch each view.
+a,_=read("hair/front");m=a[:,:,3]>=128;ys,xs=np.where(m)
+y0,y1=ys.min(),ys.max();w0=a.shape[1]
+upper=m.copy();upper[int(y0+.48*(y1-y0)):]=False
+_,ux=np.where(upper)
+crown=sp[(sp[:,2]>hi[2]-.40*H)&(sp[:,2]<hi[2]-.12*H)]
+assert len(crown)>100
+crownw=float(np.ptp(crown[:,0]))
+# Clearance allowance estimates initial camera registration, not geometry.
+native_scale=(crownw+.045*H)/max(1,np.ptp(ux))
+common_scale=native_scale*a.shape[0]
+crown_z=float(hi[2]+.035*H)
+for n in names:
+    k=expected.index(n)
+    a,r0=read("hair/"+n);hh,ww=a.shape[:2]
+    sc=4096/max(hh,ww);wh=(round(ww*sc),round(hh*sc))
+    alpha=cv2.resize(a[:,:,3],wh,interpolation=cv2.INTER_LINEAR);mask=alpha>=128
+    # Keep every contour and interior gap. Remove only isolated one-native-
+    # pixel specks without any surviving main component contact.
+    lab,num=ndi.label(mask);counts=np.bincount(lab.ravel())
+    keep=counts>=max(8,int(sc*sc*.6));keep[0]=False;mask=keep[lab]
+    del lab
+    yy,xx=np.where(mask);assert len(xx)>100,n
+    # Record every row's foreground runs, not only its left/right extremes.
+    runs=[];outer=np.zeros_like(mask)
+    for y in range(mask.shape[0]):
+        changes=np.flatnonzero(np.diff(np.r_[False,mask[y],False].astype(np.int8)))
+        runs.append(changes.tolist())
+        if len(changes):outer[y,changes[0]:changes[-1]]=True
+    contours,hier=cv2.findContours(mask.astype(np.uint8),cv2.RETR_TREE,cv2.CHAIN_APPROX_NONE)
+    loops=[{"parent":int(hier[0,j,3]),"xy":c.reshape(-1,2).tolist()} for j,c in enumerate(contours) if len(c)>5]
+    # Save exact 4K derived masks and every row dimension, retain holes.
+    dst=O/"measure";dst.mkdir(exist_ok=True)
+    Image.fromarray(mask.astype(np.uint8)*255).save(dst/(n+"_4k_mask.png"))
+    (dst/(n+"_contours.json")).write_text(json.dumps({"size":wh,"row_runs":runs,"loops":loops},separators=(",",":")))
+    # Register the source hair to the full-head reference BEFORE carving.
+    # Solve positive isotropic similarity from its measured face landmarks
+    # to actual P516 head-part projections. Hair-only alpha bbox is mapped
+    # into the measured full-head hair bbox, with no independent axis stretch.
+    if k<8:
+        ang=-k*np.pi/4
+        d=np.array([np.sin(ang),-np.cos(ang),0.]);r=np.array([np.cos(ang),np.sin(ang),0.]);u=np.array([0.,0.,1.])
+    else:
+        d=np.array([0.,0.,1. if n=="top" else -1.]);r=np.array([1.,0.,0.]);u=np.array([0.,1. if n=="top" else -1.,0.])
+    srcbox=np.array([xx.min(),yy.min(),xx.max(),yy.max()],float)
+    ref=cfg["views"][n]
+    box=np.asarray(ref["hair_bbox_review_px"],float)
+    anchor=ref.get("landmarks_review_px",{})
+    if len(anchor)>=2:
+        aa=np.asarray(list(anchor.values()),float)*[1,-1]
+        bb=np.array([[landmarks[key]@r,landmarks[key]@u] for key in anchor])
+        ac=aa-aa.mean(0);bc=bb-bb.mean(0)
+        ref_scale=float((ac*bc).sum()/max((ac*ac).sum(),1e-9))
+        assert ref_scale>0,("invalid source orientation",n,ref_scale)
+        origin=bb.mean(0)-aa.mean(0)*ref_scale
+        residual=float(np.sqrt(np.mean(np.sum((aa*ref_scale+origin-bb)**2,axis=1))))
+        mode="assembly face landmarks similarity"
+    else:
+        # Rear/overhead views have no visible face landmarks. Their sizes
+        # are tied to the front anatomical reference scale; centers are
+        # anchored to the actual crown projection. No claim of exact pose.
+        ref_scale=registration["front"]["reference_scale"]
+        origin=None;residual=None;mode="assembly envelope with inherited front scale"
+    # Hair-only and full assembly may have different extent below the
+    # skull (ribbon hidden by face). Fit the head-covering width first;
+    # height discrepancy is recorded, not stretched.
+    source_width=max(1,srcbox[2]-srcbox[0]);source_height=max(1,srcbox[3]-srcbox[1])
+    target_width=(box[2]-box[0])*ref_scale
+    target_height=(box[3]-box[1])*ref_scale
+    scale=target_width/source_width
+    assert .00003<scale<.002,("registration scale unreasonable",n,scale)
+    cx=(srcbox[0]+srcbox[2])*.5;cy=srcbox[1]
+    if origin is not None:
+        rc=(box[0]+box[2])*.5*ref_scale+origin[0]
+        uc=-box[1]*ref_scale+origin[1]
+    elif k<8:
+        cr=crown@r;rc=float((cr.min()+cr.max())*.5)
+        uc=float(registration["front"]["target_top"])
+    else:
+        cr=crown@r;cu=crown@u
+        rc=float((cr.min()+cr.max())*.5)
+        uc=float((cu.min()+cu.max())*.5+source_height*scale*.5)
+    registration[n]={"method":mode,"reference_scale":ref_scale,"source_scale":scale,"landmark_rmse":residual,
+        "source_bbox_4k":srcbox.tolist(),"assembly_bbox_review_px":box.tolist(),
+        "target_width":float(target_width),"target_height_from_reference":float(target_height),
+        "registered_hair_height":float(source_height*scale),"target_top":float(uc),"target_center_u":float(rc),
+        "hair_width_to_head_height":float(target_width/H),"hair_height_to_head_height":float(source_height*scale/H),
+        "height_difference":float(source_height*scale-target_height)}
+    # For bounded memory, distance transform the 4K mask and store float32.
+    # Native photo detail is not invented by interpolation.
+    sdf=(ndi.distance_transform_edt(mask)-ndi.distance_transform_edt(~mask)).astype(np.float32)*scale
+    out_sdf=(ndi.distance_transform_edt(outer)-ndi.distance_transform_edt(~outer)).astype(np.float32)*scale
+    # Store only the bbox with margin and adjust projection pixel origin.
+    x0=max(0,int(xx.min())-100);x1=min(wh[0],int(xx.max())+101)
+    y0=max(0,int(yy.min())-100);y1=min(wh[1],int(yy.max())+101)
+    rgb=cv2.resize(a[:,:,:3],wh,interpolation=cv2.INTER_CUBIC)[y0:y1,x0:x1].copy()
+    mk=mask[y0:y1,x0:x1].copy();oo=outer[y0:y1,x0:x1].copy()
+    # Texture pixels come ONLY from the immutable RGB PNG, not mask
+    # annotations, dimension images or the comparison render.
+    row,col=r0["sheet_cell"];SW,SH=clean_sheet.size
+    cell=clean_sheet.crop((round(col*SW/5),round(row*SH/2),round((col+1)*SW/5),round((row+1)*SH/2)))
+    raw=np.array(cell)
+    assert raw.shape[:2]==a.shape[:2],("source cell shape mismatch",n)
+    z=raw.astype(np.int16)
+    green=z[:,:,1]-np.maximum(z[:,:,0],z[:,:,2])
+    good=(a[:,:,3]>=220)&(green<=12)
+    assert good.sum()>100,n
+    # Remove green-screen contamination before resizing; exclude outer
+    # transition pixels from color sampling while retaining their geometry.
+    safe=ndi.binary_erosion(good,iterations=1)
+    if safe.sum()<100:safe=good
+    near=ndi.distance_transform_edt(~safe,return_distances=False,return_indices=True)
+    raw=raw[near[0],near[1]];del near
+    # Detect navy cloth in the source, and expand locally to include trim
+    # and the gold clasp. Geometry remains one continuous carved object.
+    t=raw.astype(np.int16)
+    blue=(t[:,:,2]-t[:,:,0]>10)&(t[:,:,2]-t[:,:,1]>5)&good
+    lab0,num0=ndi.label(blue);cc=np.bincount(lab0.ravel());keep0=cc>=max(5,int(good.sum()*.0002));keep0[0]=False
+    blue=keep0[lab0]
+    ribbon=ndi.binary_dilation(blue,iterations=5)&good
+    ribbon=ndi.binary_fill_holes(ribbon)&good
+    # Separate cloth color from silver hair so oblique projections cannot
+    # duplicate the clasp or stamp ribbon onto the cheek/neck.
+    hair_safe=safe&~ndi.binary_dilation(ribbon,iterations=2)
+    if hair_safe.sum()<100:hair_safe=safe
+    nearest=ndi.distance_transform_edt(~hair_safe,return_distances=False,return_indices=True)
+    hair_native=raw[nearest[0],nearest[1]];del nearest
+    rgb=cv2.resize(raw,wh,interpolation=cv2.INTER_CUBIC)[y0:y1,x0:x1].copy()
+    hair_rgb=cv2.resize(hair_native,wh,interpolation=cv2.INTER_CUBIC)[y0:y1,x0:x1].copy()
+    rb=cv2.resize(ribbon.astype(np.float32),wh,interpolation=cv2.INTER_LINEAR)[y0:y1,x0:x1].copy()
+    # Final despill for interpolation overshoot.
+    for q in (rgb,hair_rgb):
+        q[:,:,1]=np.minimum(q[:,:,1],np.minimum(255,np.maximum(q[:,:,0],q[:,:,2]).astype(np.int16)+10)).astype(np.uint8)
+    texture_checks[n]={"source":"immutable original sheet RGB cell","source_cell":[row,col],"native_foreground_color_pixels":int(safe.sum()),"ribbon_color_pixels":int(ribbon.sum()),"green_spill_pixels_after":int(np.count_nonzero(rgb[:,:,1].astype(np.int16)-np.maximum(rgb[:,:,0],rgb[:,:,2]).astype(np.int16)>12))}
+
+    V[n]={"d":d,"r":r,"u":u,"scale":scale,"cx":cx-x0,"cy":cy-y0,"rc":rc,"uc":uc,
+          "mask":mk,"outer":oo,"sdf":sdf[y0:y1,x0:x1].copy(),"outer_sdf":out_sdf[y0:y1,x0:x1].copy(),"rgb":rgb,"hair_rgb":hair_rgb,"ribbon":rb}
+    measure[n]={"native_size":[ww,hh],"working_size":wh,"row_count":wh[1],"contour_loops":len(loops),"contour_points":sum(len(q["xy"]) for q in loops),"scale":scale,"cx":cx,"cy":cy,"rc":rc,"uc":uc,"registration_estimated":True}
+    print("P521_MEASURE",n,measure[n],flush=True)
+    del sdf,out_sdf,alpha,mask,outer,rgb,hair_rgb,rb,runs,loops;gc.collect()
+(O/"P521_measurements.json").write_text(json.dumps(measure,indent=2))
+(O/"P521_registration.json").write_text(json.dumps({"character":manifest["character"],"head_bounds":[lo.tolist(),hi.tolist()],"head_height":H,"head_sha256_geometry":head_before,"views":registration,"review_landmarks":cfg,"strict_registration_approved":False},indent=2))
+# Save source/contour inspection before lengthy 3D work.
+sheet=Image.new("RGB",(5*280,4*306),(28,33,39));dr=ImageDraw.Draw(sheet)
+for k,n in enumerate(names):
+    v=V[n];im=Image.fromarray(np.where(v["mask"][:,:,None],v["rgb"],35).astype(np.uint8))
+    im.thumbnail((270,276));x=k%5*280;y=(k//5)*612
+    dr.text((x+5,y+5),n+" source",fill="white");sheet.paste(im,(x+(280-im.width)//2,y+25))
+    mask=Image.fromarray(v["mask"].astype(np.uint8)*255);mask.thumbnail((270,276))
+    dr.text((x+5,y+311),"4K measured mask",fill="white");sheet.paste(mask.convert("RGB"),(x+(280-mask.width)//2,y+331))
+sheet.save(O/"P521_source_contours.jpg",quality=92)
+# Exact color input review, separate from silhouette and dimension views.
+texsheet=Image.new("RGB",(5*280,2*310),(30,33,39));td=ImageDraw.Draw(texsheet)
+for n,v in V.items():
+    j=expected.index(n);x=j%5*280;y=j//5*310
+    im=Image.fromarray(np.where(v["mask"][:,:,None],v["rgb"],35).astype(np.uint8));im.thumbnail((270,275))
+    td.text((x+5,y+4),n+" | clean RGB",fill="white");texsheet.paste(im,(x+(280-im.width)//2,y+25))
+texsheet.save(O/"P521_hair_clean_texture_check.jpg",quality=95)
+(O/"P521_texture_source_audit.json").write_text(json.dumps(texture_checks,indent=2))
+del clean_sheet;gc.collect()
+# Avoid repeated BLAS allocations in fine-grid slabs.
+def dot3(p,v):
+    return p[:,0]*v[0]+p[:,1]*v[1]+p[:,2]*v[2]
+def project(v,p):
+    return np.column_stack(((dot3(p,v["r"])-v["rc"])/v["scale"]+v["cx"],v["cy"]+(v["uc"]-dot3(p,v["u"]))/v["scale"]))
+def sample(v,key,p):
+    uv=project(v,p)
+    return ndi.map_coordinates(v[key],[uv[:,1],uv[:,0]],order=1,mode="constant",cval=-.12,prefilter=False)
+# Head frontmost depth maps in each view, built from actual P516 geometry.
+# Empty hair-only pixels lying BEHIND the head do not cut rear hair.
+DS=560;dlo=-1.15;dhi=1.15;ds=(dhi-dlo)/(DS-1)
+dgrid=np.linspace(dlo,dhi,DS)
+for n,v in V.items():
+    depth=np.full((DS,DS),-2,np.float32)
+    d,r,u=v["d"],v["r"],v["u"]
+    for j,b in enumerate(dgrid):
+        for i,c in enumerate(dgrid):
+            q,no,idx,dist=ht.ray_cast(Vector(r*c+u*b+d*2),Vector(-d),4)
+            if q is not None:depth[j,i]=np.dot(q,d)
+    v["depth"]=depth
+    print("P521_HEAD_DEPTH",n,flush=True)
+def depths(v,p):
+    return ndi.map_coordinates(v["depth"],[(dot3(p,v["u"])-dlo)/ds,(dot3(p,v["r"])-dlo)/ds],order=0,mode="constant",cval=-2,prefilter=False)
+# Pre-cut dimension/registration review: overlay the ACTUAL head's
+# visible silhouette with registered source alpha in the same camera.
+from PIL import ImageFont
+P=320;sheet=Image.new("RGB",(5*P,2*(P+64)),(28,33,39));dr=ImageDraw.Draw(sheet)
+contact_rows={}
+for n,v in V.items():
+    k=expected.index(n);x=k%5*P;y=k//5*(P+64)
+    grid=np.linspace(-.75,.75,P);U,Z=np.meshgrid(grid,grid[::-1])
+    world=(v["r"][None,None,:]*U[:,:,None]+v["u"][None,None,:]*(Z[:,:,None] + (-.48 if k<8 else 0))).reshape(-1,3)
+    head_depth=depths(v,world).reshape(P,P)
+    src=sample(v,"sdf",world).reshape(P,P)>0
+    body=head_depth>-1.5;edge=body&~ndi.binary_erosion(body)
+    color=np.zeros((P,P,3),np.uint8)+32
+    color[body]=[153,125,112];color[src]=[196,184,159];color[body&src]=[145,178,136];color[edge]=[80,180,255]
+    sheet.paste(Image.fromarray(color),(x,y+40))
+    rr=registration[n];dr.text((x+5,y+3),n+" | hair/head overlay",fill="white")
+    dr.text((x+5,y+19),"width/H %.3f height/H %.3f"%(rr["hair_width_to_head_height"],rr["hair_height_to_head_height"]),fill="white")
+    dr.text((x+5,y+P+44),"blue=head edge; green=overlap",fill="white")
+    contact_rows[n]={"projection_head_pixels":int(body.sum()),"projected_hair_pixels":int(src.sum()),"overlap_pixels":int((src&body).sum())}
+sheet.save(O/"P521_precarve_alignment.jpg",quality=94)
+(O/"P521_contact_projection.json").write_text(json.dumps(contact_rows,indent=2))
+# Choose the common rectangular workpiece. Fine pitch is half the P516
+# 0.004 spacing; all masks were measured at 4K.
+step=.002
+ax=[np.arange(-.43,.431,step,dtype=np.float32),np.arange(-.55,.551,step,dtype=np.float32),np.arange(-1.075,.105,step,dtype=np.float32)]
+# CPU/RAM budget: slice and mesh in blocks; no 10-view full 3D volumes.
+def carve_axes(axes,tol,relax,block=4):
+    shape=tuple(len(a) for a in axes);field=np.empty(shape,np.float32)
+    xx,yy=np.meshgrid(axes[0],axes[1],indexing="ij")
+    for k in range(0,shape[2],block):
+        zz=axes[2][k:k+block];sh=xx.shape+(len(zz),)
+        p=np.column_stack((np.broadcast_to(xx[:,:,None],sh).ravel(),np.broadcast_to(yy[:,:,None],sh).ravel(),np.broadcast_to(zz,sh).ravel()))
+        first=np.full(len(p),1.,np.float32);second=first.copy();third=first.copy()
+        # Outer contour is common stock; inconsistent camera projections
+        # get a bounded allowance, not unlimited majority-vote expansion.
+        for n,v in V.items():
+            q=sample(v,"outer_sdf",p).astype(np.float32)
+            if n in ("top","bottom"):q+=.015
+            third=np.minimum(third,np.maximum(second,q))
+            second=np.minimum(second,np.maximum(first,q));first=np.minimum(first,q)
+        outer=np.minimum(second+tol,first+relax)
+        scalp=np.full(len(p),-1.,np.float32)
+        support=np.zeros(len(p),np.uint8)
+        # Visible internal cuts: use exact mask only in front of actual head.
+        # A hole in a front picture cannot remove the hair behind the head.
+        for n,v in V.items():
+            if n=="bottom":continue # bottom cavity handled by head subtraction
+            hit=depths(v,p);front=(dot3(p,v["d"])>=hit-.003)
+            q=sample(v,"sdf",p).astype(np.float32)
+            # Only cut from the direction facing the voxel's radial position.
+            direction=dot3(p,v["d"])
+            radial=direction-(np.array([0.,(lo[1]+hi[1])*.5,-.32])@v["d"])
+            w=front&(radial>-.015)
+            # A missing pixel in one inconsistent view is not a global
+            # machining instruction. Internal openings constrain visible
+            # rays only; use local support for the scalp contact band.
+            outer=np.minimum(outer,np.where(w,q+relax,1.))
+            gap=direction-hit
+            on_head=(hit>-1.5)&(gap>=-.001)&(gap<=.022)&(radial>.01)
+            # The face must stay exposed wherever the FRONT source says
+            # so. Back/crown are kept only if actual hair source supports
+            # coverage in that outward-facing direction.
+            eligible=on_head&(q>.002)
+            support+=eligible.astype(np.uint8)
+            scalp=np.maximum(scalp,np.where(eligible,np.minimum(q-.002,.022-gap),-1.))
+        # Do not carve away source-supported scalp contact due to another
+        # camera's occluded or inconsistent opening. Limit restoration to
+        # the measured outer envelope and front visible opening.
+        vf=V["front"];fq=sample(vf,"sdf",p);fd=depths(vf,p);fg=dot3(p,vf["d"])-fd
+        protected_face=(fd>-1.5)&(fg>=-.002)&(p[:,2]<-.19)&(fq<-.003)
+        scalp=np.where(protected_face,-1.,scalp)
+        scalp=np.minimum(scalp,second+tol)
+        outer=np.maximum(outer,np.where(support>0,scalp,-1.))
+        field[:,:,k:k+len(zz)]=outer.reshape(sh)
+        if k%64==0:print("P521_CARVE",shape,k,flush=True)
+    return field
+# The head cavity is obtained by ray cutting actual P516 triangles. Core
+# skin and detached ears are cut separately to avoid bridging their gaps.
+def cavity_axes(axes):
+    nx,ny,nz=map(len,axes);occ=np.zeros((nx,ny,nz),np.bool_)
+    trees=[st]
+    for o in head:
+        if any(k in o.name.lower() for k in ("ear_","eyeball","oral")):
+            vp,fp=mesh_arrays([o]);trees.append(BVHTree.FromPolygons([Vector(v) for v in vp],fp,all_triangles=False))
+    records=[]
+    for j,y in enumerate(axes[1]):
+        for k,z in enumerate(axes[2]):
+            for tr in trees:
+                l,_,_,_=tr.ray_cast(Vector((-2.,float(y),float(z))),Vector((1.,0.,0.)),4.)
+                if l is None:continue
+                r,_,_,_=tr.ray_cast(Vector((2.,float(y),float(z))),Vector((-1.,0.,0.)),4.)
+                if r is None or r.x<l.x:continue
+                i0=np.searchsorted(axes[0],l.x-.001,side="left");i1=np.searchsorted(axes[0],r.x+.001,side="right")
+                occ[i0:i1,j,k]=True
+                if len(axes[0])==len(ax[0]) and j%5==0 and k%5==0:
+                    records.append([float(y),float(z),float(l.x),float(r.x),float(r.x-l.x)])
+        if j%100==0:print("P521_CAVITY",j,ny,flush=True)
+    if records:
+        (O/"P521_head_cavity_dimensions.json").write_text(json.dumps({"units":"normalized head coordinate","sample_pitch":float(step*5),"cut_intervals_y_z_xleft_xright_width":records,"clearance":.001,"head_modified":False},separators=(",",":")))
+    return occ
+# Coarse regression of tolerance against the projected visible mask.
+# Projection uses occupied voxel points in front of the head; all ten
+# sources receive scores, while top/bottom are separately reported.
+ca=[a[::5] for a in ax];cav=cavity_axes(ca)
+def point_score(field,axes,cavity):
+    ii=np.argwhere((field>0)&~cavity)
+    if len(ii)<100:return 0.,{}
+    pp=np.column_stack([axes[j][ii[:,j]] for j in range(3)])
+    out={}
+    for n,v in V.items():
+        uv=project(v,pp);vis=(dot3(pp,v["d"])>=depths(v,pp)-.005)
+        uv=uv[vis];mk=v["mask"];factor=256/max(mk.shape)
+        sz=(max(1,round(mk.shape[1]*factor)),max(1,round(mk.shape[0]*factor)))
+        pred=np.zeros((sz[1],sz[0]),np.uint8);xy=np.rint(uv*factor).astype(int)
+        good=(xy[:,0]>=0)&(xy[:,0]<sz[0])&(xy[:,1]>=0)&(xy[:,1]<sz[1])
+        pred[xy[good,1],xy[good,0]]=1
+        rad=max(1,int(round(.010/v["scale"]*factor/2)))
+        pred=ndi.binary_dilation(pred,iterations=rad)
+        ref=cv2.resize(mk.astype(np.uint8),sz,interpolation=cv2.INTER_NEAREST)>0
+        out[n]=float((pred&ref).sum()/max(1,(pred|ref).sum()))
+    return float(np.mean(list(out.values()))),out
+trials=[]
+for tol,relax in [(0.,.012),(.004,.022),(.009,.034),(.014,.048)]:
+    f=carve_axes(ca,tol,relax,12);q,sc=point_score(f,ca,cav);trials.append({"tol":tol,"relax":relax,"mean":q,"views":sc});del f
+    print("P521_REGRESSION",trials[-1],flush=True)
+best=max(trials,key=lambda x:x["mean"]);del cav;gc.collect()
+field=carve_axes(ax,best["tol"],best["relax"])
+occ=cavity_axes(ax)
+# Smooth outer tool marks before subtracting head; preserve thin details.
+# Round the cutter envelope before head subtraction. Bound the shift to
+# 1.5 fine cells; thin strands and the silhouette are not globally shrunk.
+rounded=ndi.gaussian_filter(field,1.85)
+for k in range(0,len(ax[2]),12):
+    sl=slice(k,min(k+12,len(ax[2])))
+    field[:,:,sl]+=np.clip(rounded[:,:,sl]-field[:,:,sl],-step*1.5,step*1.5)
+del rounded;gc.collect()
+# Cut inner cavity in slabs to avoid a full double-precision 3D distance map.
+for k in range(0,len(ax[2]),12):
+    sl=slice(k,min(k+12,len(ax[2])))
+    # binary interior cut with sub-voxel boundary distance approximation
+    # Anti-alias the binary tool boundary locally, without allowing any
+    # newly occupied cavity voxel to become hair.
+    a0=max(0,k-5);b0=min(len(ax[2]),k+12+5)
+    block=ndi.gaussian_filter(occ[:,:,a0:b0].astype(np.float32),1.5)
+    tool=(.5-block[:,:,k-a0:min(k+12,len(ax[2]))-a0])*step*4
+    tool=np.where(occ[:,:,sl],np.minimum(tool,-step*.45),np.maximum(tool,step*.35))
+    field[:,:,sl]=np.minimum(field[:,:,sl],tool)
+field[[0,-1],:,:]=-1;field[:,[0,-1],:]=-1;field[:,:,[0,-1]]=-1
+# Remove only sub-resolution floating voxel clusters, retain all ribbons,
+# free locks, and connected components with measurable projected support.
+lab,n=ndi.label(field>0);counts=np.bincount(lab.ravel())
+keep=counts>=48;keep[0]=False
+field[~keep[lab]]=np.minimum(field[~keep[lab]],-step*.2)
+components=int(keep.sum());del lab;gc.collect()
+print("P521_VOLUMES",components,int((field>0).sum()),flush=True)
+# Surface nets: one vertex per crossing cell, averaged exact edge intersections.
+corners=np.array([[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],np.int32)
+edges=[(i,j) for i in range(8) for j in range(i+1,8) if np.abs(corners[i]-corners[j]).sum()==1]
+def net(f):
+    sz=np.array(f.shape)-1
+    sl=lambda c:tuple(slice(int(v),int(v+n)) for v,n in zip(c,sz))
+    mask=np.zeros(tuple(sz),np.uint8)
+    for i,c in enumerate(corners):mask|=((f[sl(c)]>0).astype(np.uint8)<<i)
+    cells=np.argwhere((mask!=0)&(mask!=255));del mask
+    if len(cells)<10:return None,None
+    vals=np.stack([f[tuple((cells+c).T)] for c in corners],axis=1)
+    p=np.zeros((len(cells),3),np.float32);cnt=np.zeros(len(cells),np.float32)
+    for i,j in edges:
+        a,b=vals[:,i],vals[:,j];ok=(a>0)!=(b>0)
+        t=a[ok]/(a[ok]-b[ok]);p[ok]+=corners[i]+t[:,None]*(corners[j]-corners[i]);cnt[ok]+=1
+    p=p/np.maximum(cnt[:,None],1)+cells
+    p=p*step+np.array([a[0] for a in ax])
+    ids=np.full(tuple(sz),-1,np.int32);ids[tuple(cells.T)]=np.arange(len(cells),dtype=np.int32)
+    faces=[]
+    for k in range(3):
+        m=np.moveaxis(f,k,0);cross=(m[:-1,1:-1,1:-1]>0)!=(m[1:,1:-1,1:-1]>0)
+        idx=np.argwhere(cross);idx[:,1:]+=1
+        # Four incident cells around each crossing grid edge.
+        i0=idx.copy();i0[:,1:]-=1
+        i1=i0.copy();i1[:,1]+=1
+        i2=i1.copy();i2[:,2]+=1
+        i3=i0.copy();i3[:,2]+=1
+        lut=np.moveaxis(ids,k,0)
+        q=np.stack([lut[tuple(i.T)] for i in (i0,i1,i2,i3)],axis=1)
+        valid=(q>=0).all(axis=1)
+        q=q[valid];sgn=m[tuple(idx[valid].T)]>0
+        # cyclic axis permutation reverses handedness for Y.
+        flip=sgn if k==1 else ~sgn
+        q[flip]=q[flip][:,::-1]
+        faces.append(q)
+    return p,np.concatenate(faces)
+
+
+p,f=net(field);assert p is not None and len(f)>200
+# Hair-only constrained Taubin relaxation. No head vertex is touched.
+# Limit all cumulative displacement to 2 fine cells; reject candidates
+# which newly enter the cut cavity. Alternating passes reduce shrinkage.
+def round_hair(vertices,faces,cavity,grid_origin,pitch):
+    p=vertices.astype(np.float32)
+    p0=p.copy();nvert=len(p)
+    aa=faces.ravel();bb=np.roll(faces,-1,axis=1).ravel()
+    degree=np.maximum(np.bincount(aa,minlength=nvert)+np.bincount(bb,minlength=nvert),1)
+    def neighbor_average(q):
+        return np.column_stack([(np.bincount(aa,weights=q[bb,c],minlength=nvert)+np.bincount(bb,weights=q[aa,c],minlength=nvert))/degree for c in range(3)]).astype(np.float32)
+    def in_tool(q):
+        ij=np.clip(np.rint((q-grid_origin)/pitch).astype(np.int32),0,np.array(cavity.shape)-1)
+        return cavity[tuple(ij.T)]
+    old_inside=in_tool(p0)
+    rough0=float(np.mean(np.linalg.norm(neighbor_average(p)-p,axis=1)))
+    for gain in (.48,-.49,.48,-.49,.48,-.49,.42,-.43,.36,-.37,.28,-.26):
+        q=p+gain*(neighbor_average(p)-p)
+        delta=q-p0;length=np.linalg.norm(delta,axis=1)
+        q=p0+delta*np.minimum(1.,3*pitch/np.maximum(length,1e-12))[:,None]
+        bad=in_tool(q)&~old_inside
+        q[bad]=p[bad];p=q.astype(np.float32)
+    rough1=float(np.mean(np.linalg.norm(neighbor_average(p)-p,axis=1)))
+    audit={"mean_laplacian_before":rough0,"mean_laplacian_after":rough1,"max_displacement":float(np.linalg.norm(p-p0,axis=1).max()),"new_cavity_vertices":int(np.count_nonzero(in_tool(p)&~old_inside)),"passes":12}
+    assert audit["new_cavity_vertices"]==0
+    return p,audit
+p,smooth_audit=round_hair(p,f,occ,np.array([x[0] for x in ax]),step)
+print("P521_HAIR_ROUNDING",smooth_audit,flush=True)
+gc.collect()
+# Contact refinement uses the actual immutable head BVH, not a silhouette\n# row or a guessed shell. Only vertices near the machining cavity can move.\n# Protect free strands; limit local correction to 4 grid cells.\ndef refine_contact(vertices,cavity,axes,pitch,tree):\n    out=vertices.copy();origin=np.array([x[0] for x in axes]);shape=np.array(cavity.shape)\n    near=ndi.maximum_filter(cavity,size=7)\n    ix=np.clip(np.rint((out-origin)/pitch).astype(np.int32),0,shape-1)\n    ids=np.flatnonzero(near[tuple(ix.T)]);del near,ix\n    moved=0;remaining=0;before=0;max_move=0.\n    for i in ids:\n        q=Vector(out[i]);hit,no,_,dist=tree.find_nearest(q)\n        if hit is None or no is None or dist>.012:continue\n        signed=float((q-hit).dot(no))\n        before+=int(signed<-.001)\n        # Correct penetrating points and maintain a small continuous seam\n        # clearance; no global scalp inflation or alteration of head.\n        if signed<.0012:\n            delta=min(.008,.0012-signed);dest=q+no*delta\n            h2,n2,_,d2=tree.find_nearest(dest)\n            if h2 is not None and (dest-h2).dot(n2)>signed:\n                out[i]=dest;moved+=1;max_move=max(max_move,delta);signed=float((dest-h2).dot(n2))\n        remaining+=int(signed<-.001)\n    return out,{"near_contact_vertices":int(len(ids)),"corrected_vertices":moved,"penetration_before":before,"penetration_after":remaining,"max_move":max_move,"clearance_target":.0012}\np,contact_audit=refine_contact(p,occ,ax,step,ht)\n(O/"P521_contact_audit.json").write_text(json.dumps(contact_audit,indent=2))\nprint("P521_CONTACT",contact_audit,flush=True)\ngc.collect()
+# Audit collision against cavity occupancy (excluding cut boundary tolerance).
+i=np.clip(np.rint((p-np.array([a[0] for a in ax]))/step).astype(int),0,np.array(field.shape)-1)
+inside=occ[tuple(i.T)]
+# Signed distance on approved geometry sampled at every 20th vertex.
+pen=[]
+for q in p[::20]:
+    hit,no,ix,d=ht.find_nearest(Vector(q))
+    if hit is not None:pen.append(float((Vector(q)-hit).dot(no)))
+pen=np.asarray(pen);deep=float(np.mean(pen<-2*step)) if len(pen) else 1.
+del field,occ;gc.collect()
+me=bpy.data.meshes.new("P521_single_carved_hair");me.from_pydata(p.tolist(),[],f.tolist());me.update()
+bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free();me.update()
+ob=bpy.data.objects.new("P521_hair_ribbon_integrated",me);bpy.context.collection.objects.link(ob)
+p=np.array([tuple(x.co) for x in me.vertices],np.float32);f=np.array([tuple(x.vertices) for x in me.polygons],np.int32)
+norm=np.array([tuple(x.normal) for x in me.polygons],np.float32);cent=p[f].mean(1)
+# Continuous per-vertex color projection replaces discontinuous per-quad
+# camera selection. The GLB carries COLOR_0 (linear RGB), not the old
+# disconnected UV tiles. No measurement image is used as color input.
+for polygon in me.polygons:polygon.use_smooth=True
+me.update();bpy.context.view_layer.update()
+vn=np.empty(len(p)*3,np.float32);me.vertices.foreach_get("normal",vn);vn=vn.reshape(-1,3)
+vn/=np.maximum(np.linalg.norm(vn,axis=1)[:,None],1e-8)
+# Average projection normals over adjacent vertices; keep actual mesh normals\n# for rendering. This removes view-weight stripes from tiny machining facets.\ndef relax_attribute(values,faces,passes,amount):\n    a=faces.ravel();b=np.roll(faces,-1,axis=1).ravel();n=len(values)\n    deg=np.maximum(np.bincount(a,minlength=n)+np.bincount(b,minlength=n),1)\n    q=values.copy()\n    for _ in range(passes):\n        avg=np.column_stack([(np.bincount(a,weights=q[b,c],minlength=n)+np.bincount(b,weights=q[a,c],minlength=n))/deg for c in range(q.shape[1])]).astype(np.float32)\n        q=q+amount*(avg-q)\n    return q\nvn=relax_attribute(vn,f,4,.55)\nvn/=np.maximum(np.linalg.norm(vn,axis=1)[:,None],1e-8)
+# Build an approximate visibility depth map from dense hair vertices.
+# Do not sample textures from the far side of the shell or inside walls.
+def projection_weights(v,pp,nn,uv0,zbuf):
+    u=uv0[:,0];y=uv0[:,1];h,w=v["mask"].shape
+    factor=960/max(h,w);ww,hh=zbuf.shape[1],zbuf.shape[0]
+    facing=np.clip(dot3(nn,v["d"]),0,1)
+    zz=dot3(pp,v["d"])
+    zzmax=ndi.map_coordinates(zbuf,[y*factor,u*factor],order=1,mode="constant",cval=10,prefilter=False)
+    d=np.maximum(zzmax-zz,0)
+    sdf0=ndi.map_coordinates(v["sdf"],[y,u],order=1,mode="constant",cval=-.1,prefilter=False)
+    return facing**2*np.exp(-np.minimum(d/.024,15)**2)*np.clip((sdf0+.001)/.012,0,1)
+def make_zbuf(v):
+    h,w=v["mask"].shape;factor=960/max(h,w);ww,hh=max(1,math.ceil(w*factor)+1),max(1,math.ceil(h*factor)+1)
+    zbuf=np.full((hh,ww),-10,np.float32)
+    uv0=project(v,p);xy=np.rint(uv0*factor).astype(np.int32)
+    ok=(xy[:,0]>=0)&(xy[:,0]<ww)&(xy[:,1]>=0)&(xy[:,1]<hh)
+    np.maximum.at(zbuf,(xy[ok,1],xy[ok,0]),dot3(p[ok],v["d"]))
+    zbuf=ndi.maximum_filter(zbuf,size=3)
+    # Fill only unsupported sample bins for continuous visibility weighting.
+    missing=zbuf<-5
+    if missing.any() and not missing.all():
+        ii=ndi.distance_transform_edt(missing,return_distances=False,return_indices=True)
+        zbuf[missing]=zbuf[tuple(ii[:,missing])]
+    return zbuf
+def pix(v,key,uv0):
+    return np.column_stack([ndi.map_coordinates(v[key][:,:,c],[uv0[:,1],uv0[:,0]],order=1,mode="nearest",prefilter=False) for c in range(3)]).astype(np.float32)
+rgb_sum=np.zeros((len(p),3),np.float32);weight_sum=np.zeros(len(p),np.float32)
+back=V["back"];back_z=None
+for n,v in V.items():
+    zbuf=make_zbuf(v)
+    if n=="back":back_z=zbuf
+    for start in range(0,len(p),100000):
+        sl=slice(start,min(start+100000,len(p)));pp=p[sl];nn=vn[sl];uv0=project(v,pp)
+        weight=projection_weights(v,pp,nn,uv0,zbuf)
+        rgb_sum[sl]+=pix(v,"hair_rgb",uv0)*weight[:,None]
+        weight_sum[sl]+=weight
+    print("P521_BLEND",n,flush=True)
+# Unknown internal hair faces get a neutral source-derived silver color,
+# not arbitrary nearest rim color or a repeated ornament.
+fallback=np.median(V["front"]["hair_rgb"][V["front"]["mask"]][::31],axis=0).astype(np.float32)*.72
+confidence=np.clip(weight_sum/.06,0,1)
+colors=rgb_sum/np.maximum(weight_sum[:,None],1e-8)
+colors=colors*confidence[:,None]+fallback[None,:]*(1-confidence[:,None])
+# Relax only uncertain projected colors, using topology rather than image\n# rows so genuine hair flow and braid contrast are retained.\nblended=relax_attribute(colors,f,3,.50)\nblend=(.12+.65*(1-confidence))[:,None]\ncolors=colors*(1-blend)+blended*blend\ndel blended,blend
+ribbon_weight=np.zeros(len(p),np.float32)
+# One authoritative rear source for the ribbon and clasp. Keep the same
+# three-dimensional stock; only its material/color is classified here.
+assert back_z is not None
+for start in range(0,len(p),100000):
+    sl=slice(start,min(start+100000,len(p)));pp=p[sl];nn=vn[sl];uv0=project(back,pp)
+    region=ndi.map_coordinates(back["ribbon"],[uv0[:,1],uv0[:,0]],order=1,mode="constant",cval=0,prefilter=False)
+    # A rear-visible point can receive ribbon; cavity or face cannot.
+    w0=projection_weights(back,pp,nn,uv0,back_z)
+    ww=np.clip(w0/.12,0,1)*region
+    ribbon_weight[sl]=ww
+    colors[sl]=colors[sl]*(1-ww[:,None])+pix(back,"rgb",uv0)*ww[:,None]
+colors=np.clip(colors,0,255).astype(np.float32)
+colors[:,1]=np.minimum(colors[:,1],np.maximum(colors[:,0],colors[:,2])+10)
+# Use a continuous shared vertex attribute, no hard UV chart switches.
+rgba=np.ones((len(p),4),np.float32);srgb=colors/255.
+rgba[:,:3]=np.where(srgb<=.04045,srgb/12.92,((srgb+.055)/1.055)**2.4)
+attr=me.color_attributes.new(name="Color",type="BYTE_COLOR",domain="POINT")
+attr.data.foreach_set("color",rgba.ravel());me.color_attributes.active_color=attr
+def mat_color(name,roughness):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    v=m.node_tree.nodes.new("ShaderNodeVertexColor");v.layer_name="Color"
+    bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=roughness
+    m.node_tree.links.new(v.outputs["Color"],bs.inputs["Base Color"]);return m
+me.materials.append(mat_color("P521_hair_continuous_source_color",.48))
+me.materials.append(mat_color("P521_ribbon_source_color",.60))
+ribface=(ribbon_weight[f].mean(1)>.52).astype(np.int32)
+me.polygons.foreach_set("material_index",ribface)
+face_rgb=colors[f].mean(1).astype(np.float32)
+tex_audit={"method":"continuous vertex color, smoothed projection normals/depth and confidence-weighted topology relaxation","clean_png_only":True,"ribbon_authority":"back","ribbon_faces":int(ribface.sum()),"unknown_color_vertex_fraction":float(np.mean(weight_sum<.01)),"green_excess_vertices":int(np.count_nonzero(colors[:,1]-np.maximum(colors[:,0],colors[:,2])>12)),"source_checks":texture_checks,"uv_texture_bake":False,"line_noise_visual_approval":False}
+(O/"P521_texture_audit.json").write_text(json.dumps(tex_audit,indent=2))
+print("P521_TEXTURE",tex_audit["ribbon_faces"],tex_audit["unknown_color_vertex_fraction"],flush=True)
+del rgb_sum,weight_sum,vn,rgba,srgb,ribbon_weight,ribface,colors;gc.collect()
+me.update();bpy.context.view_layer.update()
+def export(obs,name):
+    bpy.ops.object.select_all(action="DESELECT")
+    for q in obs:q.select_set(True)
+    bpy.context.view_layer.objects.active=obs[-1]
+    bpy.ops.export_scene.gltf(filepath=str(O/name),export_format="GLB",use_selection=True,export_animations=False)
+head_after=head_digest()
+assert head_after==head_before,"approved head geometry changed; abort"
+export([ob],"P521_hair_only.glb");export(head+[ob],"P521_head_hair_assy.glb")
+# Actual Blender BVH geometry inspection. Hair-only and assembled views use
+# the identical camera. Source alpha is compared to visible assembled hair.
+tree=BVHTree.FromPolygons([Vector(q) for q in p],f.tolist(),all_triangles=False)
+def render(v,W=320):
+    # Fixed physical frame for each reference; preserve source scale.
+    h,w=v["mask"].shape;factor=W/max(h,w)
+    rw,rh=max(1,round(w*factor)),max(1,round(h*factor))
+    src=Image.fromarray(np.where(v["mask"][:,:,None],v["rgb"],35).astype(np.uint8)).resize((rw,rh),Image.Resampling.LANCZOS)
+    hair=np.zeros((rh,rw,3),np.uint8)+35;assy=hair.copy();visible=np.zeros((rh,rw),bool);alone=visible.copy()
+    d,r,u=v["d"],v["r"],v["u"];dv=Vector(-d)
+    for y in range(rh):
+        vv=v["uc"]-(y/factor-v["cy"])*v["scale"]
+        for x in range(rw):
+            uu=v["rc"]+(x/factor-v["cx"])*v["scale"];origin=Vector(r*uu+u*vv+d*2)
+            q,no,idx,dist=tree.ray_cast(origin,dv,4)
+            hq,hn,hi,hd=ht.ray_cast(origin,dv,4)
+            if q is not None:
+                alone[y,x]=True
+                co=np.clip(face_rgb[idx]*(.72+.28*abs(no.dot(dv))),0,255).astype(np.uint8);hair[y,x]=co
+                if hq is None or dist<hd:assy[y,x]=co;visible[y,x]=True
+                else:assy[y,x]=np.array([205,172,157])*(.65+.35*abs(hn.dot(dv)))
+            elif hq is not None:assy[y,x]=np.array([205,172,157])*(.65+.35*abs(hn.dot(dv)))
+    ref=cv2.resize(v["mask"].astype(np.uint8),(rw,rh),interpolation=cv2.INTER_NEAREST)>0
+    score=float((visible&ref).sum()/max(1,(visible|ref).sum()))
+    delta=np.zeros((rh,rw,3),np.uint8)+35;delta[visible&ref]=[95,170,125];delta[ref&~visible]=[240,80,80];delta[visible&~ref]=[80,140,245]
+    return src,Image.fromarray(hair),Image.fromarray(assy),Image.fromarray(delta),score
+W=320;panel=Image.new("RGB",(4*W,10*(W+28)),(28,33,39));dr=ImageDraw.Draw(panel);scores={}
+for j,n in enumerate(names):
+    src,alone,assy,diff,score=render(V[n],W);scores[n]=score
+    for k,(im,label) in enumerate([(src,n+" | source"),(alone,"single carved hair"),(assy,"approved head assembly"),(diff,"visible IoU %.1f%%"%(100*score))]):
+        x=k*W;y=j*(W+28);dr.text((x+4,y+6),label,fill="white");panel.paste(im,(x+(W-im.width)//2,y+28+(W-im.height)//2))
+panel.save(O/"P521_hair_comparison.jpg",quality=94)
+# Clay render uses geometry normals only; isolate machining stripes from color.
+clay=Image.new("RGB",(5*240,2*264),(28,33,39));cd=ImageDraw.Draw(clay)
+for n,v in V.items():
+    k=expected.index(n);N=240;img=np.full((N,N,3),35,np.uint8);grid=np.linspace(-.65,.65,N);d,r,u=v["d"],v["r"],v["u"];dv=Vector(-d)
+    center=np.array([0.,0.,-.48])
+    light=Vector(d+.55*r+.8*u).normalized()
+    for j,y in enumerate(grid[::-1]):
+        for i,x in enumerate(grid):
+            q,no,idx,dist=tree.ray_cast(Vector(center+r*x+u*y+d*2),dv,4)
+            if q is not None:img[j,i]=np.clip(105+110*max(0.,no.dot(light)),0,255)
+    x=k%5*N;y=k//5*(N+24);clay.paste(Image.fromarray(img),(x,y+24));cd.text((x+5,y+5),n+" | untextured geometry",fill="white")
+clay.save(O/"P521_hair_clay_review.jpg",quality=94)
+# Angular inspection at 1 degree; compact silhouette contact sheets at 15 degrees.
+checks={}
+for axis in ("horizontal","vertical"):
+    sheet=Image.new("RGB",(6*160,4*178),(28,33,39));dd=ImageDraw.Draw(sheet);rows=[]
+    for deg in range(360):
+        a,e=np.radians([deg,0] if axis=="horizontal" else [0,deg]);d=np.array([np.sin(a)*np.cos(e),-np.cos(a)*np.cos(e),np.sin(e)])
+        r=np.array([np.cos(a),np.sin(a),0.]);u=np.cross(d,r);dv=Vector(-d);N=48;mask=np.zeros((N,N),bool)
+        for y,b in enumerate(np.linspace(.65,-.65,N)):
+            for x,c in enumerate(np.linspace(-.65,.65,N)):
+                q,_,_,_=tree.ray_cast(Vector(np.array([0,0,-.48])+r*c+u*b+d*2),dv,4);mask[y,x]=q is not None
+        rows.append({"degree":deg,"foreground_pixels":int(mask.sum())})
+        if deg%15==0:
+            k=deg//15;xx=k%6*160;yy=k//6*178;im=Image.fromarray(np.uint8(mask)*220).resize((160,160),Image.Resampling.NEAREST);sheet.paste(im,(xx,yy+18));dd.text((xx+4,yy+3),str(deg)+" deg",fill="white")
+    sheet.save(O/("P521_"+axis+"_360_review.jpg"),quality=92);checks[axis]=rows
+mean=float(np.mean(list(scores.values())))
+quality=bool(cfg.get("semantic_approved",False) and manifest["source_report"]["strict_input_pass"] and len(scores)==10 and min(scores.values())>=.95 and deep==0 and smooth_audit["new_cavity_vertices"]==0 and tex_audit["line_noise_visual_approval"])
+# Do not segment a failed outer envelope. Dynamic runtime spring behavior
+# requires an engine-side implementation; a static GLB cannot supply gravity.
+audit={"revision":"P521","head_artifact_run":int(os.environ.get("HEAD_RUN","48489153856")),"head_mesh_unchanged":head_before==head_after,"head_geometry_sha256_before":head_before,"head_geometry_sha256_after":head_after,"precarve_registration":registration,"registration_approved":False,"scalp_support_band":.022,"hair_source":"P521 registered candidate PNG","source_registration":manifest["source_report"],"working_long_edge":4096,"grid_pitch":step,"directions":names,"camera_registration_estimated":True,"source_resolution":measure,"coarse_regression":trials,"selected":best,"visible_hair_iou":scores,"mean_iou":mean,"components":components,"hair_vertices":len(p),"hair_faces":len(f),"inside_nearest_voxel_fraction":float(inside.mean()),"sample_deep_collision_fraction":deep,"inspection":checks,"ribbon_in_same_carved_volume":True,"ribbon_shape_separately_verified":False,"quality_pass":quality,"hair_rounding":smooth_audit,"contact_refinement":contact_audit,"texture_audit":tex_audit,"parts_split":False,"rig_stage":"separate P521 rig review from completed static mesh","gravity_implemented":False,"releaseApproved":False}
+(O/"audit.json").write_text(json.dumps(audit,indent=2))
+print("P521_COMPLETE",mean,scores,deep,quality,flush=True)
