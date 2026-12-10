@@ -1,0 +1,74 @@
+name: P504 P503 sixty PNG source-only hair reconstruction review
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p504-source-groom.yml'
+      - 'tools/face-reconstruction/p504_*.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+      P502_HEAD_OUT: work/p504/bald
+      P502_CONTOURS: work/p504/contours.json
+      GROOM_FACE_BLEND: work/face-restore/p386/complete_candidate_INCOMPLETE.blend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install open source image dependencies
+        run: python -m pip install 'numpy<2' 'opencv-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - name: Verify exact 60 candidate PNGs and repair alpha
+        run: python tools/face-reconstruction/p503_intake.py --character lucia --out work/p503
+      - name: Prepare all 60 at 4K and derive contours
+        run: python tools/face-reconstruction/p504_prepare.py
+      - name: Reuse or install verified Blender runtime
+        uses: ./.github/actions/setup-blender
+      - name: Restore same-character anatomical prior only
+        uses: actions/download-artifact@v4
+        with:
+          name: p430-blender-review
+          run-id: 48041675102
+          github-token: ${{ github.token }}
+          path: work/face-restore
+      - name: Fit bald head using new PNG contours in Blender
+        run: |
+          test -s "$GROOM_FACE_BLEND"
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p502_bald_fit.py
+          test -s work/p504/bald/P502_bald_review.glb
+          echo "GROOM_FACE_BLEND=work/p504/bald/P502_bald_review.blend" >> "$GITHUB_ENV"
+      - name: Build fresh hair locks, independent parts, assemble and compare
+        run: |
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p504_source_groom.py
+          test -s work/p504/result/P504_hair_only_review.glb
+          test -s work/p504/result/P504_assembled_review.glb
+          test -s work/p504/result/P504_hair_source_comparison.jpg
+      - name: Preserve review artifacts even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p504-blender-source-review
+          path: |
+            work/p503/intake_audit.json
+            work/p504/contours.json
+            work/p504/sources.json
+            work/p504/native_60_review.jpg
+            work/p504/bald/
+            work/p504/result/
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Enforce review-only quality gate after artifact upload
+        run: |
+          python - <<'PY'
+          import json
+          a=json.load(open("work/p504/result/audit.json"))
+          assert a["quality_pass"] and a["releaseApproved"], "Review exported; candidate semantic approval and quality gates not met."
+          PY
