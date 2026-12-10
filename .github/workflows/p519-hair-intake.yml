@@ -50,9 +50,11 @@ jobs:
         env:
           REVIEW_ONLY: ${{ github.event_name == 'push' || inputs.review_only }}
         run: |
+          set -o pipefail
           mkdir -p work/p519
+          echo 'P519 preflight started; no GLB until all required checks complete' > work/p519/status.txt
           python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
-          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p519_carve.py
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p519_carve.py 2>&1 | tee work/p519/preflight.log
           python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p519_carve.py
           python tools/face-reconstruction/p518_hair_intake.py request --character "$CHARACTER" --out work/p519/request
           extra=()
@@ -81,6 +83,13 @@ jobs:
           test -s work/p519/P519_head_hair_assy.glb
           test -s work/p519/P519_hair_comparison.jpg
           test -s work/p519/audit.json
+      - name: Record job outcome
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p work/p519
+          printf '%s\n' "$JOB_STATUS" > work/p519/job_status.txt
       - name: Preserve diagnostics and exact source PNGs
         if: always()
         uses: actions/upload-artifact@v4

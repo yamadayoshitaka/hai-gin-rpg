@@ -201,6 +201,8 @@ for n,v in V.items():
             if q is not None:depth[j,i]=np.dot(q,d)
     v["depth"]=depth
     print("P519_HEAD_DEPTH",n,flush=True)
+def depths(v,p):
+    return ndi.map_coordinates(v["depth"],[(dot3(p,v["u"])-dlo)/ds,(dot3(p,v["r"])-dlo)/ds],order=0,mode="constant",cval=-2,prefilter=False)
 # Pre-cut dimension/registration review: overlay the ACTUAL head's
 # visible silhouette with registered source alpha in the same camera.
 from PIL import ImageFont
@@ -222,8 +224,6 @@ for n,v in V.items():
     contact_rows[n]={"projection_head_pixels":int(body.sum()),"projected_hair_pixels":int(src.sum()),"overlap_pixels":int((src&body).sum())}
 sheet.save(O/"P519_precarve_alignment.jpg",quality=94)
 (O/"P519_contact_projection.json").write_text(json.dumps(contact_rows,indent=2))
-def depths(v,p):
-    return ndi.map_coordinates(v["depth"],[(dot3(p,v["u"])-dlo)/ds,(dot3(p,v["r"])-dlo)/ds],order=0,mode="constant",cval=-2,prefilter=False)
 # Choose the common rectangular workpiece. Fine pitch is half the P516
 # 0.004 spacing; all masks were measured at 4K.
 step=.002
