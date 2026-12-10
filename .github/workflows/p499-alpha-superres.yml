@@ -52,6 +52,7 @@ jobs:
           fi
           python tools/face-reconstruction/p499_alpha_superres.py --character "$CHARACTER" --model work/p499-model/FSRCNN_x4.pb --out work/p499 --long-edge 4096 "${args[@]}"
           cp work/p499-model/LICENSE work/p499/FSRCNN_LICENSE.txt
+          cp work/p499-model/FSRCNN_x4.pb work/p499/FSRCNN_x4.pb
           python - <<'PY'
           import json
           a=json.load(open("work/p499/audit.json"))
