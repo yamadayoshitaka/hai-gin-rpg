@@ -33,13 +33,23 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 48489153856
       - uses: ./.github/actions/setup-blender
+      - name: Install OpenCV for Blender Python and verify imports
+        run: |
+          mkdir -p work/p517 work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P517_RUNTIME_OK',cv2.__version__,numpy.__version__,scipy.__version__)" 2>&1 | tee work/p517/runtime.log
       - name: Cut integrated hair from 10 source masks and actual head cavity
         run: |
-          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p517_carve.py
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p517_carve.py 2>&1 | tee work/p517/blender.log
           test -s work/p517/P517_hair_only.glb
           test -s work/p517/P517_head_hair_assy.glb
           test -s work/p517/P517_hair_comparison.jpg
           test -s work/p517/audit.json
+      - name: Preserve diagnostic status even on failure
+        if: always()
+        run: |
+          mkdir -p work/p517
+          echo 'P517 review; missing outputs mean failure' > work/p517/status.txt
       - name: Preserve static hair review files even on failure
         if: always()
         uses: actions/upload-artifact@v4

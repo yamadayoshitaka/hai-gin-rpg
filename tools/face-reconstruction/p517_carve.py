@@ -107,14 +107,26 @@ for k,n in enumerate(names):
     print("P517_MEASURE",n,measure[n],flush=True)
     del sdf,out_sdf,alpha,mask,outer,rgb,runs,loops;gc.collect()
 (O/"P517_measurements.json").write_text(json.dumps(measure,indent=2))
+# Save source/contour inspection before lengthy 3D work.
+sheet=Image.new("RGB",(5*280,4*306),(28,33,39));dr=ImageDraw.Draw(sheet)
+for k,n in enumerate(names):
+    v=V[n];im=Image.fromarray(np.where(v["mask"][:,:,None],v["rgb"],35).astype(np.uint8))
+    im.thumbnail((270,276));x=k%5*280;y=(k//5)*612
+    dr.text((x+5,y+5),n+" source",fill="white");sheet.paste(im,(x+(280-im.width)//2,y+25))
+    mask=Image.fromarray(v["mask"].astype(np.uint8)*255);mask.thumbnail((270,276))
+    dr.text((x+5,y+311),"4K measured mask",fill="white");sheet.paste(mask.convert("RGB"),(x+(280-mask.width)//2,y+331))
+sheet.save(O/"P517_source_contours.jpg",quality=92)
+# Avoid repeated BLAS allocations in fine-grid slabs.
+def dot3(p,v):
+    return p[:,0]*v[0]+p[:,1]*v[1]+p[:,2]*v[2]
 def project(v,p):
-    return np.column_stack(((p@v["r"]-v["rc"])/v["scale"]+v["cx"],v["cy"]+(v["uc"]-p@v["u"])/v["scale"]))
+    return np.column_stack(((dot3(p,v["r"])-v["rc"])/v["scale"]+v["cx"],v["cy"]+(v["uc"]-dot3(p,v["u"]))/v["scale"]))
 def sample(v,key,p):
     uv=project(v,p)
     return ndi.map_coordinates(v[key],[uv[:,1],uv[:,0]],order=1,mode="constant",cval=-.12,prefilter=False)
 # Head frontmost depth maps in each view, built from actual P516 geometry.
 # Empty hair-only pixels lying BEHIND the head do not cut rear hair.
-DS=420;dlo=-.75;dhi=.75;ds=(dhi-dlo)/(DS-1)
+DS=560;dlo=-1.15;dhi=1.15;ds=(dhi-dlo)/(DS-1)
 dgrid=np.linspace(dlo,dhi,DS)
 for n,v in V.items():
     depth=np.full((DS,DS),-2,np.float32)
@@ -126,13 +138,13 @@ for n,v in V.items():
     v["depth"]=depth
     print("P517_HEAD_DEPTH",n,flush=True)
 def depths(v,p):
-    return ndi.map_coordinates(v["depth"],[(p@v["u"]-dlo)/ds,(p@v["r"]-dlo)/ds],order=0,mode="constant",cval=-2,prefilter=False)
+    return ndi.map_coordinates(v["depth"],[(dot3(p,v["u"])-dlo)/ds,(dot3(p,v["r"])-dlo)/ds],order=0,mode="constant",cval=-2,prefilter=False)
 # Choose the common rectangular workpiece. Fine pitch is half the P516
 # 0.004 spacing; all masks were measured at 4K.
 step=.002
 ax=[np.arange(-.43,.431,step,dtype=np.float32),np.arange(-.55,.551,step,dtype=np.float32),np.arange(-1.075,.105,step,dtype=np.float32)]
 # CPU/RAM budget: slice and mesh in blocks; no 10-view full 3D volumes.
-def carve_axes(axes,tol,relax,block=8):
+def carve_axes(axes,tol,relax,block=4):
     shape=tuple(len(a) for a in axes);field=np.empty(shape,np.float32)
     xx,yy=np.meshgrid(axes[0],axes[1],indexing="ij")
     for k in range(0,shape[2],block):
@@ -151,10 +163,10 @@ def carve_axes(axes,tol,relax,block=8):
         # A hole in a front picture cannot remove the hair behind the head.
         for n,v in V.items():
             if n=="bottom":continue # bottom cavity handled by head subtraction
-            hit=depths(v,p);front=(p@v["d"]>=hit-.003)
+            hit=depths(v,p);front=(dot3(p,v["d"])>=hit-.003)
             q=sample(v,"sdf",p).astype(np.float32)
             # Only cut from the direction facing the voxel's radial position.
-            direction=p@v["d"]
+            direction=dot3(p,v["d"])
             radial=direction-(np.array([0.,(lo[1]+hi[1])*.5,-.32])@v["d"])
             w=front&(radial>-.015)
             outer=np.minimum(outer,np.where(w,q+relax,1.))
@@ -190,7 +202,7 @@ def point_score(field,axes,cavity):
     pp=np.column_stack([axes[j][ii[:,j]] for j in range(3)])
     out={}
     for n,v in V.items():
-        uv=project(v,pp);vis=(pp@v["d"]>=depths(v,pp)-.005)
+        uv=project(v,pp);vis=(pdot3(p,v["d"])>=depths(v,pp)-.005)
         uv=uv[vis];mk=v["mask"];factor=256/max(mk.shape)
         sz=(max(1,round(mk.shape[1]*factor)),max(1,round(mk.shape[0]*factor)))
         pred=np.zeros((sz[1],sz[0]),np.uint8);xy=np.rint(uv*factor).astype(int)
