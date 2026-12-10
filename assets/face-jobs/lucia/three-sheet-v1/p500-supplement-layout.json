@@ -1,0 +1,77 @@
+{
+  "character": "lucia",
+  "identity_sha256": "87005a46d3b4a23714a25f1f9b2d46fee9a1ce3c6b5af0be78f85a1f1fd2b411",
+  "source_sha256": "622e88f26bfad7a69c225efdbcb39c557a544f3e6dcf4e25db0e5742fa8f81ea",
+  "source_size": [
+    2172,
+    724
+  ],
+  "slots": [
+    {
+      "id": "hair/nape",
+      "box": [
+        4,
+        4,
+        434,
+        720
+      ],
+      "kind": "silhouette",
+      "review_notes": [
+        "Head and ribbon visible; isolated nape unverified",
+        "Ribbon intersects right border"
+      ]
+    },
+    {
+      "id": "hair/roots",
+      "box": [
+        440,
+        4,
+        863,
+        720
+      ],
+      "kind": "silhouette",
+      "review_notes": [
+        "Includes skin and multiple samples; separate semantic root mask required"
+      ]
+    },
+    {
+      "id": "assy/exploded_face",
+      "box": [
+        874,
+        4,
+        1297,
+        720
+      ],
+      "kind": "silhouette",
+      "review_notes": [
+        "Inferred exploded interfaces; identity unverified"
+      ]
+    },
+    {
+      "id": "assy/eye_lid_attach",
+      "box": [
+        1308,
+        4,
+        1734,
+        720
+      ],
+      "kind": "silhouette",
+      "review_notes": [
+        "Exploded eye and lids; attachment depth unverified"
+      ]
+    },
+    {
+      "id": "assy/blink",
+      "box": [
+        1743,
+        4,
+        2168,
+        720
+      ],
+      "kind": "silhouette",
+      "review_notes": [
+        "Closed eye sample only; hairstyle differs"
+      ]
+    }
+  ]
+}
