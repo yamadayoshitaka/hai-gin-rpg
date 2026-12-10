@@ -1,0 +1,60 @@
+name: P500 supplement importer validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p500-supplement.yml'
+      - 'tools/face-reconstruction/p500_supplement.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' 'Pillow==11.3.0'
+      - name: Test exact crop and merge using registered image fixture
+        run: |
+          python - <<'PY'
+          import sys,io,zipfile,json
+          from pathlib import Path
+          from PIL import Image
+          sys.path.insert(0,"tools/face-reconstruction")
+          from p500_supplement import merge,load,sha,T
+          root=Path("work/p500-test");root.mkdir(parents=True)
+          with zipfile.ZipFile("assets/face-jobs/lucia/chroma36-input.zip") as z:
+              img=Image.open(io.BytesIO(z.read("cells/cell_07.png"))).convert("RGBA")
+          w,h=img.size;orig=root/"test_fixture.png";img.save(orig)
+          ident=sha(Path("assets/face-jobs/lucia/source.webp"))
+          m={"schema":"p499-native-candidates-v1","character":"lucia","identity_sha256":ident,"slots":{"bald/front":{"path":orig.name,"sha256":sha(orig),"native_size":[w,h],"semantic_approved":True}}}
+          (root/"candidate_manifest.json").write_text(json.dumps(m))
+          layout={"character":"lucia","identity_sha256":ident,"source_sha256":sha(orig),"source_size":[w,h],"slots":[{"id":"hair/nape","box":[0,0,w,h],"kind":"silhouette"}]}
+          result=merge(root,orig,layout,load(T))
+          assert len(result["slots"])==2 and len(result["missing_slots"])==58 and not result["geometry_ready"]
+          assert result["slots"]["bald/front"]["sha256"]==m["slots"]["bald/front"]["sha256"]
+          try:
+              merge(root,orig,layout,load(T))
+          except AssertionError:
+              pass
+          else:
+              raise RuntimeError("overwrite not rejected")
+          layout["slots"][0]["id"]="bald/front"
+          try:
+              merge(root,orig,layout,load(T),replace=True)
+          except AssertionError:
+              pass
+          else:
+              raise RuntimeError("approved slot overwrite not rejected")
+          print("P500_IMPORTER_TEST_OK; fixture only, no geometry and no new candidate approvals")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p500-importer-test
+          path: work/p500-test/
+          retention-days: 3
