@@ -1,0 +1,771 @@
+{
+  "schema": "face-frame-landmarks-v1",
+  "character": "lucia",
+  "annotation": "Approximate human-visible trace of the registered source thumbnails in P522_expression_source_review.jpg (1250x870); not a high-resolution manual certification. Per-frame eyes normalize the coordinate system.",
+  "mouth_order": [
+    "corner_image_left",
+    "corner_image_right",
+    "upper_outer_center",
+    "lower_outer_center",
+    "upper_inner_center",
+    "lower_inner_center"
+  ],
+  "brow_order": [
+    "left_outer",
+    "left_middle",
+    "left_inner",
+    "right_inner",
+    "right_middle",
+    "right_outer"
+  ],
+  "frames": {
+    "neutral": {
+      "slot": "assy/front",
+      "source_sha256": "9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f",
+      "eyes": [
+        [
+          106,
+          119
+        ],
+        [
+          151,
+          119
+        ]
+      ],
+      "mouth": [
+        [
+          109,
+          160
+        ],
+        [
+          145,
+          160
+        ],
+        [
+          128,
+          156
+        ],
+        [
+          128,
+          166
+        ],
+        [
+          128,
+          160
+        ],
+        [
+          128,
+          160
+        ]
+      ],
+      "brows": [
+        [
+          91,
+          112
+        ],
+        [
+          105,
+          107
+        ],
+        [
+          119,
+          111
+        ],
+        [
+          138,
+          111
+        ],
+        [
+          152,
+          107
+        ],
+        [
+          166,
+          113
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "joy": {
+      "slot": "assy/joy",
+      "source_sha256": "92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693",
+      "eyes": [
+        [
+          368,
+          105
+        ],
+        [
+          421,
+          104
+        ]
+      ],
+      "mouth": [
+        [
+          377,
+          152
+        ],
+        [
+          414,
+          151
+        ],
+        [
+          395,
+          146
+        ],
+        [
+          395,
+          160
+        ],
+        [
+          395,
+          151
+        ],
+        [
+          395,
+          155
+        ]
+      ],
+      "brows": [
+        [
+          352,
+          98
+        ],
+        [
+          367,
+          92
+        ],
+        [
+          383,
+          97
+        ],
+        [
+          406,
+          97
+        ],
+        [
+          421,
+          93
+        ],
+        [
+          437,
+          98
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0.65,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "anger": {
+      "slot": "assy/anger",
+      "source_sha256": "11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4",
+      "eyes": [
+        [
+          618,
+          113
+        ],
+        [
+          668,
+          112
+        ]
+      ],
+      "mouth": [
+        [
+          624,
+          162
+        ],
+        [
+          660,
+          163
+        ],
+        [
+          643,
+          158
+        ],
+        [
+          643,
+          169
+        ],
+        [
+          643,
+          163
+        ],
+        [
+          643,
+          163
+        ]
+      ],
+      "brows": [
+        [
+          603,
+          103
+        ],
+        [
+          619,
+          101
+        ],
+        [
+          633,
+          110
+        ],
+        [
+          652,
+          110
+        ],
+        [
+          669,
+          99
+        ],
+        [
+          683,
+          101
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "sad": {
+      "slot": "assy/sad",
+      "source_sha256": "e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714",
+      "eyes": [
+        [
+          864,
+          112
+        ],
+        [
+          917,
+          111
+        ]
+      ],
+      "mouth": [
+        [
+          875,
+          162
+        ],
+        [
+          910,
+          161
+        ],
+        [
+          891,
+          157
+        ],
+        [
+          891,
+          168
+        ],
+        [
+          891,
+          162
+        ],
+        [
+          891,
+          162
+        ]
+      ],
+      "brows": [
+        [
+          847,
+          106
+        ],
+        [
+          863,
+          99
+        ],
+        [
+          879,
+          99
+        ],
+        [
+          903,
+          99
+        ],
+        [
+          918,
+          99
+        ],
+        [
+          933,
+          105
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "surprise": {
+      "slot": "assy/surprise",
+      "source_sha256": "42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20",
+      "eyes": [
+        [
+          1114,
+          103
+        ],
+        [
+          1171,
+          102
+        ]
+      ],
+      "mouth": [
+        [
+          1126,
+          152
+        ],
+        [
+          1155,
+          153
+        ],
+        [
+          1140,
+          145
+        ],
+        [
+          1140,
+          163
+        ],
+        [
+          1140,
+          150
+        ],
+        [
+          1140,
+          158
+        ]
+      ],
+      "brows": [
+        [
+          1097,
+          95
+        ],
+        [
+          1114,
+          89
+        ],
+        [
+          1130,
+          91
+        ],
+        [
+          1155,
+          92
+        ],
+        [
+          1171,
+          89
+        ],
+        [
+          1187,
+          96
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0.3,
+      "visible_tongue_fraction_estimate": 0.12
+    },
+    "blink": {
+      "slot": "assy/blink",
+      "source_sha256": "fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d",
+      "eyes": [
+        [
+          100,
+          439
+        ],
+        [
+          156,
+          439
+        ]
+      ],
+      "mouth": [
+        [
+          107,
+          489
+        ],
+        [
+          149,
+          489
+        ],
+        [
+          128,
+          484
+        ],
+        [
+          128,
+          494
+        ],
+        [
+          128,
+          489
+        ],
+        [
+          128,
+          489
+        ]
+      ],
+      "brows": [
+        [
+          84,
+          421
+        ],
+        [
+          99,
+          416
+        ],
+        [
+          114,
+          421
+        ],
+        [
+          140,
+          420
+        ],
+        [
+          155,
+          415
+        ],
+        [
+          173,
+          420
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "A": {
+      "slot": "assy/viseme_A",
+      "source_sha256": "b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980",
+      "eyes": [
+        [
+          348,
+          385
+        ],
+        [
+          398,
+          385
+        ]
+      ],
+      "mouth": [
+        [
+          360,
+          439
+        ],
+        [
+          390,
+          440
+        ],
+        [
+          374,
+          426
+        ],
+        [
+          374,
+          452
+        ],
+        [
+          374,
+          431
+        ],
+        [
+          374,
+          446
+        ]
+      ],
+      "brows": [
+        [
+          333,
+          377
+        ],
+        [
+          349,
+          371
+        ],
+        [
+          364,
+          375
+        ],
+        [
+          383,
+          375
+        ],
+        [
+          398,
+          372
+        ],
+        [
+          413,
+          377
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0.22,
+      "visible_tongue_fraction_estimate": 0.22
+    },
+    "I": {
+      "slot": "assy/viseme_I",
+      "source_sha256": "511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd",
+      "eyes": [
+        [
+          599,
+          386
+        ],
+        [
+          647,
+          387
+        ]
+      ],
+      "mouth": [
+        [
+          606,
+          440
+        ],
+        [
+          639,
+          439
+        ],
+        [
+          623,
+          432
+        ],
+        [
+          623,
+          447
+        ],
+        [
+          623,
+          436
+        ],
+        [
+          623,
+          443
+        ]
+      ],
+      "brows": [
+        [
+          584,
+          379
+        ],
+        [
+          599,
+          374
+        ],
+        [
+          614,
+          377
+        ],
+        [
+          632,
+          378
+        ],
+        [
+          647,
+          374
+        ],
+        [
+          662,
+          380
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0.86,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "U": {
+      "slot": "assy/viseme_U",
+      "source_sha256": "455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873",
+      "eyes": [
+        [
+          848,
+          386
+        ],
+        [
+          896,
+          387
+        ]
+      ],
+      "mouth": [
+        [
+          863,
+          439
+        ],
+        [
+          885,
+          439
+        ],
+        [
+          874,
+          433
+        ],
+        [
+          874,
+          448
+        ],
+        [
+          874,
+          439
+        ],
+        [
+          874,
+          441
+        ]
+      ],
+      "brows": [
+        [
+          833,
+          379
+        ],
+        [
+          848,
+          374
+        ],
+        [
+          863,
+          377
+        ],
+        [
+          881,
+          378
+        ],
+        [
+          896,
+          374
+        ],
+        [
+          911,
+          379
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0,
+      "visible_tongue_fraction_estimate": 0
+    },
+    "E": {
+      "slot": "assy/viseme_E",
+      "source_sha256": "bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b",
+      "eyes": [
+        [
+          1098,
+          391
+        ],
+        [
+          1148,
+          390
+        ]
+      ],
+      "mouth": [
+        [
+          1108,
+          444
+        ],
+        [
+          1137,
+          445
+        ],
+        [
+          1123,
+          437
+        ],
+        [
+          1123,
+          453
+        ],
+        [
+          1123,
+          442
+        ],
+        [
+          1123,
+          448
+        ]
+      ],
+      "brows": [
+        [
+          1083,
+          383
+        ],
+        [
+          1098,
+          377
+        ],
+        [
+          1114,
+          381
+        ],
+        [
+          1133,
+          380
+        ],
+        [
+          1148,
+          377
+        ],
+        [
+          1163,
+          383
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0.45,
+      "visible_tongue_fraction_estimate": 0.08
+    },
+    "O": {
+      "slot": "assy/viseme_O",
+      "source_sha256": "1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801",
+      "eyes": [
+        [
+          104,
+          679
+        ],
+        [
+          151,
+          680
+        ]
+      ],
+      "mouth": [
+        [
+          117,
+          733
+        ],
+        [
+          140,
+          733
+        ],
+        [
+          129,
+          723
+        ],
+        [
+          129,
+          744
+        ],
+        [
+          129,
+          728
+        ],
+        [
+          129,
+          738
+        ]
+      ],
+      "brows": [
+        [
+          89,
+          672
+        ],
+        [
+          104,
+          666
+        ],
+        [
+          119,
+          670
+        ],
+        [
+          136,
+          671
+        ],
+        [
+          151,
+          666
+        ],
+        [
+          166,
+          673
+        ]
+      ],
+      "visible_teeth_fraction_estimate": 0.12,
+      "visible_tongue_fraction_estimate": 0.12
+    }
+  }
+}
