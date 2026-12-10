@@ -1,0 +1,89 @@
+name: P518 registered hair PNG input and integrated carving
+on:
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p518-hair-intake.yml'
+      - 'tools/face-reconstruction/p518_*.py'
+      - 'assets/face-jobs/lucia/three-sheet-v1/hair-source-v2/**'
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        default: lucia
+        required: true
+      review_only:
+        description: Explicitly allow incomplete or undersized source for diagnostic carving
+        type: boolean
+        default: false
+      head_run:
+        description: Approved head workflow run ID
+        default: '48489153856'
+        required: true
+      head_artifact:
+        description: Approved head artifact name
+        default: p516-head-assy-review
+        required: true
+      head_glb:
+        description: Approved normalized head GLB basename
+        default: P516_head_assy.glb
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  carve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      HEAD_RUN: ${{ inputs.head_run || '48489153856' }}
+      HEAD_GLB_NAME: ${{ inputs.head_glb || 'P516_head_assy.glb' }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Character independent image request and registration gate
+        env:
+          REVIEW_ONLY: ${{ github.event_name == 'push' || inputs.review_only }}
+        run: |
+          mkdir -p work/p518
+          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p518_carve.py
+          python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p518_carve.py
+          python tools/face-reconstruction/p518_hair_intake.py request --character "$CHARACTER" --out work/p518/request
+          extra=()
+          if [ "$REVIEW_ONLY" = true ]; then extra+=(--review-only); fi
+          python tools/face-reconstruction/p518_hair_intake.py register --character "$CHARACTER" --out work/p518/intake "${extra[@]}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.head_artifact || 'p516-head-assy-review' }}
+          path: work/p518-head
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.head_run || '48489153856' }}
+      - uses: ./.github/actions/setup-blender
+      - name: Verify OpenCV in Blender
+        run: |
+          set -o pipefail
+          mkdir -p work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P518_RUNTIME_OK')" 2>&1 | tee work/p518/runtime.log
+      - name: Carve only registered views without mirrored substitutes
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p518_carve.py 2>&1 | tee work/p518/blender.log
+          test -s work/p518/P518_hair_only.glb
+          test -s work/p518/P518_head_hair_assy.glb
+          test -s work/p518/P518_hair_comparison.jpg
+          test -s work/p518/audit.json
+      - name: Preserve diagnostics and exact source PNGs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p518-hair-carve-review
+          path: work/p518/
+          if-no-files-found: error
+          retention-days: 3
