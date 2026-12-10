@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {equipmentDamage,equipmentStats} from './equipment-studio-catalog.mjs?v=7.7.4';
+import {equipmentDamage,equipmentStats} from './equipment-studio-catalog.mjs?v=regent2';
 import {reduceHumanGeometry} from './arena-enemy-lod.js?v=7.6.4';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
