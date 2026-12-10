@@ -1,0 +1,49 @@
+name: P497 three-sheet registration and readiness gate
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character registration directory
+        default: lucia
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p497-three-sheet-intake.yml'
+      - 'tools/face-reconstruction/p497_three_sheet_registry.py'
+      - 'tools/face-reconstruction/templates/three-sheet-v1/**'
+      - 'assets/face-jobs/**/three-sheet-v1/**'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image validation dependency
+        run: python -m pip install pillow
+      - name: Validate exact native images and all slot approvals
+        run: |
+          python tools/face-reconstruction/p497_three_sheet_registry.py "$CHARACTER" gate --out work/p497
+          python - <<'PY'
+          import json
+          a=json.load(open("work/p497/intake_report.json"))
+          print("P497_INPUT_STATUS",a["status"],a["ready_count"],a["total"])
+          if not a["ready"]:
+              print("::notice::Waiting for accepted input slots; no geometry attempted.")
+          else:
+              print("::notice::Input ready; new three-stage geometry adapters not yet registered. No geometry attempted.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p497-registration-review
+          path: work/p497/
+          if-no-files-found: error
+          retention-days: 3
