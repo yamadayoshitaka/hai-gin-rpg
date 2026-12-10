@@ -475,7 +475,33 @@ def round_hair(vertices,faces,cavity,grid_origin,pitch):
 p,smooth_audit=round_hair(p,f,occ,np.array([x[0] for x in ax]),step)
 print("P521_HAIR_ROUNDING",smooth_audit,flush=True)
 gc.collect()
-# Contact refinement uses the actual immutable head BVH, not a silhouette\n# row or a guessed shell. Only vertices near the machining cavity can move.\n# Protect free strands; limit local correction to 4 grid cells.\ndef refine_contact(vertices,cavity,axes,pitch,tree):\n    out=vertices.copy();origin=np.array([x[0] for x in axes]);shape=np.array(cavity.shape)\n    near=ndi.maximum_filter(cavity,size=7)\n    ix=np.clip(np.rint((out-origin)/pitch).astype(np.int32),0,shape-1)\n    ids=np.flatnonzero(near[tuple(ix.T)]);del near,ix\n    moved=0;remaining=0;before=0;max_move=0.\n    for i in ids:\n        q=Vector(out[i]);hit,no,_,dist=tree.find_nearest(q)\n        if hit is None or no is None or dist>.012:continue\n        signed=float((q-hit).dot(no))\n        before+=int(signed<-.001)\n        # Correct penetrating points and maintain a small continuous seam\n        # clearance; no global scalp inflation or alteration of head.\n        if signed<.0012:\n            delta=min(.008,.0012-signed);dest=q+no*delta\n            h2,n2,_,d2=tree.find_nearest(dest)\n            if h2 is not None and (dest-h2).dot(n2)>signed:\n                out[i]=dest;moved+=1;max_move=max(max_move,delta);signed=float((dest-h2).dot(n2))\n        remaining+=int(signed<-.001)\n    return out,{"near_contact_vertices":int(len(ids)),"corrected_vertices":moved,"penetration_before":before,"penetration_after":remaining,"max_move":max_move,"clearance_target":.0012}\np,contact_audit=refine_contact(p,occ,ax,step,ht)\n(O/"P521_contact_audit.json").write_text(json.dumps(contact_audit,indent=2))\nprint("P521_CONTACT",contact_audit,flush=True)\ngc.collect()
+# Contact refinement uses the actual immutable head BVH, not a silhouette
+# row or a guessed shell. Only vertices near the machining cavity can move.
+# Protect free strands; limit local correction to 4 grid cells.
+def refine_contact(vertices,cavity,axes,pitch,tree):
+    out=vertices.copy();origin=np.array([x[0] for x in axes]);shape=np.array(cavity.shape)
+    near=ndi.maximum_filter(cavity,size=7)
+    ix=np.clip(np.rint((out-origin)/pitch).astype(np.int32),0,shape-1)
+    ids=np.flatnonzero(near[tuple(ix.T)]);del near,ix
+    moved=0;remaining=0;before=0;max_move=0.
+    for i in ids:
+        q=Vector(out[i]);hit,no,_,dist=tree.find_nearest(q)
+        if hit is None or no is None or dist>.012:continue
+        signed=float((q-hit).dot(no))
+        before+=int(signed<-.001)
+        # Correct penetrating points and maintain a small continuous seam
+        # clearance; no global scalp inflation or alteration of head.
+        if signed<.0012:
+            delta=min(.008,.0012-signed);dest=q+no*delta
+            h2,n2,_,d2=tree.find_nearest(dest)
+            if h2 is not None and (dest-h2).dot(n2)>signed:
+                out[i]=dest;moved+=1;max_move=max(max_move,delta);signed=float((dest-h2).dot(n2))
+        remaining+=int(signed<-.001)
+    return out,{"near_contact_vertices":int(len(ids)),"corrected_vertices":moved,"penetration_before":before,"penetration_after":remaining,"max_move":max_move,"clearance_target":.0012}
+p,contact_audit=refine_contact(p,occ,ax,step,ht)
+(O/"P521_contact_audit.json").write_text(json.dumps(contact_audit,indent=2))
+print("P521_CONTACT",contact_audit,flush=True)
+gc.collect()
 # Audit collision against cavity occupancy (excluding cut boundary tolerance).
 i=np.clip(np.rint((p-np.array([a[0] for a in ax]))/step).astype(int),0,np.array(field.shape)-1)
 inside=occ[tuple(i.T)]
@@ -498,7 +524,18 @@ for polygon in me.polygons:polygon.use_smooth=True
 me.update();bpy.context.view_layer.update()
 vn=np.empty(len(p)*3,np.float32);me.vertices.foreach_get("normal",vn);vn=vn.reshape(-1,3)
 vn/=np.maximum(np.linalg.norm(vn,axis=1)[:,None],1e-8)
-# Average projection normals over adjacent vertices; keep actual mesh normals\n# for rendering. This removes view-weight stripes from tiny machining facets.\ndef relax_attribute(values,faces,passes,amount):\n    a=faces.ravel();b=np.roll(faces,-1,axis=1).ravel();n=len(values)\n    deg=np.maximum(np.bincount(a,minlength=n)+np.bincount(b,minlength=n),1)\n    q=values.copy()\n    for _ in range(passes):\n        avg=np.column_stack([(np.bincount(a,weights=q[b,c],minlength=n)+np.bincount(b,weights=q[a,c],minlength=n))/deg for c in range(q.shape[1])]).astype(np.float32)\n        q=q+amount*(avg-q)\n    return q\nvn=relax_attribute(vn,f,4,.55)\nvn/=np.maximum(np.linalg.norm(vn,axis=1)[:,None],1e-8)
+# Average projection normals over adjacent vertices; keep actual mesh normals
+# for rendering. This removes view-weight stripes from tiny machining facets.
+def relax_attribute(values,faces,passes,amount):
+    a=faces.ravel();b=np.roll(faces,-1,axis=1).ravel();n=len(values)
+    deg=np.maximum(np.bincount(a,minlength=n)+np.bincount(b,minlength=n),1)
+    q=values.copy()
+    for _ in range(passes):
+        avg=np.column_stack([(np.bincount(a,weights=q[b,c],minlength=n)+np.bincount(b,weights=q[a,c],minlength=n))/deg for c in range(q.shape[1])]).astype(np.float32)
+        q=q+amount*(avg-q)
+    return q
+vn=relax_attribute(vn,f,4,.55)
+vn/=np.maximum(np.linalg.norm(vn,axis=1)[:,None],1e-8)
 # Build an approximate visibility depth map from dense hair vertices.
 # Do not sample textures from the far side of the shell or inside walls.
 def projection_weights(v,pp,nn,uv0,zbuf):
@@ -542,7 +579,12 @@ fallback=np.median(V["front"]["hair_rgb"][V["front"]["mask"]][::31],axis=0).asty
 confidence=np.clip(weight_sum/.06,0,1)
 colors=rgb_sum/np.maximum(weight_sum[:,None],1e-8)
 colors=colors*confidence[:,None]+fallback[None,:]*(1-confidence[:,None])
-# Relax only uncertain projected colors, using topology rather than image\n# rows so genuine hair flow and braid contrast are retained.\nblended=relax_attribute(colors,f,3,.50)\nblend=(.12+.65*(1-confidence))[:,None]\ncolors=colors*(1-blend)+blended*blend\ndel blended,blend
+# Relax only uncertain projected colors, using topology rather than image
+# rows so genuine hair flow and braid contrast are retained.
+blended=relax_attribute(colors,f,3,.50)
+blend=(.12+.65*(1-confidence))[:,None]
+colors=colors*(1-blend)+blended*blend
+del blended,blend
 ribbon_weight=np.zeros(len(p),np.float32)
 # One authoritative rear source for the ribbon and clasp. Keep the same
 # three-dimensional stock; only its material/color is classified here.

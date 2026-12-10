@@ -57,8 +57,8 @@ jobs:
           mkdir -p work/p521
           echo 'P521 preflight started; no GLB until all required checks complete' > work/p521/status.txt
           python -m pip install 'numpy<2' 'Pillow==11.3.0' 'ruff==0.11.13'
-          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p521_carve.py tools/face-reconstruction/p521_motion.py 2>&1 | tee work/p521/preflight.log
-          python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p521_carve.py tools/face-reconstruction/p521_motion.py
+          python -m ruff check --select F821,F823 tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p521_carve.py tools/face-reconstruction/p521_motion.py tools/face-reconstruction/p521_face_motion.py 2>&1 | tee work/p521/preflight.log
+          python -m py_compile tools/face-reconstruction/p518_hair_intake.py tools/face-reconstruction/p521_carve.py tools/face-reconstruction/p521_motion.py tools/face-reconstruction/p521_face_motion.py
           python tools/face-reconstruction/p521_rounding_test.py 2>&1 | tee work/p521/rounding_test.log
           python tools/face-reconstruction/p518_hair_intake.py request --character "$CHARACTER" --out work/p521/request
           if [ '${{ inputs.request_only }}' = true ]; then exit 0; fi
@@ -103,6 +103,19 @@ jobs:
           env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p521_motion.py 2>&1 | tee work/p521/motion.log
           test -s work/p521/P521_head_hair_motion.glb
           test -s work/p521/P521_motion_audit.json
+      - name: Prepare registered expression and vowel reference PNGs
+        if: ${{ !inputs.request_only }}
+        run: |
+          python -m pip install 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p521/face_input
+      - name: Build expression morphs, mouth seam and recorded voice timing
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p521_face_motion.py 2>&1 | tee work/p521/face_motion.log
+          test -s work/p521/P521_full_face_motion.glb
+          test -s work/p521/P521_expression_audit.json
+          test -s work/p521/P521_speech_timeline.json
       - name: Record job outcome
         if: always()
         env:
@@ -120,6 +133,7 @@ jobs:
             work/p521/*.json
             work/p521/*.log
             work/p521/*.txt
+            work/p521/*.wav
             work/p521/request/**
           if-no-files-found: error
           retention-days: 3
@@ -153,5 +167,13 @@ jobs:
         with:
           name: p521-hair-motion-glb
           path: work/p521/P521_hair_motion.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve full facial and hair motion GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p521-full-face-motion-glb
+          path: work/p521/P521_full_face_motion.glb
           if-no-files-found: ignore
           retention-days: 3
