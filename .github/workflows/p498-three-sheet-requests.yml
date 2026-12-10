@@ -1,0 +1,50 @@
+name: P498 registered identity three-sheet requests
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID or Japanese name
+        default: シオン
+        required: true
+  push:
+    branches: [lucia-6x6-intake-20261208]
+    paths:
+      - '.github/workflows/p498-three-sheet-requests.yml'
+      - 'tools/face-reconstruction/p498_generation_requests.py'
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHARACTER: ${{ inputs.character || 'シオン' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow
+      - name: Resolve exact registered image and prepare all three requests
+        run: |
+          python tools/face-reconstruction/p498_generation_requests.py "$CHARACTER" --out work/p498
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path("work/p498");a=json.loads((p/"generation_requests.json").read_text())
+          assert {j["stage"] for j in a["requests"]}=={"bald","hair","assy"}
+          assert len(a["requests"])==3
+          for j in a["requests"]:
+              assert j["character_id"]==a["character_id"]
+              assert hashlib.sha256((p/j["reference_file"]).read_bytes()).hexdigest()==a["identity_sha256"]==j["identity_sha256"]
+              assert j["template_sha256"]==a["template_sha256"]
+              assert not j["image_generated"]
+          assert not a["generation_started"] and not a["geometry_started"]
+          print("P498_SHARED_IDENTITY_VERIFIED",a["character_id"],a["identity_sha256"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p498-three-sheet-requests
+          path: work/p498/
+          if-no-files-found: error
+          retention-days: 3
