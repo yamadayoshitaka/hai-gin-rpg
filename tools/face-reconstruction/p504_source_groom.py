@@ -7,6 +7,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from scipy import ndimage as ndi
 from PIL import Image,ImageDraw,ImageOps
+import cv2
 R=Path("work/p504");O=R/"result";O.mkdir(parents=True,exist_ok=True)
 records=json.loads((R/"sources.json").read_text())
 bpy.ops.wm.open_mainfile(filepath=os.environ["GROOM_FACE_BLEND"])
@@ -27,7 +28,7 @@ def surface(d,lift=.009):
     d=unit(np.array(d));q,_,_,_=tree.ray_cast(Vector(G+d*2*H),Vector(-d),4*H)
     return G+d*.25*H if q is None else np.array(q)+d*lift*H
 def source(key):return Image.open(R/"source"/key/"working.png").convert("RGBA")
-def load(key,n=320):
+def load(key,n=768):
     im=source(key);im.thumbnail((n,n),Image.Resampling.LANCZOS);return np.array(im)
 names=["front","right_45","right","right_rear_45","back","left_rear_45","left","left_45","top","bottom"]
 V={}
@@ -64,11 +65,11 @@ def mat(key,name,metal=0):
     m=bpy.data.materials.new(name);m.use_nodes=True;s=m.node_tree.nodes.get("Principled BSDF");s.inputs["Base Color"].default_value=(*rgb,1);s.inputs["Roughness"].default_value=.42;s.inputs["Metallic"].default_value=metal;m.diffuse_color=(*rgb,1);return m
 materials={k:mat(k,"P504_"+k,.65 if k=="clasp" else 0) for k in ["fringe","side_left","side_right","rear_base","nape","braid","bun","ribbon","clasp","roots"]}
 hair=[];counts={}
-def lock(name,p,width,region,depth=.40):
+def lock(name,p,width,region,depth=.26,colors=None):
     p=np.asarray(p);width=np.broadcast_to(width,(len(p),)).copy()
     if len(p)<5:return
-    p=ndi.gaussian_filter1d(p,1.4,axis=0,mode="nearest")
-    t=np.linspace(0,1,len(p));width*=.12+.88*np.minimum(1,np.minimum(t/.12,(1-t)/.18))
+    p=ndi.gaussian_filter1d(p,2.0,axis=0,mode="nearest")
+    t=np.linspace(0,1,len(p));width*=.42+.58*np.minimum(1,np.minimum(t/.08,(1-t)/.20))
     tang=np.gradient(p,axis=0);verts=[];faces=[];K=24
     for i,q in enumerate(p):
         z=unit(tang[i]);n=q-G;n=unit(n-z*(z@n))
@@ -76,7 +77,7 @@ def lock(name,p,width,region,depth=.40):
         if np.linalg.norm(n)<.1:n=unit(np.cross(z,[0,1,0]))
         x=unit(np.cross(z,n))
         for j in range(K):
-            a=j*2*np.pi/K;groove=1+.035*np.cos(6*a)
+            a=j*2*np.pi/K;groove=1+.012*np.cos(6*a)
             verts.append(tuple(q+groove*width[i]*(x*np.sin(a)+depth*n*np.cos(a))))
     for i in range(len(p)-1):
         for j in range(K):faces.append((i*K+j,i*K+(j+1)%K,(i+1)*K+(j+1)%K,(i+1)*K+j))
@@ -85,51 +86,115 @@ def lock(name,p,width,region,depth=.40):
     import bmesh
     bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free()
     ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);me.materials.append(materials[region]);ob["groom_region"]=region
+    if colors is not None:
+        rgba=np.asarray(colors,float)/255
+        rgba=np.where(rgba<=.04045,rgba/12.92,((rgba+.055)/1.055)**2.4)
+        col=me.color_attributes.new(name="SourceHairColor",type="FLOAT_COLOR",domain="POINT")
+        col.data.foreach_set("color",np.column_stack((np.repeat(rgba,K,axis=0),np.ones(len(p)*K))).astype(np.float32).ravel())
+        m=materials[region];nodes=m.node_tree.nodes
+        if not nodes.get("SourceHairColor"):
+            node=nodes.new("ShaderNodeVertexColor");node.name="SourceHairColor";node.layer_name="SourceHairColor"
+            m.node_tree.links.new(node.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
     for f in me.polygons:f.use_smooth=True
     hair.append(ob);counts[region]=counts.get(region,0)+1
 def part_ratio(k):
     return float(np.clip(records["hair/"+k]["aspect"],.25,3.))
-# Broad, independent scalp locks; direction from region endpoints,
-# source silhouettes gate the path, not an enclosing mesh or shell.
-for i,az in enumerate(np.linspace(0,2*np.pi,72,endpoint=False)):
-    side=np.cos(az);front=np.sin(az)<-.25
-    region="fringe" if front else ("side_left" if side>0 else "side_right") if abs(side)>.55 else "rear_base"
-    end=1.18 if front else 1.74 if region.startswith("side") else 2.0
-    p=[]
-    for t in np.linspace(0,1,65):
-        theta=.09+t*(end-.09);a=az+.25*np.sin(np.pi*t)*(1 if side>0 else -1)
-        q=surface([np.sin(theta)*np.cos(a),np.sin(theta)*np.sin(a),np.cos(theta)],.016)
-        p.append(q)
-    p=np.array(p);good=support(p)>-.20
-    if good.sum()<22:continue
-    ix=np.flatnonzero(good);p=p[ix[0]:ix[-1]+1]
-    lock("P504_scalp_%03d"%i,p,H*np.clip(.022*part_ratio(region)**.25,.015,.035),region)
-# Generate broad source-row rails for fringe, side, nape. Source width
-# and endpoint come directly from each current whole-hair PNG.
-def rails(n,region,side=0,tail=False):
-    v=V[n];m=v["m"];ys,xs=np.where(m);y0,y1=int(ys.min()),int(ys.max())
-    start=y0+int(.17*(y1-y0));end=y0+int((.94 if tail else .78)*(y1-y0))
-    for j,f in enumerate(np.linspace(.09,.91,12)):
-        path=[];width=[];valid=[]
-        for y in np.linspace(start,end,65).astype(int):
-            xx=np.flatnonzero(m[y]); 
-            if side:xx=xx[(xx-v["cx"])*side>0]
-            if len(xx)<4:continue
-            runs=np.split(xx,np.flatnonzero(np.diff(xx)>1)+1);runs=[r for r in runs if len(r)>=3]
-            if not runs:continue
-            r=max(runs,key=len) if not tail else min(runs,key=lambda a:len(a))
-            x=float(np.quantile(r,f));o,d=ray(v,x,y);hit,_,_,_=tree.ray_cast(o,d,4*H)
-            if hit is not None:q=np.array(hit)+v["d"]*.016*H
-            else:
-                if not path:continue
-                q=np.array(path[-1]);target=np.array(o)-v["d"]*(np.array(o)@v["d"]-q@v["d"]);q=target
-            path.append(q);width.append(np.clip(len(r)*v["scale"]*.065,.004*H,.037*H))
-        if len(path)<18:continue
-        p=np.array(path)
-        # Ensure free tips remain visible in at least adjacent views.
-        if np.mean(support(p)>-.7)<.45:continue
-        lock("P504_%s_%s_%s_%02d"%(n,region,side,j),p,np.array(width)*np.clip(part_ratio(region)**.25,.8,1.3),region)
-rails("front","fringe",-1);rails("front","fringe",1);rails("left","side_left");rails("right","side_right");rails("back","nape")
+# Source silhouette tracing and image-derived tangent tracking.
+trace_log={}
+def trace_field(key):
+    meta=json.loads((R/"source"/key/"trace.json").read_text())
+    a=load(key,768);m=a[:,:,3]>=128
+    gray=cv2.cvtColor(a[:,:,:3],cv2.COLOR_RGB2GRAY).astype(np.float32)/255
+    gray=cv2.GaussianBlur(gray,(0,0),1.2)
+    gx=cv2.Sobel(gray,cv2.CV_32F,1,0,ksize=3);gy=cv2.Sobel(gray,cv2.CV_32F,0,1,ksize=3)
+    jxx=cv2.GaussianBlur(gx*gx,(0,0),4);jyy=cv2.GaussianBlur(gy*gy,(0,0),4);jxy=cv2.GaussianBlur(gx*gy,(0,0),4)
+    angle=.5*np.arctan2(2*jxy,jxx-jyy)+np.pi/2
+    conf=np.sqrt((jxx-jyy)**2+4*jxy*jxy)/(jxx+jyy+1e-8)
+    return a,m,angle,conf,ndi.distance_transform_edt(m),len(meta["loops"])
+def tracks(key,limit,field=None):
+    a,m,angle,conf,dist,loops=field if field is not None else trace_field(key)
+    yy,xx=np.where(m);y0,y1=yy.min(),yy.max();x0,x1=xx.min(),xx.max()
+    occ=np.zeros(m.shape,np.uint8);out=[];candidates=[]
+    for frac in (.08,.18,.30,.42,.55,.68,.80):
+        y=int(y0+frac*(y1-y0));xs=np.flatnonzero(m[y]&(dist[y]>2))
+        if len(xs):
+            for x in xs[np.linspace(0,len(xs)-1,min(14,len(xs))).astype(int)]:
+                candidates.append((float(x),float(y)))
+    def follow(seed,sign):
+        pos=np.array(seed,float);prev=np.array([0.,float(sign)]);path=[]
+        for _ in range(320):
+            x,y=np.rint(pos).astype(int)
+            if not (1<=x<m.shape[1]-1 and 1<=y<m.shape[0]-1 and m[y,x]):break
+            path.append(pos.copy())
+            tangent=np.array([np.cos(angle[y,x]),np.sin(angle[y,x])])
+            if tangent@prev<0:tangent=-tangent
+            c=float(np.clip(conf[y,x],0,1))
+            v=unit((.25+.60*c)*tangent+(.75-.60*c)*prev)
+            if np.linalg.norm(v)<.1:break
+            pos+=v*3.0;prev=v
+        return path
+    for x,y in candidates:
+        if len(out)>=limit:break
+        if occ[round(y),round(x)]:continue
+        path=np.asarray(follow((x,y),-1)[::-1]+follow((x,y),1)[1:])
+        if len(path)<13 or np.linalg.norm(path[-1]-path[0])<18:continue
+        path=ndi.gaussian_filter1d(path,1.5,axis=0)
+        xy=np.rint(path).astype(int);xy[:,0]=np.clip(xy[:,0],0,m.shape[1]-1);xy[:,1]=np.clip(xy[:,1],0,m.shape[0]-1)
+        if np.mean(occ[xy[:,1],xy[:,0]]>0)>.40:continue
+        for z in xy:cv2.circle(occ,tuple(z),max(3,int((x1-x0)/45)),1,-1)
+        out.append((path,dist[xy[:,1],xy[:,0]],a[xy[:,1],xy[:,0],:3]))
+    trace_log[key]={"contour_loops_4k":loops,"trace_count":len(out),"field_max_px":768}
+    return out
+def make_path(v,xy,width,colors,region,name,width_factor=1.,crown=False):
+    m=v["m"];points=[];wid=[];rgb=[]
+    for k,(x,y) in enumerate(xy):
+        xi,yi=int(round(x)),int(round(y))
+        if not (0<=xi<m.shape[1] and 0<=yi<m.shape[0] and m[yi,xi]):continue
+        o,d=ray(v,x,y);hit,no,_,_=tree.ray_cast(o,d,4*H)
+        if hit is not None:
+            q=np.array(hit)
+            if crown and q[2]<lo[2]+.64*H:continue
+            q+=np.array(no)*.022*H+v["d"]*.008*H
+        elif points and not crown:
+            q=np.array(o)-v["d"]*(np.array(o)@v["d"]-points[-1]@v["d"])
+        else:continue
+        if points and np.linalg.norm(q-points[-1])>.035*H:
+            if len(points)>=10:break
+            points=[];wid=[];rgb=[]
+        points.append(q);wid.append(np.clip(width[k]*width_factor*v["scale"]*.45,.004*H,.022*H));rgb.append(colors[k])
+    if len(points)<10:return
+    pp=np.asarray(points)
+    # Scale signed distance tolerance to the 768px reference.
+    if np.mean(support(pp)>-.7)<.55:return
+    lock(name,pp,np.array(wid),region,colors=np.array(rgb))
+def part_to_view(region,n):
+    key="hair/"+region;v=V[n];m=v["m"];field=trace_field(key);pm=field[1]
+    py,px=np.where(pm);lo2=np.array([px.min(),py.min()]);span=np.maximum([np.ptp(px),np.ptp(py)],1)
+    yy,xx=np.where(m);l,r,t,b=xx.min(),xx.max(),yy.min(),yy.max()
+    bounds={"fringe":(.12,.88,.10,.65),"side_left":(.04,.70,.15,.94),"side_right":(.30,.96,.15,.94),"rear_base":(.06,.94,.02,.85),"nape":(.08,.92,.56,1.0),"roots":(.12,.88,.0,.80)}
+    x0,x1,y0,y1=bounds[region]
+    L=l+(r-l)*x0;T=t+(b-t)*y0;W=(r-l)*(x1-x0);HH=(b-t)*(y1-y0)
+    crop=pm[py.min():py.max()+1,px.min():px.max()+1]
+    small=cv2.resize(crop.astype(np.uint8),(48,48),interpolation=cv2.INTER_NEAREST)>0
+    sy,sx=np.where(small);pts2=np.column_stack((sx/47,sy/47));best=None
+    for scale in (.75,.9,1.0,1.12):
+        for dx in (-.10,0,.10):
+            for dy in (-.08,0,.08):
+                xy=np.column_stack((L+W*(dx+pts2[:,0]*scale),T+HH*(dy+pts2[:,1]*scale)))
+                xi=np.clip(np.rint(xy[:,0]).astype(int),0,m.shape[1]-1);yi=np.clip(np.rint(xy[:,1]).astype(int),0,m.shape[0]-1)
+                score=float(m[yi,xi].mean())-.05*(abs(dx)+abs(dy)+abs(scale-1))
+                if best is None or score>best[0]:best=(score,dx,dy,scale)
+    score,dx,dy,scale=best
+    trace_log.setdefault("registration",{})[region]={"view":n,"alpha_support":score,"estimated":True}
+    for j,(path,width,colors) in enumerate(tracks(key,28,field)):
+        uv=(path-lo2)/span
+        xy=np.column_stack((L+W*(dx+uv[:,0]*scale),T+HH*(dy+uv[:,1]*scale)))
+        make_path(v,xy,width,colors,region,"P505_%s_%03d"%(region,j),W/span[0])
+for reg,n in [("roots","top"),("fringe","front"),("side_left","left"),("side_right","right"),("rear_base","back"),("nape","back")]:
+    part_to_view(reg,n)
+for n in ("front","left_45","right_45","left_rear_45","right_rear_45","back"):
+    for j,(path,width,colors) in enumerate(tracks("hair/"+n,12)):
+        make_path(V[n],path,width,colors,"roots","P505_crown_%s_%03d"%(n,j),.70,True)
 # Rear gather, independent braid and bun with part reference proportions.
 anchor=surface([0,1,-.26],.025);bw=H*np.clip(.115*part_ratio("bun")**.5,.09,.19);bh=H*np.clip(.115/part_ratio("bun")**.5,.075,.16)
 for sign in (-1,1):
@@ -148,7 +213,7 @@ for j in range(18):
 # Ribbon and clasp actual source alpha contours mapped to separate
 # thick meshes; use shape from the new standalone accessory image.
 def accessory(key):
-    a=load("hair/"+key,180);m=a[:,:,3]>=128;ys,xs=np.where(m)
+    a=load("hair/"+key,512);m=a[:,:,3]>=128;ys,xs=np.where(m)
     if not len(xs):return
     x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
     targetw=H*(.23 if key=="ribbon" else .052)
@@ -169,6 +234,19 @@ def accessory(key):
     mod=ob.modifiers.new("physical thickness","SOLIDIFY");mod.thickness=.003*H;hair.append(ob);counts[key]=1
 accessory("ribbon");accessory("clasp")
 assert hair,"no hair geometry"
+clearance={}
+for ob in hair:
+    if not ob.name.startswith("P505_"):continue
+    corrected=0;inside=0;inv=ob.matrix_world.inverted()
+    for vert in ob.data.vertices:
+        q=ob.matrix_world@vert.co
+        near,no,_,dist=tree.find_nearest(q)
+        if near is None or dist>.06*H:continue
+        signed=(q-near).dot(no)
+        if signed<0:inside+=1
+        if signed<.0015*H:
+            vert.co=inv@(q+no*(.0015*H-signed));corrected+=1
+    ob.data.update();clearance[ob.name]={"inside_before":inside,"vertices_adjusted":corrected}
 def export(obs,name):
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs:o.hide_set(False);o.hide_render=False;o.select_set(True)
@@ -186,6 +264,10 @@ def compare(group,n,v,tree2=None):
     if group=="assy":
         h,w=a.shape[:2];oh,ow=v["m"].shape;rat=w/ow
         vv.update(cx=v["cx"]*rat,cy=v["cy"]*h/oh,scale=v["scale"]/rat)
+    if max(a.shape[:2])>384:
+        oldh,oldw=a.shape[:2];fac=384/max(oldh,oldw)
+        a=np.array(Image.fromarray(a).resize((round(oldw*fac),round(oldh*fac)),Image.Resampling.LANCZOS))
+        vv=dict(vv);vv.update(cx=vv["cx"]*fac,cy=vv["cy"]*fac,scale=vv["scale"]/fac)
     h,w=a.shape[:2];rgb=np.zeros((h,w,3),np.uint8)+38;pred=np.zeros((h,w),bool)
     for y in range(h):
         for x in range(w):
@@ -203,6 +285,9 @@ def compare(group,n,v,tree2=None):
     pair=Image.new("RGB",(w*2,h+24),(38,38,38));pair.paste(bg,(0,24));pair.paste(Image.fromarray(rgb),(w,24))
     ImageDraw.Draw(pair).text((4,4),group+"/"+n+"  SOURCE PNG | BLENDER  IoU %.3f"%iou,fill="white")
     pair.save(O/(group+"_"+n+"_comparison.jpg"),quality=95)
+    diff=np.zeros((h,w,3),np.uint8)+35
+    diff[target&pred]=[90,180,110];diff[target&~pred]=[230,65,65];diff[pred&~target]=[65,120,235]
+    Image.fromarray(diff).save(O/(group+"_"+n+"_error.png"))
     return iou,pair
 for group,ns in [("hair",names),("assy",[n for n in names if "assy/"+n in records])]:
     panels=[]
@@ -212,6 +297,6 @@ for group,ns in [("hair",names),("assy",[n for n in names if "assy/"+n in record
     sheet=Image.new("RGB",(cw*2,ch*math.ceil(len(panels)/2)),(38,38,38))
     for i,p in enumerate(panels):sheet.paste(p,(i%2*cw,i//2*ch))
     sheet.save(O/("P504_"+group+"_source_comparison.jpg"),quality=95)
-a={"revision":"P504","review_only":True,"releaseApproved":False,"candidate_count":len(records),"source_hair_views":10,"part_counts":counts,"scores_estimated_camera":scores,"old_hair_used":False,"bald_prior":"P430 refit using P503 PNG contours","source_detail_recovered":False,"render_type":"actual Blender BVH shaded geometry, not photorealistic textured render","limitations":["4K source measurements; 320px ray comparison","independent source views not camera calibrated","face detail and expression slots measured but not independently fit","no hair physics","accessory depth estimated"],"quality_pass":False}
+a={"revision":"P504","review_only":True,"releaseApproved":False,"candidate_count":len(records),"source_hair_views":10,"part_counts":counts,"scores_estimated_camera":scores,"old_hair_used":False,"bald_prior":"P430 refit using P503 PNG contours","source_detail_recovered":False,"render_type":"actual Blender BVH shaded geometry, not photorealistic textured render","limitations":["4K alpha contour traces; 768px tangent fields; 384px ray comparison","independent source views not camera calibrated","face detail and expression slots measured but not independently fit","no hair physics","accessory depth estimated"],"quality_pass":False,"trace_log":trace_log,"clearance":clearance,"texture_seam_rebake_completed":False,"part_registration_calibrated":False,"head_source_views_available":8,"assy_source_views_available":8,"braid_bun_depth_estimated":True}
 (O/"audit.json").write_text(json.dumps(a,indent=2));print("P504_REVIEW_EXPORTED",json.dumps(a),flush=True)
 # Never publish unapproved candidates or claim production quality.

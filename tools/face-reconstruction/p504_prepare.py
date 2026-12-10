@@ -34,10 +34,17 @@ for i,(key,r) in enumerate(sorted(m["slots"].items())):
     Image.fromarray(np.dstack((rgb,a))).save(dest/"working.png",compress_level=1)
     del rgb
     rows=[]
-    for t in np.linspace(0,1,33):
+    for t in np.linspace(0,1,257):
         y=round(y0+t*(y1-y0));z=np.flatnonzero(mm[max(y0,y-3):min(y1+1,y+4)].any(0))
         if not len(z):z=np.array([x0,x1])
         rows.append([round((z[0]-(x0+x1)/2)/max(1,y1-y0)*1000),round((z[-1]-(x0+x1)/2)/max(1,y1-y0)*1000)])
+    contours,hierarchy=cv2.findContours(mm.astype(np.uint8),cv2.RETR_TREE,cv2.CHAIN_APPROX_NONE)
+    loops=[]
+    for j,c in enumerate(contours):
+        if len(c)<8:continue
+        poly=cv2.approxPolyDP(c,1.5,True).reshape(-1,2)
+        if len(poly)>=3:loops.append({"parent":int(hierarchy[0,j,3]),"index":j,"xy":poly.tolist()})
+    (dest/"trace.json").write_text(json.dumps({"size":list(size),"loops":loops}))
     rec={"size":list(size),"bbox":[x0,y0,x1,y1],"widths_milli":rows,"sha":sha(p)}
     group,name=key.split("/")
     if group=="bald" and name in bald:summary["bald"][name]=rec
