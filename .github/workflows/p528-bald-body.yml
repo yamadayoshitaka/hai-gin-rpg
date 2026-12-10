@@ -110,6 +110,21 @@ jobs:
           test -s work/p528/P528_full_body_review.jpg
           test -s work/p528/P528_bald_head_review.jpg
           test -s work/p528/P528_mouth_source_lighting_review.jpg
+      - uses: actions/download-artifact@v4
+        if: ${{ !inputs.request_only }}
+        with:
+          name: p527-hair-motion-glb
+          path: work/p528-hair
+          github-token: ${{ github.token }}
+          run-id: '48532911637'
+      - name: Fit source-carved rigged hair to full body and check motion
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_hair_assy.py 2>&1 | tee work/p528/hair_assy.log
+          test -s work/p528/P528_full_body_hair_motion.glb
+          test -s work/p528/P528_hair_assembly_review.jpg
+          test -s work/p528/P528_registered_lip_overlay.jpg
       - name: Record job outcome
         if: always()
         env:
@@ -145,5 +160,13 @@ jobs:
         with:
           name: p528-bald-face-glb
           path: work/p528/P528_full_face_motion.glb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Preserve fitted full body with rigged hair
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p528-full-body-hair-motion-glb
+          path: work/p528/P528_full_body_hair_motion.glb
           if-no-files-found: ignore
           retention-days: 3
