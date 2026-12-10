@@ -65,8 +65,10 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True);records={};thumbs=[];blocked={}
     for key,rgba,kind,digest in read_inputs(a):
         h,w=rgba.shape[:2];rgb=rgba[:,:,:3].copy();alpha=rgba[:,:,3].copy()
-        if min(h,w)<64:
-            blocked[key]={"reason":"native_short_edge_below_64","native_size":[w,h],"source_sha256":digest,"accepted_for_geometry":False};print("P500_BLOCKED_SLOT",key,blocked[key],flush=True);continue
+        low_resolution=min(h,w)<64
+        if min(h,w)<16:
+            blocked[key]={"reason":"native_short_edge_below_16","native_size":[w,h],"source_sha256":digest,"accepted_for_geometry":False};print("P501_BLOCKED_SLOT",key,blocked[key],flush=True);continue
+        if low_resolution:print("P501_REVIEW_ONLY_LOW_RES",key,[w,h],flush=True)
         if alpha.min()==255:alpha,method=alpha_candidate(rgb,kind)
         else:method="supplied_alpha_candidate"
         # Preserve source alpha; its semantic correctness still requires review.
@@ -99,7 +101,7 @@ def main():
         core=cv2.erode(np.uint8(fg),np.ones((3,3),np.uint8))>0
         if not core.any():core=fg
         mae=float(np.mean(abs(down.astype(float)-rgb)[core]))
-        rec={"source_sha256":digest,"native_size":[w,h],"ai_size":[w*4,h*4],"working_size":list(size),"model":"FSRCNN x4","native_detail_recovered":False,"extra_interpolation":max(w*4,h*4)<a.long_edge,"alpha_method":method,"alpha_foreground_fraction":float(fg.mean()),"alpha_roundtrip_iou":iou,"rgb_roundtrip_mae":mae,"numeric_review_pass":bool(iou>=.98 and mae<=12 and method!="unresolved_background"),"semantic_review_required":True,"accepted_for_geometry":False}
+        rec={"source_sha256":digest,"native_size":[w,h],"ai_size":[w*4,h*4],"working_size":list(size),"model":"FSRCNN x4","native_detail_recovered":False,"extra_interpolation":max(w*4,h*4)<a.long_edge,"alpha_method":method,"alpha_foreground_fraction":float(fg.mean()),"alpha_roundtrip_iou":iou,"rgb_roundtrip_mae":mae,"native_short_edge_below_64":low_resolution,"numeric_review_pass":bool(iou>=.98 and mae<=12 and method!="unresolved_background" and not low_resolution),"semantic_review_required":True,"accepted_for_geometry":False}
         records[key]=rec
         # JPG only for human reviews; processing never reads JPG.
         def comp(r,a):
