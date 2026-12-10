@@ -82,6 +82,11 @@ jobs:
           mkdir -p work/blender-extra
           python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
           env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS']); import cv2,numpy,scipy,PIL; print('P521_RUNTIME_OK')" 2>&1 | tee work/p521/runtime.log
+      - name: Blender evaluated mesh sampling smoke test
+        if: ${{ !inputs.request_only }}
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python tools/face-reconstruction/p521_collision_smoke.py 2>&1 | tee work/p521/collision_smoke.log
       - name: Carve and round hair before continuous clean color projection
         if: ${{ !inputs.request_only }}
         run: |

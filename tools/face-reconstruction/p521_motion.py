@@ -170,7 +170,9 @@ def collision(frame):
     for q in parts:
         ev=q.evaluated_get(dg);m=ev.to_mesh()
         try:
-            for v in m.vertices[::max(1,len(m.vertices)//1000)]:
+            stride=max(1,int(len(m.vertices)//1000))
+            for index in range(0,len(m.vertices),stride):
+                v=m.vertices[index]
                 pt=ev.matrix_world@v.co;hit,no,_,d=tree.find_nearest(pt)
                 if hit is not None:inside+=int((pt-hit).dot(no)<-.002*H);n+=1
         finally:ev.to_mesh_clear()
