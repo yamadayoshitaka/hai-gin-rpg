@@ -62,6 +62,13 @@ for i,(n,v) in enumerate([("front",(0,-1,0)),("left",(1,0,0)),("back",(0,1,0)),(
     camera(center,v,size*1.10,size)
     panel.paste(render("body_"+n),(i*480,30));d.text((i*480+8,7),n+" | actual GLB",fill="white")
 panel.save(O/"P528_full_body_review.jpg",quality=94)
+audit=json.loads((O/"P528_body_audit.json").read_text())
+neck=Vector((hc.x,hc.y,float(audit["neck_cut_world"])))
+panel=Image.new("RGB",(4*480,2*510),(29,34,40));d=ImageDraw.Draw(panel)
+for i,(n,v) in enumerate([("front",(0,-1,0)),("left",(1,0,0)),("back",(0,1,0)),("right",(-1,0,0)),("left45",(1,-1,0)),("right45",(-1,-1,0)),("back_left",(1,1,0)),("back_right",(-1,1,0))]):
+    camera(neck,v,.28,.28);x=i%4*480;y=i//4*510
+    panel.paste(render("neck_"+n),(x,y+30));d.text((x+8,y+7),n+" | neck join",fill="white")
+panel.save(O/"P528_neck_join_review.jpg",quality=94)
 camera(hc,(0,-1,0),H*1.18,H)
 panel=Image.new("RGB",(4*480,2*510),(29,34,40));d=ImageDraw.Draw(panel)
 for i,(n,v) in enumerate([("front",(0,-1,0)),("left",(1,0,0)),("back",(0,1,0)),("right",(-1,0,0)),("left45",(1,-1,0)),("right45",(-1,-1,0)),("top",(0,0,1)),("bottom",(0,0,-1))]):

@@ -104,53 +104,27 @@ p2[:,2]=(p2[:,2]-lo[2])*body_vertical
 cut=cut_world
 height=height_target
 target=rad*scale
-g=np.clip((p2[:,2]-(cut-.09*height))/(.09*height),0,1);g=g*g*(3-2*g)
-p2[:,:2]=bc+(p2[:,:2]-bc)*(1+g[:,None]*(target/np.maximum(br,1e-6)-1))
-# Fit the actual polar cross section to the head ring, not just an ellipse.
-theta=np.arctan2(bottom[:,1]-center[1],bottom[:,0]-center[0])
-rho=np.linalg.norm(bottom[:,:2]-center,axis=1)*scale
-bins=np.linspace(-np.pi,np.pi,121);mid=(bins[1:]+bins[:-1])*.5
-ids=np.clip(np.searchsorted(bins,theta)-1,0,len(mid)-1)
-r=np.full(len(mid),np.nan)
-for i in np.unique(ids):r[i]=np.median(rho[ids==i])
-good=np.isfinite(r)
-if good.sum()>12:
-    r=np.interp(mid,mid[good],r[good],period=2*np.pi)
-    from scipy.ndimage import gaussian_filter1d
-    r=gaussian_filter1d(r,1.3,mode="wrap")
-    d=p2[:,:2]-bc;th=np.arctan2(d[:,1],d[:,0]);rr=np.linalg.norm(d,axis=1)
-    desired=np.interp(th,mid,r,period=2*np.pi)
-    w=np.clip((p2[:,2]-cut+.035*height)/(.035*height),0,1)**2
-    factor=1+w*(desired/np.maximum(rr,1e-6)-1)
-    assert factor.shape==(len(d),) and np.isfinite(factor).all()
-    p2[:,:2]=bc+d*factor[:,None]
-# Fit the donor to the actual head surface throughout the overlapping
-# neck band, rather than the bounding box of the rounded cap.
-d=p2[:,:2]-bc;th=np.arctan2(d[:,1],d[:,0]);rr=np.linalg.norm(d,axis=1)
-levels=np.linspace(float(hl[2]+.006*H),join_z,13)
-bins=np.linspace(-np.pi,np.pi,121);mid=(bins[1:]+bins[:-1])*.5
-profiles=[]
-for z in levels:
-    ring2=head_section(float(z))
-    a=ring2[:,:2]-center;ang=np.arctan2(a[:,1],a[:,0]);rho2=np.linalg.norm(a,axis=1)*scale
-    idx=np.clip(np.searchsorted(bins,ang)-1,0,len(mid)-1)
-    r2=np.full(len(mid),np.nan)
-    for j in np.unique(idx):r2[j]=np.max(rho2[idx==j])
-    ok=np.isfinite(r2);assert ok.sum()>12
-    profiles.append(gaussian_filter1d(np.interp(mid,mid[ok],r2[ok],period=2*np.pi),.65,mode="wrap"))
-zhead=(p2[:,2]-cut)/scale+join_z
-zfit=np.clip(zhead,levels[0],levels[-1])
-zi=np.clip(np.searchsorted(levels,zfit)-1,0,len(levels)-2)
-t=(zfit-levels[zi])/(levels[zi+1]-levels[zi])
-angular=np.array([np.interp(th,mid,r2,period=2*np.pi) for r2 in profiles])
-ix=np.arange(len(p2));radial=angular[zi,ix]*(1-t)+angular[zi+1,ix]*t
-blend=np.clip((p2[:,2]-(cut-.065*height))/(.065*height),0,1)
-blend=blend*blend*(3-2*blend)
-radial=np.maximum(radial,np.max(angular,axis=0)*np.clip((join_z-zhead)/(.018*H),0,1))
-offset=.00065*(1-2*np.clip((zhead-levels[0])/(join_z-levels[0]),0,1))
-desired=np.maximum(radial+offset,.001)
-factor=1+blend*(desired/np.maximum(rr,1e-6)-1)
+# Single radial field with tangent continuation; no repeated scaling.
+def radial_profile(z,theta):
+    ring=head_section(float(z));a=(ring[:,:2]-center)*scale
+    ang=np.arctan2(a[:,1],a[:,0]);rho=np.linalg.norm(a,axis=1)
+    order=np.argsort(ang);ang=ang[order];rho=rho[order]
+    return np.interp(theta,ang,rho,period=2*np.pi)
+d=p2[:,:2]-bc;theta=np.arctan2(d[:,1],d[:,0]);rr=np.linalg.norm(d,axis=1)
+depth=cut-p2[:,2]
+r0=radial_profile(join_z,theta);r1=radial_profile(join_z+.012*H,theta)
+slope=np.clip((r1-r0)/(.012*H*scale),-.5,.5)
+target=np.maximum(r0-slope*np.maximum(depth,0),r0*.8)
+t=np.clip(1-depth/.085,0,1);t=t*t*(3-2*t)
+desired=rr*(1-t)+target*t
+factor=desired/np.maximum(rr,1e-8)
 p2[:,:2]=bc+d*factor[:,None]
+top=np.abs(depth)<.00001
+if top.any():
+    overlap=.0004
+    rt=radial_profile(join_z+overlap/scale,theta[top])-.00010
+    p2[top,:2]=bc+d[top]*(rt/np.maximum(rr[top],1e-8))[:,None]
+    p2[top,2]=cut+overlap
 body.data.vertices.foreach_set("co",p2.astype(np.float32).ravel());body.data.update()
 body.name="P528_body_neutral_base";body.data.name=body.name
 for q in body.data.polygons:q.use_smooth=True
@@ -163,12 +137,52 @@ col=np.where(col<=.04045,col/12.92,((col+.055)/1.055)**2.4)
 m=bpy.data.materials.new("P528_body_source_skin_estimate");m.use_nodes=True
 bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*col,1);bs.inputs["Roughness"].default_value=.72;bs.inputs["Specular IOR Level"].default_value=.25
 body.data.materials.clear();body.data.materials.append(m)
+# Match color at the actual head UVs; transition into torso over 9 cm.
+neck_color=np.tile(col,(len(p2),1));neck_sample_count=0
+head_mat=skin.data.materials[0] if len(skin.data.materials) else None
+if head_mat and head_mat.use_nodes and skin.data.uv_layers.active:
+    nt=head_mat.node_tree;pb=next((n for n in nt.nodes if n.type=="BSDF_PRINCIPLED"),None)
+    link=pb.inputs["Base Color"].links[0].from_node if pb and pb.inputs["Base Color"].is_linked else None
+    ti=link if link and link.type=="TEX_IMAGE" else next((n for n in nt.nodes if n.type=="TEX_IMAGE" and n.image and n.image.colorspace_settings.name=="sRGB"),None)
+    if ti and ti.image:
+        img=ti.image;W,T=img.size
+        if W>0 and T>0:
+            hpw=pts(skin);ids=np.flatnonzero(np.abs(hpw[:,2]-cut)<.006)
+            uv=skin.data.uv_layers.active.data;lookup={}
+            for loop in skin.data.loops:lookup.setdefault(loop.vertex_index,tuple(uv[loop.index].uv))
+            ids=np.array([i for i in ids if int(i) in lookup],dtype=int)
+            if len(ids)>10:
+                ar=np.empty(W*T*4,np.float32);img.pixels.foreach_get(ar);ar=ar.reshape(T,W,4)
+                u=np.array([lookup[int(i)] for i in ids])
+                colors=ar[np.clip((u[:,1]*(T-1)).astype(int),0,T-1),np.clip((u[:,0]*(W-1)).astype(int),0,W-1),:3]
+                if img.colorspace_settings.name=="sRGB" and not img.is_float:
+                    colors=np.where(colors<=.04045,colors/12.92,((colors+.055)/1.055)**2.4)
+                ang=np.arctan2(hpw[ids,1]-bc[1],hpw[ids,0]-bc[0])
+                bins=np.linspace(-np.pi,np.pi,73);mid=(bins[:-1]+bins[1:])*.5
+                cc=np.full((len(mid),3),np.nan);k=np.clip(np.searchsorted(bins,ang)-1,0,len(mid)-1)
+                for j in np.unique(k):cc[j]=np.median(colors[k==j],axis=0)
+                good=np.isfinite(cc[:,0])
+                if good.sum()>5:
+                    rgb=np.column_stack([np.interp(theta,mid[good],cc[good,i],period=2*np.pi) for i in range(3)])
+                    blend=np.clip(1-(cut-p2[:,2])/.09,0,1);blend=blend*blend*(3-2*blend)
+                    neck_color=neck_color*(1-blend[:,None])+rgb*blend[:,None]
+                    neck_sample_count=len(ids)
+if neck_sample_count:
+    attr=body.data.color_attributes.new(name="NeckSourceColor",type="FLOAT_COLOR",domain="POINT")
+    attr.data.foreach_set("color",np.column_stack((neck_color,np.ones(len(p2)))).astype(np.float32).ravel())
+    body.data.color_attributes.active_color=attr
+    node=m.node_tree.nodes.new("ShaderNodeVertexColor");node.layer_name=attr.name
+    m.node_tree.links.new(node.outputs["Color"],bs.inputs["Base Color"])
+    bs.inputs["Base Color"].default_value=(1,1,1,1)
+    if head_mat:
+        pbs=next((n for n in head_mat.node_tree.nodes if n.type=="BSDF_PRINCIPLED"),None)
+        if pbs:bs.inputs["Roughness"].default_value=pbs.inputs["Roughness"].default_value
 bpy.context.view_layer.update()
 # Report actual neck join proximity, not a false watertight claim.
 top=p2[p2[:,2]>cut-.0015*height];hneck=pts(skin);hneck=hneck[np.abs(hneck[:,2]-cut)<.003*height]
 from scipy.spatial import cKDTree
 dist,_=cKDTree(hneck).query(top,workers=2)
-report={"source":str(source),"source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),"body_is_existing_donor_fitted":True,"character_body_dimensions_verified":False,"registered_height_cm":profile["heightCm"],"weight_kg_used":weight,"weight_status":profile["status"]["weightKg"],"weight_is_design_estimate":profile["weightKg"] is None,"target_heads":ratio,"anatomical_head_height_m_estimate":anatomical_H*scale,"achieved_heads_estimate":height_target/(anatomical_H*scale),"chin_detection":"sagittal silhouette slope estimate","body_horizontal_scale":body_width,"body_vertical_scale":body_vertical,"neck_overlap_m":(join_z-hl[2])*scale,"head_scale":scale,"donor_height_m_units":height,"neck_cut_world":cut,"donor_faces_before":n0,"body_faces_after":len(body.data.polygons),"head_meshes":len(head),"hair_meshes":0,"neck_ring_p95_nearest":float(np.percentile(dist,95)),"neck_ring_max_nearest":float(dist.max()),"watertight_weld":False,"body_rig":False,"full_body_height_units":float(max(pts(o)[:,2].max() for o in head)-p2[:,2].min()),"review_only":True}
+report={"source":str(source),"source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),"body_is_existing_donor_fitted":True,"character_body_dimensions_verified":False,"registered_height_cm":profile["heightCm"],"weight_kg_used":weight,"weight_status":profile["status"]["weightKg"],"weight_is_design_estimate":profile["weightKg"] is None,"target_heads":ratio,"anatomical_head_height_m_estimate":anatomical_H*scale,"achieved_heads_estimate":height_target/(anatomical_H*scale),"chin_detection":"sagittal silhouette slope estimate","body_horizontal_scale":body_width,"body_vertical_scale":body_vertical,"neck_overlap_m":(join_z-hl[2])*scale,"head_scale":scale,"donor_height_m_units":height,"neck_cut_world":cut,"donor_faces_before":n0,"body_faces_after":len(body.data.polygons),"head_meshes":len(head),"hair_meshes":0,"neck_ring_p95_nearest":float(np.percentile(dist,95)),"neck_ring_max_nearest":float(dist.max()),"watertight_weld":False,"neck_texture_samples":neck_sample_count,"neck_join_method":"single radial slope and UV-sampled neck color; overlap, not weld","body_rig":False,"full_body_height_units":float(max(pts(o)[:,2].max() for o in head)-p2[:,2].min()),"review_only":True}
 assert abs(report["full_body_height_units"]-height_target)<.002,report
 (O/"P528_body_audit.json").write_text(json.dumps(report,indent=2))
 bpy.ops.object.select_all(action="DESELECT")

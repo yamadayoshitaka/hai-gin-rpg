@@ -12,6 +12,8 @@ from p528_zone_finish import smooth_skin,seam_groups,synchronize_shapes
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter1d
 from p528_source_recognition import measure_opening
+from p528_lip_trace import traced_native,sample_band
+from scipy.interpolate import PchipInterpolator
 import cv2
 O=Path("work/p528");character=os.environ["CHARACTER"]
 I=O/"face_input/native"
@@ -69,6 +71,8 @@ for j,name in enumerate(names0):
         else:report["accepted_candidate"]=False
     else:report={"accepted_candidate":False,"reason":"closed pose or low contrast"}
     report["source_sha256"]=r["sha256"];report["native_mouth_coordinates"]=fr["mouth"];opening_measurements[name]=report
+    if name in ("A","I","U","E","O"):
+        report["manual_contour_native"]=traced_native(name,fr["mouth"])
 (O/"P528_source_opening_audit.json").write_text(json.dumps(opening_measurements,indent=2))
 def normalized(frame,key):
     e=np.array(frame["eyes"],float);d=e[1]-e[0];length=np.linalg.norm(d)
@@ -180,6 +184,12 @@ for name in names0:
     # merely differences of the old thumbnail coordinates.
     target_width=float((raw[1,0]-raw[0,0])*scale)
     target_gap=float(max(0,raw[4,1]-raw[5,1])*scale)
+    tr=opening_measurements[name].get("manual_contour_native")
+    if tr:
+        e=np.asarray(frames[name]["eyes"],float);px=scale/np.linalg.norm(e[1]-e[0])
+        rows=np.asarray(tr["rows"])
+        target_width=(tr["x"][-1]-tr["x"][0])*px
+        target_gap=max(0.,float(rows[2,4]-rows[1,4]))*px
     if name in ("neutral","blink","anger","sad"):target_gap=0.
     if name not in ("neutral","blink"):
         mx=(md[0,0]+md[1,0])*.5
@@ -255,11 +265,20 @@ groups=seam_groups(surface,.00008*H,inner_seam)
 # Vowels use the symmetric mean of the two halves of the source profile.
 # Emotional asymmetry is not forcibly removed.
 grid=np.linspace(-1,1,81)
+nose_bottom=float(bounds(nose)[0][2])
 def reference_profile(name):
     mode="joy" if name=="fun" else name
     sp=specs[mode];fr=frames[mode];raw=normalized(fr,"mouth")
     width=float(sp["source_width"]);height=float(sp["source_aperture_height"])
     report=opening_measurements[mode];rows=report.get("aperture_profile_native")
+    tr=report.get("manual_contour_native")
+    if tr:
+        e=np.asarray(fr["eyes"],float);px=scale/np.linalg.norm(e[1]-e[0])
+        t=np.linspace(-1,1,9);a=np.array(tr["rows"],float)
+        seam_y=(a[1,4]+a[2,4])*.5
+        seam_z=float(np.clip(nose_bottom-(seam_y-tr["nose_y"])*px,mz-.035*H,mz+.035*H))
+        ou,tu,tl,ol=[seam_z-(PchipInterpolator(t,v)(grid)-seam_y)*px for v in a]
+        return float(width),tu,tl,ou,ol
     # Register independent source crops to the model neutral mouth.
     shift=float(np.clip(((raw[4:6,1].mean()-nm[4:6,1].mean())*scale),-.025*H,.025*H))
     mid=mz+shift
@@ -360,7 +379,7 @@ for name in names:
         # Preserve natural lip convexity from the neutral mesh. Pucker
         # smoothly, not with an abrupt planar patch.
         q[:,1]=p[:,1]-(.006*H if name in ("U","O") else .002*H)*np.maximum(0,1-t*t)
-        q[:,1]-=.004*H*np.sin(np.pi*fraction)*np.maximum(0,1-t*t)
+        q[:,1]-=.007*H*np.sin(np.pi*fraction)*np.maximum(0,1-t*t)
         put_world(ob,name,q)
     # Match external skin boundary to the lip, with a broad continuous
     # displacement field and exact coincident seam anchoring.
@@ -377,6 +396,28 @@ for name in names:
             g*=np.clip((my+.08*H-p[:,1])/(.05*H),0,1)
             q=q*(1-g[:,None])+(p+d)*g[:,None]
             put_world(ob,name,q)
+    # Fit the independently observed mouth-to-chin distance.
+    tr=opening_measurements["joy" if name=="fun" else name].get("manual_contour_native")
+    if tr and tr["chin_y"] is not None:
+        e=np.asarray(frames[name]["eyes"],float);px=scale/np.linalg.norm(e[1]-e[0])
+        chin_target=float(tl[40]-(tr["chin_y"]-tr["rows"][2][4])*px)
+        p0=np.concatenate([coords(o) for o in skinparts])
+        zs=np.linspace(mz-.21*H,mz-.05*H,90);front=[]
+        for z in zs:
+            hit=p0[(np.abs(p0[:,2]-z)<.006*H)&(np.abs(p0[:,0]-mc[0])<.05*H)]
+            front.append(float(np.percentile(hit[:,1],3)) if len(hit)>5 else np.nan)
+        front=np.array(front);ok=np.isfinite(front)
+        if ok.sum()>12:
+            front=gaussian_filter1d(np.interp(zs,zs[ok],front[ok]),2)
+            chin0=float(zs[np.argmin(np.gradient(front,zs))])
+            delta=float(np.clip(chin_target-chin0,-.045*H,.045*H))
+            for ob in skinparts:
+                p=coords(ob);q=shape_world(ob,name)
+                g=np.exp(-((p[:,0]-mc[0])/(.18*H))**4-((p[:,2]-chin0)/(.075*H))**2)
+                g*=np.clip((mz-.018*H-p[:,2])/(.05*H),0,1)*np.clip((my+.10*H-p[:,1])/(.08*H),0,1)
+                q[:,2]+=g*(delta-(q[:,2]-p[:,2]))
+                put_world(ob,name,q)
+            opening_measurements[name]["chin_fit"]={"source_target_z":chin_target,"base_chin_z_estimate":chin0,"applied_delta":delta}
     # Constrain non-coincident anatomical mouth-hole border vertices.
     from p528_zone_finish import triangles
     lp=np.concatenate([coords(o) for o in (upper,lower)])
@@ -413,6 +454,37 @@ for name in names:
     err=float(np.max(np.abs(gap-target))/H)
     sym=float(np.max(np.abs(gap-gap[::-1]))/H)
     dimension_audit[name]={"target_width_H":width/H,"target_opening_H":float(target[40]/H),"width_before_H":start_width/H,"opening_before_H":start_gap/H,"width_after_H":actual_width(name)/H,"opening_after_H":float(gap[40]/H),"opening_error_H":float(abs(gap[40]-target[40])/H),"width_error_H":abs(actual_width(name)-width)/H,"profile_max_error_H":err,"symmetry_error_H":sym,"profile_target_x":grid.tolist(),"profile_target_gap_H":(target/H).tolist(),"profile_actual_gap_H":(gap/H).tolist(),"source_profile_detected":bool(opening_measurements["joy" if name=="fun" else name].get("accepted_candidate")),"outer_upper_target_H":(ou/H).tolist(),"outer_lower_target_H":(ol/H).tolist(),"iterations":1,"fit_method":"absolute eye-coordinate profile with single continuous skin displacement"}
+# Anchor nasal patch boundary to nose geometry in every pose.
+from p528_zone_finish import triangles
+def boundary_ids(ob):
+    f=triangles(ob)
+    ee=np.sort(np.concatenate((f[:,[0,1]],f[:,[1,2]],f[:,[2,0]])),axis=1)
+    e,c=np.unique(ee,axis=0,return_counts=True)
+    return np.unique(e[c==1])
+np0=coords(nose);ni=boundary_ids(nose)
+nasal_audit={}
+if len(ni):
+    tree=cKDTree(np0[ni])
+    for name in names:
+        nq=shape_world(nose,name);maxgap=0.;nfix=0
+        for ob in skinparts:
+            p=coords(ob);q=shape_world(ob,name);bd=boundary_ids(ob)
+            if not len(bd):continue
+            d,j=tree.query(p[bd],workers=2)
+            hit=(d<.009*H)&(p[bd,2]>nose_bottom-.009*H)
+            ids=bd[hit]
+            if not len(ids):continue
+            dest=nq[ni[j[hit]]];delta=dest-q[ids]
+            maxgap=max(maxgap,float(np.max(np.linalg.norm(delta,axis=1))))
+            near,k=cKDTree(p[ids]).query(p,k=min(4,len(ids)),workers=2)
+            if near.ndim==1:near=near[:,None];k=k[:,None]
+            w=1/np.maximum(near,.0001*H)**2
+            g=np.clip(1-near[:,0]/(.035*H),0,1);g=g*g*(3-2*g)
+            q+=(delta[k]*w[:,:,None]).sum(1)/w.sum(1)[:,None]*g[:,None]
+            q[ids]=dest;put_world(ob,name,q);nfix+=len(ids)
+        nasal_audit[name]={"corrected_border_vertices":nfix,"max_correction_H":maxgap/H}
+(O/"P528_nasal_seam_audit.json").write_text(json.dumps(nasal_audit,indent=2))
+(O/"P528_source_opening_audit.json").write_text(json.dumps(opening_measurements,indent=2))
 # Finish each posed cheek surface, retaining X/Z and locked seams.
 from p528_zone_finish import triangles,adj,average,roughness
 pose_finish={}
@@ -461,9 +533,31 @@ valid=(ch>np.percentile(ch,60))&(roi[:,:,0]>.32)&(roi[:,:,0]<.95)
 lip_rgb=np.median(roi[valid],axis=0) if valid.sum()>8 else np.array([.66,.35,.36])
 lip_lin=np.where(lip_rgb<=.04045,lip_rgb/12.92,((lip_rgb+.055)/1.055)**2.4)
 lipmat=mat("source_vermilion_PBR",lip_lin,.48)
+# Real source RGB atlas, parameterized along inner and outer contours.
+texture_source=manifest["slots"][frames["A"]["slot"]]
+source_rgb=np.asarray(Image.open(I/texture_source["path"]).convert("RGB"))
+tr=opening_measurements["A"]["manual_contour_native"]
+texture_audit={}
 for ob in (upper,lower):
-    ob.data.materials.clear();ob.data.materials.append(lipmat)
+    isupper=ob==upper
+    tex=sample_band(source_rgb,tr,isupper)
+    path=O/("P528_"+ob.name+"_source_texture.png")
+    Image.fromarray(tex).save(path)
+    im=bpy.data.images.load(str(path.resolve()),check_existing=False);im.pack()
+    material=mat("source_texture_"+ob.name,lip_lin,.43)
+    nt=material.node_tree;bs=nt.nodes.get("Principled BSDF")
+    uvnode=nt.nodes.new("ShaderNodeUVMap");uvnode.uv_map="LipSourceUV"
+    tn=nt.nodes.new("ShaderNodeTexImage");tn.image=im;tn.extension="EXTEND";tn.interpolation="Linear"
+    nt.links.new(uvnode.outputs["UV"],tn.inputs["Vector"]);nt.links.new(tn.outputs["Color"],bs.inputs["Base Color"])
+    uv=ob.data.uv_layers.new(name="LipSourceUV");ob.data.uv_layers.active=uv;uv.active_render=True
+    p=coords(ob);t=np.clip((p[:,0]-mc[0])/mw,-1,1)
+    edge=lip_envelope(p,isupper);fraction=np.clip(np.abs(p[:,2]-mz)/np.maximum(np.abs(edge-mz),.001*H),0,1)
+    vv=np.column_stack(((t+1)*.5,1-fraction)).astype(np.float32)
+    for loop in ob.data.loops:uv.data[loop.index].uv=vv[loop.vertex_index]
+    ob.data.materials.clear();ob.data.materials.append(material)
     for poly in ob.data.polygons:poly.material_index=0;poly.use_smooth=True
+    texture_audit[ob.name]={"source_sha256":texture_source["sha256"],"native_source_size":list(source_rgb.shape[:2][::-1]),"atlas_size":[2048,512],"packed":True,"method":"contour parameterized native RGB projection, interpolated; source lighting retained"}
+(O/"P528_lip_texture_audit.json").write_text(json.dumps(texture_audit,indent=2))
 lidmat=mat("eyelid_skin_source_estimate",lin,.75)
 enamel=mat("teeth_enamel",(.72,.64,.49),.38)
 tonguemat=mat("tongue_mucosa",(.30,.065,.065),.65)
