@@ -13,15 +13,24 @@ bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=Fals
 bpy.ops.import_scene.gltf(filepath=str(O/"P528_bald_full_body.glb"))
 body=[o for o in bpy.context.scene.objects if o.type=="MESH"]
 assert body
-before=set(bpy.context.scene.objects)
+before={o.as_pointer() for o in bpy.data.objects}
 src=next(Path("work/p528-hair").rglob("P527_hair_motion.glb"))
 bpy.ops.import_scene.gltf(filepath=str(src))
-added=[o for o in bpy.context.scene.objects if o not in before]
-hair=[o for o in added if o.type=="MESH"]
-rig=[o for o in added if o.type=="ARMATURE"]
-assert hair and rig and all("hair_" in o.name.lower() for o in hair)
+bpy.context.view_layer.update()
+added=[o for o in bpy.data.objects if o.as_pointer() not in before]
+hair=[o for o in added if o.type=="MESH" and "hair_" in (o.name+" "+o.data.name).lower()]
+if not hair:hair=[o for o in bpy.context.scene.objects if o.type=="MESH" and "hair_" in (o.name+" "+o.data.name).lower()]
+rig=list({m.object for o in hair for m in o.modifiers if m.type=="ARMATURE" and m.object is not None})
+if not rig:rig=[o for o in added if o.type=="ARMATURE"]
+if not rig:rig=[o for o in bpy.context.scene.objects if o.type=="ARMATURE" and "hair_root" in o.data.bones]
+print("P528_HAIR_IMPORT",[(o.name,o.type) for o in added],[(o.name,o.type) for o in rig],flush=True)
+assert hair and rig,("missing hair or armature",[(o.name,o.type) for o in added])
+added=list(set(added+hair+rig))
+for o in hair:
+    assert any(m.type=="ARMATURE" and m.object in rig for m in o.modifiers),("unbound hair",o.name)
 # Apply the same head transform to the complete armature hierarchy.
 roots=[o for o in added if o.parent not in added]
+assert roots
 for o in roots:o.matrix_world=mat@o.matrix_world
 scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
 def points(o):
