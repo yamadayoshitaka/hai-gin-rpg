@@ -71,19 +71,19 @@ export function createCastleUpperRoomPlan(structure){
    const shelf=(x,z)=>furnish(x,z,.66,()=>{
     for(const level of [0,1,2])add('cabinet_shelf','timber',3.9,.19,.82,x,y+(.58+level*.92),z);
     for(const edge of [-1,1])add('cabinet_post','wood',.20,3.2,.82,x+edge*1.85,y+1.65,z);
-    for(let k=0;k<13;k++)add('stored_book','textile',.12,.6,.42,x+(k-6)*.27,y+1.53,z);
+    add('cabinet_cornice','wood',4.05,.16,.94,x,y+3.22,z);add('cabinet_back','timber',3.7,3.02,.09,x,y+1.62,z-.40);for(const side of [-1,1])add('cabinet_gilt_frame','gold',.065,3.15,.10,x+side*1.86,y+1.65,z+.45);for(let level=0;level<3;level++)for(let k=0;k<13;k++){const hh=.36+(k%5)*.055,xx=x+(k-6)*.255,yy=y+.70+level*.92+hh/2;add('stored_book',k%3===0?'royalVelvet':k%3===1?'textile':'wood',.19,hh,.48,xx,yy,z+.08);add('book_gilt_spine','gold',.18,.025,.025,xx,yy+hh*.28,z+.33)}
    });
    const bed=(x,z)=>furnish(x,z,.44,()=>{
     add('regal_bed_frame','timber',3.4,.5,5.3,x,y+.45,z);
     add('regal_mattress','linen',3.08,.28,4.92,x,y+.82,z);
     add('bed_cover','royalVelvet',3.13,.11,2.5,x,y+1.03,z+.76);
-    add('bed_headboard','gold',3.5,2.0,.30,x,y+1.25,z-2.55);
+    add('bed_headboard','timber',3.5,2.0,.30,x,y+1.25,z-2.55);add('bed_headboard_upholstery','royalVelvet',2.84,1.36,.14,x,y+1.48,z-2.34);for(const side of [-1,1]){add('bed_turn_post','wood',.22,2.25,.22,x+side*1.55,y+1.15,z-2.43,'cylinder');add('bed_gilt_finial','gold',.30,.30,.30,x+side*1.55,y+2.38,z-2.43,'sphere');add('bed_pillow','linen',1.28,.23,.82,x+side*.74,y+1.10,z-1.69,'sphere');add('bed_cover_border','gold',.07,.035,2.45,x+side*1.48,y+1.10,z+.76)}add('bed_footboard','wood',3.4,.62,.20,x,y+.69,z+2.55);
    });
    const table=(x,z)=>furnish(x,z,.61,()=>{
     add('carved_table_top','wood',4.2,.26,2.4,x,y+1.30,z);
     for(const dx of [-1.6,1.6])for(const dz of [-.85,.85])
      add('table_support','timber',.22,1.24,.22,x+dx,y+.63,z+dz);
-    add('ceremonial_candles','glow',.25,.72,.25,x,y+1.80,z);
+    for(const side of [-1,1]){add('table_apron','timber',3.9,.22,.12,x,y+1.08,z+side*1.06);add('table_gilt_edge','gold',4.0,.045,.07,x,y+1.40,z+side*1.14)}for(const dx of [-1.6,1.6])for(const dz of [-.85,.85]){add('table_turned_leg','wood',.31,.76,.31,x+dx,y+.62,z+dz,'cylinder');add('table_foot','gold',.31,.13,.31,x+dx,y+.095,z+dz,'cylinder')}for(const dx of [-.42,0,.42]){add('candle_base','gold',.28,.10,.28,x+dx,y+1.47,z,'cylinder');add('candle_stem','linen',.09,.38,.09,x+dx,y+1.70,z,'cylinder');add('candle_flame','glow',.08,.14,.08,x+dx,y+1.95,z,'sphere')}
    });
    // Each chamber has an entrance aisle along its central axis, with its
    // usable furniture set back from the doorway.
@@ -100,7 +100,7 @@ export function createCastleUpperRoomPlan(structure){
    if(['軍議室','食堂','礼拝室','侍従室','来客待合室','執務室'].includes(types))table(cx,cz+halfD*.12);
    if(['武器庫','警備室','訓練室'].includes(types))for(const x of [cx-halfW*.58,cx+halfW*.58]){
     add('armory_rack','metal',.25,3.2,3.4,x,y+1.75,cz+halfD*.24);
-    add('armory_spear','metal',.13,3.45,.13,x+.43,y+1.84,cz+halfD*.24,'cylinder');
+    add('armory_rack_back','timber',.18,human?1.55:3.05,3.20,x,y+(human?.84:1.65),cz+halfD*.24);for(let j=0;j<5;j++){const z=cz+halfD*.24+(j-2)*.48,scale=human?1:1.65,base=y+.14,blade=scale*(.64+j%3*.075),guardY=base+blade+.12*scale;add('armory_sword_blade','metal',.032*scale,blade,.085*scale,x+.20,base+blade*.5+.09*scale,z);add('armory_sword_point','metal',.025*scale,.12*scale,.085*scale,x+.20,base+.05*scale,z,'cone');add('armory_sword_fuller','wood',.008*scale,blade*.78,.013*scale,x+.223,base+blade*.53+.09*scale,z);add('armory_sword_crossguard','gold',.075*scale,.047*scale,.27*scale,x+.20,guardY,z);add('armory_sword_grip','timber',.057*scale,.18*scale,.057*scale,x+.20,guardY+.115*scale,z,'cylinder');add('armory_sword_pommel','gold',.088*scale,.09*scale,.088*scale,x+.20,guardY+.235*scale,z,'sphere');for(let k=0;k<3;k++)add('armory_sword_grip_ring','gold',.064*scale,.012*scale,.064*scale,x+.20,guardY+(.065+k*.055)*scale,z,'cylinder')}add('armory_spear','wood',.035,human?1.8:3.45,.035,x+.43,y+(human?.98:1.84),cz+halfD*.24+1.45,'cylinder');add('armory_spear_head','metal',.08,.21,.08,x+.43,y+(human?1.96:3.65),cz+halfD*.24+1.45,'cone');
    }
    if(['王族の居室','貴賓室','宝物庫'].includes(types)){
     add('chamber_rug','royalVelvet',Math.min(8,halfW*1.2),.065,Math.min(10,halfD*.95),cx,y+.16,cz);
