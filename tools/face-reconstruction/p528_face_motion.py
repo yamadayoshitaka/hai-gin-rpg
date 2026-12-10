@@ -276,7 +276,7 @@ def reference_profile(name):
         e=np.asarray(fr["eyes"],float);px=scale/np.linalg.norm(e[1]-e[0])
         t=np.linspace(-1,1,9);a=np.array(tr["rows"],float)
         seam_y=(a[1,4]+a[2,4])*.5
-        seam_z=float(np.clip(nose_bottom-(seam_y-tr["nose_y"])*px,mz-.035*H,mz+.035*H))
+        seam_z=float(nose_bottom-(seam_y-tr["nose_y"])*px)
         ou,tu,tl,ol=[seam_z-(PchipInterpolator(t,v)(grid)-seam_y)*px for v in a]
         return float(width),tu,tl,ou,ol
     # Register independent source crops to the model neutral mouth.
@@ -357,7 +357,48 @@ def transfer_lip_boundary(name,old,new):
         delta=(dd[idx]*w[:,:,None]).sum(1)/w.sum(1)[:,None]
         gate=np.clip(1-dist[:,0]/(.035*H),0,1);gate=gate*gate*(3-2*gate)
         q+=delta*gate[:,None];put_world(ob,name,q)
+# Raster feedback from actual triangles against the registered source trace.
+def raster_lip(p,f,origin,span):
+    uv=np.rint(np.column_stack(((p[:,0]-origin[0])/span+.5,.5-(p[:,2]-origin[1])/span))*1023).astype(np.int32)
+    mask=np.zeros((1024,1024),np.uint8)
+    for tri in f:cv2.fillConvexPoly(mask,uv[tri],1)
+    return mask
+def target_lip(x,inner,outer,origin,span):
+    p=np.column_stack((np.r_[x,x[::-1]],np.r_[outer,inner[::-1]]))
+    uv=np.rint(np.column_stack(((p[:,0]-origin[0])/span+.5,.5-(p[:,1]-origin[1])/span))*1023).astype(np.int32)
+    mask=np.zeros((1024,1024),np.uint8);cv2.fillPoly(mask,[uv],1);return mask
+def mask_iou(a,b):
+    return float(np.count_nonzero(a&b)/max(1,np.count_nonzero(a|b)))
+def fit_overlay(q,f,t,frac,xx,inner,outer,upper,origin,span):
+    target=target_lip(xx,inner,outer,origin,span)
+    best=q.copy();score=mask_iou(raster_lip(best,f,origin,span),target);initial=score
+    for iteration in range(8):
+        mask=raster_lip(best,f,origin,span)
+        cols=np.clip(np.rint(((xx-origin[0])/span+.5)*1023).astype(int),0,1023)
+        hi=[];lo=[]
+        for c in cols:
+            ys=np.flatnonzero(mask[:,c])
+            hi.append(ys.min() if len(ys) else np.nan);lo.append(ys.max() if len(ys) else np.nan)
+        out=[]
+        for a in (hi,lo):
+            a=np.asarray(a);ok=np.isfinite(a)
+            if ok.sum()<5:break
+            a=np.interp(np.arange(len(a)),np.flatnonzero(ok),a[ok])
+            out.append(origin[1]+(.5-a/1023)*span)
+        if len(out)!=2:break
+        h,l=out;ai,ao=(l,h) if upper else (h,l)
+        di=gaussian_filter1d(inner-ai,1.5);do=gaussian_filter1d(outer-ao,1.5)
+        delta=np.interp(t,grid,di)*(1-frac)+np.interp(t,grid,do)*frac
+        delta=np.clip(delta,-.012*H,.012*H)*np.clip((1-np.abs(t))/.08,0,1)
+        improved=False
+        for gain in (.75,.35,.15):
+            trial=best.copy();trial[:,2]+=delta*gain
+            r=mask_iou(raster_lip(trial,f,origin,span),target)
+            if r>score+1e-5:best=trial;score=r;improved=True;break
+        if not improved:break
+    return best,{"initial_iou":initial,"optimized_iou":score,"iterations_attempted":iteration+1}
 dimension_audit={}
+projection_audit={}
 for name in names:
     if name in ("M","blink"):continue
     sp=specs["joy" if name=="fun" else name];width,tu,tl,ou,ol=reference_profile(name)
@@ -380,6 +421,12 @@ for name in names:
         # smoothly, not with an abrupt planar patch.
         q[:,1]=p[:,1]-(.006*H if name in ("U","O") else .002*H)*np.maximum(0,1-t*t)
         q[:,1]-=.007*H*np.sin(np.pi*fraction)*np.maximum(0,1-t*t)
+        if name in ("A","I","U","E","O"):
+            ob.data.calc_loop_triangles()
+            ff=np.array([tuple(tri.vertices) for tri in ob.data.loop_triangles],np.int32)
+            xx=mc[0]+grid*width*.5
+            q,qa=fit_overlay(q,ff,t,fraction,xx,target,outer_target,ob==upper,(float(mc[0]),mz),.36*H)
+            projection_audit.setdefault(name,{})[ob.name]=qa
         put_world(ob,name,q)
     # Match external skin boundary to the lip, with a broad continuous
     # displacement field and exact coincident seam anchoring.
@@ -509,6 +556,32 @@ for name in names:
     pose_finish[name]=audits
 (O/"P528_pose_surface_audit.json").write_text(json.dumps(pose_finish,indent=2))
 seam_audit=synchronize_shapes(surface,names,groups)
+# Re-rasterize after the skin/seam finishing stage, overlay on the
+# registered original RGB source, and record separate aperture/lip IoU.
+sheet=Image.new("RGB",(5*512,550),(25,30,35));draw=ImageDraw.Draw(sheet)
+origin=(float(mc[0]),mz);span=.36*H
+for j,name in enumerate("AIUEO"):
+    width,tu,tl,ou,ol=reference_profile(name);xx=mc[0]+grid*width*.5
+    target=np.zeros((1024,1024),np.uint8);actual=target.copy()
+    for ob,inn,out in ((upper,tu,ou),(lower,tl,ol)):
+        ob.data.calc_loop_triangles()
+        f=np.array([tuple(t.vertices) for t in ob.data.loop_triangles],np.int32)
+        tm=target_lip(xx,inn,out,origin,span);am=raster_lip(shape_world(ob,name),f,origin,span)
+        target|=tm;actual|=am
+        projection_audit[name][ob.name]["final_after_seams_iou"]=mask_iou(am,tm)
+    fr=frames[name];tr=opening_measurements[name]["manual_contour_native"]
+    e=np.asarray(fr["eyes"],float);px=scale/np.linalg.norm(e[1]-e[0])
+    rgb=np.asarray(Image.open(I/manifest["slots"][fr["slot"]]["path"]).convert("RGB"))
+    x=np.linspace(origin[0]-span*.5,origin[0]+span*.5,1024);z=np.linspace(origin[1]+span*.5,origin[1]-span*.5,1024)
+    X,Y=np.meshgrid((tr["x"][0]+tr["x"][-1])*.5+(x-mc[0])/px,tr["nose_y"]+(nose_bottom-z)/px)
+    img=cv2.remap(rgb,X.astype(np.float32),Y.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    for m,c in (((target>0)&(actual==0),(255,50,50)),((actual>0)&(target==0),(45,145,255)),((actual>0)&(target>0),(70,220,110))):
+        img[m]=.53*img[m]+.47*np.asarray(c)
+    projection_audit[name]["combined_lip_iou"]=mask_iou(actual,target)
+    sheet.paste(Image.fromarray(img.astype(np.uint8)).resize((512,512)),(j*512,38))
+    draw.text((j*512+8,8),f"{name} | red missing, blue excess, green overlap | IoU {mask_iou(actual,target):.3f}",fill="white")
+sheet.save(O/"P528_registered_lip_overlay.jpg",quality=95)
+(O/"P528_lip_projection_audit.json").write_text(json.dumps({"projection":"frontal actual triangle silhouette, approximate traced source","frames":projection_audit,"threshold_95_percent":all(v["combined_lip_iou"]>=.95 for v in projection_audit.values()),"depth_verified":False},indent=2))
 (O/"P528_mouth_dimension_audit.json").write_text(json.dumps(dimension_audit,indent=2))
 (O/"P528_face_seam_audit.json").write_text(json.dumps(seam_audit,indent=2))
 # Materials are real PBR, not emission. Source color estimates are sampled
@@ -589,6 +662,22 @@ bpy.data.objects.remove(oral,do_unlink=True)
 # Original ellipsoid could cross the sloping cheek/jaw surface. A
 # cavity lining is generated from the ACTUAL upper/lower lip cut below.
 oral=ellipsoid("oral_cavity",(mc[0],my+.125*H,mz),(.69*mw,.019*H,.036*H),oralm,40,20)
+# Rounded rectangular crowns with almost straight incisal edges.
+# The prior ellipsoids produced a sawtooth outline.
+def crown(name,c,r,material):
+    verts=[];faces=[];segments=24;rows=13
+    for j in range(rows):
+        phi=np.pi*j/(rows-1)
+        for k in range(segments):
+            a=2*np.pi*k/segments
+            signed=lambda x,e:np.sign(x)*abs(x)**e
+            verts.append((c[0]+r[0]*signed(np.sin(phi),.28)*signed(np.cos(a),.35),c[1]+r[1]*signed(np.sin(phi),.55)*signed(np.sin(a),.55),c[2]+r[2]*signed(np.cos(phi),.25)))
+    for j in range(rows-1):
+        for k in range(segments):
+            a=j*segments+k;b=j*segments+(k+1)%segments;faces.append((a,b,b+segments,a+segments))
+    ob=mesh(name,verts,faces,material)
+    bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.000001*H);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(ob.data);bm.free()
+    return ob
 teeth=[]
 for row in ("upper","lower"):
     for i in range(10):
@@ -596,7 +685,7 @@ for row in ("upper","lower"):
         # Teeth are behind the lip line; only visible through the aperture.
         x=mc[0]+t*mw*.70;y=my+.023*H+.012*H*t*t
         z=mz+(.016 if row=="upper" else -.017)*H
-        ob=ellipsoid("tooth_"+row+"_%02d"%i,(x,y,z),(.0068*H,.005*H,.010*H),enamel,16,8);teeth.append((ob,row))
+        ob=crown("tooth_"+row+"_%02d"%i,(x,y,z),(mw*.70/9.1,.0055*H,.009*H),enamel);teeth.append((ob,row))
 tongue=ellipsoid("tongue",(mc[0],my+.044*H,mz-.024*H),(.57*mw,.021*H,.011*H),tonguemat,32,16)
 for ob,role in teeth+[(tongue,"tongue"),(oral,"cavity")]:
     p=coords(ob)
@@ -607,9 +696,9 @@ for ob,role in teeth+[(tongue,"tongue"),(oral,"cavity")]:
             sp=specs[mode];md=sp["mouth_delta_xz"];f=frames[mode]
             aperture=sp["opening"];vis=float(f["visible_teeth_fraction_estimate"])
             if role=="upper":
-                q[:,2]=float(np.median(profile_actual(upper,name)[32:49,2]))-mz-.013*H*vis
+                q[:,2]=float(np.median(profile_actual(upper,name)[32:49,2]))-mz-(.006*H if name in ("A","I","E") else 0.)
             elif role=="lower":
-                q[:,2]=float(np.median(profile_actual(lower,name)[32:49,2]))-mz+.009*H*vis
+                q[:,2]=float(np.median(profile_actual(lower,name)[32:49,2]))-mz+(.006*H if name=="I" else 0.)
             elif role=="tongue":
                 q[:,2]=float(np.median(profile_actual(lower,name)[32:49,2]))-mz+.018*H*float(f["visible_tongue_fraction_estimate"]);q[:,1]=-.008*H*float(f["visible_tongue_fraction_estimate"])
             else:
