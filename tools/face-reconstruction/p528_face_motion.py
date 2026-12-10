@@ -239,7 +239,7 @@ for obj in surface:
             # lip displacement, tapering beyond chin and mouth.
             if obj in skinparts or islip:
                 jaw=np.exp(-((p[:,0]-mc[0])/(.19*H))**2-((p[:,2]-(mz-.12*H))/(.10*H))**2)*front
-                q[:,2]+=min(0,sp["mouth_delta_xz"][3,1])*.55*jaw
+                q[:,2]+=min(0,sp["mouth_delta_xz"][3,1])*.16*jaw
             if name in ("U","O"):
                 q[:,1]-=.008*H*np.exp(-((p[:,0]-mc[0])/(mw*1.2))**2-((p[:,2]-mz)/(.065*H))**2)*front
         key_delta(obj,name,q)
@@ -260,8 +260,10 @@ def reference_profile(name):
     sp=specs[mode];fr=frames[mode];raw=normalized(fr,"mouth")
     width=float(sp["source_width"]);height=float(sp["source_aperture_height"])
     report=opening_measurements[mode];rows=report.get("aperture_profile_native")
-    mid=float(ec[2]+(raw[4,1]+raw[5,1])*.5*scale)
-    corner=float(ec[2]+raw[:2,1].mean()*scale)
+    # Register independent source crops to the model neutral mouth.
+    shift=float(np.clip(((raw[4:6,1].mean()-nm[4:6,1].mean())*scale),-.025*H,.025*H))
+    mid=mz+shift
+    corner=mid+float(np.clip((raw[:2,1].mean()-raw[4:6,1].mean())*scale,-.015*H,.025*H))
     if report.get("accepted_candidate") and rows:
         r=np.array(rows,float);u=np.interp(grid,r[:,0],r[:,1]);l=np.interp(grid,r[:,0],r[:,2])
         gap=np.maximum(0,l-u);valid=np.interp(grid,r[:,0],r[:,3])>.5;gap[~valid]=0
@@ -272,8 +274,8 @@ def reference_profile(name):
     if mode in ("A","I","U","E","O"):gap=(gap+gap[::-1])*.5
     taper=np.clip((1-np.abs(grid))/.12,0,1);gap*=taper
     center=mid+(corner-mid)*grid**2
-    upper_center=ec[2]+raw[2,1]*scale
-    lower_center=ec[2]+raw[3,1]*scale
+    upper_center=mid+(raw[2,1]-raw[4:6,1].mean())*scale
+    lower_center=mid+(raw[3,1]-raw[4:6,1].mean())*scale
     tu=center+gap*.5;tl=center-gap*.5
     taper2=np.maximum(0,1-grid**2)**.65
     ou=center+(upper_center-mid)*taper2;ol=center+(lower_center-mid)*taper2
@@ -283,12 +285,17 @@ def reference_profile(name):
         if valid.sum()>=9:
             eye=np.asarray(fr["eyes"],float);span=np.linalg.norm(eye[1]-eye[0]);em=eye.mean(0)
             u=-(r[valid,1]-em[1])/span;l=-(r[valid,2]-em[1])/span
-            ou=ec[2]+np.interp(grid,r[valid,0],u)*scale
-            ol=ec[2]+np.interp(grid,r[valid,0],l)*scale
+            ou=mid+(np.interp(grid,r[valid,0],u)-raw[4:6,1].mean())*scale
+            ol=mid+(np.interp(grid,r[valid,0],l)-raw[4:6,1].mean())*scale
             if mode in "AIUEO" and len(mode)==1:ou=(ou+ou[::-1])*.5;ol=(ol+ol[::-1])*.5
             ou=gaussian_filter1d(ou,1.5);ol=gaussian_filter1d(ol,1.5)
-    ou=tu+np.maximum(.002*H*taper2,ou-tu)*taper
-    ol=tl-np.maximum(.002*H*taper2,tl-ol)*taper
+    # Source-review-informed thickness floor: avoid paper-thin vermilion.
+    min_u={"A":.012,"I":.009,"U":.013,"E":.010,"O":.014}.get(mode,.010)*H
+    min_l={"A":.019,"I":.012,"U":.016,"E":.014,"O":.017}.get(mode,.013)*H
+    u_th=gaussian_filter1d(np.clip(ou-tu,min_u*taper2,.032*H),2)
+    l_th=gaussian_filter1d(np.clip(tl-ol,min_l*taper2,.035*H),2)
+    ou=tu+u_th*taper
+    ol=tl-l_th*taper
     return width,tu,tl,ou,ol
 def shape_world(o,name):
     k=o.data.shape_keys.key_blocks[name]
@@ -352,7 +359,8 @@ for name in names:
         q[:,0]=mc[0]+t*width*.5
         # Preserve natural lip convexity from the neutral mesh. Pucker
         # smoothly, not with an abrupt planar patch.
-        q[:,1]=p[:,1]-(.007*H if name in ("U","O") else .001*H)*np.maximum(0,1-t*t)
+        q[:,1]=p[:,1]-(.006*H if name in ("U","O") else .002*H)*np.maximum(0,1-t*t)
+        q[:,1]-=.004*H*np.sin(np.pi*fraction)*np.maximum(0,1-t*t)
         put_world(ob,name,q)
     # Match external skin boundary to the lip, with a broad continuous
     # displacement field and exact coincident seam anchoring.
@@ -365,9 +373,33 @@ for name in names:
             p=coords(ob);q=shape_world(ob,name);dist,idx=tree.query(p,k=6,workers=2)
             w=1/np.maximum(dist,.0002*H)**2
             d=(dd[idx]*w[:,:,None]).sum(1)/w.sum(1)[:,None]
-            t0=np.clip(1-dist[:,0]/(.11*H),0,1);g=t0*t0*(3-2*t0)
+            t0=np.clip(1-dist[:,0]/(.085*H),0,1);g=t0*t0*(3-2*t0)
             g*=np.clip((my+.08*H-p[:,1])/(.05*H),0,1)
             q=q*(1-g[:,None])+(p+d)*g[:,None]
+            put_world(ob,name,q)
+    # Constrain non-coincident anatomical mouth-hole border vertices.
+    from p528_zone_finish import triangles
+    lp=np.concatenate([coords(o) for o in (upper,lower)])
+    lq=np.concatenate([shape_world(o,name) for o in (upper,lower)])
+    outside=np.abs(lp[:,2]-mz)>.001*H
+    tree=cKDTree(lp[outside]);newlip=lq[outside]
+    for ob in skinparts:
+        p=coords(ob);q=shape_world(ob,name);f=triangles(ob)
+        edges=np.sort(np.concatenate((f[:,[0,1]],f[:,[1,2]],f[:,[2,0]])),axis=1)
+        ee,cc=np.unique(edges,axis=0,return_counts=True)
+        bd=np.unique(ee[cc==1])
+        if not len(bd):continue
+        d,idx=tree.query(p[bd],workers=2)
+        hit=(d<.0045*H)&(np.abs(p[bd,0]-mc[0])<1.08*mw)&(np.abs(p[bd,2]-mz)<.055*H)&(p[bd,1]<my+.025*H)
+        ids=bd[hit]
+        if len(ids):
+            delta=newlip[idx[hit]]-q[ids]
+            near,j=cKDTree(p[ids]).query(p,k=min(4,len(ids)),workers=2)
+            if near.ndim==1:near=near[:,None];j=j[:,None]
+            w=1/np.maximum(near,.0001*H)**2
+            d=(delta[j]*w[:,:,None]).sum(1)/w.sum(1)[:,None]
+            g=np.clip(1-near[:,0]/(.032*H),0,1);g=g*g*(3-2*g)
+            q+=d*g[:,None];q[ids]=newlip[idx[hit]]
             put_world(ob,name,q)
     # Lip coordinates are authority for shared skin boundaries.
     for group in groups:
@@ -420,6 +452,18 @@ def mat(name,c,roughness):
     m=bpy.data.materials.new(name);m.use_nodes=True
     p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*c,1);p.inputs["Roughness"].default_value=roughness;p.inputs["Specular IOR Level"].default_value=.22
     return m
+# Local source vermilion color instead of the old skin-like lip patch.
+fr=frames["neutral"];lm=np.asarray(fr["mouth"],float)
+x0=max(0,int(lm[0,0]));x1=min(arr.shape[1],int(lm[1,0])+1)
+y0=max(0,int(lm[2,1]));y1=min(arr.shape[0],int(lm[3,1])+1)
+roi=arr[y0:y1,x0:x1];ch=roi[:,:,0]-(roi[:,:,1]+roi[:,:,2])*.5
+valid=(ch>np.percentile(ch,60))&(roi[:,:,0]>.32)&(roi[:,:,0]<.95)
+lip_rgb=np.median(roi[valid],axis=0) if valid.sum()>8 else np.array([.66,.35,.36])
+lip_lin=np.where(lip_rgb<=.04045,lip_rgb/12.92,((lip_rgb+.055)/1.055)**2.4)
+lipmat=mat("source_vermilion_PBR",lip_lin,.48)
+for ob in (upper,lower):
+    ob.data.materials.clear();ob.data.materials.append(lipmat)
+    for poly in ob.data.polygons:poly.material_index=0;poly.use_smooth=True
 lidmat=mat("eyelid_skin_source_estimate",lin,.75)
 enamel=mat("teeth_enamel",(.72,.64,.49),.38)
 tonguemat=mat("tongue_mucosa",(.30,.065,.065),.65)

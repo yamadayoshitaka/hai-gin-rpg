@@ -1,0 +1,42 @@
+{
+  "id": "lucia",
+  "category": "story-character",
+  "name": "リュシア",
+  "displayName": "リュシア",
+  "sex": "female",
+  "ageBand": "thirties",
+  "ageYears": null,
+  "ageNote": null,
+  "faction": "灰銀",
+  "occupation": "摂政",
+  "bodyType": "ultraThin",
+  "heightCm": 168,
+  "weightKg": null,
+  "personality": "冷静で責任感が強く、慎重に真相を追い、民を優先する",
+  "personalityStatus": "script-inference",
+  "proposed": {
+    "weightKg": 53,
+    "embodiedWeightKg": null
+  },
+  "status": {
+    "heightCm": "existing-wardrobe-design-not-measured",
+    "ageBand": "existing-wardrobe-design",
+    "weightKg": "unconfirmed",
+    "proposedWeight": "design-estimate-not-approved"
+  },
+  "story": {
+    "secret": "先王の偽造王印を密かに調べている",
+    "arc": "王家の正統性より民の記憶を選ぶ"
+  },
+  "equipment": {
+    "armor": "none",
+    "weapon": "none"
+  },
+  "artReference": "assets/story/characters/lucia/master.webp",
+  "aliases": [],
+  "sources": [
+    "src/equipment-studio-design.mjs",
+    "src/story-cinematic.js"
+  ],
+  "sourceBlob": "7faaabdd952b0e997f66f7f7be069e81d13365eb"
+}
