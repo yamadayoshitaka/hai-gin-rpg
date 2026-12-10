@@ -1,0 +1,1908 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10",
+  "title": "灰銀のレゾナンス 人物設定マスター",
+  "policy": {
+    "scope": "main branch existing story cast and starter-town/legacy NPC presets; excludes generic jobs, monsters and model donors",
+    "authority": "既存資料の記録・脚本解釈・新規の暫定案を分離。未確定値は承認前に確定設定として扱わない。",
+    "units": {
+      "heightCm": "cm",
+      "weightKg": "kg (body only, no equipment)"
+    },
+    "usage": "人物IDで漫画・台詞・顔/全身3D・衣装・音声を参照するための設計台帳。現行ランタイム・バッチへの自動接続は未実施。",
+    "identity": "同一IDは統合済み。別IDの類似NPCは確認まで保持。"
+  },
+  "counts": {
+    "registered": 45,
+    "storyCharacters": 20,
+    "playerAvatarOptions": 2,
+    "npcPresets": 23
+  },
+  "possibleAliases": [
+    {
+      "ids": [
+        "innkeeper",
+        "town-innkeeper"
+      ],
+      "reason": "同職種、同年代・体型、同一人物か未確認"
+    },
+    {
+      "ids": [
+        "elder",
+        "town-elder-man"
+      ],
+      "reason": "同じ長老名だが年齢帯が80代以上と70代で異なる。未統合。"
+    }
+  ],
+  "notes": [
+    "主役の身長は衣装設計の既存値で原画採寸・美術承認とは異なる。",
+    "NPCの個別身長・全員の体重は取得した資料に確定値がなく、暫定案のみ登録。",
+    "NPCの顔の印象と性格を同一視しない。性格案は職業・行動を参考にした創作上の暫定案。",
+    "フィオは工兵長。召喚技術研究との兼務は未決。エドは現行脚本の元騎士・記録官、ノエルは中立、オルフェは艦隊司令、ヴェスは記録院長。",
+    "王のNPCプリセットが物語の先王と同一か未確認。",
+    "エルネは残響なので実体重なし。"
+  ],
+  "sourceRevisions": {
+    "src/equipment-studio-design.mjs": "5515cdb39e9d5383e2c41a9d64710f4fcf20e3c6",
+    "src/story-cinematic.js": "dcbc53e8e8a84ca8e866dc1c1f297c34ce2ca221",
+    "src/starter-town-character-bom.js": "2ce0986a03023c50736751118036f33af9d9300c",
+    "src/character-cast-v46.js": "a530b864751b60d20ad205fc052639fa1ece93f4"
+  },
+  "characters": [
+    {
+      "id": "commander-male",
+      "category": "player-avatar",
+      "name": null,
+      "displayName": "男性主人公・軍師",
+      "sex": "male",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀（初期所属）",
+      "occupation": "新任軍師",
+      "bodyType": "normal",
+      "heightCm": 178,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "player-defined",
+      "proposed": {
+        "weightKg": 72,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "note": "名前・性格はプレイヤー選択。男女は同じ物語上の主人公の選択枠。"
+      },
+      "equipment": {
+        "armor": "silver_regalia_armor",
+        "weapon": "silver_regalia"
+      },
+      "artReference": "assets/story/panels/c01-s01-m01.webp",
+      "aliases": [
+        "commander_male"
+      ],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "docs/story-branch-flow-v1.md"
+      ]
+    },
+    {
+      "id": "commander-female",
+      "category": "player-avatar",
+      "name": null,
+      "displayName": "女性主人公・軍師",
+      "sex": "female",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀（初期所属）",
+      "occupation": "新任軍師",
+      "bodyType": "ultraThin",
+      "heightCm": 166,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "player-defined",
+      "proposed": {
+        "weightKg": 52,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "note": "名前・性格はプレイヤー選択。男女は同じ物語上の主人公の選択枠。"
+      },
+      "equipment": {
+        "armor": "plate",
+        "weapon": "steel_sword"
+      },
+      "artReference": "assets/story/characters/commander/female-master.webp",
+      "aliases": [
+        "commander_female"
+      ],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "docs/story-branch-flow-v1.md"
+      ]
+    },
+    {
+      "id": "lucia",
+      "category": "story-character",
+      "name": "リュシア",
+      "displayName": "リュシア",
+      "sex": "female",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "摂政",
+      "bodyType": "ultraThin",
+      "heightCm": 168,
+      "weightKg": null,
+      "personality": "冷静で責任感が強く、慎重に真相を追い、民を優先する",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 53,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "先王の偽造王印を密かに調べている",
+        "arc": "王家の正統性より民の記憶を選ぶ"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story/characters/lucia/master.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "garan",
+      "category": "story-character",
+      "name": "ガラン",
+      "displayName": "ガラン",
+      "sex": "male",
+      "ageBand": "seventies",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "老騎士",
+      "bodyType": "normal",
+      "heightCm": 174,
+      "weightKg": null,
+      "personality": "実直で経験豊富。戦功より部下と民の命を重んじる",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 73,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "先の戦争で鐘守を護れなかった",
+        "arc": "戦功ではなく撤退と救命の価値を伝える"
+      },
+      "equipment": {
+        "armor": "knight_armor",
+        "weapon": "iron_knight_sword"
+      },
+      "artReference": "assets/story-cinema/cast/garan.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "iris",
+      "category": "story-character",
+      "name": "イリス",
+      "displayName": "イリス",
+      "sex": "female",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "治癒師",
+      "bodyType": "normal",
+      "heightCm": 160,
+      "weightKg": null,
+      "personality": "慈愛深く誠実。犠牲者に共感し、隠された罪に向き合う",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 54,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "礼拝堂の死者名簿が魔法の燃料だった",
+        "arc": "記録院の罪を生者に伝える"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/iris.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "shion",
+      "category": "story-character",
+      "name": "シオン",
+      "displayName": "シオン",
+      "sex": "male",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "忍び頭",
+      "bodyType": "normal",
+      "heightCm": 174,
+      "weightKg": null,
+      "personality": "寡黙・慎重で任務に忠実。国境を越えた信義を重視する",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 68,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "密書の送り主がかつての師",
+        "arc": "敵将の娘を救い国境を越えた信義を結ぶ"
+      },
+      "equipment": {
+        "armor": "mobile_armor",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/shion.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "kai",
+      "category": "story-character",
+      "name": "カイ",
+      "displayName": "カイ",
+      "sex": "male",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "盗賊・斥候",
+      "bodyType": "thin",
+      "heightCm": 172,
+      "weightKg": null,
+      "personality": "機転が利き、好奇心が強い。自分の出自と真実を追う",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 62,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "積荷の中に自身の出自の証拠を見つけた",
+        "arc": "盗人から証人へ変わる"
+      },
+      "equipment": {
+        "armor": "leather",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/kai.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "leon",
+      "category": "story-character",
+      "name": "レオン",
+      "displayName": "レオン",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "傭兵隊長",
+      "bodyType": "normal",
+      "heightCm": 185,
+      "weightKg": null,
+      "personality": "現実的で仲間思い。報酬と責任の間で葛藤する",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 88,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "紅炎に家族を残して戦う",
+        "arc": "報酬より人命を選ぶ"
+      },
+      "equipment": {
+        "armor": "heavy_armor",
+        "weapon": "bastard_sword"
+      },
+      "artReference": "assets/story-cinema/cast/leon.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "fio",
+      "category": "story-character",
+      "name": "フィオ",
+      "displayName": "フィオ",
+      "sex": "female",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "工兵長",
+      "bodyType": "normal",
+      "heightCm": 162,
+      "weightKg": null,
+      "personality": "実務的で探究心が強い。技術を人命救助に役立てる",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 55,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "橋と星鐘は同じ古代金属でできている",
+        "arc": "攻城兵器を避難用の橋に作り替える"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/fio.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "edo",
+      "category": "story-character",
+      "name": "エド",
+      "displayName": "エド",
+      "sex": "male",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "元騎士・記録官",
+      "bodyType": "normal",
+      "heightCm": 175,
+      "weightKg": null,
+      "personality": "几帳面で良心的。記録の正確さを重んじる",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 71,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "軍報の戦死者数を改竄する命令を受けた",
+        "arc": "隠された死者を歴史に残す"
+      },
+      "equipment": {
+        "armor": "infantry_armor",
+        "weapon": "soldier_sword"
+      },
+      "artReference": "assets/story-cinema/cast/edo.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "mina",
+      "category": "story-character",
+      "name": "ミナ",
+      "displayName": "ミナ",
+      "sex": "female",
+      "ageBand": "under10",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "灰銀",
+      "occupation": "避難民の少女",
+      "bodyType": "ultraThin",
+      "heightCm": 122,
+      "weightKg": null,
+      "personality": "素直で家族思い。父への思慕と不安を抱く",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 23,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "井戸から亡父の声を聴く",
+        "arc": "戦争を終える理由を軍師に与える"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/mina.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "noel",
+      "category": "story-character",
+      "name": "ノエル",
+      "displayName": "ノエル",
+      "sex": "female",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "中立",
+      "occupation": "森守・使節",
+      "bodyType": "thin",
+      "heightCm": 165,
+      "weightKg": null,
+      "personality": "独立心が強く、自然と古い盟約を尊重する",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 54,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "三国の境界に残る古い盟約の継承者",
+        "arc": "どの王国にも属さない森を守る"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/noel.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "raizen",
+      "category": "story-character",
+      "name": "ライゼン",
+      "displayName": "ライゼン",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "紅炎",
+      "occupation": "国境将軍",
+      "bodyType": "normal",
+      "heightCm": 185,
+      "weightKg": null,
+      "personality": "勇敢で人命を優先する。命令より良心を選べる",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 87,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "民を逃がして命令違反で裁かれた",
+        "arc": "敵国の軍師と停戦に尽力する"
+      },
+      "equipment": {
+        "armor": "fortress_armor",
+        "weapon": "iron_knight_sword"
+      },
+      "artReference": "assets/story-cinema/cast/raizen.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "vald",
+      "category": "story-character",
+      "name": "ヴァルド",
+      "displayName": "ヴァルド",
+      "sex": "male",
+      "ageBand": "sixties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "紅炎",
+      "occupation": "皇帝",
+      "bodyType": "normal",
+      "heightCm": 181,
+      "weightKg": null,
+      "personality": "威厳と執着を併せ持ち、亡き息子への愛情に苦しむ",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 81,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "星鐘で亡き皇子を取り戻そうとしている",
+        "arc": "執着を捨て紅炎を民に返す"
+      },
+      "equipment": {
+        "armor": "royal_armor",
+        "weapon": "royal_guard_sword"
+      },
+      "artReference": "assets/story-cinema/cast/vald.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "selika",
+      "category": "story-character",
+      "name": "セリカ",
+      "displayName": "セリカ",
+      "sex": "female",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "紅炎",
+      "occupation": "皇女",
+      "bodyType": "thin",
+      "heightCm": 163,
+      "weightKg": null,
+      "personality": "聡明で自立心が強く、父の判断にも異を唱える",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 52,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "父王の密命を内密に破棄した",
+        "arc": "処刑された鐘守の証人となる"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/selika.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "zahar",
+      "category": "story-character",
+      "name": "ザハル",
+      "displayName": "ザハル",
+      "sex": "male",
+      "ageBand": "fifties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "紅炎",
+      "occupation": "宰相",
+      "bodyType": "normal",
+      "heightCm": 175,
+      "weightKg": null,
+      "personality": "計算高く合理性を重視し、財政のための取引を正当化する",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 72,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "戦争で回収した記憶を国家財政へ流す",
+        "arc": "自らが隠した帳簿と向き合う"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/zahar.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "grad",
+      "category": "story-character",
+      "name": "グラド",
+      "displayName": "グラド",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "紅炎",
+      "occupation": "重装将軍",
+      "bodyType": "normal",
+      "heightCm": 193,
+      "weightKg": null,
+      "personality": "強硬で規律と防衛を重視するが、守る対象への認識が変化する",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 105,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "撤退命令に従わず城門を閉ざした",
+        "arc": "守るべき城より守るべき人を知る"
+      },
+      "equipment": {
+        "armor": "heavy_armor",
+        "weapon": "bastard_sword"
+      },
+      "artReference": "assets/story-cinema/cast/grad.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "altea",
+      "category": "story-character",
+      "name": "アルテア",
+      "displayName": "アルテア",
+      "sex": "female",
+      "ageBand": "forties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "翠嵐",
+      "occupation": "女王",
+      "bodyType": "thin",
+      "heightCm": 174,
+      "weightKg": null,
+      "personality": "思慮深く責任感が強い。自然と人々の自由の両立を求める",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 59,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "星鐘停止で森の生命力が弱まることを知る",
+        "arc": "自然と死者の自由を両立する道を探す"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/altea.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "orphe",
+      "category": "story-character",
+      "name": "オルフェ",
+      "displayName": "オルフェ",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "翠嵐",
+      "occupation": "艦隊司令",
+      "bodyType": "normal",
+      "heightCm": 184,
+      "weightKg": null,
+      "personality": "沈着で責任感が強い。海上の任務を救援にも生かす",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 83,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "星鐘の部品を海底に封じた",
+        "arc": "海路を戦から救援へ転じる"
+      },
+      "equipment": {
+        "armor": "fortress_armor",
+        "weapon": "fortress_sword"
+      },
+      "artReference": "assets/story-cinema/cast/orphe.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "meve",
+      "category": "story-character",
+      "name": "メーヴ",
+      "displayName": "メーヴ",
+      "sex": "female",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "翠嵐",
+      "occupation": "密偵長",
+      "bodyType": "thin",
+      "heightCm": 168,
+      "weightKg": null,
+      "personality": "観察力があり慎重。秘密を扱いながら真相の公開を選ぶ",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 55,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "鐘守の血筋が三国全てに残ると知る",
+        "arc": "密偵の情報を公開証言に変える"
+      },
+      "equipment": {
+        "armor": "mobile_armor",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/meve.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "elne",
+      "category": "story-character",
+      "name": "エルネ",
+      "displayName": "エルネ",
+      "sex": "female",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "ageNote": "30代相当の外観。千年前の残響で現代の実年齢とは区別。",
+      "faction": "鐘守",
+      "occupation": "最後の鐘守",
+      "bodyType": "thin",
+      "heightCm": 170,
+      "weightKg": null,
+      "personality": "誠実で内省的。過去の過ちに責任を感じる",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": null,
+        "embodiedWeightKg": 57
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "千年前の記憶の回収儀式を止められなかった",
+        "arc": "自らの過ちを軍師に委ねる"
+      },
+      "equipment": {
+        "armor": "none",
+        "weapon": "none"
+      },
+      "artReference": "assets/story-cinema/cast/elne.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "vess",
+      "category": "story-character",
+      "name": "ヴェス",
+      "displayName": "ヴェス",
+      "sex": "male",
+      "ageBand": "seventies",
+      "ageYears": null,
+      "ageNote": null,
+      "faction": "記録院",
+      "occupation": "記録院長",
+      "bodyType": "normal",
+      "heightCm": 180,
+      "weightKg": null,
+      "personality": "制度と秩序を優先し、冷徹な判断を下す。告発から逃げない",
+      "personalityStatus": "script-inference",
+      "proposed": {
+        "weightKg": 77,
+        "embodiedWeightKg": null
+      },
+      "status": {
+        "heightCm": "existing-wardrobe-design-not-measured",
+        "ageBand": "existing-wardrobe-design",
+        "weightKg": "unconfirmed",
+        "proposedWeight": "design-estimate-not-approved"
+      },
+      "story": {
+        "secret": "三国の戦死者を燃料として集計していた",
+        "arc": "制度の告発を逃げずに受ける"
+      },
+      "equipment": {
+        "armor": "ancient_armor",
+        "weapon": "relic_sword"
+      },
+      "artReference": "assets/story-cinema/cast/vess.webp",
+      "aliases": [],
+      "sources": [
+        "src/equipment-studio-design.mjs",
+        "src/story-cinematic.js"
+      ]
+    },
+    {
+      "id": "royal-king",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "王",
+      "sex": "male",
+      "ageBand": "sixties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "国王",
+      "bodyType": "normal",
+      "bodyShape": "sturdy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 174,
+        "weightKg": 77,
+        "personality": "威厳のある落ち着いた人物"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "throne_idle",
+      "area": "castle",
+      "facePresentation": "noble",
+      "equipment": "none",
+      "outfit": "noble",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "castle-sentinel",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "近衛兵",
+      "sex": "male",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "近衛兵",
+      "bodyType": "normal",
+      "bodyShape": "tall",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 185,
+        "weightKg": 82,
+        "personality": "規律を守る、警戒心が強い"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "guard",
+      "area": "castle",
+      "facePresentation": "stern",
+      "equipment": "guard",
+      "outfit": "guard",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "castle-guide",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "城の案内人",
+      "sex": "female",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "案内役",
+      "bodyType": "thin",
+      "bodyShape": "adult",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 164,
+        "weightKg": 54,
+        "personality": "穏やかで案内に丁寧"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "greet",
+      "area": "castle",
+      "facePresentation": "calm",
+      "equipment": "none",
+      "outfit": "noble",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "chapel-priest",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "礼拝堂の司祭",
+      "sex": "male",
+      "ageBand": "seventies",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "司祭",
+      "bodyType": "thin",
+      "bodyShape": "slim",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 164,
+        "weightKg": 55,
+        "personality": "穏やかで敬虔"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "pray",
+      "area": "church",
+      "facePresentation": "calm",
+      "equipment": "staff",
+      "outfit": "mage",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "innkeeper",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "宿屋の主人",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "宿屋",
+      "bodyType": "fat",
+      "bodyShape": "heavy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 174,
+        "weightKg": 96,
+        "personality": "落ち着いた接客をする"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "counter",
+      "area": "inn",
+      "facePresentation": "calm",
+      "equipment": "none",
+      "outfit": "merchant",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "weaponsmith",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "武器職人",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "武器屋",
+      "bodyType": "normal",
+      "bodyShape": "sturdy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 179,
+        "weightKg": 82,
+        "personality": "寡黙で仕事に厳格"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "counter",
+      "area": "weapons",
+      "facePresentation": "stern",
+      "equipment": "none",
+      "outfit": "merchant",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "armorer",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "防具商",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "防具屋",
+      "bodyType": "fat",
+      "bodyShape": "full",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 172,
+        "weightKg": 88,
+        "personality": "穏やかで実務的"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "counter",
+      "area": "armor",
+      "facePresentation": "calm",
+      "equipment": "none",
+      "outfit": "guard",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "item-merchant",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "道具屋の店主",
+      "sex": "female",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "道具屋",
+      "bodyType": "fat",
+      "bodyShape": "full",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 160,
+        "weightKg": 74,
+        "personality": "商売に熱心で手際がよい"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "counter",
+      "area": "items",
+      "facePresentation": "narrow-eyed",
+      "equipment": "none",
+      "outfit": "merchant",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "town-maiden",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "町娘",
+      "sex": "female",
+      "ageBand": "teens",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "町人",
+      "bodyType": "thin",
+      "bodyShape": "slim",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 157,
+        "weightKg": 48,
+        "personality": "若々しく好奇心がある"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "residential",
+      "facePresentation": "youthful",
+      "equipment": "none",
+      "outfit": "villager",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "town-craftsman",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "町の職人",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "職人",
+      "bodyType": "normal",
+      "bodyShape": "adult",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 172,
+        "weightKg": 73,
+        "personality": "穏やかで勤勉"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "market",
+      "facePresentation": "calm",
+      "equipment": "none",
+      "outfit": "villager",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "elder",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "町の長老",
+      "sex": "male",
+      "ageBand": "eightyPlus",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "長老",
+      "bodyType": "thin",
+      "bodyShape": "slim",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 155,
+        "weightKg": 48,
+        "personality": "物静かで話好き"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "talk",
+      "area": "residential",
+      "facePresentation": "elder",
+      "equipment": "none",
+      "outfit": "noble",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "child",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "町の子ども",
+      "sex": "female",
+      "ageBand": "under10",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "子ども",
+      "bodyType": "thin",
+      "bodyShape": "child",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 122,
+        "weightKg": 23,
+        "personality": "好奇心が強い"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "residential",
+      "facePresentation": "youthful",
+      "equipment": "none",
+      "outfit": "villager",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "traveler",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "旅人",
+      "sex": "male",
+      "ageBand": "twenties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "旅人",
+      "bodyType": "normal",
+      "bodyShape": "adult",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 174,
+        "weightKg": 70,
+        "personality": "落ち着いて旅に慣れている"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "square",
+      "facePresentation": "calm",
+      "equipment": "sword",
+      "outfit": "traveler",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "novice-adventurer",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "新米冒険者",
+      "sex": "male",
+      "ageBand": "teens",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "冒険者",
+      "bodyType": "normal",
+      "bodyShape": "adult",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 168,
+        "weightKg": 60,
+        "personality": "意欲的で経験は浅い"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "square",
+      "facePresentation": "youthful",
+      "equipment": "sword",
+      "outfit": "traveler",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "wealthy-citizen",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "裕福な町人",
+      "sex": "male",
+      "ageBand": "sixties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "町人",
+      "bodyType": "fat",
+      "bodyShape": "heavy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 170,
+        "weightKg": 94,
+        "personality": "格式を大切にする"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "market",
+      "facePresentation": "noble",
+      "equipment": "none",
+      "outfit": "noble",
+      "legacyAppearance": null,
+      "sources": [
+        "src/starter-town-character-bom.js"
+      ]
+    },
+    {
+      "id": "town-matron",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "宿屋の女将",
+      "sex": "female",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "宿屋",
+      "bodyType": "fat",
+      "bodyShape": "full",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 160,
+        "weightKg": 76,
+        "personality": "世話好きで落ち着いている"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "counter",
+      "area": "inn",
+      "facePresentation": "mature",
+      "equipment": "none",
+      "outfit": "merchant",
+      "legacyAppearance": {
+        "id": "town-matron",
+        "label": "宿屋女将・ふくよかな中年女性",
+        "sex": "female",
+        "ageGroup": "middle-aged",
+        "bodyShape": "full",
+        "facePreset": 8,
+        "hairStyleId": "rb-f-bob-wave",
+        "hairColor": "brown",
+        "eyeShape": "narrow",
+        "wardrobe": "inn",
+        "ageBand": "forties"
+      },
+      "sources": [
+        "src/starter-town-character-bom.js",
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-elder-woman",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "町の老婆",
+      "sex": "female",
+      "ageBand": "eightyPlus",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "町人",
+      "bodyType": "thin",
+      "bodyShape": "slim",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 151,
+        "weightKg": 44,
+        "personality": "穏やかで話好き"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "talk",
+      "area": "residential",
+      "facePresentation": "elder",
+      "equipment": "none",
+      "outfit": "villager",
+      "legacyAppearance": {
+        "id": "town-elder-woman",
+        "label": "町の老婆",
+        "sex": "female",
+        "ageGroup": "elder",
+        "bodyShape": "slim",
+        "facePreset": 7,
+        "hairStyleId": "rb-f-long",
+        "hairColor": "silver",
+        "eyeShape": "narrow",
+        "wardrobe": "resident",
+        "ageBand": "eightyPlus"
+      },
+      "sources": [
+        "src/starter-town-character-bom.js",
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-farmer",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "大柄な農夫",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "農夫",
+      "bodyType": "normal",
+      "bodyShape": "sturdy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 180,
+        "weightKg": 85,
+        "personality": "勤勉で働き者"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "field",
+      "facePresentation": "narrow-eyed",
+      "equipment": "none",
+      "outfit": "villager",
+      "legacyAppearance": {
+        "id": "town-farmer",
+        "label": "がっしり農夫",
+        "sex": "male",
+        "ageGroup": "middle-aged",
+        "bodyShape": "sturdy",
+        "facePreset": 8,
+        "hairStyleId": "rb-m-crew",
+        "hairColor": "darkBrown",
+        "eyeShape": "small",
+        "wardrobe": "farmer",
+        "ageBand": "forties"
+      },
+      "sources": [
+        "src/starter-town-character-bom.js",
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-craftswoman",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "細目の女性職人",
+      "sex": "female",
+      "ageBand": "thirties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "職人",
+      "bodyType": "normal",
+      "bodyShape": "adult",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 165,
+        "weightKg": 61,
+        "personality": "集中力があり職人気質"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": "wander",
+      "area": "market",
+      "facePresentation": "narrow-eyed",
+      "equipment": "none",
+      "outfit": "villager",
+      "legacyAppearance": {
+        "id": "town-craftswoman",
+        "label": "細目の女性職人",
+        "sex": "female",
+        "ageGroup": "adult",
+        "bodyShape": "sturdy",
+        "facePreset": 4,
+        "hairStyleId": "rb-f-wolf-medium",
+        "hairColor": "black",
+        "eyeShape": "narrow",
+        "wardrobe": "craft",
+        "ageBand": "thirties"
+      },
+      "sources": [
+        "src/starter-town-character-bom.js",
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-innkeeper",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "宿屋主人",
+      "sex": "male",
+      "ageBand": "forties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "宿屋主人",
+      "bodyType": "fat",
+      "bodyShape": "heavy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 174,
+        "weightKg": 96,
+        "personality": "落ち着いた接客をする"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": null,
+      "area": null,
+      "facePresentation": null,
+      "equipment": null,
+      "outfit": null,
+      "legacyAppearance": {
+        "id": "town-innkeeper",
+        "label": "宿屋主人・太めの中年男性",
+        "sex": "male",
+        "ageGroup": "middle-aged",
+        "bodyShape": "heavy",
+        "facePreset": 4,
+        "hairStyleId": "rb-m-seven-three",
+        "hairColor": "darkBrown",
+        "eyeShape": "narrow",
+        "wardrobe": "inn",
+        "ageBand": "forties"
+      },
+      "sources": [
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-elder-man",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "町の長老",
+      "sex": "male",
+      "ageBand": "seventies",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "町の長老",
+      "bodyType": "ultraThin",
+      "bodyShape": "slim",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 160,
+        "weightKg": 52,
+        "personality": "経験豊富で物静か"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": null,
+      "area": null,
+      "facePresentation": null,
+      "equipment": null,
+      "outfit": null,
+      "legacyAppearance": {
+        "id": "town-elder-man",
+        "label": "町の長老",
+        "sex": "male",
+        "ageGroup": "elder",
+        "bodyShape": "slim",
+        "facePreset": 6,
+        "hairStyleId": "rb-m-seven-three",
+        "hairColor": "white",
+        "eyeShape": "narrow",
+        "wardrobe": "resident",
+        "ageBand": "seventies"
+      },
+      "sources": [
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-merchant",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "肥満体の商人",
+      "sex": "male",
+      "ageBand": "sixties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "商人",
+      "bodyType": "fat",
+      "bodyShape": "heavy",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 170,
+        "weightKg": 94,
+        "personality": "商売に熱心"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": null,
+      "area": null,
+      "facePresentation": null,
+      "equipment": null,
+      "outfit": null,
+      "legacyAppearance": {
+        "id": "town-merchant",
+        "label": "肥満体の商人",
+        "sex": "male",
+        "ageGroup": "middle-aged",
+        "bodyShape": "heavy",
+        "facePreset": 4,
+        "hairStyleId": "rb-m-slickback",
+        "hairColor": "chestnut",
+        "eyeShape": "small",
+        "wardrobe": "merchant",
+        "ageBand": "sixties"
+      },
+      "sources": [
+        "src/character-cast-v46.js"
+      ]
+    },
+    {
+      "id": "town-librarian",
+      "category": "npc-preset",
+      "name": null,
+      "displayName": "細身の年配女性",
+      "sex": "female",
+      "ageBand": "sixties",
+      "ageYears": null,
+      "faction": null,
+      "occupation": "司書",
+      "bodyType": "normal",
+      "bodyShape": "average",
+      "heightCm": null,
+      "weightKg": null,
+      "personality": null,
+      "personalityStatus": "unconfirmed",
+      "proposed": {
+        "heightCm": 157,
+        "weightKg": 53,
+        "personality": "静かで几帳面"
+      },
+      "status": {
+        "heightCm": "unconfirmed",
+        "weightKg": "unconfirmed",
+        "proposed": "design-estimate-not-approved",
+        "ageBand": "existing-preset"
+      },
+      "behavior": null,
+      "area": null,
+      "facePresentation": null,
+      "equipment": null,
+      "outfit": null,
+      "legacyAppearance": {
+        "id": "town-librarian",
+        "label": "細身の年配女性",
+        "sex": "female",
+        "ageGroup": "elder",
+        "bodyShape": "average",
+        "facePreset": 9,
+        "hairStyleId": "rb-f-pixie",
+        "hairColor": "ash",
+        "eyeShape": "narrow",
+        "wardrobe": "scholar",
+        "ageBand": "sixties"
+      },
+      "sources": [
+        "src/character-cast-v46.js"
+      ]
+    }
+  ]
+}
