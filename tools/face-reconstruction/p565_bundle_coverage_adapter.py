@@ -99,6 +99,7 @@ for attempt in range(1,9):
     print("P565_COVERAGE",attempt,len(records),len(misses),flush=True)
 coverage={"primary_bundles":primary_count,"additional_bundles":len(records)-primary_count,"target_samples":len(targets),"remaining_exposed_samples":len(misses),"pass":not misses,"history":history,"target_scope":"source-supported guide interior covering scalp, radial and ten source camera views; hairline margin excluded","visual_approval":False}
 (O/"P565_scalp_coverage.json").write_text(json.dumps(coverage,indent=2))
+np.savez_compressed(O/"P565_coverage_rays.npz",origins=np.asarray([x[0] for x in targets],np.float32),directions=np.asarray([x[1] for x in targets],np.float32),depths=np.asarray([x[2] for x in targets],np.float32),views=np.asarray([x[5] for x in targets]))
 ''' +s[end0:]
 s=change(s,'result={"revision":"P564"','result={"revision":"P565","coverage":coverage')
 save("p564_hair_bundles.py",s)
@@ -117,4 +118,39 @@ seam_after=float(np.mean(np.linalg.norm(atlas[:,0].astype(float)-atlas[:,-1].ast
 (O/"P565_uv_seam.json").write_text(json.dumps({"before_rgb_delta":seam_before,"after_rgb_delta":seam_after,"periodic_atlas":True,"visual_approval":False},indent=2))
 Image.fromarray(atlas).save(O/"P516_skin_atlas.png")''')
 save("p562_head.py",s)
+# Recheck on final skinned geometry, including sway, after the existing
+# collision and eye tests. The original guide is not reimported.
+s=(ROOT/"p528_hair_assy.py").read_text()
+s=change(s,'checks={};eye_checks={}', '''with np.load("work/p527/P565_coverage_rays.npz") as z:coverage_rays={k:z[k] for k in z.files}
+def final_scalp_coverage(frame):
+    dg=bpy.context.evaluated_depsgraph_get()
+    def bvh(obs):
+        pp=[];ff=[];off=0
+        for o in obs:
+            e=o.evaluated_get(dg);me=e.to_mesh()
+            try:
+                pp.extend(e.matrix_world@v.co for v in me.vertices)
+                ff.extend(tuple(off+i for i in p.vertices) for p in me.polygons);off+=len(me.vertices)
+            finally:e.to_mesh_clear()
+        return BVHTree.FromPolygons(pp,ff,all_triangles=False)
+    ht=bvh(head);bt=bvh(hair)
+    by={};count=0
+    # Full target grid on neutral frame; deterministic quarter grid for
+    # sway frames, explicitly report each sample count.
+    stride=1 if frame==1 else 4
+    for i in range(0,len(coverage_rays["depths"]),stride):
+        o=Vector(coverage_rays["origins"][i]);d=Vector(coverage_rays["directions"][i])
+        h,_,_,hd=ht.ray_cast(o,d,5.)
+        if h is None:continue
+        q,_,_,qd=bt.ray_cast(o,d,5.)
+        fail=q is None or qd>=hd-.00015
+        name=str(coverage_rays["views"][i]);row=by.setdefault(name,{"samples":0,"exposed":0})
+        row["samples"]+=1;row["exposed"]+=int(fail);count+=1
+    exposed=sum(x["exposed"] for x in by.values())
+    return {"samples":count,"exposed":exposed,"by_view":by,"pass":bool(count>1000 and exposed==0)}
+checks={};eye_checks={};scalp_checks={}''')
+s=change(s,'eye_checks[str(frame)]=eye_visibility()','eye_checks[str(frame)]=eye_visibility();scalp_checks[str(frame)]=final_scalp_coverage(frame)')
+s=change(s,'(O/"P563_eye_visibility_audit.json").write_text', '''(O/"P565_final_scalp_coverage.json").write_text(json.dumps({"frames":scalp_checks,"pass":all(v["pass"] for v in scalp_checks.values()),"visual_approval":False},indent=2))
+(O/"P563_eye_visibility_audit.json").write_text''')
+save("p528_hair_assy.py",s)
 print("P565_COVERAGE_ADAPTER_READY",flush=True)
