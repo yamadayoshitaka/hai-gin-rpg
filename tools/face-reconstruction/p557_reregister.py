@@ -54,7 +54,7 @@ def main():
     private=c=="asshi"
     with tempfile.TemporaryDirectory(prefix="p557-") as td:
         tmp=Path(td);m,r=prepare(c,tmp/"input")
-        selected=m["slots"]
+        selected=json.loads(json.dumps(m["slots"],ensure_ascii=False))
         if not private:
             old=load(ROOT/"current-reference-p545"/c/"source_manifest.json")
             assert old["character"]==c and old["slots"]==selected,"current source provenance changed"
@@ -111,7 +111,7 @@ def main():
                 W,H=240,266;sheet=Image.new("RGB",(W*cols,H*((len(specs)+cols-1)//cols)),(28,32,38));d=ImageDraw.Draw(sheet)
                 for i,s in enumerate(specs):
                     k=stage+"/"+s["id"];obj=entries[k];ox=i%cols*W;oy=i//cols*H
-                    d.text((ox+5,oy+3),k+" | "+str(obj["expected_camera"] or ""),fill="white")
+                    d.text((ox+5,oy+3),k+" | "+str(obj["expected_camera"] if obj["expected_camera"] is not None else ""),fill="white")
                     item=assigned.get(k) or alt.get(k) or held.get(k)
                     if item:
                         p=(tmp/item["record"]["path"]) if item is alt.get(k) else (tmp/"input"/item["record"]["path"])
