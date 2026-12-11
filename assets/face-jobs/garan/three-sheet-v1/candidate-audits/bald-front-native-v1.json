@@ -1,0 +1,27 @@
+{
+  "character": "garan",
+  "slot": "bald/front",
+  "source_cell_size": [
+    364,
+    373
+  ],
+  "source_cell_sha256": "fb645ec710c569e1a918c0413b2ed8f3a0acf781ce2617d65465ea54c7aa90ad",
+  "candidate_file": "garan_bald_front_native_v1.png",
+  "native_size": [
+    1254,
+    1254
+  ],
+  "candidate_sha256": "6b87e4db064514f4c37701236678e320993acf45f0cf88aeb80a964e0cc91789",
+  "bytes": 2203921,
+  "format": "PNG",
+  "generation_method": "ChatGPT Images independent redraw; no interpolation",
+  "native_resolution_pass": true,
+  "native_target_1024_pass": true,
+  "semantic_approved": false,
+  "state": "review_only",
+  "reason": "Head crown margin too narrow; identity and cross-view consistency and reference attachment unverified",
+  "github_binary_registered": false,
+  "library_binary_registered": false,
+  "library_upload_error": "library_storage_limit_exceeded",
+  "next_action": "Preserve the native PNG bytes, verify actual identity references and margin, transfer image to repository before approving."
+}
