@@ -1,0 +1,745 @@
+{
+  "schema": "p546-current-source-second-review-v1",
+  "source_scope": "today_two_transfer_archives_only",
+  "previous_numeric_pass": 500,
+  "previous_mapped": 505,
+  "previous_missing": 215,
+  "characters": {
+    "altea": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [],
+      "optional_absence_pending": [
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 59,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "asshi": {
+      "status": "prior_numeric_review_retained",
+      "private_images_persisted": false,
+      "numeric_pass": 56
+    },
+    "commander-female": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45"
+      ],
+      "optional_absence_pending": [
+        "hair/bun"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 28,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "commander-male": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "bald/back",
+        "bald/bottom",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/front",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/back",
+        "hair/bottom",
+        "hair/front",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/top"
+      ],
+      "optional_absence_pending": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 5,
+      "additional_approved": 0,
+      "identity_source_exists": false
+    },
+    "edo": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side"
+      ],
+      "optional_absence_pending": [
+        "hair/braid",
+        "hair/bun",
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 49,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "elne": {
+      "reviewed_unmapped_sheets": 6,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [
+        {
+          "member": "review/elne/assy_02.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "95da856f8970b94db32cd5725148feee4c89dfa91c134a7412ad49f18dd4d7c6",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "assy",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/elne/assy_03.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "973babfa5f037405009188e332d2c05cfe55fec7b3db7b357f26cad8bf444a9e",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "assy",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/elne/assy_04.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "2db0cd64c7db10e747ef8916ff9ff092efa1e09dc1bd733a4c4ee5c44c24ae4a",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "assy",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/elne/hair_02.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "4b453695214b1e43c4f0db41ee3489862e53a2b1627fa3e8f887edaa516928d0",
+          "native_size": [
+            1402,
+            1122
+          ],
+          "stage": "hair",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/elne/hair_03.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "e1e89be6a5f6137e5f2cfba0be1821f5ebe82888b4dd7adce3541633b8c0d4b8",
+          "native_size": [
+            1402,
+            1122
+          ],
+          "stage": "hair",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/elne/hair_04.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "fb4a7b22da2764552d8c02fd9191e80580881638e00078166b2640913846e399",
+          "native_size": [
+            1402,
+            1122
+          ],
+          "stage": "hair",
+          "state": "visual_mapping_pending"
+        }
+      ],
+      "missing_required": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side"
+      ],
+      "optional_absence_pending": [
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 51,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "fio": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side"
+      ],
+      "optional_absence_pending": [
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 45,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "garan": {
+      "reviewed_unmapped_sheets": 1,
+      "held_earlier_sheets": 21,
+      "held": [
+        {
+          "member": "review/garan/assy_01.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/assy_02.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/assy_03.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/assy_04.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_01.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_02.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_03.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_04.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_05.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_06.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/bald_front_01.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/hair_01.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/hair_02.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/hair_03.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/hair_04.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/integrated_04.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/integrated_06.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/integrated_07.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/mixed_01.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/mixed_02.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        },
+        {
+          "member": "review/garan/mixed_03.webp",
+          "reason": "earlier_archive_superseded_by_selected_26"
+        }
+      ],
+      "sources": [
+        {
+          "member": "review/garan/bald_02.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+          "sha256": "b8b89a27d4f6d8bae6f975409c6c8ce65f36dc56bffd029deb363acb8c2e7b6a",
+          "native_size": [
+            1254,
+            1254
+          ],
+          "stage": "bald",
+          "state": "visual_mapping_pending"
+        }
+      ],
+      "missing_required": [
+        "assy/sad"
+      ],
+      "optional_absence_pending": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 55,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "grad": {
+      "reviewed_unmapped_sheets": 2,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [
+        {
+          "member": "review/grad/integrated_02.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "sha256": "7ce09c555e3fd262d07ea9fa1020b55c0b6a93cf4c8497da9ac41af026e3cc04",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "integrated",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/grad/integrated_03.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "sha256": "7b010270885570c87b793e252f1d2e5c7eab4141988a4c181718813ab63cfeda",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "integrated",
+          "state": "visual_mapping_pending"
+        }
+      ],
+      "missing_required": [
+        "assy/sad",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/nape",
+        "hair/right_rear_45",
+        "hair/roots"
+      ],
+      "optional_absence_pending": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 44,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "iris": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [
+        "assy/anger",
+        "assy/blink",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/oral_teeth",
+        "assy/sad",
+        "assy/surprise",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "bald/back",
+        "bald/bottom",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/front",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/back",
+        "hair/bottom",
+        "hair/front",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/roots",
+        "hair/top"
+      ],
+      "optional_absence_pending": [
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 14,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "lucia": {
+      "reviewed_unmapped_sheets": 2,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [
+        {
+          "member": "review/lucia/integrated_01.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "sha256": "a4db1715f9f4c656a627fc1cf86dd0ecd387aa6c420471b977f7aef974536b76",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "integrated",
+          "state": "visual_mapping_pending"
+        },
+        {
+          "member": "review/lucia/integrated_02.webp",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "sha256": "0445fc18d7790ef4fcd90edb58e99ef0dc4faed0d7a5245da1fb20395b03e0f3",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "stage": "integrated",
+          "state": "visual_mapping_pending"
+        }
+      ],
+      "missing_required": [
+        "assy/blink",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/roots"
+      ],
+      "optional_absence_pending": [],
+      "numeric_fail": [
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U"
+      ],
+      "similarity_proposals": [
+        {
+          "score": 0.5723863244056702,
+          "box": [
+            855,
+            325,
+            960,
+            389
+          ],
+          "native_size": [
+            105,
+            64
+          ],
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "member": "review/lucia/integrated_01.webp",
+          "member_sha256": "a4db1715f9f4c656a627fc1cf86dd0ecd387aa6c420471b977f7aef974536b76",
+          "slot": "assy/viseme_A",
+          "previous_native_size": [
+            59,
+            36
+          ],
+          "semantic_review_required": true,
+          "accepted_for_geometry": false,
+          "status": "weak_similarity_hold"
+        },
+        {
+          "score": 0.6194475889205933,
+          "box": [
+            853,
+            318,
+            977,
+            393
+          ],
+          "native_size": [
+            124,
+            75
+          ],
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "member": "review/lucia/integrated_01.webp",
+          "member_sha256": "a4db1715f9f4c656a627fc1cf86dd0ecd387aa6c420471b977f7aef974536b76",
+          "slot": "assy/viseme_E",
+          "previous_native_size": [
+            59,
+            36
+          ],
+          "semantic_review_required": true,
+          "accepted_for_geometry": false,
+          "status": "weak_similarity_hold"
+        },
+        {
+          "score": 0.4852723181247711,
+          "box": [
+            24,
+            173,
+            131,
+            237
+          ],
+          "native_size": [
+            107,
+            64
+          ],
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "member": "review/lucia/integrated_02.webp",
+          "member_sha256": "0445fc18d7790ef4fcd90edb58e99ef0dc4faed0d7a5245da1fb20395b03e0f3",
+          "slot": "assy/viseme_I",
+          "previous_native_size": [
+            60,
+            36
+          ],
+          "semantic_review_required": true,
+          "accepted_for_geometry": false,
+          "status": "weak_similarity_hold"
+        },
+        {
+          "score": 0.5429762601852417,
+          "box": [
+            1096,
+            632,
+            1201,
+            696
+          ],
+          "native_size": [
+            105,
+            64
+          ],
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "member": "review/lucia/integrated_01.webp",
+          "member_sha256": "a4db1715f9f4c656a627fc1cf86dd0ecd387aa6c420471b977f7aef974536b76",
+          "slot": "assy/viseme_O",
+          "previous_native_size": [
+            59,
+            36
+          ],
+          "semantic_review_required": true,
+          "accepted_for_geometry": false,
+          "status": "weak_similarity_hold"
+        },
+        {
+          "score": 0.5830652713775635,
+          "box": [
+            546,
+            313,
+            680,
+            395
+          ],
+          "native_size": [
+            134,
+            82
+          ],
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "member": "review/lucia/integrated_01.webp",
+          "member_sha256": "a4db1715f9f4c656a627fc1cf86dd0ecd387aa6c420471b977f7aef974536b76",
+          "slot": "assy/viseme_U",
+          "previous_native_size": [
+            59,
+            36
+          ],
+          "semantic_review_required": true,
+          "accepted_for_geometry": false,
+          "status": "weak_similarity_hold"
+        }
+      ],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 39,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    },
+    "shion": {
+      "reviewed_unmapped_sheets": 0,
+      "held_earlier_sheets": 0,
+      "held": [],
+      "sources": [],
+      "missing_required": [
+        "hair/roots"
+      ],
+      "optional_absence_pending": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "numeric_fail": [],
+      "similarity_proposals": [],
+      "strong_similarity_proposals": 0,
+      "numeric_pass_retained": 55,
+      "additional_approved": 0,
+      "identity_source_exists": true
+    }
+  },
+  "new_semantic_approvals": 0,
+  "geometry_approved": 0,
+  "totals": {
+    "reviewed_unmapped_sheets": 11,
+    "held_earlier_sheets": 21,
+    "strong_similarity_proposals": 0,
+    "numeric_pass_retained": 500,
+    "additional_approved": 0
+  }
+}
