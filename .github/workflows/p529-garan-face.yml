@@ -1,0 +1,53 @@
+name: P529 Garan face batch source gate
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths: ['.github/workflows/p529-garan-face.yml','assets/face-jobs/garan/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'Pillow==11.3.0' 'numpy<2' 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
+      - name: Check Garan original and request missing same-character inputs
+        run: |
+          mkdir -p work/p529
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          from PIL import Image
+          root=Path('assets/face-jobs/garan')
+          source=root/'source.webp'
+          with Image.open(source) as im:
+              im.load()
+              size=list(im.size)
+              im.convert('RGB').save('work/p529/garan_source_review.jpg',quality=96)
+          spec=json.loads(Path('tools/face-reconstruction/templates/three-sheet-v1/manifest.json').read_text())
+          slots={k:[{'id':s['id'],'allow_absent':s['allow_absent']} for s in v['slots']] for k,v in spec['sheets'].items()}
+          parts=sorted((root/'three-sheet-v1/p503-native').glob('part-*.b64'))
+          result={'character':'garan','source_path':str(source),'identity_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'source_size':size,'native_package_parts':len(parts),'required_slots':slots,'additional_character_specific_review':['beard and moustache independent groom; preserve age and jaw silhouette; verify front/profile/underside','no Lucia geometry or hair reuse'],'status':'MATERIALS_REQUIRED' if not parts else 'PACKAGE_PRESENT_UNVERIFIED','quality_pass':False,'model_generated':False,'releaseApproved':False,'paid_api_calls':0}
+          Path('work/p529/material_request.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not parts:
+              raise SystemExit('Missing Garan native three-sheet package. Do not use Lucia or publish a model.')
+          PY
+      - name: Verify Garan native candidate package
+        run: python tools/face-reconstruction/p503_intake.py --character garan --out work/p529/intake
+      - name: Explicit stop until Garan Blender stages are parameterized and tested
+        run: |
+          echo 'P528 is Lucia-only; Garan full Blender pipeline is not yet connected.'
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p529-garan-source-gate
+          path: work/p529/
+          retention-days: 3
+          if-no-files-found: error
