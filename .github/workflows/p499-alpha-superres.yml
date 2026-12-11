@@ -15,11 +15,47 @@ on:
 permissions:
   contents: read
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      characters: ${{ steps.pick.outputs.characters }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        env:
+          REQUESTED: ${{ inputs.character || '' }}
+          BEFORE: ${{ github.event.before || '' }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import json,os,re,subprocess
+          requested=os.environ['REQUESTED']
+          before=os.environ['BEFORE']
+          ids=set()
+          if requested:
+              ids.update(requested.split(','))
+          elif before and set(before)!={'0'}:
+              paths=subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines()
+              for p in paths:
+                  m=re.fullmatch(r'assets/face-jobs/([a-z0-9_-]+)/three-sheet-v1/p499-input(?:\.zip|/.*)',p)
+                  if m: ids.add(m[1])
+          if not ids: ids.add('lucia' if os.environ['BRANCH']=='lucia-6x6-intake-20261208' else 'garan')
+          assert len(ids)<=10 and all(re.fullmatch(r'[a-z0-9_-]+',c) for c in ids)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('characters='+json.dumps(sorted(ids))+'\n')
+          PY
   preprocess:
+    needs: select
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        character: ${{ fromJSON(needs.select.outputs.characters) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CHARACTER: ${{ inputs.character || (github.ref_name == 'lucia-6x6-intake-20261208' && 'lucia' || 'garan') }}
+      CHARACTER: ${{ matrix.character }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -106,7 +142,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p533-fsrcnn-review
+          name: p533-fsrcnn-review-${{ matrix.character }}
           path: work/p499/
           if-no-files-found: error
           retention-days: 3
