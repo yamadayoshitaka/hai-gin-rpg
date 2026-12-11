@@ -1,5 +1,5 @@
-"""P550 common image-driven initial head stock, running inside Blender.
-P550 topology-aware extraction of the same signed stock field. No fixed Lucia anatomy, no donor GLB,
+"""P551 common image-driven initial head stock, running inside Blender.
+P551 fixed-source silhouette regression with topology-aware extraction. No fixed Lucia anatomy, no donor GLB,
 no character-specific profile. Independent face surface patches are preliminary,
 not complete eye/ear/oral anatomy. Orthographic calibration is estimated.
 """
@@ -52,36 +52,140 @@ step=.006
 ax=[np.arange(-half,half+step,step,dtype=np.float32),np.arange(-half,half+step,step,dtype=np.float32),np.arange(-1.035,.036,step,dtype=np.float32)]
 X,Y,Z=np.ix_(*ax);shape=tuple(map(len,ax))
 assert np.prod(shape)<36_000_000,shape
-field=np.full(shape,1.,np.float32)
-for n,a in angles.items():
+# P551: preserve the original fixed camera/source masks. Compare candidate
+# solids against ALL six independent source silhouettes at common scale.
+# Unlike simply relaxing the final quality gate, optimize the actual stock.
+# Negative signed-distance slack lets inconsistent projections negotiate a
+# small boundary correction. No source resizing or per-character thresholds.
+K=list(angles)
+# Source SDFs are evaluated on the 4K source at every voxel projection once.
+# Keep them in a bounded float16 stack; accumulate in float32.
+constraints=np.empty((len(K),*shape),np.float16)
+for i,(n,a) in enumerate(angles.items()):
     im,b,h,mid=load_view(n);x0,y0,x1,y1=b
-    # Work on actual 4K mask, with a black exterior beyond the crop.
-    mask=im[y0:y1+1,x0:x1+1,3]>=128
-    mask=np.pad(mask,4,constant_values=False)
-    # Bound only one SDF in memory at a time.
+    mask=np.pad(im[y0:y1+1,x0:x1+1,3]>=128,4,constant_values=False)
     sdf=(ndi.distance_transform_edt(mask)-ndi.distance_transform_edt(~mask)).astype(np.float32)/h
     u=X*math.cos(a)+Y*math.sin(a)
     xx=u*h+(x1-x0)/2+4
     for k in range(0,shape[2],20):
         sl=slice(k,min(k+20,shape[2]));yy=-Z[:,:,sl]*h+4
         px,py=np.broadcast_arrays(xx,yy)
-        q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.05,prefilter=False)
-        field[:,:,sl]=np.minimum(field[:,:,sl],q)
-    print("P550_STOCK_CUT",C,n,int((field>0).sum()),flush=True)
+        q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
+        constraints[i,:,:,sl]=np.clip(q,-.10,.10).astype(np.float16)
+    print("P551_CONSTRAINT",C,n,flush=True)
     del im,mask,sdf,q;gc.collect()
-assert (field>0).sum()>10000,"empty or near-empty multiview intersection"
-# Round grid stair steps conservatively; preserve original silhouette constraints.
-raw_count=int((field>0).sum())
-field=ndi.gaussian_filter(field,.85)
-solid=field>0
-lab,n=ndi.label(solid)
-counts=np.bincount(lab.ravel());counts[0]=0
-largest=int(np.argmax(counts));removed=int(solid.sum()-counts[largest])
-assert counts[largest]>10000
-field[(lab!=largest)&solid]=-step
-del lab,solid
-field[[0,-1],:,:]=-1;field[:,[0,-1],:]=-1;field[:,:,[0,-1]]=-1
-# P550: resolve ambiguous grid cells using topology-aware Lewiner marching
+# Low-resolution search uses the same coordinate system and fixed 4K masks.
+# Native 4K evidence is retained; candidate search uses a coarse voxel grid.
+stride=2
+cs=constraints[:,::stride,::stride,::stride].astype(np.float32)
+cx,cy,cz=[v[::stride] for v in ax]
+# Projection raster matches world grid. For the final mesh, actual BVH
+# projections at 320px independently verify the candidate.
+def projector(gridaxes):
+    gx,gy,gz=gridaxes
+    xx,yy=np.meshgrid(gx,gy,indexing="ij")
+    n=int(math.ceil(2*half/(gridaxes[0][1]-gridaxes[0][0])))+5
+    uu=np.linspace(-half-.012,half+.012,n)
+    du=float(uu[1]-uu[0])
+    records={}
+    for name,a in angles.items():
+        im,b,h,mid=load_view(name);x0,y0,x1,y1=b
+        ix=np.rint((xx*math.cos(a)+yy*math.sin(a)-uu[0])/du).astype(np.int32)
+        valid=(ix>=0)&(ix<n)
+        ij=np.flatnonzero(valid.ravel());idx=ix.ravel()[ij]
+        pu,pz=np.meshgrid(uu,gz,indexing="ij")
+        ref=ndi.map_coordinates(im[:,:,3],[y0-pz*h,pu*h+mid],order=0,mode="constant",cval=0,prefilter=False)>=128
+        records[name]=(ij,idx,ref)
+        del im
+    return n,records
+P=projector((cx,cy,cz))
+def evaluate(solid,proj):
+    n,records=proj
+    nz=solid.shape[2];flat=solid.reshape(-1,nz)
+    values={}
+    for name,(ij,idx,ref) in records.items():
+        pred=np.zeros((n,nz),bool)
+        np.logical_or.at(pred,idx,flat[ij])
+        inter=int(np.count_nonzero(pred&ref));union=int(np.count_nonzero(pred|ref))
+        values[name]=inter/max(1,union)
+    return values
+def score(v):return float(.70*np.mean(list(v.values()))+.30*min(v.values()))
+def coarse_field(slack):
+    f=np.full(cs.shape[1:],1.,np.float32)
+    for i,t in enumerate(slack):np.minimum(f,cs[i]+t,out=f)
+    return f
+def clean(f,sigma=.85):
+    f=ndi.gaussian_filter(f,sigma)
+    solid=f>0
+    lab,n=ndi.label(solid)
+    counts=np.bincount(lab.ravel());counts[0]=0
+    largest=int(np.argmax(counts))
+    removed=int(solid.sum()-counts[largest])
+    if counts[largest]<=1000:raise ValueError("empty stock candidate")
+    f[(lab!=largest)&solid]=-step
+    f[[0,-1],:,:]=-1;f[:,[0,-1],:]=-1;f[:,:,[0,-1]]=-1
+    return f,removed
+base_coarse,_=clean(coarse_field(np.zeros(6)),.425)
+base_scores=evaluate(base_coarse>0,P)
+best={"slack":[0.]*6,"scores":base_scores,"objective":score(base_scores)}
+history=[{"iteration":0,**best}]
+evaluations=0
+def objective(slack):
+    global evaluations,best
+    evaluations+=1
+    f=coarse_field(slack)
+    try:f,_=clean(f,.425)
+    except ValueError:return 2.
+    v=evaluate(f>0,P)
+    # Minimal correction is preferred among similarly good candidates.
+    obj=score(v)-.025*float(np.mean(np.abs(slack)))/.08
+    if obj>best["objective"]+1e-7:
+        best={"slack":list(map(float,slack)),"scores":v,"objective":obj}
+        history.append({"iteration":evaluations,**best})
+        print("P551_REGRESSION",C,evaluations,json.dumps(best),flush=True)
+    return -obj
+# Start with uniform offsets, then bounded deterministic coordinate descent.
+# Common algorithm, not a hard-coded set of offsets for a named person.
+for t in (.003,.006,.010,.015,.020,.030,.045,.060,.075):
+    objective(np.full(6,t))
+for delta in (.025,.012,.006,.003):
+    for repeat in range(2):
+        before=best["objective"]
+        for i in range(6):
+            anchor=np.array(best["slack"])
+            for sign in (-1,1):
+                q=anchor.copy();q[i]=np.clip(q[i]+sign*delta,-.02,.08);objective(q)
+        if best["objective"]<=before+1e-7:break
+del cs,base_coarse,P;gc.collect()
+# Validate full-resolution candidates against the same camera coordinates.
+P=projector(ax)
+def full_candidate(slack):
+    f=np.full(shape,1.,np.float32)
+    for i,t in enumerate(slack):
+        np.minimum(f,constraints[i].astype(np.float32)+t,out=f)
+    raw=int((f>0).sum())
+    f,removed=clean(f)
+    return f,raw,removed,evaluate(f>0,P)
+baseline,raw_count,removed,before=full_candidate(np.zeros(6))
+baseline_solid=baseline>0
+# Select at full resolution, not just from the cheap optimizer.
+field=baseline
+selected={"slack":[0.]*6,"scores":before,"objective":score(before)}
+full_trials=[]
+for gain in (.5,.75,1.,1.25):
+    slack=np.clip(np.asarray(best["slack"])*gain,-.02,.08)
+    candidate,raw,rm,v=full_candidate(slack)
+    obj=score(v)
+    full_trials.append({"gain":gain,"slack":slack.tolist(),"scores":v,"objective":obj})
+    if obj>selected["objective"]+1e-7 and min(v.values())>=min(before.values())-.002:
+        field=candidate;raw_count=raw;removed=rm
+        selected={"slack":slack.tolist(),"scores":v,"objective":obj}
+    del candidate
+regression={"character":C,"method":"fixed-camera source SDF boundary regression; full-resolution voxel projection validation","source_masks_unchanged":True,"coarse_evaluations":evaluations,"baseline":before,"baseline_mean":float(np.mean(list(before.values()))),"selected":selected,"selected_mean":float(np.mean(list(selected["scores"].values()))),"baseline_min":min(before.values()),"selected_min":min(selected["scores"].values()),"full_resolution_trials":full_trials,"coarse_history":history,"quality_target_each_direction":.95,"target_reached_voxel":min(selected["scores"].values())>=.95,"added_voxels":int(np.count_nonzero((field>0)&~baseline_solid)),"removed_voxels":int(np.count_nonzero((field<=0)&baseline_solid)),"grid_pitch":step,"releaseApproved":False}
+dump(O/"regression_audit.json",regression)
+print("P551_SELECTED",json.dumps({k:regression[k] for k in ("character","baseline_mean","selected_mean","baseline_min","selected_min","coarse_evaluations","selected")}),flush=True)
+del constraints,P,baseline,baseline_solid;gc.collect()
+# P551: resolve ambiguous grid cells using topology-aware Lewiner marching
 # cubes. Keep exactly the same measured scalar field, not a substitute mesh.
 from skimage.measure import marching_cubes
 assert np.isfinite(field).all()
@@ -102,7 +206,7 @@ if volume<0:
     volume=-volume
 topology={"character":C,"method":"Lewiner marching cubes on original 6-view signed field","nonmanifold_edges":boundary,"nonmanifold_vertices":bad_vertices,"degenerate_faces":degenerate,"signed_volume":volume,"vertices":len(bm.verts),"faces":len(bm.faces),"grid_pitch":step,"quality_pass":False,"releaseApproved":False}
 dump(O/"topology_audit.json",topology)
-print("P550_TOPOLOGY",json.dumps(topology),flush=True)
+print("P551_TOPOLOGY",json.dumps(topology),flush=True)
 if boundary or bad_vertices or degenerate or volume<=0:
     bm.free()
     raise ValueError("stock topology failed: "+json.dumps(topology))
@@ -159,7 +263,7 @@ del acc,ws
 near=ndi.distance_transform_edt(~known,return_distances=False,return_indices=True)
 tex[~known]=tex[near[0][~known],near[1][~known]]
 coverage=float(known.mean());del near,known
-texpath=O/"P550_skin_atlas.png";Image.fromarray(tex).save(texpath)
+texpath=O/"P551_skin_atlas.png";Image.fromarray(tex).save(texpath)
 mat=bpy.data.materials.new("Common_source_skin_UV");mat.use_nodes=True
 nodes=mat.node_tree.nodes;bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.58
 node=nodes.new("ShaderNodeTexImage");node.image=bpy.data.images.load(str(texpath.resolve()));node.image.pack()
@@ -197,8 +301,8 @@ for j,name in enumerate(("skin_stock","nose_surface","lip_surface","eye_region_L
     if not len(ff):
         part_stats[name]={"faces":0,"status":"not_detected_on_stock"};continue
     ids=np.unique(ff);lookup=np.full(len(p),-1,np.int32);lookup[ids]=np.arange(len(ids))
-    mesh=bpy.data.meshes.new("P550_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
-    ob=bpy.data.objects.new("P550_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
+    mesh=bpy.data.meshes.new("P551_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
+    ob=bpy.data.objects.new("P551_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
     layer=mesh.uv_layers.new(name="UVMap");loop=np.empty((len(mesh.loops),2),np.float32)
     for face in mesh.polygons:
         face.use_smooth=True;q=uv[ids[np.asarray(face.vertices)]].copy()
@@ -214,7 +318,7 @@ bpy.data.meshes.remove(me)
 # vertical references. Source IoU is meaningful only for the stated alignment.
 tree=BVHTree.FromPolygons([Vector(v) for v in p],faces.tolist(),all_triangles=False)
 W=320;span=max(1.12,2*half+step);center=np.array([0.,0.,-.5])
-panel=Image.new("RGB",(3*W,8*(W+24)),(27,31,38));dr=ImageDraw.Draw(panel);scores={}
+panel=Image.new("RGB",(4*W,8*(W+24)),(27,31,38));dr=ImageDraw.Draw(panel);scores={}
 def render_view(n,a,vertical=0):
     if vertical:
         d=np.array([0.,0.,float(vertical)]);right=np.array([1.,0.,0.]);up=np.array([0.,float(vertical),0.])
@@ -234,21 +338,22 @@ def render_view(n,a,vertical=0):
     if vertical:
         # Vertical sources lack camera calibration, display for visual review only.
         src=Image.fromarray(im);src.thumbnail((W,W));board=Image.new("RGB",(W,W),(35,35,35));board.paste(src,((W-src.width)//2,(W-src.height)//2),src)
-        score=None
+        score=None;error=clay.copy()
     else:
         xx,yy=np.meshgrid(xyz0,xyz0[::-1]);px=xx*h+mid;py=y0-(yy-.5)*h
         ref=ndi.map_coordinates(im[:,:,3],[py,px],order=0,mode="constant",cval=0,prefilter=False)>=128
         rgb=np.stack([ndi.map_coordinates(im[:,:,k],[py,px],order=1,mode="nearest",prefilter=False) for k in range(3)],axis=2)
         board=Image.fromarray(np.where(ref[:,:,None],rgb,35).astype(np.uint8))
         score=float((ref&pred).sum()/max(1,(ref|pred).sum()))
-    return board,Image.fromarray(clay),Image.fromarray(img),score
+        error=np.zeros((W,W,3),np.uint8)+35;error[ref&pred]=[88,190,125];error[ref&~pred]=[235,75,75];error[pred&~ref]=[70,155,235]
+    return board,Image.fromarray(clay),Image.fromarray(img),Image.fromarray(error),score
 for j,(n,a) in enumerate(list(angles.items())+[("top",0),("bottom",0)]):
-    src,clay,img,score=render_view(n,a,1 if n=="top" else -1 if n=="bottom" else 0)
+    src,clay,img,error,score=render_view(n,a,1 if n=="top" else -1 if n=="bottom" else 0)
     y=j*(W+24);scores[n]=score
-    for k,(pic,label) in enumerate([(src,n+" source"),(clay,"stock / "+("uncalibrated" if score is None else "IoU %.1f%%"%(score*100))),(img,"source UV preview")]):
+    for k,(pic,label) in enumerate([(src,n+" source"),(clay,"stock / "+("uncalibrated" if score is None else "IoU %.1f%%"%(score*100))),(img,"source UV preview"),(error,"red missing / blue extra" if score is not None else "uncalibrated")]):
         panel.paste(pic,(k*W,y+24));dr.text((k*W+5,y+5),label,fill="white")
-    print("P550_COMPARISON",C,n,score,flush=True)
-panel.save(O/"P550_head_comparison.jpg",quality=94)
+    print("P551_COMPARISON",C,n,score,flush=True)
+panel.save(O/"P551_head_comparison.jpg",quality=94)
 # Export and save actual Blender scene. Do not claim release or completed anatomy.
 bpy.ops.object.select_all(action="DESELECT")
 for ob in objects:ob.select_set(True)
@@ -256,7 +361,7 @@ bpy.context.view_layer.objects.active=objects[0]
 out=O/(C+"_P550_head_stock_REVIEW.glb")
 bpy.ops.export_scene.gltf(filepath=str(out.resolve()),export_format="GLB",use_selection=True,export_animations=False)
 bpy.ops.wm.save_as_mainfile(filepath=str((O/(C+"_P550_head_stock.blend")).resolve()),compress=True)
-report={"character":C,"status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
+report={"character":C,"revision":"P551","status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"regression":regression,"six_direction_target_pass":all(v>=.95 for v in scores.values() if v is not None),"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
 dump(O/"audit.json",report);dump(O/"status.json",report)
 # Re-import generated GLB in a clean Blender scene and verify mesh/material/UV.
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -266,4 +371,4 @@ assert len(obs)==len(objects) and all(len(o.data.vertices)>0 and len(o.data.uv_l
 assert all(math.isfinite(co) for o in obs for v in o.data.vertices for co in v.co)
 report.update(status="STOCK_REIMPORTED_REVIEW_ONLY",glb_reimport_meshes=len(obs),blender_version=bpy.app.version_string)
 dump(O/"audit.json",report);dump(O/"status.json",report)
-print("P550_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
+print("P551_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
