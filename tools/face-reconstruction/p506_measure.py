@@ -1,5 +1,5 @@
 """P506: measure exact alpha row extremes at 2561 heights, no band pooling."""
-import json
+import json,os
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw
@@ -10,7 +10,15 @@ data={}
 for name in names:
     key="bald/"+name;p=I/m["slots"][key]["path"]
     im=Image.open(p).convert("RGBA");w,h=im.size
-    sc=4096/max(w,h);im=im.resize((round(w*sc),round(h*sc)),Image.Resampling.BICUBIC)
+    ai_root=os.environ.get("P529_4K_ROOT")
+    if ai_root:
+        ai=Path(ai_root)/key/"working_rgba.png"
+        assert ai.is_file(),f"missing FSRCNN working image: {key}"
+        im=Image.open(ai).convert("RGBA")
+        assert max(im.size)==4096,"working image is not 4K"
+        assert abs(im.width/im.height-w/h)<.005,"working image aspect mismatch"
+    else:
+        sc=4096/max(w,h);im=im.resize((round(w*sc),round(h*sc)),Image.Resampling.BICUBIC)
     a=np.asarray(im);mask=a[:,:,3]>=128
     ys,xs=np.where(mask);x0,y0,x1,y1=map(int,(xs.min(),ys.min(),xs.max(),ys.max()))
     ys=np.rint(np.linspace(y0,y1,2561)).astype(int)
