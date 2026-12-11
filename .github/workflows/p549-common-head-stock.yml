@@ -1,4 +1,4 @@
-name: P549 Shared Blender initial head stock
+name: P550 Shared Blender initial head stock
 on:
   push:
     branches: [garan-face-batch-p529]
@@ -51,23 +51,23 @@ jobs:
       - name: Same Blender stock construction for every character
         run: |
           set -euo pipefail
-          mkdir -p work/p549
-          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p549_common_head_stock.py 2>&1 | tee work/p549/blender.log
-          test -s "work/p549/${CHARACTER}_P549_head_stock_REVIEW.glb"
-          test -s "work/p549/${CHARACTER}_P549_head_stock.blend"
+          mkdir -p work/p550
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p549_common_head_stock.py 2>&1 | tee work/p550/blender.log
+          test -s "work/p550/${CHARACTER}_P550_head_stock_REVIEW.glb"
+          test -s "work/p550/${CHARACTER}_P550_head_stock.blend"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p549-${{ matrix.character }}-head-stock
+          name: p550-${{ matrix.character }}-head-stock
           path: |
             work/p547/summary.json
             work/p547/source_verification.json
             work/p547/measurements.json
             work/p547/review/
-            work/p549/*.json
-            work/p549/*.jpg
-            work/p549/*.glb
-            work/p549/*.blend
-            work/p549/*.log
+            work/p550/*.json
+            work/p550/*.jpg
+            work/p550/*.glb
+            work/p550/*.blend
+            work/p550/*.log
           if-no-files-found: warn
           retention-days: 3

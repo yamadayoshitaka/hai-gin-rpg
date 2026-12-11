@@ -1,5 +1,5 @@
-"""P549 common image-driven initial head stock, running inside Blender.
-P516 surface-net stock extraction retained. No fixed Lucia anatomy, no donor GLB,
+"""P550 common image-driven initial head stock, running inside Blender.
+P550 topology-aware extraction of the same signed stock field. No fixed Lucia anatomy, no donor GLB,
 no character-specific profile. Independent face surface patches are preliminary,
 not complete eye/ear/oral anatomy. Orthographic calibration is estimated.
 """
@@ -10,7 +10,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from scipy import ndimage as ndi
 from PIL import Image,ImageDraw
-C=os.environ["CHARACTER"];I=Path("work/p547");O=Path("work/p549");O.mkdir(parents=True,exist_ok=True)
+C=os.environ["CHARACTER"];I=Path("work/p547");O=Path("work/p550");O.mkdir(parents=True,exist_ok=True)
 def read(p):return json.loads(p.read_text())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def dump(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n")
@@ -67,7 +67,7 @@ for n,a in angles.items():
         px,py=np.broadcast_arrays(xx,yy)
         q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.05,prefilter=False)
         field[:,:,sl]=np.minimum(field[:,:,sl],q)
-    print("P549_STOCK_CUT",C,n,int((field>0).sum()),flush=True)
+    print("P550_STOCK_CUT",C,n,int((field>0).sum()),flush=True)
     del im,mask,sdf,q;gc.collect()
 assert (field>0).sum()>10000,"empty or near-empty multiview intersection"
 # Round grid stair steps conservatively; preserve original silhouette constraints.
@@ -81,52 +81,32 @@ assert counts[largest]>10000
 field[(lab!=largest)&solid]=-step
 del lab,solid
 field[[0,-1],:,:]=-1;field[:,[0,-1],:]=-1;field[:,:,[0,-1]]=-1
-corners=np.array([[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],np.int32)
-edges=[(i,j) for i in range(8) for j in range(i+1,8) if np.abs(corners[i]-corners[j]).sum()==1]
-def net(f):
-    sz=np.array(f.shape)-1
-    sl=lambda c:tuple(slice(int(v),int(v+n)) for v,n in zip(c,sz))
-    mask=np.zeros(tuple(sz),np.uint8)
-    for i,c in enumerate(corners):mask|=((f[sl(c)]>0).astype(np.uint8)<<i)
-    cells=np.argwhere((mask!=0)&(mask!=255));del mask
-    if len(cells)<10:return None,None
-    vals=np.stack([f[tuple((cells+c).T)] for c in corners],axis=1)
-    p=np.zeros((len(cells),3),np.float32);cnt=np.zeros(len(cells),np.float32)
-    for i,j in edges:
-        a,b=vals[:,i],vals[:,j];ok=(a>0)!=(b>0)
-        t=a[ok]/(a[ok]-b[ok]);p[ok]+=corners[i]+t[:,None]*(corners[j]-corners[i]);cnt[ok]+=1
-    p=p/np.maximum(cnt[:,None],1)+cells
-    p=p*step+np.array([a[0] for a in ax])
-    ids=np.full(tuple(sz),-1,np.int32);ids[tuple(cells.T)]=np.arange(len(cells),dtype=np.int32)
-    faces=[]
-    for k in range(3):
-        m=np.moveaxis(f,k,0);cross=(m[:-1,1:-1,1:-1]>0)!=(m[1:,1:-1,1:-1]>0)
-        idx=np.argwhere(cross);idx[:,1:]+=1
-        # Four incident cells around each crossing grid edge.
-        i0=idx.copy();i0[:,1:]-=1
-        i1=i0.copy();i1[:,1]+=1
-        i2=i1.copy();i2[:,2]+=1
-        i3=i0.copy();i3[:,2]+=1
-        lut=np.moveaxis(ids,k,0)
-        q=np.stack([lut[tuple(i.T)] for i in (i0,i1,i2,i3)],axis=1)
-        valid=(q>=0).all(axis=1)
-        q=q[valid];sgn=m[tuple(idx[valid].T)]>0
-        # cyclic axis permutation reverses handedness for Y.
-        flip=sgn if k==1 else ~sgn
-        q[flip]=q[flip][:,::-1]
-        faces.append(q)
-    return p,np.concatenate(faces)
-
-
-p,faces=net(field)
-assert p is not None and np.isfinite(p).all() and len(faces)>1000
+# P550: resolve ambiguous grid cells using topology-aware Lewiner marching
+# cubes. Keep exactly the same measured scalar field, not a substitute mesh.
+from skimage.measure import marching_cubes
+assert np.isfinite(field).all()
+field[field==0]=-1e-8
+p,faces,_,_=marching_cubes(field,level=0.,spacing=(step,step,step),method="lewiner",allow_degenerate=False,gradient_direction="descent")
+p=p+np.array([a[0] for a in ax],np.float32)
 faces=np.asarray(faces,np.int32)
-# Build real Blender mesh, repair normals, preserve exact coordinates.
+assert np.isfinite(p).all() and len(faces)>1000
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 me=bpy.data.meshes.new("Common_head_stock");me.from_pydata(p.tolist(),[],faces.tolist());me.update()
 bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
-boundary=sum(1 for e in bm.edges if not e.is_manifold);bm.to_mesh(me);bm.free();me.update()
-assert boundary==0,("nonmanifold stock",boundary)
+boundary=sum(not e.is_manifold for e in bm.edges)
+bad_vertices=sum(not v.is_manifold for v in bm.verts)
+degenerate=sum(f.calc_area()<=1e-14 for f in bm.faces)
+volume=float(bm.calc_volume(signed=True))
+if volume<0:
+    bmesh.ops.reverse_faces(bm,faces=list(bm.faces))
+    volume=-volume
+topology={"character":C,"method":"Lewiner marching cubes on original 6-view signed field","nonmanifold_edges":boundary,"nonmanifold_vertices":bad_vertices,"degenerate_faces":degenerate,"signed_volume":volume,"vertices":len(bm.verts),"faces":len(bm.faces),"grid_pitch":step,"quality_pass":False,"releaseApproved":False}
+dump(O/"topology_audit.json",topology)
+print("P550_TOPOLOGY",json.dumps(topology),flush=True)
+if boundary or bad_vertices or degenerate or volume<=0:
+    bm.free()
+    raise ValueError("stock topology failed: "+json.dumps(topology))
+bm.to_mesh(me);bm.free();me.update()
 p=np.asarray([tuple(v.co) for v in me.vertices],np.float32)
 faces=np.asarray([tuple(f.vertices) for f in me.polygons],np.int32)
 norm=np.asarray([tuple(v.normal) for v in me.vertices],np.float32)
@@ -179,7 +159,7 @@ del acc,ws
 near=ndi.distance_transform_edt(~known,return_distances=False,return_indices=True)
 tex[~known]=tex[near[0][~known],near[1][~known]]
 coverage=float(known.mean());del near,known
-texpath=O/"P549_skin_atlas.png";Image.fromarray(tex).save(texpath)
+texpath=O/"P550_skin_atlas.png";Image.fromarray(tex).save(texpath)
 mat=bpy.data.materials.new("Common_source_skin_UV");mat.use_nodes=True
 nodes=mat.node_tree.nodes;bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.58
 node=nodes.new("ShaderNodeTexImage");node.image=bpy.data.images.load(str(texpath.resolve()));node.image.pack()
@@ -217,8 +197,8 @@ for j,name in enumerate(("skin_stock","nose_surface","lip_surface","eye_region_L
     if not len(ff):
         part_stats[name]={"faces":0,"status":"not_detected_on_stock"};continue
     ids=np.unique(ff);lookup=np.full(len(p),-1,np.int32);lookup[ids]=np.arange(len(ids))
-    mesh=bpy.data.meshes.new("P549_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
-    ob=bpy.data.objects.new("P549_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
+    mesh=bpy.data.meshes.new("P550_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
+    ob=bpy.data.objects.new("P550_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
     layer=mesh.uv_layers.new(name="UVMap");loop=np.empty((len(mesh.loops),2),np.float32)
     for face in mesh.polygons:
         face.use_smooth=True;q=uv[ids[np.asarray(face.vertices)]].copy()
@@ -267,16 +247,16 @@ for j,(n,a) in enumerate(list(angles.items())+[("top",0),("bottom",0)]):
     y=j*(W+24);scores[n]=score
     for k,(pic,label) in enumerate([(src,n+" source"),(clay,"stock / "+("uncalibrated" if score is None else "IoU %.1f%%"%(score*100))),(img,"source UV preview")]):
         panel.paste(pic,(k*W,y+24));dr.text((k*W+5,y+5),label,fill="white")
-    print("P549_COMPARISON",C,n,score,flush=True)
-panel.save(O/"P549_head_comparison.jpg",quality=94)
+    print("P550_COMPARISON",C,n,score,flush=True)
+panel.save(O/"P550_head_comparison.jpg",quality=94)
 # Export and save actual Blender scene. Do not claim release or completed anatomy.
 bpy.ops.object.select_all(action="DESELECT")
 for ob in objects:ob.select_set(True)
 bpy.context.view_layer.objects.active=objects[0]
-out=O/(C+"_P549_head_stock_REVIEW.glb")
+out=O/(C+"_P550_head_stock_REVIEW.glb")
 bpy.ops.export_scene.gltf(filepath=str(out.resolve()),export_format="GLB",use_selection=True,export_animations=False)
-bpy.ops.wm.save_as_mainfile(filepath=str((O/(C+"_P549_head_stock.blend")).resolve()),compress=True)
-report={"character":C,"status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
+bpy.ops.wm.save_as_mainfile(filepath=str((O/(C+"_P550_head_stock.blend")).resolve()),compress=True)
+report={"character":C,"status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
 dump(O/"audit.json",report);dump(O/"status.json",report)
 # Re-import generated GLB in a clean Blender scene and verify mesh/material/UV.
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -286,4 +266,4 @@ assert len(obs)==len(objects) and all(len(o.data.vertices)>0 and len(o.data.uv_l
 assert all(math.isfinite(co) for o in obs for v in o.data.vertices for co in v.co)
 report.update(status="STOCK_REIMPORTED_REVIEW_ONLY",glb_reimport_meshes=len(obs),blender_version=bpy.app.version_string)
 dump(O/"audit.json",report);dump(O/"status.json",report)
-print("P549_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
+print("P550_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
