@@ -1,5 +1,5 @@
-"""P554 common image-driven initial head stock, running inside Blender.
-P554 hundredfold dense measurement and chunked local surface refinement. No fixed Lucia anatomy, no donor GLB,
+"""P555 common image-driven initial head stock, running inside Blender.
+P555 divider removal, multi-interval measurement and estimated vertical carving. No fixed Lucia anatomy, no donor GLB,
 no character-specific profile. Independent face surface patches are preliminary,
 not complete eye/ear/oral anatomy. Orthographic calibration is estimated.
 """
@@ -30,62 +30,144 @@ for k in required:
     assert Q[k]["input_png_sha256"]==N["slots"][k]["sha256"],k
     assert Q[k]["working_png_sha256"]==sha(I/"sr"/k/"working_rgba.png"),k
 assert Q["bald/front"]["face"]["repeatability_pass"]
-def load_view(n):
-    with Image.open(I/"sr"/("bald/"+n)/"working_rgba.png") as im:
+# P555: immutable original evidence remains verified above. Clean the
+# derived mask only; do not interpret sheet divider strokes as head geometry.
+# Use connected components after a small opening to split thin border lines.
+from skimage.measure import find_contours
+clean_dir=O/"cleaned";clean_dir.mkdir(exist_ok=True)
+clean_meta={};clean_report={}
+clean_board=Image.new("RGB",(4*320,8*344),(28,32,38));cd=ImageDraw.Draw(clean_board)
+for j,n in enumerate((*angles,"top","bottom")):
+    key="bald/"+n
+    with Image.open(I/"sr"/key/"working_rgba.png") as im:
         a=np.asarray(im.convert("RGBA")).copy()
-    assert max(a.shape[:2])==4096
-    b=Q["bald/"+n]["silhouette"]["bbox"]
-    x0,y0,x1,y1=b;assert x1>x0 and y1>y0
-    h=y1-y0;mid=(x0+x1)/2
-    return a,b,h,mid
-# P554 dense measurement: one hundred times the original 2560 intervals. Preserve
+    mask=a[:,:,3]>=128
+    h,w=mask.shape
+    # Isolate the single head/neck object, separating thin sheet frame strokes.
+    # Opening is only a component seed; restore connected observed foreground
+    # up to its original boundary, not an eroded silhouette.
+    radius=max(2,round(max(h,w)*.0015))
+    seed=ndi.binary_opening(mask,structure=np.ones((2*radius+1,2*radius+1),bool))
+    labels,count=ndi.label(seed);counts=np.bincount(labels.ravel());counts[0]=0
+    assert counts.max()>mask.sum()*.35,(n,"dominant head not found")
+    core=labels==np.argmax(counts)
+    # Recover original edges near the main core, but not thin detached rails.
+    near=ndi.distance_transform_edt(~core)<=radius*2.5
+    fg=mask&near
+    lab,cnt=ndi.label(fg);num=np.bincount(lab.ravel());num[0]=0
+    fg=lab==np.argmax(num)
+    # Internal alpha holes caused by black clothing/skin shading are not
+    # holes through a solid head. Preserve all exterior concavities.
+    filled=ndi.binary_fill_holes(fg)
+    yy,xx=np.where(filled);assert len(xx)>10000
+    box=[int(xx.min()),int(yy.min()),int(xx.max()),int(yy.max())]
+    assert box[3]>box[1] and box[2]>box[0]
+    a[:,:,3]=np.uint8(filled)*255
+    dest=clean_dir/(n+".png");Image.fromarray(a).save(dest,compress_level=2)
+    clean_meta[n]={"bbox":box,"size":[w,h],"path":dest,"sha256":sha(dest)}
+    rec={"original_bbox":Q[key]["silhouette"]["bbox"],"clean_bbox":box,"original_foreground":int(mask.sum()),"retained_observed_foreground":int(fg.sum()),"removed_pixels":int((mask&~fg).sum()),"filled_internal_holes":int((filled&~fg).sum()),"opening_radius_px":radius,"source_hash":Q[key]["working_png_sha256"],"cleaned_hash":sha(dest),"semantic_approved":False}
+    clean_report[n]=rec
+    err=np.zeros((h,w,3),np.uint8)+30;err[mask&filled]=[88,190,125];err[mask&~filled]=[235,75,75];err[filled&~mask]=[70,155,235]
+    for k,(pic,title) in enumerate(((Image.fromarray(a),"cleaned source"),(Image.fromarray(mask.astype(np.uint8)*255).convert("RGB"),"old alpha"),(Image.fromarray(filled.astype(np.uint8)*255).convert("RGB"),"clean alpha"),(Image.fromarray(err),"red removed / blue filled"))):
+        pic.thumbnail((314,314));y=j*344
+        if pic.mode=="RGBA":clean_board.paste(pic,(k*320+(320-pic.width)//2,y+24),pic)
+        else:clean_board.paste(pic,(k*320+(320-pic.width)//2,y+24))
+        cd.text((k*320+4,y+5),n+" | "+title,fill="white")
+    print("P555_MASK_CLEAN",C,n,json.dumps(rec),flush=True)
+    del a,mask,seed,labels,core,near,fg,lab,filled,err,yy,xx;gc.collect()
+clean_board.save(O/"P555_mask_cleanup.jpg",quality=94)
+dump(O/"mask_cleanup_audit.json",{"character":C,"views":clean_report,"originals_unchanged":True,"semantic_review_required":True})
+def load_view(n):
+    m=clean_meta[n]
+    with Image.open(m["path"]) as im:a=np.asarray(im.convert("RGBA")).copy()
+    b=m["bbox"];x0,y0,x1,y1=b
+    return a,b,y1-y0,(x0+x1)/2
+# Determine actual facing side from face landmarks relative to the cranium;
+# if the face detector is absent, use the neck/skull center displacement as
+# a weak profile cue. Never mirror a duplicated view and call it evidence.
+orientation={}
+for n in ("left_profile","right_profile","left_45","right_45"):
+    im,b,h,mid=load_view(n);x0,y0,x1,y1=b;mask=im[:,:,3]>=128
+    ys=np.arange(int(y0+.12*h),int(y0+.30*h)+1)
+    q=mask[ys];l=np.argmax(q,axis=1);rr=mask.shape[1]-1-np.argmax(q[:,::-1],axis=1)
+    skull=float(np.median((l+rr)/2));f=Q["bald/"+n]["face"];nose=None
+    if f.get("repeatability_pass"):
+        nose=float(f["features_normalized"]["nose_tip"][0][0])*mask.shape[1]
+        delta=(nose-skull)/h;method="nose relative to skull"
+    else:
+        ys=np.arange(int(y0+.72*h),int(y0+.82*h)+1)
+        q=mask[ys];l=np.argmax(q,axis=1);rr=mask.shape[1]-1-np.argmax(q[:,::-1],axis=1)
+        delta=(skull-float(np.median((l+rr)/2)))/h
+        # Neck tends to lie posterior to the face; weaker cue than nose.
+        method="skull relative to neck (weak)"
+    nominal=angles[n]
+    if abs(delta)>.018:
+        angles[n]=-math.copysign(abs(nominal),delta)
+    orientation[n]={"nominal_degrees":math.degrees(nominal),"estimated_degrees":math.degrees(angles[n]),"method":method,"signed_displacement_H":delta,"confidence":"estimated" if abs(delta)>.018 else "unresolved_nominal"}
+    del im,mask,q
+dump(O/"orientation_audit.json",{"character":C,"views":orientation,"distinct_horizontal_angles":len(set(angles.values())),"duplicate_direction_not_mirrored":True,"camera_calibration_verified":False})
+print("P555_ORIENTATION",json.dumps(orientation),flush=True)
+# P555 dense measurement: one hundred times the original 2560 intervals. Preserve
 # subpixel coordinates; do not round repeated samples back to integer rows.
 # The 4K pixel mask remains the observation, extra samples are interpolation.
+# Preserve EVERY foreground interval, rather than filling from first to
+# last foreground pixel. RLE is exact at observed 4K pixel rows; vector
+# contour paths retain closed exterior and interior loops independently.
 DENSE_N=256001
 dense_report={};dense_row_files={}
 review=Image.new("RGB",(3*320,8*344),(28,32,38));draw=ImageDraw.Draw(review)
 for j,n in enumerate((*angles,"top","bottom")):
-    im,b,h,mid=load_view(n);x0,y0,x1,y1=b
-    mask=im[:,:,3]>=128
-    native_y=np.flatnonzero(mask.any(1))
-    sub=mask[native_y]
-    left=np.argmax(sub,axis=1).astype(float)-.5
-    right=(mask.shape[1]-1-np.argmax(sub[:,::-1],axis=1)).astype(float)+.5
-    yy=np.linspace(y0,y1,DENSE_N)
-    ll=np.interp(yy,native_y,left);rr=np.interp(yy,native_y,right)
-    # Stream each view separately in compact JSON; do not retain two million
-    # Python row objects across views. Preserve unrounded subpixel measurements.
+    im,b,h,mid=load_view(n);mask=im[:,:,3]>=128
+    rows=[];reconstructed=np.zeros_like(mask)
+    for y in range(mask.shape[0]):
+        m=np.pad(mask[y].astype(np.int8),(1,1))
+        changes=np.flatnonzero(np.diff(m))
+        assert len(changes)%2==0
+        runs=changes.reshape(-1,2).tolist()
+        if runs:rows.append([y,runs])
+    # Independently decode stored intervals, including disjoint segments.
     row_path=O/("dense_measurement_rows_"+n+".json")
     with row_path.open("w",encoding="utf-8") as fo:
-        json.dump({"source_working_sha256":Q["bald/"+n]["working_png_sha256"],"samples":DENSE_N,"coordinate_system":"4K subpixel row, left and right outer edge","rows":np.round(np.column_stack((yy,ll,rr)),8).tolist()},fo,separators=(",",":"))
-    dense_row_files[n]={"file":row_path.name,"sha256":sha(row_path),"samples":DENSE_N}
-    # Independent rasterization of the measured envelope, not a copy of
-    # the alpha mask. Interior holes and disconnected intervals are exposed.
-    ry=np.arange(mask.shape[0]);xl=np.interp(ry,yy,ll);xr=np.interp(ry,yy,rr)
-    xx=np.arange(mask.shape[1])[None,:]
-    reconstructed=(xx>=xl[:,None])&(xx<=xr[:,None])&(ry[:,None]>=y0)&(ry[:,None]<=y1)
+        json.dump({"coordinate_system":"4K integer rows, half-open foreground runs","rows":rows,"cleaned_hash":clean_meta[n]["sha256"]},fo,separators=(",",":"))
+    decoded=read(row_path)
+    for y,runs in decoded["rows"]:
+        for l,r in runs:reconstructed[y,l:r]=True
+    # Densify full closed contours by arc length, rather than interpolating
+    # between disconnected objects. This adds samples, not optical detail.
+    paths=find_contours(np.pad(mask,1),.5)
+    paths=[p-1 for p in paths if len(p)>=4]
+    lengths=[float(np.linalg.norm(np.diff(p,axis=0),axis=1).sum()) for p in paths]
+    total=sum(lengths);assert total>0
+    contour_file=O/("dense_contours_"+n+".json")
+    contour_records=[];sample_total=0
+    for p,L in zip(paths,lengths):
+        arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
+        count=max(4,round(DENSE_N*L/total))
+        t=np.linspace(0,arc[-1],count)
+        contour_records.append(np.round(np.column_stack((np.interp(t,arc,p[:,1]),np.interp(t,arc,p[:,0]))),6).tolist());sample_total+=count
+    with contour_file.open("w",encoding="utf-8") as fo:json.dump({"coordinate_system":"4K subpixel x,y","closed_contours":contour_records},fo,separators=(",",":"))
     inter=int((mask&reconstructed).sum());union=int((mask|reconstructed).sum())
-    dense_report[n]={"sample_count":DENSE_N,"previous_samples":25601,"interval_multiplier":100,"relative_to_P553":10,"row_pitch_px":float((y1-y0)/(DENSE_N-1)),"observed_pixel_rows":int(len(native_y)),"envelope_iou_4k":inter/max(1,union),"missing_pixels":int((mask&~reconstructed).sum()),"extra_pixels":int((reconstructed&~mask).sum()),"subpixel_interpolation":True,"independent_semantic_ground_truth":False}
-    error=np.zeros((*mask.shape,3),np.uint8)+30
-    error[mask&reconstructed]=[88,190,125];error[mask&~reconstructed]=[235,75,75];error[reconstructed&~mask]=[70,155,235]
-    for k,(pic,label) in enumerate(((Image.fromarray(im),"4K source"),(Image.fromarray(reconstructed.astype(np.uint8)*255).convert("RGB"),"dense measurement redraw"),(Image.fromarray(error),"IoU %.2f%%"%(100*inter/max(1,union))))):
+    dense_report[n]={"sample_count":sample_total,"nominal_samples":DENSE_N,"observed_pixel_rows":len(rows),"interval_count":sum(len(v[1]) for v in rows),"contour_count":len(paths),"measurement_redraw_iou_4k":inter/max(1,union),"missing_pixels":int((mask&~reconstructed).sum()),"extra_pixels":int((reconstructed&~mask).sum()),"semantic_mask_accuracy_verified":False}
+    dense_row_files[n]={"file":row_path.name,"sha256":sha(row_path),"contour_file":contour_file.name,"contour_sha256":sha(contour_file)}
+    assert inter/max(1,union)>=.99
+    error=np.zeros((*mask.shape,3),np.uint8)+30;error[mask&reconstructed]=[88,190,125];error[mask&~reconstructed]=[235,75,75];error[reconstructed&~mask]=[70,155,235]
+    for k,(pic,label) in enumerate(((Image.fromarray(im),"clean source"),(Image.fromarray(reconstructed.astype(np.uint8)*255).convert("RGB"),"all-run redraw"),(Image.fromarray(error),"IoU %.2f%%"%(100*inter/max(1,union))))):
         pic.thumbnail((314,314));y=j*344
         if pic.mode=="RGBA":review.paste(pic,(k*320+(320-pic.width)//2,y+24),pic)
         else:review.paste(pic,(k*320+(320-pic.width)//2,y+24))
         draw.text((k*320+4,y+5),n+" | "+label,fill="white")
-    print("P554_DENSE_MEASURE",C,n,json.dumps(dense_report[n]),flush=True)
-    del im,mask,sub,reconstructed,error,xx;gc.collect()
-dump(O/"dense_measurement_audit.json",{"character":C,"views":dense_report,"samples_per_view":DENSE_N,"interval_multiplier":100,"relative_to_P553":10,"source_resolution":"4K working masks, no additional observed detail","meaning":"outer envelope redraw against 4K alpha; not semantic landmark or 3D quality"})
+    print("P555_DENSE_MEASURE",C,n,json.dumps(dense_report[n]),flush=True)
+    del im,mask,reconstructed,rows,decoded,paths,contour_records,error;gc.collect()
+dump(O/"dense_measurement_audit.json",{"character":C,"views":dense_report,"meaning":"exact run encoding roundtrip of cleaned mask, NOT independent semantic accuracy","source_resolution":"4K","nominal_contour_samples":DENSE_N})
 dump(O/"dense_measurement_rows.json",{"character":C,"views":dense_row_files})
-review.save(O/"P554_dense_measurement_comparison.jpg",quality=94)
-
+review.save(O/"P555_dense_measurement_comparison.jpg",quality=94)
 # Normalize by measured crown-to-neck height, preserve each original aspect.
 # Estimate centering from opposing silhouettes. No person-specific offsets.
 # Relative view scale and orientation remain diagnostic, not calibrated fact.
 V={}
 for n,a in angles.items():
-    q=Q["bald/"+n]["silhouette"];x0,y0,x1,y1=q["bbox"]
-    V[n]={"angle":a,"bbox":q["bbox"],"size":q["working_size"],"height":y1-y0,"mid":(x0+x1)/2,"width_norm":(x1-x0)/(y1-y0),"offset":0.0}
+    q=clean_meta[n];x0,y0,x1,y1=q["bbox"]
+    V[n]={"angle":a,"bbox":q["bbox"],"size":q["size"],"height":y1-y0,"mid":(x0+x1)/2,"width_norm":(x1-x0)/(y1-y0),"offset":0.0}
 half=max(v["width_norm"] for v in V.values())*.5+.04
 assert .18<half<1.0,half
 # Shared sampling pitch in normalized units; no fixed face dimensions.
@@ -93,7 +175,7 @@ step=.006
 ax=[np.arange(-half,half+step,step,dtype=np.float32),np.arange(-half,half+step,step,dtype=np.float32),np.arange(-1.035,.036,step,dtype=np.float32)]
 X,Y,Z=np.ix_(*ax);shape=tuple(map(len,ax))
 assert np.prod(shape)<36_000_000,shape
-# P554: preserve the original fixed camera/source masks. Compare candidate
+# P555: preserve the original fixed camera/source masks. Compare candidate
 # solids against ALL six independent source silhouettes at common scale.
 # Unlike simply relaxing the final quality gate, optimize the actual stock.
 # Negative signed-distance slack lets inconsistent projections negotiate a
@@ -113,7 +195,7 @@ for i,(n,a) in enumerate(angles.items()):
         px,py=np.broadcast_arrays(xx,yy)
         q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
         constraints[i,:,:,sl]=np.clip(q,-.10,.10).astype(np.float16)
-    print("P554_CONSTRAINT",C,n,flush=True)
+    print("P555_CONSTRAINT",C,n,flush=True)
     del im,mask,sdf,q;gc.collect()
 # Low-resolution search uses the same coordinate system and fixed 4K masks.
 # Native 4K evidence is retained; candidate search uses a coarse voxel grid.
@@ -183,7 +265,7 @@ def objective(slack):
     if obj>best["objective"]+1e-7:
         best={"slack":list(map(float,slack)),"scores":v,"objective":obj}
         history.append({"iteration":evaluations,**best})
-        print("P554_REGRESSION",C,evaluations,json.dumps(best),flush=True)
+        print("P555_REGRESSION",C,evaluations,json.dumps(best),flush=True)
     return -obj
 # Start with uniform offsets, then bounded deterministic coordinate descent.
 # Common algorithm, not a hard-coded set of offsets for a named person.
@@ -224,9 +306,60 @@ for gain in (.5,.75,1.,1.25):
     del candidate
 regression={"character":C,"method":"fixed-camera source SDF boundary regression; full-resolution voxel projection validation","source_masks_unchanged":True,"coarse_evaluations":evaluations,"baseline":before,"baseline_mean":float(np.mean(list(before.values()))),"selected":selected,"selected_mean":float(np.mean(list(selected["scores"].values()))),"baseline_min":min(before.values()),"selected_min":min(selected["scores"].values()),"full_resolution_trials":full_trials,"coarse_history":history,"quality_target_each_direction":.95,"target_reached_voxel":min(selected["scores"].values())>=.95,"added_voxels":int(np.count_nonzero((field>0)&~baseline_solid)),"removed_voxels":int(np.count_nonzero((field<=0)&baseline_solid)),"grid_pitch":step,"releaseApproved":False}
 dump(O/"regression_audit.json",regression)
-print("P554_SELECTED",json.dumps({k:regression[k] for k in ("character","baseline_mean","selected_mean","baseline_min","selected_min","coarse_evaluations","selected")}),flush=True)
+print("P555_SELECTED",json.dumps({k:regression[k] for k in ("character","baseline_mean","selected_mean","baseline_min","selected_min","coarse_evaluations","selected")}),flush=True)
+
+# Top/bottom are independently drawn perspective-like images, so estimate
+# scale from the horizontal stock and treat them as bounded soft constraints.
+# No claim of calibrated 8-view accuracy. Both masks are tested as cutting
+# constraints, with strict comparison of all six horizontal projections.
+vertical_cal={};vertical_fields={};vertical_refs={}
+xx,yy=np.meshgrid(ax[0],ax[1],indexing="ij")
+support=(field>0).any(axis=2);ij=np.argwhere(support)
+xspan=float(ax[0][ij[:,0]].max()-ax[0][ij[:,0]].min())
+yspan=float(ax[1][ij[:,1]].max()-ax[1][ij[:,1]].min())
+assert min(xspan,yspan)>.05
+for n,sign in (("top",1),("bottom",-1)):
+    im,b,h,mid=load_view(n);x0,y0,x1,y1=b
+    # One isotropic scale, preserves aspect ratio. Use geometric mean of
+    # measured horizontal stock width/depth ratios, record residual mismatch.
+    scale=float(math.sqrt((x1-x0)/xspan*(y1-y0)/yspan))
+    cy0=(y0+y1)*.5
+    px=xx*scale+mid;py=cy0-sign*yy*scale
+    mask=im[:,:,3]>=128
+    sdf=(ndi.distance_transform_edt(mask)-ndi.distance_transform_edt(~mask)).astype(np.float32)/scale
+    q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
+    vertical_fields[n]=q
+    vertical_refs[n]=q>0
+    vertical_cal[n]={"scale_px_per_H":scale,"center_px":[mid,cy0],"up_sign":sign,"isotropic":True,"approximate":True}
+    del im,mask,sdf,q
+def vertical_score(f):
+    mask=(f>0).any(axis=2)
+    return {n:float((mask&ref).sum()/max(1,(mask|ref).sum())) for n,ref in vertical_refs.items()}
+hb=evaluate(field>0,P);vb=vertical_score(field)
+v_trials=[];best_v=None;best_v_obj=-np.inf;best_field=None
+for slack in (.0,.015,.03,.05,.08,.12):
+    cut=field.copy()
+    for n,q in vertical_fields.items():np.minimum(cut,q[:,:,None]+slack,out=cut)
+    try:cut,rm=clean(cut,.35)
+    except ValueError:continue
+    hval=evaluate(cut>0,P);vval=vertical_score(cut)
+    changed=int(((cut>0)!=(field>0)).sum())
+    obj=.8*score(hval)+.2*score(vval)
+    tr={"slack_H":slack,"horizontal":hval,"vertical":vval,"changed_voxels":changed,"objective":obj}
+    v_trials.append(tr)
+    # Do not discard a good horizontal silhouette for an incompatible
+    # bottom/top illustration. Require a measured improvement and bounded loss.
+    if changed and obj>.8*score(hb)+.2*score(vb)+1e-7 and min(hval.values())>=min(hb.values())-.02 and score(hval)>=score(hb)-.012 and obj>best_v_obj:
+        best_v=tr;best_v_obj=obj;best_field=cut
+    del cut
+if best_v is not None:field=best_field;raw_count=int((field>0).sum())
+vertical_audit={"calibration":vertical_cal,"before_horizontal":hb,"before_vertical":vb,"trials":v_trials,"selected":best_v,"vertical_constraints_evaluated":True,"vertical_constraints_applied":best_v is not None,"camera_calibration_verified":False}
+dump(O/"vertical_regression_audit.json",vertical_audit)
+print("P555_VERTICAL",json.dumps(vertical_audit),flush=True)
+del vertical_fields,vertical_refs,best_field;gc.collect()
+
 del constraints,P,baseline,baseline_solid;gc.collect()
-# P554: topology recovery at the isosurface, preserving the measured field.
+# P555: topology recovery at the isosurface, preserving the measured field.
 # Near grid vertices even a valid marching-cubes triangle can have microscopic
 # area. Try the smallest signed-field level adjustment first; never accept
 # a degenerate face or nonmanifold topology. The source data stay unchanged.
@@ -254,7 +387,7 @@ for level in levels:
         bmesh.ops.reverse_faces(bm,faces=list(bm.faces));volume=-volume
     trial={"iso_level":level,"nonmanifold_edges":boundary,"nonmanifold_vertices":bad_vertices,"degenerate_faces":degenerate,"signed_volume":volume,"vertices":len(bm.verts),"faces":len(bm.faces)}
     trials.append(trial)
-    print("P554_TOPOLOGY_TRIAL",C,json.dumps(trial),flush=True)
+    print("P555_TOPOLOGY_TRIAL",C,json.dumps(trial),flush=True)
     if not (boundary or bad_vertices or degenerate) and volume>0:
         chosen=trial
         bm.to_mesh(me);bm.free();me.update()
@@ -264,15 +397,15 @@ for level in levels:
 topology={"character":C,"method":"Lewiner marching cubes with minimal signed-field level recovery","trials":trials,"chosen":chosen,"grid_pitch":step,"quality_pass":False,"releaseApproved":False}
 if chosen is not None:topology.update(chosen)
 dump(O/"topology_audit.json",topology)
-print("P554_TOPOLOGY",json.dumps(topology),flush=True)
+print("P555_TOPOLOGY",json.dumps(topology),flush=True)
 assert chosen is not None,("no valid topology candidate",trials)
 p=np.asarray([tuple(v.co) for v in me.vertices],np.float32)
 faces=np.asarray([tuple(f.vertices) for f in me.polygons],np.int32)
 norm=np.asarray([tuple(v.normal) for v in me.vertices],np.float32)
 
-# P554 boundary refinement: sample original 4K SDF in 3D at 0.00006
+# P555 boundary refinement: sample original 4K SDF in 3D at 0.00006
 # intervals along each actual mesh normal, without allocating a 1000x
-# larger dense volume. Keep the P554 coarse mesh connectivity.
+# larger dense volume. Keep the P555 coarse mesh connectivity.
 fine_pitch=step/100
 offsets=np.arange(-100,101,dtype=np.float32)*fine_pitch
 base_p=p.copy();base_norm=norm.copy()
@@ -292,8 +425,21 @@ for i,(n,a) in enumerate(angles.items()):
         q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
         np.minimum(residual[sl],q+float(regression["selected"]["slack"][i])-float(chosen["iso_level"]),out=residual[sl])
         del probes,u,px,py,q
-    print("P554_SURFACE_PROBES",C,n,len(p),len(offsets),flush=True)
+    print("P555_SURFACE_PROBES",C,n,len(p),len(offsets),flush=True)
     del im,mask,sdf;gc.collect()
+if best_v is not None:
+    for n,cal in vertical_cal.items():
+        im,b,h,mid=load_view(n);mask=im[:,:,3]>=128
+        scale=cal["scale_px_per_H"];mx,my=cal["center_px"];sgn=cal["up_sign"]
+        sdf=(ndi.distance_transform_edt(mask)-ndi.distance_transform_edt(~mask)).astype(np.float32)/scale
+        for k in range(0,len(p),chunk):
+            sl=slice(k,min(k+chunk,len(p)))
+            probes=base_p[sl,None,:]+base_norm[sl,None,:]*offsets[None,:,None]
+            px=probes[:,:,0]*scale+mx;py=my-sgn*probes[:,:,1]*scale
+            q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
+            np.minimum(residual[sl],q+best_v["slack_H"]-float(chosen["iso_level"]),out=residual[sl])
+            del probes,px,py,q
+        del im,mask,sdf;gc.collect()
 # Choose nearest actual sign crossing in each chunk; do not invent a root.
 shift=np.zeros(len(p),np.float32)
 crossing_count=0
@@ -345,7 +491,7 @@ original_norm=fnorm(base_p);fine_trials=[]
 for gain in (.25,.5,1.):
     candidate=(base_p+base_norm*shift[:,None]*gain).astype(np.float32)
     nn=fnorm(candidate)
-    # Reject local flips and microscopic triangles; do not relax P554 QA.
+    # Reject local flips and microscopic triangles; do not relax P555 QA.
     bad=int(np.count_nonzero((np.linalg.norm(nn,axis=1)<=2e-14)|(np.sum(nn*original_norm,axis=1)<=0)))
     if bad:
         fine_trials.append({"gain":gain,"rejected_face_count":bad});continue
@@ -365,7 +511,7 @@ assert not(boundary2 or bad2 or deg2) and vol2>0,("fine stock topology",boundary
 norm=np.asarray([tuple(v.normal) for v in me.vertices],np.float32)
 fine_audit={"character":C,"coarse_grid_pitch":step,"boundary_probe_pitch":fine_pitch,"probe_interval_multiplier":100,"relative_to_P553":10,"vertices_with_crossing":crossing_count,"probe_chunk":chunk,"probe_samples_per_vertex":len(offsets),"vertices":len(p),"coarse_mesh_scores":before_mesh,"fine_mesh_scores":chosen_mesh,"selected_gain":gain_best,"trials":fine_trials,"max_actual_displacement":float(np.linalg.norm(p-base_p,axis=1).max()),"nonmanifold_edges":boundary2,"nonmanifold_vertices":bad2,"degenerate_faces":deg2,"signed_volume":vol2,"source_masks_unchanged":True,"full_volume_grid_100x":False,"quality_pass":False,"releaseApproved":False}
 dump(O/"fine_boundary_audit.json",fine_audit)
-print("P554_FINE_BOUNDARY",json.dumps(fine_audit),flush=True)
+print("P555_FINE_BOUNDARY",json.dumps(fine_audit),flush=True)
 del base_p,base_norm,original_norm,edges,ii,jj,degree,shift;gc.collect()
 
 # Cylindrical texture from actual multiview projections, not a skin color preset.
@@ -417,7 +563,7 @@ del acc,ws
 near=ndi.distance_transform_edt(~known,return_distances=False,return_indices=True)
 tex[~known]=tex[near[0][~known],near[1][~known]]
 coverage=float(known.mean());del near,known
-texpath=O/"P554_skin_atlas.png";Image.fromarray(tex).save(texpath)
+texpath=O/"P555_skin_atlas.png";Image.fromarray(tex).save(texpath)
 mat=bpy.data.materials.new("Common_source_skin_UV");mat.use_nodes=True
 nodes=mat.node_tree.nodes;bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.58
 node=nodes.new("ShaderNodeTexImage");node.image=bpy.data.images.load(str(texpath.resolve()));node.image.pack()
@@ -429,7 +575,7 @@ uv=uv_for(p)
 # Split source-detected visible facial areas; these are skin surface patches,
 # not independently recovered deep anatomy. No fabricated ear or eye contours.
 front=Q["bald/front"];f=front["face"]["features_normalized"]
-x0,y0,x1,y1=front["silhouette"]["bbox"];w,h=front["silhouette"]["working_size"];H=y1-y0;mid=(x0+x1)/2
+x0,y0,x1,y1=clean_meta["front"]["bbox"];w,h=clean_meta["front"]["size"];H=y1-y0;mid=(x0+x1)/2
 def feature(k):
     q=np.asarray(f[k],float)
     return np.column_stack(((q[:,0]*w-mid)/H,-(q[:,1]*h-y0)/H))
@@ -455,8 +601,8 @@ for j,name in enumerate(("skin_stock","nose_surface","lip_surface","eye_region_L
     if not len(ff):
         part_stats[name]={"faces":0,"status":"not_detected_on_stock"};continue
     ids=np.unique(ff);lookup=np.full(len(p),-1,np.int32);lookup[ids]=np.arange(len(ids))
-    mesh=bpy.data.meshes.new("P554_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
-    ob=bpy.data.objects.new("P554_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
+    mesh=bpy.data.meshes.new("P555_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
+    ob=bpy.data.objects.new("P555_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
     layer=mesh.uv_layers.new(name="UVMap");loop=np.empty((len(mesh.loops),2),np.float32)
     for face in mesh.polygons:
         face.use_smooth=True;q=uv[ids[np.asarray(face.vertices)]].copy()
@@ -492,7 +638,12 @@ def render_view(n,a,vertical=0):
     if vertical:
         # Vertical sources lack camera calibration, display for visual review only.
         src=Image.fromarray(im);src.thumbnail((W,W));board=Image.new("RGB",(W,W),(35,35,35));board.paste(src,((W-src.width)//2,(W-src.height)//2),src)
-        score=None;error=clay.copy()
+        cal=vertical_cal[n];xx,yy=np.meshgrid(xyz0,xyz0[::-1]);px=xx*cal["scale_px_per_H"]+cal["center_px"][0];py=cal["center_px"][1]-yy*cal["scale_px_per_H"]
+        ref=ndi.map_coordinates(im[:,:,3],[py,px],order=0,mode="constant",cval=0,prefilter=False)>=128
+        rgb=np.stack([ndi.map_coordinates(im[:,:,k],[py,px],order=1,mode="nearest",prefilter=False) for k in range(3)],axis=2)
+        board=Image.fromarray(np.where(ref[:,:,None],rgb,35).astype(np.uint8))
+        score=float((ref&pred).sum()/max(1,(ref|pred).sum()))
+        error=np.zeros((W,W,3),np.uint8)+35;error[ref&pred]=[88,190,125];error[ref&~pred]=[235,75,75];error[pred&~ref]=[70,155,235]
     else:
         xx,yy=np.meshgrid(xyz0,xyz0[::-1]);px=xx*h+mid;py=y0-(yy-.5)*h
         ref=ndi.map_coordinates(im[:,:,3],[py,px],order=0,mode="constant",cval=0,prefilter=False)>=128
@@ -506,8 +657,8 @@ for j,(n,a) in enumerate(list(angles.items())+[("top",0),("bottom",0)]):
     y=j*(W+24);scores[n]=score
     for k,(pic,label) in enumerate([(src,n+" source"),(clay,"stock / "+("uncalibrated" if score is None else "IoU %.1f%%"%(score*100))),(img,"source UV preview"),(error,"red missing / blue extra" if score is not None else "uncalibrated")]):
         panel.paste(pic,(k*W,y+24));dr.text((k*W+5,y+5),label,fill="white")
-    print("P554_COMPARISON",C,n,score,flush=True)
-panel.save(O/"P554_head_comparison.jpg",quality=94)
+    print("P555_COMPARISON",C,n,score,flush=True)
+panel.save(O/"P555_head_comparison.jpg",quality=94)
 # Export and save actual Blender scene. Do not claim release or completed anatomy.
 bpy.ops.object.select_all(action="DESELECT")
 for ob in objects:ob.select_set(True)
@@ -515,7 +666,7 @@ bpy.context.view_layer.objects.active=objects[0]
 out=O/(C+"_P550_head_stock_REVIEW.glb")
 bpy.ops.export_scene.gltf(filepath=str(out.resolve()),export_format="GLB",use_selection=True,export_animations=False)
 bpy.ops.wm.save_as_mainfile(filepath=str((O/(C+"_P550_head_stock.blend")).resolve()),compress=True)
-report={"character":C,"revision":"P554","status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"regression":regression,"dense_measurement":dense_report,"fine_boundary":fine_audit,"six_direction_target_pass":all(v>=.95 for v in scores.values() if v is not None),"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
+report={"character":C,"revision":"P555","status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"estimated isotropic scale; soft constraints evaluated; not calibrated","vertical_regression":vertical_audit,"mask_cleanup":clean_report,"orientation":orientation,"grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"regression":regression,"dense_measurement":dense_report,"fine_boundary":fine_audit,"six_direction_target_pass":all(scores[k]>=.95 for k in angles),"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([scores[k] for k in angles])),"mean_iou_8_approx":float(np.mean(list(scores.values()))),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
 dump(O/"audit.json",report);dump(O/"status.json",report)
 # Re-import generated GLB in a clean Blender scene and verify mesh/material/UV.
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -525,4 +676,4 @@ assert len(obs)==len(objects) and all(len(o.data.vertices)>0 and len(o.data.uv_l
 assert all(math.isfinite(co) for o in obs for v in o.data.vertices for co in v.co)
 report.update(status="STOCK_REIMPORTED_REVIEW_ONLY",glb_reimport_meshes=len(obs),blender_version=bpy.app.version_string)
 dump(O/"audit.json",report);dump(O/"status.json",report)
-print("P554_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
+print("P555_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
