@@ -153,7 +153,8 @@ def main():
             for k,r in slots.items():
                 p=intake/(k+".png");p.parent.mkdir(parents=True,exist_ok=True)
                 if k in good:
-                    with Image.open(sr/k/"working_rgba.png") as im:im.save(p,compress_level=1)
+                    with Image.open(sr/k/"working_rgba.png") as im, Image.open(src/r["path"]) as raw:
+                        native=raw.convert("RGBA");native.putalpha(im.getchannel("A").resize(native.size,Image.Resampling.LANCZOS));native.save(p,compress_level=1)
                 else:
                     with Image.open(src/r["path"]) as im:im.convert("RGBA").save(p)
                 records[k]={"path":k+".png","native_size":r["native_size"],"sha256":sha(p.read_bytes()),"original_png_sha256":r["sha256"]}
@@ -165,7 +166,7 @@ def main():
             p506_ok=res.returncode==0 and (temp/"work/p506/measure/measurements.json").is_file()
         blockers=[]
         if not direction_confirmed:blockers.append("horizontal source direction correspondence requires review")
-        if not face.get("front") is not None:blockers.append("front facial landmarks not repeatable")
+        if face.get("front") is None:blockers.append("front facial landmarks not repeatable")
         if clean_count!=8 or not p506_ok:blockers.append("eight-view P506 measurement not complete")
         if len(ear)!=2 or not all(v.get("outline_verified",False) for v in ear.values()):blockers.append("independent source ear outline and attachment coordinates not yet verified")
         if len(vowel_ok)!=5:blockers.append("some vowel images have no repeatable facial landmarks")
