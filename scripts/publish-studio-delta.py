@@ -64,6 +64,35 @@ v=re.search(r'GLB専用モデルビューア (v[0-9.]+)',(out/'glb-viewer.html')
 alias='glb-viewer-'+v+'.html'
 shutil.copy2(out/'glb-viewer.html',out/alias)
 report[alias]=hashlib.sha256((out/alias).read_bytes()).hexdigest()
+# Retire only obsolete review-only publication routes. Source git and the prior
+# Pages archive remain intact. Current review assets (including P130) stay local.
+legacy_dirs=('preview/r53-expression','preview/r53-male','preview/r53-hero','preview/face-v121-wip')
+legacy_pages=('r53-blender-review.html','r53-expression-review.html')
+def retired(name):
+    return name in legacy_pages or any(name.startswith(p+'/') for p in legacy_dirs)
+retiring=[name for name in before if retired(name)]
+# Refuse pruning if ANY retained runtime text refers to a retired path or page.
+# Scan basenames as well as complete paths to catch relative/constructed links.
+tokens=[x.encode() for x in (*legacy_dirs,*legacy_pages)]
+tokens.extend(p.rsplit('/',1)[-1].encode() for p in legacy_dirs)
+for p in out.rglob('*'):
+    if not p.is_file(): continue
+    name=p.relative_to(out).as_posix()
+    if retired(name) or p.suffix.lower() not in {'.html','.js','.mjs','.json','.css','.gltf','.svg','.txt','.xml','.webmanifest'}: continue
+    raw=p.read_bytes()
+    hits=[t.decode() for t in tokens if t in raw]
+    if hits: raise RuntimeError('Legacy preview still referenced by '+name+': '+', '.join(hits))
+retired_bytes=sum((out/name).stat().st_size for name in retiring if (out/name).is_file())
+for name in retiring:
+    (out/name).unlink(missing_ok=True)
+    report[name]='deleted'
+for name in legacy_dirs:
+    p=out/name
+    if p.exists(): shutil.rmtree(p)
+size=sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
+print('PAGES LEGACY PREVIEW RETIREMENT',len(retiring),'files',round(retired_bytes/1048576,2),'MiB removed; remaining',round(size/1048576,2),'MiB')
+# Fail rather than send another oversized archive. No game files are removed.
+assert size<220*1048576, 'Remaining Pages payload exceeds 220 MiB; inspect before deployment'
 (out/'studio-release.json').write_text(json.dumps({'scope':'studio-delta','sha':rev,'previous_studio_sha':old,'game_release':json.loads((out/'release.json').read_text())['sha'],'files':report},ensure_ascii=False,indent=2)+'\n')
 for name,digest in before.items():
     if name in report or name=='studio-release.json': continue
