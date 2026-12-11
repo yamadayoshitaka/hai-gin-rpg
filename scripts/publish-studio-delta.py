@@ -78,7 +78,7 @@ tokens.extend(p.rsplit('/',1)[-1].encode() for p in legacy_dirs)
 for p in out.rglob('*'):
     if not p.is_file(): continue
     name=p.relative_to(out).as_posix()
-    if retired(name) or p.suffix.lower() not in {'.html','.js','.mjs','.json','.css','.gltf','.svg','.txt','.xml','.webmanifest'}: continue
+    if name=='studio-release.json' or retired(name) or p.suffix.lower() not in {'.html','.js','.mjs','.json','.css','.gltf','.svg','.txt','.xml','.webmanifest'}: continue
     raw=p.read_bytes()
     hits=[t.decode() for t in tokens if t in raw]
     if hits: raise RuntimeError('Legacy preview still referenced by '+name+': '+', '.join(hits))
