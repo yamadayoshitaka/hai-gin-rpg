@@ -1,0 +1,61 @@
+name: P537 bulk candidate crop and FSRCNN review
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p537-bulk-review.yml'
+      - 'tools/face-reconstruction/p537_crop_map.json'
+      - 'tools/face-reconstruction/p537_candidate_crop.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        character: [altea, commander-female, edo, elne, fio, grad, iris, lucia, shion]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' 'opencv-contrib-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - uses: actions/cache@v4
+        with:
+          path: work/p499-model
+          key: p499-fsrcnn-x4-64b4911c7ae590af775327722aa06347961225d4
+      - name: Get verified FSRCNN
+        run: |
+          set -euo pipefail
+          mkdir -p work/p499-model
+          base=https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d
+          test -s work/p499-model/FSRCNN_x4.pb || curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
+          test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Candidate crops and missing slot inventory
+        run: python tools/face-reconstruction/p537_candidate_crop.py --character "${{ matrix.character }}" --out work/p537/input
+      - name: 4K AI super-resolution for review only
+        run: |
+          set -euo pipefail
+          python tools/face-reconstruction/p499_alpha_superres.py --character "${{ matrix.character }}" --model work/p499-model/FSRCNN_x4.pb --input-dir work/p537/input --out work/p537/working --long-edge 4096
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('work/p537/working/audit.json').read_text())
+          m=json.loads(Path('work/p537/input/candidate_manifest.json').read_text())
+          assert a['count']+len(a['blocked_slots'])==m['mapped_count']
+          print('P537_NUMERIC_REVIEW',sum(r['numeric_review_pass'] for r in a['slots'].values()),'/',m['mapped_count'],'formal approved: 0')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p537-review-${{ matrix.character }}
+          path: |
+            work/p537/input/**
+            work/p537/working/**/review.jpg
+            work/p537/working/audit.json
+          retention-days: 3
+          if-no-files-found: error

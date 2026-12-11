@@ -1,0 +1,2664 @@
+{
+  "schema": "p537-review-crop-map-v1",
+  "note": "Visual candidate mapping only; labels and anatomical orientation not certified. Boxes manually estimated from reviewed contact sheets. Crops retain transfer WebP provenance; no native PNG approval.",
+  "characters": {
+    "shion": [
+      {
+        "slot": "bald/front",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.0023790642347343376,
+          0.0024057738572574178,
+          0.24762093576526567,
+          0.24759422614274257
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.25237906423473433,
+          0.0024057738572574178,
+          0.49762093576526567,
+          0.24759422614274257
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.5023790642347343,
+          0.0024057738572574178,
+          0.7476209357652657,
+          0.24759422614274257
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.7523790642347343,
+          0.0024057738572574178,
+          0.9976209357652657,
+          0.24759422614274257
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.0023790642347343376,
+          0.25240577385725743,
+          0.24762093576526567,
+          0.49759422614274257
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.25237906423473433,
+          0.25240577385725743,
+          0.49762093576526567,
+          0.49759422614274257
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.5023790642347343,
+          0.25240577385725743,
+          0.7476209357652657,
+          0.49759422614274257
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.7523790642347343,
+          0.25240577385725743,
+          0.9976209357652657,
+          0.49759422614274257
+        ]
+      },
+      {
+        "slot": "bald/eyes_open",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.0023790642347343376,
+          0.5024057738572574,
+          0.24762093576526567,
+          0.7475942261427426
+        ]
+      },
+      {
+        "slot": "bald/eyes_closed",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.25237906423473433,
+          0.5024057738572574,
+          0.49762093576526567,
+          0.7475942261427426
+        ]
+      },
+      {
+        "slot": "bald/nose_front",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.5023790642347343,
+          0.5024057738572574,
+          0.7476209357652657,
+          0.7475942261427426
+        ]
+      },
+      {
+        "slot": "bald/nose_side",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.7523790642347343,
+          0.5024057738572574,
+          0.9976209357652657,
+          0.7475942261427426
+        ]
+      },
+      {
+        "slot": "bald/lips_closed",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.0023790642347343376,
+          0.7524057738572574,
+          0.24762093576526567,
+          0.9975942261427426
+        ]
+      },
+      {
+        "slot": "bald/lips_open",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.25237906423473433,
+          0.7524057738572574,
+          0.49762093576526567,
+          0.9975942261427426
+        ]
+      },
+      {
+        "slot": "bald/ear_left",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.5023790642347343,
+          0.7524057738572574,
+          0.7476209357652657,
+          0.9975942261427426
+        ]
+      },
+      {
+        "slot": "bald/ear_right",
+        "source": "review/shion/bald_01.webp",
+        "box": [
+          0.7523790642347343,
+          0.7524057738572574,
+          0.9976209357652657,
+          0.9975942261427426
+        ]
+      },
+      {
+        "slot": "hair/front",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.0021398002853067048,
+          0.00267379679144385,
+          0.1978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "hair/right_45",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.20213980028530668,
+          0.00267379679144385,
+          0.3978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "hair/right",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.40213980028530666,
+          0.00267379679144385,
+          0.5978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "hair/right_rear_45",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.6021398002853068,
+          0.00267379679144385,
+          0.7978601997146932,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "hair/back",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.8021398002853066,
+          0.00267379679144385,
+          0.9978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "hair/left_rear_45",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.0021398002853067048,
+          0.25267379679144386,
+          0.1978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "hair/left",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.20213980028530668,
+          0.25267379679144386,
+          0.3978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "hair/left_45",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.40213980028530666,
+          0.25267379679144386,
+          0.5978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "hair/top",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.6021398002853068,
+          0.25267379679144386,
+          0.7978601997146932,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "hair/bottom",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.8021398002853066,
+          0.25267379679144386,
+          0.9978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "hair/fringe",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.0021398002853067048,
+          0.5026737967914439,
+          0.1978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/side_left",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.20213980028530668,
+          0.5026737967914439,
+          0.3978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/side_right",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.40213980028530666,
+          0.5026737967914439,
+          0.5978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/rear_base",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.6021398002853068,
+          0.5026737967914439,
+          0.7978601997146932,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/nape",
+        "source": "review/shion/hair_02.webp",
+        "box": [
+          0.8021398002853066,
+          0.5026737967914439,
+          0.9978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.001953125,
+          0.0029296875,
+          0.18619791666666666,
+          0.271484375
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.19010416666666666,
+          0.0029296875,
+          0.361328125,
+          0.271484375
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.365234375,
+          0.0029296875,
+          0.5221354166666666,
+          0.271484375
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.5260416666666666,
+          0.0029296875,
+          0.6809895833333334,
+          0.271484375
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.6848958333333334,
+          0.0029296875,
+          0.8385416666666666,
+          0.271484375
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.8424479166666666,
+          0.0029296875,
+          0.998046875,
+          0.271484375
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.001953125,
+          0.27734375,
+          0.18619791666666666,
+          0.517578125
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.19010416666666666,
+          0.27734375,
+          0.361328125,
+          0.517578125
+        ]
+      },
+      {
+        "slot": "assy/exploded_face",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.365234375,
+          0.27734375,
+          0.5221354166666666,
+          0.517578125
+        ]
+      },
+      {
+        "slot": "assy/exploded_hair",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.5260416666666666,
+          0.27734375,
+          0.701171875,
+          0.517578125
+        ]
+      },
+      {
+        "slot": "assy/hairline_attach",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.705078125,
+          0.27734375,
+          0.8424479166666666,
+          0.517578125
+        ]
+      },
+      {
+        "slot": "assy/ear_nape_attach",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.8463541666666666,
+          0.27734375,
+          0.998046875,
+          0.517578125
+        ]
+      },
+      {
+        "slot": "assy/oral_teeth",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.001953125,
+          0.5234375,
+          0.18619791666666666,
+          0.7412109375
+        ]
+      },
+      {
+        "slot": "assy/eye_lid_attach",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.19010416666666666,
+          0.5234375,
+          0.361328125,
+          0.7412109375
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.365234375,
+          0.5234375,
+          0.5221354166666666,
+          0.7412109375
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.5260416666666666,
+          0.5234375,
+          0.6809895833333334,
+          0.7412109375
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.6848958333333334,
+          0.5234375,
+          0.8391927083333334,
+          0.7412109375
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.8430989583333334,
+          0.5234375,
+          0.998046875,
+          0.7412109375
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.001953125,
+          0.7470703125,
+          0.17578125,
+          0.9970703125
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.1796875,
+          0.7470703125,
+          0.361328125,
+          0.9970703125
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.365234375,
+          0.7470703125,
+          0.5221354166666666,
+          0.9970703125
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.5260416666666666,
+          0.7470703125,
+          0.6809895833333334,
+          0.9970703125
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.6848958333333334,
+          0.7470703125,
+          0.8391927083333334,
+          0.9970703125
+        ]
+      },
+      {
+        "slot": "assy/blink",
+        "source": "review/shion/assy_01.webp",
+        "box": [
+          0.8430989583333334,
+          0.7470703125,
+          0.998046875,
+          0.9970703125
+        ]
+      }
+    ],
+    "commander-female": [
+      {
+        "slot": "bald/front",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.0024057738572574178,
+          0.0023790642347343376,
+          0.24759422614274257,
+          0.24762093576526567
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.25240577385725743,
+          0.0023790642347343376,
+          0.49759422614274257,
+          0.24762093576526567
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.5024057738572574,
+          0.0023790642347343376,
+          0.7475942261427426,
+          0.24762093576526567
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.7524057738572574,
+          0.0023790642347343376,
+          0.9975942261427426,
+          0.24762093576526567
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.0024057738572574178,
+          0.25237906423473433,
+          0.24759422614274257,
+          0.49762093576526567
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.25240577385725743,
+          0.25237906423473433,
+          0.49759422614274257,
+          0.49762093576526567
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.5024057738572574,
+          0.25237906423473433,
+          0.7475942261427426,
+          0.49762093576526567
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.7524057738572574,
+          0.25237906423473433,
+          0.9975942261427426,
+          0.49762093576526567
+        ]
+      },
+      {
+        "slot": "bald/eyes_open",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.0024057738572574178,
+          0.5023790642347343,
+          0.24759422614274257,
+          0.7476209357652657
+        ]
+      },
+      {
+        "slot": "bald/eyes_closed",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.25240577385725743,
+          0.5023790642347343,
+          0.49759422614274257,
+          0.7476209357652657
+        ]
+      },
+      {
+        "slot": "bald/nose_front",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.5024057738572574,
+          0.5023790642347343,
+          0.7475942261427426,
+          0.7476209357652657
+        ]
+      },
+      {
+        "slot": "bald/nose_side",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.7524057738572574,
+          0.5023790642347343,
+          0.9975942261427426,
+          0.7476209357652657
+        ]
+      },
+      {
+        "slot": "bald/lips_closed",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.0024057738572574178,
+          0.7523790642347343,
+          0.24759422614274257,
+          0.9976209357652657
+        ]
+      },
+      {
+        "slot": "bald/lips_open",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.25240577385725743,
+          0.7523790642347343,
+          0.49759422614274257,
+          0.9976209357652657
+        ]
+      },
+      {
+        "slot": "bald/ear_left",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.5024057738572574,
+          0.7523790642347343,
+          0.7475942261427426,
+          0.9976209357652657
+        ]
+      },
+      {
+        "slot": "bald/ear_right",
+        "source": "review/commander-female/bald_01.webp",
+        "box": [
+          0.7524057738572574,
+          0.7523790642347343,
+          0.9975942261427426,
+          0.9976209357652657
+        ]
+      }
+    ],
+    "iris": [
+      {
+        "slot": "assy/front",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.0021398002853067048,
+          0.00267379679144385,
+          0.1978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.20213980028530668,
+          0.00267379679144385,
+          0.3978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.40213980028530666,
+          0.00267379679144385,
+          0.5978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.8021398002853066,
+          0.00267379679144385,
+          0.9978601997146933,
+          0.24732620320855614
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.20213980028530668,
+          0.25267379679144386,
+          0.3978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.40213980028530666,
+          0.25267379679144386,
+          0.5978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.6021398002853068,
+          0.25267379679144386,
+          0.7978601997146932,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.8021398002853066,
+          0.25267379679144386,
+          0.9978601997146933,
+          0.49732620320855614
+        ]
+      },
+      {
+        "slot": "hair/fringe",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.0021398002853067048,
+          0.5026737967914439,
+          0.1978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/side_left",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.20213980028530668,
+          0.5026737967914439,
+          0.3978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/side_right",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.40213980028530666,
+          0.5026737967914439,
+          0.5978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/rear_base",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.6021398002853068,
+          0.5026737967914439,
+          0.7978601997146932,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/nape",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.8021398002853066,
+          0.5026737967914439,
+          0.9978601997146933,
+          0.7473262032085561
+        ]
+      },
+      {
+        "slot": "hair/braid",
+        "source": "review/iris/hair_hood_assy_01.webp",
+        "box": [
+          0.0021398002853067048,
+          0.7526737967914439,
+          0.1978601997146933,
+          0.9973262032085561
+        ]
+      }
+    ],
+    "edo": [
+      {
+        "slot": "bald/front",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.0810546875,
+          0.10546875,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.109375,
+          0.0810546875,
+          0.20768229166666666,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.21158854166666666,
+          0.0810546875,
+          0.3098958333333333,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.3138020833333333,
+          0.0810546875,
+          0.412109375,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.416015625,
+          0.0810546875,
+          0.5143229166666666,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.5182291666666666,
+          0.0810546875,
+          0.6165364583333334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.6263020833333334,
+          0.0810546875,
+          0.7156575520833334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.7195638020833334,
+          0.0810546875,
+          0.8089192708333334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.08382161458333333,
+          0.3046875,
+          0.15657552083333334,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.16048177083333334,
+          0.3046875,
+          0.23323567708333334,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.23714192708333334,
+          0.3046875,
+          0.3098958333333333,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.3138020833333333,
+          0.3046875,
+          0.3865559895833333,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.6884765625,
+          0.30859375,
+          0.7467447916666666,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.7506510416666666,
+          0.30859375,
+          0.8089192708333334,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.8128255208333334,
+          0.30859375,
+          0.87109375,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.875,
+          0.30859375,
+          0.9332682291666666,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.9371744791666666,
+          0.30859375,
+          0.9954427083333334,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.767578125,
+          0.07740885416666667,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.08131510416666667,
+          0.767578125,
+          0.15156250000000002,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.15546875000000002,
+          0.767578125,
+          0.22571614583333333,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.30377604166666666,
+          0.767578125,
+          0.3740234375,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.45208333333333334,
+          0.767578125,
+          0.5223307291666667,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.5262369791666667,
+          0.767578125,
+          0.5964843750000001,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.6003906250000001,
+          0.767578125,
+          0.6706380208333332,
+          0.943359375
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/edo/integrated_01.webp",
+        "box": [
+          0.6745442708333332,
+          0.767578125,
+          0.7447916666666666,
+          0.943359375
+        ]
+      }
+    ],
+    "elne": [
+      {
+        "slot": "bald/front",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.0810546875,
+          0.10785590277777778,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.11176215277777778,
+          0.0810546875,
+          0.2124565972222222,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.2163628472222222,
+          0.0810546875,
+          0.3170572916666667,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.3209635416666667,
+          0.0810546875,
+          0.4216579861111111,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.4255642361111111,
+          0.0810546875,
+          0.5262586805555556,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.5301649305555556,
+          0.0810546875,
+          0.630859375,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.6399739583333334,
+          0.0810546875,
+          0.7259114583333334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.7298177083333334,
+          0.0810546875,
+          0.8157552083333334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.08561197916666667,
+          0.3046875,
+          0.16015625,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.1640625,
+          0.3046875,
+          0.23860677083333334,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.24251302083333334,
+          0.3046875,
+          0.3170572916666667,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.3209635416666667,
+          0.3046875,
+          0.3955078125,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.6998697916666666,
+          0.30859375,
+          0.755859375,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.759765625,
+          0.30859375,
+          0.8157552083333334,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.8196614583333334,
+          0.30859375,
+          0.8756510416666666,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.8795572916666666,
+          0.30859375,
+          0.935546875,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.939453125,
+          0.30859375,
+          0.9954427083333334,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.76953125,
+          0.10247395833333334,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.10638020833333334,
+          0.76953125,
+          0.20169270833333333,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.20559895833333333,
+          0.76953125,
+          0.3009114583333333,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.40403645833333335,
+          0.76953125,
+          0.4993489583333333,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.6024739583333333,
+          0.76953125,
+          0.6977864583333333,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.7016927083333333,
+          0.76953125,
+          0.7970052083333333,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.8009114583333333,
+          0.76953125,
+          0.8962239583333332,
+          0.95703125
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/elne/integrated_01.webp",
+        "box": [
+          0.9001302083333332,
+          0.76953125,
+          0.9954427083333334,
+          0.95703125
+        ]
+      }
+    ],
+    "fio": [
+      {
+        "slot": "bald/front",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.0810546875,
+          0.10785590277777778,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.11176215277777778,
+          0.0810546875,
+          0.2124565972222222,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.2163628472222222,
+          0.0810546875,
+          0.3170572916666667,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.3209635416666667,
+          0.0810546875,
+          0.4216579861111111,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.4255642361111111,
+          0.0810546875,
+          0.5262586805555556,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.5301649305555556,
+          0.0810546875,
+          0.630859375,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.6399739583333334,
+          0.0810546875,
+          0.7259114583333334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.7298177083333334,
+          0.0810546875,
+          0.8157552083333334,
+          0.2607421875
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.08561197916666667,
+          0.3046875,
+          0.16015625,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.1640625,
+          0.3046875,
+          0.23860677083333334,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.24251302083333334,
+          0.3046875,
+          0.3170572916666667,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.3209635416666667,
+          0.3046875,
+          0.3955078125,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.6998697916666666,
+          0.30859375,
+          0.755859375,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.759765625,
+          0.30859375,
+          0.8157552083333334,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.8196614583333334,
+          0.30859375,
+          0.8756510416666666,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.8795572916666666,
+          0.30859375,
+          0.935546875,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.939453125,
+          0.30859375,
+          0.9954427083333334,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.5208333333333334,
+          0.5546875,
+          0.5966796875,
+          0.7099609375
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.6005859375,
+          0.5546875,
+          0.6764322916666666,
+          0.7099609375
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.6803385416666666,
+          0.5546875,
+          0.7561848958333334,
+          0.7099609375
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.7600911458333334,
+          0.5546875,
+          0.8359375,
+          0.7099609375
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.83984375,
+          0.5546875,
+          0.9156901041666666,
+          0.7099609375
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.9195963541666666,
+          0.5546875,
+          0.9954427083333334,
+          0.7099609375
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.7861328125,
+          0.08463541666666667,
+          0.9853515625
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/fio/integrated_01.webp",
+        "box": [
+          0.08854166666666667,
+          0.7861328125,
+          0.166015625,
+          0.9853515625
+        ]
+      }
+    ],
+    "grad": [
+      {
+        "slot": "bald/front",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.0810546875,
+          0.07083333333333333,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.07473958333333333,
+          0.0810546875,
+          0.13841145833333332,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.14231770833333332,
+          0.0810546875,
+          0.2059895833333333,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.2774739583333333,
+          0.0810546875,
+          0.3411458333333333,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.4126302083333333,
+          0.0810546875,
+          0.47630208333333335,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.48020833333333335,
+          0.0810546875,
+          0.5438802083333333,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.5477864583333333,
+          0.0810546875,
+          0.6114583333333333,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.6153645833333333,
+          0.0810546875,
+          0.6790364583333334,
+          0.2294921875
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.7685546875,
+          0.06764322916666667,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.07154947916666667,
+          0.7685546875,
+          0.13203125000000002,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.13593750000000002,
+          0.7685546875,
+          0.19641927083333333,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.26471354166666666,
+          0.7685546875,
+          0.3251953125,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.39348958333333334,
+          0.7685546875,
+          0.4539713541666666,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.4578776041666666,
+          0.7685546875,
+          0.5183593750000001,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.5222656250000001,
+          0.7685546875,
+          0.5827473958333333,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.5866536458333333,
+          0.7685546875,
+          0.6471354166666666,
+          0.947265625
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.07141927083333334,
+          0.306640625,
+          0.13177083333333334,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.13567708333333334,
+          0.306640625,
+          0.19602864583333335,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.19993489583333335,
+          0.306640625,
+          0.26028645833333336,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.26419270833333336,
+          0.306640625,
+          0.3245442708333333,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/blink",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.5854817708333333,
+          0.306640625,
+          0.6458333333333334,
+          0.4775390625
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.7123480902777778,
+          0.30859375,
+          0.7658420138888888,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.7697482638888888,
+          0.30859375,
+          0.8232421875,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.8271484375,
+          0.30859375,
+          0.8806423611111112,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.8845486111111112,
+          0.30859375,
+          0.9380425347222222,
+          0.3671875
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/grad/integrated_01.webp",
+        "box": [
+          0.9419487847222222,
+          0.30859375,
+          0.9954427083333334,
+          0.3671875
+        ]
+      }
+    ],
+    "altea": [
+      {
+        "slot": "bald/front",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.23111979166666666,
+          0.2412109375,
+          0.3040364583333333,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.3079427083333333,
+          0.2412109375,
+          0.380859375,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.384765625,
+          0.2412109375,
+          0.4576822916666667,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.5384114583333334,
+          0.2412109375,
+          0.611328125,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.6920572916666666,
+          0.2412109375,
+          0.7649739583333334,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.7688802083333334,
+          0.2412109375,
+          0.841796875,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.845703125,
+          0.2412109375,
+          0.9186197916666666,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.9225260416666666,
+          0.2412109375,
+          0.9954427083333334,
+          0.3427734375
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.23111979166666666,
+          0.0751953125,
+          0.3040364583333333,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.3079427083333333,
+          0.0751953125,
+          0.380859375,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.384765625,
+          0.0751953125,
+          0.4576822916666667,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.5384114583333334,
+          0.0751953125,
+          0.611328125,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.6920572916666666,
+          0.0751953125,
+          0.7649739583333334,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.7688802083333334,
+          0.0751953125,
+          0.841796875,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.845703125,
+          0.0751953125,
+          0.9186197916666666,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.9225260416666666,
+          0.0751953125,
+          0.9954427083333334,
+          0.177734375
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.06879340277777778,
+          0.40625,
+          0.12651909722222224,
+          0.51953125
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.19205729166666666,
+          0.40625,
+          0.24978298611111113,
+          0.51953125
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.2536892361111111,
+          0.40625,
+          0.3114149305555555,
+          0.51953125
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.3153211805555555,
+          0.40625,
+          0.373046875,
+          0.51953125
+        ]
+      },
+      {
+        "slot": "assy/blink",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.6234809027777778,
+          0.40625,
+          0.6812065972222222,
+          0.51953125
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.7958984375,
+          0.4091796875,
+          0.8326822916666666,
+          0.4521484375
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.8365885416666666,
+          0.4091796875,
+          0.8733723958333334,
+          0.4521484375
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.8772786458333334,
+          0.4091796875,
+          0.9140625,
+          0.4521484375
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.91796875,
+          0.4091796875,
+          0.9547526041666666,
+          0.4521484375
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.9586588541666666,
+          0.4091796875,
+          0.9954427083333334,
+          0.4521484375
+        ]
+      },
+      {
+        "slot": "hair/fringe",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.007161458333333333,
+          0.580078125,
+          0.06526692708333333,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/side_left",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.3172200520833333,
+          0.580078125,
+          0.3753255208333333,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/side_right",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.3792317708333333,
+          0.580078125,
+          0.4373372395833333,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/rear_base",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.5652669270833334,
+          0.580078125,
+          0.6233723958333334,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/braid",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.6272786458333334,
+          0.580078125,
+          0.6853841145833334,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/bun",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.7513020833333334,
+          0.580078125,
+          0.8094075520833334,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/nape",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.8133138020833334,
+          0.580078125,
+          0.8714192708333334,
+          0.6708984375
+        ]
+      },
+      {
+        "slot": "hair/clasp",
+        "source": "review/altea/integrated_02.webp",
+        "box": [
+          0.8753255208333334,
+          0.580078125,
+          0.9334309895833334,
+          0.6708984375
+        ]
+      }
+    ],
+    "lucia": [
+      {
+        "slot": "bald/front",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.16080729166666666,
+          0.0869140625,
+          0.240625,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/right_45",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.24453125,
+          0.0869140625,
+          0.3243489583333333,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/right_profile",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.3282552083333333,
+          0.0869140625,
+          0.4080729166666666,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/back",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.49570312499999997,
+          0.0869140625,
+          0.5755208333333334,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/left_profile",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.6631510416666667,
+          0.0869140625,
+          0.7429687500000001,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/left_45",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.7468750000000001,
+          0.0869140625,
+          0.8266927083333333,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/top",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.8305989583333333,
+          0.0869140625,
+          0.9104166666666668,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "bald/bottom",
+        "source": "review/lucia/bald_01.webp",
+        "box": [
+          0.9143229166666668,
+          0.0869140625,
+          0.994140625,
+          0.25390625
+        ]
+      },
+      {
+        "slot": "assy/front",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.18684895833333334,
+          0.0771484375,
+          0.26419270833333336,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/right_45",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.26809895833333336,
+          0.0771484375,
+          0.34544270833333335,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/right",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.34934895833333335,
+          0.0771484375,
+          0.42669270833333334,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/back",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.5118489583333333,
+          0.0771484375,
+          0.5891927083333334,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/left",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.6743489583333333,
+          0.0771484375,
+          0.7516927083333332,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/left_45",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.7555989583333332,
+          0.0771484375,
+          0.8329427083333334,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/top",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.8368489583333334,
+          0.0771484375,
+          0.9141927083333333,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/bottom",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.9180989583333333,
+          0.0771484375,
+          0.9954427083333334,
+          0.193359375
+        ]
+      },
+      {
+        "slot": "assy/joy",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.23686079545454544,
+          0.2587890625,
+          0.28296638257575757,
+          0.34765625
+        ]
+      },
+      {
+        "slot": "assy/surprise",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.3868963068181818,
+          0.2587890625,
+          0.43300189393939387,
+          0.34765625
+        ]
+      },
+      {
+        "slot": "assy/anger",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.48691998106060613,
+          0.2587890625,
+          0.5330255681818182,
+          0.34765625
+        ]
+      },
+      {
+        "slot": "assy/sad",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.5369318181818182,
+          0.2587890625,
+          0.5830374053030303,
+          0.34765625
+        ]
+      },
+      {
+        "slot": "assy/viseme_A",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.7872178819444445,
+          0.259765625,
+          0.8257378472222222,
+          0.294921875
+        ]
+      },
+      {
+        "slot": "assy/viseme_I",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.8296440972222222,
+          0.259765625,
+          0.8681640625,
+          0.294921875
+        ]
+      },
+      {
+        "slot": "assy/viseme_U",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.8720703125,
+          0.259765625,
+          0.9105902777777778,
+          0.294921875
+        ]
+      },
+      {
+        "slot": "assy/viseme_E",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.9144965277777778,
+          0.259765625,
+          0.9530164930555555,
+          0.294921875
+        ]
+      },
+      {
+        "slot": "assy/viseme_O",
+        "source": "review/lucia/assy_01.webp",
+        "box": [
+          0.9569227430555555,
+          0.259765625,
+          0.9954427083333334,
+          0.294921875
+        ]
+      },
+      {
+        "slot": "hair/front",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.154296875,
+          0.3056640625,
+          0.20878906249999998,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/right_45",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.21269531249999998,
+          0.3056640625,
+          0.26718749999999997,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/right",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.27109374999999997,
+          0.3056640625,
+          0.32558593750000003,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/right_rear_45",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.32949218750000003,
+          0.3056640625,
+          0.383984375,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/back",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.387890625,
+          0.3056640625,
+          0.4423828125,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/left_rear_45",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.4462890625,
+          0.3056640625,
+          0.5007812500000001,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/left",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.5046875000000001,
+          0.3056640625,
+          0.5591796875,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/left_45",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.5630859375,
+          0.3056640625,
+          0.617578125,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/top",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.621484375,
+          0.3056640625,
+          0.6759765624999999,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/bottom",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.6798828124999999,
+          0.3056640625,
+          0.734375,
+          0.4228515625
+        ]
+      },
+      {
+        "slot": "hair/fringe",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.007161458333333333,
+          0.5009765625,
+          0.059488932291666664,
+          0.59765625
+        ]
+      },
+      {
+        "slot": "hair/side_left",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.288330078125,
+          0.5009765625,
+          0.3406575520833333,
+          0.59765625
+        ]
+      },
+      {
+        "slot": "hair/side_right",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.3445638020833333,
+          0.5009765625,
+          0.3968912760416667,
+          0.59765625
+        ]
+      },
+      {
+        "slot": "hair/rear_base",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.06339518229166667,
+          0.623046875,
+          0.11572265625,
+          0.720703125
+        ]
+      },
+      {
+        "slot": "hair/braid",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.11962890625,
+          0.623046875,
+          0.17195638020833334,
+          0.720703125
+        ]
+      },
+      {
+        "slot": "hair/bun",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.23209635416666666,
+          0.623046875,
+          0.284423828125,
+          0.720703125
+        ]
+      },
+      {
+        "slot": "hair/nape",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.288330078125,
+          0.623046875,
+          0.3406575520833333,
+          0.720703125
+        ]
+      },
+      {
+        "slot": "hair/ribbon",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.3445638020833333,
+          0.623046875,
+          0.3968912760416667,
+          0.720703125
+        ]
+      },
+      {
+        "slot": "hair/clasp",
+        "source": "review/lucia/hair_01.webp",
+        "box": [
+          0.4007975260416667,
+          0.623046875,
+          0.453125,
+          0.720703125
+        ]
+      }
+    ]
+  }
+}
