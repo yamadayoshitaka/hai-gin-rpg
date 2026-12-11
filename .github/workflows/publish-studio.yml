@@ -104,6 +104,8 @@ jobs:
             sleep 5
           done
           exit 1
+      # Recovery 2026-12-11: v7.10.14 QA passed, but Pages syncing_files timed out.
+      # Preserve the verified game baseline; publish from a fresh commit ID.
       # Pages deployment IDs are commit-based. After cancellation, use a fresh commit
       # rather than retrying the same canceled deployment ID.
       - name: Deploy studio delta only (no game build)
