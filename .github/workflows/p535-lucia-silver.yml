@@ -1,0 +1,39 @@
+name: P535 Lucia silver hair color correction
+on:
+  workflow_dispatch:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p535-lucia-silver.yml'
+      - 'tools/face-reconstruction/p535_silver_hair.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  correct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy==1.26.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: p528-head-hair-motion-glb
+          path: work/p535-source
+          github-token: ${{ github.token }}
+          run-id: '48553767277'
+      - name: Correct only confirmed hair color, preserve original rig and geometry
+        run: |
+          set -euo pipefail
+          src="$(find work/p535-source -name lucia_P528_head_hair_motion.glb -type f -print -quit)"
+          test -n "$src"
+          python tools/face-reconstruction/p535_silver_hair.py "$src" work/p535
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p535-lucia-silver-hair-review
+          path: work/p535/
+          if-no-files-found: error
+          retention-days: 3

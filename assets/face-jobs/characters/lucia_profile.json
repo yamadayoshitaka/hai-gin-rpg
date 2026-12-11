@@ -7,10 +7,16 @@
     "git_blob": "68fe790ac72812facafec22bed7e04a1f5888568"
   },
   "appearance_rules": [
-    "既存本人原画の顔・目・髪色を維持",
+    "既存本人原画の顔・目を維持。髪は銀灰色（冷色寄り）、金髪化禁止。リボン・金属装飾は元の色を保持。",
     "既存髪型の後頭部・編み込み・お団子・前髪・装飾を再現",
     "左右耳と生え際を独立資料化"
   ],
   "reference_policy": "本人原画最優先。未確認の特徴は勝手に決定しない。原画未登録なら生成停止。",
-  "optional_parts": "原画で判定。非適用は明示し、架空の装飾を追加しない。"
+  "optional_parts": "原画で判定。非適用は明示し、架空の装飾を追加しない。",
+  "hair_color": {
+    "family": "silver_gray",
+    "prohibit": "golden_blonde",
+    "source": "user correction and registered identity source",
+    "scope": "hair only"
+  }
 }
