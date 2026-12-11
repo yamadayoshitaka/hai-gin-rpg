@@ -1,0 +1,58 @@
+name: P531 Ten character original registration
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p531-ten-character-intake.yml'
+      - 'tools/face-reconstruction/p531_multi_intake.py'
+      - 'assets/face-jobs/priority-ten.json'
+  workflow_dispatch:
+    inputs:
+      characters:
+        description: Comma-separated registered character IDs (maximum 10)
+        type: string
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: p531-source-registry
+  cancel-in-progress: false
+jobs:
+  registration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHARACTERS: ${{ inputs.characters || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Verify sources, initialize per-character registries and request missing material
+        run: |
+          python -m py_compile tools/face-reconstruction/p531_multi_intake.py
+          python tools/face-reconstruction/p531_multi_intake.py --characters "$CHARACTERS" --out work/p531
+      - name: Persist only new original registries to isolated branch
+        if: github.ref == 'refs/heads/garan-face-batch-p529'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          for row in json.loads(Path('work/p531/batch_status.json').read_text())['results']:
+              p=row.get('registry_path')
+              if p: subprocess.run(['git','add','--',p],check=True)
+          PY
+          if ! git diff --cached --quiet; then
+            git commit -m 'P531: persist character original registries'
+            git push origin HEAD:garan-face-batch-p529
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p531-ten-character-original-registration
+          path: work/p531/
+          retention-days: 14
+          if-no-files-found: error

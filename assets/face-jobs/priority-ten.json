@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "selection": "face-priority-ten",
+  "characters": [
+    {
+      "id": "garan",
+      "name": "ガラン",
+      "source": "assets/face-jobs/garan/source.webp",
+      "git_blob": "bec7fae693f52e072e085014aa170ff701d3b4ec"
+    },
+    {
+      "id": "shion",
+      "name": "シオン",
+      "source": "assets/face-jobs/shion/source.webp",
+      "git_blob": "a0f19613ee9d8e7d332cf15f03a99d3327f40439"
+    },
+    {
+      "id": "commander-male",
+      "name": "男主人公",
+      "source": null,
+      "git_blob": null,
+      "candidate": "assets/story-commander-portraits-v0.9.webp",
+      "candidate_blob": "bedf16c8929122040f36a1b03ea9af26ce5d6281"
+    },
+    {
+      "id": "commander-female",
+      "name": "女主人公",
+      "source": "assets/face-jobs/commander-female/source.webp",
+      "git_blob": "c121413476ce285c646081e576931bf812a6cc01"
+    },
+    {
+      "id": "iris",
+      "name": "イリス",
+      "source": "assets/face-jobs/iris/source.webp",
+      "git_blob": "48aba1f03d53e2bb039192163fdf4f7089600df1",
+      "legacy": "assets/face-jobs/iris/P285_iris_materials.zip"
+    },
+    {
+      "id": "altea",
+      "name": "アルテア",
+      "source": "assets/face-jobs/altea/source.webp",
+      "git_blob": "6e9785cce48b8c84eb07f840f2473017578ad71a"
+    },
+    {
+      "id": "edo",
+      "name": "エド",
+      "source": "assets/face-jobs/edo/source.webp",
+      "git_blob": "bdca545f6acf773c4fcd178c3c12a4c575cd86c0"
+    },
+    {
+      "id": "elne",
+      "name": "エルネ",
+      "source": "assets/face-jobs/elne/source.webp",
+      "git_blob": "069e913e77f6abb02560eb3b2399d6ffbfc89a0e"
+    },
+    {
+      "id": "fio",
+      "name": "フィオ",
+      "source": "assets/face-jobs/fio/source.webp",
+      "git_blob": "e182ab872634b6f742eaf3e42c54c1d6db16e1ab"
+    },
+    {
+      "id": "grad",
+      "name": "グラド",
+      "source": "assets/face-jobs/grad/source.webp",
+      "git_blob": "d6836a4078b65b36dd66eb79a4ae1d49e8c4a800"
+    }
+  ],
+  "protected": [
+    "lucia"
+  ],
+  "preserve_existing_models": true,
+  "paid_api_calls": 0
+}

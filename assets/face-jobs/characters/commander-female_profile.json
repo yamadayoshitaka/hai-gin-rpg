@@ -2,10 +2,14 @@
   "schema": 1,
   "id": "commander-female",
   "name_ja": "女主人公",
-  "identity_source": null,
+  "identity_source": {
+    "path": "assets/face-jobs/commander-female/source.webp",
+    "git_blob": "c121413476ce285c646081e576931bf812a6cc01"
+  },
   "appearance_rules": [
     "P245承認済み資産を変更しない"
   ],
   "reference_policy": "本人原画最優先。未確認の特徴は勝手に決定しない。原画未登録なら生成停止。",
-  "optional_parts": "原画で判定。非適用は明示し、架空の装飾を追加しない。"
+  "optional_parts": "原画で判定。非適用は明示し、架空の装飾を追加しない。",
+  "identity_review_required": true
 }
