@@ -26,6 +26,8 @@ on:
       - 'assets/character-review/**'
       - 'assets/arena-ground/**'
       - 'scripts/publish-studio-delta.py'
+      - 'qa/swordsman-arena-v64.cjs'
+      - 'qa/body-action-studio-smoke.cjs'
       - '.github/workflows/publish-studio.yml'
   workflow_dispatch:
 permissions:
