@@ -1,0 +1,2478 @@
+{
+  "character": "edo",
+  "source_exists": true,
+  "slots": {
+    "hair/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/front.png",
+          "sha256": "5dbb6dfbbdde9b09f35fd9ba869c03350c0fab4c3fbdf3e2a6972c998e47efed"
+        },
+        "source_sha256": "5dbb6dfbbdde9b09f35fd9ba869c03350c0fab4c3fbdf3e2a6972c998e47efed",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "5dbb6dfbbdde9b09f35fd9ba869c03350c0fab4c3fbdf3e2a6972c998e47efed"
+      }
+    ],
+    "hair/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+          "sha256": "6af6c06a39e913ffcb6d5ba3867c43024bfc2bcb66cf4029ee8e61f420ec087a"
+        },
+        "source_sha256": "6af6c06a39e913ffcb6d5ba3867c43024bfc2bcb66cf4029ee8e61f420ec087a",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "6af6c06a39e913ffcb6d5ba3867c43024bfc2bcb66cf4029ee8e61f420ec087a"
+      }
+    ],
+    "hair/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right.png",
+          "sha256": "dda21b7a7df17de65e38602c90effe6d1b3d932a92ad6629ccbf9d817dfaf8e3"
+        },
+        "source_sha256": "dda21b7a7df17de65e38602c90effe6d1b3d932a92ad6629ccbf9d817dfaf8e3",
+        "native_size": [
+          244,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "dda21b7a7df17de65e38602c90effe6d1b3d932a92ad6629ccbf9d817dfaf8e3"
+      }
+    ],
+    "hair/right_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+          "sha256": "c629af8ec2d1cc8ac271d729e6d4665e58ac6c73520e89398831b71fad861a13"
+        },
+        "source_sha256": "c629af8ec2d1cc8ac271d729e6d4665e58ac6c73520e89398831b71fad861a13",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "c629af8ec2d1cc8ac271d729e6d4665e58ac6c73520e89398831b71fad861a13"
+      }
+    ],
+    "hair/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/back.png",
+          "sha256": "c9b2c96a38ec0fae5255d1a09c09944d8de29d5a49c509b1f3e596fd6a9e17c0"
+        },
+        "source_sha256": "c9b2c96a38ec0fae5255d1a09c09944d8de29d5a49c509b1f3e596fd6a9e17c0",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "c9b2c96a38ec0fae5255d1a09c09944d8de29d5a49c509b1f3e596fd6a9e17c0"
+      }
+    ],
+    "hair/left_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+          "sha256": "f9ab2579903dc6eba6d4abe06ebeacec8986a7b73b20c6a75a93fc69b3e88c33"
+        },
+        "source_sha256": "f9ab2579903dc6eba6d4abe06ebeacec8986a7b73b20c6a75a93fc69b3e88c33",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "f9ab2579903dc6eba6d4abe06ebeacec8986a7b73b20c6a75a93fc69b3e88c33"
+      }
+    ],
+    "hair/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left.png",
+          "sha256": "974763e31718ee07ee773dd2dc4e4dea62859a94db0e674956aae4952db3f325"
+        },
+        "source_sha256": "974763e31718ee07ee773dd2dc4e4dea62859a94db0e674956aae4952db3f325",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "974763e31718ee07ee773dd2dc4e4dea62859a94db0e674956aae4952db3f325"
+      }
+    ],
+    "hair/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+          "sha256": "34863e002d6210f4151fc04173ef2065036233361bd34ab94e01f7f2ab1ffa0a"
+        },
+        "source_sha256": "34863e002d6210f4151fc04173ef2065036233361bd34ab94e01f7f2ab1ffa0a",
+        "native_size": [
+          244,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "34863e002d6210f4151fc04173ef2065036233361bd34ab94e01f7f2ab1ffa0a"
+      }
+    ],
+    "hair/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/top.png",
+          "sha256": "ac7f883622e54c2c0cb393d2b270aa6cb5389c3da503a046123a4836510a5d78"
+        },
+        "source_sha256": "ac7f883622e54c2c0cb393d2b270aa6cb5389c3da503a046123a4836510a5d78",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "ac7f883622e54c2c0cb393d2b270aa6cb5389c3da503a046123a4836510a5d78"
+      }
+    ],
+    "hair/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+          "sha256": "8ead3391ad1825507633418fe3f1a03cb494add6fccde5038162531679a2ec8c"
+        },
+        "source_sha256": "8ead3391ad1825507633418fe3f1a03cb494add6fccde5038162531679a2ec8c",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "8ead3391ad1825507633418fe3f1a03cb494add6fccde5038162531679a2ec8c"
+      }
+    ],
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+          "sha256": "81737c640d840b04beee6310415b65d58956688fa394a1f17e90583977d0ded8"
+        },
+        "source_sha256": "81737c640d840b04beee6310415b65d58956688fa394a1f17e90583977d0ded8",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "81737c640d840b04beee6310415b65d58956688fa394a1f17e90583977d0ded8"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+          "sha256": "3852675b6ac440ddc73dfbc4daee4dd8f220eabbeeee9c91653ef75bd78563c1"
+        },
+        "source_sha256": "3852675b6ac440ddc73dfbc4daee4dd8f220eabbeeee9c91653ef75bd78563c1",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "3852675b6ac440ddc73dfbc4daee4dd8f220eabbeeee9c91653ef75bd78563c1"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+          "sha256": "4ec82ec45a0c87a3b132118a7ba7ef88ca2fef98b7e340a472a9ca8339cd3dcc"
+        },
+        "source_sha256": "4ec82ec45a0c87a3b132118a7ba7ef88ca2fef98b7e340a472a9ca8339cd3dcc",
+        "native_size": [
+          244,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "4ec82ec45a0c87a3b132118a7ba7ef88ca2fef98b7e340a472a9ca8339cd3dcc"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+          "sha256": "8de108267133f0d2cb4025cef23f04b6da9e4fd69c6a00988c42771e4f3e5abd"
+        },
+        "source_sha256": "8de108267133f0d2cb4025cef23f04b6da9e4fd69c6a00988c42771e4f3e5abd",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "8de108267133f0d2cb4025cef23f04b6da9e4fd69c6a00988c42771e4f3e5abd"
+      }
+    ],
+    "hair/nape": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/nape.png",
+          "sha256": "ed7ad608b601b603c938abda1d51a8216768720db2cd2a03b76f127b1af0beb0"
+        },
+        "source_sha256": "ed7ad608b601b603c938abda1d51a8216768720db2cd2a03b76f127b1af0beb0",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "ed7ad608b601b603c938abda1d51a8216768720db2cd2a03b76f127b1af0beb0"
+      }
+    ],
+    "hair/clasp": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+          "sha256": "81ab65a7ae8789e2946fd6c6e3b5758989433253caaab52757a05c1303c9f111"
+        },
+        "source_sha256": "81ab65a7ae8789e2946fd6c6e3b5758989433253caaab52757a05c1303c9f111",
+        "native_size": [
+          244,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "81ab65a7ae8789e2946fd6c6e3b5758989433253caaab52757a05c1303c9f111"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/roots.png",
+          "sha256": "55552e248b4b5128921b4afc55c7d67b53e39f0df669ad6542ec6fef5e68a6c9"
+        },
+        "source_sha256": "55552e248b4b5128921b4afc55c7d67b53e39f0df669ad6542ec6fef5e68a6c9",
+        "native_size": [
+          243,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "55552e248b4b5128921b4afc55c7d67b53e39f0df669ad6542ec6fef5e68a6c9"
+      }
+    ],
+    "assy/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/front.png",
+          "sha256": "eb63a953541bc6097ff5c0b679d49306d66104e9b6ac779124b9c9a5dc37aa2b"
+        },
+        "source_sha256": "eb63a953541bc6097ff5c0b679d49306d66104e9b6ac779124b9c9a5dc37aa2b",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "eb63a953541bc6097ff5c0b679d49306d66104e9b6ac779124b9c9a5dc37aa2b"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            11,
+            786,
+            119,
+            966
+          ]
+        },
+        "source_sha256": "61f2334ca2795fcbcba6603d096529e91ca48967470ef7d471a0914852204b22",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/front/61f2334ca2795fcbcba6603d096529e91ca48967470ef7d471a0914852204b22.png",
+        "sha256": "61f2334ca2795fcbcba6603d096529e91ca48967470ef7d471a0914852204b22"
+      }
+    ],
+    "assy/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+          "sha256": "fdc517ad798a46163f556a291f05c51acc03808b7b5bdd151a7d5b9f420d88cd"
+        },
+        "source_sha256": "fdc517ad798a46163f556a291f05c51acc03808b7b5bdd151a7d5b9f420d88cd",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "fdc517ad798a46163f556a291f05c51acc03808b7b5bdd151a7d5b9f420d88cd"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            125,
+            786,
+            233,
+            966
+          ]
+        },
+        "source_sha256": "a64a46ab3fafcc14f3c3fe515ee20cf880b9312401430c7051ef9bfb164a6b88",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/right_45/a64a46ab3fafcc14f3c3fe515ee20cf880b9312401430c7051ef9bfb164a6b88.png",
+        "sha256": "a64a46ab3fafcc14f3c3fe515ee20cf880b9312401430c7051ef9bfb164a6b88"
+      }
+    ],
+    "assy/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right.png",
+          "sha256": "a7c2091c52352af8911d2df30eb79440310fd630e0e3b06c3f7b78410839037d"
+        },
+        "source_sha256": "a7c2091c52352af8911d2df30eb79440310fd630e0e3b06c3f7b78410839037d",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "a7c2091c52352af8911d2df30eb79440310fd630e0e3b06c3f7b78410839037d"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            239,
+            786,
+            347,
+            966
+          ]
+        },
+        "source_sha256": "093a17aee1b261b4d917aac87f017d646c29e2932162716500005fb76474a675",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/right/093a17aee1b261b4d917aac87f017d646c29e2932162716500005fb76474a675.png",
+        "sha256": "093a17aee1b261b4d917aac87f017d646c29e2932162716500005fb76474a675"
+      }
+    ],
+    "assy/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/back.png",
+          "sha256": "bc18c42bbef19c9d2bee26fdbb75b2615c194f191a632199c82372d65f575307"
+        },
+        "source_sha256": "bc18c42bbef19c9d2bee26fdbb75b2615c194f191a632199c82372d65f575307",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "bc18c42bbef19c9d2bee26fdbb75b2615c194f191a632199c82372d65f575307"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            467,
+            786,
+            574,
+            966
+          ]
+        },
+        "source_sha256": "a4715d843f6d85636b32691e1d2a4dea72db41a7930548058dd28abbac9e0216",
+        "native_size": [
+          107,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/back/a4715d843f6d85636b32691e1d2a4dea72db41a7930548058dd28abbac9e0216.png",
+        "sha256": "a4715d843f6d85636b32691e1d2a4dea72db41a7930548058dd28abbac9e0216"
+      }
+    ],
+    "assy/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left.png",
+          "sha256": "6c100531f01051d172dd368a25e9f986d4550f9fd0e333b2aab50ed81d89c056"
+        },
+        "source_sha256": "6c100531f01051d172dd368a25e9f986d4550f9fd0e333b2aab50ed81d89c056",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "6c100531f01051d172dd368a25e9f986d4550f9fd0e333b2aab50ed81d89c056"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            694,
+            786,
+            802,
+            966
+          ]
+        },
+        "source_sha256": "b2e39ee004b880bb9975acc0c7bbffc88e03739e02eb57916c2520641a51af96",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/left/b2e39ee004b880bb9975acc0c7bbffc88e03739e02eb57916c2520641a51af96.png",
+        "sha256": "b2e39ee004b880bb9975acc0c7bbffc88e03739e02eb57916c2520641a51af96"
+      }
+    ],
+    "assy/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+          "sha256": "c4dcae6e46d8f58559c4dfad0fb47d7f09e24b513fc35278ef0ad5c6643b1e7b"
+        },
+        "source_sha256": "c4dcae6e46d8f58559c4dfad0fb47d7f09e24b513fc35278ef0ad5c6643b1e7b",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "c4dcae6e46d8f58559c4dfad0fb47d7f09e24b513fc35278ef0ad5c6643b1e7b"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            808,
+            786,
+            916,
+            966
+          ]
+        },
+        "source_sha256": "853e69240e3c1d1b80633477e80b506a84f7521439b5e88542310b4630a3a404",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/left_45/853e69240e3c1d1b80633477e80b506a84f7521439b5e88542310b4630a3a404.png",
+        "sha256": "853e69240e3c1d1b80633477e80b506a84f7521439b5e88542310b4630a3a404"
+      }
+    ],
+    "assy/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/top.png",
+          "sha256": "ec4f89facfa908ea9e096391ec734f2d3250a142e69650d921b3a79fa806adf6"
+        },
+        "source_sha256": "ec4f89facfa908ea9e096391ec734f2d3250a142e69650d921b3a79fa806adf6",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "ec4f89facfa908ea9e096391ec734f2d3250a142e69650d921b3a79fa806adf6"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            922,
+            786,
+            1030,
+            966
+          ]
+        },
+        "source_sha256": "27a0f92b0e94e504d6065902bd08baabd23dd3cf2fc3f900795b874933d62e26",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/top/27a0f92b0e94e504d6065902bd08baabd23dd3cf2fc3f900795b874933d62e26.png",
+        "sha256": "27a0f92b0e94e504d6065902bd08baabd23dd3cf2fc3f900795b874933d62e26"
+      }
+    ],
+    "assy/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+          "sha256": "3a4f29105479fa028359e49817a8eee7e56ac8aeb1a40c7d81c41285642c0b1e"
+        },
+        "source_sha256": "3a4f29105479fa028359e49817a8eee7e56ac8aeb1a40c7d81c41285642c0b1e",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "3a4f29105479fa028359e49817a8eee7e56ac8aeb1a40c7d81c41285642c0b1e"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1036,
+            786,
+            1144,
+            966
+          ]
+        },
+        "source_sha256": "9612cb0a2590988726b63ee4cf415f923fc397071591435aa46c968c6c51d263",
+        "native_size": [
+          108,
+          180
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/bottom/9612cb0a2590988726b63ee4cf415f923fc397071591435aa46c968c6c51d263.png",
+        "sha256": "9612cb0a2590988726b63ee4cf415f923fc397071591435aa46c968c6c51d263"
+      }
+    ],
+    "assy/exploded_face": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+          "sha256": "f42ce5f8e99f349e0b9199673461355f6e1589ab949bb6d9c3024c771caba2f9"
+        },
+        "source_sha256": "f42ce5f8e99f349e0b9199673461355f6e1589ab949bb6d9c3024c771caba2f9",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "f42ce5f8e99f349e0b9199673461355f6e1589ab949bb6d9c3024c771caba2f9"
+      }
+    ],
+    "assy/exploded_hair": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+          "sha256": "b8935e4d71aab2b9a3f9d6f98498ed27e4f3b211d6d0afb03be16fbc7c864fc8"
+        },
+        "source_sha256": "b8935e4d71aab2b9a3f9d6f98498ed27e4f3b211d6d0afb03be16fbc7c864fc8",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "b8935e4d71aab2b9a3f9d6f98498ed27e4f3b211d6d0afb03be16fbc7c864fc8"
+      }
+    ],
+    "assy/hairline_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+          "sha256": "d9613eef90a2613a6b8816eb7d6653c58db692cf4de8bd487b6f975054392deb"
+        },
+        "source_sha256": "d9613eef90a2613a6b8816eb7d6653c58db692cf4de8bd487b6f975054392deb",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "d9613eef90a2613a6b8816eb7d6653c58db692cf4de8bd487b6f975054392deb"
+      }
+    ],
+    "assy/ear_nape_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+          "sha256": "339bd7e4ee0cbbbb01b4612111a96948b9b11af40316c5e53373fddcdba744de"
+        },
+        "source_sha256": "339bd7e4ee0cbbbb01b4612111a96948b9b11af40316c5e53373fddcdba744de",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "339bd7e4ee0cbbbb01b4612111a96948b9b11af40316c5e53373fddcdba744de"
+      }
+    ],
+    "assy/oral_teeth": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+          "sha256": "1b1e2bc838af5f1ec0a2573415059e15c64f43cba4b4013e8c808c98f9efb7a6"
+        },
+        "source_sha256": "1b1e2bc838af5f1ec0a2573415059e15c64f43cba4b4013e8c808c98f9efb7a6",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "1b1e2bc838af5f1ec0a2573415059e15c64f43cba4b4013e8c808c98f9efb7a6"
+      }
+    ],
+    "assy/eye_lid_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+          "sha256": "50bf196caed6e033a0c25fb52bf5be0825e612ead3c241132e3ae1171d2c819c"
+        },
+        "source_sha256": "50bf196caed6e033a0c25fb52bf5be0825e612ead3c241132e3ae1171d2c819c",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "50bf196caed6e033a0c25fb52bf5be0825e612ead3c241132e3ae1171d2c819c"
+      }
+    ],
+    "assy/joy": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/joy.png",
+          "sha256": "b29c6a918141914ca7eb540bb9b1497b01eb7136cc23ee6ed5506932eb291942"
+        },
+        "source_sha256": "b29c6a918141914ca7eb540bb9b1497b01eb7136cc23ee6ed5506932eb291942",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "b29c6a918141914ca7eb540bb9b1497b01eb7136cc23ee6ed5506932eb291942"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            129,
+            312,
+            240,
+            489
+          ]
+        },
+        "source_sha256": "9ca9b47425e2ff99d945d1abfcf93b4ab5baadfef3fc4eb06a4c7d30d605987b",
+        "native_size": [
+          111,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/joy/9ca9b47425e2ff99d945d1abfcf93b4ab5baadfef3fc4eb06a4c7d30d605987b.png",
+        "sha256": "9ca9b47425e2ff99d945d1abfcf93b4ab5baadfef3fc4eb06a4c7d30d605987b"
+      }
+    ],
+    "assy/anger": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/anger.png",
+          "sha256": "2c76757ac178694ca55738edb34b164a39c498f04d92c43dd94842bd135db78e"
+        },
+        "source_sha256": "2c76757ac178694ca55738edb34b164a39c498f04d92c43dd94842bd135db78e",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "2c76757ac178694ca55738edb34b164a39c498f04d92c43dd94842bd135db78e"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            246,
+            312,
+            358,
+            489
+          ]
+        },
+        "source_sha256": "7c430245dc2dcdd9a571c8e44b9ae52f609a12657f8df62e26e2910602bdf755",
+        "native_size": [
+          112,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/anger/7c430245dc2dcdd9a571c8e44b9ae52f609a12657f8df62e26e2910602bdf755.png",
+        "sha256": "7c430245dc2dcdd9a571c8e44b9ae52f609a12657f8df62e26e2910602bdf755"
+      }
+    ],
+    "assy/sad": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/sad.png",
+          "sha256": "4220ca784d06f93a0356c4ab5fed363495915695092739ae07f37512ca9481ef"
+        },
+        "source_sha256": "4220ca784d06f93a0356c4ab5fed363495915695092739ae07f37512ca9481ef",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/sad.png",
+        "sha256": "4220ca784d06f93a0356c4ab5fed363495915695092739ae07f37512ca9481ef"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            364,
+            312,
+            476,
+            489
+          ]
+        },
+        "source_sha256": "12b6d454ca8eadae855a8902616a61e66e5b9efcebc290c707e847ea4fb844d5",
+        "native_size": [
+          112,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/sad/12b6d454ca8eadae855a8902616a61e66e5b9efcebc290c707e847ea4fb844d5.png",
+        "sha256": "12b6d454ca8eadae855a8902616a61e66e5b9efcebc290c707e847ea4fb844d5"
+      }
+    ],
+    "assy/surprise": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+          "sha256": "780c81751511344580bca589f1efa4c27385b605d080e7e2843ebd238becc6b9"
+        },
+        "source_sha256": "780c81751511344580bca589f1efa4c27385b605d080e7e2843ebd238becc6b9",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "780c81751511344580bca589f1efa4c27385b605d080e7e2843ebd238becc6b9"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            482,
+            312,
+            594,
+            489
+          ]
+        },
+        "source_sha256": "193c91fd4e454736d9665a0aa299c280da6b88a9e8c7f086adbc72886fbd0a3d",
+        "native_size": [
+          112,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/surprise/193c91fd4e454736d9665a0aa299c280da6b88a9e8c7f086adbc72886fbd0a3d.png",
+        "sha256": "193c91fd4e454736d9665a0aa299c280da6b88a9e8c7f086adbc72886fbd0a3d"
+      }
+    ],
+    "assy/viseme_A": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+          "sha256": "6c27a7a17664fb0704af9e85941ea7b1671705fec9dbc0861488d89afeee2cab"
+        },
+        "source_sha256": "6c27a7a17664fb0704af9e85941ea7b1671705fec9dbc0861488d89afeee2cab",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "6c27a7a17664fb0704af9e85941ea7b1671705fec9dbc0861488d89afeee2cab"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1058,
+            316,
+            1147,
+            376
+          ]
+        },
+        "source_sha256": "d1493230c8305cb10097b5c4f1204db0846346f44f1ba1190a244ef2de5f0167",
+        "native_size": [
+          89,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_A/d1493230c8305cb10097b5c4f1204db0846346f44f1ba1190a244ef2de5f0167.png",
+        "sha256": "d1493230c8305cb10097b5c4f1204db0846346f44f1ba1190a244ef2de5f0167"
+      }
+    ],
+    "assy/viseme_I": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+          "sha256": "25700c730d5920f6be056bf21863455ee9d704ad85fde6064b32fd065525f70e"
+        },
+        "source_sha256": "25700c730d5920f6be056bf21863455ee9d704ad85fde6064b32fd065525f70e",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "25700c730d5920f6be056bf21863455ee9d704ad85fde6064b32fd065525f70e"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1153,
+            316,
+            1242,
+            376
+          ]
+        },
+        "source_sha256": "3f8214cdae06fef0effd32ba661d72810912ee1be93ff41a113104e7df56d4fe",
+        "native_size": [
+          89,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_I/3f8214cdae06fef0effd32ba661d72810912ee1be93ff41a113104e7df56d4fe.png",
+        "sha256": "3f8214cdae06fef0effd32ba661d72810912ee1be93ff41a113104e7df56d4fe"
+      }
+    ],
+    "assy/viseme_U": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+          "sha256": "fc22e9dbdbd4684102cda792836db9111d9a5215667c66dcec99f4901b93ca80"
+        },
+        "source_sha256": "fc22e9dbdbd4684102cda792836db9111d9a5215667c66dcec99f4901b93ca80",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "fc22e9dbdbd4684102cda792836db9111d9a5215667c66dcec99f4901b93ca80"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1248,
+            316,
+            1338,
+            376
+          ]
+        },
+        "source_sha256": "c1b4d823eec3513fec31f46bd7e4ec415ce195837124860e44e150cae3999c5f",
+        "native_size": [
+          90,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_U/c1b4d823eec3513fec31f46bd7e4ec415ce195837124860e44e150cae3999c5f.png",
+        "sha256": "c1b4d823eec3513fec31f46bd7e4ec415ce195837124860e44e150cae3999c5f"
+      }
+    ],
+    "assy/viseme_E": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+          "sha256": "c8716bea049e70abe0fee7f7f46c8ac185729e4963ade1dd05675d19cfeb41ca"
+        },
+        "source_sha256": "c8716bea049e70abe0fee7f7f46c8ac185729e4963ade1dd05675d19cfeb41ca",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "c8716bea049e70abe0fee7f7f46c8ac185729e4963ade1dd05675d19cfeb41ca"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1344,
+            316,
+            1434,
+            376
+          ]
+        },
+        "source_sha256": "2b420c1537e288625f90acbe1c021c992fd1621d89cb18d0d15a529259e16000",
+        "native_size": [
+          90,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_E/2b420c1537e288625f90acbe1c021c992fd1621d89cb18d0d15a529259e16000.png",
+        "sha256": "2b420c1537e288625f90acbe1c021c992fd1621d89cb18d0d15a529259e16000"
+      }
+    ],
+    "assy/viseme_O": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+          "sha256": "f01ed33455a87a56d66ec65c0acada16b9f24ee3442d3ecc24f7332f5691832b"
+        },
+        "source_sha256": "f01ed33455a87a56d66ec65c0acada16b9f24ee3442d3ecc24f7332f5691832b",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "f01ed33455a87a56d66ec65c0acada16b9f24ee3442d3ecc24f7332f5691832b"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1440,
+            316,
+            1529,
+            376
+          ]
+        },
+        "source_sha256": "b136c260bbddc2599191f80271a3f806d388d7477883a27d7e03529b19b814c9",
+        "native_size": [
+          89,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_O/b136c260bbddc2599191f80271a3f806d388d7477883a27d7e03529b19b814c9.png",
+        "sha256": "b136c260bbddc2599191f80271a3f806d388d7477883a27d7e03529b19b814c9"
+      }
+    ],
+    "assy/blink": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/blink.png",
+          "sha256": "e54f71992e8ebfa8f2cba2e5ddd72450974be25c45647d4e629b2cd64a957a0a"
+        },
+        "source_sha256": "e54f71992e8ebfa8f2cba2e5ddd72450974be25c45647d4e629b2cd64a957a0a",
+        "native_size": [
+          203,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "e54f71992e8ebfa8f2cba2e5ddd72450974be25c45647d4e629b2cd64a957a0a"
+      }
+    ],
+    "bald/front": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            11,
+            83,
+            162,
+            267
+          ]
+        },
+        "source_sha256": "d7dea2634b3faf13252b8db7eebe7cd045321e1ddc9057c1b588294641e6988c",
+        "native_size": [
+          151,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/front/d7dea2634b3faf13252b8db7eebe7cd045321e1ddc9057c1b588294641e6988c.png",
+        "sha256": "d7dea2634b3faf13252b8db7eebe7cd045321e1ddc9057c1b588294641e6988c"
+      }
+    ],
+    "bald/left_profile": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            168,
+            83,
+            319,
+            267
+          ]
+        },
+        "source_sha256": "d75ea7a4208e1ba5338ee4fd3089273e36b24f608635720e5a19b26ee3678fbe",
+        "native_size": [
+          151,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/d75ea7a4208e1ba5338ee4fd3089273e36b24f608635720e5a19b26ee3678fbe.png",
+        "sha256": "d75ea7a4208e1ba5338ee4fd3089273e36b24f608635720e5a19b26ee3678fbe"
+      }
+    ],
+    "bald/right_profile": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            325,
+            83,
+            476,
+            267
+          ]
+        },
+        "source_sha256": "c4247447f345e6ffe9fcb67f6382c763833b4787ea8c7c6237e8e5b6a5a608a1",
+        "native_size": [
+          151,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/c4247447f345e6ffe9fcb67f6382c763833b4787ea8c7c6237e8e5b6a5a608a1.png",
+        "sha256": "c4247447f345e6ffe9fcb67f6382c763833b4787ea8c7c6237e8e5b6a5a608a1"
+      }
+    ],
+    "bald/back": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            482,
+            83,
+            633,
+            267
+          ]
+        },
+        "source_sha256": "426d1179d6bf4711ceccb877be8c9fdbf117ec260779348e7bed769a0e10145a",
+        "native_size": [
+          151,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/back/426d1179d6bf4711ceccb877be8c9fdbf117ec260779348e7bed769a0e10145a.png",
+        "sha256": "426d1179d6bf4711ceccb877be8c9fdbf117ec260779348e7bed769a0e10145a"
+      }
+    ],
+    "bald/top": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            639,
+            83,
+            790,
+            267
+          ]
+        },
+        "source_sha256": "6cf3923924e0d746093db407d57127a91d8f65ca694a2c0f5ce174e23f743729",
+        "native_size": [
+          151,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/top/6cf3923924e0d746093db407d57127a91d8f65ca694a2c0f5ce174e23f743729.png",
+        "sha256": "6cf3923924e0d746093db407d57127a91d8f65ca694a2c0f5ce174e23f743729"
+      }
+    ],
+    "bald/bottom": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            796,
+            83,
+            947,
+            267
+          ]
+        },
+        "source_sha256": "87aad3b76e51359a5a7223117b3f785d0668b8975b4294d261d8469ec32bfb33",
+        "native_size": [
+          151,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/87aad3b76e51359a5a7223117b3f785d0668b8975b4294d261d8469ec32bfb33.png",
+        "sha256": "87aad3b76e51359a5a7223117b3f785d0668b8975b4294d261d8469ec32bfb33"
+      }
+    ],
+    "bald/left_45": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            962,
+            83,
+            1099,
+            267
+          ]
+        },
+        "source_sha256": "a249dc9bd02bc31bdf9f47840beb7c503bf99ab19f7c0e75a6854d97107351af",
+        "native_size": [
+          137,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/a249dc9bd02bc31bdf9f47840beb7c503bf99ab19f7c0e75a6854d97107351af.png",
+        "sha256": "a249dc9bd02bc31bdf9f47840beb7c503bf99ab19f7c0e75a6854d97107351af"
+      }
+    ],
+    "bald/right_45": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/edo/integrated_01.webp",
+          "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+          "crop_box": [
+            1105,
+            83,
+            1242,
+            267
+          ]
+        },
+        "source_sha256": "e26e6084dd99235b65be8690be28a037e8663f1e2776a3e9645193473b0dd036",
+        "native_size": [
+          137,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/e26e6084dd99235b65be8690be28a037e8663f1e2776a3e9645193473b0dd036.png",
+        "sha256": "e26e6084dd99235b65be8690be28a037e8663f1e2776a3e9645193473b0dd036"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "assy/anger": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "2c76757ac178694ca55738edb34b164a39c498f04d92c43dd94842bd135db78e"
+      },
+      "source_sha256": "2c76757ac178694ca55738edb34b164a39c498f04d92c43dd94842bd135db78e",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/anger.png",
+      "sha256": "2c76757ac178694ca55738edb34b164a39c498f04d92c43dd94842bd135db78e"
+    },
+    "assy/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "bc18c42bbef19c9d2bee26fdbb75b2615c194f191a632199c82372d65f575307"
+      },
+      "source_sha256": "bc18c42bbef19c9d2bee26fdbb75b2615c194f191a632199c82372d65f575307",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/back.png",
+      "sha256": "bc18c42bbef19c9d2bee26fdbb75b2615c194f191a632199c82372d65f575307"
+    },
+    "assy/blink": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "e54f71992e8ebfa8f2cba2e5ddd72450974be25c45647d4e629b2cd64a957a0a"
+      },
+      "source_sha256": "e54f71992e8ebfa8f2cba2e5ddd72450974be25c45647d4e629b2cd64a957a0a",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/blink.png",
+      "sha256": "e54f71992e8ebfa8f2cba2e5ddd72450974be25c45647d4e629b2cd64a957a0a"
+    },
+    "assy/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "3a4f29105479fa028359e49817a8eee7e56ac8aeb1a40c7d81c41285642c0b1e"
+      },
+      "source_sha256": "3a4f29105479fa028359e49817a8eee7e56ac8aeb1a40c7d81c41285642c0b1e",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+      "sha256": "3a4f29105479fa028359e49817a8eee7e56ac8aeb1a40c7d81c41285642c0b1e"
+    },
+    "assy/ear_nape_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "339bd7e4ee0cbbbb01b4612111a96948b9b11af40316c5e53373fddcdba744de"
+      },
+      "source_sha256": "339bd7e4ee0cbbbb01b4612111a96948b9b11af40316c5e53373fddcdba744de",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+      "sha256": "339bd7e4ee0cbbbb01b4612111a96948b9b11af40316c5e53373fddcdba744de"
+    },
+    "assy/exploded_face": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "f42ce5f8e99f349e0b9199673461355f6e1589ab949bb6d9c3024c771caba2f9"
+      },
+      "source_sha256": "f42ce5f8e99f349e0b9199673461355f6e1589ab949bb6d9c3024c771caba2f9",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+      "sha256": "f42ce5f8e99f349e0b9199673461355f6e1589ab949bb6d9c3024c771caba2f9"
+    },
+    "assy/exploded_hair": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "b8935e4d71aab2b9a3f9d6f98498ed27e4f3b211d6d0afb03be16fbc7c864fc8"
+      },
+      "source_sha256": "b8935e4d71aab2b9a3f9d6f98498ed27e4f3b211d6d0afb03be16fbc7c864fc8",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+      "sha256": "b8935e4d71aab2b9a3f9d6f98498ed27e4f3b211d6d0afb03be16fbc7c864fc8"
+    },
+    "assy/eye_lid_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "50bf196caed6e033a0c25fb52bf5be0825e612ead3c241132e3ae1171d2c819c"
+      },
+      "source_sha256": "50bf196caed6e033a0c25fb52bf5be0825e612ead3c241132e3ae1171d2c819c",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+      "sha256": "50bf196caed6e033a0c25fb52bf5be0825e612ead3c241132e3ae1171d2c819c"
+    },
+    "assy/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "eb63a953541bc6097ff5c0b679d49306d66104e9b6ac779124b9c9a5dc37aa2b"
+      },
+      "source_sha256": "eb63a953541bc6097ff5c0b679d49306d66104e9b6ac779124b9c9a5dc37aa2b",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/front.png",
+      "sha256": "eb63a953541bc6097ff5c0b679d49306d66104e9b6ac779124b9c9a5dc37aa2b"
+    },
+    "assy/hairline_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "d9613eef90a2613a6b8816eb7d6653c58db692cf4de8bd487b6f975054392deb"
+      },
+      "source_sha256": "d9613eef90a2613a6b8816eb7d6653c58db692cf4de8bd487b6f975054392deb",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+      "sha256": "d9613eef90a2613a6b8816eb7d6653c58db692cf4de8bd487b6f975054392deb"
+    },
+    "assy/joy": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "b29c6a918141914ca7eb540bb9b1497b01eb7136cc23ee6ed5506932eb291942"
+      },
+      "source_sha256": "b29c6a918141914ca7eb540bb9b1497b01eb7136cc23ee6ed5506932eb291942",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/joy.png",
+      "sha256": "b29c6a918141914ca7eb540bb9b1497b01eb7136cc23ee6ed5506932eb291942"
+    },
+    "assy/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "6c100531f01051d172dd368a25e9f986d4550f9fd0e333b2aab50ed81d89c056"
+      },
+      "source_sha256": "6c100531f01051d172dd368a25e9f986d4550f9fd0e333b2aab50ed81d89c056",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left.png",
+      "sha256": "6c100531f01051d172dd368a25e9f986d4550f9fd0e333b2aab50ed81d89c056"
+    },
+    "assy/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "c4dcae6e46d8f58559c4dfad0fb47d7f09e24b513fc35278ef0ad5c6643b1e7b"
+      },
+      "source_sha256": "c4dcae6e46d8f58559c4dfad0fb47d7f09e24b513fc35278ef0ad5c6643b1e7b",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+      "sha256": "c4dcae6e46d8f58559c4dfad0fb47d7f09e24b513fc35278ef0ad5c6643b1e7b"
+    },
+    "assy/oral_teeth": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "1b1e2bc838af5f1ec0a2573415059e15c64f43cba4b4013e8c808c98f9efb7a6"
+      },
+      "source_sha256": "1b1e2bc838af5f1ec0a2573415059e15c64f43cba4b4013e8c808c98f9efb7a6",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+      "sha256": "1b1e2bc838af5f1ec0a2573415059e15c64f43cba4b4013e8c808c98f9efb7a6"
+    },
+    "assy/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "a7c2091c52352af8911d2df30eb79440310fd630e0e3b06c3f7b78410839037d"
+      },
+      "source_sha256": "a7c2091c52352af8911d2df30eb79440310fd630e0e3b06c3f7b78410839037d",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right.png",
+      "sha256": "a7c2091c52352af8911d2df30eb79440310fd630e0e3b06c3f7b78410839037d"
+    },
+    "assy/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "fdc517ad798a46163f556a291f05c51acc03808b7b5bdd151a7d5b9f420d88cd"
+      },
+      "source_sha256": "fdc517ad798a46163f556a291f05c51acc03808b7b5bdd151a7d5b9f420d88cd",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+      "sha256": "fdc517ad798a46163f556a291f05c51acc03808b7b5bdd151a7d5b9f420d88cd"
+    },
+    "assy/sad": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/sad.png",
+        "sha256": "4220ca784d06f93a0356c4ab5fed363495915695092739ae07f37512ca9481ef"
+      },
+      "source_sha256": "4220ca784d06f93a0356c4ab5fed363495915695092739ae07f37512ca9481ef",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/sad.png",
+      "sha256": "4220ca784d06f93a0356c4ab5fed363495915695092739ae07f37512ca9481ef"
+    },
+    "assy/surprise": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "780c81751511344580bca589f1efa4c27385b605d080e7e2843ebd238becc6b9"
+      },
+      "source_sha256": "780c81751511344580bca589f1efa4c27385b605d080e7e2843ebd238becc6b9",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+      "sha256": "780c81751511344580bca589f1efa4c27385b605d080e7e2843ebd238becc6b9"
+    },
+    "assy/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "ec4f89facfa908ea9e096391ec734f2d3250a142e69650d921b3a79fa806adf6"
+      },
+      "source_sha256": "ec4f89facfa908ea9e096391ec734f2d3250a142e69650d921b3a79fa806adf6",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/top.png",
+      "sha256": "ec4f89facfa908ea9e096391ec734f2d3250a142e69650d921b3a79fa806adf6"
+    },
+    "assy/viseme_A": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "6c27a7a17664fb0704af9e85941ea7b1671705fec9dbc0861488d89afeee2cab"
+      },
+      "source_sha256": "6c27a7a17664fb0704af9e85941ea7b1671705fec9dbc0861488d89afeee2cab",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+      "sha256": "6c27a7a17664fb0704af9e85941ea7b1671705fec9dbc0861488d89afeee2cab"
+    },
+    "assy/viseme_E": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "c8716bea049e70abe0fee7f7f46c8ac185729e4963ade1dd05675d19cfeb41ca"
+      },
+      "source_sha256": "c8716bea049e70abe0fee7f7f46c8ac185729e4963ade1dd05675d19cfeb41ca",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+      "sha256": "c8716bea049e70abe0fee7f7f46c8ac185729e4963ade1dd05675d19cfeb41ca"
+    },
+    "assy/viseme_I": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "25700c730d5920f6be056bf21863455ee9d704ad85fde6064b32fd065525f70e"
+      },
+      "source_sha256": "25700c730d5920f6be056bf21863455ee9d704ad85fde6064b32fd065525f70e",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+      "sha256": "25700c730d5920f6be056bf21863455ee9d704ad85fde6064b32fd065525f70e"
+    },
+    "assy/viseme_O": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "f01ed33455a87a56d66ec65c0acada16b9f24ee3442d3ecc24f7332f5691832b"
+      },
+      "source_sha256": "f01ed33455a87a56d66ec65c0acada16b9f24ee3442d3ecc24f7332f5691832b",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+      "sha256": "f01ed33455a87a56d66ec65c0acada16b9f24ee3442d3ecc24f7332f5691832b"
+    },
+    "assy/viseme_U": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "fc22e9dbdbd4684102cda792836db9111d9a5215667c66dcec99f4901b93ca80"
+      },
+      "source_sha256": "fc22e9dbdbd4684102cda792836db9111d9a5215667c66dcec99f4901b93ca80",
+      "native_size": [
+        203,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+      "sha256": "fc22e9dbdbd4684102cda792836db9111d9a5215667c66dcec99f4901b93ca80"
+    },
+    "bald/back": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          482,
+          83,
+          633,
+          267
+        ]
+      },
+      "source_sha256": "426d1179d6bf4711ceccb877be8c9fdbf117ec260779348e7bed769a0e10145a",
+      "native_size": [
+        151,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/back/426d1179d6bf4711ceccb877be8c9fdbf117ec260779348e7bed769a0e10145a.png",
+      "sha256": "426d1179d6bf4711ceccb877be8c9fdbf117ec260779348e7bed769a0e10145a"
+    },
+    "bald/bottom": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          796,
+          83,
+          947,
+          267
+        ]
+      },
+      "source_sha256": "87aad3b76e51359a5a7223117b3f785d0668b8975b4294d261d8469ec32bfb33",
+      "native_size": [
+        151,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/87aad3b76e51359a5a7223117b3f785d0668b8975b4294d261d8469ec32bfb33.png",
+      "sha256": "87aad3b76e51359a5a7223117b3f785d0668b8975b4294d261d8469ec32bfb33"
+    },
+    "bald/front": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          11,
+          83,
+          162,
+          267
+        ]
+      },
+      "source_sha256": "d7dea2634b3faf13252b8db7eebe7cd045321e1ddc9057c1b588294641e6988c",
+      "native_size": [
+        151,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/front/d7dea2634b3faf13252b8db7eebe7cd045321e1ddc9057c1b588294641e6988c.png",
+      "sha256": "d7dea2634b3faf13252b8db7eebe7cd045321e1ddc9057c1b588294641e6988c"
+    },
+    "bald/left_45": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          962,
+          83,
+          1099,
+          267
+        ]
+      },
+      "source_sha256": "a249dc9bd02bc31bdf9f47840beb7c503bf99ab19f7c0e75a6854d97107351af",
+      "native_size": [
+        137,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/a249dc9bd02bc31bdf9f47840beb7c503bf99ab19f7c0e75a6854d97107351af.png",
+      "sha256": "a249dc9bd02bc31bdf9f47840beb7c503bf99ab19f7c0e75a6854d97107351af"
+    },
+    "bald/left_profile": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          168,
+          83,
+          319,
+          267
+        ]
+      },
+      "source_sha256": "d75ea7a4208e1ba5338ee4fd3089273e36b24f608635720e5a19b26ee3678fbe",
+      "native_size": [
+        151,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/d75ea7a4208e1ba5338ee4fd3089273e36b24f608635720e5a19b26ee3678fbe.png",
+      "sha256": "d75ea7a4208e1ba5338ee4fd3089273e36b24f608635720e5a19b26ee3678fbe"
+    },
+    "bald/right_45": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          1105,
+          83,
+          1242,
+          267
+        ]
+      },
+      "source_sha256": "e26e6084dd99235b65be8690be28a037e8663f1e2776a3e9645193473b0dd036",
+      "native_size": [
+        137,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/e26e6084dd99235b65be8690be28a037e8663f1e2776a3e9645193473b0dd036.png",
+      "sha256": "e26e6084dd99235b65be8690be28a037e8663f1e2776a3e9645193473b0dd036"
+    },
+    "bald/right_profile": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          325,
+          83,
+          476,
+          267
+        ]
+      },
+      "source_sha256": "c4247447f345e6ffe9fcb67f6382c763833b4787ea8c7c6237e8e5b6a5a608a1",
+      "native_size": [
+        151,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/c4247447f345e6ffe9fcb67f6382c763833b4787ea8c7c6237e8e5b6a5a608a1.png",
+      "sha256": "c4247447f345e6ffe9fcb67f6382c763833b4787ea8c7c6237e8e5b6a5a608a1"
+    },
+    "bald/top": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/edo/integrated_01.webp",
+        "member_sha256": "5609aed1dfe6d3c555750d2a89eca107e87dce384ede8199a11d6eb766b25064",
+        "crop_box": [
+          639,
+          83,
+          790,
+          267
+        ]
+      },
+      "source_sha256": "6cf3923924e0d746093db407d57127a91d8f65ca694a2c0f5ce174e23f743729",
+      "native_size": [
+        151,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/recovered-reference-p543/cells/bald/top/6cf3923924e0d746093db407d57127a91d8f65ca694a2c0f5ce174e23f743729.png",
+      "sha256": "6cf3923924e0d746093db407d57127a91d8f65ca694a2c0f5ce174e23f743729"
+    },
+    "hair/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "c9b2c96a38ec0fae5255d1a09c09944d8de29d5a49c509b1f3e596fd6a9e17c0"
+      },
+      "source_sha256": "c9b2c96a38ec0fae5255d1a09c09944d8de29d5a49c509b1f3e596fd6a9e17c0",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/back.png",
+      "sha256": "c9b2c96a38ec0fae5255d1a09c09944d8de29d5a49c509b1f3e596fd6a9e17c0"
+    },
+    "hair/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "8ead3391ad1825507633418fe3f1a03cb494add6fccde5038162531679a2ec8c"
+      },
+      "source_sha256": "8ead3391ad1825507633418fe3f1a03cb494add6fccde5038162531679a2ec8c",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+      "sha256": "8ead3391ad1825507633418fe3f1a03cb494add6fccde5038162531679a2ec8c"
+    },
+    "hair/clasp": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "81ab65a7ae8789e2946fd6c6e3b5758989433253caaab52757a05c1303c9f111"
+      },
+      "source_sha256": "81ab65a7ae8789e2946fd6c6e3b5758989433253caaab52757a05c1303c9f111",
+      "native_size": [
+        244,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+      "sha256": "81ab65a7ae8789e2946fd6c6e3b5758989433253caaab52757a05c1303c9f111"
+    },
+    "hair/fringe": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "81737c640d840b04beee6310415b65d58956688fa394a1f17e90583977d0ded8"
+      },
+      "source_sha256": "81737c640d840b04beee6310415b65d58956688fa394a1f17e90583977d0ded8",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+      "sha256": "81737c640d840b04beee6310415b65d58956688fa394a1f17e90583977d0ded8"
+    },
+    "hair/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "5dbb6dfbbdde9b09f35fd9ba869c03350c0fab4c3fbdf3e2a6972c998e47efed"
+      },
+      "source_sha256": "5dbb6dfbbdde9b09f35fd9ba869c03350c0fab4c3fbdf3e2a6972c998e47efed",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/front.png",
+      "sha256": "5dbb6dfbbdde9b09f35fd9ba869c03350c0fab4c3fbdf3e2a6972c998e47efed"
+    },
+    "hair/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "974763e31718ee07ee773dd2dc4e4dea62859a94db0e674956aae4952db3f325"
+      },
+      "source_sha256": "974763e31718ee07ee773dd2dc4e4dea62859a94db0e674956aae4952db3f325",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left.png",
+      "sha256": "974763e31718ee07ee773dd2dc4e4dea62859a94db0e674956aae4952db3f325"
+    },
+    "hair/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "34863e002d6210f4151fc04173ef2065036233361bd34ab94e01f7f2ab1ffa0a"
+      },
+      "source_sha256": "34863e002d6210f4151fc04173ef2065036233361bd34ab94e01f7f2ab1ffa0a",
+      "native_size": [
+        244,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+      "sha256": "34863e002d6210f4151fc04173ef2065036233361bd34ab94e01f7f2ab1ffa0a"
+    },
+    "hair/left_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "f9ab2579903dc6eba6d4abe06ebeacec8986a7b73b20c6a75a93fc69b3e88c33"
+      },
+      "source_sha256": "f9ab2579903dc6eba6d4abe06ebeacec8986a7b73b20c6a75a93fc69b3e88c33",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+      "sha256": "f9ab2579903dc6eba6d4abe06ebeacec8986a7b73b20c6a75a93fc69b3e88c33"
+    },
+    "hair/nape": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "ed7ad608b601b603c938abda1d51a8216768720db2cd2a03b76f127b1af0beb0"
+      },
+      "source_sha256": "ed7ad608b601b603c938abda1d51a8216768720db2cd2a03b76f127b1af0beb0",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/nape.png",
+      "sha256": "ed7ad608b601b603c938abda1d51a8216768720db2cd2a03b76f127b1af0beb0"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "8de108267133f0d2cb4025cef23f04b6da9e4fd69c6a00988c42771e4f3e5abd"
+      },
+      "source_sha256": "8de108267133f0d2cb4025cef23f04b6da9e4fd69c6a00988c42771e4f3e5abd",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+      "sha256": "8de108267133f0d2cb4025cef23f04b6da9e4fd69c6a00988c42771e4f3e5abd"
+    },
+    "hair/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "dda21b7a7df17de65e38602c90effe6d1b3d932a92ad6629ccbf9d817dfaf8e3"
+      },
+      "source_sha256": "dda21b7a7df17de65e38602c90effe6d1b3d932a92ad6629ccbf9d817dfaf8e3",
+      "native_size": [
+        244,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right.png",
+      "sha256": "dda21b7a7df17de65e38602c90effe6d1b3d932a92ad6629ccbf9d817dfaf8e3"
+    },
+    "hair/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "6af6c06a39e913ffcb6d5ba3867c43024bfc2bcb66cf4029ee8e61f420ec087a"
+      },
+      "source_sha256": "6af6c06a39e913ffcb6d5ba3867c43024bfc2bcb66cf4029ee8e61f420ec087a",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+      "sha256": "6af6c06a39e913ffcb6d5ba3867c43024bfc2bcb66cf4029ee8e61f420ec087a"
+    },
+    "hair/right_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "c629af8ec2d1cc8ac271d729e6d4665e58ac6c73520e89398831b71fad861a13"
+      },
+      "source_sha256": "c629af8ec2d1cc8ac271d729e6d4665e58ac6c73520e89398831b71fad861a13",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+      "sha256": "c629af8ec2d1cc8ac271d729e6d4665e58ac6c73520e89398831b71fad861a13"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "55552e248b4b5128921b4afc55c7d67b53e39f0df669ad6542ec6fef5e68a6c9"
+      },
+      "source_sha256": "55552e248b4b5128921b4afc55c7d67b53e39f0df669ad6542ec6fef5e68a6c9",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/roots.png",
+      "sha256": "55552e248b4b5128921b4afc55c7d67b53e39f0df669ad6542ec6fef5e68a6c9"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "3852675b6ac440ddc73dfbc4daee4dd8f220eabbeeee9c91653ef75bd78563c1"
+      },
+      "source_sha256": "3852675b6ac440ddc73dfbc4daee4dd8f220eabbeeee9c91653ef75bd78563c1",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+      "sha256": "3852675b6ac440ddc73dfbc4daee4dd8f220eabbeeee9c91653ef75bd78563c1"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "4ec82ec45a0c87a3b132118a7ba7ef88ca2fef98b7e340a472a9ca8339cd3dcc"
+      },
+      "source_sha256": "4ec82ec45a0c87a3b132118a7ba7ef88ca2fef98b7e340a472a9ca8339cd3dcc",
+      "native_size": [
+        244,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+      "sha256": "4ec82ec45a0c87a3b132118a7ba7ef88ca2fef98b7e340a472a9ca8339cd3dcc"
+    },
+    "hair/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "ac7f883622e54c2c0cb393d2b270aa6cb5389c3da503a046123a4836510a5d78"
+      },
+      "source_sha256": "ac7f883622e54c2c0cb393d2b270aa6cb5389c3da503a046123a4836510a5d78",
+      "native_size": [
+        243,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/edo/three-sheet-v1/registered-reference-p539/hair/top.png",
+      "sha256": "ac7f883622e54c2c0cb393d2b270aa6cb5389c3da503a046123a4836510a5d78"
+    }
+  },
+  "coverage": 49,
+  "distinct_preferred_images": 49,
+  "cross_slot_duplicates": [],
+  "missing": [
+    "bald/ear_left",
+    "bald/ear_right",
+    "bald/eyes_closed",
+    "bald/eyes_open",
+    "bald/lips_closed",
+    "bald/lips_open",
+    "bald/nose_front",
+    "bald/nose_side",
+    "hair/braid",
+    "hair/bun",
+    "hair/ribbon"
+  ],
+  "missing_nonoptional": [
+    "bald/ear_left",
+    "bald/ear_right",
+    "bald/eyes_closed",
+    "bald/eyes_open",
+    "bald/lips_closed",
+    "bald/lips_open",
+    "bald/nose_front",
+    "bald/nose_side"
+  ],
+  "optional_missing_pending_absence_confirmation": [
+    "hair/braid",
+    "hair/bun",
+    "hair/ribbon"
+  ],
+  "by_stage": {
+    "bald": 8,
+    "hair": 17,
+    "assy": 24
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}

@@ -1,0 +1,3183 @@
+{
+  "character": "garan",
+  "source_exists": true,
+  "slots": {
+    "bald/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/front.png",
+          "sha256": "78213ff44f5d18d633d952d64afdd7c01c7b24282e79b0565b6835575d34c3ce"
+        },
+        "source_sha256": "78213ff44f5d18d633d952d64afdd7c01c7b24282e79b0565b6835575d34c3ce",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/front.png",
+        "sha256": "78213ff44f5d18d633d952d64afdd7c01c7b24282e79b0565b6835575d34c3ce"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/front.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "bc14d8e14245b4b27a23fd8b0b7eb8f15b288f763ffc1c5c2e7a2178ac1cb6a3",
+        "native_size": [
+          364,
+          373
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/front/fb645ec710c569e1a918c0413b2ed8f3a0acf781ce2617d65465ea54c7aa90ad.png",
+        "sha256": "fb645ec710c569e1a918c0413b2ed8f3a0acf781ce2617d65465ea54c7aa90ad"
+      }
+    ],
+    "bald/left_profile": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+          "sha256": "1dfce81e842bef25e1ebd5c49d75e750e8086ed41e4549e7a8b23a29149a252e"
+        },
+        "source_sha256": "1dfce81e842bef25e1ebd5c49d75e750e8086ed41e4549e7a8b23a29149a252e",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+        "sha256": "1dfce81e842bef25e1ebd5c49d75e750e8086ed41e4549e7a8b23a29149a252e"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/left_profile.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "7b3f3aa716c42cc1f190d88e5a77ad2787e330b225a05d7c9f7dc62decb4e3c6",
+        "native_size": [
+          386,
+          373
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/7757df5cbdbfa3d4299903d5906eaab135194447d25fa71760932783113f8527.png",
+        "sha256": "7757df5cbdbfa3d4299903d5906eaab135194447d25fa71760932783113f8527"
+      }
+    ],
+    "bald/right_profile": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+          "sha256": "bf74bd7a53c5f140b981a73fa6915f5e6d2b54e41d520042596d736617f110eb"
+        },
+        "source_sha256": "bf74bd7a53c5f140b981a73fa6915f5e6d2b54e41d520042596d736617f110eb",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+        "sha256": "bf74bd7a53c5f140b981a73fa6915f5e6d2b54e41d520042596d736617f110eb"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/right_profile.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "63b1ba98515bbd2093313d8b6ccb178d0b5c1cf7df3bd043215beb0e9c5a0f65",
+        "native_size": [
+          388,
+          373
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/2c894bf1acc86a5e7c50a31040ecb8fd1b2876ae81f1d0842695b2f858d85bd0.png",
+        "sha256": "2c894bf1acc86a5e7c50a31040ecb8fd1b2876ae81f1d0842695b2f858d85bd0"
+      }
+    ],
+    "bald/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/back.png",
+          "sha256": "09a37d3ed1384cb51e76ab13354db5c6cc4ca642da43d757ef1651324ce3ab07"
+        },
+        "source_sha256": "09a37d3ed1384cb51e76ab13354db5c6cc4ca642da43d757ef1651324ce3ab07",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/back.png",
+        "sha256": "09a37d3ed1384cb51e76ab13354db5c6cc4ca642da43d757ef1651324ce3ab07"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/back.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "929e5d39377e358d4a5727c9d72ce3a974f3d9477f36c5865674eb5740c4b6e9",
+        "native_size": [
+          371,
+          373
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/back/f4756cad964dcb2a65b718c47dc6d09a9dc88a65813f28f4dbe7d40ae284b574.png",
+        "sha256": "f4756cad964dcb2a65b718c47dc6d09a9dc88a65813f28f4dbe7d40ae284b574"
+      }
+    ],
+    "bald/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+          "sha256": "e242417796ab20dfa002c2a3308bce7067608a3a65e695f7f92ba7dbfbdf4923"
+        },
+        "source_sha256": "e242417796ab20dfa002c2a3308bce7067608a3a65e695f7f92ba7dbfbdf4923",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+        "sha256": "e242417796ab20dfa002c2a3308bce7067608a3a65e695f7f92ba7dbfbdf4923"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/left_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "b25e3477cf90838906cd289b57c06a0a6fd3e61c5adebcb87b75bf7ac2357701",
+        "native_size": [
+          364,
+          369
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/5f38e3efeaacc73a3528f77a9de6068554910846eb9eae5a64f8a32000221b75.png",
+        "sha256": "5f38e3efeaacc73a3528f77a9de6068554910846eb9eae5a64f8a32000221b75"
+      }
+    ],
+    "bald/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+          "sha256": "5f8066027982ea3e03cd1779801483176f17923debb664373c0eb3bf718273d5"
+        },
+        "source_sha256": "5f8066027982ea3e03cd1779801483176f17923debb664373c0eb3bf718273d5",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+        "sha256": "5f8066027982ea3e03cd1779801483176f17923debb664373c0eb3bf718273d5"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/right_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "573d554c07ad9ef20e5848c17bb832b33e7be30bc4893efeb0fee3813798013d",
+        "native_size": [
+          386,
+          369
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/ebeae5af0a2dcb171cf5b2469914e85ae6656fcc7cefe75267891d37c373bb84.png",
+        "sha256": "ebeae5af0a2dcb171cf5b2469914e85ae6656fcc7cefe75267891d37c373bb84"
+      }
+    ],
+    "bald/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/top.png",
+          "sha256": "45f0e4de171da3c2fc6ab9fcffa60642474fa9b28df3072f18e9db01e2068986"
+        },
+        "source_sha256": "45f0e4de171da3c2fc6ab9fcffa60642474fa9b28df3072f18e9db01e2068986",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/top.png",
+        "sha256": "45f0e4de171da3c2fc6ab9fcffa60642474fa9b28df3072f18e9db01e2068986"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/top.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "ba801e201a4c3427c0f4184eb24d2911760ae6b849d29ffb1834123ad956e123",
+        "native_size": [
+          388,
+          369
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/top/23f8afc8c8ebb0c8210e12f8b0be8857cf13423c0a69061b5fd97111a6117f02.png",
+        "sha256": "23f8afc8c8ebb0c8210e12f8b0be8857cf13423c0a69061b5fd97111a6117f02"
+      }
+    ],
+    "bald/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+          "sha256": "154ca456d54dc8b1c0339690a9876d13309dde51541a3255609ae2d03904e3e6"
+        },
+        "source_sha256": "154ca456d54dc8b1c0339690a9876d13309dde51541a3255609ae2d03904e3e6",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+        "sha256": "154ca456d54dc8b1c0339690a9876d13309dde51541a3255609ae2d03904e3e6"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/bottom.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "3d19c3c484301289bca01fb62c08d0cbafee1d0b306fa2f8220d05a6731d4467",
+        "native_size": [
+          371,
+          369
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/23d7ec70393fbeffaae0455faf5b6f10232914000e83697b1c23b78cc722487f.png",
+        "sha256": "23d7ec70393fbeffaae0455faf5b6f10232914000e83697b1c23b78cc722487f"
+      }
+    ],
+    "bald/eyes_open": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+          "sha256": "7d522ed8bdd5080c85cacb1fc2447f9654d2761cdd30a6ac2fc659e4d7072a12"
+        },
+        "source_sha256": "7d522ed8bdd5080c85cacb1fc2447f9654d2761cdd30a6ac2fc659e4d7072a12",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+        "sha256": "7d522ed8bdd5080c85cacb1fc2447f9654d2761cdd30a6ac2fc659e4d7072a12"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/eyes_open.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "016ddfcfc788a45d0228f1406182e757d7fc23a8d3d93bd5032d5f5e14ceba55",
+        "native_size": [
+          438,
+          124
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_open/14e136e0a47fa98bc097904d7b7886dc894b56f76ed616b5e5f70bc354a6cb34.png",
+        "sha256": "14e136e0a47fa98bc097904d7b7886dc894b56f76ed616b5e5f70bc354a6cb34"
+      }
+    ],
+    "bald/eyes_closed": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+          "sha256": "e1be87e67759371b478d0970b2635eae290eda3dfc59b6c87e3cede339cccf95"
+        },
+        "source_sha256": "e1be87e67759371b478d0970b2635eae290eda3dfc59b6c87e3cede339cccf95",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+        "sha256": "e1be87e67759371b478d0970b2635eae290eda3dfc59b6c87e3cede339cccf95"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/eyes_closed.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "0a21240da34376a2df876dfafebce7f5c176ce69124f65e1c4a0dd03389ea5b8",
+        "native_size": [
+          438,
+          124
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_closed/d10a2b4d88451e817f72935cd4847c1d671528fc622a6dbf8953e8bdb2e46478.png",
+        "sha256": "d10a2b4d88451e817f72935cd4847c1d671528fc622a6dbf8953e8bdb2e46478"
+      }
+    ],
+    "bald/nose_front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+          "sha256": "1a03194b8f3d27cfa8fe1ca2c01cd1dcdf5af6314b1364ae0d37d21ad0bfb390"
+        },
+        "source_sha256": "1a03194b8f3d27cfa8fe1ca2c01cd1dcdf5af6314b1364ae0d37d21ad0bfb390",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+        "sha256": "1a03194b8f3d27cfa8fe1ca2c01cd1dcdf5af6314b1364ae0d37d21ad0bfb390"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/nose_front.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "22bdbb4a2816c0c0a577005565d2e1ff8d3fcbac65d66d6468bee00bae67fed3",
+        "native_size": [
+          187,
+          253
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/nose_front/75ad8204b94c6088c61a5d5e01552557cc92b5c2cdc27be61773071896c21c1e.png",
+        "sha256": "75ad8204b94c6088c61a5d5e01552557cc92b5c2cdc27be61773071896c21c1e"
+      }
+    ],
+    "bald/nose_side": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+          "sha256": "03722dc038ed4da50989e26e12b361221de2dc712968a03f34a6a4c275064334"
+        },
+        "source_sha256": "03722dc038ed4da50989e26e12b361221de2dc712968a03f34a6a4c275064334",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+        "sha256": "03722dc038ed4da50989e26e12b361221de2dc712968a03f34a6a4c275064334"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/nose_side.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "84bf76459cdaa64aa6ed53a6e523ed3cc6d128c6bf8246f2ce06cd7271af1194",
+        "native_size": [
+          169,
+          253
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/nose_side/f5c336e4cea94c3bfe1bf1eade5a1492603a14ac8b8aa6f62d21d5c8f81eba5f.png",
+        "sha256": "f5c336e4cea94c3bfe1bf1eade5a1492603a14ac8b8aa6f62d21d5c8f81eba5f"
+      }
+    ],
+    "bald/lips_closed": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+          "sha256": "3f8f13a3e8495f17f40d8aeba4a7e3751f586422d61439d3e73d76802a134615"
+        },
+        "source_sha256": "3f8f13a3e8495f17f40d8aeba4a7e3751f586422d61439d3e73d76802a134615",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+        "sha256": "3f8f13a3e8495f17f40d8aeba4a7e3751f586422d61439d3e73d76802a134615"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/lips_closed.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "4d18edb3a7aea65079a091b86029258fa455175ce2b176db80999832109eb127",
+        "native_size": [
+          320,
+          115
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/lips_closed/9810e888912e02afb0d255f98e71e6ae075e5be46a129fe29d185dced73a8d1f.png",
+        "sha256": "9810e888912e02afb0d255f98e71e6ae075e5be46a129fe29d185dced73a8d1f"
+      }
+    ],
+    "bald/lips_open": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+          "sha256": "b837399d4c23fd343eafa87a2d793fcedd29cdb2a8cfb866c1c90949933aeff0"
+        },
+        "source_sha256": "b837399d4c23fd343eafa87a2d793fcedd29cdb2a8cfb866c1c90949933aeff0",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+        "sha256": "b837399d4c23fd343eafa87a2d793fcedd29cdb2a8cfb866c1c90949933aeff0"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/lips_open.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "ec502cf3bbe9ae9b214b8a5cc5bd2ec2a42164ccae90c90e6a9b3f64b32b34c8",
+        "native_size": [
+          320,
+          128
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/lips_open/64a66dc59567e0a1db42adc2b0a82dd464ac94680c94eb59e916c66a7e6b081c.png",
+        "sha256": "64a66dc59567e0a1db42adc2b0a82dd464ac94680c94eb59e916c66a7e6b081c"
+      }
+    ],
+    "bald/ear_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+          "sha256": "2aa94beb3402b89b41862a26d2aabf013ba9143e715e23f584eb87c78c717f4a"
+        },
+        "source_sha256": "2aa94beb3402b89b41862a26d2aabf013ba9143e715e23f584eb87c78c717f4a",
+        "native_size": [
+          307,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+        "sha256": "2aa94beb3402b89b41862a26d2aabf013ba9143e715e23f584eb87c78c717f4a"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/ear_left.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "82e40ece7d68b0356b51940fa9cdf6e40306eae62cda4250ae7123e9aa9ccb7e",
+        "native_size": [
+          193,
+          253
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/ear_left/6521d1846399b521eb7d2e7aa71379d58899fc22f0e3ed230330a6816853ad9c.png",
+        "sha256": "6521d1846399b521eb7d2e7aa71379d58899fc22f0e3ed230330a6816853ad9c"
+      }
+    ],
+    "bald/ear_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+          "sha256": "aa26f518d2f264e24b41b6a00c1c3c1a1c246ffa306247db6d6728df2f372356"
+        },
+        "source_sha256": "aa26f518d2f264e24b41b6a00c1c3c1a1c246ffa306247db6d6728df2f372356",
+        "native_size": [
+          306,
+          302
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+        "sha256": "aa26f518d2f264e24b41b6a00c1c3c1a1c246ffa306247db6d6728df2f372356"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "bald/ear_right.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "0edf795cacc1f5b5950862296197a8c437149481fd8433ebf630c1cd944c19c0",
+        "native_size": [
+          172,
+          253
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/bald/ear_right/8b6a66627968d57ede5c9c9524a11bf914deb2f95fc80dcf6ecdfe27eaae6c7a.png",
+        "sha256": "8b6a66627968d57ede5c9c9524a11bf914deb2f95fc80dcf6ecdfe27eaae6c7a"
+      }
+    ],
+    "hair/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/front.png",
+          "sha256": "54cfe146cc12c24f9695d7f29311f63bf00e2c171b8b876289a18d6e5488e2b3"
+        },
+        "source_sha256": "54cfe146cc12c24f9695d7f29311f63bf00e2c171b8b876289a18d6e5488e2b3",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "54cfe146cc12c24f9695d7f29311f63bf00e2c171b8b876289a18d6e5488e2b3"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/front.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "0842156a981a79c9b8b7a1c3d858f23dd0fa4225133a2e10313fe1588d06d031",
+        "native_size": [
+          241,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/front/15367d1d4488e94350995e0caec1b7190ec28da2c547e383e2f0ca9b9e485a7f.png",
+        "sha256": "15367d1d4488e94350995e0caec1b7190ec28da2c547e383e2f0ca9b9e485a7f"
+      }
+    ],
+    "hair/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+          "sha256": "b5e47a7f67f81760162a788cb0edd5fa42555ea182324a2573bbd1920f8347fa"
+        },
+        "source_sha256": "b5e47a7f67f81760162a788cb0edd5fa42555ea182324a2573bbd1920f8347fa",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "b5e47a7f67f81760162a788cb0edd5fa42555ea182324a2573bbd1920f8347fa"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/right_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "9303cf87913b9d42c61e1feab9c1ca865ac0f4408cfaf360302e3e061fa11b3a",
+        "native_size": [
+          241,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/right_45/df1df4afb7004b3c2bfb8b9f55fc392a830bdac358303e90c27fd56f24d7c2b9.png",
+        "sha256": "df1df4afb7004b3c2bfb8b9f55fc392a830bdac358303e90c27fd56f24d7c2b9"
+      }
+    ],
+    "hair/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right.png",
+          "sha256": "7aa7f3191044000f0316514595d2a5c2b3d0ca2b8fa7e834829acaa6d474f85d"
+        },
+        "source_sha256": "7aa7f3191044000f0316514595d2a5c2b3d0ca2b8fa7e834829acaa6d474f85d",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "7aa7f3191044000f0316514595d2a5c2b3d0ca2b8fa7e834829acaa6d474f85d"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/right.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "6d32e67996723e8a23e2c954cce2b84fcb14a538f2b8b84836805c5921263d97",
+        "native_size": [
+          240,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/right/52fc1c1b9a271910f275990775a48dd91a31c8d230b2cf3aea58a5ca39791d80.png",
+        "sha256": "52fc1c1b9a271910f275990775a48dd91a31c8d230b2cf3aea58a5ca39791d80"
+      }
+    ],
+    "hair/right_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+          "sha256": "c1413c09f718a96c7fabfd671a7e44da531615a9ed189ea25064c9be9ee69fef"
+        },
+        "source_sha256": "c1413c09f718a96c7fabfd671a7e44da531615a9ed189ea25064c9be9ee69fef",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "c1413c09f718a96c7fabfd671a7e44da531615a9ed189ea25064c9be9ee69fef"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/right_rear_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "3b3382a163d2fb49dbdb0b67a698befe6fd48d51fa3f4300a3a70e527e3f3e70",
+        "native_size": [
+          241,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/right_rear_45/89f4a5342c92f9a597f0b7a6c8610e19c6ee8748d4ff42fe5bf587d5d46354ac.png",
+        "sha256": "89f4a5342c92f9a597f0b7a6c8610e19c6ee8748d4ff42fe5bf587d5d46354ac"
+      }
+    ],
+    "hair/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/back.png",
+          "sha256": "65fccbd5f309124e21dbf65ee30b196a102fd97b81c25f9485a9e5df18a29e14"
+        },
+        "source_sha256": "65fccbd5f309124e21dbf65ee30b196a102fd97b81c25f9485a9e5df18a29e14",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "65fccbd5f309124e21dbf65ee30b196a102fd97b81c25f9485a9e5df18a29e14"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/back.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "746e38c38c99f6018649e2ec4875d4509588976d16b978c36f5ce2a591ab27c2",
+        "native_size": [
+          241,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/back/65193237683183444faaa808b40eea326872e41dedcce881b8385f88add86681.png",
+        "sha256": "65193237683183444faaa808b40eea326872e41dedcce881b8385f88add86681"
+      }
+    ],
+    "hair/left_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+          "sha256": "385e76f9a7b629448331e6bfd4feb5d4e3c84730b099f89399864917e3c8c65c"
+        },
+        "source_sha256": "385e76f9a7b629448331e6bfd4feb5d4e3c84730b099f89399864917e3c8c65c",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "385e76f9a7b629448331e6bfd4feb5d4e3c84730b099f89399864917e3c8c65c"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/left_rear_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "88554bcd771e52f819b88641b1b1a92f48dff0dfbdcad933fec249eab62c4406",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/left_rear_45/41cc23364f562a1fcec771de948eb1d090a43f9ceef0555ea51bc1391d966665.png",
+        "sha256": "41cc23364f562a1fcec771de948eb1d090a43f9ceef0555ea51bc1391d966665"
+      }
+    ],
+    "hair/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left.png",
+          "sha256": "06170019ad547fb3ed9b9a1d3f238d36771ee6e44bd49d8c8892b3b55c173e09"
+        },
+        "source_sha256": "06170019ad547fb3ed9b9a1d3f238d36771ee6e44bd49d8c8892b3b55c173e09",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "06170019ad547fb3ed9b9a1d3f238d36771ee6e44bd49d8c8892b3b55c173e09"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/left.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "31559c4f620a54051c78a616c75b3f5dc9a7880bd6617cc55fd1bef6394652a1",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/left/017fb628cf6225b787e43f708218384d55589bcccdb4ce86fdc009d157849c81.png",
+        "sha256": "017fb628cf6225b787e43f708218384d55589bcccdb4ce86fdc009d157849c81"
+      }
+    ],
+    "hair/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+          "sha256": "02d09e234488f2614cce892cf76fdf5e7cc8c405d3045fed8af3488f91f89e67"
+        },
+        "source_sha256": "02d09e234488f2614cce892cf76fdf5e7cc8c405d3045fed8af3488f91f89e67",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "02d09e234488f2614cce892cf76fdf5e7cc8c405d3045fed8af3488f91f89e67"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/left_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "858c13cdbf21e8bfc24f4509b20a048a3891642186cce5a3ff2370f8fc39a915",
+        "native_size": [
+          240,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/left_45/4da18d83f23c77d7190604b39f483dae37e3445a4030a7140e1be48c90341a31.png",
+        "sha256": "4da18d83f23c77d7190604b39f483dae37e3445a4030a7140e1be48c90341a31"
+      }
+    ],
+    "hair/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/top.png",
+          "sha256": "4f0f771815fc325984b640b10bce9c6abeeee73e3b2e4f1b6d6dad3031d265a8"
+        },
+        "source_sha256": "4f0f771815fc325984b640b10bce9c6abeeee73e3b2e4f1b6d6dad3031d265a8",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "4f0f771815fc325984b640b10bce9c6abeeee73e3b2e4f1b6d6dad3031d265a8"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/top.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "48554e1cfeaa035eee9368dbacf349bad476a3653b8e37ec33ef6e69bca6b9d4",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/top/e1ba0f77992bb50caae3b2498467c66dcb02b9f839d912916909717487932f35.png",
+        "sha256": "e1ba0f77992bb50caae3b2498467c66dcb02b9f839d912916909717487932f35"
+      }
+    ],
+    "hair/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+          "sha256": "35dc4bbe452993b52740e2204bb00e9c19dc592333128dd42fc47dcd3b5fe6a9"
+        },
+        "source_sha256": "35dc4bbe452993b52740e2204bb00e9c19dc592333128dd42fc47dcd3b5fe6a9",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "35dc4bbe452993b52740e2204bb00e9c19dc592333128dd42fc47dcd3b5fe6a9"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/bottom.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "2931c48b98bc220cd0759763b24007cb7092acb38e1d0c46409885fa209d7799",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/bottom/b49af3dbe00f5516f89b4a8dca7f43e47352414a2fc48d87c7d452bbab9dcae7.png",
+        "sha256": "b49af3dbe00f5516f89b4a8dca7f43e47352414a2fc48d87c7d452bbab9dcae7"
+      }
+    ],
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+          "sha256": "7ee5a82db876ccefdeb9ac755ae818908e194f3695f3838d3ee0e9c3388733fa"
+        },
+        "source_sha256": "7ee5a82db876ccefdeb9ac755ae818908e194f3695f3838d3ee0e9c3388733fa",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "7ee5a82db876ccefdeb9ac755ae818908e194f3695f3838d3ee0e9c3388733fa"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/fringe.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "ed1e597d22800c8c73cbe0296ac3d9caea129d0ec9bdea34cbe33e6d0bd7438a",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/fringe/ead3af60db5040b96e3f4665ec0c9edc1b6369b901af6cfd5d637bad455fe9d8.png",
+        "sha256": "ead3af60db5040b96e3f4665ec0c9edc1b6369b901af6cfd5d637bad455fe9d8"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+          "sha256": "ed11dd961250581ca0740e6f4a4800336aac1a2a4800e5cffd499822c2477ac7"
+        },
+        "source_sha256": "ed11dd961250581ca0740e6f4a4800336aac1a2a4800e5cffd499822c2477ac7",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "ed11dd961250581ca0740e6f4a4800336aac1a2a4800e5cffd499822c2477ac7"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/side_left.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "08fc2d9bfef23f72fed88e9ccbae4471ed80612021e3bffaeae02841ea7ea2fa",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/side_left/3a131a2a23e13efb72d7dba9b552c5e37a456280cffd34a5c166108132201136.png",
+        "sha256": "3a131a2a23e13efb72d7dba9b552c5e37a456280cffd34a5c166108132201136"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+          "sha256": "60e8644e02a1602dac86bc75dc4931a075ba84a558ce7533aca162574d01859c"
+        },
+        "source_sha256": "60e8644e02a1602dac86bc75dc4931a075ba84a558ce7533aca162574d01859c",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "60e8644e02a1602dac86bc75dc4931a075ba84a558ce7533aca162574d01859c"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/side_right.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "7ea638f428ac0de7184c7111e1094de14419d7a95cbe59227a9568ab8271108d",
+        "native_size": [
+          240,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/side_right/a662cbb05267713f3801bfe383e8792bf7bb220f07eb862b4f6220d4d2287dd4.png",
+        "sha256": "a662cbb05267713f3801bfe383e8792bf7bb220f07eb862b4f6220d4d2287dd4"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+          "sha256": "5cb635b2541bd91b0e7a9ef3395ca9b527c987425bfa401abcfc0e7662da579f"
+        },
+        "source_sha256": "5cb635b2541bd91b0e7a9ef3395ca9b527c987425bfa401abcfc0e7662da579f",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "5cb635b2541bd91b0e7a9ef3395ca9b527c987425bfa401abcfc0e7662da579f"
+      }
+    ],
+    "hair/nape": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/nape.png",
+          "sha256": "85658e894e999abc4c8362176c5f722333404f12c91393810d4f2a3dfe56eb3f"
+        },
+        "source_sha256": "85658e894e999abc4c8362176c5f722333404f12c91393810d4f2a3dfe56eb3f",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "85658e894e999abc4c8362176c5f722333404f12c91393810d4f2a3dfe56eb3f"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "hair/nape.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "355760ce24ed6546a4b80f5b83793c142ad22903bf4ccd0e2a7ab4316458453f",
+        "native_size": [
+          241,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/hair/nape/0239bd5e40e16c2e41fe5adfdaf7966dc8bfb25952f6e21e9ecf21905b985d8a.png",
+        "sha256": "0239bd5e40e16c2e41fe5adfdaf7966dc8bfb25952f6e21e9ecf21905b985d8a"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/roots.png",
+          "sha256": "41f35134fa199c452c44402e0a3842551e5fde8913952e19a73da8ae0e78cb4e"
+        },
+        "source_sha256": "41f35134fa199c452c44402e0a3842551e5fde8913952e19a73da8ae0e78cb4e",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "41f35134fa199c452c44402e0a3842551e5fde8913952e19a73da8ae0e78cb4e"
+      }
+    ],
+    "assy/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/front.png",
+          "sha256": "85f069bd402682233c0ee4445d8092e8fe7f0fdf3fbf3b0672fdba6c1a21f6f4"
+        },
+        "source_sha256": "85f069bd402682233c0ee4445d8092e8fe7f0fdf3fbf3b0672fdba6c1a21f6f4",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "85f069bd402682233c0ee4445d8092e8fe7f0fdf3fbf3b0672fdba6c1a21f6f4"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/front.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "47c7ff0aa76a6209c58bcf346449bf625627a63fb1156d2765128a2842f3e7d9",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/front/33b2249d7251dc7bee1ebfdb122b5f8a8a775d4f4ec84fde0184e97b1c3270bb.png",
+        "sha256": "33b2249d7251dc7bee1ebfdb122b5f8a8a775d4f4ec84fde0184e97b1c3270bb"
+      }
+    ],
+    "assy/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+          "sha256": "fdf58807e8287ad6a8e96e4314377434d9e4d0f865cd3bc5d09fd59f35a28b7b"
+        },
+        "source_sha256": "fdf58807e8287ad6a8e96e4314377434d9e4d0f865cd3bc5d09fd59f35a28b7b",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "fdf58807e8287ad6a8e96e4314377434d9e4d0f865cd3bc5d09fd59f35a28b7b"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/right_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "a7b5755bf3b5a7bfb52f7bcf90deaac758593bbe07abe022a8b008e0eb5aa9a5",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/right_45/5b721a88ded7b0eae44ef3dd413f38210c66ed636e9606ff5e6b2eaa8d958477.png",
+        "sha256": "5b721a88ded7b0eae44ef3dd413f38210c66ed636e9606ff5e6b2eaa8d958477"
+      }
+    ],
+    "assy/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right.png",
+          "sha256": "988190bd3e7f6f5ba56e1f3a7bbc5dc3b6a9dbe6254c09aa7dd3f53e5060639a"
+        },
+        "source_sha256": "988190bd3e7f6f5ba56e1f3a7bbc5dc3b6a9dbe6254c09aa7dd3f53e5060639a",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "988190bd3e7f6f5ba56e1f3a7bbc5dc3b6a9dbe6254c09aa7dd3f53e5060639a"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/right.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "460603cc1c68768b784adefdb1c7af2747cca557d403b77f8103f13fd619827c",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/right/28ee24f30d193cab17cd8b4cd42a416024bf804829c2c4df7c8d02e6649faf54.png",
+        "sha256": "28ee24f30d193cab17cd8b4cd42a416024bf804829c2c4df7c8d02e6649faf54"
+      }
+    ],
+    "assy/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/back.png",
+          "sha256": "8b03de7c7a7b9d743c43632ff235fb5498bfad43572ce6ec5c991a907f5557dd"
+        },
+        "source_sha256": "8b03de7c7a7b9d743c43632ff235fb5498bfad43572ce6ec5c991a907f5557dd",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "8b03de7c7a7b9d743c43632ff235fb5498bfad43572ce6ec5c991a907f5557dd"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/back.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "c1b6649b15d739be317c77c28f5a2475f5ae28ca506a3d84b115cb51ef4987cf",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/back/928706b820138aa3647ef3a6acd028a4f4be76e53161070db1fe67b3d5f573bf.png",
+        "sha256": "928706b820138aa3647ef3a6acd028a4f4be76e53161070db1fe67b3d5f573bf"
+      }
+    ],
+    "assy/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left.png",
+          "sha256": "ea0c383ad07411710c83260d5ceec091241e58dcc5ce3ad7d266666337c792d2"
+        },
+        "source_sha256": "ea0c383ad07411710c83260d5ceec091241e58dcc5ce3ad7d266666337c792d2",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "ea0c383ad07411710c83260d5ceec091241e58dcc5ce3ad7d266666337c792d2"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/left.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "04d5b7d75baba3104968f29cd3a5e76bc10b1d291a94cbd84a888087f9c04047",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/left/0981ab9de2af68327901441f1db4f4b2f628d0b9c0be9958c9e8995fde6878ed.png",
+        "sha256": "0981ab9de2af68327901441f1db4f4b2f628d0b9c0be9958c9e8995fde6878ed"
+      }
+    ],
+    "assy/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+          "sha256": "dd615903168d7aa2f5b78a4765ccc6909da50c97a9822efb6997331724735fb0"
+        },
+        "source_sha256": "dd615903168d7aa2f5b78a4765ccc6909da50c97a9822efb6997331724735fb0",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "dd615903168d7aa2f5b78a4765ccc6909da50c97a9822efb6997331724735fb0"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/left_45.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "e798b1e7ca0fc38f5d7dbf9b936ad8a9ee41f68cb3c5b0ab0a0dd1d6273a0b50",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/left_45/32773da8ebef3adbe795e80f94fa124e6b34fa29c5fde837f2fb8c2e7c2246ab.png",
+        "sha256": "32773da8ebef3adbe795e80f94fa124e6b34fa29c5fde837f2fb8c2e7c2246ab"
+      }
+    ],
+    "assy/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/top.png",
+          "sha256": "89bf85200ee1e79f8f1ea16492c393ee94a7b8312bf7ba2274a891ccb14b8cbe"
+        },
+        "source_sha256": "89bf85200ee1e79f8f1ea16492c393ee94a7b8312bf7ba2274a891ccb14b8cbe",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "89bf85200ee1e79f8f1ea16492c393ee94a7b8312bf7ba2274a891ccb14b8cbe"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/top.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "df0026b55da6c4ca4ea5fd9cda2f3384fcb63d958b1729e839104de8b0a76cec",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/top/55f565e52634b213ce99c4c9b42f853db3d38191ca0f5e6e9574c8fccd449e29.png",
+        "sha256": "55f565e52634b213ce99c4c9b42f853db3d38191ca0f5e6e9574c8fccd449e29"
+      }
+    ],
+    "assy/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+          "sha256": "a48f1a4fce7c102938f6725415bc0c63d121f72bc8b462ccb4bc2dc2ba6aeffc"
+        },
+        "source_sha256": "a48f1a4fce7c102938f6725415bc0c63d121f72bc8b462ccb4bc2dc2ba6aeffc",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "a48f1a4fce7c102938f6725415bc0c63d121f72bc8b462ccb4bc2dc2ba6aeffc"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/bottom.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "decd87e068a25a456754c26c60902d012965f0c8ff2b1e86ced0a3b46bc7f6a8",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/bottom/93e102eaba886ed0fba9aee760c2ed75da70ca2f7556532caef4103508135406.png",
+        "sha256": "93e102eaba886ed0fba9aee760c2ed75da70ca2f7556532caef4103508135406"
+      }
+    ],
+    "assy/exploded_face": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+          "sha256": "6fe8de1990236952fae3e7c34e62591ab8eb8e6ab29357d9faf77c9a72962a2d"
+        },
+        "source_sha256": "6fe8de1990236952fae3e7c34e62591ab8eb8e6ab29357d9faf77c9a72962a2d",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "6fe8de1990236952fae3e7c34e62591ab8eb8e6ab29357d9faf77c9a72962a2d"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/exploded_face.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "0018e7394b0a143102bed50cdee0b05d6178454fd56d97cfb16b7020242b3622",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/exploded_face/c3019729093e076fa602f76b873d90c79a87c18e73c153b111d0b489f3bb3602.png",
+        "sha256": "c3019729093e076fa602f76b873d90c79a87c18e73c153b111d0b489f3bb3602"
+      }
+    ],
+    "assy/exploded_hair": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+          "sha256": "02fc5ba12dd20048e8b5931e4f1fcd63bd66b5c9a1f91960b70d97224169e567"
+        },
+        "source_sha256": "02fc5ba12dd20048e8b5931e4f1fcd63bd66b5c9a1f91960b70d97224169e567",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "02fc5ba12dd20048e8b5931e4f1fcd63bd66b5c9a1f91960b70d97224169e567"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/exploded_hair.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "87d0b55f9febe670b29dfb87d7a94ecf5af308d1ac2a7e447eeb5446a30e72c6",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/exploded_hair/3f5a8902d8ae58f73fe5eed615e8d6fcd3408b68c30814b8ce932198a3db94ef.png",
+        "sha256": "3f5a8902d8ae58f73fe5eed615e8d6fcd3408b68c30814b8ce932198a3db94ef"
+      }
+    ],
+    "assy/hairline_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+          "sha256": "65740fa11b81cb5f4777a3c4df25f42e86e4df498a30d5736648b6d903dedde6"
+        },
+        "source_sha256": "65740fa11b81cb5f4777a3c4df25f42e86e4df498a30d5736648b6d903dedde6",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "65740fa11b81cb5f4777a3c4df25f42e86e4df498a30d5736648b6d903dedde6"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/hairline_attach.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "ae4fdbeabd6c9221b36974083840d0eb42666d4a4efd3940844ce856de468058",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/hairline_attach/b89574e8a5bc86350ccd12454eb324a776ba3202bc1b284e7df7d19c4c7500c4.png",
+        "sha256": "b89574e8a5bc86350ccd12454eb324a776ba3202bc1b284e7df7d19c4c7500c4"
+      }
+    ],
+    "assy/ear_nape_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+          "sha256": "33338b2bdba70fd8783ee8c792b542f68b82b3e9e80fd84f2054fe6006f1edd5"
+        },
+        "source_sha256": "33338b2bdba70fd8783ee8c792b542f68b82b3e9e80fd84f2054fe6006f1edd5",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "33338b2bdba70fd8783ee8c792b542f68b82b3e9e80fd84f2054fe6006f1edd5"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/ear_nape_attach.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "4654292abee47bb320c5b50f91c56e50bcf7ba623c3e60b31cec9646ab8e49df",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/ear_nape_attach/eed9232fe753b5338f750eb8ae90d89f3fefbea7c13f470be9dab1e142de7121.png",
+        "sha256": "eed9232fe753b5338f750eb8ae90d89f3fefbea7c13f470be9dab1e142de7121"
+      }
+    ],
+    "assy/oral_teeth": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+          "sha256": "a358e2ab0bc8e2f9b4bef5f3ba817253a2b4ba9af75ffd30f862011f4af863d8"
+        },
+        "source_sha256": "a358e2ab0bc8e2f9b4bef5f3ba817253a2b4ba9af75ffd30f862011f4af863d8",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "a358e2ab0bc8e2f9b4bef5f3ba817253a2b4ba9af75ffd30f862011f4af863d8"
+      }
+    ],
+    "assy/eye_lid_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+          "sha256": "6f04cb3e6784fc356a86f885dc3c969a253f0791ca7e83d4f6d0462550fe416c"
+        },
+        "source_sha256": "6f04cb3e6784fc356a86f885dc3c969a253f0791ca7e83d4f6d0462550fe416c",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "6f04cb3e6784fc356a86f885dc3c969a253f0791ca7e83d4f6d0462550fe416c"
+      }
+    ],
+    "assy/joy": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/joy.png",
+          "sha256": "532bc591dcf8813553dd198b7af5b97f57741012af8420cf4deebd8af0846a31"
+        },
+        "source_sha256": "532bc591dcf8813553dd198b7af5b97f57741012af8420cf4deebd8af0846a31",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "532bc591dcf8813553dd198b7af5b97f57741012af8420cf4deebd8af0846a31"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/joy.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "66f8ccb53ba1cc567edfd24838b0e9349ebe64cfea47d4ee7297754d1e6d8d02",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/joy/7b8e369712aefcbc3ffa895a6c0fe041dc4ae0aa4543cb6a4df82b913e533c66.png",
+        "sha256": "7b8e369712aefcbc3ffa895a6c0fe041dc4ae0aa4543cb6a4df82b913e533c66"
+      }
+    ],
+    "assy/anger": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/anger.png",
+          "sha256": "a118c028abb0a1993c101a71f7979123d4b2469d100d6928102f1bac16464543"
+        },
+        "source_sha256": "a118c028abb0a1993c101a71f7979123d4b2469d100d6928102f1bac16464543",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "a118c028abb0a1993c101a71f7979123d4b2469d100d6928102f1bac16464543"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/anger.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "5cbc2f70b910652a5313b8d02b2b2725a4a59ba1db2241d46dae621728360a3e",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/anger/1aead55fb8d58d27589f9a0fbe0c54b6ee531e3f0dede299e3b6b2393d303359.png",
+        "sha256": "1aead55fb8d58d27589f9a0fbe0c54b6ee531e3f0dede299e3b6b2393d303359"
+      }
+    ],
+    "assy/surprise": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+          "sha256": "edfdf7923702ad52fedc1528a5bb9f06a0535a9de0c4db60001142ecdd7a1c95"
+        },
+        "source_sha256": "edfdf7923702ad52fedc1528a5bb9f06a0535a9de0c4db60001142ecdd7a1c95",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "edfdf7923702ad52fedc1528a5bb9f06a0535a9de0c4db60001142ecdd7a1c95"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/surprise.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "5bb5255737800f08e8eb154b20bd04c5eff7206676805a0e1b25945432484d87",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/surprise/941880fbf5c4e2b5c0d3008934794f71b8ab809e364d94236e85d620cc702fc2.png",
+        "sha256": "941880fbf5c4e2b5c0d3008934794f71b8ab809e364d94236e85d620cc702fc2"
+      }
+    ],
+    "assy/viseme_A": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+          "sha256": "6b224cc17e30e53d6e8602c25f92e11495ef4b6a48138be8c25d25be754bdd8f"
+        },
+        "source_sha256": "6b224cc17e30e53d6e8602c25f92e11495ef4b6a48138be8c25d25be754bdd8f",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "6b224cc17e30e53d6e8602c25f92e11495ef4b6a48138be8c25d25be754bdd8f"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/viseme_A.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "520a83ed8e4bf9de0a78168c202edf36846c47ccdeb2f5f97e0a88a5e81baa86",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_A/9631462a949dd2251db62db6c889a7f774727212d2ea4068cd3561690a17605b.png",
+        "sha256": "9631462a949dd2251db62db6c889a7f774727212d2ea4068cd3561690a17605b"
+      }
+    ],
+    "assy/viseme_I": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+          "sha256": "66a51f3e827709f7e827e0ec70dff4dc087e4b63c3071556fbe8544632863523"
+        },
+        "source_sha256": "66a51f3e827709f7e827e0ec70dff4dc087e4b63c3071556fbe8544632863523",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "66a51f3e827709f7e827e0ec70dff4dc087e4b63c3071556fbe8544632863523"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/viseme_I.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "060cadf7297c8fb9281b90e2c2a6e1e04891a6db711745e09cdd505229b6f99e",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_I/fd80a404893d1da3a7a7cdbf8dc30ac16b596f4a64b5723b4c7c9106c538bbee.png",
+        "sha256": "fd80a404893d1da3a7a7cdbf8dc30ac16b596f4a64b5723b4c7c9106c538bbee"
+      }
+    ],
+    "assy/viseme_U": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+          "sha256": "0680bfc8daa297e06642c40952403ea9da4262d7c02ae6539ed69f9a4e41ab63"
+        },
+        "source_sha256": "0680bfc8daa297e06642c40952403ea9da4262d7c02ae6539ed69f9a4e41ab63",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "0680bfc8daa297e06642c40952403ea9da4262d7c02ae6539ed69f9a4e41ab63"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/viseme_U.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "96144d7c4789cc110656adddf73fc33d57c2eaea3aa6f5dadc6e0c737c058fae",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_U/1fc1b62d64f0c0360de3ab6d7298d5fe64f40bf83a841431e06fae97193be8ca.png",
+        "sha256": "1fc1b62d64f0c0360de3ab6d7298d5fe64f40bf83a841431e06fae97193be8ca"
+      }
+    ],
+    "assy/viseme_E": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+          "sha256": "182882d569ee059c2decf01a4847ce2a9beca0410e1766f97789ce542a9e2e2a"
+        },
+        "source_sha256": "182882d569ee059c2decf01a4847ce2a9beca0410e1766f97789ce542a9e2e2a",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "182882d569ee059c2decf01a4847ce2a9beca0410e1766f97789ce542a9e2e2a"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/viseme_E.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "72fbb6de26538357a588b55ba59e00b4fa18d54ddc40bd9ced8add8053367ca1",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_E/130d6e425603e09c97996dbdc2c44bed61610ac2463f9255458d399597cd0ab4.png",
+        "sha256": "130d6e425603e09c97996dbdc2c44bed61610ac2463f9255458d399597cd0ab4"
+      }
+    ],
+    "assy/viseme_O": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+          "sha256": "dd15aa3ec60b1cf77b90f58e8602659faab39f92e3efbf08c6edce82b17ac856"
+        },
+        "source_sha256": "dd15aa3ec60b1cf77b90f58e8602659faab39f92e3efbf08c6edce82b17ac856",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "dd15aa3ec60b1cf77b90f58e8602659faab39f92e3efbf08c6edce82b17ac856"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/viseme_O.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "c9fcdc5d55d163572428ae4f30ecaa5037c62f607637060307b2a43a42a9a4dd",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_O/9d32889e3ff8f6933aa3ac21594c101fb022e1ce9261f0315964b1c68ee50439.png",
+        "sha256": "9d32889e3ff8f6933aa3ac21594c101fb022e1ce9261f0315964b1c68ee50439"
+      }
+    ],
+    "assy/blink": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/blink.png",
+          "sha256": "2b104afa32d49852f8c0e6874f39899d70052e88a8613f45aced4913f9f76b86"
+        },
+        "source_sha256": "2b104afa32d49852f8c0e6874f39899d70052e88a8613f45aced4913f9f76b86",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "2b104afa32d49852f8c0e6874f39899d70052e88a8613f45aced4913f9f76b86"
+      },
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/blink.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "6506b8baa475e8016bbe75817a8c63647a0a037819f160d85559c4a343ce8e95",
+        "native_size": [
+          199,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/blink/b3fb70bd59523e1a6bc6832a29f7e4b6436ab87ddc6c32a354eec5306d14c0b0.png",
+        "sha256": "b3fb70bd59523e1a6bc6832a29f7e4b6436ab87ddc6c32a354eec5306d14c0b0"
+      }
+    ],
+    "assy/sad": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "assy/sad.png",
+          "identity_hash_verified": false
+        },
+        "source_sha256": "68dead2df4d4b3acc3df7bbc2a578ad27ffe5779c1ff28d229519c4f184651f2",
+        "native_size": [
+          199,
+          303
+        ],
+        "native_512_diagnostic": false,
+        "priority": 15,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/sad/14d9c355d321bd665cc4b3632b55f797cd262091e1f42b7e684fa76bcce2fcc4.png",
+        "sha256": "14d9c355d321bd665cc4b3632b55f797cd262091e1f42b7e684fa76bcce2fcc4"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "assy/anger": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "a118c028abb0a1993c101a71f7979123d4b2469d100d6928102f1bac16464543"
+      },
+      "source_sha256": "a118c028abb0a1993c101a71f7979123d4b2469d100d6928102f1bac16464543",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/anger.png",
+      "sha256": "a118c028abb0a1993c101a71f7979123d4b2469d100d6928102f1bac16464543"
+    },
+    "assy/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "8b03de7c7a7b9d743c43632ff235fb5498bfad43572ce6ec5c991a907f5557dd"
+      },
+      "source_sha256": "8b03de7c7a7b9d743c43632ff235fb5498bfad43572ce6ec5c991a907f5557dd",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/back.png",
+      "sha256": "8b03de7c7a7b9d743c43632ff235fb5498bfad43572ce6ec5c991a907f5557dd"
+    },
+    "assy/blink": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "2b104afa32d49852f8c0e6874f39899d70052e88a8613f45aced4913f9f76b86"
+      },
+      "source_sha256": "2b104afa32d49852f8c0e6874f39899d70052e88a8613f45aced4913f9f76b86",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/blink.png",
+      "sha256": "2b104afa32d49852f8c0e6874f39899d70052e88a8613f45aced4913f9f76b86"
+    },
+    "assy/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "a48f1a4fce7c102938f6725415bc0c63d121f72bc8b462ccb4bc2dc2ba6aeffc"
+      },
+      "source_sha256": "a48f1a4fce7c102938f6725415bc0c63d121f72bc8b462ccb4bc2dc2ba6aeffc",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+      "sha256": "a48f1a4fce7c102938f6725415bc0c63d121f72bc8b462ccb4bc2dc2ba6aeffc"
+    },
+    "assy/ear_nape_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "33338b2bdba70fd8783ee8c792b542f68b82b3e9e80fd84f2054fe6006f1edd5"
+      },
+      "source_sha256": "33338b2bdba70fd8783ee8c792b542f68b82b3e9e80fd84f2054fe6006f1edd5",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+      "sha256": "33338b2bdba70fd8783ee8c792b542f68b82b3e9e80fd84f2054fe6006f1edd5"
+    },
+    "assy/exploded_face": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "6fe8de1990236952fae3e7c34e62591ab8eb8e6ab29357d9faf77c9a72962a2d"
+      },
+      "source_sha256": "6fe8de1990236952fae3e7c34e62591ab8eb8e6ab29357d9faf77c9a72962a2d",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+      "sha256": "6fe8de1990236952fae3e7c34e62591ab8eb8e6ab29357d9faf77c9a72962a2d"
+    },
+    "assy/exploded_hair": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "02fc5ba12dd20048e8b5931e4f1fcd63bd66b5c9a1f91960b70d97224169e567"
+      },
+      "source_sha256": "02fc5ba12dd20048e8b5931e4f1fcd63bd66b5c9a1f91960b70d97224169e567",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+      "sha256": "02fc5ba12dd20048e8b5931e4f1fcd63bd66b5c9a1f91960b70d97224169e567"
+    },
+    "assy/eye_lid_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "6f04cb3e6784fc356a86f885dc3c969a253f0791ca7e83d4f6d0462550fe416c"
+      },
+      "source_sha256": "6f04cb3e6784fc356a86f885dc3c969a253f0791ca7e83d4f6d0462550fe416c",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+      "sha256": "6f04cb3e6784fc356a86f885dc3c969a253f0791ca7e83d4f6d0462550fe416c"
+    },
+    "assy/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "85f069bd402682233c0ee4445d8092e8fe7f0fdf3fbf3b0672fdba6c1a21f6f4"
+      },
+      "source_sha256": "85f069bd402682233c0ee4445d8092e8fe7f0fdf3fbf3b0672fdba6c1a21f6f4",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/front.png",
+      "sha256": "85f069bd402682233c0ee4445d8092e8fe7f0fdf3fbf3b0672fdba6c1a21f6f4"
+    },
+    "assy/hairline_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "65740fa11b81cb5f4777a3c4df25f42e86e4df498a30d5736648b6d903dedde6"
+      },
+      "source_sha256": "65740fa11b81cb5f4777a3c4df25f42e86e4df498a30d5736648b6d903dedde6",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+      "sha256": "65740fa11b81cb5f4777a3c4df25f42e86e4df498a30d5736648b6d903dedde6"
+    },
+    "assy/joy": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "532bc591dcf8813553dd198b7af5b97f57741012af8420cf4deebd8af0846a31"
+      },
+      "source_sha256": "532bc591dcf8813553dd198b7af5b97f57741012af8420cf4deebd8af0846a31",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/joy.png",
+      "sha256": "532bc591dcf8813553dd198b7af5b97f57741012af8420cf4deebd8af0846a31"
+    },
+    "assy/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "ea0c383ad07411710c83260d5ceec091241e58dcc5ce3ad7d266666337c792d2"
+      },
+      "source_sha256": "ea0c383ad07411710c83260d5ceec091241e58dcc5ce3ad7d266666337c792d2",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left.png",
+      "sha256": "ea0c383ad07411710c83260d5ceec091241e58dcc5ce3ad7d266666337c792d2"
+    },
+    "assy/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "dd615903168d7aa2f5b78a4765ccc6909da50c97a9822efb6997331724735fb0"
+      },
+      "source_sha256": "dd615903168d7aa2f5b78a4765ccc6909da50c97a9822efb6997331724735fb0",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+      "sha256": "dd615903168d7aa2f5b78a4765ccc6909da50c97a9822efb6997331724735fb0"
+    },
+    "assy/oral_teeth": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "a358e2ab0bc8e2f9b4bef5f3ba817253a2b4ba9af75ffd30f862011f4af863d8"
+      },
+      "source_sha256": "a358e2ab0bc8e2f9b4bef5f3ba817253a2b4ba9af75ffd30f862011f4af863d8",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+      "sha256": "a358e2ab0bc8e2f9b4bef5f3ba817253a2b4ba9af75ffd30f862011f4af863d8"
+    },
+    "assy/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "988190bd3e7f6f5ba56e1f3a7bbc5dc3b6a9dbe6254c09aa7dd3f53e5060639a"
+      },
+      "source_sha256": "988190bd3e7f6f5ba56e1f3a7bbc5dc3b6a9dbe6254c09aa7dd3f53e5060639a",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right.png",
+      "sha256": "988190bd3e7f6f5ba56e1f3a7bbc5dc3b6a9dbe6254c09aa7dd3f53e5060639a"
+    },
+    "assy/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "fdf58807e8287ad6a8e96e4314377434d9e4d0f865cd3bc5d09fd59f35a28b7b"
+      },
+      "source_sha256": "fdf58807e8287ad6a8e96e4314377434d9e4d0f865cd3bc5d09fd59f35a28b7b",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+      "sha256": "fdf58807e8287ad6a8e96e4314377434d9e4d0f865cd3bc5d09fd59f35a28b7b"
+    },
+    "assy/sad": {
+      "source": {
+        "kind": "native_package",
+        "package": "garan/p499-input.zip",
+        "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+        "member": "assy/sad.png",
+        "identity_hash_verified": false
+      },
+      "source_sha256": "68dead2df4d4b3acc3df7bbc2a578ad27ffe5779c1ff28d229519c4f184651f2",
+      "native_size": [
+        199,
+        303
+      ],
+      "native_512_diagnostic": false,
+      "priority": 15,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/recovered-reference-p543/cells/assy/sad/14d9c355d321bd665cc4b3632b55f797cd262091e1f42b7e684fa76bcce2fcc4.png",
+      "sha256": "14d9c355d321bd665cc4b3632b55f797cd262091e1f42b7e684fa76bcce2fcc4"
+    },
+    "assy/surprise": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "edfdf7923702ad52fedc1528a5bb9f06a0535a9de0c4db60001142ecdd7a1c95"
+      },
+      "source_sha256": "edfdf7923702ad52fedc1528a5bb9f06a0535a9de0c4db60001142ecdd7a1c95",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+      "sha256": "edfdf7923702ad52fedc1528a5bb9f06a0535a9de0c4db60001142ecdd7a1c95"
+    },
+    "assy/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "89bf85200ee1e79f8f1ea16492c393ee94a7b8312bf7ba2274a891ccb14b8cbe"
+      },
+      "source_sha256": "89bf85200ee1e79f8f1ea16492c393ee94a7b8312bf7ba2274a891ccb14b8cbe",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/top.png",
+      "sha256": "89bf85200ee1e79f8f1ea16492c393ee94a7b8312bf7ba2274a891ccb14b8cbe"
+    },
+    "assy/viseme_A": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "6b224cc17e30e53d6e8602c25f92e11495ef4b6a48138be8c25d25be754bdd8f"
+      },
+      "source_sha256": "6b224cc17e30e53d6e8602c25f92e11495ef4b6a48138be8c25d25be754bdd8f",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+      "sha256": "6b224cc17e30e53d6e8602c25f92e11495ef4b6a48138be8c25d25be754bdd8f"
+    },
+    "assy/viseme_E": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "182882d569ee059c2decf01a4847ce2a9beca0410e1766f97789ce542a9e2e2a"
+      },
+      "source_sha256": "182882d569ee059c2decf01a4847ce2a9beca0410e1766f97789ce542a9e2e2a",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+      "sha256": "182882d569ee059c2decf01a4847ce2a9beca0410e1766f97789ce542a9e2e2a"
+    },
+    "assy/viseme_I": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "66a51f3e827709f7e827e0ec70dff4dc087e4b63c3071556fbe8544632863523"
+      },
+      "source_sha256": "66a51f3e827709f7e827e0ec70dff4dc087e4b63c3071556fbe8544632863523",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+      "sha256": "66a51f3e827709f7e827e0ec70dff4dc087e4b63c3071556fbe8544632863523"
+    },
+    "assy/viseme_O": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "dd15aa3ec60b1cf77b90f58e8602659faab39f92e3efbf08c6edce82b17ac856"
+      },
+      "source_sha256": "dd15aa3ec60b1cf77b90f58e8602659faab39f92e3efbf08c6edce82b17ac856",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+      "sha256": "dd15aa3ec60b1cf77b90f58e8602659faab39f92e3efbf08c6edce82b17ac856"
+    },
+    "assy/viseme_U": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "0680bfc8daa297e06642c40952403ea9da4262d7c02ae6539ed69f9a4e41ab63"
+      },
+      "source_sha256": "0680bfc8daa297e06642c40952403ea9da4262d7c02ae6539ed69f9a4e41ab63",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+      "sha256": "0680bfc8daa297e06642c40952403ea9da4262d7c02ae6539ed69f9a4e41ab63"
+    },
+    "bald/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/back.png",
+        "sha256": "09a37d3ed1384cb51e76ab13354db5c6cc4ca642da43d757ef1651324ce3ab07"
+      },
+      "source_sha256": "09a37d3ed1384cb51e76ab13354db5c6cc4ca642da43d757ef1651324ce3ab07",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/back.png",
+      "sha256": "09a37d3ed1384cb51e76ab13354db5c6cc4ca642da43d757ef1651324ce3ab07"
+    },
+    "bald/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+        "sha256": "154ca456d54dc8b1c0339690a9876d13309dde51541a3255609ae2d03904e3e6"
+      },
+      "source_sha256": "154ca456d54dc8b1c0339690a9876d13309dde51541a3255609ae2d03904e3e6",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+      "sha256": "154ca456d54dc8b1c0339690a9876d13309dde51541a3255609ae2d03904e3e6"
+    },
+    "bald/ear_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+        "sha256": "2aa94beb3402b89b41862a26d2aabf013ba9143e715e23f584eb87c78c717f4a"
+      },
+      "source_sha256": "2aa94beb3402b89b41862a26d2aabf013ba9143e715e23f584eb87c78c717f4a",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+      "sha256": "2aa94beb3402b89b41862a26d2aabf013ba9143e715e23f584eb87c78c717f4a"
+    },
+    "bald/ear_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+        "sha256": "aa26f518d2f264e24b41b6a00c1c3c1a1c246ffa306247db6d6728df2f372356"
+      },
+      "source_sha256": "aa26f518d2f264e24b41b6a00c1c3c1a1c246ffa306247db6d6728df2f372356",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+      "sha256": "aa26f518d2f264e24b41b6a00c1c3c1a1c246ffa306247db6d6728df2f372356"
+    },
+    "bald/eyes_closed": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+        "sha256": "e1be87e67759371b478d0970b2635eae290eda3dfc59b6c87e3cede339cccf95"
+      },
+      "source_sha256": "e1be87e67759371b478d0970b2635eae290eda3dfc59b6c87e3cede339cccf95",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+      "sha256": "e1be87e67759371b478d0970b2635eae290eda3dfc59b6c87e3cede339cccf95"
+    },
+    "bald/eyes_open": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+        "sha256": "7d522ed8bdd5080c85cacb1fc2447f9654d2761cdd30a6ac2fc659e4d7072a12"
+      },
+      "source_sha256": "7d522ed8bdd5080c85cacb1fc2447f9654d2761cdd30a6ac2fc659e4d7072a12",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+      "sha256": "7d522ed8bdd5080c85cacb1fc2447f9654d2761cdd30a6ac2fc659e4d7072a12"
+    },
+    "bald/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/front.png",
+        "sha256": "78213ff44f5d18d633d952d64afdd7c01c7b24282e79b0565b6835575d34c3ce"
+      },
+      "source_sha256": "78213ff44f5d18d633d952d64afdd7c01c7b24282e79b0565b6835575d34c3ce",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/front.png",
+      "sha256": "78213ff44f5d18d633d952d64afdd7c01c7b24282e79b0565b6835575d34c3ce"
+    },
+    "bald/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+        "sha256": "e242417796ab20dfa002c2a3308bce7067608a3a65e695f7f92ba7dbfbdf4923"
+      },
+      "source_sha256": "e242417796ab20dfa002c2a3308bce7067608a3a65e695f7f92ba7dbfbdf4923",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+      "sha256": "e242417796ab20dfa002c2a3308bce7067608a3a65e695f7f92ba7dbfbdf4923"
+    },
+    "bald/left_profile": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+        "sha256": "1dfce81e842bef25e1ebd5c49d75e750e8086ed41e4549e7a8b23a29149a252e"
+      },
+      "source_sha256": "1dfce81e842bef25e1ebd5c49d75e750e8086ed41e4549e7a8b23a29149a252e",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+      "sha256": "1dfce81e842bef25e1ebd5c49d75e750e8086ed41e4549e7a8b23a29149a252e"
+    },
+    "bald/lips_closed": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+        "sha256": "3f8f13a3e8495f17f40d8aeba4a7e3751f586422d61439d3e73d76802a134615"
+      },
+      "source_sha256": "3f8f13a3e8495f17f40d8aeba4a7e3751f586422d61439d3e73d76802a134615",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+      "sha256": "3f8f13a3e8495f17f40d8aeba4a7e3751f586422d61439d3e73d76802a134615"
+    },
+    "bald/lips_open": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+        "sha256": "b837399d4c23fd343eafa87a2d793fcedd29cdb2a8cfb866c1c90949933aeff0"
+      },
+      "source_sha256": "b837399d4c23fd343eafa87a2d793fcedd29cdb2a8cfb866c1c90949933aeff0",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+      "sha256": "b837399d4c23fd343eafa87a2d793fcedd29cdb2a8cfb866c1c90949933aeff0"
+    },
+    "bald/nose_front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+        "sha256": "1a03194b8f3d27cfa8fe1ca2c01cd1dcdf5af6314b1364ae0d37d21ad0bfb390"
+      },
+      "source_sha256": "1a03194b8f3d27cfa8fe1ca2c01cd1dcdf5af6314b1364ae0d37d21ad0bfb390",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+      "sha256": "1a03194b8f3d27cfa8fe1ca2c01cd1dcdf5af6314b1364ae0d37d21ad0bfb390"
+    },
+    "bald/nose_side": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+        "sha256": "03722dc038ed4da50989e26e12b361221de2dc712968a03f34a6a4c275064334"
+      },
+      "source_sha256": "03722dc038ed4da50989e26e12b361221de2dc712968a03f34a6a4c275064334",
+      "native_size": [
+        306,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+      "sha256": "03722dc038ed4da50989e26e12b361221de2dc712968a03f34a6a4c275064334"
+    },
+    "bald/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+        "sha256": "5f8066027982ea3e03cd1779801483176f17923debb664373c0eb3bf718273d5"
+      },
+      "source_sha256": "5f8066027982ea3e03cd1779801483176f17923debb664373c0eb3bf718273d5",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+      "sha256": "5f8066027982ea3e03cd1779801483176f17923debb664373c0eb3bf718273d5"
+    },
+    "bald/right_profile": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+        "sha256": "bf74bd7a53c5f140b981a73fa6915f5e6d2b54e41d520042596d736617f110eb"
+      },
+      "source_sha256": "bf74bd7a53c5f140b981a73fa6915f5e6d2b54e41d520042596d736617f110eb",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+      "sha256": "bf74bd7a53c5f140b981a73fa6915f5e6d2b54e41d520042596d736617f110eb"
+    },
+    "bald/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/top.png",
+        "sha256": "45f0e4de171da3c2fc6ab9fcffa60642474fa9b28df3072f18e9db01e2068986"
+      },
+      "source_sha256": "45f0e4de171da3c2fc6ab9fcffa60642474fa9b28df3072f18e9db01e2068986",
+      "native_size": [
+        307,
+        302
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/bald/top.png",
+      "sha256": "45f0e4de171da3c2fc6ab9fcffa60642474fa9b28df3072f18e9db01e2068986"
+    },
+    "hair/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "65fccbd5f309124e21dbf65ee30b196a102fd97b81c25f9485a9e5df18a29e14"
+      },
+      "source_sha256": "65fccbd5f309124e21dbf65ee30b196a102fd97b81c25f9485a9e5df18a29e14",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/back.png",
+      "sha256": "65fccbd5f309124e21dbf65ee30b196a102fd97b81c25f9485a9e5df18a29e14"
+    },
+    "hair/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "35dc4bbe452993b52740e2204bb00e9c19dc592333128dd42fc47dcd3b5fe6a9"
+      },
+      "source_sha256": "35dc4bbe452993b52740e2204bb00e9c19dc592333128dd42fc47dcd3b5fe6a9",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+      "sha256": "35dc4bbe452993b52740e2204bb00e9c19dc592333128dd42fc47dcd3b5fe6a9"
+    },
+    "hair/fringe": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "7ee5a82db876ccefdeb9ac755ae818908e194f3695f3838d3ee0e9c3388733fa"
+      },
+      "source_sha256": "7ee5a82db876ccefdeb9ac755ae818908e194f3695f3838d3ee0e9c3388733fa",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+      "sha256": "7ee5a82db876ccefdeb9ac755ae818908e194f3695f3838d3ee0e9c3388733fa"
+    },
+    "hair/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "54cfe146cc12c24f9695d7f29311f63bf00e2c171b8b876289a18d6e5488e2b3"
+      },
+      "source_sha256": "54cfe146cc12c24f9695d7f29311f63bf00e2c171b8b876289a18d6e5488e2b3",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/front.png",
+      "sha256": "54cfe146cc12c24f9695d7f29311f63bf00e2c171b8b876289a18d6e5488e2b3"
+    },
+    "hair/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "06170019ad547fb3ed9b9a1d3f238d36771ee6e44bd49d8c8892b3b55c173e09"
+      },
+      "source_sha256": "06170019ad547fb3ed9b9a1d3f238d36771ee6e44bd49d8c8892b3b55c173e09",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left.png",
+      "sha256": "06170019ad547fb3ed9b9a1d3f238d36771ee6e44bd49d8c8892b3b55c173e09"
+    },
+    "hair/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "02d09e234488f2614cce892cf76fdf5e7cc8c405d3045fed8af3488f91f89e67"
+      },
+      "source_sha256": "02d09e234488f2614cce892cf76fdf5e7cc8c405d3045fed8af3488f91f89e67",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+      "sha256": "02d09e234488f2614cce892cf76fdf5e7cc8c405d3045fed8af3488f91f89e67"
+    },
+    "hair/left_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "385e76f9a7b629448331e6bfd4feb5d4e3c84730b099f89399864917e3c8c65c"
+      },
+      "source_sha256": "385e76f9a7b629448331e6bfd4feb5d4e3c84730b099f89399864917e3c8c65c",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+      "sha256": "385e76f9a7b629448331e6bfd4feb5d4e3c84730b099f89399864917e3c8c65c"
+    },
+    "hair/nape": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "85658e894e999abc4c8362176c5f722333404f12c91393810d4f2a3dfe56eb3f"
+      },
+      "source_sha256": "85658e894e999abc4c8362176c5f722333404f12c91393810d4f2a3dfe56eb3f",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/nape.png",
+      "sha256": "85658e894e999abc4c8362176c5f722333404f12c91393810d4f2a3dfe56eb3f"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "5cb635b2541bd91b0e7a9ef3395ca9b527c987425bfa401abcfc0e7662da579f"
+      },
+      "source_sha256": "5cb635b2541bd91b0e7a9ef3395ca9b527c987425bfa401abcfc0e7662da579f",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+      "sha256": "5cb635b2541bd91b0e7a9ef3395ca9b527c987425bfa401abcfc0e7662da579f"
+    },
+    "hair/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "7aa7f3191044000f0316514595d2a5c2b3d0ca2b8fa7e834829acaa6d474f85d"
+      },
+      "source_sha256": "7aa7f3191044000f0316514595d2a5c2b3d0ca2b8fa7e834829acaa6d474f85d",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right.png",
+      "sha256": "7aa7f3191044000f0316514595d2a5c2b3d0ca2b8fa7e834829acaa6d474f85d"
+    },
+    "hair/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "b5e47a7f67f81760162a788cb0edd5fa42555ea182324a2573bbd1920f8347fa"
+      },
+      "source_sha256": "b5e47a7f67f81760162a788cb0edd5fa42555ea182324a2573bbd1920f8347fa",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+      "sha256": "b5e47a7f67f81760162a788cb0edd5fa42555ea182324a2573bbd1920f8347fa"
+    },
+    "hair/right_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "c1413c09f718a96c7fabfd671a7e44da531615a9ed189ea25064c9be9ee69fef"
+      },
+      "source_sha256": "c1413c09f718a96c7fabfd671a7e44da531615a9ed189ea25064c9be9ee69fef",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+      "sha256": "c1413c09f718a96c7fabfd671a7e44da531615a9ed189ea25064c9be9ee69fef"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "41f35134fa199c452c44402e0a3842551e5fde8913952e19a73da8ae0e78cb4e"
+      },
+      "source_sha256": "41f35134fa199c452c44402e0a3842551e5fde8913952e19a73da8ae0e78cb4e",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/roots.png",
+      "sha256": "41f35134fa199c452c44402e0a3842551e5fde8913952e19a73da8ae0e78cb4e"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "ed11dd961250581ca0740e6f4a4800336aac1a2a4800e5cffd499822c2477ac7"
+      },
+      "source_sha256": "ed11dd961250581ca0740e6f4a4800336aac1a2a4800e5cffd499822c2477ac7",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+      "sha256": "ed11dd961250581ca0740e6f4a4800336aac1a2a4800e5cffd499822c2477ac7"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "60e8644e02a1602dac86bc75dc4931a075ba84a558ce7533aca162574d01859c"
+      },
+      "source_sha256": "60e8644e02a1602dac86bc75dc4931a075ba84a558ce7533aca162574d01859c",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+      "sha256": "60e8644e02a1602dac86bc75dc4931a075ba84a558ce7533aca162574d01859c"
+    },
+    "hair/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "4f0f771815fc325984b640b10bce9c6abeeee73e3b2e4f1b6d6dad3031d265a8"
+      },
+      "source_sha256": "4f0f771815fc325984b640b10bce9c6abeeee73e3b2e4f1b6d6dad3031d265a8",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/garan/three-sheet-v1/registered-reference-p539/hair/top.png",
+      "sha256": "4f0f771815fc325984b640b10bce9c6abeeee73e3b2e4f1b6d6dad3031d265a8"
+    }
+  },
+  "coverage": 56,
+  "distinct_preferred_images": 56,
+  "cross_slot_duplicates": [],
+  "missing": [
+    "hair/braid",
+    "hair/bun",
+    "hair/clasp",
+    "hair/ribbon"
+  ],
+  "missing_nonoptional": [],
+  "optional_missing_pending_absence_confirmation": [
+    "hair/braid",
+    "hair/bun",
+    "hair/clasp",
+    "hair/ribbon"
+  ],
+  "by_stage": {
+    "bald": 16,
+    "hair": 16,
+    "assy": 24
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}

@@ -1,0 +1,1307 @@
+{
+  "schema": "p543-reference-recovery-v1",
+  "production_approved": 0,
+  "native_512_blocks_processing": false,
+  "characters": {
+    "altea": {
+      "character": "altea",
+      "source_exists": true,
+      "coverage": 59,
+      "distinct_preferred_images": 59,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "hair/ribbon"
+      ],
+      "missing_nonoptional": [],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 19,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "asshi": {
+      "character": "asshi",
+      "source_exists": false,
+      "coverage": 56,
+      "distinct_preferred_images": 56,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "missing_nonoptional": [],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 16,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "commander-female": {
+      "character": "commander-female",
+      "source_exists": true,
+      "coverage": 28,
+      "distinct_preferred_images": 28,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "hair/bun",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45"
+      ],
+      "missing_nonoptional": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/bun"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 12,
+        "assy": 0
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "commander-male": {
+      "character": "commander-male",
+      "source_exists": false,
+      "coverage": 5,
+      "distinct_preferred_images": 5,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "bald/back",
+        "bald/bottom",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/front",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/back",
+        "hair/bottom",
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/front",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/ribbon",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/top"
+      ],
+      "missing_nonoptional": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "bald/back",
+        "bald/bottom",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/front",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/back",
+        "hair/bottom",
+        "hair/front",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/top"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 0,
+        "hair": 5,
+        "assy": 0
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "edo": {
+      "character": "edo",
+      "source_exists": true,
+      "coverage": 49,
+      "distinct_preferred_images": 49,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/braid",
+        "hair/bun",
+        "hair/ribbon"
+      ],
+      "missing_nonoptional": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/braid",
+        "hair/bun",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 17,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "elne": {
+      "character": "elne",
+      "source_exists": true,
+      "coverage": 51,
+      "distinct_preferred_images": 51,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/ribbon"
+      ],
+      "missing_nonoptional": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 19,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "fio": {
+      "character": "fio",
+      "source_exists": true,
+      "coverage": 45,
+      "distinct_preferred_images": 45,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/ribbon"
+      ],
+      "missing_nonoptional": [
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 19,
+        "assy": 18
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "garan": {
+      "character": "garan",
+      "source_exists": true,
+      "coverage": 56,
+      "distinct_preferred_images": 56,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "missing_nonoptional": [],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 16,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "grad": {
+      "character": "grad",
+      "source_exists": true,
+      "coverage": 45,
+      "distinct_preferred_images": 45,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/nape",
+        "hair/ribbon",
+        "hair/right_rear_45",
+        "hair/roots"
+      ],
+      "missing_nonoptional": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/nape",
+        "hair/right_rear_45",
+        "hair/roots"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 13,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "iris": {
+      "character": "iris",
+      "source_exists": true,
+      "coverage": 32,
+      "distinct_preferred_images": 32,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "assy/blink",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "assy/surprise",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/nose_front",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/bottom",
+        "hair/bun",
+        "hair/clasp",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/ribbon",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/roots",
+        "hair/top"
+      ],
+      "missing_nonoptional": [
+        "assy/blink",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "assy/surprise",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/nose_front",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/bottom",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/roots",
+        "hair/top"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 8,
+        "assy": 16
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "lucia": {
+      "character": "lucia",
+      "source_exists": true,
+      "coverage": 60,
+      "distinct_preferred_images": 60,
+      "cross_slot_duplicates": [],
+      "missing": [],
+      "missing_nonoptional": [],
+      "optional_missing_pending_absence_confirmation": [],
+      "by_stage": {
+        "bald": 16,
+        "hair": 20,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    },
+    "shion": {
+      "character": "shion",
+      "source_exists": true,
+      "coverage": 55,
+      "distinct_preferred_images": 55,
+      "cross_slot_duplicates": [],
+      "missing": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon",
+        "hair/roots"
+      ],
+      "missing_nonoptional": [
+        "hair/roots"
+      ],
+      "optional_missing_pending_absence_confirmation": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 15,
+        "assy": 24
+      },
+      "production_approved": 0,
+      "geometry_started": false
+    }
+  },
+  "legacy_iris": [
+    {
+      "member": "candidate/iris/01_bald/back.png",
+      "sha256": "bc965e1e2a827bbec92eb0eae089255af0d7fbdb819d5af2113fabb1f07e3ca5",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/back"
+    },
+    {
+      "member": "candidate/iris/01_bald/front.png",
+      "sha256": "3919290407891d205dd2191b040ce091e8be3ce0509ab26f060c1885cd7a5ff8",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/front"
+    },
+    {
+      "member": "candidate/iris/01_bald/front315.png",
+      "sha256": "f9c21394b08684d7693560ab580ed1cf139f5b35fbe81e03d8738e9044284157",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/01_bald/front45.png",
+      "sha256": "9c2923fc9275e1153f50f3bf16dc10fd1c7be344efde4428d0a894658e559e09",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/01_bald/side270.png",
+      "sha256": "78032c87cc0f946201860e568fe7e04868f4edb50c29bd5099e597566cf60cac",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/01_bald/side90.png",
+      "sha256": "42ddf27293c43a8abc13bfb76a3ef724f39dfe731e6b6bda7e79ba5a836ec567",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/02_hair/back.png",
+      "sha256": "a6848e23fd9d2561cb48fc7ce0b01218591efafc20edd29587c4cf10c818abc7",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "hair/back"
+    },
+    {
+      "member": "candidate/iris/02_hair/front.png",
+      "sha256": "475a8da085dbeec726f1f80126660edc0d5f36d95f98c33499c17510966ed1ac",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "hair/front"
+    },
+    {
+      "member": "candidate/iris/02_hair/front315.png",
+      "sha256": "418f0da83be527ee09167e38120c7f0ca493e424dc6d6ace3d82ddb1ef9efc2a",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/02_hair/front45.png",
+      "sha256": "e2b446baed2634300dd0d5fcb230fac081d649c2805593737f7c09ba32cd36d6",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/02_hair/side270.png",
+      "sha256": "18da6f7c2b5f7c282b1b84ff96295854480995122457af3ba3d81ac513a18afa",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/02_hair/side90.png",
+      "sha256": "9c246938603fc7dcdd5b6afd18c900aa493c7578e2b89ebcaf590d3882b4893c",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/03_groom/back.png",
+      "sha256": "f773c59020b841ad6cee58cfa9546ff9cebd9878f48c9499b725c0477221e216",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/back"
+    },
+    {
+      "member": "candidate/iris/03_groom/front.png",
+      "sha256": "c19c4d8c8f74910ad6ebffc499ea1f1847bdc95202eb8a6d029168ba6c8bf6e2",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/front"
+    },
+    {
+      "member": "candidate/iris/03_groom/front315.png",
+      "sha256": "b541351090fdf04d6610eb0d2dae2bb41d2cd8af4a3994493fe5d298aab8ac48",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/03_groom/front45.png",
+      "sha256": "f5cbbd7ef9b2a36f90770eb31e67e93474d7b19a12c38d203cd55fe8c587246f",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/03_groom/side270.png",
+      "sha256": "e61c194b4cd7c2ada8eeda2badeff4f719de98f64951df3cccc3b81b01942ff1",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/03_groom/side90.png",
+      "sha256": "e495ed8913cf8a9dd935752770e6eff6ccc5d17967c7835260faa7cef2a47bc0",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/05_viseme/A.png",
+      "sha256": "ab382741d52520f80a9cb345799b9321d8ca8ff51109752d249346023a28aeb3",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/viseme_A"
+    },
+    {
+      "member": "candidate/iris/05_viseme/E.png",
+      "sha256": "fa36c774f1cea62a6acddf02d0b86d7964016e04253eed4d6ab4b50e6a7ac3e0",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/viseme_E"
+    },
+    {
+      "member": "candidate/iris/05_viseme/I.png",
+      "sha256": "eba19ca1dd3d3583432ec25dcacb2aad0ddb66a62205661d3ff1e784bad5e47b",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/viseme_I"
+    },
+    {
+      "member": "candidate/iris/05_viseme/O.png",
+      "sha256": "e9eaeb0a44fd278deb4f820922aa7c7ce97ba5db0907f0a0c79cbdb56a97da47",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/viseme_O"
+    },
+    {
+      "member": "candidate/iris/05_viseme/U.png",
+      "sha256": "7683ef54bfd530772efafd508904af970e8ab43f840377484f104c87cb224b4c",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/viseme_U"
+    },
+    {
+      "member": "candidate/iris/06_detail/ear_side.png",
+      "sha256": "1953c67d160e3fcbf7a6fec697012c584b82ffb0f7a469d919a92d9babc409ce",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/06_detail/eye_side.png",
+      "sha256": "dbe37392def2431aa9b2fb7f9c1d44a4d6ab6a6ca7ca235ddaef6b5bac17d1d9",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/06_detail/eyes_front.png",
+      "sha256": "2ac6af9981aa3db7089db085ef6c9b1373d18223215b08e66c935c0a18fc64eb",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/eyes_open"
+    },
+    {
+      "member": "candidate/iris/06_detail/lips_closed.png",
+      "sha256": "4da08d5200b68603072443dd0795bf00367eab3c2f9cbb31a620fe45c50a7c61",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/lips_closed"
+    },
+    {
+      "member": "candidate/iris/06_detail/mouth_open.png",
+      "sha256": "6079a0ad1b4fb2dcd31d941dfbd29e0d0b4532a8d93faa32aa33d46b2d1f4015",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/lips_open"
+    },
+    {
+      "member": "candidate/iris/06_detail/nose_side.png",
+      "sha256": "1ed8e0c741ac710c5f3b9e52a6d2060c3ba043168b0b97b6f8f13d2fc101a451",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/nose_side"
+    },
+    {
+      "member": "candidate/iris/07_jaw_neck/front45_neutral.png",
+      "sha256": "9c2923fc9275e1153f50f3bf16dc10fd1c7be344efde4428d0a894658e559e09",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/07_jaw_neck/front_neutral.png",
+      "sha256": "3919290407891d205dd2191b040ce091e8be3ce0509ab26f060c1885cd7a5ff8",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/07_jaw_neck/side270_neutral.png",
+      "sha256": "78032c87cc0f946201860e568fe7e04868f4edb50c29bd5099e597566cf60cac",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/07_jaw_neck/side90_neutral.png",
+      "sha256": "42ddf27293c43a8abc13bfb76a3ef724f39dfe731e6b6bda7e79ba5a836ec567",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/07_jaw_neck/side90_open.png",
+      "sha256": "c3c0889fb73ef1feaabdd02c5b430b7babe546f0e2e92c0471ecbec7df87c114",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/07_jaw_neck/underside_neutral.png",
+      "sha256": "8f945d484f88d3313c38f58447e935be3effea3ad88d4d6c7762a9868990e9c6",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/bottom"
+    },
+    {
+      "member": "candidate/iris/04_expression/joy.png",
+      "sha256": "876b9371c4245efda75f208697ca8943123834184362d53a8c460cbfcd579171",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/joy"
+    },
+    {
+      "member": "candidate/iris/04_expression/anger.png",
+      "sha256": "702cf0878c7f54d60f1fc0a33981553a3bd37f6dc373956c19bb6949e7764804",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/anger"
+    },
+    {
+      "member": "candidate/iris/04_expression/sad.png",
+      "sha256": "5e64906422c31a1c7f88d2d7dc7b7a796b57369068028ed22c3265d4773e1972",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "assy/sad"
+    },
+    {
+      "member": "candidate/iris/04_expression/fun.png",
+      "sha256": "1eb9c9e5a746aaf03a27b40f9b7eb84baf506238431896d8455d9b676564e9f6",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": null
+    },
+    {
+      "member": "candidate/iris/09_eyelids/closed_front.png",
+      "sha256": "c78b1f19f0a8649649fafffe51f82894f4552e392806029b0f69d3a8e2ae7b57",
+      "native_size": [
+        512,
+        512
+      ],
+      "proposed_slot": "bald/eyes_closed"
+    }
+  ],
+  "legacy_heroine": [
+    {
+      "path": "tools/face-reconstruction/templates/commander-female/01_bald.webp",
+      "sha256": "229eb8d59423981d4d45c55001f6f4222bafc4a6d976889cdaa75cadd66378ea",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "mapping_status": "visual_mapping_required"
+    },
+    {
+      "path": "tools/face-reconstruction/templates/commander-female/02_hair.webp",
+      "sha256": "41ef47c53f67519d181e122cdd5963c739e2b95b9dedd38e99c5315dc3340900",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "mapping_status": "visual_mapping_required"
+    },
+    {
+      "path": "tools/face-reconstruction/templates/commander-female/03_groom.webp",
+      "sha256": "42b4c8e9e08de46e63dcaad852a9dd7c870c45555e3a048a158c0c0547978fcf",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "mapping_status": "visual_mapping_required"
+    },
+    {
+      "path": "tools/face-reconstruction/templates/commander-female/04_expression.webp",
+      "sha256": "1718ebc9ee8e7673ae9dcd356f5c493dddbb699c6307830c02062fc3511f4c77",
+      "native_size": [
+        1448,
+        1086
+      ],
+      "mapping_status": "visual_mapping_required"
+    },
+    {
+      "path": "tools/face-reconstruction/templates/commander-female/05_viseme.webp",
+      "sha256": "46f3e27bc5277e5243791e5428e0dfd8ed6efda43df475270c746536eeb033b3",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "mapping_status": "visual_mapping_required"
+    },
+    {
+      "path": "tools/face-reconstruction/templates/commander-female/06_detail.webp",
+      "sha256": "01186d85a6b66428ab4421a800b2267cf6bb3a5cd70d1964a9f5f37b95c06cf8",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "mapping_status": "visual_mapping_required"
+    }
+  ],
+  "unmapped_archive_members": {
+    "assets/face-jobs/hai-gin-originals-53-transfer.zip": [
+      {
+        "member": "supplement/altea/integrated_01.webp",
+        "character": "altea",
+        "status": "supplement"
+      },
+      {
+        "member": "review/garan/assy_01.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/assy_02.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/assy_03.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/assy_04.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_01.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_02.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_03.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_04.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_05.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_06.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_front_01.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/hair_01.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/hair_02.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/hair_03.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/hair_04.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/integrated_04.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/integrated_06.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/integrated_07.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/mixed_01.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/mixed_02.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/mixed_03.webp",
+        "character": "garan",
+        "status": "review"
+      },
+      {
+        "member": "supplement/garan/integrated_03.webp",
+        "character": "garan",
+        "status": "supplement"
+      },
+      {
+        "member": "supplement/garan/integrated_05.webp",
+        "character": "garan",
+        "status": "supplement"
+      },
+      {
+        "member": "review/grad/integrated_02.webp",
+        "character": "grad",
+        "status": "review"
+      },
+      {
+        "member": "review/grad/integrated_03.webp",
+        "character": "grad",
+        "status": "review"
+      },
+      {
+        "member": "supplement/iris/integrated_01.webp",
+        "character": "iris",
+        "status": "supplement"
+      },
+      {
+        "member": "review/lucia/integrated_01.webp",
+        "character": "lucia",
+        "status": "review"
+      },
+      {
+        "member": "review/lucia/integrated_02.webp",
+        "character": "lucia",
+        "status": "review"
+      },
+      {
+        "member": "supplement/shion/bald_02.webp",
+        "character": "shion",
+        "status": "supplement"
+      },
+      {
+        "member": "supplement/shion/integrated_01.webp",
+        "character": "shion",
+        "status": "supplement"
+      }
+    ],
+    "assets/face-jobs/hai-gin-originals-selected-26.zip": [
+      {
+        "member": "review/elne/assy_02.webp",
+        "character": "elne",
+        "status": "review"
+      },
+      {
+        "member": "review/elne/assy_03.webp",
+        "character": "elne",
+        "status": "review"
+      },
+      {
+        "member": "review/elne/assy_04.webp",
+        "character": "elne",
+        "status": "review"
+      },
+      {
+        "member": "review/elne/hair_02.webp",
+        "character": "elne",
+        "status": "review"
+      },
+      {
+        "member": "review/elne/hair_03.webp",
+        "character": "elne",
+        "status": "review"
+      },
+      {
+        "member": "review/elne/hair_04.webp",
+        "character": "elne",
+        "status": "review"
+      },
+      {
+        "member": "review/garan/bald_02.webp",
+        "character": "garan",
+        "status": "review"
+      }
+    ]
+  },
+  "extra_slots": {
+    "garan": [
+      {
+        "slot": "beard/moustache_front",
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "beard/moustache_front.png",
+          "identity_hash_verified": false
+        },
+        "sha256": "b89900eb7f6aaaf128366e8f4f98eebb93d12e44bce7751f91ec2d98cedc8444",
+        "native_size": [
+          241,
+          304
+        ]
+      },
+      {
+        "slot": "beard/moustache_side",
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "beard/moustache_side.png",
+          "identity_hash_verified": false
+        },
+        "sha256": "240a0e87f0ccdc2423fe581394a14fa3bf8a9c67302673355a5d1a3481ca71c8",
+        "native_size": [
+          241,
+          304
+        ]
+      },
+      {
+        "slot": "beard/beard_front",
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "beard/beard_front.png",
+          "identity_hash_verified": false
+        },
+        "sha256": "f50b9e9e8016751990f7171892713fc181030be55da2f8b65bf820ea5424fb8c",
+        "native_size": [
+          240,
+          304
+        ]
+      },
+      {
+        "slot": "beard/beard_side",
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "beard/beard_side.png",
+          "identity_hash_verified": false
+        },
+        "sha256": "e0cb58ac57bfbcca91cce7a77c73217f0c8868d3e5fbb7de69aa26e112e64f42",
+        "native_size": [
+          241,
+          304
+        ]
+      },
+      {
+        "slot": "beard/texture",
+        "source": {
+          "kind": "native_package",
+          "package": "garan/p499-input.zip",
+          "package_sha256": "2285d98fa7ed4e2b6ccea9e709a6fbe4b821ec333581e6689054878e15a7125e",
+          "member": "beard/texture.png",
+          "identity_hash_verified": false
+        },
+        "sha256": "00d8a9711092cdaa12f76fb5901c0daa143c5477debeaa3ec3a6b88e707b1c55",
+        "native_size": [
+          241,
+          304
+        ]
+      }
+    ]
+  },
+  "legacy_issues": [
+    {
+      "character": "garan",
+      "package": "garan/p499-input.zip",
+      "reason": "legacy manifest has no identity_sha256",
+      "identity_verified": false,
+      "semantic_review_required": true
+    }
+  ],
+  "coverage": 541,
+  "contract_total": 720,
+  "missing": 179,
+  "missing_nonoptional": 149,
+  "optional_missing_pending_confirmation": 30,
+  "additional_candidate_coverage_vs_p539": 34
+}

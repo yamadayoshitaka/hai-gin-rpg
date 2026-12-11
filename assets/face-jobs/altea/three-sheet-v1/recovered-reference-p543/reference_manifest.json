@@ -1,0 +1,3151 @@
+{
+  "character": "altea",
+  "source_exists": true,
+  "slots": {
+    "bald/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/front.png",
+          "sha256": "d0df905c3de731935953c644458678480605400a149bd86929c261b9bbb34551"
+        },
+        "source_sha256": "d0df905c3de731935953c644458678480605400a149bd86929c261b9bbb34551",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/front.png",
+        "sha256": "d0df905c3de731935953c644458678480605400a149bd86929c261b9bbb34551"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            355,
+            247,
+            467,
+            351
+          ]
+        },
+        "source_sha256": "36ff56b0e9455851a091d4655de7a86a43d7321b5fb82dd175c3125afd7a19f0",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/front/36ff56b0e9455851a091d4655de7a86a43d7321b5fb82dd175c3125afd7a19f0.png",
+        "sha256": "36ff56b0e9455851a091d4655de7a86a43d7321b5fb82dd175c3125afd7a19f0"
+      }
+    ],
+    "bald/left_profile": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+          "sha256": "ef8d0218e5c02524731b109497bd81465cb657222b41d4d55661094af5f5d955"
+        },
+        "source_sha256": "ef8d0218e5c02524731b109497bd81465cb657222b41d4d55661094af5f5d955",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+        "sha256": "ef8d0218e5c02524731b109497bd81465cb657222b41d4d55661094af5f5d955"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1063,
+            247,
+            1175,
+            351
+          ]
+        },
+        "source_sha256": "51f0fb7296f2e20c3623eb90e7f2fc1ce0b84ced7d6ecc5f1b8284fe25127b97",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/51f0fb7296f2e20c3623eb90e7f2fc1ce0b84ced7d6ecc5f1b8284fe25127b97.png",
+        "sha256": "51f0fb7296f2e20c3623eb90e7f2fc1ce0b84ced7d6ecc5f1b8284fe25127b97"
+      }
+    ],
+    "bald/right_profile": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+          "sha256": "e628507a5ab0212cbccf0b35ecbb62f7fd01f2303942969bfd4bde4565aeb8f2"
+        },
+        "source_sha256": "e628507a5ab0212cbccf0b35ecbb62f7fd01f2303942969bfd4bde4565aeb8f2",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+        "sha256": "e628507a5ab0212cbccf0b35ecbb62f7fd01f2303942969bfd4bde4565aeb8f2"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            591,
+            247,
+            703,
+            351
+          ]
+        },
+        "source_sha256": "d2cc54b814a0d04aca20c799b4de064e88dae972f1e3420927da357d0f181f78",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/d2cc54b814a0d04aca20c799b4de064e88dae972f1e3420927da357d0f181f78.png",
+        "sha256": "d2cc54b814a0d04aca20c799b4de064e88dae972f1e3420927da357d0f181f78"
+      }
+    ],
+    "bald/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/back.png",
+          "sha256": "d5d9b1af09351646f6cd8b299b2da73bf4e6fd1585b84a853033a33718483014"
+        },
+        "source_sha256": "d5d9b1af09351646f6cd8b299b2da73bf4e6fd1585b84a853033a33718483014",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/back.png",
+        "sha256": "d5d9b1af09351646f6cd8b299b2da73bf4e6fd1585b84a853033a33718483014"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            827,
+            247,
+            939,
+            351
+          ]
+        },
+        "source_sha256": "87d2528353eecb10a41ec159bcc07bfca38ad0f6df3d0df27446d94aeaba6ace",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/back/87d2528353eecb10a41ec159bcc07bfca38ad0f6df3d0df27446d94aeaba6ace.png",
+        "sha256": "87d2528353eecb10a41ec159bcc07bfca38ad0f6df3d0df27446d94aeaba6ace"
+      }
+    ],
+    "bald/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+          "sha256": "7ea855a3427997a04217929a6a6b7b1c2d543c94421520e947f2c87779820258"
+        },
+        "source_sha256": "7ea855a3427997a04217929a6a6b7b1c2d543c94421520e947f2c87779820258",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+        "sha256": "7ea855a3427997a04217929a6a6b7b1c2d543c94421520e947f2c87779820258"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1181,
+            247,
+            1293,
+            351
+          ]
+        },
+        "source_sha256": "365d5701d52102ef872f45fa29e7f5f1eed9a52b2db5a71bd676a2903229912a",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/365d5701d52102ef872f45fa29e7f5f1eed9a52b2db5a71bd676a2903229912a.png",
+        "sha256": "365d5701d52102ef872f45fa29e7f5f1eed9a52b2db5a71bd676a2903229912a"
+      }
+    ],
+    "bald/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+          "sha256": "2768890b9515778c46a62e4e8e796e35516e6fbe60700fa637129f39e4c3258e"
+        },
+        "source_sha256": "2768890b9515778c46a62e4e8e796e35516e6fbe60700fa637129f39e4c3258e",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+        "sha256": "2768890b9515778c46a62e4e8e796e35516e6fbe60700fa637129f39e4c3258e"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            473,
+            247,
+            585,
+            351
+          ]
+        },
+        "source_sha256": "c7c2fe3fc5a9c7519261e780deaf6c245101cb01bf06ff9088e807b76baac2d2",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/c7c2fe3fc5a9c7519261e780deaf6c245101cb01bf06ff9088e807b76baac2d2.png",
+        "sha256": "c7c2fe3fc5a9c7519261e780deaf6c245101cb01bf06ff9088e807b76baac2d2"
+      }
+    ],
+    "bald/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/top.png",
+          "sha256": "329f6a6f9b2acd3b9185d3cefb40479b6773c64f74fcc164c6c95941eeba4edb"
+        },
+        "source_sha256": "329f6a6f9b2acd3b9185d3cefb40479b6773c64f74fcc164c6c95941eeba4edb",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/top.png",
+        "sha256": "329f6a6f9b2acd3b9185d3cefb40479b6773c64f74fcc164c6c95941eeba4edb"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1299,
+            247,
+            1411,
+            351
+          ]
+        },
+        "source_sha256": "630a769a47882bd07ab972eb8e2a15725c49e860c776beb6189113baa9242b26",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/top/630a769a47882bd07ab972eb8e2a15725c49e860c776beb6189113baa9242b26.png",
+        "sha256": "630a769a47882bd07ab972eb8e2a15725c49e860c776beb6189113baa9242b26"
+      }
+    ],
+    "bald/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+          "sha256": "5fa1de0ff1fdaafd1bdecf15ab5452042c27dc9fa5025ac24781ca8000d1ec5d"
+        },
+        "source_sha256": "5fa1de0ff1fdaafd1bdecf15ab5452042c27dc9fa5025ac24781ca8000d1ec5d",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+        "sha256": "5fa1de0ff1fdaafd1bdecf15ab5452042c27dc9fa5025ac24781ca8000d1ec5d"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1417,
+            247,
+            1529,
+            351
+          ]
+        },
+        "source_sha256": "7fafd6ea83d6fa6b675ee715e615961ba832f7527a1a365602761eccffee3d82",
+        "native_size": [
+          112,
+          104
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/7fafd6ea83d6fa6b675ee715e615961ba832f7527a1a365602761eccffee3d82.png",
+        "sha256": "7fafd6ea83d6fa6b675ee715e615961ba832f7527a1a365602761eccffee3d82"
+      }
+    ],
+    "bald/eyes_open": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+          "sha256": "b405fd59afbe576478a3de0576ef1cb229b920c88cb1817b8bdb2ed6ad1b36cd"
+        },
+        "source_sha256": "b405fd59afbe576478a3de0576ef1cb229b920c88cb1817b8bdb2ed6ad1b36cd",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+        "sha256": "b405fd59afbe576478a3de0576ef1cb229b920c88cb1817b8bdb2ed6ad1b36cd"
+      }
+    ],
+    "bald/eyes_closed": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+          "sha256": "c3080f56ce1f0daa8cbd77c8ad3ce3913bfe036a1b894d52f4c9a7c82f29334d"
+        },
+        "source_sha256": "c3080f56ce1f0daa8cbd77c8ad3ce3913bfe036a1b894d52f4c9a7c82f29334d",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+        "sha256": "c3080f56ce1f0daa8cbd77c8ad3ce3913bfe036a1b894d52f4c9a7c82f29334d"
+      }
+    ],
+    "bald/nose_front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+          "sha256": "bc6f8dc349d4232e2de83ca845625d76ce3390e5eaba79a80d5807558e4d25ba"
+        },
+        "source_sha256": "bc6f8dc349d4232e2de83ca845625d76ce3390e5eaba79a80d5807558e4d25ba",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+        "sha256": "bc6f8dc349d4232e2de83ca845625d76ce3390e5eaba79a80d5807558e4d25ba"
+      }
+    ],
+    "bald/nose_side": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+          "sha256": "4569223fe4a01a1974892a9d1e509b78234265f22c612ce539cee07b88e7435d"
+        },
+        "source_sha256": "4569223fe4a01a1974892a9d1e509b78234265f22c612ce539cee07b88e7435d",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+        "sha256": "4569223fe4a01a1974892a9d1e509b78234265f22c612ce539cee07b88e7435d"
+      }
+    ],
+    "bald/lips_closed": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+          "sha256": "d5b3926192016f3b7290bada5c2c64a9e099216ff8ea77bd58658e847d664362"
+        },
+        "source_sha256": "d5b3926192016f3b7290bada5c2c64a9e099216ff8ea77bd58658e847d664362",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+        "sha256": "d5b3926192016f3b7290bada5c2c64a9e099216ff8ea77bd58658e847d664362"
+      }
+    ],
+    "bald/lips_open": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+          "sha256": "bcfadf4a4bd2f3382b14367ba81fbd10e6f43abd582ca127547d6425bab4dc9b"
+        },
+        "source_sha256": "bcfadf4a4bd2f3382b14367ba81fbd10e6f43abd582ca127547d6425bab4dc9b",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+        "sha256": "bcfadf4a4bd2f3382b14367ba81fbd10e6f43abd582ca127547d6425bab4dc9b"
+      }
+    ],
+    "bald/ear_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+          "sha256": "34c980f7b6f10936e9195d3c413ebefa3cd4da8d8b31c8ee4137fb0a21730e55"
+        },
+        "source_sha256": "34c980f7b6f10936e9195d3c413ebefa3cd4da8d8b31c8ee4137fb0a21730e55",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+        "sha256": "34c980f7b6f10936e9195d3c413ebefa3cd4da8d8b31c8ee4137fb0a21730e55"
+      }
+    ],
+    "bald/ear_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+          "sha256": "211662852cef772285b3d0ce117d0384806cbe985fb7dfdbbc580309378c3798"
+        },
+        "source_sha256": "211662852cef772285b3d0ce117d0384806cbe985fb7dfdbbc580309378c3798",
+        "native_size": [
+          304,
+          304
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+        "sha256": "211662852cef772285b3d0ce117d0384806cbe985fb7dfdbbc580309378c3798"
+      }
+    ],
+    "hair/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/front.png",
+          "sha256": "54cf3f2993b0f779284111d99ca2c74f39bc33dc965db2ee3d1cb84c440959e4"
+        },
+        "source_sha256": "54cf3f2993b0f779284111d99ca2c74f39bc33dc965db2ee3d1cb84c440959e4",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "54cf3f2993b0f779284111d99ca2c74f39bc33dc965db2ee3d1cb84c440959e4"
+      }
+    ],
+    "hair/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+          "sha256": "15b6a6c3c0eaf463d6a816230db0bcceb4884ffc68042669f7e7521bed04fdbb"
+        },
+        "source_sha256": "15b6a6c3c0eaf463d6a816230db0bcceb4884ffc68042669f7e7521bed04fdbb",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "15b6a6c3c0eaf463d6a816230db0bcceb4884ffc68042669f7e7521bed04fdbb"
+      }
+    ],
+    "hair/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right.png",
+          "sha256": "8f3debe1d89f2ffeffce54e109127e3f7c875e8c5bc26d6abe22528bed28cad1"
+        },
+        "source_sha256": "8f3debe1d89f2ffeffce54e109127e3f7c875e8c5bc26d6abe22528bed28cad1",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "8f3debe1d89f2ffeffce54e109127e3f7c875e8c5bc26d6abe22528bed28cad1"
+      }
+    ],
+    "hair/right_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+          "sha256": "fbb8b8e08d20dd70abbad71ef15229329443c74f31ad6159f544361159b28031"
+        },
+        "source_sha256": "fbb8b8e08d20dd70abbad71ef15229329443c74f31ad6159f544361159b28031",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "fbb8b8e08d20dd70abbad71ef15229329443c74f31ad6159f544361159b28031"
+      }
+    ],
+    "hair/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/back.png",
+          "sha256": "a7e9a5c79de1f23b6a15cf526ca097b6b73a0c0416c1063df5ffd09acadcff8b"
+        },
+        "source_sha256": "a7e9a5c79de1f23b6a15cf526ca097b6b73a0c0416c1063df5ffd09acadcff8b",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "a7e9a5c79de1f23b6a15cf526ca097b6b73a0c0416c1063df5ffd09acadcff8b"
+      }
+    ],
+    "hair/left_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+          "sha256": "c140fb124fbef79c8bc14f4c8f1b0138e24ac11e56b87dbe0e6a417885ee8c47"
+        },
+        "source_sha256": "c140fb124fbef79c8bc14f4c8f1b0138e24ac11e56b87dbe0e6a417885ee8c47",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "c140fb124fbef79c8bc14f4c8f1b0138e24ac11e56b87dbe0e6a417885ee8c47"
+      }
+    ],
+    "hair/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left.png",
+          "sha256": "f541cee72aa93c78e81699e8e2badb6bf41e54ce2ca6ad27d5fcdf8f5211f239"
+        },
+        "source_sha256": "f541cee72aa93c78e81699e8e2badb6bf41e54ce2ca6ad27d5fcdf8f5211f239",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "f541cee72aa93c78e81699e8e2badb6bf41e54ce2ca6ad27d5fcdf8f5211f239"
+      }
+    ],
+    "hair/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+          "sha256": "00b0b0cef7019afe1880219bf0c5674a6d87135d0db2cc306c871bb583700e98"
+        },
+        "source_sha256": "00b0b0cef7019afe1880219bf0c5674a6d87135d0db2cc306c871bb583700e98",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "00b0b0cef7019afe1880219bf0c5674a6d87135d0db2cc306c871bb583700e98"
+      }
+    ],
+    "hair/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/top.png",
+          "sha256": "1f3667dfd6d34c4896581f216b13ac5a6bae03feed3e4d1744732a3153940bf9"
+        },
+        "source_sha256": "1f3667dfd6d34c4896581f216b13ac5a6bae03feed3e4d1744732a3153940bf9",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "1f3667dfd6d34c4896581f216b13ac5a6bae03feed3e4d1744732a3153940bf9"
+      }
+    ],
+    "hair/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+          "sha256": "c525081e1f92526a7793e76baa400a2685d3bd66771dac9083aa88e0e11017b1"
+        },
+        "source_sha256": "c525081e1f92526a7793e76baa400a2685d3bd66771dac9083aa88e0e11017b1",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "c525081e1f92526a7793e76baa400a2685d3bd66771dac9083aa88e0e11017b1"
+      }
+    ],
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+          "sha256": "932fc90a9cb10c5d76e15ab5e4e12ba89d0d3f191192fe557813f37cc3fec173"
+        },
+        "source_sha256": "932fc90a9cb10c5d76e15ab5e4e12ba89d0d3f191192fe557813f37cc3fec173",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "932fc90a9cb10c5d76e15ab5e4e12ba89d0d3f191192fe557813f37cc3fec173"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            11,
+            594,
+            100,
+            687
+          ]
+        },
+        "source_sha256": "d9d842a34ba6fae146f60ed7e0164ae905f66c5505738e93e4a563093607bbf2",
+        "native_size": [
+          89,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/fringe/d9d842a34ba6fae146f60ed7e0164ae905f66c5505738e93e4a563093607bbf2.png",
+        "sha256": "d9d842a34ba6fae146f60ed7e0164ae905f66c5505738e93e4a563093607bbf2"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+          "sha256": "1898e3b6f157356fdcf6fd9958c6545acfaca3caf80db5f922b94ca9495e1314"
+        },
+        "source_sha256": "1898e3b6f157356fdcf6fd9958c6545acfaca3caf80db5f922b94ca9495e1314",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "1898e3b6f157356fdcf6fd9958c6545acfaca3caf80db5f922b94ca9495e1314"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            487,
+            594,
+            576,
+            687
+          ]
+        },
+        "source_sha256": "023c1bf0498861c3683deb13f0d2aab2f370d438a864b7453561c0eccc2608d3",
+        "native_size": [
+          89,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/side_left/023c1bf0498861c3683deb13f0d2aab2f370d438a864b7453561c0eccc2608d3.png",
+        "sha256": "023c1bf0498861c3683deb13f0d2aab2f370d438a864b7453561c0eccc2608d3"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+          "sha256": "9f37e045fa689d55fbe3a08cdd9e6a3f0b46226ac4672cece1a764451a2c74a5"
+        },
+        "source_sha256": "9f37e045fa689d55fbe3a08cdd9e6a3f0b46226ac4672cece1a764451a2c74a5",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "9f37e045fa689d55fbe3a08cdd9e6a3f0b46226ac4672cece1a764451a2c74a5"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            582,
+            594,
+            672,
+            687
+          ]
+        },
+        "source_sha256": "218a66ecb10f3c386ea2e67b8ca35bca36fbceb75d49954c6c5e7800090a5587",
+        "native_size": [
+          90,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/side_right/218a66ecb10f3c386ea2e67b8ca35bca36fbceb75d49954c6c5e7800090a5587.png",
+        "sha256": "218a66ecb10f3c386ea2e67b8ca35bca36fbceb75d49954c6c5e7800090a5587"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+          "sha256": "4c6ba54d17993fb6db85d25dee581e101193d11b1a248084c7bf9892b64b5eef"
+        },
+        "source_sha256": "4c6ba54d17993fb6db85d25dee581e101193d11b1a248084c7bf9892b64b5eef",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "4c6ba54d17993fb6db85d25dee581e101193d11b1a248084c7bf9892b64b5eef"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            868,
+            594,
+            958,
+            687
+          ]
+        },
+        "source_sha256": "b1236b154a9cb710e841922f336af10183e73564345ef605411a42cfc8bce2f3",
+        "native_size": [
+          90,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/rear_base/b1236b154a9cb710e841922f336af10183e73564345ef605411a42cfc8bce2f3.png",
+        "sha256": "b1236b154a9cb710e841922f336af10183e73564345ef605411a42cfc8bce2f3"
+      }
+    ],
+    "hair/nape": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/nape.png",
+          "sha256": "aaf987f98d671eb3d6e27d97b94fee3563c89e363201be91a192869a05947ebd"
+        },
+        "source_sha256": "aaf987f98d671eb3d6e27d97b94fee3563c89e363201be91a192869a05947ebd",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "aaf987f98d671eb3d6e27d97b94fee3563c89e363201be91a192869a05947ebd"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1249,
+            594,
+            1338,
+            687
+          ]
+        },
+        "source_sha256": "8743de5ceaea7ca7b2ea9987a5592fc58e0fce6b11df440f8cc2eabbed0f7986",
+        "native_size": [
+          89,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/nape/8743de5ceaea7ca7b2ea9987a5592fc58e0fce6b11df440f8cc2eabbed0f7986.png",
+        "sha256": "8743de5ceaea7ca7b2ea9987a5592fc58e0fce6b11df440f8cc2eabbed0f7986"
+      }
+    ],
+    "hair/braid": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/braid.png",
+          "sha256": "2909bfbff9f7485e8a79854ac6133e8c85d89aba6d862ea0dd9c4394b5f0bf1e"
+        },
+        "source_sha256": "2909bfbff9f7485e8a79854ac6133e8c85d89aba6d862ea0dd9c4394b5f0bf1e",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/braid.png",
+        "sha256": "2909bfbff9f7485e8a79854ac6133e8c85d89aba6d862ea0dd9c4394b5f0bf1e"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            964,
+            594,
+            1053,
+            687
+          ]
+        },
+        "source_sha256": "9e7c954d2f6bdd8facf25e816b6f1038015dde0c5c4f4d368d88170898f5eab6",
+        "native_size": [
+          89,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/braid/9e7c954d2f6bdd8facf25e816b6f1038015dde0c5c4f4d368d88170898f5eab6.png",
+        "sha256": "9e7c954d2f6bdd8facf25e816b6f1038015dde0c5c4f4d368d88170898f5eab6"
+      }
+    ],
+    "hair/bun": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bun.png",
+          "sha256": "1172e88c40afc69b10d06a885f09aa68a73ee281c272b67a24700fe3a96f8bc7"
+        },
+        "source_sha256": "1172e88c40afc69b10d06a885f09aa68a73ee281c272b67a24700fe3a96f8bc7",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bun.png",
+        "sha256": "1172e88c40afc69b10d06a885f09aa68a73ee281c272b67a24700fe3a96f8bc7"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1154,
+            594,
+            1243,
+            687
+          ]
+        },
+        "source_sha256": "056bab032f101249c633b6e315404f8050d9ee791f7d1889272a3aaa54331bef",
+        "native_size": [
+          89,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/bun/056bab032f101249c633b6e315404f8050d9ee791f7d1889272a3aaa54331bef.png",
+        "sha256": "056bab032f101249c633b6e315404f8050d9ee791f7d1889272a3aaa54331bef"
+      }
+    ],
+    "hair/clasp": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+          "sha256": "190b18c12baff0986fe8ffcb0bd6ece95ba826d1d98d03b19c56aeb7a4312ba6"
+        },
+        "source_sha256": "190b18c12baff0986fe8ffcb0bd6ece95ba826d1d98d03b19c56aeb7a4312ba6",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "190b18c12baff0986fe8ffcb0bd6ece95ba826d1d98d03b19c56aeb7a4312ba6"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1344,
+            594,
+            1434,
+            687
+          ]
+        },
+        "source_sha256": "b9f5d5d136796161aa54cd9ab1c9d52e3381a8b1ab162e9a0c7c576494a20cdd",
+        "native_size": [
+          90,
+          93
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/hair/clasp/b9f5d5d136796161aa54cd9ab1c9d52e3381a8b1ab162e9a0c7c576494a20cdd.png",
+        "sha256": "b9f5d5d136796161aa54cd9ab1c9d52e3381a8b1ab162e9a0c7c576494a20cdd"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/roots.png",
+          "sha256": "9adc418554a1489a61e7c32b5d8c0ae8c796a085a251adf7cb4972f68387dde2"
+        },
+        "source_sha256": "9adc418554a1489a61e7c32b5d8c0ae8c796a085a251adf7cb4972f68387dde2",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "9adc418554a1489a61e7c32b5d8c0ae8c796a085a251adf7cb4972f68387dde2"
+      }
+    ],
+    "assy/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/front.png",
+          "sha256": "81b9557ff14dce59e4f7696fdd724e33482ed1a070d0885aeed5ac86859da2af"
+        },
+        "source_sha256": "81b9557ff14dce59e4f7696fdd724e33482ed1a070d0885aeed5ac86859da2af",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "81b9557ff14dce59e4f7696fdd724e33482ed1a070d0885aeed5ac86859da2af"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            355,
+            77,
+            467,
+            182
+          ]
+        },
+        "source_sha256": "20f6a47a35713ad1e66a4f290388d93fb1699ff69360c34804af79599463f56a",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/front/20f6a47a35713ad1e66a4f290388d93fb1699ff69360c34804af79599463f56a.png",
+        "sha256": "20f6a47a35713ad1e66a4f290388d93fb1699ff69360c34804af79599463f56a"
+      }
+    ],
+    "assy/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+          "sha256": "2cc956798b0a8c9b4ff54b558da87d9f433917a5f6aa9025f69955ae6a72969f"
+        },
+        "source_sha256": "2cc956798b0a8c9b4ff54b558da87d9f433917a5f6aa9025f69955ae6a72969f",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "2cc956798b0a8c9b4ff54b558da87d9f433917a5f6aa9025f69955ae6a72969f"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            473,
+            77,
+            585,
+            182
+          ]
+        },
+        "source_sha256": "f7460753563319ff9b424443a9a859ff728679f8ca4f65d8f4b25926415268ed",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/right_45/f7460753563319ff9b424443a9a859ff728679f8ca4f65d8f4b25926415268ed.png",
+        "sha256": "f7460753563319ff9b424443a9a859ff728679f8ca4f65d8f4b25926415268ed"
+      }
+    ],
+    "assy/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right.png",
+          "sha256": "778192fc961fd98a0d31669eec87dde6cfe509eaf455e71e3b54e2970c1b77ba"
+        },
+        "source_sha256": "778192fc961fd98a0d31669eec87dde6cfe509eaf455e71e3b54e2970c1b77ba",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "778192fc961fd98a0d31669eec87dde6cfe509eaf455e71e3b54e2970c1b77ba"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            591,
+            77,
+            703,
+            182
+          ]
+        },
+        "source_sha256": "9b9233237e6c020464d355225731784e266c2b1f017a00488d7a838aa4649d51",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/right/9b9233237e6c020464d355225731784e266c2b1f017a00488d7a838aa4649d51.png",
+        "sha256": "9b9233237e6c020464d355225731784e266c2b1f017a00488d7a838aa4649d51"
+      }
+    ],
+    "assy/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/back.png",
+          "sha256": "251029d987440e9c7c14707b64eb7dcac99e548048c6695189c5aee0d163c3c0"
+        },
+        "source_sha256": "251029d987440e9c7c14707b64eb7dcac99e548048c6695189c5aee0d163c3c0",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "251029d987440e9c7c14707b64eb7dcac99e548048c6695189c5aee0d163c3c0"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            827,
+            77,
+            939,
+            182
+          ]
+        },
+        "source_sha256": "c20a51337fdf9b6c5224bd5ae91a9643fede2ca346682952f1f33907d043948d",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/back/c20a51337fdf9b6c5224bd5ae91a9643fede2ca346682952f1f33907d043948d.png",
+        "sha256": "c20a51337fdf9b6c5224bd5ae91a9643fede2ca346682952f1f33907d043948d"
+      }
+    ],
+    "assy/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left.png",
+          "sha256": "7caafecef91bcaf228532374833fadad149714977f73c6f129b6390f22053d3b"
+        },
+        "source_sha256": "7caafecef91bcaf228532374833fadad149714977f73c6f129b6390f22053d3b",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "7caafecef91bcaf228532374833fadad149714977f73c6f129b6390f22053d3b"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1063,
+            77,
+            1175,
+            182
+          ]
+        },
+        "source_sha256": "e53194e5df26555e9a6c55d9b13ef0a7d5d970a3991ad3ef3ff15dbfaf88ccb6",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/left/e53194e5df26555e9a6c55d9b13ef0a7d5d970a3991ad3ef3ff15dbfaf88ccb6.png",
+        "sha256": "e53194e5df26555e9a6c55d9b13ef0a7d5d970a3991ad3ef3ff15dbfaf88ccb6"
+      }
+    ],
+    "assy/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+          "sha256": "248cfc999e4191429d1567a83ce073cb65fbaa72a8619074d83be824fc41d234"
+        },
+        "source_sha256": "248cfc999e4191429d1567a83ce073cb65fbaa72a8619074d83be824fc41d234",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "248cfc999e4191429d1567a83ce073cb65fbaa72a8619074d83be824fc41d234"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1181,
+            77,
+            1293,
+            182
+          ]
+        },
+        "source_sha256": "80e34ccc80ec7ab6671689b07f85b2e9996cc83de8284dedee5e89e55edc2c4b",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/left_45/80e34ccc80ec7ab6671689b07f85b2e9996cc83de8284dedee5e89e55edc2c4b.png",
+        "sha256": "80e34ccc80ec7ab6671689b07f85b2e9996cc83de8284dedee5e89e55edc2c4b"
+      }
+    ],
+    "assy/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/top.png",
+          "sha256": "a89583cbc687e2d69593676004e20f6239bfdfbbacec13993bd5818ea42a4af9"
+        },
+        "source_sha256": "a89583cbc687e2d69593676004e20f6239bfdfbbacec13993bd5818ea42a4af9",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "a89583cbc687e2d69593676004e20f6239bfdfbbacec13993bd5818ea42a4af9"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1299,
+            77,
+            1411,
+            182
+          ]
+        },
+        "source_sha256": "ab72b9e80f60bed579a3da2d409fc12d905d2664ace5e4a6e7e4d41f25898a48",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/top/ab72b9e80f60bed579a3da2d409fc12d905d2664ace5e4a6e7e4d41f25898a48.png",
+        "sha256": "ab72b9e80f60bed579a3da2d409fc12d905d2664ace5e4a6e7e4d41f25898a48"
+      }
+    ],
+    "assy/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+          "sha256": "ad588cd6927762492afeed200ff4f9794de0bcb4322b9c322e021b89c4aa7611"
+        },
+        "source_sha256": "ad588cd6927762492afeed200ff4f9794de0bcb4322b9c322e021b89c4aa7611",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "ad588cd6927762492afeed200ff4f9794de0bcb4322b9c322e021b89c4aa7611"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1417,
+            77,
+            1529,
+            182
+          ]
+        },
+        "source_sha256": "d61656697d1fadd1128aa0e0c5071d799251e4756d813525c9dec7b9af26f149",
+        "native_size": [
+          112,
+          105
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/bottom/d61656697d1fadd1128aa0e0c5071d799251e4756d813525c9dec7b9af26f149.png",
+        "sha256": "d61656697d1fadd1128aa0e0c5071d799251e4756d813525c9dec7b9af26f149"
+      }
+    ],
+    "assy/exploded_face": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+          "sha256": "5774165a80c3b22999fed6e80801e1a2f4ef93026af9fdaa498ae66397a29895"
+        },
+        "source_sha256": "5774165a80c3b22999fed6e80801e1a2f4ef93026af9fdaa498ae66397a29895",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "5774165a80c3b22999fed6e80801e1a2f4ef93026af9fdaa498ae66397a29895"
+      }
+    ],
+    "assy/exploded_hair": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+          "sha256": "93041fb80cbf10f60eb1f81d0c403c50845bb6260895c258da6a830374f2cabf"
+        },
+        "source_sha256": "93041fb80cbf10f60eb1f81d0c403c50845bb6260895c258da6a830374f2cabf",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "93041fb80cbf10f60eb1f81d0c403c50845bb6260895c258da6a830374f2cabf"
+      }
+    ],
+    "assy/hairline_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+          "sha256": "3ece6d196351ec34f9f6d1fcf342abaafb75471ec383ba61ebfd5b16d4ace0fb"
+        },
+        "source_sha256": "3ece6d196351ec34f9f6d1fcf342abaafb75471ec383ba61ebfd5b16d4ace0fb",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "3ece6d196351ec34f9f6d1fcf342abaafb75471ec383ba61ebfd5b16d4ace0fb"
+      }
+    ],
+    "assy/ear_nape_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+          "sha256": "c09249be172fa16ef4ee6ce6da874d04407495c6737d329ca2eba8df2816d29f"
+        },
+        "source_sha256": "c09249be172fa16ef4ee6ce6da874d04407495c6737d329ca2eba8df2816d29f",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "c09249be172fa16ef4ee6ce6da874d04407495c6737d329ca2eba8df2816d29f"
+      }
+    ],
+    "assy/oral_teeth": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+          "sha256": "e25dc859b2e769d1cf5bb416a74bcf47fd1a8e18ff876f8d6c7d5704fff4a0ab"
+        },
+        "source_sha256": "e25dc859b2e769d1cf5bb416a74bcf47fd1a8e18ff876f8d6c7d5704fff4a0ab",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "e25dc859b2e769d1cf5bb416a74bcf47fd1a8e18ff876f8d6c7d5704fff4a0ab"
+      }
+    ],
+    "assy/eye_lid_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+          "sha256": "30915188b75ff2860aae2f8c4807e09d5ef5ec0ff061d01143a2b4478b76b14c"
+        },
+        "source_sha256": "30915188b75ff2860aae2f8c4807e09d5ef5ec0ff061d01143a2b4478b76b14c",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "30915188b75ff2860aae2f8c4807e09d5ef5ec0ff061d01143a2b4478b76b14c"
+      }
+    ],
+    "assy/joy": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/joy.png",
+          "sha256": "1a24e504437690d694f1ecbc71a9489f2a970232422743ec5d3d427bf33f3063"
+        },
+        "source_sha256": "1a24e504437690d694f1ecbc71a9489f2a970232422743ec5d3d427bf33f3063",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "1a24e504437690d694f1ecbc71a9489f2a970232422743ec5d3d427bf33f3063"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            106,
+            416,
+            194,
+            532
+          ]
+        },
+        "source_sha256": "0adfc69f105e65cd8a3c1fe9aa9b7276fb4d3a4684f3d391bd549afb8bcb74fc",
+        "native_size": [
+          88,
+          116
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/joy/0adfc69f105e65cd8a3c1fe9aa9b7276fb4d3a4684f3d391bd549afb8bcb74fc.png",
+        "sha256": "0adfc69f105e65cd8a3c1fe9aa9b7276fb4d3a4684f3d391bd549afb8bcb74fc"
+      }
+    ],
+    "assy/anger": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/anger.png",
+          "sha256": "77cc4fca1e825789b7847504eaf75dd498b7ee351a9e665410edc921883f93ec"
+        },
+        "source_sha256": "77cc4fca1e825789b7847504eaf75dd498b7ee351a9e665410edc921883f93ec",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "77cc4fca1e825789b7847504eaf75dd498b7ee351a9e665410edc921883f93ec"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            295,
+            416,
+            384,
+            532
+          ]
+        },
+        "source_sha256": "4787d04f595434f298536a8cf608847f0776a43f1975c9b77ca27019ada9a908",
+        "native_size": [
+          89,
+          116
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/anger/4787d04f595434f298536a8cf608847f0776a43f1975c9b77ca27019ada9a908.png",
+        "sha256": "4787d04f595434f298536a8cf608847f0776a43f1975c9b77ca27019ada9a908"
+      }
+    ],
+    "assy/sad": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/sad.png",
+          "sha256": "b81c7471817bb660698be30cd7d5c2b4d8054b0fd0fe352f41deaae9841dc656"
+        },
+        "source_sha256": "b81c7471817bb660698be30cd7d5c2b4d8054b0fd0fe352f41deaae9841dc656",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/sad.png",
+        "sha256": "b81c7471817bb660698be30cd7d5c2b4d8054b0fd0fe352f41deaae9841dc656"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            390,
+            416,
+            478,
+            532
+          ]
+        },
+        "source_sha256": "1869b63aaf1c0aa63e2fd710d6d37af375a03f204b1b59f92c17a931da46497e",
+        "native_size": [
+          88,
+          116
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/sad/1869b63aaf1c0aa63e2fd710d6d37af375a03f204b1b59f92c17a931da46497e.png",
+        "sha256": "1869b63aaf1c0aa63e2fd710d6d37af375a03f204b1b59f92c17a931da46497e"
+      }
+    ],
+    "assy/surprise": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+          "sha256": "59ea4fcc19c49cb947fab2bfc6d1996660db5236d152b2a026dbb22931d87b79"
+        },
+        "source_sha256": "59ea4fcc19c49cb947fab2bfc6d1996660db5236d152b2a026dbb22931d87b79",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "59ea4fcc19c49cb947fab2bfc6d1996660db5236d152b2a026dbb22931d87b79"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            484,
+            416,
+            573,
+            532
+          ]
+        },
+        "source_sha256": "75f26be9dc0e45da09e9d066e258e2803b4ca87bd788fd82313ddd2bb3c8ba9e",
+        "native_size": [
+          89,
+          116
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/surprise/75f26be9dc0e45da09e9d066e258e2803b4ca87bd788fd82313ddd2bb3c8ba9e.png",
+        "sha256": "75f26be9dc0e45da09e9d066e258e2803b4ca87bd788fd82313ddd2bb3c8ba9e"
+      }
+    ],
+    "assy/viseme_A": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+          "sha256": "9b15e3c05a442bbdbb46f78944f98d2849b4ee43091b908fe009fe1720bc3490"
+        },
+        "source_sha256": "9b15e3c05a442bbdbb46f78944f98d2849b4ee43091b908fe009fe1720bc3490",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "9b15e3c05a442bbdbb46f78944f98d2849b4ee43091b908fe009fe1720bc3490"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1222,
+            419,
+            1279,
+            463
+          ]
+        },
+        "source_sha256": "b4a3a53e9d1b8cd29a5696a93a12c1a1a7c452d4a0ebc1174035984b1d3ce4b4",
+        "native_size": [
+          57,
+          44
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_A/b4a3a53e9d1b8cd29a5696a93a12c1a1a7c452d4a0ebc1174035984b1d3ce4b4.png",
+        "sha256": "b4a3a53e9d1b8cd29a5696a93a12c1a1a7c452d4a0ebc1174035984b1d3ce4b4"
+      }
+    ],
+    "assy/viseme_I": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+          "sha256": "6e112fca7b0377961e9ddc40049c623fe4d54442b26cf522c5705dc4a541e32c"
+        },
+        "source_sha256": "6e112fca7b0377961e9ddc40049c623fe4d54442b26cf522c5705dc4a541e32c",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "6e112fca7b0377961e9ddc40049c623fe4d54442b26cf522c5705dc4a541e32c"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1285,
+            419,
+            1342,
+            463
+          ]
+        },
+        "source_sha256": "fc883540f44ab638d7d34c354845e1752f6368691c790782a37b9c57df888499",
+        "native_size": [
+          57,
+          44
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_I/fc883540f44ab638d7d34c354845e1752f6368691c790782a37b9c57df888499.png",
+        "sha256": "fc883540f44ab638d7d34c354845e1752f6368691c790782a37b9c57df888499"
+      }
+    ],
+    "assy/viseme_U": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+          "sha256": "271aece6cd0498dfbfa4c6c4395f90bebf07857277fcbb49381b33eb1deefc90"
+        },
+        "source_sha256": "271aece6cd0498dfbfa4c6c4395f90bebf07857277fcbb49381b33eb1deefc90",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "271aece6cd0498dfbfa4c6c4395f90bebf07857277fcbb49381b33eb1deefc90"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1348,
+            419,
+            1404,
+            463
+          ]
+        },
+        "source_sha256": "60be07fc89338ff913712f42c12896b055a71c123a45c30eaca2aecc72f99d8c",
+        "native_size": [
+          56,
+          44
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_U/60be07fc89338ff913712f42c12896b055a71c123a45c30eaca2aecc72f99d8c.png",
+        "sha256": "60be07fc89338ff913712f42c12896b055a71c123a45c30eaca2aecc72f99d8c"
+      }
+    ],
+    "assy/viseme_E": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+          "sha256": "8ef0fa9490f40c5563aaab845056e054504c239663a696d59168a83361fadb8d"
+        },
+        "source_sha256": "8ef0fa9490f40c5563aaab845056e054504c239663a696d59168a83361fadb8d",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "8ef0fa9490f40c5563aaab845056e054504c239663a696d59168a83361fadb8d"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1410,
+            419,
+            1466,
+            463
+          ]
+        },
+        "source_sha256": "e9577fbdb00800b50c3bd93d43790f3d1110ce1b3ba213dec2c3dc3760afc0dc",
+        "native_size": [
+          56,
+          44
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_E/e9577fbdb00800b50c3bd93d43790f3d1110ce1b3ba213dec2c3dc3760afc0dc.png",
+        "sha256": "e9577fbdb00800b50c3bd93d43790f3d1110ce1b3ba213dec2c3dc3760afc0dc"
+      }
+    ],
+    "assy/viseme_O": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+          "sha256": "d3d042c2b6e9c5578baaf86c6818df59258b18f88a9fc883effc6f2e57b363d5"
+        },
+        "source_sha256": "d3d042c2b6e9c5578baaf86c6818df59258b18f88a9fc883effc6f2e57b363d5",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "d3d042c2b6e9c5578baaf86c6818df59258b18f88a9fc883effc6f2e57b363d5"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            1472,
+            419,
+            1529,
+            463
+          ]
+        },
+        "source_sha256": "6834a62e1ecda13e3f9b2c45c0064c0d3fb250037f485abfdbc233c4c3578aca",
+        "native_size": [
+          57,
+          44
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_O/6834a62e1ecda13e3f9b2c45c0064c0d3fb250037f485abfdbc233c4c3578aca.png",
+        "sha256": "6834a62e1ecda13e3f9b2c45c0064c0d3fb250037f485abfdbc233c4c3578aca"
+      }
+    ],
+    "assy/blink": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/blink.png",
+          "sha256": "09d89b98b029a1fdd85ff61852c71d932ea716984d5d99e5362bf5330b93ca46"
+        },
+        "source_sha256": "09d89b98b029a1fdd85ff61852c71d932ea716984d5d99e5362bf5330b93ca46",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "09d89b98b029a1fdd85ff61852c71d932ea716984d5d99e5362bf5330b93ca46"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/altea/integrated_02.webp",
+          "member_sha256": "687730ae18842c4761a268ee92f8d0655209e423c09f568bcebdda2070679eba",
+          "crop_box": [
+            958,
+            416,
+            1046,
+            532
+          ]
+        },
+        "source_sha256": "c861193a1fc767b445a0cb912953af0cb49ad1f594ce4ec9d8d38e0d4f8ad51a",
+        "native_size": [
+          88,
+          116
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/altea/three-sheet-v1/recovered-reference-p543/cells/assy/blink/c861193a1fc767b445a0cb912953af0cb49ad1f594ce4ec9d8d38e0d4f8ad51a.png",
+        "sha256": "c861193a1fc767b445a0cb912953af0cb49ad1f594ce4ec9d8d38e0d4f8ad51a"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "assy/anger": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "77cc4fca1e825789b7847504eaf75dd498b7ee351a9e665410edc921883f93ec"
+      },
+      "source_sha256": "77cc4fca1e825789b7847504eaf75dd498b7ee351a9e665410edc921883f93ec",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/anger.png",
+      "sha256": "77cc4fca1e825789b7847504eaf75dd498b7ee351a9e665410edc921883f93ec"
+    },
+    "assy/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "251029d987440e9c7c14707b64eb7dcac99e548048c6695189c5aee0d163c3c0"
+      },
+      "source_sha256": "251029d987440e9c7c14707b64eb7dcac99e548048c6695189c5aee0d163c3c0",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/back.png",
+      "sha256": "251029d987440e9c7c14707b64eb7dcac99e548048c6695189c5aee0d163c3c0"
+    },
+    "assy/blink": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "09d89b98b029a1fdd85ff61852c71d932ea716984d5d99e5362bf5330b93ca46"
+      },
+      "source_sha256": "09d89b98b029a1fdd85ff61852c71d932ea716984d5d99e5362bf5330b93ca46",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/blink.png",
+      "sha256": "09d89b98b029a1fdd85ff61852c71d932ea716984d5d99e5362bf5330b93ca46"
+    },
+    "assy/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "ad588cd6927762492afeed200ff4f9794de0bcb4322b9c322e021b89c4aa7611"
+      },
+      "source_sha256": "ad588cd6927762492afeed200ff4f9794de0bcb4322b9c322e021b89c4aa7611",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+      "sha256": "ad588cd6927762492afeed200ff4f9794de0bcb4322b9c322e021b89c4aa7611"
+    },
+    "assy/ear_nape_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "c09249be172fa16ef4ee6ce6da874d04407495c6737d329ca2eba8df2816d29f"
+      },
+      "source_sha256": "c09249be172fa16ef4ee6ce6da874d04407495c6737d329ca2eba8df2816d29f",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+      "sha256": "c09249be172fa16ef4ee6ce6da874d04407495c6737d329ca2eba8df2816d29f"
+    },
+    "assy/exploded_face": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "5774165a80c3b22999fed6e80801e1a2f4ef93026af9fdaa498ae66397a29895"
+      },
+      "source_sha256": "5774165a80c3b22999fed6e80801e1a2f4ef93026af9fdaa498ae66397a29895",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+      "sha256": "5774165a80c3b22999fed6e80801e1a2f4ef93026af9fdaa498ae66397a29895"
+    },
+    "assy/exploded_hair": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "93041fb80cbf10f60eb1f81d0c403c50845bb6260895c258da6a830374f2cabf"
+      },
+      "source_sha256": "93041fb80cbf10f60eb1f81d0c403c50845bb6260895c258da6a830374f2cabf",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+      "sha256": "93041fb80cbf10f60eb1f81d0c403c50845bb6260895c258da6a830374f2cabf"
+    },
+    "assy/eye_lid_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "30915188b75ff2860aae2f8c4807e09d5ef5ec0ff061d01143a2b4478b76b14c"
+      },
+      "source_sha256": "30915188b75ff2860aae2f8c4807e09d5ef5ec0ff061d01143a2b4478b76b14c",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+      "sha256": "30915188b75ff2860aae2f8c4807e09d5ef5ec0ff061d01143a2b4478b76b14c"
+    },
+    "assy/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "81b9557ff14dce59e4f7696fdd724e33482ed1a070d0885aeed5ac86859da2af"
+      },
+      "source_sha256": "81b9557ff14dce59e4f7696fdd724e33482ed1a070d0885aeed5ac86859da2af",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/front.png",
+      "sha256": "81b9557ff14dce59e4f7696fdd724e33482ed1a070d0885aeed5ac86859da2af"
+    },
+    "assy/hairline_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "3ece6d196351ec34f9f6d1fcf342abaafb75471ec383ba61ebfd5b16d4ace0fb"
+      },
+      "source_sha256": "3ece6d196351ec34f9f6d1fcf342abaafb75471ec383ba61ebfd5b16d4ace0fb",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+      "sha256": "3ece6d196351ec34f9f6d1fcf342abaafb75471ec383ba61ebfd5b16d4ace0fb"
+    },
+    "assy/joy": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "1a24e504437690d694f1ecbc71a9489f2a970232422743ec5d3d427bf33f3063"
+      },
+      "source_sha256": "1a24e504437690d694f1ecbc71a9489f2a970232422743ec5d3d427bf33f3063",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/joy.png",
+      "sha256": "1a24e504437690d694f1ecbc71a9489f2a970232422743ec5d3d427bf33f3063"
+    },
+    "assy/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "7caafecef91bcaf228532374833fadad149714977f73c6f129b6390f22053d3b"
+      },
+      "source_sha256": "7caafecef91bcaf228532374833fadad149714977f73c6f129b6390f22053d3b",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left.png",
+      "sha256": "7caafecef91bcaf228532374833fadad149714977f73c6f129b6390f22053d3b"
+    },
+    "assy/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "248cfc999e4191429d1567a83ce073cb65fbaa72a8619074d83be824fc41d234"
+      },
+      "source_sha256": "248cfc999e4191429d1567a83ce073cb65fbaa72a8619074d83be824fc41d234",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+      "sha256": "248cfc999e4191429d1567a83ce073cb65fbaa72a8619074d83be824fc41d234"
+    },
+    "assy/oral_teeth": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "e25dc859b2e769d1cf5bb416a74bcf47fd1a8e18ff876f8d6c7d5704fff4a0ab"
+      },
+      "source_sha256": "e25dc859b2e769d1cf5bb416a74bcf47fd1a8e18ff876f8d6c7d5704fff4a0ab",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+      "sha256": "e25dc859b2e769d1cf5bb416a74bcf47fd1a8e18ff876f8d6c7d5704fff4a0ab"
+    },
+    "assy/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "778192fc961fd98a0d31669eec87dde6cfe509eaf455e71e3b54e2970c1b77ba"
+      },
+      "source_sha256": "778192fc961fd98a0d31669eec87dde6cfe509eaf455e71e3b54e2970c1b77ba",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right.png",
+      "sha256": "778192fc961fd98a0d31669eec87dde6cfe509eaf455e71e3b54e2970c1b77ba"
+    },
+    "assy/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "2cc956798b0a8c9b4ff54b558da87d9f433917a5f6aa9025f69955ae6a72969f"
+      },
+      "source_sha256": "2cc956798b0a8c9b4ff54b558da87d9f433917a5f6aa9025f69955ae6a72969f",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+      "sha256": "2cc956798b0a8c9b4ff54b558da87d9f433917a5f6aa9025f69955ae6a72969f"
+    },
+    "assy/sad": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/sad.png",
+        "sha256": "b81c7471817bb660698be30cd7d5c2b4d8054b0fd0fe352f41deaae9841dc656"
+      },
+      "source_sha256": "b81c7471817bb660698be30cd7d5c2b4d8054b0fd0fe352f41deaae9841dc656",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/sad.png",
+      "sha256": "b81c7471817bb660698be30cd7d5c2b4d8054b0fd0fe352f41deaae9841dc656"
+    },
+    "assy/surprise": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "59ea4fcc19c49cb947fab2bfc6d1996660db5236d152b2a026dbb22931d87b79"
+      },
+      "source_sha256": "59ea4fcc19c49cb947fab2bfc6d1996660db5236d152b2a026dbb22931d87b79",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+      "sha256": "59ea4fcc19c49cb947fab2bfc6d1996660db5236d152b2a026dbb22931d87b79"
+    },
+    "assy/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "a89583cbc687e2d69593676004e20f6239bfdfbbacec13993bd5818ea42a4af9"
+      },
+      "source_sha256": "a89583cbc687e2d69593676004e20f6239bfdfbbacec13993bd5818ea42a4af9",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/top.png",
+      "sha256": "a89583cbc687e2d69593676004e20f6239bfdfbbacec13993bd5818ea42a4af9"
+    },
+    "assy/viseme_A": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "9b15e3c05a442bbdbb46f78944f98d2849b4ee43091b908fe009fe1720bc3490"
+      },
+      "source_sha256": "9b15e3c05a442bbdbb46f78944f98d2849b4ee43091b908fe009fe1720bc3490",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+      "sha256": "9b15e3c05a442bbdbb46f78944f98d2849b4ee43091b908fe009fe1720bc3490"
+    },
+    "assy/viseme_E": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "8ef0fa9490f40c5563aaab845056e054504c239663a696d59168a83361fadb8d"
+      },
+      "source_sha256": "8ef0fa9490f40c5563aaab845056e054504c239663a696d59168a83361fadb8d",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+      "sha256": "8ef0fa9490f40c5563aaab845056e054504c239663a696d59168a83361fadb8d"
+    },
+    "assy/viseme_I": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "6e112fca7b0377961e9ddc40049c623fe4d54442b26cf522c5705dc4a541e32c"
+      },
+      "source_sha256": "6e112fca7b0377961e9ddc40049c623fe4d54442b26cf522c5705dc4a541e32c",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+      "sha256": "6e112fca7b0377961e9ddc40049c623fe4d54442b26cf522c5705dc4a541e32c"
+    },
+    "assy/viseme_O": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "d3d042c2b6e9c5578baaf86c6818df59258b18f88a9fc883effc6f2e57b363d5"
+      },
+      "source_sha256": "d3d042c2b6e9c5578baaf86c6818df59258b18f88a9fc883effc6f2e57b363d5",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+      "sha256": "d3d042c2b6e9c5578baaf86c6818df59258b18f88a9fc883effc6f2e57b363d5"
+    },
+    "assy/viseme_U": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "271aece6cd0498dfbfa4c6c4395f90bebf07857277fcbb49381b33eb1deefc90"
+      },
+      "source_sha256": "271aece6cd0498dfbfa4c6c4395f90bebf07857277fcbb49381b33eb1deefc90",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+      "sha256": "271aece6cd0498dfbfa4c6c4395f90bebf07857277fcbb49381b33eb1deefc90"
+    },
+    "bald/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/back.png",
+        "sha256": "d5d9b1af09351646f6cd8b299b2da73bf4e6fd1585b84a853033a33718483014"
+      },
+      "source_sha256": "d5d9b1af09351646f6cd8b299b2da73bf4e6fd1585b84a853033a33718483014",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/back.png",
+      "sha256": "d5d9b1af09351646f6cd8b299b2da73bf4e6fd1585b84a853033a33718483014"
+    },
+    "bald/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+        "sha256": "5fa1de0ff1fdaafd1bdecf15ab5452042c27dc9fa5025ac24781ca8000d1ec5d"
+      },
+      "source_sha256": "5fa1de0ff1fdaafd1bdecf15ab5452042c27dc9fa5025ac24781ca8000d1ec5d",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/bottom.png",
+      "sha256": "5fa1de0ff1fdaafd1bdecf15ab5452042c27dc9fa5025ac24781ca8000d1ec5d"
+    },
+    "bald/ear_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+        "sha256": "34c980f7b6f10936e9195d3c413ebefa3cd4da8d8b31c8ee4137fb0a21730e55"
+      },
+      "source_sha256": "34c980f7b6f10936e9195d3c413ebefa3cd4da8d8b31c8ee4137fb0a21730e55",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_left.png",
+      "sha256": "34c980f7b6f10936e9195d3c413ebefa3cd4da8d8b31c8ee4137fb0a21730e55"
+    },
+    "bald/ear_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+        "sha256": "211662852cef772285b3d0ce117d0384806cbe985fb7dfdbbc580309378c3798"
+      },
+      "source_sha256": "211662852cef772285b3d0ce117d0384806cbe985fb7dfdbbc580309378c3798",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/ear_right.png",
+      "sha256": "211662852cef772285b3d0ce117d0384806cbe985fb7dfdbbc580309378c3798"
+    },
+    "bald/eyes_closed": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+        "sha256": "c3080f56ce1f0daa8cbd77c8ad3ce3913bfe036a1b894d52f4c9a7c82f29334d"
+      },
+      "source_sha256": "c3080f56ce1f0daa8cbd77c8ad3ce3913bfe036a1b894d52f4c9a7c82f29334d",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_closed.png",
+      "sha256": "c3080f56ce1f0daa8cbd77c8ad3ce3913bfe036a1b894d52f4c9a7c82f29334d"
+    },
+    "bald/eyes_open": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+        "sha256": "b405fd59afbe576478a3de0576ef1cb229b920c88cb1817b8bdb2ed6ad1b36cd"
+      },
+      "source_sha256": "b405fd59afbe576478a3de0576ef1cb229b920c88cb1817b8bdb2ed6ad1b36cd",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/eyes_open.png",
+      "sha256": "b405fd59afbe576478a3de0576ef1cb229b920c88cb1817b8bdb2ed6ad1b36cd"
+    },
+    "bald/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/front.png",
+        "sha256": "d0df905c3de731935953c644458678480605400a149bd86929c261b9bbb34551"
+      },
+      "source_sha256": "d0df905c3de731935953c644458678480605400a149bd86929c261b9bbb34551",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/front.png",
+      "sha256": "d0df905c3de731935953c644458678480605400a149bd86929c261b9bbb34551"
+    },
+    "bald/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+        "sha256": "7ea855a3427997a04217929a6a6b7b1c2d543c94421520e947f2c87779820258"
+      },
+      "source_sha256": "7ea855a3427997a04217929a6a6b7b1c2d543c94421520e947f2c87779820258",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_45.png",
+      "sha256": "7ea855a3427997a04217929a6a6b7b1c2d543c94421520e947f2c87779820258"
+    },
+    "bald/left_profile": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+        "sha256": "ef8d0218e5c02524731b109497bd81465cb657222b41d4d55661094af5f5d955"
+      },
+      "source_sha256": "ef8d0218e5c02524731b109497bd81465cb657222b41d4d55661094af5f5d955",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/left_profile.png",
+      "sha256": "ef8d0218e5c02524731b109497bd81465cb657222b41d4d55661094af5f5d955"
+    },
+    "bald/lips_closed": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+        "sha256": "d5b3926192016f3b7290bada5c2c64a9e099216ff8ea77bd58658e847d664362"
+      },
+      "source_sha256": "d5b3926192016f3b7290bada5c2c64a9e099216ff8ea77bd58658e847d664362",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_closed.png",
+      "sha256": "d5b3926192016f3b7290bada5c2c64a9e099216ff8ea77bd58658e847d664362"
+    },
+    "bald/lips_open": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+        "sha256": "bcfadf4a4bd2f3382b14367ba81fbd10e6f43abd582ca127547d6425bab4dc9b"
+      },
+      "source_sha256": "bcfadf4a4bd2f3382b14367ba81fbd10e6f43abd582ca127547d6425bab4dc9b",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/lips_open.png",
+      "sha256": "bcfadf4a4bd2f3382b14367ba81fbd10e6f43abd582ca127547d6425bab4dc9b"
+    },
+    "bald/nose_front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+        "sha256": "bc6f8dc349d4232e2de83ca845625d76ce3390e5eaba79a80d5807558e4d25ba"
+      },
+      "source_sha256": "bc6f8dc349d4232e2de83ca845625d76ce3390e5eaba79a80d5807558e4d25ba",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_front.png",
+      "sha256": "bc6f8dc349d4232e2de83ca845625d76ce3390e5eaba79a80d5807558e4d25ba"
+    },
+    "bald/nose_side": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+        "sha256": "4569223fe4a01a1974892a9d1e509b78234265f22c612ce539cee07b88e7435d"
+      },
+      "source_sha256": "4569223fe4a01a1974892a9d1e509b78234265f22c612ce539cee07b88e7435d",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/nose_side.png",
+      "sha256": "4569223fe4a01a1974892a9d1e509b78234265f22c612ce539cee07b88e7435d"
+    },
+    "bald/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+        "sha256": "2768890b9515778c46a62e4e8e796e35516e6fbe60700fa637129f39e4c3258e"
+      },
+      "source_sha256": "2768890b9515778c46a62e4e8e796e35516e6fbe60700fa637129f39e4c3258e",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_45.png",
+      "sha256": "2768890b9515778c46a62e4e8e796e35516e6fbe60700fa637129f39e4c3258e"
+    },
+    "bald/right_profile": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+        "sha256": "e628507a5ab0212cbccf0b35ecbb62f7fd01f2303942969bfd4bde4565aeb8f2"
+      },
+      "source_sha256": "e628507a5ab0212cbccf0b35ecbb62f7fd01f2303942969bfd4bde4565aeb8f2",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/right_profile.png",
+      "sha256": "e628507a5ab0212cbccf0b35ecbb62f7fd01f2303942969bfd4bde4565aeb8f2"
+    },
+    "bald/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/top.png",
+        "sha256": "329f6a6f9b2acd3b9185d3cefb40479b6773c64f74fcc164c6c95941eeba4edb"
+      },
+      "source_sha256": "329f6a6f9b2acd3b9185d3cefb40479b6773c64f74fcc164c6c95941eeba4edb",
+      "native_size": [
+        304,
+        304
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/bald/top.png",
+      "sha256": "329f6a6f9b2acd3b9185d3cefb40479b6773c64f74fcc164c6c95941eeba4edb"
+    },
+    "hair/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "a7e9a5c79de1f23b6a15cf526ca097b6b73a0c0416c1063df5ffd09acadcff8b"
+      },
+      "source_sha256": "a7e9a5c79de1f23b6a15cf526ca097b6b73a0c0416c1063df5ffd09acadcff8b",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/back.png",
+      "sha256": "a7e9a5c79de1f23b6a15cf526ca097b6b73a0c0416c1063df5ffd09acadcff8b"
+    },
+    "hair/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "c525081e1f92526a7793e76baa400a2685d3bd66771dac9083aa88e0e11017b1"
+      },
+      "source_sha256": "c525081e1f92526a7793e76baa400a2685d3bd66771dac9083aa88e0e11017b1",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+      "sha256": "c525081e1f92526a7793e76baa400a2685d3bd66771dac9083aa88e0e11017b1"
+    },
+    "hair/braid": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/braid.png",
+        "sha256": "2909bfbff9f7485e8a79854ac6133e8c85d89aba6d862ea0dd9c4394b5f0bf1e"
+      },
+      "source_sha256": "2909bfbff9f7485e8a79854ac6133e8c85d89aba6d862ea0dd9c4394b5f0bf1e",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/braid.png",
+      "sha256": "2909bfbff9f7485e8a79854ac6133e8c85d89aba6d862ea0dd9c4394b5f0bf1e"
+    },
+    "hair/bun": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bun.png",
+        "sha256": "1172e88c40afc69b10d06a885f09aa68a73ee281c272b67a24700fe3a96f8bc7"
+      },
+      "source_sha256": "1172e88c40afc69b10d06a885f09aa68a73ee281c272b67a24700fe3a96f8bc7",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/bun.png",
+      "sha256": "1172e88c40afc69b10d06a885f09aa68a73ee281c272b67a24700fe3a96f8bc7"
+    },
+    "hair/clasp": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "190b18c12baff0986fe8ffcb0bd6ece95ba826d1d98d03b19c56aeb7a4312ba6"
+      },
+      "source_sha256": "190b18c12baff0986fe8ffcb0bd6ece95ba826d1d98d03b19c56aeb7a4312ba6",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+      "sha256": "190b18c12baff0986fe8ffcb0bd6ece95ba826d1d98d03b19c56aeb7a4312ba6"
+    },
+    "hair/fringe": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "932fc90a9cb10c5d76e15ab5e4e12ba89d0d3f191192fe557813f37cc3fec173"
+      },
+      "source_sha256": "932fc90a9cb10c5d76e15ab5e4e12ba89d0d3f191192fe557813f37cc3fec173",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+      "sha256": "932fc90a9cb10c5d76e15ab5e4e12ba89d0d3f191192fe557813f37cc3fec173"
+    },
+    "hair/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "54cf3f2993b0f779284111d99ca2c74f39bc33dc965db2ee3d1cb84c440959e4"
+      },
+      "source_sha256": "54cf3f2993b0f779284111d99ca2c74f39bc33dc965db2ee3d1cb84c440959e4",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/front.png",
+      "sha256": "54cf3f2993b0f779284111d99ca2c74f39bc33dc965db2ee3d1cb84c440959e4"
+    },
+    "hair/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "f541cee72aa93c78e81699e8e2badb6bf41e54ce2ca6ad27d5fcdf8f5211f239"
+      },
+      "source_sha256": "f541cee72aa93c78e81699e8e2badb6bf41e54ce2ca6ad27d5fcdf8f5211f239",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left.png",
+      "sha256": "f541cee72aa93c78e81699e8e2badb6bf41e54ce2ca6ad27d5fcdf8f5211f239"
+    },
+    "hair/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "00b0b0cef7019afe1880219bf0c5674a6d87135d0db2cc306c871bb583700e98"
+      },
+      "source_sha256": "00b0b0cef7019afe1880219bf0c5674a6d87135d0db2cc306c871bb583700e98",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+      "sha256": "00b0b0cef7019afe1880219bf0c5674a6d87135d0db2cc306c871bb583700e98"
+    },
+    "hair/left_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "c140fb124fbef79c8bc14f4c8f1b0138e24ac11e56b87dbe0e6a417885ee8c47"
+      },
+      "source_sha256": "c140fb124fbef79c8bc14f4c8f1b0138e24ac11e56b87dbe0e6a417885ee8c47",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+      "sha256": "c140fb124fbef79c8bc14f4c8f1b0138e24ac11e56b87dbe0e6a417885ee8c47"
+    },
+    "hair/nape": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "aaf987f98d671eb3d6e27d97b94fee3563c89e363201be91a192869a05947ebd"
+      },
+      "source_sha256": "aaf987f98d671eb3d6e27d97b94fee3563c89e363201be91a192869a05947ebd",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/nape.png",
+      "sha256": "aaf987f98d671eb3d6e27d97b94fee3563c89e363201be91a192869a05947ebd"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "4c6ba54d17993fb6db85d25dee581e101193d11b1a248084c7bf9892b64b5eef"
+      },
+      "source_sha256": "4c6ba54d17993fb6db85d25dee581e101193d11b1a248084c7bf9892b64b5eef",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+      "sha256": "4c6ba54d17993fb6db85d25dee581e101193d11b1a248084c7bf9892b64b5eef"
+    },
+    "hair/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "8f3debe1d89f2ffeffce54e109127e3f7c875e8c5bc26d6abe22528bed28cad1"
+      },
+      "source_sha256": "8f3debe1d89f2ffeffce54e109127e3f7c875e8c5bc26d6abe22528bed28cad1",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right.png",
+      "sha256": "8f3debe1d89f2ffeffce54e109127e3f7c875e8c5bc26d6abe22528bed28cad1"
+    },
+    "hair/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "15b6a6c3c0eaf463d6a816230db0bcceb4884ffc68042669f7e7521bed04fdbb"
+      },
+      "source_sha256": "15b6a6c3c0eaf463d6a816230db0bcceb4884ffc68042669f7e7521bed04fdbb",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+      "sha256": "15b6a6c3c0eaf463d6a816230db0bcceb4884ffc68042669f7e7521bed04fdbb"
+    },
+    "hair/right_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "fbb8b8e08d20dd70abbad71ef15229329443c74f31ad6159f544361159b28031"
+      },
+      "source_sha256": "fbb8b8e08d20dd70abbad71ef15229329443c74f31ad6159f544361159b28031",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+      "sha256": "fbb8b8e08d20dd70abbad71ef15229329443c74f31ad6159f544361159b28031"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "9adc418554a1489a61e7c32b5d8c0ae8c796a085a251adf7cb4972f68387dde2"
+      },
+      "source_sha256": "9adc418554a1489a61e7c32b5d8c0ae8c796a085a251adf7cb4972f68387dde2",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/roots.png",
+      "sha256": "9adc418554a1489a61e7c32b5d8c0ae8c796a085a251adf7cb4972f68387dde2"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "1898e3b6f157356fdcf6fd9958c6545acfaca3caf80db5f922b94ca9495e1314"
+      },
+      "source_sha256": "1898e3b6f157356fdcf6fd9958c6545acfaca3caf80db5f922b94ca9495e1314",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+      "sha256": "1898e3b6f157356fdcf6fd9958c6545acfaca3caf80db5f922b94ca9495e1314"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "9f37e045fa689d55fbe3a08cdd9e6a3f0b46226ac4672cece1a764451a2c74a5"
+      },
+      "source_sha256": "9f37e045fa689d55fbe3a08cdd9e6a3f0b46226ac4672cece1a764451a2c74a5",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+      "sha256": "9f37e045fa689d55fbe3a08cdd9e6a3f0b46226ac4672cece1a764451a2c74a5"
+    },
+    "hair/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "1f3667dfd6d34c4896581f216b13ac5a6bae03feed3e4d1744732a3153940bf9"
+      },
+      "source_sha256": "1f3667dfd6d34c4896581f216b13ac5a6bae03feed3e4d1744732a3153940bf9",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/altea/three-sheet-v1/registered-reference-p539/hair/top.png",
+      "sha256": "1f3667dfd6d34c4896581f216b13ac5a6bae03feed3e4d1744732a3153940bf9"
+    }
+  },
+  "coverage": 59,
+  "distinct_preferred_images": 59,
+  "cross_slot_duplicates": [],
+  "missing": [
+    "hair/ribbon"
+  ],
+  "missing_nonoptional": [],
+  "optional_missing_pending_absence_confirmation": [
+    "hair/ribbon"
+  ],
+  "by_stage": {
+    "bald": 16,
+    "hair": 19,
+    "assy": 24
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}

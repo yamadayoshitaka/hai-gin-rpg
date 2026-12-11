@@ -1,0 +1,2541 @@
+{
+  "character": "lucia",
+  "source_exists": true,
+  "slots": {
+    "bald/front": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/front.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "2d5b5ccf8984fb2f79088fe49dc10b00a36c1ed054df661381b2c33e6c18786f",
+        "native_size": [
+          306,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/front/2d5b5ccf8984fb2f79088fe49dc10b00a36c1ed054df661381b2c33e6c18786f.png",
+        "sha256": "2d5b5ccf8984fb2f79088fe49dc10b00a36c1ed054df661381b2c33e6c18786f"
+      }
+    ],
+    "bald/left_profile": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/left_profile.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "2e641ddaa06d14bda8d283844640805f2c11b8b3bd1e8eb93db509bac134452c",
+        "native_size": [
+          306,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/2e641ddaa06d14bda8d283844640805f2c11b8b3bd1e8eb93db509bac134452c.png",
+        "sha256": "2e641ddaa06d14bda8d283844640805f2c11b8b3bd1e8eb93db509bac134452c"
+      }
+    ],
+    "bald/right_profile": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/right_profile.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "9dabb4ff1ec6903492a5d7649a839a739705dc83a7c046a4c9ab03e0a078ec62",
+        "native_size": [
+          305,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/9dabb4ff1ec6903492a5d7649a839a739705dc83a7c046a4c9ab03e0a078ec62.png",
+        "sha256": "9dabb4ff1ec6903492a5d7649a839a739705dc83a7c046a4c9ab03e0a078ec62"
+      }
+    ],
+    "bald/back": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/back.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "7964940f169c5dca15bfbe6b1824d70b4d035c646f1182aa0756ac0b9a99d596",
+        "native_size": [
+          305,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/back/7964940f169c5dca15bfbe6b1824d70b4d035c646f1182aa0756ac0b9a99d596.png",
+        "sha256": "7964940f169c5dca15bfbe6b1824d70b4d035c646f1182aa0756ac0b9a99d596"
+      }
+    ],
+    "bald/left_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/left_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "e32636b1b3e4bb3cad9724f7a693413ffb65799ebbe9226cfaf88f07b09a7df8",
+        "native_size": [
+          306,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/e32636b1b3e4bb3cad9724f7a693413ffb65799ebbe9226cfaf88f07b09a7df8.png",
+        "sha256": "e32636b1b3e4bb3cad9724f7a693413ffb65799ebbe9226cfaf88f07b09a7df8"
+      }
+    ],
+    "bald/right_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/right_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "9804fcc2814d4084aaedc051213d77f830c5a622ec930be1d6f339445c942bab",
+        "native_size": [
+          306,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/9804fcc2814d4084aaedc051213d77f830c5a622ec930be1d6f339445c942bab.png",
+        "sha256": "9804fcc2814d4084aaedc051213d77f830c5a622ec930be1d6f339445c942bab"
+      }
+    ],
+    "bald/top": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/top.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "92f1645c66a87520398bbb53f509599380ef6118becebeaa1254556cfd7ae1a5",
+        "native_size": [
+          305,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/top/92f1645c66a87520398bbb53f509599380ef6118becebeaa1254556cfd7ae1a5.png",
+        "sha256": "92f1645c66a87520398bbb53f509599380ef6118becebeaa1254556cfd7ae1a5"
+      }
+    ],
+    "bald/bottom": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/bottom.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "938c379276f2f7f632c8e8f32679da1e527917648243e286e64e2af5088723b0",
+        "native_size": [
+          305,
+          306
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/938c379276f2f7f632c8e8f32679da1e527917648243e286e64e2af5088723b0.png",
+        "sha256": "938c379276f2f7f632c8e8f32679da1e527917648243e286e64e2af5088723b0"
+      }
+    ],
+    "bald/eyes_open": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/eyes_open.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "cc8129d920f42316ac088891a909b8d9d5de04b15f38ae69f8bc19e9bf0f6cd0",
+        "native_size": [
+          306,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_open/cc8129d920f42316ac088891a909b8d9d5de04b15f38ae69f8bc19e9bf0f6cd0.png",
+        "sha256": "cc8129d920f42316ac088891a909b8d9d5de04b15f38ae69f8bc19e9bf0f6cd0"
+      }
+    ],
+    "bald/eyes_closed": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/eyes_closed.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "0f489ae3a20117af687826b72a16990e01a78a5f2aa6c1b1d5a49991aee90ad7",
+        "native_size": [
+          306,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_closed/0f489ae3a20117af687826b72a16990e01a78a5f2aa6c1b1d5a49991aee90ad7.png",
+        "sha256": "0f489ae3a20117af687826b72a16990e01a78a5f2aa6c1b1d5a49991aee90ad7"
+      }
+    ],
+    "bald/nose_front": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/nose_front.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "742fa99eaefb2cf7fcd8b5b175ec982bf9def8f85a0c77326cba21a4e5680132",
+        "native_size": [
+          305,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/nose_front/742fa99eaefb2cf7fcd8b5b175ec982bf9def8f85a0c77326cba21a4e5680132.png",
+        "sha256": "742fa99eaefb2cf7fcd8b5b175ec982bf9def8f85a0c77326cba21a4e5680132"
+      }
+    ],
+    "bald/nose_side": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/nose_side.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "e572895934761a77d74283c4bc4bba45edd67c57a669fc92f8beb803a0747088",
+        "native_size": [
+          305,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/nose_side/e572895934761a77d74283c4bc4bba45edd67c57a669fc92f8beb803a0747088.png",
+        "sha256": "e572895934761a77d74283c4bc4bba45edd67c57a669fc92f8beb803a0747088"
+      }
+    ],
+    "bald/lips_closed": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/lips_closed.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "589e23ee4c1ad1d8dabbf574330e0ac6d9721e78534a1f1899814177e4dc697b",
+        "native_size": [
+          306,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/lips_closed/589e23ee4c1ad1d8dabbf574330e0ac6d9721e78534a1f1899814177e4dc697b.png",
+        "sha256": "589e23ee4c1ad1d8dabbf574330e0ac6d9721e78534a1f1899814177e4dc697b"
+      }
+    ],
+    "bald/lips_open": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/lips_open.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "1165352d5155025802b4558912ac3ae149960a7f7bb5aa190e0f0afd788bb7c9",
+        "native_size": [
+          306,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/lips_open/1165352d5155025802b4558912ac3ae149960a7f7bb5aa190e0f0afd788bb7c9.png",
+        "sha256": "1165352d5155025802b4558912ac3ae149960a7f7bb5aa190e0f0afd788bb7c9"
+      }
+    ],
+    "bald/ear_left": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/ear_left.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "6a22edf046ca0a79e406d7551281832bd2313068c7674562c483cf27bbd0b12c",
+        "native_size": [
+          305,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/ear_left/6a22edf046ca0a79e406d7551281832bd2313068c7674562c483cf27bbd0b12c.png",
+        "sha256": "6a22edf046ca0a79e406d7551281832bd2313068c7674562c483cf27bbd0b12c"
+      }
+    ],
+    "bald/ear_right": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/bald/ear_right.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "eea979f3adb0e4b986feef8f8b5913697445d349eb950272079cbc375a2affa4",
+        "native_size": [
+          305,
+          305
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/ear_right/eea979f3adb0e4b986feef8f8b5913697445d349eb950272079cbc375a2affa4.png",
+        "sha256": "eea979f3adb0e4b986feef8f8b5913697445d349eb950272079cbc375a2affa4"
+      }
+    ],
+    "hair/front": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/front.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "6df7a32b4201f338ae8f71f99fa3c88e22c7333cae94fe2747a6fc6f59380816",
+        "native_size": [
+          214,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/front/6df7a32b4201f338ae8f71f99fa3c88e22c7333cae94fe2747a6fc6f59380816.png",
+        "sha256": "6df7a32b4201f338ae8f71f99fa3c88e22c7333cae94fe2747a6fc6f59380816"
+      }
+    ],
+    "hair/right_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/right_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "8adeaf40711554554c72a85c79638389aacc1104333ef11f24072fad06f71f73",
+        "native_size": [
+          212,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/right_45/8adeaf40711554554c72a85c79638389aacc1104333ef11f24072fad06f71f73.png",
+        "sha256": "8adeaf40711554554c72a85c79638389aacc1104333ef11f24072fad06f71f73"
+      }
+    ],
+    "hair/right": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/right.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "6f2ca1358675673e7530b78d7bb5b2e58d3e41877378a6fdafbe4e38f1369dde",
+        "native_size": [
+          211,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/right/6f2ca1358675673e7530b78d7bb5b2e58d3e41877378a6fdafbe4e38f1369dde.png",
+        "sha256": "6f2ca1358675673e7530b78d7bb5b2e58d3e41877378a6fdafbe4e38f1369dde"
+      }
+    ],
+    "hair/right_rear_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/right_rear_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "fbf1e04571981ded292ab68bdf7984605c5f4177331bf95a05a77e6dc279e195",
+        "native_size": [
+          212,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/right_rear_45/fbf1e04571981ded292ab68bdf7984605c5f4177331bf95a05a77e6dc279e195.png",
+        "sha256": "fbf1e04571981ded292ab68bdf7984605c5f4177331bf95a05a77e6dc279e195"
+      }
+    ],
+    "hair/back": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/back.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "74753c762997ed541240f5ea51f520db227437a2713abc556d2620f993331252",
+        "native_size": [
+          210,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/back/74753c762997ed541240f5ea51f520db227437a2713abc556d2620f993331252.png",
+        "sha256": "74753c762997ed541240f5ea51f520db227437a2713abc556d2620f993331252"
+      }
+    ],
+    "hair/left_rear_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/left_rear_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "e18107b43320d7d0dbc4f1791c1009cad514e8fc78711410e70c74ef864c9df3",
+        "native_size": [
+          210,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/left_rear_45/e18107b43320d7d0dbc4f1791c1009cad514e8fc78711410e70c74ef864c9df3.png",
+        "sha256": "e18107b43320d7d0dbc4f1791c1009cad514e8fc78711410e70c74ef864c9df3"
+      }
+    ],
+    "hair/left": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/left.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "5aa99a782dc7181335f2288d59088d980c77200240f6efe9804909832db26bc3",
+        "native_size": [
+          211,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/left/5aa99a782dc7181335f2288d59088d980c77200240f6efe9804909832db26bc3.png",
+        "sha256": "5aa99a782dc7181335f2288d59088d980c77200240f6efe9804909832db26bc3"
+      }
+    ],
+    "hair/left_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/left_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "421865b3030428d2e1aa8a8cab1e0fa136ceef571cc8cf97b31de77899201a46",
+        "native_size": [
+          210,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/left_45/421865b3030428d2e1aa8a8cab1e0fa136ceef571cc8cf97b31de77899201a46.png",
+        "sha256": "421865b3030428d2e1aa8a8cab1e0fa136ceef571cc8cf97b31de77899201a46"
+      }
+    ],
+    "hair/top": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/top.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "b8705e83a726cd41e0bc0fc0ff1b020ad6597b1cc17007b5b65e6cc201b0f913",
+        "native_size": [
+          212,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/top/b8705e83a726cd41e0bc0fc0ff1b020ad6597b1cc17007b5b65e6cc201b0f913.png",
+        "sha256": "b8705e83a726cd41e0bc0fc0ff1b020ad6597b1cc17007b5b65e6cc201b0f913"
+      }
+    ],
+    "hair/bottom": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/bottom.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "e04819ad1bd5d91c3da71d38b7084db3c41b4379130ce17cd39dbc75ff0b8815",
+        "native_size": [
+          210,
+          519
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/bottom/e04819ad1bd5d91c3da71d38b7084db3c41b4379130ce17cd39dbc75ff0b8815.png",
+        "sha256": "e04819ad1bd5d91c3da71d38b7084db3c41b4379130ce17cd39dbc75ff0b8815"
+      }
+    ],
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/fringe.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "d17151058009c1cc587fcd79d68c8e16679dca6d41383b8e22df0c5c9c1f6aa6",
+        "native_size": [
+          103,
+          136
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/fringe/d17151058009c1cc587fcd79d68c8e16679dca6d41383b8e22df0c5c9c1f6aa6.png",
+        "sha256": "d17151058009c1cc587fcd79d68c8e16679dca6d41383b8e22df0c5c9c1f6aa6"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/side_left.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "7ec77b56b9eec71e067c78023bc7e1023862f18a7f9f378a085ef76917cbbf8a",
+        "native_size": [
+          60,
+          103
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/side_left/7ec77b56b9eec71e067c78023bc7e1023862f18a7f9f378a085ef76917cbbf8a.png",
+        "sha256": "7ec77b56b9eec71e067c78023bc7e1023862f18a7f9f378a085ef76917cbbf8a"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/side_right.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "fb68000cd3ba18712d22868f66d76a3ab1d33f6b0a379e93d93e19b5c230eeb7",
+        "native_size": [
+          64,
+          103
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/side_right/fb68000cd3ba18712d22868f66d76a3ab1d33f6b0a379e93d93e19b5c230eeb7.png",
+        "sha256": "fb68000cd3ba18712d22868f66d76a3ab1d33f6b0a379e93d93e19b5c230eeb7"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/rear_base.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "18d3384296338b942f27d794c369f5ff1b82aa602eb4681a2250ab22413fa252",
+        "native_size": [
+          118,
+          137
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/rear_base/18d3384296338b942f27d794c369f5ff1b82aa602eb4681a2250ab22413fa252.png",
+        "sha256": "18d3384296338b942f27d794c369f5ff1b82aa602eb4681a2250ab22413fa252"
+      }
+    ],
+    "hair/braid": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/braid.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "a99a8377f823578bef0c980c5bb12f78c61134e294f425f51c0976ab6c3bf24a",
+        "native_size": [
+          58,
+          137
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/braid/a99a8377f823578bef0c980c5bb12f78c61134e294f425f51c0976ab6c3bf24a.png",
+        "sha256": "a99a8377f823578bef0c980c5bb12f78c61134e294f425f51c0976ab6c3bf24a"
+      }
+    ],
+    "hair/bun": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/bun.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "0290ba00a063452d96b249d9ad6987a18c78c675ff296a2a2f69392792385797",
+        "native_size": [
+          110,
+          136
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/bun/0290ba00a063452d96b249d9ad6987a18c78c675ff296a2a2f69392792385797.png",
+        "sha256": "0290ba00a063452d96b249d9ad6987a18c78c675ff296a2a2f69392792385797"
+      }
+    ],
+    "hair/ribbon": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/ribbon.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "a9c38e12228e37614285ab287af41e3de734c5dbc2997331db481a9c7f78d391",
+        "native_size": [
+          99,
+          137
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/ribbon/a9c38e12228e37614285ab287af41e3de734c5dbc2997331db481a9c7f78d391.png",
+        "sha256": "a9c38e12228e37614285ab287af41e3de734c5dbc2997331db481a9c7f78d391"
+      }
+    ],
+    "hair/clasp": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/clasp.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "182ea9023da8ea0343e7e33fc5f701ec1f87131a3431bbce58ce66c03f125c6a",
+        "native_size": [
+          49,
+          46
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/clasp/182ea9023da8ea0343e7e33fc5f701ec1f87131a3431bbce58ce66c03f125c6a.png",
+        "sha256": "182ea9023da8ea0343e7e33fc5f701ec1f87131a3431bbce58ce66c03f125c6a"
+      }
+    ],
+    "assy/front": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/front.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f",
+        "native_size": [
+          156,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/front/9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f.png",
+        "sha256": "9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f"
+      }
+    ],
+    "assy/right_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/right_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "8e5ca727f7c47f74ec6da7f3c410d612e1757ef2988e7aa5bd12be82729d2daa",
+        "native_size": [
+          149,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/right_45/8e5ca727f7c47f74ec6da7f3c410d612e1757ef2988e7aa5bd12be82729d2daa.png",
+        "sha256": "8e5ca727f7c47f74ec6da7f3c410d612e1757ef2988e7aa5bd12be82729d2daa"
+      }
+    ],
+    "assy/right": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/right.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "ef00baf0cfe32dfb940928fe191077f7ffab7127548a70f327a4961bf89b1e85",
+        "native_size": [
+          153,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/right/ef00baf0cfe32dfb940928fe191077f7ffab7127548a70f327a4961bf89b1e85.png",
+        "sha256": "ef00baf0cfe32dfb940928fe191077f7ffab7127548a70f327a4961bf89b1e85"
+      }
+    ],
+    "assy/back": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/back.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "c922fcc820bf0cb12378f649ac457a8426c11cbe16872b04bdc486e05abea77b",
+        "native_size": [
+          154,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/back/c922fcc820bf0cb12378f649ac457a8426c11cbe16872b04bdc486e05abea77b.png",
+        "sha256": "c922fcc820bf0cb12378f649ac457a8426c11cbe16872b04bdc486e05abea77b"
+      }
+    ],
+    "assy/left": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/left.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "d0fd8a6ff90071a6d7ddab3971f6a964774013acef7bef11a423ae9c2a3c453c",
+        "native_size": [
+          147,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/left/d0fd8a6ff90071a6d7ddab3971f6a964774013acef7bef11a423ae9c2a3c453c.png",
+        "sha256": "d0fd8a6ff90071a6d7ddab3971f6a964774013acef7bef11a423ae9c2a3c453c"
+      }
+    ],
+    "assy/left_45": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/left_45.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "26016c35a35fc043f76bd739488242096fb868fe52199c97205f652f1bc07a88",
+        "native_size": [
+          155,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/left_45/26016c35a35fc043f76bd739488242096fb868fe52199c97205f652f1bc07a88.png",
+        "sha256": "26016c35a35fc043f76bd739488242096fb868fe52199c97205f652f1bc07a88"
+      }
+    ],
+    "assy/top": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/top.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "fbf7a87e297c557530cfd9ae02e0b708c0463560e824e42cb76688073946a1fc",
+        "native_size": [
+          146,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/top/fbf7a87e297c557530cfd9ae02e0b708c0463560e824e42cb76688073946a1fc.png",
+        "sha256": "fbf7a87e297c557530cfd9ae02e0b708c0463560e824e42cb76688073946a1fc"
+      }
+    ],
+    "assy/bottom": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/bottom.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "313e84cf22722ef7c9de51d2f8cdfcde93ad803451d3a8bfae2c1bd3177be709",
+        "native_size": [
+          138,
+          204
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/bottom/313e84cf22722ef7c9de51d2f8cdfcde93ad803451d3a8bfae2c1bd3177be709.png",
+        "sha256": "313e84cf22722ef7c9de51d2f8cdfcde93ad803451d3a8bfae2c1bd3177be709"
+      }
+    ],
+    "assy/exploded_hair": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/exploded_hair.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "45839e27bb3daab658513a2de5ede3b2b83e7f029c563af00ddd7b07d1e73c6b",
+        "native_size": [
+          992,
+          140
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/exploded_hair/45839e27bb3daab658513a2de5ede3b2b83e7f029c563af00ddd7b07d1e73c6b.png",
+        "sha256": "45839e27bb3daab658513a2de5ede3b2b83e7f029c563af00ddd7b07d1e73c6b"
+      }
+    ],
+    "assy/hairline_attach": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/hairline_attach.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "5fdf498d325c767e1c9b27360246718f2e109d983f3bec6626e32cf6ad53ce02",
+        "native_size": [
+          95,
+          122
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/hairline_attach/5fdf498d325c767e1c9b27360246718f2e109d983f3bec6626e32cf6ad53ce02.png",
+        "sha256": "5fdf498d325c767e1c9b27360246718f2e109d983f3bec6626e32cf6ad53ce02"
+      }
+    ],
+    "assy/ear_nape_attach": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/ear_nape_attach.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "6b0db7c060cd0b4acf3daeba155fd8dac1dfcaaa9d550b70e4f3796cf5029e26",
+        "native_size": [
+          97,
+          122
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/ear_nape_attach/6b0db7c060cd0b4acf3daeba155fd8dac1dfcaaa9d550b70e4f3796cf5029e26.png",
+        "sha256": "6b0db7c060cd0b4acf3daeba155fd8dac1dfcaaa9d550b70e4f3796cf5029e26"
+      }
+    ],
+    "assy/oral_teeth": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/oral_teeth.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "35d3541424cd5c0b3beb597a0366870ac43ca2450fa7999b5f57cbf30c59efb0",
+        "native_size": [
+          123,
+          96
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/oral_teeth/35d3541424cd5c0b3beb597a0366870ac43ca2450fa7999b5f57cbf30c59efb0.png",
+        "sha256": "35d3541424cd5c0b3beb597a0366870ac43ca2450fa7999b5f57cbf30c59efb0"
+      }
+    ],
+    "assy/joy": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/joy.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693",
+        "native_size": [
+          203,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/joy/92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693.png",
+        "sha256": "92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693"
+      }
+    ],
+    "assy/anger": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/anger.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4",
+        "native_size": [
+          179,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/anger/11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4.png",
+        "sha256": "11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4"
+      }
+    ],
+    "assy/sad": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/sad.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714",
+        "native_size": [
+          180,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/sad/e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714.png",
+        "sha256": "e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714"
+      }
+    ],
+    "assy/surprise": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/surprise.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20",
+        "native_size": [
+          183,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/surprise/42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20.png",
+        "sha256": "42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20"
+      }
+    ],
+    "assy/viseme_A": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/viseme_A.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980",
+        "native_size": [
+          150,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_A/b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980.png",
+        "sha256": "b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980"
+      }
+    ],
+    "assy/viseme_I": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/viseme_I.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd",
+        "native_size": [
+          148,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_I/511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd.png",
+        "sha256": "511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd"
+      }
+    ],
+    "assy/viseme_U": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/viseme_U.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873",
+        "native_size": [
+          147,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_U/455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873.png",
+        "sha256": "455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873"
+      }
+    ],
+    "assy/viseme_E": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/viseme_E.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b",
+        "native_size": [
+          148,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_E/bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b.png",
+        "sha256": "bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b"
+      }
+    ],
+    "assy/viseme_O": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/viseme_O.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801",
+        "native_size": [
+          136,
+          188
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_O/1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801.png",
+        "sha256": "1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801"
+      }
+    ],
+    "hair/nape": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/nape_622e88f26bfa.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "8ae5e04cc94b97f118f049e8369d8a6fc3b6fd749a5fff22c8156e25ddef1bbf",
+        "native_size": [
+          430,
+          716
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/nape/8ae5e04cc94b97f118f049e8369d8a6fc3b6fd749a5fff22c8156e25ddef1bbf.png",
+        "sha256": "8ae5e04cc94b97f118f049e8369d8a6fc3b6fd749a5fff22c8156e25ddef1bbf"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/hair/roots_622e88f26bfa.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "a73d1c7b3fb7df8b32c4663c670402c72f98d9c404e5aed63e417a0d204bd328",
+        "native_size": [
+          423,
+          716
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/roots/a73d1c7b3fb7df8b32c4663c670402c72f98d9c404e5aed63e417a0d204bd328.png",
+        "sha256": "a73d1c7b3fb7df8b32c4663c670402c72f98d9c404e5aed63e417a0d204bd328"
+      }
+    ],
+    "assy/exploded_face": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/exploded_face_622e88f26bfa.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "88621aa2d5f173d138e26d06c83c607cc045e3633a869941293ed1fe6b0f551c",
+        "native_size": [
+          423,
+          716
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/exploded_face/88621aa2d5f173d138e26d06c83c607cc045e3633a869941293ed1fe6b0f551c.png",
+        "sha256": "88621aa2d5f173d138e26d06c83c607cc045e3633a869941293ed1fe6b0f551c"
+      }
+    ],
+    "assy/eye_lid_attach": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/eye_lid_attach_622e88f26bfa.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "fdb822a21a7e2ad1cf0f01ac51bf17be03f80f41b4826f8b5c1f1cc1ce24c1ef",
+        "native_size": [
+          426,
+          716
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/eye_lid_attach/fdb822a21a7e2ad1cf0f01ac51bf17be03f80f41b4826f8b5c1f1cc1ce24c1ef.png",
+        "sha256": "fdb822a21a7e2ad1cf0f01ac51bf17be03f80f41b4826f8b5c1f1cc1ce24c1ef"
+      }
+    ],
+    "assy/blink": [
+      {
+        "source": {
+          "kind": "native_package",
+          "package": "lucia/p503-native",
+          "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+          "member": "slots/assy/blink_622e88f26bfa.png",
+          "identity_hash_verified": true
+        },
+        "source_sha256": "fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d",
+        "native_size": [
+          425,
+          716
+        ],
+        "native_512_diagnostic": false,
+        "priority": 30,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/blink/fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d.png",
+        "sha256": "fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "assy/anger": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/anger.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4",
+      "native_size": [
+        179,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/anger/11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4.png",
+      "sha256": "11e97fafd38cdf39b0ea9bc1ad1fdf4924585562c59784c5849a46e0a6e59aa4"
+    },
+    "assy/back": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/back.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "c922fcc820bf0cb12378f649ac457a8426c11cbe16872b04bdc486e05abea77b",
+      "native_size": [
+        154,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/back/c922fcc820bf0cb12378f649ac457a8426c11cbe16872b04bdc486e05abea77b.png",
+      "sha256": "c922fcc820bf0cb12378f649ac457a8426c11cbe16872b04bdc486e05abea77b"
+    },
+    "assy/blink": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/blink_622e88f26bfa.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d",
+      "native_size": [
+        425,
+        716
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/blink/fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d.png",
+      "sha256": "fd049b6e0e45e0167f8a4096b369f4ba3e4f1e2a860a30bcf02d89144353e10d"
+    },
+    "assy/bottom": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/bottom.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "313e84cf22722ef7c9de51d2f8cdfcde93ad803451d3a8bfae2c1bd3177be709",
+      "native_size": [
+        138,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/bottom/313e84cf22722ef7c9de51d2f8cdfcde93ad803451d3a8bfae2c1bd3177be709.png",
+      "sha256": "313e84cf22722ef7c9de51d2f8cdfcde93ad803451d3a8bfae2c1bd3177be709"
+    },
+    "assy/ear_nape_attach": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/ear_nape_attach.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "6b0db7c060cd0b4acf3daeba155fd8dac1dfcaaa9d550b70e4f3796cf5029e26",
+      "native_size": [
+        97,
+        122
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/ear_nape_attach/6b0db7c060cd0b4acf3daeba155fd8dac1dfcaaa9d550b70e4f3796cf5029e26.png",
+      "sha256": "6b0db7c060cd0b4acf3daeba155fd8dac1dfcaaa9d550b70e4f3796cf5029e26"
+    },
+    "assy/exploded_face": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/exploded_face_622e88f26bfa.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "88621aa2d5f173d138e26d06c83c607cc045e3633a869941293ed1fe6b0f551c",
+      "native_size": [
+        423,
+        716
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/exploded_face/88621aa2d5f173d138e26d06c83c607cc045e3633a869941293ed1fe6b0f551c.png",
+      "sha256": "88621aa2d5f173d138e26d06c83c607cc045e3633a869941293ed1fe6b0f551c"
+    },
+    "assy/exploded_hair": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/exploded_hair.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "45839e27bb3daab658513a2de5ede3b2b83e7f029c563af00ddd7b07d1e73c6b",
+      "native_size": [
+        992,
+        140
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/exploded_hair/45839e27bb3daab658513a2de5ede3b2b83e7f029c563af00ddd7b07d1e73c6b.png",
+      "sha256": "45839e27bb3daab658513a2de5ede3b2b83e7f029c563af00ddd7b07d1e73c6b"
+    },
+    "assy/eye_lid_attach": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/eye_lid_attach_622e88f26bfa.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "fdb822a21a7e2ad1cf0f01ac51bf17be03f80f41b4826f8b5c1f1cc1ce24c1ef",
+      "native_size": [
+        426,
+        716
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/eye_lid_attach/fdb822a21a7e2ad1cf0f01ac51bf17be03f80f41b4826f8b5c1f1cc1ce24c1ef.png",
+      "sha256": "fdb822a21a7e2ad1cf0f01ac51bf17be03f80f41b4826f8b5c1f1cc1ce24c1ef"
+    },
+    "assy/front": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/front.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f",
+      "native_size": [
+        156,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/front/9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f.png",
+      "sha256": "9933545bd185203cc460db89a126a401aa45e4b8fa4b40b68eece7088125b89f"
+    },
+    "assy/hairline_attach": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/hairline_attach.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "5fdf498d325c767e1c9b27360246718f2e109d983f3bec6626e32cf6ad53ce02",
+      "native_size": [
+        95,
+        122
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/hairline_attach/5fdf498d325c767e1c9b27360246718f2e109d983f3bec6626e32cf6ad53ce02.png",
+      "sha256": "5fdf498d325c767e1c9b27360246718f2e109d983f3bec6626e32cf6ad53ce02"
+    },
+    "assy/joy": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/joy.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693",
+      "native_size": [
+        203,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/joy/92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693.png",
+      "sha256": "92e29995abbbad22c1b45b4a671fbfb9e8e7ed019273dc5b6f40bbdfa4a31693"
+    },
+    "assy/left": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/left.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "d0fd8a6ff90071a6d7ddab3971f6a964774013acef7bef11a423ae9c2a3c453c",
+      "native_size": [
+        147,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/left/d0fd8a6ff90071a6d7ddab3971f6a964774013acef7bef11a423ae9c2a3c453c.png",
+      "sha256": "d0fd8a6ff90071a6d7ddab3971f6a964774013acef7bef11a423ae9c2a3c453c"
+    },
+    "assy/left_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/left_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "26016c35a35fc043f76bd739488242096fb868fe52199c97205f652f1bc07a88",
+      "native_size": [
+        155,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/left_45/26016c35a35fc043f76bd739488242096fb868fe52199c97205f652f1bc07a88.png",
+      "sha256": "26016c35a35fc043f76bd739488242096fb868fe52199c97205f652f1bc07a88"
+    },
+    "assy/oral_teeth": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/oral_teeth.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "35d3541424cd5c0b3beb597a0366870ac43ca2450fa7999b5f57cbf30c59efb0",
+      "native_size": [
+        123,
+        96
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/oral_teeth/35d3541424cd5c0b3beb597a0366870ac43ca2450fa7999b5f57cbf30c59efb0.png",
+      "sha256": "35d3541424cd5c0b3beb597a0366870ac43ca2450fa7999b5f57cbf30c59efb0"
+    },
+    "assy/right": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/right.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "ef00baf0cfe32dfb940928fe191077f7ffab7127548a70f327a4961bf89b1e85",
+      "native_size": [
+        153,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/right/ef00baf0cfe32dfb940928fe191077f7ffab7127548a70f327a4961bf89b1e85.png",
+      "sha256": "ef00baf0cfe32dfb940928fe191077f7ffab7127548a70f327a4961bf89b1e85"
+    },
+    "assy/right_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/right_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "8e5ca727f7c47f74ec6da7f3c410d612e1757ef2988e7aa5bd12be82729d2daa",
+      "native_size": [
+        149,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/right_45/8e5ca727f7c47f74ec6da7f3c410d612e1757ef2988e7aa5bd12be82729d2daa.png",
+      "sha256": "8e5ca727f7c47f74ec6da7f3c410d612e1757ef2988e7aa5bd12be82729d2daa"
+    },
+    "assy/sad": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/sad.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714",
+      "native_size": [
+        180,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/sad/e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714.png",
+      "sha256": "e353124e59b937b79d8a5d31f366b62e041ac3636882e40a6e41ece2990b5714"
+    },
+    "assy/surprise": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/surprise.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20",
+      "native_size": [
+        183,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/surprise/42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20.png",
+      "sha256": "42070a0aeb84c91d3050a2fdb06f9fb5869ff18dc415d8ea31eed668dfc1ab20"
+    },
+    "assy/top": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/top.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "fbf7a87e297c557530cfd9ae02e0b708c0463560e824e42cb76688073946a1fc",
+      "native_size": [
+        146,
+        204
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/top/fbf7a87e297c557530cfd9ae02e0b708c0463560e824e42cb76688073946a1fc.png",
+      "sha256": "fbf7a87e297c557530cfd9ae02e0b708c0463560e824e42cb76688073946a1fc"
+    },
+    "assy/viseme_A": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/viseme_A.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980",
+      "native_size": [
+        150,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_A/b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980.png",
+      "sha256": "b85d652ff6d47c33c54f6ca1503e617ba1aba991efd544e7b14cbab6d9e7b980"
+    },
+    "assy/viseme_E": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/viseme_E.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b",
+      "native_size": [
+        148,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_E/bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b.png",
+      "sha256": "bffb5dafa436005bc272f42881ad30360c248da46936acb2f77a9260af925e9b"
+    },
+    "assy/viseme_I": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/viseme_I.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd",
+      "native_size": [
+        148,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_I/511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd.png",
+      "sha256": "511073df083a377202edfda4b571f2d3d219997c12d60957b5e4ee2e27d623bd"
+    },
+    "assy/viseme_O": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/viseme_O.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801",
+      "native_size": [
+        136,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_O/1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801.png",
+      "sha256": "1de766eaa187eb8c42b545105f911ad6b50701102f1d0d68e13680b468140801"
+    },
+    "assy/viseme_U": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/assy/viseme_U.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873",
+      "native_size": [
+        147,
+        188
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_U/455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873.png",
+      "sha256": "455bd40759d3cccca45ad46379a81cbca2127fcffdf23cb9b284bc08c48a6873"
+    },
+    "bald/back": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/back.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "7964940f169c5dca15bfbe6b1824d70b4d035c646f1182aa0756ac0b9a99d596",
+      "native_size": [
+        305,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/back/7964940f169c5dca15bfbe6b1824d70b4d035c646f1182aa0756ac0b9a99d596.png",
+      "sha256": "7964940f169c5dca15bfbe6b1824d70b4d035c646f1182aa0756ac0b9a99d596"
+    },
+    "bald/bottom": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/bottom.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "938c379276f2f7f632c8e8f32679da1e527917648243e286e64e2af5088723b0",
+      "native_size": [
+        305,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/938c379276f2f7f632c8e8f32679da1e527917648243e286e64e2af5088723b0.png",
+      "sha256": "938c379276f2f7f632c8e8f32679da1e527917648243e286e64e2af5088723b0"
+    },
+    "bald/ear_left": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/ear_left.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "6a22edf046ca0a79e406d7551281832bd2313068c7674562c483cf27bbd0b12c",
+      "native_size": [
+        305,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/ear_left/6a22edf046ca0a79e406d7551281832bd2313068c7674562c483cf27bbd0b12c.png",
+      "sha256": "6a22edf046ca0a79e406d7551281832bd2313068c7674562c483cf27bbd0b12c"
+    },
+    "bald/ear_right": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/ear_right.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "eea979f3adb0e4b986feef8f8b5913697445d349eb950272079cbc375a2affa4",
+      "native_size": [
+        305,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/ear_right/eea979f3adb0e4b986feef8f8b5913697445d349eb950272079cbc375a2affa4.png",
+      "sha256": "eea979f3adb0e4b986feef8f8b5913697445d349eb950272079cbc375a2affa4"
+    },
+    "bald/eyes_closed": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/eyes_closed.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "0f489ae3a20117af687826b72a16990e01a78a5f2aa6c1b1d5a49991aee90ad7",
+      "native_size": [
+        306,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_closed/0f489ae3a20117af687826b72a16990e01a78a5f2aa6c1b1d5a49991aee90ad7.png",
+      "sha256": "0f489ae3a20117af687826b72a16990e01a78a5f2aa6c1b1d5a49991aee90ad7"
+    },
+    "bald/eyes_open": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/eyes_open.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "cc8129d920f42316ac088891a909b8d9d5de04b15f38ae69f8bc19e9bf0f6cd0",
+      "native_size": [
+        306,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_open/cc8129d920f42316ac088891a909b8d9d5de04b15f38ae69f8bc19e9bf0f6cd0.png",
+      "sha256": "cc8129d920f42316ac088891a909b8d9d5de04b15f38ae69f8bc19e9bf0f6cd0"
+    },
+    "bald/front": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/front.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "2d5b5ccf8984fb2f79088fe49dc10b00a36c1ed054df661381b2c33e6c18786f",
+      "native_size": [
+        306,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/front/2d5b5ccf8984fb2f79088fe49dc10b00a36c1ed054df661381b2c33e6c18786f.png",
+      "sha256": "2d5b5ccf8984fb2f79088fe49dc10b00a36c1ed054df661381b2c33e6c18786f"
+    },
+    "bald/left_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/left_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "e32636b1b3e4bb3cad9724f7a693413ffb65799ebbe9226cfaf88f07b09a7df8",
+      "native_size": [
+        306,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/e32636b1b3e4bb3cad9724f7a693413ffb65799ebbe9226cfaf88f07b09a7df8.png",
+      "sha256": "e32636b1b3e4bb3cad9724f7a693413ffb65799ebbe9226cfaf88f07b09a7df8"
+    },
+    "bald/left_profile": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/left_profile.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "2e641ddaa06d14bda8d283844640805f2c11b8b3bd1e8eb93db509bac134452c",
+      "native_size": [
+        306,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/2e641ddaa06d14bda8d283844640805f2c11b8b3bd1e8eb93db509bac134452c.png",
+      "sha256": "2e641ddaa06d14bda8d283844640805f2c11b8b3bd1e8eb93db509bac134452c"
+    },
+    "bald/lips_closed": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/lips_closed.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "589e23ee4c1ad1d8dabbf574330e0ac6d9721e78534a1f1899814177e4dc697b",
+      "native_size": [
+        306,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/lips_closed/589e23ee4c1ad1d8dabbf574330e0ac6d9721e78534a1f1899814177e4dc697b.png",
+      "sha256": "589e23ee4c1ad1d8dabbf574330e0ac6d9721e78534a1f1899814177e4dc697b"
+    },
+    "bald/lips_open": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/lips_open.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "1165352d5155025802b4558912ac3ae149960a7f7bb5aa190e0f0afd788bb7c9",
+      "native_size": [
+        306,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/lips_open/1165352d5155025802b4558912ac3ae149960a7f7bb5aa190e0f0afd788bb7c9.png",
+      "sha256": "1165352d5155025802b4558912ac3ae149960a7f7bb5aa190e0f0afd788bb7c9"
+    },
+    "bald/nose_front": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/nose_front.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "742fa99eaefb2cf7fcd8b5b175ec982bf9def8f85a0c77326cba21a4e5680132",
+      "native_size": [
+        305,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/nose_front/742fa99eaefb2cf7fcd8b5b175ec982bf9def8f85a0c77326cba21a4e5680132.png",
+      "sha256": "742fa99eaefb2cf7fcd8b5b175ec982bf9def8f85a0c77326cba21a4e5680132"
+    },
+    "bald/nose_side": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/nose_side.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "e572895934761a77d74283c4bc4bba45edd67c57a669fc92f8beb803a0747088",
+      "native_size": [
+        305,
+        305
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/nose_side/e572895934761a77d74283c4bc4bba45edd67c57a669fc92f8beb803a0747088.png",
+      "sha256": "e572895934761a77d74283c4bc4bba45edd67c57a669fc92f8beb803a0747088"
+    },
+    "bald/right_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/right_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "9804fcc2814d4084aaedc051213d77f830c5a622ec930be1d6f339445c942bab",
+      "native_size": [
+        306,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/9804fcc2814d4084aaedc051213d77f830c5a622ec930be1d6f339445c942bab.png",
+      "sha256": "9804fcc2814d4084aaedc051213d77f830c5a622ec930be1d6f339445c942bab"
+    },
+    "bald/right_profile": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/right_profile.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "9dabb4ff1ec6903492a5d7649a839a739705dc83a7c046a4c9ab03e0a078ec62",
+      "native_size": [
+        305,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/9dabb4ff1ec6903492a5d7649a839a739705dc83a7c046a4c9ab03e0a078ec62.png",
+      "sha256": "9dabb4ff1ec6903492a5d7649a839a739705dc83a7c046a4c9ab03e0a078ec62"
+    },
+    "bald/top": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/bald/top.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "92f1645c66a87520398bbb53f509599380ef6118becebeaa1254556cfd7ae1a5",
+      "native_size": [
+        305,
+        306
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/bald/top/92f1645c66a87520398bbb53f509599380ef6118becebeaa1254556cfd7ae1a5.png",
+      "sha256": "92f1645c66a87520398bbb53f509599380ef6118becebeaa1254556cfd7ae1a5"
+    },
+    "hair/back": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/back.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "74753c762997ed541240f5ea51f520db227437a2713abc556d2620f993331252",
+      "native_size": [
+        210,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/back/74753c762997ed541240f5ea51f520db227437a2713abc556d2620f993331252.png",
+      "sha256": "74753c762997ed541240f5ea51f520db227437a2713abc556d2620f993331252"
+    },
+    "hair/bottom": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/bottom.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "e04819ad1bd5d91c3da71d38b7084db3c41b4379130ce17cd39dbc75ff0b8815",
+      "native_size": [
+        210,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/bottom/e04819ad1bd5d91c3da71d38b7084db3c41b4379130ce17cd39dbc75ff0b8815.png",
+      "sha256": "e04819ad1bd5d91c3da71d38b7084db3c41b4379130ce17cd39dbc75ff0b8815"
+    },
+    "hair/braid": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/braid.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "a99a8377f823578bef0c980c5bb12f78c61134e294f425f51c0976ab6c3bf24a",
+      "native_size": [
+        58,
+        137
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/braid/a99a8377f823578bef0c980c5bb12f78c61134e294f425f51c0976ab6c3bf24a.png",
+      "sha256": "a99a8377f823578bef0c980c5bb12f78c61134e294f425f51c0976ab6c3bf24a"
+    },
+    "hair/bun": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/bun.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "0290ba00a063452d96b249d9ad6987a18c78c675ff296a2a2f69392792385797",
+      "native_size": [
+        110,
+        136
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/bun/0290ba00a063452d96b249d9ad6987a18c78c675ff296a2a2f69392792385797.png",
+      "sha256": "0290ba00a063452d96b249d9ad6987a18c78c675ff296a2a2f69392792385797"
+    },
+    "hair/clasp": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/clasp.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "182ea9023da8ea0343e7e33fc5f701ec1f87131a3431bbce58ce66c03f125c6a",
+      "native_size": [
+        49,
+        46
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/clasp/182ea9023da8ea0343e7e33fc5f701ec1f87131a3431bbce58ce66c03f125c6a.png",
+      "sha256": "182ea9023da8ea0343e7e33fc5f701ec1f87131a3431bbce58ce66c03f125c6a"
+    },
+    "hair/fringe": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/fringe.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "d17151058009c1cc587fcd79d68c8e16679dca6d41383b8e22df0c5c9c1f6aa6",
+      "native_size": [
+        103,
+        136
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/fringe/d17151058009c1cc587fcd79d68c8e16679dca6d41383b8e22df0c5c9c1f6aa6.png",
+      "sha256": "d17151058009c1cc587fcd79d68c8e16679dca6d41383b8e22df0c5c9c1f6aa6"
+    },
+    "hair/front": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/front.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "6df7a32b4201f338ae8f71f99fa3c88e22c7333cae94fe2747a6fc6f59380816",
+      "native_size": [
+        214,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/front/6df7a32b4201f338ae8f71f99fa3c88e22c7333cae94fe2747a6fc6f59380816.png",
+      "sha256": "6df7a32b4201f338ae8f71f99fa3c88e22c7333cae94fe2747a6fc6f59380816"
+    },
+    "hair/left": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/left.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "5aa99a782dc7181335f2288d59088d980c77200240f6efe9804909832db26bc3",
+      "native_size": [
+        211,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/left/5aa99a782dc7181335f2288d59088d980c77200240f6efe9804909832db26bc3.png",
+      "sha256": "5aa99a782dc7181335f2288d59088d980c77200240f6efe9804909832db26bc3"
+    },
+    "hair/left_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/left_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "421865b3030428d2e1aa8a8cab1e0fa136ceef571cc8cf97b31de77899201a46",
+      "native_size": [
+        210,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/left_45/421865b3030428d2e1aa8a8cab1e0fa136ceef571cc8cf97b31de77899201a46.png",
+      "sha256": "421865b3030428d2e1aa8a8cab1e0fa136ceef571cc8cf97b31de77899201a46"
+    },
+    "hair/left_rear_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/left_rear_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "e18107b43320d7d0dbc4f1791c1009cad514e8fc78711410e70c74ef864c9df3",
+      "native_size": [
+        210,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/left_rear_45/e18107b43320d7d0dbc4f1791c1009cad514e8fc78711410e70c74ef864c9df3.png",
+      "sha256": "e18107b43320d7d0dbc4f1791c1009cad514e8fc78711410e70c74ef864c9df3"
+    },
+    "hair/nape": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/nape_622e88f26bfa.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "8ae5e04cc94b97f118f049e8369d8a6fc3b6fd749a5fff22c8156e25ddef1bbf",
+      "native_size": [
+        430,
+        716
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/nape/8ae5e04cc94b97f118f049e8369d8a6fc3b6fd749a5fff22c8156e25ddef1bbf.png",
+      "sha256": "8ae5e04cc94b97f118f049e8369d8a6fc3b6fd749a5fff22c8156e25ddef1bbf"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/rear_base.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "18d3384296338b942f27d794c369f5ff1b82aa602eb4681a2250ab22413fa252",
+      "native_size": [
+        118,
+        137
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/rear_base/18d3384296338b942f27d794c369f5ff1b82aa602eb4681a2250ab22413fa252.png",
+      "sha256": "18d3384296338b942f27d794c369f5ff1b82aa602eb4681a2250ab22413fa252"
+    },
+    "hair/ribbon": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/ribbon.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "a9c38e12228e37614285ab287af41e3de734c5dbc2997331db481a9c7f78d391",
+      "native_size": [
+        99,
+        137
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/ribbon/a9c38e12228e37614285ab287af41e3de734c5dbc2997331db481a9c7f78d391.png",
+      "sha256": "a9c38e12228e37614285ab287af41e3de734c5dbc2997331db481a9c7f78d391"
+    },
+    "hair/right": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/right.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "6f2ca1358675673e7530b78d7bb5b2e58d3e41877378a6fdafbe4e38f1369dde",
+      "native_size": [
+        211,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/right/6f2ca1358675673e7530b78d7bb5b2e58d3e41877378a6fdafbe4e38f1369dde.png",
+      "sha256": "6f2ca1358675673e7530b78d7bb5b2e58d3e41877378a6fdafbe4e38f1369dde"
+    },
+    "hair/right_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/right_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "8adeaf40711554554c72a85c79638389aacc1104333ef11f24072fad06f71f73",
+      "native_size": [
+        212,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/right_45/8adeaf40711554554c72a85c79638389aacc1104333ef11f24072fad06f71f73.png",
+      "sha256": "8adeaf40711554554c72a85c79638389aacc1104333ef11f24072fad06f71f73"
+    },
+    "hair/right_rear_45": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/right_rear_45.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "fbf1e04571981ded292ab68bdf7984605c5f4177331bf95a05a77e6dc279e195",
+      "native_size": [
+        212,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/right_rear_45/fbf1e04571981ded292ab68bdf7984605c5f4177331bf95a05a77e6dc279e195.png",
+      "sha256": "fbf1e04571981ded292ab68bdf7984605c5f4177331bf95a05a77e6dc279e195"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/roots_622e88f26bfa.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "a73d1c7b3fb7df8b32c4663c670402c72f98d9c404e5aed63e417a0d204bd328",
+      "native_size": [
+        423,
+        716
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/roots/a73d1c7b3fb7df8b32c4663c670402c72f98d9c404e5aed63e417a0d204bd328.png",
+      "sha256": "a73d1c7b3fb7df8b32c4663c670402c72f98d9c404e5aed63e417a0d204bd328"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/side_left.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "7ec77b56b9eec71e067c78023bc7e1023862f18a7f9f378a085ef76917cbbf8a",
+      "native_size": [
+        60,
+        103
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/side_left/7ec77b56b9eec71e067c78023bc7e1023862f18a7f9f378a085ef76917cbbf8a.png",
+      "sha256": "7ec77b56b9eec71e067c78023bc7e1023862f18a7f9f378a085ef76917cbbf8a"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/side_right.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "fb68000cd3ba18712d22868f66d76a3ab1d33f6b0a379e93d93e19b5c230eeb7",
+      "native_size": [
+        64,
+        103
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/side_right/fb68000cd3ba18712d22868f66d76a3ab1d33f6b0a379e93d93e19b5c230eeb7.png",
+      "sha256": "fb68000cd3ba18712d22868f66d76a3ab1d33f6b0a379e93d93e19b5c230eeb7"
+    },
+    "hair/top": {
+      "source": {
+        "kind": "native_package",
+        "package": "lucia/p503-native",
+        "package_sha256": "d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05",
+        "member": "slots/hair/top.png",
+        "identity_hash_verified": true
+      },
+      "source_sha256": "b8705e83a726cd41e0bc0fc0ff1b020ad6597b1cc17007b5b65e6cc201b0f913",
+      "native_size": [
+        212,
+        519
+      ],
+      "native_512_diagnostic": false,
+      "priority": 30,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/lucia/three-sheet-v1/recovered-reference-p543/cells/hair/top/b8705e83a726cd41e0bc0fc0ff1b020ad6597b1cc17007b5b65e6cc201b0f913.png",
+      "sha256": "b8705e83a726cd41e0bc0fc0ff1b020ad6597b1cc17007b5b65e6cc201b0f913"
+    }
+  },
+  "coverage": 60,
+  "distinct_preferred_images": 60,
+  "cross_slot_duplicates": [],
+  "missing": [],
+  "missing_nonoptional": [],
+  "optional_missing_pending_absence_confirmation": [],
+  "by_stage": {
+    "bald": 16,
+    "hair": 20,
+    "assy": 24
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}

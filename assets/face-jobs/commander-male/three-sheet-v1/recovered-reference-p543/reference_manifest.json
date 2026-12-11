@@ -1,0 +1,324 @@
+{
+  "character": "commander-male",
+  "source_exists": false,
+  "slots": {
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+          "sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8"
+        },
+        "source_sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8",
+        "native_size": [
+          281,
+          263
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+          "sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11"
+        },
+        "source_sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11",
+        "native_size": [
+          281,
+          263
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+          "sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85"
+        },
+        "source_sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85",
+        "native_size": [
+          280,
+          263
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+          "sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148"
+        },
+        "source_sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148",
+        "native_size": [
+          281,
+          263
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/roots.png",
+          "sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb"
+        },
+        "source_sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb",
+        "native_size": [
+          281,
+          263
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "hair/fringe": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8"
+      },
+      "source_sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8",
+      "native_size": [
+        281,
+        263
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+      "sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148"
+      },
+      "source_sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148",
+      "native_size": [
+        281,
+        263
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+      "sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb"
+      },
+      "source_sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb",
+      "native_size": [
+        281,
+        263
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/roots.png",
+      "sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11"
+      },
+      "source_sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11",
+      "native_size": [
+        281,
+        263
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+      "sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85"
+      },
+      "source_sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85",
+      "native_size": [
+        280,
+        263
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-male/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+      "sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85"
+    }
+  },
+  "coverage": 5,
+  "distinct_preferred_images": 5,
+  "cross_slot_duplicates": [],
+  "missing": [
+    "assy/anger",
+    "assy/back",
+    "assy/blink",
+    "assy/bottom",
+    "assy/ear_nape_attach",
+    "assy/exploded_face",
+    "assy/exploded_hair",
+    "assy/eye_lid_attach",
+    "assy/front",
+    "assy/hairline_attach",
+    "assy/joy",
+    "assy/left",
+    "assy/left_45",
+    "assy/oral_teeth",
+    "assy/right",
+    "assy/right_45",
+    "assy/sad",
+    "assy/surprise",
+    "assy/top",
+    "assy/viseme_A",
+    "assy/viseme_E",
+    "assy/viseme_I",
+    "assy/viseme_O",
+    "assy/viseme_U",
+    "bald/back",
+    "bald/bottom",
+    "bald/ear_left",
+    "bald/ear_right",
+    "bald/eyes_closed",
+    "bald/eyes_open",
+    "bald/front",
+    "bald/left_45",
+    "bald/left_profile",
+    "bald/lips_closed",
+    "bald/lips_open",
+    "bald/nose_front",
+    "bald/nose_side",
+    "bald/right_45",
+    "bald/right_profile",
+    "bald/top",
+    "hair/back",
+    "hair/bottom",
+    "hair/braid",
+    "hair/bun",
+    "hair/clasp",
+    "hair/front",
+    "hair/left",
+    "hair/left_45",
+    "hair/left_rear_45",
+    "hair/nape",
+    "hair/ribbon",
+    "hair/right",
+    "hair/right_45",
+    "hair/right_rear_45",
+    "hair/top"
+  ],
+  "missing_nonoptional": [
+    "assy/anger",
+    "assy/back",
+    "assy/blink",
+    "assy/bottom",
+    "assy/ear_nape_attach",
+    "assy/exploded_face",
+    "assy/exploded_hair",
+    "assy/eye_lid_attach",
+    "assy/front",
+    "assy/hairline_attach",
+    "assy/joy",
+    "assy/left",
+    "assy/left_45",
+    "assy/oral_teeth",
+    "assy/right",
+    "assy/right_45",
+    "assy/sad",
+    "assy/surprise",
+    "assy/top",
+    "assy/viseme_A",
+    "assy/viseme_E",
+    "assy/viseme_I",
+    "assy/viseme_O",
+    "assy/viseme_U",
+    "bald/back",
+    "bald/bottom",
+    "bald/ear_left",
+    "bald/ear_right",
+    "bald/eyes_closed",
+    "bald/eyes_open",
+    "bald/front",
+    "bald/left_45",
+    "bald/left_profile",
+    "bald/lips_closed",
+    "bald/lips_open",
+    "bald/nose_front",
+    "bald/nose_side",
+    "bald/right_45",
+    "bald/right_profile",
+    "bald/top",
+    "hair/back",
+    "hair/bottom",
+    "hair/front",
+    "hair/left",
+    "hair/left_45",
+    "hair/left_rear_45",
+    "hair/nape",
+    "hair/right",
+    "hair/right_45",
+    "hair/right_rear_45",
+    "hair/top"
+  ],
+  "optional_missing_pending_absence_confirmation": [
+    "hair/braid",
+    "hair/bun",
+    "hair/clasp",
+    "hair/ribbon"
+  ],
+  "by_stage": {
+    "bald": 0,
+    "hair": 5,
+    "assy": 0
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}

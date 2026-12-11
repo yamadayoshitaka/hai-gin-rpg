@@ -1,0 +1,1408 @@
+{
+  "character": "commander-female",
+  "source_exists": true,
+  "slots": {
+    "hair/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/front.png",
+          "sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837"
+        },
+        "source_sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837"
+      }
+    ],
+    "hair/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/back.png",
+          "sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36"
+        },
+        "source_sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36"
+      }
+    ],
+    "hair/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/top.png",
+          "sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2"
+        },
+        "source_sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2"
+      }
+    ],
+    "hair/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+          "sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9"
+        },
+        "source_sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9"
+      }
+    ],
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+          "sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f"
+        },
+        "source_sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+          "sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1"
+        },
+        "source_sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+          "sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e"
+        },
+        "source_sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+          "sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce"
+        },
+        "source_sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/roots.png",
+          "sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928"
+        },
+        "source_sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928"
+      }
+    ],
+    "hair/braid": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/braid.png",
+          "sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344"
+        },
+        "source_sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/braid.png",
+        "sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344"
+      }
+    ],
+    "hair/clasp": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+          "sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82"
+        },
+        "source_sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82"
+      }
+    ],
+    "hair/ribbon": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/ribbon.png",
+          "sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e"
+        },
+        "source_sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/ribbon.png",
+        "sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e"
+      }
+    ],
+    "bald/front": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            3,
+            3,
+            309,
+            312
+          ]
+        },
+        "source_sha256": "0339d21011e816091b90c29c26da02f8ebd2a890b4943112c423b1cb825e72da",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/front/0339d21011e816091b90c29c26da02f8ebd2a890b4943112c423b1cb825e72da.png",
+        "sha256": "0339d21011e816091b90c29c26da02f8ebd2a890b4943112c423b1cb825e72da"
+      }
+    ],
+    "bald/left_profile": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            315,
+            3,
+            620,
+            312
+          ]
+        },
+        "source_sha256": "dc0a3cc173a4f66a52cc40bb1a1f8f1e9f9e547bcf76328530dc2b41cc07b683",
+        "native_size": [
+          305,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/dc0a3cc173a4f66a52cc40bb1a1f8f1e9f9e547bcf76328530dc2b41cc07b683.png",
+        "sha256": "dc0a3cc173a4f66a52cc40bb1a1f8f1e9f9e547bcf76328530dc2b41cc07b683"
+      }
+    ],
+    "bald/right_profile": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            626,
+            3,
+            932,
+            312
+          ]
+        },
+        "source_sha256": "8b93415bc918d3a66cd9fd95c969e485415e70b4b7c076bf447ec18187d7ff5b",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/8b93415bc918d3a66cd9fd95c969e485415e70b4b7c076bf447ec18187d7ff5b.png",
+        "sha256": "8b93415bc918d3a66cd9fd95c969e485415e70b4b7c076bf447ec18187d7ff5b"
+      }
+    ],
+    "bald/back": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            938,
+            3,
+            1244,
+            312
+          ]
+        },
+        "source_sha256": "7a0a77704ab85360b4876974c4d99e1a2438e5a3dabd06e400d0a0ba1ecbbdf3",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/back/7a0a77704ab85360b4876974c4d99e1a2438e5a3dabd06e400d0a0ba1ecbbdf3.png",
+        "sha256": "7a0a77704ab85360b4876974c4d99e1a2438e5a3dabd06e400d0a0ba1ecbbdf3"
+      }
+    ],
+    "bald/left_45": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            3,
+            318,
+            309,
+            628
+          ]
+        },
+        "source_sha256": "1a4ca5190cb98ecc898ced4a7935fbcc180e65774a8e0c18462382c643f5980d",
+        "native_size": [
+          306,
+          310
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/1a4ca5190cb98ecc898ced4a7935fbcc180e65774a8e0c18462382c643f5980d.png",
+        "sha256": "1a4ca5190cb98ecc898ced4a7935fbcc180e65774a8e0c18462382c643f5980d"
+      }
+    ],
+    "bald/right_45": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            315,
+            318,
+            620,
+            628
+          ]
+        },
+        "source_sha256": "7a2eb9f9057ac7ada3f3bb92dc140b4817a34e90135721112d3bad5603c329d1",
+        "native_size": [
+          305,
+          310
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/7a2eb9f9057ac7ada3f3bb92dc140b4817a34e90135721112d3bad5603c329d1.png",
+        "sha256": "7a2eb9f9057ac7ada3f3bb92dc140b4817a34e90135721112d3bad5603c329d1"
+      }
+    ],
+    "bald/top": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            626,
+            318,
+            932,
+            628
+          ]
+        },
+        "source_sha256": "3262a84f2c4a148863b848e99b29878c6208c3fa4d9cdf9712653552843995f2",
+        "native_size": [
+          306,
+          310
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/top/3262a84f2c4a148863b848e99b29878c6208c3fa4d9cdf9712653552843995f2.png",
+        "sha256": "3262a84f2c4a148863b848e99b29878c6208c3fa4d9cdf9712653552843995f2"
+      }
+    ],
+    "bald/bottom": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            938,
+            318,
+            1244,
+            628
+          ]
+        },
+        "source_sha256": "4b4e20cab327a0352e5bff03641910a2034830b281087b6f76fc16c9f096ce7b",
+        "native_size": [
+          306,
+          310
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/4b4e20cab327a0352e5bff03641910a2034830b281087b6f76fc16c9f096ce7b.png",
+        "sha256": "4b4e20cab327a0352e5bff03641910a2034830b281087b6f76fc16c9f096ce7b"
+      }
+    ],
+    "bald/eyes_open": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            3,
+            634,
+            309,
+            943
+          ]
+        },
+        "source_sha256": "4017d79c8c66db50291d28205499878f1427156d5f3ae74fe43487e7d789822e",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_open/4017d79c8c66db50291d28205499878f1427156d5f3ae74fe43487e7d789822e.png",
+        "sha256": "4017d79c8c66db50291d28205499878f1427156d5f3ae74fe43487e7d789822e"
+      }
+    ],
+    "bald/eyes_closed": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            315,
+            634,
+            620,
+            943
+          ]
+        },
+        "source_sha256": "ac1fa3a63bdd7cd51ad88b239397a7c6f6fc01fdd8fc5911b03ec71e6f2e8ca6",
+        "native_size": [
+          305,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_closed/ac1fa3a63bdd7cd51ad88b239397a7c6f6fc01fdd8fc5911b03ec71e6f2e8ca6.png",
+        "sha256": "ac1fa3a63bdd7cd51ad88b239397a7c6f6fc01fdd8fc5911b03ec71e6f2e8ca6"
+      }
+    ],
+    "bald/nose_front": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            626,
+            634,
+            932,
+            943
+          ]
+        },
+        "source_sha256": "6acf3d4301f5fc6df9fb8ea7a2ec6f8639f639bbdae892b4496d3e6537d77954",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/nose_front/6acf3d4301f5fc6df9fb8ea7a2ec6f8639f639bbdae892b4496d3e6537d77954.png",
+        "sha256": "6acf3d4301f5fc6df9fb8ea7a2ec6f8639f639bbdae892b4496d3e6537d77954"
+      }
+    ],
+    "bald/nose_side": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            938,
+            634,
+            1244,
+            943
+          ]
+        },
+        "source_sha256": "1eac60f64ccc3915b637a70d8c1446163bfcee26818d647b2ea99b1d2d133663",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/nose_side/1eac60f64ccc3915b637a70d8c1446163bfcee26818d647b2ea99b1d2d133663.png",
+        "sha256": "1eac60f64ccc3915b637a70d8c1446163bfcee26818d647b2ea99b1d2d133663"
+      }
+    ],
+    "bald/lips_closed": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            3,
+            949,
+            309,
+            1258
+          ]
+        },
+        "source_sha256": "67cd41852b48d8ddd0823953415e58051e7cc17316be2fae8c3c30bb48466c4f",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/lips_closed/67cd41852b48d8ddd0823953415e58051e7cc17316be2fae8c3c30bb48466c4f.png",
+        "sha256": "67cd41852b48d8ddd0823953415e58051e7cc17316be2fae8c3c30bb48466c4f"
+      }
+    ],
+    "bald/lips_open": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            315,
+            949,
+            620,
+            1258
+          ]
+        },
+        "source_sha256": "4dd584fd7053b222b08af8d9d26ba82d0c4977bea2f82809bdb8e3c21dcc0a2a",
+        "native_size": [
+          305,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/lips_open/4dd584fd7053b222b08af8d9d26ba82d0c4977bea2f82809bdb8e3c21dcc0a2a.png",
+        "sha256": "4dd584fd7053b222b08af8d9d26ba82d0c4977bea2f82809bdb8e3c21dcc0a2a"
+      }
+    ],
+    "bald/ear_left": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            626,
+            949,
+            932,
+            1258
+          ]
+        },
+        "source_sha256": "7572043e7ecd035b815f202ec78f2cbec4e121ae8dfe322c1512bd21d9ab8658",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/ear_left/7572043e7ecd035b815f202ec78f2cbec4e121ae8dfe322c1512bd21d9ab8658.png",
+        "sha256": "7572043e7ecd035b815f202ec78f2cbec4e121ae8dfe322c1512bd21d9ab8658"
+      }
+    ],
+    "bald/ear_right": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/commander-female/bald_01.webp",
+          "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+          "crop_box": [
+            938,
+            949,
+            1244,
+            1258
+          ]
+        },
+        "source_sha256": "f52014746caf82c9f49043c3d1dcceb2fcf3af791306b4f512d877a6a2d3578e",
+        "native_size": [
+          306,
+          309
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/ear_right/f52014746caf82c9f49043c3d1dcceb2fcf3af791306b4f512d877a6a2d3578e.png",
+        "sha256": "f52014746caf82c9f49043c3d1dcceb2fcf3af791306b4f512d877a6a2d3578e"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "bald/back": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          938,
+          3,
+          1244,
+          312
+        ]
+      },
+      "source_sha256": "7a0a77704ab85360b4876974c4d99e1a2438e5a3dabd06e400d0a0ba1ecbbdf3",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/back/7a0a77704ab85360b4876974c4d99e1a2438e5a3dabd06e400d0a0ba1ecbbdf3.png",
+      "sha256": "7a0a77704ab85360b4876974c4d99e1a2438e5a3dabd06e400d0a0ba1ecbbdf3"
+    },
+    "bald/bottom": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          938,
+          318,
+          1244,
+          628
+        ]
+      },
+      "source_sha256": "4b4e20cab327a0352e5bff03641910a2034830b281087b6f76fc16c9f096ce7b",
+      "native_size": [
+        306,
+        310
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/4b4e20cab327a0352e5bff03641910a2034830b281087b6f76fc16c9f096ce7b.png",
+      "sha256": "4b4e20cab327a0352e5bff03641910a2034830b281087b6f76fc16c9f096ce7b"
+    },
+    "bald/ear_left": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          626,
+          949,
+          932,
+          1258
+        ]
+      },
+      "source_sha256": "7572043e7ecd035b815f202ec78f2cbec4e121ae8dfe322c1512bd21d9ab8658",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/ear_left/7572043e7ecd035b815f202ec78f2cbec4e121ae8dfe322c1512bd21d9ab8658.png",
+      "sha256": "7572043e7ecd035b815f202ec78f2cbec4e121ae8dfe322c1512bd21d9ab8658"
+    },
+    "bald/ear_right": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          938,
+          949,
+          1244,
+          1258
+        ]
+      },
+      "source_sha256": "f52014746caf82c9f49043c3d1dcceb2fcf3af791306b4f512d877a6a2d3578e",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/ear_right/f52014746caf82c9f49043c3d1dcceb2fcf3af791306b4f512d877a6a2d3578e.png",
+      "sha256": "f52014746caf82c9f49043c3d1dcceb2fcf3af791306b4f512d877a6a2d3578e"
+    },
+    "bald/eyes_closed": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          315,
+          634,
+          620,
+          943
+        ]
+      },
+      "source_sha256": "ac1fa3a63bdd7cd51ad88b239397a7c6f6fc01fdd8fc5911b03ec71e6f2e8ca6",
+      "native_size": [
+        305,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_closed/ac1fa3a63bdd7cd51ad88b239397a7c6f6fc01fdd8fc5911b03ec71e6f2e8ca6.png",
+      "sha256": "ac1fa3a63bdd7cd51ad88b239397a7c6f6fc01fdd8fc5911b03ec71e6f2e8ca6"
+    },
+    "bald/eyes_open": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          3,
+          634,
+          309,
+          943
+        ]
+      },
+      "source_sha256": "4017d79c8c66db50291d28205499878f1427156d5f3ae74fe43487e7d789822e",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/eyes_open/4017d79c8c66db50291d28205499878f1427156d5f3ae74fe43487e7d789822e.png",
+      "sha256": "4017d79c8c66db50291d28205499878f1427156d5f3ae74fe43487e7d789822e"
+    },
+    "bald/front": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          3,
+          3,
+          309,
+          312
+        ]
+      },
+      "source_sha256": "0339d21011e816091b90c29c26da02f8ebd2a890b4943112c423b1cb825e72da",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/front/0339d21011e816091b90c29c26da02f8ebd2a890b4943112c423b1cb825e72da.png",
+      "sha256": "0339d21011e816091b90c29c26da02f8ebd2a890b4943112c423b1cb825e72da"
+    },
+    "bald/left_45": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          3,
+          318,
+          309,
+          628
+        ]
+      },
+      "source_sha256": "1a4ca5190cb98ecc898ced4a7935fbcc180e65774a8e0c18462382c643f5980d",
+      "native_size": [
+        306,
+        310
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/1a4ca5190cb98ecc898ced4a7935fbcc180e65774a8e0c18462382c643f5980d.png",
+      "sha256": "1a4ca5190cb98ecc898ced4a7935fbcc180e65774a8e0c18462382c643f5980d"
+    },
+    "bald/left_profile": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          315,
+          3,
+          620,
+          312
+        ]
+      },
+      "source_sha256": "dc0a3cc173a4f66a52cc40bb1a1f8f1e9f9e547bcf76328530dc2b41cc07b683",
+      "native_size": [
+        305,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/dc0a3cc173a4f66a52cc40bb1a1f8f1e9f9e547bcf76328530dc2b41cc07b683.png",
+      "sha256": "dc0a3cc173a4f66a52cc40bb1a1f8f1e9f9e547bcf76328530dc2b41cc07b683"
+    },
+    "bald/lips_closed": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          3,
+          949,
+          309,
+          1258
+        ]
+      },
+      "source_sha256": "67cd41852b48d8ddd0823953415e58051e7cc17316be2fae8c3c30bb48466c4f",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/lips_closed/67cd41852b48d8ddd0823953415e58051e7cc17316be2fae8c3c30bb48466c4f.png",
+      "sha256": "67cd41852b48d8ddd0823953415e58051e7cc17316be2fae8c3c30bb48466c4f"
+    },
+    "bald/lips_open": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          315,
+          949,
+          620,
+          1258
+        ]
+      },
+      "source_sha256": "4dd584fd7053b222b08af8d9d26ba82d0c4977bea2f82809bdb8e3c21dcc0a2a",
+      "native_size": [
+        305,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/lips_open/4dd584fd7053b222b08af8d9d26ba82d0c4977bea2f82809bdb8e3c21dcc0a2a.png",
+      "sha256": "4dd584fd7053b222b08af8d9d26ba82d0c4977bea2f82809bdb8e3c21dcc0a2a"
+    },
+    "bald/nose_front": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          626,
+          634,
+          932,
+          943
+        ]
+      },
+      "source_sha256": "6acf3d4301f5fc6df9fb8ea7a2ec6f8639f639bbdae892b4496d3e6537d77954",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/nose_front/6acf3d4301f5fc6df9fb8ea7a2ec6f8639f639bbdae892b4496d3e6537d77954.png",
+      "sha256": "6acf3d4301f5fc6df9fb8ea7a2ec6f8639f639bbdae892b4496d3e6537d77954"
+    },
+    "bald/nose_side": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          938,
+          634,
+          1244,
+          943
+        ]
+      },
+      "source_sha256": "1eac60f64ccc3915b637a70d8c1446163bfcee26818d647b2ea99b1d2d133663",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/nose_side/1eac60f64ccc3915b637a70d8c1446163bfcee26818d647b2ea99b1d2d133663.png",
+      "sha256": "1eac60f64ccc3915b637a70d8c1446163bfcee26818d647b2ea99b1d2d133663"
+    },
+    "bald/right_45": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          315,
+          318,
+          620,
+          628
+        ]
+      },
+      "source_sha256": "7a2eb9f9057ac7ada3f3bb92dc140b4817a34e90135721112d3bad5603c329d1",
+      "native_size": [
+        305,
+        310
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/7a2eb9f9057ac7ada3f3bb92dc140b4817a34e90135721112d3bad5603c329d1.png",
+      "sha256": "7a2eb9f9057ac7ada3f3bb92dc140b4817a34e90135721112d3bad5603c329d1"
+    },
+    "bald/right_profile": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          626,
+          3,
+          932,
+          312
+        ]
+      },
+      "source_sha256": "8b93415bc918d3a66cd9fd95c969e485415e70b4b7c076bf447ec18187d7ff5b",
+      "native_size": [
+        306,
+        309
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/8b93415bc918d3a66cd9fd95c969e485415e70b4b7c076bf447ec18187d7ff5b.png",
+      "sha256": "8b93415bc918d3a66cd9fd95c969e485415e70b4b7c076bf447ec18187d7ff5b"
+    },
+    "bald/top": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/commander-female/bald_01.webp",
+        "member_sha256": "5c8c0a7a4d864c4957babf004d5046ddff89dbf3c0ff78df7ea8f160633ecb0c",
+        "crop_box": [
+          626,
+          318,
+          932,
+          628
+        ]
+      },
+      "source_sha256": "3262a84f2c4a148863b848e99b29878c6208c3fa4d9cdf9712653552843995f2",
+      "native_size": [
+        306,
+        310
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/recovered-reference-p543/cells/bald/top/3262a84f2c4a148863b848e99b29878c6208c3fa4d9cdf9712653552843995f2.png",
+      "sha256": "3262a84f2c4a148863b848e99b29878c6208c3fa4d9cdf9712653552843995f2"
+    },
+    "hair/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36"
+      },
+      "source_sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/back.png",
+      "sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36"
+    },
+    "hair/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9"
+      },
+      "source_sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+      "sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9"
+    },
+    "hair/braid": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/braid.png",
+        "sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344"
+      },
+      "source_sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/braid.png",
+      "sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344"
+    },
+    "hair/clasp": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82"
+      },
+      "source_sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+      "sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82"
+    },
+    "hair/fringe": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f"
+      },
+      "source_sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+      "sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f"
+    },
+    "hair/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837"
+      },
+      "source_sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/front.png",
+      "sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce"
+      },
+      "source_sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+      "sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce"
+    },
+    "hair/ribbon": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/ribbon.png",
+        "sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e"
+      },
+      "source_sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/ribbon.png",
+      "sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928"
+      },
+      "source_sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/roots.png",
+      "sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1"
+      },
+      "source_sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+      "sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e"
+      },
+      "source_sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+      "sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e"
+    },
+    "hair/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2"
+      },
+      "source_sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/commander-female/three-sheet-v1/registered-reference-p539/hair/top.png",
+      "sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2"
+    }
+  },
+  "coverage": 28,
+  "distinct_preferred_images": 28,
+  "cross_slot_duplicates": [],
+  "missing": [
+    "assy/anger",
+    "assy/back",
+    "assy/blink",
+    "assy/bottom",
+    "assy/ear_nape_attach",
+    "assy/exploded_face",
+    "assy/exploded_hair",
+    "assy/eye_lid_attach",
+    "assy/front",
+    "assy/hairline_attach",
+    "assy/joy",
+    "assy/left",
+    "assy/left_45",
+    "assy/oral_teeth",
+    "assy/right",
+    "assy/right_45",
+    "assy/sad",
+    "assy/surprise",
+    "assy/top",
+    "assy/viseme_A",
+    "assy/viseme_E",
+    "assy/viseme_I",
+    "assy/viseme_O",
+    "assy/viseme_U",
+    "hair/bun",
+    "hair/left",
+    "hair/left_45",
+    "hair/left_rear_45",
+    "hair/nape",
+    "hair/right",
+    "hair/right_45",
+    "hair/right_rear_45"
+  ],
+  "missing_nonoptional": [
+    "assy/anger",
+    "assy/back",
+    "assy/blink",
+    "assy/bottom",
+    "assy/ear_nape_attach",
+    "assy/exploded_face",
+    "assy/exploded_hair",
+    "assy/eye_lid_attach",
+    "assy/front",
+    "assy/hairline_attach",
+    "assy/joy",
+    "assy/left",
+    "assy/left_45",
+    "assy/oral_teeth",
+    "assy/right",
+    "assy/right_45",
+    "assy/sad",
+    "assy/surprise",
+    "assy/top",
+    "assy/viseme_A",
+    "assy/viseme_E",
+    "assy/viseme_I",
+    "assy/viseme_O",
+    "assy/viseme_U",
+    "hair/left",
+    "hair/left_45",
+    "hair/left_rear_45",
+    "hair/nape",
+    "hair/right",
+    "hair/right_45",
+    "hair/right_rear_45"
+  ],
+  "optional_missing_pending_absence_confirmation": [
+    "hair/bun"
+  ],
+  "by_stage": {
+    "bald": 16,
+    "hair": 12,
+    "assy": 0
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}

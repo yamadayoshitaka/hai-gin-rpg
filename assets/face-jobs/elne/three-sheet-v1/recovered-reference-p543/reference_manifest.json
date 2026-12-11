@@ -1,0 +1,2550 @@
+{
+  "character": "elne",
+  "source_exists": true,
+  "slots": {
+    "hair/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/front.png",
+          "sha256": "3bb5eefe4afd8f4be5bc2ed31042f59b0c62ea821c698edb894840cdd784edde"
+        },
+        "source_sha256": "3bb5eefe4afd8f4be5bc2ed31042f59b0c62ea821c698edb894840cdd784edde",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "3bb5eefe4afd8f4be5bc2ed31042f59b0c62ea821c698edb894840cdd784edde"
+      }
+    ],
+    "hair/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+          "sha256": "5f05001b4155f3f497cf3ee06cec783e49d11fd2794221af97b9186271386a83"
+        },
+        "source_sha256": "5f05001b4155f3f497cf3ee06cec783e49d11fd2794221af97b9186271386a83",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "5f05001b4155f3f497cf3ee06cec783e49d11fd2794221af97b9186271386a83"
+      }
+    ],
+    "hair/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right.png",
+          "sha256": "f4d23908e749037d1f5b5e7b887e75ac7e8c40368131ef3b7bdb04e3e982207d"
+        },
+        "source_sha256": "f4d23908e749037d1f5b5e7b887e75ac7e8c40368131ef3b7bdb04e3e982207d",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "f4d23908e749037d1f5b5e7b887e75ac7e8c40368131ef3b7bdb04e3e982207d"
+      }
+    ],
+    "hair/right_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+          "sha256": "946bce1f66b93846e3b9069c560b801233d335ec3e8cc6e853a3163edc95f129"
+        },
+        "source_sha256": "946bce1f66b93846e3b9069c560b801233d335ec3e8cc6e853a3163edc95f129",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "946bce1f66b93846e3b9069c560b801233d335ec3e8cc6e853a3163edc95f129"
+      }
+    ],
+    "hair/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/back.png",
+          "sha256": "345900f29ac4dbc93f1d7e99217fa1c1925184ee74fb5d5772684a5071ecdecd"
+        },
+        "source_sha256": "345900f29ac4dbc93f1d7e99217fa1c1925184ee74fb5d5772684a5071ecdecd",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "345900f29ac4dbc93f1d7e99217fa1c1925184ee74fb5d5772684a5071ecdecd"
+      }
+    ],
+    "hair/left_rear_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+          "sha256": "d98aea7670f7c2e35e88a7a1b9405eb0130050c84152bcb9d9dd6021f2017021"
+        },
+        "source_sha256": "d98aea7670f7c2e35e88a7a1b9405eb0130050c84152bcb9d9dd6021f2017021",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "d98aea7670f7c2e35e88a7a1b9405eb0130050c84152bcb9d9dd6021f2017021"
+      }
+    ],
+    "hair/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left.png",
+          "sha256": "42d3e3fa84f45dc90ff8abb07d11c7621c3500e6c6780919a4b0a41b18f76869"
+        },
+        "source_sha256": "42d3e3fa84f45dc90ff8abb07d11c7621c3500e6c6780919a4b0a41b18f76869",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "42d3e3fa84f45dc90ff8abb07d11c7621c3500e6c6780919a4b0a41b18f76869"
+      }
+    ],
+    "hair/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+          "sha256": "101032d4a71b0864d331585d2dfe9dee98cdce767c9aa4132f1640477ed0ee80"
+        },
+        "source_sha256": "101032d4a71b0864d331585d2dfe9dee98cdce767c9aa4132f1640477ed0ee80",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "101032d4a71b0864d331585d2dfe9dee98cdce767c9aa4132f1640477ed0ee80"
+      }
+    ],
+    "hair/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/top.png",
+          "sha256": "7fef8af202c910bdf7b4ab5da8cfa0b5dbc7628aaaf1776d8934ad8b3b421101"
+        },
+        "source_sha256": "7fef8af202c910bdf7b4ab5da8cfa0b5dbc7628aaaf1776d8934ad8b3b421101",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "7fef8af202c910bdf7b4ab5da8cfa0b5dbc7628aaaf1776d8934ad8b3b421101"
+      }
+    ],
+    "hair/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+          "sha256": "6cec6ad7ba0d565a10a7fb279871f4ae4962b768d039557b3647c06d046d3645"
+        },
+        "source_sha256": "6cec6ad7ba0d565a10a7fb279871f4ae4962b768d039557b3647c06d046d3645",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "6cec6ad7ba0d565a10a7fb279871f4ae4962b768d039557b3647c06d046d3645"
+      }
+    ],
+    "hair/fringe": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+          "sha256": "611e0b67566b2b6dbae92e06c117c8d60b62add3d161d49bba26a6b33247075f"
+        },
+        "source_sha256": "611e0b67566b2b6dbae92e06c117c8d60b62add3d161d49bba26a6b33247075f",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "611e0b67566b2b6dbae92e06c117c8d60b62add3d161d49bba26a6b33247075f"
+      }
+    ],
+    "hair/side_left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+          "sha256": "ad6fce8356cc5e4982cb5e7ecf797143484dc097b14ba033cf82ff605c4bb28f"
+        },
+        "source_sha256": "ad6fce8356cc5e4982cb5e7ecf797143484dc097b14ba033cf82ff605c4bb28f",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "ad6fce8356cc5e4982cb5e7ecf797143484dc097b14ba033cf82ff605c4bb28f"
+      }
+    ],
+    "hair/side_right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+          "sha256": "f5e6c5808ba6f20a389ee6403a2b7af55c67df53edcefee737b41ac34028a393"
+        },
+        "source_sha256": "f5e6c5808ba6f20a389ee6403a2b7af55c67df53edcefee737b41ac34028a393",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "f5e6c5808ba6f20a389ee6403a2b7af55c67df53edcefee737b41ac34028a393"
+      }
+    ],
+    "hair/rear_base": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+          "sha256": "e0f632486fc3d8ca42017e880e912d65fd90b86342943b3ede581ac4cfb9d182"
+        },
+        "source_sha256": "e0f632486fc3d8ca42017e880e912d65fd90b86342943b3ede581ac4cfb9d182",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "e0f632486fc3d8ca42017e880e912d65fd90b86342943b3ede581ac4cfb9d182"
+      }
+    ],
+    "hair/nape": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/nape.png",
+          "sha256": "905908f89f81e5cc9963e623eedd1e057bdc75f9b05aedbf621503c020df8171"
+        },
+        "source_sha256": "905908f89f81e5cc9963e623eedd1e057bdc75f9b05aedbf621503c020df8171",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "905908f89f81e5cc9963e623eedd1e057bdc75f9b05aedbf621503c020df8171"
+      }
+    ],
+    "hair/braid": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/braid.png",
+          "sha256": "18f823c3649a7822fce3f631132e82c437b7ef69b5263e2b7e4c85a9a1ed473e"
+        },
+        "source_sha256": "18f823c3649a7822fce3f631132e82c437b7ef69b5263e2b7e4c85a9a1ed473e",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/braid.png",
+        "sha256": "18f823c3649a7822fce3f631132e82c437b7ef69b5263e2b7e4c85a9a1ed473e"
+      }
+    ],
+    "hair/bun": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bun.png",
+          "sha256": "49132322b0835b676ffe45cc362806153fc2b699a25944ba2fe8573d6477a97b"
+        },
+        "source_sha256": "49132322b0835b676ffe45cc362806153fc2b699a25944ba2fe8573d6477a97b",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bun.png",
+        "sha256": "49132322b0835b676ffe45cc362806153fc2b699a25944ba2fe8573d6477a97b"
+      }
+    ],
+    "hair/clasp": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+          "sha256": "a08302355789863636ecccbe72efa0450829ae141d4394f7661e42f307455f74"
+        },
+        "source_sha256": "a08302355789863636ecccbe72efa0450829ae141d4394f7661e42f307455f74",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "a08302355789863636ecccbe72efa0450829ae141d4394f7661e42f307455f74"
+      }
+    ],
+    "hair/roots": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/roots.png",
+          "sha256": "8feddeb18ce8a6846a2afb7a2c2fe8a8e37b96d8d033d2874ad29ac6bd7b315f"
+        },
+        "source_sha256": "8feddeb18ce8a6846a2afb7a2c2fe8a8e37b96d8d033d2874ad29ac6bd7b315f",
+        "native_size": [
+          272,
+          272
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "8feddeb18ce8a6846a2afb7a2c2fe8a8e37b96d8d033d2874ad29ac6bd7b315f"
+      }
+    ],
+    "assy/front": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/front.png",
+          "sha256": "61720063d3c0e36e75988029aecd6275af7b0aa2b2d55ce1595292264e9f3b9e"
+        },
+        "source_sha256": "61720063d3c0e36e75988029aecd6275af7b0aa2b2d55ce1595292264e9f3b9e",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "61720063d3c0e36e75988029aecd6275af7b0aa2b2d55ce1595292264e9f3b9e"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            11,
+            788,
+            157,
+            980
+          ]
+        },
+        "source_sha256": "63581057b59f20b9ffd62347f947f2cba37add9d27ca647be31daa432d5bbad4",
+        "native_size": [
+          146,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/front/63581057b59f20b9ffd62347f947f2cba37add9d27ca647be31daa432d5bbad4.png",
+        "sha256": "63581057b59f20b9ffd62347f947f2cba37add9d27ca647be31daa432d5bbad4"
+      }
+    ],
+    "assy/right_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+          "sha256": "b665bd45dc2bf620fdf3084cef192a21e1ae68ecee5116d23cedbb85443a6b4f"
+        },
+        "source_sha256": "b665bd45dc2bf620fdf3084cef192a21e1ae68ecee5116d23cedbb85443a6b4f",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "b665bd45dc2bf620fdf3084cef192a21e1ae68ecee5116d23cedbb85443a6b4f"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            163,
+            788,
+            310,
+            980
+          ]
+        },
+        "source_sha256": "a73e3a12971d00d3fe193d3d3c9ea04eca5e7d791300f5d7f9fdf3be6b84f6bb",
+        "native_size": [
+          147,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/right_45/a73e3a12971d00d3fe193d3d3c9ea04eca5e7d791300f5d7f9fdf3be6b84f6bb.png",
+        "sha256": "a73e3a12971d00d3fe193d3d3c9ea04eca5e7d791300f5d7f9fdf3be6b84f6bb"
+      }
+    ],
+    "assy/right": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right.png",
+          "sha256": "bfa21b3675862540488b908178ca8dbc7eec0936f5e1d1031b48a49a04194f76"
+        },
+        "source_sha256": "bfa21b3675862540488b908178ca8dbc7eec0936f5e1d1031b48a49a04194f76",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "bfa21b3675862540488b908178ca8dbc7eec0936f5e1d1031b48a49a04194f76"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            316,
+            788,
+            462,
+            980
+          ]
+        },
+        "source_sha256": "9b1182f11a3d90a043a2507f7154cd473a22b84179efeb709cb9325daf69bc17",
+        "native_size": [
+          146,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/right/9b1182f11a3d90a043a2507f7154cd473a22b84179efeb709cb9325daf69bc17.png",
+        "sha256": "9b1182f11a3d90a043a2507f7154cd473a22b84179efeb709cb9325daf69bc17"
+      }
+    ],
+    "assy/back": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/back.png",
+          "sha256": "6e131989d3fd7cddb1bc82326d08ec34986209b5831e42c8b673ecd7880a63e0"
+        },
+        "source_sha256": "6e131989d3fd7cddb1bc82326d08ec34986209b5831e42c8b673ecd7880a63e0",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "6e131989d3fd7cddb1bc82326d08ec34986209b5831e42c8b673ecd7880a63e0"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            621,
+            788,
+            767,
+            980
+          ]
+        },
+        "source_sha256": "1a105c36d92c7f574866e32bb512d47cd14627708449291a843800b95a0b27df",
+        "native_size": [
+          146,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/back/1a105c36d92c7f574866e32bb512d47cd14627708449291a843800b95a0b27df.png",
+        "sha256": "1a105c36d92c7f574866e32bb512d47cd14627708449291a843800b95a0b27df"
+      }
+    ],
+    "assy/left": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left.png",
+          "sha256": "16ece25bd6ac4f2fe4530766c7d5c5cad0a7d65942a352a541b85cd82bc9707a"
+        },
+        "source_sha256": "16ece25bd6ac4f2fe4530766c7d5c5cad0a7d65942a352a541b85cd82bc9707a",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "16ece25bd6ac4f2fe4530766c7d5c5cad0a7d65942a352a541b85cd82bc9707a"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            925,
+            788,
+            1072,
+            980
+          ]
+        },
+        "source_sha256": "d19abfd9bf3a49b0b039b837ad3878b1274b09d73b72b02613b6e33cbd403b96",
+        "native_size": [
+          147,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/left/d19abfd9bf3a49b0b039b837ad3878b1274b09d73b72b02613b6e33cbd403b96.png",
+        "sha256": "d19abfd9bf3a49b0b039b837ad3878b1274b09d73b72b02613b6e33cbd403b96"
+      }
+    ],
+    "assy/left_45": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+          "sha256": "68870a0f75d385f84bfc7920ff6343c9538a22cec4526ee41bc08241f48a54e5"
+        },
+        "source_sha256": "68870a0f75d385f84bfc7920ff6343c9538a22cec4526ee41bc08241f48a54e5",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "68870a0f75d385f84bfc7920ff6343c9538a22cec4526ee41bc08241f48a54e5"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1078,
+            788,
+            1224,
+            980
+          ]
+        },
+        "source_sha256": "46a13fe78f4df2402229ed89aba7ddc65e3773313c0719ef1591300b0051d40b",
+        "native_size": [
+          146,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/left_45/46a13fe78f4df2402229ed89aba7ddc65e3773313c0719ef1591300b0051d40b.png",
+        "sha256": "46a13fe78f4df2402229ed89aba7ddc65e3773313c0719ef1591300b0051d40b"
+      }
+    ],
+    "assy/top": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/top.png",
+          "sha256": "a2a47a454d1fc9ed1cabf5b2d791dc490465c1d1c7a693b9188e90b558a07087"
+        },
+        "source_sha256": "a2a47a454d1fc9ed1cabf5b2d791dc490465c1d1c7a693b9188e90b558a07087",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "a2a47a454d1fc9ed1cabf5b2d791dc490465c1d1c7a693b9188e90b558a07087"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1230,
+            788,
+            1377,
+            980
+          ]
+        },
+        "source_sha256": "39070716caaf09a2d2b8fe85376adf8918e23305347d4846c434f3fb0ab88ce4",
+        "native_size": [
+          147,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/top/39070716caaf09a2d2b8fe85376adf8918e23305347d4846c434f3fb0ab88ce4.png",
+        "sha256": "39070716caaf09a2d2b8fe85376adf8918e23305347d4846c434f3fb0ab88ce4"
+      }
+    ],
+    "assy/bottom": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+          "sha256": "40e7baeff5ed769433efca22ca891a23853561f60a06fbf4338e1e74ac08b23a"
+        },
+        "source_sha256": "40e7baeff5ed769433efca22ca891a23853561f60a06fbf4338e1e74ac08b23a",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "40e7baeff5ed769433efca22ca891a23853561f60a06fbf4338e1e74ac08b23a"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1383,
+            788,
+            1529,
+            980
+          ]
+        },
+        "source_sha256": "7e18f1229780b6f366598204704662498a6c4668928750c4b79a84cf6036797c",
+        "native_size": [
+          146,
+          192
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/bottom/7e18f1229780b6f366598204704662498a6c4668928750c4b79a84cf6036797c.png",
+        "sha256": "7e18f1229780b6f366598204704662498a6c4668928750c4b79a84cf6036797c"
+      }
+    ],
+    "assy/exploded_face": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+          "sha256": "8a7b8097d9cb7c211bc2512bce59cf23c07ba20f35accd11444d2fc92e4fb898"
+        },
+        "source_sha256": "8a7b8097d9cb7c211bc2512bce59cf23c07ba20f35accd11444d2fc92e4fb898",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "8a7b8097d9cb7c211bc2512bce59cf23c07ba20f35accd11444d2fc92e4fb898"
+      }
+    ],
+    "assy/exploded_hair": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+          "sha256": "f81ec59d63e9939973ff4d4741a62682b36a70abcc43e211e0d17ea35d5c2941"
+        },
+        "source_sha256": "f81ec59d63e9939973ff4d4741a62682b36a70abcc43e211e0d17ea35d5c2941",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "f81ec59d63e9939973ff4d4741a62682b36a70abcc43e211e0d17ea35d5c2941"
+      }
+    ],
+    "assy/hairline_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+          "sha256": "f40416fc1ecdec1603b31174f2f1290a5f2e22bae682337c1877cf2b11543d42"
+        },
+        "source_sha256": "f40416fc1ecdec1603b31174f2f1290a5f2e22bae682337c1877cf2b11543d42",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "f40416fc1ecdec1603b31174f2f1290a5f2e22bae682337c1877cf2b11543d42"
+      }
+    ],
+    "assy/ear_nape_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+          "sha256": "0ff21aff7a42d5054f5992cb6a2f0492d2dd102267c816b19fa3ae0e5bae7cfb"
+        },
+        "source_sha256": "0ff21aff7a42d5054f5992cb6a2f0492d2dd102267c816b19fa3ae0e5bae7cfb",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "0ff21aff7a42d5054f5992cb6a2f0492d2dd102267c816b19fa3ae0e5bae7cfb"
+      }
+    ],
+    "assy/oral_teeth": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+          "sha256": "8cee1338a310c357ea22d0e7800d2783f2bb8cb7ed5e871326d24d4ab9c357c0"
+        },
+        "source_sha256": "8cee1338a310c357ea22d0e7800d2783f2bb8cb7ed5e871326d24d4ab9c357c0",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "8cee1338a310c357ea22d0e7800d2783f2bb8cb7ed5e871326d24d4ab9c357c0"
+      }
+    ],
+    "assy/eye_lid_attach": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+          "sha256": "0dd26903f55a7ca75d5bf4d7e8d6ef84e704df0a90934c8bfd2af18cd5a1155e"
+        },
+        "source_sha256": "0dd26903f55a7ca75d5bf4d7e8d6ef84e704df0a90934c8bfd2af18cd5a1155e",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "0dd26903f55a7ca75d5bf4d7e8d6ef84e704df0a90934c8bfd2af18cd5a1155e"
+      }
+    ],
+    "assy/joy": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/joy.png",
+          "sha256": "0c6c11158a45babdf1cf190c7b5f974c4590ee5d5bc9da739473c9bdbce6945c"
+        },
+        "source_sha256": "0c6c11158a45babdf1cf190c7b5f974c4590ee5d5bc9da739473c9bdbce6945c",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "0c6c11158a45babdf1cf190c7b5f974c4590ee5d5bc9da739473c9bdbce6945c"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            132,
+            312,
+            246,
+            489
+          ]
+        },
+        "source_sha256": "373e00881c7b9ae5b19580496c8343a71cd697c0f296289f594ecd3f4e6bf891",
+        "native_size": [
+          114,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/joy/373e00881c7b9ae5b19580496c8343a71cd697c0f296289f594ecd3f4e6bf891.png",
+        "sha256": "373e00881c7b9ae5b19580496c8343a71cd697c0f296289f594ecd3f4e6bf891"
+      }
+    ],
+    "assy/anger": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/anger.png",
+          "sha256": "2eb45c359f247ef15d87d6d63a5e1b124bb91b3b00b8904926419ff5c72cae50"
+        },
+        "source_sha256": "2eb45c359f247ef15d87d6d63a5e1b124bb91b3b00b8904926419ff5c72cae50",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "2eb45c359f247ef15d87d6d63a5e1b124bb91b3b00b8904926419ff5c72cae50"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            252,
+            312,
+            366,
+            489
+          ]
+        },
+        "source_sha256": "1148b2967a4c6564ea8266183f5548e3480dced96edbf142058559887579fb9a",
+        "native_size": [
+          114,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/anger/1148b2967a4c6564ea8266183f5548e3480dced96edbf142058559887579fb9a.png",
+        "sha256": "1148b2967a4c6564ea8266183f5548e3480dced96edbf142058559887579fb9a"
+      }
+    ],
+    "assy/sad": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/sad.png",
+          "sha256": "2609c1ef2ac399534eefdcca47a4bd8ffceed33b82a960fe07da5297351d506c"
+        },
+        "source_sha256": "2609c1ef2ac399534eefdcca47a4bd8ffceed33b82a960fe07da5297351d506c",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/sad.png",
+        "sha256": "2609c1ef2ac399534eefdcca47a4bd8ffceed33b82a960fe07da5297351d506c"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            372,
+            312,
+            487,
+            489
+          ]
+        },
+        "source_sha256": "05daf54ff4a3bc3a027a834b7da17329356d7f2e10cb68fc18e4a46b3cdc9218",
+        "native_size": [
+          115,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/sad/05daf54ff4a3bc3a027a834b7da17329356d7f2e10cb68fc18e4a46b3cdc9218.png",
+        "sha256": "05daf54ff4a3bc3a027a834b7da17329356d7f2e10cb68fc18e4a46b3cdc9218"
+      }
+    ],
+    "assy/surprise": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+          "sha256": "8a3e4e7aba637d9f8140a91215fe5281191b6bf81e4c7b6da86ed441485639c7"
+        },
+        "source_sha256": "8a3e4e7aba637d9f8140a91215fe5281191b6bf81e4c7b6da86ed441485639c7",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "8a3e4e7aba637d9f8140a91215fe5281191b6bf81e4c7b6da86ed441485639c7"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            493,
+            312,
+            608,
+            489
+          ]
+        },
+        "source_sha256": "e0f596a256e98d044951e294e6065b065420f42b300581705fcc2a5bce744177",
+        "native_size": [
+          115,
+          177
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/surprise/e0f596a256e98d044951e294e6065b065420f42b300581705fcc2a5bce744177.png",
+        "sha256": "e0f596a256e98d044951e294e6065b065420f42b300581705fcc2a5bce744177"
+      }
+    ],
+    "assy/viseme_A": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+          "sha256": "6db209291d7ff2ee614a50dabfce59737c424e34e36879f6c10194042d66f12d"
+        },
+        "source_sha256": "6db209291d7ff2ee614a50dabfce59737c424e34e36879f6c10194042d66f12d",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "6db209291d7ff2ee614a50dabfce59737c424e34e36879f6c10194042d66f12d"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1075,
+            316,
+            1161,
+            376
+          ]
+        },
+        "source_sha256": "7ffd9a08e3436a464cdf5ca9cee7d4bb68996f44784b0e902be694e55f2edca2",
+        "native_size": [
+          86,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_A/7ffd9a08e3436a464cdf5ca9cee7d4bb68996f44784b0e902be694e55f2edca2.png",
+        "sha256": "7ffd9a08e3436a464cdf5ca9cee7d4bb68996f44784b0e902be694e55f2edca2"
+      }
+    ],
+    "assy/viseme_I": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+          "sha256": "4d2b17a84b2fca8814bc65deb80301555bf9c3cdc3ccfa3c41c4f06bc0dc02a6"
+        },
+        "source_sha256": "4d2b17a84b2fca8814bc65deb80301555bf9c3cdc3ccfa3c41c4f06bc0dc02a6",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "4d2b17a84b2fca8814bc65deb80301555bf9c3cdc3ccfa3c41c4f06bc0dc02a6"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1167,
+            316,
+            1253,
+            376
+          ]
+        },
+        "source_sha256": "ee9aa0eca1c9bed7c25b2649f98ce1ef836f17a71cbd0fa507eaeba9a027bc5a",
+        "native_size": [
+          86,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_I/ee9aa0eca1c9bed7c25b2649f98ce1ef836f17a71cbd0fa507eaeba9a027bc5a.png",
+        "sha256": "ee9aa0eca1c9bed7c25b2649f98ce1ef836f17a71cbd0fa507eaeba9a027bc5a"
+      }
+    ],
+    "assy/viseme_U": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+          "sha256": "ce57de8fe14f6ce1c71442194959cb2f4671763326e2ce4d2789ba816f0038c8"
+        },
+        "source_sha256": "ce57de8fe14f6ce1c71442194959cb2f4671763326e2ce4d2789ba816f0038c8",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "ce57de8fe14f6ce1c71442194959cb2f4671763326e2ce4d2789ba816f0038c8"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1259,
+            316,
+            1345,
+            376
+          ]
+        },
+        "source_sha256": "66c98652d9fc6e5ed116b652660d95b857d4a79b6301f9cecb36e07b1b77cdc5",
+        "native_size": [
+          86,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_U/66c98652d9fc6e5ed116b652660d95b857d4a79b6301f9cecb36e07b1b77cdc5.png",
+        "sha256": "66c98652d9fc6e5ed116b652660d95b857d4a79b6301f9cecb36e07b1b77cdc5"
+      }
+    ],
+    "assy/viseme_E": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+          "sha256": "1451ab28e94d3da50c23524290688644e4e548a74dfa979c6dafbc68499d85a5"
+        },
+        "source_sha256": "1451ab28e94d3da50c23524290688644e4e548a74dfa979c6dafbc68499d85a5",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "1451ab28e94d3da50c23524290688644e4e548a74dfa979c6dafbc68499d85a5"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1351,
+            316,
+            1437,
+            376
+          ]
+        },
+        "source_sha256": "05f9fe2576fbd25b816b328cb926f60b57bfc5c8824a76a655009a587c3265fb",
+        "native_size": [
+          86,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_E/05f9fe2576fbd25b816b328cb926f60b57bfc5c8824a76a655009a587c3265fb.png",
+        "sha256": "05f9fe2576fbd25b816b328cb926f60b57bfc5c8824a76a655009a587c3265fb"
+      }
+    ],
+    "assy/viseme_O": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+          "sha256": "ea82d17fe60a3a95a9e3afbddf5a7d8f48b9805a23871198119b6ef070eff095"
+        },
+        "source_sha256": "ea82d17fe60a3a95a9e3afbddf5a7d8f48b9805a23871198119b6ef070eff095",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "ea82d17fe60a3a95a9e3afbddf5a7d8f48b9805a23871198119b6ef070eff095"
+      },
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1443,
+            316,
+            1529,
+            376
+          ]
+        },
+        "source_sha256": "ba78697c67bfc31d8bbf2a9c828c434c055792e7fc2c96e7005e3513fc635370",
+        "native_size": [
+          86,
+          60
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/assy/viseme_O/ba78697c67bfc31d8bbf2a9c828c434c055792e7fc2c96e7005e3513fc635370.png",
+        "sha256": "ba78697c67bfc31d8bbf2a9c828c434c055792e7fc2c96e7005e3513fc635370"
+      }
+    ],
+    "assy/blink": [
+      {
+        "source": {
+          "kind": "p539_registered_reference",
+          "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/blink.png",
+          "sha256": "83c86dab95fb0b4a05a48d6ef3923aad1379045b5721d6ab445b4f3ac4d50ab3"
+        },
+        "source_sha256": "83c86dab95fb0b4a05a48d6ef3923aad1379045b5721d6ab445b4f3ac4d50ab3",
+        "native_size": [
+          248,
+          248
+        ],
+        "native_512_diagnostic": false,
+        "priority": 20,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "83c86dab95fb0b4a05a48d6ef3923aad1379045b5721d6ab445b4f3ac4d50ab3"
+      }
+    ],
+    "bald/front": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            11,
+            83,
+            166,
+            267
+          ]
+        },
+        "source_sha256": "075e50cb1c6aff25ea169b1a9f0d521ed75edf41dd746a07fe09e9ead124ff69",
+        "native_size": [
+          155,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/front/075e50cb1c6aff25ea169b1a9f0d521ed75edf41dd746a07fe09e9ead124ff69.png",
+        "sha256": "075e50cb1c6aff25ea169b1a9f0d521ed75edf41dd746a07fe09e9ead124ff69"
+      }
+    ],
+    "bald/left_profile": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            172,
+            83,
+            326,
+            267
+          ]
+        },
+        "source_sha256": "5061cbd1a4b6ca223b6ceb01c09746f3aa6e554ad0e94832ceeae6b81c43e7f1",
+        "native_size": [
+          154,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/5061cbd1a4b6ca223b6ceb01c09746f3aa6e554ad0e94832ceeae6b81c43e7f1.png",
+        "sha256": "5061cbd1a4b6ca223b6ceb01c09746f3aa6e554ad0e94832ceeae6b81c43e7f1"
+      }
+    ],
+    "bald/right_profile": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            332,
+            83,
+            487,
+            267
+          ]
+        },
+        "source_sha256": "0a67648639ef60bd1196c77c774b2132c506909c3433acdf6c3dc636fcdb911f",
+        "native_size": [
+          155,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/0a67648639ef60bd1196c77c774b2132c506909c3433acdf6c3dc636fcdb911f.png",
+        "sha256": "0a67648639ef60bd1196c77c774b2132c506909c3433acdf6c3dc636fcdb911f"
+      }
+    ],
+    "bald/back": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            493,
+            83,
+            648,
+            267
+          ]
+        },
+        "source_sha256": "e961147234f1fffb1ab893c942ec0398e943a927e127b00c938f89fe5ea2357f",
+        "native_size": [
+          155,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/back/e961147234f1fffb1ab893c942ec0398e943a927e127b00c938f89fe5ea2357f.png",
+        "sha256": "e961147234f1fffb1ab893c942ec0398e943a927e127b00c938f89fe5ea2357f"
+      }
+    ],
+    "bald/top": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            654,
+            83,
+            808,
+            267
+          ]
+        },
+        "source_sha256": "fab92cdb559152a45a909b13d106091913599f530a44219564e9bfa250e32254",
+        "native_size": [
+          154,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/top/fab92cdb559152a45a909b13d106091913599f530a44219564e9bfa250e32254.png",
+        "sha256": "fab92cdb559152a45a909b13d106091913599f530a44219564e9bfa250e32254"
+      }
+    ],
+    "bald/bottom": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            814,
+            83,
+            969,
+            267
+          ]
+        },
+        "source_sha256": "571d5c0eab16c53d19d43d1c698eb1b59c01d6515b325f0642d9f1332501d413",
+        "native_size": [
+          155,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/571d5c0eab16c53d19d43d1c698eb1b59c01d6515b325f0642d9f1332501d413.png",
+        "sha256": "571d5c0eab16c53d19d43d1c698eb1b59c01d6515b325f0642d9f1332501d413"
+      }
+    ],
+    "bald/left_45": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            983,
+            83,
+            1115,
+            267
+          ]
+        },
+        "source_sha256": "63b81378af78b124d06f0b83407af6dbe6feae209c8290ae510dbce1f08b7ca6",
+        "native_size": [
+          132,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/63b81378af78b124d06f0b83407af6dbe6feae209c8290ae510dbce1f08b7ca6.png",
+        "sha256": "63b81378af78b124d06f0b83407af6dbe6feae209c8290ae510dbce1f08b7ca6"
+      }
+    ],
+    "bald/right_45": [
+      {
+        "source": {
+          "kind": "p537_mapped_review",
+          "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+          "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+          "member": "review/elne/integrated_01.webp",
+          "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+          "crop_box": [
+            1121,
+            83,
+            1253,
+            267
+          ]
+        },
+        "source_sha256": "5f98a2cb0dd94688061c67c2e92250e50b6053ebdfe450e9da204847eb7f492a",
+        "native_size": [
+          132,
+          184
+        ],
+        "native_512_diagnostic": false,
+        "priority": 10,
+        "semantic_review_required": true,
+        "geometry_approved": false,
+        "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/5f98a2cb0dd94688061c67c2e92250e50b6053ebdfe450e9da204847eb7f492a.png",
+        "sha256": "5f98a2cb0dd94688061c67c2e92250e50b6053ebdfe450e9da204847eb7f492a"
+      }
+    ]
+  },
+  "preferred_review_candidates": {
+    "assy/anger": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/anger.png",
+        "sha256": "2eb45c359f247ef15d87d6d63a5e1b124bb91b3b00b8904926419ff5c72cae50"
+      },
+      "source_sha256": "2eb45c359f247ef15d87d6d63a5e1b124bb91b3b00b8904926419ff5c72cae50",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/anger.png",
+      "sha256": "2eb45c359f247ef15d87d6d63a5e1b124bb91b3b00b8904926419ff5c72cae50"
+    },
+    "assy/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/back.png",
+        "sha256": "6e131989d3fd7cddb1bc82326d08ec34986209b5831e42c8b673ecd7880a63e0"
+      },
+      "source_sha256": "6e131989d3fd7cddb1bc82326d08ec34986209b5831e42c8b673ecd7880a63e0",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/back.png",
+      "sha256": "6e131989d3fd7cddb1bc82326d08ec34986209b5831e42c8b673ecd7880a63e0"
+    },
+    "assy/blink": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/blink.png",
+        "sha256": "83c86dab95fb0b4a05a48d6ef3923aad1379045b5721d6ab445b4f3ac4d50ab3"
+      },
+      "source_sha256": "83c86dab95fb0b4a05a48d6ef3923aad1379045b5721d6ab445b4f3ac4d50ab3",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/blink.png",
+      "sha256": "83c86dab95fb0b4a05a48d6ef3923aad1379045b5721d6ab445b4f3ac4d50ab3"
+    },
+    "assy/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+        "sha256": "40e7baeff5ed769433efca22ca891a23853561f60a06fbf4338e1e74ac08b23a"
+      },
+      "source_sha256": "40e7baeff5ed769433efca22ca891a23853561f60a06fbf4338e1e74ac08b23a",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/bottom.png",
+      "sha256": "40e7baeff5ed769433efca22ca891a23853561f60a06fbf4338e1e74ac08b23a"
+    },
+    "assy/ear_nape_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+        "sha256": "0ff21aff7a42d5054f5992cb6a2f0492d2dd102267c816b19fa3ae0e5bae7cfb"
+      },
+      "source_sha256": "0ff21aff7a42d5054f5992cb6a2f0492d2dd102267c816b19fa3ae0e5bae7cfb",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/ear_nape_attach.png",
+      "sha256": "0ff21aff7a42d5054f5992cb6a2f0492d2dd102267c816b19fa3ae0e5bae7cfb"
+    },
+    "assy/exploded_face": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+        "sha256": "8a7b8097d9cb7c211bc2512bce59cf23c07ba20f35accd11444d2fc92e4fb898"
+      },
+      "source_sha256": "8a7b8097d9cb7c211bc2512bce59cf23c07ba20f35accd11444d2fc92e4fb898",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_face.png",
+      "sha256": "8a7b8097d9cb7c211bc2512bce59cf23c07ba20f35accd11444d2fc92e4fb898"
+    },
+    "assy/exploded_hair": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+        "sha256": "f81ec59d63e9939973ff4d4741a62682b36a70abcc43e211e0d17ea35d5c2941"
+      },
+      "source_sha256": "f81ec59d63e9939973ff4d4741a62682b36a70abcc43e211e0d17ea35d5c2941",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/exploded_hair.png",
+      "sha256": "f81ec59d63e9939973ff4d4741a62682b36a70abcc43e211e0d17ea35d5c2941"
+    },
+    "assy/eye_lid_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+        "sha256": "0dd26903f55a7ca75d5bf4d7e8d6ef84e704df0a90934c8bfd2af18cd5a1155e"
+      },
+      "source_sha256": "0dd26903f55a7ca75d5bf4d7e8d6ef84e704df0a90934c8bfd2af18cd5a1155e",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/eye_lid_attach.png",
+      "sha256": "0dd26903f55a7ca75d5bf4d7e8d6ef84e704df0a90934c8bfd2af18cd5a1155e"
+    },
+    "assy/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/front.png",
+        "sha256": "61720063d3c0e36e75988029aecd6275af7b0aa2b2d55ce1595292264e9f3b9e"
+      },
+      "source_sha256": "61720063d3c0e36e75988029aecd6275af7b0aa2b2d55ce1595292264e9f3b9e",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/front.png",
+      "sha256": "61720063d3c0e36e75988029aecd6275af7b0aa2b2d55ce1595292264e9f3b9e"
+    },
+    "assy/hairline_attach": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+        "sha256": "f40416fc1ecdec1603b31174f2f1290a5f2e22bae682337c1877cf2b11543d42"
+      },
+      "source_sha256": "f40416fc1ecdec1603b31174f2f1290a5f2e22bae682337c1877cf2b11543d42",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/hairline_attach.png",
+      "sha256": "f40416fc1ecdec1603b31174f2f1290a5f2e22bae682337c1877cf2b11543d42"
+    },
+    "assy/joy": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/joy.png",
+        "sha256": "0c6c11158a45babdf1cf190c7b5f974c4590ee5d5bc9da739473c9bdbce6945c"
+      },
+      "source_sha256": "0c6c11158a45babdf1cf190c7b5f974c4590ee5d5bc9da739473c9bdbce6945c",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/joy.png",
+      "sha256": "0c6c11158a45babdf1cf190c7b5f974c4590ee5d5bc9da739473c9bdbce6945c"
+    },
+    "assy/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left.png",
+        "sha256": "16ece25bd6ac4f2fe4530766c7d5c5cad0a7d65942a352a541b85cd82bc9707a"
+      },
+      "source_sha256": "16ece25bd6ac4f2fe4530766c7d5c5cad0a7d65942a352a541b85cd82bc9707a",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left.png",
+      "sha256": "16ece25bd6ac4f2fe4530766c7d5c5cad0a7d65942a352a541b85cd82bc9707a"
+    },
+    "assy/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+        "sha256": "68870a0f75d385f84bfc7920ff6343c9538a22cec4526ee41bc08241f48a54e5"
+      },
+      "source_sha256": "68870a0f75d385f84bfc7920ff6343c9538a22cec4526ee41bc08241f48a54e5",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/left_45.png",
+      "sha256": "68870a0f75d385f84bfc7920ff6343c9538a22cec4526ee41bc08241f48a54e5"
+    },
+    "assy/oral_teeth": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+        "sha256": "8cee1338a310c357ea22d0e7800d2783f2bb8cb7ed5e871326d24d4ab9c357c0"
+      },
+      "source_sha256": "8cee1338a310c357ea22d0e7800d2783f2bb8cb7ed5e871326d24d4ab9c357c0",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/oral_teeth.png",
+      "sha256": "8cee1338a310c357ea22d0e7800d2783f2bb8cb7ed5e871326d24d4ab9c357c0"
+    },
+    "assy/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right.png",
+        "sha256": "bfa21b3675862540488b908178ca8dbc7eec0936f5e1d1031b48a49a04194f76"
+      },
+      "source_sha256": "bfa21b3675862540488b908178ca8dbc7eec0936f5e1d1031b48a49a04194f76",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right.png",
+      "sha256": "bfa21b3675862540488b908178ca8dbc7eec0936f5e1d1031b48a49a04194f76"
+    },
+    "assy/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+        "sha256": "b665bd45dc2bf620fdf3084cef192a21e1ae68ecee5116d23cedbb85443a6b4f"
+      },
+      "source_sha256": "b665bd45dc2bf620fdf3084cef192a21e1ae68ecee5116d23cedbb85443a6b4f",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/right_45.png",
+      "sha256": "b665bd45dc2bf620fdf3084cef192a21e1ae68ecee5116d23cedbb85443a6b4f"
+    },
+    "assy/sad": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/sad.png",
+        "sha256": "2609c1ef2ac399534eefdcca47a4bd8ffceed33b82a960fe07da5297351d506c"
+      },
+      "source_sha256": "2609c1ef2ac399534eefdcca47a4bd8ffceed33b82a960fe07da5297351d506c",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/sad.png",
+      "sha256": "2609c1ef2ac399534eefdcca47a4bd8ffceed33b82a960fe07da5297351d506c"
+    },
+    "assy/surprise": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+        "sha256": "8a3e4e7aba637d9f8140a91215fe5281191b6bf81e4c7b6da86ed441485639c7"
+      },
+      "source_sha256": "8a3e4e7aba637d9f8140a91215fe5281191b6bf81e4c7b6da86ed441485639c7",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/surprise.png",
+      "sha256": "8a3e4e7aba637d9f8140a91215fe5281191b6bf81e4c7b6da86ed441485639c7"
+    },
+    "assy/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/top.png",
+        "sha256": "a2a47a454d1fc9ed1cabf5b2d791dc490465c1d1c7a693b9188e90b558a07087"
+      },
+      "source_sha256": "a2a47a454d1fc9ed1cabf5b2d791dc490465c1d1c7a693b9188e90b558a07087",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/top.png",
+      "sha256": "a2a47a454d1fc9ed1cabf5b2d791dc490465c1d1c7a693b9188e90b558a07087"
+    },
+    "assy/viseme_A": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+        "sha256": "6db209291d7ff2ee614a50dabfce59737c424e34e36879f6c10194042d66f12d"
+      },
+      "source_sha256": "6db209291d7ff2ee614a50dabfce59737c424e34e36879f6c10194042d66f12d",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_A.png",
+      "sha256": "6db209291d7ff2ee614a50dabfce59737c424e34e36879f6c10194042d66f12d"
+    },
+    "assy/viseme_E": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+        "sha256": "1451ab28e94d3da50c23524290688644e4e548a74dfa979c6dafbc68499d85a5"
+      },
+      "source_sha256": "1451ab28e94d3da50c23524290688644e4e548a74dfa979c6dafbc68499d85a5",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_E.png",
+      "sha256": "1451ab28e94d3da50c23524290688644e4e548a74dfa979c6dafbc68499d85a5"
+    },
+    "assy/viseme_I": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+        "sha256": "4d2b17a84b2fca8814bc65deb80301555bf9c3cdc3ccfa3c41c4f06bc0dc02a6"
+      },
+      "source_sha256": "4d2b17a84b2fca8814bc65deb80301555bf9c3cdc3ccfa3c41c4f06bc0dc02a6",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_I.png",
+      "sha256": "4d2b17a84b2fca8814bc65deb80301555bf9c3cdc3ccfa3c41c4f06bc0dc02a6"
+    },
+    "assy/viseme_O": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+        "sha256": "ea82d17fe60a3a95a9e3afbddf5a7d8f48b9805a23871198119b6ef070eff095"
+      },
+      "source_sha256": "ea82d17fe60a3a95a9e3afbddf5a7d8f48b9805a23871198119b6ef070eff095",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_O.png",
+      "sha256": "ea82d17fe60a3a95a9e3afbddf5a7d8f48b9805a23871198119b6ef070eff095"
+    },
+    "assy/viseme_U": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+        "sha256": "ce57de8fe14f6ce1c71442194959cb2f4671763326e2ce4d2789ba816f0038c8"
+      },
+      "source_sha256": "ce57de8fe14f6ce1c71442194959cb2f4671763326e2ce4d2789ba816f0038c8",
+      "native_size": [
+        248,
+        248
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/assy/viseme_U.png",
+      "sha256": "ce57de8fe14f6ce1c71442194959cb2f4671763326e2ce4d2789ba816f0038c8"
+    },
+    "bald/back": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          493,
+          83,
+          648,
+          267
+        ]
+      },
+      "source_sha256": "e961147234f1fffb1ab893c942ec0398e943a927e127b00c938f89fe5ea2357f",
+      "native_size": [
+        155,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/back/e961147234f1fffb1ab893c942ec0398e943a927e127b00c938f89fe5ea2357f.png",
+      "sha256": "e961147234f1fffb1ab893c942ec0398e943a927e127b00c938f89fe5ea2357f"
+    },
+    "bald/bottom": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          814,
+          83,
+          969,
+          267
+        ]
+      },
+      "source_sha256": "571d5c0eab16c53d19d43d1c698eb1b59c01d6515b325f0642d9f1332501d413",
+      "native_size": [
+        155,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/bottom/571d5c0eab16c53d19d43d1c698eb1b59c01d6515b325f0642d9f1332501d413.png",
+      "sha256": "571d5c0eab16c53d19d43d1c698eb1b59c01d6515b325f0642d9f1332501d413"
+    },
+    "bald/front": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          11,
+          83,
+          166,
+          267
+        ]
+      },
+      "source_sha256": "075e50cb1c6aff25ea169b1a9f0d521ed75edf41dd746a07fe09e9ead124ff69",
+      "native_size": [
+        155,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/front/075e50cb1c6aff25ea169b1a9f0d521ed75edf41dd746a07fe09e9ead124ff69.png",
+      "sha256": "075e50cb1c6aff25ea169b1a9f0d521ed75edf41dd746a07fe09e9ead124ff69"
+    },
+    "bald/left_45": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          983,
+          83,
+          1115,
+          267
+        ]
+      },
+      "source_sha256": "63b81378af78b124d06f0b83407af6dbe6feae209c8290ae510dbce1f08b7ca6",
+      "native_size": [
+        132,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/left_45/63b81378af78b124d06f0b83407af6dbe6feae209c8290ae510dbce1f08b7ca6.png",
+      "sha256": "63b81378af78b124d06f0b83407af6dbe6feae209c8290ae510dbce1f08b7ca6"
+    },
+    "bald/left_profile": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          172,
+          83,
+          326,
+          267
+        ]
+      },
+      "source_sha256": "5061cbd1a4b6ca223b6ceb01c09746f3aa6e554ad0e94832ceeae6b81c43e7f1",
+      "native_size": [
+        154,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/left_profile/5061cbd1a4b6ca223b6ceb01c09746f3aa6e554ad0e94832ceeae6b81c43e7f1.png",
+      "sha256": "5061cbd1a4b6ca223b6ceb01c09746f3aa6e554ad0e94832ceeae6b81c43e7f1"
+    },
+    "bald/right_45": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          1121,
+          83,
+          1253,
+          267
+        ]
+      },
+      "source_sha256": "5f98a2cb0dd94688061c67c2e92250e50b6053ebdfe450e9da204847eb7f492a",
+      "native_size": [
+        132,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/right_45/5f98a2cb0dd94688061c67c2e92250e50b6053ebdfe450e9da204847eb7f492a.png",
+      "sha256": "5f98a2cb0dd94688061c67c2e92250e50b6053ebdfe450e9da204847eb7f492a"
+    },
+    "bald/right_profile": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          332,
+          83,
+          487,
+          267
+        ]
+      },
+      "source_sha256": "0a67648639ef60bd1196c77c774b2132c506909c3433acdf6c3dc636fcdb911f",
+      "native_size": [
+        155,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/right_profile/0a67648639ef60bd1196c77c774b2132c506909c3433acdf6c3dc636fcdb911f.png",
+      "sha256": "0a67648639ef60bd1196c77c774b2132c506909c3433acdf6c3dc636fcdb911f"
+    },
+    "bald/top": {
+      "source": {
+        "kind": "p537_mapped_review",
+        "archive": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+        "archive_sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5",
+        "member": "review/elne/integrated_01.webp",
+        "member_sha256": "cba9fa2324b228566f26f84b74c76a7f69ed3784474310c8fcdc9b93f61f1108",
+        "crop_box": [
+          654,
+          83,
+          808,
+          267
+        ]
+      },
+      "source_sha256": "fab92cdb559152a45a909b13d106091913599f530a44219564e9bfa250e32254",
+      "native_size": [
+        154,
+        184
+      ],
+      "native_512_diagnostic": false,
+      "priority": 10,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/recovered-reference-p543/cells/bald/top/fab92cdb559152a45a909b13d106091913599f530a44219564e9bfa250e32254.png",
+      "sha256": "fab92cdb559152a45a909b13d106091913599f530a44219564e9bfa250e32254"
+    },
+    "hair/back": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/back.png",
+        "sha256": "345900f29ac4dbc93f1d7e99217fa1c1925184ee74fb5d5772684a5071ecdecd"
+      },
+      "source_sha256": "345900f29ac4dbc93f1d7e99217fa1c1925184ee74fb5d5772684a5071ecdecd",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/back.png",
+      "sha256": "345900f29ac4dbc93f1d7e99217fa1c1925184ee74fb5d5772684a5071ecdecd"
+    },
+    "hair/bottom": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+        "sha256": "6cec6ad7ba0d565a10a7fb279871f4ae4962b768d039557b3647c06d046d3645"
+      },
+      "source_sha256": "6cec6ad7ba0d565a10a7fb279871f4ae4962b768d039557b3647c06d046d3645",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bottom.png",
+      "sha256": "6cec6ad7ba0d565a10a7fb279871f4ae4962b768d039557b3647c06d046d3645"
+    },
+    "hair/braid": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/braid.png",
+        "sha256": "18f823c3649a7822fce3f631132e82c437b7ef69b5263e2b7e4c85a9a1ed473e"
+      },
+      "source_sha256": "18f823c3649a7822fce3f631132e82c437b7ef69b5263e2b7e4c85a9a1ed473e",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/braid.png",
+      "sha256": "18f823c3649a7822fce3f631132e82c437b7ef69b5263e2b7e4c85a9a1ed473e"
+    },
+    "hair/bun": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bun.png",
+        "sha256": "49132322b0835b676ffe45cc362806153fc2b699a25944ba2fe8573d6477a97b"
+      },
+      "source_sha256": "49132322b0835b676ffe45cc362806153fc2b699a25944ba2fe8573d6477a97b",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/bun.png",
+      "sha256": "49132322b0835b676ffe45cc362806153fc2b699a25944ba2fe8573d6477a97b"
+    },
+    "hair/clasp": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+        "sha256": "a08302355789863636ecccbe72efa0450829ae141d4394f7661e42f307455f74"
+      },
+      "source_sha256": "a08302355789863636ecccbe72efa0450829ae141d4394f7661e42f307455f74",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/clasp.png",
+      "sha256": "a08302355789863636ecccbe72efa0450829ae141d4394f7661e42f307455f74"
+    },
+    "hair/fringe": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+        "sha256": "611e0b67566b2b6dbae92e06c117c8d60b62add3d161d49bba26a6b33247075f"
+      },
+      "source_sha256": "611e0b67566b2b6dbae92e06c117c8d60b62add3d161d49bba26a6b33247075f",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/fringe.png",
+      "sha256": "611e0b67566b2b6dbae92e06c117c8d60b62add3d161d49bba26a6b33247075f"
+    },
+    "hair/front": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/front.png",
+        "sha256": "3bb5eefe4afd8f4be5bc2ed31042f59b0c62ea821c698edb894840cdd784edde"
+      },
+      "source_sha256": "3bb5eefe4afd8f4be5bc2ed31042f59b0c62ea821c698edb894840cdd784edde",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/front.png",
+      "sha256": "3bb5eefe4afd8f4be5bc2ed31042f59b0c62ea821c698edb894840cdd784edde"
+    },
+    "hair/left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left.png",
+        "sha256": "42d3e3fa84f45dc90ff8abb07d11c7621c3500e6c6780919a4b0a41b18f76869"
+      },
+      "source_sha256": "42d3e3fa84f45dc90ff8abb07d11c7621c3500e6c6780919a4b0a41b18f76869",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left.png",
+      "sha256": "42d3e3fa84f45dc90ff8abb07d11c7621c3500e6c6780919a4b0a41b18f76869"
+    },
+    "hair/left_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+        "sha256": "101032d4a71b0864d331585d2dfe9dee98cdce767c9aa4132f1640477ed0ee80"
+      },
+      "source_sha256": "101032d4a71b0864d331585d2dfe9dee98cdce767c9aa4132f1640477ed0ee80",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_45.png",
+      "sha256": "101032d4a71b0864d331585d2dfe9dee98cdce767c9aa4132f1640477ed0ee80"
+    },
+    "hair/left_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+        "sha256": "d98aea7670f7c2e35e88a7a1b9405eb0130050c84152bcb9d9dd6021f2017021"
+      },
+      "source_sha256": "d98aea7670f7c2e35e88a7a1b9405eb0130050c84152bcb9d9dd6021f2017021",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/left_rear_45.png",
+      "sha256": "d98aea7670f7c2e35e88a7a1b9405eb0130050c84152bcb9d9dd6021f2017021"
+    },
+    "hair/nape": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/nape.png",
+        "sha256": "905908f89f81e5cc9963e623eedd1e057bdc75f9b05aedbf621503c020df8171"
+      },
+      "source_sha256": "905908f89f81e5cc9963e623eedd1e057bdc75f9b05aedbf621503c020df8171",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/nape.png",
+      "sha256": "905908f89f81e5cc9963e623eedd1e057bdc75f9b05aedbf621503c020df8171"
+    },
+    "hair/rear_base": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+        "sha256": "e0f632486fc3d8ca42017e880e912d65fd90b86342943b3ede581ac4cfb9d182"
+      },
+      "source_sha256": "e0f632486fc3d8ca42017e880e912d65fd90b86342943b3ede581ac4cfb9d182",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/rear_base.png",
+      "sha256": "e0f632486fc3d8ca42017e880e912d65fd90b86342943b3ede581ac4cfb9d182"
+    },
+    "hair/right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right.png",
+        "sha256": "f4d23908e749037d1f5b5e7b887e75ac7e8c40368131ef3b7bdb04e3e982207d"
+      },
+      "source_sha256": "f4d23908e749037d1f5b5e7b887e75ac7e8c40368131ef3b7bdb04e3e982207d",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right.png",
+      "sha256": "f4d23908e749037d1f5b5e7b887e75ac7e8c40368131ef3b7bdb04e3e982207d"
+    },
+    "hair/right_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+        "sha256": "5f05001b4155f3f497cf3ee06cec783e49d11fd2794221af97b9186271386a83"
+      },
+      "source_sha256": "5f05001b4155f3f497cf3ee06cec783e49d11fd2794221af97b9186271386a83",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_45.png",
+      "sha256": "5f05001b4155f3f497cf3ee06cec783e49d11fd2794221af97b9186271386a83"
+    },
+    "hair/right_rear_45": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+        "sha256": "946bce1f66b93846e3b9069c560b801233d335ec3e8cc6e853a3163edc95f129"
+      },
+      "source_sha256": "946bce1f66b93846e3b9069c560b801233d335ec3e8cc6e853a3163edc95f129",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/right_rear_45.png",
+      "sha256": "946bce1f66b93846e3b9069c560b801233d335ec3e8cc6e853a3163edc95f129"
+    },
+    "hair/roots": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/roots.png",
+        "sha256": "8feddeb18ce8a6846a2afb7a2c2fe8a8e37b96d8d033d2874ad29ac6bd7b315f"
+      },
+      "source_sha256": "8feddeb18ce8a6846a2afb7a2c2fe8a8e37b96d8d033d2874ad29ac6bd7b315f",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/roots.png",
+      "sha256": "8feddeb18ce8a6846a2afb7a2c2fe8a8e37b96d8d033d2874ad29ac6bd7b315f"
+    },
+    "hair/side_left": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+        "sha256": "ad6fce8356cc5e4982cb5e7ecf797143484dc097b14ba033cf82ff605c4bb28f"
+      },
+      "source_sha256": "ad6fce8356cc5e4982cb5e7ecf797143484dc097b14ba033cf82ff605c4bb28f",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_left.png",
+      "sha256": "ad6fce8356cc5e4982cb5e7ecf797143484dc097b14ba033cf82ff605c4bb28f"
+    },
+    "hair/side_right": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+        "sha256": "f5e6c5808ba6f20a389ee6403a2b7af55c67df53edcefee737b41ac34028a393"
+      },
+      "source_sha256": "f5e6c5808ba6f20a389ee6403a2b7af55c67df53edcefee737b41ac34028a393",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/side_right.png",
+      "sha256": "f5e6c5808ba6f20a389ee6403a2b7af55c67df53edcefee737b41ac34028a393"
+    },
+    "hair/top": {
+      "source": {
+        "kind": "p539_registered_reference",
+        "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/top.png",
+        "sha256": "7fef8af202c910bdf7b4ab5da8cfa0b5dbc7628aaaf1776d8934ad8b3b421101"
+      },
+      "source_sha256": "7fef8af202c910bdf7b4ab5da8cfa0b5dbc7628aaaf1776d8934ad8b3b421101",
+      "native_size": [
+        272,
+        272
+      ],
+      "native_512_diagnostic": false,
+      "priority": 20,
+      "semantic_review_required": true,
+      "geometry_approved": false,
+      "path": "assets/face-jobs/elne/three-sheet-v1/registered-reference-p539/hair/top.png",
+      "sha256": "7fef8af202c910bdf7b4ab5da8cfa0b5dbc7628aaaf1776d8934ad8b3b421101"
+    }
+  },
+  "coverage": 51,
+  "distinct_preferred_images": 51,
+  "cross_slot_duplicates": [],
+  "missing": [
+    "bald/ear_left",
+    "bald/ear_right",
+    "bald/eyes_closed",
+    "bald/eyes_open",
+    "bald/lips_closed",
+    "bald/lips_open",
+    "bald/nose_front",
+    "bald/nose_side",
+    "hair/ribbon"
+  ],
+  "missing_nonoptional": [
+    "bald/ear_left",
+    "bald/ear_right",
+    "bald/eyes_closed",
+    "bald/eyes_open",
+    "bald/lips_closed",
+    "bald/lips_open",
+    "bald/nose_front",
+    "bald/nose_side"
+  ],
+  "optional_missing_pending_absence_confirmation": [
+    "hair/ribbon"
+  ],
+  "by_stage": {
+    "bald": 8,
+    "hair": 19,
+    "assy": 24
+  },
+  "production_approved": 0,
+  "geometry_started": false
+}
