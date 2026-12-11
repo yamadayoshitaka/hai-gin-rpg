@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {ARENA_MAGIC} from './arena-magic-catalog.mjs';
+import {ARENA_MAGIC} from './arena-magic-catalog.mjs?v=7.10.2';
 import {equipmentDamage,equipmentStats} from './equipment-studio-catalog.mjs?v=regent2';
 import {reduceHumanGeometry} from './arena-enemy-lod.js?v=7.6.4';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));

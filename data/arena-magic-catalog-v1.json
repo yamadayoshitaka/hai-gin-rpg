@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "stage": "design_catalog_not_runtime_wired",
+  "schemaVersion": 2,
+  "stage": "runtime_catalog_tier_definitions_balance_unverified",
   "units": {
     "distance": "arena world units (initial tuning)",
     "time": "seconds"
@@ -24,7 +24,9 @@
     "rangeAtRoof": "target around half of stage subject to stage size calibration",
     "aim": "snapshot target position at launch, travel delay and collision, no default homing",
     "objectTarget": "registered destructible objects; support spells restricted by target type",
-    "luciaSpeedRatioToWarrior": 0.75
+    "luciaSpeedRatioToWarrior": 0.75,
+    "attackTierCount": 3,
+    "recoveryTierCount": 3
   },
   "spells": [
     {
@@ -55,7 +57,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "arcane",
+      "actionClip": "fire"
     },
     {
       "id": "qi_lance",
@@ -85,7 +90,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "arcane",
+      "actionClip": "fire"
     },
     {
       "id": "fireball",
@@ -115,7 +123,10 @@
         "status": "burn",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "fire",
+      "actionClip": "fire"
     },
     {
       "id": "firestorm",
@@ -145,7 +156,10 @@
         "status": "burn",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "fire",
+      "actionClip": "fire"
     },
     {
       "id": "ice_lance",
@@ -175,7 +189,10 @@
         "status": "slow",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "ice",
+      "actionClip": "ice"
     },
     {
       "id": "blizzard",
@@ -205,7 +222,10 @@
         "status": "freeze",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "ice",
+      "actionClip": "ice"
     },
     {
       "id": "lightning",
@@ -235,7 +255,10 @@
         "status": "shock",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "lightning",
+      "actionClip": "lightning"
     },
     {
       "id": "chain_lightning",
@@ -265,7 +288,10 @@
         "status": "shock",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "lightning",
+      "actionClip": "lightning"
     },
     {
       "id": "wind_blade",
@@ -295,7 +321,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "wind",
+      "actionClip": "ice"
     },
     {
       "id": "tornado",
@@ -325,7 +354,10 @@
         "status": "knockback",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "wind",
+      "actionClip": "ice"
     },
     {
       "id": "stone_shot",
@@ -355,7 +387,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "earth",
+      "actionClip": "lightning"
     },
     {
       "id": "earthquake",
@@ -385,7 +420,10 @@
         "status": "stagger",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "earth",
+      "actionClip": "lightning"
     },
     {
       "id": "water_lance",
@@ -415,7 +453,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "water",
+      "actionClip": "ice"
     },
     {
       "id": "tidal_wave",
@@ -445,7 +486,10 @@
         "status": "knockback",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "water",
+      "actionClip": "ice"
     },
     {
       "id": "holy_ray",
@@ -475,7 +519,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "light",
+      "actionClip": "holy"
     },
     {
       "id": "dark_orb",
@@ -505,7 +552,10 @@
         "status": "weaken",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "dark",
+      "actionClip": "fire"
     },
     {
       "id": "poison",
@@ -535,7 +585,10 @@
         "status": "poison",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "fire"
     },
     {
       "id": "paralyze",
@@ -565,7 +618,10 @@
         "status": "paralyze",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "lightning"
     },
     {
       "id": "sleep",
@@ -595,7 +651,10 @@
         "status": "sleep",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "fire"
     },
     {
       "id": "silence",
@@ -625,7 +684,10 @@
         "status": "silence",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "fire"
     },
     {
       "id": "blind",
@@ -655,7 +717,10 @@
         "status": "blind",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "fire"
     },
     {
       "id": "slow",
@@ -685,7 +750,10 @@
         "status": "slow",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "ice"
     },
     {
       "id": "attack_down",
@@ -715,7 +783,10 @@
         "status": "attack_down",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "fire"
     },
     {
       "id": "defense_down",
@@ -745,7 +816,10 @@
         "status": "defense_down",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "ailment",
+      "actionClip": "fire"
     },
     {
       "id": "dispel",
@@ -775,7 +849,10 @@
         "status": "dispel",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "support",
+      "actionClip": "holy"
     },
     {
       "id": "heal",
@@ -805,7 +882,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 1,
+      "family": "recovery",
+      "actionClip": "heal"
     },
     {
       "id": "group_heal",
@@ -835,7 +915,10 @@
         "status": null,
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": 2,
+      "family": "recovery",
+      "actionClip": "heal"
     },
     {
       "id": "cleanse",
@@ -865,7 +948,10 @@
         "status": "cleanse",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "support",
+      "actionClip": "heal"
     },
     {
       "id": "barrier",
@@ -895,7 +981,10 @@
         "status": "barrier",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "support",
+      "actionClip": "fire"
     },
     {
       "id": "haste",
@@ -925,7 +1014,10 @@
         "status": "haste",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 32
-      }
+      },
+      "tier": null,
+      "family": "support",
+      "actionClip": "ice"
     },
     {
       "id": "meteor",
@@ -955,7 +1047,10 @@
         "status": "burn",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 96
-      }
+      },
+      "tier": 3,
+      "family": "fire",
+      "actionClip": "fire"
     },
     {
       "id": "absolute_zero",
@@ -985,7 +1080,10 @@
         "status": "freeze",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 96
-      }
+      },
+      "tier": 3,
+      "family": "ice",
+      "actionClip": "ice"
     },
     {
       "id": "thunder_tempest",
@@ -1015,7 +1113,10 @@
         "status": "shock",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 96
-      }
+      },
+      "tier": 3,
+      "family": "lightning",
+      "actionClip": "lightning"
     },
     {
       "id": "gravity_well",
@@ -1045,7 +1146,10 @@
         "status": "slow",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 96
-      }
+      },
+      "tier": 3,
+      "family": "dark",
+      "actionClip": "fire"
     },
     {
       "id": "silver_resonance",
@@ -1075,7 +1179,241 @@
         "status": "stagger",
         "quality": "pooled_3d_particles_mesh_trails",
         "maxParticles": 96
-      }
+      },
+      "tier": 3,
+      "family": "arcane",
+      "actionClip": "fire"
+    },
+    {
+      "id": "wind_cataclysm",
+      "name": "天嵐崩界",
+      "element": "wind",
+      "kind": "ultimate",
+      "castSeconds": 6,
+      "sp": 28,
+      "mp": 40,
+      "range": 54,
+      "projectileSpeed": 20,
+      "radiusXZ": 10,
+      "radiusY": 13,
+      "power": 118,
+      "shape": "burst",
+      "status": "knockback",
+      "statusSeconds": 2,
+      "targets": [
+        "enemy",
+        "object"
+      ],
+      "objectPower": 65,
+      "effect": {
+        "cast": "手元の気功収束・属性色粒子",
+        "flight": "回転気流・巻き上がる塵・破片",
+        "impact": "回転気流・巻き上がる塵・破片",
+        "status": "knockback",
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 3,
+      "family": "wind",
+      "actionClip": "ice"
+    },
+    {
+      "id": "earth_cataclysm",
+      "name": "大地崩壊",
+      "element": "earth",
+      "kind": "ultimate",
+      "castSeconds": 6.8,
+      "sp": 30,
+      "mp": 44,
+      "range": 48,
+      "projectileSpeed": 15,
+      "radiusXZ": 11,
+      "radiusY": 6,
+      "power": 132,
+      "shape": "burst",
+      "status": "stagger",
+      "statusSeconds": 3,
+      "targets": [
+        "enemy",
+        "object"
+      ],
+      "objectPower": 90,
+      "effect": {
+        "cast": "手元の気功収束・属性色粒子",
+        "flight": "地面衝撃輪・亀裂表現・粉塵",
+        "impact": "地面衝撃輪・亀裂表現・粉塵",
+        "status": "stagger",
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 3,
+      "family": "earth",
+      "actionClip": "lightning"
+    },
+    {
+      "id": "water_deluge",
+      "name": "大海嘯",
+      "element": "water",
+      "kind": "ultimate",
+      "castSeconds": 6.3,
+      "sp": 28,
+      "mp": 42,
+      "range": 52,
+      "projectileSpeed": 17,
+      "radiusXZ": 10,
+      "radiusY": 9,
+      "power": 122,
+      "shape": "burst",
+      "status": "knockback",
+      "statusSeconds": 2,
+      "targets": [
+        "enemy",
+        "object"
+      ],
+      "objectPower": 70,
+      "effect": {
+        "cast": "手元の気功収束・属性色粒子",
+        "flight": "立体水膜・泡・波頭・飛沫",
+        "impact": "立体水膜・泡・波頭・飛沫",
+        "status": "knockback",
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 3,
+      "family": "water",
+      "actionClip": "ice"
+    },
+    {
+      "id": "holy_burst",
+      "name": "聖光爆",
+      "element": "light",
+      "kind": "damage",
+      "castSeconds": 3,
+      "sp": 27,
+      "mp": 0,
+      "range": 46,
+      "projectileSpeed": 32,
+      "radiusXZ": 5,
+      "radiusY": 6,
+      "power": 65,
+      "shape": "area",
+      "status": "none",
+      "statusSeconds": 0,
+      "targets": [
+        "enemy",
+        "object"
+      ],
+      "objectPower": 35,
+      "effect": {
+        "cast": "手元の気功収束・属性色粒子",
+        "flight": "集束光・光の尾",
+        "impact": "聖光の爆発・光輪",
+        "status": null,
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 2,
+      "family": "light",
+      "actionClip": "holy"
+    },
+    {
+      "id": "holy_judgment",
+      "name": "天光審判",
+      "element": "light",
+      "kind": "ultimate",
+      "castSeconds": 6.4,
+      "sp": 28,
+      "mp": 44,
+      "range": 54,
+      "projectileSpeed": 32,
+      "radiusXZ": 10,
+      "radiusY": 12,
+      "power": 128,
+      "shape": "area",
+      "status": "none",
+      "statusSeconds": 0,
+      "targets": [
+        "enemy",
+        "object"
+      ],
+      "objectPower": 70,
+      "effect": {
+        "cast": "手元の気功収束・属性色粒子",
+        "flight": "集束光・光の尾",
+        "impact": "聖光の爆発・光輪",
+        "status": null,
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 3,
+      "family": "light",
+      "actionClip": "holy"
+    },
+    {
+      "id": "dark_vortex",
+      "name": "暗黒渦",
+      "element": "dark",
+      "kind": "damage",
+      "castSeconds": 3.2,
+      "sp": 28,
+      "mp": 0,
+      "range": 44,
+      "projectileSpeed": 21,
+      "radiusXZ": 5,
+      "radiusY": 6,
+      "power": 68,
+      "shape": "area",
+      "status": "weaken",
+      "statusSeconds": 7,
+      "targets": [
+        "enemy",
+        "object"
+      ],
+      "objectPower": 38,
+      "effect": {
+        "cast": "手元の気功収束・属性色粒子",
+        "flight": "紫黒の凝縮球・吸い込まれる粒子・波紋",
+        "impact": "紫黒の凝縮球・吸い込まれる粒子・波紋",
+        "status": "weaken",
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 2,
+      "family": "dark",
+      "actionClip": "fire"
+    },
+    {
+      "id": "great_heal",
+      "name": "大治癒",
+      "element": "light",
+      "kind": "heal",
+      "castSeconds": 5,
+      "sp": 40,
+      "mp": 0,
+      "range": 44,
+      "projectileSpeed": 20,
+      "radiusXZ": 8,
+      "radiusY": 8,
+      "power": 65,
+      "shape": "burst",
+      "status": "none",
+      "statusSeconds": 0,
+      "targets": [
+        "ally",
+        "self"
+      ],
+      "objectPower": 0,
+      "effect": {
+        "cast": "白銀の治癒光収束",
+        "flight": "地面光輪・立ち上る淡金の粒子",
+        "impact": "広域治癒光輪",
+        "status": null,
+        "quality": "pooled_3d_particles_mesh_trails",
+        "maxParticles": 32
+      },
+      "tier": 3,
+      "family": "recovery",
+      "actionClip": "heal"
     }
   ],
   "acceptanceBacklog": {
@@ -1140,5 +1478,193 @@
       "object impacts",
       "previous parry vulnerability collision stagger three death poses weapon drop BGM hair sway"
     ]
+  },
+  "tierRules": {
+    "1": "初級・短詠唱・低SP",
+    "2": "中級・範囲または威力増加",
+    "3": "上級・攻撃系は必殺魔法としてMP消費、回復系はSP消費"
+  },
+  "families": [
+    {
+      "id": "fire",
+      "label": "炎",
+      "spellIds": [
+        "fireball",
+        "firestorm",
+        "meteor"
+      ]
+    },
+    {
+      "id": "ice",
+      "label": "氷",
+      "spellIds": [
+        "ice_lance",
+        "blizzard",
+        "absolute_zero"
+      ]
+    },
+    {
+      "id": "lightning",
+      "label": "雷",
+      "spellIds": [
+        "lightning",
+        "chain_lightning",
+        "thunder_tempest"
+      ]
+    },
+    {
+      "id": "wind",
+      "label": "風",
+      "spellIds": [
+        "wind_blade",
+        "tornado",
+        "wind_cataclysm"
+      ]
+    },
+    {
+      "id": "earth",
+      "label": "土",
+      "spellIds": [
+        "stone_shot",
+        "earthquake",
+        "earth_cataclysm"
+      ]
+    },
+    {
+      "id": "water",
+      "label": "水",
+      "spellIds": [
+        "water_lance",
+        "tidal_wave",
+        "water_deluge"
+      ]
+    },
+    {
+      "id": "light",
+      "label": "光",
+      "spellIds": [
+        "holy_ray",
+        "holy_burst",
+        "holy_judgment"
+      ]
+    },
+    {
+      "id": "dark",
+      "label": "闇",
+      "spellIds": [
+        "dark_orb",
+        "dark_vortex",
+        "gravity_well"
+      ]
+    },
+    {
+      "id": "arcane",
+      "label": "気功・無",
+      "spellIds": [
+        "qi_bolt",
+        "qi_lance",
+        "silver_resonance"
+      ]
+    },
+    {
+      "id": "recovery",
+      "label": "回復",
+      "spellIds": [
+        "heal",
+        "group_heal",
+        "great_heal"
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "lucia_ward",
+      "name": "王印防御",
+      "kind": "guard",
+      "actionClip": "sword_guard",
+      "command": "guard",
+      "description": "王杖を構え防御する既存技"
+    },
+    {
+      "id": "lucia_parry",
+      "name": "勅印の受け流し",
+      "kind": "counter",
+      "actionClip": "parry",
+      "command": "timed_guard",
+      "description": "適切なタイミングで攻撃を受け流す"
+    },
+    {
+      "id": "lucia_evade",
+      "name": "静歩",
+      "kind": "evade",
+      "actionClip": "arena_evade",
+      "command": "evade",
+      "description": "間合いを外す回避技"
+    }
+  ],
+  "characterAssignments": {
+    "lucia": {
+      "position": "摂政",
+      "combatClass": "宮廷魔導士",
+      "runtimeJobId": "regent",
+      "spellIds": [
+        "qi_bolt",
+        "qi_lance",
+        "fireball",
+        "firestorm",
+        "ice_lance",
+        "blizzard",
+        "lightning",
+        "chain_lightning",
+        "wind_blade",
+        "tornado",
+        "stone_shot",
+        "earthquake",
+        "water_lance",
+        "tidal_wave",
+        "holy_ray",
+        "dark_orb",
+        "poison",
+        "paralyze",
+        "sleep",
+        "silence",
+        "blind",
+        "slow",
+        "attack_down",
+        "defense_down",
+        "dispel",
+        "heal",
+        "group_heal",
+        "cleanse",
+        "barrier",
+        "haste",
+        "meteor",
+        "absolute_zero",
+        "thunder_tempest",
+        "gravity_well",
+        "silver_resonance",
+        "wind_cataclysm",
+        "earth_cataclysm",
+        "water_deluge",
+        "holy_burst",
+        "holy_judgment",
+        "dark_vortex",
+        "great_heal"
+      ],
+      "techniqueIds": [
+        "lucia_ward",
+        "lucia_parry",
+        "lucia_evade"
+      ],
+      "defaultSlots": [
+        "fireball",
+        "ice_lance",
+        "slow"
+      ],
+      "ultimateSpell": "silver_resonance",
+      "ordinaryRangedSpell": "qi_bolt",
+      "preferredRange": "中遠距離",
+      "meleePrimary": false
+    }
   }
 }
