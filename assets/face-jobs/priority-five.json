@@ -14,34 +14,33 @@
       "candidate_note": "Selected second bald PNG is in chat; bytes not transferred to repository yet"
     },
     {
-      "id": "lucia",
-      "name": "リュシア",
-      "source": "assets/face-jobs/lucia/source.webp",
-      "git_blob": "68fe790ac72812facafec22bed7e04a1f5888568"
-    },
-    {
-      "id": "iris",
-      "name": "イリス",
-      "source": null,
-      "legacy": "assets/face-jobs/iris/P285_iris_materials.zip",
-      "candidate": "assets/story-cinema/cast/iris.webp",
-      "candidate_blob": "48aba1f03d53e2bb039192163fdf4f7089600df1"
-    },
-    {
       "id": "shion",
       "name": "シオン",
       "source": "assets/face-jobs/shion/source.webp",
       "git_blob": "a0f19613ee9d8e7d332cf15f03a99d3327f40439"
     },
     {
-      "id": "commander-male",
-      "name": "男主人公",
-      "source": null,
-      "candidate": "assets/story-commander-portraits-v0.9.webp",
-      "candidate_blob": "bedf16c8929122040f36a1b03ea9af26ce5d6281"
+      "id": "altea",
+      "name": "アルテア",
+      "source": "assets/face-jobs/altea/source.webp",
+      "git_blob": "6e9785cce48b8c84eb07f840f2473017578ad71a"
+    },
+    {
+      "id": "edo",
+      "name": "エド",
+      "source": "assets/face-jobs/edo/source.webp",
+      "git_blob": "bdca545f6acf773c4fcd178c3c12a4c575cd86c0"
+    },
+    {
+      "id": "elne",
+      "name": "エルネ",
+      "source": "assets/face-jobs/elne/source.webp",
+      "git_blob": "069e913e77f6abb02560eb3b2399d6ffbfc89a0e"
     }
   ],
   "protected": [
+    "lucia",
+    "iris",
     "commander-female"
   ],
   "paid_api_calls": 0
