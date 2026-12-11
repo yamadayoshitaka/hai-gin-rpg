@@ -1,0 +1,48 @@
+name: P561 Asshi current source registration and P506 measurement
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p561-source-registration.yml'
+      - 'tools/face-reconstruction/p561_registered_source_preflight.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare free measurement dependencies
+        run: python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - uses: actions/cache@v4
+        with:
+          path: work/p499-model
+          key: p499-fsrcnn-x4-64b4911c7ae590af775327722aa06347961225d4
+      - name: Verify free FSRCNN model
+        run: |
+          set -euo pipefail
+          mkdir -p work/p499-model
+          base=https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d
+          test -s work/p499-model/FSRCNN_x4.pb || curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
+          test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Inspect 56 Asshi slots and prepare P506 measurements
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/face-reconstruction/p561_registered_source_preflight.py
+          python tools/face-reconstruction/p561_registered_source_preflight.py --character asshi --model work/p499-model/FSRCNN_x4.pb --out work/p561
+          test -s work/p561/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p561-asshi-registration-summary
+          path: work/p561/summary.json
+          if-no-files-found: warn
+          retention-days: 3
