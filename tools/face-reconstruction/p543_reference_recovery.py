@@ -25,6 +25,7 @@ mapped=load(TOOLS/"p537_crop_map.json")["characters"]
 people={c:{} for c in p539["characters"]}
 extras={}
 issues=[]
+dump(OUT/"recovery_status.json",{"status":"started","geometry_approved":False})
 def add(c,key,b,source,priority,materialize=True):
     if key not in valid:
         extras.setdefault(c,[]).append({"slot":key,"source":source,"sha256":sha(b),"native_size":info(b)})
@@ -90,12 +91,21 @@ def native(c,raw,label):
         assert len(names)==1
         name=names[0];m=json.loads(z.read(name));assert m["character"]==c
         source=ROOT/c/"source.webp"
-        assert source.is_file() and m["identity_sha256"]==sha(source.read_bytes())
-        if c=="lucia":assert set(m["slots"])==valid
+        assert source.is_file(), "missing character source: "+c
+        declared=m.get("identity_sha256")
+        actual=sha(source.read_bytes())
+        if c=="lucia":
+            assert declared==actual, "canonical Lucia identity hash mismatch"
+            assert set(m["slots"])==valid
+        elif declared is not None:
+            assert declared==actual, "legacy identity hash mismatch: "+c
+        else:
+            issues.append({"character":c,"package":label,"reason":"legacy manifest has no identity_sha256","identity_verified":False,"semantic_review_required":True})
+        identity_verified=declared==actual
         for key,r in m["slots"].items():
             member=name[:-len("candidate_manifest.json")]+r["path"];b=z.read(member)
             assert sha(b)==r["sha256"] and info(b)==r["native_size"]
-            add(c,key,b,{"kind":"native_package","package":label,"package_sha256":sha(raw),"member":member},30 if c=="lucia" else 15)
+            add(c,key,b,{"kind":"native_package","package":label,"package_sha256":sha(raw),"member":member,"identity_hash_verified":identity_verified},30 if c=="lucia" else 15)
 parts=sorted((ROOT/"lucia/three-sheet-v1/p503-native").glob("part-*.b64"))
 assert parts
 native("lucia",base64.b64decode("".join(p.read_text().strip() for p in parts),validate=True),"lucia/p503-native")
@@ -139,7 +149,7 @@ for ar in p538["archives"]:
             used={r["source"] for rows in load(TOOLS/"p539_reference_map.json")["characters"].values() for r in rows}
         unmapped[str(p)]=[{"member":n,"character":r["character"],"status":r["status"]} for n,r in files.items() if r["status"] in ("review","supplement") and n not in used and r["character"]!="asshi"]
 # Select one proposed reference per slot, preserving alternatives. Never mix them as approved geometry.
-report={"schema":"p543-reference-recovery-v1","production_approved":0,"native_512_blocks_processing":False,"characters":{},"legacy_iris":legacy_inventory,"legacy_heroine":heroine,"unmapped_archive_members":unmapped,"extra_slots":extras}
+report={"schema":"p543-reference-recovery-v1","production_approved":0,"native_512_blocks_processing":False,"characters":{},"legacy_iris":legacy_inventory,"legacy_heroine":heroine,"unmapped_archive_members":unmapped,"extra_slots":extras,"legacy_issues":issues}
 for c,slots in sorted(people.items()):
     chosen={};duplicates=[]
     for key,rs in sorted(slots.items()):
@@ -178,4 +188,5 @@ report["missing_nonoptional"]=sum(len(x["missing_nonoptional"]) for x in report[
 report["optional_missing_pending_confirmation"]=sum(len(x["optional_missing_pending_absence_confirmation"]) for x in report["characters"].values())
 report["additional_candidate_coverage_vs_p539"]=report["coverage"]-p539["combined_coverage"]
 dump(ROOT/"reference-recovery-p543.json",report);dump(OUT/"audit.json",report)
+dump(OUT/"recovery_status.json",{"status":"candidate_recovery_complete","geometry_approved":False})
 print("P543_SUMMARY",json.dumps({k:report[k] for k in ("coverage","contract_total","missing","missing_nonoptional","optional_missing_pending_confirmation","additional_candidate_coverage_vs_p539","production_approved")}),flush=True)
