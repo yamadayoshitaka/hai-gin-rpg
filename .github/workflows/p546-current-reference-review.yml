@@ -1,0 +1,41 @@
+name: P546 Current originals second-pass review
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p546-current-reference-review.yml'
+      - 'tools/face-reconstruction/p546_current_reference_review.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' 'opencv-python-headless==4.11.0.86' 'Pillow==11.3.0'
+      - name: Inspect unmapped current sheets and search better native crops
+        run: |
+          python -m py_compile tools/face-reconstruction/p546_current_reference_review.py
+          python tools/face-reconstruction/p546_current_reference_review.py
+      - name: Preserve evidence and hold unverified proposals
+        if: github.ref == 'refs/heads/garan-face-batch-p529'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/face-jobs/current-reference-p546/summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m "P546: persist current-only second-pass review evidence"
+            git push origin HEAD:garan-face-batch-p529
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p546-current-source-review
+          path: work/p546/
+          if-no-files-found: warn
+          retention-days: 3
