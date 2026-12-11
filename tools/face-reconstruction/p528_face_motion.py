@@ -21,7 +21,10 @@ manifest=json.loads((I/"candidate_manifest.json").read_text())
 assert manifest["character"]==character
 asset=Path("assets/face-jobs")/character/"three-sheet-v1"
 cfg=json.loads((asset/"hair-source-v2/assembly_registration.json").read_text())
-assert cfg["identity_sha256"]==manifest["identity_sha256"]
+assert cfg["character"]==character and cfg["identity_sha256"]==manifest["identity_sha256"]
+profile=json.loads(Path(os.environ["P529_PROFILE"]).read_text()) if os.environ.get("P529_PROFILE") else None
+if profile:
+    assert profile["character"]==character and profile["identity_sha256"]==manifest["identity_sha256"]
 names0=["neutral","joy","anger","sad","surprise","blink","A","I","U","E","O"]
 landmark_path=asset/"expression_landmarks.json"
 # Existing landmark traces are optional seeds, not mandatory input.
@@ -72,7 +75,12 @@ for j,name in enumerate(names0):
     else:report={"accepted_candidate":False,"reason":"closed pose or low contrast"}
     report["source_sha256"]=r["sha256"];report["native_mouth_coordinates"]=fr["mouth"];opening_measurements[name]=report
     if name in ("A","I","U","E","O"):
-        report["manual_contour_native"]=traced_native(name,fr["mouth"])
+        if profile:
+            tr=profile["vowel_traces"][name]
+            assert tr["source_sha256"]==r["sha256"]
+            report["manual_contour_native"]=tr
+        else:
+            report["manual_contour_native"]=traced_native(name,fr["mouth"])
 (O/"P528_source_opening_audit.json").write_text(json.dumps(opening_measurements,indent=2))
 def normalized(frame,key):
     e=np.array(frame["eyes"],float);d=e[1]-e[0];length=np.linalg.norm(d)
@@ -836,7 +844,7 @@ for name in names0:
 # timed phoneme JSON is supplied use its vowel/mora timings. Otherwise
 # only amplitude-based opening is claimed, not phoneme recognition.
 voice_cfg=cfg.get("speech_review",{})
-audio=Path(voice_cfg.get("audio","audio/voicevox/clips/b0a6b63deffd0ce9.wav"))
+audio=Path(voice_cfg["audio"] if profile else voice_cfg.get("audio","audio/voicevox/clips/b0a6b63deffd0ce9.wav"))
 assert audio.is_file() and audio.suffix.lower()==".wav"
 audio_sha=hashlib.sha256(audio.read_bytes()).hexdigest()
 with wave.open(str(audio),"rb") as g:

@@ -1,53 +1,89 @@
-name: P529 Garan face batch source gate
+name: P529 Shared character face reconstruction
 on:
   push:
     branches: [garan-face-batch-p529]
-    paths: ['.github/workflows/p529-garan-face.yml','assets/face-jobs/garan/**']
+    paths:
+      - '.github/workflows/p529-garan-face.yml'
+      - 'tools/face-reconstruction/p529_character_batch.py'
+      - 'assets/face-jobs/**/three-sheet-v1/**'
   workflow_dispatch:
+    inputs:
+      character:
+        description: Registered character ID
+        type: string
+        required: true
+        default: garan
 permissions:
   contents: read
 jobs:
-  intake:
+  reconstruct:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
+    env:
+      CHARACTER: ${{ inputs.character || 'garan' }}
+      HEAD_RUN: ${{ github.run_id }}
+      HEAD_GLB_NAME: P516_head_assy.glb
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install 'Pillow==11.3.0' 'numpy<2' 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
-      - name: Check Garan original and request missing same-character inputs
+      - name: Validate common pipeline and inventory originals
         run: |
           mkdir -p work/p529
-          python - <<'PY'
-          import hashlib,json
-          from pathlib import Path
-          from PIL import Image
-          root=Path('assets/face-jobs/garan')
-          source=root/'source.webp'
-          with Image.open(source) as im:
-              im.load()
-              size=list(im.size)
-              im.convert('RGB').save('work/p529/garan_source_review.jpg',quality=96)
-          spec=json.loads(Path('tools/face-reconstruction/templates/three-sheet-v1/manifest.json').read_text())
-          slots={k:[{'id':s['id'],'allow_absent':s['allow_absent']} for s in v['slots']] for k,v in spec['sheets'].items()}
-          parts=sorted((root/'three-sheet-v1/p503-native').glob('part-*.b64'))
-          result={'character':'garan','source_path':str(source),'identity_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'source_size':size,'native_package_parts':len(parts),'required_slots':slots,'additional_character_specific_review':['beard and moustache independent groom; preserve age and jaw silhouette; verify front/profile/underside','no Lucia geometry or hair reuse'],'status':'MATERIALS_REQUIRED' if not parts else 'PACKAGE_PRESENT_UNVERIFIED','quality_pass':False,'model_generated':False,'releaseApproved':False,'paid_api_calls':0}
-          Path('work/p529/material_request.json').write_text(json.dumps(result,indent=2))
-          print(json.dumps(result,indent=2))
-          if not parts:
-              raise SystemExit('Missing Garan native three-sheet package. Do not use Lucia or publish a model.')
-          PY
-      - name: Verify Garan native candidate package
-        run: python tools/face-reconstruction/p503_intake.py --character garan --out work/p529/intake
-      - name: Explicit stop until Garan Blender stages are parameterized and tested
+          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
+          python -m py_compile tools/face-reconstruction/p529_character_batch.py tools/face-reconstruction/p516_assy.py tools/face-reconstruction/p527_carve.py tools/face-reconstruction/p528_face_motion.py tools/face-reconstruction/p528_hair_assy.py
+          python tools/face-reconstruction/p529_character_batch.py "$CHARACTER" inventory --out work/p529/source_inventory.json
+          python tools/face-reconstruction/p529_character_batch.py "$CHARACTER" preflight --out work/p529
+          echo "P529_PROFILE=assets/face-jobs/$CHARACTER/three-sheet-v1/geometry_profile.json" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-blender
+      - name: Prepare Blender dependencies and exact 4K source measurements
         run: |
-          echo 'P528 is Lucia-only; Garan full Blender pipeline is not yet connected.'
-          exit 1
+          mkdir -p work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p506/intake
+          python tools/face-reconstruction/p506_measure.py
+          python tools/face-reconstruction/p518_hair_intake.py register --character "$CHARACTER" --out work/p527/intake --review-only
+      - name: New head from stock and independent parts
+        run: |
+          set -o pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p516_assy.py 2>&1 | tee work/p529/head.log
+          python tools/face-reconstruction/p529_character_batch.py "$CHARACTER" head-proof --out work/p529/head_provenance.json
+          mkdir -p work/p527-head work/p528-head work/p528
+          cp work/p516/P516_head_assy.glb work/p527-head/
+          cp work/p516/P516_head_assy.glb work/p528-head/
+          cp -a work/p506/intake work/p528/face_input
+      - name: Source carve and rig hair
+        run: |
+          set -o pipefail
+          for script in p527_carve p527_motion; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" 2>&1 | tee "work/p529/$script.log"
+          done
+          mkdir -p work/p528-hair
+          cp work/p527/P527_hair_motion.glb work/p528-hair/
+      - name: Expressions vowels and evaluated assembly
+        run: |
+          set -o pipefail
+          for script in p528_face_motion p528_final_qc p528_hair_assy; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" 2>&1 | tee "work/p529/$script.log"
+          done
+          test -s "work/p528/${CHARACTER}_P528_head_hair_motion.glb"
+          python -c 'import json; r=json.load(open("work/p528/P528_final_quality_audit.json")); assert all(r["checks"].values()),r["checks"]'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p529-garan-source-gate
-          path: work/p529/
-          retention-days: 3
+          name: p529-${{ env.CHARACTER }}-review
+          path: |
+            work/p529/
+            work/p516/*.jpg
+            work/p516/*.json
+            work/p516/*.glb
+            work/p528/*.jpg
+            work/p528/*.json
+            work/p528/*head_hair_motion.glb
+            work/p527/*.jpg
+            work/p527/*.json
           if-no-files-found: error
+          retention-days: 3

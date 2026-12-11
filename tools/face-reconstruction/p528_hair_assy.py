@@ -1,7 +1,7 @@
 """Attach the source-carved P527 rigged hair to the corrected P528 head only.
 P527 and P528 originate from the same P516 coordinate system.
 This is a re-fit of existing source-derived hair, not a new hair carve."""
-import bpy,json,struct,math,numpy as np
+import bpy,json,struct,math,os,numpy as np
 from pathlib import Path
 from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
@@ -64,14 +64,15 @@ scene.frame_set(1);bpy.context.view_layer.update()
 bpy.ops.object.select_all(action="DESELECT")
 for o in head+hair+rig:o.select_set(True)
 bpy.context.view_layer.objects.active=rig[0]
-out=O/"lucia_P528_head_hair_motion.glb"
+character=os.environ.get("CHARACTER","lucia")
+out=O/(character+"_P528_head_hair_motion.glb")
 bpy.ops.export_scene.gltf(filepath=str(out),export_format="GLB",use_selection=True,export_animations=True,export_skins=True,export_morph=True,export_morph_normal=True)
 with out.open("rb") as g:
     magic,ver,length=struct.unpack("<4sII",g.read(12));n,typ=struct.unpack("<I4s",g.read(8));j=json.loads(g.read(n))
 assert magic==b"glTF" and ver==2 and j.get("skins") and j.get("animations")
 morphs={n for m in j["meshes"] for n in m.get("extras",{}).get("targetNames",[])}
 assert set("AIUEOM")<=morphs
-report={"source":"P527_hair_motion.glb","head_reference":"P516","transform":[list(row) for row in mat],"head_only":True,"body_generated":False,"hair_parts":[o.name for o in hair],"skins":len(j["skins"]),"animations":[a.get("name","") for a in j["animations"]],"morphs":sorted(morphs),"collision_samples":checks,"runtime_physics":False,"collision_method":"sampled signed nearest surface, open mesh and root contact may affect sign","releaseApproved":False}
+report={"character":character,"source":"P527_hair_motion.glb","head_reference":"P516","transform":[list(row) for row in mat],"head_only":True,"body_generated":False,"hair_parts":[o.name for o in hair],"skins":len(j["skins"]),"animations":[a.get("name","") for a in j["animations"]],"morphs":sorted(morphs),"collision_samples":checks,"runtime_physics":False,"collision_method":"sampled signed nearest surface, open mesh and root contact may affect sign","releaseApproved":False}
 (O/"P528_hair_assembly_audit.json").write_text(json.dumps(report,indent=2))
 # Render four actual assembly views, using the same world scale.
 p=np.concatenate([points(o) for o in hair]);lo,hi=p.min(0),p.max(0);center=Vector((lo+hi)*.5);span=float(np.max(hi-lo))*1.40

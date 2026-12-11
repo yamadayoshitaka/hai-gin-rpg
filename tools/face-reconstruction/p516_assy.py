@@ -3,7 +3,7 @@ Six registered silhouettes cut a common scalar field, surface nets reconstruct
 the boundary inside Blender. Top/bottom are uncalibrated review references.
 Sockets and mating parts are complementary implicit cuts; depth is estimated.
 """
-import math,json
+import math,json,os,hashlib
 from pathlib import Path
 import bpy,numpy as np
 from mathutils import Vector
@@ -14,11 +14,20 @@ O=Path("work/p516");O.mkdir(parents=True,exist_ok=True)
 M=Path("work/p506/measure");I=Path("work/p506/intake/corrected")
 D=json.loads((M/"measurements.json").read_text())
 manifest=json.loads((I/"candidate_manifest.json").read_text())
+profile=None
+if os.environ.get("P529_PROFILE"):
+    profile=json.loads(Path(os.environ["P529_PROFILE"]).read_text())
+    assert profile["character"]==manifest["character"]==os.environ["CHARACTER"]
+    assert profile["identity_sha256"]==manifest["identity_sha256"]
+    assert profile["front_png_sha256"]==manifest["slots"]["bald/front"]["original_png_sha256"]
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 angles={"front":0,"back":math.pi,"left_profile":math.pi/2,"right_profile":-math.pi/2,"left_45":math.pi/4,"right_45":-math.pi/4}
 offset={"front":-.005713,"back":.003532,"left_profile":-.050107,"right_profile":.050823,"left_45":-.010705,"right_45":.011112}
 # Use normalized full crown-to-neck image height = 1. Anatomical H is .875.
-H=.875; views={}
+if profile:
+    offset={k:float(profile["view_offsets"][k]) for k in angles}
+H=float(profile["crown_chin_ratio"]) if profile else .875
+views={}
 for name,a in angles.items():
     im=Image.open(M/(name+".png")).convert("RGBA")
     x0,y0,x1,y1=D[name]["bbox"];h=y1-y0;mid=(x0+x1)/2
@@ -234,6 +243,13 @@ eye_outline_px={
 }
 nose_outline_px=[[183,184],[199,184],[202,204],[206,220],[213,235],[211,243],[202,248],[192,249],[181,247],[173,242],[172,235],[178,220],[181,202]]
 lip_outline_px=[[162,273],[173,267],[184,264],[192,266],[199,264],[210,268],[221,273],[213,280],[202,285],[191,286],[179,283],[170,279]]
+if profile:
+    eyes=[(-1,*px(*profile["eye_centers"][0])),(1,*px(*profile["eye_centers"][1]))]
+    nose_x,nose_z=px(*profile["nose_center"])
+    mouth_x,mouth_z=px(*profile["mouth_center"])
+    eye_outline_px={int(k):v for k,v in profile["eye_outlines"].items()}
+    nose_outline_px=profile["nose_outline"]
+    lip_outline_px=profile["lip_outline"]
 eye_polys={k:trace(v) for k,v in eye_outline_px.items()}
 def in_poly(x,y,poly):
     hit=np.zeros(np.broadcast(x,y).shape,dtype=bool)
@@ -596,9 +612,13 @@ def bins_max(v,ids,nb):
     if not good.any():return np.zeros(nb)
     return np.interp(np.arange(nb),np.flatnonzero(good),out[good])
 for side,label,n in [(-1,"L","right_profile"),(1,"R","left_profile")]:
+    if profile:
+        outline=np.array(profile["ears"][label]["outline"],float)
+        poly=trace(outline)[::22]
+        mid=np.asarray(profile["ears"][label]["center"],float)
     vv=views[n];hh,ww=vv["mask"].shape
     # Texture crop from the registered full profile, not an arbitrary scaled closeup.
-    center_px=mid.copy();extent=np.array([34.,48.]);sz=1024
+    center_px=mid.copy();extent=np.maximum(np.abs(poly-mid).max(0)*1.3,5) if profile else np.array([34.,48.]);sz=1024
     tx=np.linspace(-1,1,sz);ty=np.linspace(-1,1,sz)
     Xp,Yp=np.meshgrid(center_px[0]+tx*extent[0],center_px[1]+ty*extent[1])
     u=Xp/383*1.1-.55
@@ -618,7 +638,8 @@ for side,label,n in [(-1,"L","right_profile"),(1,"R","left_profile")]:
     # Separate attached anterior strip, free helix and lower lobe.
     # The lobe is determined from the lower portion of the existing
     # source trace, NOT from the angle-dependent hinge taper of P515.
-    lobe=ease((qgrid[:,1]-211)/15)
+    lobe_min=float(profile["ears"][label]["lobe_y"]) if profile else 211
+    lobe=ease((qgrid[:,1]-lobe_min)/max(1.,(poly[:,1].max()-lobe_min)*.6) if profile else (qgrid[:,1]-211)/15)
     # Narrow front attachment band that vanishes at the lower lobe.
     attach=(1-ease((free-.06)/.21))*(1-lobe)
     detached=1-attach
@@ -783,7 +804,7 @@ for j,n in enumerate(("front","left_profile")):
 dd.text((8,4),"P516 reference landmarks | H = crown-to-chin estimate",fill="white")
 for tr in [*eye_polys.values(),trace(nose_outline_px),trace(lip_outline_px)]:
     dd.line([(float(x),24+float(y)) for x,y in np.vstack((tr[::8],tr[0]))],fill=(60,240,140),width=1)
-for x,y in ((147,179),(235,179),(191,218),(191,273)):
+for x,y in (profile["eye_centers"]+[profile["nose_center"],profile["mouth_center"]] if profile else ((147,179),(235,179),(191,218),(191,273))):
     dd.ellipse((x-3,y+21,x+3,y+27),fill=(60,240,140))
 dd.line([(384+float(x),24+float(y)) for x,y in np.vstack((poly,poly[0]))],fill=(60,240,140),width=2)
 dd.text((8,420),"Eye center spacing / H = %.3f | Ear side outline / H = %.3f x %.3f"%((eyes[1][1]-eyes[0][1])/H,np.ptp(poly[:,0])*1.1/383/H,np.ptp(poly[:,1])*1.1/383/H),fill="white")
@@ -844,6 +865,6 @@ bpy.ops.object.select_all(action="DESELECT")
 for ob in objects:ob.select_set(True)
 bpy.context.view_layer.objects.active=objects[0]
 bpy.ops.export_scene.gltf(filepath=str(O/"P516_head_assy.glb"),export_format="GLB",use_selection=True,export_animations=False)
-audit={"revision":"P516","profile_regression":profile_report,"ear_front_fit":ear_front_fit,"ear_lobe_checks":ear_checks,"ear_lobe_clearance_pass":all(c["lobe_inner_inside_stock_fraction"]==0 and c["lobe_outer_inside_stock_fraction"]==0 for c in ear_checks.values()),"base":"P512 deterministic stock geometry","part_traces_manual_from_registered_source":True,"trace_interpolated_samples":2561,"closed_lips":True,"eye_caps_fitted_to_stock":True,"ear_front_back_bounds":True,"local_eye_displacement_max":float(np.max(np.linalg.norm(p-original,axis=1))),"part_specs":part_stats,"part_source_refs":refs,"source_iou":scores,"inspection":inspect,"skin_atlas":[TW,TH],"uv_textures_embedded":True,"internal_eye_ear_depth_estimated":True,"nose_lips_lids_open_patch_shared_boundary":True,"hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False}
+audit={"character":manifest["character"],"identity_sha256":manifest["identity_sha256"],"revision":"P516","profile_regression":profile_report,"ear_front_fit":ear_front_fit,"ear_lobe_checks":ear_checks,"ear_lobe_clearance_pass":all(c["lobe_inner_inside_stock_fraction"]==0 and c["lobe_outer_inside_stock_fraction"]==0 for c in ear_checks.values()),"base":"P512 deterministic stock geometry","part_traces_manual_from_registered_source":True,"trace_interpolated_samples":2561,"closed_lips":True,"eye_caps_fitted_to_stock":True,"ear_front_back_bounds":True,"local_eye_displacement_max":float(np.max(np.linalg.norm(p-original,axis=1))),"part_specs":part_stats,"part_source_refs":refs,"source_iou":scores,"inspection":inspect,"skin_atlas":[TW,TH],"uv_textures_embedded":True,"internal_eye_ear_depth_estimated":True,"nose_lips_lids_open_patch_shared_boundary":True,"hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False}
 (O/"audit.json").write_text(json.dumps(audit,indent=2))
 print("P516_COMPLETE",scores,part_stats,flush=True)

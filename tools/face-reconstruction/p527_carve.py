@@ -38,7 +38,11 @@ cfg_path=Path("assets/face-jobs")/manifest["character"]/"three-sheet-v1/hair-sou
 cfg=json.loads(cfg_path.read_text())
 assert cfg["character"]==manifest["character"] and cfg["identity_sha256"]==manifest["identity_sha256"]
 assert manifest["character"]==os.environ.get("CHARACTER",manifest["character"])
-if manifest["character"]!="lucia":
+if os.environ.get("P529_PROFILE"):
+    proof=json.loads(Path("work/p529/head_provenance.json").read_text())
+    assert proof["character"]==manifest["character"] and proof["identity_sha256"]==manifest["identity_sha256"]
+    assert proof["head_sha256"]==hashlib.sha256(path.read_bytes()).hexdigest()
+elif manifest["character"]!="lucia":
     assert str(cfg.get("approved_head_run"))==os.environ.get("HEAD_RUN"),"head artifact is not bound to this character"
 def part_center(tag):
     tag=cfg.get("head_part_tags",{}).get(tag,tag).lower()

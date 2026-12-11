@@ -1,0 +1,5 @@
+# P529 共通顔制作バッチ
+- キャラクターIDで原画、採寸、髪、表情、音声、出力を切り替える。既存のP516/P527/P528を順に同一runで実行する。旧リュシアのGLB/artifactは参照しない。出力は検証用で自動公開しない。
+- 原画管理: assets/face-jobs/<id>/source.webp と three-sheet-v1/ 以下に保存する。登録コマンド: python tools/face-reconstruction/p529_character_batch.py <id> register --package native.zip --bald bald.png --hair hair.png --assy assy.png 。元PNG、候補ZIPのハッシュ、現在版・前版、セル数を source_versions.json と source-archive/ に保存する。変更をGitにコミットすれば永続保存。原画は変更しない。生成画像の意味的承認は別。
+- p503-native は既存60枠 candidate_manifest.json とPNGのZIPをbase64分割した入力。hair-source-v2 は既存P518の10方向規約。geometry_profile.json は人物原画のSHA256、front PNG SHA256、view_offsets(6方向)、crown_chin_ratio、eye_centers(2)、nose_center、mouth_center、eye_outlines(-1,1)、nose_outline、lip_outline、ears(L,R各outline/center/lobe_y)、vowel_traces(A,I,U,E,Oのnative x/rows/nose_y/chin_y/source_sha256)。採寸座標はP516の384px共通投影座標。音声は assembly_registration.json の speech_review.audio で指定。未観測の採寸は推定と明示し、本人の画像に紐づける。
+- 既存リュシアの固定値は旧ワークフロー用に保持。共通入口では人物別プロファイル必須、未登録時は要求JSONを出して止める。自動画像生成、採寸プロファイル自動生成、独立した髭の造形、頭髪なしの人物、最終公開は未実装。現行P516内の解剖補正係数には旧試作由来の値が残るため、別人物の外観検証が必須。

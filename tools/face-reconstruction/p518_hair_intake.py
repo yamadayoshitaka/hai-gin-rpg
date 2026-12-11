@@ -25,7 +25,7 @@ def main():
         shutil.copyfile(ident,out/"identity.webp")
         dump(out/"layout.json",layout)
         prompt=("Use the attached registered identity image of "+q.character+" as the only design reference. "
-          "Generate HAIR ONLY, including actual ribbon, bun and braid as one hairstyle, no face, neck, mannequin or labels. "
+          "Generate HAIR ONLY, including only accessories, buns or braids actually present in the identity image, no face, neck, mannequin or labels. "
           "Same hairstyle, size and orthographic camera scale, uniform green #00FF00 background, no clipping or missing hair. "
           "Exactly two rows of five cells. Top row: front, right-front 45 (opening faces image right), right profile (opening faces image right, exact 90), right-rear 45, back. "
           "Bottom row: left-rear 45, left profile (opening faces image left, exact 90), left-front 45 (opening faces image left), top, bottom. "
