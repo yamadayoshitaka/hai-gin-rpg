@@ -1,0 +1,44 @@
+name: P539 register selected reference cells
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - 'tools/face-reconstruction/p539_reference_map.json'
+      - 'tools/face-reconstruction/p539_register_reference.py'
+      - '.github/workflows/p539-register-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p539-reference-registration
+  cancel-in-progress: false
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: garan-face-batch-p529
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'Pillow==11.3.0'
+      - run: python tools/face-reconstruction/p539_register_reference.py
+      - name: Persist actual selected reference cells and manifests
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/face-jobs/*/three-sheet-v1/registered-reference-p539 assets/face-jobs/reference-registration-p539.json
+          if ! git diff --cached --quiet; then
+            git commit -m "P539: persist selected reference cells and resolution gate"
+            git push origin HEAD:garan-face-batch-p529
+          fi
+          git rev-parse HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p539-reference-registration-audit
+          path: work/p539/audit.json
+          if-no-files-found: error
+          retention-days: 3
