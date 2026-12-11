@@ -1,0 +1,40 @@
+name: P557 Rebuild current source registration for twelve characters
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p557-reregister.yml'
+      - 'tools/face-reconstruction/p557_reregister.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  register_candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        character: [altea, asshi, commander-female, commander-male, edo, elne, fio, garan, grad, iris, lucia, shion]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'Pillow==11.3.0'
+      - name: Verify and rebuild source candidate registration without geometry
+        env:
+          CHARACTER: ${{ matrix.character }}
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/face-reconstruction/p557_reregister.py
+          python tools/face-reconstruction/p557_reregister.py --character "$CHARACTER" --out work/p557
+          test -s work/p557/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p557-${{ matrix.character }}-candidate-registration
+          path: work/p557/
+          if-no-files-found: warn
+          retention-days: 3
