@@ -253,6 +253,10 @@ jobs:
         # Owner permits deployment despite QA failure; leave the outcome visible.
         continue-on-error: true
         run: node qa/story-chronicle.test.mjs
+      - name: Verify all 1400 active story VOICEVOX clips before publishing
+        env:
+          REQUIRE_ALL_STORY_VOICES: '1'
+        run: node qa/story-panel-voice-assets.test.mjs
       - name: Verify new game core, town save, shops and 200-stage transitions
         if: steps.scope.outputs.studio != 'true'
         id: qa_6
