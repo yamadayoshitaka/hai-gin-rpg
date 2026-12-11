@@ -18,3 +18,9 @@ Hard rules:
 Existing project references: `src/wig-glb-fit-v1.js`, `src/v121-anatomical-hair-cap.js`, `scripts/audit-wig-glb.py`, `docs/wig-cc0-source.md`, `wig-studio.html`.
 
 These instructions are mandatory for future AI-assisted hair/wig tasks but do not imply that automated CI can judge artistic appearance; **visual signoff remains a human decision**.
+
+## Character source sheets / continuation (mandatory)
+
+For face/hair source-sheet tasks, including short continuation requests such as 「次」「続き」「引き継いで」 and character switches, first read the current production branch `garan-face-batch-p529` (or its explicitly designated successor), not merely this default branch. Read `tools/face-reconstruction/SKILL.md`, `IMAGE_TEMPLATE.md`, `P529_CHARACTER_BATCH.md`, `P532_DUAL_REFERENCE.md`, `P533_FREE_SUPERRES.md`, and `templates/three-sheet-v1/manifest.json` under that directory before generating anything. Follow the current 60-slot manifest (bald 16, hair 20, assy 24) for P529-series tasks. Check the actual current inventory/registry and the latest request pack. Read the bundled manuals and record their SHA256; never claim an unread manual or unattached image was used.
+
+Use the actual corresponding Lucia layout reference A and target identity B as image inputs; replace only the person, preserve layout, and produce exactly one requested source-sheet type. Never ask the image generator to make a progress report, explanatory poster or unrelated character. Report candidate/registered/remaining counts separately in text. If references cannot be obtained or attached, report the blocker and do not approve/register the candidate. Keep accepted slots, regenerate only missing/failed ones, preserve original files and verify native resolution, then use P533 for working 4K processing. Do not claim an image candidate is a registered asset or a finished 3D model. No paid API or schedule activation without explicit approval.
