@@ -1,0 +1,39 @@
+name: P530 Five character source registration and intake
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p530-five-character-intake.yml'
+      - 'tools/face-reconstruction/p530_multi_intake.py'
+      - 'assets/face-jobs/priority-five.json'
+  workflow_dispatch:
+    inputs:
+      characters:
+        description: Comma-separated IDs (empty = priority five)
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  registration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHARACTERS: ${{ inputs.characters || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Single invocation inventory and missing input requests
+        run: |
+          python -m py_compile tools/face-reconstruction/p530_multi_intake.py
+          python tools/face-reconstruction/p530_multi_intake.py --characters "$CHARACTERS" --out work/p530
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p530-five-character-registration
+          path: work/p530/
+          retention-days: 14
+          if-no-files-found: error
