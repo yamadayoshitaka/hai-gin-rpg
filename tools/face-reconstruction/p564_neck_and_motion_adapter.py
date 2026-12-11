@@ -52,7 +52,7 @@ next='''    # Same source-backed mapping above and below the jaw. Front face
         valid=ndi.map_coordinates(vv["mask"].astype(np.float32),[iy,ix],order=1,mode="constant",cval=0.,prefilter=False)
         # P516 side cameras use +X for left_profile and -X for
         # right_profile. Their source u follows the existing geometry.
-        facing=np.clip(np.cos(angs+a0),0,1)[None,:]
+        facing=np.clip(np.cos(angs-a0),0,1)[None,:]
         weight=facing**3*valid
         col=np.clip(col+skin_offsets[name],0,1)
         # Outside the facial region, downweight clothing/background/
@@ -98,5 +98,7 @@ s=change(s,'p,zone_gate,zone_report=hair_finish(p,f,mi,materials,hp,H,cfg.get("s
     zone_report={"method":"preserve explicit P564 bundle geometry","geometry_modified":False}
 else:
     p,zone_gate,zone_report=hair_finish(p,f,mi,materials,hp,H,cfg.get("semantic_preserve_regions"))''')
+s=change(s,'bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=0.000002*H)','if not audit.get("temporary_stock_deleted"):bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=0.000002*H)')
+s=change(s,'norm=motion_normals(norm,f)','norm=norm if audit.get("temporary_stock_deleted") else motion_normals(norm,f)')
 save("p527_motion.py",s)
 print("P564_SKIN_AND_MOTION_READY",flush=True)
