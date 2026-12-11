@@ -1,5 +1,5 @@
-"""P552 common image-driven initial head stock, running inside Blender.
-P552 fixed-source silhouette regression with minimal isosurface recovery. No fixed Lucia anatomy, no donor GLB,
+"""P553 common image-driven initial head stock, running inside Blender.
+P553 tenfold dense measurement and local surface refinement. No fixed Lucia anatomy, no donor GLB,
 no character-specific profile. Independent face surface patches are preliminary,
 not complete eye/ear/oral anatomy. Orthographic calibration is estimated.
 """
@@ -38,6 +38,43 @@ def load_view(n):
     x0,y0,x1,y1=b;assert x1>x0 and y1>y0
     h=y1-y0;mid=(x0+x1)/2
     return a,b,h,mid
+# P553 dense measurement: ten times the former 2560 intervals. Preserve
+# subpixel coordinates; do not round repeated samples back to integer rows.
+# The 4K pixel mask remains the observation, extra samples are interpolation.
+DENSE_N=25601
+dense_report={};dense_rows={}
+review=Image.new("RGB",(3*320,8*344),(28,32,38));draw=ImageDraw.Draw(review)
+for j,n in enumerate((*angles,"top","bottom")):
+    im,b,h,mid=load_view(n);x0,y0,x1,y1=b
+    mask=im[:,:,3]>=128
+    native_y=np.flatnonzero(mask.any(1))
+    sub=mask[native_y]
+    left=np.argmax(sub,axis=1).astype(float)-.5
+    right=(mask.shape[1]-1-np.argmax(sub[:,::-1],axis=1)).astype(float)+.5
+    yy=np.linspace(y0,y1,DENSE_N)
+    ll=np.interp(yy,native_y,left);rr=np.interp(yy,native_y,right)
+    dense_rows[n]={"source_working_sha256":Q["bald/"+n]["working_png_sha256"],"samples":DENSE_N,"coordinate_system":"4K subpixel row, left and right outer edge","rows":np.round(np.column_stack((yy,ll,rr)),6).tolist()}
+    # Independent rasterization of the measured envelope, not a copy of
+    # the alpha mask. Interior holes and disconnected intervals are exposed.
+    ry=np.arange(mask.shape[0]);xl=np.interp(ry,yy,ll);xr=np.interp(ry,yy,rr)
+    xx=np.arange(mask.shape[1])[None,:]
+    reconstructed=(xx>=xl[:,None])&(xx<=xr[:,None])&(ry[:,None]>=y0)&(ry[:,None]<=y1)
+    inter=int((mask&reconstructed).sum());union=int((mask|reconstructed).sum())
+    dense_report[n]={"sample_count":DENSE_N,"previous_samples":2561,"interval_multiplier":10,"row_pitch_px":float((y1-y0)/(DENSE_N-1)),"observed_pixel_rows":int(len(native_y)),"envelope_iou_4k":inter/max(1,union),"missing_pixels":int((mask&~reconstructed).sum()),"extra_pixels":int((reconstructed&~mask).sum()),"subpixel_interpolation":True,"independent_semantic_ground_truth":False}
+    error=np.zeros((*mask.shape,3),np.uint8)+30
+    error[mask&reconstructed]=[88,190,125];error[mask&~reconstructed]=[235,75,75];error[reconstructed&~mask]=[70,155,235]
+    for k,(pic,label) in enumerate(((Image.fromarray(im),"4K source"),(Image.fromarray(reconstructed.astype(np.uint8)*255).convert("RGB"),"dense measurement redraw"),(Image.fromarray(error),"IoU %.2f%%"%(100*inter/max(1,union))))):
+        pic.thumbnail((314,314));y=j*344
+        if pic.mode=="RGBA":review.paste(pic,(k*320+(320-pic.width)//2,y+24),pic)
+        else:review.paste(pic,(k*320+(320-pic.width)//2,y+24))
+        draw.text((k*320+4,y+5),n+" | "+label,fill="white")
+    print("P553_DENSE_MEASURE",C,n,json.dumps(dense_report[n]),flush=True)
+    del im,mask,sub,reconstructed,error,xx;gc.collect()
+dump(O/"dense_measurement_audit.json",{"character":C,"views":dense_report,"samples_per_view":DENSE_N,"interval_multiplier":10,"source_resolution":"4K working masks, no additional observed detail","meaning":"outer envelope redraw against 4K alpha; not semantic landmark or 3D quality"})
+dump(O/"dense_measurement_rows.json",{"character":C,"views":dense_rows})
+del dense_rows
+review.save(O/"P553_dense_measurement_comparison.jpg",quality=94)
+
 # Normalize by measured crown-to-neck height, preserve each original aspect.
 # Estimate centering from opposing silhouettes. No person-specific offsets.
 # Relative view scale and orientation remain diagnostic, not calibrated fact.
@@ -52,7 +89,7 @@ step=.006
 ax=[np.arange(-half,half+step,step,dtype=np.float32),np.arange(-half,half+step,step,dtype=np.float32),np.arange(-1.035,.036,step,dtype=np.float32)]
 X,Y,Z=np.ix_(*ax);shape=tuple(map(len,ax))
 assert np.prod(shape)<36_000_000,shape
-# P552: preserve the original fixed camera/source masks. Compare candidate
+# P553: preserve the original fixed camera/source masks. Compare candidate
 # solids against ALL six independent source silhouettes at common scale.
 # Unlike simply relaxing the final quality gate, optimize the actual stock.
 # Negative signed-distance slack lets inconsistent projections negotiate a
@@ -72,7 +109,7 @@ for i,(n,a) in enumerate(angles.items()):
         px,py=np.broadcast_arrays(xx,yy)
         q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
         constraints[i,:,:,sl]=np.clip(q,-.10,.10).astype(np.float16)
-    print("P552_CONSTRAINT",C,n,flush=True)
+    print("P553_CONSTRAINT",C,n,flush=True)
     del im,mask,sdf,q;gc.collect()
 # Low-resolution search uses the same coordinate system and fixed 4K masks.
 # Native 4K evidence is retained; candidate search uses a coarse voxel grid.
@@ -142,7 +179,7 @@ def objective(slack):
     if obj>best["objective"]+1e-7:
         best={"slack":list(map(float,slack)),"scores":v,"objective":obj}
         history.append({"iteration":evaluations,**best})
-        print("P552_REGRESSION",C,evaluations,json.dumps(best),flush=True)
+        print("P553_REGRESSION",C,evaluations,json.dumps(best),flush=True)
     return -obj
 # Start with uniform offsets, then bounded deterministic coordinate descent.
 # Common algorithm, not a hard-coded set of offsets for a named person.
@@ -183,9 +220,9 @@ for gain in (.5,.75,1.,1.25):
     del candidate
 regression={"character":C,"method":"fixed-camera source SDF boundary regression; full-resolution voxel projection validation","source_masks_unchanged":True,"coarse_evaluations":evaluations,"baseline":before,"baseline_mean":float(np.mean(list(before.values()))),"selected":selected,"selected_mean":float(np.mean(list(selected["scores"].values()))),"baseline_min":min(before.values()),"selected_min":min(selected["scores"].values()),"full_resolution_trials":full_trials,"coarse_history":history,"quality_target_each_direction":.95,"target_reached_voxel":min(selected["scores"].values())>=.95,"added_voxels":int(np.count_nonzero((field>0)&~baseline_solid)),"removed_voxels":int(np.count_nonzero((field<=0)&baseline_solid)),"grid_pitch":step,"releaseApproved":False}
 dump(O/"regression_audit.json",regression)
-print("P552_SELECTED",json.dumps({k:regression[k] for k in ("character","baseline_mean","selected_mean","baseline_min","selected_min","coarse_evaluations","selected")}),flush=True)
+print("P553_SELECTED",json.dumps({k:regression[k] for k in ("character","baseline_mean","selected_mean","baseline_min","selected_min","coarse_evaluations","selected")}),flush=True)
 del constraints,P,baseline,baseline_solid;gc.collect()
-# P552: topology recovery at the isosurface, preserving the measured field.
+# P553: topology recovery at the isosurface, preserving the measured field.
 # Near grid vertices even a valid marching-cubes triangle can have microscopic
 # area. Try the smallest signed-field level adjustment first; never accept
 # a degenerate face or nonmanifold topology. The source data stay unchanged.
@@ -213,7 +250,7 @@ for level in levels:
         bmesh.ops.reverse_faces(bm,faces=list(bm.faces));volume=-volume
     trial={"iso_level":level,"nonmanifold_edges":boundary,"nonmanifold_vertices":bad_vertices,"degenerate_faces":degenerate,"signed_volume":volume,"vertices":len(bm.verts),"faces":len(bm.faces)}
     trials.append(trial)
-    print("P552_TOPOLOGY_TRIAL",C,json.dumps(trial),flush=True)
+    print("P553_TOPOLOGY_TRIAL",C,json.dumps(trial),flush=True)
     if not (boundary or bad_vertices or degenerate) and volume>0:
         chosen=trial
         bm.to_mesh(me);bm.free();me.update()
@@ -223,11 +260,97 @@ for level in levels:
 topology={"character":C,"method":"Lewiner marching cubes with minimal signed-field level recovery","trials":trials,"chosen":chosen,"grid_pitch":step,"quality_pass":False,"releaseApproved":False}
 if chosen is not None:topology.update(chosen)
 dump(O/"topology_audit.json",topology)
-print("P552_TOPOLOGY",json.dumps(topology),flush=True)
+print("P553_TOPOLOGY",json.dumps(topology),flush=True)
 assert chosen is not None,("no valid topology candidate",trials)
 p=np.asarray([tuple(v.co) for v in me.vertices],np.float32)
 faces=np.asarray([tuple(f.vertices) for f in me.polygons],np.int32)
 norm=np.asarray([tuple(v.normal) for v in me.vertices],np.float32)
+
+# P553 boundary refinement: sample original 4K SDF in 3D at 0.0006
+# intervals along each actual mesh normal, without allocating a 1000x
+# larger dense volume. Keep the P553 coarse mesh connectivity.
+fine_pitch=step/10
+offsets=np.arange(-10,11,dtype=np.float32)*fine_pitch
+base_p=p.copy();base_norm=norm.copy()
+probes=base_p[:,None,:]+base_norm[:,None,:]*offsets[None,:,None]
+residual=np.full(probes.shape[:2],1.,np.float32)
+for i,(n,a) in enumerate(angles.items()):
+    im,b,h,mid=load_view(n);x0,y0,x1,y1=b
+    mask=np.pad(im[y0:y1+1,x0:x1+1,3]>=128,4,constant_values=False)
+    sdf=(ndi.distance_transform_edt(mask)-ndi.distance_transform_edt(~mask)).astype(np.float32)/h
+    u=probes[:,:,0]*math.cos(a)+probes[:,:,1]*math.sin(a)
+    px=u*h+(x1-x0)/2+4;py=-probes[:,:,2]*h+4
+    q=ndi.map_coordinates(sdf,[py,px],order=1,mode="constant",cval=-.10,prefilter=False)
+    np.minimum(residual,q+float(regression["selected"]["slack"][i])-float(chosen["iso_level"]),out=residual)
+    del im,mask,sdf,u,px,py,q;gc.collect()
+del probes
+# Choose closest sign crossing; missing crossing is not invented.
+cross=(residual[:,:-1]>0)!=(residual[:,1:]>0)
+t=np.clip(residual[:,:-1]/np.where(np.abs(residual[:,:-1]-residual[:,1:])>1e-10,residual[:,:-1]-residual[:,1:],1.),0,1)
+roots=offsets[:-1][None,:]+fine_pitch*t
+cost=np.where(cross,np.abs(roots),np.inf)
+idx=np.argmin(cost,axis=1);row=np.arange(len(p))
+shift=np.where(np.any(cross,axis=1),roots[row,idx],0.)
+del residual,cross,t,roots,cost,idx
+# Smooth only the scalar displacement along the original normals, preserving
+# the topology and avoiding sharp pointwise changes at inconsistent views.
+edges=np.unique(np.sort(np.concatenate((faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]])),axis=1),axis=0)
+ii=np.concatenate((edges[:,0],edges[:,1]));jj=np.concatenate((edges[:,1],edges[:,0]))
+degree=np.maximum(1,np.bincount(ii,minlength=len(p)))
+for _ in range(3):
+    shift=.6*shift+.4*np.bincount(ii,weights=shift[jj],minlength=len(p))/degree
+shift=np.clip(shift,-step,step)
+# Score actual BVH geometry on unchanged camera/reference coordinates.
+# The separate 4K measurement redraw above tests the 2D measurement itself.
+RW=192;rspan=max(1.12,2*half+step);rg=np.linspace(-rspan/2,rspan/2,RW)
+refm={}
+for n,a in angles.items():
+    im,b,h,mid=load_view(n);x0,y0,x1,y1=b
+    xx,yy=np.meshgrid(rg,rg[::-1])
+    refm[n]=ndi.map_coordinates(im[:,:,3],[y0-(yy-.5)*h,xx*h+mid],order=0,mode="constant",cval=0,prefilter=False)>=128
+    del im
+def mesh_scores(verts):
+    t=BVHTree.FromPolygons([Vector(v) for v in verts],faces.tolist(),all_triangles=True)
+    out={}
+    for n,a in angles.items():
+        d=np.array([math.sin(a),-math.cos(a),0.]);right=np.array([math.cos(a),math.sin(a),0.]);up=np.array([0.,0.,1.]);center=np.array([0.,0.,-.5])+d*3
+        pred=np.zeros((RW,RW),bool);dv=Vector(-d)
+        for iy,yy in enumerate(rg[::-1]):
+            for ix,xx in enumerate(rg):
+                q,_,_,_=t.ray_cast(Vector(center+right*xx+up*yy),dv,6)
+                pred[iy,ix]=q is not None
+        ref=refm[n];out[n]=float((pred&ref).sum()/max(1,(pred|ref).sum()))
+    return out
+before_mesh=mesh_scores(base_p);chosen_mesh=before_mesh;gain_best=0.;p=base_p
+def fnorm(v):
+    return np.cross(v[faces[:,1]]-v[faces[:,0]],v[faces[:,2]]-v[faces[:,0]])
+original_norm=fnorm(base_p);fine_trials=[]
+for gain in (.25,.5,1.):
+    candidate=(base_p+base_norm*shift[:,None]*gain).astype(np.float32)
+    nn=fnorm(candidate)
+    # Reject local flips and microscopic triangles; do not relax P553 QA.
+    bad=int(np.count_nonzero((np.linalg.norm(nn,axis=1)<=2e-14)|(np.sum(nn*original_norm,axis=1)<=0)))
+    if bad:
+        fine_trials.append({"gain":gain,"rejected_face_count":bad});continue
+    vals=mesh_scores(candidate)
+    fine_trials.append({"gain":gain,"scores":vals,"objective":score(vals)})
+    if score(vals)>score(chosen_mesh)+1e-7 and min(vals.values())>=min(before_mesh.values())-.002:
+        p=candidate;chosen_mesh=vals;gain_best=gain
+# Preserve a valid coarse mesh if fine sampling does not improve the match.
+me.vertices.foreach_set("co",p.ravel());me.update()
+bm=bmesh.new();bm.from_mesh(me)
+boundary2=sum(not e.is_manifold for e in bm.edges)
+bad2=sum(not v.is_manifold for v in bm.verts)
+deg2=sum(f.calc_area()<=1e-14 for f in bm.faces)
+vol2=float(bm.calc_volume(signed=True))
+bm.free()
+assert not(boundary2 or bad2 or deg2) and vol2>0,("fine stock topology",boundary2,bad2,deg2,vol2)
+norm=np.asarray([tuple(v.normal) for v in me.vertices],np.float32)
+fine_audit={"character":C,"coarse_grid_pitch":step,"boundary_probe_pitch":fine_pitch,"probe_interval_multiplier":10,"probe_samples_per_vertex":len(offsets),"vertices":len(p),"coarse_mesh_scores":before_mesh,"fine_mesh_scores":chosen_mesh,"selected_gain":gain_best,"trials":fine_trials,"max_actual_displacement":float(np.linalg.norm(p-base_p,axis=1).max()),"nonmanifold_edges":boundary2,"nonmanifold_vertices":bad2,"degenerate_faces":deg2,"signed_volume":vol2,"source_masks_unchanged":True,"full_volume_grid_10x":False,"quality_pass":False,"releaseApproved":False}
+dump(O/"fine_boundary_audit.json",fine_audit)
+print("P553_FINE_BOUNDARY",json.dumps(fine_audit),flush=True)
+del base_p,base_norm,original_norm,edges,ii,jj,degree,shift;gc.collect()
+
 # Cylindrical texture from actual multiview projections, not a skin color preset.
 # Solve radius against the current stock at each atlas point. Unobserved inner
 # anatomy is not synthesized. Color agreement is reviewed, not certified.
@@ -277,7 +400,7 @@ del acc,ws
 near=ndi.distance_transform_edt(~known,return_distances=False,return_indices=True)
 tex[~known]=tex[near[0][~known],near[1][~known]]
 coverage=float(known.mean());del near,known
-texpath=O/"P552_skin_atlas.png";Image.fromarray(tex).save(texpath)
+texpath=O/"P553_skin_atlas.png";Image.fromarray(tex).save(texpath)
 mat=bpy.data.materials.new("Common_source_skin_UV");mat.use_nodes=True
 nodes=mat.node_tree.nodes;bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.58
 node=nodes.new("ShaderNodeTexImage");node.image=bpy.data.images.load(str(texpath.resolve()));node.image.pack()
@@ -315,8 +438,8 @@ for j,name in enumerate(("skin_stock","nose_surface","lip_surface","eye_region_L
     if not len(ff):
         part_stats[name]={"faces":0,"status":"not_detected_on_stock"};continue
     ids=np.unique(ff);lookup=np.full(len(p),-1,np.int32);lookup[ids]=np.arange(len(ids))
-    mesh=bpy.data.meshes.new("P552_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
-    ob=bpy.data.objects.new("P552_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
+    mesh=bpy.data.meshes.new("P553_"+name);mesh.from_pydata(p[ids].tolist(),[],lookup[ff].tolist());mesh.update()
+    ob=bpy.data.objects.new("P553_"+name,mesh);bpy.context.collection.objects.link(ob);mesh.materials.append(mat)
     layer=mesh.uv_layers.new(name="UVMap");loop=np.empty((len(mesh.loops),2),np.float32)
     for face in mesh.polygons:
         face.use_smooth=True;q=uv[ids[np.asarray(face.vertices)]].copy()
@@ -366,8 +489,8 @@ for j,(n,a) in enumerate(list(angles.items())+[("top",0),("bottom",0)]):
     y=j*(W+24);scores[n]=score
     for k,(pic,label) in enumerate([(src,n+" source"),(clay,"stock / "+("uncalibrated" if score is None else "IoU %.1f%%"%(score*100))),(img,"source UV preview"),(error,"red missing / blue extra" if score is not None else "uncalibrated")]):
         panel.paste(pic,(k*W,y+24));dr.text((k*W+5,y+5),label,fill="white")
-    print("P552_COMPARISON",C,n,score,flush=True)
-panel.save(O/"P552_head_comparison.jpg",quality=94)
+    print("P553_COMPARISON",C,n,score,flush=True)
+panel.save(O/"P553_head_comparison.jpg",quality=94)
 # Export and save actual Blender scene. Do not claim release or completed anatomy.
 bpy.ops.object.select_all(action="DESELECT")
 for ob in objects:ob.select_set(True)
@@ -375,7 +498,7 @@ bpy.context.view_layer.objects.active=objects[0]
 out=O/(C+"_P550_head_stock_REVIEW.glb")
 bpy.ops.export_scene.gltf(filepath=str(out.resolve()),export_format="GLB",use_selection=True,export_animations=False)
 bpy.ops.wm.save_as_mainfile(filepath=str((O/(C+"_P550_head_stock.blend")).resolve()),compress=True)
-report={"character":C,"revision":"P552","status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"regression":regression,"six_direction_target_pass":all(v>=.95 for v in scores.values() if v is not None),"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
+report={"character":C,"revision":"P553","status":"STOCK_EXPORTED","source_scope":S["source_scope"],"identity_sha256":M["identity_reference_sha256"],"geometry_started":True,"old_mesh_used":False,"manual_character_profile_used":False,"source_4k_verified":sorted(required),"source_front_landmark_repeatability":front["face"]["median_repeatability_normalized"],"camera_registration":"independent crown-to-neck normalized silhouettes; approximate","vertical_views":"review only; scale not calibrated","grid_pitch":step,"grid_shape":shape,"raw_stock_voxels":raw_count,"disconnected_voxels_removed":removed,"combined_stock_nonmanifold_edges":boundary,"topology":topology,"regression":regression,"dense_measurement":dense_report,"fine_boundary":fine_audit,"six_direction_target_pass":all(v>=.95 for v in scores.values() if v is not None),"vertices":len(p),"faces":len(faces),"part_stats":part_stats,"source_contours":contours,"source_iou":scores,"mean_iou":float(np.mean([v for v in scores.values() if v is not None])),"texture_atlas":[TW,TH],"texture_projected_fraction":coverage,"texture_unobserved_fill":"nearest measured color; inferred","source_comparison":"BVH actual mesh diagnostic, not beauty render","ears":"not isolated; unresolved anatomical trace","eyes":"surface regions only; no independent eyeball","oral":"lip surface only; no cavity/teeth","hair_attached":False,"expression_morphs":False,"quality_pass":False,"releaseApproved":False,"glb_sha256":sha(out),"glb_bytes":out.stat().st_size}
 dump(O/"audit.json",report);dump(O/"status.json",report)
 # Re-import generated GLB in a clean Blender scene and verify mesh/material/UV.
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -385,4 +508,4 @@ assert len(obs)==len(objects) and all(len(o.data.vertices)>0 and len(o.data.uv_l
 assert all(math.isfinite(co) for o in obs for v in o.data.vertices for co in v.co)
 report.update(status="STOCK_REIMPORTED_REVIEW_ONLY",glb_reimport_meshes=len(obs),blender_version=bpy.app.version_string)
 dump(O/"audit.json",report);dump(O/"status.json",report)
-print("P552_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
+print("P553_COMPLETE",json.dumps({k:report[k] for k in ("character","status","mean_iou","glb_bytes","glb_reimport_meshes","quality_pass","releaseApproved")}),flush=True)
