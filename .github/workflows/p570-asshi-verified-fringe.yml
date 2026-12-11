@@ -1,0 +1,161 @@
+name: P570 Asshi verified fringe lock correction
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p570-asshi-verified-fringe.yml'
+      - 'tools/face-reconstruction/p570_verified_fringe_adapter.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CHARACTER: asshi
+  HEAD_GLB_NAME: P516_head_assy.glb
+  HEAD_RUN: ${{ github.run_id }}
+  OPENBLAS_NUM_THREADS: '2'
+  OMP_NUM_THREADS: '4'
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup free image and measurement tools
+        run: python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - uses: actions/cache@v4
+        with:
+          path: work/p499-model
+          key: p499-fsrcnn-x4-64b4911c7ae590af775327722aa06347961225d4
+      - name: Verify original FSRCNN model
+        run: |
+          set -euo pipefail
+          mkdir -p work/p499-model work/p562-private work/p562-export
+          base=https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d
+          test -s work/p499-model/FSRCNN_x4.pb || curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
+          test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Validate existing consumer adapters
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/face-reconstruction/p562_source_adapter.py tools/face-reconstruction/p562_consumer_adapter.py
+          python tools/face-reconstruction/p562_consumer_adapter.py
+          python tools/face-reconstruction/p563_fringe_jaw_adapter.py
+          python tools/face-reconstruction/p564_neck_and_motion_adapter.py
+          python tools/face-reconstruction/p565_bundle_coverage_adapter.py
+          python tools/face-reconstruction/p566_exact_gap_adapter.py
+          python tools/face-reconstruction/p567_fringe_gap_adapter.py
+          python tools/face-reconstruction/p568_texture_root_adapter.py
+          python tools/face-reconstruction/p569_texture_density_adapter.py
+          python tools/face-reconstruction/p570_verified_fringe_adapter.py
+          python -m py_compile tools/face-reconstruction/p564_hair_bundles.py
+          python -m py_compile tools/face-reconstruction/p562_source_adapter.py tools/face-reconstruction/p562_head.py tools/face-reconstruction/p562_hair.py tools/face-reconstruction/p528_hair_assy.py
+      - name: Register all source views, facial parts, hair and expressions
+        run: |
+          set -euo pipefail
+          mkdir -p work/p562-private
+          if ! python tools/face-reconstruction/p562_source_adapter.py --character "$CHARACTER" --model work/p499-model/FSRCNN_x4.pb --out work/p562-private > work/p562-private/registration.log 2>&1; then
+            echo "::error::P562 registration failed; see status"
+            exit 1
+          fi
+          test -s work/p562-private/geometry_profile.json
+          test -s work/p562-private/registration_audit.json
+          echo "P529_PROFILE=$PWD/work/p562-private/geometry_profile.json" >> "$GITHUB_ENV"
+          echo "P562 source registration and P506 4K measurement complete"
+      - uses: ./.github/actions/setup-blender
+      - name: Reconstruct head, independent eyes, nose, lips and ears
+        run: |
+          set -euo pipefail
+          mkdir -p work/p516 work/p529 work/p527-head work/p528-head work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p562_head.py > work/p562-private/head.log 2>&1
+          test -s work/p516/P516_head_assy.glb
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path("work/p562-private/geometry_profile.json").read_text())
+          b=Path("work/p516/P516_head_assy.glb").read_bytes()
+          assert b[:4]==b"glTF"
+          Path("work/p529/head_provenance.json").write_text(json.dumps({"character":p["character"],"identity_sha256":p["identity_sha256"],"head_sha256":hashlib.sha256(b).hexdigest()}))
+          PY
+          cp work/p516/P516_head_assy.glb work/p527-head/
+          cp work/p516/P516_head_assy.glb work/p528-head/
+          echo "P562 head rebuilt"
+      - name: Project source texture to scalp, plant roots, trace ribbons, remove guide and rig
+        run: |
+          set -euo pipefail
+          for script in p562_hair p564_hair_bundles p527_motion; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" > "work/p562-private/$script.log" 2>&1
+          done
+          test -s work/p527/P527_hair_motion.glb
+          mkdir -p work/p528-hair
+          cp work/p527/P527_hair_motion.glb work/p528-hair/
+          echo "P562 hair carved and rigged"
+      - name: Expression, vowel morphs, quality inspection and final assembly
+        run: |
+          set -euo pipefail
+          for script in p562_face p528_final_qc p528_hair_assy; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" > "work/p562-private/$script.log" 2>&1
+          done
+          test -s work/p528/asshi_P528_head_hair_motion.glb
+          echo "P562 full review GLB exported"
+      - name: Verify and collect direct GLB review output
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p work/p562-export
+          python - <<'PY'
+          import json,struct,shutil,hashlib
+          from pathlib import Path
+          root=Path("work")
+          stages={"registration":root/"p562-private/registration_audit.json","head":root/"p516/P516_head_assy.glb","hair":root/"p527/P527_hair_motion.glb","face_motion":root/"p528/P528_full_face_motion.glb","final_assembly":root/"p528/asshi_P528_head_hair_motion.glb"}
+          result={"character":"asshi","revision":"P570","review_only":True,"releaseApproved":False,"speech_sync_verified":False,"stages":{k:v.is_file() for k,v in stages.items()}}
+          p=stages["final_assembly"]
+          if p.is_file():
+              with p.open("rb") as f:
+                  magic,ver,length=struct.unpack("<4sII",f.read(12))
+                  assert magic==b"glTF" and ver==2 and length==p.stat().st_size
+                  n,tag=struct.unpack("<I4s",f.read(8));g=json.loads(f.read(n))
+              result["glb_bytes"]=p.stat().st_size
+              result["glb_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+              shutil.copyfile(p,root/"p562-export/asshi_P570_head_hair_motion.glb")
+              result["morph_count"]=len({t for m in g.get("meshes",[]) for t in m.get("extras",{}).get("targetNames",[])})
+              result["skins"]=len(g.get("skins",[]))
+          planting=root/"p527/P568_texture_planting.json"
+          if planting.is_file():result["texture_planting"]=json.loads(planting.read_text())
+          verified=root/"p527/P570_verified_locks.json"
+          if verified.is_file():result["verified_locks"]=json.loads(verified.read_text())
+          coverage=root/"p527/P565_scalp_coverage.json"
+          if coverage.is_file():result["scalp_coverage"]=json.loads(coverage.read_text())
+          final_coverage=root/"p528/P565_final_scalp_coverage.json"
+          if final_coverage.is_file():result["final_scalp_coverage"]=json.loads(final_coverage.read_text())
+          uv=root/"p516/P565_uv_seam.json"
+          if uv.is_file():result["uv_seam"]=json.loads(uv.read_text())
+          bundle=root/"p527/P564_bundle_audit.json"
+          if bundle.is_file():
+              ba=json.loads(bundle.read_text());result["hair_bundles"]={k:ba[k] for k in ("bundle_count","source_flow_supported_fraction","scaffold_deleted","scaffold_exported","baseline_points")}
+          skin=root/"p516/P564_skin_continuity.json"
+          if skin.is_file():result["skin_continuity"]=json.loads(skin.read_text())
+          eye=root/"p528/P563_eye_visibility_audit.json"
+          if eye.is_file():result["eye_visibility"]=json.loads(eye.read_text())
+          jaw=root/"p516/P563_jaw_audit.json"
+          if jaw.is_file():
+              ja=json.loads(jaw.read_text());result["jaw_correction"]={"source_points":ja["front_jawline_points"],"removed_voxels":ja["removed_anterior_voxels"],"anatomical_prior_used":ja["prior_used"]}
+          fringe=root/"p527/P563_fringe_audit.json"
+          if fringe.is_file():result["fringe_correction"]={"removed_voxels":json.loads(fringe.read_text())["removed_voxels"]}
+          qc=root/"p528/P528_final_quality_audit.json"
+          if qc.is_file():result["quality_checks"]=json.loads(qc.read_text()).get("checks",{})
+          (root/"p562-export/summary.json").write_text(json.dumps(result,indent=2))
+          print("P570_RESULT",json.dumps(result))
+          PY
+          if test -f work/p562-export/asshi_P570_head_hair_motion.glb; then
+            python -c 'import json; d=json.load(open("work/p562-export/summary.json")); assert d.get("eye_visibility",{}).get("pass",False), "Eye visibility failed: GLB retained for review"; assert d.get("final_scalp_coverage",{}).get("pass",False), "Unresolved scalp coverage: GLB retained for review"'
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p570-asshi-direct-glb-review
+          path: work/p562-export/
+          if-no-files-found: error
+          retention-days: 1
