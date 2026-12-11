@@ -1,0 +1,158 @@
+name: P562 Asshi full source-to-GLB reconstruction
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p562-asshi-full-reconstruction.yml'
+      - 'tools/face-reconstruction/p562_source_adapter.py'
+      - 'tools/face-reconstruction/p562_consumer_adapter.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CHARACTER: asshi
+  HEAD_GLB_NAME: P516_head_assy.glb
+  HEAD_RUN: ${{ github.run_id }}
+  OPENBLAS_NUM_THREADS: '2'
+  OMP_NUM_THREADS: '4'
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup free image and measurement tools
+        run: python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - uses: actions/cache@v4
+        with:
+          path: work/p499-model
+          key: p499-fsrcnn-x4-64b4911c7ae590af775327722aa06347961225d4
+      - name: Verify original FSRCNN model
+        run: |
+          set -euo pipefail
+          mkdir -p work/p499-model work/p562-private work/p562-export
+          base=https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d
+          test -s work/p499-model/FSRCNN_x4.pb || curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
+          test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Validate existing consumer adapters
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/face-reconstruction/p562_source_adapter.py tools/face-reconstruction/p562_consumer_adapter.py
+          python tools/face-reconstruction/p562_consumer_adapter.py
+      - name: Register all source views, facial parts, hair and expressions
+        run: |
+          set -euo pipefail
+          mkdir -p work/p562-private
+          if ! python tools/face-reconstruction/p562_source_adapter.py --character "$CHARACTER" --model work/p499-model/FSRCNN_x4.pb --out work/p562-private > work/p562-private/registration.log 2>&1; then
+            echo "::error::P562 registration failed; encrypted diagnostic retained"
+            exit 1
+          fi
+          test -s work/p562-private/geometry_profile.json
+          test -s work/p562-private/registration_audit.json
+          echo "P529_PROFILE=$PWD/work/p562-private/geometry_profile.json" >> "$GITHUB_ENV"
+          echo "P562 source registration and P506 4K measurement complete"
+      - uses: ./.github/actions/setup-blender
+      - name: Reconstruct head, independent eyes, nose, lips and ears
+        run: |
+          set -euo pipefail
+          mkdir -p work/p516 work/p529 work/p527-head work/p528-head work/blender-extra
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p562_head.py > work/p562-private/head.log 2>&1
+          test -s work/p516/P516_head_assy.glb
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path("work/p562-private/geometry_profile.json").read_text())
+          b=Path("work/p516/P516_head_assy.glb").read_bytes()
+          assert b[:4]==b"glTF"
+          Path("work/p529/head_provenance.json").write_text(json.dumps({"character":p["character"],"identity_sha256":p["identity_sha256"],"head_sha256":hashlib.sha256(b).hexdigest()}))
+          PY
+          cp work/p516/P516_head_assy.glb work/p527-head/
+          cp work/p516/P516_head_assy.glb work/p528-head/
+          echo "P562 head rebuilt"
+      - name: Carve actual source hair and create hair sway
+        run: |
+          set -euo pipefail
+          for script in p562_hair p527_motion; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" > "work/p562-private/$script.log" 2>&1
+          done
+          test -s work/p527/P527_hair_motion.glb
+          mkdir -p work/p528-hair
+          cp work/p527/P527_hair_motion.glb work/p528-hair/
+          echo "P562 hair carved and rigged"
+      - name: Expression, vowel morphs, quality inspection and final assembly
+        run: |
+          set -euo pipefail
+          for script in p562_face p528_final_qc p528_hair_assy; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" > "work/p562-private/$script.log" 2>&1
+          done
+          test -s work/p528/asshi_P528_head_hair_motion.glb
+          echo "P562 full review GLB exported"
+      - name: Preserve private review and failure diagnostics encrypted
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p work/p562-private work/p562-export
+          cat > work/p562-private/public-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEKTCCApGgAwIBAgIURWWxUPM/CgM2XEJmANAV0b4POnIwDQYJKoZIhvcNAQEL
+          BQAwJDEiMCAGA1UEAwwZQXNzaGkgUDU2MiBwcml2YXRlIHJldmlldzAeFw0yNjEy
+          MTExMjI5MThaFw0yNzAzMTExMjI5MThaMCQxIjAgBgNVBAMMGUFzc2hpIFA1NjIg
+          cHJpdmF0ZSByZXZpZXcwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCI
+          6i/nbMxyET61O2AAtfxYJC3kAcjRkfYRFPNsymB/nhtiGFZpGRjJ+Q4V6ZnEfWB2
+          hpcPTCjWcLGMmtLiaboeAQxxe0SiaS7k7/vuMLIah4F3jP898yLa4EAjS9V20zoX
+          sFMF7ukD5nrXMITNXEg1JrSsk2VsUkkJz758c6LA9Un1LARu7mjy53dH3dU4kdmp
+          W+G0mxhA5IXuwLR1k6A3OOrK9BfA0t0TIwi4b9cNmEbnjHvRMrY3gYS9jPKIbOHj
+          CYKsOrKM5eU+nFGOUylFm5ytKfUUGvx68NCpgKV1S1K7tMIdQReOCyeCMTqwj0rY
+          j7eYI1De2YAkjkHReV4E9MPvgbE2YmYR5uVfCVW7svTGhP5T9Hbt301ZpMKlo007
+          vQYQskB/ZLRlZOByI+YsWyA/pggj/oT4cQlkXYzkq9uKoW6XGC4wgekPYJpAq7C/
+          3EpZeG7zOexJFBeEmXddM5kcuWhJDTWamdksQJGWANS/Ei+9Ut/VJksuBYumWj0C
+          AwEAAaNTMFEwHQYDVR0OBBYEFBqSedQfyUHFoH2wnjzACPNMz1q2MB8GA1UdIwQY
+          MBaAFBqSedQfyUHFoH2wnjzACPNMz1q2MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggGBAAlfGC+KWIAlC3YmkY6A0gctO7NJ8/doAfWaeVwsWpzxTG9U
+          08pEo/obBPtrmQLb3pKAmtYpyDDQDgNAf2ETh6QOa4Nd1nEM5z6YjE6MMZaQyNIN
+          0kYwR+XxmrlsxXTy7agjbu3w6iDIEU/73oudFOIBpSx91Qsn6csXhUDb1L7nfued
+          P7Oy8tr0iKeH/VuD9ZSdgCnOVCGjoUvuMnN3TqlxcYHm6GLnFxCVKLLVgMKFvNCf
+          akpEvgFbcd7kp6lADuj+Yl4jkyz7R9s0y3W8HDgC+dPChmKfkKrNz/rS3bDUksmI
+          hqc8zcM3RyCtnXxjFkkuRo+LuJFIm8U9eGySJxRlDwYocZ0kZsgmiZKOKnDSnJlf
+          0TVMTtijQbLTPi1rW0/cvjUMgJz1Tz7ZL4prUjp86QpczWNSDQlsDAi5u+1mT0fR
+          F0JNnuVXgJsorIzW9FV9Ax7XkWTfK2oi0uWml8QaxzRNtmhSFbNJ5e9UQQWm6T47
+          n/uirDYhiEgrKw/abw==
+          -----END CERTIFICATE-----
+          CERT
+          python - <<'PY'
+          import json,struct,zipfile
+          from pathlib import Path
+          root=Path("work")
+          stages={"registration":root/"p562-private/registration_audit.json","head":root/"p516/P516_head_assy.glb","hair":root/"p527/P527_hair_motion.glb","face_motion":root/"p528/P528_full_face_motion.glb","final_assembly":root/"p528/asshi_P528_head_hair_motion.glb"}
+          result={"character":"asshi","revision":"P562","review_only":True,"releaseApproved":False,"speech_sync_verified":False,"stages":{k:v.is_file() for k,v in stages.items()}}
+          p=stages["final_assembly"]
+          if p.is_file():
+              with p.open("rb") as f:
+                  magic,ver,length=struct.unpack("<4sII",f.read(12))
+                  assert magic==b"glTF" and ver==2 and length==p.stat().st_size
+                  n,tag=struct.unpack("<I4s",f.read(8));g=json.loads(f.read(n))
+              result["glb_bytes"]=p.stat().st_size
+              result["morph_count"]=len({t for m in g.get("meshes",[]) for t in m.get("extras",{}).get("targetNames",[])})
+              result["skins"]=len(g.get("skins",[]))
+          qc=root/"p528/P528_final_quality_audit.json"
+          if qc.is_file():result["quality_checks"]=json.loads(qc.read_text()).get("checks",{})
+          (root/"p562-export/summary.json").write_text(json.dumps(result,indent=2))
+          print("P562_RESULT",json.dumps(result))
+          with zipfile.ZipFile(root/"p562-private/review.zip","w",zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+              for folder in ("p516","p527","p528","p562-private"):
+                  for p in (root/folder).iterdir() if (root/folder).exists() else []:
+                      if p.is_file() and p.suffix in {".glb",".jpg",".json",".log"}:
+                          z.write(p,str(p.relative_to(root)))
+          PY
+          openssl cms -encrypt -binary -aes256 -outform DER -in work/p562-private/review.zip -out work/p562-export/asshi_P562_review.cms work/p562-private/public-cert.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p562-asshi-encrypted-review
+          path: work/p562-export/
+          if-no-files-found: warn
+          retention-days: 3
