@@ -222,6 +222,7 @@ me.update()
 # Retain no old guide GLB in the final export. Private review separately
 # records the scaffold and new mesh counts, not a false quality assertion.
 guide.unlink()
+(O/"P527_head_hair_assy.glb").unlink(missing_ok=True)
 bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob
 bpy.ops.export_scene.gltf(filepath=str(guide),export_format="GLB",use_selection=True,export_animations=False)
 assert guide.stat().st_size>10000
