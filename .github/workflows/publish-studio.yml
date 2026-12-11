@@ -21,54 +21,103 @@ on:
       - 'src/arena-*.js'
       - 'src/arena-*.mjs'
       - 'data/arena-magic-catalog-v1.json'
+      - 'data/character-system/character-profile-master.json'
       - 'assets/equipment-studio/**'
       - 'assets/character-review/**'
       - 'assets/arena-ground/**'
-      - 'scripts/prepare-studio-site.py'
-      - 'scripts/prune-game-studio-pages.py'
-      - 'cloudflare/studio/**'
+      - 'scripts/publish-studio-delta.py'
       - '.github/workflows/publish-studio.yml'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+  pages: write
+  id-token: write
 concurrency:
-  group: dedicated-studio
+  group: pages
   cancel-in-progress: false
 jobs:
   studio:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build dedicated package (no game pages or model regeneration)
-        run: python3 scripts/prepare-studio-site.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dedicated-studio-${{ github.run_id }}
-          path: studio-dist
-          retention-days: 7
-      - name: Deploy and verify independent studio origin
+      - name: Restore verified live Pages archive, no game rebuild
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          STUDIO_PUBLIC_URL: ${{ vars.STUDIO_PUBLIC_URL }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
-            echo "::error::Dedicated package ready; Cloudflare deployment credentials not configured. Existing game site remains untouched."
-            exit 1
-          fi
-          npx --yes wrangler@4 deploy --config cloudflare/studio/wrangler.toml | tee /tmp/studio-deploy.log
-          url="${STUDIO_PUBLIC_URL:-$(grep -oE 'https://hai-gin-rpg-studio\.[a-zA-Z0-9.-]+\.workers\.dev' /tmp/studio-deploy.log | tail -1)}"
-          [[ "$url" == https://* ]] || { echo "::error::Dedicated origin not verified"; exit 1; }
-          url="${url%/}"
-          curl --retry 4 --retry-all-errors -fsSL "$url/release.json?sha=$GITHUB_SHA" -o /tmp/studio-release.json
-          python3 -c 'import json,os; j=json.load(open("/tmp/studio-release.json")); assert j["scope"]=="studio" and j["sha"]==os.environ["GITHUB_SHA"]'
-          for p in face-regression-viewer.html body-action-studio.html equipment-studio.html; do
-            curl --retry 3 --retry-all-errors -fsSL "$url/$p?sha=$GITHUB_SHA" | grep -F "hai-gin-studio-sha"
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          mkdir -p /tmp/studio-base
+          for p in release.json game.html index.html body-action-studio.html face-regression-viewer.html; do
+            curl -fsSL --retry 3 "$root/$p?verify=$GITHUB_SHA" -o "/tmp/studio-base/live-$p"
           done
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/game.html")" = 404
-          echo "Dedicated studio: $url" >> "$GITHUB_STEP_SUMMARY"
+          if ! curl -fsSL "$root/studio-release.json?verify=$GITHUB_SHA" -o /tmp/studio-base/live-studio-release.json; then rm -f /tmp/studio-base/live-studio-release.json; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=success&per_page=100" --jq '.workflow_runs[] | select(.name=="Publish RPG Pages" or .name=="Publish dedicated face and action studio" or (.name|test("isolated delta"))) | .id' > /tmp/studio-base/runs
+          found=false
+          while read -r run; do
+            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '[.artifacts[]|select((.name|startswith("github-pages")) and (.expired==false))]|sort_by(.id)|last|.name // ""')
+            [[ -n "$artifact" ]] || continue
+            mkdir -p /tmp/studio-base/download
+            if gh run download "$run" -n "$artifact" -D /tmp/studio-base/download && python3 scripts/publish-studio-delta.py /tmp/studio-base/download/artifact.tar /tmp/studio-base pages-dist; then
+              found=true
+              echo "Verified live baseline run: $run" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            rm -rf /tmp/studio-base/download pages-dist
+          done < <(head -n 4 /tmp/studio-base/runs)
+          [[ "$found" == true ]] || { echo "::error::No matching live baseline; refusing game rollback"; exit 1; }
+      - name: Test action and battle studio only
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8791 --bind 127.0.0.1 >/tmp/studio-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 2
+          node qa/body-action-studio-smoke.cjs
+          node qa/swordsman-arena-v64.cjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pages-dist
+          include-hidden-files: true
+          retention-days: 14
+      - name: Verify artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[]|select(.name==\"$ART\")]|length" || true)
+            if [[ "$count" == 1 ]]; then sleep 5; exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Deploy studio delta only (no game build)
+        uses: actions/deploy-pages@v5
+        id: deployment
+        with:
+          artifact_name: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
+          timeout: 1200000
+      - name: Verify public studio and unchanged game bytes
+        run: |
+          set -euo pipefail
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          for i in $(seq 1 18); do
+            ok=true
+            for p in studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html game.html index.html release.json; do
+              if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then ok=false; break; fi
+            done
+            if [[ "$ok" == true ]]; then echo 'PASS studio update and unchanged game bytes'; exit 0; fi
+            sleep 5
+          done
+          exit 1
