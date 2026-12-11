@@ -104,12 +104,15 @@ jobs:
             sleep 5
           done
           exit 1
+      # Pages deployment IDs are commit-based. After cancellation, use a fresh commit
+      # rather than retrying the same canceled deployment ID.
       - name: Deploy studio delta only (no game build)
         uses: actions/deploy-pages@v5
         id: deployment
         with:
           artifact_name: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
-          timeout: 1200000
+          timeout: 600000
+          reporting_interval: 10000
       - name: Verify public studio and unchanged game bytes
         run: |
           set -euo pipefail
