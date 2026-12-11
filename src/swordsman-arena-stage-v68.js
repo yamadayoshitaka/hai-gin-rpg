@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createGroundDetail} from './arena-ground-detail.js?v=7.8.2-prebuilt';
-import {createArenaInteractions,addArenaChairs} from './arena-world-interactions.js?v=7.9.8';
+import {createArenaInteractions,addArenaChairs} from './arena-world-interactions.js?v=7.10.11';
 import {makeTerrainAtlas,terrainTint} from './arena-terrain-material.js?v=7.5.4';
 import {createCatalogBuildingStructure,createInteriorCollisionIndex} from './building-structure.js?v=7.7.3';
 import {buildFloorTravelRoute,buildRoofTravelRoute,roofAccessPlan} from './building-floor-navigation.js?v=7.7.3';
