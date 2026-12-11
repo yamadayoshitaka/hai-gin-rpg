@@ -141,6 +141,58 @@ function castWardrobe(bones,body,scale){
  const cloth=(name,bone,base,center,width,length,flare)=>{const [y,rx,rz,cz]=base;const g=gridMesh(19,24,(i,t)=>{const u=i/18,a=center+(t*2-1)*width*(1+flare*u),fold=span*.016*Math.cos(t*Math.PI*6)*u;return [(rx*(1+.16*u)+fold)*Math.sin(a),y-span*length*u+span*.025*u*Math.cos(t*Math.PI*2),cz+(rz*(1+.16*u)+fold)*Math.cos(a)]});const o=armorMesh('cast_'+name,bone,g,scale,'cloth');o.userData.keepClothPalette=true;return o};
  function limb(name,a,b,color,rad,extra=0){const A=bones.get(a),B=bones.get(b);if(!A||!B)return;const v=A.getWorldPosition(V()),end=B.getWorldPosition(V()),delta=end.clone().sub(v),len=delta.length();if(len<.01)return;const rot=new T.Quaternion().setFromUnitVectors(V(0,-1,0),delta.normalize()),inv=rot.clone().invert(),points=bodyPoints(body,n=>n===A.name||n===B.name);let rx=0,rz=0;for(const point of points){point.sub(v).applyQuaternion(inv);if(point.y>len*.1||point.y<-len*1.03)continue;rx=Math.max(rx,Math.abs(point.x));rz=Math.max(rz,Math.abs(point.z))}rx=Math.max(len*rad,rx)+.009;rz=Math.max(len*rad,rz)+.009;
   const geo=gridMesh(12,20,(i,t)=>{const u=i/11,a=t*Math.PI*2,f=1-.18*u+extra*Math.sin(Math.PI*u);return V(rx*f*Math.cos(a),-len*u,rz*f*Math.sin(a)).applyQuaternion(rot).add(v).toArray()});col(name,A,geo,color);const cuff=gridMesh(3,20,(i,t)=>{const u=.91+i*.035,a=t*Math.PI*2;return V(rx*.85*Math.cos(a),-len*u,rz*.85*Math.sin(a)).applyQuaternion(rot).add(v).toArray()});col(name+'_cuff',A,cuff,p.trim,.45)}
+ if(current.outfit==='regent_original'){
+  // Lucia's registered portrait: assets/story/characters/lucia/master.webp.
+  // Build fitted, articulated geometry; the unseen lower hem is a conservative design continuation.
+  const navy=0x34364b,light=0xc3c1c9,gold=0xb9a98c,ivory=0xe0dde4,shadow=0x62616f,gem=0x667d9b;
+  const collarBase=neck.getWorldPosition(V());
+  function textile(o,base,kind){
+   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const c=canvas.getContext('2d'),hex=n=>'#'+n.toString(16).padStart(6,'0');
+   c.fillStyle=hex(base);c.fillRect(0,0,512,512);for(let k=0;k<512;k+=3){c.strokeStyle=k%2?'rgba(255,255,255,.055)':'rgba(0,0,0,.055)';c.beginPath();c.moveTo(k,0);c.lineTo(k,512);c.stroke()}
+   const stroke=(points,w=2,color=gold)=>{c.strokeStyle=hex(color);c.lineWidth=w;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
+   const leaf=(x,y,a,size,color=gold)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=hex(color);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-size*.35,-size*.48,0,-size);c.quadraticCurveTo(size*.35,-size*.48,0,0);c.fill();c.restore()};
+   const vine=(x,y,len,amplitude,color=gold)=>{stroke(Array.from({length:35},(_,i)=>[x+Math.sin(i*.29)*amplitude,y+i*len/34]),2,color);for(let i=0;i<9;i++){const yy=y+i*len/9,xx=x+Math.sin(i*34/9*.29)*amplitude;leaf(xx,yy,i%2?.90:-.90,18,color)}};
+   if(kind==='damask'){for(let y=-20;y<540;y+=52)for(let x=-15;x<540;x+=49){const xx=x+(Math.round(y/52)%2)*24;c.globalAlpha=.36;leaf(xx,y,0,24,ivory);leaf(xx,y,.8,20,shadow);leaf(xx,y,-.8,20,shadow);c.globalAlpha=1}}
+   else{for(const x of [12,500]){stroke([[x,0],[x,512]],5);stroke([[x+(x<256?11:-11),0],[x+(x<256?11:-11),512]],2)}stroke([[0,12],[512,12]],5);stroke([[0,500],[512,500]],5);vine(47,30,450,12);vine(465,30,450,12);if(kind==='emblem'){
+    c.save();c.translate(256,256);c.fillStyle=hex(ivory);c.beginPath();c.moveTo(0,-72);c.lineTo(15,-37);c.lineTo(9,33);c.lineTo(32,78);c.lineTo(0,59);c.lineTo(-32,78);c.lineTo(-9,33);c.lineTo(-15,-37);c.closePath();c.fill();for(const sign of [-1,1])for(let i=0;i<9;i++){c.save();c.scale(sign,1);c.beginPath();c.moveTo(7,-25+i*8);c.quadraticCurveTo(76,-32+i*5,103-i*5,-105+i*15);c.quadraticCurveTo(72+i*2,12+i*4,12,24+i*4);c.closePath();c.fill();c.restore()}c.restore();
+    for(const sign of [-1,1]){stroke(Array.from({length:24},(_,i)=>[256+sign*(35+105*Math.sin(i/23*Math.PI*.77)),377-i*9]),3);for(let i=0;i<8;i++)leaf(256+sign*(47+i*13),370-i*23,sign*.7,24)}
+    stroke([[223,135],[218,109],[239,124],[256,97],[272,124],[294,109],[289,135],[223,135]],5);
+   }else if(kind==='cuff'||kind==='collar'){for(let x=90;x<490;x+=78)vine(x,40,420,20);}}
+   const old=o.geometry.userData.clothTexture;if(old)old.dispose();const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;o.geometry.userData.clothTexture=t;o.material.map=t;o.material.color.setHex(0xffffff);o.material.roughness=.82;o.material.needsUpdate=true;return o;
+  }
+  const fitted=(name,bone,start,end,a,b,extra,color,kind)=>{const o=shell(name,bone,start,end,a,b,color,extra);return kind?textile(o,color,kind):o};
+  fitted('tailored_bodice',chest,.08,.81,-Math.PI,Math.PI,.019,navy,'damask');
+  fitted('tailored_bodice_center',chest,.18,.79,-.53,.53,.023,light,'damask');
+  fitted('fitted_waist',hip,.68,1.02,-Math.PI,Math.PI,.023,navy);
+  for(const sign of [-1,1])for(const a of [.55,.81])curve('lapel_'+sign+'_'+a,chest,Array.from({length:19},(_,i)=>surf(.19+i*.60/18,sign*a*(1-.13*i/18),.027)),.0016,gold);
+  const neckR=Math.max(span*.105,Math.min(span*.15,(row(.02)[1])*.65));
+  const collarPoint=(u,t,ex=0)=>{const a=-Math.PI+2*Math.PI*t;return [collarBase.x+(neckR*(1.02+.20*u)+ex)*Math.sin(a),top+span*(.11-.22*u),collarBase.z+(neckR*.83*(1+.23*u)+ex)*Math.cos(a)]};
+  textile(col('collar_stand',chest,gridMesh(12,48,(i,t)=>collarPoint(i/11,t)),navy),navy,'collar');
+  for(const u of [0,1])curve('collar_gold_edge_'+u,chest,Array.from({length:49},(_,i)=>V(...collarPoint(u,i/48,.0015))),.002,gold);
+  // Layered scalloped white jabot, not spheres.
+  for(let j=0;j<4;j++){const y=.23+j*.061,width=.32-j*.041;const geo=gridMesh(9,28,(i,t)=>{const u=i/8,a=(t*2-1)*width*(.58+.72*u),v=surf(y+u*.095,a,.034+span*(.022+.045*u));v.y+=span*.011*Math.cos(t*Math.PI*6)*u;v.z+=span*.018*Math.sin(t*Math.PI*6)*u;return v.toArray()});col('jabot_layer_'+j,chest,geo,ivory)}
+  for(const side of ['l','r']){
+   limb('sleeve_upper_'+side,'upperarm_'+side,'lowerarm_'+side,light,.18,.27);
+   limb('sleeve_lower_'+side,'lowerarm_'+side,'hand_'+side,light,.16,.25);
+   const A=bones.get('lowerarm_'+side),B=bones.get('hand_'+side);if(A&&B){const v=A.getWorldPosition(V()),d=B.getWorldPosition(V()).sub(v),len=d.length(),rot=new T.Quaternion().setFromUnitVectors(V(0,-1,0),d.clone().normalize()),inv=rot.clone().invert();let rx=len*.18,rz=len*.18;for(const pt of bodyPoints(body,n=>n===A.name||n===B.name)){pt.sub(v).applyQuaternion(inv);if(pt.y<-len*.52&&pt.y>-len*1.05){rx=Math.max(rx,Math.abs(pt.x));rz=Math.max(rz,Math.abs(pt.z))}}rx+=.018;rz+=.018;const point=(u,t)=>V(rx*Math.cos(t*Math.PI*2),-len*(.70+u*.30),rz*Math.sin(t*Math.PI*2)).applyQuaternion(rot).add(v);textile(col('sleeve_embroidered_cuff_'+side,A,gridMesh(10,40,(i,t)=>point(i/9,t).toArray()),navy),navy,'cuff');for(const u of [0,1])curve('sleeve_cuff_gold_'+side+'_'+u,A,Array.from({length:41},(_,i)=>point(u,i/40)),.0018,gold)}
+   limb('trouser_thigh_'+side,'thigh_'+side,'calf_'+side,navy,.16);limb('trouser_calf_'+side,'calf_'+side,'foot_'+side,navy,.14);plateBoot(bones,body,side,scale)
+  }
+  const ankle=bones.get('foot_l')?.getWorldPosition(V()).y||.10,hemLen=Math.min(1.65,(row(.91)[0]-ankle-.06)/span);
+  function panel(name,bone,base,angle,width,length,flare,color,kind){const [y,rx,rz,cz]=base;const geo=gridMesh(25,40,(i,t)=>{const u=i/24,a=angle+(t*2-1)*width*(1+.10*u),fold=span*.027*Math.sin(t*Math.PI*8)*u;return [(rx*(1+flare*u)+fold)*Math.sin(a),y-span*length*u+span*.035*Math.cos(t*Math.PI*2)*u,cz+(rz*(1+flare*u)+fold)*Math.cos(a)]});const o=armorMesh('cast_'+name,bone,geo,scale,'cloth');o.userData.keepClothPalette=true;return textile(o,color,kind)}
+  for(const [name,a,w] of [['front_l',.58,.47],['front_r',-.58,.47],['rear',Math.PI,1.19],['left',1.65,.51],['right',-1.65,.51]])panel('hem_'+name,hip,row(.91,.030),a,w,hemLen,.58,name.startsWith('front')?light:navy,name.startsWith('front')?'damask':'border');
+  const capeBase=row(.16,.054),capeLen=Math.min(2.3,(capeBase[0]-ankle-.09)/span);
+  panel('shoulder_drape_back',chest,capeBase,Math.PI,1.23,capeLen,.94,navy,'border');
+  for(const sign of [-1,1]){panel('shoulder_drape_long_'+sign,chest,capeBase,sign*1.28,.49,capeLen*.90,.95,light,'border');panel('shoulder_drape_emblem_'+sign,chest,capeBase,sign*1.03,.58,.62,.40,navy,'emblem')}
+  // Tapered individual overlapping fur locks in one geometry, not disconnected balls.
+  const fp=[],fi=[],fc=[];for(let tier=0;tier<3;tier++)for(let j=0;j<26;j++){const a=.44+j/25*(Math.PI*2-.88),base=surf(.10+tier*.056,a,.042+tier*.015),dir=V(Math.sin(a),-.63-tier*.16,Math.cos(a)).normalize(),side=V(Math.cos(a),0,-Math.sin(a)),normal=dir.clone().cross(side).normalize(),len=span*(.15+.035*Math.sin(j*2.4)+tier*.014),w=span*.044,idx=fp.length/3;for(let i=0;i<=6;i++){const u=i/6;for(let k=0;k<7;k++){const t=k/6*2-1,v=base.clone().addScaledVector(dir,len*u).addScaledVector(side,w*t*(.92-.85*u)).addScaledVector(normal,w*.42*(1-t*t)*Math.sin(Math.PI*u));fp.push(...v.toArray());const color=new T.Color(tier===0?0xe4e0e5:tier===1?0xc9c5cf:0xb5b1bc).multiplyScalar(.83+.17*u+.07*Math.cos(j*2.3+k));fc.push(color.r,color.g,color.b)}}for(let i=0;i<6;i++)for(let k=0;k<6;k++){const a0=idx+i*7+k,b=a0+7;fi.push(a0,b,a0+1,b,b+1,a0+1)}}
+  const furGeo=new T.BufferGeometry();furGeo.setAttribute('position',new T.Float32BufferAttribute(fp,3));furGeo.setAttribute('color',new T.Float32BufferAttribute(fc,3));furGeo.setIndex(fi);furGeo.computeVertexNormals();const furMesh=col('fur_tuft_layered',chest,furGeo,0xffffff);furMesh.material.vertexColors=true;furMesh.material.roughness=1;
+  const belt=fitted('waist_trim_belt',hip,.77,.89,-Math.PI,Math.PI,.033,navy);for(const u of [.77,.89])curve('waist_trim_edge_'+u,hip,Array.from({length:49},(_,i)=>surf(u,i/48*Math.PI*2,.036)),.002,gold);
+  function brooch(name,bone,at,size){const rim=new T.TorusGeometry(size,.0028,8,24);rim.translate(...at.toArray());col(name+'_rim',bone,rim,gold,.75);const crystal=new T.OctahedronGeometry(size*.63);crystal.scale(.76,1,.46);crystal.translate(at.x,at.y,at.z+.004);col(name+'_gem',bone,crystal,gem,.55);for(let i=0;i<8;i++){const a=i*Math.PI/4,petal=new T.OctahedronGeometry(size*.27);petal.scale(.7,1.7,.55);petal.rotateZ(a);petal.translate(at.x+size*Math.sin(a),at.y+size*Math.cos(a),at.z+.002);col(name+'_petal_'+i,bone,petal,gold,.7)}}
+  brooch('waist_trim_buckle',hip,surf(.83,0,.047),span*.055);brooch('jewel_collar',chest,surf(.18,0,.055),span*.041);
+  for(const sign of [-1,1]){brooch('jewel_shoulder_'+sign,chest,surf(.24,sign*.92,.063),span*.047);for(let j=0;j<2;j++){const points=Array.from({length:29},(_,i)=>{const t=i/28;return surf(.24+Math.sin(t*Math.PI)*(.09+j*.10),sign*.92*(1-t),.056)});curve('jewel_chain_'+sign+'_'+j,chest,points,.0026,gold)}}
+  for(let i=0;i<5;i++){const at=surf(.36+i*.076,0,.030),geo=new T.SphereGeometry(span*.013,12,8);geo.translate(...at.toArray());col('tailored_bodice_button_'+i,chest,geo,gold,.7)}
+  return;
+ }
  if(current.outfit==='none'||REGENT_OUTFITS[current.outfit]){
   // Tailored coat/robe, sleeves, trousers and measured footwear (not armor on civilians).
   shell('tailored_bodice',chest,.08,.72,-Math.PI,Math.PI,p.silver||p.cloth,.018);
