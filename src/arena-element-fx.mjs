@@ -26,3 +26,6 @@ export function elementGeometry(key){switch(key){
  default:return new T.IcosahedronGeometry(.13,1)
 }}
 export function elementVelocity(key,i,spread){const a=i*2.399963,k=.6+(i%7)*.16;let x=Math.cos(a)*spread*k,z=Math.sin(a)*spread*k,y=.5+(i%6)*.55;if(key==='fire'||key==='recovery'){x*=.45;z*=.45;y*=1.5}else if(key==='wind'){y*=.35;x*=1.5;z*=1.5}else if(key==='earth'){y*=1.4}else if(key==='dark'){x*=.6;z*=.6;y*=.3}else if(key==='lightning'){y*=.2;x*=1.6;z*=1.6}return new T.Vector3(x,y,z)}
+
+export const FX_IMPACT=Object.freeze({fire:[2.7,1.15,1.1],ice:[2.0,.85,1.3],lightning:[1.6,1.5,.55],wind:[3.0,.55,1.2],earth:[2.8,.60,1.3],water:[2.5,.50,1.15],light:[2.0,2.2,1.0],dark:[2.4,1.1,1.2],arcane:[1.8,.8,.85],recovery:[1.5,1.8,1.25]});
+export function glowTexture(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.8)');g.addColorStop(.48,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)}
