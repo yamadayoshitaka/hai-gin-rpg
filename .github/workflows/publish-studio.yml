@@ -1,0 +1,74 @@
+name: Publish dedicated face and action studio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'face-regression-viewer.html'
+      - 'body-action-studio.html'
+      - 'equipment-studio.html'
+      - 'glb-viewer.html'
+      - 'object-list.html'
+      - 'src/p245-face-action.mjs'
+      - 'src/body-demographic-rig-v3.js'
+      - 'src/body-motion-refinement-v4.mjs'
+      - 'src/body-speech-v4.js'
+      - 'src/original-body-motion-v2.mjs'
+      - 'src/equipment-studio-*.js'
+      - 'src/equipment-studio-*.mjs'
+      - 'src/swordsman-arena-*.js'
+      - 'src/swordsman-quality-*.mjs'
+      - 'src/swordsman-regression-*.mjs'
+      - 'src/arena-*.js'
+      - 'src/arena-*.mjs'
+      - 'data/arena-magic-catalog-v1.json'
+      - 'assets/equipment-studio/**'
+      - 'assets/character-review/**'
+      - 'assets/arena-ground/**'
+      - 'scripts/prepare-studio-site.py'
+      - 'scripts/prune-game-studio-pages.py'
+      - 'cloudflare/studio/**'
+      - '.github/workflows/publish-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dedicated-studio
+  cancel-in-progress: false
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build dedicated package (no game pages or model regeneration)
+        run: python3 scripts/prepare-studio-site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dedicated-studio-${{ github.run_id }}
+          path: studio-dist
+          retention-days: 7
+      - name: Deploy and verify independent studio origin
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STUDIO_PUBLIC_URL: ${{ vars.STUDIO_PUBLIC_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Dedicated package ready; Cloudflare deployment credentials not configured. Existing game site remains untouched."
+            exit 1
+          fi
+          npx --yes wrangler@4 deploy --config cloudflare/studio/wrangler.toml | tee /tmp/studio-deploy.log
+          url="${STUDIO_PUBLIC_URL:-$(grep -oE 'https://hai-gin-rpg-studio\.[a-zA-Z0-9.-]+\.workers\.dev' /tmp/studio-deploy.log | tail -1)}"
+          [[ "$url" == https://* ]] || { echo "::error::Dedicated origin not verified"; exit 1; }
+          url="${url%/}"
+          curl --retry 4 --retry-all-errors -fsSL "$url/release.json?sha=$GITHUB_SHA" -o /tmp/studio-release.json
+          python3 -c 'import json,os; j=json.load(open("/tmp/studio-release.json")); assert j["scope"]=="studio" and j["sha"]==os.environ["GITHUB_SHA"]'
+          for p in face-regression-viewer.html body-action-studio.html equipment-studio.html; do
+            curl --retry 3 --retry-all-errors -fsSL "$url/$p?sha=$GITHUB_SHA" | grep -F "hai-gin-studio-sha"
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/game.html")" = 404
+          echo "Dedicated studio: $url" >> "$GITHUB_STEP_SUMMARY"

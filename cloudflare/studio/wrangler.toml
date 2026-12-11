@@ -1,0 +1,9 @@
+name = "hai-gin-rpg-studio"
+main = "worker.js"
+compatibility_date = "2026-12-11"
+workers_dev = true
+[assets]
+directory = "../../studio-dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "none"

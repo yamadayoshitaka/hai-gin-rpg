@@ -3,6 +3,16 @@ name: Publish RPG Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'face-regression-viewer.html'
+      - 'body-action-studio.html'
+      - 'equipment-studio.html'
+      - 'glb-viewer.html'
+      - 'scripts/prepare-studio-site.py'
+      - 'scripts/prune-game-studio-pages.py'
+      - 'cloudflare/studio/**'
+      - '.github/workflows/publish-studio.yml'
+      - '.github/workflows/publish-pages.yml'
   workflow_dispatch:
     inputs:
       full_rebuild:
@@ -44,13 +54,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FULL_REBUILD: ${{ inputs.full_rebuild || false }}
+          STUDIO_PUBLIC_URL: ${{ vars.STUDIO_PUBLIC_URL }}
         run: |
           set -euo pipefail
           fast=false
           face=false
           registry=false
           viewer=false
-          if [[ "$FULL_REBUILD" == true ]]; then
+          if [[ "$FULL_REBUILD" == true || -n "$STUDIO_PUBLIC_URL" ]]; then
             echo "studio=false" >> "$GITHUB_OUTPUT"
             echo "face=false" >> "$GITHUB_OUTPUT"
             echo "registry=false" >> "$GITHUB_OUTPUT"
@@ -951,6 +962,11 @@ jobs:
           cp /tmp/r53hero-deps/node_modules/three/LICENSE pages-dist/preview/r53-hero/vendor/three/
           python3 -m http.server 8768 --bind 127.0.0.1 --directory pages-dist >/tmp/r53hero-http.log 2>&1 &
           node qa/r53-hero-online.cjs
+      - name: Remove production tools from game artifact after independent studio verification
+        id: studio_prune
+        env:
+          STUDIO_PUBLIC_URL: ${{ vars.STUDIO_PUBLIC_URL }}
+        run: python3 scripts/prune-game-studio-pages.py pages-dist
       - uses: actions/configure-pages@v6
       # A re-run must not upload a second artifact with the same name.
       # Use a different name for each run attempt, not only each run ID.
@@ -1024,7 +1040,7 @@ jobs:
           # A verified delta still uploads the complete Pages artifact; syncing can exceed 10 minutes.
           timeout: 1200000
       - name: Verify public P54 registry exact bytes
-        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.registry == 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true' && steps.scope.outputs.registry == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1039,7 +1055,7 @@ jobs:
           echo '::error::P54 registry not verified on public Pages'
           exit 1
       - name: Verify live v121 v25 GLB and HTML match the packaged build
-        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1131,7 +1147,7 @@ jobs:
           exit 1
 
       - name: Confirm v119 dual-gender face is public alongside v116 gestures and v117 baseline
-        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true' && steps.scope.outputs.studio != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1221,7 +1237,7 @@ jobs:
           exit 1
 
       - name: Verify public GLB viewer exact bytes and versioned fallback
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1243,7 +1259,7 @@ jobs:
           exit 1
 
       - name: Verify public standalone face viewer exact bytes
-        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.viewer == 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true' && steps.scope.outputs.viewer == 'true'
         run: |
           set -euo pipefail
           for attempt in $(seq 1 18); do
@@ -1255,7 +1271,7 @@ jobs:
           done
           exit 1
       - name: Verify live P10 face module bytes
-        if: steps.latest.outputs.publish == 'true' && steps.scope.outputs.face == 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true' && steps.scope.outputs.face == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -1270,7 +1286,7 @@ jobs:
           done
           exit 1
       - name: Verify public full-body action studio and viewer navigation
-        if: steps.latest.outputs.publish == 'true'
+        if: steps.studio_prune.outputs.pruned != 'true' && steps.latest.outputs.publish == 'true'
         shell: bash
         run: |
           set -euo pipefail
