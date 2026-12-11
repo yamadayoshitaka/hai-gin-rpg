@@ -1,0 +1,26 @@
+name: P536 bulk original candidate receipt
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - 'assets/face-jobs/hai-gin-originals-53-transfer.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'Pillow==11.3.0'
+      - run: python tools/face-reconstruction/p536_bulk_candidate_receipt.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p536-original-candidate-receipt
+          path: work/p536/
+          if-no-files-found: error
+          retention-days: 3
