@@ -1,16 +1,17 @@
-name: P499 alpha PNG and free AI super-resolution review
+name: P533 shared free FSRCNN super-resolution
 on:
   workflow_dispatch:
     inputs:
       character:
-        default: lucia
+        default: garan
         required: true
   push:
-    branches: [lucia-6x6-intake-20261208]
+    branches: [lucia-6x6-intake-20261208, garan-face-batch-p529]
     paths:
       - '.github/workflows/p499-alpha-superres.yml'
       - 'tools/face-reconstruction/p499_alpha_superres.py'
       - 'assets/face-jobs/**/three-sheet-v1/p499-input/**'
+      - 'assets/face-jobs/**/three-sheet-v1/p499-input.zip'
 permissions:
   contents: read
 jobs:
@@ -18,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CHARACTER: ${{ inputs.character || 'lucia' }}
+      CHARACTER: ${{ inputs.character || (github.ref_name == 'lucia-6x6-intake-20261208' && 'lucia' || 'garan') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,32 +39,74 @@ jobs:
           test -s work/p499-model/FSRCNN_x4.pb || curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
           test -s work/p499-model/LICENSE || curl -fLsS --retry 3 "$base/LICENSE" -o work/p499-model/LICENSE
           test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
-      - name: Process registered candidates, or original-bundle smoke test if absent
+      - name: Verify actual installed FSRCNN x4 inference
+        run: |
+          mkdir -p work/p499
+          python - <<'PY'
+          import cv2, numpy as np, json
+          from pathlib import Path
+          sr=cv2.dnn_superres.DnnSuperResImpl_create()
+          sr.readModel('work/p499-model/FSRCNN_x4.pb')
+          sr.setModel('fsrcnn',4)
+          src=np.arange(32*32*3,dtype=np.uint8).reshape(32,32,3)
+          result=sr.upsample(src)
+          assert result.shape==(128,128,3)
+          Path('work/p499/install_audit.json').write_text(json.dumps({'opencv':cv2.__version__,'model':'FSRCNN x4','input_size':[32,32],'output_size':[128,128],'inference_verified':True,'test_kind':'synthetic installation check only'},indent=2))
+          print('P533_FSRCNN_INFERENCE_VERIFIED',result.shape,flush=True)
+          PY
+          cp work/p499-model/LICENSE work/p499/FSRCNN_LICENSE.txt
+      - name: Resolve registered character input and run free super-resolution
         run: |
           set -euo pipefail
           [[ "$CHARACTER" =~ ^[A-Za-z0-9_-]+$ ]]
           dir="assets/face-jobs/$CHARACTER/three-sheet-v1/p499-input"
+          if [[ ! -f "$dir/candidate_manifest.json" && -f "$dir.zip" ]]; then
+            export INPUT_ZIP="$dir.zip"
+            dir="work/p499-input"
+            export EXTRACT_DIR="$dir"
+            python - <<'PY'
+          import os, zipfile, stat
+          from pathlib import Path
+          target=Path(os.environ['EXTRACT_DIR']).resolve()
+          target.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile(os.environ['INPUT_ZIP']) as z:
+              files=z.infolist()
+              assert sum(i.file_size for i in files)<1024*1024*1024
+              for i in files:
+                  assert (target/i.filename).resolve().is_relative_to(target)
+                  assert not stat.S_ISLNK(i.external_attr>>16)
+              z.extractall(target)
+          manifests=list(target.rglob('candidate_manifest.json'))
+          assert len(manifests)==1,'expected exactly one candidate manifest'
+          print(manifests[0])
+          PY
+            dir="$(dirname "$(find "$dir" -name candidate_manifest.json -type f -print -quit)")"
+          fi
           if [[ -f "$dir/candidate_manifest.json" ]]; then
             args=(--input-dir "$dir")
           elif [[ "$CHARACTER" == lucia ]]; then
             args=(--bundle assets/face-jobs/lucia/chroma36-input.zip)
           else
-            echo "::error::Character candidate input not registered"; exit 1
+            python - <<'PY'
+          import os,json
+          from pathlib import Path
+          Path('work/p499/input_status.json').write_text(json.dumps({'character':os.environ['CHARACTER'],'status':'AWAITING_CANDIDATE_BYTES','superres_started':False,'registered_slots_processed':0,'releaseApproved':False},indent=2))
+          PY
+            echo "::warning::FSRCNN installed and tested; character PNG input not yet registered. No character image processed."
+            exit 0
           fi
           python tools/face-reconstruction/p499_alpha_superres.py --character "$CHARACTER" --model work/p499-model/FSRCNN_x4.pb --out work/p499 --long-edge 4096 "${args[@]}"
-          cp work/p499-model/LICENSE work/p499/FSRCNN_LICENSE.txt
-          cp work/p499-model/FSRCNN_x4.pb work/p499/FSRCNN_x4.pb
           python - <<'PY'
           import json
           a=json.load(open("work/p499/audit.json"))
           assert a["count"]>0 and not a["geometry_started"] and not a["releaseApproved"]
           assert all(max(v["working_size"])==4096 for v in a["slots"].values())
-          print("P499_REAL_AI_OUTPUT_VERIFIED",a["mode"],a["count"])
+          print("P533_REAL_AI_OUTPUT_VERIFIED",a["mode"],a["count"])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p499-alpha-superres-review
+          name: p533-fsrcnn-review
           path: work/p499/
           if-no-files-found: error
           retention-days: 3
