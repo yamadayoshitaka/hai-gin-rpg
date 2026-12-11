@@ -1,0 +1,183 @@
+name: P560 Reproduce restored successful Lucia source-to-head pipeline
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p560-lucia-success-rebuild.yml'
+      - 'assets/face-jobs/lucia/active-source-registration.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CHARACTER: lucia
+  HEAD_GLB_NAME: P516_head_assy.glb
+  HEAD_RUN: ${{ github.run_id }}
+  OPENBLAS_NUM_THREADS: '2'
+  OMP_NUM_THREADS: '4'
+  SUCCESS_REF: 364c266da6921d71cae8d4a9da9fabe002b50f8e
+jobs:
+  head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SUCCESS_REF }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact restored P528 source package and successful code snapshot
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SUCCESS_REF"
+          test "$(git rev-parse HEAD:assets/face-jobs/lucia/three-sheet-v1/p503-native)" = 40de86440d3f74d18034de2fef62e27cf36199fb
+          test "$(git rev-parse HEAD:assets/face-jobs/lucia/three-sheet-v1/hair-source-v2)" = b5e60e81e6d592457d14efa87785ef0aff1667a1
+          test "$(git rev-parse HEAD:tools/face-reconstruction/p516_assy.py)" = 6d4b67e4a4223ad984cc3fcbc2532e90c66ca1cf
+          python -m pip install 'numpy<2' 'opencv-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+          python - <<'PY'
+          import base64,hashlib,io,json,zipfile
+          from pathlib import Path
+          root=Path("assets/face-jobs/lucia")
+          raw=base64.b64decode("".join(p.read_text().strip() for p in sorted((root/"three-sheet-v1/p503-native").glob("part-*.b64"))),validate=True)
+          assert hashlib.sha256(raw).hexdigest()=="d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05"
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              m=json.loads(z.read("candidate_manifest.json"))
+              t=json.loads(Path("tools/face-reconstruction/templates/three-sheet-v1/manifest.json").read_text())
+              assert m["character"]=="lucia" and m["identity_sha256"]==hashlib.sha256((root/"source.webp").read_bytes()).hexdigest()
+              assert len(m["slots"])==60 and set(m["slots"])=={s+"/"+v["id"] for s,t0 in t["sheets"].items() for v in t0["slots"]}
+              for k,r in m["slots"].items():
+                  assert hashlib.sha256(z.read(r["path"])).hexdigest()==r["sha256"],k
+          print("P560_SOURCE_VERIFIED",len(m["slots"]),flush=True)
+          PY
+      - name: Original P503 intake and P506 4K measurements
+        run: |
+          set -euo pipefail
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p506/intake
+          python tools/face-reconstruction/p506_measure.py
+      - uses: ./.github/actions/setup-blender
+      - name: Rebuild independent facial parts using unchanged successful P516
+        run: |
+          set -euo pipefail
+          mkdir -p work/p516
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p516_assy.py 2>&1 | tee work/p516/p560.log
+          test -s work/p516/P516_head_assy.glb
+          test -s work/p516/P516_head_comparison.jpg
+          test -s work/p516/P516_ear_lobe_audit.json
+          test -s work/p516/P516_horizontal_360_review.jpg
+          test -s work/p516/P516_vertical_360_review.jpg
+          sha256sum work/p516/P516_head_assy.glb > work/p516/head_sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p560-head-review
+          path: work/p516/
+          if-no-files-found: warn
+          retention-days: 3
+  hair:
+    needs: head
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SUCCESS_REF }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Register exact successful hair source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:tools/face-reconstruction/p527_carve.py)" = 59724cb87d562fc9613c9883a4e7280bab3051d7
+          test "$(git rev-parse HEAD:tools/face-reconstruction/p527_motion.py)" = 58e7ad5039de6092f966e6b9132c9b0719d3295c
+          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'scipy==1.15.3'
+          python tools/face-reconstruction/p518_hair_intake.py register --character "$CHARACTER" --out work/p527/intake --review-only
+      - uses: actions/download-artifact@v4
+        with:
+          name: p560-head-review
+          path: work/p527-head
+      - uses: ./.github/actions/setup-blender
+      - name: Reconstruct and rig hair from source using new head from same run
+        run: |
+          set -euo pipefail
+          mkdir -p work/blender-extra work/p527
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          test -s work/p527-head/P516_head_assy.glb
+          for script in p527_carve p527_motion; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" 2>&1 | tee "work/p527/$script.log"
+          done
+          test -s work/p527/P527_hair_motion.glb
+          test -s work/p527/P527_motion_audit.json
+          test -s work/p527/P527_precarve_alignment.jpg
+          test -s work/p527/P527_hair_comparison.jpg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p560-hair-review
+          path: |
+            work/p527/*.json
+            work/p527/*.jpg
+            work/p527/*.log
+            work/p527/P527_hair_motion.glb
+          if-no-files-found: warn
+          retention-days: 3
+  face_motion:
+    needs: [head, hair]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SUCCESS_REF }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact expression inputs
+        run: |
+          set -euo pipefail
+          python -m pip install 'numpy<2' 'opencv-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p528/face_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: p560-head-review
+          path: work/p528-head
+      - uses: actions/download-artifact@v4
+        with:
+          name: p560-hair-review
+          path: work/p528-hair
+      - uses: ./.github/actions/setup-blender
+      - name: Reproduce P528 expression speech and final head assembly
+        run: |
+          set -euo pipefail
+          mkdir -p work/blender-extra work/p528
+          python -m pip install --no-deps --target work/blender-extra 'opencv-python-headless==4.11.0.86'
+          test -s work/p528-head/P516_head_assy.glb
+          test -s work/p528-hair/P527_hair_motion.glb
+          for script in p528_face_motion p528_final_qc p528_hair_assy; do
+            env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.path.abspath('work/blender-extra')); sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "tools/face-reconstruction/$script.py" 2>&1 | tee "work/p528/$script.log"
+          done
+          test -s work/p528/lucia_P528_head_hair_motion.glb
+          test -s work/p528/P528_final_quality_audit.json
+          test -s work/p528/P528_registered_lip_overlay.jpg
+          test -s work/p528/P528_hair_assembly_review.jpg
+          sha256sum work/p528/lucia_P528_head_hair_motion.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p528/P528_final_quality_audit.json")
+          q=json.loads(p.read_text())
+          print("P560_FINAL_QC",json.dumps(q.get("checks",{})),flush=True)
+          Path("work/p528/p560_provenance.json").write_text(json.dumps({"source_commit":"364c266da6921d71cae8d4a9da9fabe002b50f8e","source_run":48553767277,"rebuilt_head_and_hair_same_run":True,"old_glb_reused":False,"quality_checks":q.get("checks",{}),"releaseApproved":False},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p560-lucia-head-hair-motion-review
+          path: |
+            work/p528/*.jpg
+            work/p528/*.json
+            work/p528/*.log
+            work/p528/*.wav
+            work/p528/lucia_P528_head_hair_motion.glb
+          if-no-files-found: warn
+          retention-days: 3
