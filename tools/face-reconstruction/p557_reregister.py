@@ -45,12 +45,60 @@ EXTRA={
  ]
 }
 
+
+def restore_successful_registration(c,out,contract,full,pointer):
+    # An explicit character-specific SOURCE choice, not a new geometry algorithm.
+    # Verify the exact source trees against the successful P528 snapshot.
+    import base64,subprocess
+    asset=ROOT/c;root=asset/"three-sheet-v1"
+    def git_object(p):
+        return subprocess.check_output(["git","rev-parse","HEAD:"+str(p)],text=True).strip()
+    for p,key in [(root/"p503-native","native_tree_sha"),(root/"hair-source-v2","hair_registration_tree_sha"),(root/"expression_landmarks.json","expression_landmarks_blob_sha"),(asset/"source.webp","identity_blob_sha")]:
+        assert git_object(p)==pointer[key],("successful source object changed",str(p))
+    parts=sorted((root/"p503-native").glob("part-*.b64"));assert parts
+    raw=base64.b64decode("".join(p.read_text().strip() for p in parts),validate=True)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        assert z.testzip() is None
+        m=json.loads(z.read("candidate_manifest.json"))
+        assert m["character"]==c and m["identity_sha256"]==sha((asset/"source.webp").read_bytes())
+        assert set(m["slots"])==set(full) and len(full)==pointer["expected_slots"]
+        entries={}
+        for k,(stage,slot) in full.items():
+            rec=m["slots"][k];rel=Path(rec["path"]);assert not rel.is_absolute() and ".." not in rel.parts
+            b=z.read(str(rel));assert sha(b)==rec["sha256"],k
+            with Image.open(io.BytesIO(b)) as im:
+                assert im.format=="PNG" and list(im.size)==rec["native_size"],k
+                im.load()
+            sid=slot["id"]
+            entries[k]={"slot":k,"expected_camera":VIEWS[stage].get(sid),"expected_part_or_expression":None if sid in VIEWS[stage] else sid,"allow_absent":slot["allow_absent"],"state":"RESTORED_SUCCESSFUL_NATIVE_SOURCE","record":rec,"source_run_id":pointer["successful_run_id"],"semantic_approved":False,"geometry_approved":False}
+        for stage,st in contract["sheets"].items():
+            specs=st["slots"];cols=4 if stage=="bald" else (5 if stage=="hair" else 6);W,H=240,266
+            sheet=Image.new("RGB",(W*cols,H*((len(specs)+cols-1)//cols)),(28,32,38));d=ImageDraw.Draw(sheet)
+            for i,slot in enumerate(specs):
+                k=stage+"/"+slot["id"];entry=entries[k];rec=entry["record"];ox=i%cols*W;oy=i//cols*H
+                d.text((ox+5,oy+3),k+" | "+str(entry["expected_camera"]),fill="white")
+                pic=Image.open(io.BytesIO(z.read(rec["path"]))).convert("RGBA");pic.thumbnail((W-10,H-50))
+                sheet.paste(pic,(ox+(W-pic.width)//2,oy+22),pic)
+                d.text((ox+5,oy+H-25),"P528 RESTORED / "+str(rec["native_size"]),fill=(180,220,190))
+            sheet.save(out/(stage+"_60slot_review.jpg"),quality=94)
+    summary={"character":c,"revision":"P559","status":"SUCCESSFUL_NATIVE_REGISTRATION_RESTORED","source_scope":"explicit_successful_P528_source_restore","contract_slots":len(full),"assigned_candidates":len(entries),"by_stage":{k:sum(x.startswith(k+"/") for x in entries) for k in contract["sheets"]},"missing_or_held_required":0,"optional_pending":0,"package_sha256":sha(raw),"source_run_id":pointer["successful_run_id"],"source_commit":pointer["source_commit"],"source_objects_verified":True,"new_transfer_excluded":True,"semantic_approval_newly_claimed":False,"geometry_started":False,"releaseApproved":False}
+    dump(out/"candidate_registry.json",{"character":c,"schema":"p559-restored-native-slot-registration-v1","active_source":pointer,"entries":entries,"package_sha256":sha(raw),"geometry_allowed":False})
+    dump(out/"summary.json",summary)
+    print("P559_RESTORED",json.dumps(summary,ensure_ascii=False),flush=True)
+
+
 def main():
     a=argparse.ArgumentParser();a.add_argument("--out",type=Path,required=True);a.add_argument("--character",choices=CHARACTERS,required=True);x=a.parse_args()
     c=x.character;out=x.out;out.mkdir(parents=True,exist_ok=True)
     contract=load(TOOLS/"templates/three-sheet-v1/manifest.json")
     full={stage+"/"+v["id"]:(stage,v) for stage,s in contract["sheets"].items() for v in s["slots"]}
     assert len(full)==60
+    active=ROOT/c/"active-source-registration.json"
+    if active.exists():
+        pointer=load(active)
+        assert pointer["character"]==c and pointer["selection"]=="restore_successful_native_package"
+        restore_successful_registration(c,out,contract,full,pointer)
+        return
     private=c=="asshi"
     with tempfile.TemporaryDirectory(prefix="p557-") as td:
         tmp=Path(td);m,r=prepare(c,tmp/"input")
