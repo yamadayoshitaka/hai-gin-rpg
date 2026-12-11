@@ -1,0 +1,307 @@
+{
+  "schema": "p539-registered-reference-v1",
+  "character": "commander-female",
+  "slots": {
+    "hair/front": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        4,
+        4,
+        276,
+        276
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/front.png",
+      "sha256": "12a5ec24eefd66487dc040545c53147657eb4d1a40d5cf6b9b3f1bfb0b2fa837"
+    },
+    "hair/back": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        285,
+        4,
+        557,
+        276
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/back.png",
+      "sha256": "63e1dac9d25086fc9cffd2d1384823c72e24deec214eb9a368834b8b950dde36"
+    },
+    "hair/top": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        1126,
+        4,
+        1398,
+        276
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/top.png",
+      "sha256": "549ab8eb5b6389b6ab4e1e6637292bf7428ce533eb26027cac1c335d1b4b82b2"
+    },
+    "hair/bottom": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        4,
+        285,
+        276,
+        557
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/bottom.png",
+      "sha256": "887dbf5696ce1aaf0af247991e640ad2ef6c3cc7ccc28f25f58b3d302d1af9a9"
+    },
+    "hair/fringe": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        4,
+        565,
+        276,
+        837
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/fringe.png",
+      "sha256": "97580cb5441e1bd038756170fe61f1fe26875d4370bc3a9515b76ed08e8b3b5f"
+    },
+    "hair/side_left": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        285,
+        565,
+        557,
+        837
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/side_left.png",
+      "sha256": "7e32944766ee387bd111127553f233f803a6e667da1f48d50e70ec7dbb27f1c1"
+    },
+    "hair/side_right": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        565,
+        565,
+        837,
+        837
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/side_right.png",
+      "sha256": "1269d60c815cef09b1ccfb98bc90ed84f1d3ffa267c884ce947c1c5f31b8899e"
+    },
+    "hair/rear_base": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        4,
+        846,
+        276,
+        1118
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/rear_base.png",
+      "sha256": "3f5261e6ff187c011934bea220cc4ccc012883c0aabbb9b7829f0619fa7645ce"
+    },
+    "hair/roots": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        285,
+        846,
+        557,
+        1118
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/roots.png",
+      "sha256": "5f2f01b15e7cd5ac108ddd5c1f5739e2ca6b6b39b2f78569d5d3b74924ab1928"
+    },
+    "hair/braid": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        565,
+        846,
+        837,
+        1118
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/braid.png",
+      "sha256": "6ba4a3911c0751a1406420594ad3f3b1f34f1296019a75b01c80e7fc92bcd344"
+    },
+    "hair/clasp": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        845,
+        846,
+        1117,
+        1118
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/clasp.png",
+      "sha256": "6e2ac9591b45f46ec3bfaa811f086c6e5712c9f20bd988f08197d4e38a170d82"
+    },
+    "hair/ribbon": {
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "source_archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-female/hair_01.webp",
+      "source_member_sha256": "5c06ac9fbdb7f3a779f0efb96cf654cc38b0a6c3de04ba6c3d6c7e59b8baff8f",
+      "original_png_sha256_claim": "04815c8bd0eb8455bf5abb19916cb236dbf007ea24411c70b5fb5463b3a06b93",
+      "crop_box": [
+        1126,
+        846,
+        1398,
+        1118
+      ],
+      "native_size": [
+        272,
+        272
+      ],
+      "native_resolution_pass": false,
+      "reference_registered": true,
+      "geometry_approved": false,
+      "transfer_only": true,
+      "semantic_review_required": true,
+      "identity_source_missing": false,
+      "path": "hair/ribbon.png",
+      "sha256": "0be6d26e559e38b54cbe8ea2404c0b71e809f492959c1244eae5efbda42f838e"
+    }
+  },
+  "geometry_approved": false
+}

@@ -1,0 +1,392 @@
+{
+  "schema": "p539-reference-audit-v1",
+  "selected_reference_cells": 344,
+  "native_resolution_pass_selected": 0,
+  "production_approved": 0,
+  "new_geometry_started": false,
+  "characters": {
+    "altea": {
+      "prior_candidates": 34,
+      "registered_selected_reference": 59,
+      "new_slots": 25,
+      "combined_reference_coverage": 59,
+      "missing": [
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 19,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    },
+    "asshi": {
+      "prior_candidates": 0,
+      "registered_selected_reference": 56,
+      "new_slots": 56,
+      "combined_reference_coverage": 56,
+      "missing": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 16,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    },
+    "commander-female": {
+      "prior_candidates": 16,
+      "registered_selected_reference": 12,
+      "new_slots": 12,
+      "combined_reference_coverage": 28,
+      "missing": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "hair/bun",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 12,
+        "assy": 0
+      },
+      "geometry_approved": 0
+    },
+    "commander-male": {
+      "prior_candidates": 0,
+      "registered_selected_reference": 5,
+      "new_slots": 5,
+      "combined_reference_coverage": 5,
+      "missing": [
+        "assy/anger",
+        "assy/back",
+        "assy/blink",
+        "assy/bottom",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/front",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/left",
+        "assy/left_45",
+        "assy/oral_teeth",
+        "assy/right",
+        "assy/right_45",
+        "assy/sad",
+        "assy/surprise",
+        "assy/top",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "bald/back",
+        "bald/bottom",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/front",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/back",
+        "hair/bottom",
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/front",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/nape",
+        "hair/ribbon",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/top"
+      ],
+      "by_stage": {
+        "bald": 0,
+        "hair": 5,
+        "assy": 0
+      },
+      "geometry_approved": 0
+    },
+    "edo": {
+      "prior_candidates": 25,
+      "registered_selected_reference": 41,
+      "new_slots": 24,
+      "combined_reference_coverage": 49,
+      "missing": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/braid",
+        "hair/bun",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 17,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    },
+    "elne": {
+      "prior_candidates": 25,
+      "registered_selected_reference": 43,
+      "new_slots": 26,
+      "combined_reference_coverage": 51,
+      "missing": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 19,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    },
+    "fio": {
+      "prior_candidates": 25,
+      "registered_selected_reference": 37,
+      "new_slots": 20,
+      "combined_reference_coverage": 45,
+      "missing": [
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 19,
+        "assy": 18
+      },
+      "geometry_approved": 0
+    },
+    "garan": {
+      "prior_candidates": 52,
+      "registered_selected_reference": 55,
+      "new_slots": 4,
+      "combined_reference_coverage": 56,
+      "missing": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 16,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    },
+    "grad": {
+      "prior_candidates": 26,
+      "registered_selected_reference": 36,
+      "new_slots": 19,
+      "combined_reference_coverage": 45,
+      "missing": [
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/nape",
+        "hair/ribbon",
+        "hair/right_rear_45",
+        "hair/roots"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 13,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    },
+    "iris": {
+      "prior_candidates": 14,
+      "registered_selected_reference": 0,
+      "new_slots": 0,
+      "combined_reference_coverage": 14,
+      "missing": [
+        "assy/anger",
+        "assy/blink",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/joy",
+        "assy/oral_teeth",
+        "assy/sad",
+        "assy/surprise",
+        "assy/viseme_A",
+        "assy/viseme_E",
+        "assy/viseme_I",
+        "assy/viseme_O",
+        "assy/viseme_U",
+        "bald/back",
+        "bald/bottom",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/front",
+        "bald/left_45",
+        "bald/left_profile",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "bald/right_45",
+        "bald/right_profile",
+        "bald/top",
+        "hair/back",
+        "hair/bottom",
+        "hair/bun",
+        "hair/clasp",
+        "hair/front",
+        "hair/left",
+        "hair/left_45",
+        "hair/left_rear_45",
+        "hair/ribbon",
+        "hair/right",
+        "hair/right_45",
+        "hair/right_rear_45",
+        "hair/roots",
+        "hair/top"
+      ],
+      "by_stage": {
+        "bald": 0,
+        "hair": 6,
+        "assy": 8
+      },
+      "geometry_approved": 0
+    },
+    "lucia": {
+      "prior_candidates": 44,
+      "registered_selected_reference": 0,
+      "new_slots": 0,
+      "combined_reference_coverage": 44,
+      "missing": [
+        "assy/blink",
+        "assy/ear_nape_attach",
+        "assy/exploded_face",
+        "assy/exploded_hair",
+        "assy/eye_lid_attach",
+        "assy/hairline_attach",
+        "assy/oral_teeth",
+        "bald/ear_left",
+        "bald/ear_right",
+        "bald/eyes_closed",
+        "bald/eyes_open",
+        "bald/lips_closed",
+        "bald/lips_open",
+        "bald/nose_front",
+        "bald/nose_side",
+        "hair/roots"
+      ],
+      "by_stage": {
+        "bald": 8,
+        "hair": 19,
+        "assy": 17
+      },
+      "geometry_approved": 0
+    },
+    "shion": {
+      "prior_candidates": 55,
+      "registered_selected_reference": 0,
+      "new_slots": 0,
+      "combined_reference_coverage": 55,
+      "missing": [
+        "hair/braid",
+        "hair/bun",
+        "hair/clasp",
+        "hair/ribbon",
+        "hair/roots"
+      ],
+      "by_stage": {
+        "bald": 16,
+        "hair": 15,
+        "assy": 24
+      },
+      "geometry_approved": 0
+    }
+  },
+  "combined_coverage": 507,
+  "contract_total": 720
+}
