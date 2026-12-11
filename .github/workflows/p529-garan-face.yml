@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/p529-garan-face.yml'
       - 'tools/face-reconstruction/p529_character_batch.py'
+      - 'tools/face-reconstruction/p506_measure.py'
+      - 'tools/face-reconstruction/p499_alpha_superres.py'
       - 'assets/face-jobs/**/three-sheet-v1/**'
   workflow_dispatch:
     inputs:
@@ -30,10 +32,61 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: P533 free AI super-resolution before reconstruction intake
+        run: |
+          set -euo pipefail
+          python -m pip install 'numpy<2' 'opencv-contrib-python-headless==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+          mkdir -p work/p499-model work/p529
+          base=https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d
+          curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
+          test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+          python - <<'PY'
+          import os, json, zipfile, stat, hashlib, base64
+          from pathlib import Path
+          c=os.environ["CHARACTER"]
+          import re
+          assert re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}",c)
+          asset=Path("assets/face-jobs")/c
+          root=asset/"three-sheet-v1"
+          target=Path("work/p529-sr-input").resolve()
+          target.mkdir(parents=True,exist_ok=True)
+          parts=sorted((root/"p503-native").glob("part-*.b64"))
+          if parts:
+              import io
+              z=zipfile.ZipFile(io.BytesIO(base64.b64decode("".join(p.read_text().strip() for p in parts),validate=True)))
+          else:
+              z=zipfile.ZipFile(root/"p499-input.zip")
+          with z:
+              assert sum(i.file_size for i in z.infolist())<1024*1024*1024
+              for i in z.infolist():
+                  assert (target/i.filename).resolve().is_relative_to(target)
+                  assert not stat.S_ISLNK(i.external_attr>>16)
+              z.extractall(target)
+          manifests=list(target.rglob("candidate_manifest.json"))
+          assert len(manifests)==1
+          f=manifests[0]
+          m=json.loads(f.read_text())
+          assert m["character"]==c
+          if parts:
+              assert m["identity_sha256"]==hashlib.sha256((asset/"source.webp").read_bytes()).hexdigest()
+              m["schema"]="p499-native-candidates-v1"
+              detail={"eyes_open","eyes_closed","nose_front","nose_side","lips_closed","lips_open","ear_left","ear_right","oral_teeth","eye_lid_attach","texture","roots"}
+              for key,rec in m["slots"].items():
+                  rec["kind"]="detail" if key.split("/")[-1] in detail else "silhouette"
+              f.write_text(json.dumps(m))
+          with open(os.environ["GITHUB_ENV"],"a") as env:
+              env.write("P529_SR_INPUT="+str(f.parent)+"\n")
+          PY
+      - name: Execute verified AI 4K working-image preparation
+        run: |
+          python tools/face-reconstruction/p499_alpha_superres.py --character "$CHARACTER" --model work/p499-model/FSRCNN_x4.pb --input-dir "$P529_SR_INPUT" --out work/p529-sr --long-edge 4096
+          echo "P529_4K_ROOT=work/p529-sr" >> "$GITHUB_ENV"
+          cp work/p529-sr/audit.json work/p529/superres_audit.json
+          cp work/p529-sr/review.jpg work/p529/superres_review.jpg
       - name: Validate common pipeline and inventory originals
         run: |
           mkdir -p work/p529
-          python -m pip install 'numpy<2' 'Pillow==11.3.0' 'opencv-python-headless==4.11.0.86' 'scipy==1.15.3'
+          # Dependencies installed in P533; avoid replacing OpenCV contrib.
           python -m py_compile tools/face-reconstruction/p529_character_batch.py tools/face-reconstruction/p516_assy.py tools/face-reconstruction/p527_carve.py tools/face-reconstruction/p528_face_motion.py tools/face-reconstruction/p528_hair_assy.py
           python tools/face-reconstruction/p529_character_batch.py "$CHARACTER" inventory --out work/p529/source_inventory.json
           python tools/face-reconstruction/p529_character_batch.py "$CHARACTER" preflight --out work/p529
