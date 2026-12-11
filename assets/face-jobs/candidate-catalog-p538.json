@@ -1,0 +1,157 @@
+{
+  "schema": "p538-candidate-catalog-v1",
+  "archives": [
+    {
+      "path": "assets/face-jobs/hai-gin-originals-53-transfer.zip",
+      "count": 53,
+      "git_blob": "5d155cf157d6dad0c7a9454889d45ac091e60da9",
+      "sha256": "2b91aa67a202469f685e134cc972ba455a7449c518b0dd2a6dc5b7fe6f737ab5"
+    },
+    {
+      "path": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "count": 26,
+      "git_blob": "2efbfa1f1346b79caed9eb689446969bfcf91de6",
+      "sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9"
+    }
+  ],
+  "counts": {
+    "received": 79,
+    "review": 64,
+    "supplement": 6,
+    "rejected": 9,
+    "production_approved": 0
+  },
+  "characters": {
+    "altea": {
+      "previous_review": 1,
+      "previous_supplement": 1,
+      "previous_rejected": 0,
+      "additional_selected": 3,
+      "review": 4,
+      "total": 5,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "commander-female": {
+      "previous_review": 1,
+      "previous_supplement": 0,
+      "previous_rejected": 2,
+      "additional_selected": 1,
+      "review": 2,
+      "total": 4,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "commander-male": {
+      "previous_review": 0,
+      "previous_supplement": 0,
+      "previous_rejected": 2,
+      "additional_selected": 1,
+      "review": 1,
+      "total": 3,
+      "production_approved": 0,
+      "automatic_processing": "hold_identity_source"
+    },
+    "edo": {
+      "previous_review": 1,
+      "previous_supplement": 0,
+      "previous_rejected": 0,
+      "additional_selected": 2,
+      "review": 3,
+      "total": 3,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "elne": {
+      "previous_review": 1,
+      "previous_supplement": 0,
+      "previous_rejected": 0,
+      "additional_selected": 8,
+      "review": 9,
+      "total": 9,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "fio": {
+      "previous_review": 1,
+      "previous_supplement": 0,
+      "previous_rejected": 0,
+      "additional_selected": 2,
+      "review": 3,
+      "total": 3,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "garan": {
+      "previous_review": 21,
+      "previous_supplement": 2,
+      "previous_rejected": 2,
+      "additional_selected": 4,
+      "review": 25,
+      "total": 29,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "grad": {
+      "previous_review": 3,
+      "previous_supplement": 0,
+      "previous_rejected": 0,
+      "additional_selected": 2,
+      "review": 5,
+      "total": 5,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "iris": {
+      "previous_review": 1,
+      "previous_supplement": 1,
+      "previous_rejected": 0,
+      "additional_selected": 0,
+      "review": 1,
+      "total": 2,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "lucia": {
+      "previous_review": 5,
+      "previous_supplement": 0,
+      "previous_rejected": 0,
+      "additional_selected": 0,
+      "review": 5,
+      "total": 5,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "multi": {
+      "previous_review": 0,
+      "previous_supplement": 0,
+      "previous_rejected": 2,
+      "additional_selected": 0,
+      "review": 0,
+      "total": 2,
+      "production_approved": 0,
+      "automatic_processing": "excluded"
+    },
+    "shion": {
+      "previous_review": 3,
+      "previous_supplement": 2,
+      "previous_rejected": 1,
+      "additional_selected": 0,
+      "review": 3,
+      "total": 6,
+      "production_approved": 0,
+      "automatic_processing": "candidate_review_only"
+    },
+    "asshi": {
+      "previous_review": 0,
+      "previous_supplement": 0,
+      "previous_rejected": 0,
+      "additional_selected": 3,
+      "review": 3,
+      "total": 3,
+      "production_approved": 0,
+      "automatic_processing": "hold_publication_review"
+    }
+  },
+  "policy": "Archive member paths are scoped by archive SHA256, never overwrite same-named members. Selected is not production approved. No original photos, no additional copies or artifacts of asshi. Original PNG hashes are manifest claims; actual WebP hashes are validated."
+}

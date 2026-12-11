@@ -1,0 +1,29 @@
+name: P538 verify additional selected candidate catalog
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - 'assets/face-jobs/hai-gin-originals-selected-26.zip'
+      - 'assets/face-jobs/candidate-catalog-p538.json'
+      - 'tools/face-reconstruction/p538_candidate_catalog.py'
+      - '.github/workflows/p538-candidate-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'Pillow==11.3.0'
+      - run: python tools/face-reconstruction/p538_candidate_catalog.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p538-candidate-index-audit
+          path: work/p538/
+          retention-days: 3
+          if-no-files-found: error
