@@ -1,0 +1,116 @@
+{
+  "schema": "p499-native-candidates-v1",
+  "character": "commander-male",
+  "slots": {
+    "hair/fringe": {
+      "path": "hair/fringe.png",
+      "sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8",
+      "native_size": [
+        281,
+        263
+      ],
+      "kind": "silhouette",
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-male/hair_01.webp",
+      "member_sha256": "fd3feefea42c8d0aaaf3f892c43084b570fa8e468cdd27f44b2b9d3f2b7c0d68",
+      "original_png_sha256_claim": "db1df586a47331248f1d669f9698f62511b65547f2d42052552720f0484d5472",
+      "crop_box": [
+        4,
+        547,
+        285,
+        810
+      ],
+      "native_512_diagnostic": false,
+      "semantic_review_required": true
+    },
+    "hair/side_left": {
+      "path": "hair/side_left.png",
+      "sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11",
+      "native_size": [
+        281,
+        263
+      ],
+      "kind": "silhouette",
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-male/hair_01.webp",
+      "member_sha256": "fd3feefea42c8d0aaaf3f892c43084b570fa8e468cdd27f44b2b9d3f2b7c0d68",
+      "original_png_sha256_claim": "db1df586a47331248f1d669f9698f62511b65547f2d42052552720f0484d5472",
+      "crop_box": [
+        294,
+        547,
+        575,
+        810
+      ],
+      "native_512_diagnostic": false,
+      "semantic_review_required": true
+    },
+    "hair/side_right": {
+      "path": "hair/side_right.png",
+      "sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85",
+      "native_size": [
+        280,
+        263
+      ],
+      "kind": "silhouette",
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-male/hair_01.webp",
+      "member_sha256": "fd3feefea42c8d0aaaf3f892c43084b570fa8e468cdd27f44b2b9d3f2b7c0d68",
+      "original_png_sha256_claim": "db1df586a47331248f1d669f9698f62511b65547f2d42052552720f0484d5472",
+      "crop_box": [
+        584,
+        547,
+        864,
+        810
+      ],
+      "native_512_diagnostic": false,
+      "semantic_review_required": true
+    },
+    "hair/rear_base": {
+      "path": "hair/rear_base.png",
+      "sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148",
+      "native_size": [
+        281,
+        263
+      ],
+      "kind": "silhouette",
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-male/hair_01.webp",
+      "member_sha256": "fd3feefea42c8d0aaaf3f892c43084b570fa8e468cdd27f44b2b9d3f2b7c0d68",
+      "original_png_sha256_claim": "db1df586a47331248f1d669f9698f62511b65547f2d42052552720f0484d5472",
+      "crop_box": [
+        4,
+        819,
+        285,
+        1082
+      ],
+      "native_512_diagnostic": false,
+      "semantic_review_required": true
+    },
+    "hair/roots": {
+      "path": "hair/roots.png",
+      "sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb",
+      "native_size": [
+        281,
+        263
+      ],
+      "kind": "detail",
+      "source_archive": "assets/face-jobs/hai-gin-originals-selected-26.zip",
+      "archive_sha256": "aced3a37b960dadb548e82d7507b5b75268609d0c681bb5ea883b38cbe2ef8a9",
+      "source_member": "review/commander-male/hair_01.webp",
+      "member_sha256": "fd3feefea42c8d0aaaf3f892c43084b570fa8e468cdd27f44b2b9d3f2b7c0d68",
+      "original_png_sha256_claim": "db1df586a47331248f1d669f9698f62511b65547f2d42052552720f0484d5472",
+      "crop_box": [
+        873,
+        819,
+        1154,
+        1082
+      ],
+      "native_512_diagnostic": false,
+      "semantic_review_required": true
+    }
+  }
+}

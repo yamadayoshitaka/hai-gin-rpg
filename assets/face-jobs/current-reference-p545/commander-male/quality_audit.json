@@ -1,0 +1,136 @@
+{
+  "slots": {
+    "hair/fringe": {
+      "source_sha256": "cce0ac025eec07e2b41246e4f8c4906947575f6792e14e23b962843a695d4fb8",
+      "native_size": [
+        281,
+        263
+      ],
+      "ai_size": [
+        1124,
+        1052
+      ],
+      "working_size": [
+        4096,
+        3834
+      ],
+      "model": "FSRCNN x4",
+      "native_detail_recovered": false,
+      "extra_interpolation": true,
+      "alpha_method": "grabcut_candidate",
+      "alpha_foreground_fraction": 0.15023747344492105,
+      "alpha_roundtrip_iou": 1.0,
+      "rgb_roundtrip_mae": 2.094676108051403,
+      "native_short_edge_below_64": false,
+      "numeric_review_pass": true,
+      "semantic_review_required": true,
+      "accepted_for_geometry": false
+    },
+    "hair/rear_base": {
+      "source_sha256": "42e06343c8d91e01e416e281c922df85f65fcb4619ec81100580723e68d1f148",
+      "native_size": [
+        281,
+        263
+      ],
+      "ai_size": [
+        1124,
+        1052
+      ],
+      "working_size": [
+        4096,
+        3834
+      ],
+      "model": "FSRCNN x4",
+      "native_detail_recovered": false,
+      "extra_interpolation": true,
+      "alpha_method": "grabcut_candidate",
+      "alpha_foreground_fraction": 0.08919800278743759,
+      "alpha_roundtrip_iou": 1.0,
+      "rgb_roundtrip_mae": 2.2587037542041632,
+      "native_short_edge_below_64": false,
+      "numeric_review_pass": true,
+      "semantic_review_required": true,
+      "accepted_for_geometry": false
+    },
+    "hair/roots": {
+      "source_sha256": "0f0df7d0fdb5e1a8fcddd032413a7fa8f90f2b541a0bbeb060ae6da392158dcb",
+      "native_size": [
+        281,
+        263
+      ],
+      "ai_size": [
+        1124,
+        1052
+      ],
+      "working_size": [
+        4096,
+        3834
+      ],
+      "model": "FSRCNN x4",
+      "native_detail_recovered": false,
+      "extra_interpolation": true,
+      "alpha_method": "opaque_detail",
+      "alpha_foreground_fraction": 1.0,
+      "alpha_roundtrip_iou": 1.0,
+      "rgb_roundtrip_mae": 1.3423676981989905,
+      "native_short_edge_below_64": false,
+      "numeric_review_pass": true,
+      "semantic_review_required": true,
+      "accepted_for_geometry": false
+    },
+    "hair/side_left": {
+      "source_sha256": "f395472eeb4872b1ba9bd07381d2059c77f242f44c1ae82e86700831e593af11",
+      "native_size": [
+        281,
+        263
+      ],
+      "ai_size": [
+        1124,
+        1052
+      ],
+      "working_size": [
+        4096,
+        3834
+      ],
+      "model": "FSRCNN x4",
+      "native_detail_recovered": false,
+      "extra_interpolation": true,
+      "alpha_method": "grabcut_candidate",
+      "alpha_foreground_fraction": 0.11912912872278528,
+      "alpha_roundtrip_iou": 1.0,
+      "rgb_roundtrip_mae": 2.409146206591462,
+      "native_short_edge_below_64": false,
+      "numeric_review_pass": true,
+      "semantic_review_required": true,
+      "accepted_for_geometry": false
+    },
+    "hair/side_right": {
+      "source_sha256": "25b380ece2efb2aaee9335bc36cde9ac9f72e6d4d258b09f4f7adf8cf6d7ef85",
+      "native_size": [
+        280,
+        263
+      ],
+      "ai_size": [
+        1120,
+        1052
+      ],
+      "working_size": [
+        4096,
+        3847
+      ],
+      "model": "FSRCNN x4",
+      "native_detail_recovered": false,
+      "extra_interpolation": true,
+      "alpha_method": "grabcut_candidate",
+      "alpha_foreground_fraction": 0.0701113525258012,
+      "alpha_roundtrip_iou": 1.0,
+      "rgb_roundtrip_mae": 2.009990253411306,
+      "native_short_edge_below_64": false,
+      "numeric_review_pass": true,
+      "semantic_review_required": true,
+      "accepted_for_geometry": false
+    }
+  },
+  "blocked_slots": {},
+  "errors": {}
+}
