@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           mkdir -p work/p562-private
           if ! python tools/face-reconstruction/p562_source_adapter.py --character "$CHARACTER" --model work/p499-model/FSRCNN_x4.pb --out work/p562-private > work/p562-private/registration.log 2>&1; then
-            echo "::error::P562 registration failed; encrypted diagnostic retained"
+            echo "::error::P562 registration failed; see status"
             exit 1
           fi
           test -s work/p562-private/geometry_profile.json
@@ -95,40 +95,13 @@ jobs:
           done
           test -s work/p528/asshi_P528_head_hair_motion.glb
           echo "P562 full review GLB exported"
-      - name: Preserve private review and failure diagnostics encrypted
+      - name: Verify and collect direct GLB review output
         if: always()
         run: |
           set -euo pipefail
-          mkdir -p work/p562-private work/p562-export
-          cat > work/p562-private/public-cert.pem <<'CERT'
-          -----BEGIN CERTIFICATE-----
-          MIIEKTCCApGgAwIBAgIURWWxUPM/CgM2XEJmANAV0b4POnIwDQYJKoZIhvcNAQEL
-          BQAwJDEiMCAGA1UEAwwZQXNzaGkgUDU2MiBwcml2YXRlIHJldmlldzAeFw0yNjEy
-          MTExMjI5MThaFw0yNzAzMTExMjI5MThaMCQxIjAgBgNVBAMMGUFzc2hpIFA1NjIg
-          cHJpdmF0ZSByZXZpZXcwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCI
-          6i/nbMxyET61O2AAtfxYJC3kAcjRkfYRFPNsymB/nhtiGFZpGRjJ+Q4V6ZnEfWB2
-          hpcPTCjWcLGMmtLiaboeAQxxe0SiaS7k7/vuMLIah4F3jP898yLa4EAjS9V20zoX
-          sFMF7ukD5nrXMITNXEg1JrSsk2VsUkkJz758c6LA9Un1LARu7mjy53dH3dU4kdmp
-          W+G0mxhA5IXuwLR1k6A3OOrK9BfA0t0TIwi4b9cNmEbnjHvRMrY3gYS9jPKIbOHj
-          CYKsOrKM5eU+nFGOUylFm5ytKfUUGvx68NCpgKV1S1K7tMIdQReOCyeCMTqwj0rY
-          j7eYI1De2YAkjkHReV4E9MPvgbE2YmYR5uVfCVW7svTGhP5T9Hbt301ZpMKlo007
-          vQYQskB/ZLRlZOByI+YsWyA/pggj/oT4cQlkXYzkq9uKoW6XGC4wgekPYJpAq7C/
-          3EpZeG7zOexJFBeEmXddM5kcuWhJDTWamdksQJGWANS/Ei+9Ut/VJksuBYumWj0C
-          AwEAAaNTMFEwHQYDVR0OBBYEFBqSedQfyUHFoH2wnjzACPNMz1q2MB8GA1UdIwQY
-          MBaAFBqSedQfyUHFoH2wnjzACPNMz1q2MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
-          hvcNAQELBQADggGBAAlfGC+KWIAlC3YmkY6A0gctO7NJ8/doAfWaeVwsWpzxTG9U
-          08pEo/obBPtrmQLb3pKAmtYpyDDQDgNAf2ETh6QOa4Nd1nEM5z6YjE6MMZaQyNIN
-          0kYwR+XxmrlsxXTy7agjbu3w6iDIEU/73oudFOIBpSx91Qsn6csXhUDb1L7nfued
-          P7Oy8tr0iKeH/VuD9ZSdgCnOVCGjoUvuMnN3TqlxcYHm6GLnFxCVKLLVgMKFvNCf
-          akpEvgFbcd7kp6lADuj+Yl4jkyz7R9s0y3W8HDgC+dPChmKfkKrNz/rS3bDUksmI
-          hqc8zcM3RyCtnXxjFkkuRo+LuJFIm8U9eGySJxRlDwYocZ0kZsgmiZKOKnDSnJlf
-          0TVMTtijQbLTPi1rW0/cvjUMgJz1Tz7ZL4prUjp86QpczWNSDQlsDAi5u+1mT0fR
-          F0JNnuVXgJsorIzW9FV9Ax7XkWTfK2oi0uWml8QaxzRNtmhSFbNJ5e9UQQWm6T47
-          n/uirDYhiEgrKw/abw==
-          -----END CERTIFICATE-----
-          CERT
+          mkdir -p work/p562-export
           python - <<'PY'
-          import json,struct,zipfile
+          import json,struct,shutil,hashlib
           from pathlib import Path
           root=Path("work")
           stages={"registration":root/"p562-private/registration_audit.json","head":root/"p516/P516_head_assy.glb","hair":root/"p527/P527_hair_motion.glb","face_motion":root/"p528/P528_full_face_motion.glb","final_assembly":root/"p528/asshi_P528_head_hair_motion.glb"}
@@ -140,6 +113,8 @@ jobs:
                   assert magic==b"glTF" and ver==2 and length==p.stat().st_size
                   n,tag=struct.unpack("<I4s",f.read(8));g=json.loads(f.read(n))
               result["glb_bytes"]=p.stat().st_size
+              result["glb_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+              shutil.copyfile(p,root/"p562-export/asshi_P564_head_hair_motion.glb")
               result["morph_count"]=len({t for m in g.get("meshes",[]) for t in m.get("extras",{}).get("targetNames",[])})
               result["skins"]=len(g.get("skins",[]))
           bundle=root/"p527/P564_bundle_audit.json"
@@ -158,17 +133,11 @@ jobs:
           if qc.is_file():result["quality_checks"]=json.loads(qc.read_text()).get("checks",{})
           (root/"p562-export/summary.json").write_text(json.dumps(result,indent=2))
           print("P564_RESULT",json.dumps(result))
-          with zipfile.ZipFile(root/"p562-private/review.zip","w",zipfile.ZIP_DEFLATED,compresslevel=3) as z:
-              for folder in ("p516","p527","p528","p562-private"):
-                  for p in (root/folder).iterdir() if (root/folder).exists() else []:
-                      if p.is_file() and p.suffix in {".glb",".jpg",".json",".log"}:
-                          z.write(p,str(p.relative_to(root)))
           PY
-          openssl cms -encrypt -binary -aes256 -outform DER -in work/p562-private/review.zip -out work/p562-export/asshi_P564_review.cms work/p562-private/public-cert.pem
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p564-asshi-encrypted-review
+          name: p564-asshi-direct-glb-review
           path: work/p562-export/
-          if-no-files-found: warn
-          retention-days: 3
+          if-no-files-found: error
+          retention-days: 1
