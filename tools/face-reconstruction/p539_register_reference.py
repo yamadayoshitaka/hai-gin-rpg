@@ -29,7 +29,7 @@ with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 assert 0<=box[0]<box[2]<=w and 0<=box[1]<box[3]<=h
                 crop=im.convert("RGB").crop(box)
             ok=min(crop.size)>=contract["minimum_native_short_edge"];eligible+=ok
-            record={"source_archive":cfg["archive"],"source_archive_sha256":cfg["archive_sha256"],"source_member":r["source"],"source_member_sha256":rec["sha256"],"original_png_sha256_claim":rec["original_png_sha256"],"crop_box":box,"native_size":list(crop.size),"native_resolution_pass":ok,"reference_registered":True,"geometry_approved":False,"transfer_only":True,"semantic_review_required":True,"identity_source_missing":c in {"commander-male","asshi"}}
+            record={"source_archive":cfg["archive"],"source_archive_sha256":cfg["archive_sha256"],"source_member":r["source"],"source_member_sha256":rec["sha256"],"original_png_sha256_claim":rec["original_png_sha256"],"crop_box":box,"native_size":list(crop.size),"native_reference_512_met":ok,"native_resolution_blocks_processing":False,"reference_registered":True,"geometry_approved":False,"transfer_only":True,"semantic_review_required":True,"identity_source_missing":c in {"commander-male","asshi"}}
             if c!="asshi":
                 p=dest/(key+".png");p.parent.mkdir(parents=True,exist_ok=True);crop.save(p,compress_level=6)
                 record.update(path=str(p.relative_to(dest)),sha256=sha(p.read_bytes()))
@@ -48,7 +48,7 @@ for c in sorted(allchars):
             previous=set(mm["slots"])&valid
     new=set(catalog.get(c,{}));union=previous|new
     report[c]={"prior_candidates":len(previous),"registered_selected_reference":len(new),"new_slots":len(new-previous),"combined_reference_coverage":len(union),"missing":sorted(valid-union),"by_stage":{k:sum(x.startswith(k+"/") for x in union) for k in contract["sheets"]},"geometry_approved":0}
-audit={"schema":"p539-reference-audit-v1","selected_reference_cells":total,"native_resolution_pass_selected":eligible,"production_approved":0,"new_geometry_started":False,"characters":report,"combined_coverage":sum(v["combined_reference_coverage"] for v in report.values()),"contract_total":60*len(report)}
+audit={"schema":"p539-reference-audit-v1","selected_reference_cells":total,"native_reference_512_met_selected":eligible,"native_resolution_blocks_processing":False,"production_approved":0,"new_geometry_started":False,"characters":report,"combined_coverage":sum(v["combined_reference_coverage"] for v in report.values()),"contract_total":60*len(report)}
 (base/"reference-registration-p539.json").write_text(json.dumps(audit,indent=2)+"\n")
 (out/"audit.json").write_text(json.dumps(audit,indent=2)+"\n")
 print("P539_REFERENCE_REGISTRATION",json.dumps(audit),flush=True)

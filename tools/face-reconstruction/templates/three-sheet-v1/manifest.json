@@ -638,6 +638,17 @@
   "notes": [
     "An approved absent accessory is a semantic state, never an invented blank image.",
     "Each slot can be replaced independently with a native image. A template crop may be retained as a candidate even below the resolution gate.",
-    "Three initial sheets are the default, supplemental replacement cells only when needed."
-  ]
+    "Three initial sheets are the default, supplemental replacement cells only when needed.",
+    "P540: minimum_native_short_edge is legacy reference metadata, not a geometry rejection criterion by itself. Keep original dimensions and provenance. Use verified FSRCNN working images and semantic approval."
+  ],
+  "resolution_policy": {
+    "revision": "P540",
+    "native_short_edge_512": "diagnostic_only_not_rejection",
+    "target_native_short_edge": 1024,
+    "working_long_edge": 4096,
+    "super_resolution": "FSRCNN x4 pinned CPU model",
+    "quality_gate": "numeric roundtrip and semantic review after super-resolution; source detail cannot be recovered as fact",
+    "minimum_decodable_short_edge": 16,
+    "numeric_review_only_below": 64
+  }
 }
