@@ -77,12 +77,31 @@ def main():
     c=a.character;out=a.out;out.mkdir(parents=True,exist_ok=True)
     # The current selected input contract is identical for every character.
     src=out/"input";src.mkdir(exist_ok=True)
+    dump(out/"summary.json",{"character":c,"status":"INTAKE_STARTED","geometry_started":False,"releaseApproved":False})
     m,coverage=prepare(c,src)
     current=load(ROOT/"current-reference-p545"/c/"source_manifest.json")
-    assert m["slots"]==current["slots"],"current source selection differs from registered evidence"
+    # prepare() returns Python tuples for crop boxes; persisted JSON uses lists.
+    # Compare the complete canonical JSON data, without dropping hashes or fields.
+    m=json.loads(json.dumps(m,ensure_ascii=False))
+    assert m==load(src/"candidate_manifest.json"),"prepared manifest serialization mismatch"
+    expected=current["slots"];actual=m["slots"]
+    differences={}
+    for key in sorted(set(expected)|set(actual)):
+        if key not in expected or key not in actual:
+            differences[key]={"reason":"missing_or_extra_slot"}
+        elif actual[key]!=expected[key]:
+            differences[key]={k:{"expected":expected[key].get(k),"actual":actual[key].get(k)} for k in sorted(set(expected[key])|set(actual[key])) if expected[key].get(k)!=actual[key].get(k)}
+    dump(out/"source_verification.json",{"character":c,"expected_count":len(expected),"actual_count":len(actual),"differences":differences,"verified":not differences})
+    if differences:
+        dump(out/"summary.json",{"character":c,"status":"SOURCE_VERIFICATION_FAILED","difference_count":len(differences),"geometry_started":False,"releaseApproved":False})
+        raise ValueError("current source selection differs: "+json.dumps(differences,ensure_ascii=False))
+    for key,q in actual.items():
+        assert sha((src/q["path"]).read_bytes())==q["sha256"],key
+    print("P548_SOURCE_VERIFIED",c,len(actual),flush=True)
     source=ROOT/c/"source.webp";assert source.is_file(),"same-character original missing"
     identity=sha(source.read_bytes())
     status={"character":c,"source_scope":"today_two_transfer_archives_only","identity_reference_sha256":identity,"mapped_cells":len(m["slots"]),"missing_required":coverage["missing_nonoptional"],"optional_absence_pending":coverage["optional_missing_pending_confirmation"],"old_mesh_used":False,"manual_character_measurement_used":False,"geometry_started":False,"releaseApproved":False}
+    status.update(status="SOURCE_VERIFIED",source_manifest_verified=True)
     dump(out/"summary.json",status)
     assert m["slots"]
     sr=out/"sr"
@@ -104,6 +123,7 @@ def main():
             measurements[key]={"input_png_sha256":m["slots"][key]["sha256"],"working_png_sha256":sha(f.read_bytes()),"numeric_review_pass":q["numeric_review_pass"],"silhouette":outline,"face":face,"semantic_approved":False}
             if key in FACE_KEYS or key in {"hair/front","hair/back","hair/top","hair/bottom","bald/top","bald/bottom"}:
                 review(out/"review"/(key+".jpg"),rgb,mask,face,outline,key,q)
+            print("P548_MEASURED",c,key,face.get("detected",False),flush=True)
             del a0,mask,rgb
     dump(out/"measurements.json",{"character":c,"identity_reference_sha256":identity,"slots":measurements,"coordinate_system":"normalized image, row extrema in working 4K pixels","ear_attachment_trace_verified":False,"hair_assy_registration_verified":False,"vowel_trace_verified":False})
     front=measurements.get("bald/front",{}).get("face",{})

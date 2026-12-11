@@ -1,4 +1,4 @@
-name: P547 Shared input and image measurement regression
+name: P548 Shared input and image measurement regression
 on:
   push:
     branches: [garan-face-batch-p529]
@@ -43,6 +43,7 @@ jobs:
           name: p547-common-measurement-${{ matrix.character }}
           path: |
             work/p547/summary.json
+            work/p547/source_verification.json
             work/p547/measurements.json
             work/p547/review/
           if-no-files-found: warn
