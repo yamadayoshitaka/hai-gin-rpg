@@ -1,7 +1,8 @@
 {
   "schema": "p539-reference-audit-v1",
   "selected_reference_cells": 344,
-  "native_resolution_pass_selected": 0,
+  "native_reference_512_met_selected": 0,
+  "native_resolution_blocks_processing": false,
   "production_approved": 0,
   "new_geometry_started": false,
   "characters": {

@@ -18,7 +18,8 @@
         281,
         263
       ],
-      "native_resolution_pass": false,
+      "native_reference_512_met": false,
+      "native_resolution_blocks_processing": false,
       "reference_registered": true,
       "geometry_approved": false,
       "transfer_only": true,
@@ -43,7 +44,8 @@
         281,
         263
       ],
-      "native_resolution_pass": false,
+      "native_reference_512_met": false,
+      "native_resolution_blocks_processing": false,
       "reference_registered": true,
       "geometry_approved": false,
       "transfer_only": true,
@@ -68,7 +70,8 @@
         280,
         263
       ],
-      "native_resolution_pass": false,
+      "native_reference_512_met": false,
+      "native_resolution_blocks_processing": false,
       "reference_registered": true,
       "geometry_approved": false,
       "transfer_only": true,
@@ -93,7 +96,8 @@
         281,
         263
       ],
-      "native_resolution_pass": false,
+      "native_reference_512_met": false,
+      "native_resolution_blocks_processing": false,
       "reference_registered": true,
       "geometry_approved": false,
       "transfer_only": true,
@@ -118,7 +122,8 @@
         281,
         263
       ],
-      "native_resolution_pass": false,
+      "native_reference_512_met": false,
+      "native_resolution_blocks_processing": false,
       "reference_registered": true,
       "geometry_approved": false,
       "transfer_only": true,
