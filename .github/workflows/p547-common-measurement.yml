@@ -1,0 +1,49 @@
+name: P547 Shared input and image measurement regression
+on:
+  push:
+    branches: [garan-face-batch-p529]
+    paths:
+      - '.github/workflows/p547-common-measurement.yml'
+      - 'tools/face-reconstruction/p547_common_measurement.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  common_measurement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        character: [lucia, altea]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' 'mediapipe==0.10.21' 'opencv-contrib-python==4.11.0.86' 'Pillow==11.3.0' 'scipy==1.15.3'
+      - uses: actions/cache@v4
+        with:
+          path: work/p499-model
+          key: p499-fsrcnn-x4-64b4911c7ae590af775327722aa06347961225d4
+      - name: Verify free FSRCNN model
+        run: |
+          set -euo pipefail
+          mkdir -p work/p499-model
+          base=https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d
+          test -s work/p499-model/FSRCNN_x4.pb || curl -fLsS --retry 3 "$base/models/FSRCNN_x4.pb" -o work/p499-model/FSRCNN_x4.pb
+          test "$(git hash-object work/p499-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Same original intake and measurement for both characters
+        run: |
+          python -m py_compile tools/face-reconstruction/p547_common_measurement.py
+          python tools/face-reconstruction/p547_common_measurement.py --character "${{ matrix.character }}" --model work/p499-model/FSRCNN_x4.pb --out work/p547
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p547-common-measurement-${{ matrix.character }}
+          path: |
+            work/p547/summary.json
+            work/p547/measurements.json
+            work/p547/review/
+          if-no-files-found: warn
+          retention-days: 3
