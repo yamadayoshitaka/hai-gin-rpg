@@ -51,6 +51,30 @@ def preview_hair(head,cells,root):
             return BVHTree.FromPolygons([ev.matrix_world@v.co for v in mesh.vertices],[tuple(p.vertices) for p in mesh.polygons])
         finally: ev.to_mesh_clear()
     head_tree=world_tree(head); hair_tree=world_tree(hair)
+    from regression import evaluate
+    baseline=evaluate([hair],views,out/"before_contact")
+    contact_history=[]
+    for iteration in range(4):
+        snapshot=[v.co.copy() for v in hair.data.vertices]
+        moved=0
+        inv=hair.matrix_world.inverted()
+        for v in hair.data.vertices:
+            point=hair.matrix_world@v.co
+            nearest,normal,idx,dist=head_tree.find_nearest(point)
+            if nearest is None: continue
+            depth=-(point-nearest).dot(normal)
+            if depth<=.0015: continue
+            v.co=inv@(point+normal*min(.001,depth-.0005)); moved+=1
+        if not moved: break
+        hair.data.update(); bpy.context.view_layer.update()
+        trial=evaluate([hair],views,out/"contact_trial")
+        accepted=all(trial[k]["iou"]>=baseline[k]["iou"] for k in baseline)
+        contact_history.append({"iteration":iteration,"moved":moved,"accepted":accepted})
+        if not accepted:
+            for v,co in zip(hair.data.vertices,snapshot): v.co=co
+            hair.data.update(); bpy.context.view_layer.update(); break
+        baseline=trial
+    hair_tree=world_tree(hair)
     overlaps=head_tree.overlap(hair_tree)
     internal=0
     for v in hair.data.vertices:
@@ -62,7 +86,8 @@ def preview_hair(head,cells,root):
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
-    scores=correction["reference_views"]
+    scores=evaluate([hair],views,out/"regression")
+    report["contact_correction"]=contact_history
     report["correction"]=correction
     report["collision"]=collision_audit
     expected={c["direction"] for c in cells if c["group"]=="hair" and c.get("geometry_reference")}
