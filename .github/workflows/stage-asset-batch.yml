@@ -80,6 +80,12 @@ jobs:
             output="$PWD/stage-output/super-resolution/$key.png"
             (cd "$(dirname "$exe")" && "$exe" -i "$input" -o "$output" -n realesrgan-x4plus -s 4 -t 128)
             test -s "$output"
+            for pass in 2 3; do
+              next="$PWD/stage-output/super-resolution/$key-pass$pass.png"
+              (cd "$(dirname "$exe")" && "$exe" -i "$output" -o "$next" -n realesrgan-x4plus -s 4 -t 128)
+              test -s "$next"
+              output="$next"
+            done
           done
           python - <<'PY'
           from PIL import Image
@@ -87,6 +93,33 @@ jobs:
           for p in Path("stage-output/super-resolution").glob("*.png"):
               with Image.open(p) as im: print(p, im.size)
           PY
+      - name: Export compact super resolution comparison
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          import json
+          root=Path("stage-output/super-resolution")
+          rows=[]
+          sheet=Image.new("RGB",(1200,900),"white")
+          d=ImageDraw.Draw(sheet)
+          for y,key in enumerate(("stone","wood","leaf")):
+              for x,suffix in enumerate(("","-pass2","-pass3")):
+                  p=root/(key+suffix+".png")
+                  with Image.open(p) as im:
+                      rows.append({"file":p.name,"size":list(im.size),"status":"review_only"})
+                      thumb=ImageOps.contain(im.convert("RGB"),(390,260))
+                      sheet.paste(thumb,(x*400,y*300+25))
+                      d.text((x*400+5,y*300+5),f"{key} {im.size}",fill="black")
+          sheet.save(root/"comparison.jpg",quality=94)
+          (root/"audit.json").write_text(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: super-resolution-comparison
+          path: |
+            stage-output/super-resolution/comparison.jpg
+            stage-output/super-resolution/audit.json
       - name: Audit dedicated 4K material sources
         run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
