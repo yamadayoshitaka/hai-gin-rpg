@@ -265,3 +265,5 @@ jobs:
 # AI enhanced material assignment review
 
 # Reject contaminated material crops and use physical scale UVs
+
+# Validate embedded material textures on every review export
