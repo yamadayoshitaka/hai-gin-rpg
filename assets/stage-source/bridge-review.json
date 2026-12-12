@@ -1,0 +1,14 @@
+{
+  "kind": "bridge",
+  "footprint": [
+    6,
+    16
+  ],
+  "cell_size": 0.5,
+  "collapse_segments": [
+    7,
+    8
+  ],
+  "deck_thickness": 0.3,
+  "drop_depth": 2
+}
