@@ -47,17 +47,34 @@ def fit_hidden(cells,facial):
         scale=float(np.dot(hi-lo,target[2:]-target[:2])/max(np.dot(hi-lo,hi-lo),1e-12))
         if scale<=0: continue
         origin=(target[:2]+target[2:])/2-scale*(lo+hi)/2
-        # Evaluate the entire projected volume, not just the fitted bounds.
-        ratio=min(1.,512/max(m.shape))
-        shape=(round(m.shape[1]*ratio),round(m.shape[0]*ratio))
-        ref=cv2.resize(m.astype(np.uint8),shape,interpolation=cv2.INTER_NEAREST)>0
-        uv=np.rint((q*scale+origin)*ratio).astype(np.int32)
-        pred=np.zeros(ref.shape,np.uint8)
-        valid=(uv[:,0]>=0)&(uv[:,0]<shape[0])&(uv[:,1]>=0)&(uv[:,1]<shape[1])
-        uv=uv[valid]
-        pred[uv[:,1],uv[:,0]]=1
-        step=max(1,int(np.ceil(scale*ratio*max(abs(a[1]-a[0]) for a in axes))))
-        pred=cv2.morphologyEx(pred,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*step+1,2*step+1)))
-        iou=float(np.count_nonzero((pred>0)&ref)/max(1,np.count_nonzero((pred>0)|ref)))
-        results.append({"id":c["id"],"direction":c["direction"],"origin":origin.tolist(),"scale":scale,"silhouette_iou":iou,"verified":False})
+        # Optimize camera against dense projected occupancy at increasing resolutions.
+        from scipy.optimize import minimize
+        q=np.unique(np.round(q,5),axis=0)
+        initial_scale=scale
+        initial_origin=origin.copy()
+        history=[]
+        for limit in (256,512,1024):
+            ratio=min(1.,limit/max(m.shape))
+            shape=(round(m.shape[1]*ratio),round(m.shape[0]*ratio))
+            ref=cv2.resize(m.astype(np.uint8),shape,interpolation=cv2.INTER_NEAREST)>0
+            def score(params):
+                sc=initial_scale*np.exp(params[0])
+                org=initial_origin+np.asarray(params[1:])*max(m.shape)
+                uv=np.rint((q*sc+org)*ratio).astype(np.int32)
+                valid=(uv[:,0]>=0)&(uv[:,0]<shape[0])&(uv[:,1]>=0)&(uv[:,1]<shape[1])
+                uv=uv[valid]
+                pred=np.zeros(ref.shape,np.uint8)
+                pred[uv[:,1],uv[:,0]]=1
+                step=max(1,int(np.ceil(sc*ratio*max(abs(a[1]-a[0]) for a in axes))))
+                kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*step+1,2*step+1))
+                pred=cv2.morphologyEx(pred,cv2.MORPH_CLOSE,kernel)>0
+                return float(np.count_nonzero(pred&ref)/max(1,np.count_nonzero(pred|ref)))
+            start=np.r_[np.log(scale/initial_scale),(origin-initial_origin)/max(m.shape)]
+            opt=minimize(lambda p:1-score(p),start,method="Powell",bounds=[(-.35,.35),(-.15,.15),(-.15,.15)],options={"maxiter":12,"maxfev":100,"xtol":.0001})
+            best=opt.x if score(opt.x)>=score(start) else start
+            scale=float(initial_scale*np.exp(best[0]))
+            origin=initial_origin+best[1:]*max(m.shape)
+            iou=score(best)
+            history.append({"resolution":limit,"iou":iou,"evaluations":int(opt.nfev)})
+        results.append({"id":c["id"],"direction":c["direction"],"origin":origin.tolist(),"scale":scale,"silhouette_iou":iou,"optimization":history,"verified":False})
     return {"passed":False,"candidates":results,"reason":"Silhouette candidates require independent anatomical and nonconvex validation"}
