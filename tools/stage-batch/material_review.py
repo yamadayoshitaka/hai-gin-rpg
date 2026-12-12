@@ -18,7 +18,7 @@ def texture(key,color):
             pixels=np.array(srcim.pixels[:],dtype=np.float32).reshape(h,w,4)
             # Central patch avoids most sheet margins; not a verified material mask.
             patch=pixels[h*3//8:h*5//8,w*3//8:w*5//8,:]
-            if patch.size:
+            if patch.size and min(patch.shape[:2]) >= 512:
                 ph,pw=patch.shape[:2]
                 yi=np.linspace(0,ph-1,1024).astype(int)
                 xi=np.linspace(0,pw-1,1024).astype(int)
@@ -70,4 +70,4 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
-(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["candidate original patches for stone wood leaf; procedural fallback for metal; crop and native resolution not approved","procedural bump may not export to GLB","visual match unverified"]},indent=2))
+(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["native material patch gate 512px per axis; undersized source rejected; procedural preview only when source unavailable","procedural bump may not export to GLB","visual match unverified"]},indent=2))
