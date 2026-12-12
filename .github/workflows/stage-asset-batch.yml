@@ -15,6 +15,12 @@ on:
         default: inventory
 permissions:
   contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   inventory:
     runs-on: ubuntu-latest
@@ -137,3 +143,42 @@ jobs:
           if-no-files-found: error
 
 # Expanded fourteen-asset review ac83a14
+
+  publish-preview:
+    needs: inventory
+    if: github.event_name == 'push' || inputs.mode == 'build_review'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage-portable-preview
+          path: /tmp/stage-preview
+      - name: Restore latest verified deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Use latest successful deployment across all workflows, not just game builds.
+          run=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].id')
+          url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$run/statuses" --jq '.[0] | select(.state=="success") | .log_url')
+          id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          cp -a /tmp/stage-preview/. pages-dist/
+          test -s pages-dist/stage-output/review-catalog.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-stage
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-stage
