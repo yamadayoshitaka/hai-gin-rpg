@@ -8,6 +8,13 @@ def verify(reports):
     results=[]
     for r in reports:
         missing=[k for k in REQUIRED if r.get(k) is not True]
+        motion=r.get("motion_validation",{})
+        required_motion={"joy","anger","sadness","fun","surprise","a","i","u","e","o","blink","closed","gaze","speech_sync","hair_sway","animated_collision","gltf_roundtrip"}
+        required_motion.update(r.get("registered_expressions",[]))
+        for name in sorted(required_motion):
+            evidence=motion.get(name,{})
+            if not isinstance(evidence,dict) or evidence.get("passed") is not True or not evidence.get("evidence"):
+                missing.append("motion:"+name)
         scores=r.get("reference_scores",{})
         for group in ("bald","hair","assy","face_parts"):
             refs=scores.get(group,{})
