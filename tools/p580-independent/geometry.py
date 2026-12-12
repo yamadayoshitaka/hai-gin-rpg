@@ -1,0 +1,74 @@
+"""Blender-native mesh reconstruction from calibrated orthographic masks."""
+import bpy
+import numpy as np
+from mathutils import Vector
+
+def carve(masks, bounds, resolution=192):
+    """Intersect calibrated silhouettes. Each view supplies a 2x4 world-to-pixel matrix."""
+    axes = [np.linspace(a,b,resolution,dtype=np.float32) for a,b in bounds]
+    grid = np.stack(np.meshgrid(*axes,indexing="ij"),axis=-1).reshape(-1,3)
+    keep = np.ones(len(grid),dtype=bool)
+    for mask, projection in masks:
+        ids = np.flatnonzero(keep)
+        uv = grid[ids] @ projection[:,:3].T + projection[:,3]
+        x,y = np.rint(uv).astype(np.int32).T
+        valid = (x>=0)&(y>=0)&(x<mask.shape[1])&(y<mask.shape[0])
+        hit = np.zeros(len(ids),dtype=bool)
+        hit[valid] = mask[y[valid],x[valid]] > 0
+        keep[ids] = hit
+    return keep.reshape((resolution,)*3), axes
+
+def surface(name, occupancy, axes):
+    """Extract exposed voxel faces, weld shared corners and smooth conservatively."""
+    vertices, faces, lookup = [], [], {}
+    directions = [
+        ((-1,0,0),[(0,0,0),(0,0,1),(0,1,1),(0,1,0)]),
+        ((1,0,0),[(1,0,0),(1,1,0),(1,1,1),(1,0,1)]),
+        ((0,-1,0),[(0,0,0),(1,0,0),(1,0,1),(0,0,1)]),
+        ((0,1,0),[(0,1,0),(0,1,1),(1,1,1),(1,1,0)]),
+        ((0,0,-1),[(0,0,0),(0,1,0),(1,1,0),(1,0,0)]),
+        ((0,0,1),[(0,0,1),(1,0,1),(1,1,1),(0,1,1)])]
+    step = [float(a[1]-a[0]) for a in axes]
+    for p in np.argwhere(occupancy):
+        for delta,corners in directions:
+            q=p+delta
+            if np.all(q>=0) and np.all(q<occupancy.shape) and occupancy[tuple(q)]:
+                continue
+            face=[]
+            for c in corners:
+                key=tuple(p+c)
+                if key not in lookup:
+                    lookup[key]=len(vertices)
+                    vertices.append(tuple(float(axes[i][0])+(key[i]-.5)*step[i] for i in range(3)))
+                face.append(lookup[key])
+            faces.append(face)
+    if not faces:
+        raise ValueError("Empty visual hull: "+name)
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices,[],faces)
+    mesh.update()
+    obj=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(obj)
+    for poly in mesh.polygons:
+        poly.use_smooth=True
+    return obj
+
+def ribbon(name, left, right, thickness):
+    if len(left)!=len(right) or len(left)<3 or thickness<=0:
+        raise ValueError("Invalid measured hair bundle")
+    vertices=[tuple(v) for pair in zip(left,right) for v in pair]
+    faces=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(left)-1)]
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices,[],faces)
+    mesh.update()
+    obj=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(obj)
+    uv=mesh.uv_layers.new(name="BundleUV")
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            vi=mesh.loops[li].vertex_index
+            uv.data[li].uv=(vi%2,(vi//2)/(len(left)-1))
+        poly.use_smooth=True
+    mod=obj.modifiers.new("Measured thickness","SOLIDIFY")
+    mod.thickness=thickness
+    return obj
