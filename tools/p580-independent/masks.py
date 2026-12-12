@@ -54,21 +54,27 @@ def diagnostics(rgb, mask, out):
         raise IOError("Cannot write mask")
 
 def head_silhouette(rgb):
-    # Background must be connected to the image perimeter, not merely similar in color.
+    # Separate chromatic skin from neutral background, including shaded skin.
     lab=cv2.cvtColor(rgb,cv2.COLOR_RGB2LAB).astype(np.float32)
-    border=np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])
+    h,w=lab.shape[:2]
+    border=np.concatenate([lab[:max(1,h//100)].reshape(-1,3),lab[:,:max(1,w//100)].reshape(-1,3),lab[:,-max(1,w//100):].reshape(-1,3)])
     bg=np.median(border,axis=0)
-    dist=np.linalg.norm(lab-bg,axis=2)
-    seed=(dist>18).astype(np.uint8)*255
-    k=max(3,int(max(seed.shape)*.008)|1)
+    chroma=np.linalg.norm(lab[:,:,1:]-bg[1:],axis=2)
+    noise=float(np.percentile(np.linalg.norm(border[:,1:]-bg[1:],axis=1),75))
+    threshold=max(3.,min(9.,noise+2.))
+    seed=(chroma>threshold).astype(np.uint8)*255
+    k=max(3,int(max(h,w)*.004)|1)
     seed=cv2.morphologyEx(seed,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))
     contours,_=cv2.findContours(seed,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-    if not contours: raise ValueError("No head outline")
+    if not contours: raise ValueError("No chromatic head outline")
     mask=np.zeros_like(seed)
     cv2.drawContours(mask,[max(contours,key=cv2.contourArea)],-1,255,cv2.FILLED)
     fraction=float(np.mean(mask>0))
-    if not .01<fraction<.95: raise ValueError("Unreliable head silhouette")
-    return mask,{"foreground_fraction":fraction,"method":"closed external contour; internal shading excluded from carving"}
+    if not .12<fraction<.95: raise ValueError("Unreliable head silhouette coverage")
+    y,x=np.nonzero(mask)
+    if (y.max()-y.min())<.55*h or (x.max()-x.min())<.25*w:
+        raise ValueError("Incomplete head silhouette extent")
+    return mask,{"foreground_fraction":fraction,"method":"chromatic external contour","chroma_threshold":threshold,"background_lab":bg.tolist()}
 
 def process(rgb,out,head_outline=False):
     mask,audit=head_silhouette(rgb) if head_outline else extract(rgb)
