@@ -9,6 +9,7 @@ on:
       - 'glb-viewer.html'
       - 'object-list.html'
       - 'stage-asset-viewer.html'
+      - 'scripts/build-stage-review.py'
       - 'assets/stage-models/**'
       - 'src/p245-face-action.mjs'
       - 'src/body-demographic-rig-v3.js'
@@ -52,6 +53,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Generate stage review GLBs in Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --background --python-exit-code 1 --python scripts/build-stage-review.py
+          test -s assets/stage-models/review-catalog.json
       - name: Restore verified live Pages archive, no game rebuild
         env:
           GH_TOKEN: ${{ github.token }}
@@ -126,6 +133,11 @@ jobs:
             for p in studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html stage-asset-viewer.html game.html index.html release.json; do
               if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then ok=false; break; fi
             done
+            if [[ "$ok" == true ]]; then
+              for p in assets/stage-models/review-catalog.json assets/stage-models/*_review.glb; do
+                if ! curl -fsSL "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/stage-live || ! cmp -s /tmp/stage-live "pages-dist/$p"; then ok=false; break; fi
+              done
+            fi
             if [[ "$ok" == true ]]; then echo 'PASS studio update and unchanged game bytes'; exit 0; fi
             sleep 5
           done
