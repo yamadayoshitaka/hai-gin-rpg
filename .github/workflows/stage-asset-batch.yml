@@ -7,7 +7,7 @@ on:
         default: all
       mode:
         type: choice
-        options: [inventory, validate, prepare, reconstruct, export]
+        options: [inventory, validate, prepare, reconstruct, export, build_review]
         default: inventory
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Install Blender
-        if: inputs.mode == 'export' || inputs.mode == 'reconstruct'
+        if: inputs.mode == 'export' || inputs.mode == 'reconstruct' || inputs.mode == 'build_review'
         run: sudo apt-get update && sudo apt-get install -y blender
       - name: Inventory and source validation
         env:
@@ -50,6 +50,9 @@ jobs:
         env:
           TARGET: ${{ inputs.target }}
         run: python tools/stage-batch/pipeline.py --target "$TARGET"
+      - name: Build authored stage review assets
+        if: inputs.mode == 'build_review'
+        run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json
       - name: Register review models
         if: always()
         run: python tools/stage-batch/register_models.py stage-output
