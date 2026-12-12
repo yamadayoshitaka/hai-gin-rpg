@@ -8,7 +8,7 @@ patch("p499_alpha_superres.py",'return alpha,"green_key_candidate"','''from scip
         seed=np.zeros_like(candidate);seed[0]=candidate[0];seed[-1]=candidate[-1];seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
         connected=ndi.binary_propagation(seed,mask=candidate)
         # Preserve enclosed non-green foreground; retain genuine green openings.
-        alpha[(~connected)&(ex<53)]=255
+        alpha[(~connected)&(ex<65)]=255
         return alpha,"green_key_candidate"''')
 patch("p562_head.py",'angs=np.linspace(-np.pi,np.pi,TW)','angs=np.linspace(-np.pi,np.pi,TW,endpoint=False)')
 patch("p562_head.py",'    rgb=base*(1-face[:,:,None])+rgb*face[:,:,None]','''    # Blend registered side views onto the neck, avoiding ear projection.
@@ -39,3 +39,16 @@ patch("p527_motion.py",'    mod=q.modifiers.new("HairSkin","ARMATURE")','''    c
         if np.ptp(uu)>.5:uu[uu<.5]+=1
         for li,a,b in zip(poly.loop_indices,uu,v[ids]):layer.data[li].uv=(float(a),float(b))
     mod=q.modifiers.new("HairSkin","ARMATURE")''')
+
+# Recover enclosed non-background holes in supplied alpha before enlargement.
+patch("p499_alpha_superres.py",'        fg=alpha>=128','''        if key.startswith("hair/") and kind!="detail":
+            from scipy import ndimage as ndi
+            a0=rgb.astype(np.int16)
+            ex0=a0[:,:,1]-np.maximum(a0[:,:,0],a0[:,:,2])
+            fg0=alpha>=128
+            enclosed=ndi.binary_fill_holes(fg0)&~fg0
+            valid=(ex0<35)&(a0.max(axis=2)>20)
+            recover=enclosed&valid
+            alpha[recover]=255
+            print("P579_HAIR_ALPHA_RECOVER",key,int(recover.sum()),flush=True)
+        fg=alpha>=128''')
