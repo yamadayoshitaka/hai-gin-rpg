@@ -69,3 +69,5 @@ jobs:
 # Trigger per-cell foreground failure diagnostics.
 
 # Run provisional head reconstruction.
+
+# Retry bounded preview diagnostics.
