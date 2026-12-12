@@ -21,6 +21,13 @@ for o in bpy.context.scene.objects:
             links.new(noise.outputs["Fac"],bump.inputs["Height"]);links.new(bump.outputs["Normal"],bs.inputs["Normal"])
         o.data.materials.append(mat)
     o.data.calc_loop_triangles()
+# Generate portable UVs for meshes lacking them.
+for o in bpy.context.scene.objects:
+    if o.type!="MESH" or o.data.uv_layers: continue
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True);bpy.context.view_layer.objects.active=o
+    bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
 (out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["fallback materials are not original artwork textures","procedural bump may not export to GLB","visual match unverified"]},indent=2))
