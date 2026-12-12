@@ -29,11 +29,10 @@ def surface(name, occupancy, axes):
         ((0,0,-1),[(0,0,0),(0,1,0),(1,1,0),(1,0,0)]),
         ((0,0,1),[(0,0,1),(1,0,1),(1,1,1),(0,1,1)])]
     step = [float(a[1]-a[0]) for a in axes]
-    for p in np.argwhere(occupancy):
-        for delta,corners in directions:
-            q=p+delta
-            if np.all(q>=0) and np.all(q<occupancy.shape) and occupancy[tuple(q)]:
-                continue
+    padded=np.pad(occupancy,1,constant_values=False)
+    for delta,corners in directions:
+        neighbor=padded[tuple(slice(1+d,1+d+n) for d,n in zip(delta,occupancy.shape))]
+        for p in np.argwhere(occupancy & ~neighbor):
             face=[]
             for c in corners:
                 key=tuple(p+c)
