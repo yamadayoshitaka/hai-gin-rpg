@@ -1,0 +1,100 @@
+"""Bake source photographs into a Blender UV atlas without legacy assets."""
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+def unwrap(obj):
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    try:
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(island_margin=0.02)
+    finally:
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+def bake(obj, views, size=4096, unlit=False):
+    """Views contain RGB uint8, mask, world-to-pixel 2x4 projection, outward camera direction."""
+    if not views:
+        raise ValueError("No source texture views")
+    mesh=obj.data
+    if not mesh.uv_layers.active:
+        unwrap(obj)
+    mesh.calc_loop_triangles()
+    uv=mesh.uv_layers.active.data
+    coords=np.array([tuple(obj.matrix_world@v.co) for v in mesh.vertices])
+    tree=BVHTree.FromPolygons([Vector(v) for v in coords],[tuple(p.vertices) for p in mesh.polygons])
+    atlas=np.zeros((size,size,4),np.float32)
+    total=0
+    for tri in mesh.loop_triangles:
+        xy=np.array([tuple(uv[i].uv) for i in tri.loops])*size-.5
+        lo=np.maximum(np.floor(xy.min(axis=0)).astype(int),0)
+        hi=np.minimum(np.ceil(xy.max(axis=0)).astype(int),size-1)
+        if np.any(hi<lo):
+            continue
+        mat=np.stack([xy[1]-xy[0],xy[2]-xy[0]],axis=1)
+        if abs(np.linalg.det(mat))<1e-10:
+            continue
+        xx,yy=np.meshgrid(np.arange(lo[0],hi[0]+1),np.arange(lo[1],hi[1]+1))
+        pixels=np.stack([xx.ravel(),yy.ravel()],axis=1)
+        ab=(pixels-xy[0])@np.linalg.inv(mat).T
+        valid=(ab>=-1e-6).all(axis=1)&(ab.sum(axis=1)<=1+1e-6)
+        pixels=pixels[valid]; ab=ab[valid]
+        if not len(pixels):
+            continue
+        total+=len(pixels)
+        vertices=coords[list(tri.vertices)]
+        points=vertices[0]+ab@(vertices[1:]-vertices[0])
+        normal=np.cross(vertices[1]-vertices[0],vertices[2]-vertices[0])
+        norm=np.linalg.norm(normal)
+        if norm<1e-12:
+            continue
+        normal/=norm
+        sums=np.zeros((len(points),3)); weights=np.zeros(len(points))
+        for view in views:
+            direction=np.asarray(view["direction"],dtype=float)
+            direction/=np.linalg.norm(direction)
+            weight=max(0,float(normal@direction))**4
+            if weight<1e-5:
+                continue
+            projection=np.asarray(view["projection"])
+            rgb=view["rgb"]; mask=view["mask"]
+            px=np.rint(points@projection[:,:3].T+projection[:,3]).astype(int)
+            x,y=px.T
+            ids=np.flatnonzero((x>=0)&(y>=0)&(x<rgb.shape[1])&(y<rgb.shape[0]))
+            ids=ids[mask[y[ids],x[ids]]>0]
+            for i in ids:
+                ray=Vector(direction)
+                hit=tree.ray_cast(Vector(points[i])+ray*1e-5,ray)
+                if hit[0] is not None:
+                    continue
+                sums[i]+=rgb[y[i],x[i],:3]*weight/255
+                weights[i]+=weight
+        good=weights>0
+        x,y=pixels[good].T
+        atlas[y,x,:3]=sums[good]/weights[good,None]
+        atlas[y,x,3]=1
+    coverage=float(np.count_nonzero(atlas[:,:,3])/max(total,1))
+    image=bpy.data.images.new(obj.name+"_atlas",width=size,height=size,alpha=True)
+    image.pixels.foreach_set(atlas.ravel())
+    image.update()
+    image.pack()
+    material=bpy.data.materials.new(obj.name+"_source")
+    material.use_nodes=True
+    nodes=material.node_tree.nodes
+    links=material.node_tree.links
+    tex=nodes.new("ShaderNodeTexImage")
+    tex.image=image
+    shader=nodes.get("Principled BSDF")
+    if unlit:
+        emission=nodes.new("ShaderNodeEmission")
+        links.new(tex.outputs["Color"],emission.inputs["Color"])
+        links.new(emission.outputs[0],nodes.get("Material Output").inputs["Surface"])
+    else:
+        links.new(tex.outputs["Color"],shader.inputs["Base Color"])
+    obj.data.materials.clear()
+    obj.data.materials.append(material)
+    return {"coverage":coverage,"atlas_size":size,"unlit":unlit,
+            "releaseApproved":False}
