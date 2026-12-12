@@ -18,7 +18,7 @@ def fit_hidden(cells,facial):
         f=known.get(c["id"])
         views.append((c,mask,f))
     fixed=[v for v in views if v[2]]
-    if len(fixed)<3: return {"passed":False,"reason":"Three verified facial projections required"}
+    if not facial.get("facial_fit_gate") or len({v[0]["direction"] for v in fixed})<3: return {"passed":False,"reason":"Three verified facial projections required","fixed_ids":[v[0]["id"] for v in fixed],"facial_fit":facial}
     # Shared volume is bounded by the calibrated source silhouettes.
     from source_measure import measured_bounds
     refs=[]
