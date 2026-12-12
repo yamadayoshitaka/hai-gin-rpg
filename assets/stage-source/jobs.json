@@ -43,5 +43,30 @@
     "id": "manor-review",
     "kind": "building",
     "source": "manor-review.json"
+  },
+  {
+    "id": "crate-review",
+    "kind": "prop",
+    "source": "crate-review.json"
+  },
+  {
+    "id": "barrel-review",
+    "kind": "prop",
+    "source": "barrel-review.json"
+  },
+  {
+    "id": "tree-review",
+    "kind": "prop",
+    "source": "tree-review.json"
+  },
+  {
+    "id": "rock-review",
+    "kind": "prop",
+    "source": "rock-review.json"
+  },
+  {
+    "id": "bush-review",
+    "kind": "prop",
+    "source": "bush-review.json"
   }
 ]
