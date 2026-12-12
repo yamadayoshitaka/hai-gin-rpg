@@ -49,6 +49,10 @@ jobs:
         env:
           SOURCE: ${{ inputs.source || 'lucia' }}
         run: |
+          if [ "$SOURCE" = lucia ]; then
+            SOURCE=work/p580-originals
+            cat "$SOURCE/inventory.json"
+          fi
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/main.py -- --source "$SOURCE" --out work/p580-output --sr-model work/p580-model/FSRCNN_x4.pb
       - uses: actions/upload-artifact@v4
         if: always()
