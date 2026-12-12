@@ -66,6 +66,13 @@ for o in bpy.context.scene.objects:
         for li in face.loop_indices:
             v=o.matrix_world @ o.data.vertices[o.data.loops[li].vertex_index].co
             uv[li].uv=(v[axes[0]]/tile,v[axes[1]]/tile)
+    name=o.name.lower()
+    surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner")) else "wood" if any(t in name for t in ("wood","door","stair")) else key
+    o["surface_material"]=surface
+    o["projectile_collision"]=surface!="fabric"
+    o["damageable"]=True
+    o["damage_hp"]={"glass":15,"fabric":20,"wood":80,"stone":350,"metal":250}.get(surface,100)
+    o["damage_response"]={"glass":"shatter","fabric":"tear","wood":"splinter","stone":"chip","metal":"dent"}.get(surface,"break")
     o.data.calc_loop_triangles()
 # Generate portable UVs for meshes lacking them.
 for o in bpy.context.scene.objects:
@@ -75,7 +82,7 @@ for o in bpy.context.scene.objects:
     bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
+bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True)
 import struct
 with (out/"material-review.glb").open("rb") as stream:
     header=stream.read(20)
