@@ -1,22 +1,43 @@
 {
   "schemaVersion": 1,
-  "status": "archive_uploaded_pending_crop_verification",
+  "status": "original_sheets_registered_crops_pending",
   "allowProceduralFallback": false,
   "sheets": [
     {
       "id": "objects",
       "file": "objects.png",
-      "purpose": "Object silhouettes and texture references"
+      "purpose": "Object silhouettes and texture references",
+      "status": "registered",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "archiveEntry": "objects.png",
+      "sha256": "9611f6fd63711ab1ebb2466478004585a12b89cc59d8cd954ab7ba40fcf9016b"
     },
     {
       "id": "buildings",
       "file": "buildings.png",
-      "purpose": "Exterior and interior design references"
+      "purpose": "Exterior and interior design references",
+      "status": "registered",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "archiveEntry": "buildings.png",
+      "sha256": "14be4092fa42d89eff45eff03c32915ca886081aef6dcaf2df4ca919a555ebbf"
     },
     {
       "id": "environment",
       "file": "environment.png",
-      "purpose": "Roads bridges vegetation and destruction references"
+      "purpose": "Roads bridges vegetation and destruction references",
+      "status": "registered",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "archiveEntry": "environment.png",
+      "sha256": "c13f71d57c5907c6fde155703b58530265baa5542853d817516625738f505fdb"
     }
   ],
   "crops": [],
@@ -26,6 +47,24 @@
   "archive": {
     "file": "stage-originals-5.zip",
     "expectedPngCount": 5,
-    "selectionStatus": "pending_verified_mapping"
-  }
+    "selectionStatus": "three_primary_sheets_registered"
+  },
+  "supplementarySheets": [
+    {
+      "file": "buildings_detail_01.png",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "status": "available_not_primary"
+    },
+    {
+      "file": "buildings_detail_02.png",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "status": "available_not_primary"
+    }
+  ]
 }
