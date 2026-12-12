@@ -75,15 +75,25 @@ jobs:
             work/p580-output/calibration_review/
             work/p580-output/joint_head_review/
           if-no-files-found: warn
-      - name: Publish standalone review GLB
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Upload standalone GLB
+        uses: actions/upload-artifact@v4
+        with:
+          name: p581-glb-only
+          path: work/p580-output/joint_head_review/head_review.glb
+          if-no-files-found: error
+      - name: Publish review GLB to dedicated branch
+        continue-on-error: true
         run: |
           model=work/p580-output/joint_head_review/head_review.glb
-          test -s "$model"
-          tag="p581-review-${GITHUB_RUN_ID}"
-          gh release create "$tag" "$model" --target "$GITHUB_SHA" --prerelease --title "P581 review $GITHUB_RUN_ID" --notes "Review only; not approved for game deployment."
-          echo "[Standalone GLB](https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
+          cp "$model" /tmp/p581-head.glb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan p581-review-${GITHUB_RUN_ID}
+          cp /tmp/p581-head.glb head_review.glb
+          git add head_review.glb
+          git commit -m "Standalone review model"
+          git push origin HEAD
+          echo "[Standalone GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
       - name: Reject unverified release
         run: |
           python -c 'import json; a=json.load(open("work/p580-output/audit.json")); assert a.get("releaseApproved") is True, "P581 not release approved"'
