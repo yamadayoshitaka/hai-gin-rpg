@@ -77,3 +77,5 @@ jobs:
           python -c 'import json; a=json.load(open("work/p580-output/audit.json")); assert a.get("releaseApproved") is True, "P581 not release approved"'
 
 # Re-run corrected shared silhouette projection diagnostics.
+
+# Run multiscale silhouette calibration optimization.
