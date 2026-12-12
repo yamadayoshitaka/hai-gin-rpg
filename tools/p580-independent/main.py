@@ -104,7 +104,9 @@ def main():
             from head_preview import preview
             audit["preview_views"] = preview(cells,args.out)
             audit["stage"] = "source_review_complete"
-            raise ValueError("Source review complete; calibrated manifest and missing reference directions required before geometry")
+            audit["releaseApproved"] = False
+            audit["quality_status"] = "review_only_unverified"
+            return
         from source_measure import load_views, measured_bounds
         from pipeline import reconstruct_head
         audit["stage"] = "head_measurement"
