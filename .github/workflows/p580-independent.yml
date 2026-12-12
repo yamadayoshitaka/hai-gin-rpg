@@ -26,6 +26,9 @@ jobs:
           git archive FETCH_HEAD assets/face-jobs/lucia/three-sheet-v1/p503-native | tar -x -C work/p580-archive
           python -m pip install Pillow==11.3.0
           python tools/p580-independent/restore_originals.py work/p580-archive/assets/face-jobs/lucia/three-sheet-v1/p503-native work/p580-originals
+      - name: Register recovered source slots
+        if: ${{ github.event_name == 'push' || inputs.source == 'lucia' }}
+        run: python tools/p580-independent/register_sources.py work/p580-originals
       - name: Upload restored source inventory
         if: ${{ github.event_name == 'push' || inputs.source == 'lucia' }}
         uses: actions/upload-artifact@v4
