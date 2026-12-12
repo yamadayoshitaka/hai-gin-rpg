@@ -50,6 +50,9 @@ jobs:
         env:
           TARGET: ${{ inputs.target }}
         run: python tools/stage-batch/pipeline.py --target "$TARGET"
+      - name: Register review models
+        if: always()
+        run: python tools/stage-batch/register_models.py stage-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
