@@ -107,6 +107,28 @@ jobs:
       - name: Register review models
         if: always()
         run: python tools/stage-batch/register_models.py stage-output
+      - name: Assemble portable stage preview
+        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        run: |
+          mkdir -p stage-preview/stage-output
+          cp stage-asset-viewer.html stage-preview/
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          src=Path("stage-output")
+          dst=Path("stage-preview/stage-output")
+          models=json.loads((src/"review-catalog.json").read_text())["models"]
+          models=[m for m in models if m["url"].endswith("/materials/material-review.glb")]
+          for m in models:
+              p=dst/m["url"];p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/m["url"],p)
+              m["name"]=Path(m["url"]).parts[0]
+          (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success() && (github.event_name == 'push' || inputs.mode == 'build_review')
+        with:
+          name: stage-portable-preview
+          path: stage-preview/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
