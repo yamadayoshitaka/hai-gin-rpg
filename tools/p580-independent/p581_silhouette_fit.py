@@ -99,17 +99,45 @@ def fit_hidden(cells,facial):
     bpy.ops.object.delete(use_global=False)
     obj=surface("Joint_head_review_only",occupancy,grid)
     baseline=evaluate([obj],calibrated,out/"baseline")
-    from joint_recovery import recover
+    from joint_recovery import recover,improves
     restored,history=recover(occupancy,grid,calibrated)
     if history:
         candidate=surface("Recovered_head_review_only",restored,grid)
         trial=evaluate([candidate],calibrated)
-        if all(trial[k]["iou"]>=baseline[k]["iou"] for k in baseline) and any(trial[k]["iou"]>baseline[k]["iou"] for k in baseline):
+        if improves([trial[k]["iou"] for k in baseline],[baseline[k]["iou"] for k in baseline]):
             bpy.data.objects.remove(obj,do_unlink=True)
             obj=candidate
         else:
             bpy.data.objects.remove(candidate,do_unlink=True)
+    # Alternate hidden camera fitting with surface correction. Facial cameras remain anchored.
+    from regression import project
+    from scipy.optimize import minimize
+    camera_history=[]
+    for cycle in range(2):
+        for name,v in calibrated.items():
+            if name in {c["direction"] for c,m,f in fixed}: continue
+            original=v["projection"].copy()
+            mask=v["mask"]>0
+            ratio=min(1.,512/max(mask.shape))
+            ref=cv2.resize(mask.astype(np.uint8),(round(mask.shape[1]*ratio),round(mask.shape[0]*ratio)),interpolation=cv2.INTER_NEAREST)>0
+            # Fit the rendered silhouette via image-space affine transform, not arbitrary mesh deformation.
+            pred=project([obj],original*ratio,ref.shape)>0
+            def matrix(x):
+                sc=np.exp(x[0]); center=np.array([ref.shape[1],ref.shape[0]])/2
+                return np.column_stack((np.eye(2)*sc,center*(1-sc)+np.array(x[1:])))
+            def loss(x):
+                a=cv2.warpAffine(pred.astype(np.uint8),matrix(x),(ref.shape[1],ref.shape[0]),flags=cv2.INTER_NEAREST)>0
+                return 1-np.count_nonzero(a&ref)/max(1,np.count_nonzero(a|ref))
+            opt=minimize(loss,[0,0,0],method="Powell",bounds=[(-.08,.08),(-20,20),(-20,20)],options={"maxfev":80})
+            before=evaluate([obj],{name:v})[name]["iou"]
+            affine=matrix(opt.x)
+            v["projection"]=original*np.exp(opt.x[0])
+            v["projection"][:,3]+=affine[:,2]/ratio
+            after=evaluate([obj],{name:v})[name]["iou"]
+            if after<=before: v["projection"]=original
+            else: camera_history.append({"cycle":cycle,"view":name,"before":before,"after":after})
+        if not camera_history: break
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
-    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"reason":"Review-only geometry; independent validation pending"}
+    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"reason":"Review-only geometry; independent validation pending"}
