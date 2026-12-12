@@ -57,6 +57,23 @@ for floor in spec["floors"]:
         for xx in (x-.12,x+ww+.12):
             cube("stone_door_trim",(xx,-.04,z+hh/2),(.24,.24,hh+.24),g)
         cube("stone_lintel",(x+ww/2,-.04,z+hh+.12),(ww+.48,.24,.24),g)
+    # Review furnishings, scaled to the provisional room layout.
+    family=spec["family"]
+    for y in (D*.25,D*.75):
+        for x in (.18,W-.18):
+            cube("wood_window_frame",(x,y,z+h*.65),(.16,1.1,1.35),g)
+            cube("metal_window_inset",(x+(-.09 if x<1 else .09),y,z+h*.65),(.025,.85,1.08),g)
+    if family in ("church","castle"):
+        for y in (D*.3,D*.45,D*.6,D*.75):
+            for x in (W*.25,W*.75):
+                cube("wood_bench",(x,y,z+.48),(W*.22,.48,.15),g)
+                for dx in (-W*.09,W*.09):cube("wood_bench_leg",(x+dx,y,z+.2),(.15,.35,.4),g)
+    else:
+        cube("wood_table",(W*.7,D*.65,z+.85),(1.6,.8,.12),g)
+        for dx in (-.65,.65):
+            for dy in (-.3,.3):cube("wood_table_leg",(W*.7+dx,D*.65+dy,z+.4),(.12,.12,.8),g)
+        for k in range(3):
+            cube("wood_shelf",(W-.5,D*.3,z+.35+k*.65),(.65,1.6,.12),g)
     if floor is spec["floors"][-1]:
         if spec["family"]=="castle":
             for i in range(int(W)):
