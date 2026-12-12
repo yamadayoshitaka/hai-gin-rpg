@@ -32,6 +32,7 @@ def validate(root):
     return cells
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import bpy
     from PIL import Image
     import cv2
@@ -55,15 +56,36 @@ def main():
                 if "crop" in c:
                     im = im.crop(c["crop"])
                 arr = np.asarray(im)
+            native_h,native_w = arr.shape[:2]
             if max(arr.shape[:2]) < 4096:
                 arr = sr.upsample(arr)
             h,w = arr.shape[:2]
             scale = 4096/max(h,w)
             arr = cv2.resize(arr,(round(w*scale),round(h*scale)),interpolation=cv2.INTER_LANCZOS4)
-            Image.fromarray(arr).save(args.out / ("%02d_source.png" % i))
+            target = args.out / ("%02d_source.png" % i)
+            Image.fromarray(arr).save(target)
+            c["processed_file"] = str(target.resolve())
+            sx,sy = arr.shape[1]/native_w,arr.shape[0]/native_h
+            if "origin_px" in c:
+                c["origin_px"] = [c["origin_px"][0]*sx,c["origin_px"][1]*sy]
+            if "pixels_per_unit" in c:
+                c["pixels_per_unit"] *= sx
         audit["cells"] = cells
         audit["stage"] = "preprocessing_complete"
-        raise RuntimeError("Geometry, masks, texture, motion and regression stages not implemented; export blocked")
+        from source_measure import load_views, measured_bounds
+        from pipeline import reconstruct_head
+        audit["stage"] = "head_measurement"
+        selected = [c for c in cells if c["group"]=="bald" and c.get("geometry_reference")]
+        views = load_views(selected,args.out/"source_measure")
+        if len(views)!=10:
+            raise ValueError("Ten calibrated bald geometry references required")
+        bounds = measured_bounds(views)
+        audit["head_bounds"] = bounds
+        audit["stage"] = "head_reconstruction"
+        head,_,report = reconstruct_head(cells,args.out/"head",bounds)
+        audit["head_regression"] = report
+        audit["stage"] = "head_candidate_complete"
+        raise RuntimeError("Full anatomy and motion source mapping still required; final export blocked")
     except Exception as exc:
         audit["error"] = str(exc)
         raise
