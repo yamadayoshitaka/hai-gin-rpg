@@ -1,13 +1,30 @@
-import bpy, sys, json
+import bpy, sys, json, math
+import numpy as np
 from pathlib import Path
 args=sys.argv[sys.argv.index("--")+1:]
 src,out=map(Path,args)
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 palette={"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
+def texture(key,color):
+    size=1024
+    rng=np.random.default_rng(42)
+    y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
+    grain=rng.normal(0,.045,(size,size))
+    if key=="wood": grain+=.12*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))
+    elif key=="stone":
+        grain+=.10*np.sin(x*120)*np.sin(y*95)
+        grain-=.17*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
+    elif key=="leaf": grain+=.12*np.sin(x*90)*np.sin(y*70)
+    else: grain+=.025*np.sin(y*400)
+    rgba=np.ones((size,size,4),dtype=np.float32)
+    rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
+    im=bpy.data.images.new("review_texture_"+key,width=size,height=size,alpha=True)
+    im.pixels.foreach_set(rgba.ravel());im.update();im.pack()
+    return im
 for o in bpy.context.scene.objects:
     if o.type!="MESH": continue
-    if not o.data.materials:
+    if True:
         key=next((k for k in palette if k in o.name.lower()),"stone")
         color,rough=palette[key]
         mat=bpy.data.materials.get("review_"+key)
@@ -19,6 +36,10 @@ for o in bpy.context.scene.objects:
             noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=35
             bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.025
             links.new(noise.outputs["Fac"],bump.inputs["Height"]);links.new(bump.outputs["Normal"],bs.inputs["Normal"])
+            tex=n.new("ShaderNodeTexImage");tex.image=texture(key,color)
+            uv=n.new("ShaderNodeTexCoord");links.new(uv.outputs["UV"],tex.inputs["Vector"])
+            links.new(tex.outputs["Color"],bs.inputs["Base Color"])
+        o.data.materials.clear()
         o.data.materials.append(mat)
     o.data.calc_loop_triangles()
 # Generate portable UVs for meshes lacking them.
@@ -30,4 +51,4 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
-(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["fallback materials are not original artwork textures","procedural bump may not export to GLB","visual match unverified"]},indent=2))
+(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["embedded procedural image textures, not original artwork textures","procedural bump may not export to GLB","visual match unverified"]},indent=2))
