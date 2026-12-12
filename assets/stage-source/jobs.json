@@ -1,0 +1,12 @@
+[
+  {
+    "id": "road-review",
+    "kind": "terrain",
+    "source": "road-review.json"
+  },
+  {
+    "id": "bridge-review",
+    "kind": "terrain",
+    "source": "bridge-review.json"
+  }
+]
