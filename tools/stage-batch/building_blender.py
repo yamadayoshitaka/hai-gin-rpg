@@ -147,7 +147,7 @@ if family=="church":
         for x in (.15,W-.15):detail("stone_buttress",(x,y,h*.42),(.65,.7,h*.84))
 elif family=="castle":
     for x in (.8,W-.8):
-        for y in (.8,D-.8):tower(x,y,min(W,D)*.16,h*1.8)
+        for y in (.8,D-.8):tower(x,y,min(W,D)*.16,sum(float(fl["height"]) for fl in spec["floors"])+2.5)
 elif family=="manor":
     for x in (W*.25,W*.75):
         detail("stone_portico_column",(x,-.65,h*.45),(.45,.45,h*.9))
@@ -167,6 +167,18 @@ for floor in spec["floors"]:
     for room in floor["rooms"]:
         rx,ry,rw,rd=[v*unit for v in room["rect"]]
         if min(rw,rd)<3:continue
+        if family=="castle":
+            level=floor["level"];cx=rx+rw*.65;cy=ry+rd*.5
+            if level==0:
+                furnishing("wood_guard_table",cx,cy,.8,2.4,1.1,.16)
+                furnishing("fabric_hall_carpet",rx+rw*.4,cy,.025,2.0,max(1,rd*.65),.035)
+            elif level==1:
+                furnishing("wood_royal_bed",cx,cy,.35,1.8,2.2,.7)
+                furnishing("fabric_royal_mattress",cx,cy,.8,1.7,2.1,.2)
+                furnishing("wood_wardrobe",rx+rw*.85,cy,1.1,.7,1.8,2.2)
+            else:
+                furnishing("wood_writing_desk",cx,cy,.8,1.8,.9,.15)
+                for k in range(5):furnishing("wood_library_shelf",rx+rw*.85,cy,.3+k*.4,.45,2.0,.08)
         for side in (.13,.87):
             x=rx+rw*side
             for t in (.22,.48,.74):
