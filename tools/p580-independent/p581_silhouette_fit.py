@@ -167,7 +167,9 @@ def fit_hidden(cells,facial):
             texture_views.append({**v,"rgb":rgb})
         texture_report=bake(obj,texture_views,size=4096,unlit=True)
     else:
-        texture_report["status"]="blocked_by_mesh_budget"
+        # High-density fallback: project original colors onto vertices in bounded batches.
+        from projected_color import apply
+        texture_report=apply(obj,[(calibrated[c["direction"]],c["processed_file"]) for c,m,f in views if c["direction"] in calibrated])
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
