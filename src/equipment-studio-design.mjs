@@ -59,6 +59,7 @@ export const LOWER_ARMOR=Object.freeze({
 // garment cut, cloth/trim colors, shoulder drape, hem length / torso span, accessory.
 // Never replace the approved face/hair masters or imply visual-reference parity.
 const castWardrobeRows=[
+ ['asshi','あっしー・モブ','male','forties','normal',170,'none','none','simple',0x796a59,0xbbac91,'none',.90,'none'],
  ['commander-male','男性主人公・軍師','male','twenties','normal',178,'silver_regalia_armor','silver_regalia','military',0x24364d,0xc4b18c,'half',.94,'command'],
  ['commander-female','女性主人公・軍師','female','twenties','ultraThin',166,'plate','steel_sword','military',0x263958,0xc9cbd3,'none',.86,'command'],
  ['lucia','リュシア・摂政','female','thirties','ultraThin',168,'none','none','regal',0x34435e,0xd6c0a0,'full',1.65,'scepter'],
