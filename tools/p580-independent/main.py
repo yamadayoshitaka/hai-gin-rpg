@@ -92,7 +92,7 @@ def main():
                 with Image.open(c["processed_file"]) as im:
                     rgb = np.asarray(im.convert("RGB"))
                 try:
-                    process(rgb,target)
+                    process(rgb,target,head_outline=c["group"]=="bald" and c.get("geometry_reference",False))
                     audit["mask_passed"].append(c["id"])
                 except ValueError as exc:
                     audit["mask_failures"].append({"id":c["id"],"error":str(exc)})
