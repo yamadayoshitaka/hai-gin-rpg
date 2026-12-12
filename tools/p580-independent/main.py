@@ -45,7 +45,15 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     audit = {"releaseApproved":False,"stage":"input","blender":bpy.app.version_string}
     try:
-        cells = validate(args.source)
+        manifest_path = args.source / "manifest.json"
+        review_only = not manifest_path.exists()
+        if review_only:
+            registration = json.loads((args.source / "registration_review.json").read_text())
+            cells = registration["cells"]
+            audit["registration"] = registration
+            audit["review_only"] = True
+        else:
+            cells = validate(args.source)
         sr = cv2.dnn_superres.DnnSuperResImpl_create()
         sr.readModel(str(args.sr_model))
         sr.setModel("fsrcnn",4)
@@ -57,7 +65,9 @@ def main():
                     im = im.crop(c["crop"])
                 arr = np.asarray(im)
             native_h,native_w = arr.shape[:2]
-            if max(arr.shape[:2]) < 4096:
+            while max(arr.shape[:2]) < 1024:
+                arr = sr.upsample(arr)
+            if max(arr.shape[:2]) < 2048:
                 arr = sr.upsample(arr)
             h,w = arr.shape[:2]
             scale = 4096/max(h,w)
@@ -72,6 +82,13 @@ def main():
                 c["pixels_per_unit"] *= sx
         audit["cells"] = cells
         audit["stage"] = "preprocessing_complete"
+        if review_only:
+            from masks import process
+            for c in cells:
+                rgb = np.asarray(Image.open(c["processed_file"]).convert("RGB"))
+                process(rgb,args.out/"mask_review"/c["id"])
+            audit["stage"] = "source_review_complete"
+            raise ValueError("Source review complete; calibrated manifest and missing reference directions required before geometry")
         from source_measure import load_views, measured_bounds
         from pipeline import reconstruct_head
         audit["stage"] = "head_measurement"
