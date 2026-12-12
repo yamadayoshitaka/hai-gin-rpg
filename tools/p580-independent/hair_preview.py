@@ -7,7 +7,7 @@ from mathutils import Vector
 
 def preview_hair(head,cells,root):
     root=Path(root); out=root/"provisional_hair"; out.mkdir(exist_ok=True)
-    refs=[]; names=[]
+    refs=[]; names=[]; views={}
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(axis=0); hi=pts.max(axis=0)
     for c in cells:
@@ -20,7 +20,7 @@ def preview_hair(head,cells,root):
         scale=max(scale,1.)
         origin=[float((x.min()+x.max())/2),float(y.min()+scale*hi[2])]
         p,_=calibrate(c["direction"],origin,scale)
-        refs.append((m,p)); names.append(c["direction"])
+        refs.append((m,p)); names.append(c["direction"]); views[c["direction"]]={"mask":m,"projection":p}
     if len(refs)<2: raise ValueError("Insufficient hair masks")
     bounds=[[-.20,.20],[-.20,.20],[-.32,.18]]
     # Vote-based provisional volume; not a strand reconstruction.
@@ -44,5 +44,9 @@ def preview_hair(head,cells,root):
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
+    from regression import evaluate
+    scores=evaluate([hair],views,out/"regression")
+    expected={c["direction"] for c in cells if c["group"]=="hair" and c.get("geometry_reference")}
+    report.update({"scores":scores,"threshold":.95,"missing":sorted(expected-set(scores)),"silhouette_gate":set(scores)==expected and all(v["iou"]>=.95 for v in scores.values())})
     (out/"audit.json").write_text(json.dumps(report,indent=2))
     return report
