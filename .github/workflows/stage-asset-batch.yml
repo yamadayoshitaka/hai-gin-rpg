@@ -126,6 +126,8 @@ jobs:
           path: |
             stage-output/super-resolution/comparison.jpg
             stage-output/super-resolution/audit.json
+      - name: Prepare registered v3 material tiles
+        run: python tools/stage-batch/material_v3.py
       - name: Audit dedicated 4K material sources
         run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
