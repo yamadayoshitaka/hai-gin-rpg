@@ -25,13 +25,17 @@ assert re.fullmatch('[0-9a-f]{40}',old)
 subprocess.run(['git','fetch','--no-tags','--depth=1','origin',old],check=True)
 changes=set(subprocess.check_output(['git','diff','--name-only','--no-renames',old,rev],text=True).splitlines())
 pages={'face-regression-viewer.html','body-action-studio.html','equipment-studio.html','glb-viewer.html','object-list.html'}
-patterns=["src/p245-face-action.mjs","src/body-demographic-rig-v3.js","src/body-motion-refinement-v4.mjs","src/body-speech-v4.js","src/original-body-motion-v2.mjs","src/equipment-studio-*.js","src/equipment-studio-*.mjs","src/swordsman-arena-*.js","src/swordsman-quality-*.mjs","src/swordsman-regression-*.mjs","src/arena-*.js","src/arena-*.mjs","data/arena-magic-catalog-v1.json","data/character-system/character-profile-master.json","assets/equipment-studio/**","assets/character-review/**","assets/arena-ground/**"]
+patterns=["assets/stage-models/**","src/p245-face-action.mjs","src/body-demographic-rig-v3.js","src/body-motion-refinement-v4.mjs","src/body-speech-v4.js","src/original-body-motion-v2.mjs","src/equipment-studio-*.js","src/equipment-studio-*.mjs","src/swordsman-arena-*.js","src/swordsman-quality-*.mjs","src/swordsman-regression-*.mjs","src/arena-*.js","src/arena-*.mjs","data/arena-magic-catalog-v1.json","data/character-system/character-profile-master.json","assets/equipment-studio/**","assets/character-review/**","assets/arena-ground/**"]
 def permitted(p):
     return any(fnmatch.fnmatchcase(p,x) for x in patterns)
 # Only the studio HTML and permitted changed dependencies are overlaid.
 # No game entry pages, generated game assets, release metadata, or game SW are changed.
 changes={p for p in changes if p in pages or permitted(p)}
 changes.update(pages)
+# Standalone stage review viewer; preserve all game bytes.
+if Path('stage-asset-viewer.html').is_file():
+    changes.add('stage-asset-viewer.html')
+    pages.add('stage-asset-viewer.html')
 before={p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in out.rglob('*') if p.is_file()}
 report={}
 for name in sorted(changes):
