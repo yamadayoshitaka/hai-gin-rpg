@@ -58,7 +58,7 @@ for o in bpy.context.scene.objects:
     # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
     if not o.data.uv_layers: o.data.uv_layers.new(name="MaterialUV")
     uv=o.data.uv_layers.active.data
-    tile={"stone":1.2,"wood":.8,"roof":.65,"floor":1.0,"metal":.5,"leaf":.5}.get(key,1.0)
+    tile={"stone":1.8,"wood":1.1,"roof":1.0,"floor":1.0,"metal":.5,"leaf":.5}.get(key,1.0)
     for face in o.data.polygons:
         normal=o.matrix_world.to_3x3().inverted_safe().transposed() @ face.normal
         axis=max(range(3),key=lambda i:abs(normal[i]))
