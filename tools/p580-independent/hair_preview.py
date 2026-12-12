@@ -82,11 +82,38 @@ def preview_hair(head,cells,root):
         nearest,normal,idx,dist=head_tree.find_nearest(point)
         if nearest is not None and (point-nearest).dot(normal)<-0.0005: internal+=1
     collision_audit={"intersecting_face_pairs":len(overlaps),"estimated_internal_vertices":internal,"hair_vertices":len(hair.data.vertices),"root_contact_classified":False,"intersection_gate":False}
+    # Partition existing surface for review; not independent source reconstruction.
+    import bmesh
+    regions={}
+    center=(lo+hi)/2; width=max(.001,hi[0]-lo[0]); depth=max(.001,hi[1]-lo[1]); height=max(.001,hi[2]-lo[2])
+    for poly in hair.data.polygons:
+        x,y,z=hair.matrix_world@poly.center
+        side="left" if x<center[0] else "right"
+        if z<lo[2]+.15*height: name="nape_"+side
+        elif y<center[1]-.18*depth: name="fringe" if abs(x-center[0])<.28*width else "side_lock_"+side
+        elif abs(x-center[0])>.32*width: name="temple_"+side
+        else: name="rear_base"
+        regions.setdefault(name,[]).append(poly.index)
+    parts=[]
+    for name,indices in regions.items():
+        mesh=hair.data.copy(); bm=bmesh.new(); bm.from_mesh(mesh); bm.faces.ensure_lookup_table()
+        keep=set(indices); bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.index not in keep],context="FACES")
+        bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context="VERTS")
+        bm.to_mesh(mesh); bm.free(); mesh.update()
+        obj=bpy.data.objects.new("hair_"+name,mesh); bpy.context.collection.objects.link(obj); obj.matrix_world=hair.matrix_world.copy(); parts.append(obj)
+    partition_scores=evaluate(parts,views,out/"partition_review")
+    partition_ok=all(partition_scores[k]["iou"]>=baseline[k]["iou"] for k in baseline)
+    if partition_ok:
+        hair.hide_set(True); hair.hide_render=True; hair.select_set(False)
+        for obj in parts: obj.select_set(True)
+    else:
+        for obj in parts: bpy.data.objects.remove(obj,do_unlink=True)
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
     scores=evaluate([hair],views,out/"regression")
+    report["partition"]={"method":"spatial surface partition only","accepted":partition_ok,"regions":{k:len(v) for k,v in regions.items()},"scores":partition_scores,"source_part_reconstruction":False,"missing":["braid","bun","ribbon","clasp"]}
     report["contact_correction"]=contact_history
     report["correction"]=correction
     report["collision"]=collision_audit
