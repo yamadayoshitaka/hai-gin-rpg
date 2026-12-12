@@ -81,3 +81,5 @@ jobs:
             work/p580-output/provisional_head/**/*.jpg
             work/p580-output/provisional_head/**/*.png
           if-no-files-found: warn
+
+# Retry solid silhouette and dense head preview.
