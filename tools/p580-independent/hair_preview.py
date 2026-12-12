@@ -1,0 +1,48 @@
+import bpy, cv2, numpy as np, json
+from pathlib import Path
+from calibration import calibrate
+from geometry import carve,surface
+from scipy.ndimage import label
+from mathutils import Vector
+
+def preview_hair(head,cells,root):
+    root=Path(root); out=root/"provisional_hair"; out.mkdir(exist_ok=True)
+    refs=[]; names=[]
+    pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
+    lo=pts.min(axis=0); hi=pts.max(axis=0)
+    for c in cells:
+        if c["group"]!="hair" or not c.get("geometry_reference") or c["direction"] in ("top","bottom"): continue
+        m=cv2.imread(str(root/"mask_review"/c["id"]/"mask.png"),0)
+        if m is None or not m.any(): continue
+        y,x=np.nonzero(m)
+        # Estimated scale only: align hair crown to head crown, retain hanging hair.
+        scale=(x.max()-x.min()+1)/max(.01,hi[0]-lo[0] if c["direction"] in ("front","back") else hi[1]-lo[1])
+        scale=max(scale,1.)
+        origin=[float((x.min()+x.max())/2),float(y.min()+scale*hi[2])]
+        p,_=calibrate(c["direction"],origin,scale)
+        refs.append((m,p)); names.append(c["direction"])
+    if len(refs)<2: raise ValueError("Insufficient hair masks")
+    bounds=[[-.20,.20],[-.20,.20],[-.32,.18]]
+    # Vote-based provisional volume; not a strand reconstruction.
+    votes=None
+    for ref in refs:
+        occ,axes=carve([ref],bounds,resolution=128)
+        if votes is None: votes=np.zeros(occ.shape,np.uint8)
+        votes+=occ
+    occ=votes>=max(2,int(np.ceil(len(refs)*.75)))
+    labels,n=label(occ)
+    sizes=np.bincount(labels.ravel()); sizes[0]=0
+    if not sizes.max(): raise ValueError("Empty hair volume")
+    occ=labels==sizes.argmax()
+    hair=surface("hair_volume_review_only",occ,axes)
+    bpy.ops.object.select_all(action="DESELECT"); hair.select_set(True); bpy.context.view_layer.objects.active=hair
+    mod=hair.modifiers.new("Preview smoothing","SMOOTH"); mod.factor=.5; mod.iterations=12
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    mat=bpy.data.materials.new("Hair preview"); mat.diffuse_color=(.22,.12,.07,1); hair.data.materials.append(mat)
+    for poly in hair.data.polygons: poly.use_smooth=True
+    head.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
+    report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
+    (out/"audit.json").write_text(json.dumps(report,indent=2))
+    return report
