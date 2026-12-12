@@ -24,7 +24,7 @@ def preview(cells,root):
         # Provisional normalization, not physical measurement.
         span=max(1,int(y.max()-y.min()+1))
         scale=span/.24
-        origin=[float((x.min()+x.max())/2),float((y.min()+y.max())/2)]
+        origin=[float((x.min()+x.max())/2),float(y.max()-scale*.12)]
         projection,direction=calibrate(c["direction"],origin,scale)
         views[c["direction"]]={"mask":mask,"projection":projection,"direction":direction}
     if not {"front","back","left","right"}.issubset(views):
@@ -42,13 +42,13 @@ def preview(cells,root):
         if name not in used: continue
         v=used[name]
         trial=accepted+[(v["mask"],v["projection"])]
-        candidate,axes=carve(trial,bounds,resolution=160)
+        candidate,axes=carve(trial,bounds,resolution=192)
         count=int(candidate.sum())
         labels,n=label(candidate)
         sizes=np.bincount(labels.ravel()); sizes[0]=0
         largest=int(sizes.max())
         ratio=count/max(1,previous or count)
-        ok=count>0 and largest/max(1,count)>.97 and ratio>.55
+        ok=count>0 and largest/max(1,count)>.97 and ratio>.10
         stages.append({"direction":name,"voxels":count,"retained":ratio,"largest_component":largest/max(1,count),"accepted":bool(ok)})
         if ok:
             accepted=trial
@@ -57,13 +57,15 @@ def preview(cells,root):
         del labels,candidate
     (out/"carving_stages.json").write_text(json.dumps(stages,indent=2))
     if len(accepted)<2: raise ValueError("Insufficient coherent carving views")
+    rejected=[s["direction"] for s in stages if not s["accepted"]]
+    print("Rejected carving references (review only):",rejected,flush=True)
     if not occupancy.any(): raise ValueError("Empty provisional visual hull")
     head=surface("provisional_head",occupancy,axes)
     bpy.context.view_layer.objects.active=head
     head.select_set(True)
     smooth=head.modifiers.new("Conservative voxel smoothing","SMOOTH")
-    smooth.factor=.35
-    smooth.iterations=4
+    smooth.factor=.5
+    smooth.iterations=18
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head.blend").resolve()))
     bpy.ops.object.select_all(action="DESELECT")
@@ -83,7 +85,7 @@ def preview(cells,root):
     cv2.setNumThreads(1)
     print("P580: starting bounded preview regression",flush=True)
     scores=evaluate([head],used,out/"regression")
-    (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bbox normalization","carving_stages":stages,"releaseApproved":False},indent=2))
+    (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bottom-aligned bbox normalization","rejected_carving_views":rejected,"carving_stages":stages,"releaseApproved":False},indent=2))
     print("P580: starting preview renders",flush=True)
     from cpu_review import render_reviews
     render_reviews(head,cells,out,used)
