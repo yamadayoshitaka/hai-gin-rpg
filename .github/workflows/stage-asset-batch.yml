@@ -63,7 +63,13 @@ jobs:
           PY
       - name: Build native crop and 4K review
         run: python tools/stage-batch/crop_review.py
+      - uses: actions/cache@v4
+        id: sr-cache
+        with:
+          path: stage-output/super-resolution
+          key: stage-sr-v2-${{ hashFiles('assets/stage-source/sheets/**', 'tools/stage-batch/crop_review.py') }}
       - name: AI super resolution trial
+        if: steps.sr-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y libvulkan1 mesa-vulkan-drivers
           curl -fL --retry 3 https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip -o /tmp/sr.zip
