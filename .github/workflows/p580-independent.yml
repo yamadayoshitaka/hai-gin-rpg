@@ -63,3 +63,5 @@ jobs:
           name: p580-validation
           path: work/p580-output/
           if-no-files-found: warn
+
+# Run source review diagnostics for incomplete calibrated registrations.
