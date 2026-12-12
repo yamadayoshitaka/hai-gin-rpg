@@ -33,7 +33,30 @@ def preview(cells,root):
     used={k:v for k,v in views.items() if k not in ("top","bottom")}
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    occupancy,axes=carve([(v["mask"],v["projection"]) for v in used.values()],[[-.16,.16],[-.16,.16],[-.13,.13]],resolution=160)
+    from scipy.ndimage import label
+    bounds=[[-.16,.16],[-.16,.16],[-.13,.13]]
+    accepted=[]
+    stages=[]
+    previous=None
+    for name in ("front","left","back","right","front_left","front_right"):
+        if name not in used: continue
+        v=used[name]
+        trial=accepted+[(v["mask"],v["projection"])]
+        candidate,axes=carve(trial,bounds,resolution=160)
+        count=int(candidate.sum())
+        labels,n=label(candidate)
+        sizes=np.bincount(labels.ravel()); sizes[0]=0
+        largest=int(sizes.max())
+        ratio=count/max(1,previous or count)
+        ok=count>0 and largest/max(1,count)>.97 and ratio>.55
+        stages.append({"direction":name,"voxels":count,"retained":ratio,"largest_component":largest/max(1,count),"accepted":bool(ok)})
+        if ok:
+            accepted=trial
+            occupancy=candidate
+            previous=count
+        del labels,candidate
+    (out/"carving_stages.json").write_text(json.dumps(stages,indent=2))
+    if len(accepted)<2: raise ValueError("Insufficient coherent carving views")
     if not occupancy.any(): raise ValueError("Empty provisional visual hull")
     head=surface("provisional_head",occupancy,axes)
     bpy.context.view_layer.objects.active=head
@@ -60,7 +83,7 @@ def preview(cells,root):
     cv2.setNumThreads(1)
     print("P580: starting bounded preview regression",flush=True)
     scores=evaluate([head],used,out/"regression")
-    (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bbox normalization","releaseApproved":False},indent=2))
+    (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bbox normalization","carving_stages":stages,"releaseApproved":False},indent=2))
     print("P580: starting preview renders",flush=True)
     from cpu_review import render_reviews
     render_reviews(head,cells,out,used)
