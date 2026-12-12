@@ -71,3 +71,13 @@ jobs:
 # Run provisional head reconstruction.
 
 # Retry bounded preview diagnostics.
+ 
+      - name: Upload compact head comparison images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p580-head-images-only
+          path: |
+            work/p580-output/provisional_head/**/*.jpg
+            work/p580-output/provisional_head/**/*.png
+          if-no-files-found: warn
