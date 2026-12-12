@@ -85,7 +85,28 @@ def main():
         head,_,report = reconstruct_head(cells,args.out/"head",bounds)
         audit["head_regression"] = report
         audit["stage"] = "head_candidate_complete"
-        raise RuntimeError("Full anatomy and motion source mapping still required; final export blocked")
+        from source_mapping import map_inputs
+        from assembly_pipeline import reconstruct_assembly
+        from final_pipeline import finalize
+        manifest = json.loads((args.source/"manifest.json").read_text(encoding="utf-8"))
+        audit["stage"] = "source_mapping"
+        all_views = load_views(cells,args.out/"all_measurements")
+        anatomy,bundles,textures,neutral,expressions,assy = map_inputs(all_views,manifest)
+        bpy.ops.object.select_all(action="SELECT")
+        bpy.ops.object.delete(use_global=False)
+        audit["stage"] = "assembly"
+        allowed = [tuple(p) for p in manifest.get("allowed_contacts",[])]
+        objects,assembly_audit = reconstruct_assembly(anatomy,bundles,textures,allowed,args.out/"assembly")
+        audit.update(assembly_audit)
+        audit["source_gate"] = True
+        audit["local_shape_gate"] = False
+        audit["stage"] = "motion_inputs"
+        # These inputs must be derived from the newly generated topology.
+        # Never import vertex indices or displacement arrays from a legacy model.
+        from motion_inputs import derive
+        part_indices,hair_specs = derive(objects,bundles)
+        finalize(objects,neutral,expressions,part_indices,hair_specs,list(expressions),
+                 assy,allowed,audit,args.out/"final",radius=.012,max_shift=.015)
     except Exception as exc:
         audit["error"] = str(exc)
         raise
