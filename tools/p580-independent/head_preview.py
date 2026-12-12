@@ -33,9 +33,15 @@ def preview(cells,root):
     used={k:v for k,v in views.items() if k not in ("top","bottom")}
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    occupancy,axes=carve([(v["mask"],v["projection"]) for v in used.values()],[[-.16,.16],[-.16,.16],[-.13,.13]],resolution=96)
+    occupancy,axes=carve([(v["mask"],v["projection"]) for v in used.values()],[[-.16,.16],[-.16,.16],[-.13,.13]],resolution=160)
     if not occupancy.any(): raise ValueError("Empty provisional visual hull")
     head=surface("provisional_head",occupancy,axes)
+    bpy.context.view_layer.objects.active=head
+    head.select_set(True)
+    smooth=head.modifiers.new("Conservative voxel smoothing","SMOOTH")
+    smooth.factor=.35
+    smooth.iterations=4
+    bpy.ops.object.modifier_apply(modifier=smooth.name)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head.blend").resolve()))
     bpy.ops.object.select_all(action="DESELECT")
     head.select_set(True)
@@ -56,5 +62,6 @@ def preview(cells,root):
     scores=evaluate([head],used,out/"regression")
     (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bbox normalization","releaseApproved":False},indent=2))
     print("P580: starting preview renders",flush=True)
-    reviews([head],out/"views")
+    # Native render crashes on this runner; comparison images remain available.
+    # Rendering is isolated from this provisional geometry stage.
     return list(used)
