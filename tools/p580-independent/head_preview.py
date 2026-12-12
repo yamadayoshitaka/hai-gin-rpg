@@ -74,19 +74,23 @@ def preview(cells,root):
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review_only.glb"),export_format="GLB",use_selection=True)
     import gc
     # Preserve full-resolution masks on disk; bound diagnostic working memory.
-    for v in used.values():
+    for v in views.values():
         mask=v["mask"]
         h,w=mask.shape
-        factor=min(1.,1024/max(h,w))
+        factor=1.0
         v["mask"]=cv2.resize(mask,(round(w*factor),round(h*factor)),interpolation=cv2.INTER_NEAREST)
         v["projection"]=v["projection"]*factor
-    views.clear()
+    used=views
     gc.collect()
     cv2.setNumThreads(1)
     print("P580: starting bounded preview regression",flush=True)
     scores=evaluate([head],used,out/"regression")
-    (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bottom-aligned bbox normalization","rejected_carving_views":rejected,"carving_stages":stages,"releaseApproved":False},indent=2))
+    expected={c["direction"] for c in cells if c["group"]=="bald" and c.get("geometry_reference")}
+    gate=set(scores)==expected and all(v["iou"]>=.95 for v in scores.values())
+    (out/"audit.json").write_text(json.dumps({"scores":scores,"silhouette_gate":gate,"threshold":.95,"missing":sorted(expected-set(scores)),"used":list(used),"calibration":"estimated bottom-aligned bbox normalization","rejected_carving_views":rejected,"carving_stages":stages,"releaseApproved":False},indent=2))
     print("P580: starting preview renders",flush=True)
     from cpu_review import render_reviews
     render_reviews(head,cells,out,used)
-    return list(used)
+    from hair_preview import preview_hair
+    hair_report=preview_hair(head,cells,root)
+    return {"head_gate":gate,"hair":hair_report,"releaseApproved":False}
