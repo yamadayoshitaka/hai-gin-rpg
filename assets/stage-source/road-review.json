@@ -1,0 +1,14 @@
+{
+  "kind": "road",
+  "footprint": [
+    16,
+    16
+  ],
+  "cell_size": 0.5,
+  "crater_center": [
+    4,
+    4
+  ],
+  "crater_radius": 1.5,
+  "crater_depth": 0.5
+}
