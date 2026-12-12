@@ -5,8 +5,17 @@ args=sys.argv[sys.argv.index("--")+1:]
 src,out=map(Path,args)
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
-palette={"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
+palette={"roof":((.28,.15,.10,1),.85),"floor":((.35,.28,.19,1),.8),"soil":((.23,.15,.09,1),.9),"gravel":((.32,.32,.30,1),.9),"fabric":((.25,.12,.10,1),.9),"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
 def texture(key,color):
+    dedicated=Path("assets/stage-source/materials")/(key+".png")
+    audit=Path("stage-output/texture-intake/audit.json")
+    if dedicated.is_file() and audit.is_file():
+        rows=json.loads(audit.read_text())
+        if any(r["material"]==key and r["status"]=="candidate" for r in rows):
+            im=bpy.data.images.load(str(dedicated.resolve()),check_existing=True)
+            if min(im.size)>=4096:
+                im.pack()
+                return im
     # Candidate source patches are explicitly review-only, never approved.
     candidates={"stone":"stone_wall","wood":"crate","leaf":"grass_tile"}
     candidate=candidates.get(key)
