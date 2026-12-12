@@ -43,12 +43,28 @@ def preview_hair(head,cells,root):
     from regression import regress
     from calibration import propose
     correction=regress([hair],views,propose,out/"regression",limit=1000,seconds=120,threshold=.95)
+    from mathutils.bvhtree import BVHTree
+    deps=bpy.context.evaluated_depsgraph_get()
+    def world_tree(obj):
+        ev=obj.evaluated_get(deps); mesh=ev.to_mesh()
+        try:
+            return BVHTree.FromPolygons([ev.matrix_world@v.co for v in mesh.vertices],[tuple(p.vertices) for p in mesh.polygons])
+        finally: ev.to_mesh_clear()
+    head_tree=world_tree(head); hair_tree=world_tree(hair)
+    overlaps=head_tree.overlap(hair_tree)
+    internal=0
+    for v in hair.data.vertices:
+        point=hair.matrix_world@v.co
+        nearest,normal,idx,dist=head_tree.find_nearest(point)
+        if nearest is not None and (point-nearest).dot(normal)<-0.0005: internal+=1
+    collision_audit={"intersecting_face_pairs":len(overlaps),"estimated_internal_vertices":internal,"hair_vertices":len(hair.data.vertices),"root_contact_classified":False,"intersection_gate":False}
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
     scores=correction["reference_views"]
     report["correction"]=correction
+    report["collision"]=collision_audit
     expected={c["direction"] for c in cells if c["group"]=="hair" and c.get("geometry_reference")}
     report.update({"scores":scores,"threshold":.95,"missing":sorted(expected-set(scores)),"silhouette_gate":set(scores)==expected and all(v["iou"]>=.95 for v in scores.values())})
     (out/"audit.json").write_text(json.dumps(report,indent=2))
