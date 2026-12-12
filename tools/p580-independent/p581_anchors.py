@@ -19,7 +19,9 @@ def extract(cells,out,world_anchors=None):
             if image is None:
                 failures.append({"id":c["id"],"reason":"image unreadable"}); continue
             h,w=image.shape[:2]
-            result=detector.process(cv2.cvtColor(image,cv2.COLOR_BGR2RGB))
+            ratio=min(1.,1024/max(h,w))
+            sample=cv2.resize(image,(round(w*ratio),round(h*ratio)),interpolation=cv2.INTER_AREA)
+            result=detector.process(cv2.cvtColor(sample,cv2.COLOR_BGR2RGB))
             if not result.multi_face_landmarks:
                 failures.append({"id":c["id"],"reason":"face detection failed"}); continue
             pts=result.multi_face_landmarks[0].landmark
