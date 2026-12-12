@@ -53,6 +53,8 @@ jobs:
                       rows.append(dict(file=entry.filename, extracted=name+".png", size=list(im.size), sha256=hashlib.sha256(data).hexdigest()))
           (root / "archive-audit.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2))
           PY
+      - name: Build native crop and 4K review
+        run: python tools/stage-batch/crop_review.py
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Install Blender
