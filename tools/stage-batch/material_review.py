@@ -16,6 +16,14 @@ def texture(key,color):
             if min(im.size)>=4096:
                 im.pack()
                 return im
+    # AI enhanced candidates remain review-only pending material segmentation.
+    enhanced=Path("stage-output/super-resolution")/(key+"-pass2.png")
+    if enhanced.is_file():
+        source=bpy.data.images.load(str(enhanced.resolve()),check_existing=True)
+        w,h=source.size
+        if min(w,h)>=1024:
+            source.pack()
+            return source
     # Candidate source patches are explicitly review-only, never approved.
     candidates={"stone":"stone_wall","wood":"crate","leaf":"grass_tile"}
     candidate=candidates.get(key)
@@ -54,6 +62,8 @@ for o in bpy.context.scene.objects:
     if o.type!="MESH": continue
     if True:
         key=next((k for k in palette if k in o.name.lower()),"stone")
+        if "roof" in o.name.lower(): key="roof"
+        elif "room_floor" in o.name.lower(): key="floor"
         color,rough=palette[key]
         mat=bpy.data.materials.get("review_"+key)
         if mat is None:
@@ -79,4 +89,4 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
-(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["native material patch gate 512px per axis; undersized source rejected; procedural preview only when source unavailable","procedural bump may not export to GLB","visual match unverified"]},indent=2))
+(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["native material patch gate 512px per axis; undersized source rejected; procedural preview only when source unavailable","procedural bump may not export to GLB","visual match unverified","AI enhanced candidates are not approved seamless materials"]},indent=2))
