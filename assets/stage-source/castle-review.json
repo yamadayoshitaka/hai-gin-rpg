@@ -3,8 +3,8 @@
   "exterior": "fortress",
   "interior": "throne_hall",
   "footprint": [
-    24,
-    18
+    32,
+    24
   ],
   "cell_size": 1,
   "wall_thickness": 0.3,
@@ -19,25 +19,25 @@
           "rect": [
             0,
             0,
-            24,
-            18
+            32,
+            24
           ]
         }
       ],
       "exterior_openings": [
         {
           "side": "south",
-          "offset": 11,
-          "width": 2,
-          "height": 2.5
+          "offset": 14,
+          "width": 4,
+          "height": 3.5
         }
       ],
       "interior_boundary_openings": [
         {
           "side": "south",
-          "offset": 11,
-          "width": 2,
-          "height": 2.5
+          "offset": 14,
+          "width": 4,
+          "height": 3.5
         }
       ]
     }
