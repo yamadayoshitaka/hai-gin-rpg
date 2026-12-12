@@ -101,6 +101,16 @@ def preview_hair(head,cells,root):
         bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context="VERTS")
         bm.to_mesh(mesh); bm.free(); mesh.update()
         obj=bpy.data.objects.new("hair_"+name,mesh); bpy.context.collection.objects.link(obj); obj.matrix_world=hair.matrix_world.copy(); parts.append(obj)
+    # Measure isolated detail references without inventing their 3D placement.
+    detail_measurements={}
+    for c in cells:
+        if c["group"]!="hair" or c.get("geometry_reference"): continue
+        m=cv2.imread(str(root/"mask_review"/c["id"]/"mask.png"),0)
+        if m is None or not m.any(): continue
+        y,x=np.nonzero(m)
+        contours,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+        detail_measurements[c["id"]]={"bbox_px":[int(x.min()),int(y.min()),int(x.max()),int(y.max())],"area_px":int(len(x)),"centroid_px":[float(x.mean()),float(y.mean())],"aspect":float((x.max()-x.min()+1)/(y.max()-y.min()+1)),"contours":[cv2.approxPolyDP(t,1.0,True).reshape(-1,2).tolist() for t in contours if cv2.contourArea(t)>32],"placement_verified":False}
+    (out/"hair_detail_measurements.json").write_text(json.dumps(detail_measurements,indent=2))
     partition_scores=evaluate(parts,views,out/"partition_review")
     partition_ok=all(partition_scores[k]["iou"]>=baseline[k]["iou"] for k in baseline)
     if partition_ok:
@@ -113,7 +123,7 @@ def preview_hair(head,cells,root):
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
     scores=evaluate([hair],views,out/"regression")
-    report["partition"]={"method":"spatial surface partition only","accepted":partition_ok,"regions":{k:len(v) for k,v in regions.items()},"scores":partition_scores,"source_part_reconstruction":False,"missing":["braid","bun","ribbon","clasp"]}
+    report["partition"]={"method":"spatial surface partition only","accepted":partition_ok,"regions":{k:len(v) for k,v in regions.items()},"scores":partition_scores,"detail_measurements":list(detail_measurements),"source_part_reconstruction":False,"missing":["braid","bun","ribbon","clasp"]}
     report["contact_correction"]=contact_history
     report["correction"]=correction
     report["collision"]=collision_audit
