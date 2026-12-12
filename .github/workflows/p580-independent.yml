@@ -97,3 +97,5 @@ jobs:
           if-no-files-found: warn
 
 # Run head and hair reference quality audit at 95 percent.
+
+# Trigger bounded regression and review-only assembly.
