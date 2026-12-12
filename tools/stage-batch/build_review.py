@@ -17,6 +17,7 @@ def main():
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
             source=(a.jobs.parent/job["source"]).resolve()
             kind=job["kind"];run(GENERATORS[kind],source,out)
+            run("geometry_detail.py",out/(kind+"-review.blend"))
             run("material_review.py",out/(kind+"-review.blend"),out/"materials")
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
