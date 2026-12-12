@@ -1,5 +1,8 @@
 name: Stage asset batch v2
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-asset-batch.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -61,8 +64,8 @@ jobs:
           blender --version
       - name: Inventory and source validation
         env:
-          TARGET: ${{ inputs.target }}
-          MODE: ${{ inputs.mode }}
+          TARGET: ${{ inputs.target || 'all' }}
+          MODE: ${{ inputs.mode || 'inventory' }}
         run: |
           args=()
           if [ "$MODE" != validate ]; then args+=(--inventory-only); fi
@@ -70,17 +73,17 @@ jobs:
       - name: Prepare sources
         if: inputs.mode == 'prepare'
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || 'all' }}
         run: python tools/stage-batch/prepare.py --target "$TARGET"
       - name: Reconstruct review mesh
         if: inputs.mode == 'reconstruct'
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || 'all' }}
         run: python tools/stage-batch/reconstruct.py --target "$TARGET"
       - name: Export and validate
         if: inputs.mode == 'export'
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || 'all' }}
         run: python tools/stage-batch/pipeline.py --target "$TARGET"
       - name: Build authored stage review assets
         if: inputs.mode == 'build_review'
