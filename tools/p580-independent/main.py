@@ -87,6 +87,9 @@ def main():
         from p581_fit import fit
         audit["shared_facial_fit"]=fit(audit["common_registration"]["records"])
         (args.out/"shared_facial_fit.json").write_text(json.dumps(audit["shared_facial_fit"],indent=2))
+        from p581_silhouette_fit import fit_hidden
+        audit["hidden_calibration"]=fit_hidden(cells,audit["shared_facial_fit"])
+        print("Hidden calibration:",json.dumps(audit["hidden_calibration"]),flush=True)
         from p581_review import review
         audit["calibration_review"]=review(cells,audit["common_registration"],audit["shared_facial_fit"],args.out/"calibration_review")
         if not audit["shared_facial_fit"].get("calibration_gate"):
