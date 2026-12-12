@@ -66,7 +66,7 @@ jobs:
       - name: AI super resolution trial
         run: |
           sudo apt-get update && sudo apt-get install -y libvulkan1 mesa-vulkan-drivers
-          curl -fL --retry 3 https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip -o /tmp/sr.zip
+          curl -fL --retry 3 https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip -o /tmp/sr.zip
           unzip -q /tmp/sr.zip -d /tmp/sr
           exe=$(find /tmp/sr -name realesrgan-ncnn-vulkan -type f | head -1)
           test -n "$exe"
