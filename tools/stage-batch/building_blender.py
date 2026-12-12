@@ -110,6 +110,36 @@ elif family in ("inn","weapon_shop","item_shop"):
     detail("wood_service_counter",(W*.5,D*.7,.55),(W*.45,.7,1.1))
 elif family=="house":
     detail("stone_chimney",(W*.8,D*.7,h+min(W,D)*.28),(.65,.65,h*.85))
+# Furnishing assemblies, provisional placement with a central circulation aisle.
+for floor in spec["floors"]:
+    g=groups[floor["level"]];z=float(floor["elevation"])
+    def furnishing(name,x,y,zz,sx,sy,sz):
+        return cube(name,(x,y,z+zz),(sx,sy,sz),g)
+    for room in floor["rooms"]:
+        rx,ry,rw,rd=[v*unit for v in room["rect"]]
+        if min(rw,rd)<3:continue
+        for side in (.13,.87):
+            x=rx+rw*side
+            for t in (.22,.48,.74):
+                y=ry+rd*t
+                if family in ("weapon_shop","item_shop","inn"):
+                    furnishing("wood_display_cabinet",x,y,.55,.65,1.1,1.1)
+                    for j in range(3):
+                        furnishing("wood_display_shelf",x,y,.95+j*.32,.65,1.1,.08)
+                    for j in range(3):
+                        furnishing("metal_display_item" if family=="weapon_shop" else "wood_supply_box",x,y-.32+j*.32,1.12,.18,.22,.24)
+                elif family in ("manor","house"):
+                    furnishing("wood_storage_chest",x,y,.35,.7,1.05,.7)
+                    furnishing("fabric_runner",rx+rw*.5,y,.025,min(rw*.3,2),.8,.025)
+                elif family in ("church","castle"):
+                    furnishing("stone_pedestal",x,y,.35,.45,.45,.7)
+                    furnishing("metal_candle_holder",x,y,.85,.16,.16,.3)
+        if family in ("inn","manor","house"):
+            for t in (.28,.72):
+                x=rx+rw*t;y=ry+rd*.83
+                furnishing("wood_bed_frame",x,y,.25,1.05,1.9,.5)
+                furnishing("fabric_mattress",x,y,.56,1,1.8,.15)
+                furnishing("fabric_pillow",x,y+.65,.69,.65,.35,.14)
 add_parts(spec,groups,cube)
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
