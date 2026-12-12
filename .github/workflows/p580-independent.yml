@@ -65,3 +65,5 @@ jobs:
           if-no-files-found: warn
 
 # Run source review diagnostics for incomplete calibrated registrations.
+
+# Trigger per-cell foreground failure diagnostics.
