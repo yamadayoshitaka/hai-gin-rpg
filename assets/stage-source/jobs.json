@@ -8,5 +8,40 @@
     "id": "bridge-review",
     "kind": "terrain",
     "source": "bridge-review.json"
+  },
+  {
+    "id": "house-review",
+    "kind": "building",
+    "source": "house-review.json"
+  },
+  {
+    "id": "castle-review",
+    "kind": "building",
+    "source": "castle-review.json"
+  },
+  {
+    "id": "inn-review",
+    "kind": "building",
+    "source": "inn-review.json"
+  },
+  {
+    "id": "church-review",
+    "kind": "building",
+    "source": "church-review.json"
+  },
+  {
+    "id": "weapon_shop-review",
+    "kind": "building",
+    "source": "weapon_shop-review.json"
+  },
+  {
+    "id": "item_shop-review",
+    "kind": "building",
+    "source": "item_shop-review.json"
+  },
+  {
+    "id": "manor-review",
+    "kind": "building",
+    "source": "manor-review.json"
   }
 ]
