@@ -10,7 +10,7 @@ def fit_hidden(cells,facial):
     for c in cells:
         if c["group"]!="bald" or not c.get("geometry_reference"): continue
         rgb=cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)
-        try: mask=head_silhouette(rgb)
+        try: mask,_=head_silhouette(rgb)
         except ValueError: continue
         mask=np.asarray(mask)>0
         y,x=np.where(mask)
@@ -53,7 +53,11 @@ def fit_hidden(cells,facial):
         ref=cv2.resize(m.astype(np.uint8),shape,interpolation=cv2.INTER_NEAREST)>0
         uv=np.rint((q*scale+origin)*ratio).astype(np.int32)
         pred=np.zeros(ref.shape,np.uint8)
-        if len(uv)>=3: cv2.fillConvexPoly(pred,cv2.convexHull(uv),1)
+        valid=(uv[:,0]>=0)&(uv[:,0]<shape[0])&(uv[:,1]>=0)&(uv[:,1]<shape[1])
+        uv=uv[valid]
+        pred[uv[:,1],uv[:,0]]=1
+        step=max(1,int(np.ceil(scale*ratio*max(abs(a[1]-a[0]) for a in axes))))
+        pred=cv2.morphologyEx(pred,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*step+1,2*step+1)))
         iou=float(np.count_nonzero((pred>0)&ref)/max(1,np.count_nonzero((pred>0)|ref)))
         results.append({"id":c["id"],"direction":c["direction"],"origin":origin.tolist(),"scale":scale,"silhouette_iou":iou,"verified":False})
     return {"passed":False,"candidates":results,"reason":"Silhouette candidates require independent anatomical and nonconvex validation"}
