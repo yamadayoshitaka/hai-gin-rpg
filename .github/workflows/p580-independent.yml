@@ -87,3 +87,11 @@ jobs:
 # Retry CPU clay review images.
 
 # Re-run chromatic silhouette and guarded carving review
+
+      - name: Upload provisional hair assembly
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p580-head-hair-preview
+          path: work/p580-output/provisional_hair/
+          if-no-files-found: warn
