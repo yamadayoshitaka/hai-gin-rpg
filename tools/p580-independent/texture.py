@@ -28,6 +28,12 @@ def bake(obj, views, size=4096, unlit=False):
     tree=BVHTree.FromPolygons([Vector(v) for v in coords],[tuple(p.vertices) for p in mesh.polygons])
     atlas=np.zeros((size,size,4),np.float32)
     total=0
+    # Compare colors only at shared visible surface samples, never whole-image averages.
+    color_samples=[]
+    for view in views:
+        rgb=view["rgb"]; mask=view["mask"]>0
+        sample=rgb[::16,::16][mask[::16,::16]]
+        color_samples.append(np.median(sample,axis=0).tolist() if len(sample) else None)
     for tri in mesh.loop_triangles:
         xy=np.array([tuple(uv[i].uv) for i in tri.loops])*size-.5
         lo=np.maximum(np.floor(xy.min(axis=0)).astype(int),0)
@@ -112,5 +118,5 @@ def bake(obj, views, size=4096, unlit=False):
         links.new(tex.outputs["Color"],shader.inputs["Base Color"])
     obj.data.materials.clear()
     obj.data.materials.append(material)
-    return {"coverage":coverage,"atlas_size":size,"unlit":unlit,"gutter_pixels":8,"color_seam_verified":False,
+    return {"coverage":coverage,"atlas_size":size,"unlit":unlit,"gutter_pixels":8,"color_seam_verified":False,"source_color_medians":color_samples,
             "releaseApproved":False}
