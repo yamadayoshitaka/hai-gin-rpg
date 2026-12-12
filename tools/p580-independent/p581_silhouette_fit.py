@@ -98,7 +98,18 @@ def fit_hidden(cells,facial):
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     obj=surface("Joint_head_review_only",occupancy,grid)
+    baseline=evaluate([obj],calibrated,out/"baseline")
+    from joint_recovery import recover
+    restored,history=recover(occupancy,grid,calibrated)
+    if history:
+        candidate=surface("Recovered_head_review_only",restored,grid)
+        trial=evaluate([candidate],calibrated)
+        if all(trial[k]["iou"]>=baseline[k]["iou"] for k in baseline) and any(trial[k]["iou"]>baseline[k]["iou"] for k in baseline):
+            bpy.data.objects.remove(obj,do_unlink=True)
+            obj=candidate
+        else:
+            bpy.data.objects.remove(candidate,do_unlink=True)
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
-    return {"passed":False,"candidates":results,"joint_shape_scores":report,"reason":"Review-only geometry; independent validation pending"}
+    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"reason":"Review-only geometry; independent validation pending"}
