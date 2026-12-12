@@ -111,6 +111,45 @@ def preview_hair(head,cells,root):
         contours,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
         detail_measurements[c["id"]]={"bbox_px":[int(x.min()),int(y.min()),int(x.max()),int(y.max())],"area_px":int(len(x)),"centroid_px":[float(x.mean()),float(y.mean())],"aspect":float((x.max()-x.min()+1)/(y.max()-y.min()+1)),"contours":[cv2.approxPolyDP(t,1.0,True).reshape(-1,2).tolist() for t in contours if cv2.contourArea(t)>32],"placement_verified":False}
     (out/"hair_detail_measurements.json").write_text(json.dumps(detail_measurements,indent=2))
+    # Independent detail meshes in a separate inspection collection.
+    # Single-view depth is an estimate, never an approved assembly placement.
+    detail_collection=bpy.data.collections.new("source_detail_review")
+    bpy.context.scene.collection.children.link(detail_collection)
+    detail_objects=[]
+    for name,measurement in detail_measurements.items():
+        m=cv2.imread(str(root/"mask_review"/name/"mask.png"),0)
+        if m is None: continue
+        x0,y0,x1,y1=measurement["bbox_px"]
+        crop=m[y0:y1+1,x0:x1+1]
+        ratio=min(1.,192/max(crop.shape))
+        mask=cv2.resize(crop,None,fx=ratio,fy=ratio,interpolation=cv2.INTER_AREA)>127
+        # Preserve the source silhouette; use an explicitly provisional depth.
+        h,w=mask.shape
+        if min(h,w)<2: continue
+        from scipy.ndimage import distance_transform_edt
+        dist=distance_transform_edt(mask)
+        depth_px=np.maximum(1,np.ceil(dist*.25)).astype(int)
+        half=min(24,int(depth_px.max()))
+        zz=np.arange(-half,half+1)
+        occ=(mask.T[:,None,::-1] & (np.abs(zz)[None,:,None]<=depth_px.T[:,None,::-1]))
+        unit=.0005
+        axes=[(np.arange(w)-(w-1)/2)*unit,zz*unit,(np.arange(h)-(h-1)/2)*unit]
+        obj=surface("detail_"+name,occ,axes)
+        for col in list(obj.users_collection): col.objects.unlink(obj)
+        detail_collection.objects.link(obj)
+        obj.data.materials.append(mat)
+        for poly in obj.data.polygons: poly.use_smooth=True
+        obj.location=(len(detail_objects)*.12,.35,0)
+        detail_objects.append(obj)
+        measurement["mesh_vertices"]=len(obj.data.vertices)
+        measurement["depth_estimated"]=True
+    if detail_objects:
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in detail_objects: obj.select_set(True)
+        bpy.ops.export_scene.gltf(filepath=str((out/"hair_details_review_only.glb").resolve()),export_format="GLB",use_selection=True)
+        for obj in detail_objects: obj.select_set(False); obj.hide_set(True); obj.hide_render=True
+        hair.select_set(True)
+    (out/"hair_detail_measurements.json").write_text(json.dumps(detail_measurements,indent=2))
     partition_scores=evaluate(parts,views,out/"partition_review")
     partition_ok=all(partition_scores[k]["iou"]>=baseline[k]["iou"] for k in baseline)
     if partition_ok:
