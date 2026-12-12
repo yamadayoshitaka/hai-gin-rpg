@@ -1,0 +1,36 @@
+name: Stage asset batch v2
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Asset ID or all
+        default: all
+      mode:
+        type: choice
+        options: [inventory, validate]
+        default: inventory
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory and source validation
+        env:
+          TARGET: ${{ inputs.target }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          args=()
+          if [ "$MODE" = inventory ]; then args+=(--inventory-only); fi
+          python tools/stage-batch/inventory.py --target "$TARGET" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-source-audit
+          path: stage-output/
+          if-no-files-found: error
