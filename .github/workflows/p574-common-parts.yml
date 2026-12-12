@@ -66,7 +66,7 @@ jobs:
           python -m py_compile tools/face-reconstruction/p562_source_adapter.py tools/face-reconstruction/p562_consumer_adapter.py
           python tools/face-reconstruction/p562_consumer_adapter.py
           python tools/face-reconstruction/p563_fringe_jaw_adapter.py
-          python tools/face-reconstruction/p574_common_parts_adapter.py
+          python tools/face-reconstruction/p574_quality_adapter.py
           python -m py_compile tools/face-reconstruction/p562_source_adapter.py tools/face-reconstruction/p562_head.py tools/face-reconstruction/p562_hair.py tools/face-reconstruction/p528_hair_assy.py
       - name: Register all source views, facial parts, hair and expressions
         run: |
