@@ -40,12 +40,15 @@ def preview_hair(head,cells,root):
     bpy.ops.object.modifier_apply(modifier=mod.name)
     mat=bpy.data.materials.new("Hair preview"); mat.diffuse_color=(.22,.12,.07,1); hair.data.materials.append(mat)
     for poly in hair.data.polygons: poly.use_smooth=True
+    from regression import regress
+    from calibration import propose
+    correction=regress([hair],views,propose,out/"regression",limit=1000,seconds=120,threshold=.95)
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
-    from regression import evaluate
-    scores=evaluate([hair],views,out/"regression")
+    scores=correction["reference_views"]
+    report["correction"]=correction
     expected={c["direction"] for c in cells if c["group"]=="hair" and c.get("geometry_reference")}
     report.update({"scores":scores,"threshold":.95,"missing":sorted(expected-set(scores)),"silhouette_gate":set(scores)==expected and all(v["iou"]>=.95 for v in scores.values())})
     (out/"audit.json").write_text(json.dumps(report,indent=2))
