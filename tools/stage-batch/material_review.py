@@ -21,10 +21,12 @@ def texture(key,color):
     rng=np.random.default_rng(42)
     y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
     grain=rng.normal(0,.045,(size,size))
-    if key=="wood": grain+=.12*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))
+    if key in ("wood","floor"): grain+=.12*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))
+    elif key=="roof":
+        grain+=.18*np.cos(2*np.pi*x*4)-.25*(np.mod(y*5,1)<.08)
     elif key=="stone":
         grain+=.10*np.sin(x*120)*np.sin(y*95)
-        grain-=.17*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
+        grain-=.40*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
     elif key=="leaf": grain+=.12*np.sin(x*90)*np.sin(y*70)
     else: grain+=.025*np.sin(y*400)
     rgba=np.ones((size,size,4),dtype=np.float32)
@@ -48,7 +50,7 @@ for o in bpy.context.scene.objects:
             noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=35
             bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.025
             links.new(noise.outputs["Fac"],bump.inputs["Height"]);links.new(bump.outputs["Normal"],bs.inputs["Normal"])
-            tex=n.new("ShaderNodeTexImage");tex.image=texture(key,color)
+            tex=n.new("ShaderNodeTexImage");tex.image=texture(key,color);tex.extension="REPEAT";tex.interpolation="Linear"
             uv=n.new("ShaderNodeTexCoord");links.new(uv.outputs["UV"],tex.inputs["Vector"])
             links.new(tex.outputs["Color"],bs.inputs["Base Color"])
         o.data.materials.clear()
@@ -58,7 +60,8 @@ for o in bpy.context.scene.objects:
     uv=o.data.uv_layers.active.data
     tile={"stone":1.2,"wood":.8,"roof":.65,"floor":1.0,"metal":.5,"leaf":.5}.get(key,1.0)
     for face in o.data.polygons:
-        axis=max(range(3),key=lambda i:abs(face.normal[i]))
+        normal=o.matrix_world.to_3x3().inverted_safe().transposed() @ face.normal
+        axis=max(range(3),key=lambda i:abs(normal[i]))
         axes=[i for i in range(3) if i!=axis]
         for li in face.loop_indices:
             v=o.matrix_world @ o.data.vertices[o.data.loops[li].vertex_index].co
@@ -73,4 +76,14 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
+import struct
+with (out/"material-review.glb").open("rb") as stream:
+    header=stream.read(20)
+    length,kind=struct.unpack_from("<II",header,12)
+    doc=json.loads(stream.read(length))
+if not doc.get("images") or not doc.get("textures"):
+    raise RuntimeError("GLB missing embedded textures")
+for material in doc.get("materials",[]):
+    if "baseColorTexture" not in material.get("pbrMetallicRoughness",{}):
+        raise RuntimeError("GLB material missing base color texture: "+material.get("name",""))
 (out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["native material patch gate 512px per axis; undersized source rejected; procedural preview only when source unavailable","procedural bump may not export to GLB","visual match unverified","AI enhanced candidates are not approved seamless materials"]},indent=2))
