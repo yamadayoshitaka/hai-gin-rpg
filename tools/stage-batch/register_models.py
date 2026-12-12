@@ -1,0 +1,23 @@
+import argparse,json,struct
+from pathlib import Path
+def inspect(path):
+    with path.open("rb") as f:
+        magic,version,total=struct.unpack("<4sII",f.read(12))
+        if magic!=b"glTF" or version!=2 or total!=path.stat().st_size:raise ValueError("Invalid GLB")
+        length,kind=struct.unpack("<I4s",f.read(8))
+        if kind!=b"JSON" or length>total-20:raise ValueError("Invalid JSON chunk")
+        doc=json.loads(f.read(length))
+    if not doc.get("meshes"):raise ValueError("No meshes")
+    return {"animations":[a.get("name",str(i)) for i,a in enumerate(doc.get("animations",[]))],"mesh_count":len(doc["meshes"]),"bytes":total}
+def register(root):
+    models=[];errors=[]
+    for path in sorted(root.rglob("*.glb")):
+        try:
+            meta=inspect(path);rel=path.relative_to(root).as_posix()
+            models.append({"id":rel,"name":path.stem,"url":rel,"status":"review_only",**meta})
+        except Exception as e:errors.append({"path":str(path),"error":str(e)})
+    (root/"review-catalog.json").write_text(json.dumps({"models":models,"errors":errors},ensure_ascii=False,indent=2))
+    return errors
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("root",type=Path);a=p.parse_args();a.root.mkdir(parents=True,exist_ok=True)
+    if register(a.root):raise SystemExit(2)
