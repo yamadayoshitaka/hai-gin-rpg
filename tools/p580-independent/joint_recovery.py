@@ -2,7 +2,7 @@ import numpy as np
 import cv2
 from scipy.ndimage import binary_dilation, generate_binary_structure
 
-def recover(occupancy,axes,views,iterations=12):
+def recover(occupancy,axes,views,iterations=24):
     # Evaluate every proposal against all original silhouettes on a common grid.
     refs=[]
     for name,v in views.items():
@@ -17,7 +17,7 @@ def recover(occupancy,axes,views,iterations=12):
         ok=(uv[:,0]>=0)&(uv[:,0]<shape[1])&(uv[:,1]>=0)&(uv[:,1]<shape[0])
         return uv,ok
     def render(vol):
-        ids=np.argwhere(vol)
+        ids=np.argwhere(vol & ~__import__('scipy.ndimage',fromlist=['binary_erosion']).binary_erosion(vol))
         result=[]
         for name,ref,p in refs:
             uv,ok=pixels(ids,p,ref.shape)
@@ -53,5 +53,20 @@ def recover(occupancy,axes,views,iterations=12):
                 vol,pred,best=trial,candidate,score
                 history.append({"iteration":i+1,"added":len(selected),"scores":dict(zip([r[0] for r in refs],best.tolist()))})
                 accepted=True; break
+        if not accepted:
+            # Split proposals spatially so unrelated conflicting regions cannot veto each other.
+            selected=ids[(benefit>cost)&(benefit>0)&(cost<=2)]
+            if len(selected):
+                mid=np.array(vol.shape)//2
+                regions=((selected>=mid)*np.array([1,2,4])).sum(axis=1)
+                for region in range(8):
+                    local=selected[regions==region]
+                    if not len(local): continue
+                    trial=vol.copy(); trial[tuple(local.T)]=True
+                    candidate=render(trial); score=scores(candidate)
+                    if np.all(score>=best-1e-9) and np.any(score>best+1e-9):
+                        vol,pred,best=trial,candidate,score
+                        history.append({"iteration":i+1,"region":region,"added":len(local),"scores":dict(zip([r[0] for r in refs],best.tolist()))})
+                        accepted=True
         if not accepted or min(best)>=.95: break
     return vol,history
