@@ -103,3 +103,5 @@ jobs:
 # Trigger hair silhouette regression review.
 
 # Trigger hair contact and penetration audit.
+
+# Trigger bounded penetration correction.
