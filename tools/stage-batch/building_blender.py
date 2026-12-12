@@ -15,7 +15,19 @@ if family in ("castle","manor","inn","weapon_shop","item_shop") and len(spec["fl
     upper["exterior_openings"]=[];upper["interior_boundary_openings"]=[];upper["parts"]=[]
     spec["floors"].append(upper)
 
-w,d=spec["footprint"];unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
+if family=="castle":
+    import copy
+    third=copy.deepcopy(spec["floors"][-1]);third["level"]=2;third["elevation"]=sum(float(x["height"]) for x in spec["floors"]);third["parts"]=[];spec["floors"].append(third)
+if family=="inn":spec["footprint"]=[max(18,spec["footprint"][0]),max(14,spec["footprint"][1])]
+w,d=spec["footprint"]
+for floor in spec["floors"]:
+    h=float(floor["height"])
+    for side,length in (("east",d),("west",d),("north",w)):
+        for offset in range(2,int(length)-2,4):
+            floor["exterior_openings"].append(dict(side=side,offset=offset,width=1.2,height=1.4,sill=1.0))
+    if family in ("castle","inn"):
+        floor["rooms"]=[dict(id="room_"+str(i),rect=[w*.30,y,w*.68,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
+unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 def cube(name,center,size,parent):
@@ -28,13 +40,13 @@ for floor in spec["floors"]:
     level=floor["level"];z=float(floor["elevation"]);h=float(floor["height"])
     if h<=th:raise ValueError("invalid floor height")
     group=bpy.data.objects.new(f"floor_{level}",None);bpy.context.collection.objects.link(group);groups[level]=group
-    if level==1 and family in ("castle","manor","inn","weapon_shop","item_shop"):
+    if level>=1 and family in ("castle","manor","inn","weapon_shop","item_shop"):
         W=w*unit;D=d*unit;sw=min(2.0,W*.25);sd=min(5.5,D*.55)
         cube("floor_slab",((W+sw)/2,D/2,z-th/2),(W-sw,D,th),group)
         cube("floor_slab",(sw/2,(D+sd)/2,z-th/2),(sw,D-sd,th),group)
         for i in range(22):
-            rise=z*(i+1)/22
-            cube("wood_stair_step",(sw/2,sd*(i+.5)/22,rise/2),(sw,sd/22,rise),groups[0])
+            base=float(spec["floors"][level-1]["elevation"]);rise=(z-base)*(i+1)/22
+            cube("wood_stair_step",(sw/2,sd*(i+.5)/22,base+rise/2),(sw,sd/22,rise),groups[level-1])
     else:
         cube("floor_slab",(w*unit/2,d*unit/2,z-th/2),(w*unit,d*unit,th),group)
     for side in ("north","south","east","west"):
@@ -67,7 +79,19 @@ for floor in spec["floors"]:
     for x in (.25,W-.25):
         for y in (.25,D-.25):
             cube("stone_corner_pillar",(x,y,z+h/2),(.5,.5,h),g)
-    cube("stone_cornice",(W/2,D/2,z+h),(W+.35,D+.35,.22),g)
+    for yy in (0,D):cube("stone_cornice",(W/2,yy,z+h),(W+.35,.35,.22),g)
+    for xx in (0,W):cube("stone_cornice",(xx,D/2,z+h),(.35,D,.22),g)
+    if family in ("castle","inn"):
+        for yy in (D/3,2*D/3):cube("stone_room_partition",(W*.65,yy,z+h/2),(W*.7,.18,h),g)
+        for yy in (D/6,D/2,5*D/6):
+            for a,b in ((yy-D/6,yy-.65),(yy+.65,yy+D/6)):
+                cube("wood_room_partition",(W*.30,(a+b)/2,z+h/2),(.18,b-a,h),g)
+    for op in floor.get("exterior_openings",[]):
+        if not op.get("sill"):continue
+        a=op["offset"]*unit;ww=op["width"]*unit;hh=op["height"];zz=z+op["sill"]+hh/2
+        side=op["side"];horizontal=side in ("north","south");cross=D-th/2 if side=="north" else th/2 if side in ("south","west") else W-th/2
+        for t in (a,a+ww):cube("wood_window_frame",(t,cross,zz) if horizontal else (cross,t,zz),(.12,.18,hh) if horizontal else (.18,.12,hh),g)
+        for dz in (-hh/2,hh/2):cube("wood_window_frame",(a+ww/2,cross,zz+dz) if horizontal else (cross,a+ww/2,zz+dz),(ww,.18,.12) if horizontal else (.18,ww,.12),g)
     for opening in floor.get("exterior_openings",[]):
         if opening["side"]!="south":continue
         x=opening["offset"]*unit;ww=opening["width"]*unit;hh=opening["height"]
@@ -94,7 +118,12 @@ for floor in spec["floors"]:
             cube("wood_shelf",(W-.5,D*.3,z+.35+k*.65),(.65,1.6,.12),g)
     if floor is spec["floors"][-1]:
         if spec["family"]=="castle":
-            cube("stone_rooftop_deck",(W/2,D/2,z+h),(W,D,.25),g)
+            sw=min(2.,W*.25);sd=min(5.5,D*.55)
+            cube("stone_rooftop_deck",((W+sw)/2,D/2,z+h),(W-sw,D,.25),g)
+            cube("stone_rooftop_deck",(sw/2,(D+sd)/2,z+h),(sw,D-sd,.25),g)
+            for i in range(22):
+                rise=h*(i+1)/22
+                cube("stone_roof_stair",(sw/2,sd*(i+.5)/22,z+rise/2),(sw,sd/22,rise),g)
             for x in (.15,W-.15):cube("stone_rooftop_parapet",(x,D/2,z+h+.5),(.3,D,1),g)
             for i in range(int(W)):
                 if i%2==0:
