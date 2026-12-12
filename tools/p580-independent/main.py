@@ -58,6 +58,10 @@ def main():
         sr.readModel(str(args.sr_model))
         sr.setModel("fsrcnn",4)
         audit["stage"] = "upscale"
+        cache = args.out.parent / "p581-preprocess-cache"
+        cache.mkdir(exist_ok=True)
+        model_hash=hashlib.sha256(args.sr_model.read_bytes()).hexdigest()
+        audit["preprocess_cache_hits"]=0
         for i,c in enumerate(cells):
             with Image.open(args.source / c["file"]) as im:
                 im = im.convert("RGB")
@@ -65,15 +69,24 @@ def main():
                     im = im.crop(c["crop"])
                 arr = np.asarray(im)
             native_h,native_w = arr.shape[:2]
-            while max(arr.shape[:2]) < 1024:
-                arr = sr.upsample(arr)
-            if max(arr.shape[:2]) < 2048:
-                arr = sr.upsample(arr)
-            h,w = arr.shape[:2]
-            scale = 4096/max(h,w)
-            arr = cv2.resize(arr,(round(w*scale),round(h*scale)),interpolation=cv2.INTER_LANCZOS4)
+            key=hashlib.sha256(arr.tobytes()+str(arr.shape).encode()+model_hash.encode()+b"fsrcnn-lanczos-4096-v1").hexdigest()
+            cached=cache/(key+".png")
+            if cached.exists():
+                with Image.open(cached) as im:
+                    arr=np.asarray(im.convert("RGB"))
+                audit["preprocess_cache_hits"]+=1
+            else:
+                while max(arr.shape[:2]) < 1024:
+                    arr = sr.upsample(arr)
+                if max(arr.shape[:2]) < 2048:
+                    arr = sr.upsample(arr)
+                h,w = arr.shape[:2]
+                scale = 4096/max(h,w)
+                arr = cv2.resize(arr,(round(w*scale),round(h*scale)),interpolation=cv2.INTER_LANCZOS4)
+                Image.fromarray(arr).save(cached)
             target = args.out / ("%02d_source.png" % i)
-            Image.fromarray(arr).save(target)
+            import shutil
+            shutil.copyfile(cached,target)
             c["processed_file"] = str(target.resolve())
             sx,sy = arr.shape[1]/native_w,arr.shape[0]/native_h
             if "origin_px" in c:
