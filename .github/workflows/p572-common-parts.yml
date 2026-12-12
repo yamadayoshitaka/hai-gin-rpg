@@ -9,13 +9,14 @@ on:
 permissions:
   contents: read
 env:
-  CHARACTER: ${{ matrix.character }}
   HEAD_GLB_NAME: P516_head_assy.glb
   HEAD_RUN: ${{ github.run_id }}
   OPENBLAS_NUM_THREADS: '2'
   OMP_NUM_THREADS: '4'
 jobs:
   reconstruct:
+    env:
+      CHARACTER: ${{ matrix.character }}
     strategy:
       fail-fast: false
       matrix:
