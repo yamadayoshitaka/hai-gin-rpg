@@ -82,3 +82,5 @@ jobs:
 # Run multiscale silhouette calibration optimization.
 
 # Run joint silhouette head construction.
+
+# Run constrained missing-volume recovery.
