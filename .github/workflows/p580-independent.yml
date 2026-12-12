@@ -83,3 +83,5 @@ jobs:
           if-no-files-found: warn
 
 # Retry solid silhouette and dense head preview.
+
+# Retry CPU clay review images.
