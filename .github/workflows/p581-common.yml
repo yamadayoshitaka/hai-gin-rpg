@@ -71,6 +71,7 @@ jobs:
             work/p580-output/shared_facial_fit.json
             work/p580-output/mask_review/**/*.jpg
             work/p580-output/calibration_review/
+            work/p580-output/joint_head_review/
           if-no-files-found: warn
       - name: Reject unverified release
         run: |
@@ -79,3 +80,5 @@ jobs:
 # Re-run corrected shared silhouette projection diagnostics.
 
 # Run multiscale silhouette calibration optimization.
+
+# Run joint silhouette head construction.
