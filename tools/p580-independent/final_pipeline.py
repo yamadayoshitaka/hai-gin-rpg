@@ -1,0 +1,59 @@
+"""Final candidate validation; never infer passing gates from missing evidence."""
+from pathlib import Path
+import json
+import bpy
+from expression_measure import build_targets
+from motion import morphs, expression_clips, hair_motion
+from assy import inspect
+from regression import evaluate
+from output import export
+
+def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
+             registered, assy_views, allowed_pairs, audit, out, radius, max_shift):
+    out=Path(out)
+    out.mkdir(parents=True,exist_ok=True)
+    audit["releaseApproved"]=False
+    audit["motion_gate"]=False
+    try:
+        audit["stage"]="expression_measurement"
+        targets=build_targets(objects,neutral_views,expression_views,part_indices,radius,max_shift)
+        names=morphs(objects,targets,registered)
+        expression_clips(objects,names)
+        audit["hair_motion"]={}
+        for name,spec in hair_specs.items():
+            audit["hair_motion"][name]=hair_motion(objects[name],spec["roots"],spec["offsets"])
+        audit["stage"]="dynamic_collision"
+        reports=[]
+        for name in names:
+            for fraction in (0.,.25,.5,.75,1.):
+                for obj in objects.values():
+                    keys=obj.data.shape_keys
+                    if keys:
+                        for key in keys.key_blocks:
+                            if key.name!="Basis":
+                                key.value=fraction if key.name==name else 0.
+                bpy.context.view_layer.update()
+                bad=[r for r in inspect(objects,allowed_pairs) if not r["allowed_contact"]]
+                reports.append({"expression":name,"fraction":fraction,"intersections":bad})
+        for obj in objects.values():
+            if obj.data.shape_keys:
+                for key in obj.data.shape_keys.key_blocks:
+                    if key.name!="Basis":
+                        key.value=0.
+        bpy.context.view_layer.update()
+        audit["expression_checks"]=reports
+        audit["expression_collision_gate"]=not any(r["intersections"] for r in reports)
+        # Hair and expression combined poses require separate validation.
+        audit["motion_gate"]=False
+        audit["speech_sync_verified"]=False
+        audit["stage"]="final_reference_comparison"
+        scores=evaluate(list(objects.values()),assy_views,out/"difference")
+        audit["reference_views"]=scores
+        audit["silhouette_gate"]=len(scores)==10 and all(r["iou"]>=.95 for r in scores.values())
+        audit["stage"]="export"
+        export(list(objects.values()),out,audit)
+    except Exception as exc:
+        audit["error"]=str(exc)
+        raise
+    finally:
+        (out/"final_audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
