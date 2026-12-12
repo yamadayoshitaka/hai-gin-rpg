@@ -263,3 +263,5 @@ jobs:
 # Common geometry detail pass for all fourteen stage assets
 
 # AI enhanced material assignment review
+
+# Reject contaminated material crops and use physical scale UVs
