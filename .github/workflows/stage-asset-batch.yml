@@ -25,7 +25,7 @@ concurrency:
 jobs:
   inventory:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,7 +80,7 @@ jobs:
             output="$PWD/stage-output/super-resolution/$key.png"
             (cd "$(dirname "$exe")" && "$exe" -i "$input" -o "$output" -n realesrgan-x4plus -s 4 -t 128)
             test -s "$output"
-            for pass in 2 3; do
+            for pass in 2; do
               next="$PWD/stage-output/super-resolution/$key-pass$pass.png"
               (cd "$(dirname "$exe")" && "$exe" -i "$output" -o "$next" -n realesrgan-x4plus -s 4 -t 128)
               test -s "$next"
@@ -104,7 +104,7 @@ jobs:
           sheet=Image.new("RGB",(1200,900),"white")
           d=ImageDraw.Draw(sheet)
           for y,key in enumerate(("stone","wood","leaf")):
-              for x,suffix in enumerate(("","-pass2","-pass3")):
+              for x,suffix in enumerate(("","-pass2")):
                   p=root/(key+suffix+".png")
                   with Image.open(p) as im:
                       rows.append({"file":p.name,"size":list(im.size),"status":"review_only"})
