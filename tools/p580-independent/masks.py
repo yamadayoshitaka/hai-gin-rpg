@@ -53,8 +53,25 @@ def diagnostics(rgb, mask, out):
     if not cv2.imwrite(str(out/"mask.png"),mask):
         raise IOError("Cannot write mask")
 
-def process(rgb,out):
-    mask,audit=extract(rgb)
+def head_silhouette(rgb):
+    # Background must be connected to the image perimeter, not merely similar in color.
+    lab=cv2.cvtColor(rgb,cv2.COLOR_RGB2LAB).astype(np.float32)
+    border=np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])
+    bg=np.median(border,axis=0)
+    dist=np.linalg.norm(lab-bg,axis=2)
+    seed=(dist>18).astype(np.uint8)*255
+    k=max(3,int(max(seed.shape)*.008)|1)
+    seed=cv2.morphologyEx(seed,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))
+    contours,_=cv2.findContours(seed,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    if not contours: raise ValueError("No head outline")
+    mask=np.zeros_like(seed)
+    cv2.drawContours(mask,[max(contours,key=cv2.contourArea)],-1,255,cv2.FILLED)
+    fraction=float(np.mean(mask>0))
+    if not .01<fraction<.95: raise ValueError("Unreliable head silhouette")
+    return mask,{"foreground_fraction":fraction,"method":"closed external contour; internal shading excluded from carving"}
+
+def process(rgb,out,head_outline=False):
+    mask,audit=head_silhouette(rgb) if head_outline else extract(rgb)
     audit.update(measure(mask))
     diagnostics(rgb,mask,out)
     return mask,audit
