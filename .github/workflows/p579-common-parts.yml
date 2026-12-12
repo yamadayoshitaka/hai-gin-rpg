@@ -1,10 +1,5 @@
 name: P579 Three character lightweight source hair parts
 on:
-  push:
-    branches: [garan-face-batch-p529]
-    paths:
-      - '.github/workflows/p579-common-parts.yml'
-      - 'tools/face-reconstruction/p579_source_neck_adapter.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +20,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Require complete implementation before model generation
+        run: |
+          echo 'P579 incomplete: source, ear, neck, spline bundles, UV baking and regression must be implemented and verified before generation.'
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
