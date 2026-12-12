@@ -157,12 +157,42 @@ def preview_hair(head,cells,root):
         for obj in parts: obj.select_set(True)
     else:
         for obj in parts: bpy.data.objects.remove(obj,do_unlink=True)
+    # Trial placement against the registered multi-direction silhouette.
+    assembly_trials=[]
+    targets={"fringe":"fringe","side_left":"side_lock_left","side_right":"side_lock_right","rear_base":"rear_base","nape":"nape_left"}
+    active_parts=parts if partition_ok else [hair]
+    if partition_ok:
+        for obj in detail_objects:
+            key=obj.name.removeprefix("detail_hair_")
+            target=next((p for p in parts if p.name=="hair_"+targets.get(key,"")),None)
+            if target is None: continue
+            obj.hide_set(False); obj.hide_render=False
+            bpy.context.view_layer.update()
+            a=np.array([tuple(target.matrix_world@Vector(v)) for v in target.bound_box])
+            b=np.array([tuple(v) for v in obj.bound_box])
+            span=np.maximum(b.max(0)-b.min(0),.00001)
+            obj.scale=tuple(np.maximum(a.max(0)-a.min(0),.00001)/span)
+            obj.location=Vector((a.max(0)+a.min(0))/2)-Vector((b.max(0)+b.min(0))/2)*1.0
+            bpy.context.view_layer.update()
+            trial_parts=[p for p in active_parts if p!=target]+[obj]
+            trial=evaluate(trial_parts,views,out/("assy_"+key))
+            accepted=all(trial[k]["iou"]>=baseline[k]["iou"] for k in baseline)
+            intersections=len(head_tree.overlap(world_tree(obj)))
+            accepted=accepted and intersections==0
+            assembly_trials.append({"part":key,"accepted":accepted,"head_intersections":intersections,"scores":trial})
+            if accepted:
+                target.hide_set(True); target.hide_render=True; target.select_set(False)
+                obj.select_set(True); active_parts=trial_parts; baseline=trial
+            else:
+                obj.hide_set(True); obj.hide_render=True; obj.select_set(False)
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
     report={"reference_views":names,"releaseApproved":False,"method":"estimated visual hull; no strand separation, collision or texture validation"}
     scores=evaluate([hair],views,out/"regression")
     report["partition"]={"method":"spatial surface partition only","accepted":partition_ok,"regions":{k:len(v) for k,v in regions.items()},"scores":partition_scores,"detail_measurements":list(detail_measurements),"source_part_reconstruction":False,"missing":["braid","bun","ribbon","clasp"]}
+    report["assembly_trials"]=assembly_trials
+    report["assembly_scores"]=evaluate(active_parts,views,out/"assembly_final")
     report["contact_correction"]=contact_history
     report["correction"]=correction
     report["collision"]=collision_audit
