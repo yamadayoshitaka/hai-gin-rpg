@@ -23,3 +23,7 @@ patch("p562_head.py",'    rgb=base*(1-face[:,:,None])+rgb*face[:,:,None]','''   
         base=base*(1-weight[:,:,None])+srgb*weight[:,:,None]
     rgb=base*(1-face[:,:,None])+rgb*face[:,:,None]''')
 print("P579_PARTIAL_SOURCE_NECK_READY",flush=True)
+
+# Smooth ear perimeter while retaining the independently registered outline.
+patch("p562_head.py",'poly=trace(outline)[::22]','''poly=trace(outline)[::22]
+        poly=ndi.gaussian_filter1d(poly,1.2,axis=0,mode="wrap")''')
