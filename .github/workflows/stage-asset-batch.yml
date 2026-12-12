@@ -281,3 +281,5 @@ jobs:
 # Export stage combat surface metadata
 
 # Expanded mesh edge refinement and baked UV-ready geometry
+
+# Correct interior circulation and window openings
