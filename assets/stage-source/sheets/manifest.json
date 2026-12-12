@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting_original_files",
+  "allowProceduralFallback": false,
+  "sheets": [
+    {
+      "id": "objects",
+      "file": "objects.png",
+      "purpose": "Object silhouettes and texture references"
+    },
+    {
+      "id": "buildings",
+      "file": "buildings.png",
+      "purpose": "Exterior and interior design references"
+    },
+    {
+      "id": "environment",
+      "file": "environment.png",
+      "purpose": "Roads bridges vegetation and destruction references"
+    }
+  ],
+  "crops": [],
+  "requireVerifiedCropCoordinates": true,
+  "workingResolution": 4096,
+  "minimumNativeCropDimension": 512
+}
