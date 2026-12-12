@@ -100,6 +100,9 @@ def main():
                     preview.thumbnail((1024,1024))
                     preview.save(target/"failed_source.jpg")
                 print("Mask review:",c["id"],flush=True)
+            audit["stage"] = "provisional_head"
+            from head_preview import preview
+            audit["preview_views"] = preview(cells,args.out)
             audit["stage"] = "source_review_complete"
             raise ValueError("Source review complete; calibrated manifest and missing reference directions required before geometry")
         from source_measure import load_views, measured_bounds
