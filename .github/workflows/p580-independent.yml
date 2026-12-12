@@ -67,3 +67,5 @@ jobs:
 # Run source review diagnostics for incomplete calibrated registrations.
 
 # Trigger per-cell foreground failure diagnostics.
+
+# Run provisional head reconstruction.
