@@ -32,6 +32,7 @@ def permitted(p):
 # No game entry pages, generated game assets, release metadata, or game SW are changed.
 changes={p for p in changes if p in pages or permitted(p)}
 changes.update(pages)
+changes.update(p.as_posix() for p in Path('assets/stage-models').rglob('*') if p.is_file())
 # Standalone stage review viewer; preserve all game bytes.
 if Path('stage-asset-viewer.html').is_file():
     changes.add('stage-asset-viewer.html')
