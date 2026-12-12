@@ -4,7 +4,12 @@ out=Path("assets/stage-models");out.mkdir(parents=True,exist_ok=True)
 rows=[]
 def cube(name,loc,size,color):
     bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=size;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-    m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);o.data.materials.append(m);return o
+    m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Roughness"].default_value=.82
+    o.data.materials.append(m)
+    bevel=o.modifiers.new("edge wear","BEVEL");bevel.width=min(size)*.08;bevel.segments=2
+    o.modifiers.new("weighted normals","WEIGHTED_NORMAL")
+    return o
 def clip(o,name,delta,rot=0):
     p=o.location.copy();r=o.rotation_euler.copy()
     o.keyframe_insert("location",frame=1);o.keyframe_insert("rotation_euler",frame=1)
@@ -29,18 +34,36 @@ door=cube("door",(0,-2.5,1),(1.8,.15,2),wood);clip(door,"door_collapse",-.5,1.4)
 cube("table",(0,0,.8),(1.5,.8,.15),wood)
 for x in [-.6,.6]:
     for y in [-.3,.3]:cube("table_leg",(x,y,.35),(.12,.12,.7),wood)
+for x in [-3,3]:
+    for y in [-2.5,0,2.5]:cube("oak_post",(x,y,1.5),(.23,.23,3.2),wood)
+for y in [-2.5,2.5]:
+    for z in [.2,2.9]:cube("oak_beam",(0,y,z),(6.3,.25,.24),wood)
+for side in [-1,1]:
+    for i in range(12):
+        x=side*(i+.5)*.27
+        roof=cube("roof_shingle_course",(x,0,4.45-abs(x)*.48),(.36,5.8,.13),(.28,.09,.055));roof.rotation_euler.y=side*math.atan(.48)
+for x in [-2,2]:
+    cube("window_frame",(x,-2.64,1.85),(.85,.13,.95),wood)
+    cube("window_glass",(x,-2.72,1.85),(.64,.04,.72),(.19,.32,.37))
+for i in range(12):cube("floor_board",(0,-2.3+i*.42,.025),(5.7,.4,.05),(.32,.22,.13))
 save("house_review","民家・内外装試作")
 start()
 for i in range(9):
     o=cube("deck_"+str(i),(0,i-4,1),(3,.95,.3),wood)
     if i==4:clip(o,"deck_break",-2,1.2)
 for y in [-3,3]:cube("pier",(0,y,0),(2,.7,2),stone)
+for x in [-1.4,1.4]:
+    for y in range(-4,5,2):cube("rail_post",(x,y,1.65),(.16,.16,1.3),wood)
+    for z in [1.65,2.15]:cube("handrail",(x,0,z),(.13,8.9,.13),wood)
+for x in [-1,1]:cube("longitudinal_beam",(x,0,.65),(.3,9,.4),wood)
 save("bridge_review","木橋・崩落試作")
 start()
 for x in range(-2,3):
     for y in range(-3,4):
-        o=cube("road_tile",(x,y,0),(.98,.98,.2),stone)
+        o=cube("road_tile",(x+(y%2)*.12,y,0),(.94,.94,.2),tuple(c*(.88+((x*17+y*13)%7)*.035) for c in stone))
         if x==0 and y==0:clip(o,"crater",-1,.4)
+for x in [-2.7,2.7]:
+    for y in range(-3,4):cube("curb",(x,y,.08),(.35,.96,.36),(.45,.43,.38))
 save("road_review","石畳・陥没試作")
 start()
 cube("trunk",(0,0,1.5),(.35,.35,3),wood)
