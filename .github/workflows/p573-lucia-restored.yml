@@ -15,11 +15,7 @@ env:
 jobs:
   reconstruct:
     env:
-      CHARACTER: ${{ matrix.character }}
-    strategy:
-      fail-fast: false
-      matrix:
-        character: [lucia]
+      CHARACTER: lucia
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -51,16 +47,16 @@ jobs:
           p=Path('tools/face-reconstruction/p562_source_adapter.py')
           s=p.read_text();a='m,cov=prepare(c,src);slots=m["slots"]';assert s.count(a)==1
           s=s.replace(a,'''import base64,io,zipfile
-    raw=base64.b64decode("".join(p.read_text().strip() for p in sorted(Path("assets/face-jobs/lucia/three-sheet-v1/p503-native").glob("part-*.b64"))),validate=True)
-    assert sha(raw)=="d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05"
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        m=json.loads(z.read("candidate_manifest.json"))
-        assert m["character"]==c and len(m["slots"])==60
-        for k,r in m["slots"].items():
-            b=z.read(r["path"]);assert sha(b)==r["sha256"]
-            dest=src/(k+".png");dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
-            r.update(path=k+".png",member_sha256=r["sha256"],kind="detail" if k.split("/")[-1] in {"eyes_open","eyes_closed","nose_front","nose_side","lips_closed","lips_open","ear_left","ear_right"} else "silhouette")
-    dump(src/"candidate_manifest.json",m);cov={};slots=m["slots"]''')
+              raw=base64.b64decode("".join(p.read_text().strip() for p in sorted(Path("assets/face-jobs/lucia/three-sheet-v1/p503-native").glob("part-*.b64"))),validate=True)
+              assert sha(raw)=="d2ee7a6490faf1707ec16db1da5db106a4bb301e8dcc58face60e4ed6e6d1b05"
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  m=json.loads(z.read("candidate_manifest.json"))
+                  assert m["character"]==c and len(m["slots"])==60
+                  for k,r in m["slots"].items():
+                      b=z.read(r["path"]);assert sha(b)==r["sha256"]
+                      dest=src/(k+".png");dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+                      r.update(path=k+".png",member_sha256=r["sha256"],kind="detail" if k.split("/")[-1] in {"eyes_open","eyes_closed","nose_front","nose_side","lips_closed","lips_open","ear_left","ear_right"} else "silhouette")
+              dump(src/"candidate_manifest.json",m);cov={};slots=m["slots"]''')
           p.write_text(s)
           PY
       - name: Validate existing consumer adapters
@@ -177,7 +173,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p573-${{ matrix.character }}-direct-glb-review
+          name: p573-lucia-direct-glb-review
           path: work/p562-export/
           if-no-files-found: error
           retention-days: 1
