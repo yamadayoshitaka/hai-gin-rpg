@@ -7,7 +7,7 @@ on:
         default: all
       mode:
         type: choice
-        options: [inventory, validate]
+        options: [inventory, validate, prepare, export]
         default: inventory
 permissions:
   contents: read
@@ -20,14 +20,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install preparation dependencies
+        run: pip install pillow numpy
+      - name: Regression tests
+        run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
+      - name: Install Blender
+        if: inputs.mode == 'export'
+        run: sudo apt-get update && sudo apt-get install -y blender
       - name: Inventory and source validation
         env:
           TARGET: ${{ inputs.target }}
           MODE: ${{ inputs.mode }}
         run: |
           args=()
-          if [ "$MODE" = inventory ]; then args+=(--inventory-only); fi
+          if [ "$MODE" != validate ]; then args+=(--inventory-only); fi
           python tools/stage-batch/inventory.py --target "$TARGET" "${args[@]}"
+      - name: Prepare sources
+        if: inputs.mode == 'prepare'
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python tools/stage-batch/prepare.py --target "$TARGET"
+      - name: Export and validate
+        if: inputs.mode == 'export'
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python tools/stage-batch/pipeline.py --target "$TARGET"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
