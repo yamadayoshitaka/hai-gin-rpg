@@ -99,3 +99,5 @@ jobs:
 # Run head and hair reference quality audit at 95 percent.
 
 # Trigger bounded regression and review-only assembly.
+
+# Trigger hair silhouette regression review.
