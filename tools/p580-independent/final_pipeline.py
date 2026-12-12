@@ -43,13 +43,34 @@ def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
         bpy.context.view_layer.update()
         audit["expression_checks"]=reports
         audit["expression_collision_gate"]=not any(r["intersections"] for r in reports)
-        # Hair and expression combined poses require separate validation.
-        audit["motion_gate"]=False
+        combined=[]
+        for name in names:
+            for expression_weight in (0.,.5,1.):
+                for sway_weight in (0.,.25,.5,.75,1.):
+                    for obj in objects.values():
+                        keys=obj.data.shape_keys
+                        if keys:
+                            for key in keys.key_blocks:
+                                if key.name!="Basis":
+                                    key.value=sway_weight if key.name=="Sway" else expression_weight if key.name==name else 0.
+                    bpy.context.view_layer.update()
+                    bad=[r for r in inspect(objects,allowed_pairs) if not r["allowed_contact"]]
+                    combined.append({"expression":name,"weight":expression_weight,"sway":sway_weight,"intersections":bad})
+        for obj in objects.values():
+            if obj.data.shape_keys:
+                for key in obj.data.shape_keys.key_blocks:
+                    if key.name!="Basis":
+                        key.value=0.
+        bpy.context.view_layer.update()
+        audit["combined_motion_checks"]=combined
+        audit["motion_gate"]=bool(combined) and audit["expression_collision_gate"] and not any(r["intersections"] for r in combined)
         audit["speech_sync_verified"]=False
         audit["stage"]="final_reference_comparison"
         scores=evaluate(list(objects.values()),assy_views,out/"difference")
         audit["reference_views"]=scores
         audit["silhouette_gate"]=len(scores)==10 and all(r["iou"]>=.95 for r in scores.values())
+        from spatial_audit import inspect_360
+        audit["spatial_audit"]=inspect_360(list(objects.values()))
         audit["stage"]="export"
         export(list(objects.values()),out,audit)
     except Exception as exc:
