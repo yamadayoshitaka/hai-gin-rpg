@@ -1,5 +1,8 @@
 name: P580 independent Blender validation
 on:
+  push:
+    branches: [p580-face-reconstruction-v2]
+    paths: ['.github/workflows/p580-independent.yml']
   workflow_dispatch:
     inputs:
       source:
@@ -16,7 +19,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Restore pinned Lucia originals
-        if: ${{ inputs.source == 'lucia' }}
+        if: ${{ github.event_name == 'push' || inputs.source == 'lucia' }}
         run: |
           git fetch --depth=1 origin 364c266da6921d71cae8d4a9da9fabe002b50f8e
           mkdir -p work/p580-archive
@@ -24,7 +27,7 @@ jobs:
           python -m pip install Pillow==11.3.0
           python tools/p580-independent/restore_originals.py work/p580-archive/assets/face-jobs/lucia/three-sheet-v1/p503-native work/p580-originals
       - name: Upload restored source inventory
-        if: ${{ inputs.source == 'lucia' }}
+        if: ${{ github.event_name == 'push' || inputs.source == 'lucia' }}
         uses: actions/upload-artifact@v4
         with:
           name: p580-original-inventory
@@ -44,7 +47,7 @@ jobs:
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]; import main, pipeline, source_mapping, assembly_pipeline, final_pipeline, motion_inputs, spatial_audit, local_shape"
       - name: Blender validation
         env:
-          SOURCE: ${{ inputs.source }}
+          SOURCE: ${{ inputs.source || 'lucia' }}
         run: |
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/main.py -- --source "$SOURCE" --out work/p580-output --sr-model work/p580-model/FSRCNN_x4.pb
       - uses: actions/upload-artifact@v4
