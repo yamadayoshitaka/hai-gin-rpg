@@ -1,0 +1,27 @@
+import argparse,json,subprocess,sys
+from pathlib import Path
+from register_models import register
+HERE=Path(__file__).resolve().parent
+GENERATORS={"building":"building_blender.py","terrain":"terrain_blender.py","vegetation":"vegetation_blender.py"}
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");a=p.parse_args()
+    a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
+    jobs=json.loads(a.jobs.read_text());results=[];seen=set()
+    def run(script,*args):
+        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=600)
+    for job in jobs:
+        id=job["id"]
+        if not id.isascii() or not id.replace("-","").replace("_","").isalnum() or id in seen:raise ValueError("Invalid or duplicate ID")
+        seen.add(id);out=a.output/id
+        try:
+            if out.exists():raise ValueError("Output already exists; use a fresh output directory")
+            source=(a.jobs.parent/job["source"]).resolve()
+            kind=job["kind"];run(GENERATORS[kind],source,out)
+            if job.get("projection"):
+                run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
+            results.append({"id":id,"status":"review_only"})
+        except Exception as e:results.append({"id":id,"status":"blocked","error":str(e)})
+    errors=register(a.output)
+    (a.output/"build-audit.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
+    if errors or not results or any(r["status"]=="blocked" for r in results):raise SystemExit(2)
+if __name__=="__main__":main()
