@@ -22,11 +22,41 @@ jobs:
           python-version: '3.12'
       - name: Install preparation dependencies
         run: pip install pillow numpy
+      - name: Inspect and extract original archive
+        run: |
+          mkdir -p stage-output/source-review
+          python - <<'PY'
+          import zipfile, json, io, hashlib
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          root = Path("stage-output/source-review")
+          archive = Path("assets/stage-source/sheets/stage-originals-5.zip")
+          rows = []
+          with zipfile.ZipFile(archive) as z:
+              entries = [x for x in z.infolist() if not x.is_dir() and x.filename.lower().endswith(".png")]
+              if len(entries) != 5 or sum(x.file_size for x in entries) > 200_000_000:
+                  raise ValueError("Unexpected archive contents")
+              for i, entry in enumerate(entries):
+                  data = z.read(entry)
+                  with Image.open(io.BytesIO(data)) as im:
+                      if im.format != "PNG": raise ValueError("Invalid source format")
+                      im.load()
+                      name = f"source-{i+1:02d}"
+                      (root / (name + ".png")).write_bytes(data)
+                      preview = ImageOps.contain(im.convert("RGB"), (1600,1600))
+                      preview.save(root / (name + ".jpg"), quality=92)
+                      rows.append(dict(file=entry.filename, extracted=name+".png", size=list(im.size), sha256=hashlib.sha256(data).hexdigest()))
+          (root / "archive-audit.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2))
+          PY
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Install Blender
         if: inputs.mode == 'export' || inputs.mode == 'reconstruct' || inputs.mode == 'build_review'
-        run: sudo apt-get update && sudo apt-get install -y blender
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y blender
+          fi
+          blender --version
       - name: Inventory and source validation
         env:
           TARGET: ${{ inputs.target }}
