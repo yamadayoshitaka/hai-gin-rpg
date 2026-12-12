@@ -42,6 +42,31 @@ for floor in spec["floors"]:
     for room in floor["rooms"]:
         x,y,rw,rd=room["rect"]
         cube("room_floor_"+room["id"],((x+rw/2)*unit,(y+rd/2)*unit,z+.005),(rw*unit,rd*unit,.01),group)
+# Provisional architectural details; not measured from artwork.
+for floor in spec["floors"]:
+    z=float(floor["elevation"]);h=float(floor["height"]);g=groups[floor["level"]]
+    W=w*unit;D=d*unit
+    for x in (.25,W-.25):
+        for y in (.25,D-.25):
+            cube("stone_corner_pillar",(x,y,z+h/2),(.5,.5,h),g)
+    cube("stone_cornice",(W/2,D/2,z+h),(W+.35,D+.35,.22),g)
+    for opening in floor.get("exterior_openings",[]):
+        if opening["side"]!="south":continue
+        x=opening["offset"]*unit;ww=opening["width"]*unit;hh=opening["height"]
+        floor.setdefault("parts",[]).append(dict(kind="door",id="wood_entry_door",center=[x+ww/2,th/2,z+hh/2],size=[ww-.06,.12,hh-.04],hinge=[x+.03,th/2,z+hh/2]))
+        for xx in (x-.12,x+ww+.12):
+            cube("stone_door_trim",(xx,-.04,z+hh/2),(.24,.24,hh+.24),g)
+        cube("stone_lintel",(x+ww/2,-.04,z+hh+.12),(ww+.48,.24,.24),g)
+    if floor is spec["floors"][-1]:
+        if spec["family"]=="castle":
+            for i in range(int(W)):
+                if i%2==0:
+                    for y in (0,D):cube("stone_battlement",(i+.5,y,z+h+.55),(.7,.55,.9),g)
+        else:
+            e=z+h+.12;r=min(W,D)*.28
+            verts=[(-.35,-.35,e),(W+.35,-.35,e),(W+.35,D+.35,e),(-.35,D+.35,e),(W/2,-.35,e+r),(W/2,D+.35,e+r)]
+            mesh=bpy.data.meshes.new("roof_mesh");mesh.from_pydata(verts,[],[(0,4,5,3),(4,1,2,5),(0,1,4),(3,5,2),(0,3,2,1)]);mesh.update()
+            roof=bpy.data.objects.new("wood_gabled_roof",mesh);bpy.context.collection.objects.link(roof);roof.parent=g
 add_parts(spec,groups,cube)
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
