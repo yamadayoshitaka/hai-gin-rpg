@@ -48,6 +48,9 @@ jobs:
       - name: Blender import smoke test
         run: |
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]; import main, p581_anchors, p581_fit, p581_gate, speech_timeline, pipeline, source_mapping, assembly_pipeline, final_pipeline"
+      - name: Calibration regression tests
+        run: |
+          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os,unittest; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]; import test_p581; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(test_p581)); assert r.wasSuccessful()"
       - name: Blender validation
         env:
           SOURCE: ${{ inputs.source || 'lucia' }}
