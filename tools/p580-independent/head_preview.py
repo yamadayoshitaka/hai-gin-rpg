@@ -41,7 +41,20 @@ def preview(cells,root):
     head.select_set(True)
     bpy.context.view_layer.objects.active=head
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review_only.glb"),export_format="GLB",use_selection=True)
+    import gc
+    # Preserve full-resolution masks on disk; bound diagnostic working memory.
+    for v in used.values():
+        mask=v["mask"]
+        h,w=mask.shape
+        factor=min(1.,1024/max(h,w))
+        v["mask"]=cv2.resize(mask,(round(w*factor),round(h*factor)),interpolation=cv2.INTER_NEAREST)
+        v["projection"]=v["projection"]*factor
+    views.clear()
+    gc.collect()
+    cv2.setNumThreads(1)
+    print("P580: starting bounded preview regression",flush=True)
     scores=evaluate([head],used,out/"regression")
     (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bbox normalization","releaseApproved":False},indent=2))
+    print("P580: starting preview renders",flush=True)
     reviews([head],out/"views")
     return list(used)
