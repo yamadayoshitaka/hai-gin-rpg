@@ -19,12 +19,15 @@ jobs:
         run: python -m compileall -q tools/p580-independent
       - uses: ./.github/actions/setup-blender
       - name: Install image dependencies
-        run: python -m pip install --target work/p580-deps 'numpy<2' opencv-contrib-python-headless==4.11.0.86 Pillow==11.3.0
+        run: python -m pip install --target work/p580-deps 'numpy<2' opencv-contrib-python-headless==4.11.0.86 Pillow==11.3.0 scipy==1.13.1 mediapipe==0.10.21
       - name: Retrieve pinned superresolution model
         run: |
           mkdir -p work/p580-model
           curl --fail --location --retry 3 https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x4.pb -o work/p580-model/FSRCNN_x4.pb
           test "$(git hash-object work/p580-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Blender import smoke test
+        run: |
+          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]; import main, pipeline, source_mapping, assembly_pipeline, final_pipeline, motion_inputs, spatial_audit, local_shape"
       - name: Blender validation
         env:
           SOURCE: ${{ inputs.source }}
