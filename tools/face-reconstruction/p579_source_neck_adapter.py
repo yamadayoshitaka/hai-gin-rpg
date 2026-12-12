@@ -52,3 +52,17 @@ patch("p499_alpha_superres.py",'        fg=alpha>=128','''        if key.startsw
             alpha[recover]=255
             print("P579_HAIR_ALPHA_RECOVER",key,int(recover.sum()),flush=True)
         fg=alpha>=128''')
+
+# Validate actual mesh continuity on the stock before independent parts are exported.
+patch("p562_head.py",'bpy.ops.export_scene.gltf(filepath=str(O/"P516_head_assy.glb")','''import bmesh
+neck_report={}
+for obj in bpy.context.selected_objects:
+    if obj.type!="MESH" or "skin" not in obj.name.lower():continue
+    bm=bmesh.new();bm.from_mesh(obj.data)
+    before=len(bm.verts)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    neck_report[obj.name]={"merged":before-len(bm.verts),"boundary_edges":sum(e.is_boundary for e in bm.edges)}
+    bm.to_mesh(obj.data);bm.free();obj.data.update()
+(O/"P579_stock_topology.json").write_text(json.dumps(neck_report))
+bpy.ops.export_scene.gltf(filepath=str(O/"P516_head_assy.glb")''')
