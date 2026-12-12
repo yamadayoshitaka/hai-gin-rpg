@@ -77,4 +77,28 @@ def fit_hidden(cells,facial):
             iou=score(best)
             history.append({"resolution":limit,"iou":iou,"evaluations":int(opt.nfev)})
         results.append({"id":c["id"],"direction":c["direction"],"origin":origin.tolist(),"scale":scale,"silhouette_iou":iou,"optimization":history,"verified":False})
-    return {"passed":False,"candidates":results,"reason":"Silhouette candidates require independent anatomical and nonconvex validation"}
+    # Reconstruct from all available original silhouettes, not just facial views.
+    from pathlib import Path
+    from geometry import carve,surface
+    from regression import evaluate
+    import bpy
+    candidates={f["id"]:f for f in results}
+    calibrated={}
+    for c,m,f in views:
+        f=f or candidates.get(c["id"])
+        if not f: continue
+        p,d=calibrate(c["direction"],f["origin"],f["scale"])
+        calibrated[c["direction"]]={"mask":m.astype(np.uint8)*255,"projection":p,"direction":d}
+    out=Path(cells[0]["processed_file"]).parent/"joint_head_review"
+    out.mkdir(exist_ok=True)
+    bounds=measured_bounds(list(calibrated.values()))
+    occupancy,grid=carve(calibrated,bounds,resolution=192)
+    if not np.any(occupancy):
+        return {"passed":False,"candidates":results,"reason":"All-view intersection empty"}
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    obj=surface("Joint_head_review_only",occupancy,grid)
+    report=evaluate([obj],calibrated,out)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
+    bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
+    return {"passed":False,"candidates":results,"joint_shape_scores":report,"reason":"Review-only geometry; independent validation pending"}
