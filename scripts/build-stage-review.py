@@ -8,6 +8,7 @@ def cube(name,loc,size,color):
     bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Roughness"].default_value=.82
     o.data.materials.append(m)
     bevel=o.modifiers.new("edge wear","BEVEL");bevel.width=min(size)*.08;bevel.segments=2
+    if hasattr(o.data,"use_auto_smooth"): o.data.use_auto_smooth=True
     o.modifiers.new("weighted normals","WEIGHTED_NORMAL")
     return o
 def clip(o,name,delta,rot=0):
