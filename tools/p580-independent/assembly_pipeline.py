@@ -14,7 +14,14 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
     audit={"releaseApproved":False,"stage":"anatomy"}
     try:
         objects=build_parts(measurements)
+        from local_shape import correct
+        from parts import weld_and_check
+        audit["local_correction"]={}
+        for name,obj in objects.items():
+            audit["local_correction"][name]=correct(obj,measurements[name]["views"])
         audit["neck"]=join_head_neck(objects["head"],objects.pop("neck"))
+        texture_views["head"]=texture_views["head"]+texture_views["neck"]
+        audit["topology"]={name:weld_and_check(obj) for name,obj in objects.items()}
         audit["stage"]="hair"
         movable={}
         audit["hair"]={}
