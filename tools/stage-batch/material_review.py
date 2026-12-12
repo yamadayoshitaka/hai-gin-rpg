@@ -16,33 +16,7 @@ def texture(key,color):
             if min(im.size)>=4096:
                 im.pack()
                 return im
-    # AI enhanced candidates remain review-only pending material segmentation.
-    enhanced=Path("stage-output/super-resolution")/(key+"-pass2.png")
-    if enhanced.is_file():
-        source=bpy.data.images.load(str(enhanced.resolve()),check_existing=True)
-        w,h=source.size
-        if min(w,h)>=1024:
-            source.pack()
-            return source
-    # Candidate source patches are explicitly review-only, never approved.
-    candidates={"stone":"stone_wall","wood":"crate","leaf":"grass_tile"}
-    candidate=candidates.get(key)
-    if candidate:
-        p=Path("stage-output/crop-review")/(candidate+"-native.png")
-        if p.is_file():
-            srcim=bpy.data.images.load(str(p.resolve()),check_existing=True)
-            w,h=srcim.size
-            pixels=np.array(srcim.pixels[:],dtype=np.float32).reshape(h,w,4)
-            # Central patch avoids most sheet margins; not a verified material mask.
-            patch=pixels[h*3//8:h*5//8,w*3//8:w*5//8,:]
-            if patch.size and min(patch.shape[:2]) >= 512:
-                ph,pw=patch.shape[:2]
-                yi=np.linspace(0,ph-1,1024).astype(int)
-                xi=np.linspace(0,pw-1,1024).astype(int)
-                data=patch[yi[:,None],xi[None,:],:]
-                im=bpy.data.images.new("candidate_original_"+key,width=1024,height=1024,alpha=True)
-                im.pixels.foreach_set(data.ravel());im.update();im.pack()
-                return im
+    # Unsegmented sheet crops and their upscales must never be assigned as materials.
     size=1024
     rng=np.random.default_rng(42)
     y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
@@ -79,6 +53,16 @@ for o in bpy.context.scene.objects:
             links.new(tex.outputs["Color"],bs.inputs["Base Color"])
         o.data.materials.clear()
         o.data.materials.append(mat)
+    # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
+    if not o.data.uv_layers: o.data.uv_layers.new(name="MaterialUV")
+    uv=o.data.uv_layers.active.data
+    tile={"stone":1.2,"wood":.8,"roof":.65,"floor":1.0,"metal":.5,"leaf":.5}.get(key,1.0)
+    for face in o.data.polygons:
+        axis=max(range(3),key=lambda i:abs(face.normal[i]))
+        axes=[i for i in range(3) if i!=axis]
+        for li in face.loop_indices:
+            v=o.matrix_world @ o.data.vertices[o.data.loops[li].vertex_index].co
+            uv[li].uv=(v[axes[0]]/tile,v[axes[1]]/tile)
     o.data.calc_loop_triangles()
 # Generate portable UVs for meshes lacking them.
 for o in bpy.context.scene.objects:
