@@ -63,6 +63,8 @@ jobs:
           PY
       - name: Build native crop and 4K review
         run: python tools/stage-batch/crop_review.py
+      - name: Audit dedicated 4K material sources
+        run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Install Blender
