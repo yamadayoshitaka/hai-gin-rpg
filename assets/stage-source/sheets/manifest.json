@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "original_sheets_registered_crops_pending",
+  "status": "candidate_crops_registered",
   "allowProceduralFallback": false,
   "sheets": [
     {
@@ -40,7 +40,440 @@
       "sha256": "c13f71d57c5907c6fde155703b58530265baa5542853d817516625738f505fdb"
     }
   ],
-  "crops": [],
+  "crops": [
+    {
+      "id": "stone_tile",
+      "sheet": "objects",
+      "box": [
+        10,
+        64,
+        246,
+        187
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "soil_tile",
+      "sheet": "objects",
+      "box": [
+        264,
+        64,
+        499,
+        187
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "grass_tile",
+      "sheet": "objects",
+      "box": [
+        517,
+        64,
+        753,
+        187
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "gravel_tile",
+      "sheet": "objects",
+      "box": [
+        771,
+        64,
+        1006,
+        187
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "interior_tile",
+      "sheet": "objects",
+      "box": [
+        1024,
+        64,
+        1260,
+        187
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "carpet_tile",
+      "sheet": "objects",
+      "box": [
+        1277,
+        64,
+        1513,
+        187
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "stone_wall",
+      "sheet": "objects",
+      "box": [
+        10,
+        192,
+        246,
+        315
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "wall_corner",
+      "sheet": "objects",
+      "box": [
+        264,
+        192,
+        499,
+        315
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "large_gate",
+      "sheet": "objects",
+      "box": [
+        517,
+        192,
+        753,
+        315
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "small_gate",
+      "sheet": "objects",
+      "box": [
+        771,
+        192,
+        1006,
+        315
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "arch",
+      "sheet": "objects",
+      "box": [
+        1024,
+        192,
+        1260,
+        315
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "window",
+      "sheet": "objects",
+      "box": [
+        1277,
+        192,
+        1513,
+        315
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "column",
+      "sheet": "objects",
+      "box": [
+        10,
+        320,
+        246,
+        443
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "decorated_column",
+      "sheet": "objects",
+      "box": [
+        264,
+        320,
+        499,
+        443
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "stairs",
+      "sheet": "objects",
+      "box": [
+        517,
+        320,
+        753,
+        443
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "ramp",
+      "sheet": "objects",
+      "box": [
+        771,
+        320,
+        1006,
+        443
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "short_railing",
+      "sheet": "objects",
+      "box": [
+        1024,
+        320,
+        1260,
+        443
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "long_railing",
+      "sheet": "objects",
+      "box": [
+        1277,
+        320,
+        1513,
+        443
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "crate",
+      "sheet": "objects",
+      "box": [
+        10,
+        448,
+        246,
+        571
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "barrel",
+      "sheet": "objects",
+      "box": [
+        264,
+        448,
+        499,
+        571
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "cart",
+      "sheet": "objects",
+      "box": [
+        517,
+        448,
+        753,
+        571
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "supplies",
+      "sheet": "objects",
+      "box": [
+        771,
+        448,
+        1006,
+        571
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "tent",
+      "sheet": "objects",
+      "box": [
+        1024,
+        448,
+        1260,
+        571
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "banner",
+      "sheet": "objects",
+      "box": [
+        1277,
+        448,
+        1513,
+        571
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "weapon_rack",
+      "sheet": "objects",
+      "box": [
+        10,
+        576,
+        246,
+        699
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "candle",
+      "sheet": "objects",
+      "box": [
+        264,
+        576,
+        499,
+        699
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "brazier",
+      "sheet": "objects",
+      "box": [
+        517,
+        576,
+        753,
+        699
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "statue",
+      "sheet": "objects",
+      "box": [
+        771,
+        576,
+        1006,
+        699
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "rubble",
+      "sheet": "objects",
+      "box": [
+        1024,
+        576,
+        1260,
+        699
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "rock",
+      "sheet": "objects",
+      "box": [
+        1277,
+        576,
+        1513,
+        699
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "broadleaf_tree",
+      "sheet": "objects",
+      "box": [
+        10,
+        704,
+        246,
+        827
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "conifer",
+      "sheet": "objects",
+      "box": [
+        264,
+        704,
+        499,
+        827
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "bush",
+      "sheet": "objects",
+      "box": [
+        517,
+        704,
+        753,
+        827
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "grass_clump",
+      "sheet": "objects",
+      "box": [
+        771,
+        704,
+        1006,
+        827
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "flowers",
+      "sheet": "objects",
+      "box": [
+        1024,
+        704,
+        1260,
+        827
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    },
+    {
+      "id": "ivy",
+      "sheet": "objects",
+      "box": [
+        1277,
+        704,
+        1513,
+        827
+      ],
+      "status": "review_only",
+      "role": "reference_cell_not_texture"
+    }
+  ],
   "requireVerifiedCropCoordinates": true,
   "workingResolution": 4096,
   "minimumNativeCropDimension": 512,
