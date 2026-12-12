@@ -31,7 +31,12 @@ def permitted(p):
 # Only the studio HTML and permitted changed dependencies are overlaid.
 # No game entry pages, generated game assets, release metadata, or game SW are changed.
 changes={p for p in changes if p in pages or permitted(p)}
-changes.update(pages)
+stage_only=os.environ.get('STAGE_ONLY')=='1'
+if stage_only:
+    changes=set()
+    pages=set()
+else:
+    changes.update(pages)
 changes.update(p.as_posix() for p in Path('assets/stage-models').rglob('*') if p.is_file())
 # Standalone stage review viewer; preserve all game bytes.
 if Path('stage-asset-viewer.html').is_file():
@@ -67,15 +72,16 @@ for name in sorted(changes):
 # Maintain versioned GLB viewer alias without touching the game.
 v=re.search(r'GLB専用モデルビューア (v[0-9.]+)',(out/'glb-viewer.html').read_text()).group(1)
 alias='glb-viewer-'+v+'.html'
-shutil.copy2(out/'glb-viewer.html',out/alias)
-report[alias]=hashlib.sha256((out/alias).read_bytes()).hexdigest()
+if not stage_only:
+    shutil.copy2(out/'glb-viewer.html',out/alias)
+    report[alias]=hashlib.sha256((out/alias).read_bytes()).hexdigest()
 # Retire only obsolete review-only publication routes. Source git and the prior
 # Pages archive remain intact. Current review assets (including P130) stay local.
 legacy_dirs=('preview/r53-expression','preview/r53-male','preview/r53-hero','preview/face-v121-wip')
 legacy_pages=('r53-blender-review.html','r53-expression-review.html')
 def retired(name):
     return name in legacy_pages or any(name.startswith(p+'/') for p in legacy_dirs)
-retiring=[name for name in before if retired(name)]
+retiring=[] if stage_only else [name for name in before if retired(name)]
 # Refuse pruning if ANY retained runtime text refers to a retired path or page.
 # Scan basenames as well as complete paths to catch relative/constructed links.
 tokens=[x.encode() for x in (*legacy_dirs,*legacy_pages)]
@@ -93,12 +99,12 @@ for name in retiring:
     report[name]='deleted'
 for name in legacy_dirs:
     p=out/name
-    if p.exists(): shutil.rmtree(p)
+    if p.exists() and not stage_only: shutil.rmtree(p)
 size=sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
 print('PAGES LEGACY PREVIEW RETIREMENT',len(retiring),'files',round(retired_bytes/1048576,2),'MiB removed; remaining',round(size/1048576,2),'MiB')
 # Fail rather than send another oversized archive. No game files are removed.
 assert size<220*1048576, 'Remaining Pages payload exceeds 220 MiB; inspect before deployment'
-(out/'studio-release.json').write_text(json.dumps({'scope':'studio-delta','sha':rev,'previous_studio_sha':old,'game_release':json.loads((out/'release.json').read_text())['sha'],'files':report},ensure_ascii=False,indent=2)+'\n')
+if not stage_only: (out/'studio-release.json').write_text(json.dumps({'scope':'studio-delta','sha':rev,'previous_studio_sha':old,'game_release':json.loads((out/'release.json').read_text())['sha'],'files':report},ensure_ascii=False,indent=2)+'\n')
 for name,digest in before.items():
     if name in report or name=='studio-release.json': continue
     assert (out/name).is_file() and hashlib.sha256((out/name).read_bytes()).hexdigest()==digest,'Unexpected game/public file modification '+name
