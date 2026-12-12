@@ -82,6 +82,8 @@ def main():
                 c["pixels_per_unit"] *= sx
         audit["cells"] = cells
         audit["stage"] = "preprocessing_complete"
+        from p581_anchors import extract
+        audit["common_registration"]=extract(cells,args.out/"common_registration.json")
         if review_only:
             from masks import process
             audit["mask_failures"] = []
