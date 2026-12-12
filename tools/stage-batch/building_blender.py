@@ -6,6 +6,15 @@ from building_layout import validate
 from building_parts import add_parts
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 spec=json.loads(src.read_text());validate(spec)
+# Provisional multi-storey design, pending source measurement.
+family=spec["family"]
+if family in ("castle","manor","inn") and len(spec["floors"])==1:
+    import copy
+    upper=copy.deepcopy(spec["floors"][0])
+    upper["level"]=1;upper["elevation"]=float(spec["floors"][0]["height"]);upper["height"]=3.2
+    upper["exterior_openings"]=[];upper["interior_boundary_openings"]=[];upper["parts"]=[]
+    spec["floors"].append(upper)
+
 w,d=spec["footprint"];unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -19,7 +28,15 @@ for floor in spec["floors"]:
     level=floor["level"];z=float(floor["elevation"]);h=float(floor["height"])
     if h<=th:raise ValueError("invalid floor height")
     group=bpy.data.objects.new(f"floor_{level}",None);bpy.context.collection.objects.link(group);groups[level]=group
-    cube("floor_slab",(w*unit/2,d*unit/2,z-th/2),(w*unit,d*unit,th),group)
+    if level==1 and family in ("castle","manor","inn"):
+        W=w*unit;D=d*unit;sw=min(2.0,W*.25);sd=min(5.5,D*.55)
+        cube("floor_slab",((W+sw)/2,D/2,z-th/2),(W-sw,D,th),group)
+        cube("floor_slab",(sw/2,(D+sd)/2,z-th/2),(sw,D-sd,th),group)
+        for i in range(22):
+            rise=z*(i+1)/22
+            cube("wood_stair_step",(sw/2,sd*(i+.5)/22,rise/2),(sw,sd/22,rise),groups[0])
+    else:
+        cube("floor_slab",(w*unit/2,d*unit/2,z-th/2),(w*unit,d*unit,th),group)
     for side in ("north","south","east","west"):
         horizontal=side in ("north","south");length=(w if horizontal else d)*unit
         openings=[]
@@ -41,6 +58,7 @@ for floor in spec["floors"]:
                 cube("wall_"+side,(along,cross,z+(lo+hi)/2) if horizontal else (cross,along,z+(lo+hi)/2),(b-a,th,hi-lo) if horizontal else (th,b-a,hi-lo),group)
     for room in floor["rooms"]:
         x,y,rw,rd=room["rect"]
+        if level==1 and family in ("castle","manor","inn"):continue
         cube("room_floor_"+room["id"],((x+rw/2)*unit,(y+rd/2)*unit,z+.005),(rw*unit,rd*unit,.01),group)
 # Provisional architectural details; not measured from artwork.
 for floor in spec["floors"]:
@@ -76,6 +94,8 @@ for floor in spec["floors"]:
             cube("wood_shelf",(W-.5,D*.3,z+.35+k*.65),(.65,1.6,.12),g)
     if floor is spec["floors"][-1]:
         if spec["family"]=="castle":
+            cube("stone_rooftop_deck",(W/2,D/2,z+h),(W,D,.25),g)
+            for x in (.15,W-.15):cube("stone_rooftop_parapet",(x,D/2,z+h+.5),(.3,D,1),g)
             for i in range(int(W)):
                 if i%2==0:
                     for y in (0,D):cube("stone_battlement",(i+.5,y,z+h+.55),(.7,.55,.9),g)
