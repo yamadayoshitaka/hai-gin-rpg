@@ -7,6 +7,25 @@ bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 palette={"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
 def texture(key,color):
+    # Candidate source patches are explicitly review-only, never approved.
+    candidates={"stone":"stone_wall","wood":"crate","leaf":"grass_tile"}
+    candidate=candidates.get(key)
+    if candidate:
+        p=Path("stage-output/crop-review")/(candidate+"-native.png")
+        if p.is_file():
+            srcim=bpy.data.images.load(str(p.resolve()),check_existing=True)
+            w,h=srcim.size
+            pixels=np.array(srcim.pixels[:],dtype=np.float32).reshape(h,w,4)
+            # Central patch avoids most sheet margins; not a verified material mask.
+            patch=pixels[h*3//8:h*5//8,w*3//8:w*5//8,:]
+            if patch.size:
+                ph,pw=patch.shape[:2]
+                yi=np.linspace(0,ph-1,1024).astype(int)
+                xi=np.linspace(0,pw-1,1024).astype(int)
+                data=patch[yi[:,None],xi[None,:],:]
+                im=bpy.data.images.new("candidate_original_"+key,width=1024,height=1024,alpha=True)
+                im.pixels.foreach_set(data.ravel());im.update();im.pack()
+                return im
     size=1024
     rng=np.random.default_rng(42)
     y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
@@ -51,4 +70,4 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB")
-(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["embedded procedural image textures, not original artwork textures","procedural bump may not export to GLB","visual match unverified"]},indent=2))
+(out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["candidate original patches for stone wood leaf; procedural fallback for metal; crop and native resolution not approved","procedural bump may not export to GLB","visual match unverified"]},indent=2))
