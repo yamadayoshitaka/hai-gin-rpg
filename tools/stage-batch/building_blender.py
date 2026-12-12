@@ -84,6 +84,32 @@ for floor in spec["floors"]:
             verts=[(-.35,-.35,e),(W+.35,-.35,e),(W+.35,D+.35,e),(-.35,D+.35,e),(W/2,-.35,e+r),(W/2,D+.35,e+r)]
             mesh=bpy.data.meshes.new("roof_mesh");mesh.from_pydata(verts,[],[(0,4,5,3),(4,1,2,5),(0,1,4),(3,5,2),(0,3,2,1)]);mesh.update()
             roof=bpy.data.objects.new("wood_gabled_roof",mesh);bpy.context.collection.objects.link(roof);roof.parent=g
+# Family-specific provisional architecture; dimensions require artwork verification.
+floor=spec["floors"][0];g=groups[floor["level"]];W=w*unit;D=d*unit;h=float(floor["height"]);family=spec["family"]
+def detail(name,c,sz):return cube(name,c,sz,g)
+def tower(x,y,r,height):
+    detail("stone_tower",(x,y,height/2),(r,r,height))
+    bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=r*.78,radius2=0,depth=r*1.4,location=(x,y,height+r*.7),rotation=(0,0,.785398))
+    o=bpy.context.object;o.name="roof_tower_spire";o.parent=g
+if family=="church":
+    tower(W*.5,D*.82,min(W,D)*.24,h*2.4)
+    detail("stone_altar",(W*.5,D*.86,.65),(W*.3,1.1,1.3))
+    for y in (D*.2,D*.4,D*.6,D*.8):
+        for x in (.15,W-.15):detail("stone_buttress",(x,y,h*.42),(.65,.7,h*.84))
+elif family=="castle":
+    for x in (.8,W-.8):
+        for y in (.8,D-.8):tower(x,y,min(W,D)*.16,h*1.8)
+elif family=="manor":
+    for x in (W*.25,W*.75):
+        detail("stone_portico_column",(x,-.65,h*.45),(.45,.45,h*.9))
+    detail("stone_portico_entablature",(W*.5,-.65,h*.92),(W*.65,1.5,.35))
+    detail("stone_entry_steps",(W*.5,-.65,.12),(W*.6,1.6,.24))
+elif family in ("inn","weapon_shop","item_shop"):
+    detail("wood_shop_canopy",(W*.5,-.65,h*.75),(W*.7,1.5,.18))
+    for x in (W*.2,W*.8):detail("wood_canopy_post",(x,-1.1,h*.36),(.18,.18,h*.72))
+    detail("wood_service_counter",(W*.5,D*.7,.55),(W*.45,.7,1.1))
+elif family=="house":
+    detail("stone_chimney",(W*.8,D*.7,h+min(W,D)*.28),(.65,.65,h*.85))
 add_parts(spec,groups,cube)
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
