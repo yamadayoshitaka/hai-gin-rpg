@@ -67,6 +67,7 @@ jobs:
             work/p580-output/common_registration.json
             work/p580-output/shared_facial_fit.json
             work/p580-output/mask_review/**/*.jpg
+            work/p580-output/calibration_review/
           if-no-files-found: warn
       - name: Reject unverified release
         run: |
