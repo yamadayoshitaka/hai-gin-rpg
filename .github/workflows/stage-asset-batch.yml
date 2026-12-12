@@ -92,6 +92,17 @@ jobs:
       - name: Build authored stage review assets
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json
+      - name: Verify generated review GLBs
+        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          jobs=json.loads(Path('assets/stage-source/jobs.json').read_text())
+          for j in jobs:
+              p=Path('stage-output')/j['id']/'materials'/'material-review.glb'
+              if not p.is_file() or p.stat().st_size<20: raise RuntimeError(str(p))
+          PY
       - name: Register review models
         if: always()
         run: python tools/stage-batch/register_models.py stage-output
