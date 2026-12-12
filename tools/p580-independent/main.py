@@ -84,6 +84,9 @@ def main():
         audit["stage"] = "preprocessing_complete"
         from p581_anchors import extract
         audit["common_registration"]=extract(cells,args.out/"common_registration.json")
+        from p581_fit import fit
+        audit["shared_facial_fit"]=fit(audit["common_registration"]["records"])
+        (args.out/"shared_facial_fit.json").write_text(json.dumps(audit["shared_facial_fit"],indent=2))
         if review_only:
             from masks import process
             audit["mask_failures"] = []
