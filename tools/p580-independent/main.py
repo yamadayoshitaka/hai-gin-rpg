@@ -84,9 +84,22 @@ def main():
         audit["stage"] = "preprocessing_complete"
         if review_only:
             from masks import process
+            audit["mask_failures"] = []
+            audit["mask_passed"] = []
             for c in cells:
-                rgb = np.asarray(Image.open(c["processed_file"]).convert("RGB"))
-                process(rgb,args.out/"mask_review"/c["id"])
+                target = args.out/"mask_review"/c["id"]
+                target.mkdir(parents=True,exist_ok=True)
+                with Image.open(c["processed_file"]) as im:
+                    rgb = np.asarray(im.convert("RGB"))
+                try:
+                    process(rgb,target)
+                    audit["mask_passed"].append(c["id"])
+                except ValueError as exc:
+                    audit["mask_failures"].append({"id":c["id"],"error":str(exc)})
+                    preview = Image.fromarray(rgb)
+                    preview.thumbnail((1024,1024))
+                    preview.save(target/"failed_source.jpg")
+                print("Mask review:",c["id"],flush=True)
             audit["stage"] = "source_review_complete"
             raise ValueError("Source review complete; calibrated manifest and missing reference directions required before geometry")
         from source_measure import load_views, measured_bounds
