@@ -111,3 +111,18 @@ jobs:
 # Trigger source hair detail measurement.
 
 # Trigger independent source detail mesh review.
+
+      - name: Upload head hair GLB only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p580-head-hair-glb-only
+          path: work/p580-output/provisional_hair/head_hair_review_only.glb
+          if-no-files-found: warn
+      - name: Upload independent details GLB only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p580-hair-details-glb-only
+          path: work/p580-output/provisional_hair/hair_details_review_only.glb
+          if-no-files-found: warn
