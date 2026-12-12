@@ -43,9 +43,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: work/p580-deps
-          key: p581-linux-py311-deps-v1
+          key: p581-linux-py311-deps-v2
       - name: Install image dependencies
-        run: test -d work/p580-deps/mediapipe || python -m pip install --target work/p580-deps 'numpy<2' opencv-contrib-python-headless==4.11.0.86 Pillow==11.3.0 scipy==1.13.1 mediapipe==0.10.21
+        run: test -d work/p580-deps/skimage || python -m pip install --target work/p580-deps 'numpy<2' opencv-contrib-python-headless==4.11.0.86 Pillow==11.3.0 scipy==1.13.1 mediapipe==0.10.21 scikit-image==0.24.0
       - name: Retrieve pinned superresolution model
         run: |
           mkdir -p work/p580-model
