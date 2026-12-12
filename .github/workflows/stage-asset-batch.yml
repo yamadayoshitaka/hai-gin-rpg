@@ -7,7 +7,7 @@ on:
         default: all
       mode:
         type: choice
-        options: [inventory, validate, prepare, export]
+        options: [inventory, validate, prepare, reconstruct, export]
         default: inventory
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Install Blender
-        if: inputs.mode == 'export'
+        if: inputs.mode == 'export' || inputs.mode == 'reconstruct'
         run: sudo apt-get update && sudo apt-get install -y blender
       - name: Inventory and source validation
         env:
@@ -40,6 +40,11 @@ jobs:
         env:
           TARGET: ${{ inputs.target }}
         run: python tools/stage-batch/prepare.py --target "$TARGET"
+      - name: Reconstruct review mesh
+        if: inputs.mode == 'reconstruct'
+        env:
+          TARGET: ${{ inputs.target }}
+        run: python tools/stage-batch/reconstruct.py --target "$TARGET"
       - name: Export and validate
         if: inputs.mode == 'export'
         env:
