@@ -53,6 +53,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select isolated stage publication
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            before=$(jq -r .before "$GITHUB_EVENT_PATH")
+            git fetch --no-tags --depth=1 origin "$before"
+            if git diff --name-only "$before" "$GITHUB_SHA" | grep -qvE '^(stage-asset-viewer\.html|scripts/build-stage-review\.py|scripts/publish-studio-delta\.py|\.github/workflows/publish-studio\.yml|assets/stage-models/)'; then
+              echo STAGE_ONLY=0 >> "$GITHUB_ENV"
+            else
+              echo STAGE_ONLY=1 >> "$GITHUB_ENV"
+            fi
+          fi
       - name: Generate stage review GLBs in Blender
         run: |
           set -euo pipefail
@@ -96,6 +107,7 @@ jobs:
           done < <(head -n 4 /tmp/studio-base/runs)
           [[ "$found" == true ]] || { echo "::error::No matching live baseline; refusing game rollback"; exit 1; }
       - name: Test action and battle studio only
+        if: env.STAGE_ONLY != '1'
         run: |
           set -euo pipefail
           npm install --no-save --package-lock=false playwright@1.58.0 three@0.160.1
@@ -106,6 +118,24 @@ jobs:
           sleep 2
           node qa/body-action-studio-smoke.cjs
           node qa/swordsman-arena-v64.cjs
+      - name: Validate stage catalog and GLB animation data
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          root=Path('pages-dist/assets/stage-models')
+          rows=json.loads((root/'review-catalog.json').read_text())['models']
+          expected={'house_review':'door_collapse','bridge_review':'deck_break','road_review':'crater','tree_review':'wind'}
+          assert {r['id'] for r in rows}==set(expected)
+          for r in rows:
+              p=root/r['url']
+              b=p.read_bytes()
+              assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
+              n=struct.unpack_from('<I',b,12)[0]
+              g=json.loads(b[20:20+n])
+              assert g['meshes'] and any(expected[r['id']] in a.get('name','') for a in g['animations']),r['id']
+              assert b==(Path('assets/stage-models')/r['url']).read_bytes()
+          PY
       - uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
