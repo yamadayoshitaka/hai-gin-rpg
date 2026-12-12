@@ -95,3 +95,5 @@ jobs:
           name: p580-head-hair-preview
           path: work/p580-output/provisional_hair/
           if-no-files-found: warn
+
+# Run head and hair reference quality audit at 95 percent.
