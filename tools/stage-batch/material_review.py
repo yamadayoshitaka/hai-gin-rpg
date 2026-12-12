@@ -82,7 +82,7 @@ for o in bpy.context.scene.objects:
     bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True)
+bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True)
 import struct
 with (out/"material-review.glb").open("rb") as stream:
     header=stream.read(20)
