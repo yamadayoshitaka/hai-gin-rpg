@@ -77,6 +77,22 @@ def bake(obj, views, size=4096, unlit=False):
         atlas[y,x,:3]=sums[good]/weights[good,None]
         atlas[y,x,3]=1
     coverage=float(np.count_nonzero(atlas[:,:,3])/max(total,1))
+    # Extend valid texels into UV gutters without counting padding as source coverage.
+    import cv2
+    valid=(atlas[:,:,3]>0).astype(np.uint8)
+    padded=valid.copy()
+    kernel=np.ones((3,3),np.uint8)
+    for _ in range(8):
+        expanded=cv2.dilate(padded,kernel)
+        new=(expanded>0)&(padded==0)
+        if not new.any():
+            break
+        count=cv2.filter2D(padded.astype(np.float32),-1,kernel.astype(np.float32))
+        for channel in range(3):
+            sums=cv2.filter2D(atlas[:,:,channel]*padded,-1,kernel.astype(np.float32))
+            atlas[:,:,channel][new]=sums[new]/count[new]
+        padded=expanded
+    atlas[:,:,3]=padded
     image=bpy.data.images.new(obj.name+"_atlas",width=size,height=size,alpha=True)
     image.pixels.foreach_set(atlas.ravel())
     image.update()
@@ -96,5 +112,5 @@ def bake(obj, views, size=4096, unlit=False):
         links.new(tex.outputs["Color"],shader.inputs["Base Color"])
     obj.data.materials.clear()
     obj.data.materials.append(material)
-    return {"coverage":coverage,"atlas_size":size,"unlit":unlit,
+    return {"coverage":coverage,"atlas_size":size,"unlit":unlit,"gutter_pixels":8,"color_seam_verified":False,
             "releaseApproved":False}
