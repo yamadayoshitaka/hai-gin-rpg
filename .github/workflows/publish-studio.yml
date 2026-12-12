@@ -8,6 +8,8 @@ on:
       - 'equipment-studio.html'
       - 'glb-viewer.html'
       - 'object-list.html'
+      - 'stage-asset-viewer.html'
+      - 'assets/stage-models/**'
       - 'src/p245-face-action.mjs'
       - 'src/body-demographic-rig-v3.js'
       - 'src/body-motion-refinement-v4.mjs'
@@ -121,7 +123,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for i in $(seq 1 18); do
             ok=true
-            for p in studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html game.html index.html release.json; do
+            for p in studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html stage-asset-viewer.html game.html index.html release.json; do
               if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then ok=false; break; fi
             done
             if [[ "$ok" == true ]]; then echo 'PASS studio update and unchanged game bytes'; exit 0; fi
