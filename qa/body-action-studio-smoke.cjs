@@ -38,7 +38,8 @@ function faceFixture(){const pos=[],idx=[];for(const [y,r] of [[-.11,.058],[-.06
  // Every armor has anatomically fitted feet, four dynamic waist cloth panels and no rigid skirt duplication.
  for(const id of await page.locator('#equipOutfit option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(x=>x!=='none'))){
   await page.selectOption('#equipOutfit',id);
-  await page.waitForFunction(id=>{const e=window.__bodyActionAudit?.().equipment;return e?.outfit===id&&e.clothPanels?.length===4&&e.parts.includes('sole_contact_l_heel')&&e.parts.includes('sole_contact_r_toe')&&document.querySelector('#equipStatus').textContent.includes('装備反映済み')},id,{timeout:60000});
+  console.log('Checking fitted armor',id);
+  await page.waitForFunction(id=>{const e=window.__bodyActionAudit?.().equipment;return e?.outfit===id&&e.clothPanels?.filter(p=>!p.name.startsWith('swordsman_cape_')).length===4&&e.parts.includes('sole_contact_l_heel')&&e.parts.includes('sole_contact_r_toe')&&document.querySelector('#equipStatus').textContent.includes('装備反映済み')},id,{timeout:60000}).catch(async err=>{throw Error(id+' '+await page.locator('#equipStatus').textContent()+' '+JSON.stringify((await audit()).equipment)+' '+err.message)});
   const a=await audit();assert(a.equipment.soleContact.every(Number.isFinite));assert(a.equipment.parts.includes('sabaton_toe_l')&&a.equipment.parts.includes('sabaton_toe_r'));assert(a.finite);
  }
  await page.click('[data-action=run]');await page.waitForFunction(()=>window.__bodyActionAudit()?.equipment.clothPanels.some(x=>Math.abs(x.z)>.001),{},{timeout:15000});
