@@ -25,6 +25,26 @@ def carve(masks, bounds, resolution=192):
 
 def surface(name, occupancy, axes):
     """Extract exposed voxel faces, weld shared corners and smooth conservatively."""
+    # Extract a continuous isosurface from the measured volume instead of stair-step voxel faces.
+    from scipy.ndimage import gaussian_filter
+    from skimage.measure import marching_cubes
+    field=gaussian_filter(np.pad(occupancy.astype(np.float32),2),sigma=.8)
+    step=np.array([float(a[1]-a[0]) for a in axes])
+    vertices,faces,_,_=marching_cubes(field,level=.5,spacing=tuple(step),allow_degenerate=False)
+    vertices+=np.array([float(a[0]) for a in axes])-2*step
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices.tolist(),[],faces.tolist())
+    mesh.update()
+    import bmesh
+    bm=bmesh.new(); bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    bm.to_mesh(mesh); bm.free()
+    obj=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(obj)
+    for poly in mesh.polygons: poly.use_smooth=True
+    return obj
+
+def voxel_surface(name, occupancy, axes):
     vertices, faces, lookup = [], [], {}
     directions = [
         ((-1,0,0),[(0,0,0),(0,0,1),(0,1,1),(0,1,0)]),
