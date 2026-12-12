@@ -186,3 +186,5 @@ jobs:
         id: deployment
         with:
           artifact_name: github-pages-stage
+
+# Japanese stage catalog localization
