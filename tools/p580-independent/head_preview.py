@@ -62,6 +62,6 @@ def preview(cells,root):
     scores=evaluate([head],used,out/"regression")
     (out/"audit.json").write_text(json.dumps({"scores":scores,"used":list(used),"calibration":"estimated bbox normalization","releaseApproved":False},indent=2))
     print("P580: starting preview renders",flush=True)
-    # Native render crashes on this runner; comparison images remain available.
-    # Rendering is isolated from this provisional geometry stage.
+    from cpu_review import render_reviews
+    render_reviews(head,cells,out,used)
     return list(used)
