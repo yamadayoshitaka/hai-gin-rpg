@@ -8,9 +8,9 @@ patch("p499_alpha_superres.py",'return alpha,"green_key_candidate"','''from scip
         seed=np.zeros_like(candidate);seed[0]=candidate[0];seed[-1]=candidate[-1];seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
         connected=ndi.binary_propagation(seed,mask=candidate)
         # Preserve enclosed non-green foreground; retain genuine green openings.
-        alpha[(~connected)&(ex<45)]=255
+        alpha[(~connected)&(ex<53)]=255
         return alpha,"green_key_candidate"''')
-patch("p516_assy.py",'angs=np.linspace(-np.pi,np.pi,TW)','angs=np.linspace(-np.pi,np.pi,TW,endpoint=False)')
+patch("p562_head.py",'angs=np.linspace(-np.pi,np.pi,TW)','angs=np.linspace(-np.pi,np.pi,TW,endpoint=False)')
 patch("p562_head.py",'    rgb=base*(1-face[:,:,None])+rgb*face[:,:,None]','''    # Blend registered side views onto the neck, avoiding ear projection.
     neck=np.clip((-zz-.73)/.13,0,1)
     for name,angle in (("left_profile",np.pi/2),("right_profile",-np.pi/2)):
