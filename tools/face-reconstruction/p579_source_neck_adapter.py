@@ -1,0 +1,25 @@
+from pathlib import Path
+import ast
+R=Path(__file__).resolve().parent
+def patch(n,a,b):
+    p=R/n;s=p.read_text();assert s.count(a)==1,(n,a);s=s.replace(a,b,1);ast.parse(s);p.write_text(s)
+patch("p499_alpha_superres.py",'return alpha,"green_key_candidate"','''from scipy import ndimage as ndi
+        candidate=alpha<128
+        seed=np.zeros_like(candidate);seed[0]=candidate[0];seed[-1]=candidate[-1];seed[:,0]=candidate[:,0];seed[:,-1]=candidate[:,-1]
+        connected=ndi.binary_propagation(seed,mask=candidate)
+        # Preserve enclosed non-green foreground; retain genuine green openings.
+        alpha[(~connected)&(ex<45)]=255
+        return alpha,"green_key_candidate"''')
+patch("p516_assy.py",'angs=np.linspace(-np.pi,np.pi,TW)','angs=np.linspace(-np.pi,np.pi,TW,endpoint=False)')
+patch("p562_head.py",'    rgb=base*(1-face[:,:,None])+rgb*face[:,:,None]','''    # Blend registered side views onto the neck, avoiding ear projection.
+    neck=np.clip((-zz-.73)/.13,0,1)
+    for name,angle in (("left_profile",np.pi/2),("right_profile",-np.pi/2)):
+        sv=views[name]
+        sx=(x*np.cos(angle)+y*np.sin(angle)-sv["offset"])*1536+(sv["mask"].shape[1]-1)/2
+        sy=-zz*1536
+        valid=ndi.map_coordinates(sv["mask"].astype(np.float32),[sy,sx],order=1,mode="constant",cval=0)
+        srgb=np.stack([ndi.map_coordinates(sv["rgb"][:,:,c],[sy,sx],order=1,mode="nearest",prefilter=False) for c in range(3)],axis=2)
+        weight=neck*np.clip(np.cos(angs-angle),0,1)[None,:]**2*valid
+        base=base*(1-weight[:,:,None])+srgb*weight[:,:,None]
+    rgb=base*(1-face[:,:,None])+rgb*face[:,:,None]''')
+print("P579_PARTIAL_SOURCE_NECK_READY",flush=True)
