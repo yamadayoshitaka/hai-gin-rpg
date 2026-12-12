@@ -27,3 +27,15 @@ print("P579_PARTIAL_SOURCE_NECK_READY",flush=True)
 # Smooth ear perimeter while retaining the independently registered outline.
 patch("p562_head.py",'poly=trace(outline)[::22]','''poly=trace(outline)[::22]
         poly=ndi.gaussian_filter1d(poly,1.2,axis=0,mode="wrap")''')
+
+# Independent cylindrical UV coordinates for each animated hair part.
+patch("p527_motion.py",'    mod=q.modifiers.new("HairSkin","ARMATURE")','''    coords=np.array([tuple(v.co) for v in m.vertices])
+    center=coords.mean(axis=0)
+    u=(np.arctan2(coords[:,0]-center[0],coords[:,1]-center[1])/(2*np.pi)+.5)
+    v=(coords[:,2]-coords[:,2].min())/max(float(np.ptp(coords[:,2])),1e-8)
+    layer=m.uv_layers.new(name="HairPartUV")
+    for poly in m.polygons:
+        ids=np.array(poly.vertices);uu=u[ids].copy()
+        if np.ptp(uu)>.5:uu[uu<.5]+=1
+        for li,a,b in zip(poly.loop_indices,uu,v[ids]):layer.data[li].uv=(float(a),float(b))
+    mod=q.modifiers.new("HairSkin","ARMATURE")''')
