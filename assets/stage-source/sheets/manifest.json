@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "awaiting_original_files",
+  "status": "archive_uploaded_pending_crop_verification",
   "allowProceduralFallback": false,
   "sheets": [
     {
@@ -22,5 +22,10 @@
   "crops": [],
   "requireVerifiedCropCoordinates": true,
   "workingResolution": 4096,
-  "minimumNativeCropDimension": 512
+  "minimumNativeCropDimension": 512,
+  "archive": {
+    "file": "stage-originals-5.zip",
+    "expectedPngCount": 5,
+    "selectionStatus": "pending_verified_mapping"
+  }
 }
