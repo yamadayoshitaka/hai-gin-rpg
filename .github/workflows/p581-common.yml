@@ -84,3 +84,5 @@ jobs:
 # Run joint silhouette head construction.
 
 # Run constrained missing-volume recovery.
+
+# Run high density regional recovery.
