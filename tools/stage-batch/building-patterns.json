@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "status": "design_contract",
+  "rules": {
+    "preserve_catalog_footprint": true,
+    "shared_opening_coordinates": true,
+    "independent_moving_parts": true,
+    "shared_materials": true,
+    "require_authored_references": true
+  },
+  "patterns": {
+    "castle": {
+      "exterior": [
+        "fortress",
+        "royal_palace",
+        "mountain_keep"
+      ],
+      "interior": [
+        "throne_hall",
+        "military_keep",
+        "royal_residence"
+      ]
+    },
+    "house": {
+      "exterior": [
+        "timber",
+        "stone",
+        "plaster",
+        "brick"
+      ],
+      "interior": [
+        "single_room",
+        "family",
+        "two_story",
+        "workshop"
+      ]
+    },
+    "inn": {
+      "exterior": [
+        "timber",
+        "stone",
+        "courtyard"
+      ],
+      "interior": [
+        "common_hall",
+        "private_rooms",
+        "large_inn"
+      ]
+    },
+    "weapon_shop": {
+      "exterior": [
+        "stone",
+        "timber",
+        "forge"
+      ],
+      "interior": [
+        "retail",
+        "forge_workshop",
+        "armory"
+      ]
+    },
+    "item_shop": {
+      "exterior": [
+        "timber",
+        "stone",
+        "market_front"
+      ],
+      "interior": [
+        "counter",
+        "shelves",
+        "warehouse"
+      ]
+    },
+    "church": {
+      "exterior": [
+        "chapel",
+        "gothic",
+        "stone_basilica"
+      ],
+      "interior": [
+        "single_nave",
+        "aisled",
+        "crypt"
+      ]
+    },
+    "manor": {
+      "exterior": [
+        "stone",
+        "brick",
+        "timber"
+      ],
+      "interior": [
+        "courtyard",
+        "grand_hall",
+        "residential"
+      ]
+    }
+  }
+}
