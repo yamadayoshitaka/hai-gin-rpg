@@ -11,6 +11,8 @@ on:
         type: string
 jobs:
   validate:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -73,6 +75,15 @@ jobs:
             work/p580-output/calibration_review/
             work/p580-output/joint_head_review/
           if-no-files-found: warn
+      - name: Publish standalone review GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          model=work/p580-output/joint_head_review/head_review.glb
+          test -s "$model"
+          tag="p581-review-${GITHUB_RUN_ID}"
+          gh release create "$tag" "$model" --target "$GITHUB_SHA" --prerelease --title "P581 review $GITHUB_RUN_ID" --notes "Review only; not approved for game deployment."
+          echo "[Standalone GLB](https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
       - name: Reject unverified release
         run: |
           python -c 'import json; a=json.load(open("work/p580-output/audit.json")); assert a.get("releaseApproved") is True, "P581 not release approved"'
