@@ -1,0 +1,74 @@
+"""P580 independent Blender entry point. Source images only; no legacy imports."""
+import argparse, json, sys, hashlib
+from pathlib import Path
+
+DIRECTIONS = ("front","back","left","right","top","bottom","front_left","front_right","back_left","back_right")
+COUNTS = {"bald":16,"hair":20,"assy":24}
+
+def validate(root):
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    cells = manifest["cells"]
+    if len(cells) != 60 or len({c["id"] for c in cells}) != 60:
+        raise ValueError("Exactly 60 unique cells required")
+    from PIL import Image
+    for group, count in COUNTS.items():
+        selected = [c for c in cells if c["group"] == group]
+        if len(selected) != count:
+            raise ValueError("Invalid group count: " + group)
+        if not set(DIRECTIONS).issubset({c.get("direction") for c in selected}):
+            raise ValueError("Missing directions: " + group)
+    for c in cells:
+        path = (root / c["file"]).resolve()
+        if not path.is_relative_to(root.resolve()):
+            raise ValueError("Source outside input directory")
+        with Image.open(path) as im:
+            box = c.get("crop", [0,0,*im.size])
+            x,y,r,b = box
+            if not (0 <= x < r <= im.width and 0 <= y < b <= im.height):
+                raise ValueError("Invalid crop: " + c["id"])
+            if min(r-x,b-y) < 512:
+                raise ValueError("Insufficient native cell resolution: " + c["id"])
+        c["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return cells
+
+def main():
+    import bpy
+    from PIL import Image
+    import cv2
+    import numpy as np
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--sr-model", type=Path, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+    args.out.mkdir(parents=True, exist_ok=True)
+    audit = {"releaseApproved":False,"stage":"input","blender":bpy.app.version_string}
+    try:
+        cells = validate(args.source)
+        sr = cv2.dnn_superres.DnnSuperResImpl_create()
+        sr.readModel(str(args.sr_model))
+        sr.setModel("fsrcnn",4)
+        audit["stage"] = "upscale"
+        for i,c in enumerate(cells):
+            with Image.open(args.source / c["file"]) as im:
+                im = im.convert("RGB")
+                if "crop" in c:
+                    im = im.crop(c["crop"])
+                arr = np.asarray(im)
+            if max(arr.shape[:2]) < 4096:
+                arr = sr.upsample(arr)
+            h,w = arr.shape[:2]
+            scale = 4096/max(h,w)
+            arr = cv2.resize(arr,(round(w*scale),round(h*scale)),interpolation=cv2.INTER_LANCZOS4)
+            Image.fromarray(arr).save(args.out / ("%02d_source.png" % i))
+        audit["cells"] = cells
+        audit["stage"] = "preprocessing_complete"
+        raise RuntimeError("Geometry, masks, texture, motion and regression stages not implemented; export blocked")
+    except Exception as exc:
+        audit["error"] = str(exc)
+        raise
+    finally:
+        (args.out / "audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
