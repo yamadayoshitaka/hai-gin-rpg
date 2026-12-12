@@ -5,7 +5,7 @@ root=Path("assets/stage-source/materials")
 out=Path("stage-output/texture-intake")
 out.mkdir(parents=True,exist_ok=True)
 rows=[]
-for key in ("stone","wood","metal","leaf","roof","floor","soil","gravel","fabric"):
+for key in ("stone","wood","metal","leaf","roof","floor","soil","gravel","fabric","plaster","banner","stained_glass"):
     p=root/(key+".png")
     row={"material":key,"status":"missing","required_size":[4096,4096]}
     if p.exists():
