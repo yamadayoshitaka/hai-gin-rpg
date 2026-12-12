@@ -87,6 +87,10 @@ def main():
         from p581_fit import fit
         audit["shared_facial_fit"]=fit(audit["common_registration"]["records"])
         (args.out/"shared_facial_fit.json").write_text(json.dumps(audit["shared_facial_fit"],indent=2))
+        if not audit["shared_facial_fit"].get("calibration_gate"):
+            audit["quality_status"]="blocked_unverified_common_calibration"
+            audit["stage"]="common_calibration"
+            return
         if review_only:
             from masks import process
             audit["mask_failures"] = []
