@@ -6,17 +6,22 @@ from mathutils import Vector
 def carve(masks, bounds, resolution=192):
     """Intersect calibrated silhouettes. Each view supplies a 2x4 world-to-pixel matrix."""
     axes = [np.linspace(a,b,resolution,dtype=np.float32) for a,b in bounds]
-    grid = np.stack(np.meshgrid(*axes,indexing="ij"),axis=-1).reshape(-1,3)
-    keep = np.ones(len(grid),dtype=bool)
-    for mask, projection in masks:
-        ids = np.flatnonzero(keep)
-        uv = grid[ids] @ projection[:,:3].T + projection[:,3]
-        x,y = np.rint(uv).astype(np.int32).T
-        valid = (x>=0)&(y>=0)&(x<mask.shape[1])&(y<mask.shape[0])
-        hit = np.zeros(len(ids),dtype=bool)
-        hit[valid] = mask[y[valid],x[valid]] > 0
-        keep[ids] = hit
-    return keep.reshape((resolution,)*3), axes
+    # Slab-wise carving keeps memory bounded at higher sampling density.
+    result=np.zeros((resolution,)*3,dtype=bool)
+    for start in range(0,resolution,8):
+        stop=min(start+8,resolution)
+        grid=np.stack(np.meshgrid(axes[0][start:stop],axes[1],axes[2],indexing="ij"),axis=-1).reshape(-1,3)
+        keep=np.ones(len(grid),dtype=bool)
+        for mask,projection in masks:
+            ids=np.flatnonzero(keep)
+            uv=grid[ids]@projection[:,:3].T+projection[:,3]
+            x,y=np.rint(uv).astype(np.int32).T
+            valid=(x>=0)&(y>=0)&(x<mask.shape[1])&(y<mask.shape[0])
+            hit=np.zeros(len(ids),dtype=bool)
+            hit[valid]=mask[y[valid],x[valid]]>0
+            keep[ids]=hit
+        result[start:stop]=keep.reshape((stop-start,resolution,resolution))
+    return result,axes
 
 def surface(name, occupancy, axes):
     """Extract exposed voxel faces, weld shared corners and smooth conservatively."""
