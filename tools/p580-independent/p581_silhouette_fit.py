@@ -92,7 +92,7 @@ def fit_hidden(cells,facial):
     out=Path(cells[0]["processed_file"]).parent/"joint_head_review"
     out.mkdir(exist_ok=True)
     bounds=measured_bounds(list(calibrated.values()))
-    occupancy,grid=carve(calibrated,bounds,resolution=192)
+    occupancy,grid=carve([(v['mask'],v['projection']) for v in calibrated.values()],bounds,resolution=192)
     if not np.any(occupancy):
         return {"passed":False,"candidates":results,"reason":"All-view intersection empty"}
     bpy.ops.object.select_all(action="SELECT")
