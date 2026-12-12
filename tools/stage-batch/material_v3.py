@@ -19,3 +19,15 @@ with zipfile.ZipFile("assets/stage-source/sheets/stage-material-source-v3.zip") 
         Image.fromarray(np.clip(a,0,255).astype("uint8")).save(root/(key+".png"))
         rows.append(dict(material=key,native=native,output=[4096,4096],method="Lanczos and edge blend",status="review_only"))
 Path("stage-output/material-v3-audit.json").write_text(json.dumps(rows,indent=2))
+
+# V4 design reference and segmented material candidates.
+with zipfile.ZipFile("assets/stage-source/sheets/stage-design-source-v4.zip") as z:
+    ref=Path("stage-output/design-v4");ref.mkdir(parents=True,exist_ok=True)
+    (ref/"design.png").write_bytes(z.read("design.png"))
+    (ref/"manifest.json").write_bytes(z.read("manifest.json"))
+    for key in "stone wood roof plaster banner fabric stained_glass".split():
+        with Image.open(io.BytesIO(z.read("candidates/"+key+".png"))) as im:
+            native=im.size
+            im.convert("RGB").resize((4096,4096),Image.Resampling.LANCZOS).save(root/(key+".png"))
+        rows.append(dict(material=key,native=native,output=[4096,4096],source="v4",status="review_only"))
+(ref/"material-audit.json").write_text(json.dumps(rows,indent=2))
