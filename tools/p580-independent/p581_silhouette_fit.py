@@ -137,7 +137,38 @@ def fit_hidden(cells,facial):
             if after<=before: v["projection"]=original
             else: camera_history.append({"cycle":cycle,"view":name,"before":before,"after":after})
         if not camera_history: break
+    # Smooth and reduce topology before baking; keep the original if silhouette loss is excessive.
+    before=evaluate([obj],calibrated)
+    simplified=obj.copy(); simplified.data=obj.data.copy()
+    bpy.context.collection.objects.link(simplified)
+    bpy.context.view_layer.objects.active=simplified
+    mod=simplified.modifiers.new("Review decimation","DECIMATE")
+    mod.ratio=min(1.,60000/max(1,len(simplified.data.polygons)*2))
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    mod=simplified.modifiers.new("Review smoothing","SMOOTH")
+    mod.factor=.45; mod.iterations=4
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    trial=evaluate([simplified],calibrated)
+    if all(trial[k]["iou"]>=min(.95,before[k]["iou"]-.003) for k in before):
+        bpy.data.objects.remove(obj,do_unlink=True); obj=simplified
+    else:
+        bpy.data.objects.remove(simplified,do_unlink=True)
+    # Preserve geometry-only output even if texture generation fails.
+    bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
+    texture_report={"coverage":0,"status":"not_started"}
+    if len(obj.data.polygons)<=100000:
+        from texture import bake
+        texture_views=[]
+        for c,m,f in views:
+            name=c["direction"]
+            if name not in calibrated: continue
+            v=calibrated[name]
+            rgb=cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)
+            texture_views.append({**v,"rgb":rgb})
+        texture_report=bake(obj,texture_views,size=4096,unlit=True)
+    else:
+        texture_report["status"]="blocked_by_mesh_budget"
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
-    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"reason":"Review-only geometry; independent validation pending"}
+    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"reason":"Review-only geometry; independent validation pending"}
