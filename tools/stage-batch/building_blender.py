@@ -201,6 +201,29 @@ for floor in spec["floors"]:
                 furnishing("wood_bed_frame",x,y,.25,1.05,1.9,.5)
                 furnishing("fabric_mattress",x,y,.56,1,1.8,.15)
                 furnishing("fabric_pillow",x,y+.65,.69,.65,.35,.14)
+# Lighting fixtures and exterior furnishings.
+def lantern(x,y,z,g,post=False):
+    if post:
+        cube("metal_lamp_post",(x,y,z/2),(.12,.12,z),g)
+        cube("stone_lamp_base",(x,y,.12),(.45,.45,.24),g)
+    cube("metal_lantern_base",(x,y,z),(.34,.34,.09),g)
+    cube("glass_lantern_body",(x,y,z+.23),(.24,.24,.4),g)
+    for dx in (-.15,.15):
+        for dy in (-.15,.15):cube("metal_lantern_frame",(x+dx,y+dy,z+.23),(.035,.035,.45),g)
+    cube("metal_lantern_cap",(x,y,z+.48),(.4,.4,.1),g)
+    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=35
+    obj=bpy.data.objects.new("Warm lantern",light);bpy.context.collection.objects.link(obj);obj.location=(x,y,z+.23);obj.parent=g
+for floor in spec["floors"]:
+    g=groups[floor["level"]];z=float(floor["elevation"]);h=float(floor["height"])
+    for y in range(2,int(D)-1,4):
+        for x in (.45,W-.45):
+            lantern(x,y,z+min(2.1,h-.65),g)
+g=groups[0]
+for x in (W*.18,W*.82):
+    lantern(x,-2.2,2.5,g,True)
+    cube("wood_outdoor_bench",(x,-3.5,.48),(1.6,.45,.12),g)
+    for dx in (-.6,.6):cube("stone_bench_leg",(x+dx,-3.5,.22),(.2,.35,.44),g)
+    cube("stone_planter",(x,-4.5,.3),(1.2,.65,.6),g)
 add_parts(spec,groups,cube)
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
