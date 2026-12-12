@@ -55,8 +55,19 @@ jobs:
           node-version: '22'
       - name: Generate stage review GLBs in Blender
         run: |
-          sudo apt-get update
-          sudo apt-get install -y blender
+          set -euo pipefail
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y blender
+          else
+            echo "Blender already installed; skipping installation"
+          fi
+          blender --version
+          if ! blender --background --python-exit-code 1 --python-expr 'import numpy' ; then
+            sudo apt-get update
+            sudo apt-get install -y python3-numpy
+          fi
+          blender --background --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
           blender --background --python-exit-code 1 --python scripts/build-stage-review.py
           test -s assets/stage-models/review-catalog.json
       - name: Restore verified live Pages archive, no game rebuild
