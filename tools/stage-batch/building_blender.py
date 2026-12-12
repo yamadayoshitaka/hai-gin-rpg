@@ -8,7 +8,7 @@ src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 spec=json.loads(src.read_text());validate(spec)
 # Provisional multi-storey design, pending source measurement.
 family=spec["family"]
-if family in ("castle","manor","inn") and len(spec["floors"])==1:
+if family in ("castle","manor","inn","weapon_shop","item_shop") and len(spec["floors"])==1:
     import copy
     upper=copy.deepcopy(spec["floors"][0])
     upper["level"]=1;upper["elevation"]=float(spec["floors"][0]["height"]);upper["height"]=3.2
@@ -28,7 +28,7 @@ for floor in spec["floors"]:
     level=floor["level"];z=float(floor["elevation"]);h=float(floor["height"])
     if h<=th:raise ValueError("invalid floor height")
     group=bpy.data.objects.new(f"floor_{level}",None);bpy.context.collection.objects.link(group);groups[level]=group
-    if level==1 and family in ("castle","manor","inn"):
+    if level==1 and family in ("castle","manor","inn","weapon_shop","item_shop"):
         W=w*unit;D=d*unit;sw=min(2.0,W*.25);sd=min(5.5,D*.55)
         cube("floor_slab",((W+sw)/2,D/2,z-th/2),(W-sw,D,th),group)
         cube("floor_slab",(sw/2,(D+sd)/2,z-th/2),(sw,D-sd,th),group)
@@ -58,7 +58,7 @@ for floor in spec["floors"]:
                 cube("wall_"+side,(along,cross,z+(lo+hi)/2) if horizontal else (cross,along,z+(lo+hi)/2),(b-a,th,hi-lo) if horizontal else (th,b-a,hi-lo),group)
     for room in floor["rooms"]:
         x,y,rw,rd=room["rect"]
-        if level==1 and family in ("castle","manor","inn"):continue
+        if level==1 and family in ("castle","manor","inn","weapon_shop","item_shop"):continue
         cube("room_floor_"+room["id"],((x+rw/2)*unit,(y+rd/2)*unit,z+.005),(rw*unit,rd*unit,.01),group)
 # Provisional architectural details; not measured from artwork.
 for floor in spec["floors"]:
