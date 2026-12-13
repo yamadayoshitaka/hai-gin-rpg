@@ -11,7 +11,7 @@ def preview_hair(head,cells,root):
     lo=pts.min(0); hi=pts.max(0); span=hi-lo; mid=(lo+hi)/2
     tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
     # Each isolated original supplies its own silhouette and longitudinal width.
-    specs={"fringe":(0,-1,.86,.62),"side_left":(-1,-.55,.78,.25),"side_right":(1,-.55,.78,.25),"rear_base":(0,1,.96,.42),"braid":(0,1,.80,.40),"bun":(0,1,.88,.72),"ribbon":(0,1,.66,.43),"clasp":(0,1,.70,.63),"nape":(0,1,.49,.12),"roots":(0,1,.98,.70)}
+    specs={"fringe":(0,-1,.99,.61),"side_left":(-1,-.55,.78,.25),"side_right":(1,-.55,.78,.25),"rear_base":(0,1,1.01,.42),"braid":(0,1,.80,.40),"bun":(0,1,.88,.72),"ribbon":(0,1,.66,.43),"clasp":(0,1,.70,.63),"nape":(0,1,.49,.30),"roots":(0,1,.98,.70)}
     parts=[]; report={}
     for c in cells:
         if c["group"]!="hair" or c.get("geometry_reference"): continue
@@ -21,7 +21,15 @@ def preview_hair(head,cells,root):
         mask=cv2.imread(str(root/"mask_review"/c["id"]/"mask.png"),0)
         rgb=cv2.imread(c["processed_file"])
         if mask is None or rgb is None or not mask.any(): continue
+        hsv=cv2.cvtColor(rgb,cv2.COLOR_BGR2HSV)
+        if key not in ("ribbon","clasp"):
+            skin=(hsv[:,:,0]<25)&(hsv[:,:,1]>35)&(hsv[:,:,2]>140)
+            blue=(hsv[:,:,0]>85)&(hsv[:,:,0]<140)&(hsv[:,:,1]>45)
+            mask[skin|blue]=0
+        if key=="nape":
+            mask[:int(mask.shape[0]*.55)]=0
         contours,_=cv2.findContours((mask>0).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+        if not contours: continue
         clean=np.zeros_like(mask); cv2.drawContours(clean,[max(contours,key=cv2.contourArea)],-1,255,-1)
         yy,xx=np.nonzero(clean); x0,x1=xx.min(),xx.max(); y0,y1=yy.min(),yy.max()
         if x1<=x0 or y1<=y0: continue
@@ -32,6 +40,8 @@ def preview_hair(head,cells,root):
         left=gaussian_filter1d(left,1.4); right=gaussian_filter1d(right,1.4)
         sx,sy,zt,zb=specs[key]
         length=max(.012,(zt-zb)*span[2]); width=min(span[0]*.95,length*(x1-x0)/(y1-y0))
+        if key=="fringe": width=span[0]*.84
+        if key=="rear_base": width=span[0]*.96
         if key in ("side_left","side_right","braid","nape"): width=min(width,span[0]*.32)
         radial=np.array([sx,sy,0.]); radial/=np.linalg.norm(radial)
         tangent=np.array([radial[1],-radial[0],0.])
@@ -75,6 +85,27 @@ def preview_hair(head,cells,root):
         offsets=np.zeros((len(verts),3)); offsets[:,0]=.003*(np.repeat(np.linspace(0,1,rings),sides)**2)
         hair_motion(obj,list(range(sides)),offsets)
         parts.append(obj); report[key]={"source":c["id"],"width":float(width),"length":float(length),"placement_estimated":True}
+    rear=next((o for o in parts if o.name=="hair_rear_base"),None)
+    if rear is not None:
+        for sign in (-1,1):
+            for index,angle in enumerate((.65,1.20,1.75)):
+                radial=np.array([sign*np.sin(angle),np.cos(angle),0.])
+                tangent=np.array([radial[1],-radial[0],0.])
+                obj=rear.copy(); obj.data=rear.data.copy(); bpy.context.collection.objects.link(obj)
+                obj.name="hair_temporal_%s_%d"%("left" if sign<0 else "right",index)
+                def conform(co):
+                    q=np.array(co); t=np.clip((hi[2]-q[2])/max(span[2]*.59,1e-6),0,1)
+                    z=lo[2]+(1.0-.52*t)*span[2]
+                    center=mid.copy(); center[2]=z
+                    hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
+                    base=np.array(hit) if hit is not None else center+radial*span[:2].max()*.48
+                    return base+radial*(.005+max(0,q[1]-mid[1]-span[1]*.45)*.15)+tangent*(q[0]-mid[0])*.43
+                if obj.data.shape_keys:
+                    for block in obj.data.shape_keys.key_blocks:
+                        for v in block.data: v.co=conform(v.co)
+                else:
+                    for v in obj.data.vertices: v.co=conform(v.co)
+                parts.append(obj)
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
