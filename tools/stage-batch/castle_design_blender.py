@@ -88,6 +88,8 @@ for x in (0,W):
                 top=base+height
                 o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
                 o.rotation_euler.z=a+math.pi/2
+        for base in (0,5,10,14):
+            cylinder("stone_tower_floor",(x,y,base-.15),3.0,.3,groups[base])
         cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
         bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,22))
         spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
