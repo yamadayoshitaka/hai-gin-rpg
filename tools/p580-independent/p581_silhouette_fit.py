@@ -303,13 +303,20 @@ def fit_hidden(cells,facial):
     from face_components import build as build_components
     components,component_report=build_components(obj,local_views)
     # Overlaid fan patches are not fitted anatomy; exclude them from smooth-head review.
-    for part in components: bpy.data.objects.remove(part,do_unlink=True)
-    components=[]
-    component_report["status"]="excluded_overlapping_surface_candidates"
+    # Preserve independent component candidates for inspection, not unverified overlap in the main model.
+    if components:
+        bpy.ops.object.select_all(action="DESELECT")
+        for part in components: part.select_set(True)
+        bpy.ops.export_scene.gltf(filepath=str(out/"face_parts_review.glb"),export_format="GLB",use_selection=True)
+        for part in components:
+            part.hide_set(True); part.hide_render=True; part.select_set(False)
+    component_report["status"]="independent_review_only_pending_contact_validation"
     front_source=local_views["front"]
     del local_views
     # Preserve geometry-only output even if texture generation fails.
-    bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB",use_selection=True)
     texture_report={"coverage":0,"status":"not_started"}
     if len(obj.data.polygons)<=100000:
         from texture import bake
