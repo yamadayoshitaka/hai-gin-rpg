@@ -52,6 +52,21 @@ def run(head, components, cells, root, front):
                         w=np.maximum(0,1-np.linalg.norm(xy-neutral[i],axis=1)/(np.linalg.norm(p[0,:3])*.012))**2
                         shift+=w[:,None]*delta[i]; weight+=w
                     shift/=np.maximum(weight[:,None],1)
+                    # Regularize viseme displacement over connected topology, preserving the neutral jaw.
+                    if name in "aiueo" or name=="closed":
+                        from scipy.sparse import csr_matrix
+                        edges=np.array([tuple(e.vertices) for e in obj.data.edges],dtype=int)
+                        if len(edges):
+                            i,j=edges.T
+                            adj=csr_matrix((np.ones(len(i)*2),(np.r_[i,j],np.r_[j,i])),shape=(len(xy),len(xy)))
+                            degree=np.maximum(np.asarray(adj.sum(1)).ravel(),1)
+                            lip=neutral[list(REGIONS["lips"])]
+                            dist=np.min(np.linalg.norm(xy[:,None,:]-lip[None,:,:],axis=2),axis=1)
+                            influence=np.clip(1-dist/(np.linalg.norm(p[0,:3])*.009),0,1)
+                            for _ in range(6):
+                                shift+=.35*influence[:,None]*((adj@shift)/degree[:,None]-shift)
+                            # Bound displacement outside the measured lip region.
+                            shift*=influence[:,None]
                     xyz=np.array([tuple(v.co) for v in obj.data.vertices])
                     depth=xyz@np.asarray(front["direction"])
                     shift[depth<np.median(depth)]=0
