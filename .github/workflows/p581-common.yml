@@ -106,12 +106,16 @@ jobs:
           model=work/p580-output/joint_head_review/full_review.glb
           cp "$model" /tmp/p581-head.glb
           cp work/p580-output/joint_head_review/glb_comparison.jpg /tmp/p581-comparison.jpg
+          cp work/p580-output/joint_head_review/head_review.glb /tmp/p581-bald.glb
+          if [ -s work/p580-output/joint_head_review/face_parts_review.glb ]; then cp work/p580-output/joint_head_review/face_parts_review.glb /tmp/p581-parts.glb; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan p581-review-${GITHUB_RUN_ID}
           cp /tmp/p581-head.glb head_review.glb
           cp /tmp/p581-comparison.jpg glb_comparison.jpg
-          git add head_review.glb glb_comparison.jpg
+          cp /tmp/p581-bald.glb bald_review.glb
+          git add head_review.glb glb_comparison.jpg bald_review.glb
+          if [ -s /tmp/p581-parts.glb ]; then cp /tmp/p581-parts.glb face_parts_review.glb; git add face_parts_review.glb; fi
           git commit -m "Standalone review model"
           git push origin HEAD
           echo "[Standalone GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
@@ -180,3 +184,5 @@ jobs:
 # Run spline contour volumetric reconstruction
 
 # Run lateral ear texture ownership correction
+
+# Run combined facial components and expression review
