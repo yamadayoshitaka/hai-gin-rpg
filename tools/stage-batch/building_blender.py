@@ -21,13 +21,17 @@ if family=="castle":
 if family=="inn":spec["footprint"]=[max(18,spec["footprint"][0]),max(14,spec["footprint"][1])]
 w,d=spec["footprint"]
 unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
+corridor=max(w*unit*.30,3.9)
+for op in spec["floors"][0]["exterior_openings"]:
+    if op["side"]=="south" and not op.get("sill"):corridor=max(corridor,(op["offset"]+op["width"])*unit+.65)
+corridor=min(corridor,w*unit-.6)
 for floor in spec["floors"]:
     h=float(floor["height"])
     for side,length in (("east",d),("west",d),("north",w)):
         for offset in range(2,int(length)-2,4):
             floor["exterior_openings"].append(dict(side=side,offset=offset,width=1.2,height=1.4,sill=1.0))
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
-        floor["rooms"]=[dict(id="room_"+str(i),rect=[max(w*.30,3.9/float(spec["cell_size"])),y,w-max(w*.30,3.9/unit)-.2,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
+        floor["rooms"]=[dict(id="room_"+str(i),rect=[corridor/unit,y,w-corridor/unit-.2,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 def cube(name,center,size,parent):
@@ -106,10 +110,10 @@ for floor in spec["floors"]:
     for yy in (0,D):cube("stone_cornice",(W/2,yy,z+h),(W+.35,.35,.22),g)
     for xx in (0,W):cube("stone_cornice",(xx,D/2,z+h),(.35,D,.22),g)
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
-        for yy in (D/3,2*D/3):cube("stone_room_partition",((max(W*.30,3.9)+W)/2,yy,z+h/2),(W-max(W*.30,3.9),.18,h),g)
+        for yy in (D/3,2*D/3):cube("stone_room_partition",((corridor+W)/2,yy,z+h/2),(W-corridor,.18,h),g)
         for yy in (D/6,D/2,5*D/6):
             for a,b in ((yy-D/6,yy-.65),(yy+.65,yy+D/6)):
-                cube("wood_room_partition",(max(W*.30,3.9),(a+b)/2,z+h/2),(.18,b-a,h),g)
+                cube("wood_room_partition",(corridor,(a+b)/2,z+h/2),(.18,b-a,h),g)
     for op in floor.get("exterior_openings",[]):
         if not op.get("sill"):continue
         a=op["offset"]*unit;ww=op["width"]*unit;hh=op["height"];zz=z+op["sill"]+hh/2
@@ -117,12 +121,9 @@ for floor in spec["floors"]:
         for t in (a,a+ww):cube("wood_window_frame",(t,cross,zz) if horizontal else (cross,t,zz),(.12,.18,hh) if horizontal else (.18,.12,hh),g)
         for dz in (-hh/2,hh/2):cube("wood_window_frame",(a+ww/2,cross,zz+dz) if horizontal else (cross,a+ww/2,zz+dz),(ww,.18,.12) if horizontal else (.18,ww,.12),g)
     for opening in floor.get("exterior_openings",[]):
-        if opening["side"]!="south":continue
+        if opening["side"]!="south" or opening.get("sill"):continue
         x=opening["offset"]*unit;ww=opening["width"]*unit;hh=opening["height"]
-        floor.setdefault("parts",[]).append(dict(kind="door",id="wood_entry_door",center=[x+ww/2,th/2,z+hh/2],size=[ww-.06,.12,hh-.04],hinge=[x+.03,th/2,z+hh/2]))
-        cube("metal_door_knob",(x+ww-.18,th/2-.11,z+1.05),(.10,.10,.10),g)
-        if family=="castle":
-            for k in range(1,8):cube("metal_gate_bar",(x+ww*k/8,th/2+.15,z+hh/2),(.06,.08,hh),g)
+        floor.setdefault("parts",[]).append(dict(kind="door",id="metal_entry_door" if family=="castle" else "wood_entry_door",style="iron" if family=="castle" else "panel" if family in ("manor","church") else "plank",center=[x+ww/2,th/2,z+hh/2],size=[ww-.06,.12,hh-.04],hinge=[x+.03,th/2,z+hh/2]))
         for xx in (x-.12,x+ww+.12):
             cube("stone_door_trim",(xx,-.04,z+hh/2),(.24,.24,hh+.24),g)
         cube("stone_lintel",(x+ww/2,-.04,z+hh+.12),(ww+.48,.24,.24),g)
@@ -160,8 +161,8 @@ if family=="church":
     for y in (D*.2,D*.4,D*.6,D*.8):
         for x in (.15,W-.15):detail("stone_buttress",(x,y,h*.42),(.65,.7,h*.84))
 elif family=="castle":
-    for x in (.8,W-.8):
-        for y in (.8,D-.8):tower(x,y,min(W,D)*.16,sum(float(fl["height"]) for fl in spec["floors"])+2.5)
+    for x in (-min(W,D)*.08,W+min(W,D)*.08):
+        for y in (-min(W,D)*.08,D+min(W,D)*.08):tower(x,y,min(W,D)*.16,sum(float(fl["height"]) for fl in spec["floors"])+2.5)
 elif family=="manor":
     for x in (W*.25,W*.75):
         detail("stone_portico_column",(x,-.65,h*.45),(.45,.45,h*.9))
@@ -248,7 +249,10 @@ for x in (W*.18,W*.82):
     for dx in (-.6,.6):cube("stone_bench_leg",(x+dx,-3.5,.22),(.2,.35,.44),g)
     cube("stone_planter",(x,-4.5,.3),(1.2,.65,.6),g)
 add_parts(spec,groups,cube)
+from placement_audit import resolve
+collision_audit=resolve()
 out.mkdir(parents=True,exist_ok=True)
+(out/"collision-audit.json").write_text(json.dumps(collision_audit,indent=2))
 (out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"building-review.glb").resolve()),export_format="GLB",export_animations=True,export_animation_mode="NLA_TRACKS")
