@@ -222,6 +222,31 @@ for j in range(8):
         cx=24-4.5+j*1.3;cy=10+side*2
         for dx in (-.24,.24):
             for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,10.2),(.08,.08,.4),groups[10])
+# Split long horizontal guards into independently destructible physical bays.
+from mathutils import Vector
+for rail in list(bpy.context.scene.objects):
+    if rail.type!="MESH" or not any(k in rail.name for k in ("opening_guard","atrium_rail","stair_handrail")):continue
+    bpy.context.view_layer.update()
+    length=rail.dimensions.z if rail.rotation_mode=="QUATERNION" else max(rail.dimensions)
+    if length<1.5:continue
+    axis=rail.rotation_quaternion@Vector((0,0,1)) if rail.rotation_mode=="QUATERNION" else Vector((1,0,0))
+    center=rail.location.copy();parent=rail.parent;name=rail.name
+    count=math.ceil(length/1.2)
+    for i in range(count):
+        a=center+axis*(length*(i/count-.5));b=center+axis*(length*((i+1)/count-.5))
+        part=beam(name+"_bay",a,b,.15,parent)
+        part["guard_section"]=part.name
+        mid=(a+b)/2
+        post=cube("stone_guard_bay_post",(mid.x,mid.y,mid.z-.5),(.14,.14,1),parent)
+        post["guard_section"]=part.name
+    bpy.data.objects.remove(rail,do_unlink=True)
+# Add stone plinths and decorative bands outside circulation zones.
+for x in (.25,W-.25):
+    for z in (5,10,14):
+        cube("stone_facade_stringcourse",(x,D/2,z),(.75,D,.22),groups[0])
+for y in (7,13,19,25):
+    for x in (12.5,35.5):
+        cylinder("stone_column_plinth",(x,y,.12),.82,.24,groups[0],16)
 # Associate guard rails and posts into local destruction bays.
 guards=[o for o in bpy.context.scene.objects if o.type=="MESH" and any(k in o.name for k in ("guard","baluster","handrail","atrium_rail"))]
 for o in guards:
