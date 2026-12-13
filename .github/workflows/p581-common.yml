@@ -190,3 +190,5 @@ jobs:
 # Run combined facial components and expression review
 
 # Run facial relief and lip morph regularization with standalone hair export
+
+# Run independent hair part loft reconstruction
