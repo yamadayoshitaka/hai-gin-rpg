@@ -24,7 +24,7 @@ def preview_hair(head,cells,root):
         p,d=calibrate(c["direction"],origin,scale)
         refs.append((m,p)); names.append(c["direction"]); views[c["direction"]]={"mask":m,"projection":p,"direction":d,"rgb":cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)}
     if len(refs)<2: raise ValueError("Insufficient hair masks")
-    bounds=[[-.20,.20],[-.20,.20],[-.32,.18]]
+    bounds=[[float(lo[0]-.05),float(hi[0]+.05)],[float(lo[1]-.05),float(hi[1]+.05)],[float(lo[2]-.12),float(hi[2]+.04)]]
     # Vote-based provisional volume; not a strand reconstruction.
     votes=None
     for ref in refs:
@@ -38,6 +38,15 @@ def preview_hair(head,cells,root):
     occ=labels==sizes.argmax()
     from scipy.ndimage import binary_fill_holes, binary_closing
     occ=binary_fill_holes(binary_closing(occ,iterations=2))
+    # Remove deep scalp interior before surface extraction.
+    from mathutils.bvhtree import BVHTree
+    tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
+    for i,j,k in np.argwhere(occ):
+        point=Vector((axes[0][i],axes[1][j],axes[2][k]))
+        nearest,normal,_,dist=tree.find_nearest(point)
+        if nearest is not None and (point-nearest).dot(normal)<-.002:
+            occ[i,j,k]=False
+    if not occ.any(): raise ValueError("Hair volume entirely inside scalp")
     hair=surface("hair_volume_review_only",occ,axes)
     bpy.ops.object.select_all(action="DESELECT"); hair.select_set(True); bpy.context.view_layer.objects.active=hair
     mod=hair.modifiers.new("Preview smoothing","SMOOTH"); mod.factor=.5; mod.iterations=12
