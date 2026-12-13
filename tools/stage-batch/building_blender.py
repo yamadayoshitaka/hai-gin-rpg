@@ -1,5 +1,5 @@
 """Layout-driven architectural blockout, not a finished textured asset."""
-import bpy,json,sys
+import bpy,json,sys,math
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from building_layout import validate
@@ -36,17 +36,26 @@ def cube(name,center,size,parent):
     o=bpy.context.object;o.name=name;o.dimensions=size;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.parent=parent
     return o
 groups={}
+# Alternating stair lanes keep successive flights clear of one another.
+def stair_geometry(level,z,base,group,lower):
+    W=w*unit;D=d*unit;sw=min(1.5,W*.16);sd=min(6.0,D-2.4);x0=th+.15+(level%2)*(sw+.15);y0=1.2
+    for a,b in ((0,x0),(x0+sw,W)):
+        cube("floor_slab",((a+b)/2,D/2,z-th/2),(b-a,D,th),group)
+    for a,b in ((0,y0),(y0+sd,D)):
+        cube("floor_slab",(x0+sw/2,(a+b)/2,z-th/2),(sw,b-a,th),group)
+    n=math.ceil((z-base)/.18)
+    for i in range(n):
+        rise=(z-base)*(i+1)/n;yy=y0+sd*((i+.5)/n if level%2 else 1-(i+.5)/n)
+        cube("wood_stair_step",(x0+sw/2,yy,base+rise-.09),(sw,sd/n,.18),lower)
+        if i%3==0:cube("wood_stair_rail_post",(x0+sw-.06,yy,base+rise+.45),(.08,.08,.9),lower)
+    return dict(level=level,rise=(z-base)/n,tread=sd/n,landing=1.2,width=sw)
+stair_audit=[]
 for floor in spec["floors"]:
     level=floor["level"];z=float(floor["elevation"]);h=float(floor["height"])
     if h<=th:raise ValueError("invalid floor height")
     group=bpy.data.objects.new(f"floor_{level}",None);bpy.context.collection.objects.link(group);groups[level]=group
     if level>=1 and family in ("castle","manor","inn","weapon_shop","item_shop"):
-        W=w*unit;D=d*unit;sw=min(2.0,W*.25);sd=min(5.5,D*.55)
-        cube("floor_slab",((W+sw)/2,D/2,z-th/2),(W-sw,D,th),group)
-        cube("floor_slab",(sw/2,(D+sd)/2,z-th/2),(sw,D-sd,th),group)
-        for i in range(22):
-            base=float(spec["floors"][level-1]["elevation"]);rise=(z-base)*(i+1)/22
-            cube("wood_stair_step",(sw/2,sd*(i+.5)/22,base+rise/2),(sw,sd/22,rise),groups[level-1])
+        stair_audit.append(stair_geometry(level,z,float(spec["floors"][level-1]["elevation"]),group,groups[level-1]))
     else:
         cube("floor_slab",(w*unit/2,d*unit/2,z-th/2),(w*unit,d*unit,th),group)
     for side in ("north","south","east","west"):
@@ -104,29 +113,16 @@ for floor in spec["floors"]:
         cube("stone_lintel",(x+ww/2,-.04,z+hh+.12),(ww+.48,.24,.24),g)
     # Review furnishings, scaled to the provisional room layout.
     family=spec["family"]
-    for y in (D*.25,D*.75):
-        for x in (.18,W-.18):
-            cube("wood_window_frame",(x,y,z+h*.65),(.16,1.1,1.35),g)
-            cube("metal_window_inset",(x+(-.09 if x<1 else .09),y,z+h*.65),(.025,.85,1.08),g)
     if family=="church":
         for y in (D*.3,D*.45,D*.6,D*.75):
             for x in (W*.25,W*.75):
                 cube("wood_bench",(x,y,z+.48),(W*.22,.48,.15),g)
                 for dx in (-W*.09,W*.09):cube("wood_bench_leg",(x+dx,y,z+.2),(.15,.35,.4),g)
-    elif family not in ("castle","inn"):
-        cube("wood_table",(W*.7,D*.65,z+.85),(1.6,.8,.12),g)
-        for dx in (-.65,.65):
-            for dy in (-.3,.3):cube("wood_table_leg",(W*.7+dx,D*.65+dy,z+.4),(.12,.12,.8),g)
-        for k in range(3):
-            cube("wood_shelf",(W-.5,D*.3,z+.35+k*.65),(.65,1.6,.12),g)
     if floor is spec["floors"][-1]:
         if spec["family"]=="castle":
-            sw=min(2.,W*.25);sd=min(5.5,D*.55)
-            cube("stone_rooftop_deck",((W+sw)/2,D/2,z+h),(W-sw,D,.25),g)
-            cube("stone_rooftop_deck",(sw/2,(D+sd)/2,z+h),(sw,D-sd,.25),g)
-            for i in range(22):
-                rise=h*(i+1)/22
-                cube("stone_roof_stair",(sw/2,sd*(i+.5)/22,z+rise/2),(sw,sd/22,rise),g)
+            roofgroup=bpy.data.objects.new("floor_3",None);bpy.context.collection.objects.link(roofgroup)
+            stair_audit.append(stair_geometry(3,z+h,z,roofgroup,g))
+            g=roofgroup
             for x in (.15,W-.15):cube("stone_rooftop_parapet",(x,D/2,z+h+.5),(.3,D,1),g)
             for i in range(int(W)):
                 if i%2==0:
@@ -214,7 +210,7 @@ def lantern(x,y,z,g,post=False):
     for dx in (-.15,.15):
         for dy in (-.15,.15):cube("metal_lantern_frame",(x+dx,y+dy,z+.23),(.035,.035,.45),g)
     cube("metal_lantern_cap",(x,y,z+.48),(.4,.4,.1),g)
-    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=5+((int(x*13+y*7)%7)*.7);light.shadow_soft_size=.35
+    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=.5+((int(x*13+y*7)%7)*.08);light.shadow_soft_size=.35
     obj=bpy.data.objects.new("Warm lantern",light);bpy.context.collection.objects.link(obj);obj.location=(x,y,z+.23);obj.parent=g
 for floor in spec["floors"]:
     g=groups[floor["level"]];z=float(floor["elevation"]);h=float(floor["height"])
@@ -229,6 +225,7 @@ for x in (W*.18,W*.82):
     cube("stone_planter",(x,-4.5,.3),(1.2,.65,.6),g)
 add_parts(spec,groups,cube)
 out.mkdir(parents=True,exist_ok=True)
+(out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"building-review.glb").resolve()),export_format="GLB",export_animations=True,export_animation_mode="NLA_TRACKS")
 (out/"audit.json").write_text(json.dumps({"status":"review_only","limitations":["parts require measured layout entries","blockout geometry only","animation export unverified","no materials or visual regression"]}))
