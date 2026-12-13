@@ -196,3 +196,5 @@ jobs:
 # Run independent hair part loft reconstruction
 
 # Run hair proportion and lateral coverage correction
+
+# Run multi-direction hair support measurement and assembly
