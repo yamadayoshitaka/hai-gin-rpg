@@ -276,6 +276,14 @@ def fit_hidden(cells,facial):
             break
     else:
         mesh.vertices.foreach_set("co",base.astype(np.float32).ravel()); mesh.update()
+    from jaw_rebuild import rebuild as rebuild_jaw
+    jaw_backup=np.array([tuple(v.co) for v in obj.data.vertices],dtype=np.float32)
+    jaw_before=evaluate([obj],calibrated)
+    jaw_report=rebuild_jaw(obj,calibrated)
+    jaw_after=evaluate([obj],calibrated)
+    if any(jaw_after[k]["iou"]<jaw_before[k]["iou"]-.008 for k in jaw_before if k not in ("top","bottom")):
+        obj.data.vertices.foreach_set("co",jaw_backup.ravel()); obj.data.update()
+        jaw_report["status"]="rolled_back"
     for v in calibrated.values():
         v["mask"]=v.pop("raw_mask")
     import json
@@ -324,4 +332,4 @@ def fit_hidden(cells,facial):
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
     from full_review import run
     full_report=run(obj,components,cells,out.parent,front_source)
-    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"overlay_reconstruction":reconstruction_report,"surface_smoothing":smooth_history,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
+    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"overlay_reconstruction":reconstruction_report,"surface_smoothing":smooth_history,"jaw_reconstruction":jaw_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
