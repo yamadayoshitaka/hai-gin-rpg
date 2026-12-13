@@ -1,4 +1,4 @@
-import argparse,json,subprocess,sys
+import argparse,json,subprocess,sys,hashlib,shutil
 from pathlib import Path
 from register_models import register
 HERE=Path(__file__).resolve().parent
@@ -11,12 +11,29 @@ def main():
     def run(script,*args):
         subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=1200)
     jobs.sort(key=lambda j:j["kind"]!="castle_design")
+    cache=a.output.parent/".stage-checkpoints"
+    cache.mkdir(exist_ok=True)
+    def digest(paths):
+        h=hashlib.sha256()
+        for p in sorted(set(paths)):
+            if p.is_file():
+                h.update(str(p).encode());h.update(hashlib.sha256(p.read_bytes()).digest())
+        return h.hexdigest()
+    common=list(HERE.glob("*.py"))
+    assets=list((HERE.parent.parent/"assets/stage-source").rglob("*"))
     for job in jobs:
         id=job["id"]
         if not id.isascii() or not id.replace("-","").replace("_","").isalnum() or id in seen:raise ValueError("Invalid or duplicate ID")
         seen.add(id);out=a.output/id
         try:
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
+            key=hashlib.sha256((digest(common+assets)+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+            saved=cache/id/key
+            if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file():
+                shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete"))
+                results.append({"id":id,"status":"review_only","reused":True})
+                print("REUSED",id,flush=True)
+                continue
             source=(a.jobs.parent/job["source"]).resolve()
             kind=job["kind"]
             if kind=="castle_design":
@@ -32,6 +49,10 @@ def main():
                 run("castle_render.py",out/"materials/material-review.blend",out/"renders")
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
+            saved.parent.mkdir(parents=True,exist_ok=True)
+            if saved.exists():shutil.rmtree(saved)
+            shutil.copytree(out,saved)
+            (saved/".complete").write_text(key)
             results.append({"id":id,"status":"review_only","artifacts":[str(p.relative_to(out)) for p in sorted(out.rglob("*")) if p.is_file() and p.suffix in (".glb",".json",".jpg",".blend")]})
         except Exception as e:
             print(f"BLOCKED {id}: {e}",flush=True)
