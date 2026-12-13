@@ -112,8 +112,11 @@ def bake(obj, views, size=4096, unlit=False):
     shader=nodes.get("Principled BSDF")
     if unlit:
         emission=nodes.new("ShaderNodeEmission")
-        links.new(tex.outputs["Color"],emission.inputs["Color"])
-        links.new(emission.outputs[0],nodes.get("Material Output").inputs["Surface"])
+        bsdf=nodes.get("Principled BSDF")
+        links.new(tex.outputs["Color"],bsdf.inputs["Base Color"])
+        links.new(tex.outputs["Color"],bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value=1.0
+        links.new(bsdf.outputs[0],nodes.get("Material Output").inputs["Surface"])
     else:
         links.new(tex.outputs["Color"],shader.inputs["Base Color"])
     obj.data.materials.clear()
