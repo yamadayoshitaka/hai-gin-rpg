@@ -206,3 +206,5 @@ jobs:
 # Run adaptive character hair density and length
 
 # Run fringe mesh cutting and crown surface correction
+
+# Run fringe overlay removal and rearward hair sweep
