@@ -169,6 +169,7 @@ def fit_hidden(cells,facial):
         recess_report["status"]="rolled_back"
     from face_components import build as build_components
     components,component_report=build_components(obj,local_views)
+    front_source=local_views["front"]
     del local_views
     # Preserve geometry-only output even if texture generation fails.
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
@@ -190,4 +191,6 @@ def fit_hidden(cells,facial):
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
-    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
+    from full_review import run
+    full_report=run(obj,components,cells,out.parent,front_source)
+    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
