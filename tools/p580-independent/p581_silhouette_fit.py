@@ -153,6 +153,15 @@ def fit_hidden(cells,facial):
         bpy.data.objects.remove(obj,do_unlink=True); obj=simplified
     else:
         bpy.data.objects.remove(simplified,do_unlink=True)
+    # Bound review topology even when the strict silhouette candidate was rejected.
+    if len(obj.data.polygons)>90000:
+        bpy.context.view_layer.objects.active=obj
+        mod=obj.modifiers.new("Bounded review topology","DECIMATE")
+        mod.ratio=85000/len(obj.data.polygons)
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    for poly in obj.data.polygons: poly.use_smooth=True
+    import json
+    (out/"review_cameras.json").write_text(json.dumps({k:{"projection":v["projection"].tolist(),"direction":v["direction"].tolist(),"shape":list(v["mask"].shape)} for k,v in calibrated.items()}))
     # Measure local facial recesses before texture projection.
     from face_recess import apply as cut_recesses
     local_views={}
