@@ -92,7 +92,7 @@ def fit_hidden(cells,facial):
     out=Path(cells[0]["processed_file"]).parent/"joint_head_review"
     out.mkdir(exist_ok=True)
     # Oblique underside and overhead illustrations are not orthographic geometry inputs.
-    excluded_views={k:calibrated.pop(k) for k in ("bottom","top") if k in calibrated}
+    excluded_views={}
     bounds=measured_bounds(list(calibrated.values()))
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
@@ -278,6 +278,19 @@ def fit_hidden(cells,facial):
     # Regional bidirectional contour fitting in shared calibrated coordinates.
     from regional_contours import fit_regions
     jaw_report=fit_regions(obj,calibrated,out)
+    # Remove narrow geometric spikes using a broad, topology-aware surface filter.
+    mesh=obj.data
+    x=np.array([tuple(v.co) for v in mesh.vertices],float)
+    lo=x.min(0); q=(x-lo)/np.maximum(np.ptp(x,axis=0),1e-8)
+    edges=np.array([tuple(e.vertices) for e in mesh.edges])
+    a=sp.csr_matrix((np.ones(len(edges)*2),(np.r_[edges[:,0],edges[:,1]],np.r_[edges[:,1],edges[:,0]])),shape=(len(x),len(x)))
+    degree=np.maximum(np.asarray(a.sum(1)).ravel(),1)
+    weight=np.maximum(np.clip((q[:,2]-.65)/.15,0,1),np.clip((.43-q[:,2])/.12,0,1)*np.clip((q[:,2]-.04)/.08,0,1))
+    base=x.copy()
+    for _ in range(45):
+        x+=.55*weight[:,None]*((a@x)/degree[:,None]-x)
+    mesh.vertices.foreach_set("co",x.astype(np.float32).ravel()); mesh.update()
+    jaw_report["spike_filter_max_displacement"]=float(np.linalg.norm(x-base,axis=1).max())
     for v in calibrated.values():
         v["mask"]=v.pop("raw_mask")
     import json
