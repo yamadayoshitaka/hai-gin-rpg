@@ -348,3 +348,5 @@ jobs:
 # Fix visible fire ignition targets
 
 # Combined geometry performance fix, ignition and weathering
+
+# Ruin preview and exploration collision substeps
