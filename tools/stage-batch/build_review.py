@@ -19,6 +19,8 @@ def main():
             kind=job["kind"];run(GENERATORS[kind],source,out)
             run("geometry_detail.py",out/(kind+"-review.blend"))
             run("material_review.py",out/(kind+"-review.blend"),out/"materials")
+            if kind=="castle_design":
+                run("lod_blender.py",out/"materials/material-review.blend",out/"materials")
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
             results.append({"id":id,"status":"review_only"})
