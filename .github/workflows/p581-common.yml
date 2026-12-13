@@ -152,3 +152,5 @@ jobs:
 # Run bounded Taubin surface smoothing and overlap-free head review.
 
 # Run volumetric head defect repair before surface extraction.
+
+# Rebuild continuous head and anatomically restricted texture projection.
