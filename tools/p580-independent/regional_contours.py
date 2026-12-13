@@ -50,16 +50,20 @@ def fit_regions(obj, views, out):
         ids=np.flatnonzero(mask)
         if not len(ids): continue
         base=x.copy()
-        for _ in range(20):
+        contour_trees={}
+        for iteration in range(20):
             force=np.zeros((len(ids),3)); weights=np.zeros(len(ids))
             for name,(m,p,sdf,gx,gy) in refs.items():
                 uv=x@p[:,:3].T+p[:,3]
                 # Identify actual projected contour vertices using rasterized silhouette.
-                pred=project([obj],p,m.shape)>0
-                border=pred & ~cv2.erode(pred.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
-                yy,xx=np.nonzero(border)
-                if not len(xx): continue
-                dist,_=cKDTree(np.column_stack((xx,yy))).query(uv[ids])
+                if iteration%5==0:
+                    pred=project([obj],p,m.shape)>0
+                    border=pred & ~cv2.erode(pred.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
+                    yy,xx=np.nonzero(border)
+                    contour_trees[name]=cKDTree(np.column_stack((xx,yy))) if len(xx) else None
+                tree=contour_trees.get(name)
+                if tree is None: continue
+                dist,_=tree.query(uv[ids])
                 active=dist<2.5
                 ij=[uv[ids,1],uv[ids,0]]
                 d=map_coordinates(sdf,ij,order=1,mode="nearest")
