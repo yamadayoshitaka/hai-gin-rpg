@@ -37,7 +37,7 @@ if scenarios:
     destroyed={e["id"] for e in chosen["events"]}
     import random
     rng=random.Random(42)
-    for name in destroyed:
+    for name in sorted(destroyed):
         o=bpy.data.objects.get(name)
         if o is None:continue
         matrix=o.matrix_world.copy()
