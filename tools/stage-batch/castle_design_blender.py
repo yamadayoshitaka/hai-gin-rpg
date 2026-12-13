@@ -86,7 +86,10 @@ for x in (0,W):
         bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,22))
         spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
         cylinder("metal_spire_finial",(x,y,25.4),.09,1.2,roof)
-        for zz in (4.8,9.8,14):cylinder("stone_tower_cornice",(x,y,zz),3.48,.25,roof)
+        for zz in (4.8,9.8,14):
+            for k in range(32):
+                a=k*math.tau/32;bb=(k+1)*math.tau/32
+                beam("stone_tower_cornice",(x+3.38*math.cos(a),y+3.38*math.sin(a),zz),(x+3.38*math.cos(bb),y+3.38*math.sin(bb),zz),.25,roof)
         for i in range(12):
             a=i*math.tau/12
             cube("stone_tower_merlon",(x+3.15*math.cos(a),y+3.15*math.sin(a),18.5),(.8,.8,1.2),roof)
