@@ -24,6 +24,7 @@ def main():
             run("geometry_detail.py",out/(kind+"-review.blend"))
             run("material_review.py",out/(kind+"-review.blend"),out/"materials")
             if kind=="castle_design":
+                run("castle_supports.py",out/"materials/material-review.blend",out)
                 run("lod_blender.py",out/"materials/material-review.blend",out/"materials")
                 run("castle_navigation.py",out/"materials/material-review.blend",source,out)
             if kind=="castle_design" and job.get("render_review",True):
