@@ -41,7 +41,9 @@ def apply(obj, sources):
     nodes=mat.node_tree.nodes; links=mat.node_tree.links
     color=nodes.new("ShaderNodeVertexColor"); color.layer_name=attr.name
     emission=nodes.new("ShaderNodeEmission")
-    links.new(color.outputs["Color"],emission.inputs["Color"])
-    links.new(emission.outputs[0],nodes.get("Material Output").inputs["Surface"])
+    bsdf=nodes.get("Principled BSDF")
+    links.new(color.outputs["Color"],bsdf.inputs["Base Color"])
+    links.new(color.outputs["Color"],bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value=1.0
     mesh.materials.clear(); mesh.materials.append(mat)
     return {"coverage":float(good.mean()),"status":"vertex_color_review","atlas_size":0,"color_seam_verified":False}
