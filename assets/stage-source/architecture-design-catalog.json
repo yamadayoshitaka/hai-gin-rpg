@@ -1,0 +1,416 @@
+[
+  {
+    "id": "house-design-1",
+    "family": "house",
+    "name": "農家風",
+    "footprint": [
+      10,
+      9
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "house-design-2",
+    "family": "house",
+    "name": "職人住宅",
+    "footprint": [
+      12,
+      12
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "house-design-3",
+    "family": "house",
+    "name": "商人住宅",
+    "footprint": [
+      14,
+      9
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "house-design-4",
+    "family": "house",
+    "name": "山小屋",
+    "footprint": [
+      16,
+      12
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "house-design-5",
+    "family": "house",
+    "name": "中庭住宅",
+    "footprint": [
+      18,
+      9
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "inn-design-1",
+    "family": "inn",
+    "name": "街道宿",
+    "footprint": [
+      18,
+      15
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "inn-design-2",
+    "family": "inn",
+    "name": "酒場宿",
+    "footprint": [
+      20,
+      18
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "inn-design-3",
+    "family": "inn",
+    "name": "商隊宿",
+    "footprint": [
+      22,
+      15
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "castle-design-1",
+    "family": "castle",
+    "name": "山城",
+    "footprint": [
+      32,
+      24
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "castle-design-2",
+    "family": "castle",
+    "name": "平城",
+    "footprint": [
+      34,
+      27
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "castle-design-3",
+    "family": "castle",
+    "name": "要塞",
+    "footprint": [
+      36,
+      24
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "church-design-1",
+    "family": "church",
+    "name": "村礼拝堂",
+    "footprint": [
+      12,
+      16
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "church-design-2",
+    "family": "church",
+    "name": "巡礼教会",
+    "footprint": [
+      14,
+      19
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "church-design-3",
+    "family": "church",
+    "name": "修道院",
+    "footprint": [
+      16,
+      16
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "weapon_shop-design-1",
+    "family": "weapon_shop",
+    "name": "鍛冶工房",
+    "footprint": [
+      14,
+      12
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "weapon_shop-design-2",
+    "family": "weapon_shop",
+    "name": "武具商",
+    "footprint": [
+      16,
+      15
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "weapon_shop-design-3",
+    "family": "weapon_shop",
+    "name": "兵器工房",
+    "footprint": [
+      18,
+      12
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "item_shop-design-1",
+    "family": "item_shop",
+    "name": "薬草店",
+    "footprint": [
+      14,
+      12
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "item_shop-design-2",
+    "family": "item_shop",
+    "name": "雑貨店",
+    "footprint": [
+      16,
+      15
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "item_shop-design-3",
+    "family": "item_shop",
+    "name": "錬金術店",
+    "footprint": [
+      18,
+      12
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "manor-design-1",
+    "family": "manor",
+    "name": "庭園邸宅",
+    "footprint": [
+      18,
+      16
+    ],
+    "roofPitch": 0.24,
+    "windowSpacing": 3,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      2,
+      1
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "manor-design-2",
+    "family": "manor",
+    "name": "商人邸宅",
+    "footprint": [
+      20,
+      19
+    ],
+    "roofPitch": 0.38,
+    "windowSpacing": 4,
+    "entryOffset": 2,
+    "roomDepthWeights": [
+      2,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  },
+  {
+    "id": "manor-design-3",
+    "family": "manor",
+    "name": "領主邸宅",
+    "footprint": [
+      22,
+      16
+    ],
+    "roofPitch": 0.18,
+    "windowSpacing": 5,
+    "entryOffset": 1,
+    "roomDepthWeights": [
+      1,
+      1,
+      2
+    ],
+    "status": "design_candidate"
+  }
+]
