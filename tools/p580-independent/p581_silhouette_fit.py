@@ -104,6 +104,17 @@ def fit_hidden(cells,facial):
         labels,n=label(solid)
         counts=np.bincount(labels.ravel()); counts[0]=0
         return labels==counts.argmax() if n else volume
+    # Smooth source contours in physical scale before intersecting the views.
+    from scipy.ndimage import distance_transform_edt
+    for v in calibrated.values():
+        m=v["mask"]>0
+        scale=np.linalg.norm(v["projection"][0,:3])
+        signed=distance_transform_edt(m)-distance_transform_edt(~m)
+        # Preserve facial features while rounding the cranial and jaw contours.
+        sigma=max(1.,scale*.0025)
+        v["raw_mask"]=v["mask"].copy()
+        v["mask"]=(gaussian_filter(signed.astype(np.float32),sigma)>=0).astype(np.uint8)*255
+    occupancy,grid=carve([(v["mask"],v["projection"]) for v in calibrated.values()],bounds,resolution=384)
     occupancy=regularize(occupancy)
     obj=surface("Joint_head_review_only",occupancy,grid)
     baseline=evaluate([obj],calibrated,out/"baseline")
@@ -204,6 +215,36 @@ def fit_hidden(cells,facial):
             if np.linalg.norm(delta)>.0012: changes.append((v,np.array(v.co)+.5*delta))
         for v,co in changes: v.co=co.tolist()
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(obj.data); bm.free(); obj.data.update()
+    # Fair broad cranial and jaw surfaces using a wider geodesic neighborhood.
+    # Keep central facial anatomy and ears protected by position and normals.
+    mesh=obj.data
+    xyz=np.array([tuple(v.co) for v in mesh.vertices],dtype=np.float64)
+    edges=np.array([tuple(e.vertices) for e in mesh.edges],dtype=np.int32)
+    a=sp.csr_matrix((np.ones(len(edges)*2),(np.r_[edges[:,0],edges[:,1]],np.r_[edges[:,1],edges[:,0]])),shape=(len(xyz),len(xyz)))
+    degree=np.maximum(np.asarray(a.sum(axis=1)).ravel(),1)
+    lo=xyz.min(0); hi=xyz.max(0); span=np.maximum(hi-lo,1e-8)
+    q=(xyz-lo)/span
+    crown=np.clip((q[:,2]-.67)/.16,0,1)
+    rear=np.clip((q[:,1]-.58)/.22,0,1)
+    jaw=np.clip((.40-q[:,2])/.13,0,1)*np.clip((q[:,2]-.08)/.12,0,1)
+    weight=np.maximum.reduce([crown,rear,jaw])
+    weight*=1-np.clip((np.abs(q[:,0]-.5)-.32)/.12,0,1)*(1-crown)*(1-jaw)
+    base=xyz.copy()
+    prior=evaluate([obj],calibrated)
+    for count in (80,40,20):
+        trial=base.copy()
+        for _ in range(count):
+            trial+=.45*weight[:,None]*((a@trial)/degree[:,None]-trial)
+        delta=trial-base
+        trial=base+delta*np.minimum(1,.006/np.maximum(np.linalg.norm(delta,axis=1),1e-12))[:,None]
+        mesh.vertices.foreach_set("co",trial.astype(np.float32).ravel()); mesh.update()
+        scores=evaluate([obj],calibrated)
+        if all(scores[k]["iou"]>=prior[k]["iou"]-.012 for k in prior):
+            break
+    else:
+        mesh.vertices.foreach_set("co",base.astype(np.float32).ravel()); mesh.update()
+    for v in calibrated.values():
+        v["mask"]=v.pop("raw_mask")
     import json
     (out/"review_cameras.json").write_text(json.dumps({k:{"projection":v["projection"].tolist(),"direction":v["direction"].tolist(),"shape":list(v["mask"].shape)} for k,v in calibrated.items()}))
     # Measure local facial recesses before texture projection.
