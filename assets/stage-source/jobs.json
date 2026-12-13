@@ -158,5 +158,30 @@
     "id": "manor-variant-large",
     "kind": "building",
     "source": "manor-variant-large.json"
+  },
+  {
+    "id": "house-design-1",
+    "kind": "building",
+    "source": "house-design-1.json"
+  },
+  {
+    "id": "house-design-2",
+    "kind": "building",
+    "source": "house-design-2.json"
+  },
+  {
+    "id": "house-design-3",
+    "kind": "building",
+    "source": "house-design-3.json"
+  },
+  {
+    "id": "house-design-4",
+    "kind": "building",
+    "source": "house-design-4.json"
+  },
+  {
+    "id": "house-design-5",
+    "kind": "building",
+    "source": "house-design-5.json"
   }
 ]
