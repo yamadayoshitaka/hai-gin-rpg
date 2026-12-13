@@ -132,8 +132,13 @@ if src.name.startswith("castle_design"):
     for state in ("aged","charred","ruined","burning"):
         generated=[]
         for mat,bs,node,base in originals:
-            w,h=base.size
-            raw=np.empty(w*h*4,dtype=np.float32);base.pixels.foreach_get(raw)
+            source=Path("assets/stage-source/materials")/(mat.name.removeprefix("review_")+".png")
+            high=bpy.data.images.load(str(source.resolve()),check_existing=False) if source.is_file() else None
+            if high is not None and min(high.size)<4096:
+                bpy.data.images.remove(high);high=None
+            image=high if high is not None else base
+            w,h=image.size
+            raw=np.empty(w*h*4,dtype=np.float32);image.pixels.foreach_get(raw)
             rgba=raw.reshape(h,w,4).copy()
             y,x=np.mgrid[0:h,0:w].astype(np.float32)
             x/=w;y/=h
@@ -147,7 +152,12 @@ if src.name.startswith("castle_design"):
                 cracks=np.abs(np.sin(x*math.tau*9+np.sin(y*math.tau*7)*.8))<(.065 if state=="ruined" else .025)
                 rgba[cracks,:3]*=.25
             im=bpy.data.images.new(state+"_"+key,width=w,height=h,alpha=False)
-            im.pixels.foreach_set(rgba.ravel());im.update();im.pack();node.image=im;generated.append(im)
+            im.pixels.foreach_set(rgba.ravel());im.update()
+            if high is not None:
+                folder=out/"state-textures-4k";folder.mkdir(exist_ok=True)
+                im.filepath_raw=str((folder/(state+"_"+key+".png")).resolve());im.file_format="PNG";im.save()
+                bpy.data.images.remove(high)
+            im.scale(1024,1024);im.pack();node.image=im;generated.append(im)
             if state=="burning" and any(k in key for k in ("wood","fabric","leaf","banner")):
                 bs.inputs["Emission Color" if "Emission Color" in bs.inputs else "Emission"].default_value=(.6,.08,.005,1)
                 if "Emission Strength" in bs.inputs:bs.inputs["Emission Strength"].default_value=.25
