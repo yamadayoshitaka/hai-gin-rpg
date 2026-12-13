@@ -45,6 +45,7 @@ elif kind=="bridge":
             block("stone_bridge_arch_rim",(x,y,-.35-.65*abs(math.cos(math.pi*(i+.5)/3))),(.45,u,.45))
 elif kind=="tile":
     pattern=s["pattern"]
+    gv=[];gf=[];tips=[]
     for y in range(d):
         for x in range(w):
             road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
@@ -58,14 +59,18 @@ elif kind=="tile":
                 return 0
             mesh(key+"_tile",[(x*u,y*u,height(x,y)),((x+1)*u,y*u,height(x+1,y)),((x+1)*u,(y+1)*u,height(x+1,y+1)),(x*u,(y+1)*u,height(x,y+1))],[(0,1,2,3)])
             if key=="leaf":
-                for j in range(3):
-                    xx=(x+.2+j*.25)*u;yy=(y+.25+(j%2)*.4)*u
+                for j in range(48):
+                    xx=(x+.06+.88*((j*37)%53)/53)*u;yy=(y+.06+.88*((j*19)%47)/47)*u
                     zz=height(xx/u,yy/u);hh=.12+.12*((x*7+y*3+j*5)%6)
-                    o=mesh("leaf_grass",[(xx-.06,yy,zz),(xx+.06,yy,zz),(xx+.025,yy,zz+hh),(xx,yy-.06,zz),(xx,yy+.06,zz),(xx,yy+.025,zz+hh*.85)],[(0,1,2),(3,4,5)])
-                    o.shape_key_add(name="Basis");k=o.shape_key_add(name="wind")
-                    for idx in (2,5):k.data[idx].co.x+=hh*.3
-                    for frame,val in ((1,0),(30,1),(60,0)):k.value=val;k.keyframe_insert(data_path="value",frame=frame)
-                    o.data.shape_keys.animation_data.action.name="grass_wind"
+                    for blade in range(3):
+                        a=blade*2.094+j*.31;dx=.035*math.cos(a);dy=.035*math.sin(a);i=len(gv)
+                        gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
+                        gf.append((i,i+1,i+2));tips.append((i+2,hh))
+    if gv:
+        o=mesh("leaf_grass_meadow",gv,gf);o.shape_key_add(name="Basis");k=o.shape_key_add(name="wind")
+        for idx,hh in tips:k.data[idx].co.x+=hh*.3
+        for frame,val in ((1,0),(30,1),(60,0)):k.value=val;k.keyframe_insert(data_path="value",frame=frame)
+        o.data.shape_keys.animation_data.action.name="grass_wind"
 else:raise ValueError("unknown terrain kind")
 out.mkdir(parents=True,exist_ok=True)
 bpy.context.scene.frame_set(1)
