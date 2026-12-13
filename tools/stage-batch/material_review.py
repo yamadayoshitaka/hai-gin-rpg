@@ -44,6 +44,9 @@ for o in bpy.context.scene.objects:
         if "stained_glass" in o.name.lower(): key="stained_glass"
         elif "banner" in o.name.lower(): key="banner"
         elif "plaster" in o.name.lower(): key="plaster"
+        elif o.name.lower().startswith("metal_"): key="metal"
+        elif o.name.lower().startswith("stone_"): key="stone"
+        elif o.name.lower().startswith("wood_"): key="wood"
         elif "roof" in o.name.lower(): key="roof"
         elif "room_floor" in o.name.lower(): key="floor"
         color,rough=palette[key]
@@ -85,6 +88,7 @@ for o in bpy.context.scene.objects:
     o["damage_multipliers_json"]=json.dumps(rule.get("damageMultipliers",{}))
     o["lifecycle_states_json"]=json.dumps(policy["states"]+(["burning","charred"] if o["combustible"] else []))
     o["collision_shape"]="mesh"
+    if o.get("break_removes_collision"):o["damage_hp"]=80
     o.data.calc_loop_triangles()
 # Generate portable UVs for meshes lacking them.
 for o in bpy.context.scene.objects:
