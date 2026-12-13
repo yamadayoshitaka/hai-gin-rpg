@@ -3,7 +3,8 @@ from pathlib import Path
 from mathutils import Vector
 from PIL import Image, ImageOps, ImageDraw
 args=sys.argv[sys.argv.index("--")+1:]
-model,source=map(Path,args)
+model,source=map(Path,args[:2])
+hair=len(args)>2 and args[2]=="hair"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(model))
 meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
@@ -53,9 +54,12 @@ for i,(name,d,slot) in enumerate(views):
     target=model.parent/("render_"+name+".jpg"); scene.render.filepath=str(target); bpy.ops.render.render(write_still=True)
     x=(i%2)*1280; y=(i//2)*680
     draw.text((x+10,y+8),name+" / ORIGINAL",fill="black"); draw.text((x+650,y+8),"GLB / UNLIT",fill="black")
-    matches=list(source.glob("**/bald/"+slot+".*"))
+    if hair:
+        hs={"left":"left","right":"right","front_left":"left_45","front_right":"right_45","back_left":"left_rear_45","back_right":"right_rear_45"}.get(name,name)
+        matches=list(source.glob("**/assy/"+hs+".*")) or list(source.glob("**/hair/"+hs+".*"))
+    else: matches=list(source.glob("**/bald/"+slot+".*"))
     if matches:
         with Image.open(matches[0]) as im: sheet.paste(ImageOps.pad(im.convert("RGB"),(640,640),color=(100,100,100)),(x,y+30))
     else: draw.text((x+20,y+300),"Original unavailable",fill="black")
     with Image.open(target) as im: sheet.paste(im.convert("RGB"),(x+640,y+30))
-sheet.save(model.parent/"glb_comparison.jpg",quality=92)
+sheet.save(model.parent/("hair_comparison.jpg" if hair else "glb_comparison.jpg"),quality=92)
