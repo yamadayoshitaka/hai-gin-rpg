@@ -28,10 +28,22 @@ def surface(name, occupancy, axes):
     # Extract a continuous isosurface from the measured volume instead of stair-step voxel faces.
     from scipy.ndimage import gaussian_filter
     from skimage.measure import marching_cubes
-    field=gaussian_filter(np.pad(occupancy.astype(np.float32),2),sigma=.8)
+    from scipy.ndimage import binary_opening, binary_closing, binary_fill_holes, label
+    from scipy.ndimage import generate_binary_structure, iterate_structure
+    padded=np.pad(occupancy,5)
+    if "head" in name.lower():
+        kernel=iterate_structure(generate_binary_structure(3,1),2)
+        padded=binary_closing(padded,structure=kernel)
+        padded=binary_opening(padded,structure=kernel)
+        padded=binary_fill_holes(padded)
+        labels,n=label(padded)
+        counts=np.bincount(labels.ravel()); counts[0]=0
+        if not counts.max(): raise ValueError("Head repair removed all occupancy")
+        padded=labels==counts.argmax()
+    field=gaussian_filter(padded.astype(np.float32),sigma=1.35 if "head" in name.lower() else .8)
     step=np.array([float(a[1]-a[0]) for a in axes])
     vertices,faces,_,_=marching_cubes(field,level=.5,spacing=tuple(step),allow_degenerate=False)
-    vertices+=np.array([float(a[0]) for a in axes])-2*step
+    vertices+=np.array([float(a[0]) for a in axes])-5*step
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata(vertices.tolist(),[],faces.tolist())
     mesh.update()
