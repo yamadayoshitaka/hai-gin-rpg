@@ -20,6 +20,7 @@ if family=="castle":
     third=copy.deepcopy(spec["floors"][-1]);third["level"]=2;third["elevation"]=sum(float(x["height"]) for x in spec["floors"]);third["parts"]=[];spec["floors"].append(third)
 if family=="inn":spec["footprint"]=[max(18,spec["footprint"][0]),max(14,spec["footprint"][1])]
 w,d=spec["footprint"]
+unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
 for floor in spec["floors"]:
     h=float(floor["height"])
     for side,length in (("east",d),("west",d),("north",w)):
@@ -27,7 +28,6 @@ for floor in spec["floors"]:
             floor["exterior_openings"].append(dict(side=side,offset=offset,width=1.2,height=1.4,sill=1.0))
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
         floor["rooms"]=[dict(id="room_"+str(i),rect=[max(w*.30,3.9/float(spec["cell_size"])),y,w-max(w*.30,3.9/unit)-.2,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
-unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 def cube(name,center,size,parent):
