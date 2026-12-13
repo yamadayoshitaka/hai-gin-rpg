@@ -242,6 +242,16 @@ for ob in bpy.context.scene.objects:
     ob["lifecycle_states"]="intact,aged,damaged,destroyed"+(",burning,charred" if ob["combustible"] else "")
 
 out.mkdir(parents=True,exist_ok=True)
+bpy.context.view_layer.update()
+issues=[]
+for ob in bpy.context.scene.objects:
+    if ob.type!="MESH":continue
+    if not all(math.isfinite(v) for v in ob.dimensions) or min(ob.dimensions)<=0:
+        issues.append({"object":ob.name,"issue":"invalid dimensions"})
+    if ob.get("break_removes_collision") and not ob.get("guard_section"):
+        issues.append({"object":ob.name,"issue":"missing guard section"})
+(out/"geometry-audit.json").write_text(json.dumps({"issues":issues,"mesh_count":sum(o.type=="MESH" for o in bpy.context.scene.objects),"guard_count":sum(bool(o.get("break_removes_collision")) for o in bpy.context.scene.objects),"navigation_validated":False},indent=2))
+if issues:raise ValueError(issues)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True)
 (out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","tower access and room navigation not validated","navigation and detailed furniture not validated"]}))
