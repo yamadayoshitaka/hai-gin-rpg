@@ -162,7 +162,13 @@ elif family=="house":
 for floor in spec["floors"]:
     g=groups[floor["level"]];z=float(floor["elevation"])
     def furnishing(name,x,y,zz,sx,sy,sz):
+        # Reject furniture crossing room walls or intersecting unrelated furniture.
+        box=(x-sx/2,y-sy/2,zz-sz/2,x+sx/2,y+sy/2,zz+sz/2)
+        if box[0]<rx+.12 or box[1]<ry+.12 or box[3]>rx+rw-.12 or box[4]>ry+rd-.12:return None
+        if any(all(min(box[i+3],q[i+3])-max(box[i],q[i])>.025 for i in range(3)) for q in occupied):return None
+        occupied.append(box)
         return cube(name,(x,y,z+zz),(sx,sy,sz),g)
+    occupied=[]
     for room in floor["rooms"]:
         rx,ry,rw,rd=[v*unit for v in room["rect"]]
         if min(rw,rd)<2:continue
