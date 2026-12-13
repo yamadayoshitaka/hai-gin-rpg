@@ -21,6 +21,7 @@ def main():
             run("material_review.py",out/(kind+"-review.blend"),out/"materials")
             if kind=="castle_design":
                 run("lod_blender.py",out/"materials/material-review.blend",out/"materials")
+                run("castle_navigation.py",out/"materials/material-review.blend",source,out)
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
             results.append({"id":id,"status":"review_only"})
