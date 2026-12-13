@@ -34,9 +34,22 @@ def add_parts(spec,groups,cube):
                 # Hinge is an explicitly measured world-space coordinate.
                 hinge=Vector(part["hinge"]);pivot=bpy.data.objects.new(part["id"]+"_hinge",None);bpy.context.collection.objects.link(pivot);pivot.parent=parent;pivot.location=hinge
                 obj.parent=pivot;obj.location=Vector(center)-hinge
+                if kind=="door":
+                    style=part.get("style","plank");x,y,z=center;w,t,h=size
+                    def attached(name,c,sz):
+                        a=cube(name,c,sz,parent);a.parent=pivot;a.location=Vector(c)-hinge
+                    if style=="iron":
+                        bpy.data.objects.remove(obj,do_unlink=True)
+                        for i in range(9):attached("metal_gate_bar",(x-w*.46+w*.92*i/8,y,z),(.065,t,h))
+                        for dz in (-h*.46,0,h*.46):attached("metal_gate_crossbar",(x,y,z+dz),(w,t+.04,.09))
+                    else:
+                        for dz in (-h*.32,h*.32):attached("wood_door_brace",(x,y-t/2-.025,z+dz),(w*.94,.05,.12))
+                        if style=="panel":
+                            for dz in (-h*.23,h*.23):attached("wood_door_panel",(x,y-t/2-.025,z+dz),(w*.7,.05,h*.36))
+                    for side in (-1,1):attached("metal_door_knob",(x+w*.36,y+side*(t/2+.05),z-h*.05),(.1,.1,.1))
                 angle=math.radians(float(part.get("open_degrees",90)))
                 animate(pivot,part["id"]+"_open",[(1,hinge,(0,0,0)),(30,hinge,(0,0,angle))])
                 animate(pivot,part["id"]+"_close",[(1,hinge,(0,0,angle)),(30,hinge,(0,0,0))])
-            if part.get("collapse_offset") is not None:
+            if part.get("collapse_offset") is not None and part.get("style")!="iron":
                 start=obj.location.copy();end=start+Vector(part["collapse_offset"])
                 animate(obj,part["id"]+"_collapse",[(1,start,(0,0,0)),(45,end,(math.pi/2,0,0))])
