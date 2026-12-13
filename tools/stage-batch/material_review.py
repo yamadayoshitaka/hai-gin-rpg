@@ -120,6 +120,43 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=88)
+# Export state-specific material GLBs only for the authored castle baseline.
+# All other assets retain shared runtime variants until payload validation.
+if src.name.startswith("castle_design"):
+    originals=[]
+    for mat in bpy.data.materials:
+        if not mat.name.startswith("review_") or not mat.use_nodes:continue
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        link=bs.inputs["Base Color"].links
+        if link and link[0].from_node.type=="TEX_IMAGE":
+            node=link[0].from_node;originals.append((mat,bs,node,node.image))
+    for state in ("aged","charred","ruined","burning"):
+        generated=[]
+        for mat,bs,node,base in originals:
+            w,h=base.size
+            raw=np.empty(w*h*4,dtype=np.float32);base.pixels.foreach_get(raw)
+            rgba=raw.reshape(h,w,4).copy()
+            y,x=np.mgrid[0:h,0:w].astype(np.float32)
+            x/=w;y/=h
+            mask=(.5+.5*np.sin(x*math.tau*7+np.sin(y*math.tau*3)))*(.5+.5*np.cos(y*math.tau*5))
+            key=mat.name
+            burnt=state in ("charred","burning")
+            tint=np.array((.30,.23,.18) if burnt else ((.45,.31,.18) if "metal" in key else (.36,.48,.23)),dtype=np.float32)
+            strength=(.35+.5*mask) if burnt else (.12+.45*mask)
+            rgba[:,:,:3]=rgba[:,:,:3]*(1-strength[:,:,None])+tint[None,None,:]*strength[:,:,None]
+            if state in ("aged","ruined") and any(k in key for k in ("stone","roof","plaster")):
+                cracks=np.abs(np.sin(x*math.tau*9+np.sin(y*math.tau*7)*.8))<(.065 if state=="ruined" else .025)
+                rgba[cracks,:3]*=.25
+            im=bpy.data.images.new(state+"_"+key,width=w,height=h,alpha=False)
+            im.pixels.foreach_set(rgba.ravel());im.update();im.pack();node.image=im;generated.append(im)
+            if state=="burning" and any(k in key for k in ("wood","fabric","leaf","banner")):
+                bs.inputs["Emission Color" if "Emission Color" in bs.inputs else "Emission"].default_value=(.6,.08,.005,1)
+                if "Emission Strength" in bs.inputs:bs.inputs["Emission Strength"].default_value=.25
+        bpy.ops.export_scene.gltf(filepath=str((out/("state-"+state+".glb")).resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=85)
+        for mat,bs,node,base in originals:
+            node.image=base
+            bs.inputs["Emission Color" if "Emission Color" in bs.inputs else "Emission"].default_value=(0,0,0,1)
+        for im in generated:bpy.data.images.remove(im)
 import struct
 with (out/"material-review.glb").open("rb") as stream:
     header=stream.read(20)
