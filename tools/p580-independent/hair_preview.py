@@ -49,7 +49,7 @@ def preview_hair(head,cells,root):
         if c["group"]!="hair" or c.get("geometry_reference"): continue
         key=c["id"].split("_",1)[-1]
         key=next((k for k in specs if key==k or key.startswith(k+"_")),None)
-        if key is None: continue
+        if key is None or key=="roots": continue
         mask=cv2.imread(str(root/"mask_review"/c["id"]/"mask.png"),0)
         rgb=cv2.imread(c["processed_file"])
         if mask is None or rgb is None or not mask.any(): continue
@@ -57,7 +57,9 @@ def preview_hair(head,cells,root):
         if key not in ("ribbon","clasp"):
             skin=(hsv[:,:,0]<25)&(hsv[:,:,1]>35)&(hsv[:,:,2]>140)
             blue=(hsv[:,:,0]>85)&(hsv[:,:,0]<140)&(hsv[:,:,1]>45)
-            mask[skin|blue|(hsv[:,:,2]<65)]=0
+            mask[skin|blue|(hsv[:,:,2]<100)]=0
+            if key=="fringe":
+                mask[(hsv[:,:,2]<125)&(hsv[:,:,1]<65)]=0
         if key=="nape":
             mask[:int(mask.shape[0]*.55)]=0
             mask[int(mask.shape[0]*.83):]=0
@@ -101,7 +103,13 @@ def preview_hair(head,cells,root):
             for k in range(sides):
                 a=j*sides+k; b=j*sides+(k+1)%sides
                 faces.append((a,b,b+sides,a+sides))
-        faces.extend([tuple(reversed(range(sides))),tuple(range((rings-1)*sides,rings*sides))])
+        if key=="fringe":
+            def inside(i):
+                u,v=uv[i]; return clean[int(np.clip((1-v)*mask.shape[0],0,mask.shape[0]-1)),int(np.clip(u*mask.shape[1],0,mask.shape[1]-1))]>0
+            faces=[f for f in faces if all(inside(i) for i in f)]
+        else:
+            faces.extend([tuple(reversed(range(sides))),tuple(range((rings-1)*sides,rings*sides))])
+        if not faces: continue
         mesh=bpy.data.meshes.new("hair_"+key); mesh.from_pydata(verts,[],faces); mesh.update()
         obj=bpy.data.objects.new("hair_"+key,mesh); bpy.context.collection.objects.link(obj)
         layer=mesh.uv_layers.new()
@@ -138,7 +146,7 @@ def preview_hair(head,cells,root):
             vertices=[]; faces=[]; uv=[]
             rings=32; across=12
             for j,t in enumerate(np.linspace(0,1,rings)):
-                end_z=(.61+.045*np.sin(index*2.4)) if front else (.36+.12*abs(np.sin(theta))+.035*np.sin(index*2.4))
+                end_z=(.61+.045*np.sin(index*2.4)) if front else (.28+.15*abs(np.sin(theta))+.035*np.sin(index*2.4))
                 # Use measured outer support to extend locks where source coverage exceeds scalp.
                 if len(profiles)>=3 and j==0:
                     radial0=np.array([np.sin(theta),np.cos(theta),0.])
@@ -161,11 +169,13 @@ def preview_hair(head,cells,root):
                     radial=np.array([np.sin(angle),np.cos(angle),0.])
                     hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
                     base=np.array(hit) if hit is not None else center.copy()
-                    if t<.12:
-                        blend=min(1,t/.12)
-                        base=base*blend+np.array([mid[0],mid[1],hi[2]])*(1-blend)
+                    # Project crown vertices vertically onto the actual upper scalp.
+                    if t<.25:
+                        top_hit,_,_,_=tree.ray_cast(Vector((base[0],base[1],hi[2]+span[2])),Vector((0,0,-1)))
+                        if top_hit is not None: base[2]=max(base[2],top_hit.z+span[2]*.012)
                     relief=span[0]*(.018+.026*(1-u*u))*max(.35,1-.55*t)
-                    vertices.append(tuple(base+radial*relief+np.array([0,0,span[2]*.008])))
+                    lift=span[2]*(.018+.018*max(0,1-t*4))
+                    vertices.append(tuple(base+radial*relief+np.array([0,0,lift])))
                     uv.append((.32+.36*(u+1)*.5,.22+.56*(1-t)))
             for j in range(rings-1):
                 for k in range(across-1):
@@ -181,6 +191,10 @@ def preview_hair(head,cells,root):
             bpy.ops.object.select_all(action="DESELECT"); obj.select_set(True)
             bpy.ops.object.modifier_apply(modifier=solid.name)
             parts.append(obj)
+        # Remove redundant whole-region lofts from assembly; broad locks replace them.
+        for old in (rear,):
+            if old in parts:
+                parts.remove(old); old.hide_set(True); old.hide_render=True
         report["scalp_locks"]={"count":count,"placement_estimated":True,"method":"per-vertex scalp sampling"}
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
