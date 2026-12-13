@@ -8,7 +8,13 @@ def inspect(path):
         if kind!=b"JSON" or length>total-20:raise ValueError("Invalid JSON chunk")
         doc=json.loads(f.read(length))
     if not doc.get("meshes"):raise ValueError("No meshes")
-    return {"animations":[a.get("name",str(i)) for i,a in enumerate(doc.get("animations",[]))],"mesh_count":len(doc["meshes"]),"bytes":total}
+    triangles=0
+    for mesh in doc["meshes"]:
+        for prim in mesh.get("primitives",[]):
+            if prim.get("mode",4)==4:
+                idx=prim.get("indices",prim.get("attributes",{}).get("POSITION"))
+                if idx is not None:triangles+=doc["accessors"][idx]["count"]//3
+    return {"triangles":triangles,"texture_count":len(doc.get("textures",[])),"normal_map_count":sum("normalTexture" in m for m in doc.get("materials",[])),"animations":[a.get("name",str(i)) for i,a in enumerate(doc.get("animations",[]))],"mesh_count":len(doc["meshes"]),"bytes":total}
 def register(root):
     models=[];errors=[]
     for path in sorted(root.rglob("*.glb")):
