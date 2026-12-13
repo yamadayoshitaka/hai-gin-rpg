@@ -176,3 +176,5 @@ jobs:
 # Diagnose underside artifacts with horizontal references only
 
 # Restore vertical constraints and test regional spike filter
+
+# Run spline contour volumetric reconstruction
