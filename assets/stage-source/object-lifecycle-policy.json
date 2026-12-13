@@ -1,0 +1,96 @@
+{
+  "status": "design_contract",
+  "scope": "all stage objects",
+  "states": [
+    "intact",
+    "aged",
+    "damaged",
+    "destroyed"
+  ],
+  "conditionalStates": {
+    "combustible": [
+      "burning",
+      "charred"
+    ],
+    "metal": [
+      "corroded",
+      "deformed"
+    ],
+    "vegetation": [
+      "withered",
+      "cut",
+      "fallen"
+    ]
+  },
+  "materials": {
+    "wood": {
+      "hp": 100,
+      "damageMultipliers": {
+        "sword": 1,
+        "axe": 2,
+        "fire": 2,
+        "blunt": 0.8
+      },
+      "combustible": true
+    },
+    "stone": {
+      "hp": 300,
+      "damageMultipliers": {
+        "sword": 0.05,
+        "blunt": 1,
+        "earth": 1.5
+      }
+    },
+    "metal": {
+      "hp": 250,
+      "damageMultipliers": {
+        "sword": 0.15,
+        "blunt": 0.8,
+        "lightning": 1
+      }
+    },
+    "fabric": {
+      "hp": 30,
+      "damageMultipliers": {
+        "sword": 1.5,
+        "fire": 2
+      },
+      "combustible": true
+    },
+    "glass": {
+      "hp": 20,
+      "damageMultipliers": {
+        "sword": 1,
+        "blunt": 2
+      }
+    },
+    "vegetation": {
+      "hp": 80,
+      "damageMultipliers": {
+        "sword": 1,
+        "axe": 2,
+        "fire": 2
+      },
+      "combustible": true
+    }
+  },
+  "tree": {
+    "damageTarget": "trunk",
+    "onDestroyed": [
+      "stump",
+      "falling_trunk",
+      "fallen_trunk"
+    ],
+    "updateCollision": true
+  },
+  "required": [
+    "collision shape",
+    "material",
+    "hp",
+    "damage response",
+    "state transition",
+    "collision update",
+    "shared meshes and textures"
+  ],
+  "exceptions": "Indestructible objects require explicit gameplay justification; noncombustible materials do not burn by default."
+}
