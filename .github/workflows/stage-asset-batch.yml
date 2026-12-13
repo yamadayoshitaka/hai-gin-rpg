@@ -308,3 +308,5 @@ jobs:
 # Wider stair clearance and balanced interior lighting
 
 # Mobile texture payload and geometry optimization
+
+# Fix building unit initialization before room layout
