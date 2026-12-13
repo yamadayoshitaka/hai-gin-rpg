@@ -312,3 +312,5 @@ jobs:
 # Fix building unit initialization before room layout
 
 # Entry clearance, collision audit and animated door variants
+
+# Object lifecycle metadata and destruction preview animations
