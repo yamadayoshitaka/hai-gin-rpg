@@ -60,7 +60,9 @@ def run(head, components, cells, root, front):
                     co=np.array([tuple(v.co) for v in obj.data.vertices])+shift
                     key.data.foreach_set("co",co.astype(np.float32).ravel())
                 targets[name]=True
-    report["expressions"]={"generated":sorted(targets),"verified":False}
+    from motion import expression_clips
+    expression_clips({head.name:head},sorted(targets))
+    report["expressions"]={"generated":sorted(targets),"clips_registered":sorted(targets),"verified":False}
     from motion import hair_motion
     for obj in list(bpy.context.scene.objects):
         if obj.type!="MESH" or not obj.name.startswith("hair_") or obj.hide_get(): continue
