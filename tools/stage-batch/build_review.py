@@ -9,7 +9,7 @@ def main():
     subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
     def run(script,*args):
-        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=1200)
+        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=5400 if script=="castle_render.py" else 1200)
     jobs.sort(key=lambda j:j["kind"]!="castle_design")
     cache=a.output.parent/".stage-checkpoints"
     cache.mkdir(exist_ok=True)
@@ -27,7 +27,7 @@ def main():
         seen.add(id);out=a.output/id
         try:
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
-            key=hashlib.sha256((digest(common+assets)+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+            key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
             saved=cache/id/key
             if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file():
                 shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete"))
