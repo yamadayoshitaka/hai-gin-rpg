@@ -153,6 +153,21 @@ def fit_hidden(cells,facial):
         bpy.data.objects.remove(obj,do_unlink=True); obj=simplified
     else:
         bpy.data.objects.remove(simplified,do_unlink=True)
+    # Measure local facial recesses before texture projection.
+    from face_recess import apply as cut_recesses
+    local_views={}
+    for c,m,f in views:
+        name=c["direction"]
+        if name not in ("front","front_left","front_right") or name not in calibrated: continue
+        local_views[name]={**calibrated[name],"rgb":cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)}
+    backup=np.array([tuple(v.co) for v in obj.data.vertices],dtype=np.float32)
+    prior=evaluate([obj],calibrated)
+    recess_report=cut_recesses(obj,local_views)
+    after=evaluate([obj],calibrated)
+    if any(after[k]["iou"]<prior[k]["iou"]-.002 for k in prior):
+        obj.data.vertices.foreach_set("co",backup.ravel()); obj.data.update()
+        recess_report["status"]="rolled_back"
+    del local_views
     # Preserve geometry-only output even if texture generation fails.
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
     texture_report={"coverage":0,"status":"not_started"}
@@ -173,4 +188,4 @@ def fit_hidden(cells,facial):
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
-    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"reason":"Review-only geometry; independent validation pending"}
+    return {"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"face_recess":recess_report,"reason":"Review-only geometry; independent validation pending"}
