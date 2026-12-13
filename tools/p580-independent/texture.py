@@ -62,6 +62,17 @@ def bake(obj, views, size=4096, unlit=False):
             registration[name]=(pred[keep],delta[keep],scale)
     skin=np.median(np.asarray([c for c in color_samples if c is not None]),axis=0)/255
     offsets={v.get("name",""):np.clip(skin-np.asarray(c)/255,-.10,.10) for v,c in zip(views,color_samples) if c is not None}
+    # Sample local skin from the side originals; smooth only the mandibular underside.
+    import cv2
+    jaw_sources=[]
+    for v in views:
+        if v.get("name") not in ("left","right","front_left","front_right"): continue
+        m=(v["mask"]>0).astype(np.float32)
+        rgb=v["rgb"].astype(np.float32)/255
+        sigma=max(2.,np.linalg.norm(v["projection"][0,:3])*.008)
+        den=cv2.GaussianBlur(m,(0,0),sigma)
+        smooth_rgb=cv2.GaussianBlur(rgb*m[:,:,None],(0,0),sigma)/np.maximum(den[:,:,None],1e-6)
+        jaw_sources.append((v,smooth_rgb,den))
     # Neck cut and underside are skin, never a second projected face.
     zlo,zhi=coords[:,2].min(),coords[:,2].max()
     for tri in mesh.loop_triangles:
@@ -133,9 +144,23 @@ def bake(obj, views, size=4096, unlit=False):
         underside=np.clip((-smooth[:,2]-.25)/.5,0,1)
         neck=np.clip((zlo+.10*(zhi-zlo)-points[:,2])/max(.06*(zhi-zlo),1e-8),0,1)
         blend=np.maximum(underside,neck)
-        good=weights>0
+        local=np.zeros_like(sums); lw=np.zeros(len(points))
+        for v,rgb,den in jaw_sources:
+            p=v["projection"]; xyj=np.rint(points@p[:,:3].T+p[:,3]).astype(int)
+            jx,jy=xyj.T
+            ids=np.flatnonzero((jx>=0)&(jy>=0)&(jx<rgb.shape[1])&(jy<rgb.shape[0])&(blend>0))
+            ids=ids[den[jy[ids],jx[ids]]>.5]
+            wt=np.maximum(0,smooth[ids]@np.asarray(v["direction"]))+.05
+            local[ids]+=rgb[jy[ids],jx[ids]]*wt[:,None]; lw[ids]+=wt
+        jaw_color=np.tile(skin,(len(points),1))
+        has=lw>0
+        jaw_color[has]=local[has]/lw[has,None]
+        good=(weights>0)|(blend>.5)
+        base_color=np.tile(skin,(len(points),1))
+        has=weights>0
+        base_color[has]=sums[has]/weights[has,None]
         x,y=pixels[good].T
-        atlas[y,x,:3]=(sums[good]/weights[good,None])*(1-blend[good,None])+skin*blend[good,None]
+        atlas[y,x,:3]=base_color[good]*(1-blend[good,None])+jaw_color[good]*blend[good,None]
         atlas[y,x,3]=1
     coverage=float(np.count_nonzero(atlas[:,:,3])/max(total,1))
     # Extend valid texels into UV gutters without counting padding as source coverage.
