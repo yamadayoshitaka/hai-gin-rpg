@@ -73,11 +73,17 @@ jobs:
       - name: Render exported GLB comparison JPEG
         run: |
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/glb_review_jpg.py -- work/p580-output/joint_head_review/full_review.glb work/p580-originals
+      - name: Render hair assembly against original views
+        run: |
+          cp work/p580-output/provisional_hair/head_hair_review_only.glb work/p580-output/joint_head_review/hair_assy.glb
+          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/glb_review_jpg.py -- work/p580-output/joint_head_review/hair_assy.glb work/p580-originals hair
       - name: Upload comparison JPEG
         uses: actions/upload-artifact@v4
         with:
           name: p581-comparison-jpg
-          path: work/p580-output/joint_head_review/glb_comparison.jpg
+          path: |
+            work/p580-output/joint_head_review/glb_comparison.jpg
+            work/p580-output/joint_head_review/hair_comparison.jpg
           if-no-files-found: error
       - name: Upload P581 diagnostic evidence
         if: always()
@@ -110,13 +116,15 @@ jobs:
           if [ -s work/p580-output/joint_head_review/face_parts_review.glb ]; then cp work/p580-output/joint_head_review/face_parts_review.glb /tmp/p581-parts.glb; fi
           if [ -s work/p580-output/provisional_hair/hair_only.glb ]; then cp work/p580-output/provisional_hair/hair_only.glb /tmp/p581-hair.glb; fi
           if [ -s work/p580-output/provisional_hair/head_hair_review_only.glb ]; then cp work/p580-output/provisional_hair/head_hair_review_only.glb /tmp/p581-assy.glb; fi
+          cp work/p580-output/joint_head_review/hair_comparison.jpg /tmp/p581-hair-comparison.jpg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan p581-review-${GITHUB_RUN_ID}
           cp /tmp/p581-head.glb head_review.glb
           cp /tmp/p581-comparison.jpg glb_comparison.jpg
           cp /tmp/p581-bald.glb bald_review.glb
-          git add head_review.glb glb_comparison.jpg bald_review.glb
+          cp /tmp/p581-hair-comparison.jpg hair_comparison.jpg
+          git add head_review.glb glb_comparison.jpg bald_review.glb hair_comparison.jpg
           if [ -s /tmp/p581-parts.glb ]; then cp /tmp/p581-parts.glb face_parts_review.glb; git add face_parts_review.glb; fi
           if [ -s /tmp/p581-hair.glb ]; then cp /tmp/p581-hair.glb hair_only.glb; git add hair_only.glb; fi
           if [ -s /tmp/p581-assy.glb ]; then cp /tmp/p581-assy.glb head_hair_assy.glb; git add head_hair_assy.glb; fi
