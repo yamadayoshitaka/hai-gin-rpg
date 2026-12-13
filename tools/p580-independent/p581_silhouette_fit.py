@@ -91,6 +91,8 @@ def fit_hidden(cells,facial):
         calibrated[c["direction"]]={"mask":m.astype(np.uint8)*255,"projection":p,"direction":d}
     out=Path(cells[0]["processed_file"]).parent/"joint_head_review"
     out.mkdir(exist_ok=True)
+    # Oblique underside and overhead illustrations are not orthographic geometry inputs.
+    excluded_views={k:calibrated.pop(k) for k in ("bottom","top") if k in calibrated}
     bounds=measured_bounds(list(calibrated.values()))
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
