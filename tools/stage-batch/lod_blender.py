@@ -1,0 +1,17 @@
+import bpy,sys,json
+from pathlib import Path
+src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
+bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
+rows=[]
+for o in bpy.context.scene.objects:
+    if o.type!="MESH" or o.data.shape_keys or o.animation_data or o.get("guard_section"):continue
+    o.data.calc_loop_triangles()
+    before=len(o.data.loop_triangles)
+    if before<400:continue
+    bpy.context.view_layer.objects.active=o
+    m=o.modifiers.new("Distant LOD","DECIMATE");m.ratio=.45
+    bpy.ops.object.modifier_apply(modifier=m.name)
+    o.data.calc_loop_triangles()
+    rows.append({"mesh":o.name,"before":before,"after":len(o.data.loop_triangles)})
+bpy.ops.export_scene.gltf(filepath=str((out/"lod-1.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=85)
+(out/"lod-audit.json").write_text(json.dumps(rows,indent=2))
