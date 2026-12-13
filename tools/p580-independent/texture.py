@@ -62,6 +62,8 @@ def bake(obj, views, size=4096, unlit=False):
             registration[name]=(pred[keep],delta[keep],scale)
     skin=np.median(np.asarray([c for c in color_samples if c is not None]),axis=0)/255
     offsets={v.get("name",""):np.clip(skin-np.asarray(c)/255,-.10,.10) for v,c in zip(views,color_samples) if c is not None}
+    # Neck cut and underside are skin, never a second projected face.
+    zlo,zhi=coords[:,2].min(),coords[:,2].max()
     for tri in mesh.loop_triangles:
         xy=np.array([tuple(uv[i].uv) for i in tri.loops])*size-.5
         lo=np.maximum(np.floor(xy.min(axis=0)).astype(int),0)
@@ -128,9 +130,12 @@ def bake(obj, views, size=4096, unlit=False):
                     continue
                 sums[i]+=np.clip(rgb[y[i],x[i],:3]/255+offsets.get(name,0)*(1-protected[i]),0,1)*weight[i]
                 weights[i]+=weight[i]
+        underside=np.clip((-smooth[:,2]-.25)/.5,0,1)
+        neck=np.clip((zlo+.10*(zhi-zlo)-points[:,2])/max(.06*(zhi-zlo),1e-8),0,1)
+        blend=np.maximum(underside,neck)
         good=weights>0
         x,y=pixels[good].T
-        atlas[y,x,:3]=sums[good]/weights[good,None]
+        atlas[y,x,:3]=(sums[good]/weights[good,None])*(1-blend[good,None])+skin*blend[good,None]
         atlas[y,x,3]=1
     coverage=float(np.count_nonzero(atlas[:,:,3])/max(total,1))
     # Extend valid texels into UV gutters without counting padding as source coverage.
