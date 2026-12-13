@@ -28,6 +28,7 @@ def bake(obj, views, size=4096, unlit=False):
     tree=BVHTree.FromPolygons([Vector(v) for v in coords],[tuple(p.vertices) for p in mesh.polygons])
     atlas=np.zeros((size,size,4),np.float32)
     total=0
+    occupied=np.zeros((size,size),np.uint8)
     # Compare colors only at shared visible surface samples, never whole-image averages.
     color_samples=[]
     for view in views:
@@ -51,6 +52,7 @@ def bake(obj, views, size=4096, unlit=False):
         if not len(pixels):
             continue
         total+=len(pixels)
+        occupied[pixels[:,1],pixels[:,0]]=1
         vertices=coords[list(tri.vertices)]
         points=vertices[0]+ab@(vertices[1:]-vertices[0])
         normal=np.cross(vertices[1]-vertices[0],vertices[2]-vertices[0])
@@ -62,7 +64,7 @@ def bake(obj, views, size=4096, unlit=False):
         for view in views:
             direction=np.asarray(view["direction"],dtype=float)
             direction/=np.linalg.norm(direction)
-            weight=max(0,float(normal@direction))**4
+            weight=max(0,float(normal@direction))**12
             if weight<1e-5:
                 continue
             projection=np.asarray(view["projection"])
@@ -85,6 +87,13 @@ def bake(obj, views, size=4096, unlit=False):
     coverage=float(np.count_nonzero(atlas[:,:,3])/max(total,1))
     # Extend valid texels into UV gutters without counting padding as source coverage.
     import cv2
+    valid=(atlas[:,:,3]>0).astype(np.uint8)
+    missing=(occupied>0)&(valid==0)
+    if missing.any() and valid.any():
+        from scipy.ndimage import distance_transform_edt
+        indices=distance_transform_edt(valid==0,return_distances=False,return_indices=True)
+        atlas[missing,:3]=atlas[indices[0][missing],indices[1][missing],:3]
+        atlas[missing,3]=1
     valid=(atlas[:,:,3]>0).astype(np.uint8)
     padded=valid.copy()
     kernel=np.ones((3,3),np.uint8)
@@ -121,5 +130,5 @@ def bake(obj, views, size=4096, unlit=False):
         links.new(tex.outputs["Color"],shader.inputs["Base Color"])
     obj.data.materials.clear()
     obj.data.materials.append(material)
-    return {"coverage":coverage,"atlas_size":size,"unlit":unlit,"gutter_pixels":8,"color_seam_verified":False,"source_color_medians":color_samples,
+    return {"coverage":coverage,"filled_missing_texels":int(missing.sum()),"atlas_size":size,"unlit":unlit,"gutter_pixels":8,"color_seam_verified":False,"source_color_medians":color_samples,
             "releaseApproved":False}
