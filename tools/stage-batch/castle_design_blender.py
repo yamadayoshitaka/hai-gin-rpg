@@ -160,7 +160,42 @@ for y in (4,29):
     beam("stone_atrium_rail",(12,y,6),(36,y,6),.18,groups[5])
     for x in range(12,37):cube("stone_atrium_baluster",(x,y,5.5),(.14,.14,1),groups[5])
 
+# Protect every stair opening, leaving only the arrival landing open.
+for t in s["stairs"]:
+    x,y,w,d=t["rect"];z=t["to"];gg=groups[z]
+    segments=[((x,y),(x,y+d)),((x+w,y),(x+w,y+d)),((x,y),(x+w,y)),((x,y+d),(x+w/2-1.5,y+d)),((x+w/2+1.5,y+d),(x+w,y+d))]
+    for (ax,ay),(bx,by) in segments:
+        beam("stone_opening_guard",(ax,ay,z+1.1),(bx,by,z+1.1),.14,gg)
+        n=max(1,math.ceil(math.hypot(bx-ax,by-ay)/.65))
+        for i in range(n+1):
+            u=i/n;cube("stone_opening_baluster",(ax+(bx-ax)*u,ay+(by-ay)*u,z+.55),(.13,.13,1.1),gg)
+    cube("stone_stair_arrival_landing",(x+w/2,y+d-.75,z-.15),(3,1.5,.3),gg)
+# Decorative floor borders and entrance gate.
+for xx in (20.8,27.2):
+    cube("stone_hall_floor_border",(xx,16,.035),(.22,23,.035),groups[0])
+for side in (-1,1):
+    for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
+    for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
+# Room lighting fixtures, with bounded light intensity.
+for f in s["floors"]:
+    z=f["z"]
+    for room in f["rooms"]:
+        x,y,w,d=room["rect"]
+        for yy in (y+2,y+d-2):
+            xx=x+w-.5
+            cube("metal_wall_lantern",(xx,yy,z+2.2),(.24,.24,.5),groups[z])
+            lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=65;lamp.color=(1,.75,.45);lamp.shadow_soft_size=.35
+            ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.3,yy,z+2.2);ob.parent=groups[z]
+# Explicit material lifecycle metadata for castle meshes.
+for ob in bpy.context.scene.objects:
+    if ob.type!="MESH":continue
+    mat=ob.name.split("_")[0]
+    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30}.get(mat,100)
+    ob["combustible"]=mat in ("wood","fabric","wax")
+    ob["collision_shape"]="mesh"
+    ob["lifecycle_states"]="intact,aged,damaged,destroyed"+(",burning,charred" if ob["combustible"] else "")
+
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB")
+bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True)
 (out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","tower access and room navigation not validated","navigation and detailed furniture not validated"]}))
