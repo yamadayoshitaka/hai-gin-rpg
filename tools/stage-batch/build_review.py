@@ -17,7 +17,10 @@ def main():
         try:
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
             source=(a.jobs.parent/job["source"]).resolve()
-            kind=job["kind"];run(GENERATORS[kind],source,out)
+            kind=job["kind"]
+            if kind=="castle_design":
+                subprocess.run([sys.executable,str(HERE/"castle_source.py"),str(HERE.parent.parent/"assets/stage-source/sheets/castle-grand-hall-originals.zip"),str(a.output/"castle-source")],check=True)
+            run(GENERATORS[kind],source,out)
             run("geometry_detail.py",out/(kind+"-review.blend"))
             run("material_review.py",out/(kind+"-review.blend"),out/"materials")
             if kind=="castle_design":
