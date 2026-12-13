@@ -15,6 +15,7 @@ def calibrate(name, origin_px, pixels_per_unit):
     right/=np.linalg.norm(right)
     up=np.cross(d,right)
     matrix=np.column_stack((np.stack((right,-up))*pixels_per_unit,np.asarray(origin_px,dtype=float)))
+    validate_projection(matrix,d)
     return matrix,d
 
 def prepare_views(cells):
@@ -59,3 +60,16 @@ def propose(objects,views,report,iteration):
                 delta*=min(.25,.0005/length)
                 v.co=inv@Vector(p+delta)
         obj.data.update()
+
+
+def validate_projection(p,d):
+    p=np.asarray(p); d=np.asarray(d)
+    a,b=p[:,:3]
+    scale=np.linalg.norm(a)
+    if not np.isfinite(p).all() or scale<=0 or abs(np.linalg.norm(b)/scale-1)>1e-6:
+        raise ValueError("Invalid projection scale")
+    if abs(a@d)/scale>1e-6 or abs(b@d)/scale>1e-6 or abs(a@b)/scale**2>1e-6:
+        raise ValueError("Invalid projection axes")
+    if abs(d[2])<.99 and b[2]>=0:
+        raise ValueError("Image vertical axis inverted")
+    return True
