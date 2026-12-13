@@ -5,7 +5,7 @@ src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT"
+scene.render.engine=("BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE")
 scene.render.resolution_x=4096
 scene.render.resolution_y=4096
 scene.render.resolution_percentage=100
