@@ -76,6 +76,12 @@ for o in bpy.context.scene.objects:
             nt=n.new("ShaderNodeTexImage");nt.image=normal_image;nt.extension="REPEAT"
             nm=n.new("ShaderNodeNormalMap");nm.inputs["Strength"].default_value=.65
             links.new(uv.outputs["UV"],nt.inputs["Vector"]);links.new(nt.outputs["Color"],nm.inputs["Color"]);links.new(nm.outputs["Normal"],bs.inputs["Normal"])
+            rough_pixels=np.ones((h,w,4),dtype=np.float32)
+            rough_pixels[:,:,:3]=np.clip(rough+(lum-.5)*.35,.12,1)[:,:,None]
+            ri=bpy.data.images.new("roughness_"+key,width=w,height=h,alpha=False)
+            ri.colorspace_settings.name="Non-Color";ri.pixels.foreach_set(rough_pixels.ravel());ri.update();ri.pack()
+            rt=n.new("ShaderNodeTexImage");rt.image=ri;rt.extension="REPEAT"
+            links.new(uv.outputs["UV"],rt.inputs["Vector"]);links.new(rt.outputs["Color"],bs.inputs["Roughness"])
         o.data.materials.clear()
         o.data.materials.append(mat)
     # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
@@ -119,6 +125,8 @@ with (out/"material-review.glb").open("rb") as stream:
     header=stream.read(20)
     length,kind=struct.unpack_from("<II",header,12)
     doc=json.loads(stream.read(length))
+if not any(m.get("normalTexture") for m in doc.get("materials",[])):
+    raise RuntimeError("GLB missing baked normal maps")
 if not doc.get("images") or not doc.get("textures"):
     raise RuntimeError("GLB missing embedded textures")
 for material in doc.get("materials",[]):
