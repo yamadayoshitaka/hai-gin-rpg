@@ -109,6 +109,7 @@ jobs:
           cp work/p580-output/joint_head_review/head_review.glb /tmp/p581-bald.glb
           if [ -s work/p580-output/joint_head_review/face_parts_review.glb ]; then cp work/p580-output/joint_head_review/face_parts_review.glb /tmp/p581-parts.glb; fi
           if [ -s work/p580-output/provisional_hair/hair_only.glb ]; then cp work/p580-output/provisional_hair/hair_only.glb /tmp/p581-hair.glb; fi
+          if [ -s work/p580-output/provisional_hair/head_hair_review_only.glb ]; then cp work/p580-output/provisional_hair/head_hair_review_only.glb /tmp/p581-assy.glb; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan p581-review-${GITHUB_RUN_ID}
@@ -118,6 +119,7 @@ jobs:
           git add head_review.glb glb_comparison.jpg bald_review.glb
           if [ -s /tmp/p581-parts.glb ]; then cp /tmp/p581-parts.glb face_parts_review.glb; git add face_parts_review.glb; fi
           if [ -s /tmp/p581-hair.glb ]; then cp /tmp/p581-hair.glb hair_only.glb; git add hair_only.glb; fi
+          if [ -s /tmp/p581-assy.glb ]; then cp /tmp/p581-assy.glb head_hair_assy.glb; git add head_hair_assy.glb; fi
           git commit -m "Standalone review model"
           git push origin HEAD
           echo "[Standalone GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
