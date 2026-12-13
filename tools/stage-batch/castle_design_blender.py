@@ -222,6 +222,13 @@ for j in range(8):
         cx=24-4.5+j*1.3;cy=10+side*2
         for dx in (-.24,.24):
             for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,10.2),(.08,.08,.4),groups[10])
+# Associate guard rails and posts into local destruction bays.
+guards=[o for o in bpy.context.scene.objects if o.type=="MESH" and any(k in o.name for k in ("guard","baluster","handrail","atrium_rail"))]
+for o in guards:
+    if o.get("guard_section"):continue
+    p=o.location
+    o["guard_section"]="guard_%s_%d_%d_%d"%(o.parent.name if o.parent else "root",round(p.x/1.2),round(p.y/1.2),round(p.z/1.5))
+    o["break_removes_collision"]=True
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
