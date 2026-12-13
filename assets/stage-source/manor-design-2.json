@@ -1,0 +1,56 @@
+{
+  "family": "manor",
+  "exterior": "stone",
+  "interior": "grand_hall",
+  "footprint": [
+    20,
+    19
+  ],
+  "cell_size": 1,
+  "wall_thickness": 0.3,
+  "floors": [
+    {
+      "level": 0,
+      "elevation": 0,
+      "height": 4,
+      "rooms": [
+        {
+          "id": "main",
+          "rect": [
+            0,
+            0,
+            20,
+            19
+          ]
+        }
+      ],
+      "exterior_openings": [
+        {
+          "side": "south",
+          "offset": 2,
+          "width": 2,
+          "height": 2.5
+        }
+      ],
+      "interior_boundary_openings": [
+        {
+          "side": "south",
+          "offset": 2,
+          "width": 2,
+          "height": 2.5
+        }
+      ]
+    }
+  ],
+  "id": "manor-design-2",
+  "name": "商人邸宅",
+  "roofPitch": 0.38,
+  "windowSpacing": 4,
+  "entryOffset": 2,
+  "roomDepthWeights": [
+    2,
+    1,
+    2
+  ],
+  "status": "design_candidate"
+}
