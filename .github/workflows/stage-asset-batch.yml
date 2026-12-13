@@ -363,3 +363,5 @@ jobs:
 # Baked lifecycle GLBs, roughness maps and guard geometry corrections
 
 # Publish baked state variants and report payload size
+
+# Archival 4K lifecycle texture generation and model metrics
