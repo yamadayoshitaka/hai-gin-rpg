@@ -98,5 +98,30 @@
     "id": "tile-junction",
     "kind": "terrain",
     "source": "tile-junction.json"
+  },
+  {
+    "id": "tile-slope",
+    "kind": "terrain",
+    "source": "tile-slope.json"
+  },
+  {
+    "id": "tile-hill",
+    "kind": "terrain",
+    "source": "tile-hill.json"
+  },
+  {
+    "id": "tile-river",
+    "kind": "terrain",
+    "source": "tile-river.json"
+  },
+  {
+    "id": "tile-riverbank",
+    "kind": "terrain",
+    "source": "tile-riverbank.json"
+  },
+  {
+    "id": "tile-cliff",
+    "kind": "terrain",
+    "source": "tile-cliff.json"
   }
 ]
