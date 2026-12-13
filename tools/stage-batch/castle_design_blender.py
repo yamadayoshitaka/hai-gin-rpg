@@ -53,7 +53,9 @@ for f in s["floors"]:
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["from"];rise=t["to"]-z;n=math.ceil(rise/.17);run=d-3
     for i in range(n):
-        cube("stone_stair_step",(x+w/2,y+1.5+(i+.5)*run/n,z+(i+1)*rise/n-.09),(3,run/n,.18),groups[z])
+        top=(i+1)*rise/n
+        cube("stone_stair_step",(x+w/2,y+1.5+(i+.5)*run/n,z+top/2),(3,run/n+.002,top),groups[z])
+    cube("stone_stair_departure_landing",(x+w/2,y+.75,z-.1),(3,1.5,.2),groups[z])
     for xx in (x+w/2-1.45,x+w/2+1.45):
         for i in range(0,n,3):cube("stone_baluster",(xx,y+1.5+(i+.5)*run/n,z+(i+1)*rise/n+.45),(.14,.14,.9),groups[z])
 g=groups[0]
