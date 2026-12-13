@@ -346,6 +346,45 @@ def fit_hidden(cells,facial):
             bpy.data.objects.remove(obj,do_unlink=True); obj=candidate
             for poly in obj.data.polygons: poly.use_smooth=True
         else: bpy.data.objects.remove(candidate,do_unlink=True)
+    # Final source-driven mandibular contour correction, independent of global IoU.
+    from scipy.ndimage import median_filter, gaussian_filter1d
+    mesh=obj.data
+    xyz=np.array([tuple(v.co) for v in mesh.vertices],dtype=np.float64)
+    original=xyz.copy()
+    low=xyz.min(0); height=np.ptp(xyz[:,2])
+    jaw_diagnostics={}
+    for name in ("left","right"):
+        if name not in calibrated: continue
+        v=calibrated[name]; p=v["projection"]; m=v["raw_mask"]>0
+        scale=np.linalg.norm(p[0,:3])
+        # Lower silhouette of the original, not the current defective mesh.
+        cols=np.flatnonzero(m.any(axis=0))
+        envelope=np.array([np.flatnonzero(m[:,i])[-1] for i in cols],float)
+        envelope=gaussian_filter1d(median_filter(envelope,size=max(3,int(scale*.006)|1)),max(1,scale*.0015))
+        uv=xyz@p[:,:3].T+p[:,3]
+        target=np.interp(uv[:,0],cols,envelope)
+        z=(xyz[:,2]-low[2])/height
+        valid=(uv[:,0]>=cols[0])&(uv[:,0]<=cols[-1])&(z>.07)&(z<.40)
+        excess=np.maximum(uv[:,1]-target,0)/scale
+        xyz[valid,2]+=excess[valid]
+        jaw_diagnostics[name]={"before_max_excess_m":float(excess[valid].max(initial=0))}
+    mesh.vertices.foreach_set("co",xyz.astype(np.float32).ravel()); mesh.update()
+    for name,d in jaw_diagnostics.items():
+        v=calibrated[name]; p=v["projection"]; m=v["raw_mask"]>0
+        ratio=min(1.,1024/max(m.shape))
+        ref=cv2.resize(m.astype(np.uint8),(round(m.shape[1]*ratio),round(m.shape[0]*ratio)),interpolation=cv2.INTER_NEAREST)>0
+        pred=project([obj],p*ratio,ref.shape)>0
+        yy=np.arange(ref.shape[0])[:,None]
+        z=(yy/ratio-p[1,3])/p[1,2]
+        roi=(z>low[2]+.07*height)&(z<low[2]+.40*height)
+        diff=np.full((*ref.shape,3),235,np.uint8)
+        diff[ref&pred]=[170,170,170]; diff[ref&~pred]=[255,80,40]; diff[pred&~ref]=[40,40,255]
+        rows=np.flatnonzero(roi[:,0])
+        if len(rows): cv2.imwrite(str(out/("jaw_"+name+"_difference.jpg")),diff[rows[0]:rows[-1]+1])
+        d["missing_pixels"]=int(np.count_nonzero(ref&~pred&roi))
+        d["excess_pixels"]=int(np.count_nonzero(pred&~ref&roi))
+    jaw_report["final_source_contour"]=jaw_diagnostics
+    jaw_report["verified"]=False
     for v in calibrated.values():
         v["mask"]=v.pop("raw_mask")
     import json
