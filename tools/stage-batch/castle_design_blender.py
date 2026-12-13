@@ -45,7 +45,55 @@ cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
 cube("wood_throne_seat",(24,27,.95),(1.4,1.2,.35),g)
 cube("wood_throne_back",(24,27.5,1.85),(1.4,.25,2),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
+# Castle-specific exterior and hall assemblies.
+def cylinder(name,c,r,depth,g,vertices=24):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=r,depth=depth,location=c)
+    o=bpy.context.object;o.name=name;o.parent=g;return o
+def beam(name,a,b,width,g):
+    from mathutils import Vector
+    a,b=Vector(a),Vector(b);v=b-a
+    o=cube(name,(a+b)/2,(width,width,v.length),g)
+    o.rotation_mode="QUATERNION";o.rotation_quaternion=v.to_track_quat("Z","Y");return o
+roof=bpy.data.objects.new("floor_3",None);bpy.context.collection.objects.link(roof)
+cube("stone_roof_deck",(W/2,D/2,14.2),(W,D,.4),roof)
+for x in (0,W):
+    for y in (0,D):
+        cylinder("stone_round_tower",(x,y,9),3.2,18,roof)
+        cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
+        for i in range(12):
+            a=i*math.tau/12
+            cube("stone_tower_merlon",(x+3.15*math.cos(a),y+3.15*math.sin(a),18.5),(.8,.8,1.2),roof)
+for x in range(1,int(W),2):
+    for y in (.25,D-.25):cube("stone_roof_merlon",(x,y,15),(.9,.65,1.2),roof)
+for y in range(1,int(D),2):
+    for x in (.25,W-.25):cube("stone_roof_merlon",(x,y,15),(.65,.9,1.2),roof)
+# Grand hall arches and column capitals.
+for y in (7,13,19,25):
+    for x in (12.5,35.5):
+        cylinder("stone_column_capital",(x,y,8.7),.75,.45,g)
+        cylinder("stone_column_base",(x,y,.25),.75,.5,g)
+    for i in range(24):
+        a=math.pi*i/24;b=math.pi*(i+1)/24
+        beam("stone_grand_arch",(24+11.5*math.cos(a),y,6+3.6*math.sin(a)),(24+11.5*math.cos(b),y,6+3.6*math.sin(b)),.42,g)
+for y in (10,19):
+    beam("metal_chandelier_chain",(24,y,9.8),(24,y,7),.08,g)
+    for i in range(12):
+        a=i*math.tau/12;b=(i+1)*math.tau/12
+        beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,g)
+        cylinder("wax_candle",(24+1.5*math.cos(a),y+1.5*math.sin(a),7.25),.065,.4,g,12)
+for x in (14,34):
+    cube("fabric_royal_banner",(x,28.8,5.8),(1.8,.06,4),g)
+    beam("metal_banner_rod",(x-1.1,28.8,7.9),(x+1.1,28.8,7.9),.1,g)
+for x in (22,26):
+    for y in (26,28.5):cylinder("wood_canopy_post",(x,y,2.1),.12,4.2,g)
+cube("fabric_throne_canopy",(24,27.25,4.2),(4.4,3,.15),g)
+# Handrails follow each stair flight.
+for t in s["stairs"]:
+    x,y,w,d=t["rect"];z=t["from"];rise=t["to"]-z
+    for xx in (x+w/2-1.45,x+w/2+1.45):
+        beam("stone_stair_handrail",(xx,y+1.5,z+.95),(xx,y+d-1.5,z+rise+.95),.15,groups[z])
+
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB")
-(out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","no roof or exterior towers yet","navigation and detailed furniture not validated"]}))
+(out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","roof access and tower interiors not implemented","navigation and detailed furniture not validated"]}))
