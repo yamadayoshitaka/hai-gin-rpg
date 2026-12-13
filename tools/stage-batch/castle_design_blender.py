@@ -80,8 +80,14 @@ for x in (0,W):
     for y in (0,D):
         for k in range(32):
             a=k*math.tau/32;bb=(k+1)*math.tau/32
-            o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),9),(.68,.45,18),roof)
-            o.rotation_euler.z=a+math.pi/2
+            inward=math.atan2(D/2-y,W/2-x)
+            delta=abs(math.atan2(math.sin(a-inward),math.cos(a-inward)))
+            for base,height in ((0,5),(5,5),(10,4),(14,4)):
+                opening=delta<.36 and base<14
+                low=base+(2.5 if opening else 0)
+                top=base+height
+                o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
+                o.rotation_euler.z=a+math.pi/2
         cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
         bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,22))
         spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
