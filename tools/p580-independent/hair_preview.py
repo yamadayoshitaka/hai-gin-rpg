@@ -128,17 +128,34 @@ def preview_hair(head,cells,root):
     rear=next((o for o in parts if o.name=="hair_rear_base"),None)
     fringe=next((o for o in parts if o.name=="hair_fringe"),None)
     if rear is not None:
-        for index,theta in enumerate(np.linspace(-np.pi,np.pi,48,endpoint=False)):
+        # Estimate lock density from isolated source aspect ratios and scalp circumference.
+        widths=[v["width"] for k,v in report.items() if k in ("side_left","side_right","fringe","rear_base") and v["width"]>0]
+        typical=float(np.median(widths)) if widths else span[0]*.2
+        count=int(np.clip(np.ceil(np.pi*np.mean(span[:2])/max(typical*.32,span[0]*.045)),16,80))
+        for index,theta in enumerate(np.linspace(-np.pi,np.pi,count,endpoint=False)):
             front=np.cos(theta)<-.45
             source=fringe if front and fringe is not None else rear
             vertices=[]; faces=[]; uv=[]
             rings=32; across=12
             for j,t in enumerate(np.linspace(0,1,rings)):
                 end_z=(.61+.045*np.sin(index*2.4)) if front else (.36+.12*abs(np.sin(theta))+.035*np.sin(index*2.4))
+                # Use measured outer support to extend locks where source coverage exceeds scalp.
+                if len(profiles)>=3 and j==0:
+                    radial0=np.array([np.sin(theta),np.cos(theta),0.])
+                    tangent0=np.array([radial0[1],-radial0[0],0.])
+                    candidates=[]
+                    for f in np.linspace(.28,.70,22):
+                        zz=lo[2]+span[2]*f
+                        cc=mid.copy(); cc[2]=zz
+                        hh,_,_,_=tree.ray_cast(Vector(cc+radial0*max(span)*2),Vector(-radial0))
+                        _,outer=measured_section(zz,radial0,tangent0)
+                        if hh is not None and outer-float((np.array(hh)-mid)@radial0)>span[0]*.035: candidates.append(f)
+                    measured_end=min(candidates) if candidates else end_z
+                if len(profiles)>=3: end_z=float(np.clip(measured_end,end_z-.15,end_z+.12))
                 z=lo[2]+span[2]*(1.0+(end_z-1.0)*t)
                 center=mid.copy(); center[2]=z
                 sweep=.20*np.sin(np.pi*t)*np.sign(np.sin(theta))
-                half=.115*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
+                half=(np.pi/count*1.75)*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
                 for k,u in enumerate(np.linspace(-1,1,across)):
                     angle=theta+sweep+half*u
                     radial=np.array([np.sin(angle),np.cos(angle),0.])
@@ -164,7 +181,7 @@ def preview_hair(head,cells,root):
             bpy.ops.object.select_all(action="DESELECT"); obj.select_set(True)
             bpy.ops.object.modifier_apply(modifier=solid.name)
             parts.append(obj)
-        report["scalp_locks"]={"count":48,"placement_estimated":True,"method":"per-vertex scalp sampling"}
+        report["scalp_locks"]={"count":count,"placement_estimated":True,"method":"per-vertex scalp sampling"}
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
