@@ -18,3 +18,15 @@ for a in rows:
         if all(min(a["hi"][i],b["hi"][i])-max(a["lo"][i],b["lo"][i])>.03 for i in (0,1)):
             a["supports"].append(b["id"])
 (out/"support-graph.json").write_text(json.dumps({"method":"bounding-box contact candidates","objects":rows},indent=2))
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from castle_damage import DamageWorld
+policy=json.loads((Path(__file__).resolve().parents[2]/"assets/stage-source/object-lifecycle-policy.json").read_text())
+materials=policy["materials"]
+# Export reproducible collapse scenarios using the actual mesh identifiers.
+scenarios=[]
+for target in [o for o in rows if "column" in o["id"] or "wall" in o["id"]][:24]:
+    world=DamageWorld(rows,materials)
+    events=world.damage(target["id"],1000000,"blunt")
+    scenarios.append({"target":target["id"],"events":events})
+(out/"collapse-audit.json").write_text(json.dumps({"scenarios":scenarios,"physics_verified":False},indent=2))
