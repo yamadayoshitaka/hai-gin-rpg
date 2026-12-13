@@ -15,11 +15,6 @@
     "source": "house-review.json"
   },
   {
-    "id": "castle-review",
-    "kind": "building",
-    "source": "castle-review.json"
-  },
-  {
     "id": "inn-review",
     "kind": "building",
     "source": "inn-review.json"
@@ -140,11 +135,6 @@
     "source": "inn-variant-large.json"
   },
   {
-    "id": "castle-variant-large",
-    "kind": "building",
-    "source": "castle-variant-large.json"
-  },
-  {
     "id": "weapon_shop-variant-large",
     "kind": "building",
     "source": "weapon_shop-variant-large.json"
@@ -198,21 +188,6 @@
     "id": "inn-design-3",
     "kind": "building",
     "source": "inn-design-3.json"
-  },
-  {
-    "id": "castle-design-1",
-    "kind": "building",
-    "source": "castle-design-1.json"
-  },
-  {
-    "id": "castle-design-2",
-    "kind": "building",
-    "source": "castle-design-2.json"
-  },
-  {
-    "id": "castle-design-3",
-    "kind": "building",
-    "source": "castle-design-3.json"
   },
   {
     "id": "church-design-1",
