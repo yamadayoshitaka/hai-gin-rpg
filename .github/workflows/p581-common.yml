@@ -82,6 +82,8 @@ jobs:
             work/p580-output/mask_review/**/*.jpg
             work/p580-output/calibration_review/
             work/p580-output/joint_head_review/
+            work/p580-output/provisional_hair/audit.json
+            work/p580-output/provisional_hair/hair_detail_measurements.json
           if-no-files-found: warn
       - name: Upload standalone GLB
         uses: actions/upload-artifact@v4
@@ -104,6 +106,7 @@ jobs:
           echo "[Standalone GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
       - name: Report review quality separately from execution
         run: |
+          set -o pipefail
           python -c 'import json; a=json.load(open("work/p580-output/audit.json")); assert not a.get("error"), a.get("error"); print("RELEASE APPROVED" if a.get("releaseApproved") is True else "REVIEW ONLY - RELEASE BLOCKED")' | tee -a "$GITHUB_STEP_SUMMARY"
           test -s work/p580-output/joint_head_review/full_review.glb
 
@@ -120,3 +123,5 @@ jobs:
 # Run smoothed textured head review.
 
 # Run dense source color fallback.
+
+# Run corrected base-color export and scalp-relative hair reconstruction.
