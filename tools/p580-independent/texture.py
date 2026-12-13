@@ -36,6 +36,30 @@ def bake(obj, views, size=4096, unlit=False):
         rgb=view["rgb"]; mask=view["mask"]>0
         sample=rgb[::16,::16][mask[::16,::16]]
         color_samples.append(np.median(sample,axis=0).tolist() if len(sample) else None)
+    # Register sensitive facial regions to the neutral front image's actual surface hits.
+    from recognition import detect_views, REGIONS
+    facial={v["name"]:v for v in views if v.get("name") in ("front","front_left","front_right")}
+    detected,failures=detect_views(facial)
+    anchors=[]
+    if "front" in detected:
+        f=detected["front"]; p=f["projection"]; d=np.asarray(facial["front"]["direction"])
+        inv=np.linalg.pinv(p[:,:3])
+        for region,ids in REGIONS.items():
+            for idx in ids:
+                q=inv@(f["points"][idx]-p[:,3])
+                hit=tree.ray_cast(Vector(q+d*2),Vector(-d))[0]
+                if hit is not None: anchors.append((idx,np.array(hit),region))
+    registration={}
+    for name,det in detected.items():
+        if name=="front" or len(anchors)<6: continue
+        p=det["projection"]; xyz=np.array([a[1] for a in anchors])
+        pred=xyz@p[:,:3].T+p[:,3]
+        target=det["points"][[a[0] for a in anchors]]
+        delta=target-pred
+        scale=np.linalg.norm(p[0,:3])
+        keep=np.linalg.norm(delta,axis=1)<scale*.025
+        if keep.sum()>=6:
+            registration[name]=(pred[keep],delta[keep],scale)
     for tri in mesh.loop_triangles:
         xy=np.array([tuple(uv[i].uv) for i in tri.loops])*size-.5
         lo=np.maximum(np.floor(xy.min(axis=0)).astype(int),0)
@@ -65,6 +89,11 @@ def bake(obj, views, size=4096, unlit=False):
         smooth=ns[0]+ab@(ns[1:]-ns[0])
         smooth/=np.maximum(np.linalg.norm(smooth,axis=1)[:,None],1e-9)
         sums=np.zeros((len(points),3)); weights=np.zeros(len(points))
+        # Front facial detail has one authoritative source, not averaged duplicate eyes/lips.
+        protected=np.zeros(len(points),dtype=bool)
+        if anchors:
+            for _,a,_ in anchors:
+                protected |= np.linalg.norm(points-a,axis=1)<.009
         for view in views:
             direction=np.asarray(view["direction"],dtype=float)
             direction/=np.linalg.norm(direction)
@@ -72,7 +101,15 @@ def bake(obj, views, size=4096, unlit=False):
             if not np.any(weight>1e-5): continue
             projection=np.asarray(view["projection"])
             rgb=view["rgb"]; mask=view["mask"]
-            px=np.rint(points@projection[:,:3].T+projection[:,3]).astype(int)
+            name=view.get("name","")
+            if name!="front": weight[protected]=0
+            projected=points@projection[:,:3].T+projection[:,3]
+            if name in registration:
+                centers,delta,scale=registration[name]
+                dist=np.linalg.norm(projected[:,None,:]-centers[None,:,:],axis=2)
+                influence=np.exp(-.5*(dist/max(scale*.012,1))**2)
+                projected+=influence@delta/np.maximum(influence.sum(axis=1)[:,None],1.)
+            px=np.rint(projected).astype(int)
             x,y=px.T
             ids=np.flatnonzero((x>=0)&(y>=0)&(x<rgb.shape[1])&(y<rgb.shape[0]))
             ids=ids[(mask[y[ids],x[ids]]>0)&(weight[ids]>1e-5)]
@@ -134,4 +171,4 @@ def bake(obj, views, size=4096, unlit=False):
     obj.data.materials.clear()
     obj.data.materials.append(material)
     return {"coverage":coverage,"filled_missing_texels":int(missing.sum()),"atlas_size":size,"unlit":unlit,"gutter_pixels":8,"color_seam_verified":False,"source_color_medians":color_samples,
-            "releaseApproved":False}
+            "landmark_registration_views":list(registration),"landmark_surface_hits":len(anchors),"landmark_detection_failures":failures,"releaseApproved":False}
