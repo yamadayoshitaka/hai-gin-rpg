@@ -158,3 +158,5 @@ jobs:
 # Rebuild cranial contour and skin blending revision.
 
 # Run multi-view overlay reconstruction and underside texture correction.
+
+# Run local mandibular reconstruction and jaw texture bake.
