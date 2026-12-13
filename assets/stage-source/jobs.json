@@ -273,5 +273,10 @@
     "id": "manor-design-3",
     "kind": "building",
     "source": "manor-design-3.json"
+  },
+  {
+    "id": "castle-grand-hall-v1",
+    "kind": "castle_design",
+    "source": "castle-grand-hall-design.json"
   }
 ]
