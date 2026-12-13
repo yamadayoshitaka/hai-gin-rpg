@@ -14,6 +14,8 @@ def texture(key,color):
         if any(r["material"]==key and r["status"]=="candidate" for r in rows):
             im=bpy.data.images.load(str(dedicated.resolve()),check_existing=True)
             if min(im.size)>=4096:
+                # Keep 4K source intact; use repeated 1024px material tiles for mobile delivery.
+                im.scale(1024,1024)
                 im.pack()
                 return im
     # Unsegmented sheet crops and their upscales must never be assigned as materials.
@@ -85,7 +87,7 @@ for o in bpy.context.scene.objects:
     bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True)
+bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=88)
 import struct
 with (out/"material-review.glb").open("rb") as stream:
     header=stream.read(20)
