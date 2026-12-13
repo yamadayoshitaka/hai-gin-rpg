@@ -73,7 +73,7 @@ def preview_hair(head,cells,root):
         sx,sy,zt,zb=specs[key]
         length=max(.012,(zt-zb)*span[2]); width=min(span[0]*.95,length*(x1-x0)/(y1-y0))
         if key in ("fringe","rear_base") and len(profiles)>=3:
-            width=max(.01,measured_section(lo[2]+.76*span[2],np.array([0,sy,0]),np.array([1,0,0]))[0])
+            width=float(np.clip(measured_section(lo[2]+.76*span[2],np.array([0,sy,0]),np.array([1,0,0]))[0],span[0]*.78,span[0]*1.08))
         if key in ("side_left","side_right","braid","nape"): width=min(width,span[0]*.32)
         radial=np.array([sx,sy,0.]); radial/=np.linalg.norm(radial)
         tangent=np.array([radial[1],-radial[0],0.])
@@ -121,27 +121,45 @@ def preview_hair(head,cells,root):
         offsets=np.zeros((len(verts),3)); offsets[:,0]=.003*(np.repeat(np.linspace(0,1,rings),sides)**2)
         hair_motion(obj,list(range(sides)),offsets)
         parts.append(obj); report[key]={"source":c["id"],"width":float(width),"length":float(length),"placement_estimated":True}
+    # Build overlapping broad locks by sampling every vertex on the scalp,
+    # rather than projecting all vertices of a copied lock onto one centerline.
     rear=next((o for o in parts if o.name=="hair_rear_base"),None)
+    fringe=next((o for o in parts if o.name=="hair_fringe"),None)
     if rear is not None:
-        for sign in (-1,1):
-            for index,angle in enumerate((.65,1.20,1.75)):
-                radial=np.array([sign*np.sin(angle),np.cos(angle),0.])
-                tangent=np.array([radial[1],-radial[0],0.])
-                obj=rear.copy(); obj.data=rear.data.copy(); bpy.context.collection.objects.link(obj)
-                obj.name="hair_temporal_%s_%d"%("left" if sign<0 else "right",index)
-                def conform(co):
-                    q=np.array(co); t=np.clip((hi[2]-q[2])/max(span[2]*.59,1e-6),0,1)
-                    z=lo[2]+(1.0-.52*t)*span[2]
-                    center=mid.copy(); center[2]=z
+        for index,theta in enumerate(np.linspace(-np.pi,np.pi,32,endpoint=False)):
+            front=np.cos(theta)<-.45
+            source=fringe if front and fringe is not None else rear
+            vertices=[]; faces=[]; uv=[]
+            rings=32; across=12
+            for j,t in enumerate(np.linspace(0,1,rings)):
+                end_z=.65 if front else (.48+.10*abs(np.sin(theta)))
+                z=lo[2]+span[2]*(.997+(end_z-.997)*t)
+                center=mid.copy(); center[2]=z
+                sweep=.20*np.sin(np.pi*t)*np.sign(np.sin(theta))
+                half=.15*(.8+.2*np.sin(np.pi*t))*max(.12,min(1,(1-t)*8))
+                for k,u in enumerate(np.linspace(-1,1,across)):
+                    angle=theta+sweep+half*u
+                    radial=np.array([np.sin(angle),np.cos(angle),0.])
                     hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
-                    base=np.array(hit) if hit is not None else center+radial*span[:2].max()*.48
-                    return base+radial*(.005+max(0,q[1]-mid[1]-span[1]*.45)*.15)+tangent*(q[0]-mid[0])*.43
-                if obj.data.shape_keys:
-                    for block in obj.data.shape_keys.key_blocks:
-                        for v in block.data: v.co=conform(v.co)
-                else:
-                    for v in obj.data.vertices: v.co=conform(v.co)
-                parts.append(obj)
+                    base=np.array(hit) if hit is not None else center+radial*span[:2].max()*.08
+                    relief=span[0]*(.018+.026*(1-u*u))*max(.35,1-.55*t)
+                    vertices.append(tuple(base+radial*relief+np.array([0,0,span[2]*.008])))
+                    uv.append(((u+1)*.5,1-t))
+            for j in range(rings-1):
+                for k in range(across-1):
+                    a=j*across+k; faces.append((a,a+1,a+1+across,a+across))
+            mesh=bpy.data.meshes.new("scalp_lock_%02d"%index); mesh.from_pydata(vertices,[],faces); mesh.update()
+            obj=bpy.data.objects.new(mesh.name,mesh); bpy.context.collection.objects.link(obj)
+            layer=mesh.uv_layers.new()
+            for loop in mesh.loops: layer.data[loop.index].uv=uv[loop.vertex_index]
+            mesh.materials.append(source.data.materials[0])
+            for poly in mesh.polygons: poly.use_smooth=True
+            solid=obj.modifiers.new("Lock thickness","SOLIDIFY"); solid.thickness=float(span[0]*.009)
+            bpy.context.view_layer.objects.active=obj
+            bpy.ops.object.select_all(action="DESELECT"); obj.select_set(True)
+            bpy.ops.object.modifier_apply(modifier=solid.name)
+            parts.append(obj)
+        report["scalp_locks"]={"count":32,"placement_estimated":True,"method":"per-vertex scalp sampling"}
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
