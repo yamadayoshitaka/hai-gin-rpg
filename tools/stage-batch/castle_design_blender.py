@@ -20,6 +20,10 @@ for f in s["floors"]:
             if any(x<(a+b)/2<x+w and y<(c+e)/2<y+d for x,y,w,d in holes):continue
             cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
     if z==14:continue
+    for xx in range(3,int(W)-2,6):
+        if abs(xx-W/2)<4:continue
+        cube("stone_facade_buttress",(xx,.02,z+h/2),(.65,.85,h),g)
+        cube("stone_facade_capital",(xx,-.12,z+h-.25),(.95,1.05,.35),g)
     for x in (.25,W-.25):
         edges=[0]+[v for yy in range(5,int(D)-3,5) for v in (yy-.65,yy+.65)]+[D]
         for i,(a,b) in enumerate(zip(edges,edges[1:])):
@@ -77,6 +81,10 @@ for x in (0,W):
             o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),9),(.68,.45,18),roof)
             o.rotation_euler.z=a+math.pi/2
         cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
+        bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,22))
+        spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
+        cylinder("metal_spire_finial",(x,y,25.4),.09,1.2,roof)
+        for zz in (4.8,9.8,14):cylinder("stone_tower_cornice",(x,y,zz),3.48,.25,roof)
         for i in range(12):
             a=i*math.tau/12
             cube("stone_tower_merlon",(x+3.15*math.cos(a),y+3.15*math.sin(a),18.5),(.8,.8,1.2),roof)
