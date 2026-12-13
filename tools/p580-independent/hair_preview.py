@@ -209,6 +209,9 @@ def preview_hair(head,cells,root):
                 obj.select_set(True); active_parts=trial_parts; baseline=trial
             else:
                 obj.hide_set(True); obj.hide_render=True; obj.select_set(False)
+    bpy.ops.object.select_all(action="DESELECT")
+    for part in active_parts: part.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str((out/"hair_only.glb").resolve()),export_format="GLB",use_selection=True)
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str((out/"head_hair_review_only.glb").resolve()),export_format="GLB",use_selection=True)
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"head_hair.blend").resolve()))
