@@ -1,0 +1,94 @@
+{
+  "status": "design_backlog",
+  "target": 100,
+  "families": [
+    {
+      "family": "house",
+      "count": 20
+    },
+    {
+      "family": "inn",
+      "count": 10
+    },
+    {
+      "family": "castle",
+      "count": 10
+    },
+    {
+      "family": "church",
+      "count": 10
+    },
+    {
+      "family": "weapon_shop",
+      "count": 10
+    },
+    {
+      "family": "item_shop",
+      "count": 10
+    },
+    {
+      "family": "manor",
+      "count": 10
+    },
+    {
+      "family": "warehouse",
+      "count": 5
+    },
+    {
+      "family": "workshop",
+      "count": 5
+    },
+    {
+      "family": "guardhouse",
+      "count": 5
+    },
+    {
+      "family": "farm",
+      "count": 5
+    }
+  ],
+  "requiredDesign": [
+    "floorplans",
+    "exterior elevations",
+    "room functions",
+    "furniture coordinates",
+    "floor material zones",
+    "lighting",
+    "stairs",
+    "door swings",
+    "collision clearance"
+  ],
+  "states": [
+    "intact",
+    "aged",
+    "burning",
+    "burned",
+    "damaged",
+    "collapsed"
+  ],
+  "missingObjects": [
+    "fireplace",
+    "forge",
+    "chandelier",
+    "weapon rack",
+    "bookshelf",
+    "kitchen stove",
+    "dining set",
+    "curtain",
+    "stained glass",
+    "well",
+    "fountain",
+    "sign",
+    "rubble",
+    "charred beam"
+  ],
+  "validation": [
+    "mesh collision",
+    "door swing clearance",
+    "stair headroom",
+    "walkable connectivity",
+    "visual regression",
+    "mobile payload"
+  ],
+  "releasePolicy": "Only generated and validated assets enter approved catalog"
+}
