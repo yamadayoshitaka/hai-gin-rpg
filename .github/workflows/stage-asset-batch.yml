@@ -139,7 +139,10 @@ jobs:
             sudo add-apt-repository -y universe
             sudo apt-get update && sudo apt-get install -y blender
           fi
-          sudo apt-get install -y python3-numpy
+          sudo apt-get update
+          sudo apt-get install -y python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          ldconfig -p | grep libEGL.so.1
+          LIBGL_ALWAYS_SOFTWARE=1 blender --background --python-exit-code 1 --python-expr 'import bpy; s=bpy.context.scene; s.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"; s.render.resolution_x=32; s.render.resolution_y=32; s.render.resolution_percentage=100; bpy.ops.render.render()'
           blender --version
           blender --background --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inventory and source validation
@@ -174,6 +177,8 @@ jobs:
             stage-checkpoints-v1-
       - name: Build authored stage review assets
         if: github.event_name == 'push' || inputs.mode == 'build_review'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
         run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json
       - uses: actions/cache/save@v4
         if: always() && (github.event_name == 'push' || inputs.mode == 'build_review')
