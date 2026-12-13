@@ -29,9 +29,34 @@ elif kind=="bridge":
         o=bpy.context.object;o.name=f"deck_{i:03}";o.dimensions=(w*u,u,float(s["deck_thickness"]));bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
         if i in broken:
             p=o.location.copy();animate(o,"bridge_collapse",[(1,p,(0,0,0)),(45,p+Vector((0,0,-float(s["drop_depth"]))),(0.6,0,0))])
+    def block(name,loc,dim):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=loc)
+        o=bpy.context.object;o.name=name;o.dimensions=dim;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);return o
+    for i in range(d):
+        y=(i+.5)*u
+        for x in (.15,w*u-.15):
+            block("stone_bridge_parapet",(x,y,.55),(.3,u,1.0))
+            if i%2==0:block("stone_bridge_pillar",(x,y,.65),(.48,.48,1.3))
+        if i%3==0:
+            block("stone_bridge_pier",(w*u/2,y,-1.5),(w*u*.8,.65,2.8))
+    for x in (.25,w*u-.25):
+        for i in range(d):
+            y=(i+.5)*u
+            block("stone_bridge_arch_rim",(x,y,-.35-.65*abs(math.cos(math.pi*(i+.5)/3))),(.45,u,.45))
+elif kind=="tile":
+    pattern=s["pattern"]
+    for y in range(d):
+        for x in range(w):
+            road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
+            key="gravel" if road else "soil" if pattern=="soil" else "leaf"
+            mesh(key+"_tile",[(x*u,y*u,0),((x+1)*u,y*u,0),((x+1)*u,(y+1)*u,0),(x*u,(y+1)*u,0)],[(0,1,2,3)])
+            if pattern=="grass" or (pattern!="soil" and not road):
+                for j in range(3):
+                    xx=(x+.2+j*.25)*u;yy=(y+.25+(j%2)*.4)*u
+                    mesh("leaf_grass",[(xx-.06,yy,0),(xx+.06,yy,0),(xx+.025,yy,.23),(xx,yy-.06,0),(xx,yy+.06,0),(xx,yy+.025,.2)],[(0,1,2),(3,4,5)])
 else:raise ValueError("unknown terrain kind")
 out.mkdir(parents=True,exist_ok=True)
 bpy.context.scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"terrain-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"terrain-review.glb").resolve()),export_format="GLB",export_animations=True)
-(out/"audit.json").write_text(json.dumps({"status":"review_only","kind":kind,"footprint":[w,d],"limitations":["no texture","no runtime collision integration","bridge deck only","animation export unverified"]}))
+(out/"audit.json").write_text(json.dumps({"status":"review_only","kind":kind,"footprint":[w,d],"limitations":["no texture","no runtime collision integration","animation export unverified"]}))
