@@ -178,3 +178,5 @@ jobs:
 # Restore vertical constraints and test regional spike filter
 
 # Run spline contour volumetric reconstruction
+
+# Run lateral ear texture ownership correction
