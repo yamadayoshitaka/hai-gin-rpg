@@ -1,0 +1,56 @@
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from recognition import REGIONS, detect_views
+
+def build(head, views):
+    detected, failures=detect_views(views)
+    if "front" not in detected:
+        return [], {"status":"blocked","failures":failures}
+    ref=detected["front"]
+    p=np.asarray(ref["projection"])
+    d=np.asarray(views["front"]["direction"])
+    tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
+    scale=np.linalg.norm(p[0,:3])
+    inverse=np.linalg.pinv(p[:,:3])
+    extent=max(v.co.length for v in head.data.vertices)+.1
+    objects=[]; reports={}
+    for name, indices in REGIONS.items():
+        xy=ref["points"][list(indices)]
+        center=xy.mean(axis=0)
+        # Order the boundary by angle to avoid crossing the landmark polygon.
+        order=np.argsort(np.arctan2(xy[:,1]-center[1],xy[:,0]-center[0]))
+        xy=xy[order]
+        vertices=[]
+        for pixel in np.vstack([center,xy]):
+            origin=inverse@(pixel-p[:,3])+d*extent
+            hit,normal,_,_=tree.ray_cast(Vector(origin),Vector(-d))
+            if hit is None: break
+            vertices.append(tuple(hit+normal*.00015))
+        if len(vertices)!=len(xy)+1:
+            reports[name]={"status":"missing_surface"}; continue
+        faces=[(0,i+1,(i+1)%len(xy)+1) for i in range(len(xy))]
+        mesh=bpy.data.meshes.new(name); mesh.from_pydata(vertices,[],faces); mesh.update()
+        obj=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(obj)
+        mod=obj.modifiers.new("Component thickness","SOLIDIFY"); mod.thickness=min(.0005,1/scale*4)
+        uv=mesh.uv_layers.new(name="SourceUV")
+        rgb=views["front"]["rgb"]; h,w=rgb.shape[:2]
+        coords=np.vstack([center,xy])
+        for loop in mesh.loops:
+            x,y=coords[loop.vertex_index]; uv.data[loop.index].uv=(x/w,1-y/h)
+        objects.append(obj)
+        reports[name]={"status":"surface_candidate","boundary_samples":len(xy)}
+    if objects:
+        rgb=views["front"]["rgb"]; h,w=rgb.shape[:2]
+        image=bpy.data.images.new("FaceComponentSource",width=w,height=h,alpha=True)
+        rgba=np.ones((h,w,4),np.float32); rgba[:,:,:3]=rgb[::-1]/255.
+        image.pixels.foreach_set(rgba.ravel()); image.pack()
+        mat=bpy.data.materials.new("FaceComponentSource"); mat.use_nodes=True
+        nodes=mat.node_tree.nodes; links=mat.node_tree.links
+        tex=nodes.new("ShaderNodeTexImage"); tex.image=image
+        emission=nodes.new("ShaderNodeEmission")
+        links.new(tex.outputs["Color"],emission.inputs["Color"])
+        links.new(emission.outputs[0],nodes.get("Material Output").inputs["Surface"])
+        for obj in objects: obj.data.materials.append(mat)
+    return objects,{"status":"candidate","parts":reports,"failures":failures,"verified":False}
