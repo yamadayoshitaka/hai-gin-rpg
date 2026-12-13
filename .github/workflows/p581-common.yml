@@ -188,3 +188,5 @@ jobs:
 # Run lateral ear texture ownership correction
 
 # Run combined facial components and expression review
+
+# Run facial relief and lip morph regularization with standalone hair export
