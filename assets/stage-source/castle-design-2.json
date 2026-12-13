@@ -1,0 +1,56 @@
+{
+  "family": "castle",
+  "exterior": "fortress",
+  "interior": "throne_hall",
+  "footprint": [
+    34,
+    27
+  ],
+  "cell_size": 1,
+  "wall_thickness": 0.3,
+  "floors": [
+    {
+      "level": 0,
+      "elevation": 0,
+      "height": 4,
+      "rooms": [
+        {
+          "id": "main",
+          "rect": [
+            0,
+            0,
+            34,
+            27
+          ]
+        }
+      ],
+      "exterior_openings": [
+        {
+          "side": "south",
+          "offset": 2,
+          "width": 4,
+          "height": 3.5
+        }
+      ],
+      "interior_boundary_openings": [
+        {
+          "side": "south",
+          "offset": 2,
+          "width": 4,
+          "height": 3.5
+        }
+      ]
+    }
+  ],
+  "id": "castle-design-2",
+  "name": "平城",
+  "roofPitch": 0.38,
+  "windowSpacing": 4,
+  "entryOffset": 2,
+  "roomDepthWeights": [
+    2,
+    1,
+    2
+  ],
+  "status": "design_candidate"
+}
