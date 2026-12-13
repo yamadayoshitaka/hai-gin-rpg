@@ -8,7 +8,7 @@ def main():
     a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
     def run(script,*args):
-        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=600)
+        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=1200)
     for job in jobs:
         id=job["id"]
         if not id.isascii() or not id.replace("-","").replace("_","").isalnum() or id in seen:raise ValueError("Invalid or duplicate ID")
@@ -22,7 +22,9 @@ def main():
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
             results.append({"id":id,"status":"review_only"})
-        except Exception as e:results.append({"id":id,"status":"blocked","error":str(e)})
+        except Exception as e:
+            print(f"BLOCKED {id}: {e}",flush=True)
+            results.append({"id":id,"status":"blocked","error":str(e)})
     errors=register(a.output)
     (a.output/"build-audit.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
     if errors or not results or any(r["status"]=="blocked" for r in results):raise SystemExit(2)
