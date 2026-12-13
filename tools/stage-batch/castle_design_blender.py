@@ -19,6 +19,7 @@ for f in s["floors"]:
         for c,e in zip(ys,ys[1:]):
             if any(x<(a+b)/2<x+w and y<(c+e)/2<y+d for x,y,w,d in holes):continue
             cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
+    if z==14:continue
     for x in (.25,W-.25):cube("stone_outer_wall",(x,D/2,z+h/2),(.5,D,h),g)
     cube("stone_north_wall",(W/2,D-.25,z+h/2),(W,.5,h),g)
     for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,W),):
@@ -29,7 +30,7 @@ for f in s["floors"]:
         x,y,w,d=room["rect"]
         for yy in (y,y+d):cube("stone_room_wall",(x+w/2,yy,z+h/2),(w,.2,h),g)
         cube("stone_room_wall",(x+w,y+d/2,z+h/2),(.2,d,h),g)
-        for a,b in ((y,y+d/2-.65),(y+d/2+.65,y+d)):
+        for a,b in ((y,y+d/2-.8),(y+d/2+.8,y+d)):
             if b>a:cube("stone_room_wall",(x,(a+b)/2,z+h/2),(.2,b-a,h),g)
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["from"];rise=t["to"]-z;n=math.ceil(rise/.17);run=d-3
@@ -54,11 +55,13 @@ def beam(name,a,b,width,g):
     a,b=Vector(a),Vector(b);v=b-a
     o=cube(name,(a+b)/2,(width,width,v.length),g)
     o.rotation_mode="QUATERNION";o.rotation_quaternion=v.to_track_quat("Z","Y");return o
-roof=bpy.data.objects.new("floor_3",None);bpy.context.collection.objects.link(roof)
-cube("stone_roof_deck",(W/2,D/2,14.2),(W,D,.4),roof)
+roof=groups[14]
 for x in (0,W):
     for y in (0,D):
-        cylinder("stone_round_tower",(x,y,9),3.2,18,roof)
+        for k in range(32):
+            a=k*math.tau/32;bb=(k+1)*math.tau/32
+            beam("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),9),(x+3.2*math.cos(bb),y+3.2*math.sin(bb),9),.45,roof).scale.z=1
+            o=bpy.context.object;o.rotation_mode="XYZ";o.rotation_euler=(0,0,a+math.pi/2);o.dimensions=(.68,.45,18)
         cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
         for i in range(12):
             a=i*math.tau/12
@@ -93,7 +96,68 @@ for t in s["stairs"]:
     for xx in (x+w/2-1.45,x+w/2+1.45):
         beam("stone_stair_handrail",(xx,y+1.5,z+.95),(xx,y+d-1.5,z+rise+.95),.15,groups[z])
 
+# Room-specific furniture, placed along walls with central circulation.
+def table(x,y,z,w,d,g):
+    cube("wood_table_top",(x,y,z+.82),(w,d,.12),g)
+    for dx in (-w*.4,w*.4):
+        for dy in (-d*.4,d*.4):cube("wood_table_leg",(x+dx,y+dy,z+.38),(.12,.12,.76),g)
+def shelf(x,y,z,g):
+    for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
+    for k in range(5):
+        cube("wood_bookcase_shelf",(x,y,z+.2+k*.5),(1.3,.55,.09),g)
+        for j in range(6):cube("fabric_book",(x-.5+j*.19,y,z+.39+k*.5),(.13,.36,.29),g)
+def hearth(x,y,z,g):
+    for dx in (-.85,.85):cube("stone_fireplace_pier",(x+dx,y,z+.85),(.4,.75,1.7),g)
+    cube("stone_fireplace_mantel",(x,y,z+1.8),(2.2,.95,.22),g)
+    cube("stone_fireplace_back",(x,y+.32,z+.85),(1.6,.18,1.7),g)
+for f in s["floors"]:
+    z=f["z"];g0=groups[z]
+    for room in f["rooms"]:
+        x,y,w,d=room["rect"];role=room["id"]
+        if role=="grand_hall":continue
+        cube("wood_floor_inlay" if role in ("royal","library","council") else "stone_room_floor",(x+w/2,y+d/2,z+.025),(w-.4,d-.4,.04),g0)
+        if role=="kitchen":
+            hearth(x+w-2,y+d-1,z,g0)
+            table(x+w-2,y+4,z,2.5,1.2,g0)
+            for j in range(4):cylinder("metal_cooking_pot",(x+w-1.3,y+7+j*.85,z+.95),.3,.45,g0)
+            cube("wood_kitchen_counter",(x+w-1.3,y+8.3,z+.4),(1.2,4,.8),g0)
+        elif role=="royal":
+            cx=x+w-2;cy=y+d-3
+            cube("wood_royal_bed",(cx,cy,z+.3),(2.2,3,.6),g0)
+            cube("fabric_mattress",(cx,cy,z+.67),(2.1,2.9,.14),g0)
+            cube("fabric_bed_cover",(cx,cy-.45,z+.78),(2.12,1.9,.08),g0)
+            for dx in (-1,1):
+                for dy in (-1.4,1.4):cylinder("wood_bed_post",(cx+dx,cy+dy,z+1.4),.1,2.8,g0)
+            cube("fabric_bed_canopy",(cx,cy,z+2.8),(2.4,3.2,.12),g0)
+            hearth(x+w-2,y+2,z,g0)
+            table(x+w-2,y+6,z,1.6,.8,g0)
+        elif role=="library":
+            for j in range(4):shelf(x+w-1.2,y+2+j*2.5,z,g0)
+            table(x+3,y+3,z,2,1,g0)
+        elif role=="guard":
+            table(x+w-2,y+3,z,2,1,g0)
+            for j in range(5):
+                yy=y+6+j*.8
+                cube("wood_weapon_rack",(x+w-1,yy,z+.9),(.4,.55,1.8),g0)
+                beam("metal_spear",(x+w-1,yy,z+.2),(x+w-1,yy,z+2.2),.07,g0)
+        elif role=="storage":
+            for j in range(5):cube("wood_storage_crate",(x+w-1.4,y+2+j*2,z+.5),(1.2,1.2,1),g0)
+        elif role=="council":
+            table(x+w/2,y+d/2,z,10,2.5,g0)
+            for j in range(8):
+                for side in (-1,1):
+                    cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
+                    cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
+                    cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
+# Guard the atrium perimeter without blocking access corridors.
+for x in (12,36):
+    beam("stone_atrium_rail",(x,4,6),(x,29,6),.18,groups[5])
+    for y in range(4,30):cube("stone_atrium_baluster",(x,y,5.5),(.14,.14,1),groups[5])
+for y in (4,29):
+    beam("stone_atrium_rail",(12,y,6),(36,y,6),.18,groups[5])
+    for x in range(12,37):cube("stone_atrium_baluster",(x,y,5.5),(.14,.14,1),groups[5])
+
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB")
-(out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","roof access and tower interiors not implemented","navigation and detailed furniture not validated"]}))
+(out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","tower access and room navigation not validated","navigation and detailed furniture not validated"]}))
