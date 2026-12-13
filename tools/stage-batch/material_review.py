@@ -76,7 +76,7 @@ for o in bpy.context.scene.objects:
             v=o.matrix_world @ o.data.vertices[o.data.loops[li].vertex_index].co
             uv[li].uv=(v[axes[0]]/tile,v[axes[1]]/tile)
     name=o.name.lower()
-    surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner")) else "wood" if any(t in name for t in ("wood","door","stair")) else key
+    surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner","banner")) else key
     o["surface_material"]=surface
     o["projectile_collision"]=surface!="fabric"
     o["damageable"]=True
@@ -88,6 +88,7 @@ for o in bpy.context.scene.objects:
     o["damage_multipliers_json"]=json.dumps(rule.get("damageMultipliers",{}))
     o["lifecycle_states_json"]=json.dumps(policy["states"]+(["burning","charred"] if o["combustible"] else []))
     o["collision_shape"]="mesh"
+    o["weatherable"]=surface in ("stone","wood","metal","roof","floor")
     if o.get("break_removes_collision"):o["damage_hp"]=80
     o.data.calc_loop_triangles()
 # Generate portable UVs for meshes lacking them.
