@@ -68,5 +68,35 @@
     "id": "bush-review",
     "kind": "prop",
     "source": "bush-review.json"
+  },
+  {
+    "id": "tile-grass",
+    "kind": "terrain",
+    "source": "tile-grass.json"
+  },
+  {
+    "id": "tile-soil",
+    "kind": "terrain",
+    "source": "tile-soil.json"
+  },
+  {
+    "id": "tile-straight",
+    "kind": "terrain",
+    "source": "tile-straight.json"
+  },
+  {
+    "id": "tile-corner",
+    "kind": "terrain",
+    "source": "tile-corner.json"
+  },
+  {
+    "id": "tile-cross",
+    "kind": "terrain",
+    "source": "tile-cross.json"
+  },
+  {
+    "id": "tile-junction",
+    "kind": "terrain",
+    "source": "tile-junction.json"
   }
 ]
