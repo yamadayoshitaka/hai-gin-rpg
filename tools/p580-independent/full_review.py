@@ -1,0 +1,76 @@
+import bpy, cv2, numpy as np
+from pathlib import Path
+from masks import process
+from recognition import recognize, REGIONS
+import mediapipe as mp
+
+def run(head, components, cells, root, front):
+    root=Path(root)
+    report={"releaseApproved":False,"stages":{}}
+    for c in cells:
+        if c["group"]!="hair": continue
+        target=root/"mask_review"/c["id"]; target.mkdir(parents=True,exist_ok=True)
+        try:
+            process(cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB),target)
+        except ValueError as e:
+            report["stages"][c["id"]]=str(e)
+    from hair_preview import preview_hair
+    try:
+        report["hair"]=preview_hair(head,cells,root)
+    except ValueError as e:
+        report["hair"]={"status":"blocked","reason":str(e)}
+    # Source expression displacement in the frontal plane, normalized by stable nose/eye anchors.
+    aliases={"joy":"joy","anger":"anger","sad":"sadness","surprise":"surprise","blink":"blink","eyes_closed":"blink","lips_closed":"closed"}
+    aliases.update({"viseme_"+v.upper():v for v in "aiueo"})
+    targets={}
+    with mp.solutions.face_mesh.FaceMesh(static_image_mode=True,max_num_faces=1,refine_landmarks=True,min_detection_confidence=.7) as detector:
+        def points(rgb):
+            h,w=rgb.shape[:2]; ratio=min(1.,1024/max(h,w))
+            a=cv2.resize(rgb,None,fx=ratio,fy=ratio)
+            return recognize(a,detector)[0]/ratio
+        try: neutral=points(front["rgb"])
+        except ValueError: neutral=None
+        if neutral is not None:
+            stable=[33,263,168,1]
+            p=front["projection"]; inverse=np.linalg.pinv(p[:,:3])
+            for c in cells:
+                name=aliases.get(c["id"].split("_",1)[-1])
+                if name is None or name in targets: continue
+                try: target=points(cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB))
+                except ValueError: continue
+                a=target[stable]; b=neutral[stable]
+                ac=a-a.mean(0); bc=b-b.mean(0)
+                scale=float((ac*bc).sum()/max((ac*ac).sum(),1e-9))
+                if scale<=0: continue
+                target=(target-a.mean(0))*scale+b.mean(0)
+                delta=(target-neutral)@inverse.T
+                for obj in [head]+components:
+                    ids=list(REGIONS.get(obj.name,sorted(set(i for r in REGIONS.values() for i in r))))
+                    xy=np.array([tuple(v.co) for v in obj.data.vertices])@p[:,:3].T+p[:,3]
+                    shift=np.zeros((len(xy),3)); weight=np.zeros(len(xy))
+                    for i in ids:
+                        w=np.maximum(0,1-np.linalg.norm(xy-neutral[i],axis=1)/(np.linalg.norm(p[0,:3])*.012))**2
+                        shift+=w[:,None]*delta[i]; weight+=w
+                    shift/=np.maximum(weight[:,None],1)
+                    if obj.data.shape_keys is None: obj.shape_key_add(name="Basis")
+                    key=obj.shape_key_add(name=name)
+                    co=np.array([tuple(v.co) for v in obj.data.vertices])+shift
+                    key.data.foreach_set("co",co.astype(np.float32).ravel())
+                targets[name]=True
+    report["expressions"]={"generated":sorted(targets),"verified":False}
+    from motion import hair_motion
+    for obj in list(bpy.context.scene.objects):
+        if obj.type!="MESH" or not obj.name.startswith("hair_") or obj.hide_get(): continue
+        xyz=np.array([tuple(v.co) for v in obj.data.vertices])
+        if not len(xyz): continue
+        z=xyz[:,2]; span=max(float(np.ptp(z)),1e-6)
+        roots=np.flatnonzero(z>=z.max()-.15*span).tolist()
+        offsets=np.zeros_like(xyz); offsets[:,0]=.003*((z.max()-z)/span)**2
+        hair_motion(obj,roots,offsets)
+    report["speech_sync_verified"]=False
+    report["motion_verified"]=False
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in bpy.context.scene.objects:
+        if obj.type=="MESH" and not obj.hide_get() and not obj.hide_render: obj.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str(root/"joint_head_review"/"full_review.glb"),export_format="GLB",use_selection=True)
+    return report
