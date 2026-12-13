@@ -5,8 +5,7 @@ src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 scene=bpy.context.scene
-scene.render.engine="CYCLES"
-scene.cycles.samples=8
+scene.render.engine="BLENDER_EEVEE_NEXT"
 scene.render.resolution_x=4096
 scene.render.resolution_y=4096
 scene.render.resolution_percentage=100
@@ -30,4 +29,13 @@ for name,d in views.items():
     scene.render.filepath=str((out/(name+".jpg")).resolve())
     bpy.ops.render.render(write_still=True)
     rows.append({"name":name,"render":name+".jpg","reference_status":"not_aligned"})
+for level in (0,5,10,14):
+    for o in meshes:
+        parent=o.parent
+        while parent and not parent.name.startswith("floor_"):parent=parent.parent
+        o.hide_render=bool(parent and parent.name.split("_")[-1].isdigit() and int(parent.name.split("_")[-1])>level)
+    target=Vector((center.x,center.y,level))
+    cam.location=target+Vector((0,0,size*2));cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+    scene.render.filepath=str((out/f"floor-{level}.jpg").resolve());bpy.ops.render.render(write_still=True)
+    rows.append({"name":f"floor-{level}","render":f"floor-{level}.jpg","reference_status":"not_aligned"})
 (out/"render-audit.json").write_text(json.dumps(rows,indent=2))
