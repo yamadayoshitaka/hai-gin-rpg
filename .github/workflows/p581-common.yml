@@ -131,3 +131,5 @@ jobs:
 # Isolate unregistered hair from combined face review.
 
 # Run restored lateral texture coverage with angular weighting and UV gap fill.
+
+# Rebuild all geometry and UV projections using corrected source-facing camera directions.
