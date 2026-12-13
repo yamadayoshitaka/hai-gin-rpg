@@ -172,3 +172,5 @@ jobs:
 # Trigger regional contour fit a0fa958
 
 # Regional contour rasterization optimization and publication margin
+
+# Diagnose underside artifacts with horizontal references only
