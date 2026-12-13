@@ -97,12 +97,18 @@ def bake(obj, views, size=4096, unlit=False):
         for view in views:
             direction=np.asarray(view["direction"],dtype=float)
             direction/=np.linalg.norm(direction)
-            weight=np.maximum(0,smooth@direction)**6
+            weight=np.maximum(0,smooth@direction)**3
+            # Vertical reference photographs are oblique and must not paint the neck or scalp.
+            if view.get("name") in ("top","bottom"): continue
+            # Front facial pixels must never wrap onto the rear half of the head.
+            if view.get("name") in ("front","front_left","front_right"):
+                weight[points[:,1]>np.median(coords[:,1])]=0
             if not np.any(weight>1e-5): continue
             projection=np.asarray(view["projection"])
             rgb=view["rgb"]; mask=view["mask"]
             name=view.get("name","")
-            if name!="front": weight[protected]=0
+            if name!="front":
+                weight[protected]*=.03
             projected=points@projection[:,:3].T+projection[:,3]
             if name in registration:
                 centers,delta,scale=registration[name]
@@ -131,8 +137,9 @@ def bake(obj, views, size=4096, unlit=False):
     missing=(occupied>0)&(valid==0)
     if missing.any() and valid.any():
         from scipy.ndimage import distance_transform_edt
-        indices=distance_transform_edt(valid==0,return_distances=False,return_indices=True)
-        atlas[missing,:3]=atlas[indices[0][missing],indices[1][missing],:3]
+        # Never copy arbitrary facial pixels across unrelated UV islands.
+        skin=np.median(np.asarray([c for c in color_samples if c is not None]),axis=0)/255
+        atlas[missing,:3]=skin
         atlas[missing,3]=1
     valid=(atlas[:,:,3]>0).astype(np.uint8)
     padded=valid.copy()
