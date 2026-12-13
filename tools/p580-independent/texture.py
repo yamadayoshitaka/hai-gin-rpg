@@ -124,6 +124,16 @@ def bake(obj, views, size=4096, unlit=False):
             name=view.get("name","")
             if name!="front":
                 weight*=1-.97*protected
+            # Assign lateral ear/temple texels to the matching profile only.
+            # Prevent oblique and frontal ear images from appearing on the cheek.
+            mid=(coords.min(0)+coords.max(0))/2
+            span=np.maximum(np.ptp(coords,axis=0),1e-8)
+            lateral=np.clip((np.abs(points[:,0]-mid[0])/span[0]-.24)/.12,0,1)
+            ear_band=np.clip((points[:,2]-coords[:,2].min())/span[2]-.32,0,.12)/.12
+            ear_band*=np.clip((.76-(points[:,2]-coords[:,2].min())/span[2])/.12,0,1)
+            ear_zone=lateral*ear_band
+            matching=((points[:,0]-mid[0])*direction[0]>0) & (abs(direction[0])>.9)
+            weight*=1-ear_zone*(~matching)*.98
             projected=points@projection[:,:3].T+projection[:,3]
             if name in registration:
                 centers,delta,scale=registration[name]
