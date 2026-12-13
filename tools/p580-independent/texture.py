@@ -25,6 +25,7 @@ def bake(obj, views, size=4096, unlit=False):
     mesh.calc_loop_triangles()
     uv=mesh.uv_layers.active.data
     coords=np.array([tuple(obj.matrix_world@v.co) for v in mesh.vertices])
+    normals=np.array([tuple(v.normal) for v in mesh.vertices])
     tree=BVHTree.FromPolygons([Vector(v) for v in coords],[tuple(p.vertices) for p in mesh.polygons])
     atlas=np.zeros((size,size,4),np.float32)
     total=0
@@ -60,26 +61,28 @@ def bake(obj, views, size=4096, unlit=False):
         if norm<1e-12:
             continue
         normal/=norm
+        ns=normals[list(tri.vertices)]
+        smooth=ns[0]+ab@(ns[1:]-ns[0])
+        smooth/=np.maximum(np.linalg.norm(smooth,axis=1)[:,None],1e-9)
         sums=np.zeros((len(points),3)); weights=np.zeros(len(points))
         for view in views:
             direction=np.asarray(view["direction"],dtype=float)
             direction/=np.linalg.norm(direction)
-            weight=max(0,float(normal@direction))**12
-            if weight<1e-5:
-                continue
+            weight=np.maximum(0,smooth@direction)**6
+            if not np.any(weight>1e-5): continue
             projection=np.asarray(view["projection"])
             rgb=view["rgb"]; mask=view["mask"]
             px=np.rint(points@projection[:,:3].T+projection[:,3]).astype(int)
             x,y=px.T
             ids=np.flatnonzero((x>=0)&(y>=0)&(x<rgb.shape[1])&(y<rgb.shape[0]))
-            ids=ids[mask[y[ids],x[ids]]>0]
+            ids=ids[(mask[y[ids],x[ids]]>0)&(weight[ids]>1e-5)]
             for i in ids:
                 ray=Vector(direction)
                 hit=tree.ray_cast(Vector(points[i])+ray*1e-5,ray)
                 if hit[0] is not None:
                     continue
-                sums[i]+=rgb[y[i],x[i],:3]*weight/255
-                weights[i]+=weight
+                sums[i]+=rgb[y[i],x[i],:3]*weight[i]/255
+                weights[i]+=weight[i]
         good=weights>0
         x,y=pixels[good].T
         atlas[y,x,:3]=sums[good]/weights[good,None]
