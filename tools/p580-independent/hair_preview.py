@@ -57,12 +57,14 @@ def preview_hair(head,cells,root):
         if key not in ("ribbon","clasp"):
             skin=(hsv[:,:,0]<25)&(hsv[:,:,1]>35)&(hsv[:,:,2]>140)
             blue=(hsv[:,:,0]>85)&(hsv[:,:,0]<140)&(hsv[:,:,1]>45)
-            mask[skin|blue]=0
+            mask[skin|blue|(hsv[:,:,2]<65)]=0
         if key=="nape":
             mask[:int(mask.shape[0]*.55)]=0
+            mask[int(mask.shape[0]*.83):]=0
+        if not mask.any(): continue
         contours,_=cv2.findContours((mask>0).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
         if not contours: continue
-        clean=np.zeros_like(mask); cv2.drawContours(clean,[max(contours,key=cv2.contourArea)],-1,255,-1)
+        clean=np.zeros_like(mask); cv2.drawContours(clean,[max(contours,key=cv2.contourArea)],-1,255,-1); clean[mask==0]=0
         yy,xx=np.nonzero(clean); x0,x1=xx.min(),xx.max(); y0,y1=yy.min(),yy.max()
         if x1<=x0 or y1<=y0: continue
         rows=np.linspace(y0,y1,48); left=[]; right=[]
@@ -106,7 +108,7 @@ def preview_hair(head,cells,root):
         for loop in mesh.loops: layer.data[loop.index].uv=uv[loop.vertex_index]
         # Replace background texels with nearest valid source color.
         from scipy.ndimage import distance_transform_edt
-        valid=mask>0; nearest=distance_transform_edt(~valid,return_distances=False,return_indices=True)
+        valid=clean>0; nearest=distance_transform_edt(~valid,return_distances=False,return_indices=True)
         rgb[~valid]=rgb[tuple(nearest[:,~valid])]
         rgb=cv2.cvtColor(rgb,cv2.COLOR_BGR2RGB); h,w=rgb.shape[:2]
         im=bpy.data.images.new(key+"_source",width=w,height=h,alpha=True)
@@ -126,25 +128,28 @@ def preview_hair(head,cells,root):
     rear=next((o for o in parts if o.name=="hair_rear_base"),None)
     fringe=next((o for o in parts if o.name=="hair_fringe"),None)
     if rear is not None:
-        for index,theta in enumerate(np.linspace(-np.pi,np.pi,32,endpoint=False)):
+        for index,theta in enumerate(np.linspace(-np.pi,np.pi,48,endpoint=False)):
             front=np.cos(theta)<-.45
             source=fringe if front and fringe is not None else rear
             vertices=[]; faces=[]; uv=[]
             rings=32; across=12
             for j,t in enumerate(np.linspace(0,1,rings)):
-                end_z=.65 if front else (.48+.10*abs(np.sin(theta)))
-                z=lo[2]+span[2]*(.997+(end_z-.997)*t)
+                end_z=(.61+.045*np.sin(index*2.4)) if front else (.36+.12*abs(np.sin(theta))+.035*np.sin(index*2.4))
+                z=lo[2]+span[2]*(1.0+(end_z-1.0)*t)
                 center=mid.copy(); center[2]=z
                 sweep=.20*np.sin(np.pi*t)*np.sign(np.sin(theta))
-                half=.15*(.8+.2*np.sin(np.pi*t))*max(.12,min(1,(1-t)*8))
+                half=.115*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
                 for k,u in enumerate(np.linspace(-1,1,across)):
                     angle=theta+sweep+half*u
                     radial=np.array([np.sin(angle),np.cos(angle),0.])
                     hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
-                    base=np.array(hit) if hit is not None else center+radial*span[:2].max()*.08
+                    base=np.array(hit) if hit is not None else center.copy()
+                    if t<.12:
+                        blend=min(1,t/.12)
+                        base=base*blend+np.array([mid[0],mid[1],hi[2]])*(1-blend)
                     relief=span[0]*(.018+.026*(1-u*u))*max(.35,1-.55*t)
                     vertices.append(tuple(base+radial*relief+np.array([0,0,span[2]*.008])))
-                    uv.append(((u+1)*.5,1-t))
+                    uv.append((.32+.36*(u+1)*.5,.22+.56*(1-t)))
             for j in range(rings-1):
                 for k in range(across-1):
                     a=j*across+k; faces.append((a,a+1,a+1+across,a+across))
@@ -159,7 +164,7 @@ def preview_hair(head,cells,root):
             bpy.ops.object.select_all(action="DESELECT"); obj.select_set(True)
             bpy.ops.object.modifier_apply(modifier=solid.name)
             parts.append(obj)
-        report["scalp_locks"]={"count":32,"placement_estimated":True,"method":"per-vertex scalp sampling"}
+        report["scalp_locks"]={"count":48,"placement_estimated":True,"method":"per-vertex scalp sampling"}
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
