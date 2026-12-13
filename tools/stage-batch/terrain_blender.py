@@ -49,11 +49,23 @@ elif kind=="tile":
         for x in range(w):
             road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
             key="gravel" if road else "soil" if pattern=="soil" else "leaf"
-            mesh(key+"_tile",[(x*u,y*u,0),((x+1)*u,y*u,0),((x+1)*u,(y+1)*u,0),(x*u,(y+1)*u,0)],[(0,1,2,3)])
-            if pattern=="grass" or (pattern!="soil" and not road):
+            if pattern in ("river","riverbank") and x==w//2:key="water"
+            def height(xx,yy):
+                if pattern=="slope":return yy*u*.25
+                if pattern=="hill":return max(0,1.5-.45*((xx-w/2)**2+(yy-d/2)**2))
+                if pattern in ("river","riverbank"):return -.6 if abs(xx-w/2)<.6 else .25
+                if pattern=="cliff":return 1.8 if xx>=w//2 else 0
+                return 0
+            mesh(key+"_tile",[(x*u,y*u,height(x,y)),((x+1)*u,y*u,height(x+1,y)),((x+1)*u,(y+1)*u,height(x+1,y+1)),(x*u,(y+1)*u,height(x,y+1))],[(0,1,2,3)])
+            if key=="leaf":
                 for j in range(3):
                     xx=(x+.2+j*.25)*u;yy=(y+.25+(j%2)*.4)*u
-                    mesh("leaf_grass",[(xx-.06,yy,0),(xx+.06,yy,0),(xx+.025,yy,.23),(xx,yy-.06,0),(xx,yy+.06,0),(xx,yy+.025,.2)],[(0,1,2),(3,4,5)])
+                    zz=height(xx/u,yy/u);hh=.12+.12*((x*7+y*3+j*5)%6)
+                    o=mesh("leaf_grass",[(xx-.06,yy,zz),(xx+.06,yy,zz),(xx+.025,yy,zz+hh),(xx,yy-.06,zz),(xx,yy+.06,zz),(xx,yy+.025,zz+hh*.85)],[(0,1,2),(3,4,5)])
+                    o.shape_key_add(name="Basis");k=o.shape_key_add(name="wind")
+                    for idx in (2,5):k.data[idx].co.x+=hh*.3
+                    for frame,val in ((1,0),(30,1),(60,0)):k.value=val;k.keyframe_insert(data_path="value",frame=frame)
+                    o.data.shape_keys.animation_data.action.name="grass_wind"
 else:raise ValueError("unknown terrain kind")
 out.mkdir(parents=True,exist_ok=True)
 bpy.context.scene.frame_set(1)
