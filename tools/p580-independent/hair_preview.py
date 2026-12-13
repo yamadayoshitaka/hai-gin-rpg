@@ -16,11 +16,13 @@ def preview_hair(head,cells,root):
         if m is None or not m.any(): continue
         y,x=np.nonzero(m)
         # Estimated scale only: align hair crown to head crown, retain hanging hair.
-        scale=(x.max()-x.min()+1)/max(.01,hi[0]-lo[0] if c["direction"] in ("front","back") else hi[1]-lo[1])
+        unit,_=calibrate(c["direction"],[0,0],1.)
+        projected=pts@unit[:,:3].T
+        scale=(x.max()-x.min()+1)/max(.01,np.ptp(projected[:,0])*1.12)
         scale=max(scale,1.)
-        origin=[float((x.min()+x.max())/2),float(y.min()+scale*hi[2])]
-        p,_=calibrate(c["direction"],origin,scale)
-        refs.append((m,p)); names.append(c["direction"]); views[c["direction"]]={"mask":m,"projection":p}
+        origin=[float((x.min()+x.max())/2-scale*(projected[:,0].min()+projected[:,0].max())/2),float(y.min()-scale*projected[:,1].min())]
+        p,d=calibrate(c["direction"],origin,scale)
+        refs.append((m,p)); names.append(c["direction"]); views[c["direction"]]={"mask":m,"projection":p,"direction":d,"rgb":cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)}
     if len(refs)<2: raise ValueError("Insufficient hair masks")
     bounds=[[-.20,.20],[-.20,.20],[-.32,.18]]
     # Vote-based provisional volume; not a strand reconstruction.
@@ -34,6 +36,8 @@ def preview_hair(head,cells,root):
     sizes=np.bincount(labels.ravel()); sizes[0]=0
     if not sizes.max(): raise ValueError("Empty hair volume")
     occ=labels==sizes.argmax()
+    from scipy.ndimage import binary_fill_holes, binary_closing
+    occ=binary_fill_holes(binary_closing(occ,iterations=2))
     hair=surface("hair_volume_review_only",occ,axes)
     bpy.ops.object.select_all(action="DESELECT"); hair.select_set(True); bpy.context.view_layer.objects.active=hair
     mod=hair.modifiers.new("Preview smoothing","SMOOTH"); mod.factor=.5; mod.iterations=12
@@ -82,6 +86,8 @@ def preview_hair(head,cells,root):
         nearest,normal,idx,dist=head_tree.find_nearest(point)
         if nearest is not None and (point-nearest).dot(normal)<-0.0005: internal+=1
     collision_audit={"intersecting_face_pairs":len(overlaps),"estimated_internal_vertices":internal,"hair_vertices":len(hair.data.vertices),"root_contact_classified":False,"intersection_gate":False}
+    from projected_color import apply
+    color_report=apply(hair,[(views[c["direction"]],c["processed_file"]) for c in cells if c["group"]=="hair" and c.get("geometry_reference") and c["direction"] in views])
     # Partition existing surface for review; not independent source reconstruction.
     import bmesh
     regions={}
@@ -192,6 +198,7 @@ def preview_hair(head,cells,root):
     scores=evaluate([hair],views,out/"regression")
     report["partition"]={"method":"spatial surface partition only","accepted":partition_ok,"regions":{k:len(v) for k,v in regions.items()},"scores":partition_scores,"detail_measurements":list(detail_measurements),"source_part_reconstruction":False,"missing":["braid","bun","ribbon","clasp"]}
     report["assembly_trials"]=assembly_trials
+    report["texture"]=color_report
     report["assembly_scores"]=evaluate(active_parts,views,out/"assembly_final")
     report["contact_correction"]=contact_history
     report["correction"]=correction
