@@ -127,3 +127,5 @@ jobs:
 # Run corrected base-color export and scalp-relative hair reconstruction.
 
 # Validate camera axes and restrict unverified face projections.
+
+# Isolate unregistered hair from combined face review.
