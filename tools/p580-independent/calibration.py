@@ -3,7 +3,7 @@ import numpy as np
 import cv2
 from mathutils import Vector
 
-DIRECTIONS={"front":(0,-1,0),"back":(0,1,0),"left":(-1,0,0),"right":(1,0,0),"top":(0,0,1),"bottom":(0,0,-1),"front_left":(-1,-1,0),"front_right":(1,-1,0),"back_left":(-1,1,0),"back_right":(1,1,0)}
+DIRECTIONS={"front":(0,-1,0),"back":(0,1,0),"left":(1,0,0),"right":(-1,0,0),"top":(0,0,1),"bottom":(0,0,-1),"front_left":(1,-1,0),"front_right":(-1,-1,0),"back_left":(1,1,0),"back_right":(-1,1,0)}
 
 def calibrate(name, origin_px, pixels_per_unit):
     if pixels_per_unit<=0:
@@ -16,6 +16,10 @@ def calibrate(name, origin_px, pixels_per_unit):
     up=np.cross(d,right)
     matrix=np.column_stack((np.stack((right,-up))*pixels_per_unit,np.asarray(origin_px,dtype=float)))
     validate_projection(matrix,d)
+    # Source labels describe the nose direction in the image, not camera side.
+    nose=np.array([0.,-1.,0.])
+    if name in ("left","front_left") and matrix[0,:3]@nose>=0: raise ValueError("Left source nose direction mismatch")
+    if name in ("right","front_right") and matrix[0,:3]@nose<=0: raise ValueError("Right source nose direction mismatch")
     return matrix,d
 
 def prepare_views(cells):
@@ -72,4 +76,5 @@ def validate_projection(p,d):
         raise ValueError("Invalid projection axes")
     if abs(d[2])<.99 and b[2]>=0:
         raise ValueError("Image vertical axis inverted")
+    if np.dot(np.cross(a,-b),d)<=0: raise ValueError("Mirrored camera basis")
     return True
