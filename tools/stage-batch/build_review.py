@@ -27,6 +27,7 @@ def main():
         except Exception as e:
             print(f"BLOCKED {id}: {e}",flush=True)
             results.append({"id":id,"status":"blocked","error":str(e)})
+    subprocess.run([sys.executable,str(HERE/"visual_compare.py"),str(a.output)],check=True)
     errors=register(a.output)
     (a.output/"build-audit.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
     if errors or not results or any(r["status"]=="blocked" for r in results):raise SystemExit(2)
