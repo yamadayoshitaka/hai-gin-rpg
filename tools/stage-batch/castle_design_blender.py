@@ -186,6 +186,10 @@ for t in s["stairs"]:
         for i in range(n+1):
             u=i/n;cube("stone_opening_baluster",(ax+(bx-ax)*u,ay+(by-ay)*u,z+.55),(.13,.13,1.1),gg)
     cube("stone_stair_arrival_landing",(x+w/2,y+d-.75,z-.15),(3,1.5,.3),gg)
+    for xx in (x+w/2-1.5,x+w/2+1.5):
+        beam("stone_landing_guard",(xx,y+d-1.5,z+1.1),(xx,y+d,z+1.1),.14,gg)
+        for yy in (y+d-1.5,y+d-.75,y+d):cube("stone_landing_post",(xx,yy,z+.55),(.14,.14,1.1),gg)
+    cube("stone_stair_departure_landing",(x+w/2,y+.75,t["from"]-.15),(3,1.5,.3),groups[t["from"]])
 # Decorative floor borders and entrance gate.
 for xx in (20.8,27.2):
     cube("stone_hall_floor_border",(xx,16,.035),(.22,23,.035),groups[0])
