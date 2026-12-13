@@ -28,9 +28,13 @@ for f in s["floors"]:
                 cube("stone_window_sill",(x,(a+b)/2,z+.55),(.5,b-a,1.1),g)
                 cube("stone_window_lintel",(x,(a+b)/2,z+(h+3)/2),(.5,b-a,h-3),g)
                 for yy in (a+.1,(a+b)/2,b-.1):cube("metal_window_bar",(x,yy,z+2.05),(.09,.08,1.9),g)
-    cube("stone_north_wall",(W/2,D-.25,z+h/2),(W,.5,h),g)
+    for i in range(math.ceil(W/3)):
+        a=i*3;b=min(W,a+3)
+        cube("stone_north_wall",((a+b)/2,D-.25,z+h/2),(b-a,.5,h),g)
     for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,W),):
-        cube("stone_south_wall",((a+b)/2,.25,z+h/2),(b-a,.5,h),g)
+        for i in range(math.ceil((b-a)/3)):
+            aa=a+i*3;bb=min(b,aa+3)
+            cube("stone_south_wall",((aa+bb)/2,.25,z+h/2),(bb-aa,.5,h),g)
     if z==0:cube("stone_gate_lintel",(W/2,.25,4.5),(5,.5,1),g)
     for room in f["rooms"]:
         if room["id"]=="grand_hall":continue
@@ -227,7 +231,7 @@ from mathutils import Vector
 for rail in list(bpy.context.scene.objects):
     if rail.type!="MESH" or not any(k in rail.name for k in ("opening_guard","atrium_rail","stair_handrail")):continue
     bpy.context.view_layer.update()
-    length=rail.dimensions.z if rail.rotation_mode=="QUATERNION" else max(rail.dimensions)
+    length=max(v.co.z for v in rail.data.vertices)-min(v.co.z for v in rail.data.vertices) if rail.rotation_mode=="QUATERNION" else max(rail.dimensions)
     if length<1.5:continue
     axis=rail.rotation_quaternion@Vector((0,0,1)) if rail.rotation_mode=="QUATERNION" else Vector((1,0,0))
     center=rail.location.copy();parent=rail.parent;name=rail.name
@@ -248,6 +252,9 @@ for y in (7,13,19,25):
     for x in (12.5,35.5):
         cylinder("stone_column_plinth",(x,y,.12),.82,.24,groups[0],16)
 # Associate guard rails and posts into local destruction bays.
+for ob in list(bpy.context.scene.objects):
+    if ob.type=="MESH" and any(k in ob.name for k in ("stone_baluster","stone_atrium_baluster","stone_opening_baluster")):
+        bpy.data.objects.remove(ob,do_unlink=True)
 guards=[o for o in bpy.context.scene.objects if o.type=="MESH" and any(k in o.name for k in ("guard","baluster","handrail","atrium_rail"))]
 for o in guards:
     if o.get("guard_section"):continue
