@@ -183,5 +183,95 @@
     "id": "house-design-5",
     "kind": "building",
     "source": "house-design-5.json"
+  },
+  {
+    "id": "inn-design-1",
+    "kind": "building",
+    "source": "inn-design-1.json"
+  },
+  {
+    "id": "inn-design-2",
+    "kind": "building",
+    "source": "inn-design-2.json"
+  },
+  {
+    "id": "inn-design-3",
+    "kind": "building",
+    "source": "inn-design-3.json"
+  },
+  {
+    "id": "castle-design-1",
+    "kind": "building",
+    "source": "castle-design-1.json"
+  },
+  {
+    "id": "castle-design-2",
+    "kind": "building",
+    "source": "castle-design-2.json"
+  },
+  {
+    "id": "castle-design-3",
+    "kind": "building",
+    "source": "castle-design-3.json"
+  },
+  {
+    "id": "church-design-1",
+    "kind": "building",
+    "source": "church-design-1.json"
+  },
+  {
+    "id": "church-design-2",
+    "kind": "building",
+    "source": "church-design-2.json"
+  },
+  {
+    "id": "church-design-3",
+    "kind": "building",
+    "source": "church-design-3.json"
+  },
+  {
+    "id": "weapon_shop-design-1",
+    "kind": "building",
+    "source": "weapon_shop-design-1.json"
+  },
+  {
+    "id": "weapon_shop-design-2",
+    "kind": "building",
+    "source": "weapon_shop-design-2.json"
+  },
+  {
+    "id": "weapon_shop-design-3",
+    "kind": "building",
+    "source": "weapon_shop-design-3.json"
+  },
+  {
+    "id": "item_shop-design-1",
+    "kind": "building",
+    "source": "item_shop-design-1.json"
+  },
+  {
+    "id": "item_shop-design-2",
+    "kind": "building",
+    "source": "item_shop-design-2.json"
+  },
+  {
+    "id": "item_shop-design-3",
+    "kind": "building",
+    "source": "item_shop-design-3.json"
+  },
+  {
+    "id": "manor-design-1",
+    "kind": "building",
+    "source": "manor-design-1.json"
+  },
+  {
+    "id": "manor-design-2",
+    "kind": "building",
+    "source": "manor-design-2.json"
+  },
+  {
+    "id": "manor-design-3",
+    "kind": "building",
+    "source": "manor-design-3.json"
   }
 ]
