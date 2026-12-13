@@ -70,7 +70,7 @@ for floor in spec["floors"]:
                 cube("wall_"+side,(along,cross,z+(lo+hi)/2) if horizontal else (cross,along,z+(lo+hi)/2),(b-a,th,hi-lo) if horizontal else (th,b-a,hi-lo),group)
     for room in floor["rooms"]:
         x,y,rw,rd=room["rect"]
-        if level==1 and family in ("castle","manor","inn","weapon_shop","item_shop"):continue
+        if level>=1 and family in ("castle","manor","inn","weapon_shop","item_shop"):continue
         cube("room_floor_"+room["id"],((x+rw/2)*unit,(y+rd/2)*unit,z+.005),(rw*unit,rd*unit,.01),group)
 # Provisional architectural details; not measured from artwork.
 for floor in spec["floors"]:
@@ -96,6 +96,9 @@ for floor in spec["floors"]:
         if opening["side"]!="south":continue
         x=opening["offset"]*unit;ww=opening["width"]*unit;hh=opening["height"]
         floor.setdefault("parts",[]).append(dict(kind="door",id="wood_entry_door",center=[x+ww/2,th/2,z+hh/2],size=[ww-.06,.12,hh-.04],hinge=[x+.03,th/2,z+hh/2]))
+        cube("metal_door_knob",(x+ww-.18,th/2-.11,z+1.05),(.10,.10,.10),g)
+        if family=="castle":
+            for k in range(1,8):cube("metal_gate_bar",(x+ww*k/8,th/2+.15,z+hh/2),(.06,.08,hh),g)
         for xx in (x-.12,x+ww+.12):
             cube("stone_door_trim",(xx,-.04,z+hh/2),(.24,.24,hh+.24),g)
         cube("stone_lintel",(x+ww/2,-.04,z+hh+.12),(ww+.48,.24,.24),g)
@@ -171,7 +174,7 @@ for floor in spec["floors"]:
             level=floor["level"];cx=rx+rw*.65;cy=ry+rd*.5
             if level==0:
                 furnishing("wood_guard_table",cx,cy,.8,2.4,1.1,.16)
-                furnishing("fabric_hall_carpet",rx+rw*.4,cy,.025,2.0,max(1,rd*.65),.035)
+                furnishing("fabric_hall_carpet",rx+rw*.4,cy,.025,min(4,rw*.6),max(1,rd*.8),.035)
             elif level==1:
                 furnishing("wood_royal_bed",cx,cy,.35,1.8,2.2,.7)
                 furnishing("fabric_royal_mattress",cx,cy,.8,1.7,2.1,.2)
@@ -191,7 +194,7 @@ for floor in spec["floors"]:
                         furnishing("metal_display_item" if family=="weapon_shop" else "wood_supply_box",x,y-.32+j*.32,1.12,.18,.22,.24)
                 elif family in ("manor","house"):
                     furnishing("wood_storage_chest",x,y,.35,.7,1.05,.7)
-                    furnishing("fabric_runner",rx+rw*.5,y,.025,min(rw*.3,2),.8,.025)
+                    furnishing("fabric_runner",rx+rw*.5,y,.025,min(rw*.45,3),.8,.025)
                 elif family in ("church","castle"):
                     furnishing("stone_pedestal",x,y,.35,.45,.45,.7)
                     furnishing("metal_candle_holder",x,y,.85,.16,.16,.3)
@@ -211,7 +214,7 @@ def lantern(x,y,z,g,post=False):
     for dx in (-.15,.15):
         for dy in (-.15,.15):cube("metal_lantern_frame",(x+dx,y+dy,z+.23),(.035,.035,.45),g)
     cube("metal_lantern_cap",(x,y,z+.48),(.4,.4,.1),g)
-    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=8;light.shadow_soft_size=.35
+    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=5+((int(x*13+y*7)%7)*.7);light.shadow_soft_size=.35
     obj=bpy.data.objects.new("Warm lantern",light);bpy.context.collection.objects.link(obj);obj.location=(x,y,z+.23);obj.parent=g
 for floor in spec["floors"]:
     g=groups[floor["level"]];z=float(floor["elevation"]);h=float(floor["height"])
