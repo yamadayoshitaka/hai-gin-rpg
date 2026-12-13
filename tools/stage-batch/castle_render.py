@@ -29,11 +29,11 @@ for name,d in views.items():
     scene.render.filepath=str((out/(name+".jpg")).resolve())
     bpy.ops.render.render(write_still=True)
     rows.append({"name":name,"render":name+".jpg","reference_status":"not_aligned"})
-for level in (0,5,10,14):
+for index,level in enumerate((0,5,10,14)):
     for o in meshes:
         parent=o.parent
         while parent and not parent.name.startswith("floor_"):parent=parent.parent
-        o.hide_render=bool(parent and parent.name.split("_")[-1].isdigit() and int(parent.name.split("_")[-1])>level)
+        o.hide_render=bool(parent and parent.name.split("_")[-1].isdigit() and int(parent.name.split("_")[-1])>index)
     target=Vector((center.x,center.y,level))
     cam.location=target+Vector((0,0,size*2));cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
     scene.render.filepath=str((out/f"floor-{level}.jpg").resolve());bpy.ops.render.render(write_still=True)
