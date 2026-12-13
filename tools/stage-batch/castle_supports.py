@@ -48,5 +48,7 @@ if scenarios:
         o.location.y+=rng.uniform(-1,1)
         o.rotation_euler.x+=rng.uniform(-1.2,1.2)
         o["collapsed"]=True
+        o["collision_shape"]="mesh"
+        o["damageable"]=False
     bpy.ops.wm.save_as_mainfile(filepath=str((out/"collapse-preview.blend").resolve()))
     bpy.ops.export_scene.gltf(filepath=str((out/"collapse-preview.glb").resolve()),export_format="GLB",export_extras=True)
