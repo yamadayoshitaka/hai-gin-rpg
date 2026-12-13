@@ -273,7 +273,21 @@ for ob in bpy.context.scene.objects:
         ob["guard_section"]=ob.get("guard_section",ob.name)
     ob["lifecycle_states"]="intact,aged,damaged,destroyed"+(",burning,charred" if ob["combustible"] else "")
 
+# Assign deterministic damage groups and audit stair dimensions.
+import hashlib
+for ob in bpy.context.scene.objects:
+    if ob.type!="MESH":continue
+    if ob.name.startswith(("stone_outer_wall","stone_north_wall","stone_south_wall")):
+        ob["damage_group"]=ob.name
+        ob["ruin_candidate"]=int(hashlib.sha256(ob.name.encode()).hexdigest()[:8],16)%5==0
+    if ob.get("guard_section"):
+        ob["ruin_candidate"]=int(hashlib.sha256(str(ob["guard_section"]).encode()).hexdigest()[:8],16)%7==0
+stair_audit=[]
+for t in s["stairs"]:
+    rise=t["to"]-t["from"];n=math.ceil(rise/.17);run=t["rect"][3]-3
+    stair_audit.append({"from":t["from"],"to":t["to"],"riser":rise/n,"tread":run/n,"width":3,"landing":1.5,"dimension_pass":rise/n<=.18 and run/n>=.25})
 out.mkdir(parents=True,exist_ok=True)
+(out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 bpy.context.view_layer.update()
 issues=[]
 for ob in bpy.context.scene.objects:
