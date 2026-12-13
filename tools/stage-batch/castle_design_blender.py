@@ -64,6 +64,9 @@ for x in (12.5,35.5):
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
 cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
 cube("wood_throne_seat",(24,27,.95),(1.4,1.2,.35),g)
+for tx in (23.45,24.55):
+    for ty in (26.55,27.45):
+        cube("wood_throne_leg",(tx,ty,.6375),(.18,.18,.275),g)
 cube("wood_throne_back",(24,27.5,1.85),(1.4,.25,2),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 # Castle-specific exterior and hall assemblies.
