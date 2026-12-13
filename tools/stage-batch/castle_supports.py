@@ -30,3 +30,23 @@ for target in [o for o in rows if "column" in o["id"] or "wall" in o["id"]][:24]
     events=world.damage(target["id"],1000000,"blunt")
     scenarios.append({"target":target["id"],"events":events})
 (out/"collapse-audit.json").write_text(json.dumps({"scenarios":scenarios,"physics_verified":False},indent=2))
+
+# Produce an inspectable collapsed geometry variant from the largest cascade.
+if scenarios:
+    chosen=max(scenarios,key=lambda q:len(q["events"]))
+    destroyed={e["id"] for e in chosen["events"]}
+    import random
+    rng=random.Random(42)
+    for name in destroyed:
+        o=bpy.data.objects.get(name)
+        if o is None:continue
+        matrix=o.matrix_world.copy()
+        o.parent=None
+        o.matrix_world=matrix
+        o.location.z=max(.15,o.dimensions.z*.2)
+        o.location.x+=rng.uniform(-1,1)
+        o.location.y+=rng.uniform(-1,1)
+        o.rotation_euler.x+=rng.uniform(-1.2,1.2)
+        o["collapsed"]=True
+    bpy.ops.wm.save_as_mainfile(filepath=str((out/"collapse-preview.blend").resolve()))
+    bpy.ops.export_scene.gltf(filepath=str((out/"collapse-preview.glb").resolve()),export_format="GLB",export_extras=True)
