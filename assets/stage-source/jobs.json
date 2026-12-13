@@ -123,5 +123,40 @@
     "id": "tile-cliff",
     "kind": "terrain",
     "source": "tile-cliff.json"
+  },
+  {
+    "id": "house-variant-large",
+    "kind": "building",
+    "source": "house-variant-large.json"
+  },
+  {
+    "id": "church-variant-large",
+    "kind": "building",
+    "source": "church-variant-large.json"
+  },
+  {
+    "id": "inn-variant-large",
+    "kind": "building",
+    "source": "inn-variant-large.json"
+  },
+  {
+    "id": "castle-variant-large",
+    "kind": "building",
+    "source": "castle-variant-large.json"
+  },
+  {
+    "id": "weapon_shop-variant-large",
+    "kind": "building",
+    "source": "weapon_shop-variant-large.json"
+  },
+  {
+    "id": "item_shop-variant-large",
+    "kind": "building",
+    "source": "item_shop-variant-large.json"
+  },
+  {
+    "id": "manor-variant-large",
+    "kind": "building",
+    "source": "manor-variant-large.json"
   }
 ]
