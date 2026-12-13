@@ -1,6 +1,9 @@
 name: Stage asset batch v2
 # Review revision ba66de5: facade and interior
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-asset-batch.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -162,9 +165,21 @@ jobs:
         env:
           TARGET: ${{ inputs.target || 'all' }}
         run: python tools/stage-batch/pipeline.py --target "$TARGET"
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        with:
+          path: .stage-checkpoints
+          key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            stage-checkpoints-v1-
       - name: Build authored stage review assets
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json
+      - uses: actions/cache/save@v4
+        if: always() && (github.event_name == 'push' || inputs.mode == 'build_review')
+        with:
+          path: .stage-checkpoints
+          key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify generated review GLBs
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         run: |
