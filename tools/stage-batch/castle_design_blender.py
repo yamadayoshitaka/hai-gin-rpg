@@ -186,6 +186,19 @@ for f in s["floors"]:
             cube("metal_wall_lantern",(xx,yy,z+2.2),(.24,.24,.5),groups[z])
             lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=65;lamp.color=(1,.75,.45);lamp.shadow_soft_size=.35
             ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.3,yy,z+2.2);ob.parent=groups[z]
+# Continuous roof perimeter guards, independently destructible bays.
+for a,b in [((.5,.5),(W-.5,.5)),((W-.5,.5),(W-.5,D-.5)),((W-.5,D-.5),(.5,D-.5)),((.5,D-.5),(.5,.5))]:
+    length=math.dist(a,b);n=math.ceil(length/1.2)
+    for i in range(n):
+        u=i/n;v=(i+1)/n
+        ax,ay=[a[k]+(b[k]-a[k])*u for k in range(2)]
+        bx,by=[a[k]+(b[k]-a[k])*v for k in range(2)]
+        ob=beam("metal_roof_guard",(ax,ay,15.1),(bx,by,15.1),.12,roof)
+        ob["guard_section"]=ob.name
+        for j in range(4):
+            t=(j+.5)/4
+            post=cube("metal_roof_guard_post",(ax+(bx-ax)*t,ay+(by-ay)*t,14.55),(.09,.09,1.1),roof)
+            post["guard_section"]=ob.name
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
@@ -193,6 +206,9 @@ for ob in bpy.context.scene.objects:
     ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30}.get(mat,100)
     ob["combustible"]=mat in ("wood","fabric","wax")
     ob["collision_shape"]="mesh"
+    if any(k in ob.name for k in ("guard","baluster","handrail","atrium_rail","merlon")):
+        ob["break_removes_collision"]=True;ob["fall_hazard"]=True;ob["damage_hp"]=80
+        ob["guard_section"]=ob.get("guard_section",ob.name)
     ob["lifecycle_states"]="intact,aged,damaged,destroyed"+(",burning,charred" if ob["combustible"] else "")
 
 out.mkdir(parents=True,exist_ok=True)
