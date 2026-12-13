@@ -97,12 +97,20 @@ def fit_hidden(cells,facial):
         return {"passed":False,"candidates":results,"reason":"All-view intersection empty"}
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
+    from scipy.ndimage import gaussian_filter, binary_fill_holes, label
+    def regularize(volume):
+        solid=binary_fill_holes(volume)
+        solid=gaussian_filter(solid.astype(np.float32),2.5)>=.48
+        labels,n=label(solid)
+        counts=np.bincount(labels.ravel()); counts[0]=0
+        return labels==counts.argmax() if n else volume
+    occupancy=regularize(occupancy)
     obj=surface("Joint_head_review_only",occupancy,grid)
     baseline=evaluate([obj],calibrated,out/"baseline")
     from joint_recovery import recover,improves
     restored,history=recover(occupancy,grid,calibrated)
     if history:
-        candidate=surface("Recovered_head_review_only",restored,grid)
+        candidate=surface("Recovered_head_review_only",regularize(restored),grid)
         trial=evaluate([candidate],calibrated)
         if improves([trial[k]["iou"] for k in baseline],[baseline[k]["iou"] for k in baseline]):
             bpy.data.objects.remove(obj,do_unlink=True)
@@ -169,13 +177,13 @@ def fit_hidden(cells,facial):
     original=xyz.copy()
     baseline_smooth=evaluate([obj],calibrated)
     smooth_history=[]
-    for count in (4,8,12):
+    for count in (12,24,40):
         candidate=original.copy()
         for _ in range(count):
-            for factor in (.45,-.47):
+            for factor in (.55,-.48):
                 candidate+=factor*((a@candidate)/degree[:,None]-candidate)
         delta=candidate-original
-        candidate=original+delta*np.minimum(1,.0015/np.maximum(np.linalg.norm(delta,axis=1),1e-12))[:,None]
+        candidate=original+delta*np.minimum(1,.003/np.maximum(np.linalg.norm(delta,axis=1),1e-12))[:,None]
         mesh.vertices.foreach_set("co",candidate.astype(np.float32).ravel()); mesh.update()
         score=evaluate([obj],calibrated)
         accepted=all(score[k]["iou"]>=baseline_smooth[k]["iou"]-.003 for k in score)
@@ -184,6 +192,18 @@ def fit_hidden(cells,facial):
     if not any(x["accepted"] for x in smooth_history): best=original
     mesh.vertices.foreach_set("co",best.astype(np.float32).ravel()); mesh.update()
     for poly in obj.data.polygons: poly.use_smooth=True
+    # Reconstruct small sharp surface defects using a local median of adjacent vertices.
+    import bmesh
+    bm=bmesh.new(); bm.from_mesh(obj.data)
+    for _ in range(5):
+        changes=[]
+        for v in bm.verts:
+            neighbors=[e.other_vert(v).co[:] for e in v.link_edges]
+            if len(neighbors)<3: continue
+            med=np.median(neighbors,axis=0); delta=med-np.array(v.co)
+            if np.linalg.norm(delta)>.0012: changes.append((v,np.array(v.co)+.5*delta))
+        for v,co in changes: v.co=co.tolist()
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(obj.data); bm.free(); obj.data.update()
     import json
     (out/"review_cameras.json").write_text(json.dumps({k:{"projection":v["projection"].tolist(),"direction":v["direction"].tolist(),"shape":list(v["mask"].shape)} for k,v in calibrated.items()}))
     # Measure local facial recesses before texture projection.
