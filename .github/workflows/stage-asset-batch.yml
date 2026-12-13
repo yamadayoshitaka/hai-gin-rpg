@@ -376,3 +376,5 @@ jobs:
 # Consolidated quality audit and adaptive rendering
 
 # Fix stair audit schema compatibility and publish LOD variants
+
+# Consolidated castle mesh navigation and two-level LOD build
