@@ -144,3 +144,5 @@ jobs:
 # Run restored lateral texture coverage with angular weighting and UV gap fill.
 
 # Rebuild all geometry and UV projections using corrected source-facing camera directions.
+
+# Run calibrated JPEG framing, bounded topology and interpolated normal texture blending.
