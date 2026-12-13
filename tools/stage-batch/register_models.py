@@ -14,7 +14,9 @@ def register(root):
     for path in sorted(root.rglob("*.glb")):
         try:
             meta=inspect(path);rel=path.relative_to(root).as_posix()
-            models.append({"id":rel,"name":path.stem,"url":rel,"status":"review_only",**meta})
+            if path.stem.startswith("state-"):continue
+            variants={q.stem[6:]:q.relative_to(root).as_posix() for q in path.parent.glob("state-*.glb")} if path.stem=="material-review" else {}
+            models.append({"id":rel,"name":path.stem,"url":rel,"status":"review_only","state_variants":variants,**meta})
         except Exception as e:errors.append({"path":str(path),"error":str(e)})
     (root/"review-catalog.json").write_text(json.dumps({"models":models,"errors":errors},ensure_ascii=False,indent=2))
     return errors
