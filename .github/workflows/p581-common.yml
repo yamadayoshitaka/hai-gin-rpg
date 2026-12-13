@@ -129,3 +129,5 @@ jobs:
 # Validate camera axes and restrict unverified face projections.
 
 # Isolate unregistered hair from combined face review.
+
+# Run restored lateral texture coverage with angular weighting and UV gap fill.
