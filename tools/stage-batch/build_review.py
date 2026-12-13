@@ -23,7 +23,7 @@ def main():
             if kind=="castle_design":
                 run("lod_blender.py",out/"materials/material-review.blend",out/"materials")
                 run("castle_navigation.py",out/"materials/material-review.blend",source,out)
-            if kind=="castle_design" and job.get("render_review",False):
+            if kind=="castle_design" and job.get("render_review",True):
                 run("castle_render.py",out/"materials/material-review.blend",out/"renders")
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
