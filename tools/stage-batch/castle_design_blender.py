@@ -203,6 +203,25 @@ for a,b in [((3.8,.5),(W-3.8,.5)),((W-.5,3.8),(W-.5,D-3.8)),((W-3.8,D-.5),(3.8,D
             t=(j+.5)/4
             post=cube("metal_roof_guard_post",(ax+(bx-ax)*t,ay+(by-ay)*t,14.55),(.09,.09,1.1),roof)
             post["guard_section"]=ob.name
+# Additional authored details: door lintels, window surrounds and seating legs.
+for f in s["floors"]:
+    z=f["z"]
+    if z==14:continue
+    for room in f["rooms"]:
+        if room["id"]=="grand_hall":continue
+        x,y,w,d=room["rect"]
+        xx=x+w if x<12 else x
+        cube("stone_door_lintel",(xx,y+d/2,z+2.5),(.3,1.6,.3),groups[z])
+        for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
+    for x in (.25,W-.25):
+        for y in range(5,int(D)-3,5):
+            for yy in (y-.75,y+.75):cube("stone_window_jamb",(x,yy,z+2.05),(.65,.15,1.9),groups[z])
+            cube("stone_window_ledge",(x,y,z+1.08),(.8,1.6,.16),groups[z])
+for j in range(8):
+    for side in (-1,1):
+        cx=24-4.5+j*1.3;cy=10+side*2
+        for dx in (-.24,.24):
+            for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,10.2),(.08,.08,.4),groups[10])
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
