@@ -48,6 +48,21 @@ def stair_geometry(level,z,base,group,lower):
         rise=(z-base)*(i+1)/n;yy=y0+sd*((i+.5)/n if level%2 else 1-(i+.5)/n)
         cube("wood_stair_step",(x0+sw/2,yy,base+rise-.09),(sw,sd/n,.18),lower)
         if i%3==0:cube("wood_stair_rail_post",(x0+sw-.06,yy,base+rise+.45),(.08,.08,.9),lower)
+    from mathutils import Vector
+    def rail(a,b):
+        a,b=Vector(a),Vector(b);delta=b-a
+        o=cube("wood_stair_handrail",(a+b)/2,(.09,.09,delta.length),lower)
+        o.rotation_mode="QUATERNION";o.rotation_quaternion=delta.to_track_quat("Z","Y")
+    for xx in (x0+.06,x0+sw-.06):
+        start=(xx,y0 if level%2 else y0+sd,base+.95)
+        end=(xx,y0+sd if level%2 else y0,z+.95)
+        rail(start,end)
+        for i in range(0,n,3):
+            yy=y0+sd*((i+.5)/n if level%2 else 1-(i+.5)/n)
+            cube("wood_handrail_post",(xx,yy,base+(z-base)*(i+1)/n+.45),(.07,.07,.9),lower)
+        cube("wood_landing_guard",(xx,y0+sd/2,z+.95),(.09,sd,.09),group)
+        for i in range(math.ceil(sd/.8)+1):
+            cube("wood_landing_guard_post",(xx,y0+sd*i/math.ceil(sd/.8),z+.45),(.07,.07,.9),group)
     return dict(level=level,rise=(z-base)/n,tread=sd/n,landing=1.2,width=sw)
 stair_audit=[]
 for floor in spec["floors"]:
