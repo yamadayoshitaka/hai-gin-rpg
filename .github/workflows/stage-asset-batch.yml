@@ -1,9 +1,6 @@
 name: Stage asset batch v2
 # Review revision ba66de5: facade and interior
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/stage-asset-batch.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -12,7 +9,7 @@ on:
       mode:
         type: choice
         options: [inventory, validate, prepare, reconstruct, export, build_review]
-        default: inventory
+        default: build_review
 permissions:
   contents: read
   actions: read
