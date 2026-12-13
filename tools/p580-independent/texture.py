@@ -60,6 +60,8 @@ def bake(obj, views, size=4096, unlit=False):
         keep=np.linalg.norm(delta,axis=1)<scale*.025
         if keep.sum()>=6:
             registration[name]=(pred[keep],delta[keep],scale)
+    skin=np.median(np.asarray([c for c in color_samples if c is not None]),axis=0)/255
+    offsets={v.get("name",""):np.clip(skin-np.asarray(c)/255,-.10,.10) for v,c in zip(views,color_samples) if c is not None}
     for tri in mesh.loop_triangles:
         xy=np.array([tuple(uv[i].uv) for i in tri.loops])*size-.5
         lo=np.maximum(np.floor(xy.min(axis=0)).astype(int),0)
@@ -90,14 +92,14 @@ def bake(obj, views, size=4096, unlit=False):
         smooth/=np.maximum(np.linalg.norm(smooth,axis=1)[:,None],1e-9)
         sums=np.zeros((len(points),3)); weights=np.zeros(len(points))
         # Front facial detail has one authoritative source, not averaged duplicate eyes/lips.
-        protected=np.zeros(len(points),dtype=bool)
+        protected=np.zeros(len(points),dtype=float)
         if anchors:
             for _,a,_ in anchors:
-                protected |= np.linalg.norm(points-a,axis=1)<.009
+                protected=np.maximum(protected,np.exp(-.5*(np.linalg.norm(points-a,axis=1)/.005)**2))
         for view in views:
             direction=np.asarray(view["direction"],dtype=float)
             direction/=np.linalg.norm(direction)
-            weight=np.maximum(0,smooth@direction)**3
+            weight=np.maximum(0,smooth@direction)**2
             # Vertical reference photographs are oblique and must not paint the neck or scalp.
             if view.get("name") in ("top","bottom"): continue
             # Front facial pixels must never wrap onto the rear half of the head.
@@ -108,7 +110,7 @@ def bake(obj, views, size=4096, unlit=False):
             rgb=view["rgb"]; mask=view["mask"]
             name=view.get("name","")
             if name!="front":
-                weight[protected]*=.03
+                weight*=1-.97*protected
             projected=points@projection[:,:3].T+projection[:,3]
             if name in registration:
                 centers,delta,scale=registration[name]
@@ -124,7 +126,7 @@ def bake(obj, views, size=4096, unlit=False):
                 hit=tree.ray_cast(Vector(points[i])+ray*1e-5,ray)
                 if hit[0] is not None:
                     continue
-                sums[i]+=rgb[y[i],x[i],:3]*weight[i]/255
+                sums[i]+=np.clip(rgb[y[i],x[i],:3]/255+offsets.get(name,0)*(1-protected[i]),0,1)*weight[i]
                 weights[i]+=weight[i]
         good=weights>0
         x,y=pixels[good].T
