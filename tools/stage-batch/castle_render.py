@@ -1,0 +1,33 @@
+import bpy,sys,json
+from pathlib import Path
+from mathutils import Vector
+src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
+bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
+out.mkdir(parents=True,exist_ok=True)
+scene=bpy.context.scene
+scene.render.engine="CYCLES"
+scene.cycles.samples=8
+scene.render.resolution_x=4096
+scene.render.resolution_y=4096
+scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="JPEG"
+scene.render.image_settings.quality=90
+scene.world.color=(.35,.35,.35)
+meshes=[o for o in scene.objects if o.type=="MESH"]
+pts=[o.matrix_world@Vector(v) for o in meshes for v in o.bound_box]
+lo=Vector(tuple(min(v[i] for v in pts) for i in range(3)))
+hi=Vector(tuple(max(v[i] for v in pts) for i in range(3)))
+center=(lo+hi)/2;size=(hi-lo).length
+cam=bpy.data.objects.new("Review camera",bpy.data.cameras.new("Review camera"))
+scene.collection.objects.link(cam);scene.camera=cam;cam.data.type="ORTHO";cam.data.ortho_scale=size*1.1
+sun=bpy.data.objects.new("Review sun",bpy.data.lights.new("Review sun","SUN"))
+scene.collection.objects.link(sun);sun.data.energy=2;sun.rotation_euler=(.5,-.5,-.5)
+views={"front":(0,-1,0),"back":(0,1,0),"left":(-1,0,0),"right":(1,0,0),"top":(0,0,1),"bottom":(0,0,-1),"front-left":(-1,-1,.35),"front-right":(1,-1,.35),"back-left":(-1,1,.35),"back-right":(1,1,.35)}
+rows=[]
+for name,d in views.items():
+    cam.location=center+Vector(d).normalized()*size*2
+    cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+    scene.render.filepath=str((out/(name+".jpg")).resolve())
+    bpy.ops.render.render(write_still=True)
+    rows.append({"name":name,"render":name+".jpg","reference_status":"not_aligned"})
+(out/"render-audit.json").write_text(json.dumps(rows,indent=2))
