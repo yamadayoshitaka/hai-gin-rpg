@@ -57,11 +57,14 @@ elif kind=="tile":
                 if pattern in ("river","riverbank"):return -.6 if abs(xx-w/2)<.6 else .25
                 if pattern=="cliff":return 1.8 if xx>=w//2 else 0
                 return 0
-            mesh(key+"_tile",[(x*u,y*u,height(x,y)),((x+1)*u,y*u,height(x+1,y)),((x+1)*u,(y+1)*u,height(x+1,y+1)),(x*u,(y+1)*u,height(x,y+1))],[(0,1,2,3)])
+            mesh(key+"_tile",[(x*u,y*u,height(x,y)),((x+1)*u,y*u,height(x+1,y)),((x+1)*u,(y+1)*u,height(x+1,y+1)),(x*u,(y+1)*u,height(x,y+1))],[(0,1,2),(0,2,3)])
             if key=="leaf":
                 for j in range(48):
                     xx=(x+.06+.88*((j*37)%53)/53)*u;yy=(y+.06+.88*((j*19)%47)/47)*u
-                    zz=height(xx/u,yy/u);hh=.12+.12*((x*7+y*3+j*5)%6)
+                    fx=xx/u-x;fy=yy/u-y
+                    a,b,c,e=height(x,y),height(x+1,y),height(x+1,y+1),height(x,y+1)
+                    zz=a+(b-a)*fx+(c-b)*fy if fx>=fy else a+(c-e)*fx+(e-a)*fy
+                    hh=.12+.12*((x*7+y*3+j*5)%6)
                     for blade in range(3):
                         a=blade*2.094+j*.31;dx=.035*math.cos(a);dy=.035*math.sin(a);i=len(gv)
                         gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
