@@ -182,6 +182,8 @@ def fit_hidden(cells,facial):
             if name not in calibrated: continue
             v=calibrated[name]
             rgb=cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)
+            # Do not project unverified oblique/profile facial images onto the head.
+            if name not in ("front","back","top","bottom"): continue
             texture_views.append({**v,"rgb":rgb})
         texture_report=bake(obj,texture_views,size=4096,unlit=True)
     else:
