@@ -150,3 +150,5 @@ jobs:
 # Run landmark-registered texture projection and actual GLB JPEG review.
 
 # Run bounded Taubin surface smoothing and overlap-free head review.
+
+# Run volumetric head defect repair before surface extraction.
