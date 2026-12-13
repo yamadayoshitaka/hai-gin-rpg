@@ -12,6 +12,38 @@ def preview_hair(head,cells,root):
     tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
     # Each isolated original supplies its own silhouette and longitudinal width.
     specs={"fringe":(0,-1,.99,.61),"side_left":(-1,-.55,.78,.25),"side_right":(1,-.55,.78,.25),"rear_base":(0,1,1.01,.42),"braid":(0,1,.80,.40),"bun":(0,1,.88,.72),"ribbon":(0,1,.66,.43),"clasp":(0,1,.70,.63),"nape":(0,1,.49,.30),"roots":(0,1,.98,.70)}
+    # Register directional silhouettes in a common head-relative frame.
+    directions={"front":(0,-1),"back":(0,1),"left":(-1,0),"right":(1,0),"left_45":(-1,-1),"right_45":(1,-1),"left_rear_45":(-1,1),"right_rear_45":(1,1)}
+    profiles={}
+    for cell in cells:
+        if cell["group"]!="hair" or not cell.get("geometry_reference"): continue
+        name=cell["id"].split("_",1)[-1]
+        if name not in directions: continue
+        m=cv2.imread(str(root/"mask_review"/cell["id"]/"mask.png"),0)
+        if m is None or not m.any(): continue
+        yy,xx=np.nonzero(m); top,bottom=yy.min(),yy.max()
+        if bottom<=top: continue
+        scale=span[2]/max(1,bottom-top)
+        center=(xx.min()+xx.max())/2
+        intervals=[]
+        for t in np.linspace(0,1,96):
+            row=int(round(top+t*(bottom-top)))
+            xs=np.flatnonzero(m[row])
+            intervals.append([(xs.min()-center)*scale,(xs.max()-center)*scale] if len(xs) else [0,0])
+        d=np.array(directions[name],float); d/=np.linalg.norm(d)
+        profiles[name]=(np.array([d[1],-d[0]]),gaussian_filter1d(np.array(intervals),1.5,axis=0))
+    def measured_section(z,radial,tangent):
+        # Intersection of directional support intervals; no fixed character width.
+        t=int(np.clip((hi[2]-z)/span[2]*95,0,95))
+        angles=np.linspace(0,2*np.pi,180,endpoint=False)
+        radius=np.full(180,max(span[:2])*1.2)
+        rays=np.stack((np.cos(angles),np.sin(angles)),axis=1)
+        for axis,interval in profiles.values():
+            dot=rays@axis; low,high=interval[t]
+            radius=np.minimum(radius,np.where(dot>1e-6,max(high,0)/np.maximum(dot,1e-6),max(-low,0)/np.maximum(-dot,1e-6)))
+        boundary=rays*radius[:,None]
+        along=boundary@tangent[:2]; depth=boundary@radial[:2]
+        return float(np.ptp(along)),float(depth.max())
     parts=[]; report={}
     for c in cells:
         if c["group"]!="hair" or c.get("geometry_reference"): continue
@@ -40,8 +72,8 @@ def preview_hair(head,cells,root):
         left=gaussian_filter1d(left,1.4); right=gaussian_filter1d(right,1.4)
         sx,sy,zt,zb=specs[key]
         length=max(.012,(zt-zb)*span[2]); width=min(span[0]*.95,length*(x1-x0)/(y1-y0))
-        if key=="fringe": width=span[0]*.84
-        if key=="rear_base": width=span[0]*.96
+        if key in ("fringe","rear_base") and len(profiles)>=3:
+            width=max(.01,measured_section(lo[2]+.76*span[2],np.array([0,sy,0]),np.array([1,0,0]))[0])
         if key in ("side_left","side_right","braid","nape"): width=min(width,span[0]*.32)
         radial=np.array([sx,sy,0.]); radial/=np.linalg.norm(radial)
         tangent=np.array([radial[1],-radial[0],0.])
@@ -56,6 +88,10 @@ def preview_hair(head,cells,root):
             center+=tangent*((left[j]+right[j]-x0-x1)/(2*(x1-x0))*width)
             half=max(.0007,(right[j]-left[j])/(x1-x0)*width/2)
             thick=max(.001,min(.008,half*.25))
+            if len(profiles)>=3 and key not in ("ribbon","clasp"):
+                _,outer=measured_section(z,radial,tangent)
+                scalp=float((center-mid)@radial)
+                thick=max(.001,min(.018,(outer-scalp)/2))
             for k,angle in enumerate(np.linspace(0,2*np.pi,sides,endpoint=False)):
                 point=center+tangent*(half*np.cos(angle))+radial*(thick*np.sin(angle)+thick)
                 verts.append(tuple(point)); uv.append(((left[j]+(right[j]-left[j])*(np.cos(angle)+1)/2)/mask.shape[1],1-rows[j]/mask.shape[0]))
@@ -113,6 +149,6 @@ def preview_hair(head,cells,root):
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/"head_hair_review_only.glb"),export_format="GLB",use_selection=True)
     for obj in parts: obj.hide_set(True); obj.hide_render=True; obj.select_set(False)
-    result={"method":"independent source silhouette lofts","parts":report,"releaseApproved":False,"assembly_registration_verified":False,"excluded_from_combined_review":True}
+    result={"method":"independent source silhouette lofts","parts":report,"releaseApproved":False,"directional_profiles":sorted(profiles),"registration_method":"normalized silhouette bounds; provisional","assembly_registration_verified":False,"excluded_from_combined_review":True}
     (out/"audit.json").write_text(json.dumps(result,indent=2))
     return result
