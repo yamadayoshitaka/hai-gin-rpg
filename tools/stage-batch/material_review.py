@@ -36,6 +36,7 @@ def texture(key,color):
     im=bpy.data.images.new("review_texture_"+key,width=size,height=size,alpha=True)
     im.pixels.foreach_set(rgba.ravel());im.update();im.pack()
     return im
+policy=json.loads(Path("assets/stage-source/object-lifecycle-policy.json").read_text())
 for o in bpy.context.scene.objects:
     if o.type!="MESH": continue
     if True:
@@ -78,6 +79,12 @@ for o in bpy.context.scene.objects:
     o["damageable"]=True
     o["damage_hp"]={"glass":15,"fabric":20,"wood":80,"stone":350,"metal":250}.get(surface,100)
     o["damage_response"]={"glass":"shatter","fabric":"tear","wood":"splinter","stone":"chip","metal":"dent"}.get(surface,"break")
+    rule=policy["materials"].get({"leaf":"vegetation","floor":"wood","roof":"stone","stained_glass":"glass","banner":"fabric"}.get(surface,surface),{})
+    o["damage_hp"]=rule.get("hp",o["damage_hp"])
+    o["combustible"]=rule.get("combustible",False)
+    o["damage_multipliers_json"]=json.dumps(rule.get("damageMultipliers",{}))
+    o["lifecycle_states_json"]=json.dumps(policy["states"]+(["burning","charred"] if o["combustible"] else []))
+    o["collision_shape"]="mesh"
     o.data.calc_loop_triangles()
 # Generate portable UVs for meshes lacking them.
 for o in bpy.context.scene.objects:
