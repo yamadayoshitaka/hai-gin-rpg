@@ -15,7 +15,7 @@ if family in ("castle","manor","inn","weapon_shop","item_shop") and len(spec["fl
     upper["exterior_openings"]=[];upper["interior_boundary_openings"]=[];upper["parts"]=[]
     spec["floors"].append(upper)
 
-if family=="castle":
+if family=="castle" and len(spec["floors"])<3:
     import copy
     third=copy.deepcopy(spec["floors"][-1]);third["level"]=2;third["elevation"]=sum(float(x["height"]) for x in spec["floors"]);third["parts"]=[];spec["floors"].append(third)
 if family=="inn":spec["footprint"]=[max(18,spec["footprint"][0]),max(14,spec["footprint"][1])]
@@ -28,10 +28,11 @@ corridor=min(corridor,w*unit-.6)
 for floor in spec["floors"]:
     h=float(floor["height"])
     for side,length in (("east",d),("west",d),("north",w)):
-        for offset in range(2,int(length)-2,4):
+        for offset in range(2,int(length)-2,int(spec.get("windowSpacing",4))):
             floor["exterior_openings"].append(dict(side=side,offset=offset,width=1.2,height=1.4,sill=1.0))
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
-        floor["rooms"]=[dict(id="room_"+str(i),rect=[corridor/unit,y,w-corridor/unit-.2,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
+        weights=spec.get("roomDepthWeights",[1,1,1]);edges=[0]+[d*sum(weights[:i])/sum(weights) for i in range(1,len(weights)+1)]
+        floor["rooms"]=[dict(id="room_"+str(i),rect=[corridor/unit,a,w-corridor/unit-.2,c-a]) for i,(a,c) in enumerate(zip(edges,edges[1:]))]
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 def cube(name,center,size,parent):
@@ -110,9 +111,10 @@ for floor in spec["floors"]:
     for yy in (0,D):cube("stone_cornice",(W/2,yy,z+h),(W+.35,.35,.22),g)
     for xx in (0,W):cube("stone_cornice",(xx,D/2,z+h),(.35,D,.22),g)
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
-        for yy in (D/3,2*D/3):cube("stone_room_partition",((corridor+W)/2,yy,z+h/2),(W-corridor,.18,h),g)
-        for yy in (D/6,D/2,5*D/6):
-            for a,b in ((yy-D/6,yy-.65),(yy+.65,yy+D/6)):
+        for yy in [r["rect"][1]*unit for r in floor["rooms"][1:]]:cube("stone_room_partition",((corridor+W)/2,yy,z+h/2),(W-corridor,.18,h),g)
+        for room in floor["rooms"]:
+            a0=room["rect"][1]*unit;b0=a0+room["rect"][3]*unit;yy=(a0+b0)/2
+            for a,b in ((a0,yy-.65),(yy+.65,b0)):
                 cube("wood_room_partition",(corridor,(a+b)/2,z+h/2),(.18,b-a,h),g)
     for op in floor.get("exterior_openings",[]):
         if not op.get("sill"):continue
@@ -144,7 +146,7 @@ for floor in spec["floors"]:
                 if i%2==0:
                     for y in (0,D):cube("stone_battlement",(i+.5,y,z+h+.55),(.7,.55,.9),g)
         else:
-            e=z+h+.12;r=min(W,D)*.28
+            e=z+h+.12;r=min(W,D)*float(spec.get("roofPitch",.28))
             verts=[(-.35,-.35,e),(W+.35,-.35,e),(W+.35,D+.35,e),(-.35,D+.35,e),(W/2,-.35,e+r),(W/2,D+.35,e+r)]
             mesh=bpy.data.meshes.new("roof_mesh");mesh.from_pydata(verts,[],[(0,4,5,3),(4,1,2,5),(0,1,4),(3,5,2),(0,3,2,1)]);mesh.update()
             roof=bpy.data.objects.new("wood_gabled_roof",mesh);bpy.context.collection.objects.link(roof);roof.parent=g
