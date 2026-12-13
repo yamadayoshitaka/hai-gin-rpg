@@ -29,7 +29,10 @@ for f in s["floors"]:
         if room["id"]=="grand_hall":continue
         x,y,w,d=room["rect"]
         for yy in (y,y+d):cube("stone_room_wall",(x+w/2,yy,z+h/2),(w,.2,h),g)
-        cube("stone_room_wall",(x+w,y+d/2,z+h/2),(.2,d,h),g)
+        if x<12:
+            for a,b in ((y,y+d/2-.8),(y+d/2+.8,y+d)):
+                if b>a:cube("stone_room_wall",(x+w,(a+b)/2,z+h/2),(.2,b-a,h),g)
+        else:cube("stone_room_wall",(x+w,y+d/2,z+h/2),(.2,d,h),g)
         for a,b in ((y,y+d/2-.8),(y+d/2+.8,y+d)):
             if b>a:cube("stone_room_wall",(x,(a+b)/2,z+h/2),(.2,b-a,h),g)
 for t in s["stairs"]:
@@ -60,8 +63,8 @@ for x in (0,W):
     for y in (0,D):
         for k in range(32):
             a=k*math.tau/32;bb=(k+1)*math.tau/32
-            beam("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),9),(x+3.2*math.cos(bb),y+3.2*math.sin(bb),9),.45,roof).scale.z=1
-            o=bpy.context.object;o.rotation_mode="XYZ";o.rotation_euler=(0,0,a+math.pi/2);o.dimensions=(.68,.45,18)
+            o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),9),(.68,.45,18),roof)
+            o.rotation_euler.z=a+math.pi/2
         cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
         for i in range(12):
             a=i*math.tau/12
