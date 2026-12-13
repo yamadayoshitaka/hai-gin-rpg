@@ -159,6 +159,30 @@ def fit_hidden(cells,facial):
         mod=obj.modifiers.new("Bounded review topology","DECIMATE")
         mod.ratio=85000/len(obj.data.polygons)
         bpy.ops.object.modifier_apply(modifier=mod.name)
+    # Taubin smoothing removes voxel terraces without cumulative shrinkage.
+    import scipy.sparse as sp
+    mesh=obj.data
+    xyz=np.array([tuple(v.co) for v in mesh.vertices],dtype=np.float64)
+    edges=np.array([tuple(e.vertices) for e in mesh.edges],dtype=np.int32)
+    a=sp.csr_matrix((np.ones(len(edges)*2),(np.r_[edges[:,0],edges[:,1]],np.r_[edges[:,1],edges[:,0]])),shape=(len(xyz),len(xyz)))
+    degree=np.maximum(np.asarray(a.sum(axis=1)).ravel(),1)
+    original=xyz.copy()
+    baseline_smooth=evaluate([obj],calibrated)
+    smooth_history=[]
+    for count in (4,8,12):
+        candidate=original.copy()
+        for _ in range(count):
+            for factor in (.45,-.47):
+                candidate+=factor*((a@candidate)/degree[:,None]-candidate)
+        delta=candidate-original
+        candidate=original+delta*np.minimum(1,.0015/np.maximum(np.linalg.norm(delta,axis=1),1e-12))[:,None]
+        mesh.vertices.foreach_set("co",candidate.astype(np.float32).ravel()); mesh.update()
+        score=evaluate([obj],calibrated)
+        accepted=all(score[k]["iou"]>=baseline_smooth[k]["iou"]-.003 for k in score)
+        smooth_history.append({"iterations":count,"accepted":accepted})
+        if accepted: best=candidate.copy()
+    if not any(x["accepted"] for x in smooth_history): best=original
+    mesh.vertices.foreach_set("co",best.astype(np.float32).ravel()); mesh.update()
     for poly in obj.data.polygons: poly.use_smooth=True
     import json
     (out/"review_cameras.json").write_text(json.dumps({k:{"projection":v["projection"].tolist(),"direction":v["direction"].tolist(),"shape":list(v["mask"].shape)} for k,v in calibrated.items()}))
@@ -178,6 +202,10 @@ def fit_hidden(cells,facial):
         recess_report["status"]="rolled_back"
     from face_components import build as build_components
     components,component_report=build_components(obj,local_views)
+    # Overlaid fan patches are not fitted anatomy; exclude them from smooth-head review.
+    for part in components: bpy.data.objects.remove(part,do_unlink=True)
+    components=[]
+    component_report["status"]="excluded_overlapping_surface_candidates"
     front_source=local_views["front"]
     del local_views
     # Preserve geometry-only output even if texture generation fails.
@@ -202,4 +230,4 @@ def fit_hidden(cells,facial):
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
     from full_review import run
     full_report=run(obj,components,cells,out.parent,front_source)
-    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
+    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"surface_smoothing":smooth_history,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
