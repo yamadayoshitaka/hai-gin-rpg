@@ -24,6 +24,9 @@ def preview_hair(head,cells,root):
         p,d=calibrate(c["direction"],origin,scale)
         refs.append((m,p)); names.append(c["direction"]); views[c["direction"]]={"mask":m,"projection":p,"direction":d,"rgb":cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)}
     if len(refs)<2: raise ValueError("Insufficient hair masks")
+    # A crown-aligned silhouette is not a verified assembly registration.
+    # Reject candidate geometry occupying the anterior lower face.
+    bpy.context.view_layer.update()
     bounds=[[float(lo[0]-.05),float(hi[0]+.05)],[float(lo[1]-.05),float(hi[1]+.05)],[float(lo[2]-.12),float(hi[2]+.04)]]
     # Vote-based provisional volume; not a strand reconstruction.
     votes=None
@@ -46,6 +49,12 @@ def preview_hair(head,cells,root):
         nearest,normal,_,dist=tree.find_nearest(point)
         if nearest is not None and (point-nearest).dot(normal)<-.002:
             occ[i,j,k]=False
+    # Protect the central anterior face below the brow; side locks remain permitted.
+    center=(lo+hi)/2
+    span=hi-lo
+    xx,yy,zz=np.ix_(*axes)
+    forbidden=(np.abs(xx-center[0])<.32*span[0]) & (yy<center[1]-.12*span[1]) & (zz<lo[2]+.65*span[2])
+    occ &= ~forbidden
     if not occ.any(): raise ValueError("Hair volume entirely inside scalp")
     hair=surface("hair_volume_review_only",occ,axes)
     bpy.ops.object.select_all(action="DESELECT"); hair.select_set(True); bpy.context.view_layer.objects.active=hair
@@ -214,5 +223,10 @@ def preview_hair(head,cells,root):
     report["collision"]=collision_audit
     expected={c["direction"] for c in cells if c["group"]=="hair" and c.get("geometry_reference")}
     report.update({"scores":scores,"threshold":.95,"missing":sorted(expected-set(scores)),"silhouette_gate":set(scores)==expected and all(v["iou"]>=.95 for v in scores.values())})
+    # Never include a failed hair candidate in the combined head review.
+    report["assembly_registration_verified"]=False
+    report["excluded_from_combined_review"]=True
+    for obj in active_parts:
+        obj.hide_set(True); obj.hide_render=True; obj.select_set(False)
     (out/"audit.json").write_text(json.dumps(report,indent=2))
     return report
