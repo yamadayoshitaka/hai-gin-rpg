@@ -199,7 +199,7 @@ jobs:
           models=[m for m in models if m["url"].endswith("/materials/material-review.glb")]
           for m in models:
               p=dst/m["url"];p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/m["url"],p)
-              for state,rel in m.get("state_variants",{}).items():
+              for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
                   q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
               m["name"]=Path(m["url"]).parts[0]
           (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
@@ -374,3 +374,5 @@ jobs:
 # Spatial collision index and continuous guard bay barriers
 
 # Consolidated quality audit and adaptive rendering
+
+# Fix stair audit schema compatibility and publish LOD variants
