@@ -1,7 +1,7 @@
 """Locally fit the mandibular surface to measured horizontal silhouettes."""
 import numpy as np
 import scipy.sparse as sp
-from scipy.ndimage import gaussian_filter, distance_transform_edt, map_coordinates
+from scipy.ndimage import gaussian_filter, distance_transform_edt, map_coordinates, median_filter
 
 def rebuild(obj, views):
     mesh=obj.data
@@ -23,7 +23,7 @@ def rebuild(obj, views):
         gy,gx=np.gradient(sdf)
         refs.append((p,sdf,gx,gy))
     if len(refs)<3: return {"status":"blocked","reason":"insufficient jaw views"}
-    for _ in range(60):
+    for _ in range(120):
         lap=(a@x)/deg[:,None]-x
         force=np.zeros_like(x); count=np.zeros(len(x))
         for p,sdf,gx,gy in refs:
@@ -31,11 +31,26 @@ def rebuild(obj, views):
             d=map_coordinates(sdf,ij,order=1,mode="nearest")
             g=np.stack([map_coordinates(gx,ij,order=1,mode="nearest"),map_coordinates(gy,ij,order=1,mode="nearest")],1)@p[:,:3]
             # Pull near-contour vertices toward the measured jaw, not interior vertices.
-            active=(d<.003)&(w>0)
+            active=(d<.0015)&(w>0)
             force[active]+=-np.clip(d[active],-.002,.002)[:,None]*g[active]/np.maximum(np.linalg.norm(g[active],axis=1)[:,None],1e-8)
             count+=active
-        x+=w[:,None]*(.35*lap+.20*force/np.maximum(count[:,None],1))
+        x+=w[:,None]*(.45*lap+.35*force/np.maximum(count[:,None],1))
         delta=x-base
         x=base+delta*np.minimum(1,.008/np.maximum(np.linalg.norm(delta,axis=1),1e-9))[:,None]
+    # Remove isolated downward spikes using a robust local surface estimate.
+    neighbors=[a.indices[a.indptr[i]:a.indptr[i+1]] for i in range(len(x))]
+    for _ in range(12):
+        med=np.array([np.median(x[n],axis=0) if len(n) else x[i] for i,n in enumerate(neighbors)])
+        residual=med-x
+        active=(w>.15)&(residual[:,2]>.00035)
+        x[active]+=residual[active]*.65
+    # Record local projected excess before and after; not a global silhouette score.
+    diagnostics=[]
+    for p,sdf,gx,gy in refs:
+        def excess(points):
+            uv=points@p[:,:3].T+p[:,3]
+            d=map_coordinates(sdf,[uv[:,1],uv[:,0]],order=1,mode="nearest")
+            return float(np.maximum(-d[w>.15],0).max()) if np.any(w>.15) else 0.
+        diagnostics.append({"before_max_excess_m":excess(base),"after_max_excess_m":excess(x)})
     mesh.vertices.foreach_set("co",x.astype(np.float32).ravel()); mesh.update()
-    return {"status":"candidate","views":len(refs),"affected_vertices":int((w>0).sum()),"max_displacement":float(np.linalg.norm(x-base,axis=1).max())}
+    return {"status":"candidate","views":len(refs),"local_excess":diagnostics,"affected_vertices":int((w>0).sum()),"max_displacement":float(np.linalg.norm(x-base,axis=1).max())}
