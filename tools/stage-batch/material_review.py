@@ -5,7 +5,7 @@ args=sys.argv[sys.argv.index("--")+1:]
 src,out=map(Path,args)
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
-palette={"stained_glass":((.4,.5,.7,1),.25),"banner":((.1,.2,.5,1),.9),"plaster":((.8,.75,.65,1),.9),"roof":((.28,.15,.10,1),.85),"floor":((.35,.28,.19,1),.8),"soil":((.23,.15,.09,1),.9),"gravel":((.32,.32,.30,1),.9),"fabric":((.25,.12,.10,1),.9),"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
+palette={"water":((.035,.22,.32,1),.22),"stained_glass":((.4,.5,.7,1),.25),"banner":((.1,.2,.5,1),.9),"plaster":((.8,.75,.65,1),.9),"roof":((.28,.15,.10,1),.85),"floor":((.35,.28,.19,1),.8),"soil":((.23,.15,.09,1),.9),"gravel":((.32,.32,.30,1),.9),"fabric":((.25,.12,.10,1),.9),"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
