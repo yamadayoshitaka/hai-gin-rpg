@@ -25,7 +25,7 @@ for floor in spec["floors"]:
     for side,length in (("east",d),("west",d),("north",w)):
         for offset in range(2,int(length)-2,4):
             floor["exterior_openings"].append(dict(side=side,offset=offset,width=1.2,height=1.4,sill=1.0))
-    if family in ("castle","inn"):
+    if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
         floor["rooms"]=[dict(id="room_"+str(i),rect=[w*.30,y,w*.68,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
 unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
@@ -81,7 +81,7 @@ for floor in spec["floors"]:
             cube("stone_corner_pillar",(x,y,z+h/2),(.5,.5,h),g)
     for yy in (0,D):cube("stone_cornice",(W/2,yy,z+h),(W+.35,.35,.22),g)
     for xx in (0,W):cube("stone_cornice",(xx,D/2,z+h),(.35,D,.22),g)
-    if family in ("castle","inn"):
+    if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
         for yy in (D/3,2*D/3):cube("stone_room_partition",(W*.65,yy,z+h/2),(W*.7,.18,h),g)
         for yy in (D/6,D/2,5*D/6):
             for a,b in ((yy-D/6,yy-.65),(yy+.65,yy+D/6)):
@@ -108,12 +108,12 @@ for floor in spec["floors"]:
         for x in (.18,W-.18):
             cube("wood_window_frame",(x,y,z+h*.65),(.16,1.1,1.35),g)
             cube("metal_window_inset",(x+(-.09 if x<1 else .09),y,z+h*.65),(.025,.85,1.08),g)
-    if family in ("church","castle"):
+    if family=="church":
         for y in (D*.3,D*.45,D*.6,D*.75):
             for x in (W*.25,W*.75):
                 cube("wood_bench",(x,y,z+.48),(W*.22,.48,.15),g)
                 for dx in (-W*.09,W*.09):cube("wood_bench_leg",(x+dx,y,z+.2),(.15,.35,.4),g)
-    else:
+    elif family not in ("castle","inn"):
         cube("wood_table",(W*.7,D*.65,z+.85),(1.6,.8,.12),g)
         for dx in (-.65,.65):
             for dy in (-.3,.3):cube("wood_table_leg",(W*.7+dx,D*.65+dy,z+.4),(.12,.12,.8),g)
@@ -169,7 +169,7 @@ for floor in spec["floors"]:
         return cube(name,(x,y,z+zz),(sx,sy,sz),g)
     for room in floor["rooms"]:
         rx,ry,rw,rd=[v*unit for v in room["rect"]]
-        if min(rw,rd)<3:continue
+        if min(rw,rd)<2:continue
         if family=="castle":
             level=floor["level"];cx=rx+rw*.65;cy=ry+rd*.5
             if level==0:
