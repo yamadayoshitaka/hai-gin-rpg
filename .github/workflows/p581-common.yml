@@ -154,3 +154,5 @@ jobs:
 # Run volumetric head defect repair before surface extraction.
 
 # Rebuild continuous head and anatomically restricted texture projection.
+
+# Rebuild cranial contour and skin blending revision.
