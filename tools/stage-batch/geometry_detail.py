@@ -8,15 +8,15 @@ for o in list(bpy.context.scene.objects):
     n=o.name.lower()
     dims=list(o.dimensions)
     if min(dims)<=0:continue
-    if not o.data.shape_keys and len(o.data.polygons)>=4 and min(dims)>.12 and not n.startswith(("wall_","floor_slab","room_floor","wood_stair_step")):
+    if not any(k in n for k in ("guard","baluster","handrail","atrium_rail","merlon")) and not o.data.shape_keys and len(o.data.polygons)>=4 and min(dims)>.12 and not n.startswith(("wall_","floor_slab","room_floor","wood_stair_step")):
         m=o.modifiers.new("Detail edge bevel","BEVEL")
         soft=any(k in n for k in ("fabric","mattress","pillow","runner","carpet"))
-        m.width=min(.12 if soft else .065,min(dims)*(.24 if soft else .12));m.segments=3 if soft else 1;m.harden_normals=True;m.limit_method="ANGLE";m.angle_limit=.55
-        m=o.modifiers.new("Weighted surface normals","WEIGHTED_NORMAL");m.keep_sharp=True
+        m.width=min(.12 if soft else .065,min(dims)*(.24 if soft else .12));m.segments=3 if soft else 1;m.harden_normals=False;m.limit_method="ANGLE";m.angle_limit=.55
+        # Avoid expensive weighted-normal bake on repeated architecture meshes.
     if any(k in n for k in ("leaf","trunk","rock","barrel","fabric","pillow","mattress","candle")):
         for face in o.data.polygons:face.use_smooth=True
     # Bake modifiers before UV generation so bevel faces receive material coordinates.
-    if not o.data.shape_keys:
+    if not o.data.shape_keys and o.modifiers:
         bpy.context.view_layer.objects.active=o
         for mod in list(o.modifiers):
             if mod.name in ("Detail edge bevel","Weighted surface normals"):
