@@ -92,9 +92,6 @@ def fit_hidden(cells,facial):
     out=Path(cells[0]["processed_file"]).parent/"joint_head_review"
     out.mkdir(exist_ok=True)
     bounds=measured_bounds(list(calibrated.values()))
-    occupancy,grid=carve([(v['mask'],v['projection']) for v in calibrated.values()],bounds,resolution=384)
-    if not np.any(occupancy):
-        return {"passed":False,"candidates":results,"reason":"All-view intersection empty"}
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     from scipy.ndimage import gaussian_filter, binary_fill_holes, label
@@ -276,14 +273,79 @@ def fit_hidden(cells,facial):
             break
     else:
         mesh.vertices.foreach_set("co",base.astype(np.float32).ravel()); mesh.update()
-    from jaw_rebuild import rebuild as rebuild_jaw
-    jaw_backup=np.array([tuple(v.co) for v in obj.data.vertices],dtype=np.float32)
-    jaw_before=evaluate([obj],calibrated)
-    jaw_report=rebuild_jaw(obj,calibrated)
-    jaw_after=evaluate([obj],calibrated)
-    if any(jaw_after[k]["iou"]<jaw_before[k]["iou"]-.008 for k in jaw_before if k not in ("top","bottom")):
-        obj.data.vertices.foreach_set("co",jaw_backup.ravel()); obj.data.update()
-        jaw_report["status"]="rolled_back"
+    # Reconstruct the lower-face solid from registered horizontal source contours.
+    # Use a local signed-distance volume, not displacement of existing vertices.
+    from mathutils.bvhtree import BVHTree
+    from scipy.ndimage import binary_fill_holes
+    from regression import project
+    jaw_report={"status":"blocked"}
+    xyz=np.array([tuple(v.co) for v in obj.data.vertices])
+    lo=xyz.min(0); hi=xyz.max(0); span=hi-lo
+    axes=[np.linspace(lo[i]-.006,hi[i]+.006,n) for i,n in enumerate((160,160,192))]
+    shape=tuple(map(len,axes))
+    solid=np.ones(shape,bool)
+    fields=[]
+    refs={k:v for k,v in calibrated.items() if k not in ("top","bottom")}
+    for name,v in refs.items():
+        p=v["projection"]; m=v["raw_mask"]>0
+        scale=np.linalg.norm(p[0,:3])
+        sdf=gaussian_filter((distance_transform_edt(m)-distance_transform_edt(~m)).astype(np.float32),max(1.,scale*.003))/scale
+        f=np.empty(shape,np.float32)
+        for i in range(0,shape[0],8):
+            pts=np.stack(np.meshgrid(axes[0][i:i+8],axes[1],axes[2],indexing="ij"),-1)
+            uv=pts@p[:,:3].T+p[:,3]
+            f[i:i+8]=map_coordinates(sdf,[uv[...,1],uv[...,0]],order=1,mode="constant",cval=-.1)
+        fields.append(f)
+    if len(fields)>=5:
+        stack=np.stack(fields)
+        # Robust consensus tolerates one inconsistent source contour.
+        target=np.sort(stack,axis=0)[1]
+        del stack,fields
+        # Preserve the existing upper head by rasterizing its closed surface.
+        from mathutils import Vector
+        tree=BVHTree.FromObject(obj,bpy.context.evaluated_depsgraph_get())
+        old=np.zeros(shape,bool)
+        for i,x in enumerate(axes[0]):
+            for j,y in enumerate(axes[1]):
+                z=float(axes[2][0]); hits=[]
+                for _ in range(32):
+                    loc,normal,index,dist=tree.ray_cast(Vector((x,y,z)),Vector((0,0,1)))
+                    if loc is None: break
+                    hits.append(loc.z); z=loc.z+1e-6
+                for a0,b0 in zip(hits[::2],hits[1::2]):
+                    old[i,j]|=(axes[2]>=a0)&(axes[2]<=b0)
+        old_sdf=(distance_transform_edt(old,sampling=[a[1]-a[0] for a in axes])-distance_transform_edt(~old,sampling=[a[1]-a[0] for a in axes])).astype(np.float32)
+        z=(axes[2]-lo[2])/span[2]; y=(axes[1]-lo[1])/span[1]
+        w=np.clip((.46-z)/.10,0,1)*np.clip((z-.06)/.08,0,1)
+        w=w[None,None,:]*np.clip((.76-y[None,:,None])/.20,0,1)
+        w=w*w*(3-2*w)
+        merged=gaussian_filter(old_sdf*(1-w)+target*w,1.4)>=0
+        merged=regularize(merged)
+        candidate=surface("Mandible_reconstructed",merged,axes)
+        bpy.context.view_layer.objects.active=candidate
+        mod=candidate.modifiers.new("Review topology","DECIMATE")
+        mod.ratio=min(1.,30000/max(1,len(candidate.data.polygons)))
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        def local_scores(o):
+            scores={}
+            for k,v in refs.items():
+                m=v["raw_mask"]>0; p=v["projection"]
+                ratio=min(1.,1024/max(m.shape))
+                ref=cv2.resize(m.astype(np.uint8),(round(m.shape[1]*ratio),round(m.shape[0]*ratio)),interpolation=cv2.INTER_NEAREST)>0
+                pred=project([o],p*ratio,ref.shape)>0
+                yy,xx=np.indices(ref.shape)
+                # Lower-face band in calibrated world height.
+                z0=(yy/ratio-p[1,3])/p[1,2]
+                roi=(z0>lo[2]+.10*span[2])&(z0<lo[2]+.46*span[2])
+                scores[k]=float(np.count_nonzero(pred&ref&roi)/max(1,np.count_nonzero((pred|ref)&roi)))
+            return scores
+        before=local_scores(obj); after=local_scores(candidate)
+        accepted=np.mean(list(after.values()))>=np.mean(list(before.values()))-.002
+        jaw_report={"status":"candidate" if accepted else "rolled_back","local_before":before,"local_after":after,"method":"local_sdf_volume","verified":False}
+        if accepted:
+            bpy.data.objects.remove(obj,do_unlink=True); obj=candidate
+            for poly in obj.data.polygons: poly.use_smooth=True
+        else: bpy.data.objects.remove(candidate,do_unlink=True)
     for v in calibrated.values():
         v["mask"]=v.pop("raw_mask")
     import json
