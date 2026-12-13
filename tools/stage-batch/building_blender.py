@@ -171,57 +171,13 @@ elif family=="manor":
 elif family in ("inn","weapon_shop","item_shop"):
     detail("wood_shop_canopy",(W*.5,-.65,h*.75),(W*.7,1.5,.18))
     for x in (W*.2,W*.8):detail("wood_canopy_post",(x,-1.1,h*.36),(.18,.18,h*.72))
-    detail("wood_service_counter",(W*.5,D*.7,.55),(W*.45,.7,1.1))
+
 elif family=="house":
     detail("stone_chimney",(W*.8,D*.7,h+min(W,D)*.28),(.65,.65,h*.85))
-# Furnishing assemblies, provisional placement with a central circulation aisle.
+from interior_design import furnish
+interior_audit=[]
 for floor in spec["floors"]:
-    g=groups[floor["level"]];z=float(floor["elevation"])
-    def furnishing(name,x,y,zz,sx,sy,sz):
-        # Reject furniture crossing room walls or intersecting unrelated furniture.
-        box=(x-sx/2,y-sy/2,zz-sz/2,x+sx/2,y+sy/2,zz+sz/2)
-        if box[0]<rx+.12 or box[1]<ry+.12 or box[3]>rx+rw-.12 or box[4]>ry+rd-.12:return None
-        if any(all(min(box[i+3],q[i+3])-max(box[i],q[i])>.025 for i in range(3)) for q in occupied):return None
-        occupied.append(box)
-        return cube(name,(x,y,z+zz),(sx,sy,sz),g)
-    occupied=[]
-    for room in floor["rooms"]:
-        rx,ry,rw,rd=[v*unit for v in room["rect"]]
-        if min(rw,rd)<2:continue
-        if family=="castle":
-            level=floor["level"];cx=rx+rw*.65;cy=ry+rd*.5
-            if level==0:
-                furnishing("wood_guard_table",cx,cy,.8,2.4,1.1,.16)
-                furnishing("fabric_hall_carpet",rx+rw*.4,cy,.025,min(4,rw*.6),max(1,rd*.8),.035)
-            elif level==1:
-                furnishing("wood_royal_bed",cx,cy,.35,1.8,2.2,.7)
-                furnishing("fabric_royal_mattress",cx,cy,.8,1.7,2.1,.2)
-                furnishing("wood_wardrobe",rx+rw*.85,cy,1.1,.7,1.8,2.2)
-            else:
-                furnishing("wood_writing_desk",cx,cy,.8,1.8,.9,.15)
-                for k in range(5):furnishing("wood_library_shelf",rx+rw*.85,cy,.3+k*.4,.45,2.0,.08)
-        for side in (.13,.87):
-            x=rx+rw*side
-            for t in (.22,.48,.74):
-                y=ry+rd*t
-                if family in ("weapon_shop","item_shop","inn"):
-                    furnishing("wood_display_cabinet",x,y,.55,.65,1.1,1.1)
-                    for j in range(3):
-                        furnishing("wood_display_shelf",x,y,.95+j*.32,.65,1.1,.08)
-                    for j in range(3):
-                        furnishing("metal_display_item" if family=="weapon_shop" else "wood_supply_box",x,y-.32+j*.32,1.12,.18,.22,.24)
-                elif family in ("manor","house"):
-                    furnishing("wood_storage_chest",x,y,.35,.7,1.05,.7)
-                    furnishing("fabric_runner",rx+rw*.5,y,.025,min(rw*.45,3),.8,.025)
-                elif family in ("church","castle"):
-                    furnishing("stone_pedestal",x,y,.35,.45,.45,.7)
-                    furnishing("metal_candle_holder",x,y,.85,.16,.16,.3)
-        if family in ("inn","manor","house"):
-            for t in (.28,.72):
-                x=rx+rw*t;y=ry+rd*.83
-                furnishing("wood_bed_frame",x,y,.25,1.05,1.9,.5)
-                furnishing("fabric_mattress",x,y,.56,1,1.8,.15)
-                furnishing("fabric_pillow",x,y+.65,.69,.65,.35,.14)
+    interior_audit.extend(furnish(family,floor,unit,groups[floor["level"]],cube))
 # Lighting fixtures and exterior furnishings.
 def lantern(x,y,z,g,post=False):
     if post:
@@ -252,6 +208,7 @@ add_parts(spec,groups,cube)
 from placement_audit import resolve
 collision_audit=resolve()
 out.mkdir(parents=True,exist_ok=True)
+(out/"interior-audit.json").write_text(json.dumps(interior_audit,indent=2))
 (out/"collision-audit.json").write_text(json.dumps(collision_audit,indent=2))
 (out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"building-review.blend").resolve()))
