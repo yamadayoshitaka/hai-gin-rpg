@@ -87,12 +87,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: p581-glb-only
-          path: work/p580-output/joint_head_review/head_review.glb
+          path: work/p580-output/joint_head_review/full_review.glb
           if-no-files-found: error
       - name: Publish review GLB to dedicated branch
         continue-on-error: true
         run: |
-          model=work/p580-output/joint_head_review/head_review.glb
+          model=work/p580-output/joint_head_review/full_review.glb
           cp "$model" /tmp/p581-head.glb
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -105,7 +105,7 @@ jobs:
       - name: Report review quality separately from execution
         run: |
           python -c 'import json; a=json.load(open("work/p580-output/audit.json")); assert not a.get("error"), a.get("error"); print("RELEASE APPROVED" if a.get("releaseApproved") is True else "REVIEW ONLY - RELEASE BLOCKED")' | tee -a "$GITHUB_STEP_SUMMARY"
-          test -s work/p580-output/joint_head_review/head_review.glb
+          test -s work/p580-output/joint_head_review/full_review.glb
 
 # Re-run corrected shared silhouette projection diagnostics.
 
