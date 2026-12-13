@@ -174,3 +174,5 @@ jobs:
 # Regional contour rasterization optimization and publication margin
 
 # Diagnose underside artifacts with horizontal references only
+
+# Restore vertical constraints and test regional spike filter
