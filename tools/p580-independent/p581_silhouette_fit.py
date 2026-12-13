@@ -191,7 +191,7 @@ def fit_hidden(cells,facial):
             if name not in calibrated: continue
             v=calibrated[name]
             rgb=cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)
-            texture_views.append({**v,"rgb":rgb})
+            texture_views.append({**v,"rgb":rgb,"name":name})
         texture_report=bake(obj,texture_views,size=4096,unlit=True)
     else:
         # High-density fallback: project original colors onto vertices in bounded batches.
