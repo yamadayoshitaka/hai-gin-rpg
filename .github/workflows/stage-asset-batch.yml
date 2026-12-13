@@ -196,8 +196,11 @@ jobs:
           models=[m for m in models if m["url"].endswith("/materials/material-review.glb")]
           for m in models:
               p=dst/m["url"];p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/m["url"],p)
+              for state,rel in m.get("state_variants",{}).items():
+                  q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
               m["name"]=Path(m["url"]).parts[0]
           (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
+          print("Preview GLB bytes:",sum(p.stat().st_size for p in dst.rglob("*.glb")))
           PY
       - uses: actions/upload-artifact@v4
         if: success() && (github.event_name == 'push' || inputs.mode == 'build_review')
@@ -358,3 +361,5 @@ jobs:
 # Daylight, sprite effects, guard collision and baked normal maps
 
 # Baked lifecycle GLBs, roughness maps and guard geometry corrections
+
+# Publish baked state variants and report payload size
