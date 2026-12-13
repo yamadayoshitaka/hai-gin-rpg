@@ -120,8 +120,8 @@ for o in bpy.context.scene.objects:
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=88)
-# Export state-specific material GLBs for every authored stage asset.
-if True:
+# Export full state GLBs for the castle; other assets use shared runtime texture variants to limit deployment size.
+if src.name.startswith("castle_design"):
     originals=[]
     for mat in bpy.data.materials:
         if not mat.name.startswith("review_") or not mat.use_nodes:continue
