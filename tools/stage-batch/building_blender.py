@@ -26,7 +26,7 @@ for floor in spec["floors"]:
         for offset in range(2,int(length)-2,4):
             floor["exterior_openings"].append(dict(side=side,offset=offset,width=1.2,height=1.4,sill=1.0))
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
-        floor["rooms"]=[dict(id="room_"+str(i),rect=[w*.30,y,w*.68,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
+        floor["rooms"]=[dict(id="room_"+str(i),rect=[max(w*.30,3.9/float(spec["cell_size"])),y,w-max(w*.30,3.9/unit)-.2,d/3]) for i,y in enumerate((0,d/3,2*d/3))]
 unit=float(spec["cell_size"]);th=float(spec["wall_thickness"])
 if not 0<th<unit or unit<=0: raise ValueError("invalid wall dimensions")
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -38,7 +38,7 @@ def cube(name,center,size,parent):
 groups={}
 # Alternating stair lanes keep successive flights clear of one another.
 def stair_geometry(level,z,base,group,lower):
-    W=w*unit;D=d*unit;sw=min(1.5,W*.16);sd=min(6.0,D-2.4);x0=th+.15+(level%2)*(sw+.15);y0=1.2
+    W=w*unit;D=d*unit;sw=min(1.4,W*.12);sd=min(6.5,D-3.6);x0=th+.35+(level%2)*(sw+.35);y0=1.8
     for a,b in ((0,x0),(x0+sw,W)):
         cube("floor_slab",((a+b)/2,D/2,z-th/2),(b-a,D,th),group)
     for a,b in ((0,y0),(y0+sd,D)):
@@ -63,7 +63,7 @@ def stair_geometry(level,z,base,group,lower):
         cube("wood_landing_guard",(xx,y0+sd/2,z+.95),(.09,sd,.09),group)
         for i in range(math.ceil(sd/.8)+1):
             cube("wood_landing_guard_post",(xx,y0+sd*i/math.ceil(sd/.8),z+.45),(.07,.07,.9),group)
-    return dict(level=level,rise=(z-base)/n,tread=sd/n,landing=1.2,width=sw)
+    return dict(level=level,rise=(z-base)/n,tread=sd/n,landing=1.8,width=sw)
 stair_audit=[]
 for floor in spec["floors"]:
     level=floor["level"];z=float(floor["elevation"]);h=float(floor["height"])
@@ -106,10 +106,10 @@ for floor in spec["floors"]:
     for yy in (0,D):cube("stone_cornice",(W/2,yy,z+h),(W+.35,.35,.22),g)
     for xx in (0,W):cube("stone_cornice",(xx,D/2,z+h),(.35,D,.22),g)
     if family in ("castle","inn","house","manor","weapon_shop","item_shop"):
-        for yy in (D/3,2*D/3):cube("stone_room_partition",(W*.65,yy,z+h/2),(W*.7,.18,h),g)
+        for yy in (D/3,2*D/3):cube("stone_room_partition",((max(W*.30,3.9)+W)/2,yy,z+h/2),(W-max(W*.30,3.9),.18,h),g)
         for yy in (D/6,D/2,5*D/6):
             for a,b in ((yy-D/6,yy-.65),(yy+.65,yy+D/6)):
-                cube("wood_room_partition",(W*.30,(a+b)/2,z+h/2),(.18,b-a,h),g)
+                cube("wood_room_partition",(max(W*.30,3.9),(a+b)/2,z+h/2),(.18,b-a,h),g)
     for op in floor.get("exterior_openings",[]):
         if not op.get("sill"):continue
         a=op["offset"]*unit;ww=op["width"]*unit;hh=op["height"];zz=z+op["sill"]+hh/2
@@ -231,13 +231,16 @@ def lantern(x,y,z,g,post=False):
     for dx in (-.15,.15):
         for dy in (-.15,.15):cube("metal_lantern_frame",(x+dx,y+dy,z+.23),(.035,.035,.45),g)
     cube("metal_lantern_cap",(x,y,z+.48),(.4,.4,.1),g)
-    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=.5+((int(x*13+y*7)%7)*.08);light.shadow_soft_size=.35
+    light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=1.2+((int(x*13+y*7)%7)*.12);light.shadow_soft_size=.35
     obj=bpy.data.objects.new("Warm lantern",light);bpy.context.collection.objects.link(obj);obj.location=(x,y,z+.23);obj.parent=g
 for floor in spec["floors"]:
     g=groups[floor["level"]];z=float(floor["elevation"]);h=float(floor["height"])
-    for y in range(2,int(D)-1,4):
-        for x in (.45,W-.45):
+    for y in range(2,int(D)-1,3):
+        for x in (W-.45,):
             lantern(x,y,z+min(2.1,h-.65),g)
+    for room in floor["rooms"]:
+        rx,ry,rw,rd=[v*unit for v in room["rect"]]
+        lantern(rx+rw*.5,ry+rd*.5,z+h-.85,g)
 g=groups[0]
 for x in (W*.18,W*.82):
     lantern(x,-2.2,2.5,g,True)
