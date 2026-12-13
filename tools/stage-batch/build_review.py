@@ -6,6 +6,7 @@ GENERATORS={"castle_design":"castle_design_blender.py","prop":"prop_blender.py",
 def main():
     p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");a=p.parse_args()
     a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
+    subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
     def run(script,*args):
         subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=1200)
