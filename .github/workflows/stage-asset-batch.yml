@@ -20,12 +20,12 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: stage-asset-build
   cancel-in-progress: false
 jobs:
   inventory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -232,6 +232,9 @@ jobs:
 # Expanded fourteen-asset review ac83a14
 
   publish-preview:
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     needs: inventory
     if: github.event_name == 'push' || inputs.mode == 'build_review'
     runs-on: ubuntu-24.04
