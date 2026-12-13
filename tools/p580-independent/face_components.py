@@ -32,14 +32,16 @@ def build(head, views):
             reports[name]={"status":"missing_surface"}; continue
         # Sample interior rings against the actual head surface instead of a flat fan.
         rings=4
-        vertices=[vertices[0]]
+        heights={"nose":.004,"lips":.0018,"eye_left":.0012,"eye_right":.0012,"brow_left":.0006,"brow_right":.0006,"mouth":.0002}
+        height=heights.get(name,.0005)
+        vertices=[tuple(Vector(vertices[0])+Vector(d)*height)]
         coords=[center]
         for j in range(1,rings+1):
             for pixel in center+(xy-center)*(j/rings):
                 origin=inverse@(pixel-p[:,3])+d*extent
                 hit,normal,_,_=tree.ray_cast(Vector(origin),Vector(-d))
                 if hit is None: break
-                lift=.00012+(.0007 if name=="nose" else .00025)*np.sin(np.pi*j/rings)
+                lift=.00012+height*(1-(j/rings)**2)**2
                 vertices.append(tuple(hit+normal*lift)); coords.append(pixel)
             else: continue
             break
@@ -53,7 +55,7 @@ def build(head, views):
                 faces.extend([(a,a+n,b+n),(a,b+n,b)])
         mesh=bpy.data.meshes.new(name); mesh.from_pydata(vertices,[],faces); mesh.update()
         obj=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(obj)
-        mod=obj.modifiers.new("Component thickness","SOLIDIFY"); mod.thickness=min(.0005,1/scale*4)
+        mod=obj.modifiers.new("Component thickness","SOLIDIFY"); mod.thickness=min(height*.6+.0002,.002)
         uv=mesh.uv_layers.new(name="SourceUV")
         rgb=views["front"]["rgb"]; h,w=rgb.shape[:2]
         coords=np.asarray(coords)
