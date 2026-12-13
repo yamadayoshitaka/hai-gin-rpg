@@ -10,6 +10,7 @@ def main():
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
     def run(script,*args):
         subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=1200)
+    jobs.sort(key=lambda j:j["kind"]!="castle_design")
     for job in jobs:
         id=job["id"]
         if not id.isascii() or not id.replace("-","").replace("_","").isalnum() or id in seen:raise ValueError("Invalid or duplicate ID")
@@ -31,7 +32,7 @@ def main():
                 run("castle_render.py",out/"materials/material-review.blend",out/"renders")
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
-            results.append({"id":id,"status":"review_only"})
+            results.append({"id":id,"status":"review_only","artifacts":[str(p.relative_to(out)) for p in sorted(out.rglob("*")) if p.is_file() and p.suffix in (".glb",".json",".jpg",".blend")]})
         except Exception as e:
             print(f"BLOCKED {id}: {e}",flush=True)
             results.append({"id":id,"status":"blocked","error":str(e)})
