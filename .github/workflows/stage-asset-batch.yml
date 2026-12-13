@@ -300,3 +300,5 @@ jobs:
 # Stair clearance, terrain attachment and furniture collision checks
 
 # Continuous stair handrails and two-level model selector
+
+# Fix category filtering and catalog refresh
