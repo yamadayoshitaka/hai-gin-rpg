@@ -20,7 +20,14 @@ for f in s["floors"]:
             if any(x<(a+b)/2<x+w and y<(c+e)/2<y+d for x,y,w,d in holes):continue
             cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
     if z==14:continue
-    for x in (.25,W-.25):cube("stone_outer_wall",(x,D/2,z+h/2),(.5,D,h),g)
+    for x in (.25,W-.25):
+        edges=[0]+[v for yy in range(5,int(D)-3,5) for v in (yy-.65,yy+.65)]+[D]
+        for i,(a,b) in enumerate(zip(edges,edges[1:])):
+            if i%2==0:cube("stone_outer_wall",(x,(a+b)/2,z+h/2),(.5,b-a,h),g)
+            else:
+                cube("stone_window_sill",(x,(a+b)/2,z+.55),(.5,b-a,1.1),g)
+                cube("stone_window_lintel",(x,(a+b)/2,z+(h+3)/2),(.5,b-a,h-3),g)
+                for yy in (a+.1,(a+b)/2,b-.1):cube("metal_window_bar",(x,yy,z+2.05),(.09,.08,1.9),g)
     cube("stone_north_wall",(W/2,D-.25,z+h/2),(W,.5,h),g)
     for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,W),):
         cube("stone_south_wall",((a+b)/2,.25,z+h/2),(b-a,.5,h),g)
@@ -69,10 +76,7 @@ for x in (0,W):
         for i in range(12):
             a=i*math.tau/12
             cube("stone_tower_merlon",(x+3.15*math.cos(a),y+3.15*math.sin(a),18.5),(.8,.8,1.2),roof)
-for x in range(1,int(W),2):
-    for y in (.25,D-.25):cube("stone_roof_merlon",(x,y,15),(.9,.65,1.2),roof)
-for y in range(1,int(D),2):
-    for x in (.25,W-.25):cube("stone_roof_merlon",(x,y,15),(.65,.9,1.2),roof)
+# Roof edge uses metal guards only; tower crowns retain masonry merlons.
 # Grand hall arches and column capitals.
 for y in (7,13,19,25):
     for x in (12.5,35.5):
@@ -187,7 +191,7 @@ for f in s["floors"]:
             lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=65;lamp.color=(1,.75,.45);lamp.shadow_soft_size=.35
             ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.3,yy,z+2.2);ob.parent=groups[z]
 # Continuous roof perimeter guards, independently destructible bays.
-for a,b in [((.5,.5),(W-.5,.5)),((W-.5,.5),(W-.5,D-.5)),((W-.5,D-.5),(.5,D-.5)),((.5,D-.5),(.5,.5))]:
+for a,b in [((3.8,.5),(W-3.8,.5)),((W-.5,3.8),(W-.5,D-3.8)),((W-3.8,D-.5),(3.8,D-.5)),((.5,D-3.8),(.5,3.8))]:
     length=math.dist(a,b);n=math.ceil(length/1.2)
     for i in range(n):
         u=i/n;v=(i+1)/n
