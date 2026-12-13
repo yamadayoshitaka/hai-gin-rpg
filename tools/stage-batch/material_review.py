@@ -58,10 +58,24 @@ for o in bpy.context.scene.objects:
             bs.inputs["Metallic"].default_value=.75 if key=="metal" else 0
             noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=35
             bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.025
-            links.new(noise.outputs["Fac"],bump.inputs["Height"]);links.new(bump.outputs["Normal"],bs.inputs["Normal"])
+            links.new(noise.outputs["Fac"],bump.inputs["Height"])
             tex=n.new("ShaderNodeTexImage");tex.image=texture(key,color);tex.extension="REPEAT";tex.interpolation="Linear"
             uv=n.new("ShaderNodeTexCoord");links.new(uv.outputs["UV"],tex.inputs["Vector"])
             links.new(tex.outputs["Color"],bs.inputs["Base Color"])
+            # Bake a portable tangent-space normal map from the actual material image.
+            w,h=tex.image.size
+            pixels=np.empty(w*h*4,dtype=np.float32);tex.image.pixels.foreach_get(pixels)
+            lum=pixels.reshape(h,w,4)[:,:,:3].mean(axis=2)
+            gx=(np.roll(lum,-1,axis=1)-np.roll(lum,1,axis=1))*1.4
+            gy=(np.roll(lum,-1,axis=0)-np.roll(lum,1,axis=0))*1.4
+            length=np.sqrt(1+gx*gx+gy*gy)
+            rgba=np.ones((h,w,4),dtype=np.float32)
+            rgba[:,:,0]=.5-.5*gx/length;rgba[:,:,1]=.5-.5*gy/length;rgba[:,:,2]=.5+.5/length
+            normal_image=bpy.data.images.new("normal_"+key,width=w,height=h,alpha=False)
+            normal_image.colorspace_settings.name="Non-Color";normal_image.pixels.foreach_set(rgba.ravel());normal_image.update();normal_image.pack()
+            nt=n.new("ShaderNodeTexImage");nt.image=normal_image;nt.extension="REPEAT"
+            nm=n.new("ShaderNodeNormalMap");nm.inputs["Strength"].default_value=.65
+            links.new(uv.outputs["UV"],nt.inputs["Vector"]);links.new(nt.outputs["Color"],nm.inputs["Color"]);links.new(nm.outputs["Normal"],bs.inputs["Normal"])
         o.data.materials.clear()
         o.data.materials.append(mat)
     # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
