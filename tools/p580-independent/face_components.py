@@ -50,7 +50,10 @@ def build(head, views):
         nodes=mat.node_tree.nodes; links=mat.node_tree.links
         tex=nodes.new("ShaderNodeTexImage"); tex.image=image
         emission=nodes.new("ShaderNodeEmission")
-        links.new(tex.outputs["Color"],emission.inputs["Color"])
-        links.new(emission.outputs[0],nodes.get("Material Output").inputs["Surface"])
+        bsdf=nodes.get("Principled BSDF")
+        links.new(tex.outputs["Color"],bsdf.inputs["Base Color"])
+        links.new(tex.outputs["Color"],bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value=1.0
+        links.new(bsdf.outputs[0],nodes.get("Material Output").inputs["Surface"])
         for obj in objects: obj.data.materials.append(mat)
     return objects,{"status":"candidate","parts":reports,"failures":failures,"verified":False}
