@@ -52,6 +52,9 @@ def run(head, components, cells, root, front):
                         w=np.maximum(0,1-np.linalg.norm(xy-neutral[i],axis=1)/(np.linalg.norm(p[0,:3])*.012))**2
                         shift+=w[:,None]*delta[i]; weight+=w
                     shift/=np.maximum(weight[:,None],1)
+                    xyz=np.array([tuple(v.co) for v in obj.data.vertices])
+                    depth=xyz@np.asarray(front["direction"])
+                    shift[depth<np.median(depth)]=0
                     if obj.data.shape_keys is None: obj.shape_key_add(name="Basis")
                     key=obj.shape_key_add(name=name)
                     co=np.array([tuple(v.co) for v in obj.data.vertices])+shift
