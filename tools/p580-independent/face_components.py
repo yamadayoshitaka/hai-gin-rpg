@@ -30,17 +30,37 @@ def build(head, views):
             vertices.append(tuple(hit+normal*.00015))
         if len(vertices)!=len(xy)+1:
             reports[name]={"status":"missing_surface"}; continue
-        faces=[(0,i+1,(i+1)%len(xy)+1) for i in range(len(xy))]
+        # Sample interior rings against the actual head surface instead of a flat fan.
+        rings=4
+        vertices=[vertices[0]]
+        coords=[center]
+        for j in range(1,rings+1):
+            for pixel in center+(xy-center)*(j/rings):
+                origin=inverse@(pixel-p[:,3])+d*extent
+                hit,normal,_,_=tree.ray_cast(Vector(origin),Vector(-d))
+                if hit is None: break
+                lift=.00012+(.0007 if name=="nose" else .00025)*np.sin(np.pi*j/rings)
+                vertices.append(tuple(hit+normal*lift)); coords.append(pixel)
+            else: continue
+            break
+        if len(vertices)!=1+rings*len(xy):
+            reports[name]={"status":"missing_interior_surface"}; continue
+        n=len(xy)
+        faces=[(0,i+1,(i+1)%n+1) for i in range(n)]
+        for j in range(1,rings):
+            for i in range(n):
+                a=1+(j-1)*n+i; b=1+(j-1)*n+(i+1)%n
+                faces.extend([(a,a+n,b+n),(a,b+n,b)])
         mesh=bpy.data.meshes.new(name); mesh.from_pydata(vertices,[],faces); mesh.update()
         obj=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(obj)
         mod=obj.modifiers.new("Component thickness","SOLIDIFY"); mod.thickness=min(.0005,1/scale*4)
         uv=mesh.uv_layers.new(name="SourceUV")
         rgb=views["front"]["rgb"]; h,w=rgb.shape[:2]
-        coords=np.vstack([center,xy])
+        coords=np.asarray(coords)
         for loop in mesh.loops:
             x,y=coords[loop.vertex_index]; uv.data[loop.index].uv=(x/w,1-y/h)
         objects.append(obj)
-        reports[name]={"status":"surface_candidate","boundary_samples":len(xy)}
+        reports[name]={"status":"curved_surface_candidate","boundary_samples":len(xy),"interior_rings":rings}
     if objects:
         rgb=views["front"]["rgb"]; h,w=rgb.shape[:2]
         image=bpy.data.images.new("FaceComponentSource",width=w,height=h,alpha=True)
