@@ -11,7 +11,7 @@ def preview_hair(head,cells,root):
     lo=pts.min(0); hi=pts.max(0); span=hi-lo; mid=(lo+hi)/2
     tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
     # Each isolated original supplies its own silhouette and longitudinal width.
-    specs={"fringe":(0,-1,.99,.61),"side_left":(-1,-.55,.78,.25),"side_right":(1,-.55,.78,.25),"rear_base":(0,1,1.01,.42),"braid":(0,1,.80,.40),"bun":(0,1,.88,.72),"ribbon":(0,1,.66,.43),"clasp":(0,1,.70,.63),"nape":(0,1,.49,.30),"roots":(0,1,.98,.70)}
+    specs={"fringe":(0,-1,.99,.61),"side_left":(-1,-.55,.78,.25),"side_right":(1,-.55,.78,.25),"rear_base":(0,1,1.01,.42),"braid":(0,1,.80,.40),"bun":(0,1,.88,.72),"ribbon":(0,1,.66,.43),"clasp":(0,1,.70,.63),"nape":(0,1,.38,.20),"roots":(0,1,.98,.70)}
     # Register directional silhouettes in a common head-relative frame.
     directions={"front":(0,-1),"back":(0,1),"left":(-1,0),"right":(1,0),"left_45":(-1,-1),"right_45":(1,-1),"left_rear_45":(-1,1),"right_rear_45":(1,1)}
     profiles={}
@@ -142,7 +142,7 @@ def preview_hair(head,cells,root):
         count=int(np.clip(np.ceil(np.pi*np.mean(span[:2])/max(typical*.32,span[0]*.045)),16,80))
         for index,theta in enumerate(np.linspace(-np.pi,np.pi,count,endpoint=False)):
             front=np.cos(theta)<-.45
-            source=fringe if front and fringe is not None else rear
+            source=rear # use clean longitudinal hair texture, not the entire fringe silhouette
             vertices=[]; faces=[]; uv=[]
             rings=32; across=12
             for j,t in enumerate(np.linspace(0,1,rings)):
@@ -162,7 +162,7 @@ def preview_hair(head,cells,root):
                 if len(profiles)>=3: end_z=float(np.clip(measured_end,end_z-.15,end_z+.12))
                 z=lo[2]+span[2]*(1.0+(end_z-1.0)*t)
                 center=mid.copy(); center[2]=z
-                sweep=.20*np.sin(np.pi*t)*np.sign(np.sin(theta))
+                sweep=(.48 if not front else .30)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta)))
                 half=(np.pi/count*1.75)*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
                 for k,u in enumerate(np.linspace(-1,1,across)):
                     angle=theta+sweep+half*u
@@ -192,8 +192,8 @@ def preview_hair(head,cells,root):
             bpy.ops.object.modifier_apply(modifier=solid.name)
             parts.append(obj)
         # Remove redundant whole-region lofts from assembly; broad locks replace them.
-        for old in (rear,):
-            if old in parts:
+        for old in (rear,fringe):
+            if old is not None and old in parts:
                 parts.remove(old); old.hide_set(True); old.hide_render=True
         report["scalp_locks"]={"count":count,"placement_estimated":True,"method":"per-vertex scalp sampling"}
     if not parts: raise ValueError("No isolated hair sources available")
