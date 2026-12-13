@@ -156,6 +156,39 @@ def fit_hidden(cells,facial):
             if after<=before: v["projection"]=original
             else: camera_history.append({"cycle":cycle,"view":name,"before":before,"after":after})
         if not camera_history: break
+    # Rebuild from the updated shared cameras using a smooth signed-distance consensus.
+    # Vertical photos are oblique: do not let their inaccurate orthographic cuts flatten the skull.
+    from scipy.ndimage import map_coordinates
+    field=np.zeros(tuple(len(a) for a in grid),np.float32)
+    worst=np.full(field.shape,np.inf,np.float32)
+    count=0
+    for name,v in calibrated.items():
+        if name in ("top","bottom"): continue
+        m=v["mask"]>0
+        p=v["projection"]; scale=np.linalg.norm(p[0,:3])
+        sdf=(distance_transform_edt(m)-distance_transform_edt(~m))/scale
+        for i in range(0,len(grid[0]),8):
+            xyz=np.stack(np.meshgrid(grid[0][i:i+8],grid[1],grid[2],indexing="ij"),-1)
+            uv=xyz@p[:,:3].T+p[:,3]
+            dist=map_coordinates(sdf,[uv[...,1],uv[...,0]],order=1,mode="constant",cval=-.1)
+            sl=slice(i,i+8)
+            worst[sl]=np.minimum(worst[sl],dist)
+            field[sl]+=np.exp(np.clip(-dist/.003,-30,30))
+        count+=1
+    consensus=-.003*np.log(np.maximum(field/count,1e-12))
+    consensus=gaussian_filter(consensus,2.0)
+    rebuilt=regularize((consensus>=0)&(worst>=-.006))
+    reconstruction_report={"accepted":False}
+    if rebuilt.any():
+        candidate=surface("Overlay_reconstructed_head",rebuilt,grid)
+        old=evaluate([obj],calibrated); new=evaluate([candidate],calibrated)
+        horizontal=[k for k in old if k not in ("top","bottom")]
+        accepted=all(new[k]["iou"]>=old[k]["iou"]-.015 for k in horizontal)
+        reconstruction_report={"accepted":accepted,"before":old,"after":new}
+        if accepted:
+            bpy.data.objects.remove(obj,do_unlink=True); obj=candidate
+        else: bpy.data.objects.remove(candidate,do_unlink=True)
+    del field,worst,consensus,rebuilt
     # Smooth and reduce topology before baking; keep the original if silhouette loss is excessive.
     before=evaluate([obj],calibrated)
     simplified=obj.copy(); simplified.data=obj.data.copy()
@@ -291,4 +324,4 @@ def fit_hidden(cells,facial):
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
     from full_review import run
     full_report=run(obj,components,cells,out.parent,front_source)
-    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"surface_smoothing":smooth_history,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
+    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"overlay_reconstruction":reconstruction_report,"surface_smoothing":smooth_history,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
