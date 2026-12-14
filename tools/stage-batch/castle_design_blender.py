@@ -158,11 +158,26 @@ def table(x,y,z,w,d,g):
     cube("wood_table_top",(x,y,z+.82),(w,d,.12),g)
     for dx in (-w*.4,w*.4):
         for dy in (-d*.4,d*.4):cube("wood_table_leg",(x+dx,y+dy,z+.38),(.12,.12,.76),g)
+    for dy in (-d*.36,d*.36):
+        cube("wood_table_apron",(x,y+dy,z+.68),(w*.86,.08,.17),g)
+    for dx in (-w*.36,w*.36):
+        cube("wood_table_apron",(x+dx,y,z+.68),(.08,d*.72,.17),g)
+    for dx in (-w*.4,w*.4):
+        for dy in (-d*.4,d*.4):
+            cube("wood_table_foot",(x+dx,y+dy,z+.055),(.17,.17,.11),g)
 def shelf(x,y,z,g):
     for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
+    cube("wood_bookcase_back",(x,y+.245,z+1.2),(1.3,.06,2.4),g)
+    cube("wood_bookcase_cornice",(x,y,z+2.35),(1.42,.58,.10),g)
     for k in range(5):
         cube("wood_bookcase_shelf",(x,y,z+.2+k*.5),(1.3,.55,.09),g)
-        for j in range(6):cube("fabric_book",(x-.5+j*.19,y,z+.39+k*.5),(.13,.36,.29),g)
+        for j in range(6):
+            h=.23+.025*((j+2*k)%5)
+            bx=x-.5+j*.19
+            bz=z+.245+k*.5+h/2
+            cube("fabric_book",(bx,y,bz),(.13,.36,h),g)
+            for dz in (-h*.32,h*.32):
+                cube("metal_book_spine_band",(bx,y-.183,bz+dz),(.12,.012,.018),g)
 def hearth(x,y,z,g):
     for dx in (-.85,.85):cube("stone_fireplace_pier",(x+dx,y,z+.85),(.4,.75,1.7),g)
     cube("stone_fireplace_mantel",(x,y,z+1.8),(2.2,.95,.22),g)
