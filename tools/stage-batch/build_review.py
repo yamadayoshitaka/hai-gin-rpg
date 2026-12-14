@@ -22,11 +22,15 @@ def main():
     jobs.sort(key=lambda j:j["kind"]!="castle_design")
     cache=a.output.parent/".stage-checkpoints"
     cache.mkdir(exist_ok=True)
+    file_hashes={}
     def digest(paths):
         h=hashlib.sha256()
         for p in sorted(set(paths)):
             if p.is_file():
-                h.update(str(p).encode());h.update(hashlib.sha256(p.read_bytes()).digest())
+                stat=p.stat();stamp=(str(p),stat.st_size,stat.st_mtime_ns)
+                if stamp not in file_hashes:
+                    with p.open("rb") as f:file_hashes[stamp]=hashlib.file_digest(f,"sha256").digest()
+                h.update(str(p).encode());h.update(file_hashes[stamp])
         return h.hexdigest()
     common=[HERE/n for n in ("geometry_detail.py","material_review.py","project_texture.py","garden_geometry.py","shared_geometry.py")]
     blender_version=subprocess.check_output([a.blender,"--version"],text=True)
