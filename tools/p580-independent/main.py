@@ -158,7 +158,33 @@ def main():
         bpy.ops.object.delete(use_global=False)
         audit["stage"] = "assembly"
         allowed = [tuple(p) for p in manifest.get("allowed_contacts",[])]
-        objects,assembly_audit = reconstruct_assembly(anatomy,bundles,textures,allowed,args.out/"assembly")
+        checkpoint=args.out.parent/"p581-head-cache"
+        checkpoint.mkdir(parents=True,exist_ok=True)
+        digest=hashlib.sha256()
+        for file in sorted(Path(__file__).resolve().parent.glob("*.py")):
+            digest.update(file.name.encode()); digest.update(file.read_bytes())
+        digest.update(manifest_path.read_bytes())
+        digest.update(model_hash.encode())
+        digest.update(bpy.app.version_string.encode())
+        for c in cells: digest.update(c["sha256"].encode())
+        key=digest.hexdigest()
+        blend=checkpoint/(key+".blend")
+        meta=checkpoint/(key+".json")
+        if blend.is_file() and meta.is_file():
+            saved=json.loads(meta.read_text())
+            if hashlib.sha256(blend.read_bytes()).hexdigest()!=saved["blend_sha256"]:
+                raise ValueError("Assembly checkpoint checksum mismatch")
+            bpy.ops.wm.open_mainfile(filepath=str(blend.resolve()))
+            objects={n:bpy.data.objects[objname] for n,objname in saved["objects"].items()}
+            assembly_audit=saved["audit"]
+            audit["assembly_checkpoint_hit"]=True
+        else:
+            objects,assembly_audit = reconstruct_assembly(anatomy,bundles,textures,allowed,args.out/"assembly")
+            bpy.ops.wm.save_as_mainfile(filepath=str(blend.resolve()))
+            tmp=meta.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"objects":{n:o.name for n,o in objects.items()},"audit":assembly_audit,"blend_sha256":hashlib.sha256(blend.read_bytes()).hexdigest()}))
+            tmp.replace(meta)
+            audit["assembly_checkpoint_hit"]=False
         audit.update(assembly_audit)
         audit["source_gate"] = True
         audit["local_shape_gate"] = False
