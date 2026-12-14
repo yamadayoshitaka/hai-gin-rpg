@@ -4,11 +4,11 @@ on:
     inputs:
       target:
         description: Asset ID or all
-        default: all
+        default: castle-grand-hall-v1
       mode:
         type: choice
         options: [inventory, validate, prepare, reconstruct, export, build_review]
-        default: inventory
+        default: build_review
 permissions:
   contents: read
 jobs:
@@ -102,7 +102,7 @@ jobs:
           path: .stage-checkpoints
           key: stage-checkpoints-v3-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Register review models
-        if: always()
+        if: success() && inputs.mode == 'build_review'
         run: python tools/stage-batch/register_models.py stage-output
       - uses: actions/upload-artifact@v4
         if: always()
