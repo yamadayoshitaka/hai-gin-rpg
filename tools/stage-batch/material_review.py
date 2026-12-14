@@ -54,6 +54,22 @@ def texture(key,color):
     if key in ("iron","metal","copper"):
         rust=np.clip((np.sin(x*31+np.sin(y*19))*np.cos(y*27)-.48)*.8,0,.65)
         rgba[:,:,:3]=rgba[:,:,:3]*(1-rust[:,:,None])+np.array([.42,.16,.055])*rust[:,:,None]
+    if key=="painting":
+        # Original procedural landscape: sky, distant mountains, forest and river.
+        horizon=.47+.045*np.sin(x*19)+.025*np.sin(x*43)
+        sky=y>horizon
+        rgb=rgba[:,:,:3]
+        rgb[sky]=np.stack((.34+.35*y,.43+.28*y,.55+.24*y),axis=2)[sky]
+        ridge=.38+.09*np.sin(x*11)+.04*np.sin(x*29)
+        mountains=(y< horizon)&(y>ridge)
+        rgb[mountains]=np.array([.24,.29,.32])
+        meadow=y<=ridge
+        rgb[meadow]=np.stack((.12+.15*y,.22+.25*y,.09+.12*y),axis=2)[meadow]
+        river=meadow&(np.abs(x-(.55+.12*np.sin(y*12)))<(.025+.10*(.45-y)))
+        rgb[river]=np.array([.31,.46,.53])
+        sun=(x-.72)**2+(y-.76)**2<.035**2
+        rgb[sun]=np.array([.96,.78,.39])
+        rgb[:]=np.clip(rgb*(1+grain[:,:,None]*.45),0,1)
     im=bpy.data.images.new("review_texture_"+key,width=size,height=size,alpha=True)
     im.pixels.foreach_set(rgba.ravel());im.update()
     if size==4096:
