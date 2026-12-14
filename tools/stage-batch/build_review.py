@@ -20,7 +20,7 @@ def main():
             if p.is_file():
                 h.update(str(p).encode());h.update(hashlib.sha256(p.read_bytes()).digest())
         return h.hexdigest()
-    common=[HERE/n for n in ("geometry_detail.py","material_review.py","project_texture.py","garden_geometry.py")]
+    common=[HERE/n for n in ("geometry_detail.py","material_review.py","project_texture.py","garden_geometry.py","shared_geometry.py")]
     blender_version=subprocess.check_output([a.blender,"--version"],text=True)
     assets=list((HERE.parent.parent/"assets/stage-source").rglob("*"))
     for job in jobs:
