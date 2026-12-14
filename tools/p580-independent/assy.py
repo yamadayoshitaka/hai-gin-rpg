@@ -32,13 +32,23 @@ def inspect(objects, allowed_pairs=()):
 def clear_hair(hair, head, movable_indices, clearance=0.0005,
                max_shift=0.003, iterations=12):
     """Move only explicitly unlocked hair vertices; preserve measured roots."""
-    if not 0<clearance<=max_shift:
+    if iterations<1 or not 0<clearance<=max_shift:
         raise ValueError("Invalid clearance")
     hull=tree(head)
     original={i:hair.data.vertices[i].co.copy() for i in movable_indices}
     world=hair.matrix_world
     inverse=world.inverted()
+    def penetration():
+        depths=[]
+        for i in original:
+            point=world@hair.data.vertices[i].co
+            nearest,normal,_,_=hull.find_nearest(point)
+            if nearest is None:
+                raise ValueError('Missing head collision surface')
+            depths.append(max(0.,-(point-nearest).dot(normal)))
+        return {'count':sum(d>1e-6 for d in depths),'max_depth':max(depths,default=0.),'total_depth':sum(depths)}
     before=collision(hair,head)
+    depth_before=penetration()
     for iteration in range(iterations):
         moved=0
         for i,start in original.items():
@@ -64,14 +74,16 @@ def clear_hair(hair, head, movable_indices, clearance=0.0005,
         if not moved:
             break
     after=collision(hair,head)
-    if after>before:
+    depth_after=penetration()
+    if after>before or depth_after['max_depth']>depth_before['max_depth']+1e-8 or depth_after['total_depth']>depth_before['total_depth']+1e-8:
         for i,start in original.items():
             hair.data.vertices[i].co=start
         hair.data.update()
         bpy.context.view_layer.update()
         after=collision(hair,head)
+        depth_after=penetration()
     return {"before":before,"after":after,"iterations":iteration+1,
-            "clearance":clearance,"max_shift":max_shift}
+            "clearance":clearance,"max_shift":max_shift,"penetration_before":depth_before,"penetration_after":depth_after}
 
 def assemble(objects, hair_names, movable, allowed_pairs=()):
     bpy.context.view_layer.update()
@@ -81,4 +93,4 @@ def assemble(objects, hair_names, movable, allowed_pairs=()):
         corrections[name]=clear_hair(objects[name],objects["head"],movable[name])
     after=inspect(objects,allowed_pairs)
     return {"before":before,"after":after,"corrections":corrections,
-            "intersection_gate":not any(not r["allowed_contact"] for r in after)}
+            "intersection_gate":not any(not r["allowed_contact"] for r in after) and all(r["penetration_after"]["count"]==0 for r in corrections.values())}
