@@ -390,6 +390,43 @@ for o in guards:
     p=o.location
     o["guard_section"]="guard_%s_%d_%d_%d"%(o.parent.name if o.parent else "root",round(p.x/1.2),round(p.y/1.2),round(p.z/1.5))
     o["break_removes_collision"]=True
+# Dedicated hardware and edge details for functional fixtures.
+for ob in list(bpy.context.scene.objects):
+    if ob.type!="MESH":continue
+    p=ob.location;g=ob.parent
+    if ob.name.startswith("wood_storage_chest"):
+        for dx in (-.48,.48):
+            cube("metal_chest_strap",(p.x+dx,p.y,p.z+.405),(.09,.85,.025),g)
+    elif ob.name.startswith("wood_wardrobe"):
+        for dy in (-.13,.13):cylinder("metal_wardrobe_knob",(p.x-.43,p.y+dy,p.z),.055,.09,g)
+    elif ob.name.startswith("wood_room_door"):
+        # Keep door hardware in the moving mesh hierarchy.
+        knob=cylinder("metal_door_knob",(p.x-.09,p.y+.52,p.z+.05),.055,.12,g)
+        knob.parent=ob;knob.location-=p
+        knob["dynamicCollision"]=True
+# Authored procedural surface design, shared by material family.
+surface_specs={
+    "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
+    "stone":((.24,.23,.21,1),(.65,.62,.55,1),.86,0,18,.045),
+    "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
+    "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
+}
+for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
+    mat=bpy.data.materials.new("castle_surface_"+family);mat.use_nodes=True
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=rough;bs.inputs["Metallic"].default_value=metallic
+    coord=nodes.new("ShaderNodeTexCoord");noise=nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=scale
+    mapping=nodes.new("ShaderNodeVectorMath");mapping.operation="MULTIPLY";mapping.inputs[1].default_value=(8,8,.5) if family=="wood" else (1,1,1)
+    links.new(coord.outputs["Object"],mapping.inputs[0]);links.new(mapping.outputs["Vector"],noise.inputs["Vector"])
+    ramp=nodes.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].color=dark;ramp.color_ramp.elements[1].color=light
+    links.new(noise.outputs["Fac"],ramp.inputs[0]);links.new(ramp.outputs["Color"],bs.inputs["Base Color"])
+    bn=nodes.new("ShaderNodeBump");bn.inputs["Strength"].default_value=.35;bn.inputs["Distance"].default_value=bump
+    links.new(noise.outputs["Fac"],bn.inputs["Height"]);links.new(bn.outputs["Normal"],bs.inputs["Normal"])
+    for ob in bpy.context.scene.objects:
+        if ob.type!="MESH" or not ob.name.startswith(family+"_") or ob.data.materials:continue
+        ob.data.materials.append(mat)
+        ob["surface_family"]=family
+        ob["surface_requires_bake"]=True
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
