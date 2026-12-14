@@ -3,8 +3,13 @@ import math
 import bpy
 
 def sculpt_ellipsoid(name,loc,scale,g,group):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1,location=loc)
-    o=bpy.context.object;o.name=name;o.parent=g;o.scale=scale;o["damage_group"]=group
+    import bmesh
+    mesh=bpy.data.meshes.new(name)
+    bm=bmesh.new()
+    bmesh.ops.create_uvsphere(bm,u_segments=16,v_segments=10,radius=1)
+    bm.to_mesh(mesh);bm.free()
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o)
+    o.parent=g;o.location=loc;o.scale=scale;o["damage_group"]=group
     for p in o.data.polygons:p.use_smooth=True
     return o
 def curved_petal(name,x,y,z,a,g,group):
