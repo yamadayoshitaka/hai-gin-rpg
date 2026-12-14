@@ -7,6 +7,19 @@ from hair_measure import reconstruct_bundle
 from texture import bake
 from assy import assemble
 from output import reviews
+from regression import evaluate
+
+def part_quality(objects, measurements, out, names):
+    reports={}
+    for name in names:
+        views=measurements[name]["views"]
+        if len(views)<2:
+            raise ValueError("Insufficient part references: "+name)
+        reports[name]=evaluate([objects[name]],{str(i):v for i,v in enumerate(views)},out/name)
+    return reports
+
+def passes_parts(reports):
+    return bool(reports) and all(bool(v) and all(.95<=s["iou"]<=1. for s in v.values()) for v in reports.values())
 
 def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, out):
     out=Path(out)
@@ -19,6 +32,7 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
         audit["local_correction"]={}
         for name,obj in objects.items():
             audit["local_correction"][name]=correct(obj,measurements[name]["views"])
+        audit["parts_before_assembly"]=part_quality(objects,measurements,out/"parts_before",list(objects))
         audit["neck"]=join_head_neck(objects["head"],objects.pop("neck"))
         texture_views["head"]=texture_views["head"]+texture_views["neck"]
         audit["topology"]={name:weld_and_check(obj) for name,obj in objects.items()}
@@ -37,6 +51,9 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
         audit["stage"]="assembly"
         audit["assembly"]=assemble(objects,list(bundles),movable,allowed_pairs)
         audit["intersection_gate"]=audit["assembly"]["intersection_gate"]
+        names=[n for n in measurements if n not in ("head","neck")]
+        audit["parts_after_assembly"]=part_quality(objects,measurements,out/"parts_after",names)
+        audit["face_parts_gate"]=passes_parts(audit["parts_before_assembly"]) and passes_parts(audit["parts_after_assembly"])
         audit["stage"]="texture"
         audit["texture"]={}
         for name,obj in objects.items():
