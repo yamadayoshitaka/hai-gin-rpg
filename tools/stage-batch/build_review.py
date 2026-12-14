@@ -35,7 +35,7 @@ def main():
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
             key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+str(a.skip_render)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
             saved=cache/id/key
-            if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file():
+            if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file() and (job["kind"]!="castle_design" or (saved/"navigation-metrics.json").is_file()):
                 shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete"))
                 results.append({"id":id,"status":"review_only","reused":True})
                 print("REUSED",id,flush=True)
@@ -95,6 +95,12 @@ def main():
                 checkpoint("07-render",chain+["castle_render.py"],lambda:run("castle_render.py",out/"materials/material-review.blend",out/"renders"))
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
+            if kind=="castle_design":
+                metrics=json.loads((out/"navigation-metrics.json").read_text())
+                checks=metrics["checks"]
+                if not checks or any(v["total"]<=0 or v["passed"]!=v["total"] for v in checks.values()):
+                    raise RuntimeError("Castle navigation quality gate failed")
+                (out/"quality-summary.json").write_text(json.dumps({"navigation":checks,"visual_quality_percent":None,"runtime_verified":False,"render_requested":not a.skip_render and job.get("render_review",True)},indent=2))
             saved.parent.mkdir(parents=True,exist_ok=True)
             if saved.exists():shutil.rmtree(saved)
             shutil.copytree(out,saved)
