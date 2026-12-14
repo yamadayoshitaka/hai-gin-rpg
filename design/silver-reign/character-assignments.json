@@ -19,7 +19,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 168,
+        "weightKg": 55,
+        "profession": "摂政",
+        "personality": "冷静で責任感が強い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "garan",
@@ -38,7 +46,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 183,
+        "weightKg": 85,
+        "profession": "騎士",
+        "personality": "寡黙で義理堅い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "iris",
@@ -57,7 +73,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 160,
+        "weightKg": 49,
+        "profession": "治癒師",
+        "personality": "慈悲深い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "shion",
@@ -76,7 +100,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 175,
+        "weightKg": 65,
+        "profession": "忍び",
+        "personality": "慎重で忠実"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "kai",
@@ -95,7 +127,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 171,
+        "weightKg": 61,
+        "profession": "斥候",
+        "personality": "機転が利く"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "leon",
@@ -114,7 +154,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 184,
+        "weightKg": 82,
+        "profession": "傭兵",
+        "personality": "豪快で情に厚い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "fio",
@@ -133,7 +181,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 158,
+        "weightKg": 50,
+        "profession": "工兵",
+        "personality": "好奇心旺盛"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "edo",
@@ -152,7 +208,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 177,
+        "weightKg": 72,
+        "profession": "記録官",
+        "personality": "実直"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "mina",
@@ -171,7 +235,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 140,
+        "weightKg": 34,
+        "profession": "民間人",
+        "personality": "素直で勇敢"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "noel",
@@ -190,7 +262,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 169,
+        "weightKg": 54,
+        "profession": "使節",
+        "personality": "穏やかで独立心が強い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "raizen",
@@ -209,7 +289,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 185,
+        "weightKg": 84,
+        "profession": "将軍",
+        "personality": "規律と人命を重視"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "vald",
@@ -228,7 +316,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 182,
+        "weightKg": 80,
+        "profession": "皇帝",
+        "personality": "威厳と執念"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "selika",
@@ -247,7 +343,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 166,
+        "weightKg": 53,
+        "profession": "皇女",
+        "personality": "理性的で芯が強い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "zahar",
@@ -266,7 +370,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 176,
+        "weightKg": 69,
+        "profession": "宰相",
+        "personality": "計算高い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "grad",
@@ -285,7 +397,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 193,
+        "weightKg": 105,
+        "profession": "重装将軍",
+        "personality": "頑固で忠実"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "altea",
@@ -304,7 +424,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 172,
+        "weightKg": 58,
+        "profession": "女王",
+        "personality": "思慮深い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "orphe",
@@ -323,7 +451,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 181,
+        "weightKg": 78,
+        "profession": "提督",
+        "personality": "大胆"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "meve",
@@ -342,7 +478,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 167,
+        "weightKg": 54,
+        "profession": "密偵",
+        "personality": "観察力が高い"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "elne",
@@ -361,7 +505,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "female",
+        "heightCm": 164,
+        "weightKg": 52,
+        "profession": "魔法研究者",
+        "personality": "内省的"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     },
     {
       "id": "vess",
@@ -380,7 +532,15 @@
       "weightKg": null,
       "profession": null,
       "personality": null,
-      "assetStatus": "reuse_pending_verification"
+      "assetStatus": "reuse_pending_verification",
+      "proposedDefaults": {
+        "gender": "male",
+        "heightCm": 174,
+        "weightKg": 67,
+        "profession": "記録院長",
+        "personality": "合理主義"
+      },
+      "profileStatus": "provisional_fallback_existing_master_takes_priority"
     }
   ],
   "relationships": [
@@ -410,5 +570,5 @@
       "type": "intelligence-rival"
     }
   ],
-  "policy": "Null fields must be resolved from existing character master before inventing replacements. Legacy plot secrets are archival, not new canon."
+  "policy": "Existing verified character master overrides proposed defaults; legacy plot is archival."
 }
