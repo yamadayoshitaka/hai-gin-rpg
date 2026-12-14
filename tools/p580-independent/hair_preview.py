@@ -4,6 +4,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from scipy.ndimage import gaussian_filter1d, binary_fill_holes
 from motion import hair_motion
+from hair_fit_common import fit_attachment, fit_accessories
 
 def preview_hair(head,cells,root):
     root=Path(root); out=root/"provisional_hair"; out.mkdir(exist_ok=True)
@@ -75,6 +76,9 @@ def preview_hair(head,cells,root):
             left.append(xs.min() if len(xs) else x0); right.append(xs.max() if len(xs) else x1)
         left=gaussian_filter1d(left,1.4); right=gaussian_filter1d(right,1.4)
         sx,sy,zt,zb=specs[key]
+        if key.startswith("side_"):
+            # Preserve isolated lock aspect while extending to the measured lower face.
+            zb=min(zb,.16)
         length=max(.012,(zt-zb)*span[2]); width=min(span[0]*.95,length*(x1-x0)/(y1-y0))
         if key in ("fringe","rear_base") and len(profiles)>=3:
             width=float(np.clip(measured_section(lo[2]+.76*span[2],np.array([0,sy,0]),np.array([1,0,0]))[0],span[0]*.78,span[0]*1.08))
@@ -162,7 +166,7 @@ def preview_hair(head,cells,root):
                 if len(profiles)>=3: end_z=float(np.clip(measured_end,end_z-.15,end_z+.12))
                 z=lo[2]+span[2]*(1.0+(end_z-1.0)*t)
                 center=mid.copy(); center[2]=z
-                sweep=(.48 if not front else .30)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta)))
+                sweep=(1.05 if "braid" in report and not front else .48 if not front else .30)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta)))
                 half=(np.pi/count*1.75)*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
                 for k,u in enumerate(np.linspace(-1,1,across)):
                     angle=theta+sweep+half*u
@@ -197,7 +201,7 @@ def preview_hair(head,cells,root):
         bun=next((o for o in parts if o.name=="hair_bun"),None)
         if braid is not None:
             # Scale the isolated braid relative to the measured head width.
-            diameter=float(np.clip(report["braid"]["width"]*1.55,span[0]*.18,span[0]*.30))
+            diameter=float(np.clip(report["braid"]["width"],span[0]*.09,span[0]*.16))
             report["braid"]["fitted_diameter"]=diameter
             report["braid"]["width_scale"]=diameter/max(report["braid"]["width"],1e-9)
             def strand(name, centers, radius, material):
@@ -224,14 +228,14 @@ def preview_hair(head,cells,root):
             for side in (-1,1):
                 paths=[[],[],[]]
                 for t in np.linspace(0,1,144):
-                    theta=side*(2.85-2.70*t)
+                    theta=side*(2.45-2.30*t)
                     z=lo[2]+span[2]*(.98-.49*t**1.35)
                     radial=np.array([np.sin(theta),np.cos(theta),0.])
                     tangent=np.array([radial[1],-radial[0],0.])
                     center=mid.copy(); center[2]=z
                     hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
                     if hit is None: continue
-                    base=np.array(hit)+radial*(diameter*.43+span[0]*.025)
+                    base=np.array(hit)+radial*(diameter*.30+span[0]*.018)
                     if t<.32:
                         top,_,_,_=tree.ray_cast(Vector((base[0],base[1],hi[2]+span[2])),Vector((0,0,-1)))
                         if top is not None: base[2]=max(base[2],top.z+diameter*.25*(1-t/.32))
@@ -253,11 +257,11 @@ def preview_hair(head,cells,root):
                     w=float(np.clip(report["bun"]["width"]*1.65,span[0]*.48,span[0]*.78))
                     report["bun"]["fitted_width"]=w
                     report["bun"]["width_scale"]=w/max(report["bun"]["width"],1e-9)
-                    for k in range(5):
+                    for k in range(7):
                         path=[]
                         for t in np.linspace(0,1,96):
-                            ang=2*np.pi*t+k*2*np.pi/5
-                            path.append(c+np.array([w*.42*np.cos(ang),diameter*.42*np.sin(ang*2+k),w*.34*np.sin(ang)]))
+                            ang=2*np.pi*t+k*2*np.pi/7
+                            path.append(c+np.array([w*(.12+.045*k)*np.cos(ang),diameter*.35*np.sin(ang*2+k),w*(.10+.035*k)*np.sin(ang)]))
                         strand("bun_coil_%d"%k,path,diameter*.30,rear.data.materials[0])
                     parts.remove(bun); bun.hide_set(True); bun.hide_render=True
                     report["bun"]["method"]="overlapping volumetric coils; placement provisional"
@@ -266,6 +270,8 @@ def preview_hair(head,cells,root):
             if old is not None and old in parts:
                 parts.remove(old); old.hide_set(True); old.hide_render=True
         report["scalp_locks"]={"count":count,"placement_estimated":True,"method":"per-vertex scalp sampling"}
+    report["attachment_fit"]=fit_attachment(parts,head,tree,lo,hi)
+    report["accessory_fit"]=fit_accessories(parts,span)
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
