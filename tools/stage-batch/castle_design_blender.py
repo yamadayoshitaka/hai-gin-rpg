@@ -18,7 +18,7 @@ W,original_D=s["footprint"];D=original_D+14;groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=([[15,original_D,18,12]] if z>0 else [])+([[22.8,original_D-5.2,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[15,original_D,18,12]] if z>0 else [])+([[W-9.2,original_D+4.8,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
@@ -553,28 +553,28 @@ for z in groups:
     for xx in (15,33):cube("stone_courtyard_guard",(xx,cy,z+.55),(.16,12,1.1),groups[z])
     for yy in (original_D,original_D+12):cube("stone_courtyard_guard",(24,yy,z+.55),(18,.16,1.1),groups[z])
 # Rope lift visual assembly; platform stops are defined in exported metadata.
-lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,original_D-4,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
+lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(W-8,original_D+6,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
 for dx in (-.9,.9):
     for dy in (-.9,.9):cube("wood_lift_post",(dx,dy,1.1),(.12,.12,2),lift)
-    beam("metal_lift_rope",(24+dx,original_D-4,-6),(24+dx,original_D-4,roof_z+1),.045,groups[0])
+    beam("metal_lift_rope",(W-8+dx,original_D+6,-6),(W-8+dx,original_D+6,roof_z+1),.045,groups[0])
 # Guard the lift shaft on three sides, leaving the north approach open.
 for f in s["floors"]:
     z=f["z"]
-    for xx in (22.8,25.2):
-        cube("metal_lift_shaft_guard",(xx,original_D-4,z+.55),(.1,2.4,1.1),groups[z])
-    cube("metal_lift_shaft_guard",(24,original_D-5.2,z+.55),(2.4,.1,1.1),groups[z])
+    for xx in (W-9.2,W-6.8):
+        cube("metal_lift_shaft_guard",(xx,original_D+6,z+.55),(.1,2.4,1.1),groups[z])
+    cube("metal_lift_shaft_guard",(W-8,original_D+4.8,z+.55),(2.4,.1,1.1),groups[z])
 # Landing safety gates, opened only when the platform is present.
 for f in s["floors"]:
     z=f["z"];gg=groups[z]
-    gate=cube("metal_lift_safety_gate",(24,original_D-2.8,z+.65),(2.4,.12,1.3),gg)
+    gate=cube("metal_lift_safety_gate",(W-8,original_D+7.2,z+.65),(2.4,.12,1.3),gg)
     gate["lift_safety_gate"]=True;gate["lift_stop"]=z
 # Dedicated lift alcove, with open north landing.
 for f in s["floors"]:
     z=f["z"];h=f["height"]
-    for xx in (21.9,26.1):
-        cube("stone_lift_room_wall",(xx,original_D-4,z+h/2),(.25,3.8,h),groups[z])
-    cube("stone_lift_room_wall",(24,original_D-5.9,z+h/2),(4.2,.25,h),groups[z])
+    for xx in (W-10.1,W-5.9):
+        cube("stone_lift_room_wall",(xx,original_D+6,z+h/2),(.25,3.8,h),groups[z])
+    cube("stone_lift_room_wall",(W-8,original_D+4.1,z+h/2),(4.2,.25,h),groups[z])
 # Continuous balcony edge protection and visible architectural ornament.
 for z in (5,14,22):
     cube("stone_balcony_guard_lower",(20,-3.9,z+.22),(8,.18,.44),groups[z])
