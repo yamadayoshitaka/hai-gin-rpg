@@ -108,6 +108,13 @@ jobs:
             work/p580-output/final/review_candidate.glb
             work/p580-output/joint_head_review/full_review.glb
           if-no-files-found: warn
+      - name: Upload new hair hull GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p581-hair-hull-only
+          path: work/p580-output/**/hair_hull_diagnostic.glb
+          if-no-files-found: error
       - name: Publish isolated review model
         if: success()
         run: |
