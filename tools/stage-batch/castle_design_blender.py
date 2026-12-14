@@ -38,6 +38,10 @@ for f in s["floors"]:
         cube("stone_facade_base",(xx,-.12,z+.18),(.95,1.05,.36),g)
         for dx in (-.24,.24):cube("stone_facade_pilaster_trim",(xx+dx,-.43,z+h/2),(.08,.09,max(.1,h-.85)),g)
         cube("stone_facade_cornice",(xx,-.15,z+h-.06),(1.12,1.12,.12),g)
+        for zz in (z+.42,z+h-.48):
+            cube("stone_facade_molding",(xx,-.18,zz),(.88,.96,.10),g)
+        for dx in (-.16,0,.16):
+            cube("stone_facade_fluting",(xx+dx,-.435,z+h/2),(.045,.055,max(.1,h-1.05)),g)
     # Ground-floor corner tower access: reserve openings through both perimeter walls.
     def wall_segment(name,a,b,axis,fixed):
         spans=[(a,b)]
@@ -228,6 +232,8 @@ def table(x,y,z,w,d,g):
 def shelf(x,y,z,g):
     for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
     cube("wood_bookcase_back",(x,y+.245,z+1.2),(1.3,.06,2.4),g)
+    for dx in (-.43,0,.43):
+        cube("wood_bookcase_back_panel",(x+dx,y+.207,z+1.2),(.38,.025,2.12),g)
     cube("wood_bookcase_cornice",(x,y,z+2.35),(1.42,.58,.10),g)
     for dx in (-.65,.65):
         cube("wood_bookcase_pilaster",(x+dx,y-.27,z+1.2),(.075,.045,2.18),g)
@@ -592,6 +598,7 @@ for side in (-1,1):
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.58,location=(px+.55*math.cos(a),yy+.55*math.sin(a),2.35+.12*(k%2)))
             crown=bpy.context.object;crown.name="foliage_garden_crown";crown.parent=groups[0]
             for poly in crown.data.polygons:poly.use_smooth=True
+            crown.scale=(.85+.08*(k%3),1.05-.06*(k%3),.85+.12*(k%2))
 for yy in (-8,D+8):
     cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
 for xx in range(6,int(W)-4,6):
@@ -689,6 +696,7 @@ for xx in (27,35):
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.42,location=(xx+.42*math.cos(a),yy+.42*math.sin(a),2+.12*(k%2)))
             crown=bpy.context.object;crown.name="foliage_courtyard_crown";crown.parent=gg
             for poly in crown.data.polygons:poly.use_smooth=True
+            crown.scale=(.85+.08*(k%3),1.05-.06*(k%3),.85+.12*(k%2))
 for z in groups:
     if z<=0:continue
     for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
