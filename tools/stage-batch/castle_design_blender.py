@@ -372,7 +372,10 @@ def mount_lantern(wall,yy,z,gg):
         bs.inputs["Emission Color"].default_value=(1,.48,.12,1)
         bs.inputs["Emission Strength"].default_value=.35
     glass.data.materials.append(mat)
-    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=12;lamp.color=(1,.68,.38);lamp.shadow_soft_size=.45
+    for dz in (-.31,.31):
+        cube("metal_lantern_trim",(xx,yy,z+2.2+dz),(.39,.39,.055),gg)
+    cube("metal_lantern_finial",(xx,yy,z+2.57),(.09,.09,.12),gg)
+    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=24;lamp.color=(1,.72,.44);lamp.shadow_soft_size=.28
     ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
 
 for f in s["floors"]:
@@ -413,6 +416,10 @@ for f in s["floors"]:
         door["interactive_door"]=True
         door["room_role"]=room["id"]
         door["door_axis"]="z"
+        for side in (-1,1):
+            for dz in (.55,1.65):
+                panel=cube("wood_door_raised_panel",(side*.075,0,dz-1.15),(.035,1.12,.68),door)
+                panel["dynamicCollision"]=True
         for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
     for x in (.25,W-.25):
         for y in range(5,int(D)-3,5):
