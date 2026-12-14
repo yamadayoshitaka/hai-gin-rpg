@@ -171,6 +171,7 @@ for f in s["floors"]:
         if role in ("royal","guest","library","office","study","council","chapel","dining"):
             color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}[role]
             cube("fabric_carpet_"+color,(x+w/2,y+d/2,z+.052),(min(w-2,5),min(d-2,7),.025),g0)
+        before=set(g0.children)
         if role=="kitchen":
             hearth(x+w-2,y+d-1,z,g0)
             table(x+w-2,y+4,z,2.5,1.2,g0)
@@ -269,17 +270,41 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
-# Clear door approach on both sides; move complete furniture assemblies together.
-for f in s["floors"]:
-    z=f["z"];gg=groups[z]
-    for room in f["rooms"]:
-        if room["id"]=="grand_hall":continue
-        x,y,w,d=room["rect"];xx=x+w if x<12 else x;cy=y+d/2
-        for ob in list(gg.children):
-            if ob.type!="MESH" or not ob.name.startswith(("wood_","fabric_","metal_","stone_basin","stone_latrine","stone_fireplace")) or "carpet" in ob.name:continue
-            if not (x+.2<ob.location.x<x+w-.2 and y+.2<ob.location.y<y+d-.2):continue
-            if abs(ob.location.x-xx)<2.4 and abs(ob.location.y-cy)<1.5:
-                ob.location.x+=2.5 if x>=12 else -2.5
+        # Connected furniture components are moved as assemblies, not individual parts.
+        parts=[o for o in g0.children if o not in before and o.type=="MESH"]
+        from mathutils import Vector
+        def bounds(o):
+            m=o.matrix_basis
+            pts=[m@Vector(v) for v in o.bound_box]
+            return tuple(min(p[i] for p in pts) for i in range(3))+tuple(max(p[i] for p in pts) for i in range(3))
+        boxes={o:bounds(o) for o in parts}
+        def touch(a,b,pad=.025):
+            return all(a[i]<=b[i+3]+pad and b[i]<=a[i+3]+pad for i in range(3))
+        pending=set(parts);assemblies=[]
+        while pending:
+            seed=min(pending,key=lambda o:o.name);pending.remove(seed);group=[seed]
+            for ob in group:
+                hits=sorted((p for p in pending if touch(boxes[ob],boxes[p])),key=lambda p:p.name)
+                group.extend(hits);pending.difference_update(hits)
+            assemblies.append(group)
+        occupied=[];doorx=x+w if x<12 else x;cy=y+d/2
+        reserved=(doorx-2.1,cy-1.1,doorx+2.1,cy+1.1)
+        def overlap(a,b):return a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
+        for idx,group in enumerate(assemblies):
+            bb=[boxes[o] for o in group];a=(min(b[0] for b in bb),min(b[1] for b in bb),max(b[3] for b in bb),max(b[4] for b in bb))
+            candidates=[(0,0)]+[(i*.5,j*.5) for i in range(-int(w*2),int(w*2)+1) for j in range(-int(d*2),int(d*2)+1)]
+            candidates.sort(key=lambda p:(p[0]**2+p[1]**2,p))
+            found=False
+            for dx,dy in candidates:
+                b=(a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy)
+                if b[0]<x+.25 or b[1]<y+.25 or b[2]>x+w-.25 or b[3]>y+d-.25:continue
+                if overlap(b,reserved) or any(overlap(b,q) for q in occupied):continue
+                for o in group:
+                    o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
+                occupied.append(b);found=True;break
+            if not found:
+                for o in group:o["placement_unresolved"]=True
+        # Audit unresolved layouts rather than silently claiming clearance.
 # Protect every stair opening, leaving only the arrival landing open.
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["to"];gg=groups[z]
@@ -527,6 +552,7 @@ for t in s["stairs"]:
     rise=t["to"]-t["from"];n=math.ceil(rise/.17);run=t["rect"][3]-3
     stair_audit.append({"from":t["from"],"to":t["to"],"riser":rise/n,"tread":run/n,"width":3,"landing":1.5,"dimension_pass":rise/n<=.18 and run/n>=.25})
 out.mkdir(parents=True,exist_ok=True)
+(out/"furniture-placement-audit.json").write_text(json.dumps({"unresolved":[o.name for o in bpy.context.scene.objects if o.get("placement_unresolved")],"assembly_count":len({o.get("furniture_assembly") for o in bpy.context.scene.objects if o.get("furniture_assembly")})},indent=2))
 (out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 bpy.context.view_layer.update()
 issues=[]
