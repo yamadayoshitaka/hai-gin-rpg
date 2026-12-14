@@ -27,11 +27,12 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
     audit={"releaseApproved":False,"stage":"anatomy"}
     try:
         objects=build_parts(measurements)
-        from local_shape import correct
+        from local_shape import correct, source_regress
         from parts import weld_and_check
         audit["local_correction"]={}
         for name,obj in objects.items():
             audit["local_correction"][name]=correct(obj,measurements[name]["views"])
+        audit["part_regression"]={name:source_regress(obj,measurements[name]["views"],out/"part_regression"/name) for name,obj in objects.items()}
         audit["parts_before_assembly"]=part_quality(objects,measurements,out/"parts_before",list(objects))
         audit["neck"]=join_head_neck(objects["head"],objects.pop("neck"))
         texture_views["head"]=texture_views["head"]+texture_views["neck"]
