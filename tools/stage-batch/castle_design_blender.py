@@ -167,6 +167,10 @@ for f in s["floors"]:
         x,y,w,d=room["rect"];role=room["id"]
         if role=="grand_hall":continue
         cube("wood_floor_inlay" if role in ("royal","library","council") else "stone_room_floor",(x+w/2,y+d/2,z+.025),(w-.4,d-.4,.04),g0)
+        marker=bpy.data.objects.new("room_marker_"+role,None);bpy.context.collection.objects.link(marker);marker.parent=g0;marker.location=(x+w/2,y+d/2,z);marker["room_role"]=role;marker["room_width"]=w;marker["room_depth"]=d
+        if role in ("royal","guest","library","office","study","council","chapel","dining"):
+            color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}[role]
+            cube("fabric_carpet_"+color,(x+w/2,y+d/2,z+.052),(min(w-2,5),min(d-2,7),.025),g0)
         if role=="kitchen":
             hearth(x+w-2,y+d-1,z,g0)
             table(x+w-2,y+4,z,2.5,1.2,g0)
@@ -238,7 +242,10 @@ for f in s["floors"]:
                     cube("wood_pew_seat",(cx,yy,z+.5),(3,.55,.14),g0)
                     for dx in (-1.3,1.3):cube("wood_pew_leg",(cx+dx,yy,z+.22),(.18,.55,.44),g0)
             elif role=="dungeon":
-                for j in range(7):cylinder("metal_cell_bar",(x+w-2,y+2+j*.5,z+1.35),.045,2.7,g0)
+                for j in range(13):cylinder("metal_cell_bar",(x+w-2,y+1+j*.45,z+1.35),.045,2.7,g0)
+                for zz in (.15,1.35,2.55):cube("metal_cell_crossbar",(x+w-2,y+3.7,z+zz),(.12,5.5,.1),g0)
+                for yy in (y+1,y+6.4):
+                    for j in range(5):cylinder("metal_cell_side_bar",(x+w-2+j*.4,yy,z+1.35),.045,2.7,g0)
                 cube("wood_prison_bench",(x+w-1, y+3,z+.3),(.5,2,.6),g0)
             elif role=="armory":
                 for j in range(5):
@@ -262,6 +269,17 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
+# Clear door approach on both sides; move complete furniture assemblies together.
+for f in s["floors"]:
+    z=f["z"];gg=groups[z]
+    for room in f["rooms"]:
+        if room["id"]=="grand_hall":continue
+        x,y,w,d=room["rect"];xx=x+w if x<12 else x;cy=y+d/2
+        for ob in list(gg.children):
+            if ob.type!="MESH" or not ob.name.startswith(("wood_","fabric_","metal_","stone_basin","stone_latrine","stone_fireplace")) or "carpet" in ob.name:continue
+            if not (x+.2<ob.location.x<x+w-.2 and y+.2<ob.location.y<y+d-.2):continue
+            if abs(ob.location.x-xx)<2.4 and abs(ob.location.y-cy)<1.5:
+                ob.location.x+=2.5 if x>=12 else -2.5
 # Protect every stair opening, leaving only the arrival landing open.
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["to"];gg=groups[z]
@@ -337,8 +355,11 @@ for f in s["floors"]:
         x,y,w,d=room["rect"]
         xx=x+w if x<12 else x
         cube("stone_door_lintel",(xx,y+d/2,z+2.5),(.3,1.6,.3),groups[z])
+        if f["height"]>2.65:cube("stone_door_upper_wall",(xx,y+d/2,z+(f["height"]+2.65)/2),(.2,1.6,f["height"]-2.65),groups[z])
         door=cube("wood_room_door",(xx,y+d/2,z+1.15),(.12,1.44,2.3),groups[z])
         door["interactive_door"]=True
+        door["room_role"]=room["id"]
+        door["door_axis"]="z"
         for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
     for x in (.25,W-.25):
         for y in range(5,int(D)-3,5):
