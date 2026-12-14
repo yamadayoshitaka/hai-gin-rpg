@@ -207,7 +207,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }}
       - uses: actions/cache/save@v4
-        if: always() && inputs.mode == 'build_review' && hashFiles('.stage-checkpoints/**') != ''
+        if: always() && (github.event_name == 'push' || inputs.mode == 'build_review') && hashFiles('.stage-checkpoints/**') != ''
         with:
           path: .stage-checkpoints
           key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -348,6 +348,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=main" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
           grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
           grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
+          grep -q "setEntranceFeet" pages-dist/stage-asset-viewer.html
+          grep -q "lookWalk" pages-dist/stage-asset-viewer.html
           python - <<'PY'
           import re
           from pathlib import Path
