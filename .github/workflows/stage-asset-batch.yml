@@ -322,7 +322,7 @@ jobs:
             cp -a /tmp/stage-preview/. pages-dist/
           fi
           # Recover missing stage models from retained successful stage releases.
-          for rid in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage-asset-batch.yml/runs?status=success&per_page=8" --jq '.workflow_runs[].id'); do
+          for rid in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage-asset-batch.yml/runs?status=completed&per_page=100" --jq '.workflow_runs[].id'); do
             art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/artifacts" --jq '[.artifacts[] | select(.name=="stage-portable-preview" and (.expired|not))] | first | .name // ""')
             [ -n "$art" ] || continue
             tmp=$(mktemp -d)
@@ -333,9 +333,10 @@ jobs:
           dst=Path("pages-dist/stage-output")
           src=Path(sys.argv[1])/"stage-output"
           cat=dst/"review-catalog.json"
-          if (src/"review-catalog.json").is_file() and cat.is_file():
-              a=json.loads(cat.read_text())
+          if (src/"review-catalog.json").is_file():
+              dst.mkdir(parents=True,exist_ok=True)
               b=json.loads((src/"review-catalog.json").read_text())
+              a=json.loads(cat.read_text()) if cat.is_file() and cat.stat().st_size else {**b,"models":[]}
               known={m.get("id",m["url"]) for m in a["models"]}
               for m in b["models"]:
                   k=m.get("id",m["url"])
@@ -365,7 +366,7 @@ jobs:
           Path('/tmp/stage-viewer-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
           PY
           node --check /tmp/stage-viewer-check.mjs
-          test -s pages-dist/stage-output/review-catalog.json
+          test -s pages-dist/stage-output/review-catalog.json || { echo "::error::No stage catalog recovered from retained stage-portable-preview artifacts; run build_review to regenerate"; exit 1; }
           python - <<'PY'
           import json
           from pathlib import Path
