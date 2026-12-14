@@ -64,6 +64,9 @@ def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
         bpy.context.view_layer.update()
         audit["combined_motion_checks"]=combined
         audit["motion_gate"]=bool(combined) and audit["expression_collision_gate"] and not any(r["intersections"] for r in combined)
+        from animated_hair_audit import inspect as inspect_animation
+        audit["animated_collision"]=inspect_animation(objects["head"],[objects[n] for n in hair_specs],out)
+        audit["motion_gate"]=audit["motion_gate"] and audit["animated_collision"]["sampled_pass"]
         audit["speech_sync_verified"]=False
         audit["stage"]="final_reference_comparison"
         scores=evaluate(list(objects.values()),assy_views,out/"difference")
