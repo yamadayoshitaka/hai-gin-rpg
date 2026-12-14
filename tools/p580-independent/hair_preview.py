@@ -191,7 +191,68 @@ def preview_hair(head,cells,root):
             bpy.ops.object.select_all(action="DESELECT"); obj.select_set(True)
             bpy.ops.object.modifier_apply(modifier=solid.name)
             parts.append(obj)
-        # Remove redundant whole-region lofts from assembly; broad locks replace them.
+        # Build a three-strand swept braid on each side when braid and bun
+        # reference parts exist. The isolated braid width sets the cross section.
+        braid=next((o for o in parts if o.name=="hair_braid"),None)
+        bun=next((o for o in parts if o.name=="hair_bun"),None)
+        if braid is not None:
+            diameter=float(np.clip(report["braid"]["width"],span[0]*.12,span[0]*.24))
+            def strand(name, centers, radius, material):
+                centers=np.asarray(centers); vv=[]; ff=[]; uvv=[]
+                for j,p in enumerate(centers):
+                    axis=centers[min(j+1,len(centers)-1)]-centers[max(0,j-1)]
+                    axis/=max(np.linalg.norm(axis),1e-9)
+                    n=p-mid; n-=axis*np.dot(n,axis); n/=max(np.linalg.norm(n),1e-9)
+                    b=np.cross(axis,n)
+                    for k,ang in enumerate(np.linspace(0,2*np.pi,12,endpoint=False)):
+                        vv.append(tuple(p+radius*(n*np.cos(ang)+b*np.sin(ang))))
+                        uvv.append((.32+.36*k/11,.22+.56*j/(len(centers)-1)))
+                for j in range(len(centers)-1):
+                    for k in range(12):
+                        i=j*12+k; q=j*12+(k+1)%12; ff.append((i,q,q+12,i+12))
+                ff.extend([tuple(reversed(range(12))),tuple(range(len(vv)-12,len(vv)))])
+                mesh=bpy.data.meshes.new(name); mesh.from_pydata(vv,[],ff); mesh.update()
+                ob=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(ob)
+                uv=mesh.uv_layers.new()
+                for loop in mesh.loops: uv.data[loop.index].uv=uvv[loop.vertex_index]
+                mesh.materials.append(material)
+                for poly in mesh.polygons: poly.use_smooth=True
+                parts.append(ob)
+            for side in (-1,1):
+                paths=[[],[],[]]
+                for t in np.linspace(0,1,144):
+                    theta=side*(2.65-2.38*t)
+                    z=lo[2]+span[2]*(.96-.39*t)
+                    radial=np.array([np.sin(theta),np.cos(theta),0.])
+                    tangent=np.array([radial[1],-radial[0],0.])
+                    center=mid.copy(); center[2]=z
+                    hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
+                    if hit is None: continue
+                    base=np.array(hit)+radial*(diameter*.62+span[0]*.035)
+                    for k in range(3):
+                        phase=2*np.pi*(5*t+k/3)
+                        paths[k].append(base+diameter*.24*(tangent*np.cos(phase)+radial*np.sin(phase)))
+                for k,path in enumerate(paths):
+                    if len(path)>2: strand("braid_%s_%d"%(side,k),path,diameter*.24,rear.data.materials[0])
+            parts.remove(braid); braid.hide_set(True); braid.hide_render=True
+            report["braid"]["method"]="three-strand bilateral swept geometry; path provisional"
+            if bun is not None:
+                # Replace flat photo loft with overlapping curved coils.
+                z=lo[2]+span[2]*.49
+                c=mid.copy(); c[2]=z
+                hit,_,_,_=tree.ray_cast(Vector(c+np.array([0,max(span)*2,0])),Vector((0,-1,0)))
+                if hit is not None:
+                    c=np.array(hit)+np.array([0,diameter*.65,0])
+                    w=float(np.clip(report["bun"]["width"],span[0]*.24,span[0]*.55))
+                    for k in range(5):
+                        path=[]
+                        for t in np.linspace(0,1,96):
+                            ang=2*np.pi*t+k*2*np.pi/5
+                            path.append(c+np.array([w*.42*np.cos(ang),diameter*.28*np.sin(ang*2+k),w*.30*np.sin(ang)]))
+                        strand("bun_coil_%d"%k,path,diameter*.22,rear.data.materials[0])
+                    parts.remove(bun); bun.hide_set(True); bun.hide_render=True
+                    report["bun"]["method"]="overlapping volumetric coils; placement provisional"
+
         for old in (rear,fringe):
             if old is not None and old in parts:
                 parts.remove(old); old.hide_set(True); old.hide_render=True
