@@ -10,6 +10,7 @@ palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"
 palette.update({"carpet_red":((.42,.045,.055,1),.88),"carpet_blue":((.045,.13,.34,1),.88),"carpet_green":((.06,.25,.13,1),.88),"carpet_purple":((.23,.06,.29,1),.88),"carpet_gold":((.48,.28,.065,1),.88),"room_tile":((.62,.58,.49,1),.7),"door_oak":((.32,.17,.07,1),.72),"ceiling_plaster":((.68,.65,.58,1),.9)})
 palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65),"flower_gold":((.92,.55,.04,1),.65),"marble":((.73,.70,.65,1),.42),"wax":((.83,.74,.49,1),.65),"glass":((.38,.58,.68,1),.24)})
 palette.update({"paper":((.76,.66,.46,1),.88),"painting":((.35,.24,.16,1),.75),"charcoal":((.045,.035,.025,1),.9),"flame":((1,.38,.04,1),.4)})
+palette.update({"ashlar":((.48,.45,.40,1),.82),"royal_marble":((.62,.59,.53,1),.46)})
 palette["map"]=((.72,.59,.36,1),.86)
 palette["royal_crest"]=((.07,.12,.32,1),.83)
 palette.update({"gilt":((.72,.43,.12,1),.29),"cut_limestone":((.49,.46,.40,1),.76),"slate":((.16,.19,.22,1),.72),"polished_oak":((.28,.14,.065,1),.42),"velvet":((.28,.025,.045,1),.92)})
@@ -47,7 +48,7 @@ def texture(key,color):
         grain+=.045*np.cos(knot*38)*np.exp(-knot*3)
     elif key=="roof":
         grain+=.18*np.cos(2*np.pi*x*4)-.25*(np.mod(y*5,1)<.08)
-    elif key=="stone":
+    elif key in ("stone","ashlar"):
         grain+=.025*np.sin(x*120+2*np.sin(y*31))*np.sin(y*95)+.035*np.sin(x*17+y*21)
         row=np.floor(y*8)
         u=np.mod(x*6+row*.5,1);v=np.mod(y*8,1)
@@ -70,7 +71,7 @@ def texture(key,color):
     elif key=="gilt":
         grain*=.18
         grain+=.018*np.sin(math.tau*(x*73+y*5))
-    elif key=="marble":
+    elif key in ("marble","royal_marble"):
         grain*=.32
         vein=np.abs(np.sin(x*9+y*7+1.4*np.sin(y*11)+.45*np.sin(x*31+y*17)))
         grain-=.09*np.exp(-vein*18)
@@ -126,6 +127,10 @@ def texture(key,color):
         grain+=.035*macro+.018*meso
     elif key in ("metal","iron","copper","gilt"):
         grain+=.018*macro
+    if key=="ashlar":
+        row=np.floor(y*8); u=np.mod(x*6+row*.5,1); v=np.mod(y*8,1)
+        edge=np.minimum(np.minimum(u,1-u),np.minimum(v,1-v))
+        grain+=.045*np.exp(-((edge-.045)/.018)**2)-.08*np.exp(-(edge/.018)**2)
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
     if key in ("iron","metal","copper"):
@@ -207,6 +212,8 @@ for o in bpy.context.scene.objects:
         elif name.startswith("roof_"):key="slate"
         elif name.startswith("wood_") and any(t in name for t in ("throne","desk","royal","bookcase")):key="polished_oak"
         elif name.startswith("fabric_throne"):key="velvet"
+        if name.startswith(("stone_outer_wall","stone_north_wall","stone_south_wall","stone_room_wall")):key="ashlar"
+        elif name.startswith("stone_throne_dais"):key="royal_marble"
         color,rough=palette[key]
         mat=bpy.data.materials.get("review_"+key)
         if mat is None:
@@ -227,7 +234,7 @@ for o in bpy.context.scene.objects:
             pixels=np.empty(w*h*4,dtype=np.float32);tex.image.pixels.foreach_get(pixels)
             lum=pixels.reshape(h,w,4)[:,:,:3] @ np.array([.2126,.7152,.0722],dtype=np.float32)
             lum=(4*lum+np.roll(lum,1,0)+np.roll(lum,-1,0)+np.roll(lum,1,1)+np.roll(lum,-1,1))/8
-            relief={"stone":3.2,"room_tile":2.8,"wood":2.1,"floor":2.0,"linen":1.3,"fabric":1.3,"marble":.7,"ceramic":.5}.get(key,1.4)
+            relief={"stone":3.2,"ashlar":3.2,"royal_marble":.7,"room_tile":2.8,"wood":2.1,"floor":2.0,"linen":1.3,"fabric":1.3,"marble":.7,"ceramic":.5}.get(key,1.4)
             gx=(np.roll(lum,-1,axis=1)-np.roll(lum,1,axis=1))*relief
             gy=(np.roll(lum,-1,axis=0)-np.roll(lum,1,axis=0))*relief
             length=np.sqrt(1+gx*gx+gy*gy)
@@ -236,7 +243,7 @@ for o in bpy.context.scene.objects:
             normal_image=bpy.data.images.new("normal_"+key,width=w,height=h,alpha=False)
             normal_image.colorspace_settings.name="Non-Color";normal_image.pixels.foreach_set(rgba.ravel());normal_image.update();normal_image.pack()
             nt=n.new("ShaderNodeTexImage");nt.image=normal_image;nt.extension="REPEAT"
-            nm=n.new("ShaderNodeNormalMap");nm.inputs["Strength"].default_value={"stone":.85,"room_tile":.75,"wood":.55,"marble":.22,"leaf":.35,"ceramic":.15}.get(key,.45)
+            nm=n.new("ShaderNodeNormalMap");nm.inputs["Strength"].default_value={"stone":.85,"ashlar":.85,"royal_marble":.22,"room_tile":.75,"wood":.55,"marble":.22,"leaf":.35,"ceramic":.15}.get(key,.45)
             links.new(uv.outputs["UV"],nt.inputs["Vector"]);links.new(nt.outputs["Color"],nm.inputs["Color"]);links.new(nm.outputs["Normal"],bs.inputs["Normal"])
             rough_pixels=np.ones((h,w,4),dtype=np.float32)
             rough_pixels[:,:,:3]=np.clip(rough+(lum-.5)*(.55 if key in ("stone","wood","iron") else .22),.12,1)[:,:,None]
@@ -256,7 +263,7 @@ for o in bpy.context.scene.objects:
     # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
     if not o.data.uv_layers: o.data.uv_layers.new(name="MaterialUV")
     uv=o.data.uv_layers.active.data
-    tile={"stone":1.8,"cut_limestone":.8,"wood":1.1,"polished_oak":.65,"roof":1.0,"slate":.75,"floor":1.0,"metal":.5,"gilt":.3,"velvet":.45,"leaf":.5}.get(key,1.0)
+    tile={"ashlar":4.8,"royal_marble":1.4,"stone":1.8,"cut_limestone":.8,"wood":1.1,"polished_oak":.65,"roof":1.0,"slate":.75,"floor":1.0,"metal":.5,"gilt":.3,"velvet":.45,"leaf":.5}.get(key,1.0)
     bounds=[o.matrix_world @ v.co for v in o.data.vertices]
     lo=[min((v[i] for v in bounds),default=0) for i in range(3)]
     hi=[max((v[i] for v in bounds),default=0) for i in range(3)]
@@ -273,7 +280,7 @@ for o in bpy.context.scene.objects:
     o["pbr_material_family"]=key
     o["pbr_texture_tile_m"]=tile
     name=o.name.lower()
-    surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner","banner")) else key
+    surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner","banner")) else {"ashlar":"stone","royal_marble":"stone"}.get(key,key)
     o["surface_material"]=surface
     o["projectile_collision"]=surface!="fabric"
     o["damageable"]=True
