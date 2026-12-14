@@ -76,7 +76,27 @@ lift_rows=[]
 for z in stops:
     matching=[o for o in gates if o.get("lift_stop")==z]
     lift_rows.append({"floor":z,"gate_count":len(matching),"pass":lift is not None and len(matching)==1})
+# Audit corner tower access independently of room interiors.
+corner_routes=[]
+W,D=spec["footprint"];D+=14
+for f in spec["floors"]:
+    z=f["z"]
+    if z<0 or z==spec["floors"][-1]["z"]:continue
+    for x in (0,W):
+        for y in (0,D):
+            angle=math.atan2(D/2-y,W/2-x)
+            issues=[]
+            for i in range(17):
+                r=1.5+i*.25
+                for lane in (-.3,0,.3):
+                    px=x+r*math.cos(angle)-lane*math.sin(angle)
+                    py=y+r*math.sin(angle)+lane*math.cos(angle)
+                    hit,pos,n,_,ob,_=bpy.context.scene.ray_cast(deps,Vector((px,py,z+1.85)),Vector((0,0,-1)),distance=2.05)
+                    if not hit or abs(pos.z-z)>.18 or n.z<.5:
+                        issues.append({"x":px,"y":py,"object":ob.name if hit and ob else None})
+            corner_routes.append({"floor":z,"corner":[x,y],"sample_count":51,"issues":issues,"pass":not issues})
+# Report corner diagnostics separately until tower connections have been visually verified.
 out.mkdir(parents=True,exist_ok=True)
 passed=all(r["pass"] for r in rooms+lift_rows+courtyard_paths) and all(r["sampled_centerline_pass"] for r in rows)
-(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"courtyard_paths":courtyard_paths,"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
+(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"courtyard_paths":courtyard_paths,"corner_routes":corner_routes,"corner_pass_percent":100*sum(r["pass"] for r in corner_routes)/max(1,len(corner_routes)),"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
