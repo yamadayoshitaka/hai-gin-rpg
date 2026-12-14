@@ -104,6 +104,13 @@ def cylinder(name,c,r,depth,g,vertices=24):
     faces=[tuple(reversed(range(vertices))),tuple(range(vertices,2*vertices))]
     faces.extend((i,(i+1)%vertices,(i+1)%vertices+vertices,i+vertices) for i in range(vertices))
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    uv=mesh.uv_layers.new(name="UVMap")
+    for poly in mesh.polygons:
+        for j,li in enumerate(poly.loop_indices):
+            v=mesh.vertices[mesh.loops[li].vertex_index].co
+            if poly.index<2:uv.data[li].uv=(.5+v.x/(2*r),.5+v.y/(2*r))
+            else:uv.data[li].uv=((poly.index-2+(j in (1,2)))/vertices,float(j>=2))
+        poly.use_smooth=poly.index>=2
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g;return o
 def beam(name,a,b,width,g):
     from mathutils import Vector
@@ -535,7 +542,9 @@ for xx in range(6,int(W)-4,6):
     cube("grass_garden_bed",(xx,D+12,.52),(2.7,1.7,.08),groups[0])
     for dx in (-.85,0,.85):
         for dy in (-.45,.45):
-            cube("foliage_garden_shrub",(xx+dx,D+12+dy,.78),(.48,.48,.48),groups[0])
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.28,location=(xx+dx,D+12+dy,.78))
+            shrub=bpy.context.object;shrub.name="foliage_garden_shrub";shrub.parent=groups[0];shrub.scale=(1,.85,1.15)
+            for poly in shrub.data.polygons:poly.use_smooth=True
 for xx in (20.8,27.2):
     cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
     cylinder("stone_gate_capital",(xx,-.45,4.7),.7,.35,groups[0])
