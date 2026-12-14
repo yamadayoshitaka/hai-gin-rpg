@@ -103,6 +103,14 @@ def generate(head,cells,root,out):
     bm=bmesh.new(); bm.from_mesh(cutter.data)
     closed=all(e.is_manifold for e in bm.edges)
     bm.free()
+    # Inset cutter in world space, retaining a protective layer at the scalp.
+    center=(lo+hi)/2
+    inset=.025
+    inv=cutter.matrix_world.inverted()
+    for vert in cutter.data.vertices:
+        q=np.asarray(tuple(cutter.matrix_world@vert.co))
+        vert.co=inv@Vector(center+(q-center)*(1-inset))
+    cutter.data.update()
     cavity={"status":"blocked_nonmanifold_head"}
     if closed:
         hollow=ob.copy(); hollow.data=ob.data.copy()
@@ -114,6 +122,22 @@ def generate(head,cells,root,out):
         try:
             bpy.ops.object.modifier_apply(modifier=mod.name)
             if not len(hollow.data.polygons): raise ValueError("empty cavity result")
+            # Protect the original exterior in every calibrated view.
+            hollow.data.calc_loop_triangles()
+            hxyz=np.asarray([tuple(hollow.matrix_world@vv.co) for vv in hollow.data.vertices])
+            hf=np.asarray([tuple(tri.vertices) for tri in hollow.data.loop_triangles])
+            losses={}
+            for name,(p,m,rgb) in refs.items():
+                before=np.zeros(m.shape,np.uint8); after=np.zeros_like(before)
+                a=np.rint(xyz@p[:,:3].T+p[:,3]).astype(np.int32)
+                b=np.rint(hxyz@p[:,:3].T+p[:,3]).astype(np.int32)
+                for tri in f: cv2.fillConvexPoly(before,a[tri],1)
+                for tri in hf: cv2.fillConvexPoly(after,b[tri],1)
+                lost=(before>0)&(after==0)
+                losses[name]={"pixels":int(lost.sum()),"fraction":float(lost.sum()/max(1,before.sum()))}
+            (out/"hair_cavity_protection.json").write_text(json.dumps({"inset_fraction":inset,"losses":losses},indent=2))
+            if any(x["pixels"]>0 for x in losses.values()):
+                raise ValueError("exterior silhouette loss; retain original hull")
             bpy.ops.export_scene.gltf(filepath=str(out/"hair_hollow_diagnostic.glb"),export_format="GLB",use_selection=True)
             cavity={"status":"diagnostic_only","faces":len(hollow.data.polygons)}
         except Exception as exc:
