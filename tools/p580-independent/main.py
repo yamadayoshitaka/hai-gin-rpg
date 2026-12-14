@@ -169,7 +169,7 @@ def main():
         from motion_inputs import derive
         part_indices,hair_specs = derive(objects,bundles)
         finalize(objects,neutral,expressions,part_indices,hair_specs,list(expressions),
-                 assy,allowed,audit,args.out/"final",radius=.012,max_shift=.015)
+                 assy,allowed,audit,args.out/"final",radius=.012,max_shift=.015,speech_cues=manifest.get("speech_cues"))
     except Exception as exc:
         audit["error"] = str(exc)
         raise
