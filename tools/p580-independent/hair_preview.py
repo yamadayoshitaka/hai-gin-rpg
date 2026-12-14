@@ -45,6 +45,8 @@ def preview_hair(head,cells,root,refs=None):
         boundary=rays*radius[:,None]
         along=boundary@tangent[:2]; depth=boundary@radial[:2]
         return float(np.ptp(along)),float(depth.max())
+    from hair_part_paths import measure_parts
+    paths=measure_parts(cells,root)
     parts=[]; report={}
     for c in cells:
         if c["group"]!="hair" or c.get("geometry_reference"): continue
@@ -83,6 +85,11 @@ def preview_hair(head,cells,root,refs=None):
         if key in ("fringe","rear_base") and len(profiles)>=3:
             width=float(np.clip(measured_section(lo[2]+.76*span[2],np.array([0,sy,0]),np.array([1,0,0]))[0],span[0]*.78,span[0]*1.08))
         if key in ("side_left","side_right","braid","nape"): width=min(width,span[0]*.32)
+        path=paths.get(c['id'])
+        if path and key in ('side_left','side_right','braid','nape'):
+            curve=np.asarray(path['path_px']); widths=np.asarray(path['width_px'])
+            extent=max(np.ptp(curve[:,1]),1.)
+            width=min(span[0]*.32,float(np.max(widths)/extent*length))
         radial=np.array([sx,sy,0.]); radial/=np.linalg.norm(radial)
         tangent=np.array([radial[1],-radial[0],0.])
         verts=[]; uv=[]; faces=[]; rings=48; sides=16
@@ -95,6 +102,9 @@ def preview_hair(head,cells,root,refs=None):
             else: center+=radial*(span[:2].max()*.52)
             center+=tangent*((left[j]+right[j]-x0-x1)/(2*(x1-x0))*width)
             half=max(.0007,(right[j]-left[j])/(x1-x0)*width/2)
+            if path and key in ('side_left','side_right','braid','nape'):
+                center+=tangent*((curve[j,0]-curve[:,0].mean())/extent*length)
+                half=max(.0007,float(widths[j]/max(widths.max(),1)*width/2))
             thick=max(.001,min(.008,half*.25))
             if len(profiles)>=3 and key not in ("ribbon","clasp"):
                 _,outer=measured_section(z,radial,tangent)
