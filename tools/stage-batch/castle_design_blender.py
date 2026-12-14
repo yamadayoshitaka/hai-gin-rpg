@@ -804,6 +804,18 @@ for yy in (7,13,19,25):
     for xx in (12.5,35.5):
         small_lathe("stone_column_carved_base",(xx,yy,hall_z),[(.78,0),(.78,.09),(.65,.13),(.60,.23),(.48,.32)],groups[hall_z],32)
         small_lathe("stone_column_carved_capital",(xx,yy,hall_z+4.05),[(.48,0),(.55,.08),(.72,.16),(.76,.25),(.76,.32)],groups[hall_z],32)
+# Royal architectural ornament, kept outside the central circulation route.
+for yy in (7,13,19,25):
+    for xx in (12.5,35.5):
+        for dz in (.38,3.75):
+            small_lathe("metal_column_gilt_band",(xx,yy,hall_z+dz),[(.51,0),(.55,.025),(.55,.075),(.51,.10)],groups[hall_z],32)
+        for j in range(12):
+            a=j*math.tau/12
+            cube("stone_column_fluting",(xx+.43*math.cos(a),yy+.43*math.sin(a),hall_z+2.05),(.075,.075,3.05),groups[hall_z])
+for side in (-1,1):
+    for j in range(5):
+        zz=hall_z+1.45+j*.22
+        sculpt_ellipsoid("metal_throne_carved_rosette",(24+side*.62,27.28,zz),(.09,.045,.09),groups[hall_z],"royal_throne")
 # Furniture finishing: bevel exposed edges, add carved seat and throne details.
 for ob in list(bpy.context.scene.objects):
     if ob.type!="MESH":continue
