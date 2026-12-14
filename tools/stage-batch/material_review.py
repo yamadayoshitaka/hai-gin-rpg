@@ -19,6 +19,13 @@ for mat in list(bpy.data.materials):
     proxy=bpy.context.object
     proxy.data.materials.append(mat)
     resolution=1024 if mat.name.endswith(("stone","wood","fabric")) else 512
+    # Use a common UV coordinate domain for the shared texture and proxy.
+    for node in nodes:
+        if node.type=="TEX_COORD":
+            for link in list(node.outputs["Object"].links):
+                dest=link.to_socket
+                links.remove(link)
+                links.new(node.outputs["UV"],dest)
     baked=[]
     for channel,kind in (("Base Color","EMIT"),("Roughness","EMIT"),("Normal","NORMAL")):
         socket=bs.inputs[channel]
@@ -29,6 +36,8 @@ for mat in list(bpy.data.materials):
         if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target=nodes.new("ShaderNodeTexImage")
         target.image=img
+        target.extension="REPEAT"
+        target.interpolation="Linear"
         for node in nodes: node.select=False
         target.select=True
         nodes.active=target
