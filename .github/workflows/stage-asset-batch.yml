@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inventory:
-    if: inputs.mode != 'viewer_only'
+    if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -242,7 +242,7 @@ jobs:
       group: pages
       cancel-in-progress: false
     needs: inventory
-    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only') && (github.event_name == 'push' || inputs.mode == 'build_review' || inputs.mode == 'viewer_only')
+    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || inputs.mode == 'build_review' || inputs.mode == 'viewer_only')
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
