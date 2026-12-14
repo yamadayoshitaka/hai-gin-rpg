@@ -6,7 +6,7 @@ out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(src))
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
-scene.cycles.samples=8
+scene.cycles.samples=16
 audit=[]
 # Bake each shared procedural material on a UV plane using its object coordinates.
 for mat in list(bpy.data.materials):
@@ -18,7 +18,7 @@ for mat in list(bpy.data.materials):
     bpy.ops.mesh.primitive_plane_add(size=2)
     proxy=bpy.context.object
     proxy.data.materials.append(mat)
-    resolution=1024 if mat.name.endswith(("stone","wood","fabric","brocade")) else 512
+    resolution=2048 if mat.name.endswith(("stone","wood","fabric","brocade")) else 1024
     # Use a common UV coordinate domain for the shared texture and proxy.
     for node in nodes:
         if node.type=="TEX_COORD":
@@ -31,9 +31,9 @@ for mat in list(bpy.data.materials):
     scene.render.bake.use_clear=True
     for channel,kind in (("Base Color","EMIT"),("Roughness","EMIT"),("Normal","NORMAL")):
         socket=bs.inputs[channel]
-        if not socket.is_linked:
+        if not socket.is_linked and channel!="Roughness":
             continue
-        source=socket.links[0].from_socket
+        source=socket.links[0].from_socket if socket.is_linked else None
         img=bpy.data.images.new(mat.name+"_"+channel.replace(" ","_"),width=resolution,height=resolution,alpha=False)
         if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target=nodes.new("ShaderNodeTexImage")
@@ -51,10 +51,14 @@ for mat in list(bpy.data.materials):
         emission=None
         if kind=="EMIT":
             emission=nodes.new("ShaderNodeEmission")
-            links.new(source,emission.inputs["Color"])
+            if source is not None:
+                links.new(source,emission.inputs["Color"])
+            else:
+                value=float(socket.default_value)
+                emission.inputs["Color"].default_value=(value,value,value,1)
             links.new(emission.outputs[0],output.inputs["Surface"])
         try:
-            bpy.ops.object.bake(type=kind,margin=8)
+            bpy.ops.object.bake(type=kind,margin=16)
             if not img.has_data or tuple(img.size)!=(resolution,resolution):
                 raise RuntimeError(f"Bake image missing or invalid: {img.name}")
             img.pack()
@@ -75,6 +79,9 @@ for mat in list(bpy.data.materials):
             links.new(target.outputs["Color"],bs.inputs[channel])
     audit.append({"material":mat.name,"channels":[c for c,_ in baked],"resolution":resolution})
 if not audit: raise RuntimeError("No castle surface materials baked")
+for entry in audit:
+    missing={"Base Color","Roughness","Normal"}-set(entry["channels"])
+    if missing:raise RuntimeError(f"Incomplete PBR material {entry['material']}: {sorted(missing)}")
 # Supply UVs for meshes without them.
 for obj in list(scene.objects):
     if obj.type!="MESH" or obj.data.uv_layers: continue
