@@ -115,6 +115,17 @@ def texture(key,color):
         grain+=.018*micro+.025*weather
     elif key in ("linen","fabric","banner","royal_crest") or key.startswith("carpet_"):
         grain+=.025*np.sin(math.tau*96*x)*np.cos(math.tau*96*y)
+    # Shared multiscale weathering, with material-specific intensity.
+    macro=np.sin(math.tau*(2*x+y))*np.cos(math.tau*(3*y-x))
+    meso=np.sin(math.tau*(17*x+13*y))*np.cos(math.tau*(11*y-7*x))
+    if key in ("stone","cut_limestone","slate","plaster","ceiling_plaster"):
+        grain+=.055*macro+.022*meso
+    elif key in ("grass","leaf","soil"):
+        grain+=.10*macro+.035*meso
+    elif key in ("wood","polished_oak","door_oak","floor"):
+        grain+=.035*macro+.018*meso
+    elif key in ("metal","iron","copper","gilt"):
+        grain+=.018*macro
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
     if key in ("iron","metal","copper"):
@@ -214,7 +225,8 @@ for o in bpy.context.scene.objects:
             # Bake a portable tangent-space normal map from the actual material image.
             w,h=tex.image.size
             pixels=np.empty(w*h*4,dtype=np.float32);tex.image.pixels.foreach_get(pixels)
-            lum=pixels.reshape(h,w,4)[:,:,:3].mean(axis=2)
+            lum=pixels.reshape(h,w,4)[:,:,:3] @ np.array([.2126,.7152,.0722],dtype=np.float32)
+            lum=(4*lum+np.roll(lum,1,0)+np.roll(lum,-1,0)+np.roll(lum,1,1)+np.roll(lum,-1,1))/8
             relief={"stone":3.2,"room_tile":2.8,"wood":2.1,"floor":2.0,"linen":1.3,"fabric":1.3,"marble":.7,"ceramic":.5}.get(key,1.4)
             gx=(np.roll(lum,-1,axis=1)-np.roll(lum,1,axis=1))*relief
             gy=(np.roll(lum,-1,axis=0)-np.roll(lum,1,axis=0))*relief
