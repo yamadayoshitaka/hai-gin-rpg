@@ -28,6 +28,14 @@ jobs:
       - name: Register recovered source slots
         if: ${{ github.event_name == 'push' || inputs.source == 'lucia' }}
         run: python tools/p580-independent/register_sources.py work/p580-originals
+      - name: Resolve registered manifest
+        if: ${{ inputs.source == 'lucia' }}
+        run: |
+          if [ -f assets/face-jobs/lucia/manifest.json ]; then
+            python -c 'import json; from pathlib import Path; p=Path("assets/face-jobs/lucia/manifest.json"); m=json.loads(p.read_text()); root=Path("work/p580-originals"); assert len(m["cells"])==60; assert all((root/c["file"]).is_file() for c in m["cells"]); (root/"manifest.json").write_text(json.dumps(m))'
+          else
+            echo "::warning::No calibrated Lucia manifest; source review only"
+          fi
       - name: Upload restored source inventory
         if: ${{ github.event_name == 'push' || inputs.source == 'lucia' }}
         uses: actions/upload-artifact@v4
@@ -118,5 +126,6 @@ jobs:
           git commit -m "Review-only model and quality evidence"
           git push origin HEAD
           echo "[Review GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Open face review viewer](https://yamadayoshitaka.github.io/hai-gin-rpg/face-regression-viewer.html?p581=$GITHUB_RUN_ID)" >> "$GITHUB_STEP_SUMMARY"
           echo "[Review manifest](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/review_manifest.json)" >> "$GITHUB_STEP_SUMMARY"
           echo "REVIEW ONLY - RELEASE BLOCKED" >> "$GITHUB_STEP_SUMMARY"
