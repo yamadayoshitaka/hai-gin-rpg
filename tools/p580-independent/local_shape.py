@@ -59,3 +59,53 @@ def correct(obj, views, protected=(), iterations=12, max_shift=.00025):
             break
         baseline=trial
     return {"history":history,"scores":baseline,"local_shape_verified":False}
+
+
+def source_regress(obj, views, out, max_shift=.001, limit=1000, seconds=90):
+    """Bounded multi-view contour fitting, preserving topology."""
+    import cv2
+    from regression import regress
+    views=list(views)
+    if len(views)<2 or obj.data.shape_keys:
+        raise ValueError("Independent source fitting requires neutral mesh and multiple views")
+    original=np.asarray([tuple(v.co) for v in obj.data.vertices])
+    world=np.asarray(obj.matrix_world)
+    linear=world[:3,:3]
+    refs={}
+    for i,v in enumerate(views):
+        mask=(v["mask"]>0).astype(np.uint8)
+        if not mask.any():
+            raise ValueError("Empty part reference")
+        field=cv2.distanceTransform(1-mask,cv2.DIST_L2,5)-cv2.distanceTransform(mask,cv2.DIST_L2,5)
+        gy,gx=np.gradient(field)
+        refs[str(i)]=(v,field,gx,gy)
+    def propose(objects, references, best, iteration):
+        points=np.asarray([tuple(v.co) for v in obj.data.vertices])
+        xyz=points@linear.T+world[:3,3]
+        delta=np.zeros_like(points)
+        weights=np.zeros(len(points))
+        for name,(v,field,gx,gy) in refs.items():
+            projection=np.asarray(v["projection"])
+            jac=projection[:,:3]@linear
+            uv=np.rint(xyz@projection[:,:3].T+projection[:,3]).astype(int)
+            h,w=field.shape
+            valid=(uv[:,0]>=0)&(uv[:,0]<w)&(uv[:,1]>=0)&(uv[:,1]<h)
+            idx=np.flatnonzero(valid)
+            x,y=uv[idx].T
+            actual=project([obj],projection,field.shape)
+            contour=cv2.morphologyEx(actual,cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8))
+            keep=contour[y,x]>0
+            idx,x,y=idx[keep],x[keep],y[keep]
+            gradient=np.column_stack((gx[y,x],gy[y,x]))
+            shift=-gradient*np.clip(field[y,x],-8.,8.)[:,None]
+            delta[idx]+=shift@np.linalg.pinv(jac).T
+            weights[idx]+=1
+        delta/=np.maximum(weights[:,None],1.)
+        target=points+delta*(.5/(1+iteration%4))
+        offset=target-original
+        lengths=np.linalg.norm(offset,axis=1)
+        target=original+offset*np.minimum(1.,max_shift/np.maximum(lengths,1e-12))[:,None]
+        for vert,point in zip(obj.data.vertices,target):
+            vert.co=point
+        obj.data.update()
+    return regress([obj],{k:v[0] for k,v in refs.items()},propose,out,limit=limit,seconds=seconds)
