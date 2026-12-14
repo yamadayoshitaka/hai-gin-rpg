@@ -20,7 +20,7 @@ def texture(key,color):
                 im.pack()
                 return im
     # Unsegmented sheet crops and their upscales must never be assigned as materials.
-    size=1024
+    size=4096 if src.name.startswith('castle_design') else 1024
     rng=np.random.default_rng(42)
     y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
     grain=rng.normal(0,.045,(size,size))
@@ -38,7 +38,12 @@ def texture(key,color):
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
     im=bpy.data.images.new("review_texture_"+key,width=size,height=size,alpha=True)
-    im.pixels.foreach_set(rgba.ravel());im.update();im.pack()
+    im.pixels.foreach_set(rgba.ravel());im.update()
+    if size==4096:
+        folder=out/"source-textures-4k";folder.mkdir(exist_ok=True)
+        im.filepath_raw=str((folder/(key+".png")).resolve());im.file_format="PNG";im.save()
+        im.scale(1024,1024)
+    im.pack()
     return im
 policy=json.loads(Path("assets/stage-source/object-lifecycle-policy.json").read_text())
 for o in bpy.context.scene.objects:
@@ -72,7 +77,6 @@ for o in bpy.context.scene.objects:
             tex=n.new("ShaderNodeTexImage");tex.image=texture(key,color);tex.extension="REPEAT";tex.interpolation="Linear"
             uv=n.new("ShaderNodeTexCoord");links.new(uv.outputs["UV"],tex.inputs["Vector"])
             links.new(tex.outputs["Color"],bs.inputs["Base Color"])
-            if "lantern" in key:pass
             # Bake a portable tangent-space normal map from the actual material image.
             w,h=tex.image.size
             pixels=np.empty(w*h*4,dtype=np.float32);tex.image.pixels.foreach_get(pixels)
@@ -96,7 +100,7 @@ for o in bpy.context.scene.objects:
         if "lantern_warm_diffuser" in name:
             key="stone"
             bs=mat.node_tree.nodes.get("Principled BSDF")
-            mat=mat.copy();mat.name="lantern_diffuser_"+o.name
+            mat=mat.copy();mat.name="lantern_diffuser"
             bs=mat.node_tree.nodes.get("Principled BSDF")
             bs.inputs["Emission Color" if "Emission Color" in bs.inputs else "Emission"].default_value=(1,.48,.12,1)
             bs.inputs["Emission Strength"].default_value=.25
