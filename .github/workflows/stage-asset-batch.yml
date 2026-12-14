@@ -271,6 +271,10 @@ jobs:
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
           test -s pages-dist/index.html
           cp -a /tmp/stage-preview/. pages-dist/
+          # Never publish an archived viewer; use the current canonical main version.
+          gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=main" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
+          grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
+          grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
           test -s pages-dist/stage-output/review-catalog.json
       - uses: actions/upload-pages-artifact@v3
         with:
