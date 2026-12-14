@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "world": {
+    "branch": "main",
+    "entry": "silver-reign-world-preview.html",
+    "dependencies": [
+      "src/silver-reign-session.js",
+      "src/silver-reign-world.js",
+      "src/silver-reign-navigation.js",
+      "src/silver-reign-streaming.js",
+      "src/silver-reign-terrain.js"
+    ]
+  },
+  "stage": {
+    "candidateBranch": "stage-asset-batch-v2",
+    "verifiedLatestRun": false
+  },
+  "publication": {
+    "preserveExistingViewers": true,
+    "preserveExistingAssetRegistry": true,
+    "requireCurrentPublishedSnapshot": true,
+    "overlayOnlyOwnedPaths": true,
+    "verifyEntryAndDependencies": true,
+    "automaticAssetGeneration": false
+  },
+  "status": "contract-only; deployment workflow integration pending"
+}
