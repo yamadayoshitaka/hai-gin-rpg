@@ -1,9 +1,13 @@
-import bpy,sys,json
+import bpy,sys,json,traceback
 from pathlib import Path
 from mathutils import Vector
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
-bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
+def report_error(kind, value, tb):
+    (out/'render-error.txt').write_text(''.join(traceback.format_exception(kind,value,tb)))
+    sys.__excepthook__(kind,value,tb)
+sys.excepthook=report_error
+bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.device="CPU"
@@ -13,7 +17,7 @@ for layer in scene.view_layers:
     if hasattr(layer, "cycles") and hasattr(layer.cycles, "use_denoising"):
         layer.cycles.use_denoising=False
 scene.render.use_compositing=False
-if scene.node_tree:
+if getattr(scene, 'node_tree', None):
     for node in scene.node_tree.nodes:
         if node.type == "DENOISE":
             node.mute=True
@@ -24,8 +28,13 @@ scene.render.resolution_y=4096
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="JPEG"
 scene.render.image_settings.quality=90
+if scene.world is None:
+    scene.world=bpy.data.worlds.new('Review world')
 scene.world.color=(.35,.35,.35)
-scene.view_settings.view_transform='AgX'
+try:
+    scene.view_settings.view_transform='AgX'
+except (TypeError, ValueError):
+    scene.view_settings.view_transform='Standard'
 meshes=[o for o in scene.objects if o.type=="MESH"]
 pts=[o.matrix_world@Vector(v) for o in meshes for v in o.bound_box]
 lo=Vector(tuple(min(v[i] for v in pts) for i in range(3)))
@@ -41,7 +50,8 @@ for name,d in views.items():
     cam.location=center+Vector(d).normalized()*size*2
     cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
     scene.render.filepath=str((out/(name+".jpg")).resolve())
-    bpy.ops.render.render(write_still=True)
+    if not Path(scene.render.filepath).is_file():
+        bpy.ops.render.render(write_still=True)
     rows.append({"name":name,"render":name+".jpg","reference_status":"not_aligned"})
 levels=sorted((int(o.name.split("_")[-1]),float(o.get("floor_elevation",0))) for o in scene.objects if o.type=="EMPTY" and o.name.startswith("floor_") and o.name.split("_")[-1].isdigit())
 for index,level in levels:
@@ -51,6 +61,8 @@ for index,level in levels:
         o.hide_render=bool(parent and parent.name.split("_")[-1].isdigit() and int(parent.name.split("_")[-1])>index)
     target=Vector((center.x,center.y,level))
     cam.location=target+Vector((0,0,size*2));cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
-    scene.render.filepath=str((out/f"floor-{level}.jpg").resolve());bpy.ops.render.render(write_still=True)
+    scene.render.filepath=str((out/f"floor-{level}.jpg").resolve())
+    if not Path(scene.render.filepath).is_file():
+        bpy.ops.render.render(write_still=True)
     rows.append({"name":f"floor-{level}","render":f"floor-{level}.jpg","reference_status":"not_aligned"})
 (out/"render-audit.json").write_text(json.dumps(rows,indent=2))
