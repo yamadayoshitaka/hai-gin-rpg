@@ -7,8 +7,12 @@ s=json.loads(src.read_text());errors=validate(s)
 if errors:raise ValueError(errors)
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 def cube(name,c,d,g):
-    bpy.ops.mesh.primitive_cube_add(size=1,location=c)
-    o=bpy.context.object;o.name=name;o.dimensions=d;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.parent=g
+    # Direct mesh creation avoids operator-driven scene-wide dependency updates.
+    a,b,h=(v/2 for v in d)
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata([(-a,-b,-h),(a,-b,-h),(a,b,-h),(-a,b,-h),(-a,-b,h),(a,-b,h),(a,b,h),(-a,b,h)],[],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
+    mesh.update()
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g
     return o
 W,D=s["footprint"];groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
@@ -349,7 +353,6 @@ for j in range(8):
 from mathutils import Vector
 for rail in list(bpy.context.scene.objects):
     if rail.type!="MESH" or not any(k in rail.name for k in ("opening_guard","atrium_rail","stair_handrail")):continue
-    bpy.context.view_layer.update()
     length=max(v.co.z for v in rail.data.vertices)-min(v.co.z for v in rail.data.vertices) if rail.rotation_mode=="QUATERNION" else max(rail.dimensions)
     if length<1.5:continue
     axis=rail.rotation_quaternion@Vector((0,0,1)) if rail.rotation_mode=="QUATERNION" else Vector((1,0,0))
