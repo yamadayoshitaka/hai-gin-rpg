@@ -472,6 +472,11 @@ for f in s["floors"]:
     for xx in (22.8,25.2):
         cube("metal_lift_shaft_guard",(xx,2.2,z+.55),(.1,2.4,1.1),groups[z])
     cube("metal_lift_shaft_guard",(24,1,z+.55),(2.4,.1,1.1),groups[z])
+# Landing safety gates, opened only when the platform is present.
+for f in s["floors"]:
+    z=f["z"];gg=groups[z]
+    gate=cube("metal_lift_safety_gate",(24,3.4,z+.65),(2.4,.12,1.3),gg)
+    gate["lift_safety_gate"]=True;gate["lift_stop"]=z
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
