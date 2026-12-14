@@ -626,6 +626,27 @@ for family,color in garden_colors.items():
     for ob in bpy.context.scene.objects:
         if ob.type=="MESH" and ob.name.startswith(family+"_"):
             ob.data.materials.clear();ob.data.materials.append(mat);ob["surface_family"]=family
+# Explicit fallback materials for otherwise unassigned meshes.
+fallback_specs={"roof":(.16,.20,.25,1),"wax":(.82,.73,.46,1),"ceramic":(.78,.75,.66,1),"glass":(.35,.55,.65,1),"food":(.48,.25,.08,1)}
+fallback={}
+for ob in bpy.context.scene.objects:
+    if ob.type!="MESH":continue
+    if not ob.data.materials:
+        family=ob.name.split("_")[0]
+        if family not in fallback:
+            color=fallback_specs.get(family,(.42,.39,.34,1))
+            mat=bpy.data.materials.new("castle_fallback_"+family);mat.use_nodes=True;mat.diffuse_color=color
+            bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=.75
+            fallback[family]=mat
+        ob.data.materials.append(fallback[family]);ob["surface_family"]=family;ob["surface_requires_bake"]=True
+    if not ob.data.uv_layers:
+        uv=ob.data.uv_layers.new(name="SurfaceUV")
+        for poly in ob.data.polygons:
+            axis=max(range(3),key=lambda i:abs(poly.normal[i]))
+            axes=[i for i in range(3) if i!=axis]
+            for li in poly.loop_indices:
+                co=ob.data.vertices[ob.data.loops[li].vertex_index].co
+                uv.data[li].uv=(co[axes[0]],co[axes[1]])
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
