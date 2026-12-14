@@ -639,7 +639,21 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     noise.inputs["Detail"].default_value=4
     noise.inputs["Roughness"].default_value=.68
     bn=nodes.new("ShaderNodeBump");bn.inputs["Strength"].default_value=.35;bn.inputs["Distance"].default_value=bump
+    micro=nodes.new("ShaderNodeTexNoise")
+    micro.inputs["Scale"].default_value=scale*4
+    micro.inputs["Detail"].default_value=2
+    links.new(mapping.outputs["Vector"],micro.inputs["Vector"])
+    fine=nodes.new("ShaderNodeBump")
+    fine.inputs["Strength"].default_value=.18
+    fine.inputs["Distance"].default_value=bump*.25
+    links.new(micro.outputs["Fac"],fine.inputs["Height"])
+    links.new(fine.outputs["Normal"],bn.inputs["Normal"])
     links.new(noise.outputs["Fac"],bn.inputs["Height"]);links.new(bn.outputs["Normal"],bs.inputs["Normal"])
+    roughmap=nodes.new("ShaderNodeMapRange")
+    roughmap.inputs["To Min"].default_value=max(.05,rough-.12)
+    roughmap.inputs["To Max"].default_value=min(1,rough+.12)
+    links.new(micro.outputs["Fac"],roughmap.inputs["Value"])
+    links.new(roughmap.outputs["Result"],bs.inputs["Roughness"])
     for ob in bpy.context.scene.objects:
         if ob.type!="MESH" or not ob.name.startswith(family+"_") or ob.data.materials:continue
         ob.data.materials.append(mat)
