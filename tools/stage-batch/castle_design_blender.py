@@ -737,6 +737,33 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     else:
         links.new(micro.outputs["Fac"],roughmap.inputs["Value"])
     links.new(roughmap.outputs["Result"],bs.inputs["Roughness"])
+    # Material-specific surface structure, retained in the baked PBR channels.
+    if family=="stone":
+        brick=nodes.new("ShaderNodeTexBrick")
+        brick.inputs["Scale"].default_value=5
+        brick.inputs["Brick Width"].default_value=.5
+        brick.inputs["Row Height"].default_value=.25
+        brick.inputs["Mortar Size"].default_value=.018
+        brick.inputs["Mortar Smooth"].default_value=.008
+        brick.inputs["Color1"].default_value=light
+        brick.inputs["Color2"].default_value=dark
+        brick.inputs["Mortar"].default_value=(.16,.15,.13,1)
+        links.new(coord.outputs["UV"],brick.inputs["Vector"])
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.35
+        links.new(brick.outputs["Color"],mix.inputs[1]);links.new(ramp.outputs["Color"],mix.inputs[2])
+        links.new(mix.outputs[0],bs.inputs["Base Color"])
+        links.new(brick.outputs["Fac"],bn.inputs["Height"])
+        bn.invert=True
+    elif family in ("fabric","brocade","wood"):
+        wave=nodes.new("ShaderNodeTexWave");wave.wave_type="BANDS"
+        wave.bands_direction="X";wave.inputs["Scale"].default_value=12 if family=="wood" else 65
+        wave.inputs["Distortion"].default_value=5 if family=="wood" else .3
+        links.new(coord.outputs["UV"],wave.inputs["Vector"])
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.24
+        links.new(ramp.outputs["Color"],mix.inputs[1]);links.new(wave.outputs["Color"],mix.inputs[2])
+        links.new(mix.outputs[0],bs.inputs["Base Color"])
+        links.new(wave.outputs["Fac"],fine.inputs["Height"])
+
     for ob in bpy.context.scene.objects:
         if ob.type!="MESH" or not ob.name.startswith(family+"_") or ob.data.materials:continue
         ob.data.materials.append(mat)
