@@ -1,0 +1,1012 @@
+{
+  "status": "provisional",
+  "additions": [
+    {
+      "id": "sr-celestia-1",
+      "name": "ロラン",
+      "nationId": "celestia",
+      "office": "将軍",
+      "gender": "female",
+      "heightCm": 162,
+      "weightKg": 51,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "セレスティア連邦の将軍。平和と共存を重視し、加盟国の分裂の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-celestia-2",
+      "name": "マリエル",
+      "nationId": "celestia",
+      "office": "軍師",
+      "gender": "male",
+      "heightCm": 174,
+      "weightKg": 66,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "セレスティア連邦の軍師。平和と共存を重視し、加盟国の分裂の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-celestia-3",
+      "name": "セドリック",
+      "nationId": "celestia",
+      "office": "外交官",
+      "gender": "female",
+      "heightCm": 162,
+      "weightKg": 51,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "セレスティア連邦の外交官。平和と共存を重視し、加盟国の分裂の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-norvein-0",
+      "name": "エイナル",
+      "nationId": "norvein",
+      "office": "国家元首",
+      "gender": "female",
+      "heightCm": 163,
+      "weightKg": 52,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "ノルヴェイン王国の国家元首。伝統の守護を重視し、食料不足の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-norvein-1",
+      "name": "フレイヤ",
+      "nationId": "norvein",
+      "office": "将軍",
+      "gender": "male",
+      "heightCm": 175,
+      "weightKg": 67,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "ノルヴェイン王国の将軍。伝統の守護を重視し、食料不足の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-norvein-2",
+      "name": "トルヴァル",
+      "nationId": "norvein",
+      "office": "軍師",
+      "gender": "female",
+      "heightCm": 163,
+      "weightKg": 52,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "ノルヴェイン王国の軍師。伝統の守護を重視し、食料不足の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-norvein-3",
+      "name": "シグネ",
+      "nationId": "norvein",
+      "office": "外交官",
+      "gender": "male",
+      "heightCm": 175,
+      "weightKg": 67,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "ノルヴェイン王国の外交官。伝統の守護を重視し、食料不足の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-valgras-2",
+      "name": "ベルン",
+      "nationId": "valgras",
+      "office": "軍師",
+      "gender": "male",
+      "heightCm": 176,
+      "weightKg": 68,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "ヴァルグラス帝国の軍師。統一による平和を重視し、皇位継承の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-valgras-3",
+      "name": "エミリア",
+      "nationId": "valgras",
+      "office": "外交官",
+      "gender": "female",
+      "heightCm": 164,
+      "weightKg": 53,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "ヴァルグラス帝国の外交官。統一による平和を重視し、皇位継承の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-leandor-0",
+      "name": "ルシアン",
+      "nationId": "leandor",
+      "office": "国家元首",
+      "gender": "female",
+      "heightCm": 165,
+      "weightKg": 54,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "レアンドル公国の国家元首。自由と独立を重視し、大国の圧力の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-leandor-1",
+      "name": "エステル",
+      "nationId": "leandor",
+      "office": "将軍",
+      "gender": "male",
+      "heightCm": 177,
+      "weightKg": 69,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "レアンドル公国の将軍。自由と独立を重視し、大国の圧力の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-leandor-2",
+      "name": "ロウェン",
+      "nationId": "leandor",
+      "office": "軍師",
+      "gender": "female",
+      "heightCm": 165,
+      "weightKg": 54,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "レアンドル公国の軍師。自由と独立を重視し、大国の圧力の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-leandor-3",
+      "name": "ミレーヌ",
+      "nationId": "leandor",
+      "office": "外交官",
+      "gender": "male",
+      "heightCm": 177,
+      "weightKg": 69,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "レアンドル公国の外交官。自由と独立を重視し、大国の圧力の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-iris-0",
+      "name": "セラフィナ",
+      "nationId": "iris",
+      "office": "国家元首",
+      "gender": "male",
+      "heightCm": 178,
+      "weightKg": 70,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "イリス教国の国家元首。信仰による救済を重視し、宗教内部の対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-iris-1",
+      "name": "マティアス",
+      "nationId": "iris",
+      "office": "将軍",
+      "gender": "female",
+      "heightCm": 166,
+      "weightKg": 55,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "イリス教国の将軍。信仰による救済を重視し、宗教内部の対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-iris-2",
+      "name": "ユリア",
+      "nationId": "iris",
+      "office": "軍師",
+      "gender": "male",
+      "heightCm": 178,
+      "weightKg": 70,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "イリス教国の軍師。信仰による救済を重視し、宗教内部の対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-iris-3",
+      "name": "ラファエル",
+      "nationId": "iris",
+      "office": "外交官",
+      "gender": "female",
+      "heightCm": 166,
+      "weightKg": 55,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "イリス教国の外交官。信仰による救済を重視し、宗教内部の対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-almarest-0",
+      "name": "アウレリア",
+      "nationId": "almarest",
+      "office": "国家元首",
+      "gender": "female",
+      "heightCm": 167,
+      "weightKg": 56,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "アルマレスト王国の国家元首。経済的繁栄を重視し、貧富の格差の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-almarest-1",
+      "name": "ダリオ",
+      "nationId": "almarest",
+      "office": "将軍",
+      "gender": "male",
+      "heightCm": 179,
+      "weightKg": 71,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "アルマレスト王国の将軍。経済的繁栄を重視し、貧富の格差の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-almarest-2",
+      "name": "ヴィオラ",
+      "nationId": "almarest",
+      "office": "軍師",
+      "gender": "female",
+      "heightCm": 167,
+      "weightKg": 56,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "アルマレスト王国の軍師。経済的繁栄を重視し、貧富の格差の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-almarest-3",
+      "name": "マルセル",
+      "nationId": "almarest",
+      "office": "外交官",
+      "gender": "male",
+      "heightCm": 179,
+      "weightKg": 71,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "アルマレスト王国の外交官。経済的繁栄を重視し、貧富の格差の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-estria-0",
+      "name": "カシアン",
+      "nationId": "estria",
+      "office": "国家元首",
+      "gender": "male",
+      "heightCm": 180,
+      "weightKg": 72,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "エストリア同盟の国家元首。交易の自由を重視し、航路争いの解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-estria-2",
+      "name": "ロドリゴ",
+      "nationId": "estria",
+      "office": "軍師",
+      "gender": "male",
+      "heightCm": 180,
+      "weightKg": 72,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "エストリア同盟の軍師。交易の自由を重視し、航路争いの解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-estria-3",
+      "name": "コレット",
+      "nationId": "estria",
+      "office": "外交官",
+      "gender": "female",
+      "heightCm": 168,
+      "weightKg": 57,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "エストリア同盟の外交官。交易の自由を重視し、航路争いの解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-kazal-0",
+      "name": "アミール",
+      "nationId": "kazal",
+      "office": "国家元首",
+      "gender": "female",
+      "heightCm": 169,
+      "weightKg": 58,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "カザール連合の国家元首。民族の解放を重視し、部族間対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-kazal-1",
+      "name": "ナディア",
+      "nationId": "kazal",
+      "office": "将軍",
+      "gender": "male",
+      "heightCm": 181,
+      "weightKg": 73,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "カザール連合の将軍。民族の解放を重視し、部族間対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-kazal-2",
+      "name": "サリム",
+      "nationId": "kazal",
+      "office": "軍師",
+      "gender": "female",
+      "heightCm": 169,
+      "weightKg": 58,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "カザール連合の軍師。民族の解放を重視し、部族間対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-kazal-3",
+      "name": "ライラ",
+      "nationId": "kazal",
+      "office": "外交官",
+      "gender": "male",
+      "heightCm": 181,
+      "weightKg": 73,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "カザール連合の外交官。民族の解放を重視し、部族間対立の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-veltra-0",
+      "name": "バルド",
+      "nationId": "veltra",
+      "office": "国家元首",
+      "gender": "male",
+      "heightCm": 182,
+      "weightKg": 74,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "ヴェルトラ王国の国家元首。技術と産業を重視し、資源争奪の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-veltra-1",
+      "name": "ヘルガ",
+      "nationId": "veltra",
+      "office": "将軍",
+      "gender": "female",
+      "heightCm": 170,
+      "weightKg": 51,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "ヴェルトラ王国の将軍。技術と産業を重視し、資源争奪の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-veltra-2",
+      "name": "オットー",
+      "nationId": "veltra",
+      "office": "軍師",
+      "gender": "male",
+      "heightCm": 182,
+      "weightKg": 74,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "ヴェルトラ王国の軍師。技術と産業を重視し、資源争奪の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-veltra-3",
+      "name": "グレタ",
+      "nationId": "veltra",
+      "office": "外交官",
+      "gender": "female",
+      "heightCm": 170,
+      "weightKg": 51,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "ヴェルトラ王国の外交官。技術と産業を重視し、資源争奪の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-frostville-0",
+      "name": "イングリッド",
+      "nationId": "frostville",
+      "office": "国家元首",
+      "gender": "female",
+      "heightCm": 162,
+      "weightKg": 52,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "フロストヴィル連邦の国家元首。国民の生存を重視し、寒冷化の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-frostville-2",
+      "name": "アストリッド",
+      "nationId": "frostville",
+      "office": "軍師",
+      "gender": "female",
+      "heightCm": 162,
+      "weightKg": 52,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "フロストヴィル連邦の軍師。国民の生存を重視し、寒冷化の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-frostville-3",
+      "name": "ビョルン",
+      "nationId": "frostville",
+      "office": "外交官",
+      "gender": "male",
+      "heightCm": 183,
+      "weightKg": 75,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "フロストヴィル連邦の外交官。国民の生存を重視し、寒冷化の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-elvasia-1",
+      "name": "シルヴァン",
+      "nationId": "elvasia",
+      "office": "将軍",
+      "gender": "female",
+      "heightCm": 163,
+      "weightKg": 53,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "エルヴァシア連盟の将軍。自然と魔法の調和を重視し、魔力資源枯渇の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-elvasia-2",
+      "name": "リーネ",
+      "nationId": "elvasia",
+      "office": "軍師",
+      "gender": "male",
+      "heightCm": 184,
+      "weightKg": 76,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "エルヴァシア連盟の軍師。自然と魔法の調和を重視し、魔力資源枯渇の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-elvasia-3",
+      "name": "フェラン",
+      "nationId": "elvasia",
+      "office": "外交官",
+      "gender": "female",
+      "heightCm": 163,
+      "weightKg": 53,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "エルヴァシア連盟の外交官。自然と魔法の調和を重視し、魔力資源枯渇の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-soleil-0",
+      "name": "アズール",
+      "nationId": "soleil",
+      "office": "国家元首",
+      "gender": "female",
+      "heightCm": 164,
+      "weightKg": 54,
+      "profession": "国家元首",
+      "personality": "責任感が強い",
+      "profile": "ソレイユ帝国の国家元首。古代文明復興を重視し、支配階級の腐敗の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-soleil-1",
+      "name": "サフィラ",
+      "nationId": "soleil",
+      "office": "将軍",
+      "gender": "male",
+      "heightCm": 185,
+      "weightKg": 77,
+      "profession": "将軍",
+      "personality": "規律を重視",
+      "profile": "ソレイユ帝国の将軍。古代文明復興を重視し、支配階級の腐敗の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-soleil-2",
+      "name": "ナセル",
+      "nationId": "soleil",
+      "office": "軍師",
+      "gender": "female",
+      "heightCm": 164,
+      "weightKg": 54,
+      "profession": "軍師",
+      "personality": "分析的で慎重",
+      "profile": "ソレイユ帝国の軍師。古代文明復興を重視し、支配階級の腐敗の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    },
+    {
+      "id": "sr-soleil-3",
+      "name": "アマラ",
+      "nationId": "soleil",
+      "office": "外交官",
+      "gender": "male",
+      "heightCm": 185,
+      "weightKg": 77,
+      "profession": "外交官",
+      "personality": "柔軟で交渉を重視",
+      "profile": "ソレイユ帝国の外交官。古代文明復興を重視し、支配階級の腐敗の解決を目指す。",
+      "portrait": null,
+      "assetStatus": "pending_inventory_and_art",
+      "provisional": true
+    }
+  ],
+  "governments": [
+    {
+      "nationId": "celestia",
+      "offices": {
+        "国家元首": "lucia",
+        "将軍": "sr-celestia-1",
+        "軍師": "sr-celestia-2",
+        "外交官": "sr-celestia-3"
+      },
+      "policy": "平和と共存",
+      "crisis": "加盟国の分裂"
+    },
+    {
+      "nationId": "norvein",
+      "offices": {
+        "国家元首": "sr-norvein-0",
+        "将軍": "sr-norvein-1",
+        "軍師": "sr-norvein-2",
+        "外交官": "sr-norvein-3"
+      },
+      "policy": "伝統の守護",
+      "crisis": "食料不足"
+    },
+    {
+      "nationId": "valgras",
+      "offices": {
+        "国家元首": "vald",
+        "将軍": "raizen",
+        "軍師": "sr-valgras-2",
+        "外交官": "sr-valgras-3"
+      },
+      "policy": "統一による平和",
+      "crisis": "皇位継承"
+    },
+    {
+      "nationId": "leandor",
+      "offices": {
+        "国家元首": "sr-leandor-0",
+        "将軍": "sr-leandor-1",
+        "軍師": "sr-leandor-2",
+        "外交官": "sr-leandor-3"
+      },
+      "policy": "自由と独立",
+      "crisis": "大国の圧力"
+    },
+    {
+      "nationId": "iris",
+      "offices": {
+        "国家元首": "sr-iris-0",
+        "将軍": "sr-iris-1",
+        "軍師": "sr-iris-2",
+        "外交官": "sr-iris-3"
+      },
+      "policy": "信仰による救済",
+      "crisis": "宗教内部の対立"
+    },
+    {
+      "nationId": "almarest",
+      "offices": {
+        "国家元首": "sr-almarest-0",
+        "将軍": "sr-almarest-1",
+        "軍師": "sr-almarest-2",
+        "外交官": "sr-almarest-3"
+      },
+      "policy": "経済的繁栄",
+      "crisis": "貧富の格差"
+    },
+    {
+      "nationId": "estria",
+      "offices": {
+        "国家元首": "sr-estria-0",
+        "将軍": "orphe",
+        "軍師": "sr-estria-2",
+        "外交官": "sr-estria-3"
+      },
+      "policy": "交易の自由",
+      "crisis": "航路争い"
+    },
+    {
+      "nationId": "kazal",
+      "offices": {
+        "国家元首": "sr-kazal-0",
+        "将軍": "sr-kazal-1",
+        "軍師": "sr-kazal-2",
+        "外交官": "sr-kazal-3"
+      },
+      "policy": "民族の解放",
+      "crisis": "部族間対立"
+    },
+    {
+      "nationId": "veltra",
+      "offices": {
+        "国家元首": "sr-veltra-0",
+        "将軍": "sr-veltra-1",
+        "軍師": "sr-veltra-2",
+        "外交官": "sr-veltra-3"
+      },
+      "policy": "技術と産業",
+      "crisis": "資源争奪"
+    },
+    {
+      "nationId": "frostville",
+      "offices": {
+        "国家元首": "sr-frostville-0",
+        "将軍": "grad",
+        "軍師": "sr-frostville-2",
+        "外交官": "sr-frostville-3"
+      },
+      "policy": "国民の生存",
+      "crisis": "寒冷化"
+    },
+    {
+      "nationId": "elvasia",
+      "offices": {
+        "国家元首": "altea",
+        "将軍": "sr-elvasia-1",
+        "軍師": "sr-elvasia-2",
+        "外交官": "sr-elvasia-3"
+      },
+      "policy": "自然と魔法の調和",
+      "crisis": "魔力資源枯渇"
+    },
+    {
+      "nationId": "soleil",
+      "offices": {
+        "国家元首": "sr-soleil-0",
+        "将軍": "sr-soleil-1",
+        "軍師": "sr-soleil-2",
+        "外交官": "sr-soleil-3"
+      },
+      "policy": "古代文明復興",
+      "crisis": "支配階級の腐敗"
+    }
+  ],
+  "relations": [
+    {
+      "from": "lucia",
+      "to": "sr-celestia-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-celestia-1",
+      "to": "sr-celestia-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-celestia-3",
+      "to": "lucia",
+      "type": "representation"
+    },
+    {
+      "from": "sr-norvein-0",
+      "to": "sr-norvein-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-norvein-1",
+      "to": "sr-norvein-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-norvein-3",
+      "to": "sr-norvein-0",
+      "type": "representation"
+    },
+    {
+      "from": "vald",
+      "to": "sr-valgras-2",
+      "type": "advisory"
+    },
+    {
+      "from": "raizen",
+      "to": "sr-valgras-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-valgras-3",
+      "to": "vald",
+      "type": "representation"
+    },
+    {
+      "from": "sr-leandor-0",
+      "to": "sr-leandor-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-leandor-1",
+      "to": "sr-leandor-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-leandor-3",
+      "to": "sr-leandor-0",
+      "type": "representation"
+    },
+    {
+      "from": "sr-iris-0",
+      "to": "sr-iris-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-iris-1",
+      "to": "sr-iris-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-iris-3",
+      "to": "sr-iris-0",
+      "type": "representation"
+    },
+    {
+      "from": "sr-almarest-0",
+      "to": "sr-almarest-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-almarest-1",
+      "to": "sr-almarest-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-almarest-3",
+      "to": "sr-almarest-0",
+      "type": "representation"
+    },
+    {
+      "from": "sr-estria-0",
+      "to": "sr-estria-2",
+      "type": "advisory"
+    },
+    {
+      "from": "orphe",
+      "to": "sr-estria-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-estria-3",
+      "to": "sr-estria-0",
+      "type": "representation"
+    },
+    {
+      "from": "sr-kazal-0",
+      "to": "sr-kazal-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-kazal-1",
+      "to": "sr-kazal-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-kazal-3",
+      "to": "sr-kazal-0",
+      "type": "representation"
+    },
+    {
+      "from": "sr-veltra-0",
+      "to": "sr-veltra-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-veltra-1",
+      "to": "sr-veltra-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-veltra-3",
+      "to": "sr-veltra-0",
+      "type": "representation"
+    },
+    {
+      "from": "sr-frostville-0",
+      "to": "sr-frostville-2",
+      "type": "advisory"
+    },
+    {
+      "from": "grad",
+      "to": "sr-frostville-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-frostville-3",
+      "to": "sr-frostville-0",
+      "type": "representation"
+    },
+    {
+      "from": "altea",
+      "to": "sr-elvasia-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-elvasia-1",
+      "to": "sr-elvasia-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-elvasia-3",
+      "to": "altea",
+      "type": "representation"
+    },
+    {
+      "from": "sr-soleil-0",
+      "to": "sr-soleil-2",
+      "type": "advisory"
+    },
+    {
+      "from": "sr-soleil-1",
+      "to": "sr-soleil-2",
+      "type": "command-coordination"
+    },
+    {
+      "from": "sr-soleil-3",
+      "to": "sr-soleil-0",
+      "type": "representation"
+    }
+  ],
+  "events": [
+    {
+      "id": "peace-summit",
+      "type": "investigation",
+      "prerequisites": [],
+      "effects": {
+        "unlock": [
+          "border-crisis",
+          "evidence-trail"
+        ]
+      }
+    },
+    {
+      "id": "border-crisis",
+      "type": "diplomacy-or-battle",
+      "prerequisites": [
+        "peace-summit"
+      ],
+      "effects": {
+        "worldState": [
+          "territory",
+          "trust",
+          "civilianSafety"
+        ]
+      }
+    },
+    {
+      "id": "evidence-trail",
+      "type": "infiltration",
+      "prerequisites": [
+        "peace-summit"
+      ],
+      "effects": {
+        "unlock": [
+          "ancient-legacy"
+        ]
+      }
+    },
+    {
+      "id": "ancient-legacy",
+      "type": "exploration",
+      "prerequisites": [
+        "evidence-trail"
+      ],
+      "effects": {
+        "unlock": [
+          "peace-congress"
+        ]
+      }
+    },
+    {
+      "id": "peace-congress",
+      "type": "diplomacy",
+      "prerequisites": [
+        "ancient-legacy"
+      ],
+      "effects": {
+        "evaluateEnding": true
+      }
+    }
+  ]
+}
