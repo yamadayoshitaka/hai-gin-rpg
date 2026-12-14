@@ -446,6 +446,22 @@ for xx in (8,16,32,40):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.26,location=(xx,-7,2.55))
     ob=bpy.context.object;ob.name="stone_statue_head";ob.parent=groups[0]
 cube("stone_garden_walk",(24,-5,-.12),(6,10,.24),groups[0])
+# Perimeter gardens outside tower footprints; keep a continuous clear walking lane.
+for side in (-1,1):
+    gx=-8 if side<0 else W+8
+    cube("stone_garden_walk",(gx,D/2,-.12),(3,D+12,.24),groups[0])
+    for yy in range(5,int(D)-3,6):
+        px=gx+side*3
+        cube("stone_garden_planter",(px,yy,.25),(2.4,3,.5),groups[0])
+        cube("grass_garden_bed",(px,yy,.52),(2.1,2.7,.08),groups[0])
+        cylinder("wood_tree_trunk",(px,yy,1.3),.15,1.6,groups[0])
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.95,location=(px,yy,2.5))
+        ob=bpy.context.object;ob.name="foliage_garden_tree";ob.parent=groups[0]
+for yy in (-8,D+8):
+    cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
+for xx in range(6,int(W)-4,6):
+    cube("stone_garden_planter",(xx,D+12,.25),(3,2,.5),groups[0])
+    cube("grass_garden_bed",(xx,D+12,.52),(2.7,1.7,.08),groups[0])
 for xx in (20.8,27.2):
     cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
     cylinder("stone_gate_capital",(xx,-.45,4.7),.7,.35,groups[0])
