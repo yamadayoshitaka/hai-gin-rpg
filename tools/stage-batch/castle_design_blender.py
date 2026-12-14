@@ -52,7 +52,7 @@ for f in s["floors"]:
         spans=[(a,b)]
         if z==0:
             limit=D if axis=="y" else W
-            for lo,hi in ((.25,2.65),(limit-2.65,limit-.25)):
+            for lo,hi in (((.25,2.65),(limit-2.65,limit-.25))+(((29.5,32.5),) if axis=="x" and abs(fixed-(D-.25))<.01 else ())):
                 spans=[p for u,v in spans for p in ((u,min(v,lo)),(max(u,hi),v)) if p[1]-p[0]>.001]
         for u,v in spans:
             c=(fixed,(u+v)/2,z+h/2) if axis=="y" else ((u+v)/2,fixed,z+h/2)
@@ -60,7 +60,7 @@ for f in s["floors"]:
             cube(name,c,d,g)
         if z==0:
             limit=D if axis=="y" else W
-            for lo,hi in ((.25,2.65),(limit-2.65,limit-.25)):
+            for lo,hi in (((.25,2.65),(limit-2.65,limit-.25))+(((29.5,32.5),) if axis=="x" and abs(fixed-(D-.25))<.01 else ())):
                 u,v=max(a,lo),min(b,hi)
                 if v>u and h>2.5:
                     c=(fixed,(u+v)/2,z+(h+2.5)/2) if axis=="y" else ((u+v)/2,fixed,z+(h+2.5)/2)
@@ -650,6 +650,8 @@ for side in (-1,1):
     for yy in range(8,int(D)-2,8):
         garden_bench(gx+side*2.05,yy,side*math.pi/2)
     for yy in range(0,int(D)+1,10):garden_lamp(gx+side*2.15,yy)
+# Courtyard north exit connects to the rear garden circuit.
+cube("stone_garden_walk",(31,(35+D+8)/2,-.12),(3,max(1,D+8-35),.24),groups[0])
 # Rear garden fountain plaza, outside the continuous perimeter route.
 fx,fy=W/2,D+15
 cube("stone_garden_fountain_plaza",(fx,fy,-.12),(8,8,.24),g)
