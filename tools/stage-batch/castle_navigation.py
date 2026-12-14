@@ -75,6 +75,26 @@ try:
                         blocked,_,_,_,overhead,_=bpy.context.scene.ray_cast(deps,Vector((px,py,z+.18)),Vector((0,0,1)),distance=1.77)
                         if blocked:issues.append({"x":px,"y":py,"object":overhead.name if overhead else None,"issue":"headroom"})
             doorways.append({"floor":z,"room":room["id"],"issues":issues,"pass":not issues})
+    # Ground-floor corner access: sample both wall openings and tower approach.
+    corners=[]
+    W,D=spec["footprint"]
+    for cx in (0,W):
+        for cy in (0,D):
+            sx=1 if cx==0 else -1;sy=1 if cy==0 else -1
+            issues=[]
+            for axis in (0,1):
+                for k in range(21):
+                    t=-.65+k*.12
+                    for lateral in (-.25,0,.25):
+                        px=cx+sx*(t if axis==0 else 1.35+lateral)
+                        py=cy+sy*(1.35+lateral if axis==0 else t)
+                        hit,pos,n,_,ob,_=bpy.context.scene.ray_cast(deps,Vector((px,py,1.85)),Vector((0,0,-1)),distance=2.05)
+                        if not hit or abs(pos.z)>.15 or n.z<.5:
+                            issues.append({"x":px,"y":py,"object":ob.name if hit and ob else None})
+                        else:
+                            blocked,_,_,_,ob,_=bpy.context.scene.ray_cast(deps,Vector((px,py,.18)),Vector((0,0,1)),distance=1.77)
+                            if blocked:issues.append({"x":px,"y":py,"object":ob.name if ob else None})
+            corners.append({"corner":[cx,cy],"issues":issues,"pass":not issues})
 finally:
     for o,p in saved:o.location=p
     bpy.context.view_layer.update()
@@ -91,6 +111,6 @@ for z in stops:
     matching=[o for o in gates if o.get("lift_stop")==z]
     lift_rows.append({"floor":z,"gate_count":len(matching),"pass":lift is not None and len(matching)==1})
 out.mkdir(parents=True,exist_ok=True)
-passed=all(r["pass"] for r in rooms+lift_rows+doorways) and all(r["sampled_centerline_pass"] for r in rows)
-(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"doorway_clearance":doorways,"doorway_clearance_pass":all(r["pass"] for r in doorways),"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
+passed=all(r["pass"] for r in rooms+lift_rows+doorways+corners) and all(r["sampled_centerline_pass"] for r in rows)
+(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"corner_clearance":corners,"doorway_clearance":doorways,"doorway_clearance_pass":all(r["pass"] for r in doorways),"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
