@@ -1,13 +1,5 @@
 name: Stage asset batch v2
 on:
-  push:
-    branches: [stage-asset-batch-v2]
-    paths:
-      - 'tools/stage-batch/castle_*.py'
-      - 'tools/stage-batch/geometry_detail.py'
-      - 'tools/stage-batch/material_review.py'
-      - 'assets/stage-source/castle-grand-hall-design.json'
-      - '.github/workflows/stage-asset-batch.yml'
   workflow_dispatch:
     inputs:
       target:
