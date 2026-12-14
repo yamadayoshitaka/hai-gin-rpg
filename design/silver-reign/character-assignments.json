@@ -1,0 +1,414 @@
+{
+  "status": "provisional",
+  "source": "src/story-cinematic.js",
+  "people": [
+    {
+      "id": "lucia",
+      "name": "リュシア",
+      "legacyFaction": "灰銀",
+      "legacyRole": "摂政",
+      "nationId": "celestia",
+      "office": "摂政",
+      "legacyPortraitIndex": 0,
+      "legacyProfile": {
+        "secret": "先王の偽造王印を密かに調べている",
+        "arc": "王家の正統性より民の記憶を選ぶ"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "garan",
+      "name": "ガラン",
+      "legacyFaction": "灰銀",
+      "legacyRole": "老騎士",
+      "nationId": "norvein",
+      "office": "老騎士",
+      "legacyPortraitIndex": 1,
+      "legacyProfile": {
+        "secret": "先の戦争で鐘守を護れなかった",
+        "arc": "戦功ではなく撤退と救命の価値を伝える"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "iris",
+      "name": "イリス",
+      "legacyFaction": "灰銀",
+      "legacyRole": "治癒師",
+      "nationId": "iris",
+      "office": "治癒師",
+      "legacyPortraitIndex": 2,
+      "legacyProfile": {
+        "secret": "礼拝堂の死者名簿が魔法の燃料だった",
+        "arc": "記録院の罪を生者に伝える"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "shion",
+      "name": "シオン",
+      "legacyFaction": "灰銀",
+      "legacyRole": "忍び頭",
+      "nationId": "leandor",
+      "office": "忍び頭",
+      "legacyPortraitIndex": 3,
+      "legacyProfile": {
+        "secret": "密書の送り主がかつての師",
+        "arc": "敵将の娘を救い国境を越えた信義を結ぶ"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "kai",
+      "name": "カイ",
+      "legacyFaction": "灰銀",
+      "legacyRole": "盗賊・斥候",
+      "nationId": "leandor",
+      "office": "盗賊・斥候",
+      "legacyPortraitIndex": 4,
+      "legacyProfile": {
+        "secret": "積荷の中に自身の出自の証拠を見つけた",
+        "arc": "盗人から証人へ変わる"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "leon",
+      "name": "レオン",
+      "legacyFaction": "灰銀",
+      "legacyRole": "傭兵隊長",
+      "nationId": "kazal",
+      "office": "傭兵隊長",
+      "legacyPortraitIndex": 5,
+      "legacyProfile": {
+        "secret": "紅炎に家族を残して戦う",
+        "arc": "報酬より人命を選ぶ"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "fio",
+      "name": "フィオ",
+      "legacyFaction": "灰銀",
+      "legacyRole": "工兵長",
+      "nationId": "veltra",
+      "office": "工兵長",
+      "legacyPortraitIndex": 6,
+      "legacyProfile": {
+        "secret": "橋と星鐘は同じ古代金属でできている",
+        "arc": "攻城兵器を避難用の橋に作り替える"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "edo",
+      "name": "エド",
+      "legacyFaction": "灰銀",
+      "legacyRole": "元騎士・記録官",
+      "nationId": "celestia",
+      "office": "元騎士・記録官",
+      "legacyPortraitIndex": 7,
+      "legacyProfile": {
+        "secret": "軍報の戦死者数を改竄する命令を受けた",
+        "arc": "隠された死者を歴史に残す"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "mina",
+      "name": "ミナ",
+      "legacyFaction": "灰銀",
+      "legacyRole": "避難民の少女",
+      "nationId": "celestia",
+      "office": "避難民の少女",
+      "legacyPortraitIndex": 8,
+      "legacyProfile": {
+        "secret": "井戸から亡父の声を聴く",
+        "arc": "戦争を終える理由を軍師に与える"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "noel",
+      "name": "ノエル",
+      "legacyFaction": "中立",
+      "legacyRole": "森守・使節",
+      "nationId": "elvasia",
+      "office": "森守・使節",
+      "legacyPortraitIndex": 9,
+      "legacyProfile": {
+        "secret": "三国の境界に残る古い盟約の継承者",
+        "arc": "どの王国にも属さない森を守る"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "raizen",
+      "name": "ライゼン",
+      "legacyFaction": "紅炎",
+      "legacyRole": "国境将軍",
+      "nationId": "valgras",
+      "office": "国境将軍",
+      "legacyPortraitIndex": 10,
+      "legacyProfile": {
+        "secret": "民を逃がして命令違反で裁かれた",
+        "arc": "敵国の軍師と停戦に尽力する"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "vald",
+      "name": "ヴァルド",
+      "legacyFaction": "紅炎",
+      "legacyRole": "皇帝",
+      "nationId": "valgras",
+      "office": "皇帝",
+      "legacyPortraitIndex": 11,
+      "legacyProfile": {
+        "secret": "星鐘で亡き皇子を取り戻そうとしている",
+        "arc": "執着を捨て紅炎を民に返す"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "selika",
+      "name": "セリカ",
+      "legacyFaction": "紅炎",
+      "legacyRole": "皇女",
+      "nationId": "valgras",
+      "office": "皇女",
+      "legacyPortraitIndex": 12,
+      "legacyProfile": {
+        "secret": "父王の密命を内密に破棄した",
+        "arc": "処刑された鐘守の証人となる"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "zahar",
+      "name": "ザハル",
+      "legacyFaction": "紅炎",
+      "legacyRole": "宰相",
+      "nationId": "valgras",
+      "office": "宰相",
+      "legacyPortraitIndex": 13,
+      "legacyProfile": {
+        "secret": "戦争で回収した記憶を国家財政へ流す",
+        "arc": "自らが隠した帳簿と向き合う"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "grad",
+      "name": "グラド",
+      "legacyFaction": "紅炎",
+      "legacyRole": "重装将軍",
+      "nationId": "frostville",
+      "office": "重装将軍",
+      "legacyPortraitIndex": 14,
+      "legacyProfile": {
+        "secret": "撤退命令に従わず城門を閉ざした",
+        "arc": "守るべき城より守るべき人を知る"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "altea",
+      "name": "アルテア",
+      "legacyFaction": "翠嵐",
+      "legacyRole": "女王",
+      "nationId": "elvasia",
+      "office": "女王",
+      "legacyPortraitIndex": 15,
+      "legacyProfile": {
+        "secret": "星鐘停止で森の生命力が弱まることを知る",
+        "arc": "自然と死者の自由を両立する道を探す"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "orphe",
+      "name": "オルフェ",
+      "legacyFaction": "翠嵐",
+      "legacyRole": "艦隊司令",
+      "nationId": "estria",
+      "office": "艦隊司令",
+      "legacyPortraitIndex": 16,
+      "legacyProfile": {
+        "secret": "星鐘の部品を海底に封じた",
+        "arc": "海路を戦から救援へ転じる"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "meve",
+      "name": "メーヴ",
+      "legacyFaction": "翠嵐",
+      "legacyRole": "密偵長",
+      "nationId": "leandor",
+      "office": "密偵長",
+      "legacyPortraitIndex": 17,
+      "legacyProfile": {
+        "secret": "鐘守の血筋が三国全てに残ると知る",
+        "arc": "密偵の情報を公開証言に変える"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "elne",
+      "name": "エルネ",
+      "legacyFaction": "鐘守",
+      "legacyRole": "最後の鐘守",
+      "nationId": "soleil",
+      "office": "最後の鐘守",
+      "legacyPortraitIndex": 18,
+      "legacyProfile": {
+        "secret": "千年前の記憶の回収儀式を止められなかった",
+        "arc": "自らの過ちを軍師に委ねる"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    },
+    {
+      "id": "vess",
+      "name": "ヴェス",
+      "legacyFaction": "記録院",
+      "legacyRole": "記録院長",
+      "nationId": "almarest",
+      "office": "記録院長",
+      "legacyPortraitIndex": 19,
+      "legacyProfile": {
+        "secret": "三国の戦死者を燃料として集計していた",
+        "arc": "制度の告発を逃げずに受ける"
+      },
+      "gender": null,
+      "heightCm": null,
+      "weightKg": null,
+      "profession": null,
+      "personality": null,
+      "assetStatus": "reuse_pending_verification"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "vald",
+      "to": "selika",
+      "type": "parent"
+    },
+    {
+      "from": "lucia",
+      "to": "garan",
+      "type": "trusted-adviser"
+    },
+    {
+      "from": "raizen",
+      "to": "grad",
+      "type": "strategic-rival"
+    },
+    {
+      "from": "altea",
+      "to": "noel",
+      "type": "diplomatic-partner"
+    },
+    {
+      "from": "shion",
+      "to": "meve",
+      "type": "intelligence-rival"
+    }
+  ],
+  "policy": "Null fields must be resolved from existing character master before inventing replacements. Legacy plot secrets are archival, not new canon."
+}
