@@ -11,6 +11,9 @@ def preview_hair(head,cells,root,refs=None):
     from hair_hull import generate
     hull_report=generate(head,cells,root,out)
     (out/"hair_hull_audit.json").write_text(json.dumps(hull_report,indent=2))
+    print("HAIR_HULL_RESULT:",json.dumps(hull_report),flush=True)
+    if not (out/"hair_hull_diagnostic.glb").is_file():
+        raise RuntimeError("New hair hull generation failed: "+json.dumps(hull_report))
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(0); hi=pts.max(0); span=hi-lo; mid=(lo+hi)/2
     tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
