@@ -55,7 +55,7 @@ for g,vs in views.items():
         v.update(projection=p,direction=d)
 # Interpolate measured silhouette support per height and angle, not invented photographs.
 # Original masks are retained as the authoritative carving constraints.
-def volume(vs):
+def volume(vs, min_fraction=1.0, horizontal_only=False):
     known=sorted((angles[n],v) for n,v in vs.items() if n in angles)
     if len(known)<4: raise ValueError("Need four horizontal originals")
     z=np.linspace(-.20,.20,256)
@@ -71,7 +71,8 @@ def volume(vs):
             lo.append((xs[0]-p[0,3])/s if len(xs) else np.nan)
             hi.append((xs[-1]-p[0,3])/s if len(xs) else np.nan)
         supports.append((a,np.array(lo),np.array(hi)))
-    occ=np.ones((256,256,256),bool)
+    votes=np.zeros((256,256,256),np.uint8)
+    used=0
     for a in range(360):
         k=next((i for i,(b,_,_) in enumerate(supports) if b>a),0)
         b,l2,h2=supports[k];c,l1,h1=supports[k-1]
@@ -82,6 +83,8 @@ def volume(vs):
         pass # interpolated supports are diagnostic only; original projections govern carving
     # Exact original masks preserve holes and constrain vertical views.
     for v in vs.values():
+        if horizontal_only and v["name"] not in angles: continue
+        used+=1
         p=v["projection"];m=v["mask"]
         for i in range(0,256,8):
             xyz=np.stack(np.meshgrid(axis[i:i+8],axis,z,indexing="ij"),-1)
@@ -89,7 +92,8 @@ def volume(vs):
             x,y=uv[...,0],uv[...,1]
             valid=(x>=0)&(x<m.shape[1])&(y>=0)&(y<m.shape[0])
             hit=np.zeros(valid.shape,bool);hit[valid]=m[y[valid],x[valid]]>0
-            occ[i:i+8]&=hit
+            votes[i:i+8]+=hit
+    occ=votes>=math.ceil(used*min_fraction)
     if not occ.any():raise ValueError("Empty carved volume; check source alignment")
     return occ,[axis,axis,z]
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -101,13 +105,28 @@ head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 checkpoint("head",{"vertices":len(head.data.vertices)})
 # Hair-only silhouettes are preferred; Assy is used to bound the external volume.
-hairvol,_=volume(views["hair"])
-from scipy.ndimage import label,binary_closing
+hairvol,_=volume(views["hair"],.625,True)
+from scipy.ndimage import label,binary_closing,binary_dilation,binary_erosion
+# The assembled silhouette bounds the exterior; hair masks are evidence, not hard vetoes.
+if "assy" not in views: raise ValueError("Assy references required")
+outer,_=volume(views["assy"],.875,True)
+# Preserve crown from assembled exterior; exclude deep head interior and unsupported lower regions.
+z=axes[2][None,None,:]
+head_top=axes[2][np.where(headvol)[2].max()]
+upper=z>=head_top-.065
+hairvol=outer & (binary_dilation(hairvol,iterations=2) | (upper & ~headvol))
+hairvol &= ~binary_erosion(headvol,iterations=2)
+checkpoint("hair_carving",{"method":"assy bounded multi-view voting","hair_votes_fraction":.625,"assy_votes_fraction":.875,"vertical_views_excluded_pending_calibration":True})
 hairvol=binary_closing(hairvol,iterations=1)
 labels,n=label(hairvol);counts=np.bincount(labels.ravel());counts[0]=0
 hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.01)))
 if not hairvol.any():raise ValueError("Empty independent hair")
 hair=surface("UnifiedHair",hairvol,axes)
+for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
+    mat=bpy.data.materials.new(obj.name+" Review");mat.diffuse_color=color;mat.use_nodes=True
+    mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
+    obj.data.materials.clear();obj.data.materials.append(mat)
+    for poly in obj.data.polygons:poly.use_smooth=True
 checkpoint("hair",{"voxels":int(hairvol.sum()),"vertices":len(hair.data.vertices)})
 bpy.ops.object.select_all(action="DESELECT")
 hair.select_set(True)
