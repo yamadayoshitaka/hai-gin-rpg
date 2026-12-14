@@ -97,6 +97,7 @@ jobs:
             work/p580-output/mask_review/**/*.jpg
             work/p580-output/calibration_review/
             work/p580-output/joint_head_review/
+            work/p580-output/hair_measurement/
             work/p580-output/provisional_hair/audit.json
             work/p580-output/provisional_hair/hair_detail_measurements.json
           if-no-files-found: warn
@@ -117,6 +118,8 @@ jobs:
           if [ -s work/p580-output/provisional_hair/hair_only.glb ]; then cp work/p580-output/provisional_hair/hair_only.glb /tmp/p581-hair.glb; fi
           if [ -s work/p580-output/provisional_hair/head_hair_review_only.glb ]; then cp work/p580-output/provisional_hair/head_hair_review_only.glb /tmp/p581-assy.glb; fi
           cp work/p580-output/joint_head_review/hair_comparison.jpg /tmp/p581-hair-comparison.jpg
+          cp work/p580-output/hair_measurement/hair_measurements.jpg /tmp/p581-measure.jpg
+          cp work/p580-output/hair_measurement/hair_measurements.json /tmp/p581-measure.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan p581-review-${GITHUB_RUN_ID}
@@ -124,6 +127,9 @@ jobs:
           cp /tmp/p581-comparison.jpg glb_comparison.jpg
           cp /tmp/p581-bald.glb bald_review.glb
           cp /tmp/p581-hair-comparison.jpg hair_comparison.jpg
+          cp /tmp/p581-measure.jpg hair_measurements.jpg
+          cp /tmp/p581-measure.json hair_measurements.json
+          git add hair_measurements.jpg hair_measurements.json
           git add head_review.glb glb_comparison.jpg bald_review.glb hair_comparison.jpg
           if [ -s /tmp/p581-parts.glb ]; then cp /tmp/p581-parts.glb face_parts_review.glb; git add face_parts_review.glb; fi
           if [ -s /tmp/p581-hair.glb ]; then cp /tmp/p581-hair.glb hair_only.glb; git add hair_only.glb; fi
