@@ -3,7 +3,7 @@ import bpy
 from mathutils import Vector
 from assy import inspect
 
-REQUIRED={"joy","anger","sadness","surprise","a","i","u","e","o","blink","closed"}
+REQUIRED={"joy","anger","sadness","fun","surprise","a","i","u","e","o","blink","closed"}
 
 def morphs(objects, targets, registered):
     names=REQUIRED|set(registered)
@@ -55,6 +55,8 @@ def hair_motion(obj, root_indices, measured_offsets):
     if len(measured_offsets)!=len(obj.data.vertices):
         raise ValueError("Hair motion topology mismatch")
     roots=set(root_indices)
+    if any(i<0 or i>=len(obj.data.vertices) for i in roots):
+        raise ValueError("Invalid root index")
     if not roots:
         raise ValueError("Hair roots must be fixed")
     if obj.data.shape_keys is None:
@@ -66,6 +68,7 @@ def hair_motion(obj, root_indices, measured_offsets):
     for frame,value in ((1,0),(13,1),(25,0)):
         key.value=value
         key.keyframe_insert(data_path="value",frame=frame)
+    key.value=0.
     return {"fixed_roots":len(roots),"frames":25}
 
 def audit_frames(objects, frames, allowed_pairs=()):
