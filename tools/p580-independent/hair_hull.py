@@ -103,59 +103,62 @@ def generate(head,cells,root,out):
     bm=bmesh.new(); bm.from_mesh(cutter.data)
     closed=all(e.is_manifold for e in bm.edges)
     bm.free()
-    # Inset cutter in world space, retaining a protective layer at the scalp.
+    # Retry with progressively inset copies; preserve the original head and outer hair.
     center=(lo+hi)/2
-    inset=.025
     inv=cutter.matrix_world.inverted()
-    for vert in cutter.data.vertices:
-        q=np.asarray(tuple(cutter.matrix_world@vert.co))
-        vert.co=inv@Vector(center+(q-center)*(1-inset))
-    cutter.data.update()
     cavity={"status":"blocked_nonmanifold_head"}
     if closed:
-        hollow=ob.copy(); hollow.data=ob.data.copy()
-        bpy.context.collection.objects.link(hollow)
-        bpy.ops.object.select_all(action="DESELECT")
-        hollow.select_set(True); bpy.context.view_layer.objects.active=hollow
-        mod=hollow.modifiers.new("Bald head cavity","BOOLEAN")
-        mod.operation="DIFFERENCE"; mod.solver="EXACT"; mod.object=cutter
-        try:
-            bpy.ops.object.modifier_apply(modifier=mod.name)
-            if not len(hollow.data.polygons): raise ValueError("empty cavity result")
-            # Protect the original exterior in every calibrated view.
-            hollow.data.calc_loop_triangles()
-            hxyz=np.asarray([tuple(hollow.matrix_world@vv.co) for vv in hollow.data.vertices])
-            hf=np.asarray([tuple(tri.vertices) for tri in hollow.data.loop_triangles])
-            losses={}
-            for name,(p,m,rgb) in refs.items():
-                before=np.zeros(m.shape,np.uint8); after=np.zeros_like(before)
-                a=np.rint(xyz@p[:,:3].T+p[:,3]).astype(np.int32)
-                b=np.rint(hxyz@p[:,:3].T+p[:,3]).astype(np.int32)
-                for tri in f: cv2.fillConvexPoly(before,a[tri],1)
-                for tri in hf: cv2.fillConvexPoly(after,b[tri],1)
-                lost=(before>0)&(after==0)
-                losses[name]={"pixels":int(lost.sum()),"fraction":float(lost.sum()/max(1,before.sum()))}
-            (out/"hair_cavity_protection.json").write_text(json.dumps({"inset_fraction":inset,"losses":losses},indent=2))
-            if any(x["fraction"]>.001 for x in losses.values()):
-                raise ValueError("exterior silhouette loss; retain original hull")
-            # Require a genuine volume reduction, not a no-op Boolean.
-            def mesh_volume(obj):
-                bm=bmesh.new(); bm.from_mesh(obj.data)
-                value=abs(bm.calc_volume(signed=True)); bm.free()
-                return value
-            original_volume=mesh_volume(ob)
-            cut_volume=mesh_volume(hollow)
-            if not 0 < cut_volume < original_volume*.999:
-                raise ValueError("Boolean did not remove measurable volume")
-            bpy.ops.export_scene.gltf(filepath=str(out/"hair_hollow_diagnostic.glb"),export_format="GLB",use_selection=True)
-            head.select_set(True)
-            bpy.ops.export_scene.gltf(filepath=str(out/"hair_head_assy.glb"),export_format="GLB",use_selection=True)
-            head.select_set(False)
-            cavity={"status":"diagnostic_only","faces":len(hollow.data.polygons)}
-        except Exception as exc:
-            cavity={"status":"blocked_boolean","error":str(exc)}
-        finally:
-            bpy.data.objects.remove(hollow,do_unlink=True)
+        original_coords=[vert.co.copy() for vert in cutter.data.vertices]
+        for inset in (.025,.05,.10,.15,.20,.30,.40):
+            for vert,base in zip(cutter.data.vertices,original_coords):
+                q=np.asarray(tuple(cutter.matrix_world@base))
+                vert.co=inv@Vector(center+(q-center)*(1-inset))
+            cutter.data.update()
+            bpy.context.view_layer.update()
+            hollow=ob.copy(); hollow.data=ob.data.copy()
+            bpy.context.collection.objects.link(hollow)
+            bpy.ops.object.select_all(action="DESELECT")
+            hollow.select_set(True); bpy.context.view_layer.objects.active=hollow
+            mod=hollow.modifiers.new("Bald head cavity","BOOLEAN")
+            mod.operation="DIFFERENCE"; mod.solver="EXACT"; mod.object=cutter
+            try:
+                bpy.ops.object.modifier_apply(modifier=mod.name)
+                if not len(hollow.data.polygons): raise ValueError("empty cavity result")
+                # Protect the original exterior in every calibrated view.
+                hollow.data.calc_loop_triangles()
+                hxyz=np.asarray([tuple(hollow.matrix_world@vv.co) for vv in hollow.data.vertices])
+                hf=np.asarray([tuple(tri.vertices) for tri in hollow.data.loop_triangles])
+                losses={}
+                for name,(p,m,rgb) in refs.items():
+                    before=np.zeros(m.shape,np.uint8); after=np.zeros_like(before)
+                    a=np.rint(xyz@p[:,:3].T+p[:,3]).astype(np.int32)
+                    b=np.rint(hxyz@p[:,:3].T+p[:,3]).astype(np.int32)
+                    for tri in f: cv2.fillConvexPoly(before,a[tri],1)
+                    for tri in hf: cv2.fillConvexPoly(after,b[tri],1)
+                    lost=(before>0)&(after==0)
+                    losses[name]={"pixels":int(lost.sum()),"fraction":float(lost.sum()/max(1,before.sum()))}
+                (out/"hair_cavity_protection.json").write_text(json.dumps({"inset_fraction":inset,"losses":losses},indent=2))
+                if any(x["fraction"]>.001 for x in losses.values()):
+                    raise ValueError("exterior silhouette loss; retain original hull")
+                # Require a genuine volume reduction, not a no-op Boolean.
+                def mesh_volume(obj):
+                    bm=bmesh.new(); bm.from_mesh(obj.data)
+                    value=abs(bm.calc_volume(signed=True)); bm.free()
+                    return value
+                original_volume=mesh_volume(ob)
+                cut_volume=mesh_volume(hollow)
+                if not 0 < cut_volume < original_volume*.999:
+                    raise ValueError("Boolean did not remove measurable volume")
+                bpy.ops.export_scene.gltf(filepath=str(out/"hair_hollow_diagnostic.glb"),export_format="GLB",use_selection=True)
+                head.select_set(True)
+                bpy.ops.export_scene.gltf(filepath=str(out/"hair_head_assy.glb"),export_format="GLB",use_selection=True)
+                head.select_set(False)
+                cavity={"status":"diagnostic_only","faces":len(hollow.data.polygons),"inset_fraction":inset,"removed_volume":original_volume-cut_volume}
+                break
+            except Exception as exc:
+                cavity={"status":"blocked_boolean","error":str(exc)}
+            finally:
+                bpy.data.objects.remove(hollow,do_unlink=True)
     bpy.data.objects.remove(cutter,do_unlink=True)
     (out/"hair_cavity_audit.json").write_text(json.dumps(cavity,indent=2))
     if cavity["status"]!="diagnostic_only":
