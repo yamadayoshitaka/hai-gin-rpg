@@ -7,7 +7,15 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");p.add_argument("--target",default="all");p.add_argument("--skip-render",action="store_true");a=p.parse_args()
     a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
     subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
-    jobs=json.loads(a.jobs.read_text());jobs=[j for j in jobs if a.target=="all" or j["id"]==a.target];results=[];seen=set()
+    jobs=json.loads(a.jobs.read_text())
+    if a.target in ("all","castle-grand-hall-v1","garden-tiles"):
+        specs=a.output/"garden-tile-specs";specs.mkdir(exist_ok=True)
+        for material in ("grass","soil","stone","gravel","water"):
+            id="garden-tile-"+material
+            source=specs/(id+".json")
+            source.write_text(json.dumps({"kind":"garden_tile","material":material,"footprint":[1,1],"cell_size":2},sort_keys=True))
+            jobs.append({"id":id,"kind":"terrain","source":str(source),"garden_tile":True})
+    jobs=[j for j in jobs if a.target=="all" or j["id"]==a.target or (a.target in ("castle-grand-hall-v1","garden-tiles") and j.get("garden_tile"))];results=[];seen=set()
     if not jobs:raise ValueError("Unknown target: "+a.target)
     def run(script,*args):
         subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=5400 if script=="castle_render.py" else 1200)
