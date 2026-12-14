@@ -667,6 +667,17 @@ for f in s["floors"]:
             for zz in (.15,2.55):cube("metal_cell_door_frame",(0,.55,zz),(.12,1.2,.12),pivot)
             for ob in list(gg.children):
                 if ob.name.startswith("metal_cell_bar") and abs(ob.location.x-(x+w-2))<.1 and y+.9<=ob.location.y<y+2.25:bpy.data.objects.remove(ob,do_unlink=True)
+# Continuous, player-width stone approaches connect the forecourt, main entrance and rear garden.
+# Keep a 6 m clear central lane; raised borders remain outside the navigation envelope.
+for yy in range(-15,1):
+    cube("stone_front_approach_paver",(24,yy+.5,.055),(6,.94,.11),groups[0])
+for xx in (20.75,27.25):
+    cube("stone_front_approach_border",(xx,-7.5,.09),(.18,15,.18),groups[0])
+# Rear courtyard access crosses the reserved rear opening and reaches the garden court.
+for yy in range(original_D,original_D+13):
+    cube("stone_rear_courtyard_walkway",(24,yy+.5,.055),(4,.94,.11),groups[0])
+for xx in (21.85,26.15):
+    cube("stone_rear_walkway_edge",(xx,original_D+6,.09),(.14,12,.18),groups[0])
 # Open-air entrance courtyard, outside the main circulation axis.
 for xx in (10,38):
     cube("stone_courtyard_paving",(xx,-11,-.12),(10,7,.24),groups[0])
