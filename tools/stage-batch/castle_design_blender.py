@@ -888,6 +888,14 @@ for ob in list(bpy.context.scene.objects):
         ob.scale.x*=1.12
         ob.scale.y*=.86
         ob.rotation_euler.z=(sum(ord(c) for c in ob.name)%31)*.19
+# Shared architectural finishing for exposed decorative edges.
+for ob in list(bpy.context.scene.objects):
+    if ob.type!="MESH" or not ob.name.startswith(("stone_facade_panel","stone_window_carved","stone_facade_carved","metal_facade_crest","wood_throne","stone_column_carved")):continue
+    if any(m.type=="BEVEL" for m in ob.modifiers):continue
+    bevel=ob.modifiers.new("Architectural edge highlights","BEVEL")
+    bevel.width=.025;bevel.segments=3;bevel.use_clamp_overlap=True
+    normal=ob.modifiers.new("Weighted architectural normals","WEIGHTED_NORMAL")
+    normal.keep_sharp=True
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
