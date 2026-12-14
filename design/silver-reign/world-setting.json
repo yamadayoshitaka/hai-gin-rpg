@@ -1,0 +1,199 @@
+{
+  "title": "SILVER REIGN",
+  "subtitle": "The Strategist's Chronicle",
+  "legacyStory": "retired",
+  "protagonist": {
+    "role": "軍師",
+    "origin": "celestia",
+    "mission": "戦争を終わらせるために戦争を指揮する"
+  },
+  "continents": [
+    {
+      "id": "eryndor",
+      "name": "エリンドル",
+      "nations": [
+        "celestia",
+        "norvein",
+        "valgras",
+        "leandor",
+        "iris",
+        "almarest",
+        "estria"
+      ]
+    },
+    {
+      "id": "zepharis",
+      "name": "ゼファリス",
+      "nations": [
+        "kazal"
+      ]
+    },
+    {
+      "id": "lagnas",
+      "name": "ラグナス",
+      "nations": [
+        "veltra"
+      ]
+    },
+    {
+      "id": "nordia",
+      "name": "ノルディア",
+      "nations": [
+        "frostville"
+      ]
+    },
+    {
+      "id": "orvana",
+      "name": "オルヴァーナ",
+      "nations": [
+        "elvasia"
+      ]
+    },
+    {
+      "id": "aster",
+      "name": "アステル",
+      "nations": [
+        "soleil"
+      ]
+    }
+  ],
+  "nations": [
+    {
+      "id": "celestia",
+      "name": "セレスティア連邦",
+      "cause": "平和と共存",
+      "conflict": "加盟国の分裂"
+    },
+    {
+      "id": "norvein",
+      "name": "ノルヴェイン王国",
+      "cause": "伝統の守護",
+      "conflict": "食料不足"
+    },
+    {
+      "id": "valgras",
+      "name": "ヴァルグラス帝国",
+      "cause": "統一による平和",
+      "conflict": "皇位継承"
+    },
+    {
+      "id": "leandor",
+      "name": "レアンドル公国",
+      "cause": "自由と独立",
+      "conflict": "大国の圧力"
+    },
+    {
+      "id": "iris",
+      "name": "イリス教国",
+      "cause": "信仰による救済",
+      "conflict": "宗教内部の対立"
+    },
+    {
+      "id": "almarest",
+      "name": "アルマレスト王国",
+      "cause": "経済的繁栄",
+      "conflict": "貧富の格差"
+    },
+    {
+      "id": "estria",
+      "name": "エストリア同盟",
+      "cause": "交易の自由",
+      "conflict": "航路争い"
+    },
+    {
+      "id": "kazal",
+      "name": "カザール連合",
+      "cause": "民族の解放",
+      "conflict": "部族間対立"
+    },
+    {
+      "id": "veltra",
+      "name": "ヴェルトラ王国",
+      "cause": "技術と産業",
+      "conflict": "資源争奪"
+    },
+    {
+      "id": "frostville",
+      "name": "フロストヴィル連邦",
+      "cause": "国民の生存",
+      "conflict": "寒冷化"
+    },
+    {
+      "id": "elvasia",
+      "name": "エルヴァシア連盟",
+      "cause": "自然と魔法の調和",
+      "conflict": "魔力資源枯渇"
+    },
+    {
+      "id": "soleil",
+      "name": "ソレイユ帝国",
+      "cause": "古代文明復興",
+      "conflict": "支配階級の腐敗"
+    }
+  ],
+  "story": {
+    "incitingEvent": "国際和平会議襲撃",
+    "truth": "複数国家の権力者と古代文明の遺産を巡る争い",
+    "fixedChapterCount": null,
+    "endings": [
+      "覇道",
+      "王道",
+      "均衡",
+      "革命",
+      "破滅",
+      "真の和平"
+    ]
+  },
+  "gameplay": {
+    "maxActiveCombatants": 100,
+    "travel": [
+      "walk",
+      "destination",
+      "fastTravel"
+    ],
+    "events": [
+      "diplomacy",
+      "infiltration",
+      "battle",
+      "exploration",
+      "alliance",
+      "relief"
+    ],
+    "worldState": [
+      "territory",
+      "diplomacy",
+      "resources",
+      "publicSupport",
+      "characterTrust"
+    ]
+  },
+  "characterPolicy": {
+    "preserveExistingIds": true,
+    "preserveExistingAssets": true,
+    "fillMissingOnly": true,
+    "requiredFields": [
+      "id",
+      "name",
+      "portrait",
+      "profile",
+      "gender",
+      "personality",
+      "profession",
+      "heightCm",
+      "weightKg",
+      "nationId",
+      "office"
+    ],
+    "roles": [
+      "国家元首",
+      "後継者",
+      "軍師",
+      "将軍",
+      "外交官",
+      "諜報員"
+    ],
+    "assignmentsStatus": "pending_inventory"
+  },
+  "titleScreenPolicy": "reuse existing layout and controls; replace branding and legacy story references",
+  "status": "design-only"
+}
