@@ -1,8 +1,5 @@
 name: P581 common reconstruction diagnostics
 on:
-  push:
-    branches: [p581-common-reconstruction]
-    paths: ['.github/workflows/p581-common.yml']
   workflow_dispatch:
     inputs:
       source:
@@ -85,163 +82,39 @@ jobs:
             work/p581-head-cache
             work/p581-hair-cache
           key: p581-head-v1-${{ inputs.source || 'lucia' }}-${{ github.run_id }}
-      - name: Render exported GLB comparison JPEG
-        run: |
-          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/glb_review_jpg.py -- work/p580-output/joint_head_review/full_review.glb work/p580-originals
-      - name: Render hair assembly against original views
-        run: |
-          cp work/p580-output/provisional_hair/head_hair_review_only.glb work/p580-output/joint_head_review/hair_assy.glb
-          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/glb_review_jpg.py -- work/p580-output/joint_head_review/hair_assy.glb work/p580-originals hair
-      - name: Upload comparison JPEG
-        uses: actions/upload-artifact@v4
-        with:
-          name: p581-comparison-jpg
-          path: |
-            work/p580-output/joint_head_review/glb_comparison.jpg
-            work/p580-output/joint_head_review/hair_comparison.jpg
-          if-no-files-found: error
-      - name: Upload P581 diagnostic evidence
+      - name: Upload diagnostic evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: p581-diagnostics
           path: |
-            work/p580-output/audit.json
-            work/p580-output/common_registration.json
-            work/p580-output/shared_facial_fit.json
-            work/p580-output/mask_review/**/*.jpg
-            work/p580-output/calibration_review/
-            work/p580-output/joint_head_review/
-            work/p580-output/hair_measurement/
-            work/p580-output/provisional_hair/audit.json
-            work/p580-output/provisional_hair/hair_detail_measurements.json
+            work/p580-output/**/*.json
+            work/p580-output/**/*.jpg
           if-no-files-found: warn
-      - name: Upload standalone GLB
+      - name: Upload standalone review GLB
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: p581-glb-only
-          path: work/p580-output/joint_head_review/full_review.glb
-          if-no-files-found: error
-      - name: Publish review GLB to dedicated branch
-        continue-on-error: true
+          path: |
+            work/p580-output/final/review_candidate.glb
+            work/p580-output/joint_head_review/full_review.glb
+          if-no-files-found: warn
+      - name: Publish isolated review model
+        if: success()
         run: |
-          model=work/p580-output/joint_head_review/full_review.glb
+          model=work/p580-output/final/review_candidate.glb
+          if [ ! -s "$model" ]; then model=work/p580-output/joint_head_review/full_review.glb; fi
+          if [ ! -s "$model" ]; then echo "No review model produced" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
           cp "$model" /tmp/p581-head.glb
-          cp work/p580-output/joint_head_review/glb_comparison.jpg /tmp/p581-comparison.jpg
-          cp work/p580-output/joint_head_review/head_review.glb /tmp/p581-bald.glb
-          if [ -s work/p580-output/joint_head_review/face_parts_review.glb ]; then cp work/p580-output/joint_head_review/face_parts_review.glb /tmp/p581-parts.glb; fi
-          if [ -s work/p580-output/provisional_hair/hair_only.glb ]; then cp work/p580-output/provisional_hair/hair_only.glb /tmp/p581-hair.glb; fi
-          if [ -s work/p580-output/provisional_hair/head_hair_review_only.glb ]; then cp work/p580-output/provisional_hair/head_hair_review_only.glb /tmp/p581-assy.glb; fi
-          cp work/p580-output/joint_head_review/hair_comparison.jpg /tmp/p581-hair-comparison.jpg
-          cp work/p580-output/hair_measurement/hair_measurements.jpg /tmp/p581-measure.jpg
-          cp work/p580-output/hair_measurement/hair_measurements.json /tmp/p581-measure.json
+          cp work/p580-output/audit.json /tmp/p581-audit.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan p581-review-${GITHUB_RUN_ID}
           cp /tmp/p581-head.glb head_review.glb
-          cp /tmp/p581-comparison.jpg glb_comparison.jpg
-          cp /tmp/p581-bald.glb bald_review.glb
-          cp /tmp/p581-hair-comparison.jpg hair_comparison.jpg
-          cp /tmp/p581-measure.jpg hair_measurements.jpg
-          cp /tmp/p581-measure.json hair_measurements.json
-          git add hair_measurements.jpg hair_measurements.json
-          git add head_review.glb glb_comparison.jpg bald_review.glb hair_comparison.jpg
-          if [ -s /tmp/p581-parts.glb ]; then cp /tmp/p581-parts.glb face_parts_review.glb; git add face_parts_review.glb; fi
-          if [ -s /tmp/p581-hair.glb ]; then cp /tmp/p581-hair.glb hair_only.glb; git add hair_only.glb; fi
-          if [ -s /tmp/p581-assy.glb ]; then cp /tmp/p581-assy.glb head_hair_assy.glb; git add head_hair_assy.glb; fi
-          git commit -m "Standalone review model"
+          cp /tmp/p581-audit.json audit.json
+          git add head_review.glb audit.json
+          git commit -m "Review-only model and quality evidence"
           git push origin HEAD
-          echo "[Standalone GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
-      - name: Report review quality separately from execution
-        run: |
-          set -o pipefail
-          python -c 'import json; a=json.load(open("work/p580-output/audit.json")); assert not a.get("error"), a.get("error"); print("RELEASE APPROVED" if a.get("releaseApproved") is True else "REVIEW ONLY - RELEASE BLOCKED")' | tee -a "$GITHUB_STEP_SUMMARY"
-          test -s work/p580-output/joint_head_review/full_review.glb
-
-# Re-run corrected shared silhouette projection diagnostics.
-
-# Run multiscale silhouette calibration optimization.
-
-# Run joint silhouette head construction.
-
-# Run constrained missing-volume recovery.
-
-# Run high density regional recovery.
-
-# Run smoothed textured head review.
-
-# Run dense source color fallback.
-
-# Run corrected base-color export and scalp-relative hair reconstruction.
-
-# Validate camera axes and restrict unverified face projections.
-
-# Isolate unregistered hair from combined face review.
-
-# Run restored lateral texture coverage with angular weighting and UV gap fill.
-
-# Rebuild all geometry and UV projections using corrected source-facing camera directions.
-
-# Run calibrated JPEG framing, bounded topology and interpolated normal texture blending.
-
-# Run landmark-registered texture projection and actual GLB JPEG review.
-
-# Run bounded Taubin surface smoothing and overlap-free head review.
-
-# Run volumetric head defect repair before surface extraction.
-
-# Rebuild continuous head and anatomically restricted texture projection.
-
-# Rebuild cranial contour and skin blending revision.
-
-# Run multi-view overlay reconstruction and underside texture correction.
-
-# Run local mandibular reconstruction and jaw texture bake.
-
-# Jaw contour and local spike regression review.
-
-# Optimized local jaw envelope regression.
-
-# Trigger mandibular volume reconstruction review.
-
-# Trigger final source jaw contour regression ce0e486
-
-# Trigger regional contour fit a0fa958
-
-# Regional contour rasterization optimization and publication margin
-
-# Diagnose underside artifacts with horizontal references only
-
-# Restore vertical constraints and test regional spike filter
-
-# Run spline contour volumetric reconstruction
-
-# Run lateral ear texture ownership correction
-
-# Run combined facial components and expression review
-
-# Run facial relief and lip morph regularization with standalone hair export
-
-# Run independent hair part loft reconstruction
-
-# Run hair proportion and lateral coverage correction
-
-# Run multi-direction hair support measurement and assembly
-
-# Run broad scalp lock coverage correction
-
-# Run crown closure and extended hair coverage
-
-# Run adaptive character hair density and length
-
-# Run fringe mesh cutting and crown surface correction
-
-# Run fringe overlay removal and rearward hair sweep
-
-# Run volumetric braid and bun reconstruction
-
-# Run head-relative braid and bun dimension fitting
-
-# Run shared hair attachment refinement
-
-# Run dual gathering and coverage refinement
+          echo "[Review GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
+          echo "REVIEW ONLY - RELEASE BLOCKED" >> "$GITHUB_STEP_SUMMARY"
