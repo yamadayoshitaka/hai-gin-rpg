@@ -1,28 +1,48 @@
 name: Stage asset batch v2
+# Review revision ba66de5: facade and interior
 on:
   workflow_dispatch:
     inputs:
       target:
         description: Asset ID or all
         default: castle-grand-hall-v1
+      visual_review:
+        type: boolean
+        default: true
+        description: Render castle quality review
+      full_audit:
+        type: boolean
+        default: false
+        description: Upload full source audit
       mode:
         type: choice
-        options: [inventory, validate, prepare, reconstruct, export, build_review]
+        options: [inventory, validate, prepare, reconstruct, export, build_review, viewer_only]
         default: build_review
 permissions:
   contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: stage-asset-build
+  cancel-in-progress: false
 jobs:
   inventory:
-    runs-on: ubuntu-latest
+    if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: stage-asset-batch-v2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install preparation dependencies
         run: pip install pillow numpy
       - name: Inspect and extract original archive
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: |
           mkdir -p stage-output/source-review
           python - <<'PY'
@@ -48,20 +68,113 @@ jobs:
                       rows.append(dict(file=entry.filename, extracted=name+".png", size=list(im.size), sha256=hashlib.sha256(data).hexdigest()))
           (root / "archive-audit.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2))
           PY
+      - name: Build native crop and 4K review
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        run: python tools/stage-batch/crop_review.py
+      - uses: actions/cache@v4
+        id: sr-cache
+        with:
+          path: stage-output/super-resolution
+          key: stage-sr-v2-${{ hashFiles('assets/stage-source/sheets/**', 'tools/stage-batch/crop_review.py') }}
+      - name: AI super resolution trial
+        if: steps.sr-cache.outputs.cache-hit != 'true' && inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        run: |
+          sudo apt-get update && sudo apt-get install -y libvulkan1 mesa-vulkan-drivers
+          curl -fL --retry 3 https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip -o /tmp/sr.zip
+          unzip -q /tmp/sr.zip -d /tmp/sr
+          exe=$(find /tmp/sr -name realesrgan-ncnn-vulkan -type f | head -1)
+          test -n "$exe"
+          chmod +x "$exe"
+          mkdir -p stage-output/super-resolution assets/stage-source/materials
+          for pair in stone:stone_wall wood:crate leaf:grass_tile; do
+            key=${pair%:*}
+            src=${pair#*:}
+            input="$PWD/stage-output/crop-review/$src-native.png"
+            test -s "$input"
+            output="$PWD/stage-output/super-resolution/$key.png"
+            (cd "$(dirname "$exe")" && "$exe" -i "$input" -o "$output" -n realesrgan-x4plus -s 4 -t 128)
+            test -s "$output"
+            for pass in 2; do
+              next="$PWD/stage-output/super-resolution/$key-pass$pass.png"
+              (cd "$(dirname "$exe")" && "$exe" -i "$output" -o "$next" -n realesrgan-x4plus -s 4 -t 128)
+              test -s "$next"
+              output="$next"
+            done
+          done
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path("stage-output/super-resolution").glob("*.png"):
+              with Image.open(p) as im: print(p, im.size)
+          PY
+      - name: Export compact super resolution comparison
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          import json
+          root=Path("stage-output/super-resolution")
+          rows=[]
+          sheet=Image.new("RGB",(1200,900),"white")
+          d=ImageDraw.Draw(sheet)
+          for y,key in enumerate(("stone","wood","leaf")):
+              for x,suffix in enumerate(("","-pass2")):
+                  p=root/(key+suffix+".png")
+                  with Image.open(p) as im:
+                      rows.append({"file":p.name,"size":list(im.size),"status":"review_only"})
+                      thumb=ImageOps.contain(im.convert("RGB"),(390,260))
+                      sheet.paste(thumb,(x*400,y*300+25))
+                      d.text((x*400+5,y*300+5),f"{key} {im.size}",fill="black")
+          sheet.save(root/"comparison.jpg",quality=94)
+          (root/"audit.json").write_text(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        with:
+          name: super-resolution-comparison
+          path: |
+            stage-output/super-resolution/comparison.jpg
+            stage-output/super-resolution/audit.json
+      - name: Prepare registered v3 material tiles
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        run: python tools/stage-batch/material_v3.py
+      - name: Audit dedicated 4K material sources
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
+      - name: Validate authored job selection before Blender installation
+        if: inputs.mode == 'build_review'
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          jobs=json.loads(Path("assets/stage-source/jobs.json").read_text())
+          ids=[j["id"] for j in jobs]
+          if os.environ["TARGET"] not in ["all",*ids]: raise SystemExit("Unknown authored target: "+os.environ["TARGET"]+"; valid: "+", ".join(ids))
+          PY
+          python -m compileall -q tools/stage-batch
       - name: Install Blender
         if: github.event_name == 'push' || inputs.mode == 'export' || inputs.mode == 'reconstruct' || inputs.mode == 'build_review'
         run: |
           if ! command -v blender >/dev/null 2>&1; then
+            sudo add-apt-repository -y universe
             sudo apt-get update && sudo apt-get install -y blender
           fi
+          sudo apt-get update
+          sudo apt-get install -y python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          ldconfig -p | grep libEGL.so.1
+          LIBGL_ALWAYS_SOFTWARE=1 blender --background --python-exit-code 1 --python-expr 'import bpy; s=bpy.context.scene; s.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"; s.render.resolution_x=32; s.render.resolution_y=32; s.render.resolution_percentage=100; bpy.ops.render.render()'
           blender --version
+          blender --background --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inventory and source validation
-        if: github.event_name != 'push' && inputs.mode != 'build_review'
+        if: inputs.mode != 'build_review'
         env:
-          TARGET: ${{ inputs.target || 'castle-grand-hall-v1' }}
-          MODE: ${{ inputs.mode || 'build_review' }}
+          TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
+          MODE: ${{ inputs.mode || 'inventory' }}
         run: |
           args=()
           if [ "$MODE" != validate ]; then args+=(--inventory-only); fi
@@ -69,44 +182,340 @@ jobs:
       - name: Prepare sources
         if: inputs.mode == 'prepare'
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
         run: python tools/stage-batch/prepare.py --target "$TARGET"
       - name: Reconstruct review mesh
         if: inputs.mode == 'reconstruct'
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
         run: python tools/stage-batch/reconstruct.py --target "$TARGET"
       - name: Export and validate
         if: inputs.mode == 'export'
         env:
-          TARGET: ${{ inputs.target }}
+          TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
         run: python tools/stage-batch/pipeline.py --target "$TARGET"
       - uses: actions/cache/restore@v4
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         with:
           path: .stage-checkpoints
-          key: stage-checkpoints-v3-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            stage-checkpoints-v3-${{ runner.os }}-
-      - name: Validate authored build target
+            stage-checkpoints-v1-
+      - name: Build authored stage review assets
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         env:
-          TARGET: ${{ inputs.target || 'castle-grand-hall-v1' }}
-        run: python -c 'import json,os; jobs=json.load(open("assets/stage-source/jobs.json")); assert os.environ["TARGET"] in ["all","garden-tiles"]+[j["id"] for j in jobs], "Unknown authored target"'
-      - name: Build authored stage review assets
-        if: inputs.mode == 'build_review'
-        run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || 'castle-grand-hall-v1' }}"
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }}
       - uses: actions/cache/save@v4
-        if: always() && (github.event_name == 'push' || inputs.mode == 'build_review')
+        if: always() && (github.event_name == 'push' || inputs.mode == 'build_review') && hashFiles('.stage-checkpoints/**') != ''
         with:
           path: .stage-checkpoints
-          key: stage-checkpoints-v3-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify generated review GLBs
+        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          jobs=json.loads(Path('assets/stage-source/jobs.json').read_text())
+          target="${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}"
+          for j in jobs:
+              if target!='all' and j['id']!=target: continue
+              p=Path('stage-output')/j['id']/'materials'/'material-review.glb'
+              if not p.is_file() or p.stat().st_size<20: raise RuntimeError(str(p))
+          PY
+      - name: Audit mobile asset budgets and stair dimensions
+        if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[castle-only]')) || (inputs.mode == 'build_review' && inputs.target == 'all')
+        run: python tools/stage-batch/quality_gate.py
       - name: Register review models
         if: success() && inputs.mode == 'build_review'
         run: python tools/stage-batch/register_models.py stage-output
+      - name: Assemble portable stage preview
+        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        run: |
+          mkdir -p stage-preview/stage-output
+          cp stage-asset-viewer.html stage-preview/
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          src=Path("stage-output")
+          dst=Path("stage-preview/stage-output")
+          models=json.loads((src/"review-catalog.json").read_text())["models"]
+          models=[m for m in models if m["url"].endswith("/materials/material-review.glb")]
+          for m in models:
+              p=dst/m["url"];p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/m["url"],p)
+              for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
+                  q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
+              m["name"]=Path(m["url"]).parts[0]
+          (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
+          print("Preview GLB bytes:",sum(p.stat().st_size for p in dst.rglob("*.glb")))
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success() && (github.event_name == 'push' || inputs.mode == 'build_review')
+        with:
+          name: stage-portable-preview
+          path: stage-preview/
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.full_audit == true || failure())
         with:
           name: stage-source-audit
           path: stage-output/
           if-no-files-found: error
+
+# Expanded fourteen-asset review ac83a14
+
+  publish-preview:
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    needs: inventory
+    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || inputs.mode == 'build_review' || inputs.mode == 'viewer_only')
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
+        with:
+          name: stage-portable-preview
+          path: /tmp/stage-preview
+      - name: Restore latest verified deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Use latest successful deployment across all workflows, not just game builds.
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          if [[ -z "$id" ]]; then echo "::error::No verified active Pages deployment run found"; exit 1; fi
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          if [ -d /tmp/stage-preview ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          old=Path("pages-dist/stage-output/review-catalog.json")
+          new=Path("/tmp/stage-preview/stage-output/review-catalog.json")
+          if old.exists() and new.exists():
+              a=json.loads(old.read_text());b=json.loads(new.read_text())
+              models={m.get("id") or m["url"]:m for m in a["models"]}
+              models.update({m.get("id") or m["url"]:m for m in b["models"]})
+              b["models"]=list(models.values())
+              new.write_text(json.dumps(b,ensure_ascii=False))
+          PY
+            cp -a /tmp/stage-preview/. pages-dist/
+          fi
+          # Recover missing stage models from retained successful stage releases.
+          for rid in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage-asset-batch.yml/runs?status=success&per_page=8" --jq '.workflow_runs[].id'); do
+            art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/artifacts" --jq '[.artifacts[] | select(.name=="stage-portable-preview" and (.expired|not))] | first | .name // ""')
+            [ -n "$art" ] || continue
+            tmp=$(mktemp -d)
+            if gh run download "$rid" -R "$GITHUB_REPOSITORY" -n "$art" -D "$tmp"; then
+              python - "$tmp" <<'PY'
+          import json,sys,shutil
+          from pathlib import Path
+          dst=Path("pages-dist/stage-output")
+          src=Path(sys.argv[1])/"stage-output"
+          cat=dst/"review-catalog.json"
+          if (src/"review-catalog.json").is_file() and cat.is_file():
+              a=json.loads(cat.read_text())
+              b=json.loads((src/"review-catalog.json").read_text())
+              known={m.get("id",m["url"]) for m in a["models"]}
+              for m in b["models"]:
+                  k=m.get("id",m["url"])
+                  p=src/m["url"]
+                  if k not in known and p.is_file():
+                      a["models"].append(m);known.add(k)
+              for p in src.rglob("*"):
+                  q=dst/p.relative_to(src)
+                  if p.is_file() and not q.exists():
+                      q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
+              cat.write_text(json.dumps(a,ensure_ascii=False))
+          PY
+            fi
+            rm -rf "$tmp"
+          done
+          # Never publish an archived viewer; use the current canonical main version.
+          gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=stage-asset-batch-v2" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
+          grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
+          grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
+          grep -q "setEntranceFeet" pages-dist/stage-asset-viewer.html
+          grep -q "lookWalk" pages-dist/stage-asset-viewer.html
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('pages-dist/stage-asset-viewer.html').read_text()
+          scripts=re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.S)
+          Path('/tmp/stage-viewer-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
+          PY
+          node --check /tmp/stage-viewer-check.mjs
+          test -s pages-dist/stage-output/review-catalog.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("pages-dist/stage-output")
+          models=json.loads((root/"review-catalog.json").read_text())["models"]
+          import struct
+          for m in models:
+              refs=[m["url"],*m.get("state_variants",{}).values(),*m.get("lod_variants",{}).values()]
+              for ref in refs:
+                  p=(root/ref).resolve()
+                  if not p.is_relative_to(root.resolve()) or not p.is_file():raise RuntimeError("Missing or invalid asset reference: "+ref)
+                  with p.open("rb") as f:
+                      header=f.read(12)
+                  if len(header)!=12 or struct.unpack("<4sII",header)!=(b"glTF",2,p.stat().st_size):raise RuntimeError("Invalid GLB: "+ref)
+          missing=[str(m.get("id",m.get("url"))) for m in models if not (root/m["url"]).is_file() or (root/m["url"]).stat().st_size<20]
+          if missing: raise RuntimeError("Refusing incomplete stage publication: "+", ".join(missing))
+          castles=[m for m in models if "castle-grand-hall-v1" in str(m.get("id",m.get("url","")))]
+          if not castles: raise RuntimeError("Current castle missing; refusing to replace live Pages")
+          for m in castles:
+              p=root/m["url"]
+              if not p.is_file() or p.stat().st_size<20: raise RuntimeError("Castle GLB missing: "+str(p))
+          PY
+      - name: Cache and validate recorded castle soundtrack
+        shell: bash
+        run: |
+          mkdir -p pages-dist/stage-output/audio
+          dest=pages-dist/stage-output/audio/alla-hornpipe.opus
+          if [ ! -s "$dest" ]; then
+            curl --fail --location --retry 3 --user-agent 'HaiGinRPG/1.0 (GitHub Actions; public domain soundtrack)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' -o "$dest.tmp"
+            test "$(head -c 4 "$dest.tmp")" = OggS
+            mv "$dest.tmp" "$dest"
+          fi
+          test "$(head -c 4 "$dest")" = OggS
+          printf '%s\n' 'Handel: Water Music, Alla hornpipe. Performance: United States Marine Band Chamber Orchestra.' 'Source: Wikimedia Commons, original file page; public-domain designation must be retained.' 'https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' > pages-dist/stage-output/audio/SOURCE.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-stage-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-stage-${{ github.run_attempt }}
+
+# Japanese stage catalog localization
+
+# Embedded procedural texture review
+
+# Candidate original material patch review
+
+# Dedicated material intake integration
+
+# Common geometry detail pass for all fourteen stage assets
+
+# AI enhanced material assignment review
+
+# Reject contaminated material crops and use physical scale UVs
+
+# Validate embedded material textures on every review export
+
+# Room furnishing assembly review
+
+# Multi-storey architecture review
+
+# Castle footprint scale correction
+
+# Upper floor commercial architecture review
+
+# Export stage combat surface metadata
+
+# Expanded mesh edge refinement and baked UV-ready geometry
+
+# Correct interior circulation and window openings
+
+# Castle tower height and material scale interior review
+
+# Interior and exterior fixture placement
+
+# V4 design source intake and material mapping
+
+# Bridge detail, terrain modules and interior cutaway
+
+# Elevated terrain, wind, human scale and roof view
+
+# Building variants, room partitions, dense grass and category viewer
+
+# Stair clearance, terrain attachment and furniture collision checks
+
+# Continuous stair handrails and two-level model selector
+
+# Fix category filtering and catalog refresh
+
+# Mobile viewport-first layout
+
+# Wider stair clearance and balanced interior lighting
+
+# Mobile texture payload and geometry optimization
+
+# Fix building unit initialization before room layout
+
+# Entry clearance, collision audit and animated door variants
+
+# Object lifecycle metadata and destruction preview animations
+
+# Room-specific interior design recipes
+
+# Authored architecture variants and room proportions
+
+# Queue all architecture design candidates
+
+# Independent castle structural prototype
+
+# Castle exterior and hall assemblies
+
+# Direct floor inspection controls
+
+# Castle detailed rooms and rooftop access
+
+# Castle stair opening guards and room fixtures
+
+# Retire old castles and add destructible rooftop guards
+
+# Castle roof material separation and exploration preview
+
+# Castle traversal and destruction preview refinement
+
+# Analog exploration and guard targeting correction
+
+# Castle lifecycle previews and geometry audit
+
+# Castle fire and smoke preview
+
+# Castle segmented rails and facade details
+
+# Fix visible fire ignition targets
+
+# Combined geometry performance fix, ignition and weathering
+
+# Ruin preview and exploration collision substeps
+
+# Stronger lifecycle visual states and cleanup
+
+# Lifecycle texture image switching
+
+# Daylight, sprite effects, guard collision and baked normal maps
+
+# Baked lifecycle GLBs, roughness maps and guard geometry corrections
+
+# Publish baked state variants and report payload size
+
+# Archival 4K lifecycle texture generation and model metrics
+
+# Deterministic structural damage groups and stair audit
+
+# Spatial collision index and continuous guard bay barriers
+
+# Consolidated quality audit and adaptive rendering
+
+# Fix stair audit schema compatibility and publish LOD variants
+
+# Consolidated castle mesh navigation and two-level LOD build
