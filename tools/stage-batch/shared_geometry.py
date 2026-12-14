@@ -33,3 +33,13 @@ def finish_architecture(objects):
         if len(ob.data.polygons)>2000:continue
         mod=ob.modifiers.new("Architectural edge finish","BEVEL");mod.width=.035;mod.segments=2;mod.limit_method="ANGLE"
         ob.modifiers.new("Architectural normals","WEIGHTED_NORMAL")
+
+
+def finish_furniture(objects):
+    for ob in objects:
+        if ob.type!="MESH":continue
+        if ob.name.startswith(("wood_table","wood_throne","wood_chair","wood_armchair","wood_drawer","wood_storage_chest","wood_royal_bed","wood_guest_bed","wood_bookcase","wood_wardrobe")):
+            mod=ob.modifiers.new("Furniture edge craftsmanship","BEVEL")
+            mod.width=.025;mod.segments=2;mod.limit_method="ANGLE"
+            norm=ob.modifiers.new("Furniture weighted normals","WEIGHTED_NORMAL")
+            ob["collision_shape"]="mesh"
