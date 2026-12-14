@@ -294,6 +294,59 @@ def preview_hair(head,cells,root,refs=None):
             if old is not None and old in parts:
                 parts.remove(old); old.hide_set(True); old.hide_render=True
         report["scalp_locks"]={"count":count,"placement_estimated":True,"method":"per-vertex scalp sampling"}
+    # Fixed-camera visual hull: use registered assembly masks, never resize to scalp height.
+    # Keep the hull as a guide and constrain existing locks to its measured envelope.
+    from regression import project, evaluate
+    registered=refs or {}
+    if len(registered)>=2:
+        from scipy.ndimage import distance_transform_edt
+        fields=[]
+        for name,view in registered.items():
+            mask=view["mask"]>0
+            if not mask.any(): continue
+            field=distance_transform_edt(~mask).astype(np.float32)
+            fields.append((np.asarray(view["projection"]),field))
+        before=evaluate([head]+parts,registered,out/"before_hull")
+        snapshots=[(o,np.array([tuple(v.co) for v in o.data.vertices])) for o in parts]
+        for ob,base in snapshots:
+            if ob.name.startswith(("hair_ribbon","hair_clasp")): continue
+            if ob.data.shape_keys: continue
+            xyz=base.copy()
+            matrix=np.asarray(ob.matrix_world)
+            for iteration in range(12):
+                world=xyz@matrix[:3,:3].T+matrix[:3,3]
+                delta=np.zeros_like(xyz); count=np.zeros(len(xyz))
+                for p,field in fields:
+                    uv=np.rint(world@p[:,:3].T+p[:,3]).astype(int)
+                    h,w=field.shape
+                    valid=(uv[:,0]>=0)&(uv[:,0]<w)&(uv[:,1]>=0)&(uv[:,1]<h)
+                    idx=np.flatnonzero(valid)
+                    x,y=uv[idx].T
+                    bad=field[y,x]>2
+                    idx,x,y=idx[bad],x[bad],y[bad]
+                    if not len(idx): continue
+                    gx=(field[y,np.minimum(x+1,w-1)]-field[y,np.maximum(x-1,0)])*.5
+                    gy=(field[np.minimum(y+1,h-1),x]-field[np.maximum(y-1,0),x])*.5
+                    shift=-np.column_stack((gx,gy))*np.minimum(field[y,x],12)[:,None]
+                    delta[idx]+=shift@np.linalg.pinv(p[:,:3]@matrix[:3,:3]).T
+                    count[idx]+=1
+                step=delta/np.maximum(count[:,None],1)
+                if not np.any(count): break
+                trial=xyz+step*.65
+                for i in np.flatnonzero(count):
+                    wp=matrix[:3,:3]@trial[i]+matrix[:3,3]
+                    hit,normal,_,_=tree.find_nearest(Vector(wp))
+                    if hit is not None and (Vector(wp)-hit).dot(normal)<.0005: trial[i]=xyz[i]
+                xyz=trial
+            ob.data.vertices.foreach_set("co",xyz.astype(np.float32).ravel()); ob.data.update()
+        bpy.context.view_layer.update()
+        after=evaluate([head]+parts,registered,out/"after_hull")
+        accepted=all(after[k]["iou"]>=before[k]["iou"] for k in before)
+        if not accepted:
+            for ob,base in snapshots:
+                ob.data.vertices.foreach_set("co",base.astype(np.float32).ravel()); ob.data.update()
+            bpy.context.view_layer.update()
+        report["fixed_camera_hull_constraint"]={"before":before,"after":after,"accepted":accepted,"views":list(registered),"complete_ten_views":len(registered)==10}
     report["attachment_fit"]=fit_attachment(parts,head,tree,lo,hi)
     from hair_registered_fit import fit
     report["registered_regression"]=fit(head,parts,refs or {},root)
