@@ -276,6 +276,17 @@ jobs:
           grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
           grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
           test -s pages-dist/stage-output/review-catalog.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("pages-dist/stage-output")
+          models=json.loads((root/"review-catalog.json").read_text())["models"]
+          castles=[m for m in models if "castle-grand-hall-v1" in str(m.get("id",m.get("url","")))]
+          if not castles: raise RuntimeError("Current castle missing; refusing to replace live Pages")
+          for m in castles:
+              p=root/m["url"]
+              if not p.is_file() or p.stat().st_size<20: raise RuntimeError("Castle GLB missing: "+str(p))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-stage
