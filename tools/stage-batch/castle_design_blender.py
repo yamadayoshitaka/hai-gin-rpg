@@ -35,10 +35,29 @@ for f in s["floors"]:
         cube("stone_facade_base",(xx,-.12,z+.18),(.95,1.05,.36),g)
         for dx in (-.24,.24):cube("stone_facade_pilaster_trim",(xx+dx,-.43,z+h/2),(.08,.09,max(.1,h-.85)),g)
         cube("stone_facade_cornice",(xx,-.15,z+h-.06),(1.12,1.12,.12),g)
+    # Ground-floor corner tower access: reserve openings through both perimeter walls.
+    def wall_segment(name,a,b,axis,fixed):
+        spans=[(a,b)]
+        if z==0:
+            limit=D if axis=="y" else W
+            for lo,hi in ((.5,2.25),(limit-2.25,limit-.5)):
+                spans=[p for u,v in spans for p in ((u,min(v,lo)),(max(u,hi),v)) if p[1]-p[0]>.001]
+        for u,v in spans:
+            c=(fixed,(u+v)/2,z+h/2) if axis=="y" else ((u+v)/2,fixed,z+h/2)
+            d=(.5,v-u,h) if axis=="y" else (v-u,.5,h)
+            cube(name,c,d,g)
+        if z==0:
+            limit=D if axis=="y" else W
+            for lo,hi in ((.5,2.25),(limit-2.25,limit-.5)):
+                u,v=max(a,lo),min(b,hi)
+                if v>u and h>2.5:
+                    c=(fixed,(u+v)/2,z+(h+2.5)/2) if axis=="y" else ((u+v)/2,fixed,z+(h+2.5)/2)
+                    d=(.5,v-u,h-2.5) if axis=="y" else (v-u,.5,h-2.5)
+                    cube("stone_corner_passage_lintel",c,d,g)
     for x in (.25,W-.25):
         edges=[0]+[v for yy in range(5,int(D)-3,5) for v in (yy-.65,yy+.65)]+[D]
         for i,(a,b) in enumerate(zip(edges,edges[1:])):
-            if i%2==0:cube("stone_outer_wall",(x,(a+b)/2,z+h/2),(.5,b-a,h),g)
+            if i%2==0:wall_segment("stone_outer_wall",a,b,"y",x)
             else:
                 cube("stone_window_sill",(x,(a+b)/2,z+.55),(.5,b-a,1.1),g)
                 cube("stone_window_lintel",(x,(a+b)/2,z+(h+3)/2),(.5,b-a,h-3),g)
@@ -46,11 +65,11 @@ for f in s["floors"]:
                 for zz in (z+1.15,z+2.95):cube("stone_window_frame",(x,(a+b)/2,zz),(.65,b-a+.18,.14),g)
     for i in range(math.ceil(W/3)):
         a=i*3;b=min(W,a+3)
-        cube("stone_north_wall",((a+b)/2,D-.25,z+h/2),(b-a,.5,h),g)
+        wall_segment("stone_north_wall",a,b,"x",D-.25)
     for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,19),(21,W)) if z in (5,14,22) else ((0,W),):
         for i in range(math.ceil((b-a)/3)):
             aa=a+i*3;bb=min(b,aa+3)
-            cube("stone_south_wall",((aa+bb)/2,.25,z+h/2),(bb-aa,.5,h),g)
+            wall_segment("stone_south_wall",aa,bb,"x",.25)
     if z in (5,14,22):
         cube("stone_balcony_lintel",(20,.25,z+(h+2.5)/2),(2,.5,h-2.5),g)
     if z==0:cube("stone_gate_lintel",(W/2,.25,4.5),(5,.5,1),g)
@@ -130,7 +149,7 @@ for x in (0,W):
             inward=math.atan2(D/2-y,W/2-x)
             delta=abs(math.atan2(math.sin(a-inward),math.cos(a-inward)))
             for base,height in [(f["z"],4 if f["z"]==roof_z else f["height"]) for f in s["floors"] if f["z"]>=0]:
-                opening=delta<.36 and base<roof_z
+                opening=delta<(.65 if base==0 else .36) and base<roof_z
                 low=base+(2.5 if opening else 0)
                 top=base+height
                 o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
