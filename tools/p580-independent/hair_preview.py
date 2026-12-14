@@ -347,6 +347,65 @@ def preview_hair(head,cells,root,refs=None):
                 ob.data.vertices.foreach_set("co",base.astype(np.float32).ravel()); ob.data.update()
             bpy.context.view_layer.update()
         report["fixed_camera_hull_constraint"]={"before":before,"after":after,"accepted":accepted,"views":list(registered),"complete_ten_views":len(registered)==10}
+    # Carve a bounded stock using fixed assembly cameras. Retain only missing
+    # exterior volume, never replace the scalp with an opaque full-head shell.
+    if len(registered)>=3:
+        from skimage.measure import marching_cubes
+        from scipy.ndimage import binary_dilation, label
+        resolution=160
+        lower=lo-span*.25; upper=hi+span*.35
+        spacing=(upper-lower)/(resolution-1)
+        axes=[np.linspace(lower[i],upper[i],resolution) for i in range(3)]
+        grid=np.stack(np.meshgrid(*axes,indexing="ij"),axis=-1)
+        flat=grid.reshape(-1,3)
+        keep=np.ones(len(flat),dtype=bool)
+        for view in registered.values():
+            p=np.asarray(view["projection"]); mask=view["mask"]>0
+            for start in range(0,len(flat),200000):
+                end=min(start+200000,len(flat))
+                uv=np.rint(flat[start:end]@p[:,:3].T+p[:,3]).astype(int)
+                x,y=uv.T; h,w=mask.shape
+                valid=(x>=0)&(x<w)&(y>=0)&(y<h)
+                inside=np.zeros(len(x),bool); inside[valid]=mask[y[valid],x[valid]]
+                keep[start:end]&=inside
+        # Limit additions to rays where the existing assembly misses the source.
+        missing_support=np.zeros(len(flat),np.uint8)
+        for view in registered.values():
+            p=np.asarray(view["projection"]); mask=view["mask"]>0
+            actual=project([head]+parts,p,mask.shape)>0
+            missing=mask&~actual
+            for start in range(0,len(flat),200000):
+                end=min(start+200000,len(flat))
+                uv=np.rint(flat[start:end]@p[:,:3].T+p[:,3]).astype(int)
+                x,y=uv.T; h,w=mask.shape
+                valid=(x>=0)&(x<w)&(y>=0)&(y<h)
+                votes=np.zeros(len(x),np.uint8); votes[valid]=missing[y[valid],x[valid]]
+                missing_support[start:end]+=votes
+        candidate=np.flatnonzero(keep&(missing_support>=2)&(flat[:,2]>lo[2]+span[2]*.25))
+        volume=np.zeros(len(flat),bool)
+        for i in candidate:
+            hit,normal,_,_=tree.find_nearest(Vector(flat[i]))
+            if hit is not None and (Vector(flat[i])-hit).dot(normal)>.001:
+                volume[i]=True
+        volume=volume.reshape((resolution,)*3)
+        volume=binary_dilation(volume,iterations=1)&keep.reshape(volume.shape)
+        labels,n=label(volume)
+        counts=np.bincount(labels.ravel()); additions=[]
+        baseline=evaluate([head]+parts,registered,out/"before_stock")
+        for k in np.argsort(counts[1:])[::-1][:12]+1:
+            if counts[k]<32: continue
+            v,f,_,_=marching_cubes(np.pad(labels==k,1).astype(np.float32),.5,spacing=tuple(spacing))
+            v+=lower-spacing
+            mesh=bpy.data.meshes.new("hair_stock_%d"%k); mesh.from_pydata(v.tolist(),[],f.tolist()); mesh.update()
+            ob=bpy.data.objects.new(mesh.name,mesh); bpy.context.collection.objects.link(ob)
+            if rear is not None and rear.data.materials: mesh.materials.append(rear.data.materials[0])
+            for poly in mesh.polygons: poly.use_smooth=True
+            bpy.context.view_layer.update()
+            trial=evaluate([head]+parts+[ob],registered)
+            if all(trial[d]["iou"]>=baseline[d]["iou"] for d in baseline) and any(trial[d]["iou"]>baseline[d]["iou"] for d in baseline):
+                parts.append(ob); additions.append(ob.name); baseline=trial
+            else: bpy.data.objects.remove(ob,do_unlink=True)
+        report["stock_recovery"]={"resolution":resolution,"added":additions,"views":list(registered),"scores":evaluate([head]+parts,registered,out/"after_stock"),"semantic_verified":False}
     report["attachment_fit"]=fit_attachment(parts,head,tree,lo,hi)
     from hair_registered_fit import fit
     report["registered_regression"]=fit(head,parts,refs or {},root)
