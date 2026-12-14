@@ -557,7 +557,32 @@ def lion_statue(x,y,g):
     for i in range(12):
         a=i*math.tau/12
         sculpt_ellipsoid("stone_lion_mane_lock",(x+.37*math.cos(a),y-.32,1.88+.42*math.sin(a)),(.13,.22,.18),g,group)
-    beam("stone_lion_tail",(x+.25,y+.6,1.05),(x+.48,y+.28,.8),.09,g)
+    for side in (-1,1):
+        sculpt_ellipsoid("stone_lion_brow",(x+side*.14,y-.79,2.095),(.10,.055,.045),g,group)
+        sculpt_ellipsoid("stone_lion_cheek",(x+side*.12,y-.81,1.87),(.13,.12,.10),g,group)
+        for j in range(3):
+            sculpt_ellipsoid("stone_lion_toe",(x+side*.22+(j-1)*.075,y-.70,.78),(.048,.09,.055),g,group)
+    for j in range(5):
+        a=j*.42
+        sculpt_ellipsoid("stone_lion_tail",(x+.28+.20*math.sin(a),y+.60-.12*j,1.03-.045*j),(.075,.11,.075),g,group)
+    sculpt_ellipsoid("stone_lion_tail_tuft",(x+.46,y+.08,.83),(.12,.14,.11),g,group)
+    # Fuse intersecting carved forms into a single continuous stone surface.
+    parts=[o for o in g.children if o.type=="MESH" and o.get("damage_group")==group]
+    if parts:
+        bpy.ops.object.select_all(action="DESELECT")
+        for ob in parts:ob.select_set(True)
+        bpy.context.view_layer.objects.active=parts[0]
+        bpy.ops.object.join()
+        ob=bpy.context.object
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        rem=ob.modifiers.new("Continuous carved stone","REMESH");rem.mode="VOXEL";rem.voxel_size=.022
+        bpy.ops.object.modifier_apply(modifier=rem.name)
+        smooth=ob.modifiers.new("Stone surface finish","SMOOTH");smooth.factor=.65;smooth.iterations=3
+        bpy.ops.object.modifier_apply(modifier=smooth.name)
+        dec=ob.modifiers.new("Mobile sculpture budget","DECIMATE");dec.ratio=.55
+        bpy.ops.object.modifier_apply(modifier=dec.name)
+        ob.name="stone_lion_sculpture";ob["damage_group"]=group
+        for p in ob.data.polygons:p.use_smooth=True
 # Entrance garden and carved facade details.
 for xx in (8,16,32,40):
     cube("stone_garden_planter",(xx,-4,.3),(3,2,.6),groups[0])
