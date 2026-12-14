@@ -11,7 +11,7 @@ on:
         default: all
       mode:
         type: choice
-        options: [inventory, validate, prepare, reconstruct, export, build_review]
+        options: [inventory, validate, prepare, reconstruct, export, build_review, viewer_only]
         default: build_review
 permissions:
   contents: read
@@ -24,6 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inventory:
+    if: inputs.mode != 'viewer_only'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -241,13 +242,14 @@ jobs:
       group: pages
       cancel-in-progress: false
     needs: inventory
-    if: github.event_name == 'push' || inputs.mode == 'build_review'
+    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only') && (github.event_name == 'push' || inputs.mode == 'build_review' || inputs.mode == 'viewer_only')
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/download-artifact@v4
+        if: inputs.mode != 'viewer_only'
         with:
           name: stage-portable-preview
           path: /tmp/stage-preview
@@ -270,11 +272,19 @@ jobs:
           mkdir pages-dist
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
           test -s pages-dist/index.html
-          cp -a /tmp/stage-preview/. pages-dist/
+          if [ -d /tmp/stage-preview ]; then cp -a /tmp/stage-preview/. pages-dist/; fi
           # Never publish an archived viewer; use the current canonical main version.
           gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=main" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
           grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
           grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('pages-dist/stage-asset-viewer.html').read_text()
+          scripts=re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.S)
+          Path('/tmp/stage-viewer-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
+          PY
+          node --check /tmp/stage-viewer-check.mjs
           test -s pages-dist/stage-output/review-catalog.json
           python - <<'PY'
           import json
