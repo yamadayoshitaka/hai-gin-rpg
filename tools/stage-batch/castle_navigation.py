@@ -84,6 +84,6 @@ for z in stops:
     matching=[o for o in gates if o.get("lift_stop")==z]
     lift_rows.append({"floor":z,"gate_count":len(matching),"pass":lift is not None and len(matching)==1})
 out.mkdir(parents=True,exist_ok=True)
-passed=all(r["pass"] for r in rooms+lift_rows) and all(r["sampled_centerline_pass"] for r in rows)
+passed=all(r["pass"] for r in rooms+lift_rows+doorways) and all(r["sampled_centerline_pass"] for r in rows)
 (out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"doorway_clearance":doorways,"doorway_clearance_pass":all(r["pass"] for r in doorways),"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
