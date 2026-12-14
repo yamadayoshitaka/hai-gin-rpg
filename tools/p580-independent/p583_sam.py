@@ -37,6 +37,8 @@ for c in json.loads((source/"registration_review.json").read_text())["cells"]:
     with torch.inference_mode():
         predictor.set_image(small)
         masks,scores,_=predictor.predict(point_coords=np.array(points),point_labels=np.array(labels),box=box,multimask_output=True)
+    masks=np.asarray(masks)>0.5
+    m=np.asarray(m,dtype=bool)
     def rank(a):
         return float((a&m).sum()/max(1,(a|m).sum()))
     i=max(range(len(masks)),key=lambda j:rank(masks[j]))
