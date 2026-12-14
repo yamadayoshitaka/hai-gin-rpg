@@ -43,6 +43,13 @@ elif kind=="bridge":
         for i in range(d):
             y=(i+.5)*u
             block("stone_bridge_arch_rim",(x,y,-.35-.65*abs(math.cos(math.pi*(i+.5)/3))),(.45,u,.45))
+elif kind=="garden_tile":
+    material=s["material"]
+    if material not in ("grass","soil","stone","gravel","water"):raise ValueError("invalid garden material")
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(w*u/2,d*u/2,-.04))
+    o=bpy.context.object;o.name=material+"_garden_tile";o.dimensions=(w*u,d*u,.08)
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    o["map_tile"]=True;o["tile_width"]=w*u;o["tile_depth"]=d*u;o["tile_material"]=material
 elif kind=="tile":
     pattern=s["pattern"]
     gv=[];gf=[];tips=[]
