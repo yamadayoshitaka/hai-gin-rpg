@@ -83,7 +83,9 @@ def main():
                 h,w = arr.shape[:2]
                 scale = 4096/max(h,w)
                 arr = cv2.resize(arr,(round(w*scale),round(h*scale)),interpolation=cv2.INTER_LANCZOS4)
-                Image.fromarray(arr).save(cached)
+                temporary=cached.with_suffix(".tmp")
+                Image.fromarray(arr).save(temporary,format="PNG")
+                temporary.replace(cached)
             target = args.out / ("%02d_source.png" % i)
             import shutil
             shutil.copyfile(cached,target)
@@ -144,7 +146,26 @@ def main():
         bounds = measured_bounds(views)
         audit["head_bounds"] = bounds
         audit["stage"] = "head_reconstruction"
-        head,_,report = reconstruct_head(cells,args.out/"head",bounds)
+        checkpoint=args.out.parent/"p581-head-cache"
+        checkpoint.mkdir(parents=True,exist_ok=True)
+        digest=hashlib.sha256()
+        for file in sorted(Path(__file__).resolve().parent.glob("*.py")):
+            digest.update(file.name.encode()); digest.update(file.read_bytes())
+        digest.update(manifest_path.read_bytes())
+        digest.update(model_hash.encode())
+        digest.update(bpy.app.version_string.encode())
+        for c in cells: digest.update(c["sha256"].encode())
+        key=digest.hexdigest()
+        head_meta=checkpoint/(key+".head.json")
+        if head_meta.is_file():
+            report=json.loads(head_meta.read_text())
+            audit["head_checkpoint_hit"]=True
+        else:
+            head,_,report = reconstruct_head(cells,args.out/"head",bounds)
+            tmp=head_meta.with_suffix(".tmp")
+            tmp.write_text(json.dumps(report))
+            tmp.replace(head_meta)
+            audit["head_checkpoint_hit"]=False
         audit["head_regression"] = report
         audit["stage"] = "head_candidate_complete"
         from source_mapping import map_inputs
@@ -158,16 +179,6 @@ def main():
         bpy.ops.object.delete(use_global=False)
         audit["stage"] = "assembly"
         allowed = [tuple(p) for p in manifest.get("allowed_contacts",[])]
-        checkpoint=args.out.parent/"p581-head-cache"
-        checkpoint.mkdir(parents=True,exist_ok=True)
-        digest=hashlib.sha256()
-        for file in sorted(Path(__file__).resolve().parent.glob("*.py")):
-            digest.update(file.name.encode()); digest.update(file.read_bytes())
-        digest.update(manifest_path.read_bytes())
-        digest.update(model_hash.encode())
-        digest.update(bpy.app.version_string.encode())
-        for c in cells: digest.update(c["sha256"].encode())
-        key=digest.hexdigest()
         blend=checkpoint/(key+".blend")
         meta=checkpoint/(key+".json")
         if blend.is_file() and meta.is_file():
