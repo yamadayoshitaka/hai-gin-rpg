@@ -7,23 +7,30 @@ import mediapipe as mp
 def run(head, components, cells, root, front):
     root=Path(root)
     report={"releaseApproved":False,"stages":{}}
-    for c in cells:
-        if c["group"]!="hair": continue
-        target=root/"mask_review"/c["id"]; target.mkdir(parents=True,exist_ok=True)
+    from hair_checkpoint import restore,save
+    cached=restore(cells,root,head,components)
+    if cached is not None:
+        head,components,report=cached
+        report["hair_checkpoint"]="restored"
+    else:
+        for c in cells:
+            if c["group"]!="hair": continue
+            target=root/"mask_review"/c["id"]; target.mkdir(parents=True,exist_ok=True)
+            try:
+                process(cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB),target)
+            except ValueError as e:
+                report["stages"][c["id"]]=str(e)
+        from hair_measurement_review import measure
+        measurement=measure(cells,root)
+        report['hair_measurement']={'records':len(measurement['records']),'semantic_registration_verified':False}
+        from hair_preview import preview_hair
         try:
-            process(cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB),target)
+            from hair_registered_fit import register
+            refs=register(cells,root,front)
+            report["hair"]=preview_hair(head,cells,root,refs)
         except ValueError as e:
-            report["stages"][c["id"]]=str(e)
-    from hair_measurement_review import measure
-    measurement=measure(cells,root)
-    report['hair_measurement']={'records':len(measurement['records']),'semantic_registration_verified':False}
-    from hair_preview import preview_hair
-    try:
-        from hair_registered_fit import register
-        refs=register(cells,root,front)
-        report["hair"]=preview_hair(head,cells,root,refs)
-    except ValueError as e:
-        report["hair"]={"status":"blocked","reason":str(e)}
+            report["hair"]={"status":"blocked","reason":str(e)}
+        save(cells,root,head,components,report)
     # Source expression displacement in the frontal plane, normalized by stable nose/eye anchors.
     aliases={"joy":"joy","anger":"anger","sad":"sadness","surprise":"surprise","blink":"blink","eyes_closed":"blink","lips_closed":"closed"}
     aliases.update({"viseme_"+v.upper():v for v in "aiueo"})
