@@ -321,6 +321,16 @@ for f in s["floors"]:
                     o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
                 occupied.append(b);found=True;break
             if not found:
+                # Retry on a finer grid, preserving the complete furniture assembly.
+                for dx,dy in sorted(((i*.2,j*.2) for i in range(-int(w*5),int(w*5)+1) for j in range(-int(d*5),int(d*5)+1)),key=lambda p:p[0]**2+p[1]**2):
+                    b=(a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy)
+                    if b[0]<x+.25 or b[1]<y+.25 or b[2]>x+w-.25 or b[3]>y+d-.25:continue
+                    if overlap(b,reserved) or any(overlap(b,q) for q in occupied):continue
+                    if any(t["from"]==z and overlap(b,(t["rect"][0]-.4,t["rect"][1]-.4,t["rect"][0]+t["rect"][2]+.4,t["rect"][1]+t["rect"][3]+.4)) for t in s["stairs"]):continue
+                    for o in group:
+                        o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
+                    occupied.append(b);found=True;break
+            if not found:
                 for o in group:o["placement_unresolved"]=True
         # Record assembly placement outcomes for downstream regression checks.
         marker["placement_unresolved_count"]=sum(1 for o in parts if o.get("placement_unresolved"))
