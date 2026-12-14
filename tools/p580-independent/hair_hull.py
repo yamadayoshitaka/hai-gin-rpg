@@ -14,15 +14,16 @@ def generate(head,cells,root,out):
         m=cv2.imread(str(root/"mask_review"/c["id"]/"mask.png"),0)
         rgb=cv2.imread(c["processed_file"])
         if m is None or rgb is None or not m.any(): continue
-        a=next((x for x in cells if x["group"]=="assy" and x.get("direction")==d and x.get("geometry_reference")),None)
-        if a is None: continue
-        am=cv2.imread(str(root/"mask_review"/a["id"]/"mask.png"),0)
-        if am is None or not am.any(): continue
-        # Require matching image framing rather than stretching hair to head height.
-        if m.shape!=am.shape: continue
-        p=np.asarray(cameras[d]["projection"],float)
+        # Assembly masks are not produced at this stage. Use the calibrated
+        # bald camera image dimensions and preserve the isolated image aspect.
+        camera=cameras[d]
+        p=np.asarray(camera["projection"],float).copy()
+        h,w=m.shape
+        ch,cw=camera["shape"]
+        if abs((w/h)/(cw/ch)-1)>.02: continue
+        p[0]*=w/cw; p[1]*=h/ch
         refs[d]=(p,m>0,rgb)
-    if len(refs)<6: return {"status":"blocked_insufficient_views","views":list(refs)}
+    if len(refs)<6: return {"status":"blocked_insufficient_views","views":list(refs),"available_cameras":list(cameras),"hair_directions":[c.get("direction") for c in cells if c["group"]=="hair"]}
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(0); hi=pts.max(0); span=hi-lo
     lower=lo-span*.3; upper=hi+span*.3
