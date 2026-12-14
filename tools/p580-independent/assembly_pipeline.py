@@ -60,6 +60,7 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
         audit["stage"]="hair"
         movable={}
         audit["hair"]={}
+        audit["hair_regression"]={}
         if not bundles:
             raise ValueError("No measured hair bundles")
         for name,spec in bundles.items():
@@ -69,12 +70,15 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
             objects[name]=obj
             movable[name]=report["movable_indices"]
             audit["hair"][name]=report
+            audit["hair_regression"][name]=source_regress(obj,spec["views"],out/"hair_regression"/name,protected=tuple(report["fixed_roots"]))
         audit["stage"]="assembly"
         audit["assembly"]=assemble(objects,list(bundles),movable,allowed_pairs)
         audit["intersection_gate"]=audit["assembly"]["intersection_gate"]
         names=[n for n in measurements if n not in ("head","neck")]
         audit["parts_after_assembly"]=part_quality(objects,measurements,out/"parts_after",names)
         audit["face_parts_gate"]=audit["neck_gate"] and passes_parts(audit["parts_before_assembly"]) and passes_parts(audit["parts_after_assembly"])
+        audit["hair_after_assembly"]={name:evaluate([objects[name]],{str(i):v for i,v in enumerate(spec["views"])},out/"hair_after"/name) for name,spec in bundles.items()}
+        audit["hair_parts_gate"]=passes_parts(audit["hair_after_assembly"])
         audit["stage"]="texture"
         audit["texture"]={}
         for name,obj in objects.items():
