@@ -53,9 +53,23 @@ for g,vs in views.items():
         p,d=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
         p[0]*=w/rw;p[1]*=h/rh
         if g=="hair" and n in angles:
-            assy=views["assy"][n]
-            ax0,ay0,ax1,ay1=assy["bbox"]
-            ah,aw=assy["mask"].shape
+            candidates=sorted((angles[k],k) for k in views["assy"] if k in angles)
+            if not candidates: raise ValueError("No horizontal Assy references")
+            a=angles[n]
+            if n in views["assy"]:
+                pair=[(n,1.)]
+            else:
+                j=next((i for i,(b,k) in enumerate(candidates) if b>a),0)
+                b,k2=candidates[j];q,k1=candidates[j-1]
+                t=((a-q)%360)/max(1,(b-q)%360)
+                pair=[(k1,1-t),(k2,t)]
+            bounds=np.zeros(4)
+            for k,weight in pair:
+                av=views["assy"][k];ah,aw=av["mask"].shape
+                bounds+=weight*np.array(av["bbox"])/np.array([aw,ah,aw,ah])
+            ah,aw=h,w
+            ax0,ay0,ax1,ay1=bounds*np.array([aw,ah,aw,ah])
+            v["assy_calibration_sources"]=pair
             hx0,hy0,hx1,hy1=v["bbox"]
             # Match crown and horizontal extent to the assembled image, not an arbitrary world height.
             ap,_=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
@@ -65,7 +79,7 @@ for g,vs in views.items():
             p[0,3]=hx0+(ap[0,3]-ax0)*ratio
             p[1,3]=hy0+(ap[1,3]-ay0)*ratio
         v.update(projection=p,direction=d)
-checkpoint("calibration",{g:{n:v["projection"].tolist() for n,v in vs.items()} for g,vs in views.items()})
+checkpoint("calibration",{g:{n:{"projection":v["projection"].tolist(),"assy_sources":v.get("assy_calibration_sources",[])} for n,v in vs.items()} for g,vs in views.items()})
 def volume(vs,min_fraction=1.,horizontal_only=False):
     axis=np.linspace(-.20,.20,256)
     selected=[v for v in vs.values() if not horizontal_only or v["name"] in angles]
