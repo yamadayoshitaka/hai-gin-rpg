@@ -4,13 +4,13 @@ from pathlib import Path
 from mathutils.bvhtree import BVHTree
 
 def inspect(head,parts,root):
-    scene=bpy.context.scene; original=scene.frame_current
+    scene=bpy.context.scene; original=(scene.frame_current,scene.frame_subframe)
     parts=list(parts)
-    frames=range(scene.frame_start,scene.frame_end+1); records=[]
+    frames=[i/4 for i in range(scene.frame_start*4,scene.frame_end*4+1)]; records=[]
     if not parts: raise ValueError('No hair parts for animated collision audit')
     try:
         for frame in frames:
-            scene.frame_set(frame)
+            scene.frame_set(int(frame),subframe=frame-int(frame))
             deps=bpy.context.evaluated_depsgraph_get()
             tree=BVHTree.FromObject(head,deps)
             for obj in parts:
@@ -26,8 +26,8 @@ def inspect(head,parts,root):
                         if depth>.0005: count+=1; worst=max(worst,depth)
                     records.append({"frame":frame,"part":obj.name,"penetrating_vertices":count,"max_depth":worst,"vertices":len(mesh.vertices)})
                 finally: ev.to_mesh_clear()
-    finally: scene.frame_set(original)
-    result={"frames":list(frames),"records":records,"sampled_pass":bool(records) and not any(r["penetrating_vertices"] for r in records),"all_integer_frames_checked":True,"continuous_collision_verified":False}
-    out=Path(root)/"hair_measurement"; out.mkdir(exist_ok=True)
+    finally: scene.frame_set(original[0],subframe=original[1])
+    result={"frames":list(frames),"records":records,"sampled_pass":bool(records) and not any(r["penetrating_vertices"] for r in records),"all_integer_frames_checked":True,"subframe_step":0.25,"continuous_collision_verified":False}
+    out=Path(root)/"hair_measurement"; out.mkdir(parents=True,exist_ok=True)
     (out/"animated_collision.json").write_text(json.dumps(result,indent=2))
     return result
