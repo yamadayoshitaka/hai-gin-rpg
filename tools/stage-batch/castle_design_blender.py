@@ -355,6 +355,11 @@ for side in ():
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
 # Room lighting fixtures, with bounded light intensity.
 def mount_lantern(wall,yy,z,gg):
+    fixture=bpy.data.objects.new("castle_lantern_fixture",None)
+    bpy.context.collection.objects.link(fixture)
+    fixture.parent=gg
+    fixture["damage_group"]=fixture.name
+    gg=fixture
     xx=wall-.34
     cube("metal_lantern_wall_plate",(wall,yy,z+2.2),(.12,.26,.46),gg)
     cube("metal_lantern_bracket",(wall-.19,yy,z+1.96),(.42,.12,.14),gg)
@@ -377,6 +382,10 @@ def mount_lantern(wall,yy,z,gg):
     cube("metal_lantern_finial",(xx,yy,z+2.57),(.09,.09,.12),gg)
     lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=24;lamp.color=(1,.72,.44);lamp.shadow_soft_size=.28
     ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
+    ob["fixture_group"]=fixture.name
+    for part in fixture.children:
+        part["damage_group"]=fixture.name
+        part["fixture_group"]=fixture.name
 
 for f in s["floors"]:
     z=f["z"]
