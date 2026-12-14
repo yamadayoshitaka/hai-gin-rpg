@@ -270,6 +270,21 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
+        # Role-specific furniture variants, included in the placement pass.
+        if role in ("royal","guest","office","study","library"):
+            cx=x+2;yy=y+d-2
+            cube("wood_armchair_seat",(cx,yy,z+.48),(.8,.8,.16),g0)
+            cube("fabric_armchair_cushion",(cx,yy,z+.59),(.72,.72,.12),g0)
+            cube("wood_armchair_back",(cx,yy+.35,z+.96),(.8,.12,1.12),g0)
+            for dx in (-.32,.32):
+                cube("wood_armchair_arm",(cx+dx,yy,z+.8),(.12,.8,.14),g0)
+                for dy in (-.32,.32):cube("wood_armchair_leg",(cx+dx,yy+dy,z+.2),(.12,.12,.4),g0)
+        if role in ("office","study","dressing"):
+            cx=x+2;yy=y+2
+            cube("wood_drawer_cabinet",(cx,yy,z+.65),(1.1,.65,1.3),g0)
+            for k in range(3):
+                cube("wood_drawer_front",(cx,yy-.35,z+.25+k*.4),(1.04,.08,.34),g0)
+                cube("metal_drawer_handle",(cx,yy-.41,z+.25+k*.4),(.24,.08,.08),g0)
         # Connected furniture components are moved as assemblies, not individual parts.
         parts=[o for o in g0.children if o not in before and o.type=="MESH"]
         from mathutils import Vector
