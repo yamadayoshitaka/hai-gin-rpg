@@ -90,6 +90,47 @@ def generate(head,cells,root,out):
     field=gaussian_filter(np.pad(volume,1).astype(np.float32),1.15)
     if field.max()<=.5: return {"status":"blocked_thin_hull"}
     v,f,_,_=marching_cubes(field,.5,spacing=tuple(spacing)); v+=lower-spacing
+    # Fit the hair stock against fixed source cameras before cavity cutting.
+    # Optimize independent world-axis dimensions and translation, never the head.
+    from scipy.optimize import minimize
+    center=(lo+hi)/2
+    samples=[]
+    for name,(p,m,rgb) in refs.items():
+        h,w=m.shape
+        ratio=min(1.,512/max(h,w))
+        small=cv2.resize(m.astype(np.uint8),(round(w*ratio),round(h*ratio)),interpolation=cv2.INTER_NEAREST)
+        samples.append((name,p*ratio,small>0))
+    def transform(q):
+        return (v-center)*np.asarray(q[:3])+center+span*np.asarray(q[3:])
+    # Use projected occupied surface points with filled triangle silhouettes.
+    # Downsample only the optimization raster; final audit remains native resolution.
+    def score(q):
+        points=transform(q)
+        results=[]
+        for name,p,mask in samples:
+            uv=np.rint(points@p[:,:3].T+p[:,3]).astype(np.int32)
+            pred=np.zeros(mask.shape,np.uint8)
+            for tri in f:
+                cv2.fillConvexPoly(pred,uv[tri],1)
+            pred=pred>0
+            results.append(float((pred&mask).sum()/max(1,(pred|mask).sum())))
+        return results
+    initial=np.array([1.,1.,1.,0.,0.,0.])
+    baseline=score(initial)
+    # Bounded coordinate search, accepting only improved aggregate overlap.
+    best_q=initial.copy(); best_scores=baseline
+    history=[]
+    for step in (.12,.06,.03,.015):
+        for axis in range(6):
+            for sign in (-1,1):
+                trial=best_q.copy(); trial[axis]+=sign*step
+                if not (.65<=trial[axis]<=1.15 if axis<3 else abs(trial[axis])<=.15): continue
+                result=score(trial)
+                if np.mean(result)>np.mean(best_scores)+.0001 and min(result)>=min(baseline)-.01:
+                    best_q=trial; best_scores=result
+        history.append({"step":step,"parameters":best_q.tolist(),"mean_iou":float(np.mean(best_scores))})
+    v=transform(best_q)
+    (out/"hair_dimension_regression.json").write_text(json.dumps({"views":[x[0] for x in samples],"before":baseline,"after":best_scores,"scale_xyz":best_q[:3].tolist(),"translation_head_fraction":best_q[3:].tolist(),"history":history,"registration_verified":False,"target":.95},indent=2))
     mesh=bpy.data.meshes.new("hair_hull_diagnostic"); mesh.from_pydata(v.tolist(),[],f.tolist()); mesh.update()
     ob=bpy.data.objects.new(mesh.name,mesh); bpy.context.collection.objects.link(ob)
     # Normal-weighted source colors, stored as a glTF-compatible color attribute.
