@@ -99,6 +99,7 @@ for tx in (23.4,24.6):
 cube("metal_throne_crown_trim",(24,27.5,2.88),(1.4,.27,.08),g)
 for tx in (23.3,24.7):
     cube("metal_throne_arm_cap",(tx,27,1.47),(.24,1.22,.045),g)
+    cube("wood_throne_arm_support",(tx,26.55,1.25),(.16,.16,.34),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 # Castle-specific exterior and hall assemblies.
 def cylinder(name,c,r,depth,g,vertices=24):
@@ -726,8 +727,8 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
     mat=ob.name.split("_")[0]
-    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30}.get(mat,100)
-    ob["combustible"]=mat in ("wood","fabric","wax")
+    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30,"brocade":35,"foliage":15,"grass":10}.get(mat,100)
+    ob["combustible"]=mat in ("wood","fabric","wax","brocade","foliage","grass")
     ob["collision_shape"]="mesh"
     if ob.get("interactive_door"):ob["dynamicCollision"]=True
     if any(k in ob.name for k in ("guard","baluster","handrail","atrium_rail","merlon")):
