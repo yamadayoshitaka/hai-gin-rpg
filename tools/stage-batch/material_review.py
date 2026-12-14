@@ -68,14 +68,24 @@ def texture(key,color):
         grain*=.55
         grain+=.055*np.sin(x*83+2*np.sin(y*37))+.045*np.sin(y*121+x*31)
         grain+=.07*np.exp(-np.abs(np.sin(x*math.tau*7))*24)
-    elif key in ("linen","fabric"): grain+=.065*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
+    elif key in ("linen","fabric"):
+        grain+=.055*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
+        grain+=.025*(np.cos(x*math.tau*128)+np.cos(y*math.tau*128))
+        grain+=.035*np.sin(math.tau*(x*4+y*2))*np.cos(math.tau*y*3)
     elif key in ("copper","iron","metal"):
-        grain+=.045*np.sin(y*math.tau*96)+.22*(np.abs(np.sin(x*290+y*17))<.035)
+        grain*=.55
+        grain+=.035*np.sin(y*math.tau*96)
+        grain+=.055*np.sin(math.tau*(x*3+y*2))*np.cos(math.tau*y*4)
+        grain-=.075*(np.abs(np.sin(x*290+y*17))<.025)
     elif key=="leather":grain+=.10*np.sin(x*210+np.sin(y*180))*np.sin(y*230)
     elif key=="paper":grain+=.08*np.sin(x*450+y*23)+.04*np.sin(y*310)
     elif key=="painting":grain+=.18*np.sin(x*12+y*8)*np.cos(y*15)
     elif key=="ceramic": grain*=.18
-    elif key in ("flower_red","flower_gold"): grain*=.22;grain+=.045*np.sin(x*45+2*np.sin(y*9))
+    elif key in ("flower_red","flower_gold"):
+        grain*=.22
+        grain+=.035*np.sin(math.tau*(x*7+.15*np.sin(y*math.tau)))
+        grain+=.06*np.cos(y*math.tau)
+        grain+=.025*np.sin(math.tau*x*31)*np.cos(math.tau*y*2)
     else: grain+=.025*np.sin(y*400)
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
