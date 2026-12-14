@@ -70,7 +70,7 @@ def export(objects,out,audit):
         audit["optimization"]=optimize(objects)
         reviews(objects,out/"review")
         bpy.ops.wm.save_as_mainfile(filepath=str((out/"candidate.blend").resolve()))
-        required=("source_gate","silhouette_gate","intersection_gate","motion_gate","texture_gate","local_shape_gate","face_parts_gate")
+        required=("source_gate","silhouette_gate","intersection_gate","motion_gate","texture_gate","local_shape_gate","face_parts_gate","hair_parts_gate")
         if not all(audit.get(k) is True for k in required):
             raise RuntimeError("Quality gates incomplete; GLB export blocked")
         bpy.ops.object.select_all(action="DESELECT")
