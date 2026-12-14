@@ -41,6 +41,8 @@ def texture(key,color):
     elif key in ("wood","floor","door_oak"):
         grain+=.065*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))+.045*np.sin(x*170+2*np.sin(y*13))
         grain-=.045*np.exp(-np.abs(np.sin(x*47+np.sin(y*9)))*12)
+        knot=np.sqrt((np.sin(math.tau*x*3)*1.8)**2+(np.sin(math.tau*y*2)*.55)**2)
+        grain+=.045*np.cos(knot*38)*np.exp(-knot*3)
     elif key=="roof":
         grain+=.18*np.cos(2*np.pi*x*4)-.25*(np.mod(y*5,1)<.08)
     elif key=="stone":
@@ -51,11 +53,17 @@ def texture(key,color):
         grain-=.24*np.clip(1-edge/.035,0,1)
         grain+=.045*np.sin(np.floor(x*6+row*.5)*17.31+row*9.73)
         grain+=.025*np.sin(x*317+y*193+np.sin(y*71))
+        grain+=.045*np.sin(math.tau*(x*3+y*2))*np.cos(math.tau*(x*2-y*5))
+        grain-=.065*np.exp(-np.abs(np.sin(math.tau*(x*13+y*7)+.4*np.sin(math.tau*y*11)))*32)*(edge>.06)
     elif key=="marble":
         grain*=.32
         vein=np.abs(np.sin(x*9+y*7+1.4*np.sin(y*11)+.45*np.sin(x*31+y*17)))
         grain-=.09*np.exp(-vein*18)
-    elif key=="grass": grain+=.12*np.sin(x*230+y*90)*np.sin(y*310)
+    elif key=="grass":
+        grain+=.075*np.sin(x*230+y*90)*np.sin(y*310)
+        grain+=.09*np.sin(math.tau*(x*3+y*2))*np.cos(math.tau*y*5)
+        grain+=.035*np.sin(math.tau*(x*173+y*67)+np.sin(math.tau*y*13))
+
     elif key=="leaf":
         grain*=.55
         grain+=.055*np.sin(x*83+2*np.sin(y*37))+.045*np.sin(y*121+x*31)
