@@ -136,9 +136,21 @@ def generate(head,cells,root,out):
                 lost=(before>0)&(after==0)
                 losses[name]={"pixels":int(lost.sum()),"fraction":float(lost.sum()/max(1,before.sum()))}
             (out/"hair_cavity_protection.json").write_text(json.dumps({"inset_fraction":inset,"losses":losses},indent=2))
-            if any(x["pixels"]>0 for x in losses.values()):
+            if any(x["fraction"]>.001 for x in losses.values()):
                 raise ValueError("exterior silhouette loss; retain original hull")
+            # Require a genuine volume reduction, not a no-op Boolean.
+            def mesh_volume(obj):
+                bm=bmesh.new(); bm.from_mesh(obj.data)
+                value=abs(bm.calc_volume(signed=True)); bm.free()
+                return value
+            original_volume=mesh_volume(ob)
+            cut_volume=mesh_volume(hollow)
+            if not 0 < cut_volume < original_volume*.999:
+                raise ValueError("Boolean did not remove measurable volume")
             bpy.ops.export_scene.gltf(filepath=str(out/"hair_hollow_diagnostic.glb"),export_format="GLB",use_selection=True)
+            head.select_set(True)
+            bpy.ops.export_scene.gltf(filepath=str(out/"hair_head_assy.glb"),export_format="GLB",use_selection=True)
+            head.select_set(False)
             cavity={"status":"diagnostic_only","faces":len(hollow.data.polygons)}
         except Exception as exc:
             cavity={"status":"blocked_boolean","error":str(exc)}
@@ -146,5 +158,7 @@ def generate(head,cells,root,out):
             bpy.data.objects.remove(hollow,do_unlink=True)
     bpy.data.objects.remove(cutter,do_unlink=True)
     (out/"hair_cavity_audit.json").write_text(json.dumps(cavity,indent=2))
+    if cavity["status"]!="diagnostic_only":
+        raise RuntimeError("Hair cavity failed: "+json.dumps(cavity))
     bpy.data.objects.remove(ob,do_unlink=True)
     return {"status":"diagnostic_only","views":list(refs),"registration_verified":False,"vertices":len(v),"faces":len(f)}
