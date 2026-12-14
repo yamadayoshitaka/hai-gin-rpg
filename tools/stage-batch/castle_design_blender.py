@@ -42,6 +42,7 @@ for f in s["floors"]:
                 cube("stone_window_sill",(x,(a+b)/2,z+.55),(.5,b-a,1.1),g)
                 cube("stone_window_lintel",(x,(a+b)/2,z+(h+3)/2),(.5,b-a,h-3),g)
                 for yy in (a+.1,(a+b)/2,b-.1):cube("metal_window_bar",(x,yy,z+2.05),(.09,.08,1.9),g)
+                for zz in (z+1.15,z+2.95):cube("stone_window_frame",(x,(a+b)/2,zz),(.65,b-a+.18,.14),g)
     for i in range(math.ceil(W/3)):
         a=i*3;b=min(W,a+3)
         cube("stone_north_wall",((a+b)/2,D-.25,z+h/2),(b-a,.5,h),g)
@@ -75,7 +76,10 @@ for t in s["stairs"]:
 g=groups[hall_z]
 hall_before=set(bpy.context.scene.objects)
 for x in (12.5,35.5):
-    for y in (7,13,19,25):cube("stone_grand_column",(x,y,5),(.9,.9,10),g)
+    for y in (7,13,19,25):
+        cube("stone_grand_column",(x,y,5),(.9,.9,10),g)
+        for zz,ww in ((.18,1.18),(.42,1.05),(9.65,1.05),(9.88,1.18)):
+            cube("stone_grand_column_molding",(x,y,zz),(ww,ww,.18),g)
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
 cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
 cube("stone_throne_step",(24,25.25,.125),(4,.5,.25),g)
@@ -90,6 +94,8 @@ cube("fabric_throne_back_pad",(24,27.34,1.92),(1.12,.10,1.55),g)
 for tx in (23.4,24.6):
     cube("metal_throne_back_trim",(tx,27.32,1.85),(.065,.07,1.9),g)
 cube("metal_throne_crown_trim",(24,27.5,2.88),(1.4,.27,.08),g)
+for tx in (23.3,24.7):
+    cube("metal_throne_arm_cap",(tx,27,1.47),(.24,1.22,.045),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 # Castle-specific exterior and hall assemblies.
 def cylinder(name,c,r,depth,g,vertices=24):
@@ -527,6 +533,9 @@ for yy in (-8,D+8):
 for xx in range(6,int(W)-4,6):
     cube("stone_garden_planter",(xx,D+12,.25),(3,2,.5),groups[0])
     cube("grass_garden_bed",(xx,D+12,.52),(2.7,1.7,.08),groups[0])
+    for dx in (-.85,0,.85):
+        for dy in (-.45,.45):
+            cube("foliage_garden_shrub",(xx+dx,D+12+dy,.78),(.48,.48,.48),groups[0])
 for xx in (20.8,27.2):
     cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
     cylinder("stone_gate_capital",(xx,-.45,4.7),.7,.35,groups[0])
