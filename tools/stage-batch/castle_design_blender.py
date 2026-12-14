@@ -553,24 +553,7 @@ for x in (.25,W-.25):
 for y in (7,13,19,25):
     for x in (12.5,35.5):
         cylinder("stone_column_plinth",(x,y,hall_z+.12),.82,.24,groups[hall_z],16)
-def sculpt_ellipsoid(name,loc,scale,g,group):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1,location=loc)
-    o=bpy.context.object;o.name=name;o.parent=g;o.scale=scale;o["damage_group"]=group
-    for p in o.data.polygons:p.use_smooth=True
-    return o
-def curved_petal(name,x,y,z,a,g,group):
-    verts=[]
-    for t in (0,.25,.5,.75,1):
-        width=.039*math.sin(math.pi*t)+.003
-        for u in (-1,0,1):
-            radial=.025+.105*t
-            verts.append((radial*math.cos(a)-u*width*math.sin(a),radial*math.sin(a)+u*width*math.cos(a),.035*t*t+.012*u*u))
-    faces=[(j*3+k,j*3+k+1,(j+1)*3+k+1,(j+1)*3+k) for j in range(4) for k in range(2)]
-    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
-    ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob);ob.parent=g;ob.location=(x,y,z);ob["damage_group"]=group
-    for p in mesh.polygons:p.use_smooth=True
-    mod=ob.modifiers.new("Petal thickness","SOLIDIFY");mod.thickness=.003
-    return ob
+from shared_geometry import sculpt_ellipsoid, curved_petal, finish_architecture
 def lion_statue(x,y,g):
     group=f"lion_{x}_{y}"
     cylinder("stone_lion_plinth",(x,y,.35),.78,.7,g)
@@ -830,13 +813,6 @@ for z in (5,14,22):
     for dz,depth in ((-.12,.22),(-.23,.16)):
         cube("stone_facade_balcony_cornice",(20,-4.02,z+dz),(8.15,depth,.10),groups[z])
 # Reusable architectural finish pass, preserving structural dimensions.
-def finish_architecture(objects):
-    for ob in objects:
-        if ob.type!="MESH":continue
-        if not ob.name.startswith(("stone_facade","stone_column","stone_grand_arch","stone_gate","stone_bench","stone_roof_planter")):continue
-        if len(ob.data.polygons)>2000:continue
-        mod=ob.modifiers.new("Architectural edge finish","BEVEL");mod.width=.035;mod.segments=2;mod.limit_method="ANGLE"
-        ob.modifiers.new("Architectural normals","WEIGHTED_NORMAL")
 finish_architecture(list(bpy.context.scene.objects))
 # Carved column collars and plinth mouldings in the royal hall.
 for yy in (7,13,19,25):
