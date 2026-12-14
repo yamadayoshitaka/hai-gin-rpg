@@ -63,7 +63,9 @@ jobs:
           key: p581-preprocess-v1-${{ inputs.source || 'lucia' }}
       - uses: actions/cache/restore@v4
         with:
-          path: work/p581-head-cache
+          path: |
+            work/p581-head-cache
+            work/p581-hair-cache
           key: p581-head-v1-${{ inputs.source || 'lucia' }}-${{ github.run_id }}
           restore-keys: |
             p581-head-v1-${{ inputs.source || 'lucia' }}-
@@ -79,7 +81,9 @@ jobs:
       - uses: actions/cache/save@v4
         if: always() && !cancelled()
         with:
-          path: work/p581-head-cache
+          path: |
+            work/p581-head-cache
+            work/p581-hair-cache
           key: p581-head-v1-${{ inputs.source || 'lucia' }}-${{ github.run_id }}
       - name: Render exported GLB comparison JPEG
         run: |
