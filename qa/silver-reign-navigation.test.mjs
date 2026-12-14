@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as n from '../src/silver-reign-navigation.js';
+test('36 unique locations and negative chunks',()=>{assert.equal(new Set(n.LOCATIONS.map(p=>p.id)).size,36);assert.deepEqual(n.chunkAt(-1,-129),[-1,-2]);assert.equal(n.desiredChunks(0,0).length,25);});
+test('travel restrictions',()=>{const s=n.createTravelState();assert.throws(()=>n.fastTravel(s,'valgras-capital'));assert.throws(()=>n.selectDestination(s,'kazal-capital'));n.selectDestination(s,'valgras-capital');n.cancelTravel(s);assert.equal(s.destination,null);});
+test('combat cap',()=>{assert.equal(n.combatRequest({eventId:'war',mode:'army',allies:50,enemies:50}).activeCombatants,100);assert.throws(()=>n.combatRequest({eventId:'war',mode:'army',allies:51,enemies:50}));});
