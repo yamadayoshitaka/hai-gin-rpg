@@ -172,6 +172,17 @@ for o in bpy.context.scene.objects:
     o.select_set(True);bpy.context.view_layer.objects.active=o
     bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project();bpy.ops.object.mode_set(mode="OBJECT")
+# Share only geometrically and visually identical prop meshes, including UVs.
+import hashlib
+shared={}
+for o in bpy.context.scene.objects:
+    if o.type!="MESH" or not any(k in o.name.lower() for k in ("fork","knife","goblet","plate","book","candle","clock","rivet","scroll","vase","jar")):continue
+    m=o.data
+    signature=repr((tuple(tuple(round(c,6) for c in v.co) for v in m.vertices),tuple((tuple(p.vertices),p.material_index,p.use_smooth) for p in m.polygons),tuple(tuple(round(c,6) for c in u.uv) for u in m.uv_layers.active.data),tuple(a.name for a in m.materials)))
+    key=hashlib.sha256(signature.encode()).hexdigest()
+    if key in shared:o.data=shared[key]
+    else:shared[key]=m
+(out/"prop-sharing.json").write_text(json.dumps({"unique_meshes":len(shared),"prop_instances":sum(o.type=="MESH" and o.data in shared.values() for o in bpy.context.scene.objects)}))
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=88)
 # Export full state GLBs for the castle; other assets use shared runtime texture variants to limit deployment size.
