@@ -14,7 +14,10 @@ def cube(name,c,d,g):
     mesh.update()
     uv=mesh.uv_layers.new(name="UVMap")
     for poly in mesh.polygons:
-        for li,xy in zip(poly.loop_indices,((0,0),(1,0),(1,1),(0,1))):uv.data[li].uv=xy
+        axes=sorted(range(3),key=lambda i:abs(poly.normal[i]))[:2]
+        for li in poly.loop_indices:
+            v=mesh.vertices[mesh.loops[li].vertex_index].co
+            uv.data[li].uv=(v[axes[0]],v[axes[1]])
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g
     return o
 W,D=s["footprint"];groups={}
@@ -204,6 +207,10 @@ for t in s["stairs"]:
 # Room-specific furniture, placed along walls with central circulation.
 def table(x,y,z,w,d,g):
     cube("wood_table_top",(x,y,z+.82),(w,d,.12),g)
+    for dy in (-d/2+.025,d/2-.025):
+        cube("wood_table_edge_inlay",(x,y+dy,z+.885),(w-.06,.035,.01),g)
+    for dx in (-w/2+.025,w/2-.025):
+        cube("wood_table_edge_inlay",(x+dx,y,z+.885),(.035,d-.06,.01),g)
     for dx in (-w*.4,w*.4):
         for dy in (-d*.4,d*.4):cube("wood_table_leg",(x+dx,y+dy,z+.38),(.12,.12,.76),g)
     for dy in (-d*.36,d*.36):
@@ -564,6 +571,12 @@ for side in (-1,1):
         cylinder("wood_tree_trunk",(px,yy,1.3),.15,1.6,groups[0])
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.95,location=(px,yy,2.5))
         ob=bpy.context.object;ob.name="foliage_garden_tree";ob.parent=groups[0]
+        ob.scale=(.85,.85,1.15)
+        for k in range(5):
+            a=k*math.tau/5
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.58,location=(px+.55*math.cos(a),yy+.55*math.sin(a),2.35+.12*(k%2)))
+            crown=bpy.context.object;crown.name="foliage_garden_crown";crown.parent=groups[0]
+            for poly in crown.data.polygons:poly.use_smooth=True
 for yy in (-8,D+8):
     cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
 for xx in range(6,int(W)-4,6):
@@ -713,7 +726,7 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     links.new(coord.outputs["Object"],mapping.inputs[0]);links.new(mapping.outputs["Vector"],noise.inputs["Vector"])
     ramp=nodes.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].color=dark;ramp.color_ramp.elements[1].color=light
     links.new(noise.outputs["Fac"],ramp.inputs[0]);links.new(ramp.outputs["Color"],bs.inputs["Base Color"])
-    noise.inputs["Detail"].default_value=4
+    noise.inputs["Detail"].default_value=5
     noise.inputs["Roughness"].default_value=.68
     bn=nodes.new("ShaderNodeBump");bn.inputs["Strength"].default_value=.35;bn.inputs["Distance"].default_value=bump
     micro=nodes.new("ShaderNodeTexNoise")
@@ -721,7 +734,7 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     micro.inputs["Detail"].default_value=2
     links.new(mapping.outputs["Vector"],micro.inputs["Vector"])
     fine=nodes.new("ShaderNodeBump")
-    fine.inputs["Strength"].default_value=.18
+    fine.inputs["Strength"].default_value=.27
     fine.inputs["Distance"].default_value=bump*.25
     links.new(micro.outputs["Fac"],fine.inputs["Height"])
     links.new(fine.outputs["Normal"],bn.inputs["Normal"])
