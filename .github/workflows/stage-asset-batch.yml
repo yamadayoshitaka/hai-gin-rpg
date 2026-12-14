@@ -362,6 +362,15 @@ jobs:
           from pathlib import Path
           root=Path("pages-dist/stage-output")
           models=json.loads((root/"review-catalog.json").read_text())["models"]
+          import struct
+          for m in models:
+              refs=[m["url"],*m.get("state_variants",{}).values(),*m.get("lod_variants",{}).values()]
+              for ref in refs:
+                  p=(root/ref).resolve()
+                  if not p.is_relative_to(root.resolve()) or not p.is_file():raise RuntimeError("Missing or invalid asset reference: "+ref)
+                  with p.open("rb") as f:
+                      header=f.read(12)
+                  if len(header)!=12 or struct.unpack("<4sII",header)!=(b"glTF",2,p.stat().st_size):raise RuntimeError("Invalid GLB: "+ref)
           missing=[str(m.get("id",m.get("url"))) for m in models if not (root/m["url"]).is_file() or (root/m["url"]).stat().st_size<20]
           if missing: raise RuntimeError("Refusing incomplete stage publication: "+", ".join(missing))
           castles=[m for m in models if "castle-grand-hall-v1" in str(m.get("id",m.get("url","")))]
