@@ -37,7 +37,15 @@ jobs:
           mkdir -p work/p580-model
           curl --fail --location --retry 3 https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x4.pb -o work/p580-model/FSRCNN_x4.pb
           test "$(git hash-object work/p580-model/FSRCNN_x4.pb)" = 64b4911c7ae590af775327722aa06347961225d4
+      - name: Install headless rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+          ldconfig -p | grep libEGL.so.1
       - name: Unified reconstruction
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          EGL_PLATFORM: surfaceless
         run: |
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]" --python tools/p580-independent/p582_unified.py -- work/p580-originals work/p582-output work/p580-model/FSRCNN_x4.pb
           test -s work/p582-output/head_hair.glb
