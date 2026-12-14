@@ -213,35 +213,38 @@ for side in (-1,1):
     for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
 # Room lighting fixtures, with bounded light intensity.
+def mount_lantern(wall,yy,z,gg):
+    xx=wall-.34
+    cube("metal_lantern_wall_plate",(wall,yy,z+2.2),(.12,.26,.46),gg)
+    cube("metal_lantern_bracket",(wall-.19,yy,z+1.96),(.42,.12,.14),gg)
+    for dz in (-.25,.25):
+        cube("metal_lantern_cap",(xx,yy,z+2.2+dz),(.32,.32,.07),gg)
+    for dx in (-.135,.135):
+        for dy in (-.135,.135):
+            cube("metal_lantern_frame",(xx+dx,yy+dy,z+2.2),(.035,.035,.48),gg)
+    glass=cube("lantern_warm_diffuser",(xx,yy,z+2.2),(.22,.22,.42),gg)
+    mat=bpy.data.materials.get("lantern_warm_diffuser")
+    if mat is None:
+        mat=bpy.data.materials.new("lantern_warm_diffuser");mat.use_nodes=True
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        bs.inputs["Base Color"].default_value=(.85,.48,.16,1)
+        bs.inputs["Emission Color"].default_value=(1,.48,.12,1)
+        bs.inputs["Emission Strength"].default_value=.35
+    glass.data.materials.append(mat)
+    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=12;lamp.color=(1,.68,.38);lamp.shadow_soft_size=.45
+    ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
+
 for f in s["floors"]:
     z=f["z"]
     for room in f["rooms"]:
+        if room["id"]=="grand_hall":continue
         x,y,w,d=room["rect"]
         for yy in (y+2,y+d-2):
-            # Grand hall has no room walls; its lanterns belong on the columns.
-            if room["id"]=="grand_hall":
-                continue
-            wall=x+w-.1
-            xx=wall-.34
-            gg=groups[z]
-            cube("metal_lantern_wall_plate",(wall-.04,yy,z+2.2),(.08,.26,.46),gg)
-            cube("metal_lantern_bracket",(wall-.17,yy,z+1.94),(.34,.12,.12),gg)
-            for dz in (-.25,.25):
-                cube("metal_lantern_cap",(xx,yy,z+2.2+dz),(.32,.32,.07),gg)
-            for dx in (-.135,.135):
-                for dy in (-.135,.135):
-                    cube("metal_lantern_frame",(xx+dx,yy+dy,z+2.2),(.035,.035,.48),gg)
-            glass=cube("lantern_warm_diffuser",(xx,yy,z+2.2),(.22,.22,.42),gg)
-            mat=bpy.data.materials.get("lantern_warm_diffuser")
-            if mat is None:
-                mat=bpy.data.materials.new("lantern_warm_diffuser");mat.use_nodes=True
-                bs=mat.node_tree.nodes.get("Principled BSDF")
-                bs.inputs["Base Color"].default_value=(.85,.48,.16,1)
-                bs.inputs["Emission Color"].default_value=(1,.48,.12,1)
-                bs.inputs["Emission Strength"].default_value=.35
-            glass.data.materials.append(mat)
-            lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=12;lamp.color=(1,.68,.38);lamp.shadow_soft_size=.45
-            ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
+            if abs(yy-(y+d/2))<=.95:continue
+            mount_lantern(x+w-.1,yy,z,groups[z])
+# Mount hall fixtures on the actual inner-facing surface of the right columns.
+for yy in (7,13,19,25):
+    mount_lantern(35.5-.45,yy,0,groups[0])
 # Continuous roof perimeter guards, independently destructible bays.
 for a,b in [((3.8,.5),(W-3.8,.5)),((W-.5,3.8),(W-.5,D-3.8)),((W-3.8,D-.5),(3.8,D-.5)),((.5,D-3.8),(.5,3.8))]:
     length=math.dist(a,b);n=math.ceil(length/1.2)
