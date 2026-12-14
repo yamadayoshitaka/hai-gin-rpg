@@ -143,7 +143,7 @@ def preview_hair(head,cells,root,refs=None):
         mesh.materials.append(mat)
         for poly in mesh.polygons: poly.use_smooth=True
         offsets=np.zeros((len(verts),3)); offsets[:,0]=.003*(np.repeat(np.linspace(0,1,rings),sides)**2)
-        hair_motion(obj,list(range(sides)),offsets)
+        # Motion is generated after neutral fitting in full_review.run.
         parts.append(obj); report[key]={"source":c["id"],"width":float(width),"length":float(length),"placement_estimated":True}
     # Build overlapping broad locks by sampling every vertex on the scalp,
     # rather than projecting all vertices of a copied lock onto one centerline.
@@ -298,13 +298,15 @@ def preview_hair(head,cells,root,refs=None):
     from hair_registered_fit import fit
     report["registered_regression"]=fit(head,parts,refs or {},root)
     report["accessory_fit"]=fit_accessories(parts,span)
+    from regression import evaluate
+    if refs: report["final_overlay"]=evaluate([head]+parts,refs,out/"final_overlay")
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/"hair_only.glb"),export_format="GLB",use_selection=True)
     head.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/"head_hair_review_only.glb"),export_format="GLB",use_selection=True)
-    for obj in parts: obj.hide_set(True); obj.hide_render=True; obj.select_set(False)
-    result={"method":"independent source silhouette lofts","parts":report,"releaseApproved":False,"directional_profiles":sorted(profiles),"registration_method":"normalized silhouette bounds; provisional","assembly_registration_verified":False,"excluded_from_combined_review":True}
+    for obj in parts: obj.hide_set(False); obj.hide_render=False; obj.select_set(False)
+    result={"method":"independent source silhouette lofts","parts":report,"releaseApproved":False,"directional_profiles":sorted(profiles),"registration_method":"normalized silhouette bounds; provisional","assembly_registration_verified":False,"excluded_from_combined_review":False}
     (out/"audit.json").write_text(json.dumps(result,indent=2))
     return result
