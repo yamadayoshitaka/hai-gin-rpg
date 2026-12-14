@@ -9,6 +9,14 @@ scene.render.engine="CYCLES"
 scene.cycles.device="CPU"
 scene.cycles.samples=8
 scene.cycles.use_denoising=False  # distro Blender may lack OpenImageDenoiser
+for layer in scene.view_layers:
+    if hasattr(layer, "cycles") and hasattr(layer.cycles, "use_denoising"):
+        layer.cycles.use_denoising=False
+scene.render.use_compositing=False
+if scene.node_tree:
+    for node in scene.node_tree.nodes:
+        if node.type == "DENOISE":
+            node.mute=True
 scene.render.threads_mode="FIXED"
 scene.render.threads=2
 scene.render.resolution_x=4096
