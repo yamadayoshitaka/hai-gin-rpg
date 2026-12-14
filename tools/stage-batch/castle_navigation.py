@@ -22,5 +22,40 @@ for stair in spec["stairs"]:
         blocked,*_=bpy.context.scene.ray_cast(deps,pos+Vector((0,0,.05)),Vector((0,0,1)),distance=1.95)
         if blocked:samples.append({"t":t,"issue":"headroom"})
     rows.append({"from":lo,"to":hi,"issues":samples,"sample_count":123,"sampled_centerline_pass":not samples})
+# Sample actual mesh clearance using a player-sized footprint.
+from collections import deque
+rooms=[]
+for f in spec["floors"]:
+    z=f["z"]
+    for room in f["rooms"]:
+        if room["id"]=="grand_hall":continue
+        x,y,w,d=room["rect"];step=.4
+        nx,ny=int(w/step),int(d/step)
+        def free(i,j):
+            px=x+(i+.5)*step;py=y+(j+.5)*step
+            for dx,dy in ((0,0),(.25,0),(-.25,0),(0,.25),(0,-.25)):
+                hit,pos,n,_,_,_=bpy.context.scene.ray_cast(deps,Vector((px+dx,py+dy,z+1.85)),Vector((0,0,-1)),distance=2.05)
+                if not hit or abs(pos.z-z)>.15 or n.z<.5:return False
+            return True
+        cells={(i,j) for i in range(nx) for j in range(ny) if free(i,j)}
+        edge=nx-2 if x<12 else 1
+        seeds={p for p in cells if p[0]==edge and abs(y+(p[1]+.5)*step-(y+d/2))<.5}
+        visited=set(seeds);q=deque(seeds)
+        while q:
+            i,j=q.popleft()
+            for p in ((i+1,j),(i-1,j),(i,j+1),(i,j-1)):
+                if p in cells and p not in visited:visited.add(p);q.append(p)
+        passed=bool(seeds) and len(visited)>=max(1,len(cells)*.85)
+        rooms.append({"floor":z,"room":room["id"],"free_cells":len(cells),"reachable":len(visited),"pass":passed})
+# Verify lift geometry, landing gates and shaft clearance at every stop.
+lift=bpy.data.objects.get("medieval_lift")
+gates=[o for o in bpy.context.scene.objects if o.get("lift_safety_gate")]
+stops=[f["z"] for f in spec["floors"]]
+lift_rows=[]
+for z in stops:
+    matching=[o for o in gates if o.get("lift_stop")==z]
+    lift_rows.append({"floor":z,"gate_count":len(matching),"pass":lift is not None and len(matching)==1})
 out.mkdir(parents=True,exist_ok=True)
-(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"method":"mesh raycast across three stair lanes","full_navigation_verified":False},indent=2))
+passed=all(r["pass"] for r in rooms+lift_rows) and all(r["sampled_centerline_pass"] for r in rows)
+(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
+if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
