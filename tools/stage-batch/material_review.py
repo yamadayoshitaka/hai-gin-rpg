@@ -256,7 +256,7 @@ for o in bpy.context.scene.objects:
     # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
     if not o.data.uv_layers: o.data.uv_layers.new(name="MaterialUV")
     uv=o.data.uv_layers.active.data
-    tile={"stone":1.8,"wood":1.1,"roof":1.0,"floor":1.0,"metal":.5,"leaf":.5}.get(key,1.0)
+    tile={"stone":1.8,"cut_limestone":.8,"wood":1.1,"polished_oak":.65,"roof":1.0,"slate":.75,"floor":1.0,"metal":.5,"gilt":.3,"velvet":.45,"leaf":.5}.get(key,1.0)
     bounds=[o.matrix_world @ v.co for v in o.data.vertices]
     lo=[min((v[i] for v in bounds),default=0) for i in range(3)]
     hi=[max((v[i] for v in bounds),default=0) for i in range(3)]
@@ -269,6 +269,9 @@ for o in bpy.context.scene.objects:
             if key in ("royal_crest","painting","map") or key.startswith("carpet_"):
                 uv[li].uv=tuple((v[i]-lo[i])/max(hi[i]-lo[i],1e-6) for i in axes)
             else:uv[li].uv=(v[axes[0]]/tile,v[axes[1]]/tile)
+    # Preserve material identity across decorative and structural meshes.
+    o["pbr_material_family"]=key
+    o["pbr_texture_tile_m"]=tile
     name=o.name.lower()
     surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner","banner")) else key
     o["surface_material"]=surface
