@@ -5,6 +5,9 @@ from calibration import calibrate
 from masks import head_silhouette
 
 def fit_hidden(cells,facial):
+    from head_checkpoint import restore
+    cached=restore(cells,facial)
+    if cached is not None: return cached
     views=[]
     known={f["id"]:f for f in facial.get("fits",[]) if f.get("passed")}
     for c in cells:
@@ -335,6 +338,8 @@ def fit_hidden(cells,facial):
     report=evaluate([obj],calibrated,out)
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"head_review.blend"))
     bpy.ops.export_scene.gltf(filepath=str(out/"head_review.glb"),export_format="GLB")
+    from head_checkpoint import save
+    save(cells,facial,obj,components,front_source,out)
     from full_review import run
     full_report=run(obj,components,cells,out.parent,front_source)
     return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"overlay_reconstruction":reconstruction_report,"surface_smoothing":smooth_history,"jaw_reconstruction":jaw_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
