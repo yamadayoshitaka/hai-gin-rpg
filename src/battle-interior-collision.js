@@ -1,7 +1,7 @@
 // Collision comes from the authored furniture parts before material batching.
 export function solidInteriorPart(part,baseY=0){
- return /^(table_top|bench_seat|shelf|bed_frame|headboard|throne|weapon_rack|choir_rail|altar|lamp_pedestal|stair_guardrail|stair_baluster|.*wall.*|.*pillar.*|.*column.*)$/.test(part.name||'') &&
-  part.y-part.height/2<baseY+1.65&&part.y+part.height/2>baseY+.15;
+ return /(table_top|table_support|table_leg|bench_seat|bench_leg|chair|shelf|cabinet_post|cabinet_back|bed_frame|headboard|footboard|throne|weapon_rack|armory_rack|choir_rail|altar|lamp_pedestal|stair_guardrail|stair_baluster|wall|pillar|column)/.test(part.name||'') &&
+  !part.open && part.y-part.height/2<baseY+1.65&&part.y+part.height/2>baseY+.15;
 }
 export function furnitureFootprintCells(box,cellSize=1,offset=6,padding=.26){
  const result=[];
