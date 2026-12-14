@@ -58,6 +58,20 @@ def generate(head,cells,root,out):
     if len(refs)<6: return {"status":"blocked_insufficient_views","views":list(refs),"available_cameras":list(cameras),"hair_directions":[c.get("direction") for c in cells if c["group"]=="hair"]}
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(0); hi=pts.max(0); span=hi-lo
+    # Anatomical reference dimensions from the fixed bald mesh, not image canvas.
+    head_xyz=np.asarray([tuple(head.matrix_world@vv.co) for vv in head.data.vertices])
+    def bounds2(uv):
+        return np.array([uv.min(0),uv.max(0)])
+    def measure(points):
+        result={}
+        for name,(p,m,rgb) in refs.items():
+            hb=bounds2(head_xyz@p[:,:3].T+p[:,3])
+            y,x=np.where(m)
+            rb=bounds2(np.column_stack((x,y)))
+            mb=bounds2(points@p[:,:3].T+p[:,3])
+            size=np.maximum(hb[1]-hb[0],1)
+            result[name]={"head_pixels":size.tolist(),"source_hair_to_head_ratio":((rb[1]-rb[0])/size).tolist(),"model_hair_to_head_ratio":((mb[1]-mb[0])/size).tolist(),"source_offset_head_units":((rb.mean(0)-hb.mean(0))/size).tolist(),"model_offset_head_units":((mb.mean(0)-hb.mean(0))/size).tolist()}
+        return result
     lower=lo-span*.3; upper=hi+span*.3
     n=128; spacing=(upper-lower)/(n-1)
     grid=np.stack(np.meshgrid(*[np.linspace(lower[i],upper[i],n) for i in range(3)],indexing="ij"),axis=-1).reshape(-1,3)
@@ -158,7 +172,12 @@ def generate(head,cells,root,out):
                 if np.mean(result)>np.mean(best_scores)+.0001 and min(result)>=min(baseline)-.01:
                     best_q=trial; best_scores=result
         history.append({"step":step,"parameters":best_q.tolist(),"mean_iou":float(np.mean(best_scores))})
+    measurements_before=measure(v)
     v=transform(best_q)
+    measurements_after=measure(v)
+    measurement_report={"before":measurements_before,"after":measurements_after,"head_world_dimensions":span.tolist(),"registration_verified":False}
+    (out/"hair_relative_measurements.json").write_text(json.dumps(measurement_report,indent=2))
+    print("HAIR_RELATIVE_MEASUREMENTS:",json.dumps(measurement_report),flush=True)
     print("HAIR_DIMENSION_REGRESSION:",json.dumps({"before":baseline,"after":best_scores,"parameters":best_q.tolist()}),flush=True)
     (out/"hair_dimension_regression.json").write_text(json.dumps({"views":[x[0] for x in samples],"before":baseline,"after":best_scores,"scale_xyz":best_q[:3].tolist(),"translation_head_fraction":best_q[3:].tolist(),"history":history,"registration_verified":False,"target":.95},indent=2))
     mesh=bpy.data.meshes.new("hair_hull_diagnostic"); mesh.from_pydata(v.tolist(),[],f.tolist()); mesh.update()
