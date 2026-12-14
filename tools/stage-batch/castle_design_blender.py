@@ -863,6 +863,31 @@ for row in range(4):
 for ob in bpy.context.scene.objects:
     if ob.type=="MESH" and ob.name.startswith(("wood_throne","metal_throne","fabric_throne")):
         ob["damage_group"]="royal_throne"
+# Architectural detailing confined to exterior wall faces, preserving navigation.
+for f in s["floors"]:
+    z,h=f["z"],f["height"]
+    if z<0 or z==roof_z:continue
+    g=groups[z]
+    for x in (6,12,30,36,42):
+        for dz,depth in ((h-.12,.18),(h-.29,.12)):
+            cube("stone_facade_carved_cornice",(x,-.46,z+dz),(2.4,depth,.12),g)
+        for dx in (-.46,.46):
+            cube("stone_facade_panel_border",(x+dx,-.48,z+1.0),(.08,.12,.72),g)
+    for x in (-.10,W+.10):
+        for y in range(5,int(D)-3,5):
+            cube("stone_window_carved_sill",(x,y,z+1.05),(.30,1.65,.12),g)
+            cube("stone_window_carved_lintel",(x,y,z+3.05),(.30,1.65,.14),g)
+# Physically plausible fixture falloff and warm/cool contrast.
+for lamp in bpy.data.lights:
+    if lamp.type=="POINT":
+        lamp.energy=max(lamp.energy,32)
+        lamp.shadow_soft_size=.30
+# Small leaf clusters on existing crowns, without new ground obstacles.
+for ob in list(bpy.context.scene.objects):
+    if ob.name.startswith("foliage_courtyard_leaf_cluster") and sum(ord(c) for c in ob.name)%5==0:
+        ob.scale.x*=1.12
+        ob.scale.y*=.86
+        ob.rotation_euler.z=(sum(ord(c) for c in ob.name)%31)*.19
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
