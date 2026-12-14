@@ -82,15 +82,38 @@ def export(objects,out,audit):
         audit["candidate_exported"]=True
         audit["review_glb"]=target.name
         before=set(bpy.data.objects)
-        expected={k.name for o in objects if o.data.shape_keys for k in o.data.shape_keys.key_blocks if k.name!="Basis"}
+        def signature(o):
+            keys=o.data.shape_keys
+            coords=[o.matrix_world@v.co for v in o.data.vertices]
+            bounds=[[min(v[i] for v in coords),max(v[i] for v in coords)] for i in range(3)] if coords else []
+            return {"morphs":sorted(k.name for k in keys.key_blocks if k.name!="Basis") if keys else [],
+                    "bounds":bounds,"materials":len(o.data.materials)}
+        expected={o.name:signature(o) for o in objects}
+        original_actions=set(bpy.data.actions)
         try:
             bpy.ops.import_scene.gltf(filepath=str(target.resolve()))
             imported=[o for o in bpy.data.objects if o not in before and o.type=="MESH"]
-            actual={k.name for o in imported if o.data.shape_keys for k in o.data.shape_keys.key_blocks if k.name!="Basis"}
-            audit["gltf_roundtrip"]={"mesh_count":len(imported),"missing_morphs":sorted(expected-actual),"passed":bool(imported) and expected<=actual}
+            actual={o.name:signature(o) for o in imported}
+            # Import into an occupied scene can append Blender numeric name suffixes.
+            matched={}
+            for name in expected:
+                candidates=[n for n in actual if n==name or (n.startswith(name+".") and n[len(name)+1:].isdigit())]
+                if len(candidates)==1: matched[name]=actual[candidates[0]]
+            failures=[]
+            for name,src in expected.items():
+                dst=matched.get(name)
+                if dst is None:
+                    failures.append(name+":missing"); continue
+                if src["morphs"]!=dst["morphs"]: failures.append(name+":morphs")
+                if len(src["bounds"])!=len(dst["bounds"]) or any(abs(a-b)>0.0001 for x,y in zip(src["bounds"],dst["bounds"]) for a,b in zip(x,y)):
+                    failures.append(name+":bounds")
+                if src["materials"]!=dst["materials"]: failures.append(name+":materials")
+            actions=[a.name for a in bpy.data.actions if a not in original_actions]
+            audit["gltf_roundtrip"]={"mesh_count":len(imported),"expected_mesh_count":len(expected),"failures":failures,"imported_actions":actions,"passed":bool(imported) and len(imported)==len(expected) and not failures,"animation_playback_verified":False}
         finally:
             for o in list(bpy.data.objects):
                 if o not in before: bpy.data.objects.remove(o,do_unlink=True)
+        audit["glb_bytes"]=target.stat().st_size
         audit["releaseApproved"]=False
     finally:
         (out/"audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
