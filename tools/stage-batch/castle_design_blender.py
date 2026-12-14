@@ -691,6 +691,9 @@ for xx in (18.5,29.5):
                 a=j*math.tau/7
                 sculpt_ellipsoid(("flower_red" if i%2 else "flower_gold")+"_petal",(x+.075*math.cos(a),y+.075*math.sin(a),.6),(.055,.055,.025),gg,group)
             sculpt_ellipsoid("flower_gold_center",(x,y,.62),(.045,.045,.025),gg,group)
+            for side in (-1,1):
+                leaf=sculpt_ellipsoid("foliage_flower_leaf",(x+side*.065,y,.42+side*.035),(.095,.033,.015),gg,group)
+                if leaf is not None:leaf.rotation_euler.y=side*.35
         cube("wood_garden_bench",(xx,yy+1.5,.5),(2,.48,.12),gg)
         for dx in (-.75,.75):
             cube("wood_bench_back_post",(xx+dx,yy+1.72,.78),(.09,.09,.65),gg)
@@ -700,7 +703,10 @@ for xx in (18.5,29.5):
         for dx in (-.7,.7):cube("stone_bench_leg",(xx+dx,yy+1.5,.25),(.2,.4,.5),gg)
         tx=xx;ty=yy-1.4
         group=f"tree_{tx}_{ty}"
-        cylinder("wood_tree_trunk",(tx,ty,1),.16,2,gg,20)["damage_group"]=group
+        small_lathe("wood_tree_trunk",(tx,ty,0),[(.24,0),(.19,.18),(.145,.65),(.12,1.25),(.075,1.85),(.035,2.15)],gg,20)["damage_group"]=group
+        for j in range(5):
+            a=j*math.tau/5
+            beam("wood_tree_root",(tx,ty,.22),(tx+.38*math.cos(a),ty+.38*math.sin(a),.08),.095,gg)["damage_group"]=group
         for i in range(9):
             a=i*2.399;dx=.58*math.cos(a);dy=.58*math.sin(a);h=2.1+.22*(i%4)
             beam("wood_tree_branch",(tx,ty,1.3),(tx+dx,ty+dy,h),.065,gg)["damage_group"]=group
