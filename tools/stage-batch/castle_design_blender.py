@@ -814,6 +814,21 @@ for z in (5,10,14,18,22):
     for xx in (6,12,30,36,42):
         cube("stone_facade_relief",(xx,-.48,z+.55),(.75,.24,.85),groups[z])
         cube("metal_facade_crest",(xx,-.63,z+.55),(.36,.08,.36),groups[z])
+# Layered facade reliefs on existing decorative panels, clear of entrances.
+for z in (5,10,14,18,22):
+    for xx in (6,12,30,36,42):
+        for dx in (-.39,.39):
+            cube("stone_facade_panel_border",(xx+dx,-.60,z+.55),(.065,.10,.94),groups[z])
+        for dz in (.10,1.0):
+            cube("stone_facade_panel_border",(xx,-.60,z+dz),(.84,.10,.065),groups[z])
+        for j in range(4):
+            a=j*math.tau/4
+            ob=sculpt_ellipsoid("metal_facade_crest_petal",(xx+.13*math.cos(a),-.70,z+.55+.13*math.sin(a)),(.075,.035,.075),groups[z],f"facade_crest_{xx}_{z}")
+        sculpt_ellipsoid("metal_facade_crest_boss",(xx,-.73,z+.55),(.065,.035,.065),groups[z],f"facade_crest_{xx}_{z}")
+# Balcony cornices follow existing front edges without reducing walking space.
+for z in (5,14,22):
+    for dz,depth in ((-.12,.22),(-.23,.16)):
+        cube("stone_facade_balcony_cornice",(20,-4.02,z+dz),(8.15,depth,.10),groups[z])
 # Reusable architectural finish pass, preserving structural dimensions.
 def finish_architecture(objects):
     for ob in objects:
