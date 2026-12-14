@@ -431,12 +431,12 @@ for side in ():
     for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
 # Royal banners on the outer facade, outside balcony span x=16..24.
-for xx in (8,36):
-    for zz in (0,10,18):
+for xx in (36,):
+    for zz in (18,):
         if zz not in groups:continue
         gg=groups[zz]
         cube("metal_royal_banner_rod",(xx,-.82,zz+3.45),(2.05,.13,.13),gg)
-        verts=[(xx+u,-.86-.075*math.cos(u*math.pi*2),zz+3.36-v) for v in (0,.6,1.2,1.8,2.4) for u in (-.85,-.425,0,.425,.85)]
+        verts=[(xx+u,-.86-.075*math.cos(u*math.pi*2),zz+3.36-v) for v in (0,2,4,6,8) for u in (-.85,-.425,0,.425,.85)]
         faces=[(j*5+i,j*5+i+1,(j+1)*5+i+1,(j+1)*5+i) for j in range(4) for i in range(4)]
         mesh=bpy.data.meshes.new("royal_banner");mesh.from_pydata(verts,[],faces);mesh.update()
         ob=bpy.data.objects.new("banner_royal_crest",mesh);bpy.context.collection.objects.link(ob);ob.parent=gg
@@ -538,14 +538,31 @@ for x in (.25,W-.25):
 for y in (7,13,19,25):
     for x in (12.5,35.5):
         cylinder("stone_column_plinth",(x,y,hall_z+.12),.82,.24,groups[hall_z],16)
+def sculpt_ellipsoid(name,loc,scale,g,group):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1,location=loc)
+    o=bpy.context.object;o.name=name;o.parent=g;o.scale=scale;o["damage_group"]=group
+    for p in o.data.polygons:p.use_smooth=True
+    return o
+def lion_statue(x,y,g):
+    group=f"lion_{x}_{y}"
+    cylinder("stone_lion_plinth",(x,y,.35),.78,.7,g)
+    for name,dx,dy,z,sx,sy,sz in [
+        ("body",0,.12,1.15,.39,.66,.45),("chest",0,-.28,1.43,.37,.35,.57),
+        ("mane",0,-.36,1.88,.48,.39,.52),("head",0,-.56,1.98,.30,.31,.32),
+        ("muzzle",0,-.82,1.87,.22,.19,.14),("nose",0,-.96,1.94,.12,.07,.07)]:
+        sculpt_ellipsoid("stone_lion_"+name,(x+dx,y+dy,z),(sx,sy,sz),g,group)
+    for side in (-1,1):
+        for name,dx,dy,z,sx,sy,sz in [("ear",.23,-.5,2.22,.12,.09,.13),("eye",.14,-.79,2.04,.045,.035,.04),("foreleg",.22,-.35,1.03,.13,.15,.38),("paw",.22,-.52,.78,.16,.25,.10),("haunch",.28,.43,1.03,.22,.32,.29)]:
+            sculpt_ellipsoid("stone_lion_"+name,(x+side*dx,y+dy,z),(sx,sy,sz),g,group)
+    for i in range(12):
+        a=i*math.tau/12
+        sculpt_ellipsoid("stone_lion_mane_lock",(x+.37*math.cos(a),y-.32,1.88+.42*math.sin(a)),(.13,.22,.18),g,group)
+    beam("stone_lion_tail",(x+.25,y+.6,1.05),(x+.48,y+.28,.8),.09,g)
 # Entrance garden and carved facade details.
 for xx in (8,16,32,40):
     cube("stone_garden_planter",(xx,-4,.3),(3,2,.6),groups[0])
     cube("grass_garden_bed",(xx,-4,.62),(2.7,1.7,.12),groups[0])
-    cylinder("stone_statue_plinth",(xx,-7,.45),.65,.9,groups[0])
-    cylinder("stone_statue_body",(xx,-7,1.6),.32,1.4,groups[0])
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.26,location=(xx,-7,2.55))
-    ob=bpy.context.object;ob.name="stone_statue_head";ob.parent=groups[0]
+    lion_statue(xx,-7,groups[0])
 cube("stone_garden_walk",(24,-5,-.12),(6,10,.24),groups[0])
 for xx in (20.8,27.2):
     cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
@@ -553,7 +570,7 @@ for xx in (20.8,27.2):
 # Associate guard rails and posts into local destruction bays.
 for ob in list(bpy.context.scene.objects):
     if ob.type=="MESH" and any(k in ob.name for k in ("stone_baluster","stone_atrium_baluster","stone_opening_baluster")):
-        bpy.data.objects.remove(ob,do_unlink=True)
+        ob["guard_supported"]=True
 guards=[o for o in bpy.context.scene.objects if o.type=="MESH" and any(k in o.name for k in ("guard","baluster","handrail","atrium_rail"))]
 for o in guards:
     if o.get("guard_section"):continue
@@ -626,29 +643,30 @@ for xx in (18.5,29.5):
         cube("soil_flowerbed",(xx,yy,.18),(2,1.2,.18),gg)
         for i in range(12):
             x=xx+(i%6-2.5)*.3;y=yy+(i//6-.5)*.45
-            cylinder("foliage_flower_stem",(x,y,.4),.025,.35,gg,8)
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.13,location=(x,y,.6))
-            ob=bpy.context.object;ob.name=("flower_red" if i%2 else "flower_gold")+"_bloom";ob.parent=gg
+            group=f"flower_{x}_{y}"
+            cylinder("foliage_flower_stem",(x,y,.4),.018,.35,gg,8)["damage_group"]=group
+            for j in range(7):
+                a=j*math.tau/7
+                sculpt_ellipsoid(("flower_red" if i%2 else "flower_gold")+"_petal",(x+.075*math.cos(a),y+.075*math.sin(a),.6),(.055,.055,.025),gg,group)
+            sculpt_ellipsoid("flower_gold_center",(x,y,.62),(.045,.045,.025),gg,group)
         cube("wood_garden_bench",(xx,yy+1.5,.5),(2,.48,.12),gg)
         for dx in (-.7,.7):cube("stone_bench_leg",(xx+dx,yy+1.5,.25),(.2,.4,.5),gg)
         tx=xx;ty=yy-1.4
-        cylinder("wood_tree_trunk",(tx,ty,1),.16,2,gg,12)
-        for i in range(6):
-            a=i*2.399
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.65,location=(tx+.48*math.cos(a),ty+.48*math.sin(a),2.2+.18*(i%3)))
-            ob=bpy.context.object;ob.name="foliage_courtyard_cluster";ob.parent=gg
+        group=f"tree_{tx}_{ty}"
+        cylinder("wood_tree_trunk",(tx,ty,1),.16,2,gg,20)["damage_group"]=group
+        for i in range(9):
+            a=i*2.399;dx=.58*math.cos(a);dy=.58*math.sin(a);h=2.1+.22*(i%4)
+            beam("wood_tree_branch",(tx,ty,1.3),(tx+dx,ty+dy,h),.065,gg)["damage_group"]=group
+            for j in range(5):
+                b=j*2.399
+                sculpt_ellipsoid("foliage_courtyard_leaf_cluster",(tx+dx+.27*math.cos(b),ty+dy+.27*math.sin(b),h+.15*(j%3)),(.34,.28,.36),gg,group)
 cylinder("stone_fountain_base",(24,cy,.3),2.1,.6,gg)
 cylinder("water_fountain_surface",(24,cy,.62),1.85,.04,gg)
 cylinder("stone_fountain_column",(24,cy,1.25),.35,1.3,gg)
 cylinder("stone_fountain_bowl",(24,cy,1.95),.85,.2,gg)
 cylinder("water_fountain_surface",(24,cy,2.06),.75,.025,gg)
 for xx in (16.5,31.5):
-    cylinder("stone_garden_statue_plinth",(xx,cy,.4),.65,.8,gg)
-    cylinder("stone_garden_statue_body",(xx,cy,1.45),.32,1.3,gg)
-    for side in (-1,1):
-        beam("stone_garden_statue_arm",(xx,cy,1.95),(xx+side*.48,cy,1.5),.18,gg)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.24,location=(xx,cy,2.35))
-    ob=bpy.context.object;ob.name="stone_garden_statue_head";ob.parent=gg
+    lion_statue(xx,cy,gg)
 for z in groups:
     if z<=0:continue
     for xx in (15,33):cube("stone_courtyard_guard",(xx,cy,z+.55),(.16,12,1.1),groups[z])
@@ -705,9 +723,7 @@ for f in s["floors"]:
 for z in (5,14,22):
     cube("stone_balcony_guard_lower",(20,-3.9,z+.22),(8,.18,.44),groups[z])
 for xx in (8,16,32,40):
-    for side in (-1,1):
-        beam("stone_statue_arm",(xx,-7,2.05),(xx+side*.48,-7,1.65),.22,groups[0])
-    cube("stone_statue_shoulder",(xx,-7,2.12),(.75,.4,.28),groups[0])
+    pass
     for dx in (-.8,0,.8):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.38,location=(xx+dx,-4,.95))
         ob=bpy.context.object;ob.name="foliage_garden_shrub";ob.parent=groups[0]
