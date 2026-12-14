@@ -10,6 +10,7 @@ palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"
 palette.update({"carpet_red":((.42,.045,.055,1),.88),"carpet_blue":((.045,.13,.34,1),.88),"carpet_green":((.06,.25,.13,1),.88),"carpet_purple":((.23,.06,.29,1),.88),"carpet_gold":((.48,.28,.065,1),.88),"room_tile":((.62,.58,.49,1),.7),"door_oak":((.32,.17,.07,1),.72),"ceiling_plaster":((.68,.65,.58,1),.9)})
 palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65),"flower_gold":((.92,.55,.04,1),.65),"marble":((.73,.70,.65,1),.42),"wax":((.83,.74,.49,1),.65),"glass":((.38,.58,.68,1),.24)})
 palette.update({"paper":((.76,.66,.46,1),.88),"painting":((.35,.24,.16,1),.75),"charcoal":((.045,.035,.025,1),.9),"flame":((1,.38,.04,1),.4)})
+palette["royal_crest"]=((.07,.12,.32,1),.83)
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
@@ -54,6 +55,10 @@ def texture(key,color):
     if key in ("iron","metal","copper"):
         rust=np.clip((np.sin(x*31+np.sin(y*19))*np.cos(y*27)-.48)*.8,0,.65)
         rgba[:,:,:3]=rgba[:,:,:3]*(1-rust[:,:,None])+np.array([.42,.16,.055])*rust[:,:,None]
+    if key=="royal_crest":
+        u=x-.5;v=y-.5
+        gold=(np.abs(u)>.44)|(np.abs(v)>.46)|((np.abs(u)+np.abs(v)*.7<.23)&(np.abs(u)+np.abs(v)*.7>.19))|((np.abs(u)<.025)&(np.abs(v)<.20))|((np.abs(v-.06)<.025)&(np.abs(u)<.13))
+        rgba[gold,:3]=np.array([.83,.58,.15])
     if key=="painting":
         # Original procedural landscape: sky, distant mountains, forest and river.
         horizon=.47+.045*np.sin(x*19)+.025*np.sin(x*43)
@@ -106,6 +111,7 @@ for o in bpy.context.scene.objects:
         elif name.startswith("painting_"):key="painting"
         elif name.startswith("ceramic_"):key="ceramic"
         elif name.startswith("flame_"):key="flame"
+        if "banner_royal_crest" in name:key="royal_crest"
         if "fabric_carpet_" in name:key=next((k for k in palette if k.startswith("carpet_") and k in name),key)
         elif "stone_room_floor" in name:key="room_tile"
         elif "wood_room_door" in name:key="door_oak"
@@ -164,7 +170,7 @@ for o in bpy.context.scene.objects:
         axes=[i for i in range(3) if i!=axis]
         for li in face.loop_indices:
             v=o.matrix_world @ o.data.vertices[o.data.loops[li].vertex_index].co
-            uv[li].uv=(v[axes[0]]/tile,v[axes[1]]/tile)
+            uv[li].uv=((v.x-(8 if v.x<24 else 36))/1.7+.5,(v.z%1 if False else (v.z-(0 if v.z<5 else 10 if v.z<15 else 18)-.96)/2.4)) if key=="royal_crest" else (v[axes[0]]/tile,v[axes[1]]/tile)
     name=o.name.lower()
     surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner","banner")) else key
     o["surface_material"]=surface
