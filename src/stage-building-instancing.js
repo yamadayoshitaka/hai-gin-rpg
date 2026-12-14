@@ -52,7 +52,7 @@ export function batchStaticBuildingShells(buildings, stageRoot, THREE, {sectorCe
       layer.traverse(node=>{
         if(!node.isMesh||node.isSkinnedMesh||!node.visible||!node.geometry||!node.material)return;
         const materials=Array.isArray(node.material)?node.material:[node.material];
-        if(materials.some(mat=>mat.transparent))return;
+        if(materials.some(mat=>mat.transparent)||node.userData.interactive_door||node.userData.dynamicCollision||/room_door|door_leaf/i.test(node.name))return;
         const key=[id,name,node.geometry.uuid,materials.map(mat=>mat.uuid).join('/'),sx,sz,
           Number(node.castShadow),Number(node.receiveShadow)].join(':');
         if(!groups.has(key))groups.set(key,{geometry:node.geometry,material:node.material,
