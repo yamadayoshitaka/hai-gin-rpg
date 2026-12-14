@@ -398,8 +398,9 @@ for f in s["floors"]:
         xx=x+w if x<12 else x
         cube("stone_door_lintel",(xx,y+d/2,z+2.5),(.3,1.6,.3),groups[z])
         if f["height"]>2.65:cube("stone_door_upper_wall",(xx,y+d/2,z+(f["height"]+2.65)/2),(.2,1.6,f["height"]-2.65),groups[z])
-        door=cube("wood_room_door",(xx,y+d/2,z+1.15),(.12,1.44,2.3),groups[z])
-        door["interactive_door"]=True
+        pivot=bpy.data.objects.new("room_door_hinge",None);bpy.context.collection.objects.link(pivot);pivot.parent=groups[z];pivot.location=(xx,y+d/2-.72,z);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["door_sign"]=1 if x<12 else -1
+        door=cube("wood_room_door",(0,.72,1.15),(.12,1.44,2.3),pivot)
+        pivot["room_role"]=room["id"]
         door["room_role"]=room["id"]
         door["door_axis"]="z"
         for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
@@ -547,6 +548,20 @@ for f in s["floors"]:
     z=f["z"];gg=groups[z]
     gate=cube("metal_lift_safety_gate",(24,3.4,z+.65),(2.4,.12,1.3),gg)
     gate["lift_safety_gate"]=True;gate["lift_stop"]=z
+# Continuous balcony edge protection and visible architectural ornament.
+for z in (5,14,22):
+    cube("stone_balcony_guard_lower",(20,-3.9,z+.22),(8,.18,.44),groups[z])
+for xx in (8,16,32,40):
+    for side in (-1,1):
+        beam("stone_statue_arm",(xx,-7,2.05),(xx+side*.48,-7,1.65),.22,groups[0])
+    cube("stone_statue_shoulder",(xx,-7,2.12),(.75,.4,.28),groups[0])
+    for dx in (-.8,0,.8):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.38,location=(xx+dx,-4,.95))
+        ob=bpy.context.object;ob.name="foliage_garden_shrub";ob.parent=groups[0]
+for z in (5,10,14,18,22):
+    for xx in (6,12,30,36,42):
+        cube("stone_facade_relief",(xx,-.48,z+.55),(.75,.24,.85),groups[z])
+        cube("metal_facade_crest",(xx,-.63,z+.55),(.36,.08,.36),groups[z])
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
@@ -577,7 +592,7 @@ for ob in bpy.context.scene.objects:
     ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30}.get(mat,100)
     ob["combustible"]=mat in ("wood","fabric","wax")
     ob["collision_shape"]="mesh"
-    if ob.get("interactive_door"):ob["dynamicCollision"]=True
+    if ob.get("interactive_door") or (ob.parent and ob.parent.get("interactive_door")):ob["dynamicCollision"]=True
     if any(k in ob.name for k in ("guard","baluster","handrail","atrium_rail","merlon")):
         ob["break_removes_collision"]=True;ob["fall_hazard"]=True;ob["damage_hp"]=80
         ob["guard_section"]=ob.get("guard_section",ob.name)
