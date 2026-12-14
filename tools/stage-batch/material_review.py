@@ -219,3 +219,15 @@ for material in doc.get("materials",[]):
     if "baseColorTexture" not in material.get("pbrMetallicRoughness",{}):
         raise RuntimeError("GLB material missing base color texture: "+material.get("name",""))
 (out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["native material patch gate 512px per axis; undersized source rejected; procedural preview only when source unavailable","procedural bump may not export to GLB","visual match unverified","AI enhanced candidates are not approved seamless materials"]},indent=2))
+
+# Portable mesh and texture coverage regression report.
+issues=[];counts={"mesh_objects":0,"textured_objects":0,"unresolved_placement":0}
+for o in bpy.context.scene.objects:
+    if o.type!="MESH":continue
+    counts["mesh_objects"]+=1
+    if o.get("placement_unresolved"):counts["unresolved_placement"]+=1
+    valid=bool(o.data.uv_layers) and bool(o.data.materials) and all(m and m.use_nodes and any(n.type=="TEX_IMAGE" and n.image and min(n.image.size)>0 for n in m.node_tree.nodes) for m in o.data.materials)
+    if valid:counts["textured_objects"]+=1
+    else:issues.append(o.name)
+(out/"coverage-regression.json").write_text(json.dumps({"counts":counts,"missing_texture_or_uv":issues,"visual_review_required":True},indent=2))
+if issues:raise RuntimeError("Texture coverage failure: "+str(issues[:20]))
