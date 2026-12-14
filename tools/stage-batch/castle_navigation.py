@@ -99,9 +99,9 @@ finally:
     for o,p in saved:o.location=p
     bpy.context.view_layer.update()
 # Preserve exact blocking object names for targeted geometry correction.
-blocked_objects=sorted({i["object"] for row in doorways for i in row["issues"] if i.get("object")})
+blocked_objects=sorted({i["object"] for row in doorways+corners for i in row["issues"] if i.get("object")})
 out.mkdir(parents=True,exist_ok=True)
-(out/"doorway-blockers.json").write_text(json.dumps({"blocked_objects":blocked_objects,"doorways":doorways},indent=2))
+(out/"doorway-blockers.json").write_text(json.dumps({"blocked_objects":blocked_objects,"doorways":doorways,"corners":corners},indent=2))
 # Verify lift geometry, landing gates and shaft clearance at every stop.
 lift=bpy.data.objects.get("medieval_lift")
 gates=[o for o in bpy.context.scene.objects if o.get("lift_safety_gate")]
@@ -113,4 +113,7 @@ for z in stops:
 out.mkdir(parents=True,exist_ok=True)
 passed=all(r["pass"] for r in rooms+lift_rows+doorways+corners) and all(r["sampled_centerline_pass"] for r in rows)
 (out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"corner_clearance":corners,"doorway_clearance":doorways,"doorway_clearance_pass":all(r["pass"] for r in doorways),"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
+checks={"stairs":{"passed":sum(r["sampled_centerline_pass"] for r in rows),"total":len(rows)},"rooms":{"passed":sum(r["pass"] for r in rooms),"total":len(rooms)},"doors":{"passed":sum(r["pass"] for r in doorways),"total":len(doorways)},"corners":{"passed":sum(r["pass"] for r in corners),"total":len(corners)},"lift_geometry":{"passed":sum(r["pass"] for r in lift_rows),"total":len(lift_rows)}}
+for item in checks.values():item["percent"]=round(100*item["passed"]/item["total"],2) if item["total"] else None
+(out/"navigation-metrics.json").write_text(json.dumps({"checks":checks,"runtime_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
