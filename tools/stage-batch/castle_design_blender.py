@@ -13,7 +13,7 @@ def cube(name,c,d,g):
 W,D=s["footprint"];groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
-    z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g
+    z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
     holes=f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
@@ -130,8 +130,11 @@ for x in (22,26):
     for y in (26,28.5):cylinder("wood_canopy_post",(x,y,2.1),.12,4.2,g)
 cube("fabric_throne_canopy",(24,27.25,4.2),(4.4,3,.15),g)
 for ob in hall_initial+[o for o in bpy.context.scene.objects if o not in hall_before]:
-    ob.location.z=hall_z+ob.location.z*.5
-    ob.scale.z*=.5
+    if any(k in ob.name for k in ("throne","canopy","carpet")):
+        ob.location.z+=hall_z
+    else:
+        ob.location.z=hall_z+ob.location.z*.5
+        ob.scale.z*=.5
 # Handrails follow each stair flight.
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["from"];rise=t["to"]-z
@@ -266,6 +269,8 @@ for f in s["floors"]:
         x,y,w,d=room["rect"]
         xx=x+w if x<12 else x
         cube("stone_door_lintel",(xx,y+d/2,z+2.5),(.3,1.6,.3),groups[z])
+        door=cube("wood_room_door",(xx,y+d/2,z+1.15),(.12,1.44,2.3),groups[z])
+        door["interactive_door"]=True
         for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
     for x in (.25,W-.25):
         for y in range(5,int(D)-3,5):
@@ -301,6 +306,18 @@ for x in (.25,W-.25):
 for y in (7,13,19,25):
     for x in (12.5,35.5):
         cylinder("stone_column_plinth",(x,y,hall_z+.12),.82,.24,groups[hall_z],16)
+# Entrance garden and carved facade details.
+for xx in (8,16,32,40):
+    cube("stone_garden_planter",(xx,-4,.3),(3,2,.6),groups[0])
+    cube("grass_garden_bed",(xx,-4,.62),(2.7,1.7,.12),groups[0])
+    cylinder("stone_statue_plinth",(xx,-7,.45),.65,.9,groups[0])
+    cylinder("stone_statue_body",(xx,-7,1.6),.32,1.4,groups[0])
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.26,location=(xx,-7,2.55))
+    ob=bpy.context.object;ob.name="stone_statue_head";ob.parent=groups[0]
+cube("stone_garden_walk",(24,-5,-.12),(6,10,.24),groups[0])
+for xx in (20.8,27.2):
+    cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
+    cylinder("stone_gate_capital",(xx,-.45,4.7),.7,.35,groups[0])
 # Associate guard rails and posts into local destruction bays.
 for ob in list(bpy.context.scene.objects):
     if ob.type=="MESH" and any(k in ob.name for k in ("stone_baluster","stone_atrium_baluster","stone_opening_baluster")):
