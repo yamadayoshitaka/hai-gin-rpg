@@ -27,6 +27,8 @@ for mat in list(bpy.data.materials):
                 links.remove(link)
                 links.new(node.outputs["UV"],dest)
     baked=[]
+    scene.render.bake.use_selected_to_active=False
+    scene.render.bake.use_clear=True
     for channel,kind in (("Base Color","EMIT"),("Roughness","EMIT"),("Normal","NORMAL")):
         socket=bs.inputs[channel]
         if not socket.is_linked:
@@ -36,6 +38,7 @@ for mat in list(bpy.data.materials):
         if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target=nodes.new("ShaderNodeTexImage")
         target.image=img
+        if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target.extension="REPEAT"
         target.interpolation="Linear"
         for node in nodes: node.select=False
