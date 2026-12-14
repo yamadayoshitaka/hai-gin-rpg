@@ -315,12 +315,15 @@ for f in s["floors"]:
             for dx,dy in candidates:
                 b=(a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy)
                 if b[0]<x+.25 or b[1]<y+.25 or b[2]>x+w-.25 or b[3]>y+d-.25:continue
-                if overlap(b,reserved) or any(overlap(b,q) for q in occupied):continue
+                if overlap(b,reserved) or any(overlap((b[0]-.18,b[1]-.18,b[2]+.18,b[3]+.18),q) for q in occupied):continue
+                if any(t["from"]==z and overlap(b,(t["rect"][0]-.4,t["rect"][1]-.4,t["rect"][0]+t["rect"][2]+.4,t["rect"][1]+t["rect"][3]+.4)) for t in s["stairs"]):continue
                 for o in group:
                     o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
                 occupied.append(b);found=True;break
             if not found:
                 for o in group:o["placement_unresolved"]=True
+        # Record assembly placement outcomes for downstream regression checks.
+        marker["placement_unresolved_count"]=sum(1 for o in parts if o.get("placement_unresolved"))
         # Audit unresolved layouts rather than silently claiming clearance.
 # Protect every stair opening, leaving only the arrival landing open.
 for t in s["stairs"]:
