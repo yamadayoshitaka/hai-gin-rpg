@@ -190,6 +190,27 @@ for f in s["floors"]:
         if not any(k in role for k in ("dungeon","prison","cell","toilet","bath")) and w>2.5 and d>2.5:
             color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}.get(role,"blue")
             cube("fabric_carpet_"+color,(x+w/2,y+d/2,z+.052),(min(w-2,5),min(d-2,7),.025),g0)
+        # Wall-mounted props kept above furniture and outside door approaches.
+        if w>4 and d>4 and role not in ("dungeon","toilet","bath"):
+            ax=x+w*.5;ay=y+.36
+            if role in ("armory","guard","training"):
+                shield=cylinder("metal_wall_shield",(ax,ay,z+2.05),.38,.09,g0,24);shield.rotation_euler.x=math.pi/2
+                cube("metal_shield_boss",(ax,ay+.07,z+2.05),(.16,.12,.16),g0)
+                for side in (-1,1):
+                    beam("metal_display_sword",(ax+side*.65,ay,z+1.65),(ax+side*.35,ay,z+2.55),.07,g0)
+            elif role in ("library","study","office","council"):
+                cube("wood_wall_map_frame",(ax,ay,z+2.1),(1.3,.12,.85),g0)
+                cube("paper_wall_map",(ax,ay+.075,z+2.1),(1.16,.035,.71),g0)
+            elif role in ("kitchen","dining"):
+                cube("wood_wall_utensil_rack",(ax,ay,z+2.05),(1.4,.15,.12),g0)
+                for j in range(4):
+                    cube("metal_hanging_utensil",(ax-.45+j*.3,ay+.12,z+1.82),(.06,.07,.38),g0)
+            elif role=="chapel":
+                cube("wood_wall_cross_vertical",(ax,ay,z+2.1),(.16,.12,1.05),g0)
+                cube("wood_wall_cross_horizontal",(ax,ay,z+2.3),(.65,.12,.15),g0)
+            else:
+                cube("wood_wall_art_frame",(ax,ay,z+2.1),(1.25,.12,.85),g0)
+                cube("painting_wall_canvas",(ax,ay+.075,z+2.1),(1.1,.035,.70),g0)
         before=set(g0.children)
         if any(k in role for k in ("training","armory","guard")) and w>4 and d>4:
             for j in range(min(3,int((d-2)/2))):
