@@ -832,13 +832,8 @@ for side in (-1,1):
         zz=hall_z+1.45+j*.22
         sculpt_ellipsoid("metal_throne_carved_rosette",(24+side*.62,27.28,zz),(.09,.045,.09),groups[hall_z],"royal_throne")
 # Furniture finishing: bevel exposed edges, add carved seat and throne details.
-for ob in list(bpy.context.scene.objects):
-    if ob.type!="MESH":continue
-    if ob.name.startswith(("wood_table","wood_throne","wood_chair","wood_armchair","wood_drawer","wood_storage_chest","wood_royal_bed","wood_guest_bed","wood_bookcase","wood_wardrobe")):
-        mod=ob.modifiers.new("Furniture edge craftsmanship","BEVEL")
-        mod.width=.025;mod.segments=2;mod.limit_method="ANGLE"
-        norm=ob.modifiers.new("Furniture weighted normals","WEIGHTED_NORMAL")
-        ob["collision_shape"]="mesh"
+from shared_geometry import finish_furniture
+finish_furniture(list(bpy.context.scene.objects))
 for side in (-1,1):
     cylinder("metal_throne_arm_finial",(24+side*.7,26.45,hall_z+1.45),.13,.22,groups[hall_z])
     cube("metal_throne_back_trim",(24+side*.65,27.35,hall_z+1.85),(.08,.08,1.8),groups[hall_z])
