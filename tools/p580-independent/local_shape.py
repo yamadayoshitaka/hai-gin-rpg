@@ -61,7 +61,7 @@ def correct(obj, views, protected=(), iterations=12, max_shift=.00025):
     return {"history":history,"scores":baseline,"local_shape_verified":False}
 
 
-def source_regress(obj, views, out, max_shift=.001, limit=1000, seconds=90):
+def source_regress(obj, views, out, max_shift=.001, limit=1000, seconds=90, protected=()):
     """Bounded multi-view contour fitting, preserving topology."""
     import cv2
     from regression import regress
@@ -102,6 +102,8 @@ def source_regress(obj, views, out, max_shift=.001, limit=1000, seconds=90):
             weights[idx]+=1
         delta/=np.maximum(weights[:,None],1.)
         target=points+delta*(.5/(1+iteration%4))
+        if protected:
+            target[list(protected)]=original[list(protected)]
         offset=target-original
         lengths=np.linalg.norm(offset,axis=1)
         target=original+offset*np.minimum(1.,max_shift/np.maximum(lengths,1e-12))[:,None]
