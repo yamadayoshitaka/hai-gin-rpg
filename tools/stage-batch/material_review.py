@@ -45,7 +45,12 @@ def texture(key,color):
         grain+=.18*np.cos(2*np.pi*x*4)-.25*(np.mod(y*5,1)<.08)
     elif key=="stone":
         grain+=.025*np.sin(x*120+2*np.sin(y*31))*np.sin(y*95)+.035*np.sin(x*17+y*21)
-        grain-=.40*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
+        row=np.floor(y*8)
+        u=np.mod(x*6+row*.5,1);v=np.mod(y*8,1)
+        edge=np.minimum(np.minimum(u,1-u),np.minimum(v,1-v))
+        grain-=.24*np.clip(1-edge/.035,0,1)
+        grain+=.045*np.sin(np.floor(x*6+row*.5)*17.31+row*9.73)
+        grain+=.025*np.sin(x*317+y*193+np.sin(y*71))
     elif key=="marble":
         grain*=.32
         vein=np.abs(np.sin(x*9+y*7+1.4*np.sin(y*11)+.45*np.sin(x*31+y*17)))
@@ -61,7 +66,8 @@ def texture(key,color):
     elif key=="leather":grain+=.10*np.sin(x*210+np.sin(y*180))*np.sin(y*230)
     elif key=="paper":grain+=.08*np.sin(x*450+y*23)+.04*np.sin(y*310)
     elif key=="painting":grain+=.18*np.sin(x*12+y*8)*np.cos(y*15)
-    elif key=="ceramic": grain*=.25
+    elif key=="ceramic": grain*=.18
+    elif key in ("flower_red","flower_gold"): grain*=.22;grain+=.045*np.sin(x*45+2*np.sin(y*9))
     else: grain+=.025*np.sin(y*400)
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
@@ -166,10 +172,10 @@ for o in bpy.context.scene.objects:
             normal_image=bpy.data.images.new("normal_"+key,width=w,height=h,alpha=False)
             normal_image.colorspace_settings.name="Non-Color";normal_image.pixels.foreach_set(rgba.ravel());normal_image.update();normal_image.pack()
             nt=n.new("ShaderNodeTexImage");nt.image=normal_image;nt.extension="REPEAT"
-            nm=n.new("ShaderNodeNormalMap");nm.inputs["Strength"].default_value=.65
+            nm=n.new("ShaderNodeNormalMap");nm.inputs["Strength"].default_value={"stone":.85,"room_tile":.75,"wood":.55,"marble":.22,"leaf":.35,"ceramic":.15}.get(key,.45)
             links.new(uv.outputs["UV"],nt.inputs["Vector"]);links.new(nt.outputs["Color"],nm.inputs["Color"]);links.new(nm.outputs["Normal"],bs.inputs["Normal"])
             rough_pixels=np.ones((h,w,4),dtype=np.float32)
-            rough_pixels[:,:,:3]=np.clip(rough+(lum-.5)*.35,.12,1)[:,:,None]
+            rough_pixels[:,:,:3]=np.clip(rough+(lum-.5)*(.55 if key in ("stone","wood","iron") else .22),.12,1)[:,:,None]
             ri=bpy.data.images.new("roughness_"+key,width=w,height=h,alpha=False)
             ri.colorspace_settings.name="Non-Color";ri.pixels.foreach_set(rough_pixels.ravel());ri.update();ri.pack()
             rt=n.new("ShaderNodeTexImage");rt.image=ri;rt.extension="REPEAT"
