@@ -52,7 +52,7 @@ for f in spec["floors"]:
 courtyard_paths=[]
 path_specs=[
     ("front_forecourt_to_entrance",24.0,-14.5,0.5,(-.5,0,.5)),
-    ("rear_hall_to_courtyard",24.0,original_D if "original_D" in globals() else 36.0,48.5,(-.5,0,.5)),
+    ("rear_hall_to_courtyard",24.0,spec["footprint"][1],spec["footprint"][1]+12.5,(-.5,0,.5)),
 ]
 for name,cx,y0,y1,lanes in path_specs:
     issues=[];samples=0
