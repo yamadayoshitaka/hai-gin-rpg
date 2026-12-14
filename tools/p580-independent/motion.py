@@ -3,7 +3,7 @@ import bpy
 from mathutils import Vector
 from assy import inspect
 
-REQUIRED={"joy","anger","sadness","fun","surprise","a","i","u","e","o","blink","closed"}
+REQUIRED={"joy","anger","sadness","fun","surprise","a","i","u","e","o","blink","closed","gaze"}
 
 def morphs(objects, targets, registered):
     names=REQUIRED|set(registered)
@@ -85,3 +85,29 @@ def audit_frames(objects, frames, allowed_pairs=()):
         scene.frame_set(original)
     return {"frames":reports,"passed":not any(r["intersections"] for r in reports),
             "speech_sync_verified":False}
+
+
+def speech_clip(objects, cues, fps):
+    if fps<=0 or not cues: raise ValueError('Timed phoneme cues required')
+    previous=-1.
+    for cue in cues:
+        start,end=float(cue['start']),float(cue['end'])
+        if start<previous or end<=start or cue['phoneme'] not in ('a','i','u','e','o','closed'):
+            raise ValueError('Invalid phoneme timeline')
+        previous=end
+    for obj in objects.values():
+        keys=obj.data.shape_keys
+        if not keys: continue
+        blocks=[k for k in keys.key_blocks if k.name in ('a','i','u','e','o','closed')]
+        if not blocks: continue
+        action=bpy.data.actions.new(obj.name+'_speech')
+        keys.animation_data_create(); keys.animation_data.action=action
+        for cue in cues:
+            start,end=cue['start']*fps+1,cue['end']*fps+1
+            for k in blocks:
+                for frame,value in ((start,0.),((start+end)/2,float(k.name==cue['phoneme'])),(end,0.)):
+                    k.value=value; k.keyframe_insert(data_path='value',frame=frame)
+        track=keys.animation_data.nla_tracks.new(); track.name='speech'; track.strips.new('speech',1,action); track.mute=True
+        keys.animation_data.action=None
+        for k in blocks: k.value=0.
+    return {'cue_count':len(cues),'fps':fps,'audio_alignment_verified':False}
