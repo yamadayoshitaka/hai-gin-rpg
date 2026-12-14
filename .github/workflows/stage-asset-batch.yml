@@ -307,8 +307,8 @@ jobs:
           new=Path("/tmp/stage-preview/stage-output/review-catalog.json")
           if old.exists() and new.exists():
               a=json.loads(old.read_text());b=json.loads(new.read_text())
-              models={m["url"]:m for m in a["models"]}
-              models.update({m["url"]:m for m in b["models"]})
+              models={m.get("id") or m["url"]:m for m in a["models"]}
+              models.update({m.get("id") or m["url"]:m for m in b["models"]})
               b["models"]=list(models.values())
               new.write_text(json.dumps(b,ensure_ascii=False))
           PY
@@ -362,6 +362,8 @@ jobs:
           from pathlib import Path
           root=Path("pages-dist/stage-output")
           models=json.loads((root/"review-catalog.json").read_text())["models"]
+          missing=[str(m.get("id",m.get("url"))) for m in models if not (root/m["url"]).is_file() or (root/m["url"]).stat().st_size<20]
+          if missing: raise RuntimeError("Refusing incomplete stage publication: "+", ".join(missing))
           castles=[m for m in models if "castle-grand-hall-v1" in str(m.get("id",m.get("url","")))]
           if not castles: raise RuntimeError("Current castle missing; refusing to replace live Pages")
           for m in castles:
