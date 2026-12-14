@@ -56,7 +56,8 @@ def fit(head,parts,refs,root):
     tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
     history=[]
     for ob in parts:
-        if ob.name.startswith(("hair_ribbon","hair_clasp")): continue
+        if ob.name.startswith(("hair_ribbon","hair_clasp","scalp_lock_")): continue
+        if ob.data.shape_keys: continue
         base=np.array([tuple(v.co) for v in ob.data.vertices]); center=base.mean(0)
         best=base.copy()
         for axis in range(3):
