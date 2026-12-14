@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,6 +61,12 @@ jobs:
         with:
           path: work/p581-preprocess-cache
           key: p581-preprocess-v1-${{ inputs.source || 'lucia' }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/p581-head-cache
+          key: p581-head-v1-${{ inputs.source || 'lucia' }}-${{ github.run_id }}
+          restore-keys: |
+            p581-head-v1-${{ inputs.source || 'lucia' }}-
       - name: Blender validation
         env:
           SOURCE: ${{ inputs.source || 'lucia' }}
@@ -70,6 +76,11 @@ jobs:
             cat "$SOURCE/inventory.json"
           fi
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/main.py -- --source "$SOURCE" --out work/p580-output --sr-model work/p580-model/FSRCNN_x4.pb
+      - uses: actions/cache/save@v4
+        if: always() && !cancelled()
+        with:
+          path: work/p581-head-cache
+          key: p581-head-v1-${{ inputs.source || 'lucia' }}-${{ github.run_id }}
       - name: Render exported GLB comparison JPEG
         run: |
           "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.path.abspath('work/p580-deps'))" --python tools/p580-independent/glb_review_jpg.py -- work/p580-output/joint_head_review/full_review.glb work/p580-originals
