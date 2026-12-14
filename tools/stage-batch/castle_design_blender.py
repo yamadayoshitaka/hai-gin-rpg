@@ -133,6 +133,7 @@ for y in (7,13,19,25):
         a=math.pi*i/24;b=math.pi*(i+1)/24
         beam("stone_grand_arch",(24+11.5*math.cos(a),y,6+3.6*math.sin(a)),(24+11.5*math.cos(b),y,6+3.6*math.sin(b)),.42,g)
 for y in (10,19):
+    fixture_before=set(bpy.context.scene.objects)
     beam("metal_chandelier_chain",(24,y,10),(24,y,7),.08,g)
     for i in range(12):
         a=i*math.tau/12;b=(i+1)*math.tau/12
@@ -144,6 +145,8 @@ for y in (10,19):
         small_lathe("flame_candle",(cx,cy,7.49),[(.001,0),(.025,.025),(.018,.065),(.001,.11)],g,12)
         for k in range(3):
             t=k*math.tau/3;cylinder("wax_candle_drip",(cx+.058*math.cos(t),cy+.058*math.sin(t),7.38-k*.025),.018,.12+k*.03,g,10)
+    for fixture in set(bpy.context.scene.objects)-fixture_before:
+        fixture["damage_group"]=f"chandelier_{y}"
 for x in (14,34):
     cube("fabric_royal_banner",(x,28.8,5.8),(1.8,.06,4),g)
     beam("metal_banner_rod",(x-1.1,28.8,7.9),(x+1.1,28.8,7.9),.1,g)
@@ -702,6 +705,11 @@ for xx in (18.5,29.5):
                 sculpt_ellipsoid(("flower_red" if i%2 else "flower_gold")+"_petal",(x+.075*math.cos(a),y+.075*math.sin(a),.6),(.055,.055,.025),gg,group)
             sculpt_ellipsoid("flower_gold_center",(x,y,.62),(.045,.045,.025),gg,group)
         cube("wood_garden_bench",(xx,yy+1.5,.5),(2,.48,.12),gg)
+        for dx in (-.75,.75):
+            cube("wood_bench_back_post",(xx+dx,yy+1.72,.78),(.09,.09,.65),gg)
+        for zz in (.79,.96):
+            cube("wood_bench_back_slats",(xx,yy+1.72,zz),(1.85,.08,.12),gg)
+
         for dx in (-.7,.7):cube("stone_bench_leg",(xx+dx,yy+1.5,.25),(.2,.4,.5),gg)
         tx=xx;ty=yy-1.4
         group=f"tree_{tx}_{ty}"
@@ -709,9 +717,9 @@ for xx in (18.5,29.5):
         for i in range(9):
             a=i*2.399;dx=.58*math.cos(a);dy=.58*math.sin(a);h=2.1+.22*(i%4)
             beam("wood_tree_branch",(tx,ty,1.3),(tx+dx,ty+dy,h),.065,gg)["damage_group"]=group
-            for j in range(5):
+            for j in range(7):
                 b=j*2.399
-                sculpt_ellipsoid("foliage_courtyard_leaf_cluster",(tx+dx+.27*math.cos(b),ty+dy+.27*math.sin(b),h+.15*(j%3)),(.34,.28,.36),gg,group)
+                sculpt_ellipsoid("foliage_courtyard_leaf_cluster",(tx+dx+.27*math.cos(b),ty+dy+.27*math.sin(b),h+.15*(j%3)),(.25+.035*(j%3),.19+.025*(j%2),.28),gg,group)
 garden_fountain(24,cy,.05,gg)
 for xx in (16.5,31.5):
     lion_statue(xx,cy,gg)
