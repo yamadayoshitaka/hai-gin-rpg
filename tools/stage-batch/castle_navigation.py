@@ -36,6 +36,8 @@ for f in spec["floors"]:
             for dx,dy in ((0,0),(.25,0),(-.25,0),(0,.25),(0,-.25)):
                 hit,pos,n,_,_,_=bpy.context.scene.ray_cast(deps,Vector((px+dx,py+dy,z+1.85)),Vector((0,0,-1)),distance=2.05)
                 if not hit or abs(pos.z-z)>.15 or n.z<.5:return False
+                blocked,*_=bpy.context.scene.ray_cast(deps,Vector((px+dx,py+dy,z+.18)),Vector((0,0,1)),distance=1.77)
+                if blocked:return False
             return True
         cells={(i,j) for i in range(nx) for j in range(ny) if free(i,j)}
         edge=nx-2 if x<12 else 1
@@ -69,6 +71,9 @@ try:
                     hit,pos,n,_,ob,_=bpy.context.scene.ray_cast(deps,Vector((px,py,z+1.85)),Vector((0,0,-1)),distance=2.05)
                     if not hit or abs(pos.z-z)>.15 or n.z<.5:
                         issues.append({"x":px,"y":py,"object":ob.name if hit and ob else None})
+                    else:
+                        blocked,_,_,_,overhead,_=bpy.context.scene.ray_cast(deps,Vector((px,py,z+.18)),Vector((0,0,1)),distance=1.77)
+                        if blocked:issues.append({"x":px,"y":py,"object":overhead.name if overhead else None,"issue":"headroom"})
             doorways.append({"floor":z,"room":room["id"],"issues":issues,"pass":not issues})
 finally:
     for o,p in saved:o.location=p
