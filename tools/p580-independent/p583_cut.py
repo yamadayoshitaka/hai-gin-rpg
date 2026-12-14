@@ -104,22 +104,20 @@ bpy.ops.object.select_all(action="DESELECT")
 head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 checkpoint("head",{"vertices":len(head.data.vertices)})
-# Hair-only silhouettes are preferred; Assy is used to bound the external volume.
-hairvol,_=volume(views["hair"],.75,False)
-outer,_=volume(views["assy"],.875,False)
-from scipy.ndimage import binary_erosion
-hairvol &= outer & ~binary_erosion(headvol,iterations=2)
-# Recover only supported crown gaps near existing hair, not an unrestricted shell.
-from scipy.ndimage import binary_dilation
-crown=np.broadcast_to((axes[2]>.045)[None,None,:],headvol.shape)
-hairvol |= outer & ~binary_erosion(headvol,iterations=2) & crown & binary_dilation(hairvol,iterations=8) & binary_dilation(headvol,iterations=8)
-from scipy.ndimage import label,binary_closing
-checkpoint("hair_carving",{"method":"assy calibrated hair votes with head exclusion","assy_fill":"bounded crown repair","vertical_calibration_pending":any(n not in views["assy"] for n in ("top","bottom"))})
-hairvol=binary_closing(hairvol,iterations=2)
-labels,n=label(hairvol);counts=np.bincount(labels.ravel());counts[0]=0
-hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.001)))
-if not hairvol.any():raise ValueError("Empty independent hair")
-hair=surface("UnifiedHair",hairvol,axes)
+# P585: measured ribbon locks, no hair volume carving.
+from strand_measure import measure_locks
+from strand_mesh import build_measured_locks
+records=measure_locks(headvol,axes,views["hair"])
+(out/"lock_measurements.json").write_text(json.dumps(records,indent=2))
+locks=build_measured_locks(records)
+checkpoint("hair_locks",{"count":len(locks),"method":"multi-view supported meridian ribbons"})
+# Join only for the existing texture/export interface; disconnected lock geometry remains.
+bpy.ops.object.select_all(action="DESELECT")
+for lock in locks: lock.select_set(True)
+bpy.context.view_layer.objects.active=locks[0]
+bpy.ops.object.join()
+hair=bpy.context.object
+hair.name="MeasuredRibbonHair"
 hair.data.validate(verbose=True)
 hair.data.update()
 for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
@@ -127,7 +125,7 @@ for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
     mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
     obj.data.materials.clear();obj.data.materials.append(mat)
     for poly in obj.data.polygons:poly.use_smooth=True
-checkpoint("hair",{"voxels":int(hairvol.sum()),"vertices":len(hair.data.vertices)})
+checkpoint("hair",{"locks":len(records),"vertices":len(hair.data.vertices)})
 # Bound UV island count before baking; retain original 4K source images.
 for obj in (head,hair):
     bpy.context.view_layer.objects.active=obj
