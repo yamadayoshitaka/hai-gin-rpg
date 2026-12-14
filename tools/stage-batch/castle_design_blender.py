@@ -187,10 +187,25 @@ for f in s["floors"]:
         if role=="grand_hall":continue
         cube("wood_floor_inlay" if role in ("royal","library","council") else "stone_room_floor",(x+w/2,y+d/2,z+.025),(w-.4,d-.4,.04),g0)
         marker=bpy.data.objects.new("room_marker_"+role,None);bpy.context.collection.objects.link(marker);marker.parent=g0;marker.location=(x+w/2,y+d/2,z);marker["room_role"]=role;marker["room_width"]=w;marker["room_depth"]=d
-        if role in ("royal","guest","library","office","study","council","chapel","dining"):
-            color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}[role]
+        if not any(k in role for k in ("dungeon","prison","cell","toilet","bath")) and w>2.5 and d>2.5:
+            color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}.get(role,"blue")
             cube("fabric_carpet_"+color,(x+w/2,y+d/2,z+.052),(min(w-2,5),min(d-2,7),.025),g0)
         before=set(g0.children)
+        if any(k in role for k in ("training","armory","guard")) and w>4 and d>4:
+            for j in range(min(3,int((d-2)/2))):
+                ax=x+1;ay=y+1.5+j*2
+                cube("wood_armor_display_base",(ax,ay,z+.12),(.8,.8,.24),g0)
+                cylinder("wood_armor_stand",(ax,ay,z+.8),.08,1.4,g0,12)
+                small_lathe("metal_armor_breastplate",(ax,ay,z+1.05),[(.22,0),(.30,.15),(.34,.38),(.23,.55)],g0,24)
+                for side in (-1,1):
+                    bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=.19,location=(ax+side*.32,ay,z+1.52))
+                    ob=bpy.context.object;ob.name="metal_armor_pauldron";ob.parent=g0
+                small_lathe("metal_armor_helmet",(ax,ay,z+1.65),[(.20,0),(.23,.12),(.18,.25),(.001,.32)],g0,24)
+                cube("wood_training_dummy",(x+w-1,ay,z+.9),(.35,.35,1.6),g0)
+                cube("wood_training_dummy_arms",(x+w-1,ay,z+1.35),(.25,1,.18),g0)
+                cube("wood_training_shelter_post",(x+w-1,ay+.6,z+1.3),(.14,.14,2.6),g0)
+                cube("wood_training_shelter_canopy",(x+w-1,ay,z+2.65),(1.4,1.5,.15),g0)
+
         if role=="kitchen":
             hearth(x+w-2,y+d-1,z,g0)
             table(x+w-2,y+4,z,2.5,1.2,g0)
