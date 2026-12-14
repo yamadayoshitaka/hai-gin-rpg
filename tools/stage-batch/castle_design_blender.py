@@ -896,6 +896,17 @@ for ob in list(bpy.context.scene.objects):
     bevel.width=.025;bevel.segments=3;bevel.use_clamp_overlap=True
     normal=ob.modifiers.new("Weighted architectural normals","WEIGHTED_NORMAL")
     normal.keep_sharp=True
+# Finish furniture silhouettes using dimension-limited bevels.
+bpy.context.view_layer.update()
+for ob in list(bpy.context.scene.objects):
+    if ob.type!="MESH" or not ob.name.startswith(("wood_bookcase","wood_desk","wood_table","wood_bench","wood_chest","wood_cabinet","fabric_throne")):continue
+    if any(m.type=="BEVEL" for m in ob.modifiers):continue
+    width=min(.035,min(ob.dimensions)*.12)
+    if width<.002:continue
+    mod=ob.modifiers.new("Furniture edge finish","BEVEL")
+    mod.width=width;mod.segments=3;mod.use_clamp_overlap=True
+    mod=ob.modifiers.new("Furniture weighted normals","WEIGHTED_NORMAL")
+    mod.keep_sharp=True
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
