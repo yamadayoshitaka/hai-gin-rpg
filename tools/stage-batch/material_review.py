@@ -7,6 +7,7 @@ bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 palette={"water":((.035,.22,.32,1),.22),"stained_glass":((.4,.5,.7,1),.25),"banner":((.1,.2,.5,1),.9),"plaster":((.8,.75,.65,1),.9),"roof":((.28,.15,.10,1),.85),"floor":((.35,.28,.19,1),.8),"soil":((.23,.15,.09,1),.9),"gravel":((.32,.32,.30,1),.9),"fabric":((.25,.12,.10,1),.9),"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
 palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"leather":((.24,.09,.045,1),.75),"linen":((.65,.58,.45,1),.88),"iron":((.23,.25,.27,1),.48)})
+palette.update({"carpet_red":((.42,.045,.055,1),.88),"carpet_blue":((.045,.13,.34,1),.88),"carpet_green":((.06,.25,.13,1),.88),"carpet_purple":((.23,.06,.29,1),.88),"carpet_gold":((.48,.28,.065,1),.88),"room_tile":((.62,.58,.49,1),.7),"door_oak":((.32,.17,.07,1),.72),"ceiling_plaster":((.68,.65,.58,1),.9)})
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
@@ -24,7 +25,12 @@ def texture(key,color):
     rng=np.random.default_rng(42)
     y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
     grain=rng.normal(0,.045,(size,size))
-    if key in ("wood","floor"): grain+=.12*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))
+    if key.startswith("carpet_"):
+        grain+=.08*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
+        motif=(np.abs(np.sin(x*math.tau*2))+np.abs(np.sin(y*math.tau*2)))<.42
+        grain+=.38*motif
+    elif key=="room_tile":grain-=.32*((np.mod(x*4,1)<.035)|(np.mod(y*4,1)<.035))
+    elif key in ("wood","floor","door_oak"): grain+=.12*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))
     elif key=="roof":
         grain+=.18*np.cos(2*np.pi*x*4)-.25*(np.mod(y*5,1)<.08)
     elif key=="stone":
@@ -64,6 +70,10 @@ for o in bpy.context.scene.objects:
         elif any(t in name for t in ("cell_bar","weapon","gate_bar","chest_lock")):key="iron"
         elif "mattress" in name:key="linen"
         elif "fabric_book" in name:key="leather"
+        if "fabric_carpet_" in name:key=next((k for k in palette if k.startswith("carpet_") and k in name),key)
+        elif "stone_room_floor" in name:key="room_tile"
+        elif "wood_room_door" in name:key="door_oak"
+        elif "ceiling" in name:key="ceiling_plaster"
         color,rough=palette[key]
         mat=bpy.data.materials.get("review_"+key)
         if mat is None:
