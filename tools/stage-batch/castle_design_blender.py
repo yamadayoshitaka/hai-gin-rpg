@@ -394,6 +394,18 @@ for xx in (20.8,27.2):
 for side in ():
     for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
+# Royal banners on the outer facade, outside balcony span x=16..24.
+for xx in (8,36):
+    for zz in (0,10,18):
+        if zz not in groups:continue
+        gg=groups[zz]
+        cube("metal_royal_banner_rod",(xx,-.82,zz+3.45),(2.05,.13,.13),gg)
+        verts=[(xx+u,-.86-.075*math.cos(u*math.pi*2),zz+3.36-v) for v in (0,.6,1.2,1.8,2.4) for u in (-.85,-.425,0,.425,.85)]
+        faces=[(j*5+i,j*5+i+1,(j+1)*5+i+1,(j+1)*5+i) for j in range(4) for i in range(4)]
+        mesh=bpy.data.meshes.new("royal_banner");mesh.from_pydata(verts,[],faces);mesh.update()
+        ob=bpy.data.objects.new("banner_royal_crest",mesh);bpy.context.collection.objects.link(ob);ob.parent=gg
+        ob["royal_banner"]=True
+        mod=ob.modifiers.new("Cloth thickness","SOLIDIFY");mod.thickness=.018
 # Room lighting fixtures, with bounded light intensity.
 def mount_lantern(wall,yy,z,gg):
     xx=wall-.34
