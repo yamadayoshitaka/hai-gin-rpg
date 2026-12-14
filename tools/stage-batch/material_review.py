@@ -6,6 +6,7 @@ src,out=map(Path,args)
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 palette={"water":((.035,.22,.32,1),.22),"stained_glass":((.4,.5,.7,1),.25),"banner":((.1,.2,.5,1),.9),"plaster":((.8,.75,.65,1),.9),"roof":((.28,.15,.10,1),.85),"floor":((.35,.28,.19,1),.8),"soil":((.23,.15,.09,1),.9),"gravel":((.32,.32,.30,1),.9),"fabric":((.25,.12,.10,1),.9),"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
+palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"leather":((.24,.09,.045,1),.75),"linen":((.65,.58,.45,1),.88),"iron":((.23,.25,.27,1),.48)})
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
@@ -30,6 +31,9 @@ def texture(key,color):
         grain+=.10*np.sin(x*120)*np.sin(y*95)
         grain-=.40*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
     elif key=="leaf": grain+=.12*np.sin(x*90)*np.sin(y*70)
+    elif key in ("linen","fabric"): grain+=.065*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
+    elif key in ("copper","iron","metal"): grain+=.045*np.sin(y*math.tau*96)
+    elif key=="ceramic": grain*=.25
     else: grain+=.025*np.sin(y*400)
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
@@ -49,19 +53,26 @@ for o in bpy.context.scene.objects:
         elif o.name.lower().startswith("wood_"): key="wood"
         elif "roof" in o.name.lower(): key="roof"
         elif "room_floor" in o.name.lower(): key="floor"
+        name=o.name.lower()
+        if any(t in name for t in ("basin","latrine_base","dining_plate")):key="ceramic"
+        elif any(t in name for t in ("bath_","cooking_pot","alchemy_vessel")):key="copper"
+        elif any(t in name for t in ("cell_bar","weapon","gate_bar","chest_lock")):key="iron"
+        elif "mattress" in name:key="linen"
+        elif "fabric_book" in name:key="leather"
         color,rough=palette[key]
         mat=bpy.data.materials.get("review_"+key)
         if mat is None:
             mat=bpy.data.materials.new("review_"+key);mat.use_nodes=True
             n=mat.node_tree.nodes;links=mat.node_tree.links
             bs=n.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=rough
-            bs.inputs["Metallic"].default_value=.75 if key=="metal" else 0
+            bs.inputs["Metallic"].default_value=.75 if key in ("metal","copper","iron") else 0
             noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=35
             bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.025
             links.new(noise.outputs["Fac"],bump.inputs["Height"])
             tex=n.new("ShaderNodeTexImage");tex.image=texture(key,color);tex.extension="REPEAT";tex.interpolation="Linear"
             uv=n.new("ShaderNodeTexCoord");links.new(uv.outputs["UV"],tex.inputs["Vector"])
             links.new(tex.outputs["Color"],bs.inputs["Base Color"])
+            if "lantern" in key:pass
             # Bake a portable tangent-space normal map from the actual material image.
             w,h=tex.image.size
             pixels=np.empty(w*h*4,dtype=np.float32);tex.image.pixels.foreach_get(pixels)
@@ -82,6 +93,13 @@ for o in bpy.context.scene.objects:
             ri.colorspace_settings.name="Non-Color";ri.pixels.foreach_set(rough_pixels.ravel());ri.update();ri.pack()
             rt=n.new("ShaderNodeTexImage");rt.image=ri;rt.extension="REPEAT"
             links.new(uv.outputs["UV"],rt.inputs["Vector"]);links.new(rt.outputs["Color"],bs.inputs["Roughness"])
+        if "lantern_warm_diffuser" in name:
+            key="stone"
+            bs=mat.node_tree.nodes.get("Principled BSDF")
+            mat=mat.copy();mat.name="lantern_diffuser_"+o.name
+            bs=mat.node_tree.nodes.get("Principled BSDF")
+            bs.inputs["Emission Color" if "Emission Color" in bs.inputs else "Emission"].default_value=(1,.48,.12,1)
+            bs.inputs["Emission Strength"].default_value=.25
         o.data.materials.clear()
         o.data.materials.append(mat)
     # World-scale planar UVs: repeat material tiles rather than stretch one image over a wall.
