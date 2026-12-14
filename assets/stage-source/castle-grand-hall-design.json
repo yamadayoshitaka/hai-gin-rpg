@@ -11,7 +11,7 @@
       "height": 4,
       "rooms": [
         {
-          "id": "storage",
+          "id": "armory",
           "rect": [
             2,
             18,
@@ -20,12 +20,30 @@
           ]
         },
         {
-          "id": "guard",
+          "id": "dungeon",
           "rect": [
             38,
             20,
             8,
             13
+          ]
+        },
+        {
+          "id": "treasury",
+          "rect": [
+            12,
+            4,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "storage",
+          "rect": [
+            12,
+            20,
+            12,
+            12
           ]
         }
       ]
@@ -35,7 +53,7 @@
       "height": 4,
       "rooms": [
         {
-          "id": "kitchen",
+          "id": "storage",
           "rect": [
             2,
             18,
@@ -44,12 +62,30 @@
           ]
         },
         {
-          "id": "storage",
+          "id": "laundry",
           "rect": [
             38,
             20,
             8,
             13
+          ]
+        },
+        {
+          "id": "wine",
+          "rect": [
+            12,
+            4,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "pantry",
+          "rect": [
+            12,
+            20,
+            12,
+            12
           ]
         }
       ]
@@ -75,6 +111,24 @@
             8,
             13
           ]
+        },
+        {
+          "id": "dining",
+          "rect": [
+            12,
+            4,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "toilet",
+          "rect": [
+            12,
+            20,
+            12,
+            12
+          ]
         }
       ]
     },
@@ -83,7 +137,7 @@
       "height": 5,
       "rooms": [
         {
-          "id": "library",
+          "id": "royal",
           "rect": [
             2,
             18,
@@ -92,12 +146,30 @@
           ]
         },
         {
-          "id": "royal",
+          "id": "chapel",
           "rect": [
             38,
             20,
             8,
             13
+          ]
+        },
+        {
+          "id": "guest",
+          "rect": [
+            12,
+            4,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "toilet",
+          "rect": [
+            12,
+            20,
+            12,
+            12
           ]
         }
       ]
@@ -107,7 +179,7 @@
       "height": 4,
       "rooms": [
         {
-          "id": "royal",
+          "id": "office",
           "rect": [
             2,
             18,
@@ -132,6 +204,15 @@
             24,
             12
           ]
+        },
+        {
+          "id": "toilet",
+          "rect": [
+            12,
+            20,
+            12,
+            12
+          ]
         }
       ]
     },
@@ -140,7 +221,7 @@
       "height": 4,
       "rooms": [
         {
-          "id": "guard",
+          "id": "library",
           "rect": [
             2,
             18,
@@ -149,12 +230,30 @@
           ]
         },
         {
-          "id": "library",
+          "id": "laboratory",
           "rect": [
             38,
             20,
             8,
             13
+          ]
+        },
+        {
+          "id": "study",
+          "rect": [
+            12,
+            4,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "toilet",
+          "rect": [
+            12,
+            20,
+            12,
+            12
           ]
         }
       ]
@@ -173,12 +272,30 @@
           ]
         },
         {
-          "id": "storage",
+          "id": "bath",
           "rect": [
             38,
             20,
             8,
             13
+          ]
+        },
+        {
+          "id": "dressing",
+          "rect": [
+            12,
+            4,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "toilet",
+          "rect": [
+            12,
+            20,
+            12,
+            12
           ]
         }
       ]
@@ -319,7 +436,24 @@
     "bookcase",
     "royal_bed",
     "stone_balustrade",
-    "iron_gate"
+    "iron_gate",
+    "stone_latrine",
+    "wash_basin",
+    "copper_bath",
+    "kitchen_sink",
+    "wine_barrel",
+    "laboratory_bench",
+    "chapel_altar"
   ],
-  "status": "expanded_requires_geometry_and_navigation_validation"
+  "status": "expanded_requires_geometry_and_navigation_validation",
+  "roomAssetDesign": {
+    "style": "medieval fantasy",
+    "materials": [
+      "stone",
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "policy": "Model functional fixtures with physical supports and shared baked materials before room assembly"
+  }
 }
