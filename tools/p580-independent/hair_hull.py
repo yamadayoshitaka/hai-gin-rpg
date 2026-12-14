@@ -1,0 +1,69 @@
+import bpy, cv2, numpy as np, json
+from scipy.ndimage import label, gaussian_filter
+from skimage.measure import marching_cubes
+from mathutils import Vector
+
+def generate(head,cells,root,out):
+    # Provisional registration: fit isolated crop to corresponding assembly
+    # silhouette bounds, never claim independent camera calibration.
+    cameras=json.loads((root/"joint_head_review"/"review_cameras.json").read_text())
+    refs={}
+    for c in cells:
+        d=c.get("direction")
+        if c["group"]!="hair" or not c.get("geometry_reference") or d not in cameras: continue
+        m=cv2.imread(str(root/"mask_review"/c["id"]/"mask.png"),0)
+        rgb=cv2.imread(c["processed_file"])
+        if m is None or rgb is None or not m.any(): continue
+        a=next((x for x in cells if x["group"]=="assy" and x.get("direction")==d and x.get("geometry_reference")),None)
+        if a is None: continue
+        am=cv2.imread(str(root/"mask_review"/a["id"]/"mask.png"),0)
+        if am is None or not am.any(): continue
+        # Require matching image framing rather than stretching hair to head height.
+        if m.shape!=am.shape: continue
+        p=np.asarray(cameras[d]["projection"],float)
+        refs[d]=(p,m>0,rgb)
+    if len(refs)<6: return {"status":"blocked_insufficient_views","views":list(refs)}
+    pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
+    lo=pts.min(0); hi=pts.max(0); span=hi-lo
+    lower=lo-span*.3; upper=hi+span*.3
+    n=128; spacing=(upper-lower)/(n-1)
+    grid=np.stack(np.meshgrid(*[np.linspace(lower[i],upper[i],n) for i in range(3)],indexing="ij"),axis=-1).reshape(-1,3)
+    keep=np.ones(len(grid),bool)
+    for p,m,rgb in refs.values():
+        for start in range(0,len(grid),100000):
+            end=min(start+100000,len(grid))
+            uv=np.rint(grid[start:end]@p[:,:3].T+p[:,3]).astype(int)
+            x,y=uv.T; h,w=m.shape
+            valid=(x>=0)&(x<w)&(y>=0)&(y<h)
+            hit=np.zeros(len(x),bool); hit[valid]=m[y[valid],x[valid]]
+            keep[start:end]&=hit
+    volume=keep.reshape((n,)*3)
+    labs,count=label(volume)
+    if not count: return {"status":"blocked_empty_hull","views":list(refs)}
+    sizes=np.bincount(labs.ravel()); sizes[0]=0
+    volume=labs==sizes.argmax()
+    field=gaussian_filter(np.pad(volume,1).astype(np.float32),.65)
+    if field.max()<=.5: return {"status":"blocked_thin_hull"}
+    v,f,_,_=marching_cubes(field,.5,spacing=tuple(spacing)); v+=lower-spacing
+    mesh=bpy.data.meshes.new("hair_hull_diagnostic"); mesh.from_pydata(v.tolist(),[],f.tolist()); mesh.update()
+    ob=bpy.data.objects.new(mesh.name,mesh); bpy.context.collection.objects.link(ob)
+    # Normal-weighted source colors, stored as a glTF-compatible color attribute.
+    xyz=np.asarray([tuple(x.co) for x in mesh.vertices]); normals=np.asarray([tuple(x.normal) for x in mesh.vertices])
+    colors=np.zeros((len(xyz),3)); weights=np.zeros(len(xyz))
+    for p,m,rgb in refs.values():
+        direction=np.cross(p[0,:3],p[1,:3]); direction/=max(np.linalg.norm(direction),1e-9)
+        uv=np.rint(xyz@p[:,:3].T+p[:,3]).astype(int); x,y=uv.T; h,w=m.shape
+        valid=(x>=0)&(x<w)&(y>=0)&(y<h); ids=np.flatnonzero(valid); ids=ids[m[y[ids],x[ids]]]
+        weight=np.maximum(np.abs(normals[ids]@direction),.01)**4
+        colors[ids]+=rgb[y[ids],x[ids],::-1]/255.*weight[:,None]; weights[ids]+=weight
+    colors=np.divide(colors,weights[:,None],out=np.full_like(colors,.55),where=weights[:,None]>0)
+    attr=mesh.color_attributes.new(name="SourceColor",type="FLOAT_COLOR",domain="POINT")
+    attr.data.foreach_set("color",np.column_stack((colors,np.ones(len(colors)))).astype(np.float32).ravel())
+    mat=bpy.data.materials.new("Hair source projection"); mat.use_nodes=True
+    node=mat.node_tree.nodes.new("ShaderNodeVertexColor"); node.layer_name=attr.name
+    mat.node_tree.links.new(node.outputs["Color"],mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"]); mesh.materials.append(mat)
+    for poly in mesh.polygons: poly.use_smooth=True
+    bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True); bpy.context.view_layer.objects.active=ob
+    bpy.ops.export_scene.gltf(filepath=str(out/"hair_hull_diagnostic.glb"),export_format="GLB",use_selection=True)
+    bpy.data.objects.remove(ob,do_unlink=True)
+    return {"status":"diagnostic_only","views":list(refs),"registration_verified":False,"vertices":len(v),"faces":len(f)}
