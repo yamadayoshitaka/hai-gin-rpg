@@ -552,6 +552,22 @@ for z in groups:
     if z<=0:continue
     for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
     for yy in (30,35):cube("stone_courtyard_guard",(31,yy,z+.55),(10,.16,1.1),groups[z])
+# Fountain water surfaces and carved rim details, kept within existing footprints.
+for fx,fy,base,gg in [(10,-11,1.55,groups[0]),(38,-11,1.55,groups[0]),(31,32.5,1.6,groups[0])]:
+    water=cylinder("water_fountain_surface",(fx,fy,base+.12),.65,.025,gg,32)
+    water["decorative_water"]=True
+    for i in range(24):
+        a=i*math.tau/24;b=(i+1)*math.tau/24
+        beam("stone_fountain_rim",(fx+.77*math.cos(a),fy+.77*math.sin(a),base+.14),(fx+.77*math.cos(b),fy+.77*math.sin(b),base+.14),.12,gg)
+    mat=bpy.data.materials.get("castle_fountain_water")
+    if mat is None:
+        mat=bpy.data.materials.new("castle_fountain_water");mat.use_nodes=True
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        bs.inputs["Base Color"].default_value=(.035,.22,.28,1)
+        bs.inputs["Roughness"].default_value=.16
+        bs.inputs["Metallic"].default_value=.18
+        mat.diffuse_color=(.035,.22,.28,1)
+    water.data.materials.append(mat)
 # Rope lift visual assembly; platform stops are defined in exported metadata.
 lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,2.2,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
