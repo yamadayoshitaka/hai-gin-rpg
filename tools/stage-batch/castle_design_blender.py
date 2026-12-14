@@ -670,13 +670,28 @@ for z in (5,14,22):
     cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
     door=bpy.data.objects.new("balcony_door_hinge",None);bpy.context.collection.objects.link(door);door.parent=gg;door.location=(19,.25,z);door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1
     cube("wood_balcony_door",(1,0,1.2),(1.94,.14,2.4),door)
+def garden_tile(name,x,y,z,w,d,g,thickness=.08):
+    ob=cube(name,(x,y,z-thickness/2),(w,d,thickness),g)
+    ob["map_tile"]=True;ob["tile_width"]=w;ob["tile_depth"]=d
+    return ob
+def garden_surface(name,x,y,z,w,d,g,step=2):
+    nx=math.ceil(w/step);ny=math.ceil(d/step)
+    for ix in range(nx):
+        for iy in range(ny):
+            garden_tile(name,x-w/2+(ix+.5)*w/nx,y-d/2+(iy+.5)*d/ny,z,w/nx,d/ny,g)
+def garden_fountain(x,y,z,g,r=2.1):
+    small_lathe("stone_fountain_basin",(x,y,z),[(0,.0),(r*.94,0),(r,.12),(r,.48),(r*.92,.56),(r*.84,.48),(r*.84,.18),(0,.18)],g,48)
+    cylinder("water_fountain_surface",(x,y,z+.43),r*.83,.025,g,48)
+    small_lathe("stone_fountain_pedestal",(x,y,z),[(0,.18),(.48,.18),(.48,.32),(.25,.45),(.20,1.25),(.43,1.42),(0,1.42)],g,32)
+    small_lathe("stone_fountain_upper_bowl",(x,y,z),[(0,1.35),(.32,1.35),(.75,1.55),(.85,1.72),(.78,1.8),(.68,1.66),(0,1.52)],g,48)
+    cylinder("water_fountain_surface",(x,y,z+1.65),.65,.02,g,40)
 # Expanded rear garden court, 18 x 12 m, with unobstructed central paths.
 gg=groups[0]
 cy=original_D+6
-cube("stone_courtyard_paving",(24,cy,.025),(18,12,.05),gg)
+garden_surface("stone_courtyard_paving",24,cy,.05,18,12,gg)
 for xx in (18.5,29.5):
     for yy in (cy-3,cy+3):
-        cube("grass_courtyard_lawn",(xx,yy,.075),(5,4,.1),gg)
+        garden_surface("grass_courtyard_lawn",xx,yy,.125,5,4,gg)
         cube("soil_flowerbed",(xx,yy,.18),(2,1.2,.18),gg)
         for i in range(12):
             x=xx+(i%6-2.5)*.3;y=yy+(i//6-.5)*.45
@@ -697,11 +712,7 @@ for xx in (18.5,29.5):
             for j in range(5):
                 b=j*2.399
                 sculpt_ellipsoid("foliage_courtyard_leaf_cluster",(tx+dx+.27*math.cos(b),ty+dy+.27*math.sin(b),h+.15*(j%3)),(.34,.28,.36),gg,group)
-cylinder("stone_fountain_base",(24,cy,.3),2.1,.6,gg)
-cylinder("water_fountain_surface",(24,cy,.62),1.85,.04,gg)
-cylinder("stone_fountain_column",(24,cy,1.25),.35,1.3,gg)
-cylinder("stone_fountain_bowl",(24,cy,1.95),.85,.2,gg)
-cylinder("water_fountain_surface",(24,cy,2.06),.75,.025,gg)
+garden_fountain(24,cy,.05,gg)
 for xx in (16.5,31.5):
     lion_statue(xx,cy,gg)
 for z in groups:
@@ -715,7 +726,7 @@ def roof_clear(x,y,w,d):
 for xx in (W*.25,W*.75):
     for yy in (original_D*.25,original_D*.65):
         if not roof_clear(xx,yy,5,4):continue
-        cube("grass_roof_garden_lawn",(xx,yy,roof_z+.065),(5,4,.13),roof)
+        garden_surface("grass_roof_garden_lawn",xx,yy,roof_z+.13,5,4,roof)
         for dx in (-2.4,2.4):cube("stone_roof_planter_edge",(xx+dx,yy,roof_z+.22),(.18,4,.35),roof)
         for dy in (-1.9,1.9):cube("stone_roof_planter_edge",(xx,yy+dy,roof_z+.22),(5,.18,.35),roof)
         for i in range(10):
