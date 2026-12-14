@@ -43,63 +43,45 @@ for c in cells:
     cv2.imwrite(str(folder/(name+".jpg")),img)
     cv2.imwrite(str(folder/(name+"_mask.png")),mask)
 checkpoint("4k",{g:{n:{"native":v["native"],"processed":list(v["mask"].shape)} for n,v in vs.items()} for g,vs in views.items()})
-# Shared scale estimated from bald head height. Hair/Assy use the same normalized image frame.
+# Calibrate hair against the assembled reference, preserving relative image scale.
 for g,vs in views.items():
     for n,v in vs.items():
         ref=views["bald"].get(n,views["bald"]["front"])
         x0,y0,x1,y1=ref["bbox"]
-        rh,rw=ref["mask"].shape; h,w=v["mask"].shape
+        rh,rw=ref["mask"].shape;h,w=v["mask"].shape
         scale=(y1-y0)/.24
         p,d=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
         p[0]*=w/rw;p[1]*=h/rh
         if g=="hair" and n in angles:
+            assy=views["assy"][n]
+            ax0,ay0,ax1,ay1=assy["bbox"]
+            ah,aw=assy["mask"].shape
             hx0,hy0,hx1,hy1=v["bbox"]
-            p[0,3]=(hx0+hx1)/2
-            p[1,3]=hy0+p[1,2]*(-.135)
+            # Match crown and horizontal extent to the assembled image, not an arbitrary world height.
+            ap,_=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
+            ap[0]*=aw/rw;ap[1]*=ah/rh
+            ratio=(hx1-hx0)/max(1,ax1-ax0)
+            p=ap.copy()*ratio
+            p[0,3]=hx0+(ap[0,3]-ax0)*ratio
+            p[1,3]=hy0+(ap[1,3]-ay0)*ratio
         v.update(projection=p,direction=d)
-# Interpolate measured silhouette support per height and angle, not invented photographs.
-# Original masks are retained as the authoritative carving constraints.
-def volume(vs, min_fraction=1.0, horizontal_only=False):
-    known=sorted((angles[n],v) for n,v in vs.items() if n in angles)
-    if len(known)<4: raise ValueError("Need four horizontal originals")
-    z=np.linspace(-.20,.20,256)
+checkpoint("calibration",{g:{n:v["projection"].tolist() for n,v in vs.items()} for g,vs in views.items()})
+def volume(vs,min_fraction=1.,horizontal_only=False):
     axis=np.linspace(-.20,.20,256)
-    xx,yy=np.meshgrid(axis,axis,indexing="ij")
-    supports=[]
-    for a,v in known:
-        p=v["projection"]; m=v["mask"]; lo=[];hi=[]
-        for zz in z:
-            row=int(round(p[1,2]*zz+p[1,3]))
-            xs=np.flatnonzero(m[row]) if 0<=row<len(m) else []
-            s=np.linalg.norm(p[0,:3])
-            lo.append((xs[0]-p[0,3])/s if len(xs) else np.nan)
-            hi.append((xs[-1]-p[0,3])/s if len(xs) else np.nan)
-        supports.append((a,np.array(lo),np.array(hi)))
+    selected=[v for v in vs.values() if not horizontal_only or v["name"] in angles]
     votes=np.zeros((256,256,256),np.uint8)
-    used=0
-    for a in range(360):
-        k=next((i for i,(b,_,_) in enumerate(supports) if b>a),0)
-        b,l2,h2=supports[k];c,l1,h1=supports[k-1]
-        t=((a-c)%360)/((b-c)%360)
-        l=(1-t)*l1+t*l2;h=(1-t)*h1+t*h2
-        r=xx*math.cos(math.radians(a))+yy*math.sin(math.radians(a))
-        valid=np.isfinite(l)&np.isfinite(h)
-        pass # interpolated supports are diagnostic only; original projections govern carving
-    # Exact original masks preserve holes and constrain vertical views.
-    for v in vs.values():
-        if horizontal_only and v["name"] not in angles: continue
-        used+=1
+    for v in selected:
         p=v["projection"];m=v["mask"]
         for i in range(0,256,8):
-            xyz=np.stack(np.meshgrid(axis[i:i+8],axis,z,indexing="ij"),-1)
+            xyz=np.stack(np.meshgrid(axis[i:i+8],axis,axis,indexing="ij"),-1)
             uv=np.rint(xyz@p[:,:3].T+p[:,3]).astype(int)
             x,y=uv[...,0],uv[...,1]
             valid=(x>=0)&(x<m.shape[1])&(y>=0)&(y<m.shape[0])
             hit=np.zeros(valid.shape,bool);hit[valid]=m[y[valid],x[valid]]>0
             votes[i:i+8]+=hit
-    occ=votes>=math.ceil(used*min_fraction)
-    if not occ.any():raise ValueError("Empty carved volume; check source alignment")
-    return occ,[axis,axis,z]
+    occ=votes>=math.ceil(len(selected)*min_fraction)
+    if not occ.any():raise ValueError("Empty carved volume")
+    return occ,[axis]*3
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 headvol,axes=volume(views["bald"])
 head=surface("UnifiedHead",headvol,axes)
@@ -109,12 +91,15 @@ head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 checkpoint("head",{"vertices":len(head.data.vertices)})
 # Hair-only silhouettes are preferred; Assy is used to bound the external volume.
-hairvol,_=volume(views["hair"],.875,True)
+hairvol,_=volume(views["hair"],.75,True)
+outer,_=volume(views["assy"],.875,True)
+from scipy.ndimage import binary_erosion
+hairvol &= outer & ~binary_erosion(headvol,iterations=2)
 from scipy.ndimage import label,binary_closing
-checkpoint("hair_carving",{"method":"hair-only silhouette constraints","assy_fill":False,"vertical_calibration_pending":True})
+checkpoint("hair_carving",{"method":"assy calibrated hair votes with head exclusion","assy_fill":False,"vertical_calibration_pending":True})
 hairvol=binary_closing(hairvol,iterations=1)
 labels,n=label(hairvol);counts=np.bincount(labels.ravel());counts[0]=0
-hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.01)))
+hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.0001)))
 if not hairvol.any():raise ValueError("Empty independent hair")
 hair=surface("UnifiedHair",hairvol,axes)
 for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
@@ -131,6 +116,7 @@ for obj in (head,hair):
     bpy.ops.object.modifier_apply(modifier=mod.name)
 bpy.ops.export_scene.gltf(filepath=str(out/"geometry.glb"),export_format="GLB")
 save("geometry_checkpoint")
+checkpoint("silhouette_review",{"hair":evaluate([hair],{n:v for n,v in views["hair"].items() if n in angles},out/"hair_diff"),"head":evaluate([head],views["bald"],out/"head_diff")})
 checkpoint("texture_head",bake(head,list(views["bald"].values()),size=2048,unlit=True))
 save("texture_head_checkpoint")
 checkpoint("texture_hair",bake(hair,list(views["hair"].values()),size=2048,unlit=True))
