@@ -8,6 +8,9 @@ from hair_fit_common import fit_attachment, fit_accessories
 
 def preview_hair(head,cells,root,refs=None):
     root=Path(root); out=root/"provisional_hair"; out.mkdir(exist_ok=True)
+    from hair_hull import generate
+    hull_report=generate(head,cells,root,out)
+    (out/"hair_hull_audit.json").write_text(json.dumps(hull_report,indent=2))
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(0); hi=pts.max(0); span=hi-lo; mid=(lo+hi)/2
     tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
