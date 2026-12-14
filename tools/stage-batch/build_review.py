@@ -81,7 +81,16 @@ def main():
                 chain=chain+["lod_blender.py"]
                 checkpoint("05-lod",chain,lambda:run("lod_blender.py",out/"materials/material-review.blend",out/"materials"))
                 chain=chain+["castle_navigation.py"]
-                checkpoint("06-navigation",chain,lambda:run("castle_navigation.py",out/"materials/material-review.blend",source,out))
+                def navigation_review():
+                    try:
+                        run("castle_navigation.py",out/"materials/material-review.blend",source,out)
+                    except subprocess.CalledProcessError:
+                        report=out/"doorway-blockers.json"
+                        if report.exists():
+                            data=json.loads(report.read_text())
+                            print("NAVIGATION BLOCKERS",json.dumps(data.get("blocked_objects",[])),flush=True)
+                        raise
+                checkpoint("06-navigation",chain,navigation_review)
             if kind=="castle_design" and job.get("render_review",True) and not a.skip_render:
                 checkpoint("07-render",chain+["castle_render.py"],lambda:run("castle_render.py",out/"materials/material-review.blend",out/"renders"))
             if job.get("projection"):
