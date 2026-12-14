@@ -78,7 +78,7 @@ def preview_hair(head,cells,root):
         sx,sy,zt,zb=specs[key]
         if key.startswith("side_"):
             # Preserve isolated lock aspect while extending to the measured lower face.
-            zb=min(zb,.16)
+            zb=min(zb,.12)
         length=max(.012,(zt-zb)*span[2]); width=min(span[0]*.95,length*(x1-x0)/(y1-y0))
         if key in ("fringe","rear_base") and len(profiles)>=3:
             width=float(np.clip(measured_section(lo[2]+.76*span[2],np.array([0,sy,0]),np.array([1,0,0]))[0],span[0]*.78,span[0]*1.08))
@@ -166,8 +166,8 @@ def preview_hair(head,cells,root):
                 if len(profiles)>=3: end_z=float(np.clip(measured_end,end_z-.15,end_z+.12))
                 z=lo[2]+span[2]*(1.0+(end_z-1.0)*t)
                 center=mid.copy(); center[2]=z
-                sweep=(1.05 if "braid" in report and not front else .48 if not front else .30)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta)))
-                half=(np.pi/count*1.75)*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
+                sweep=(.22 if not front else -.20)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta)))
+                half=(np.pi/count*2.05)*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
                 for k,u in enumerate(np.linspace(-1,1,across)):
                     angle=theta+sweep+half*u
                     radial=np.array([np.sin(angle),np.cos(angle),0.])
@@ -228,7 +228,7 @@ def preview_hair(head,cells,root):
             for side in (-1,1):
                 paths=[[],[],[]]
                 for t in np.linspace(0,1,144):
-                    theta=side*(2.45-2.30*t)
+                    theta=side*(2.85-2.70*t)
                     z=lo[2]+span[2]*(.98-.49*t**1.35)
                     radial=np.array([np.sin(theta),np.cos(theta),0.])
                     tangent=np.array([radial[1],-radial[0],0.])
@@ -245,6 +245,20 @@ def preview_hair(head,cells,root):
                 for k,path in enumerate(paths):
                     if len(path)>2: strand("braid_%s_%d"%(side,k),path,diameter*.30,rear.data.materials[0])
                 if len(paths[0])>2: report["braid"]["path_length_"+str(side)]=float(np.linalg.norm(np.diff(paths[0],axis=0),axis=1).sum())
+            for side in (-1,1):
+                for k in range(3):
+                    path=[]
+                    for t in np.linspace(0,1,100):
+                        theta=side*(1.55-1.40*t)
+                        z=lo[2]+span[2]*(.30+.19*t+.035*np.sin(np.pi*t))
+                        radial=np.array([np.sin(theta),np.cos(theta),0.])
+                        tangent=np.array([radial[1],-radial[0],0.])
+                        c=mid.copy(); c[2]=z
+                        hit,_,_,_=tree.ray_cast(Vector(c+radial*max(span)*2),Vector(-radial))
+                        if hit is None: continue
+                        phase=2*np.pi*(4*t+k/3)
+                        path.append(np.array(hit)+radial*(diameter*.42+diameter*.18*np.sin(phase))+tangent*diameter*.23*np.cos(phase))
+                    if len(path)>2: strand("braid_lower_%s_%d"%(side,k),path,diameter*.24,rear.data.materials[0])
             parts.remove(braid); braid.hide_set(True); braid.hide_render=True
             report["braid"]["method"]="three-strand bilateral swept geometry; path provisional"
             if bun is not None:
