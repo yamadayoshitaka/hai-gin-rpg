@@ -82,8 +82,8 @@ for x in (12.5,35.5):
         for zz,ww in ((.18,1.18),(.42,1.05),(9.65,1.05),(9.88,1.18)):
             cube("stone_grand_column_molding",(x,y,zz),(ww,ww,.18),g)
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
-for xx in (21.65,26.35):cube("fabric_carpet_border",(xx,16,.053),(.12,21.8,.012),g)
-for yy in (5.15,26.85):cube("fabric_carpet_border",(24,yy,.053),(4.8,.12,.012),g)
+for xx in (21.65,26.35):cube("brocade_carpet_border",(xx,16,.053),(.12,21.8,.012),g)
+for yy in (5.15,26.85):cube("brocade_carpet_border",(24,yy,.053),(4.8,.12,.012),g)
 cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
 cube("stone_throne_step",(24,25.25,.125),(4,.5,.25),g)
 cube("metal_throne_dais_edge",(24,25.53,.48),(5.8,.06,.045),g)
@@ -517,6 +517,12 @@ for xx in (8,16,32,40):
     cube("grass_garden_bed",(xx,-4,.62),(2.7,1.7,.12),groups[0])
     for dx in (-1.4,1.4):cube("stone_planter_rim",(xx+dx,-4,.65),(.2,2,.14),groups[0])
     for dy in (-.9,.9):cube("stone_planter_rim",(xx,-4+dy,.65),(2.6,.2,.14),groups[0])
+    for dx in (-.85,0,.85):
+        cylinder("wood_garden_stem",(xx+dx,-4,.83),.025,.4,groups[0],8)
+        for k in range(5):
+            ang=k*math.tau/5
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.095,location=(xx+dx+.085*math.cos(ang),-4+.085*math.sin(ang),1.04))
+            petal=bpy.context.object;petal.name="fabric_flower_petal";petal.parent=groups[0];petal.scale=(1,1,.45)
     cylinder("stone_statue_plinth",(xx,-7,.45),.65,.9,groups[0])
     cylinder("stone_statue_body",(xx,-7,1.6),.32,1.4,groups[0])
     cylinder("stone_statue_plinth_trim",(xx,-7,.91),.72,.12,groups[0])
@@ -672,6 +678,7 @@ surface_specs={
     "stone":((.24,.23,.21,1),(.65,.62,.55,1),.86,0,18,.045),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
     "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
+    "brocade":((.22,.10,.025,1),(.72,.48,.15,1),.62,.15,75,.009),
     "grass":((.025,.065,.012,1),(.19,.32,.055,1),.92,0,65,.025),
     "foliage":((.018,.055,.012,1),(.12,.27,.045,1),.78,0,38,.018),
 }
