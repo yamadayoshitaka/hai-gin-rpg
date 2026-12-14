@@ -46,11 +46,13 @@ for f in s["floors"]:
         x,y,w,d=room["rect"]
         for yy in (y,y+d):cube("stone_room_wall",(x+w/2,yy,z+h/2),(w,.2,h),g)
         if x<12:
+            cube("stone_room_wall",(x,y+d/2,z+h/2),(.2,d,h),g)
             for a,b in ((y,y+d/2-.8),(y+d/2+.8,y+d)):
                 if b>a:cube("stone_room_wall",(x+w,(a+b)/2,z+h/2),(.2,b-a,h),g)
         else:cube("stone_room_wall",(x+w,y+d/2,z+h/2),(.2,d,h),g)
-        for a,b in ((y,y+d/2-.8),(y+d/2+.8,y+d)):
-            if b>a:cube("stone_room_wall",(x,(a+b)/2,z+h/2),(.2,b-a,h),g)
+        if x>=12:
+            for a,b in ((y,y+d/2-.8),(y+d/2+.8,y+d)):
+                if b>a:cube("stone_room_wall",(x,(a+b)/2,z+h/2),(.2,b-a,h),g)
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["from"];rise=t["to"]-z;n=math.ceil(rise/.17);run=d-3
     for i in range(n):
@@ -118,7 +120,7 @@ for y in (7,13,19,25):
         a=math.pi*i/24;b=math.pi*(i+1)/24
         beam("stone_grand_arch",(24+11.5*math.cos(a),y,6+3.6*math.sin(a)),(24+11.5*math.cos(b),y,6+3.6*math.sin(b)),.42,g)
 for y in (10,19):
-    beam("metal_chandelier_chain",(24,y,9.8),(24,y,7),.08,g)
+    beam("metal_chandelier_chain",(24,y,10),(24,y,7),.08,g)
     for i in range(12):
         a=i*math.tau/12;b=(i+1)*math.tau/12
         beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,g)
@@ -130,7 +132,7 @@ for x in (22,26):
     for y in (26,28.5):cylinder("wood_canopy_post",(x,y,2.1),.12,4.2,g)
 cube("fabric_throne_canopy",(24,27.25,4.2),(4.4,3,.15),g)
 for ob in hall_initial+[o for o in bpy.context.scene.objects if o not in hall_before]:
-    if any(k in ob.name for k in ("throne","canopy","carpet")):
+    if any(k in ob.name for k in ("throne","canopy","carpet","dais")):
         ob.location.z+=hall_z
     else:
         ob.location.z=hall_z+ob.location.z*.5
@@ -434,6 +436,7 @@ for ob in bpy.context.scene.objects:
     ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30}.get(mat,100)
     ob["combustible"]=mat in ("wood","fabric","wax")
     ob["collision_shape"]="mesh"
+    if ob.get("interactive_door"):ob["dynamicCollision"]=True
     if any(k in ob.name for k in ("guard","baluster","handrail","atrium_rail","merlon")):
         ob["break_removes_collision"]=True;ob["fall_hazard"]=True;ob["damage_hp"]=80
         ob["guard_section"]=ob.get("guard_section",ob.name)
