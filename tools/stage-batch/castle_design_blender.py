@@ -14,11 +14,11 @@ def cube(name,c,d,g):
     mesh.update()
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g
     return o
-W,D=s["footprint"];groups={}
+W,original_D=s["footprint"];D=original_D+14;groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=([[26,30,10,5]] if z>0 else [])+([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[15,original_D,18,12]] if z>0 else [])+([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
@@ -515,36 +515,43 @@ for z in (5,14,22):
     cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
     door=bpy.data.objects.new("balcony_door_hinge",None);bpy.context.collection.objects.link(door);door.parent=gg;door.location=(19,.25,z);door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1
     cube("wood_balcony_door",(1,0,1.2),(1.94,.14,2.4),door)
-# Open sky courtyard in the rear central circulation zone.
+# Expanded rear garden court, 18 x 12 m, with unobstructed central paths.
 gg=groups[0]
-cube("stone_courtyard_paving",(31,32.5,.025),(10,5,.05),gg)
-for xx in (27.7,34.3):
-    cube("grass_courtyard_lawn",(xx,32.5,.075),(3,4,.1),gg)
-    cube("soil_flowerbed",(xx,32.5,.18),(1.2,2.2,.18),gg)
-    for i in range(12):
-        x=xx+(i%3-1)*.32;y=31.7+(i//3)*.48
-        cylinder("foliage_flower_stem",(x,y,.43),.025,.35,gg)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.13,location=(x,y,.65))
-        ob=bpy.context.object;ob.name=("flower_red" if i%2 else "flower_gold")+"_bloom";ob.parent=gg
-cylinder("water_fountain_surface",(31,32.5,1.71),.76,.025,gg)
-cylinder("stone_fountain_base",(31,32.5,.3),1.6,.6,gg)
-cylinder("stone_fountain_column",(31,32.5,.95),.32,1.3,gg)
-cylinder("stone_fountain_bowl",(31,32.5,1.6),.85,.2,gg)
-for xx in (27,35):
-    for yy in (31,34):
-        cube("stone_planter",(xx,yy,.35),(1.1,1.1,.7),gg)
-        cylinder("wood_tree_trunk",(xx,yy,1.1),.12,1.5,gg)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.8,location=(xx,yy,2))
-        ob=bpy.context.object;ob.name="foliage_courtyard_tree";ob.parent=gg
-        ob.scale=(.8,.8,1.15)
-        for i in range(5):
+cy=original_D+6
+cube("stone_courtyard_paving",(24,cy,.025),(18,12,.05),gg)
+for xx in (18.5,29.5):
+    for yy in (cy-3,cy+3):
+        cube("grass_courtyard_lawn",(xx,yy,.075),(5,4,.1),gg)
+        cube("soil_flowerbed",(xx,yy,.18),(2,1.2,.18),gg)
+        for i in range(12):
+            x=xx+(i%6-2.5)*.3;y=yy+(i//6-.5)*.45
+            cylinder("foliage_flower_stem",(x,y,.4),.025,.35,gg,8)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.13,location=(x,y,.6))
+            ob=bpy.context.object;ob.name=("flower_red" if i%2 else "flower_gold")+"_bloom";ob.parent=gg
+        cube("wood_garden_bench",(xx,yy+1.5,.5),(2,.48,.12),gg)
+        for dx in (-.7,.7):cube("stone_bench_leg",(xx+dx,yy+1.5,.25),(.2,.4,.5),gg)
+        tx=xx;ty=yy-1.4
+        cylinder("wood_tree_trunk",(tx,ty,1),.16,2,gg,12)
+        for i in range(6):
             a=i*2.399
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.43,location=(xx+.48*math.cos(a),yy+.48*math.sin(a),2.05+.12*(i%3)))
-            leaf=bpy.context.object;leaf.name="foliage_courtyard_cluster";leaf.parent=gg
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.65,location=(tx+.48*math.cos(a),ty+.48*math.sin(a),2.2+.18*(i%3)))
+            ob=bpy.context.object;ob.name="foliage_courtyard_cluster";ob.parent=gg
+cylinder("stone_fountain_base",(24,cy,.3),2.1,.6,gg)
+cylinder("water_fountain_surface",(24,cy,.62),1.85,.04,gg)
+cylinder("stone_fountain_column",(24,cy,1.25),.35,1.3,gg)
+cylinder("stone_fountain_bowl",(24,cy,1.95),.85,.2,gg)
+cylinder("water_fountain_surface",(24,cy,2.06),.75,.025,gg)
+for xx in (16.5,31.5):
+    cylinder("stone_garden_statue_plinth",(xx,cy,.4),.65,.8,gg)
+    cylinder("stone_garden_statue_body",(xx,cy,1.45),.32,1.3,gg)
+    for side in (-1,1):
+        beam("stone_garden_statue_arm",(xx,cy,1.95),(xx+side*.48,cy,1.5),.18,gg)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.24,location=(xx,cy,2.35))
+    ob=bpy.context.object;ob.name="stone_garden_statue_head";ob.parent=gg
 for z in groups:
     if z<=0:continue
-    for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
-    for yy in (30,35):cube("stone_courtyard_guard",(31,yy,z+.55),(10,.16,1.1),groups[z])
+    for xx in (15,33):cube("stone_courtyard_guard",(xx,cy,z+.55),(.16,12,1.1),groups[z])
+    for yy in (original_D,original_D+12):cube("stone_courtyard_guard",(24,yy,z+.55),(18,.16,1.1),groups[z])
 # Rope lift visual assembly; platform stops are defined in exported metadata.
 lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,2.2,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
