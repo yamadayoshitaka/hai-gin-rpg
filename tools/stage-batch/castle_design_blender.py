@@ -18,7 +18,7 @@ W,D=s["footprint"];groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
@@ -461,11 +461,17 @@ for xx in (10,38):
     cylinder("stone_fountain_column",(xx,-11,.9),.35,1.3,groups[0])
     cylinder("stone_fountain_bowl",(xx,-11,1.55),.8,.18,groups[0])
 # Rope lift visual assembly; platform stops are defined in exported metadata.
-lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[0];lift.location=(24,2,0);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
+lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,2.2,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
 for dx in (-.9,.9):
     for dy in (-.9,.9):cube("wood_lift_post",(dx,dy,1.1),(.12,.12,2),lift)
-    beam("metal_lift_rope",(24+dx,2,2),(24+dx,2,roof_z+1),.045,groups[0])
+    beam("metal_lift_rope",(24+dx,2.2,-6),(24+dx,2.2,roof_z+1),.045,groups[0])
+# Guard the lift shaft on three sides, leaving the north approach open.
+for f in s["floors"]:
+    z=f["z"]
+    for xx in (22.8,25.2):
+        cube("metal_lift_shaft_guard",(xx,2.2,z+.55),(.1,2.4,1.1),groups[z])
+    cube("metal_lift_shaft_guard",(24,1,z+.55),(2.4,.1,1.1),groups[z])
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
