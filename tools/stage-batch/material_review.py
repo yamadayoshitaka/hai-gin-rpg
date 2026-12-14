@@ -9,6 +9,7 @@ palette={"water":((.035,.22,.32,1),.22),"stained_glass":((.4,.5,.7,1),.25),"bann
 palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"leather":((.24,.09,.045,1),.75),"linen":((.65,.58,.45,1),.88),"iron":((.23,.25,.27,1),.48)})
 palette.update({"carpet_red":((.42,.045,.055,1),.88),"carpet_blue":((.045,.13,.34,1),.88),"carpet_green":((.06,.25,.13,1),.88),"carpet_purple":((.23,.06,.29,1),.88),"carpet_gold":((.48,.28,.065,1),.88),"room_tile":((.62,.58,.49,1),.7),"door_oak":((.32,.17,.07,1),.72),"ceiling_plaster":((.68,.65,.58,1),.9)})
 palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65),"flower_gold":((.92,.55,.04,1),.65),"marble":((.73,.70,.65,1),.42),"wax":((.83,.74,.49,1),.65),"glass":((.38,.58,.68,1),.24)})
+palette.update({"paper":((.76,.66,.46,1),.88),"painting":((.35,.24,.16,1),.75),"charcoal":((.045,.035,.025,1),.9),"flame":((1,.38,.04,1),.4)})
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
@@ -41,11 +42,18 @@ def texture(key,color):
     elif key=="grass": grain+=.12*np.sin(x*230+y*90)*np.sin(y*310)
     elif key=="leaf": grain+=.12*np.sin(x*90)*np.sin(y*70)
     elif key in ("linen","fabric"): grain+=.065*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
-    elif key in ("copper","iron","metal"): grain+=.045*np.sin(y*math.tau*96)
+    elif key in ("copper","iron","metal"):
+        grain+=.045*np.sin(y*math.tau*96)+.22*(np.abs(np.sin(x*290+y*17))<.035)
+    elif key=="leather":grain+=.10*np.sin(x*210+np.sin(y*180))*np.sin(y*230)
+    elif key=="paper":grain+=.08*np.sin(x*450+y*23)+.04*np.sin(y*310)
+    elif key=="painting":grain+=.18*np.sin(x*12+y*8)*np.cos(y*15)
     elif key=="ceramic": grain*=.25
     else: grain+=.025*np.sin(y*400)
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
+    if key in ("iron","metal","copper"):
+        rust=np.clip((np.sin(x*31+np.sin(y*19))*np.cos(y*27)-.48)*.8,0,.65)
+        rgba[:,:,:3]=rgba[:,:,:3]*(1-rust[:,:,None])+np.array([.42,.16,.055])*rust[:,:,None]
     im=bpy.data.images.new("review_texture_"+key,width=size,height=size,alpha=True)
     im.pixels.foreach_set(rgba.ravel());im.update()
     if size==4096:
@@ -78,6 +86,10 @@ for o in bpy.context.scene.objects:
         elif any(t in name for t in ("cell_bar","weapon","gate_bar","chest_lock")):key="iron"
         elif "mattress" in name:key="linen"
         elif "fabric_book" in name:key="leather"
+        elif name.startswith("paper_"):key="paper"
+        elif name.startswith("painting_"):key="painting"
+        elif name.startswith("ceramic_"):key="ceramic"
+        elif name.startswith("flame_"):key="flame"
         if "fabric_carpet_" in name:key=next((k for k in palette if k.startswith("carpet_") and k in name),key)
         elif "stone_room_floor" in name:key="room_tile"
         elif "wood_room_door" in name:key="door_oak"
@@ -88,6 +100,8 @@ for o in bpy.context.scene.objects:
             mat=bpy.data.materials.new("review_"+key);mat.use_nodes=True
             n=mat.node_tree.nodes;links=mat.node_tree.links
             bs=n.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=rough
+            if key=="flame":
+                bs.inputs["Emission Color"].default_value=(1,.25,.015,1);bs.inputs["Emission Strength"].default_value=2
             bs.inputs["Metallic"].default_value=.75 if key in ("metal","copper","iron") else 0
             noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=35
             bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.025
