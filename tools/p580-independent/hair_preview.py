@@ -274,7 +274,7 @@ def preview_hair(head,cells,root,refs=None):
             for side in (-1,1):
                 paths=[[],[],[]]
                 for t in np.linspace(0,1,144):
-                    theta=side*(2.85-2.70*t)
+                    theta=side*(2.85-2.70*t)+(parting-.5)*.6*(1-t)+flow_bias*.15*np.sin(np.pi*t)
                     z=lo[2]+span[2]*(.98-.49*t**1.35)
                     radial=np.array([np.sin(theta),np.cos(theta),0.])
                     tangent=np.array([radial[1],-radial[0],0.])
@@ -286,7 +286,7 @@ def preview_hair(head,cells,root,refs=None):
                         top,_,_,_=tree.ray_cast(Vector((base[0],base[1],hi[2]+span[2])),Vector((0,0,-1)))
                         if top is not None: base[2]=max(base[2],top.z+diameter*.25*(1-t/.32))
                     for k in range(3):
-                        phase=2*np.pi*(8*t+k/3)
+                        phase=2*np.pi*(max(3,min(12,int(report["braid"]["length"]/max(diameter,1e-6))))*t+k/3)
                         paths[k].append(base+diameter*.28*(tangent*np.cos(phase)+radial*np.sin(phase)))
                 for k,path in enumerate(paths):
                     if len(path)>2: strand("braid_%s_%d"%(side,k),path,diameter*.30,rear.data.materials[0])
@@ -317,10 +317,11 @@ def preview_hair(head,cells,root,refs=None):
                     w=float(np.clip(report["bun"]["width"]*1.65,span[0]*.48,span[0]*.78))
                     report["bun"]["fitted_width"]=w
                     report["bun"]["width_scale"]=w/max(report["bun"]["width"],1e-9)
-                    for k in range(7):
+                    coil_count=int(np.clip(round(w/max(diameter,1e-6)),3,10))
+                    for k in range(coil_count):
                         path=[]
                         for t in np.linspace(0,1,96):
-                            ang=2*np.pi*t+k*2*np.pi/7
+                            ang=2*np.pi*t+k*2*np.pi/coil_count
                             path.append(c+np.array([w*(.12+.045*k)*np.cos(ang),diameter*.35*np.sin(ang*2+k),w*(.10+.035*k)*np.sin(ang)]))
                         strand("bun_coil_%d"%k,path,diameter*.30,rear.data.materials[0])
                     parts.remove(bun); bun.hide_set(True); bun.hide_render=True
