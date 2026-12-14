@@ -49,6 +49,40 @@ def preview_hair(head,cells,root,refs=None):
     from hair_part_paths import measure_parts
     paths=measure_parts(cells,root)
     parts=[]; report={}
+    # Estimate the parting and local strand orientation from the actual front image.
+    front_cell=next((c for c in cells if c["group"]=="hair" and c.get("direction")=="front" and c.get("geometry_reference")),None)
+    parting=.5
+    flow_bias=0.
+    if front_cell:
+        image=cv2.imread(front_cell["processed_file"])
+        mask=cv2.imread(str(root/"mask_review"/front_cell["id"]/"mask.png"),0)
+        if image is not None and mask is not None and mask.any():
+            gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+            yy,xx=np.nonzero(mask)
+            x0,x1,y0,y1=xx.min(),xx.max(),yy.min(),yy.max()
+            if x1>x0 and y1>y0:
+                gx=cv2.Sobel(gray,cv2.CV_32F,1,0); gy=cv2.Sobel(gray,cv2.CV_32F,0,1)
+                a=cv2.GaussianBlur(gx*gx,(0,0),5); b=cv2.GaussianBlur(gy*gy,(0,0),5); cxy=cv2.GaussianBlur(gx*gy,(0,0),5)
+                angle=.5*np.arctan2(2*cxy,a-b)+np.pi/2
+                coherence=np.sqrt((a-b)**2+4*cxy*cxy)/np.maximum(a+b,1e-6)
+                top=y0+max(1,int((y1-y0)*.25))
+                l=x0+int((x1-x0)*.3); h=x0+int((x1-x0)*.7)
+                if h>l:
+                    band=gray[y0:top,l:h].astype(float)
+                    valid=mask[y0:top,l:h]>0
+                    darkness=np.sum((255-band)*valid,axis=0)/np.maximum(valid.sum(axis=0),1)
+                    parting=float((l+np.argmax(darkness)-x0)/(x1-x0))
+                region=(mask>0)&(coherence>.35)
+                if region.any(): flow_bias=float(np.clip(np.median(np.sin(2*angle[region])),-1,1))
+                visual=cv2.cvtColor(gray,cv2.COLOR_GRAY2BGR)
+                for y in range(y0,y1,32):
+                    for x in range(x0,x1,32):
+                        if region[y,x]:
+                            dx=int(12*np.cos(angle[y,x])); dy=int(12*np.sin(angle[y,x]))
+                            cv2.line(visual,(x-dx,y-dy),(x+dx,y+dy),(0,220,255),2)
+                cv2.imwrite(str(out/"source_flow.jpg"),visual)
+                report["source_flow"]={"parting_fraction":parting,"orientation_bias":flow_bias,"method":"structure tensor; provisional parting candidate","semantic_verified":False}
+
     for c in cells:
         if c["group"]!="hair" or c.get("geometry_reference"): continue
         key=c["id"].split("_",1)[-1]
@@ -178,7 +212,7 @@ def preview_hair(head,cells,root,refs=None):
                 if len(profiles)>=3: end_z=float(np.clip(measured_end,end_z-.15,end_z+.12))
                 z=lo[2]+span[2]*(1.0+(end_z-1.0)*t)
                 center=mid.copy(); center[2]=z
-                sweep=(.22 if not front else -.20)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta)))
+                sweep=(.22 if not front else -.20)*np.sin(np.pi*t/2)*(-np.sign(np.sin(theta))) + (flow_bias*.12+(parting-.5)*.6)*np.sin(np.pi*t)
                 half=(np.pi/count*2.05)*(.9+.1*np.sin(np.pi*t))*max(.24,min(1,(1-t)*10))
                 for k,u in enumerate(np.linspace(-1,1,across)):
                     angle=theta+sweep+half*u
