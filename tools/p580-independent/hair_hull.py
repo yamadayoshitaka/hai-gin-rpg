@@ -8,6 +8,12 @@ def generate(head,cells,root,out):
     # silhouette bounds, never claim independent camera calibration.
     cameras=json.loads((root/"joint_head_review"/"review_cameras.json").read_text())
     refs={}
+    registration={}
+    assembly_refs={}
+    for c in cells:
+        if c.get("group") in ("assembly","assy","head_assembly","joint_head") and c.get("direction") in cameras:
+            assembly_refs[c["direction"]]=c
+
     for c in cells:
         d=c.get("direction")
         if c["group"]!="hair" or not c.get("geometry_reference") or d not in cameras: continue
@@ -25,7 +31,30 @@ def generate(head,cells,root,out):
         p[:,:3]*=scale; p[:,3]*=scale
         p[:,3]+=np.array([(w-cw*scale)/2,(h-ch*scale)/2])
         if rgb.shape[:2]!=m.shape: rgb=cv2.resize(rgb,(w,h))
+        # Use the assembly hair region to register the isolated crop when available.
+        ac=assembly_refs.get(d)
+        verified=False
+        if ac:
+            ar=cv2.imread(ac["processed_file"])
+            if ar is not None:
+                ar=cv2.resize(ar,(cw,ch))
+                ah=cv2.cvtColor(ar,cv2.COLOR_BGR2HSV)
+                # Conservative silver-hair candidate; exclude skin and saturated backdrop.
+                am=(ah[:,:,1]<55)&(ah[:,:,2]>100)
+                hm=(m>0)&(cv2.cvtColor(rgb,cv2.COLOR_BGR2HSV)[:,:,1]<55)
+                ay,ax=np.where(am); hy,hx=np.where(hm)
+                if len(ax)>100 and len(hx)>100:
+                    ab=np.array([np.percentile(ax,[5,95]),np.percentile(ay,[5,95])])
+                    hb=np.array([np.percentile(hx,[5,95]),np.percentile(hy,[5,95])])
+                    ratios=(hb[:,1]-hb[:,0])/np.maximum(ab[:,1]-ab[:,0],1)
+                    factor=float(np.median(ratios))
+                    if .25<factor<4 and max(ratios)/max(min(ratios),.001)<1.3:
+                        p=np.asarray(camera["projection"],float).copy()*factor
+                        p[:,3]+=hb.mean(1)-factor*ab.mean(1)
+                        verified=True
+        registration[d]={"assembly_color_bbox_candidate":verified,"landmark_verified":False}
         refs[d]=(p,m>0,rgb)
+    (out/"hair_registration_audit.json").write_text(json.dumps({"views":registration,"cell_groups":sorted(set(c.get("group","") for c in cells)),"registration_verified":False},indent=2))
     if len(refs)<6: return {"status":"blocked_insufficient_views","views":list(refs),"available_cameras":list(cameras),"hair_directions":[c.get("direction") for c in cells if c["group"]=="hair"]}
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(0); hi=pts.max(0); span=hi-lo
@@ -46,7 +75,7 @@ def generate(head,cells,root,out):
         skin=(hsv[:,:,0]<25)&(hsv[:,:,1]>45)&(hsv[:,:,2]>135)
         blue=(hsv[:,:,0]>85)&(hsv[:,:,0]<140)&(hsv[:,:,1]>65)
         holes=binary_fill_holes(m)&~m
-        negative=holes | (m & skin)
+        negative=holes | (m & skin) | (m & blue)
         negative=cv2.erode(negative.astype(np.uint8),np.ones((9,9),np.uint8))>0
         opening_masks[direction]=negative
         # A negative pixel is only a veto in front of the bald surface,
@@ -130,6 +159,7 @@ def generate(head,cells,root,out):
                     best_q=trial; best_scores=result
         history.append({"step":step,"parameters":best_q.tolist(),"mean_iou":float(np.mean(best_scores))})
     v=transform(best_q)
+    print("HAIR_DIMENSION_REGRESSION:",json.dumps({"before":baseline,"after":best_scores,"parameters":best_q.tolist()}),flush=True)
     (out/"hair_dimension_regression.json").write_text(json.dumps({"views":[x[0] for x in samples],"before":baseline,"after":best_scores,"scale_xyz":best_q[:3].tolist(),"translation_head_fraction":best_q[3:].tolist(),"history":history,"registration_verified":False,"target":.95},indent=2))
     mesh=bpy.data.meshes.new("hair_hull_diagnostic"); mesh.from_pydata(v.tolist(),[],f.tolist()); mesh.update()
     ob=bpy.data.objects.new(mesh.name,mesh); bpy.context.collection.objects.link(ob)
@@ -156,6 +186,11 @@ def generate(head,cells,root,out):
         for tri in f:
             cv2.fillConvexPoly(predicted,uv[tri],1)
         pred=predicted>0
+        overlay=np.zeros((*m.shape,3),np.uint8)
+        overlay[m&pred]=(180,180,180)
+        overlay[m&~pred]=(0,180,0)
+        overlay[pred&~m]=(0,0,230)
+        cv2.imwrite(str(out/("hair_overlap_"+name+".jpg")),overlay)
         scores[name]=float((pred&m).sum()/max(1,(pred|m).sum()))
     (out/"hair_hull_projection_audit.json").write_text(json.dumps({"iou":scores,"registration_verified":False},indent=2))
     attr=mesh.color_attributes.new(name="SourceColor",type="FLOAT_COLOR",domain="POINT")
