@@ -180,7 +180,7 @@ jobs:
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json
+        run: python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || 'all' }}" ${{ inputs.target != 'all' && inputs.target != '' && '--skip-render' || '' }}
       - uses: actions/cache/save@v4
         if: always() && (github.event_name == 'push' || inputs.mode == 'build_review')
         with:
@@ -193,12 +193,14 @@ jobs:
           import json
           from pathlib import Path
           jobs=json.loads(Path('assets/stage-source/jobs.json').read_text())
+          target='${{ inputs.target || "all" }}'
           for j in jobs:
+              if target!='all' and j['id']!=target: continue
               p=Path('stage-output')/j['id']/'materials'/'material-review.glb'
               if not p.is_file() or p.stat().st_size<20: raise RuntimeError(str(p))
           PY
       - name: Audit mobile asset budgets and stair dimensions
-        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        if: github.event_name == 'push' || (inputs.mode == 'build_review' && inputs.target == 'all')
         run: python tools/stage-batch/quality_gate.py
       - name: Register review models
         if: always()
@@ -272,7 +274,21 @@ jobs:
           mkdir pages-dist
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
           test -s pages-dist/index.html
-          if [ -d /tmp/stage-preview ]; then cp -a /tmp/stage-preview/. pages-dist/; fi
+          if [ -d /tmp/stage-preview ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          old=Path("pages-dist/stage-output/review-catalog.json")
+          new=Path("/tmp/stage-preview/stage-output/review-catalog.json")
+          if old.exists() and new.exists():
+              a=json.loads(old.read_text());b=json.loads(new.read_text())
+              models={m["url"]:m for m in a["models"]}
+              models.update({m["url"]:m for m in b["models"]})
+              b["models"]=list(models.values())
+              new.write_text(json.dumps(b,ensure_ascii=False))
+          PY
+            cp -a /tmp/stage-preview/. pages-dist/
+          fi
           # Never publish an archived viewer; use the current canonical main version.
           gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=main" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
           grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
