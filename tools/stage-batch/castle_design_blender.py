@@ -81,8 +81,12 @@ cube("wood_throne_back",(24,27.5,1.85),(1.4,.25,2),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 # Castle-specific exterior and hall assemblies.
 def cylinder(name,c,r,depth,g,vertices=24):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=r,depth=depth,location=c)
-    o=bpy.context.object;o.name=name;o.parent=g;return o
+    # Equivalent closed cylinder, without operator-wide dependency updates.
+    verts=[(r*math.cos(math.tau*i/vertices),r*math.sin(math.tau*i/vertices),z) for z in (-depth/2,depth/2) for i in range(vertices)]
+    faces=[tuple(reversed(range(vertices))),tuple(range(vertices,2*vertices))]
+    faces.extend((i,(i+1)%vertices,(i+1)%vertices+vertices,i+vertices) for i in range(vertices))
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g;return o
 def beam(name,a,b,width,g):
     from mathutils import Vector
     a,b=Vector(a),Vector(b);v=b-a
