@@ -8,6 +8,20 @@ from texture import bake
 from assy import assemble
 from output import reviews
 from regression import evaluate
+import numpy as np
+
+def union_references(head, neck):
+    refs={}
+    for h in head:
+        for n in neck:
+            if h.get("id")!=n.get("id") or h["mask"].shape!=n["mask"].shape:
+                continue
+            if not np.allclose(h["projection"],n["projection"],rtol=0,atol=1e-8):
+                continue
+            refs[str(len(refs))]=dict(h,mask=np.maximum(h["mask"],n["mask"]))
+    if len(refs)<2:
+        raise ValueError("Missing paired head-neck source masks")
+    return refs
 
 def part_quality(objects, measurements, out, names):
     reports={}
@@ -34,9 +48,15 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
             audit["local_correction"][name]=correct(obj,measurements[name]["views"])
         audit["part_regression"]={name:source_regress(obj,measurements[name]["views"],out/"part_regression"/name) for name,obj in objects.items()}
         audit["parts_before_assembly"]=part_quality(objects,measurements,out/"parts_before",list(objects))
+        union_views=union_references(measurements["head"]["views"],measurements["neck"]["views"])
+        audit["neck_before_union"]=evaluate([objects["head"],objects["neck"]],union_views,out/"neck_before")
         audit["neck"]=join_head_neck(objects["head"],objects.pop("neck"))
         texture_views["head"]=texture_views["head"]+texture_views["neck"]
         audit["topology"]={name:weld_and_check(obj) for name,obj in objects.items()}
+        audit["neck_regression"]=source_regress(objects["head"],list(union_views.values()),out/"neck_regression")
+        audit["neck_topology"]=weld_and_check(objects["head"])
+        audit["neck_after_union"]=evaluate([objects["head"]],union_views,out/"neck_after")
+        audit["neck_gate"]=passes_parts({"union":audit["neck_after_union"]}) and audit["neck_topology"]["nonmanifold_edges"]==0
         audit["stage"]="hair"
         movable={}
         audit["hair"]={}
@@ -54,7 +74,7 @@ def reconstruct_assembly(measurements, bundles, texture_views, allowed_pairs, ou
         audit["intersection_gate"]=audit["assembly"]["intersection_gate"]
         names=[n for n in measurements if n not in ("head","neck")]
         audit["parts_after_assembly"]=part_quality(objects,measurements,out/"parts_after",names)
-        audit["face_parts_gate"]=passes_parts(audit["parts_before_assembly"]) and passes_parts(audit["parts_after_assembly"])
+        audit["face_parts_gate"]=audit["neck_gate"] and passes_parts(audit["parts_before_assembly"]) and passes_parts(audit["parts_after_assembly"])
         audit["stage"]="texture"
         audit["texture"]={}
         for name,obj in objects.items():
