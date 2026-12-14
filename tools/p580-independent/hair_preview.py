@@ -6,7 +6,7 @@ from scipy.ndimage import gaussian_filter1d, binary_fill_holes
 from motion import hair_motion
 from hair_fit_common import fit_attachment, fit_accessories
 
-def preview_hair(head,cells,root):
+def preview_hair(head,cells,root,refs=None):
     root=Path(root); out=root/"provisional_hair"; out.mkdir(exist_ok=True)
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
     lo=pts.min(0); hi=pts.max(0); span=hi-lo; mid=(lo+hi)/2
@@ -285,6 +285,8 @@ def preview_hair(head,cells,root):
                 parts.remove(old); old.hide_set(True); old.hide_render=True
         report["scalp_locks"]={"count":count,"placement_estimated":True,"method":"per-vertex scalp sampling"}
     report["attachment_fit"]=fit_attachment(parts,head,tree,lo,hi)
+    from hair_registered_fit import fit
+    report["registered_regression"]=fit(head,parts,refs or {},root)
     report["accessory_fit"]=fit_accessories(parts,span)
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
