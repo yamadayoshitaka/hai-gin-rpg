@@ -222,3 +222,5 @@ jobs:
 # Run head-relative braid and bun dimension fitting
 
 # Run shared hair attachment refinement
+
+# Run dual gathering and coverage refinement
