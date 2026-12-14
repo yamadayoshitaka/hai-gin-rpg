@@ -1,14 +1,11 @@
 name: Stage asset batch v2
 # Review revision ba66de5: facade and interior
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/stage-asset-batch.yml']
   workflow_dispatch:
     inputs:
       target:
         description: Asset ID or all
-        default: all
+        default: castle-grand-hall-v1
       visual_review:
         type: boolean
         default: true
@@ -147,6 +144,19 @@ jobs:
         run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
+      - name: Validate authored job selection before Blender installation
+        if: inputs.mode == 'build_review'
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          jobs=json.loads(Path("assets/stage-source/jobs.json").read_text())
+          ids=[j["id"] for j in jobs]
+          if os.environ["TARGET"] not in ["all",*ids]: raise SystemExit("Unknown authored target: "+os.environ["TARGET"]+"; valid: "+", ".join(ids))
+          PY
+          python -m compileall -q tools/stage-batch
       - name: Install Blender
         if: github.event_name == 'push' || inputs.mode == 'export' || inputs.mode == 'reconstruct' || inputs.mode == 'build_review'
         run: |
@@ -161,6 +171,7 @@ jobs:
           blender --version
           blender --background --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inventory and source validation
+        if: inputs.mode != 'build_review'
         env:
           TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
           MODE: ${{ inputs.mode || 'inventory' }}
@@ -196,7 +207,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }}
       - uses: actions/cache/save@v4
-        if: always() && (github.event_name == 'push' || inputs.mode == 'build_review')
+        if: always() && inputs.mode == 'build_review' && hashFiles('.stage-checkpoints/**') != ''
         with:
           path: .stage-checkpoints
           key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -217,7 +228,7 @@ jobs:
         if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[castle-only]')) || (inputs.mode == 'build_review' && inputs.target == 'all')
         run: python tools/stage-batch/quality_gate.py
       - name: Register review models
-        if: always()
+        if: success() && inputs.mode == 'build_review'
         run: python tools/stage-batch/register_models.py stage-output
       - name: Assemble portable stage preview
         if: github.event_name == 'push' || inputs.mode == 'build_review'
