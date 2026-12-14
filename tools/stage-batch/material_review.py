@@ -17,7 +17,11 @@ for mat in list(bpy.data.materials):
     bs=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
     bpy.ops.mesh.primitive_plane_add(size=2)
     proxy=bpy.context.object
-    proxy.data.materials.append(mat)
+    bake_mat=mat.copy()
+    proxy.data.materials.append(bake_mat)
+    nodes=bake_mat.node_tree.nodes
+    links=bake_mat.node_tree.links
+    bs=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
     # Isolate the bake plane from castle geometry and occlusion.
     hidden=[o for o in scene.objects if o!=proxy and not o.hide_render]
     for o in hidden: o.hide_render=True
@@ -69,9 +73,7 @@ for mat in list(bpy.data.materials):
             bpy.ops.object.bake(type=kind,margin=16)
             if not img.has_data or tuple(img.size)!=(resolution,resolution):
                 raise RuntimeError(f"Bake image missing or invalid: {img.name}")
-            img.pack()
-            if not img.packed_file:
-                raise RuntimeError(f"Bake image not packed: {img.name}")
+            img.update()
         finally:
             if emission:
                 nodes.remove(emission)
@@ -87,11 +89,21 @@ for mat in list(bpy.data.materials):
         if channel=="Base Color" and mean<.015: raise RuntimeError("Black base color bake: "+img.name)
         if channel=="Roughness" and mean<.15: raise RuntimeError("Excessively glossy bake: "+img.name)
         if channel=="Normal" and float(rgb[:,2].mean())<.5: raise RuntimeError("Invalid tangent normal bake: "+img.name)
+        img.pack()
+        if not img.packed_file: raise RuntimeError("Bake image not packed: "+img.name)
         target.label=f"{channel} mean={mean:.4f}"
-        baked.append((channel,target))
+        baked.append((channel,img, target.label))
     for o in hidden: o.hide_render=False
     bpy.data.objects.remove(proxy,do_unlink=True)
-    for channel,target in baked:
+    bpy.data.materials.remove(bake_mat)
+    nodes=mat.node_tree.nodes
+    links=mat.node_tree.links
+    bs=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
+    for channel,img,label in baked:
+        target=nodes.new("ShaderNodeTexImage")
+        target.image=img
+        target.label=label
+        target.extension="REPEAT"
         if channel=="Normal":
             normal=nodes.new("ShaderNodeNormalMap")
             links.new(target.outputs["Color"],normal.inputs["Color"])
@@ -101,7 +113,7 @@ for mat in list(bpy.data.materials):
     family=mat.name.removeprefix("castle_surface_")
     if family not in ("metal","brocade"):
         bs.inputs["Metallic"].default_value=0.0
-    audit.append({"material":mat.name,"channels":[c for c,_ in baked],"resolution":resolution,"metallic":float(bs.inputs["Metallic"].default_value),"pixel_checks":[t.label for _,t in baked]})
+    audit.append({"material":mat.name,"channels":[c for c,_,_ in baked],"resolution":resolution,"metallic":float(bs.inputs["Metallic"].default_value),"pixel_checks":[label for _,_,label in baked]})
 if not audit: raise RuntimeError("No castle surface materials baked")
 for entry in audit:
     missing={"Base Color","Roughness","Normal"}-set(entry["channels"])
