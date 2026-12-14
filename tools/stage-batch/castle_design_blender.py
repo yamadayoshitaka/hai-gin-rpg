@@ -774,10 +774,10 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     # Material-specific surface structure, retained in the baked PBR channels.
     if family=="stone":
         brick=nodes.new("ShaderNodeTexBrick")
-        brick.inputs["Scale"].default_value=5
+        brick.inputs["Scale"].default_value=1
         brick.inputs["Brick Width"].default_value=.5
         brick.inputs["Row Height"].default_value=.25
-        brick.inputs["Mortar Size"].default_value=.018
+        brick.inputs["Mortar Size"].default_value=.012
         brick.inputs["Mortar Smooth"].default_value=.008
         brick.inputs["Color1"].default_value=light
         brick.inputs["Color2"].default_value=dark
@@ -787,6 +787,7 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
         links.new(brick.outputs["Color"],mix.inputs[1]);links.new(ramp.outputs["Color"],mix.inputs[2])
         links.new(mix.outputs[0],bs.inputs["Base Color"])
         links.new(brick.outputs["Fac"],bn.inputs["Height"])
+        bn.inputs["Strength"].default_value=.55
         bn.invert=True
     elif family in ("fabric","brocade","wood"):
         wave=nodes.new("ShaderNodeTexWave");wave.wave_type="BANDS"
@@ -811,11 +812,14 @@ for ob in list(bpy.context.scene.objects):
     if len(ob.data.vertices)>128:continue
     mod=ob.modifiers.new("close_view_edge_refinement","BEVEL")
     mod.width=.018 if ob.name.startswith("wood_") else .025
-    mod.segments=2
+    mod.segments=3
     mod.limit_method="ANGLE"
     mod.angle_limit=.6
     mod.use_clamp_overlap=True
     ob["edge_refinement"]=True
+    normal=ob.modifiers.new("weighted_surface_normals","WEIGHTED_NORMAL")
+    normal.keep_sharp=True
+    normal.weight=50
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
