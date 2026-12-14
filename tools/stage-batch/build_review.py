@@ -38,15 +38,37 @@ def main():
             kind=job["kind"]
             if kind=="castle_design":
                 subprocess.run([sys.executable,str(HERE/"castle_source.py"),str(HERE.parent.parent/"assets/stage-source/sheets/castle-grand-hall-originals.zip"),str(a.output/"castle-source")],check=True)
-            run(GENERATORS[kind],source,out)
-            run("geometry_detail.py",out/(kind+"-review.blend"))
-            run("material_review.py",out/(kind+"-review.blend"),out/"materials")
+            def checkpoint(label, scripts, action):
+                # Snapshot only successful stages; restore immutable copies on retry.
+                stagekey=digest([source,*[HERE/p for p in scripts],*assets])
+                folder=cache/id/"steps"/label/stagekey
+                if (folder/".complete").is_file():
+                    shutil.copytree(folder,out,dirs_exist_ok=True,ignore=shutil.ignore_patterns(".complete"))
+                    print("REUSED STEP",id,label,flush=True)
+                else:
+                    action()
+                    tmp=folder.with_name(folder.name+".tmp")
+                    if tmp.exists():shutil.rmtree(tmp)
+                    tmp.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copytree(out,tmp)
+                    (tmp/".complete").write_text(stagekey)
+                    if folder.exists():shutil.rmtree(folder)
+                    tmp.rename(folder)
+            chain=[GENERATORS[kind]]
+            checkpoint("01-geometry",chain,lambda:run(GENERATORS[kind],source,out))
+            chain=chain+["geometry_detail.py"]
+            checkpoint("02-detail",chain,lambda:run("geometry_detail.py",out/(kind+"-review.blend")))
+            chain=chain+["material_review.py"]
+            checkpoint("03-material",chain,lambda:run("material_review.py",out/(kind+"-review.blend"),out/"materials"))
             if kind=="castle_design":
-                run("castle_supports.py",out/"materials/material-review.blend",out)
-                run("lod_blender.py",out/"materials/material-review.blend",out/"materials")
-                run("castle_navigation.py",out/"materials/material-review.blend",source,out)
+                chain=chain+["castle_supports.py"]
+                checkpoint("04-support",chain,lambda:run("castle_supports.py",out/"materials/material-review.blend",out))
+                chain=chain+["lod_blender.py"]
+                checkpoint("05-lod",chain,lambda:run("lod_blender.py",out/"materials/material-review.blend",out/"materials"))
+                chain=chain+["castle_navigation.py"]
+                checkpoint("06-navigation",chain,lambda:run("castle_navigation.py",out/"materials/material-review.blend",source,out))
             if kind=="castle_design" and job.get("render_review",True):
-                run("castle_render.py",out/"materials/material-review.blend",out/"renders")
+                checkpoint("07-render",chain+["castle_render.py"],lambda:run("castle_render.py",out/"materials/material-review.blend",out/"renders"))
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
             saved.parent.mkdir(parents=True,exist_ok=True)
