@@ -206,6 +206,12 @@ for f in s["floors"]:
             for dx in (-1,1):
                 for dy in (-1.4,1.4):cylinder("wood_bed_post",(cx+dx,cy+dy,z+1.4),.1,2.8,g0)
             cube("fabric_bed_canopy",(cx,cy,z+2.8),(2.4,3.2,.12),g0)
+            cube("wood_bed_headboard",(cx,cy+1.39,z+1.02),(2.05,.13,.85),g0)
+            for dx in (-.52,.52):
+                cube("fabric_bed_pillow",(cx+dx,cy+.95,z+.84),(.85,.55,.18),g0)
+            for dx in (-1,1):
+                for dy in (-1.4,1.4):
+                    cylinder("metal_bed_post_cap",(cx+dx,cy+dy,z+2.72),.14,.12,g0)
             hearth(x+w-2,y+2,z,g0)
             table(x+w-2,y+6,z,1.6,.8,g0)
         elif role=="library":
@@ -277,6 +283,8 @@ for f in s["floors"]:
             elif role=="guest":
                 cube("wood_guest_bed",(x+w-2,y+d-3,z+.3),(1.5,2.5,.6),g0)
                 cube("fabric_guest_mattress",(x+w-2,y+d-3,z+.67),(1.4,2.4,.14),g0)
+                cube("fabric_guest_pillow",(x+w-2,y+d-2.2,z+.82),(.85,.48,.16),g0)
+                cube("wood_guest_headboard",(x+w-2,y+d-1.82,z+.96),(1.45,.12,.7),g0)
                 table(x+2,y+2,z,1.4,.8,g0)
             else:
                 table(x+w-2,y+3,z,2.5,1.1,g0)
@@ -291,6 +299,8 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
+                    cube("fabric_chair_seat_pad",(cx,cy,z+.56),(.56,.56,.07),g0)
+                    cube("fabric_chair_back_pad",(cx,cy+side*.22,z+1.02),(.48,.06,.48),g0)
                     for dx in (-.24,.24):
                         for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,z+.2),(.08,.08,.4),g0)
         # Role-specific furniture variants, included in the placement pass.
