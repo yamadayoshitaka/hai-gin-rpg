@@ -94,5 +94,33 @@ def generate(head,cells,root,out):
     for poly in mesh.polygons: poly.use_smooth=True
     bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True); bpy.context.view_layer.objects.active=ob
     bpy.ops.export_scene.gltf(filepath=str(out/"hair_hull_diagnostic.glb"),export_format="GLB",use_selection=True)
+    # Preserve the outer hull checkpoint; subtract the actual bald head on a copy.
+    cutter=head.copy(); cutter.data=head.data.copy()
+    bpy.context.collection.objects.link(cutter)
+    cutter.matrix_world=head.matrix_world.copy()
+    from mathutils.bvhtree import BVHTree
+    import bmesh
+    bm=bmesh.new(); bm.from_mesh(cutter.data)
+    closed=all(e.is_manifold for e in bm.edges)
+    bm.free()
+    cavity={"status":"blocked_nonmanifold_head"}
+    if closed:
+        hollow=ob.copy(); hollow.data=ob.data.copy()
+        bpy.context.collection.objects.link(hollow)
+        bpy.ops.object.select_all(action="DESELECT")
+        hollow.select_set(True); bpy.context.view_layer.objects.active=hollow
+        mod=hollow.modifiers.new("Bald head cavity","BOOLEAN")
+        mod.operation="DIFFERENCE"; mod.solver="EXACT"; mod.object=cutter
+        try:
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            if not len(hollow.data.polygons): raise ValueError("empty cavity result")
+            bpy.ops.export_scene.gltf(filepath=str(out/"hair_hollow_diagnostic.glb"),export_format="GLB",use_selection=True)
+            cavity={"status":"diagnostic_only","faces":len(hollow.data.polygons)}
+        except Exception as exc:
+            cavity={"status":"blocked_boolean","error":str(exc)}
+        finally:
+            bpy.data.objects.remove(hollow,do_unlink=True)
+    bpy.data.objects.remove(cutter,do_unlink=True)
+    (out/"hair_cavity_audit.json").write_text(json.dumps(cavity,indent=2))
     bpy.data.objects.remove(ob,do_unlink=True)
     return {"status":"diagnostic_only","views":list(refs),"registration_verified":False,"vertices":len(v),"faces":len(f)}
