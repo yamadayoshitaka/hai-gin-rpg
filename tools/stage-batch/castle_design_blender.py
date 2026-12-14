@@ -276,6 +276,8 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
+                    for dx in (-.24,.24):
+                        for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,z+.2),(.08,.08,.4),g0)
         # Role-specific furniture variants, included in the placement pass.
         if role in ("royal","guest","office","study","library"):
             cx=x+2;yy=y+d-2
@@ -311,10 +313,10 @@ for f in s["floors"]:
         occupied=[];doorx=x+w if x<12 else x;cy=y+d/2
         reserved=(doorx-2.1,cy-1.1,doorx+2.1,cy+1.1)
         def overlap(a,b):return a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
+        candidates=[(0,0)]+[(i*.5,j*.5) for i in range(-int(w*2),int(w*2)+1) for j in range(-int(d*2),int(d*2)+1) if i or j]
+        candidates.sort(key=lambda p:(p[0]**2+p[1]**2,p))
         for idx,group in enumerate(assemblies):
             bb=[boxes[o] for o in group];a=(min(b[0] for b in bb),min(b[1] for b in bb),max(b[3] for b in bb),max(b[4] for b in bb))
-            candidates=[(0,0)]+[(i*.5,j*.5) for i in range(-int(w*2),int(w*2)+1) for j in range(-int(d*2),int(d*2)+1)]
-            candidates.sort(key=lambda p:(p[0]**2+p[1]**2,p))
             found=False
             for dx,dy in candidates:
                 b=(a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy)
@@ -411,11 +413,6 @@ for f in s["floors"]:
         for y in range(5,int(D)-3,5):
             for yy in (y-.75,y+.75):cube("stone_window_jamb",(x,yy,z+2.05),(.65,.15,1.9),groups[z])
             cube("stone_window_ledge",(x,y,z+1.08),(.8,1.6,.16),groups[z])
-for j in range(8):
-    for side in (-1,1):
-        cx=24-4.5+j*1.3;cy=10+side*2
-        for dx in (-.24,.24):
-            for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,10.2),(.08,.08,.4),groups[10])
 # Split long horizontal guards into independently destructible physical bays.
 from mathutils import Vector
 for rail in list(bpy.context.scene.objects):
@@ -514,7 +511,7 @@ for z in (5,14,22):
         cube("stone_balcony_guard",(xx,-2,z+.55),(.2,4,1.1),gg)
         beam("stone_balcony_bracket",(xx,.1,z-2),(xx,-3.5,z-.3),.45,gg)
     for i in range(17):
-        cube("stone_baluster",(16+i*.5,-3.9,z+.5),(.18,.18,1),gg)
+        cube("stone_balcony_baluster",(16+i*.5,-3.9,z+.5),(.18,.18,1),gg)
     cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
     door=bpy.data.objects.new("balcony_door_hinge",None);bpy.context.collection.objects.link(door);door.parent=gg;door.location=(19,.25,z);door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1
     cube("wood_balcony_door",(1,0,1.2),(1.94,.14,2.4),door)
