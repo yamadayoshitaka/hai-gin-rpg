@@ -4,10 +4,13 @@ from register_models import register
 HERE=Path(__file__).resolve().parent
 GENERATORS={"castle_design":"castle_design_blender.py","prop":"prop_blender.py","building":"building_blender.py","terrain":"terrain_blender.py","vegetation":"vegetation_blender.py"}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");p.add_argument("--target",default="all");p.add_argument("--skip-render",action="store_true");a=p.parse_args()
     a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
     subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
+    if a.target!="all":
+        jobs=[j for j in jobs if j["id"]==a.target]
+        if not jobs:raise ValueError("Unknown stage target: "+a.target)
     def run(script,*args):
         script_path=HERE/script
         if not script_path.is_file():
@@ -30,7 +33,7 @@ def main():
         seen.add(id);out=a.output/id
         try:
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
-            key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+            key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+str(a.skip_render)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
             saved=cache/id/key
             if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file():
                 shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete"))
@@ -79,7 +82,7 @@ def main():
                 checkpoint("05-lod",chain,lambda:run("lod_blender.py",out/"materials/material-review.blend",out/"materials"))
                 chain=chain+["castle_navigation.py"]
                 checkpoint("06-navigation",chain,lambda:run("castle_navigation.py",out/"materials/material-review.blend",source,out))
-            if kind=="castle_design" and job.get("render_review",True):
+            if kind=="castle_design" and job.get("render_review",True) and not a.skip_render:
                 checkpoint("07-render",chain+["castle_render.py"],lambda:run("castle_render.py",out/"materials/material-review.blend",out/"renders"))
             if job.get("projection"):
                 run("project_texture.py",out/(kind+"-review.blend"),(a.jobs.parent/job["projection"]).resolve(),out/"projected")
