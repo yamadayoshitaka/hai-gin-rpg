@@ -77,7 +77,13 @@ def export(objects,out,audit):
         for obj in objects:
             obj.select_set(True)
         target=out/"review_candidate.glb"
-        bpy.ops.export_scene.gltf(filepath=str(target.resolve()),export_format="GLB",use_selection=True,export_animations=True)
+        options=dict(filepath=str(target.resolve()),export_format="GLB",use_selection=True,export_animations=True)
+        # Preserve morph topology and texture quality; use lossless structural options only.
+        supported=bpy.ops.export_scene.gltf.get_rna_type().properties.keys()
+        for name,value in {"export_unused_images":False,"export_unused_textures":False,"export_extras":False,"export_cameras":False,"export_lights":False,"export_morph":True,"export_morph_normal":True}.items():
+            if name in supported: options[name]=value
+        audit["export_options"]={k:v for k,v in options.items() if k!="filepath"}
+        bpy.ops.export_scene.gltf(**options)
         audit["glb_sha256"]=hashlib.sha256(target.read_bytes()).hexdigest()
         audit["candidate_exported"]=True
         audit["review_glb"]=target.name
