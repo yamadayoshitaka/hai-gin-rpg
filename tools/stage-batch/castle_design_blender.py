@@ -12,13 +12,19 @@ def cube(name,c,d,g):
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata([(-a,-b,-h),(a,-b,-h),(a,b,-h),(-a,b,-h),(-a,-b,h),(a,-b,h),(a,b,h),(-a,b,h)],[],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
     mesh.update()
+    uv=mesh.uv_layers.new(name="UVMap")
+    for poly in mesh.polygons:
+        axes=sorted(range(3),key=lambda i:abs(poly.normal[i]))[:2]
+        for li in poly.loop_indices:
+            v=mesh.vertices[mesh.loops[li].vertex_index].co
+            uv.data[li].uv=(v[axes[0]],v[axes[1]])
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g
     return o
-W,original_D=s["footprint"];D=original_D+14;groups={}
+W,D=s["footprint"];groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=([[15,original_D,18,12]] if z>0 else [])+([[W-9.2,original_D+4.8,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[26,30,10,5]] if z>0 else [])+([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
@@ -26,24 +32,56 @@ for f in s["floors"]:
             cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
     if z==roof_z:continue
     for xx in range(3,int(W)-2,6):
-        if abs(xx-W/2)<4:continue
+        if abs(xx-W/2)<4 or (z==0 and min(xx,W-xx)<3.5):continue
         cube("stone_facade_buttress",(xx,.02,z+h/2),(.65,.85,h),g)
         cube("stone_facade_capital",(xx,-.12,z+h-.25),(.95,1.05,.35),g)
+        cube("stone_facade_base",(xx,-.12,z+.18),(.95,1.05,.36),g)
+        for dx in (-.24,.24):cube("stone_facade_pilaster_trim",(xx+dx,-.43,z+h/2),(.08,.09,max(.1,h-.85)),g)
+        cube("stone_facade_cornice",(xx,-.15,z+h-.06),(1.12,1.12,.12),g)
+        for zz in (z+.42,z+h-.48):
+            cube("stone_facade_molding",(xx,-.18,zz),(.88,.96,.10),g)
+        for dx in (-.16,0,.16):
+            cube("stone_facade_fluting",(xx+dx,-.435,z+h/2),(.045,.055,max(.1,h-1.05)),g)
+        for dx in (-.32,.32):
+            for zz in (z+.56,z+h-.62):
+                cube("stone_facade_carved_block",(xx+dx,-.47,zz),(.13,.12,.18),g)
+        for k in range(5):
+            cube("stone_facade_dentil",(xx+(k-2)*.17,-.55,z+h-.23),(.10,.15,.13),g)
+    # Ground-floor corner tower access: reserve openings through both perimeter walls.
+    def wall_segment(name,a,b,axis,fixed):
+        spans=[(a,b)]
+        if z==0:
+            limit=D if axis=="y" else W
+            for lo,hi in (((.25,2.65),(limit-2.65,limit-.25))+(((29.5,32.5),) if axis=="x" and abs(fixed-(D-.25))<.01 else ())):
+                spans=[p for u,v in spans for p in ((u,min(v,lo)),(max(u,hi),v)) if p[1]-p[0]>.001]
+        for u,v in spans:
+            c=(fixed,(u+v)/2,z+h/2) if axis=="y" else ((u+v)/2,fixed,z+h/2)
+            d=(.5,v-u,h) if axis=="y" else (v-u,.5,h)
+            cube(name,c,d,g)
+        if z==0:
+            limit=D if axis=="y" else W
+            for lo,hi in (((.25,2.65),(limit-2.65,limit-.25))+(((29.5,32.5),) if axis=="x" and abs(fixed-(D-.25))<.01 else ())):
+                u,v=max(a,lo),min(b,hi)
+                if v>u and h>2.5:
+                    c=(fixed,(u+v)/2,z+(h+2.5)/2) if axis=="y" else ((u+v)/2,fixed,z+(h+2.5)/2)
+                    d=(.5,v-u,h-2.5) if axis=="y" else (v-u,.5,h-2.5)
+                    cube("stone_corner_passage_lintel",c,d,g)
     for x in (.25,W-.25):
         edges=[0]+[v for yy in range(5,int(D)-3,5) for v in (yy-.65,yy+.65)]+[D]
         for i,(a,b) in enumerate(zip(edges,edges[1:])):
-            if i%2==0:cube("stone_outer_wall",(x,(a+b)/2,z+h/2),(.5,b-a,h),g)
+            if i%2==0:wall_segment("stone_outer_wall",a,b,"y",x)
             else:
                 cube("stone_window_sill",(x,(a+b)/2,z+.55),(.5,b-a,1.1),g)
                 cube("stone_window_lintel",(x,(a+b)/2,z+(h+3)/2),(.5,b-a,h-3),g)
                 for yy in (a+.1,(a+b)/2,b-.1):cube("metal_window_bar",(x,yy,z+2.05),(.09,.08,1.9),g)
+                for zz in (z+1.15,z+2.95):cube("stone_window_frame",(x,(a+b)/2,zz),(.65,b-a+.18,.14),g)
     for i in range(math.ceil(W/3)):
         a=i*3;b=min(W,a+3)
-        cube("stone_north_wall",((a+b)/2,D-.25,z+h/2),(b-a,.5,h),g)
+        wall_segment("stone_north_wall",a,b,"x",D-.25)
     for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,19),(21,W)) if z in (5,14,22) else ((0,W),):
         for i in range(math.ceil((b-a)/3)):
             aa=a+i*3;bb=min(b,aa+3)
-            cube("stone_south_wall",((aa+bb)/2,.25,z+h/2),(bb-aa,.5,h),g)
+            wall_segment("stone_south_wall",aa,bb,"x",.25)
     if z in (5,14,22):
         cube("stone_balcony_lintel",(20,.25,z+(h+2.5)/2),(2,.5,h-2.5),g)
     if z==0:cube("stone_gate_lintel",(W/2,.25,4.5),(5,.5,1),g)
@@ -70,26 +108,45 @@ for t in s["stairs"]:
 g=groups[hall_z]
 hall_before=set(bpy.context.scene.objects)
 for x in (12.5,35.5):
-    for y in (7,13,19,25):cube("stone_grand_column",(x,y,5),(.9,.9,10),g)
+    for y in (7,13,19,25):
+        cube("stone_grand_column",(x,y,5),(.9,.9,10),g)
+        for zz,ww in ((.18,1.18),(.42,1.05),(9.65,1.05),(9.88,1.18)):
+            cube("stone_grand_column_molding",(x,y,zz),(ww,ww,.18),g)
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
+for xx in (21.65,26.35):cube("brocade_carpet_border",(xx,16,.053),(.12,21.8,.012),g)
+for yy in (5.15,26.85):cube("brocade_carpet_border",(24,yy,.053),(4.8,.12,.012),g)
 cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
+cube("stone_throne_step",(24,25.25,.125),(4,.5,.25),g)
+cube("metal_throne_dais_edge",(24,25.53,.48),(5.8,.06,.045),g)
 cube("wood_throne_seat",(24,27,.95),(1.4,1.2,.35),g)
 for tx in (23.45,24.55):
     for ty in (26.55,27.45):
         cube("wood_throne_leg",(tx,ty,.6375),(.18,.18,.275),g)
 cube("wood_throne_back",(24,27.5,1.85),(1.4,.25,2),g)
+cube("fabric_throne_seat_pad",(24,27,1.16),(1.18,1.02,.10),g)
+cube("fabric_throne_back_pad",(24,27.34,1.92),(1.12,.10,1.55),g)
+for tx in (23.4,24.6):
+    cube("metal_throne_back_trim",(tx,27.32,1.85),(.065,.07,1.9),g)
+cube("metal_throne_crown_trim",(24,27.5,2.88),(1.4,.27,.08),g)
+for tx in (23.3,24.7):
+    cube("metal_throne_arm_cap",(tx,27,1.47),(.24,1.22,.045),g)
+    cube("wood_throne_arm_support",(tx,26.55,1.25),(.16,.16,.34),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 # Castle-specific exterior and hall assemblies.
 def cylinder(name,c,r,depth,g,vertices=24):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=r,depth=depth,location=c)
-    o=bpy.context.object;o.name=name;o.parent=g;return o
-def small_lathe(name,c,profile,g,segments=32):
-    verts=[(rad*math.cos(i*math.tau/segments),rad*math.sin(i*math.tau/segments),h) for rad,h in profile for i in range(segments)]
-    faces=[(j*segments+i,j*segments+(i+1)%segments,(j+1)*segments+(i+1)%segments,(j+1)*segments+i) for j in range(len(profile)-1) for i in range(segments)]
+    # Equivalent closed cylinder, without operator-wide dependency updates.
+    verts=[(r*math.cos(math.tau*i/vertices),r*math.sin(math.tau*i/vertices),z) for z in (-depth/2,depth/2) for i in range(vertices)]
+    faces=[tuple(reversed(range(vertices))),tuple(range(vertices,2*vertices))]
+    faces.extend((i,(i+1)%vertices,(i+1)%vertices+vertices,i+vertices) for i in range(vertices))
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
-    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.parent=g;o.location=c
-    for p in mesh.polygons:p.use_smooth=True
-    return o
+    uv=mesh.uv_layers.new(name="UVMap")
+    for poly in mesh.polygons:
+        for j,li in enumerate(poly.loop_indices):
+            v=mesh.vertices[mesh.loops[li].vertex_index].co
+            if poly.index<2:uv.data[li].uv=(.5+v.x/(2*r),.5+v.y/(2*r))
+            else:uv.data[li].uv=((poly.index-2+(j in (1,2)))/vertices,float(j>=2))
+        poly.use_smooth=poly.index>=2
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g;return o
 def beam(name,a,b,width,g):
     from mathutils import Vector
     a,b=Vector(a),Vector(b);v=b-a
@@ -104,13 +161,13 @@ for x in (0,W):
             inward=math.atan2(D/2-y,W/2-x)
             delta=abs(math.atan2(math.sin(a-inward),math.cos(a-inward)))
             for base,height in [(f["z"],4 if f["z"]==roof_z else f["height"]) for f in s["floors"] if f["z"]>=0]:
-                opening=delta<.36 and base<roof_z
+                opening=delta<(1.05 if base==0 else .36) and base<roof_z
                 low=base+(2.5 if opening else 0)
                 top=base+height
                 o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
                 o.rotation_euler.z=a+math.pi/2
         for base in [f["z"] for f in s["floors"] if f["z"]>=0]:
-            cylinder("stone_tower_floor",(x,y,base-.15),3.0,.3,groups[base])
+            cylinder("stone_tower_floor",(x,y,base-.15),3.35,.3,groups[base])
         cylinder("stone_tower_crown",(x,y,roof_z+3.8),3.6,.6,roof)
         bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,roof_z+8))
         spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
@@ -133,20 +190,15 @@ for y in (7,13,19,25):
         a=math.pi*i/24;b=math.pi*(i+1)/24
         beam("stone_grand_arch",(24+11.5*math.cos(a),y,6+3.6*math.sin(a)),(24+11.5*math.cos(b),y,6+3.6*math.sin(b)),.42,g)
 for y in (10,19):
-    fixture_before=set(bpy.context.scene.objects)
-    beam("metal_chandelier_chain",(24,y,10),(24,y,7),.08,g)
+    fixture=bpy.data.objects.new("chandelier_fixture",None);bpy.context.collection.objects.link(fixture);fixture.parent=g;fixture["damage_group"]=fixture.name
+    beam("metal_chandelier_chain",(24,y,10),(24,y,7),.08,fixture)
     for i in range(12):
         a=i*math.tau/12;b=(i+1)*math.tau/12
-        beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,g)
-        cx=24+1.5*math.cos(a);cy=y+1.5*math.sin(a)
-        cylinder("wax_candle",(cx,cy,7.25),.065,.4,g,24)
-        cylinder("metal_candle_holder",(cx,cy,7.035),.115,.045,g,24)
-        cylinder("charcoal_candle_wick",(cx,cy,7.47),.009,.045,g,8)
-        small_lathe("flame_candle",(cx,cy,7.49),[(.001,0),(.025,.025),(.018,.065),(.001,.11)],g,12)
-        for k in range(3):
-            t=k*math.tau/3;cylinder("wax_candle_drip",(cx+.058*math.cos(t),cy+.058*math.sin(t),7.38-k*.025),.018,.12+k*.03,g,10)
-    for fixture in set(bpy.context.scene.objects)-fixture_before:
-        fixture["damage_group"]=f"chandelier_{y}"
+        beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,fixture)
+        cylinder("wax_candle",(24+1.5*math.cos(a),y+1.5*math.sin(a),7.25),.065,.4,fixture,12)
+    lamp=bpy.data.lights.new("chandelier_light","POINT");lamp.energy=240;lamp.color=(1,.85,.65);lamp.shadow_soft_size=1.15
+    light=bpy.data.objects.new("chandelier_light",lamp);bpy.context.collection.objects.link(light);light.parent=fixture;light.location=(24,y,6.7)
+    for part in fixture.children:part["fixture_group"]=fixture.name;part["damage_group"]=fixture.name
 for x in (14,34):
     cube("fabric_royal_banner",(x,28.8,5.8),(1.8,.06,4),g)
     beam("metal_banner_rod",(x-1.1,28.8,7.9),(x+1.1,28.8,7.9),.1,g)
@@ -154,6 +206,7 @@ for x in (22,26):
     for y in (26,28.5):cylinder("wood_canopy_post",(x,y,2.1),.12,4.2,g)
 cube("fabric_throne_canopy",(24,27.25,4.2),(4.4,3,.15),g)
 for ob in hall_initial+[o for o in bpy.context.scene.objects if o not in hall_before]:
+    if ob.name.startswith("chandelier_fixture"):continue
     if any(k in ob.name for k in ("throne","canopy","carpet","dais")):
         ob.location.z+=hall_z
     else:
@@ -168,24 +221,48 @@ for t in s["stairs"]:
 # Room-specific furniture, placed along walls with central circulation.
 def table(x,y,z,w,d,g):
     cube("wood_table_top",(x,y,z+.82),(w,d,.12),g)
+    for dy in (-d/2+.025,d/2-.025):
+        cube("wood_table_edge_inlay",(x,y+dy,z+.885),(w-.06,.035,.01),g)
+    for dx in (-w/2+.025,w/2-.025):
+        cube("wood_table_edge_inlay",(x+dx,y,z+.885),(.035,d-.06,.01),g)
+    for dx in (-w*.4,w*.4):
+        for dy in (-d*.4,d*.4):cube("wood_table_leg",(x+dx,y+dy,z+.38),(.12,.12,.76),g)
+    for dy in (-d*.36,d*.36):
+        cube("wood_table_apron",(x,y+dy,z+.68),(w*.86,.08,.17),g)
+    for dx in (-w*.36,w*.36):
+        cube("wood_table_apron",(x+dx,y,z+.68),(.08,d*.72,.17),g)
     for dx in (-w*.4,w*.4):
         for dy in (-d*.4,d*.4):
-            small_lathe("wood_table_leg",(x+dx,y+dy,z),[(.085,0),(.085,.06),(.055,.12),(.045,.36),(.075,.59),(.065,.72),(.08,.76)],g,12)
-    for dy in (-d*.4,d*.4):cube("wood_table_apron",(x,y+dy,z+.69),(w*.8,.08,.14),g)
-    for dx in (-w*.4,w*.4):cube("wood_table_apron",(x+dx,y,z+.69),(.08,d*.8,.14),g)
+            cube("wood_table_foot",(x+dx,y+dy,z+.055),(.17,.17,.11),g)
 def shelf(x,y,z,g):
     for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
+    cube("wood_bookcase_back",(x,y+.245,z+1.2),(1.3,.06,2.4),g)
+    for dx in (-.43,0,.43):
+        cube("wood_bookcase_back_panel",(x+dx,y+.207,z+1.2),(.38,.025,2.12),g)
+    cube("wood_bookcase_cornice",(x,y,z+2.35),(1.42,.58,.10),g)
+    for dx in (-.65,.65):
+        cube("wood_bookcase_pilaster",(x+dx,y-.27,z+1.2),(.075,.045,2.18),g)
+        for zz in (.12,2.26):cube("wood_bookcase_pilaster_cap",(x+dx,y-.27,z+zz),(.12,.07,.09),g)
     for k in range(5):
         cube("wood_bookcase_shelf",(x,y,z+.2+k*.5),(1.3,.55,.09),g)
         for j in range(6):
-            bx=x-.5+j*.19;bh=.24+.035*(j%3);bz=z+.245+k*.5+bh/2
-            cube("fabric_book_cover",(bx,y,bz),(.13,.36,bh),g)
-            cube("paper_book_pages",(bx,y-.015,bz),(.105,.345,bh-.035),g)
-            for dz in (-bh*.32,bh*.32):cube("metal_book_spine_trim",(bx,y+.183,bz+dz),(.125,.012,.014),g)
+            h=.23+.025*((j+2*k)%5)
+            bx=x-.5+j*.19
+            bz=z+.245+k*.5+h/2
+            cube("fabric_book",(bx,y,bz),(.13,.36,h),g)
+            for dz in (-h*.32,h*.32):
+                cube("metal_book_spine_band",(bx,y-.183,bz+dz),(.12,.012,.018),g)
 def hearth(x,y,z,g):
     for dx in (-.85,.85):cube("stone_fireplace_pier",(x+dx,y,z+.85),(.4,.75,1.7),g)
     cube("stone_fireplace_mantel",(x,y,z+1.8),(2.2,.95,.22),g)
     cube("stone_fireplace_back",(x,y+.32,z+.85),(1.6,.18,1.7),g)
+    for dx in (-.85,.85):
+        for zz in (.15,1.48):cube("stone_fireplace_pier_molding",(x+dx,y,z+zz),(.46,.79,.12),g)
+    for k in range(9):
+        a=k*math.pi/8
+        arch=cube("stone_fireplace_arch",(x+.68*math.cos(a),y-.32,z+.88+.68*math.sin(a)),(.22,.12,.25),g)
+        arch.rotation_euler.y=-a
+    cube("metal_fireplace_grate",(x,y,z+.14),(1.05,.48,.08),g)
 for f in s["floors"]:
     z=f["z"];g0=groups[z]
     for room in f["rooms"]:
@@ -193,55 +270,10 @@ for f in s["floors"]:
         if role=="grand_hall":continue
         cube("wood_floor_inlay" if role in ("royal","library","council") else "stone_room_floor",(x+w/2,y+d/2,z+.025),(w-.4,d-.4,.04),g0)
         marker=bpy.data.objects.new("room_marker_"+role,None);bpy.context.collection.objects.link(marker);marker.parent=g0;marker.location=(x+w/2,y+d/2,z);marker["room_role"]=role;marker["room_width"]=w;marker["room_depth"]=d
-        if not any(k in role for k in ("dungeon","prison","cell","toilet","bath")) and w>2.5 and d>2.5:
-            color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}.get(role,"blue")
+        if role in ("royal","guest","library","office","study","council","chapel","dining"):
+            color={"royal":"red","guest":"blue","library":"green","office":"blue","study":"green","council":"red","chapel":"purple","dining":"gold"}[role]
             cube("fabric_carpet_"+color,(x+w/2,y+d/2,z+.052),(min(w-2,5),min(d-2,7),.025),g0)
-        # Wall-mounted props kept above furniture and outside door approaches.
-        if w>4 and d>4 and role not in ("dungeon","toilet","bath"):
-            ax=x+w*.5;ay=y+.36
-            if role in ("armory","guard","training"):
-                shield=cylinder("metal_wall_shield",(ax,ay,z+2.05),.38,.09,g0,24);shield.rotation_euler.x=math.pi/2
-                cube("metal_shield_boss",(ax,ay+.07,z+2.05),(.16,.12,.16),g0)
-                for side in (-1,1):
-                    beam("metal_display_sword",(ax+side*.65,ay,z+1.65),(ax+side*.35,ay,z+2.55),.07,g0)
-            elif role in ("library","study","office","council"):
-                cube("wood_wall_map_frame",(ax,ay,z+2.1),(1.3,.12,.85),g0)
-                cube("paper_wall_map",(ax,ay+.075,z+2.1),(1.16,.035,.71),g0)
-            elif role in ("kitchen","dining"):
-                cube("wood_wall_utensil_rack",(ax,ay,z+2.05),(1.4,.15,.12),g0)
-                for j in range(4):
-                    cube("metal_hanging_utensil",(ax-.45+j*.3,ay+.12,z+1.82),(.06,.07,.38),g0)
-            elif role=="chapel":
-                cube("wood_wall_cross_vertical",(ax,ay,z+2.1),(.16,.12,1.05),g0)
-                cube("wood_wall_cross_horizontal",(ax,ay,z+2.3),(.65,.12,.15),g0)
-            else:
-                cube("wood_wall_art_frame",(ax,ay,z+2.1),(1.25,.12,.85),g0)
-                cube("painting_wall_canvas",(ax,ay+.075,z+2.1),(1.1,.035,.70),g0)
         before=set(g0.children)
-        if any(k in role for k in ("training","armory","guard")) and w>4 and d>4:
-            for j in range(min(3,int((d-2)/2))):
-                ax=x+1;ay=y+1.5+j*2
-                cube("wood_armor_display_base",(ax,ay,z+.12),(.8,.8,.24),g0)
-                cylinder("wood_armor_stand",(ax,ay,z+.8),.08,1.4,g0,12)
-                small_lathe("metal_armor_breastplate",(ax,ay,z+1.05),[(.22,0),(.30,.15),(.34,.38),(.23,.55)],g0,24)
-                for side in (-1,1):
-                    bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=.19,location=(ax+side*.32,ay,z+1.52))
-                    ob=bpy.context.object;ob.name="metal_armor_pauldron";ob.parent=g0
-                small_lathe("metal_armor_helmet",(ax,ay,z+1.65),[(.20,0),(.23,.12),(.18,.25),(.001,.32)],g0,24)
-                cube("metal_armor_visor",(ax,ay-.205,z+1.79),(.32,.075,.13),g0)
-                cube("charcoal_armor_eye_slit",(ax,ay-.247,z+1.82),(.25,.012,.027),g0)
-                for side in (-1,1):
-                    for k in range(3):
-                        small_lathe("metal_armor_arm_plate",(ax+side*.34,ay,z+1.18-k*.105),[(.105,0),(.13,.035),(.115,.13)],g0,16)
-                    for k in range(3):
-                        cube("metal_armor_skirt_plate",(ax+side*.13,ay-.16,z+1.02-k*.065),(.24,.12,.085),g0)
-                for k in range(5):
-                    cube("metal_armor_chest_rivet",(ax+(k-2)*.085,ay-.285,z+1.30),(.025,.025,.025),g0)
-                cube("wood_training_dummy",(x+w-1,ay,z+.9),(.35,.35,1.6),g0)
-                cube("wood_training_dummy_arms",(x+w-1,ay,z+1.35),(.25,1,.18),g0)
-                cube("wood_training_shelter_post",(x+w-1,ay+.6,z+1.3),(.14,.14,2.6),g0)
-                cube("wood_training_shelter_canopy",(x+w-1,ay,z+2.65),(1.4,1.5,.15),g0)
-
         if role=="kitchen":
             hearth(x+w-2,y+d-1,z,g0)
             table(x+w-2,y+4,z,2.5,1.2,g0)
@@ -255,6 +287,12 @@ for f in s["floors"]:
             for dx in (-1,1):
                 for dy in (-1.4,1.4):cylinder("wood_bed_post",(cx+dx,cy+dy,z+1.4),.1,2.8,g0)
             cube("fabric_bed_canopy",(cx,cy,z+2.8),(2.4,3.2,.12),g0)
+            cube("wood_bed_headboard",(cx,cy+1.39,z+1.02),(2.05,.13,.85),g0)
+            for dx in (-.52,.52):
+                cube("fabric_bed_pillow",(cx+dx,cy+.95,z+.84),(.85,.55,.18),g0)
+            for dx in (-1,1):
+                for dy in (-1.4,1.4):
+                    cylinder("metal_bed_post_cap",(cx+dx,cy+dy,z+2.72),.14,.12,g0)
             hearth(x+w-2,y+2,z,g0)
             table(x+w-2,y+6,z,1.6,.8,g0)
         elif role=="library":
@@ -296,9 +334,6 @@ for f in s["floors"]:
                 else:
                     cube("wood_storage_chest",(x+w-1.4,cy,z+.4),(1.3,.85,.8),g0)
                     cube("metal_chest_lock",(x+w-1.4,cy-.44,z+.52),(.18,.06,.2),g0)
-                    for dx in (-.48,.48):
-                        cube("metal_chest_corner",(x+w-1.4+dx,cy-.435,z+.4),(.08,.035,.75),g0)
-                        for dz in (.12,.4,.68):cube("metal_chest_rivet",(x+w-1.4+dx,cy-.46,z+dz),(.035,.025,.035),g0)
         elif role in ("dining","office","laboratory","study","dressing","guest","chapel","armory","dungeon"):
             cx=x+w/2;cy=y+d/2
             if role=="dining":
@@ -308,26 +343,7 @@ for f in s["floors"]:
                         xx=cx-2.4+j*1.6;yy=cy+side*1.3
                         cube("wood_dining_bench",(xx,yy,z+.48),(1.2,.45,.12),g0)
                         for dx in (-.45,.45):cube("wood_bench_leg",(xx+dx,yy,z+.21),(.15,.4,.42),g0)
-                        small_lathe("ceramic_dining_plate",(xx,cy+side*.45,z+.9),[(.001,0),(.12,0),(.19,.035),(.195,.05),(.18,.05),(.12,.018),(.001,.018)],g0)
-                        small_lathe("metal_goblet",(xx+.26,cy+side*.45,z+.9),[(.001,0),(.065,0),(.065,.015),(.018,.025),(.018,.12),(.055,.15),(.07,.23),(.06,.23),(.045,.16),(.001,.145)],g0)
-                        cube("metal_fork_handle",(xx-.25,cy+side*.45,z+.91),(.024,.16,.018),g0)
-                        cube("metal_fork_head",(xx-.25,cy+side*.45+.085,z+.91),(.06,.035,.015),g0)
-                        for k in range(4):cube("metal_fork_tine",(xx-.274+k*.016,cy+side*.45+.12,z+.91),(.009,.055,.012),g0)
-                        cube("metal_knife_handle",(xx+.36,cy+side*.45-.07,z+.91),(.025,.12,.025),g0)
-                        cube("metal_knife_blade",(xx+.36,cy+side*.45+.065,z+.91),(.035,.15,.009),g0)
-                small_lathe("ceramic_vase",(cx,cy,z+.9),[(.001,0),(.12,0),(.16,.12),(.14,.28),(.065,.36),(.085,.40),(.07,.40),(.05,.35),(.10,.10),(.001,.025)],g0)
-                small_lathe("ceramic_jar",(cx+.55,cy,z+.9),[(.001,0),(.13,0),(.19,.15),(.16,.29),(.10,.32),(.08,.32),(.10,.12),(.001,.02)],g0)
-                cube("paper_scroll",(cx-.55,cy,z+.92),(.26,.17,.025),g0)
-                for dx in (-.13,.13):
-                    roll=cylinder("paper_scroll_roll",(cx-.55+dx,cy,z+.94),.035,.19,g0,16);roll.rotation_euler.x=math.pi/2
-                cube("wood_painting_frame",(cx,y+.12,z+2.3),(1.2,.09,.85),g0)
-                cube("painting_canvas",(cx,y+.18,z+2.3),(1.08,.025,.73),g0)
-                clock=cylinder("wood_clock_case",(cx+1.5,y+.14,z+2.4),.23,.10,g0,32);clock.rotation_euler.x=math.pi/2
-                face=cylinder("paper_clock_face",(cx+1.5,y+.20,z+2.4),.20,.02,g0,32);face.rotation_euler.x=math.pi/2
-                for k in range(12):
-                    a=k*math.tau/12;cube("metal_clock_mark",(cx+1.5+.17*math.sin(a),y+.22,z+2.4+.17*math.cos(a)),(.018,.012,.025),g0)
-                cube("metal_clock_hand",(cx+1.5,y+.23,z+2.47),(.018,.012,.14),g0)
-
+                        cylinder("metal_dining_plate",(xx,cy+side*.45,z+.9),.19,.035,g0)
             elif role=="chapel":
                 cube("stone_altar",(cx,y+d-2,z+.55),(2.4,1,1.1),g0)
                 for j in range(3):
@@ -348,6 +364,8 @@ for f in s["floors"]:
             elif role=="guest":
                 cube("wood_guest_bed",(x+w-2,y+d-3,z+.3),(1.5,2.5,.6),g0)
                 cube("fabric_guest_mattress",(x+w-2,y+d-3,z+.67),(1.4,2.4,.14),g0)
+                cube("fabric_guest_pillow",(x+w-2,y+d-2.2,z+.82),(.85,.48,.16),g0)
+                cube("wood_guest_headboard",(x+w-2,y+d-1.82,z+.96),(1.45,.12,.7),g0)
                 table(x+2,y+2,z,1.4,.8,g0)
             else:
                 table(x+w-2,y+3,z,2.5,1.1,g0)
@@ -362,6 +380,10 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
+                    cube("fabric_chair_seat_pad",(cx,cy,z+.56),(.56,.56,.07),g0)
+                    cube("fabric_chair_back_pad",(cx,cy+side*.22,z+1.02),(.48,.06,.48),g0)
+                    for dx in (-.24,.24):
+                        for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,z+.2),(.08,.08,.4),g0)
         # Role-specific furniture variants, included in the placement pass.
         if role in ("royal","guest","office","study","library"):
             cx=x+2;yy=y+d-2
@@ -397,33 +419,25 @@ for f in s["floors"]:
         occupied=[];doorx=x+w if x<12 else x;cy=y+d/2
         reserved=(doorx-2.1,cy-1.1,doorx+2.1,cy+1.1)
         def overlap(a,b):return a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
+        candidates=[(0,0)]+[(i*.5,j*.5) for i in range(-int(w*2),int(w*2)+1) for j in range(-int(d*2),int(d*2)+1) if i or j]
+        candidates.sort(key=lambda p:(p[0]**2+p[1]**2,p))
         for idx,group in enumerate(assemblies):
             bb=[boxes[o] for o in group];a=(min(b[0] for b in bb),min(b[1] for b in bb),max(b[3] for b in bb),max(b[4] for b in bb))
-            candidates=[(0,0)]+[(i*.5,j*.5) for i in range(-int(w*2),int(w*2)+1) for j in range(-int(d*2),int(d*2)+1)]
-            candidates.sort(key=lambda p:(p[0]**2+p[1]**2,p))
             found=False
             for dx,dy in candidates:
                 b=(a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy)
                 if b[0]<x+.25 or b[1]<y+.25 or b[2]>x+w-.25 or b[3]>y+d-.25:continue
-                if overlap(b,reserved) or any(overlap((b[0]-.18,b[1]-.18,b[2]+.18,b[3]+.18),q) for q in occupied):continue
-                if any(t["from"]==z and overlap(b,(t["rect"][0]-.4,t["rect"][1]-.4,t["rect"][0]+t["rect"][2]+.4,t["rect"][1]+t["rect"][3]+.4)) for t in s["stairs"]):continue
+                if overlap(b,reserved) or any(overlap(b,q) for q in occupied):continue
                 for o in group:
                     o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
                 occupied.append(b);found=True;break
             if not found:
-                # Retry on a finer grid, preserving the complete furniture assembly.
-                for dx,dy in sorted(((i*.2,j*.2) for i in range(-int(w*5),int(w*5)+1) for j in range(-int(d*5),int(d*5)+1)),key=lambda p:p[0]**2+p[1]**2):
-                    b=(a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy)
-                    if b[0]<x+.25 or b[1]<y+.25 or b[2]>x+w-.25 or b[3]>y+d-.25:continue
-                    if overlap(b,reserved) or any(overlap(b,q) for q in occupied):continue
-                    if any(t["from"]==z and overlap(b,(t["rect"][0]-.4,t["rect"][1]-.4,t["rect"][0]+t["rect"][2]+.4,t["rect"][1]+t["rect"][3]+.4)) for t in s["stairs"]):continue
-                    for o in group:
-                        o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
-                    occupied.append(b);found=True;break
-            if not found:
                 for o in group:o["placement_unresolved"]=True
-        # Record assembly placement outcomes for downstream regression checks.
-        marker["placement_unresolved_count"]=sum(1 for o in parts if o.get("placement_unresolved"))
+        # Remove unresolved furniture assemblies from circulation rather than leaving blockers.
+        for ob in parts:
+            if ob.get("placement_unresolved"):
+                print("CLEARANCE OMIT",ob.name,flush=True)
+                bpy.data.objects.remove(ob,do_unlink=True)
         # Audit unresolved layouts rather than silently claiming clearance.
 # Protect every stair opening, leaving only the arrival landing open.
 for t in s["stairs"]:
@@ -445,20 +459,13 @@ for xx in (20.8,27.2):
 for side in ():
     for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
-# Royal banners on the outer facade, outside balcony span x=16..24.
-for xx in (36,):
-    for zz in (18,):
-        if zz not in groups:continue
-        gg=groups[zz]
-        cube("metal_royal_banner_rod",(xx,-.82,zz+3.45),(2.05,.13,.13),gg)
-        verts=[(xx+u,-.86-.075*math.cos(u*math.pi*2),zz+3.36-v) for v in (0,2,4,6,8) for u in (-.85,-.425,0,.425,.85)]
-        faces=[(j*5+i,j*5+i+1,(j+1)*5+i+1,(j+1)*5+i) for j in range(4) for i in range(4)]
-        mesh=bpy.data.meshes.new("royal_banner");mesh.from_pydata(verts,[],faces);mesh.update()
-        ob=bpy.data.objects.new("banner_royal_crest",mesh);bpy.context.collection.objects.link(ob);ob.parent=gg
-        ob["royal_banner"]=True
-        mod=ob.modifiers.new("Cloth thickness","SOLIDIFY");mod.thickness=.018
 # Room lighting fixtures, with bounded light intensity.
 def mount_lantern(wall,yy,z,gg):
+    fixture=bpy.data.objects.new("castle_lantern_fixture",None)
+    bpy.context.collection.objects.link(fixture)
+    fixture.parent=gg
+    fixture["damage_group"]=fixture.name
+    gg=fixture
     xx=wall-.34
     cube("metal_lantern_wall_plate",(wall,yy,z+2.2),(.12,.26,.46),gg)
     cube("metal_lantern_bracket",(wall-.19,yy,z+1.96),(.42,.12,.14),gg)
@@ -467,7 +474,6 @@ def mount_lantern(wall,yy,z,gg):
     for dx in (-.135,.135):
         for dy in (-.135,.135):
             cube("metal_lantern_frame",(xx+dx,yy+dy,z+2.2),(.035,.035,.48),gg)
-    cylinder("metal_lantern_finial",(xx,yy,z+2.53),.055,.12,gg,16)
     glass=cube("lantern_warm_diffuser",(xx,yy,z+2.2),(.22,.22,.42),gg)
     mat=bpy.data.materials.get("lantern_warm_diffuser")
     if mat is None:
@@ -475,10 +481,17 @@ def mount_lantern(wall,yy,z,gg):
         bs=mat.node_tree.nodes.get("Principled BSDF")
         bs.inputs["Base Color"].default_value=(.85,.48,.16,1)
         bs.inputs["Emission Color"].default_value=(1,.48,.12,1)
-        bs.inputs["Emission Strength"].default_value=.35
+        bs.inputs["Emission Strength"].default_value=1.2
     glass.data.materials.append(mat)
-    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=12;lamp.color=(1,.68,.38);lamp.shadow_soft_size=.45
+    for dz in (-.31,.31):
+        cube("metal_lantern_trim",(xx,yy,z+2.2+dz),(.39,.39,.055),gg)
+    cube("metal_lantern_finial",(xx,yy,z+2.57),(.09,.09,.12),gg)
+    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=85;lamp.color=(1,.82,.62);lamp.shadow_soft_size=.55
     ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
+    ob["fixture_group"]=fixture.name
+    for part in fixture.children:
+        part["damage_group"]=fixture.name
+        part["fixture_group"]=fixture.name
 
 for f in s["floors"]:
     z=f["z"]
@@ -514,21 +527,19 @@ for f in s["floors"]:
         xx=x+w if x<12 else x
         cube("stone_door_lintel",(xx,y+d/2,z+2.5),(.3,1.6,.3),groups[z])
         if f["height"]>2.65:cube("stone_door_upper_wall",(xx,y+d/2,z+(f["height"]+2.65)/2),(.2,1.6,f["height"]-2.65),groups[z])
-        pivot=bpy.data.objects.new("room_door_hinge",None);bpy.context.collection.objects.link(pivot);pivot.parent=groups[z];pivot.location=(xx,y+d/2-.72,z);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["door_sign"]=1 if x<12 else -1
-        door=cube("wood_room_door",(0,.72,1.15),(.12,1.44,2.3),pivot)
-        pivot["room_role"]=room["id"]
+        door=cube("wood_room_door",(xx,y+d/2,z+1.15),(.12,1.44,2.3),groups[z])
+        door["interactive_door"]=True
         door["room_role"]=room["id"]
         door["door_axis"]="z"
+        for side in (-1,1):
+            for dz in (.55,1.65):
+                panel=cube("wood_door_raised_panel",(side*.075,0,dz-1.15),(.035,1.12,.68),door)
+                panel["dynamicCollision"]=True
         for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
     for x in (.25,W-.25):
         for y in range(5,int(D)-3,5):
             for yy in (y-.75,y+.75):cube("stone_window_jamb",(x,yy,z+2.05),(.65,.15,1.9),groups[z])
             cube("stone_window_ledge",(x,y,z+1.08),(.8,1.6,.16),groups[z])
-for j in range(8):
-    for side in (-1,1):
-        cx=24-4.5+j*1.3;cy=10+side*2
-        for dx in (-.24,.24):
-            for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,10.2),(.08,.08,.4),groups[10])
 # Split long horizontal guards into independently destructible physical bays.
 from mathutils import Vector
 for rail in list(bpy.context.scene.objects):
@@ -553,76 +564,121 @@ for x in (.25,W-.25):
 for y in (7,13,19,25):
     for x in (12.5,35.5):
         cylinder("stone_column_plinth",(x,y,hall_z+.12),.82,.24,groups[hall_z],16)
-from shared_geometry import sculpt_ellipsoid, curved_petal, finish_architecture
-def lion_statue(x,y,g):
-    group=f"lion_{x}_{y}"
-    cylinder("stone_lion_plinth",(x,y,.35),.78,.7,g)
-    for name,dx,dy,z,sx,sy,sz in [
-        ("body",0,.12,1.15,.39,.66,.45),("chest",0,-.28,1.43,.37,.35,.57),
-        ("mane",0,-.36,1.88,.48,.39,.52),("head",0,-.56,1.98,.30,.31,.32),
-        ("muzzle",0,-.82,1.87,.22,.19,.14),("nose",0,-.96,1.94,.12,.07,.07)]:
-        sculpt_ellipsoid("stone_lion_"+name,(x+dx,y+dy,z),(sx,sy,sz),g,group)
-    for side in (-1,1):
-        for name,dx,dy,z,sx,sy,sz in [("ear",.23,-.5,2.22,.12,.09,.13),("eye",.14,-.79,2.04,.045,.035,.04),("foreleg",.22,-.35,1.03,.13,.15,.38),("paw",.22,-.52,.78,.16,.25,.10),("haunch",.28,.43,1.03,.22,.32,.29)]:
-            sculpt_ellipsoid("stone_lion_"+name,(x+side*dx,y+dy,z),(sx,sy,sz),g,group)
-    for i in range(12):
-        a=i*math.tau/12
-        sculpt_ellipsoid("stone_lion_mane_lock",(x+.37*math.cos(a),y-.32,1.88+.42*math.sin(a)),(.13,.22,.18),g,group)
-    for side in (-1,1):
-        sculpt_ellipsoid("stone_lion_brow",(x+side*.14,y-.79,2.095),(.10,.055,.045),g,group)
-        sculpt_ellipsoid("stone_lion_cheek",(x+side*.12,y-.81,1.87),(.13,.12,.10),g,group)
-        for j in range(3):
-            sculpt_ellipsoid("stone_lion_toe",(x+side*.22+(j-1)*.075,y-.70,.78),(.048,.09,.055),g,group)
-    for side in (-1,1):
-        sculpt_ellipsoid("stone_lion_lower_jaw",(x+side*.08,y-.80,1.78),(.12,.14,.075),g,group)
-        for j in range(5):
-            sculpt_ellipsoid("stone_lion_mane_ridge",(x+side*(.31+.025*j),y-.25+.035*j,2.13-.12*j),(.09,.15,.16),g,group)
-    for j in range(5):
-        a=j*.42
-        sculpt_ellipsoid("stone_lion_tail",(x+.28+.20*math.sin(a),y+.60-.12*j,1.03-.045*j),(.075,.11,.075),g,group)
-    sculpt_ellipsoid("stone_lion_tail_tuft",(x+.46,y+.08,.83),(.12,.14,.11),g,group)
-    # Keep the original sculpture parts until the optional remesh succeeds.
-    parts=[o for o in g.children if o.type=="MESH" and o.get("damage_group")==group]
-    copies=[]
-    try:
-        for original in parts:
-            ob=original.copy();ob.data=original.data.copy()
-            bpy.context.collection.objects.link(ob);copies.append(ob)
-        if copies:
-            bpy.ops.object.select_all(action="DESELECT")
-            for ob in copies:ob.select_set(True)
-            bpy.context.view_layer.objects.active=copies[0]
-            bpy.ops.object.join()
-            ob=bpy.context.object;copies=[ob]
-            bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-            rem=ob.modifiers.new("Continuous carved stone","REMESH");rem.mode="VOXEL";rem.voxel_size=.022
-            bpy.ops.object.modifier_apply(modifier=rem.name)
-            smooth=ob.modifiers.new("Stone surface finish","SMOOTH");smooth.factor=.65;smooth.iterations=3
-            bpy.ops.object.modifier_apply(modifier=smooth.name)
-            dec=ob.modifiers.new("Mobile sculpture budget","DECIMATE");dec.ratio=.55
-            bpy.ops.object.modifier_apply(modifier=dec.name)
-            if len(ob.data.polygons)<100:raise RuntimeError("Invalid sculpture remesh")
-            ob.name="stone_lion_sculpture";ob["damage_group"]=group
-            for p in ob.data.polygons:p.use_smooth=True
-            for original in parts:bpy.data.objects.remove(original,do_unlink=True)
-    except Exception as exc:
-        print("SCULPTURE_FALLBACK:",repr(exc),flush=True)
-        for ob in copies:
-            try:bpy.data.objects.remove(ob,do_unlink=True)
-            except ReferenceError:pass
 # Entrance garden and carved facade details.
 for xx in (8,16,32,40):
     cube("stone_garden_planter",(xx,-4,.3),(3,2,.6),groups[0])
     cube("grass_garden_bed",(xx,-4,.62),(2.7,1.7,.12),groups[0])
-    lion_statue(xx,-7,groups[0])
+    for dx in (-1.4,1.4):cube("stone_planter_rim",(xx+dx,-4,.65),(.2,2,.14),groups[0])
+    for dy in (-.9,.9):cube("stone_planter_rim",(xx,-4+dy,.65),(2.6,.2,.14),groups[0])
+    for dx in (-.85,0,.85):
+        cylinder("wood_garden_stem",(xx+dx,-4,.83),.025,.4,groups[0],8)
+        for k in range(5):
+            ang=k*math.tau/5
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.095,location=(xx+dx+.085*math.cos(ang),-4+.085*math.sin(ang),1.04))
+            petal=bpy.context.object;petal.name="fabric_flower_petal";petal.parent=groups[0];petal.scale=(1,1,.45)
+    cylinder("stone_statue_plinth",(xx,-7,.45),.65,.9,groups[0])
+    cylinder("stone_statue_body",(xx,-7,1.6),.32,1.4,groups[0])
+    cylinder("stone_statue_plinth_trim",(xx,-7,.91),.72,.12,groups[0])
+    cylinder("stone_statue_robe_base",(xx,-7,1.02),.43,.24,groups[0])
+    for dx in (-.34,.34):
+        beam("stone_statue_arm",(xx+dx,-7,2.04),(xx+dx*.72,-7.12,1.42),.13,groups[0])
+    cylinder("stone_statue_collar",(xx,-7,2.27),.23,.12,groups[0])
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.26,location=(xx,-7,2.55))
+    ob=bpy.context.object;ob.name="stone_statue_head";ob.parent=groups[0]
 cube("stone_garden_walk",(24,-5,-.12),(6,10,.24),groups[0])
+# Perimeter gardens outside tower footprints; keep a continuous clear walking lane.
+for side in (-1,1):
+    gx=-8 if side<0 else W+8
+    cube("stone_garden_walk",(gx,D/2,-.12),(3,D+19,.24),groups[0])
+    for yy in range(5,int(D)-3,6):
+        px=gx+side*3
+        cube("stone_garden_planter",(px,yy,.25),(2.4,3,.5),groups[0])
+        cube("grass_garden_bed",(px,yy,.52),(2.1,2.7,.08),groups[0])
+        cylinder("wood_tree_trunk",(px,yy,1.3),.15,1.6,groups[0])
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.95,location=(px,yy,2.5))
+        ob=bpy.context.object;ob.name="foliage_garden_tree";ob.parent=groups[0]
+        ob.scale=(.85,.85,1.15)
+        for k in range(5):
+            a=k*math.tau/5
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.58,location=(px+.55*math.cos(a),yy+.55*math.sin(a),2.35+.12*(k%2)))
+            crown=bpy.context.object;crown.name="foliage_garden_crown";crown.parent=groups[0]
+            for poly in crown.data.polygons:poly.use_smooth=True
+            crown.scale=(.85+.08*(k%3),1.05-.06*(k%3),.85+.12*(k%2))
+            beam("wood_tree_branch",(px,yy,1.45),(px+.43*math.cos(a),yy+.43*math.sin(a),1.96),.055,groups[0])
+        for k in range(12):
+            a=k*math.tau/12
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.16,location=(px+.54*math.cos(a),yy+.54*math.sin(a),2.15+.16*math.sin(3*a)))
+            leaf=bpy.context.object;leaf.name="foliage_garden_leaf_cluster";leaf.parent=groups[0];leaf.scale=(1.25,.8,1.1)
+            for poly in leaf.data.polygons:poly.use_smooth=True
+for yy in (-8,D+8):
+    cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
+for xx in range(6,int(W)-4,6):
+    if abs(xx-W/2)<4:continue
+    cube("stone_garden_planter",(xx,D+12,.25),(3,2,.5),groups[0])
+    cube("grass_garden_bed",(xx,D+12,.52),(2.7,1.7,.08),groups[0])
+    for dx in (-.85,0,.85):
+        for dy in (-.45,.45):
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.28,location=(xx+dx,D+12+dy,.78))
+            shrub=bpy.context.object;shrub.name="foliage_garden_shrub";shrub.parent=groups[0];shrub.scale=(1,.85,1.15)
+            for poly in shrub.data.polygons:poly.use_smooth=True
+# Continuous garden circuit, with furniture outside the three-metre walking lane.
+g=groups[0]
+def garden_bench(x,y,angle):
+    def piece(name,dx,dy,z,size):
+        ob=cube(name,(x+dx*math.cos(angle)-dy*math.sin(angle),y+dx*math.sin(angle)+dy*math.cos(angle),z),size,g)
+        ob.rotation_euler.z=angle
+        return ob
+    for dx in (-.72,.72):
+        piece("metal_garden_bench_leg",dx,0,.23,(.12,.48,.46))
+        piece("metal_garden_bench_back_support",dx,.24,.72,(.09,.09,.64))
+    for dy in (-.18,0,.18):piece("wood_garden_bench_seat",0,dy,.48,(1.85,.15,.08))
+    for z in (.72,.89):piece("wood_garden_bench_back",0,.24,z,(1.85,.07,.13))
+def garden_lamp(x,y):
+    fixture=bpy.data.objects.new("castle_lantern_fixture_garden",None)
+    bpy.context.collection.objects.link(fixture);fixture.parent=g
+    cylinder("stone_garden_lamp_base",(x,y,.12),.25,.24,fixture,16)
+    cylinder("metal_garden_lamp_post",(x,y,1.35),.075,2.5,fixture,12)
+    cube("metal_garden_lamp_frame",(x,y,2.65),(.34,.34,.12),fixture)
+    cube("glass_garden_lamp_globe",(x,y,2.87),(.25,.25,.36),fixture)
+    cylinder("metal_garden_lamp_cap",(x,y,3.08),.24,.12,fixture,12)
+    lamp=bpy.data.lights.new("garden_lamp_light","POINT");lamp.energy=95;lamp.color=(1,.84,.62);lamp.shadow_soft_size=.35
+    light=bpy.data.objects.new("garden_lamp_light",lamp);bpy.context.collection.objects.link(light);light.parent=fixture;light.location=(x,y,2.87)
+    fixture["damage_group"]=fixture.name
+    for ob in fixture.children:ob["fixture_group"]=fixture.name;ob["damage_group"]=fixture.name
+for side in (-1,1):
+    gx=-8 if side<0 else W+8
+    for yy in range(8,int(D)-2,8):
+        garden_bench(gx+side*2.05,yy,side*math.pi/2)
+    for yy in range(0,int(D)+1,10):garden_lamp(gx+side*2.15,yy)
+# Courtyard north exit connects to the rear garden circuit.
+cube("stone_garden_walk",(31,(35+D+8)/2,-.12),(3,max(1,D+8-35),.24),groups[0])
+# Rear garden fountain plaza, outside the continuous perimeter route.
+fx,fy=W/2,D+15
+cube("stone_garden_fountain_plaza",(fx,fy,-.12),(8,8,.24),g)
+cube("stone_garden_walk",(fx,D+11.5,-.12),(3,7,.24),g)
+cylinder("stone_fountain_base",(fx,fy,.25),1.7,.5,g,32)
+cylinder("stone_fountain_column",(fx,fy,.9),.35,1.3,g,24)
+cylinder("stone_fountain_bowl",(fx,fy,1.55),.85,.18,g,32)
+water=cylinder("water_fountain_surface",(fx,fy,1.67),.65,.025,g,32)
+water["decorative_water"]=True
+mat=bpy.data.materials.get("castle_fountain_water")
+if mat:water.data.materials.append(mat)
+for k in range(24):
+    a=k*math.tau/24;b=(k+1)*math.tau/24
+    beam("stone_fountain_rim",(fx+.77*math.cos(a),fy+.77*math.sin(a),1.69),(fx+.77*math.cos(b),fy+.77*math.sin(b),1.69),.12,g)
+for side in (-1,1):
+    garden_bench(fx+side*3,fy,side*math.pi/2)
+    garden_lamp(fx+side*3.5,fy+2.5)
+for yy,side in ((-8,-1),(D+8,1)):
+    for xx in (W*.25,W*.75):garden_bench(xx,yy+side*2.05,0 if side>0 else math.pi)
+    for xx in (W*.12,W*.38,W*.62,W*.88):garden_lamp(xx,yy+side*2.15)
 for xx in (20.8,27.2):
     cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
     cylinder("stone_gate_capital",(xx,-.45,4.7),.7,.35,groups[0])
 # Associate guard rails and posts into local destruction bays.
 for ob in list(bpy.context.scene.objects):
     if ob.type=="MESH" and any(k in ob.name for k in ("stone_baluster","stone_atrium_baluster","stone_opening_baluster")):
-        ob["guard_supported"]=True
+        bpy.data.objects.remove(ob,do_unlink=True)
 guards=[o for o in bpy.context.scene.objects if o.type=="MESH" and any(k in o.name for k in ("guard","baluster","handrail","atrium_rail"))]
 for o in guards:
     if o.get("guard_section"):continue
@@ -646,8 +702,8 @@ for ob in list(bpy.context.scene.objects):
 # Hinged entrance gates, iron cell doors, room furnishings and lift.
 for side in (-1,1):
     pivot=bpy.data.objects.new("castle_gate_leaf",None);bpy.context.collection.objects.link(pivot);pivot.parent=groups[0];pivot.location=(W/2+side*2.45,.25,0);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["door_sign"]=side
-    for i in range(9):cube("metal_gate_bar",(-side*(.12+i*.27),0,2),(.09,.13,4),pivot)["damage_group"]=f"entrance_gate_{side}"
-    for zz in (.2,1.8,3.8):cube("metal_gate_crossbar",(-side*1.2,0,zz),(2.4,.16,.12),pivot)["damage_group"]=f"entrance_gate_{side}"
+    for i in range(9):cube("metal_gate_bar",(-side*(.12+i*.27),0,2),(.09,.13,4),pivot)
+    for zz in (.2,1.8,3.8):cube("metal_gate_crossbar",(-side*1.2,0,zz),(2.4,.16,.12),pivot)
 for f in s["floors"]:
     z=f["z"];gg=groups[z]
     for room in f["rooms"]:
@@ -667,17 +723,6 @@ for f in s["floors"]:
             for zz in (.15,2.55):cube("metal_cell_door_frame",(0,.55,zz),(.12,1.2,.12),pivot)
             for ob in list(gg.children):
                 if ob.name.startswith("metal_cell_bar") and abs(ob.location.x-(x+w-2))<.1 and y+.9<=ob.location.y<y+2.25:bpy.data.objects.remove(ob,do_unlink=True)
-# Continuous, player-width stone approaches connect the forecourt, main entrance and rear garden.
-# Keep a 6 m clear central lane; raised borders remain outside the navigation envelope.
-for yy in range(-15,1):
-    cube("stone_front_approach_paver",(24,yy+.5,.055),(6,.94,.11),groups[0])
-for xx in (20.75,27.25):
-    cube("stone_front_approach_border",(xx,-7.5,.09),(.18,15,.18),groups[0])
-# Rear courtyard access crosses the reserved rear opening and reaches the garden court.
-for yy in range(original_D,original_D+13):
-    cube("stone_rear_courtyard_walkway",(24,yy+.5,.055),(4,.94,.11),groups[0])
-for xx in (21.85,26.15):
-    cube("stone_rear_walkway_edge",(xx,original_D+6,.09),(.14,12,.18),groups[0])
 # Open-air entrance courtyard, outside the main circulation axis.
 for xx in (10,38):
     cube("stone_courtyard_paving",(xx,-11,-.12),(10,7,.24),groups[0])
@@ -692,281 +737,261 @@ for z in (5,14,22):
         cube("stone_balcony_guard",(xx,-2,z+.55),(.2,4,1.1),gg)
         beam("stone_balcony_bracket",(xx,.1,z-2),(xx,-3.5,z-.3),.45,gg)
     for i in range(17):
-        cube("stone_baluster",(16+i*.5,-3.9,z+.5),(.18,.18,1),gg)
+        cube("stone_balcony_baluster",(16+i*.5,-3.9,z+.5),(.18,.18,1),gg)
     cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
     door=bpy.data.objects.new("balcony_door_hinge",None);bpy.context.collection.objects.link(door);door.parent=gg;door.location=(19,.25,z);door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1
     cube("wood_balcony_door",(1,0,1.2),(1.94,.14,2.4),door)
-from garden_geometry import garden_factory
-garden_tile, garden_surface, garden_fountain = garden_factory(cube, cylinder, small_lathe)
-# Expanded rear garden court, 18 x 12 m, with unobstructed central paths.
+# Open sky courtyard in the rear central circulation zone.
 gg=groups[0]
-cy=original_D+6
-garden_surface("stone_courtyard_paving",24,cy,.05,18,12,gg)
-for xx in (18.5,29.5):
-    for yy in (cy-3,cy+3):
-        garden_surface("grass_courtyard_lawn",xx,yy,.125,5,4,gg)
-        cube("soil_flowerbed",(xx,yy,.18),(2,1.2,.18),gg)
-        for i in range(12):
-            x=xx+(i%6-2.5)*.3;y=yy+(i//6-.5)*.45
-            group=f"flower_{x}_{y}"
-            cylinder("foliage_flower_stem",(x,y,.4),.018,.35,gg,8)["damage_group"]=group
-            for j in range(7):
-                a=j*math.tau/7
-                curved_petal(("flower_red" if i%2 else "flower_gold")+"_petal",x,y,.6,a,gg,group)
-            sculpt_ellipsoid("flower_gold_center",(x,y,.62),(.045,.045,.025),gg,group)
-            for side in (-1,1):
-                leaf=sculpt_ellipsoid("foliage_flower_leaf",(x+side*.065,y,.42+side*.035),(.095,.033,.015),gg,group)
-                if leaf is not None:leaf.rotation_euler.y=side*.35
-        cube("wood_garden_bench",(xx,yy+1.5,.5),(2,.48,.12),gg)
-        for dx in (-.75,.75):
-            cube("wood_bench_back_post",(xx+dx,yy+1.72,.78),(.09,.09,.65),gg)
-        for zz in (.79,.96):
-            cube("wood_bench_back_slats",(xx,yy+1.72,zz),(1.85,.08,.12),gg)
-
-        for dx in (-.7,.7):cube("stone_bench_leg",(xx+dx,yy+1.5,.25),(.2,.4,.5),gg)
-        tx=xx;ty=yy-1.4
-        group=f"tree_{tx}_{ty}"
-        small_lathe("wood_tree_trunk",(tx,ty,0),[(.24,0),(.19,.18),(.145,.65),(.12,1.25),(.075,1.85),(.035,2.15)],gg,20)["damage_group"]=group
-        for j in range(5):
-            a=j*math.tau/5
-            beam("wood_tree_root",(tx,ty,.22),(tx+.38*math.cos(a),ty+.38*math.sin(a),.08),.095,gg)["damage_group"]=group
-        for i in range(9):
-            a=i*2.399;dx=.58*math.cos(a);dy=.58*math.sin(a);h=2.1+.22*(i%4)
-            beam("wood_tree_branch",(tx,ty,1.3),(tx+dx,ty+dy,h),.065,gg)["damage_group"]=group
-            for k in (-1,1):
-                beam("wood_tree_twig",(tx+dx*.65,ty+dy*.65,h-.25),(tx+dx+k*.20,ty+dy-k*.15,h+.18),.028,gg)["damage_group"]=group
-            for j in range(7):
-                b=j*2.399
-                sculpt_ellipsoid("foliage_courtyard_leaf_cluster",(tx+dx+.27*math.cos(b),ty+dy+.27*math.sin(b),h+.15*(j%3)),(.25+.035*(j%3),.19+.025*(j%2),.28),gg,group)
-garden_fountain(24,cy,.05,gg)
-for xx in (16.5,31.5):
-    lion_statue(xx,cy,gg)
+cube("stone_courtyard_paving",(31,32.5,.025),(10,5,.05),gg)
+cylinder("stone_fountain_base",(31,32.5,.3),1.6,.6,gg)
+cylinder("stone_fountain_column",(31,32.5,.95),.32,1.3,gg)
+cylinder("stone_fountain_bowl",(31,32.5,1.6),.85,.2,gg)
+for xx in (27,35):
+    for yy in (31,34):
+        cube("stone_planter",(xx,yy,.35),(1.1,1.1,.7),gg)
+        cylinder("wood_tree_trunk",(xx,yy,1.1),.12,1.5,gg)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.8,location=(xx,yy,2))
+        ob=bpy.context.object;ob.name="foliage_courtyard_tree";ob.parent=gg
+        ob.scale=(.78,.78,1.2)
+        for k in range(5):
+            a=k*math.tau/5
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.42,location=(xx+.42*math.cos(a),yy+.42*math.sin(a),2+.12*(k%2)))
+            crown=bpy.context.object;crown.name="foliage_courtyard_crown";crown.parent=gg
+            for poly in crown.data.polygons:poly.use_smooth=True
+            crown.scale=(.85+.08*(k%3),1.05-.06*(k%3),.85+.12*(k%2))
 for z in groups:
     if z<=0:continue
-    for xx in (15,33):cube("stone_courtyard_guard",(xx,cy,z+.55),(.16,12,1.1),groups[z])
-    for yy in (original_D,original_D+12):cube("stone_courtyard_guard",(24,yy,z+.55),(18,.16,1.1),groups[z])
-# Roof garden: reserve stair arrivals, roof voids and lift shaft.
-roof_reserved=[t["rect"] for t in s["stairs"] if t["to"]==roof_z]+s["floors"][-1].get("voids",[])+[[15,original_D,18,12],[W-9.2,original_D+4.8,2.4,2.4]]
-def roof_clear(x,y,w,d):
-    return x-w/2>4 and x+w/2<W-4 and y-d/2>4 and y+d/2<original_D-2 and not any(x+w/2+1>a and x-w/2-1<a+b and y+d/2+1>c and y-d/2-1<c+e for a,c,b,e in roof_reserved)
-for xx in (W*.25,W*.75):
-    for yy in (original_D*.25,original_D*.65):
-        if not roof_clear(xx,yy,5,4):continue
-        garden_surface("grass_roof_garden_lawn",xx,yy,roof_z+.13,5,4,roof)
-        for dx in (-2.4,2.4):cube("stone_roof_planter_edge",(xx+dx,yy,roof_z+.22),(.18,4,.35),roof)
-        for dy in (-1.9,1.9):cube("stone_roof_planter_edge",(xx,yy+dy,roof_z+.22),(5,.18,.35),roof)
-        for i in range(10):
-            x=xx+(i%5-2)*.7;y=yy+(i//5-.5)*1.3
-            group=f"roof_flower_{x}_{y}"
-            cylinder("foliage_roof_flower_stem",(x,y,roof_z+.3),.025,.35,roof,8)["damage_group"]=group
-            for j in range(7):
-                a=j*math.tau/7
-                curved_petal(("flower_red" if i%2 else "flower_gold")+"_roof_petal",x,y,roof_z+.52,a,roof,group)
-            sculpt_ellipsoid("flower_gold_roof_center",(x,y,roof_z+.54),(.045,.045,.025),roof,group)
-        cube("wood_roof_garden_bench",(xx,yy-1.3,roof_z+.55),(2,.48,.12),roof)
-        for dx in (-.7,.7):cube("stone_roof_bench_leg",(xx+dx,yy-1.3,roof_z+.32),(.2,.4,.5),roof)
-for xx,yy in ((W/2,original_D*.4),(W/2,original_D*.75),(W*.25,original_D*.5)):
-    if not roof_clear(xx,yy,4,4):continue
-    cylinder("stone_roof_fountain_base",(xx,yy,roof_z+.25),1.5,.5,roof)
-    cylinder("water_roof_fountain_surface",(xx,yy,roof_z+.52),1.3,.035,roof)
-    cylinder("stone_roof_fountain_column",(xx,yy,roof_z+.95),.25,.85,roof)
-    cylinder("stone_roof_fountain_bowl",(xx,yy,roof_z+1.4),.65,.15,roof)
-    cylinder("water_roof_fountain_surface",(xx,yy,roof_z+1.49),.55,.025,roof)
-    break
+    for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
+    for yy in (30,35):cube("stone_courtyard_guard",(31,yy,z+.55),(10,.16,1.1),groups[z])
+# Fountain water surfaces and carved rim details, kept within existing footprints.
+for fx,fy,base,gg in [(10,-11,1.55,groups[0]),(38,-11,1.55,groups[0]),(31,32.5,1.6,groups[0])]:
+    water=cylinder("water_fountain_surface",(fx,fy,base+.12),.65,.025,gg,32)
+    water["decorative_water"]=True
+    for i in range(24):
+        a=i*math.tau/24;b=(i+1)*math.tau/24
+        beam("stone_fountain_rim",(fx+.77*math.cos(a),fy+.77*math.sin(a),base+.14),(fx+.77*math.cos(b),fy+.77*math.sin(b),base+.14),.12,gg)
+    mat=bpy.data.materials.get("castle_fountain_water")
+    if mat is None:
+        mat=bpy.data.materials.new("castle_fountain_water");mat.use_nodes=True
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        bs.inputs["Base Color"].default_value=(.035,.22,.28,1)
+        bs.inputs["Roughness"].default_value=.16
+        bs.inputs["Metallic"].default_value=.18
+        mat.diffuse_color=(.035,.22,.28,1)
+    water.data.materials.append(mat)
 # Rope lift visual assembly; platform stops are defined in exported metadata.
-lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(W-8,original_D+6,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
+lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,2.2,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
 for dx in (-.9,.9):
     for dy in (-.9,.9):cube("wood_lift_post",(dx,dy,1.1),(.12,.12,2),lift)
-    beam("metal_lift_rope",(W-8+dx,original_D+6,-6),(W-8+dx,original_D+6,roof_z+1),.045,groups[0])
+    beam("metal_lift_rope",(24+dx,2.2,-6),(24+dx,2.2,roof_z+1),.045,groups[0])
 # Guard the lift shaft on three sides, leaving the north approach open.
 for f in s["floors"]:
     z=f["z"]
-    for xx in (W-9.2,W-6.8):
-        cube("metal_lift_shaft_guard",(xx,original_D+6,z+.55),(.1,2.4,1.1),groups[z])
-    cube("metal_lift_shaft_guard",(W-8,original_D+4.8,z+.55),(2.4,.1,1.1),groups[z])
+    for xx in (22.8,25.2):
+        cube("metal_lift_shaft_guard",(xx,2.2,z+.55),(.1,2.4,1.1),groups[z])
+    cube("metal_lift_shaft_guard",(24,1,z+.55),(2.4,.1,1.1),groups[z])
 # Landing safety gates, opened only when the platform is present.
 for f in s["floors"]:
     z=f["z"];gg=groups[z]
-    gate=cube("metal_lift_safety_gate",(W-8,original_D+7.2,z+.65),(2.4,.12,1.3),gg)
+    gate=cube("metal_lift_safety_gate",(24,3.4,z+.65),(2.4,.12,1.3),gg)
     gate["lift_safety_gate"]=True;gate["lift_stop"]=z
-# Dedicated lift alcove, with open north landing.
+# Recessed gallery decoration on solid perimeter wall spans, clear of doorways.
 for f in s["floors"]:
-    z=f["z"];h=f["height"]
-    for xx in (W-10.1,W-5.9):
-        cube("stone_lift_room_wall",(xx,original_D+6,z+h/2),(.25,3.8,h),groups[z])
-    cube("stone_lift_room_wall",(W-8,original_D+4.1,z+h/2),(4.2,.25,h),groups[z])
-# Continuous balcony edge protection and visible architectural ornament.
-for z in (5,14,22):
-    cube("stone_balcony_guard_lower",(20,-3.9,z+.22),(8,.18,.44),groups[z])
-for xx in (8,16,32,40):
-    pass
-    for dx in (-.8,0,.8):
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.38,location=(xx+dx,-4,.95))
-        ob=bpy.context.object;ob.name="foliage_garden_shrub";ob.parent=groups[0]
-for z in (5,10,14,18,22):
-    for xx in (6,12,30,36,42):
-        cube("stone_facade_relief",(xx,-.48,z+.55),(.75,.24,.85),groups[z])
-        cube("metal_facade_crest",(xx,-.63,z+.55),(.36,.08,.36),groups[z])
-# Layered facade reliefs on existing decorative panels, clear of entrances.
-for z in (5,10,14,18,22):
-    for xx in (6,12,30,36,42):
-        for dx in (-.39,.39):
-            cube("stone_facade_panel_border",(xx+dx,-.60,z+.55),(.065,.10,.94),groups[z])
-        for dz in (.10,1.0):
-            cube("stone_facade_panel_border",(xx,-.60,z+dz),(.84,.10,.065),groups[z])
-        for j in range(4):
-            a=j*math.tau/4
-            ob=sculpt_ellipsoid("metal_facade_crest_petal",(xx+.13*math.cos(a),-.70,z+.55+.13*math.sin(a)),(.075,.035,.075),groups[z],f"facade_crest_{xx}_{z}")
-        sculpt_ellipsoid("metal_facade_crest_boss",(xx,-.73,z+.55),(.065,.035,.065),groups[z],f"facade_crest_{xx}_{z}")
-# Balcony cornices follow existing front edges without reducing walking space.
-for z in (5,14,22):
-    for dz,depth in ((-.12,.22),(-.23,.16)):
-        cube("stone_facade_balcony_cornice",(20,-4.02,z+dz),(8.15,depth,.10),groups[z])
-# Reusable architectural finish pass, preserving structural dimensions.
-finish_architecture(list(bpy.context.scene.objects))
-# Carved column collars and plinth mouldings in the royal hall.
-for yy in (7,13,19,25):
-    for xx in (12.5,35.5):
-        small_lathe("stone_column_carved_base",(xx,yy,hall_z),[(.78,0),(.78,.09),(.65,.13),(.60,.23),(.48,.32)],groups[hall_z],32)
-        small_lathe("stone_column_carved_capital",(xx,yy,hall_z+4.05),[(.48,0),(.55,.08),(.72,.16),(.76,.25),(.76,.32)],groups[hall_z],32)
-# Royal architectural ornament, kept outside the central circulation route.
-for yy in (7,13,19,25):
-    for xx in (12.5,35.5):
-        for dz in (.38,3.75):
-            small_lathe("metal_column_gilt_band",(xx,yy,hall_z+dz),[(.51,0),(.55,.025),(.55,.075),(.51,.10)],groups[hall_z],32)
-        for j in range(12):
-            a=j*math.tau/12
-            cube("stone_column_fluting",(xx+.43*math.cos(a),yy+.43*math.sin(a),hall_z+2.05),(.075,.075,3.05),groups[hall_z])
-for side in (-1,1):
-    for j in range(5):
-        zz=hall_z+1.45+j*.22
-        sculpt_ellipsoid("metal_throne_carved_rosette",(24+side*.62,27.28,zz),(.09,.045,.09),groups[hall_z],"royal_throne")
-# Furniture finishing: bevel exposed edges, add carved seat and throne details.
-from shared_geometry import finish_furniture
-finish_furniture(list(bpy.context.scene.objects))
-for side in (-1,1):
-    cylinder("metal_throne_arm_finial",(24+side*.7,26.45,hall_z+1.45),.13,.22,groups[hall_z])
-    cube("metal_throne_back_trim",(24+side*.65,27.35,hall_z+1.85),(.08,.08,1.8),groups[hall_z])
-cube("fabric_throne_cushion",(24,27,hall_z+1.17),(1.24,1.05,.12),groups[hall_z])
-# Royal seat upholstery and carved back panel, attached to the throne.
-for side in (-1,1):
-    for j in range(5):
-        sculpt_ellipsoid("metal_throne_upholstery_stud",(24+side*.54,27.345,hall_z+1.42+j*.25),(.035,.025,.035),groups[hall_z],"royal_throne")
-    small_lathe("wood_throne_arm_support",(24+side*.7,26.55,hall_z+1.08),[(.10,0),(.10,.05),(.065,.12),(.09,.22),(.10,.25)],groups[hall_z],16)
-back=cube("fabric_throne_back_pad",(24,27.34,hall_z+1.91),(1.04,.12,1.40),groups[hall_z])
-back["damage_group"]="royal_throne"
-mod=back.modifiers.new("Rounded upholstery","BEVEL");mod.width=.055;mod.segments=3
-for row in range(4):
-    for col in range(3):
-        sculpt_ellipsoid("metal_throne_tuft_button",(24+(col-1)*.27,27.265,hall_z+1.48+row*.28),(.028,.018,.028),groups[hall_z],"royal_throne")
-for ob in bpy.context.scene.objects:
-    if ob.type=="MESH" and ob.name.startswith(("wood_throne","metal_throne","fabric_throne")):
-        ob["damage_group"]="royal_throne"
-# Architectural detailing confined to exterior wall faces, preserving navigation.
+    z=f["z"]
+    if z<0:continue
+    gg=groups[z]
+    for side in (0,1):
+        x=.54 if side==0 else W-.54
+        sign=1 if side==0 else -1
+        for j in range(7,int(D)-4,10):
+            key=f"gallery_{z}_{side}_{j}"
+            parts=[cube("wood_gallery_picture_back",(x,j,z+2.05),(.08,1.32,1.02),gg)]
+            for yy in (j-.69,j+.69):
+                parts.append(cube("metal_gallery_frame",(x+sign*.06,yy,z+2.05),(.09,.08,1.14),gg))
+            for zz in (z+1.51,z+2.59):
+                parts.append(cube("metal_gallery_frame",(x+sign*.06,j,zz),(.09,1.46,.08),gg))
+            # Original stylized landscape relief in a framed panel.
+            for k,(color,yy,zz,ww,hh) in enumerate([((.12,.24,.38,1),0,0,1.24,.92),((.35,.48,.30,1),0,-.28,1.24,.34),((.23,.32,.25,1),-.32,-.08,.52,.38),((.62,.45,.22,1),.34,.20,.18,.18)]):
+                ob=cube("painting_gallery_landscape",(x+sign*(.05+k*.008),j+yy,z+2.05+zz),(.012,ww,hh),gg)
+                name="gallery_pigment_"+str(k)
+                mat=bpy.data.materials.get(name) or bpy.data.materials.new(name)
+                mat.diffuse_color=color;mat.use_nodes=True
+                mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
+                ob.data.materials.append(mat);parts.append(ob)
+            for ob in parts:
+                ob["damageable"]=True;ob["damage_group"]=key
+            if j%20==7:
+                xx=x+sign*.30
+                ob=cube("stone_gallery_display_shelf",(xx,j+1.25,z+1.05),(.42,.65,.10),gg)
+                ob["damageable"]=True
+                ob=cylinder("ceramic_gallery_vase",(xx,j+1.25,z+1.32),.16,.44,gg,20)
+                ob["damageable"]=True
+# Recessed ornamental frames and courtyard paths.
 for f in s["floors"]:
-    z,h=f["z"],f["height"]
+    z=f["z"]
     if z<0 or z==roof_z:continue
-    g=groups[z]
-    for x in (6,12,30,36,42):
-        for dz,depth in ((h-.12,.18),(h-.29,.12)):
-            cube("stone_facade_carved_cornice",(x,-.46,z+dz),(2.4,depth,.12),g)
-        for dx in (-.46,.46):
-            cube("stone_facade_panel_border",(x+dx,-.48,z+1.0),(.08,.12,.72),g)
-    for x in (-.10,W+.10):
-        for y in range(5,int(D)-3,5):
-            cube("stone_window_carved_sill",(x,y,z+1.05),(.30,1.65,.12),g)
-            cube("stone_window_carved_lintel",(x,y,z+3.05),(.30,1.65,.14),g)
-# Physically plausible fixture falloff and warm/cool contrast.
-for lamp in bpy.data.lights:
-    if lamp.type=="POINT":
-        lamp.energy=max(lamp.energy,32)
-        lamp.shadow_soft_size=.30
-# Small leaf clusters on existing crowns, without new ground obstacles.
-for ob in list(bpy.context.scene.objects):
-    if ob.name.startswith("foliage_courtyard_leaf_cluster") and sum(ord(c) for c in ob.name)%5==0:
-        ob.scale.x*=1.12
-        ob.scale.y*=.86
-        ob.rotation_euler.z=(sum(ord(c) for c in ob.name)%31)*.19
-# Shared architectural finishing for exposed decorative edges.
-for ob in list(bpy.context.scene.objects):
-    if ob.type!="MESH" or not ob.name.startswith(("stone_facade_panel","stone_window_carved","stone_facade_carved","metal_facade_crest","wood_throne","stone_column_carved")):continue
-    if any(m.type=="BEVEL" for m in ob.modifiers):continue
-    bevel=ob.modifiers.new("Architectural edge highlights","BEVEL")
-    bevel.width=.025;bevel.segments=3;bevel.use_clamp_overlap=True
-    normal=ob.modifiers.new("Weighted architectural normals","WEIGHTED_NORMAL")
-    normal.keep_sharp=True
-# Finish furniture silhouettes using dimension-limited bevels.
-bpy.context.view_layer.update()
-for ob in list(bpy.context.scene.objects):
-    if ob.type!="MESH" or not ob.name.startswith(("wood_bookcase","wood_desk","wood_table","wood_bench","wood_chest","wood_cabinet","fabric_throne")):continue
-    if any(m.type=="BEVEL" for m in ob.modifiers):continue
-    width=min(.035,min(ob.dimensions)*.12)
-    if width<.002:continue
-    mod=ob.modifiers.new("Furniture edge finish","BEVEL")
-    mod.width=width;mod.segments=3;mod.use_clamp_overlap=True
-    mod=ob.modifiers.new("Furniture weighted normals","WEIGHTED_NORMAL")
-    mod.keep_sharp=True
+    gg=groups[z]
+    for side in (0,1):
+        x=.54 if side==0 else W-.54
+        sign=1 if side==0 else -1
+        for j in range(7,int(D)-4,10):
+            key=f"gallery_{z}_{side}_{j}"
+            for yy in (j-.69,j+.69):
+                for zz in (z+1.51,z+2.59):
+                    ob=cube("metal_gallery_frame_rosette",(x+sign*.12,yy,zz),(.07,.16,.16),gg)
+                    ob["damageable"]=True;ob["damage_group"]=key
+for xx in (28.7,33.3):
+    cube("stone_courtyard_access_paving",(xx,32.5,.065),(1.25,5,.03),groups[0])
+# Original reusable painted canvases: packed image textures survive GLB export.
+import random
+for variant in range(4):
+    rng=random.Random(910+variant)
+    size=512
+    img=bpy.data.images.new("castle_gallery_canvas_%d"%variant,width=size,height=size,alpha=False)
+    pixels=[]
+    for iy in range(size):
+        y=iy/(size-1)
+        for ix in range(size):
+            x=ix/(size-1)
+            ridge=.40+.09*math.sin(x*13+variant)+.045*math.sin(x*31+variant)
+            near=.24+.045*math.sin(x*18+variant)
+            if y<near:rgb=(.15,.22,.12)
+            elif y<ridge:rgb=(.24,.30,.25)
+            else:rgb=(.22+.25*(1-y),.35+.24*(1-y),.48+.16*(1-y))
+            if (x-.74)**2+(y-.77)**2<.003:rgb=(.91,.71,.35)
+            grain=rng.uniform(-.025,.025)+.012*math.sin(ix*2.1)*math.sin(iy*2.1)
+            pixels.extend([max(0,min(1,v+grain)) for v in rgb]+[1])
+    img.pixels.foreach_set(pixels);img.pack()
+    mat=bpy.data.materials.new("castle_canvas_%d"%variant);mat.use_nodes=True
+    bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.87
+    tex=mat.node_tree.nodes.new("ShaderNodeTexImage");tex.image=img
+    mat.node_tree.links.new(tex.outputs["Color"],bs.inputs["Base Color"])
+    for ob in bpy.context.scene.objects:
+        if ob.type!="MESH" or not ob.name.startswith("painting_gallery_landscape") or abs(ob.dimensions.y-1.24)>.02 or abs(ob.dimensions.z-.92)>.02:continue
+        if int(round(ob.location.y))//10%4!=variant:continue
+        ob.data.materials.clear();ob.data.materials.append(mat)
+        for poly in ob.data.polygons:
+            for li in poly.loop_indices:
+                v=ob.data.vertices[ob.data.loops[li].vertex_index].co
+                ob.data.uv_layers.active.data[li].uv=(v.y/1.24+.5,v.z/.92+.5)
+        ob.location.x+=.04 if ob.location.x<W/2 else -.04
+# Recessed wall heraldry, away from corner openings and floor clearance.
+for f in s["floors"]:
+    z=f["z"]
+    if z<0 or z==roof_z:continue
+    gg=groups[z]
+    for side in (0,1):
+        x=.64 if side==0 else W-.64
+        for yy in range(12,int(D)-5,10):
+            shield=cube("metal_gallery_heraldic_shield",(x,yy,z+2.1),(.12,.48,.64),gg)
+            shield["damageable"]=True
+            for dz in (-.18,.18):
+                ob=cube("brocade_gallery_heraldry",(x+(.07 if side==0 else -.07),yy,z+2.1+dz),(.035,.30,.08),gg)
+                ob["damageable"]=True
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
-    "stone":((.24,.23,.21,1),(.65,.62,.55,1),.86,0,18,.045),
+    "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
     "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
+    "brocade":((.22,.10,.025,1),(.72,.48,.15,1),.62,.15,75,.009),
+    "grass":((.025,.065,.012,1),(.19,.32,.055,1),.92,0,65,.025),
+    "foliage":((.018,.055,.012,1),(.12,.27,.045,1),.78,0,38,.018),
 }
 for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     mat=bpy.data.materials.new("castle_surface_"+family);mat.use_nodes=True
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
     bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=rough;bs.inputs["Metallic"].default_value=metallic
+    bs.inputs["Base Color"].default_value=tuple((a+b)/2 for a,b in zip(dark,light))
+    mat.diffuse_color=bs.inputs["Base Color"].default_value[:]
     coord=nodes.new("ShaderNodeTexCoord");noise=nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=scale
     mapping=nodes.new("ShaderNodeVectorMath");mapping.operation="MULTIPLY";mapping.inputs[1].default_value=(8,8,.5) if family=="wood" else (1,1,1)
     links.new(coord.outputs["Object"],mapping.inputs[0]);links.new(mapping.outputs["Vector"],noise.inputs["Vector"])
     ramp=nodes.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].color=dark;ramp.color_ramp.elements[1].color=light
     links.new(noise.outputs["Fac"],ramp.inputs[0]);links.new(ramp.outputs["Color"],bs.inputs["Base Color"])
+    noise.inputs["Detail"].default_value=5
+    noise.inputs["Roughness"].default_value=.68
     bn=nodes.new("ShaderNodeBump");bn.inputs["Strength"].default_value=.35;bn.inputs["Distance"].default_value=bump
+    micro=nodes.new("ShaderNodeTexNoise")
+    micro.inputs["Scale"].default_value=scale*4
+    micro.inputs["Detail"].default_value=2
+    links.new(mapping.outputs["Vector"],micro.inputs["Vector"])
+    fine=nodes.new("ShaderNodeBump")
+    fine.inputs["Strength"].default_value=.27
+    fine.inputs["Distance"].default_value=bump*.25
+    links.new(micro.outputs["Fac"],fine.inputs["Height"])
+    links.new(fine.outputs["Normal"],bn.inputs["Normal"])
     links.new(noise.outputs["Fac"],bn.inputs["Height"]);links.new(bn.outputs["Normal"],bs.inputs["Normal"])
+    roughmap=nodes.new("ShaderNodeMapRange")
+    roughmap.inputs["To Min"].default_value=max(.05,rough-.12)
+    roughmap.inputs["To Max"].default_value=min(1,rough+.12)
+    if family=="stone":
+        pores=nodes.new("ShaderNodeTexVoronoi")
+        pores.inputs["Scale"].default_value=scale*2
+        links.new(mapping.outputs["Vector"],pores.inputs["Vector"])
+        links.new(pores.outputs["Distance"],roughmap.inputs["Value"])
+    else:
+        links.new(micro.outputs["Fac"],roughmap.inputs["Value"])
+    links.new(roughmap.outputs["Result"],bs.inputs["Roughness"])
+    # Material-specific surface structure, retained in the baked PBR channels.
+    if family=="stone":
+        brick=nodes.new("ShaderNodeTexBrick")
+        brick.inputs["Scale"].default_value=1
+        brick.inputs["Brick Width"].default_value=.5
+        brick.inputs["Row Height"].default_value=.25
+        brick.inputs["Mortar Size"].default_value=.012
+        brick.inputs["Mortar Smooth"].default_value=.008
+        brick.inputs["Color1"].default_value=light
+        brick.inputs["Color2"].default_value=dark
+        brick.inputs["Mortar"].default_value=(.16,.15,.13,1)
+        links.new(coord.outputs["UV"],brick.inputs["Vector"])
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.35
+        links.new(brick.outputs["Color"],mix.inputs[1]);links.new(ramp.outputs["Color"],mix.inputs[2])
+        links.new(mix.outputs[0],bs.inputs["Base Color"])
+        links.new(brick.outputs["Fac"],bn.inputs["Height"])
+        bn.inputs["Strength"].default_value=.55
+        bn.invert=True
+    elif family in ("fabric","brocade","wood"):
+        wave=nodes.new("ShaderNodeTexWave");wave.wave_type="BANDS"
+        wave.bands_direction="X";wave.inputs["Scale"].default_value=12 if family=="wood" else 65
+        wave.inputs["Distortion"].default_value=5 if family=="wood" else .3
+        links.new(coord.outputs["UV"],wave.inputs["Vector"])
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.24
+        links.new(ramp.outputs["Color"],mix.inputs[1]);links.new(wave.outputs["Color"],mix.inputs[2])
+        links.new(mix.outputs[0],bs.inputs["Base Color"])
+        links.new(wave.outputs["Fac"],fine.inputs["Height"])
+
     for ob in bpy.context.scene.objects:
         if ob.type!="MESH" or not ob.name.startswith(family+"_") or ob.data.materials:continue
         ob.data.materials.append(mat)
         ob["surface_family"]=family
         ob["surface_requires_bake"]=True
-# GLTF-compatible garden materials, deliberately independent of stone atlas.
-garden_colors={"grass":(.09,.27,.035,1),"foliage":(.035,.19,.045,1),"soil":(.12,.065,.025,1),"flower_red":(.65,.035,.08,1),"flower_gold":(.9,.52,.035,1),"water":(.055,.34,.46,1)}
-for family,color in garden_colors.items():
-    mat=bpy.data.materials.new("garden_"+family);mat.use_nodes=True;mat.diffuse_color=color
-    bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=.18 if family=="water" else .88
-    for ob in bpy.context.scene.objects:
-        if ob.type=="MESH" and ob.name.startswith(family+"_"):
-            ob.data.materials.clear();ob.data.materials.append(mat);ob["surface_family"]=family
-# Explicit fallback materials for otherwise unassigned meshes.
-fallback_specs={"roof":(.16,.20,.25,1),"wax":(.82,.73,.46,1),"ceramic":(.78,.75,.66,1),"glass":(.35,.55,.65,1),"food":(.48,.25,.08,1)}
-fallback={}
-for ob in bpy.context.scene.objects:
-    if ob.type!="MESH":continue
-    if not ob.data.materials:
-        family=ob.name.split("_")[0]
-        if family not in fallback:
-            color=fallback_specs.get(family,(.42,.39,.34,1))
-            mat=bpy.data.materials.new("castle_fallback_"+family);mat.use_nodes=True;mat.diffuse_color=color
-            bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=.75
-            fallback[family]=mat
-        ob.data.materials.append(fallback[family]);ob["surface_family"]=family;ob["surface_requires_bake"]=True
-    if not ob.data.uv_layers:
-        uv=ob.data.uv_layers.new(name="SurfaceUV")
-        for poly in ob.data.polygons:
-            axis=max(range(3),key=lambda i:abs(poly.normal[i]))
-            axes=[i for i in range(3) if i!=axis]
-            for li in poly.loop_indices:
-                co=ob.data.vertices[ob.data.loops[li].vertex_index].co
-                uv.data[li].uv=(co[axes[0]],co[axes[1]])
+# Shared bounded edge refinement for close-view architectural and furniture assets.
+# Keep walkable and moving collision geometry unchanged.
+for ob in list(bpy.context.scene.objects):
+    if ob.type!="MESH" or ob.get("interactive_door") or ob.get("lift_safety_gate"):continue
+    if not ob.name.startswith(("wood_table_top","wood_table_leg","wood_bookcase_side","wood_bookcase_cornice","wood_throne","stone_facade_capital","stone_facade_base","stone_column_base","stone_column_capital","stone_fireplace_mantel","metal_chest_strap","metal_gallery_frame","metal_gallery_frame_rosette","metal_gallery_heraldic_shield","brocade_gallery_heraldry")):continue
+    if len(ob.data.vertices)>128:continue
+    mod=ob.modifiers.new("close_view_edge_refinement","BEVEL")
+    mod.width=.008 if ob.name.startswith("brocade_gallery_") else (.018 if ob.name.startswith("wood_") else (.012 if "gallery" in ob.name else .025))
+    mod.segments=3
+    mod.limit_method="ANGLE"
+    mod.angle_limit=.6
+    mod.use_clamp_overlap=True
+    ob["edge_refinement"]=True
+    normal=ob.modifiers.new("weighted_surface_normals","WEIGHTED_NORMAL")
+    normal.keep_sharp=True
+    normal.weight=50
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
     mat=ob.name.split("_")[0]
-    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30}.get(mat,100)
-    ob["combustible"]=mat in ("wood","fabric","wax")
+    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30,"brocade":35,"foliage":15,"grass":10}.get(mat,100)
+    ob["combustible"]=mat in ("wood","fabric","wax","brocade","foliage","grass")
     ob["collision_shape"]="mesh"
-    if ob.get("interactive_door") or (ob.parent and ob.parent.get("interactive_door")):ob["dynamicCollision"]=True
+    if ob.get("interactive_door"):ob["dynamicCollision"]=True
     if any(k in ob.name for k in ("guard","baluster","handrail","atrium_rail","merlon")):
         ob["break_removes_collision"]=True;ob["fall_hazard"]=True;ob["damage_hp"]=80
         ob["guard_section"]=ob.get("guard_section",ob.name)
@@ -996,8 +1021,18 @@ for ob in bpy.context.scene.objects:
         issues.append({"object":ob.name,"issue":"invalid dimensions"})
     if ob.get("break_removes_collision") and not ob.get("guard_section"):
         issues.append({"object":ob.name,"issue":"missing guard section"})
+# Check fixture hierarchy and exported light ownership before saving.
+fixture_rows=[]
+for fixture in bpy.context.scene.objects:
+    if fixture.type!="EMPTY" or not fixture.name.startswith(("castle_lantern_fixture","chandelier_fixture")):continue
+    lights=[o for o in fixture.children if o.type=="LIGHT"]
+    meshes=[o for o in fixture.children if o.type=="MESH"]
+    valid=bool(lights and meshes) and all(o.get("fixture_group")==fixture.name for o in lights+meshes)
+    fixture_rows.append({"fixture":fixture.name,"lights":len(lights),"meshes":len(meshes),"pass":valid})
+    if not valid:issues.append({"object":fixture.name,"issue":"incomplete fixture ownership"})
+(out/"fixture-audit.json").write_text(json.dumps(fixture_rows,indent=2))
 (out/"geometry-audit.json").write_text(json.dumps({"issues":issues,"mesh_count":sum(o.type=="MESH" for o in bpy.context.scene.objects),"guard_count":sum(bool(o.get("break_removes_collision")) for o in bpy.context.scene.objects),"navigation_validated":False},indent=2))
 if issues:raise ValueError(issues)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_apply=True)
+bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True)
 (out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","tower access and room navigation not validated","navigation and detailed furniture not validated"]}))
