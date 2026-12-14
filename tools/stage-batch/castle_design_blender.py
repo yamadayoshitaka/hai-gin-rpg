@@ -662,7 +662,13 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     roughmap=nodes.new("ShaderNodeMapRange")
     roughmap.inputs["To Min"].default_value=max(.05,rough-.12)
     roughmap.inputs["To Max"].default_value=min(1,rough+.12)
-    links.new(micro.outputs["Fac"],roughmap.inputs["Value"])
+    if family=="stone":
+        pores=nodes.new("ShaderNodeTexVoronoi")
+        pores.inputs["Scale"].default_value=scale*2
+        links.new(mapping.outputs["Vector"],pores.inputs["Vector"])
+        links.new(pores.outputs["Distance"],roughmap.inputs["Value"])
+    else:
+        links.new(micro.outputs["Fac"],roughmap.inputs["Value"])
     links.new(roughmap.outputs["Result"],bs.inputs["Roughness"])
     for ob in bpy.context.scene.objects:
         if ob.type!="MESH" or not ob.name.startswith(family+"_") or ob.data.materials:continue
