@@ -47,6 +47,34 @@ for f in spec["floors"]:
                 if p in cells and p not in visited:visited.add(p);q.append(p)
         passed=bool(seeds) and len(visited)>=max(1,len(cells)*.85)
         rooms.append({"floor":z,"room":room["id"],"free_cells":len(cells),"reachable":len(visited),"pass":passed})
+# Inspect both sides of every room doorway with doors treated as open.
+# Report static obstructions separately from movable door leaves.
+doors=[o for o in bpy.context.scene.objects if o.get("interactive_door")]
+for o in doors:
+    o.hide_set(True)
+# Ray casting uses evaluated geometry; temporarily move door assemblies away.
+saved=[(o,o.location.copy()) for o in doors]
+for o,_ in saved:o.location.z+=1000
+bpy.context.view_layer.update()
+deps=bpy.context.evaluated_depsgraph_get()
+doorways=[]
+try:
+    for f in spec["floors"]:
+        z=f["z"]
+        for room in f["rooms"]:
+            if room["id"]=="grand_hall":continue
+            x,y,w,d=room["rect"];xx=x+w if x<12 else x;yy=y+d/2
+            issues=[]
+            for i in range(-8,9):
+                for lateral in (-.25,0,.25):
+                    px=xx+i*.15;py=yy+lateral
+                    hit,pos,n,_,ob,_=bpy.context.scene.ray_cast(deps,Vector((px,py,z+1.85)),Vector((0,0,-1)),distance=2.05)
+                    if not hit or abs(pos.z-z)>.15 or n.z<.5:
+                        issues.append({"x":px,"y":py,"object":ob.name if hit and ob else None})
+            doorways.append({"floor":z,"room":room["id"],"issues":issues,"pass":not issues})
+finally:
+    for o,p in saved:o.location=p;o.hide_set(False)
+    bpy.context.view_layer.update()
 # Verify lift geometry, landing gates and shaft clearance at every stop.
 lift=bpy.data.objects.get("medieval_lift")
 gates=[o for o in bpy.context.scene.objects if o.get("lift_safety_gate")]
@@ -57,5 +85,5 @@ for z in stops:
     lift_rows.append({"floor":z,"gate_count":len(matching),"pass":lift is not None and len(matching)==1})
 out.mkdir(parents=True,exist_ok=True)
 passed=all(r["pass"] for r in rooms+lift_rows) and all(r["sampled_centerline_pass"] for r in rows)
-(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
+(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"doorway_clearance":doorways,"doorway_clearance_pass":all(r["pass"] for r in doorways),"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
