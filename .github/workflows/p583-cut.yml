@@ -1,16 +1,17 @@
-name: P583 SAM geometry cutting
+name: P584 SAM geometry and texture repair
 on:
   push:
     branches: [p582-unified-360-reconstruction]
     paths:
       - 'tools/p580-independent/p583_cut.py'
       - 'tools/p580-independent/p583_sam.py'
+      - 'tools/p580-independent/texture.py'
       - '.github/workflows/p583-cut.yml'
   workflow_dispatch:
 jobs:
   reconstruct:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,19 +57,19 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           EGL_PLATFORM: surfaceless
         run: |
-          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]" --python tools/p580-independent/p583_cut.py -- work/p580-originals work/p583-output work/p580-model/FSRCNN_x4.pb
-          test -s work/p583-output/head_hair.glb
-          test -s work/p583-output/head_hair.blend
-          test -s work/p583-output/hair_only.glb
+          "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr "import sys,os; sys.path[:0]=[os.path.abspath('work/p580-deps'),os.path.abspath('tools/p580-independent')]" --python tools/p580-independent/p583_cut.py -- work/p580-originals work/p584-output work/p580-model/FSRCNN_x4.pb
+          test -s work/p584-output/head_hair.glb
+          test -s work/p584-output/head_hair.blend
+          test -s work/p584-output/hair_only.glb
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p583-review
+          name: p584-review
           path: |
             work/p580-originals/sam_masks/**
-            work/p583-output/*.json
-            work/p583-output/*.jpg
-            work/p583-output/*_diff/*.jpg
-            work/p583-output/*.glb
-            work/p583-output/*.blend
+            work/p584-output/*.json
+            work/p584-output/*.jpg
+            work/p584-output/*_diff/*.jpg
+            work/p584-output/*.glb
+            work/p584-output/*.blend
           if-no-files-found: warn

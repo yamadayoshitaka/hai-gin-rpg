@@ -108,18 +108,20 @@ checkpoint("head",{"vertices":len(head.data.vertices)})
 hairvol,_=volume(views["hair"],.75,False)
 outer,_=volume(views["assy"],.875,False)
 from scipy.ndimage import binary_erosion
-hairvol &= outer & ~headvol
+hairvol &= outer & ~binary_erosion(headvol,iterations=2)
 # Recover only supported crown gaps near existing hair, not an unrestricted shell.
 from scipy.ndimage import binary_dilation
 crown=np.broadcast_to((axes[2]>.045)[None,None,:],headvol.shape)
-hairvol |= outer & ~headvol & crown & binary_dilation(hairvol,iterations=4) & binary_dilation(headvol,iterations=5)
+hairvol |= outer & ~binary_erosion(headvol,iterations=2) & crown & binary_dilation(hairvol,iterations=8) & binary_dilation(headvol,iterations=8)
 from scipy.ndimage import label,binary_closing
 checkpoint("hair_carving",{"method":"assy calibrated hair votes with head exclusion","assy_fill":"bounded crown repair","vertical_calibration_pending":any(n not in views["assy"] for n in ("top","bottom"))})
-hairvol=binary_closing(hairvol,iterations=1)
+hairvol=binary_closing(hairvol,iterations=2)
 labels,n=label(hairvol);counts=np.bincount(labels.ravel());counts[0]=0
-hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.0001)))
+hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.001)))
 if not hairvol.any():raise ValueError("Empty independent hair")
 hair=surface("UnifiedHair",hairvol,axes)
+hair.data.validate(verbose=True)
+hair.data.update()
 for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
     mat=bpy.data.materials.new(obj.name+" Review");mat.diffuse_color=color;mat.use_nodes=True
     mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
@@ -134,12 +136,15 @@ for obj in (head,hair):
     bpy.ops.object.modifier_apply(modifier=mod.name)
 bpy.ops.export_scene.gltf(filepath=str(out/"geometry.glb"),export_format="GLB")
 save("geometry_checkpoint")
+head.data.validate(verbose=True)
+hair.data.validate(verbose=True)
 hair_review=regress([hair],views["hair"],propose,out/"hair_diff",limit=1000,seconds=240,threshold=.95)
 assy_review=evaluate([head,hair],views["assy"],out/"assy_diff")
-checkpoint("silhouette_review",{"hair":hair_review,"assy":assy_review,"head":evaluate([head],views["bald"],out/"head_diff")})
-checkpoint("texture_head",bake(head,list(views["bald"].values()),size=4096,unlit=True))
+head_review=evaluate([head],views["bald"],out/"head_diff")
+checkpoint("silhouette_review",{"hair":hair_review,"assy":assy_review,"head":head_review})
+checkpoint("texture_head",bake(head,list(views["bald"].values()),size=4096,unlit=False))
 save("texture_head_checkpoint")
-checkpoint("texture_hair",bake(hair,list(views["hair"].values()),size=2048,unlit=True))
+checkpoint("texture_hair",bake(hair,list(views["hair"].values()),size=4096,unlit=True))
 bpy.ops.object.select_all(action="DESELECT")
 head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
@@ -149,6 +154,6 @@ bpy.ops.export_scene.gltf(filepath=str(out/"hair_only.glb"),export_format="GLB",
 head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_hair.glb"),export_format="GLB",use_selection=True)
 save("head_hair")
-checkpoint("outputs",{"qualityVerified":False,"geometryOnly":False,"silhouetteGate":hair_review["silhouette_gate"] and all(r["iou"]>=.95 for r in assy_review.values())})
+checkpoint("outputs",{"qualityVerified":False,"geometryOnly":False,"silhouetteGate":hair_review["silhouette_gate"] and all(r["iou"]>=.95 for r in assy_review.values()) and all(r["iou"]>=.95 for r in head_review.values())})
 if not audit["stages"]["outputs"]["silhouetteGate"]:
     raise RuntimeError("Hair/Assy silhouette quality gate failed; review only")

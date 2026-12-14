@@ -118,6 +118,8 @@ def bake(obj, views, size=4096, unlit=False):
             # Front facial pixels must never wrap onto the rear half of the head.
             if not unlit and view.get("name") in ("front","front_left","front_right"):
                 weight[points[:,1]>np.median(coords[:,1])]=0
+                weight[points[:,2]<zlo+.24*(zhi-zlo)]=0
+                weight[smooth[:,2]<-.25]=0
             if not np.any(weight>1e-5): continue
             projection=np.asarray(view["projection"])
             rgb=view["rgb"]; mask=view["mask"]
@@ -152,7 +154,7 @@ def bake(obj, views, size=4096, unlit=False):
                 sums[i]+=np.clip(rgb[y[i],x[i],:3]/255+(0 if unlit else offsets.get(name,0))*(1-protected[i]),0,1)*weight[i]
                 weights[i]+=weight[i]
         underside=np.clip((-smooth[:,2]-.25)/.5,0,1)
-        neck=np.clip((zlo+.10*(zhi-zlo)-points[:,2])/max(.06*(zhi-zlo),1e-8),0,1)
+        neck=np.clip((zlo+.28*(zhi-zlo)-points[:,2])/max(.08*(zhi-zlo),1e-8),0,1)
         blend=np.zeros(len(points)) if unlit else np.maximum(underside,neck)
         local=np.zeros_like(sums); lw=np.zeros(len(points))
         for v,rgb,den in jaw_sources:
@@ -182,8 +184,7 @@ def bake(obj, views, size=4096, unlit=False):
         # Never copy arbitrary facial pixels across unrelated UV islands.
         skin=np.median(np.asarray([c for c in color_samples if c is not None]),axis=0)/255
         if unlit:
-            _,nearest=distance_transform_edt(valid==0,return_indices=True)
-            atlas[missing,:3]=atlas[nearest[0][missing],nearest[1][missing],:3]
+            atlas[missing,:3]=skin
         else:
             atlas[missing,:3]=skin
         atlas[missing,3]=1
