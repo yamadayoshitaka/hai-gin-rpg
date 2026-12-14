@@ -18,6 +18,9 @@ for mat in list(bpy.data.materials):
     bpy.ops.mesh.primitive_plane_add(size=2)
     proxy=bpy.context.object
     proxy.data.materials.append(mat)
+    # Isolate the bake plane from castle geometry and occlusion.
+    hidden=[o for o in scene.objects if o!=proxy and not o.hide_render]
+    for o in hidden: o.hide_render=True
     resolution=2048 if mat.name.endswith(("stone","wood","fabric","brocade")) else 1024
     # Use a common UV coordinate domain for the shared texture and proxy.
     for node in nodes:
@@ -58,6 +61,11 @@ for mat in list(bpy.data.materials):
                 emission.inputs["Color"].default_value=(value,value,value,1)
             links.new(emission.outputs[0],output.inputs["Surface"])
         try:
+            # Creating the emission node can change the active bake target.
+            for node in nodes: node.select=False
+            target.select=True
+            nodes.active=target
+            bpy.context.view_layer.update()
             bpy.ops.object.bake(type=kind,margin=16)
             if not img.has_data or tuple(img.size)!=(resolution,resolution):
                 raise RuntimeError(f"Bake image missing or invalid: {img.name}")
@@ -75,11 +83,13 @@ for mat in list(bpy.data.materials):
         rgb=pixels.reshape(-1,4)[:,:3]
         if not np.isfinite(rgb).all(): raise RuntimeError("Nonfinite bake: "+img.name)
         mean=float(rgb.mean())
+        print(f"BAKE {img.name}: mean={mean:.6f}, max={float(rgb.max()):.6f}",flush=True)
         if channel=="Base Color" and mean<.015: raise RuntimeError("Black base color bake: "+img.name)
         if channel=="Roughness" and mean<.15: raise RuntimeError("Excessively glossy bake: "+img.name)
         if channel=="Normal" and float(rgb[:,2].mean())<.5: raise RuntimeError("Invalid tangent normal bake: "+img.name)
         target.label=f"{channel} mean={mean:.4f}"
         baked.append((channel,target))
+    for o in hidden: o.hide_render=False
     bpy.data.objects.remove(proxy,do_unlink=True)
     for channel,target in baked:
         if channel=="Normal":
