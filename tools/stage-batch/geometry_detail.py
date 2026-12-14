@@ -1,4 +1,4 @@
-import bpy,sys,json,math
+import bpy,bmesh,sys,json,math
 from pathlib import Path
 p=Path(sys.argv[sys.argv.index("--")+1])
 bpy.ops.wm.open_mainfile(filepath=str(p))
@@ -9,9 +9,14 @@ for o in list(bpy.context.scene.objects):
     dims=list(o.dimensions)
     if min(dims)<=0:continue
     if not any(k in n for k in ("guard","baluster","handrail","atrium_rail","merlon")) and not o.data.shape_keys and len(o.data.polygons)>=4 and min(dims)>.12 and not n.startswith(("wall_","floor_slab","room_floor","wood_stair_step")):
-        m=o.modifiers.new("Detail edge bevel","BEVEL")
+        # Bake bevel directly in mesh space without scene-wide operator evaluation.
         soft=any(k in n for k in ("fabric","mattress","pillow","runner","carpet"))
-        m.width=min(.12 if soft else .065,min(dims)*(.24 if soft else .12));m.segments=3 if soft else 1;m.harden_normals=False;m.limit_method="ANGLE";m.angle_limit=.55
+        width=min(.12 if soft else .065,min(dims)*(.24 if soft else .12))
+        if o.data.users>1:o.data=o.data.copy()
+        bm=bmesh.new();bm.from_mesh(o.data)
+        edges=[e for e in bm.edges if e.is_manifold and e.calc_face_angle(0)>.55]
+        if edges:bmesh.ops.bevel(bm,geom=edges,offset=width,segments=3 if soft else 1,affect="EDGES",clamp_overlap=True)
+        bm.to_mesh(o.data);bm.free();o.data.update()
         # Avoid expensive weighted-normal bake on repeated architecture meshes.
     if any(k in n for k in ("leaf","trunk","rock","barrel","fabric","pillow","mattress","candle")):
         for face in o.data.polygons:face.use_smooth=True
