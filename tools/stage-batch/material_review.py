@@ -12,6 +12,8 @@ palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65
 palette.update({"paper":((.76,.66,.46,1),.88),"painting":((.35,.24,.16,1),.75),"charcoal":((.045,.035,.025,1),.9),"flame":((1,.38,.04,1),.4)})
 palette["map"]=((.72,.59,.36,1),.86)
 palette["royal_crest"]=((.07,.12,.32,1),.83)
+palette.update({"gilt":((.72,.43,.12,1),.29),"cut_limestone":((.49,.46,.40,1),.76),"slate":((.16,.19,.22,1),.72),"polished_oak":((.28,.14,.065,1),.42),"velvet":((.28,.025,.045,1),.92)})
+
 def delivery_size(key):
     if key in ("stone","floor","roof","plaster","ceiling_plaster","room_tile","painting","map","royal_crest") or key.startswith("carpet_"):return 2048
     if key in ("wax","flame","flower_red","flower_gold","paper","charcoal"):return 512
@@ -55,6 +57,19 @@ def texture(key,color):
         grain+=.025*np.sin(x*317+y*193+np.sin(y*71))
         grain+=.045*np.sin(math.tau*(x*3+y*2))*np.cos(math.tau*(x*2-y*5))
         grain-=.065*np.exp(-np.abs(np.sin(math.tau*(x*13+y*7)+.4*np.sin(math.tau*y*11)))*32)*(edge>.06)
+    elif key in ("cut_limestone","slate"):
+        grain*=.45
+        grain+=.045*np.sin(math.tau*(x*7+y*3))+.025*np.cos(math.tau*(x*71-y*53))
+        grain-=.07*np.exp(-np.abs(np.sin(math.tau*(x*11+y*4)))*28)
+    elif key=="polished_oak":
+        grain*=.5
+        grain+=.09*np.sin(math.tau*(x*19+.15*np.sin(y*math.tau*3)))
+    elif key=="velvet":
+        grain*=.35
+        grain+=.045*np.sin(math.tau*x*96)*np.cos(math.tau*y*96)
+    elif key=="gilt":
+        grain*=.18
+        grain+=.018*np.sin(math.tau*(x*73+y*5))
     elif key=="marble":
         grain*=.32
         vein=np.abs(np.sin(x*9+y*7+1.4*np.sin(y*11)+.45*np.sin(x*31+y*17)))
@@ -176,6 +191,11 @@ for o in bpy.context.scene.objects:
         elif "stone_room_floor" in name:key="room_tile"
         elif "wood_room_door" in name:key="door_oak"
         elif "ceiling" in name:key="ceiling_plaster"
+        if any(t in name for t in ("gilt","crest_petal","crest_boss","throne_arm_finial","throne_upholstery_stud")):key="gilt"
+        elif name.startswith("stone_") and any(t in name for t in ("carved","capital","cornice","panel_border","fluting")):key="cut_limestone"
+        elif name.startswith("roof_"):key="slate"
+        elif name.startswith("wood_") and any(t in name for t in ("throne","desk","royal","bookcase")):key="polished_oak"
+        elif name.startswith("fabric_throne"):key="velvet"
         color,rough=palette[key]
         mat=bpy.data.materials.get("review_"+key)
         if mat is None:
@@ -184,7 +204,7 @@ for o in bpy.context.scene.objects:
             bs=n.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=rough
             if key=="flame":
                 bs.inputs["Emission Color"].default_value=(1,.25,.015,1);bs.inputs["Emission Strength"].default_value=2
-            bs.inputs["Metallic"].default_value=.75 if key in ("metal","copper","iron") else 0
+            bs.inputs["Metallic"].default_value=.75 if key in ("metal","copper","iron","gilt") else 0
             noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=35
             bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.025
             links.new(noise.outputs["Fac"],bump.inputs["Height"])
@@ -272,7 +292,7 @@ for o in bpy.context.scene.objects:
     else:shared[key]=m
 (out/"prop-sharing.json").write_text(json.dumps({"unique_meshes":len(shared),"prop_instances":sum(o.type=="MESH" and o.data in shared.values() for o in bpy.context.scene.objects)}))
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"material-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=88)
+bpy.ops.export_scene.gltf(filepath=str((out/"material-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="AUTO")
 # Export full state GLBs for the castle; other assets use shared runtime texture variants to limit deployment size.
 if src.name.startswith("castle_design"):
     originals=[]
