@@ -181,11 +181,15 @@ for y in (7,13,19,25):
         a=math.pi*i/24;b=math.pi*(i+1)/24
         beam("stone_grand_arch",(24+11.5*math.cos(a),y,6+3.6*math.sin(a)),(24+11.5*math.cos(b),y,6+3.6*math.sin(b)),.42,g)
 for y in (10,19):
-    beam("metal_chandelier_chain",(24,y,10),(24,y,7),.08,g)
+    fixture=bpy.data.objects.new("chandelier_fixture",None);bpy.context.collection.objects.link(fixture);fixture.parent=g;fixture["damage_group"]=fixture.name
+    beam("metal_chandelier_chain",(24,y,10),(24,y,7),.08,fixture)
     for i in range(12):
         a=i*math.tau/12;b=(i+1)*math.tau/12
-        beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,g)
-        cylinder("wax_candle",(24+1.5*math.cos(a),y+1.5*math.sin(a),7.25),.065,.4,g,12)
+        beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,fixture)
+        cylinder("wax_candle",(24+1.5*math.cos(a),y+1.5*math.sin(a),7.25),.065,.4,fixture,12)
+    lamp=bpy.data.lights.new("chandelier_light","POINT");lamp.energy=160;lamp.color=(1,.82,.58);lamp.shadow_soft_size=.8
+    light=bpy.data.objects.new("chandelier_light",lamp);bpy.context.collection.objects.link(light);light.parent=fixture;light.location=(24,y,6.7)
+    for part in fixture.children:part["fixture_group"]=fixture.name;part["damage_group"]=fixture.name
 for x in (14,34):
     cube("fabric_royal_banner",(x,28.8,5.8),(1.8,.06,4),g)
     beam("metal_banner_rod",(x-1.1,28.8,7.9),(x+1.1,28.8,7.9),.1,g)
@@ -193,6 +197,7 @@ for x in (22,26):
     for y in (26,28.5):cylinder("wood_canopy_post",(x,y,2.1),.12,4.2,g)
 cube("fabric_throne_canopy",(24,27.25,4.2),(4.4,3,.15),g)
 for ob in hall_initial+[o for o in bpy.context.scene.objects if o not in hall_before]:
+    if ob.name.startswith("chandelier_fixture"):continue
     if any(k in ob.name for k in ("throne","canopy","carpet","dais")):
         ob.location.z+=hall_z
     else:
@@ -782,6 +787,19 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
         ob.data.materials.append(mat)
         ob["surface_family"]=family
         ob["surface_requires_bake"]=True
+# Shared bounded edge refinement for close-view architectural and furniture assets.
+# Keep walkable and moving collision geometry unchanged.
+for ob in list(bpy.context.scene.objects):
+    if ob.type!="MESH" or ob.get("interactive_door") or ob.get("lift_safety_gate"):continue
+    if not ob.name.startswith(("wood_table_top","wood_table_leg","wood_bookcase_side","wood_bookcase_cornice","wood_throne","stone_facade_capital","stone_facade_base","stone_column_base","stone_column_capital","stone_fireplace_mantel","metal_chest_strap")):continue
+    if len(ob.data.vertices)>128:continue
+    mod=ob.modifiers.new("close_view_edge_refinement","BEVEL")
+    mod.width=.018 if ob.name.startswith("wood_") else .025
+    mod.segments=2
+    mod.limit_method="ANGLE"
+    mod.angle_limit=.6
+    mod.use_clamp_overlap=True
+    ob["edge_refinement"]=True
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
