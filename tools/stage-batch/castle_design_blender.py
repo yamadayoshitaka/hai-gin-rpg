@@ -78,6 +78,11 @@ for tx in (23.45,24.55):
     for ty in (26.55,27.45):
         cube("wood_throne_leg",(tx,ty,.6375),(.18,.18,.275),g)
 cube("wood_throne_back",(24,27.5,1.85),(1.4,.25,2),g)
+cube("fabric_throne_seat_pad",(24,27,1.16),(1.18,1.02,.10),g)
+cube("fabric_throne_back_pad",(24,27.34,1.92),(1.12,.10,1.55),g)
+for tx in (23.4,24.6):
+    cube("metal_throne_back_trim",(tx,27.32,1.85),(.065,.07,1.9),g)
+cube("metal_throne_crown_trim",(24,27.5,2.88),(1.4,.27,.08),g)
 for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 # Castle-specific exterior and hall assemblies.
 def cylinder(name,c,r,depth,g,vertices=24):
@@ -489,6 +494,11 @@ for xx in (8,16,32,40):
     cube("grass_garden_bed",(xx,-4,.62),(2.7,1.7,.12),groups[0])
     cylinder("stone_statue_plinth",(xx,-7,.45),.65,.9,groups[0])
     cylinder("stone_statue_body",(xx,-7,1.6),.32,1.4,groups[0])
+    cylinder("stone_statue_plinth_trim",(xx,-7,.91),.72,.12,groups[0])
+    cylinder("stone_statue_robe_base",(xx,-7,1.02),.43,.24,groups[0])
+    for dx in (-.34,.34):
+        beam("stone_statue_arm",(xx+dx,-7,2.04),(xx+dx*.72,-7.12,1.42),.13,groups[0])
+    cylinder("stone_statue_collar",(xx,-7,2.27),.23,.12,groups[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.26,location=(xx,-7,2.55))
     ob=bpy.context.object;ob.name="stone_statue_head";ob.parent=groups[0]
 cube("stone_garden_walk",(24,-5,-.12),(6,10,.24),groups[0])
