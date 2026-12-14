@@ -9,7 +9,7 @@ from regression import evaluate
 from output import export
 
 def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
-             registered, assy_views, allowed_pairs, audit, out, radius, max_shift):
+             registered, assy_views, allowed_pairs, audit, out, radius, max_shift, speech_cues=None):
     out=Path(out)
     out.mkdir(parents=True,exist_ok=True)
     audit["releaseApproved"]=False
@@ -67,6 +67,9 @@ def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
         from animated_hair_audit import inspect as inspect_animation
         audit["animated_collision"]=inspect_animation(objects["head"],[objects[n] for n in hair_specs],out)
         audit["motion_gate"]=audit["motion_gate"] and audit["animated_collision"]["sampled_pass"]
+        if speech_cues:
+            from motion import speech_clip
+            audit["speech_clip"]=speech_clip(objects,speech_cues,bpy.context.scene.render.fps/bpy.context.scene.render.fps_base)
         audit["speech_sync_verified"]=False
         audit["stage"]="final_reference_comparison"
         scores=evaluate(list(objects.values()),assy_views,out/"difference")
