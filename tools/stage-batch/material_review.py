@@ -87,6 +87,19 @@ def texture(key,color):
         grain+=.06*np.cos(y*math.tau)
         grain+=.025*np.sin(math.tau*x*31)*np.cos(math.tau*y*2)
     else: grain+=.025*np.sin(y*400)
+    # Periodic multiscale surface detail, avoiding visible tile-edge discontinuities.
+    weather=np.sin(math.tau*(3*x+2*y))*np.cos(math.tau*(5*y-x))
+    micro=np.sin(math.tau*(113*x+71*y))*np.cos(math.tau*(97*y-43*x))
+    if key=="stone":
+        grain+=.035*weather+.018*micro
+        pits=np.maximum(0,np.sin(math.tau*(47*x+19*y))*np.cos(math.tau*(53*y-11*x))-.86)
+        grain-=.22*pits
+    elif key in ("wood","floor","door_oak"):
+        grain+=.025*weather+.022*np.sin(math.tau*(83*x+.4*np.sin(math.tau*3*y)))
+    elif key in ("iron","metal","copper"):
+        grain+=.018*micro+.025*weather
+    elif key in ("linen","fabric","banner","royal_crest") or key.startswith("carpet_"):
+        grain+=.025*np.sin(math.tau*96*x)*np.cos(math.tau*96*y)
     rgba=np.ones((size,size,4),dtype=np.float32)
     rgba[:,:,:3]=np.clip(np.array(color[:3])[None,None,:]*(1+grain[:,:,None]*2),0,1)
     if key in ("iron","metal","copper"):
@@ -182,8 +195,9 @@ for o in bpy.context.scene.objects:
             w,h=tex.image.size
             pixels=np.empty(w*h*4,dtype=np.float32);tex.image.pixels.foreach_get(pixels)
             lum=pixels.reshape(h,w,4)[:,:,:3].mean(axis=2)
-            gx=(np.roll(lum,-1,axis=1)-np.roll(lum,1,axis=1))*1.4
-            gy=(np.roll(lum,-1,axis=0)-np.roll(lum,1,axis=0))*1.4
+            relief={"stone":3.2,"room_tile":2.8,"wood":2.1,"floor":2.0,"linen":1.3,"fabric":1.3,"marble":.7,"ceramic":.5}.get(key,1.4)
+            gx=(np.roll(lum,-1,axis=1)-np.roll(lum,1,axis=1))*relief
+            gy=(np.roll(lum,-1,axis=0)-np.roll(lum,1,axis=0))*relief
             length=np.sqrt(1+gx*gx+gy*gy)
             rgba=np.ones((h,w,4),dtype=np.float32)
             rgba[:,:,0]=.5-.5*gx/length;rgba[:,:,1]=.5-.5*gy/length;rgba[:,:,2]=.5+.5/length
