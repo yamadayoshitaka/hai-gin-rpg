@@ -229,6 +229,9 @@ def shelf(x,y,z,g):
     for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
     cube("wood_bookcase_back",(x,y+.245,z+1.2),(1.3,.06,2.4),g)
     cube("wood_bookcase_cornice",(x,y,z+2.35),(1.42,.58,.10),g)
+    for dx in (-.65,.65):
+        cube("wood_bookcase_pilaster",(x+dx,y-.27,z+1.2),(.075,.045,2.18),g)
+        for zz in (.12,2.26):cube("wood_bookcase_pilaster_cap",(x+dx,y-.27,z+zz),(.12,.07,.09),g)
     for k in range(5):
         cube("wood_bookcase_shelf",(x,y,z+.2+k*.5),(1.3,.55,.09),g)
         for j in range(6):
@@ -242,6 +245,13 @@ def hearth(x,y,z,g):
     for dx in (-.85,.85):cube("stone_fireplace_pier",(x+dx,y,z+.85),(.4,.75,1.7),g)
     cube("stone_fireplace_mantel",(x,y,z+1.8),(2.2,.95,.22),g)
     cube("stone_fireplace_back",(x,y+.32,z+.85),(1.6,.18,1.7),g)
+    for dx in (-.85,.85):
+        for zz in (.15,1.48):cube("stone_fireplace_pier_molding",(x+dx,y,z+zz),(.46,.79,.12),g)
+    for k in range(9):
+        a=k*math.pi/8
+        arch=cube("stone_fireplace_arch",(x+.68*math.cos(a),y-.32,z+.88+.68*math.sin(a)),(.22,.12,.25),g)
+        arch.rotation_euler.y=-a
+    cube("metal_fireplace_grate",(x,y,z+.14),(1.05,.48,.08),g)
 for f in s["floors"]:
     z=f["z"];g0=groups[z]
     for room in f["rooms"]:
@@ -673,6 +683,12 @@ for xx in (27,35):
         cylinder("wood_tree_trunk",(xx,yy,1.1),.12,1.5,gg)
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.8,location=(xx,yy,2))
         ob=bpy.context.object;ob.name="foliage_courtyard_tree";ob.parent=gg
+        ob.scale=(.78,.78,1.2)
+        for k in range(5):
+            a=k*math.tau/5
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.42,location=(xx+.42*math.cos(a),yy+.42*math.sin(a),2+.12*(k%2)))
+            crown=bpy.context.object;crown.name="foliage_courtyard_crown";crown.parent=gg
+            for poly in crown.data.polygons:poly.use_smooth=True
 for z in groups:
     if z<=0:continue
     for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
