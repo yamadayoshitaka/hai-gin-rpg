@@ -19,7 +19,9 @@ def run(head, components, cells, root, front):
     report['hair_measurement']={'records':len(measurement['records']),'semantic_registration_verified':False}
     from hair_preview import preview_hair
     try:
-        report["hair"]=preview_hair(head,cells,root)
+        from hair_registered_fit import register
+        refs=register(cells,root,front)
+        report["hair"]=preview_hair(head,cells,root,refs)
     except ValueError as e:
         report["hair"]={"status":"blocked","reason":str(e)}
     # Source expression displacement in the frontal plane, normalized by stable nose/eye anchors.
