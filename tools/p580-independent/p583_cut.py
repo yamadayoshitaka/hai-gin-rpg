@@ -52,10 +52,10 @@ for g,vs in views.items():
         scale=(y1-y0)/.24
         p,d=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
         p[0]*=w/rw;p[1]*=h/rh
-        if g=="hair" and n in angles:
+        if g=="hair" and (n in angles or n in views["assy"]):
             candidates=sorted((angles[k],k) for k in views["assy"] if k in angles)
             if not candidates: raise ValueError("No horizontal Assy references")
-            a=angles[n]
+            a=angles.get(n,0)
             if n in views["assy"]:
                 pair=[(n,1.)]
             else:
@@ -74,7 +74,7 @@ for g,vs in views.items():
             # Match crown and horizontal extent to the assembled image, not an arbitrary world height.
             ap,_=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
             ap[0]*=aw/rw;ap[1]*=ah/rh
-            ratio=(hx1-hx0)/max(1,ax1-ax0)
+            ratio=math.sqrt((hx1-hx0)/max(1,ax1-ax0)*(hy1-hy0)/max(1,ay1-ay0))
             p=ap.copy()*ratio
             p[0,3]=hx0+(ap[0,3]-ax0)*ratio
             p[1,3]=hy0+(ap[1,3]-ay0)*ratio
@@ -105,12 +105,16 @@ head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 checkpoint("head",{"vertices":len(head.data.vertices)})
 # Hair-only silhouettes are preferred; Assy is used to bound the external volume.
-hairvol,_=volume(views["hair"],.75,True)
-outer,_=volume(views["assy"],.875,True)
+hairvol,_=volume(views["hair"],.75,False)
+outer,_=volume(views["assy"],.875,False)
 from scipy.ndimage import binary_erosion
-hairvol &= outer & ~binary_erosion(headvol,iterations=2)
+hairvol &= outer & ~headvol
+# Recover only supported crown gaps near existing hair, not an unrestricted shell.
+from scipy.ndimage import binary_dilation
+crown=np.broadcast_to((axes[2]>.045)[None,None,:],headvol.shape)
+hairvol |= outer & ~headvol & crown & binary_dilation(hairvol,iterations=4) & binary_dilation(headvol,iterations=5)
 from scipy.ndimage import label,binary_closing
-checkpoint("hair_carving",{"method":"assy calibrated hair votes with head exclusion","assy_fill":False,"vertical_calibration_pending":True})
+checkpoint("hair_carving",{"method":"assy calibrated hair votes with head exclusion","assy_fill":"bounded crown repair","vertical_calibration_pending":any(n not in views["assy"] for n in ("top","bottom"))})
 hairvol=binary_closing(hairvol,iterations=1)
 labels,n=label(hairvol);counts=np.bincount(labels.ravel());counts[0]=0
 hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.0001)))
@@ -130,8 +134,10 @@ for obj in (head,hair):
     bpy.ops.object.modifier_apply(modifier=mod.name)
 bpy.ops.export_scene.gltf(filepath=str(out/"geometry.glb"),export_format="GLB")
 save("geometry_checkpoint")
-checkpoint("silhouette_review",{"hair":evaluate([hair],{n:v for n,v in views["hair"].items() if n in angles},out/"hair_diff"),"head":evaluate([head],views["bald"],out/"head_diff")})
-checkpoint("texture_head",bake(head,list(views["bald"].values()),size=2048,unlit=True))
+hair_review=regress([hair],views["hair"],propose,out/"hair_diff",limit=1000,seconds=240,threshold=.95)
+assy_review=evaluate([head,hair],views["assy"],out/"assy_diff")
+checkpoint("silhouette_review",{"hair":hair_review,"assy":assy_review,"head":evaluate([head],views["bald"],out/"head_diff")})
+checkpoint("texture_head",bake(head,list(views["bald"].values()),size=4096,unlit=True))
 save("texture_head_checkpoint")
 checkpoint("texture_hair",bake(hair,list(views["hair"].values()),size=2048,unlit=True))
 bpy.ops.object.select_all(action="DESELECT")
@@ -143,4 +149,6 @@ bpy.ops.export_scene.gltf(filepath=str(out/"hair_only.glb"),export_format="GLB",
 head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_hair.glb"),export_format="GLB",use_selection=True)
 save("head_hair")
-checkpoint("outputs",{"qualityVerified":False,"geometryOnly":False})
+checkpoint("outputs",{"qualityVerified":False,"geometryOnly":False,"silhouetteGate":hair_review["silhouette_gate"] and all(r["iou"]>=.95 for r in assy_review.values())})
+if not audit["stages"]["outputs"]["silhouetteGate"]:
+    raise RuntimeError("Hair/Assy silhouette quality gate failed; review only")
