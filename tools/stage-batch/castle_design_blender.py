@@ -40,7 +40,7 @@ for f in s["floors"]:
         spans=[(a,b)]
         if z==0:
             limit=D if axis=="y" else W
-            for lo,hi in ((.5,2.25),(limit-2.25,limit-.5)):
+            for lo,hi in ((.25,2.65),(limit-2.65,limit-.25)):
                 spans=[p for u,v in spans for p in ((u,min(v,lo)),(max(u,hi),v)) if p[1]-p[0]>.001]
         for u,v in spans:
             c=(fixed,(u+v)/2,z+h/2) if axis=="y" else ((u+v)/2,fixed,z+h/2)
@@ -48,7 +48,7 @@ for f in s["floors"]:
             cube(name,c,d,g)
         if z==0:
             limit=D if axis=="y" else W
-            for lo,hi in ((.5,2.25),(limit-2.25,limit-.5)):
+            for lo,hi in ((.25,2.65),(limit-2.65,limit-.25)):
                 u,v=max(a,lo),min(b,hi)
                 if v>u and h>2.5:
                     c=(fixed,(u+v)/2,z+(h+2.5)/2) if axis=="y" else ((u+v)/2,fixed,z+(h+2.5)/2)
@@ -149,13 +149,13 @@ for x in (0,W):
             inward=math.atan2(D/2-y,W/2-x)
             delta=abs(math.atan2(math.sin(a-inward),math.cos(a-inward)))
             for base,height in [(f["z"],4 if f["z"]==roof_z else f["height"]) for f in s["floors"] if f["z"]>=0]:
-                opening=delta<(.65 if base==0 else .36) and base<roof_z
+                opening=delta<(.85 if base==0 else .36) and base<roof_z
                 low=base+(2.5 if opening else 0)
                 top=base+height
                 o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
                 o.rotation_euler.z=a+math.pi/2
         for base in [f["z"] for f in s["floors"] if f["z"]>=0]:
-            cylinder("stone_tower_floor",(x,y,base-.15),3.0,.3,groups[base])
+            cylinder("stone_tower_floor",(x,y,base-.15),3.35,.3,groups[base])
         cylinder("stone_tower_crown",(x,y,roof_z+3.8),3.6,.6,roof)
         bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,roof_z+8))
         spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
@@ -448,12 +448,12 @@ def mount_lantern(wall,yy,z,gg):
         bs=mat.node_tree.nodes.get("Principled BSDF")
         bs.inputs["Base Color"].default_value=(.85,.48,.16,1)
         bs.inputs["Emission Color"].default_value=(1,.48,.12,1)
-        bs.inputs["Emission Strength"].default_value=.35
+        bs.inputs["Emission Strength"].default_value=1.2
     glass.data.materials.append(mat)
     for dz in (-.31,.31):
         cube("metal_lantern_trim",(xx,yy,z+2.2+dz),(.39,.39,.055),gg)
     cube("metal_lantern_finial",(xx,yy,z+2.57),(.09,.09,.12),gg)
-    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=24;lamp.color=(1,.72,.44);lamp.shadow_soft_size=.38
+    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=85;lamp.color=(1,.82,.62);lamp.shadow_soft_size=.55
     ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
     ob["fixture_group"]=fixture.name
     for part in fixture.children:
@@ -695,7 +695,7 @@ for f in s["floors"]:
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
-    "stone":((.24,.23,.21,1),(.65,.62,.55,1),.86,0,18,.045),
+    "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
     "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
     "brocade":((.22,.10,.025,1),(.72,.48,.15,1),.62,.15,75,.009),
