@@ -11,6 +11,7 @@ def cube(name,c,d,g):
     o=bpy.context.object;o.name=name;o.dimensions=d;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.parent=g
     return o
 W,D=s["footprint"];groups={}
+roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g
     holes=f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
@@ -19,7 +20,7 @@ for f in s["floors"]:
         for c,e in zip(ys,ys[1:]):
             if any(x<(a+b)/2<x+w and y<(c+e)/2<y+d for x,y,w,d in holes):continue
             cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
-    if z==14:continue
+    if z==roof_z:continue
     for xx in range(3,int(W)-2,6):
         if abs(xx-W/2)<4:continue
         cube("stone_facade_buttress",(xx,.02,z+h/2),(.65,.85,h),g)
@@ -58,7 +59,8 @@ for t in s["stairs"]:
     cube("stone_stair_departure_landing",(x+w/2,y+.75,z-.1),(3,1.5,.2),groups[z])
     for xx in (x+w/2-1.45,x+w/2+1.45):
         for i in range(0,n,3):cube("stone_baluster",(xx,y+1.5+(i+.5)*run/n,z+(i+1)*rise/n+.45),(.14,.14,.9),groups[z])
-g=groups[0]
+g=groups[hall_z]
+hall_before=set(bpy.context.scene.objects)
 for x in (12.5,35.5):
     for y in (7,13,19,25):cube("stone_grand_column",(x,y,5),(.9,.9,10),g)
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
@@ -78,34 +80,36 @@ def beam(name,a,b,width,g):
     a,b=Vector(a),Vector(b);v=b-a
     o=cube(name,(a+b)/2,(width,width,v.length),g)
     o.rotation_mode="QUATERNION";o.rotation_quaternion=v.to_track_quat("Z","Y");return o
-roof=groups[14]
+hall_initial=[o for o in bpy.context.scene.objects if o not in hall_before]
+roof=groups[roof_z]
 for x in (0,W):
     for y in (0,D):
         for k in range(32):
             a=k*math.tau/32;bb=(k+1)*math.tau/32
             inward=math.atan2(D/2-y,W/2-x)
             delta=abs(math.atan2(math.sin(a-inward),math.cos(a-inward)))
-            for base,height in ((0,5),(5,5),(10,4),(14,4)):
-                opening=delta<.36 and base<14
+            for base,height in [(f["z"],4 if f["z"]==roof_z else f["height"]) for f in s["floors"] if f["z"]>=0]:
+                opening=delta<.36 and base<roof_z
                 low=base+(2.5 if opening else 0)
                 top=base+height
                 o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
                 o.rotation_euler.z=a+math.pi/2
-        for base in (0,5,10,14):
+        for base in [f["z"] for f in s["floors"] if f["z"]>=0]:
             cylinder("stone_tower_floor",(x,y,base-.15),3.0,.3,groups[base])
-        cylinder("stone_tower_crown",(x,y,17.8),3.6,.6,roof)
-        bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,22))
+        cylinder("stone_tower_crown",(x,y,roof_z+3.8),3.6,.6,roof)
+        bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,roof_z+8))
         spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
-        cylinder("metal_spire_finial",(x,y,25.4),.09,1.2,roof)
-        for zz in (4.8,9.8,14):
+        cylinder("metal_spire_finial",(x,y,roof_z+11.4),.09,1.2,roof)
+        for zz in [f["z"] for f in s["floors"] if f["z"]>0]:
             for k in range(32):
                 a=k*math.tau/32;bb=(k+1)*math.tau/32
                 beam("stone_tower_cornice",(x+3.38*math.cos(a),y+3.38*math.sin(a),zz),(x+3.38*math.cos(bb),y+3.38*math.sin(bb),zz),.25,roof)
         for i in range(12):
             a=i*math.tau/12
-            cube("stone_tower_merlon",(x+3.15*math.cos(a),y+3.15*math.sin(a),18.5),(.8,.8,1.2),roof)
+            cube("stone_tower_merlon",(x+3.15*math.cos(a),y+3.15*math.sin(a),roof_z+4.5),(.8,.8,1.2),roof)
 # Roof edge uses metal guards only; tower crowns retain masonry merlons.
 # Grand hall arches and column capitals.
+hall_before=set(bpy.context.scene.objects)
 for y in (7,13,19,25):
     for x in (12.5,35.5):
         cylinder("stone_column_capital",(x,y,8.7),.75,.45,g)
@@ -125,6 +129,9 @@ for x in (14,34):
 for x in (22,26):
     for y in (26,28.5):cylinder("wood_canopy_post",(x,y,2.1),.12,4.2,g)
 cube("fabric_throne_canopy",(24,27.25,4.2),(4.4,3,.15),g)
+for ob in hall_initial+[o for o in bpy.context.scene.objects if o not in hall_before]:
+    ob.location.z=hall_z+ob.location.z*.5
+    ob.scale.z*=.5
 # Handrails follow each stair flight.
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["from"];rise=t["to"]-z
@@ -184,14 +191,6 @@ for f in s["floors"]:
                     cx=x+w/2-4.5+j*1.3;cy=y+d/2+side*2
                     cube("wood_council_chair",(cx,cy,z+.45),(.65,.65,.15),g0)
                     cube("wood_chair_back",(cx,cy+side*.3,z+.9),(.65,.12,.9),g0)
-# Guard the atrium perimeter without blocking access corridors.
-for x in (12,36):
-    beam("stone_atrium_rail",(x,4,6),(x,29,6),.18,groups[5])
-    for y in range(4,30):cube("stone_atrium_baluster",(x,y,5.5),(.14,.14,1),groups[5])
-for y in (4,29):
-    beam("stone_atrium_rail",(12,y,6),(36,y,6),.18,groups[5])
-    for x in range(12,37):cube("stone_atrium_baluster",(x,y,5.5),(.14,.14,1),groups[5])
-
 # Protect every stair opening, leaving only the arrival landing open.
 for t in s["stairs"]:
     x,y,w,d=t["rect"];z=t["to"];gg=groups[z]
@@ -208,7 +207,7 @@ for t in s["stairs"]:
 
 # Decorative floor borders and entrance gate.
 for xx in (20.8,27.2):
-    cube("stone_hall_floor_border",(xx,16,.035),(.22,23,.035),groups[0])
+    cube("stone_hall_floor_border",(xx,16,hall_z+.035),(.22,23,.035),groups[hall_z])
 for side in (-1,1):
     for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
@@ -244,7 +243,7 @@ for f in s["floors"]:
             mount_lantern(x+w-.1,yy,z,groups[z])
 # Mount hall fixtures on the actual inner-facing surface of the right columns.
 for yy in (7,13,19,25):
-    mount_lantern(35.5-.45,yy,0,groups[0])
+    mount_lantern(35.5-.45,yy,hall_z,groups[hall_z])
 # Continuous roof perimeter guards, independently destructible bays.
 for a,b in [((3.8,.5),(W-3.8,.5)),((W-.5,3.8),(W-.5,D-3.8)),((W-3.8,D-.5),(3.8,D-.5)),((.5,D-3.8),(.5,3.8))]:
     length=math.dist(a,b);n=math.ceil(length/1.2)
@@ -252,16 +251,16 @@ for a,b in [((3.8,.5),(W-3.8,.5)),((W-.5,3.8),(W-.5,D-3.8)),((W-3.8,D-.5),(3.8,D
         u=i/n;v=(i+1)/n
         ax,ay=[a[k]+(b[k]-a[k])*u for k in range(2)]
         bx,by=[a[k]+(b[k]-a[k])*v for k in range(2)]
-        ob=beam("metal_roof_guard",(ax,ay,15.1),(bx,by,15.1),.12,roof)
+        ob=beam("metal_roof_guard",(ax,ay,roof_z+1.1),(bx,by,roof_z+1.1),.12,roof)
         ob["guard_section"]=ob.name
         for j in range(4):
             t=(j+.5)/4
-            post=cube("metal_roof_guard_post",(ax+(bx-ax)*t,ay+(by-ay)*t,14.55),(.09,.09,1.1),roof)
+            post=cube("metal_roof_guard_post",(ax+(bx-ax)*t,ay+(by-ay)*t,roof_z+.55),(.09,.09,1.1),roof)
             post["guard_section"]=ob.name
 # Additional authored details: door lintels, window surrounds and seating legs.
 for f in s["floors"]:
     z=f["z"]
-    if z==14:continue
+    if z==roof_z:continue
     for room in f["rooms"]:
         if room["id"]=="grand_hall":continue
         x,y,w,d=room["rect"]
@@ -297,11 +296,11 @@ for rail in list(bpy.context.scene.objects):
     bpy.data.objects.remove(rail,do_unlink=True)
 # Add stone plinths and decorative bands outside circulation zones.
 for x in (.25,W-.25):
-    for z in (5,10,14):
-        cube("stone_facade_stringcourse",(x,D/2,z),(.75,D,.22),groups[0])
+    for z in [f["z"] for f in s["floors"] if f["z"]>0]:
+        cube("stone_facade_stringcourse",(x,D/2,z),(.75,D,.22),groups[z])
 for y in (7,13,19,25):
     for x in (12.5,35.5):
-        cylinder("stone_column_plinth",(x,y,.12),.82,.24,groups[0],16)
+        cylinder("stone_column_plinth",(x,y,hall_z+.12),.82,.24,groups[hall_z],16)
 # Associate guard rails and posts into local destruction bays.
 for ob in list(bpy.context.scene.objects):
     if ob.type=="MESH" and any(k in ob.name for k in ("stone_baluster","stone_atrium_baluster","stone_opening_baluster")):
