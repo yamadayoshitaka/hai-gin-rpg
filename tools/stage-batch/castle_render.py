@@ -34,7 +34,8 @@ for name,d in views.items():
     scene.render.filepath=str((out/(name+".jpg")).resolve())
     bpy.ops.render.render(write_still=True)
     rows.append({"name":name,"render":name+".jpg","reference_status":"not_aligned"})
-for index,level in enumerate((0,5,10,14)):
+levels=sorted((int(o.name.split("_")[-1]),float(o.get("floor_elevation",0))) for o in scene.objects if o.type=="EMPTY" and o.name.startswith("floor_") and o.name.split("_")[-1].isdigit())
+for index,level in levels:
     for o in meshes:
         parent=o.parent
         while parent and not parent.name.startswith("floor_"):parent=parent.parent
