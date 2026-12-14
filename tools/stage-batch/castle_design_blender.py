@@ -558,6 +558,19 @@ def sculpt_ellipsoid(name,loc,scale,g,group):
     o=bpy.context.object;o.name=name;o.parent=g;o.scale=scale;o["damage_group"]=group
     for p in o.data.polygons:p.use_smooth=True
     return o
+def curved_petal(name,x,y,z,a,g,group):
+    verts=[]
+    for t in (0,.25,.5,.75,1):
+        width=.039*math.sin(math.pi*t)+.003
+        for u in (-1,0,1):
+            radial=.025+.105*t
+            verts.append((radial*math.cos(a)-u*width*math.sin(a),radial*math.sin(a)+u*width*math.cos(a),.035*t*t+.012*u*u))
+    faces=[(j*3+k,j*3+k+1,(j+1)*3+k+1,(j+1)*3+k) for j in range(4) for k in range(2)]
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob);ob.parent=g;ob.location=(x,y,z);ob["damage_group"]=group
+    for p in mesh.polygons:p.use_smooth=True
+    mod=ob.modifiers.new("Petal thickness","SOLIDIFY");mod.thickness=.003
+    return ob
 def lion_statue(x,y,g):
     group=f"lion_{x}_{y}"
     cylinder("stone_lion_plinth",(x,y,.35),.78,.7,g)
@@ -577,6 +590,10 @@ def lion_statue(x,y,g):
         sculpt_ellipsoid("stone_lion_cheek",(x+side*.12,y-.81,1.87),(.13,.12,.10),g,group)
         for j in range(3):
             sculpt_ellipsoid("stone_lion_toe",(x+side*.22+(j-1)*.075,y-.70,.78),(.048,.09,.055),g,group)
+    for side in (-1,1):
+        sculpt_ellipsoid("stone_lion_lower_jaw",(x+side*.08,y-.80,1.78),(.12,.14,.075),g,group)
+        for j in range(5):
+            sculpt_ellipsoid("stone_lion_mane_ridge",(x+side*(.31+.025*j),y-.25+.035*j,2.13-.12*j),(.09,.15,.16),g,group)
     for j in range(5):
         a=j*.42
         sculpt_ellipsoid("stone_lion_tail",(x+.28+.20*math.sin(a),y+.60-.12*j,1.03-.045*j),(.075,.11,.075),g,group)
@@ -701,7 +718,7 @@ for xx in (18.5,29.5):
             cylinder("foliage_flower_stem",(x,y,.4),.018,.35,gg,8)["damage_group"]=group
             for j in range(7):
                 a=j*math.tau/7
-                sculpt_ellipsoid(("flower_red" if i%2 else "flower_gold")+"_petal",(x+.075*math.cos(a),y+.075*math.sin(a),.6),(.055,.055,.025),gg,group)
+                curved_petal(("flower_red" if i%2 else "flower_gold")+"_petal",x,y,.6,a,gg,group)
             sculpt_ellipsoid("flower_gold_center",(x,y,.62),(.045,.045,.025),gg,group)
             for side in (-1,1):
                 leaf=sculpt_ellipsoid("foliage_flower_leaf",(x+side*.065,y,.42+side*.035),(.095,.033,.015),gg,group)
@@ -722,6 +739,8 @@ for xx in (18.5,29.5):
         for i in range(9):
             a=i*2.399;dx=.58*math.cos(a);dy=.58*math.sin(a);h=2.1+.22*(i%4)
             beam("wood_tree_branch",(tx,ty,1.3),(tx+dx,ty+dy,h),.065,gg)["damage_group"]=group
+            for k in (-1,1):
+                beam("wood_tree_twig",(tx+dx*.65,ty+dy*.65,h-.25),(tx+dx+k*.20,ty+dy-k*.15,h+.18),.028,gg)["damage_group"]=group
             for j in range(7):
                 b=j*2.399
                 sculpt_ellipsoid("foliage_courtyard_leaf_cluster",(tx+dx+.27*math.cos(b),ty+dy+.27*math.sin(b),h+.15*(j%3)),(.25+.035*(j%3),.19+.025*(j%2),.28),gg,group)
@@ -748,7 +767,7 @@ for xx in (W*.25,W*.75):
             cylinder("foliage_roof_flower_stem",(x,y,roof_z+.3),.025,.35,roof,8)["damage_group"]=group
             for j in range(7):
                 a=j*math.tau/7
-                sculpt_ellipsoid(("flower_red" if i%2 else "flower_gold")+"_roof_petal",(x+.075*math.cos(a),y+.075*math.sin(a),roof_z+.52),(.055,.055,.025),roof,group)
+                curved_petal(("flower_red" if i%2 else "flower_gold")+"_roof_petal",x,y,roof_z+.52,a,roof,group)
             sculpt_ellipsoid("flower_gold_roof_center",(x,y,roof_z+.54),(.045,.045,.025),roof,group)
         cube("wood_roof_garden_bench",(xx,yy-1.3,roof_z+.55),(2,.48,.12),roof)
         for dx in (-.7,.7):cube("stone_roof_bench_leg",(xx+dx,yy-1.3,roof_z+.32),(.2,.4,.5),roof)
