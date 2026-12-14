@@ -68,6 +68,17 @@ for mat in list(bpy.data.materials):
             if emission:
                 nodes.remove(emission)
                 links.new(old,output.inputs["Surface"])
+        # Validate actual baked pixels, not merely image presence.
+        import numpy as np
+        pixels=np.empty(len(img.pixels),dtype=np.float32)
+        img.pixels.foreach_get(pixels)
+        rgb=pixels.reshape(-1,4)[:,:3]
+        if not np.isfinite(rgb).all(): raise RuntimeError("Nonfinite bake: "+img.name)
+        mean=float(rgb.mean())
+        if channel=="Base Color" and mean<.015: raise RuntimeError("Black base color bake: "+img.name)
+        if channel=="Roughness" and mean<.15: raise RuntimeError("Excessively glossy bake: "+img.name)
+        if channel=="Normal" and float(rgb[:,2].mean())<.5: raise RuntimeError("Invalid tangent normal bake: "+img.name)
+        target.label=f"{channel} mean={mean:.4f}"
         baked.append((channel,target))
     bpy.data.objects.remove(proxy,do_unlink=True)
     for channel,target in baked:
@@ -77,7 +88,10 @@ for mat in list(bpy.data.materials):
             links.new(normal.outputs["Normal"],bs.inputs[channel])
         else:
             links.new(target.outputs["Color"],bs.inputs[channel])
-    audit.append({"material":mat.name,"channels":[c for c,_ in baked],"resolution":resolution})
+    family=mat.name.removeprefix("castle_surface_")
+    if family not in ("metal","brocade"):
+        bs.inputs["Metallic"].default_value=0.0
+    audit.append({"material":mat.name,"channels":[c for c,_ in baked],"resolution":resolution,"metallic":float(bs.inputs["Metallic"].default_value),"pixel_checks":[t.label for _,t in baked]})
 if not audit: raise RuntimeError("No castle surface materials baked")
 for entry in audit:
     missing={"Base Color","Roughness","Normal"}-set(entry["channels"])
@@ -107,6 +121,9 @@ for entry in audit:
     exported=next((m for m in doc.get("materials",[]) if m.get("name")==entry["material"]),None)
     if exported is None: raise RuntimeError("Missing exported material: "+entry["material"])
     pbr=exported.get("pbrMetallicRoughness",{})
+    factor=pbr.get("metallicFactor",1.0)
+    if abs(factor-entry["metallic"])>.001: raise RuntimeError("Unexpected exported metallic factor: "+entry["material"])
+    entry["exported_pbr"]=pbr
     for channel in entry["channels"]:
         present={"Base Color":"baseColorTexture" in pbr,"Roughness":"metallicRoughnessTexture" in pbr,"Normal":"normalTexture" in exported}[channel]
         if not present: raise RuntimeError(f"Missing exported texture: {entry['material']} / {channel}")
