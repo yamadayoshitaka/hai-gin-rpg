@@ -32,20 +32,32 @@ def generate(head,cells,root,out):
     lower=lo-span*.3; upper=hi+span*.3
     n=128; spacing=(upper-lower)/(n-1)
     grid=np.stack(np.meshgrid(*[np.linspace(lower[i],upper[i],n) for i in range(3)],indexing="ij"),axis=-1).reshape(-1,3)
-    keep=np.ones(len(grid),bool)
-    for p,m,rgb in refs.values():
+    votes=np.zeros(len(grid),np.uint8)
+    evidence=[]
+    for direction,(p,m,rgb) in refs.items():
+        radius=max(2,round(min(m.shape)*.015))
+        mask=cv2.dilate(m.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*radius+1,2*radius+1)))>0
+        hits=0
         for start in range(0,len(grid),100000):
             end=min(start+100000,len(grid))
             uv=np.rint(grid[start:end]@p[:,:3].T+p[:,3]).astype(int)
             x,y=uv.T; h,w=m.shape
             valid=(x>=0)&(x<w)&(y>=0)&(y<h)
-            hit=np.zeros(len(x),bool); hit[valid]=m[y[valid],x[valid]]
-            keep[start:end]&=hit
+            hit=np.zeros(len(x),bool); hit[valid]=mask[y[valid],x[valid]]
+            votes[start:end]+=hit.astype(np.uint8)
+            hits+=int(hit.sum())
+        evidence.append({'direction':direction,'supported_voxels':hits,'tolerance_px':radius})
+    strict=int((votes==len(refs)).sum())
+    keep=votes>=len(refs)-1
+    (out/'hair_hull_cut_audit.json').write_text(json.dumps({'views':evidence,'strict_voxels':strict,'relaxed_voxels':int(keep.sum()),'threshold':len(refs)-1},indent=2))
     volume=keep.reshape((n,)*3)
     labs,count=label(volume)
     if not count: return {"status":"blocked_empty_hull","views":list(refs)}
     sizes=np.bincount(labs.ravel()); sizes[0]=0
-    volume=labs==sizes.argmax()
+    minimum=max(32,int(sizes.max()*.015))
+    accepted=np.flatnonzero(sizes>=minimum)
+    volume=np.isin(labs,accepted)
+    if volume.sum()<n**3*.002: return {'status':'blocked_low_volume','voxels':int(volume.sum()),'views':list(refs)}
     field=gaussian_filter(np.pad(volume,1).astype(np.float32),.65)
     if field.max()<=.5: return {"status":"blocked_thin_hull"}
     v,f,_,_=marching_cubes(field,.5,spacing=tuple(spacing)); v+=lower-spacing
