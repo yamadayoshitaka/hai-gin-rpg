@@ -8,6 +8,7 @@ out.mkdir(parents=True,exist_ok=True)
 palette={"water":((.035,.22,.32,1),.22),"stained_glass":((.4,.5,.7,1),.25),"banner":((.1,.2,.5,1),.9),"plaster":((.8,.75,.65,1),.9),"roof":((.28,.15,.10,1),.85),"floor":((.35,.28,.19,1),.8),"soil":((.23,.15,.09,1),.9),"gravel":((.32,.32,.30,1),.9),"fabric":((.25,.12,.10,1),.9),"stone":((.32,.29,.25,1),.85),"wood":((.24,.13,.065,1),.78),"metal":((.35,.37,.39,1),.35),"leaf":((.08,.19,.055,1),.82)}
 palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"leather":((.24,.09,.045,1),.75),"linen":((.65,.58,.45,1),.88),"iron":((.23,.25,.27,1),.48)})
 palette.update({"carpet_red":((.42,.045,.055,1),.88),"carpet_blue":((.045,.13,.34,1),.88),"carpet_green":((.06,.25,.13,1),.88),"carpet_purple":((.23,.06,.29,1),.88),"carpet_gold":((.48,.28,.065,1),.88),"room_tile":((.62,.58,.49,1),.7),"door_oak":((.32,.17,.07,1),.72),"ceiling_plaster":((.68,.65,.58,1),.9)})
+palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65),"flower_gold":((.92,.55,.04,1),.65),"marble":((.73,.70,.65,1),.42),"wax":((.83,.74,.49,1),.65),"glass":((.38,.58,.68,1),.24)})
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
@@ -36,6 +37,8 @@ def texture(key,color):
     elif key=="stone":
         grain+=.10*np.sin(x*120)*np.sin(y*95)
         grain-=.40*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
+    elif key=="marble": grain+=.16*np.sin(x*36+y*24+2*np.sin(y*15))
+    elif key=="grass": grain+=.12*np.sin(x*230+y*90)*np.sin(y*310)
     elif key=="leaf": grain+=.12*np.sin(x*90)*np.sin(y*70)
     elif key in ("linen","fabric"): grain+=.065*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
     elif key in ("copper","iron","metal"): grain+=.045*np.sin(y*math.tau*96)
@@ -65,6 +68,11 @@ for o in bpy.context.scene.objects:
         elif "roof" in o.name.lower(): key="roof"
         elif "room_floor" in o.name.lower(): key="floor"
         name=o.name.lower()
+        if name.startswith("foliage_"):key="leaf"
+        elif name.startswith("grass_"):key="grass"
+        elif name.startswith("flower_red_"):key="flower_red"
+        elif name.startswith("flower_gold_"):key="flower_gold"
+        elif "statue" in name:key="marble"
         if any(t in name for t in ("basin","latrine_base","dining_plate")):key="ceramic"
         elif any(t in name for t in ("bath_","cooking_pot","alchemy_vessel")):key="copper"
         elif any(t in name for t in ("cell_bar","weapon","gate_bar","chest_lock")):key="iron"
