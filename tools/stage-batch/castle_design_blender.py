@@ -297,7 +297,7 @@ for t in s["stairs"]:
 # Decorative floor borders and entrance gate.
 for xx in (20.8,27.2):
     cube("stone_hall_floor_border",(xx,16,hall_z+.035),(.22,23,.035),groups[hall_z])
-for side in (-1,1):
+for side in ():
     for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
     for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
 # Room lighting fixtures, with bounded light intensity.
@@ -430,6 +430,42 @@ for ob in list(bpy.context.scene.objects):
         knob=cylinder("metal_door_knob",(p.x-.09,p.y+.52,p.z+.05),.055,.12,g)
         knob.parent=ob;knob.location-=p
         knob["dynamicCollision"]=True
+# Hinged entrance gates, iron cell doors, room furnishings and lift.
+for side in (-1,1):
+    pivot=bpy.data.objects.new("castle_gate_leaf",None);bpy.context.collection.objects.link(pivot);pivot.parent=groups[0];pivot.location=(W/2+side*2.45,.25,0);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["door_sign"]=side
+    for i in range(9):cube("metal_gate_bar",(-side*(.12+i*.27),0,2),(.09,.13,4),pivot)
+    for zz in (.2,1.8,3.8):cube("metal_gate_crossbar",(-side*1.2,0,zz),(2.4,.16,.12),pivot)
+for f in s["floors"]:
+    z=f["z"];gg=groups[z]
+    for room in f["rooms"]:
+        x,y,w,d=room["rect"];role=room["id"]
+        if role in ("office","study","library","royal"):
+            cx=x+w/2;cy=y+d-.45
+            cube("wood_clock_case",(cx,cy,z+1.25),(.65,.45,2.5),gg)
+            face=cylinder("metal_clock_face",(cx,cy-.25,z+2.08),.27,.05,gg);face.rotation_euler.x=math.pi/2
+            cube("metal_clock_hand",(cx,cy-.29,z+2.17),(.035,.035,.18),gg)
+            cube("metal_clock_pendulum",(cx,cy-.25,z+.95),(.045,.04,.65),gg)
+        if role=="kitchen":
+            cube("stone_kitchen_sink",(x+1,y+d-1,z+.85),(1.3,.8,.2),gg)
+            cube("wood_sink_stand",(x+1,y+d-1,z+.35),(1.2,.7,.7),gg)
+        if role=="dungeon":
+            pivot=bpy.data.objects.new("iron_cell_door",None);bpy.context.collection.objects.link(pivot);pivot.parent=gg;pivot.location=(x+w-2,y+1,z);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True
+            for j in range(5):cube("metal_cell_door_bar",(0,j*.27,1.35),(.09,.09,2.7),pivot)
+            for zz in (.15,2.55):cube("metal_cell_door_frame",(0,.55,zz),(.12,1.2,.12),pivot)
+            for ob in list(gg.children):
+                if ob.name.startswith("metal_cell_bar") and abs(ob.location.x-(x+w-2))<.1 and y+.9<=ob.location.y<y+2.25:bpy.data.objects.remove(ob,do_unlink=True)
+# Open-air entrance courtyard, outside the main circulation axis.
+for xx in (10,38):
+    cube("stone_courtyard_paving",(xx,-11,-.12),(10,7,.24),groups[0])
+    cylinder("stone_fountain_base",(xx,-11,.25),1.7,.5,groups[0])
+    cylinder("stone_fountain_column",(xx,-11,.9),.35,1.3,groups[0])
+    cylinder("stone_fountain_bowl",(xx,-11,1.55),.8,.18,groups[0])
+# Rope lift visual assembly; platform stops are defined in exported metadata.
+lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[0];lift.location=(24,2,0);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
+cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
+for dx in (-.9,.9):
+    for dy in (-.9,.9):cube("wood_lift_post",(dx,dy,1.1),(.12,.12,2),lift)
+    beam("metal_lift_rope",(24+dx,2,2),(24+dx,2,roof_z+1),.045,groups[0])
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
