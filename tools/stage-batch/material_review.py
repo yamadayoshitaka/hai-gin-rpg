@@ -18,7 +18,7 @@ for mat in list(bpy.data.materials):
     bpy.ops.mesh.primitive_plane_add(size=2)
     proxy=bpy.context.object
     proxy.data.materials.append(mat)
-    resolution=1024 if mat.name.endswith(("stone","wood","fabric")) else 512
+    resolution=1024 if mat.name.endswith(("stone","wood","fabric","brocade")) else 512
     # Use a common UV coordinate domain for the shared texture and proxy.
     for node in nodes:
         if node.type=="TEX_COORD":
@@ -38,7 +38,6 @@ for mat in list(bpy.data.materials):
         if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target=nodes.new("ShaderNodeTexImage")
         target.image=img
-        if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target.extension="REPEAT"
         target.interpolation="Linear"
         for node in nodes: node.select=False
@@ -75,6 +74,7 @@ for mat in list(bpy.data.materials):
         else:
             links.new(target.outputs["Color"],bs.inputs[channel])
     audit.append({"material":mat.name,"channels":[c for c,_ in baked],"resolution":resolution})
+if not audit: raise RuntimeError("No castle surface materials baked")
 # Supply UVs for meshes without them.
 for obj in list(scene.objects):
     if obj.type!="MESH" or obj.data.uv_layers: continue
@@ -86,7 +86,7 @@ for obj in list(scene.objects):
     bpy.ops.uv.smart_project()
     bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"material-review.blend"))
-bpy.ops.export_scene.gltf(filepath=str(out/"material-review.glb"),export_format="GLB",export_extras=True)
+bpy.ops.export_scene.gltf(filepath=str(out/"material-review.glb"),export_format="GLB",export_extras=True,export_lights=True)
 import struct
 glb=out/"material-review.glb"
 with glb.open("rb") as f:
