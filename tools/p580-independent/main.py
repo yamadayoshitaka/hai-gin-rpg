@@ -162,6 +162,7 @@ def main():
         audit.update(assembly_audit)
         audit["source_gate"] = True
         audit["local_shape_gate"] = False
+        audit["local_shape_evidence"] = {"part_regression": assembly_audit.get("part_regression",{}), "neck_gate": assembly_audit.get("neck_gate",False), "face_parts_gate": assembly_audit.get("face_parts_gate",False), "hair_parts_gate": assembly_audit.get("hair_parts_gate",False)}
         audit["stage"] = "motion_inputs"
         # These inputs must be derived from the newly generated topology.
         # Never import vertex indices or displacement arrays from a legacy model.
