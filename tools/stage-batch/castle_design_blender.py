@@ -137,7 +137,12 @@ for y in (10,19):
     for i in range(12):
         a=i*math.tau/12;b=(i+1)*math.tau/12
         beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,g)
-        cylinder("wax_candle",(24+1.5*math.cos(a),y+1.5*math.sin(a),7.25),.065,.4,g,12)
+        cx=24+1.5*math.cos(a);cy=y+1.5*math.sin(a)
+        cylinder("wax_candle",(cx,cy,7.25),.065,.4,g,24)
+        cylinder("metal_candle_holder",(cx,cy,7.035),.115,.045,g,24)
+        cylinder("charcoal_candle_wick",(cx,cy,7.47),.009,.045,g,8)
+        for k in range(3):
+            t=k*math.tau/3;cylinder("wax_candle_drip",(cx+.058*math.cos(t),cy+.058*math.sin(t),7.38-k*.025),.018,.12+k*.03,g,10)
 for x in (14,34):
     cube("fabric_royal_banner",(x,28.8,5.8),(1.8,.06,4),g)
     beam("metal_banner_rod",(x-1.1,28.8,7.9),(x+1.1,28.8,7.9),.1,g)
@@ -239,6 +244,9 @@ for f in s["floors"]:
                 else:
                     cube("wood_storage_chest",(x+w-1.4,cy,z+.4),(1.3,.85,.8),g0)
                     cube("metal_chest_lock",(x+w-1.4,cy-.44,z+.52),(.18,.06,.2),g0)
+                    for dx in (-.48,.48):
+                        cube("metal_chest_corner",(x+w-1.4+dx,cy-.435,z+.4),(.08,.035,.75),g0)
+                        for dz in (.12,.4,.68):cube("metal_chest_rivet",(x+w-1.4+dx,cy-.46,z+dz),(.035,.025,.035),g0)
         elif role in ("dining","office","laboratory","study","dressing","guest","chapel","armory","dungeon"):
             cx=x+w/2;cy=y+d/2
             if role=="dining":
@@ -250,7 +258,11 @@ for f in s["floors"]:
                         for dx in (-.45,.45):cube("wood_bench_leg",(xx+dx,yy,z+.21),(.15,.4,.42),g0)
                         small_lathe("ceramic_dining_plate",(xx,cy+side*.45,z+.9),[(.001,0),(.12,0),(.19,.035),(.195,.05),(.18,.05),(.12,.018),(.001,.018)],g0)
                         small_lathe("metal_goblet",(xx+.26,cy+side*.45,z+.9),[(.001,0),(.065,0),(.065,.015),(.018,.025),(.018,.12),(.055,.15),(.07,.23),(.06,.23),(.045,.16),(.001,.145)],g0)
-                        cube("metal_cutlery",(xx-.25,cy+side*.45,z+.91),(.025,.24,.018),g0)
+                        cube("metal_fork_handle",(xx-.25,cy+side*.45,z+.91),(.024,.16,.018),g0)
+                        cube("metal_fork_head",(xx-.25,cy+side*.45+.085,z+.91),(.06,.035,.015),g0)
+                        for k in range(4):cube("metal_fork_tine",(xx-.274+k*.016,cy+side*.45+.12,z+.91),(.009,.055,.012),g0)
+                        cube("metal_knife_handle",(xx+.36,cy+side*.45-.07,z+.91),(.025,.12,.025),g0)
+                        cube("metal_knife_blade",(xx+.36,cy+side*.45+.065,z+.91),(.035,.15,.009),g0)
             elif role=="chapel":
                 cube("stone_altar",(cx,y+d-2,z+.55),(2.4,1,1.1),g0)
                 for j in range(3):
@@ -378,6 +390,7 @@ def mount_lantern(wall,yy,z,gg):
     for dx in (-.135,.135):
         for dy in (-.135,.135):
             cube("metal_lantern_frame",(xx+dx,yy+dy,z+2.2),(.035,.035,.48),gg)
+    cylinder("metal_lantern_finial",(xx,yy,z+2.53),.055,.12,gg,16)
     glass=cube("lantern_warm_diffuser",(xx,yy,z+2.2),(.22,.22,.42),gg)
     mat=bpy.data.materials.get("lantern_warm_diffuser")
     if mat is None:
