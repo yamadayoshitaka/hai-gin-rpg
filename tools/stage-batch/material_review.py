@@ -38,15 +38,23 @@ def texture(key,color):
         motif=(np.abs(np.sin(x*math.tau*2))+np.abs(np.sin(y*math.tau*2)))<.42
         grain+=.38*motif
     elif key=="room_tile":grain-=.32*((np.mod(x*4,1)<.035)|(np.mod(y*4,1)<.035))
-    elif key in ("wood","floor","door_oak"): grain+=.12*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))
+    elif key in ("wood","floor","door_oak"):
+        grain+=.065*np.sin(2*np.pi*(x*35+.3*np.sin(y*20)))+.045*np.sin(x*170+2*np.sin(y*13))
+        grain-=.045*np.exp(-np.abs(np.sin(x*47+np.sin(y*9)))*12)
     elif key=="roof":
         grain+=.18*np.cos(2*np.pi*x*4)-.25*(np.mod(y*5,1)<.08)
     elif key=="stone":
-        grain+=.10*np.sin(x*120)*np.sin(y*95)
+        grain+=.025*np.sin(x*120+2*np.sin(y*31))*np.sin(y*95)+.035*np.sin(x*17+y*21)
         grain-=.40*((np.mod(y*8,1)<.035)|(np.mod(x*6+np.floor(y*8)*.5,1)<.025))
-    elif key=="marble": grain+=.16*np.sin(x*36+y*24+2*np.sin(y*15))
+    elif key=="marble":
+        grain*=.32
+        vein=np.abs(np.sin(x*9+y*7+1.4*np.sin(y*11)+.45*np.sin(x*31+y*17)))
+        grain-=.09*np.exp(-vein*18)
     elif key=="grass": grain+=.12*np.sin(x*230+y*90)*np.sin(y*310)
-    elif key=="leaf": grain+=.12*np.sin(x*90)*np.sin(y*70)
+    elif key=="leaf":
+        grain*=.55
+        grain+=.055*np.sin(x*83+2*np.sin(y*37))+.045*np.sin(y*121+x*31)
+        grain+=.07*np.exp(-np.abs(np.sin(x*math.tau*7))*24)
     elif key in ("linen","fabric"): grain+=.065*np.sin(x*math.tau*128)*np.sin(y*math.tau*128)
     elif key in ("copper","iron","metal"):
         grain+=.045*np.sin(y*math.tau*96)+.22*(np.abs(np.sin(x*290+y*17))<.035)
@@ -115,7 +123,7 @@ for o in bpy.context.scene.objects:
         elif name.startswith("grass_"):key="grass"
         elif name.startswith("flower_red_"):key="flower_red"
         elif name.startswith("flower_gold_"):key="flower_gold"
-        elif "statue" in name:key="marble"
+        elif "statue" in name or "lion_" in name:key="marble"
         if any(t in name for t in ("basin","latrine_base","dining_plate")):key="ceramic"
         elif any(t in name for t in ("bath_","cooking_pot","alchemy_vessel")):key="copper"
         elif any(t in name for t in ("cell_bar","weapon","gate_bar","chest_lock")):key="iron"
