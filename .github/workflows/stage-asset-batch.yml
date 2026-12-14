@@ -286,19 +286,26 @@ jobs:
         run: |
           set -euo pipefail
           # Use latest successful deployment across all workflows, not just game builds.
-          id=""
-          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
-            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+          trap 'echo "::error::Pages restore failed at line $LINENO: $BASH_COMMAND"' ERR
+          restored=false
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
             id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
-            if [[ -n "$id" ]]; then break; fi
+            [[ -n "$id" ]] || continue
+            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+            if [[ -z "$artifact" ]]; then echo "::warning::Run $id has no retained Pages artifact"; continue; fi
+            tmp=$(mktemp -d)
+            if gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "$tmp" && mkdir -p "$tmp/site" && tar -xf "$tmp/artifact.tar" -C "$tmp/site" && test -s "$tmp/site/index.html"; then
+              mv "$tmp/site" pages-dist
+              rm -rf "$tmp"
+              restored=true
+              echo "Restored Pages archive from run $id"
+              break
+            fi
+            rm -rf "$tmp"
+            echo "::warning::Unable to restore Pages archive from run $id"
           done
-          if [[ -z "$id" ]]; then echo "::error::No verified active Pages deployment run found"; exit 1; fi
-          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
-          test -n "$artifact"
-          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
-          mkdir pages-dist
-          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          test -s pages-dist/index.html
+          if [[ "$restored" != true ]]; then echo "::error::No retained verified Pages archive could be restored; existing site left unchanged"; exit 1; fi
           if [ -d /tmp/stage-preview ]; then
             python - <<'PY'
           import json
