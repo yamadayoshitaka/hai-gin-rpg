@@ -32,7 +32,12 @@ def fit_accessories(parts,span):
     for ob in parts:
         if not ob.name.startswith(("hair_ribbon","hair_clasp")): continue
         p=np.array([tuple(ob.matrix_world@v.co) for v in ob.data.vertices])
-        shift=max(0,float(points[:,1].max()-p[:,1].min()+span[0]*.008))
+        target_z=float(np.quantile(points[:,2],.20))
+        anchor_z=float(np.quantile(p[:,2],.90 if ob.name.startswith("hair_ribbon") else .50))
+        near=points[np.abs(points[:,2]-target_z)<span[2]*.06]
+        if not len(near): near=points
+        shift=float(np.quantile(near[:,1],.85)-np.quantile(p[:,1],.50))
         ob.location.y+=shift
+        ob.location.z+=target_z-anchor_z
         result[ob.name]={"outward_translation":shift}
     return result
