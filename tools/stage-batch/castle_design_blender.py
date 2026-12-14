@@ -141,6 +141,7 @@ for y in (10,19):
         cylinder("wax_candle",(cx,cy,7.25),.065,.4,g,24)
         cylinder("metal_candle_holder",(cx,cy,7.035),.115,.045,g,24)
         cylinder("charcoal_candle_wick",(cx,cy,7.47),.009,.045,g,8)
+        small_lathe("flame_candle",(cx,cy,7.49),[(.001,0),(.025,.025),(.018,.065),(.001,.11)],g,12)
         for k in range(3):
             t=k*math.tau/3;cylinder("wax_candle_drip",(cx+.058*math.cos(t),cy+.058*math.sin(t),7.38-k*.025),.018,.12+k*.03,g,10)
 for x in (14,34):
@@ -263,6 +264,19 @@ for f in s["floors"]:
                         for k in range(4):cube("metal_fork_tine",(xx-.274+k*.016,cy+side*.45+.12,z+.91),(.009,.055,.012),g0)
                         cube("metal_knife_handle",(xx+.36,cy+side*.45-.07,z+.91),(.025,.12,.025),g0)
                         cube("metal_knife_blade",(xx+.36,cy+side*.45+.065,z+.91),(.035,.15,.009),g0)
+                small_lathe("ceramic_vase",(cx,cy,z+.9),[(.001,0),(.12,0),(.16,.12),(.14,.28),(.065,.36),(.085,.40),(.07,.40),(.05,.35),(.10,.10),(.001,.025)],g0)
+                small_lathe("ceramic_jar",(cx+.55,cy,z+.9),[(.001,0),(.13,0),(.19,.15),(.16,.29),(.10,.32),(.08,.32),(.10,.12),(.001,.02)],g0)
+                cube("paper_scroll",(cx-.55,cy,z+.92),(.26,.17,.025),g0)
+                for dx in (-.13,.13):
+                    roll=cylinder("paper_scroll_roll",(cx-.55+dx,cy,z+.94),.035,.19,g0,16);roll.rotation_euler.x=math.pi/2
+                cube("wood_painting_frame",(cx,y+.12,z+2.3),(1.2,.09,.85),g0)
+                cube("painting_canvas",(cx,y+.18,z+2.3),(1.08,.025,.73),g0)
+                clock=cylinder("wood_clock_case",(cx+1.5,y+.14,z+2.4),.23,.10,g0,32);clock.rotation_euler.x=math.pi/2
+                face=cylinder("paper_clock_face",(cx+1.5,y+.20,z+2.4),.20,.02,g0,32);face.rotation_euler.x=math.pi/2
+                for k in range(12):
+                    a=k*math.tau/12;cube("metal_clock_mark",(cx+1.5+.17*math.sin(a),y+.22,z+2.4+.17*math.cos(a)),(.018,.012,.025),g0)
+                cube("metal_clock_hand",(cx+1.5,y+.23,z+2.47),(.018,.012,.14),g0)
+
             elif role=="chapel":
                 cube("stone_altar",(cx,y+d-2,z+.55),(2.4,1,1.1),g0)
                 for j in range(3):
