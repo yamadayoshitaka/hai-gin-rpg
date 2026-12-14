@@ -99,6 +99,9 @@ def run(head, components, cells, root, front):
         roots=np.flatnonzero(z>=z.max()-.15*span).tolist()
         offsets=np.zeros_like(xyz); offsets[:,0]=.003*((z.max()-z)/span)**2
         hair_motion(obj,roots,offsets)
+    from animated_hair_audit import inspect
+    hair_parts=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.name.startswith(("hair_","scalp_lock_","braid_","bun_coil_"))]
+    report["animated_collision"]=inspect(head,hair_parts,root)
     report["speech_sync_verified"]=False
     report["motion_verified"]=False
     bpy.ops.object.select_all(action="DESELECT")
