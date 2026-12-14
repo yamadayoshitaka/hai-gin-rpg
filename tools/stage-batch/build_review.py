@@ -40,10 +40,18 @@ def main():
                 subprocess.run([sys.executable,str(HERE/"castle_source.py"),str(HERE.parent.parent/"assets/stage-source/sheets/castle-grand-hall-originals.zip"),str(a.output/"castle-source")],check=True)
             def checkpoint(label, scripts, action):
                 # Snapshot only successful stages; restore immutable copies on retry.
-                stagekey=digest([source,*[HERE/p for p in scripts],*assets])
+                stagekey=hashlib.sha256((digest([source,*[HERE/p for p in scripts],*assets])+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
                 folder=cache/id/"steps"/label/stagekey
-                if (folder/".complete").is_file():
-                    shutil.copytree(folder,out,dirs_exist_ok=True,ignore=shutil.ignore_patterns(".complete"))
+                def manifest(root):
+                    return {str(p.relative_to(root)):hashlib.file_digest(p.open("rb"),"sha256").hexdigest() for p in root.rglob("*") if p.is_file() and p.name not in (".complete",".manifest.json")}
+                valid=False
+                if (folder/".complete").is_file() and (folder/".manifest.json").is_file():
+                    valid=(folder/".complete").read_text()==stagekey and manifest(folder)==json.loads((folder/".manifest.json").read_text())
+                if valid:
+                    shutil.copytree(folder,out,dirs_exist_ok=True,ignore=shutil.ignore_patterns(".complete",".manifest.json"))
+                    expected=json.loads((folder/".manifest.json").read_text())
+                    actual=manifest(out)
+                    if any(actual.get(p)!=h for p,h in expected.items()):raise RuntimeError("Checkpoint restore verification failed: "+label)
                     print("REUSED STEP",id,label,flush=True)
                 else:
                     action()
@@ -51,6 +59,7 @@ def main():
                     if tmp.exists():shutil.rmtree(tmp)
                     tmp.parent.mkdir(parents=True,exist_ok=True)
                     shutil.copytree(out,tmp)
+                    (tmp/".manifest.json").write_text(json.dumps(manifest(tmp),sort_keys=True))
                     (tmp/".complete").write_text(stagekey)
                     if folder.exists():shutil.rmtree(folder)
                     tmp.rename(folder)
