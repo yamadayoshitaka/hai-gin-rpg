@@ -589,7 +589,7 @@ cube("stone_garden_walk",(24,-5,-.12),(6,10,.24),groups[0])
 # Perimeter gardens outside tower footprints; keep a continuous clear walking lane.
 for side in (-1,1):
     gx=-8 if side<0 else W+8
-    cube("stone_garden_walk",(gx,D/2,-.12),(3,D+12,.24),groups[0])
+    cube("stone_garden_walk",(gx,D/2,-.12),(3,D+19,.24),groups[0])
     for yy in range(5,int(D)-3,6):
         px=gx+side*3
         cube("stone_garden_planter",(px,yy,.25),(2.4,3,.5),groups[0])
@@ -604,11 +604,11 @@ for side in (-1,1):
             crown=bpy.context.object;crown.name="foliage_garden_crown";crown.parent=groups[0]
             for poly in crown.data.polygons:poly.use_smooth=True
             crown.scale=(.85+.08*(k%3),1.05-.06*(k%3),.85+.12*(k%2))
-            beam("wood_tree_branch",(xx,yy,1.45),(xx+.43*math.cos(a),yy+.43*math.sin(a),1.96),.055,gg)
+            beam("wood_tree_branch",(px,yy,1.45),(px+.43*math.cos(a),yy+.43*math.sin(a),1.96),.055,groups[0])
         for k in range(12):
             a=k*math.tau/12
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.16,location=(xx+.54*math.cos(a),yy+.54*math.sin(a),2.15+.16*math.sin(3*a)))
-            leaf=bpy.context.object;leaf.name="foliage_courtyard_leaf_cluster";leaf.parent=gg;leaf.scale=(1.25,.8,1.1)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.16,location=(px+.54*math.cos(a),yy+.54*math.sin(a),2.15+.16*math.sin(3*a)))
+            leaf=bpy.context.object;leaf.name="foliage_garden_leaf_cluster";leaf.parent=groups[0];leaf.scale=(1.25,.8,1.1)
             for poly in leaf.data.polygons:poly.use_smooth=True
 for yy in (-8,D+8):
     cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
@@ -620,6 +620,38 @@ for xx in range(6,int(W)-4,6):
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.28,location=(xx+dx,D+12+dy,.78))
             shrub=bpy.context.object;shrub.name="foliage_garden_shrub";shrub.parent=groups[0];shrub.scale=(1,.85,1.15)
             for poly in shrub.data.polygons:poly.use_smooth=True
+# Continuous garden circuit, with furniture outside the three-metre walking lane.
+g=groups[0]
+def garden_bench(x,y,angle):
+    def piece(name,dx,dy,z,size):
+        ob=cube(name,(x+dx*math.cos(angle)-dy*math.sin(angle),y+dx*math.sin(angle)+dy*math.cos(angle),z),size,g)
+        ob.rotation_euler.z=angle
+        return ob
+    for dx in (-.72,.72):
+        piece("metal_garden_bench_leg",dx,0,.23,(.12,.48,.46))
+        piece("metal_garden_bench_back_support",dx,.24,.72,(.09,.09,.64))
+    for dy in (-.18,0,.18):piece("wood_garden_bench_seat",0,dy,.48,(1.85,.15,.08))
+    for z in (.72,.89):piece("wood_garden_bench_back",0,.24,z,(1.85,.07,.13))
+def garden_lamp(x,y):
+    fixture=bpy.data.objects.new("castle_lantern_fixture_garden",None)
+    bpy.context.collection.objects.link(fixture);fixture.parent=g
+    cylinder("stone_garden_lamp_base",(x,y,.12),.25,.24,fixture,16)
+    cylinder("metal_garden_lamp_post",(x,y,1.35),.075,2.5,fixture,12)
+    cube("metal_garden_lamp_frame",(x,y,2.65),(.34,.34,.12),fixture)
+    cube("glass_garden_lamp_globe",(x,y,2.87),(.25,.25,.36),fixture)
+    cylinder("metal_garden_lamp_cap",(x,y,3.08),.24,.12,fixture,12)
+    lamp=bpy.data.lights.new("garden_lamp_light","POINT");lamp.energy=95;lamp.color=(1,.84,.62);lamp.shadow_soft_size=.35
+    light=bpy.data.objects.new("garden_lamp_light",lamp);bpy.context.collection.objects.link(light);light.parent=fixture;light.location=(x,y,2.87)
+    fixture["damage_group"]=fixture.name
+    for ob in fixture.children:ob["fixture_group"]=fixture.name;ob["damage_group"]=fixture.name
+for side in (-1,1):
+    gx=-8 if side<0 else W+8
+    for yy in range(8,int(D)-2,8):
+        garden_bench(gx+side*2.05,yy,side*math.pi/2)
+    for yy in range(0,int(D)+1,10):garden_lamp(gx+side*2.15,yy)
+for yy,side in ((-8,-1),(D+8,1)):
+    for xx in (W*.25,W*.75):garden_bench(xx,yy+side*2.05,0 if side>0 else math.pi)
+    for xx in (W*.12,W*.38,W*.62,W*.88):garden_lamp(xx,yy+side*2.15)
 for xx in (20.8,27.2):
     cylinder("stone_gate_column",(xx,-.45,2.4),.48,4.8,groups[0])
     cylinder("stone_gate_capital",(xx,-.45,4.7),.7,.35,groups[0])
