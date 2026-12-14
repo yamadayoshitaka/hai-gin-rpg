@@ -843,6 +843,20 @@ for side in (-1,1):
     cylinder("metal_throne_arm_finial",(24+side*.7,26.45,hall_z+1.45),.13,.22,groups[hall_z])
     cube("metal_throne_back_trim",(24+side*.65,27.35,hall_z+1.85),(.08,.08,1.8),groups[hall_z])
 cube("fabric_throne_cushion",(24,27,hall_z+1.17),(1.24,1.05,.12),groups[hall_z])
+# Royal seat upholstery and carved back panel, attached to the throne.
+for side in (-1,1):
+    for j in range(5):
+        sculpt_ellipsoid("metal_throne_upholstery_stud",(24+side*.54,27.345,hall_z+1.42+j*.25),(.035,.025,.035),groups[hall_z],"royal_throne")
+    small_lathe("wood_throne_arm_support",(24+side*.7,26.55,hall_z+1.08),[(.10,0),(.10,.05),(.065,.12),(.09,.22),(.10,.25)],groups[hall_z],16)
+back=cube("fabric_throne_back_pad",(24,27.34,hall_z+1.91),(1.04,.12,1.40),groups[hall_z])
+back["damage_group"]="royal_throne"
+mod=back.modifiers.new("Rounded upholstery","BEVEL");mod.width=.055;mod.segments=3
+for row in range(4):
+    for col in range(3):
+        sculpt_ellipsoid("metal_throne_tuft_button",(24+(col-1)*.27,27.265,hall_z+1.48+row*.28),(.028,.018,.028),groups[hall_z],"royal_throne")
+for ob in bpy.context.scene.objects:
+    if ob.type=="MESH" and ob.name.startswith(("wood_throne","metal_throne","fabric_throne")):
+        ob["damage_group"]="royal_throne"
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
