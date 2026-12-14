@@ -50,8 +50,6 @@ for f in spec["floors"]:
 # Inspect both sides of every room doorway with doors treated as open.
 # Report static obstructions separately from movable door leaves.
 doors=[o for o in bpy.context.scene.objects if o.get("interactive_door")]
-for o in doors:
-    o.hide_set(True)
 # Ray casting uses evaluated geometry; temporarily move door assemblies away.
 saved=[(o,o.location.copy()) for o in doors]
 for o,_ in saved:o.location.z+=1000
@@ -73,8 +71,12 @@ try:
                         issues.append({"x":px,"y":py,"object":ob.name if hit and ob else None})
             doorways.append({"floor":z,"room":room["id"],"issues":issues,"pass":not issues})
 finally:
-    for o,p in saved:o.location=p;o.hide_set(False)
+    for o,p in saved:o.location=p
     bpy.context.view_layer.update()
+# Preserve exact blocking object names for targeted geometry correction.
+blocked_objects=sorted({i["object"] for row in doorways for i in row["issues"] if i.get("object")})
+out.mkdir(parents=True,exist_ok=True)
+(out/"doorway-blockers.json").write_text(json.dumps({"blocked_objects":blocked_objects,"doorways":doorways},indent=2))
 # Verify lift geometry, landing gates and shaft clearance at every stop.
 lift=bpy.data.objects.get("medieval_lift")
 gates=[o for o in bpy.context.scene.objects if o.get("lift_safety_gate")]
