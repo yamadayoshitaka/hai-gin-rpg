@@ -38,7 +38,7 @@ def bake(obj, views, size=4096, unlit=False):
         color_samples.append(np.median(sample,axis=0).tolist() if len(sample) else None)
     # Register sensitive facial regions to the neutral front image's actual surface hits.
     from recognition import detect_views, REGIONS
-    facial={v["name"]:v for v in views if v.get("name") in ("front","front_left","front_right")}
+    facial={v["name"]:v for v in views if not unlit and v.get("name") in ("front","front_left","front_right")}
     detected,failures=detect_views(facial)
     anchors=[]
     if "front" in detected:
@@ -114,9 +114,9 @@ def bake(obj, views, size=4096, unlit=False):
             direction/=np.linalg.norm(direction)
             weight=np.maximum(0,smooth@direction)**2
             # Vertical reference photographs are oblique and must not paint the neck or scalp.
-            if view.get("name") in ("top","bottom"): continue
+            if not unlit and view.get("name") in ("top","bottom"): continue
             # Front facial pixels must never wrap onto the rear half of the head.
-            if view.get("name") in ("front","front_left","front_right"):
+            if not unlit and view.get("name") in ("front","front_left","front_right"):
                 weight[points[:,1]>np.median(coords[:,1])]=0
             if not np.any(weight>1e-5): continue
             projection=np.asarray(view["projection"])
@@ -133,7 +133,7 @@ def bake(obj, views, size=4096, unlit=False):
             ear_band*=np.clip((.76-(points[:,2]-coords[:,2].min())/span[2])/.12,0,1)
             ear_zone=lateral*ear_band
             matching=((points[:,0]-mid[0])*direction[0]>0) & (abs(direction[0])>.9)
-            weight*=1-ear_zone*(~matching)*.98
+            if not unlit: weight*=1-ear_zone*(~matching)*.98
             projected=points@projection[:,:3].T+projection[:,3]
             if name in registration:
                 centers,delta,scale=registration[name]
@@ -149,11 +149,11 @@ def bake(obj, views, size=4096, unlit=False):
                 hit=tree.ray_cast(Vector(points[i])+ray*1e-5,ray)
                 if hit[0] is not None:
                     continue
-                sums[i]+=np.clip(rgb[y[i],x[i],:3]/255+offsets.get(name,0)*(1-protected[i]),0,1)*weight[i]
+                sums[i]+=np.clip(rgb[y[i],x[i],:3]/255+(0 if unlit else offsets.get(name,0))*(1-protected[i]),0,1)*weight[i]
                 weights[i]+=weight[i]
         underside=np.clip((-smooth[:,2]-.25)/.5,0,1)
         neck=np.clip((zlo+.10*(zhi-zlo)-points[:,2])/max(.06*(zhi-zlo),1e-8),0,1)
-        blend=np.maximum(underside,neck)
+        blend=np.zeros(len(points)) if unlit else np.maximum(underside,neck)
         local=np.zeros_like(sums); lw=np.zeros(len(points))
         for v,rgb,den in jaw_sources:
             p=v["projection"]; xyj=np.rint(points@p[:,:3].T+p[:,3]).astype(int)
@@ -172,7 +172,7 @@ def bake(obj, views, size=4096, unlit=False):
         x,y=pixels[good].T
         atlas[y,x,:3]=base_color[good]*(1-blend[good,None])+jaw_color[good]*blend[good,None]
         atlas[y,x,3]=1
-    coverage=float(np.count_nonzero(atlas[:,:,3])/max(total,1))
+    coverage=float(np.count_nonzero((atlas[:,:,3]>0)&(occupied>0))/max(np.count_nonzero(occupied),1))
     # Extend valid texels into UV gutters without counting padding as source coverage.
     import cv2
     valid=(atlas[:,:,3]>0).astype(np.uint8)
@@ -181,7 +181,11 @@ def bake(obj, views, size=4096, unlit=False):
         from scipy.ndimage import distance_transform_edt
         # Never copy arbitrary facial pixels across unrelated UV islands.
         skin=np.median(np.asarray([c for c in color_samples if c is not None]),axis=0)/255
-        atlas[missing,:3]=skin
+        if unlit:
+            _,nearest=distance_transform_edt(valid==0,return_indices=True)
+            atlas[missing,:3]=atlas[nearest[0][missing],nearest[1][missing],:3]
+        else:
+            atlas[missing,:3]=skin
         atlas[missing,3]=1
     valid=(atlas[:,:,3]>0).astype(np.uint8)
     padded=valid.copy()
