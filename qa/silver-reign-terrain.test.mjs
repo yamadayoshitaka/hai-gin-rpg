@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildTerrainChunk} from '../src/silver-reign-terrain.js';
+test('terrain dimensions',()=>{const m=buildTerrainChunk(0,0,{segments:8});assert.equal(m.positions.length,243);assert.equal(m.indices.length,384);assert.ok(m.normals.every(Number.isFinite));});
+test('same resolution chunk boundary',()=>{const a=buildTerrainChunk(-1,0,{segments:8}),b=buildTerrainChunk(0,0,{segments:8});for(let j=0;j<=8;j++){const i=(j*9+8)*3,k=j*9*3;assert.deepEqual([...a.positions.slice(i,i+3)],[...b.positions.slice(k,k+3)]);assert.deepEqual([...a.normals.slice(i,i+3)],[...b.normals.slice(k,k+3)]);}});
