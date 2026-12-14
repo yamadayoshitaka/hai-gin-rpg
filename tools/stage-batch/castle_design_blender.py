@@ -782,6 +782,20 @@ for z in (5,10,14,18,22):
     for xx in (6,12,30,36,42):
         cube("stone_facade_relief",(xx,-.48,z+.55),(.75,.24,.85),groups[z])
         cube("metal_facade_crest",(xx,-.63,z+.55),(.36,.08,.36),groups[z])
+# Reusable architectural finish pass, preserving structural dimensions.
+def finish_architecture(objects):
+    for ob in objects:
+        if ob.type!="MESH":continue
+        if not ob.name.startswith(("stone_facade","stone_column","stone_grand_arch","stone_gate","stone_bench","stone_roof_planter")):continue
+        if len(ob.data.polygons)>2000:continue
+        mod=ob.modifiers.new("Architectural edge finish","BEVEL");mod.width=.035;mod.segments=2;mod.limit_method="ANGLE"
+        ob.modifiers.new("Architectural normals","WEIGHTED_NORMAL")
+finish_architecture(list(bpy.context.scene.objects))
+# Carved column collars and plinth mouldings in the royal hall.
+for yy in (7,13,19,25):
+    for xx in (12.5,35.5):
+        small_lathe("stone_column_carved_base",(xx,yy,hall_z),[(.78,0),(.78,.09),(.65,.13),(.60,.23),(.48,.32)],groups[hall_z],32)
+        small_lathe("stone_column_carved_capital",(xx,yy,hall_z+4.05),[(.48,0),(.55,.08),(.72,.16),(.76,.25),(.76,.32)],groups[hall_z],32)
 # Furniture finishing: bevel exposed edges, add carved seat and throne details.
 for ob in list(bpy.context.scene.objects):
     if ob.type!="MESH":continue
