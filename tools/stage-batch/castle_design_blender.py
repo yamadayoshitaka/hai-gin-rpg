@@ -32,7 +32,7 @@ for f in s["floors"]:
             cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
     if z==roof_z:continue
     for xx in range(3,int(W)-2,6):
-        if abs(xx-W/2)<4:continue
+        if abs(xx-W/2)<4 or (z==0 and min(xx,W-xx)<3.5):continue
         cube("stone_facade_buttress",(xx,.02,z+h/2),(.65,.85,h),g)
         cube("stone_facade_capital",(xx,-.12,z+h-.25),(.95,1.05,.35),g)
         cube("stone_facade_base",(xx,-.12,z+.18),(.95,1.05,.36),g)
@@ -161,7 +161,7 @@ for x in (0,W):
             inward=math.atan2(D/2-y,W/2-x)
             delta=abs(math.atan2(math.sin(a-inward),math.cos(a-inward)))
             for base,height in [(f["z"],4 if f["z"]==roof_z else f["height"]) for f in s["floors"] if f["z"]>=0]:
-                opening=delta<(.85 if base==0 else .36) and base<roof_z
+                opening=delta<(1.05 if base==0 else .36) and base<roof_z
                 low=base+(2.5 if opening else 0)
                 top=base+height
                 o=cube("stone_tower_wall",(x+3.2*math.cos(a),y+3.2*math.sin(a),(low+top)/2),(.68,.45,top-low),groups[base])
@@ -828,6 +828,22 @@ for f in s["floors"]:
                 ob["damageable"]=True
                 ob=cylinder("ceramic_gallery_vase",(xx,j+1.25,z+1.32),.16,.44,gg,20)
                 ob["damageable"]=True
+# Recessed ornamental frames and courtyard paths.
+for f in s["floors"]:
+    z=f["z"]
+    if z<0 or z==roof_z:continue
+    gg=groups[z]
+    for side in (0,1):
+        x=.54 if side==0 else W-.54
+        sign=1 if side==0 else -1
+        for j in range(7,int(D)-4,10):
+            key=f"gallery_{z}_{side}_{j}"
+            for yy in (j-.69,j+.69):
+                for zz in (z+1.51,z+2.59):
+                    ob=cube("metal_gallery_frame_rosette",(x+sign*.12,yy,zz),(.07,.16,.16),gg)
+                    ob["damageable"]=True;ob["damage_group"]=key
+for xx in (28.7,33.3):
+    cube("stone_courtyard_access_paving",(xx,32.5,.065),(1.25,5,.03),groups[0])
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
