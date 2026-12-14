@@ -34,9 +34,26 @@ def generate(head,cells,root,out):
     grid=np.stack(np.meshgrid(*[np.linspace(lower[i],upper[i],n) for i in range(3)],indexing="ij"),axis=-1).reshape(-1,3)
     votes=np.zeros(len(grid),np.uint8)
     evidence=[]
+    opening_veto=np.zeros(len(grid),bool)
+    opening_masks={}
+    from mathutils.bvhtree import BVHTree
+    head_tree=BVHTree.FromObject(head,bpy.context.evaluated_depsgraph_get())
     for direction,(p,m,rgb) in refs.items():
         radius=max(2,round(min(m.shape)*.015))
         mask=cv2.dilate(m.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*radius+1,2*radius+1)))>0
+        # Preserve internal negative space and reject confident skin/background colors.
+        hsv=cv2.cvtColor(rgb,cv2.COLOR_BGR2HSV)
+        skin=(hsv[:,:,0]<25)&(hsv[:,:,1]>45)&(hsv[:,:,2]>135)
+        blue=(hsv[:,:,0]>85)&(hsv[:,:,0]<140)&(hsv[:,:,1]>65)
+        holes=binary_fill_holes(m)&~m
+        negative=holes | (m & skin)
+        negative=cv2.erode(negative.astype(np.uint8),np.ones((9,9),np.uint8))>0
+        opening_masks[direction]=negative
+        # A negative pixel is only a veto in front of the bald surface,
+        # not on the hidden rear hair along the same projection ray.
+        ray=np.cross(p[0,:3],p[1,:3]); ray/=max(np.linalg.norm(ray),1e-9)
+        expected={"front":(0,-1,0),"back":(0,1,0),"left":(-1,0,0),"right":(1,0,0),"front_left":(-1,-1,0),"front_right":(1,-1,0),"back_left":(-1,1,0),"back_right":(1,1,0),"top":(0,0,1),"bottom":(0,0,-1)}.get(direction)
+        if expected is not None and np.dot(ray,expected)<0: ray=-ray
         hits=0
         for start in range(0,len(grid),100000):
             end=min(start+100000,len(grid))
@@ -46,6 +63,14 @@ def generate(head,cells,root,out):
             hit=np.zeros(len(x),bool); hit[valid]=mask[y[valid],x[valid]]
             votes[start:end]+=hit.astype(np.uint8)
             hits+=int(hit.sum())
+            if expected is not None and direction not in ("back","top","bottom","back_left","back_right"):
+                neg=np.zeros(len(x),bool); neg[valid]=negative[y[valid],x[valid]]
+                for idx in np.flatnonzero(neg):
+                    point=grid[start+idx]
+                    origin=Vector(point+ray*max(span)*3)
+                    loc,_,_,_=head_tree.ray_cast(origin,Vector(-ray))
+                    if loc is not None and np.dot(point-np.array(loc),ray)>-max(spacing):
+                        opening_veto[start+idx]=True
         evidence.append({'direction':direction,'supported_voxels':hits,'tolerance_px':radius})
     strict=int((votes==len(refs)).sum())
     keep=votes>=len(refs)-1
@@ -59,6 +84,9 @@ def generate(head,cells,root,out):
     volume=np.isin(labs,accepted)
     if volume.sum()<n**3*.002: return {'status':'blocked_low_volume','voxels':int(volume.sum()),'views':list(refs)}
     volume=binary_fill_holes(binary_closing(np.pad(volume,2),iterations=1))[2:-2,2:-2,2:-2]
+    before_opening=int(volume.sum())
+    volume &= ~opening_veto.reshape(volume.shape)
+    (out/"hair_opening_audit.json").write_text(json.dumps({"before_voxels":before_opening,"after_voxels":int(volume.sum()),"negative_pixels":{k:int(v.sum()) for k,v in opening_masks.items()},"semantic_verified":False},indent=2))
     field=gaussian_filter(np.pad(volume,1).astype(np.float32),1.15)
     if field.max()<=.5: return {"status":"blocked_thin_hull"}
     v,f,_,_=marching_cubes(field,.5,spacing=tuple(spacing)); v+=lower-spacing
@@ -72,6 +100,9 @@ def generate(head,cells,root,out):
         direction=np.cross(p[0,:3],p[1,:3]); direction/=max(np.linalg.norm(direction),1e-9)
         uv=np.rint(xyz@p[:,:3].T+p[:,3]).astype(int); x,y=uv.T; h,w=m.shape
         valid=(x>=0)&(x<w)&(y>=0)&(y<h); ids=np.flatnonzero(valid); ids=ids[m[y[ids],x[ids]]]
+        hsv=cv2.cvtColor(rgb,cv2.COLOR_BGR2HSV)
+        sample=hsv[y[ids],x[ids]]
+        ids=ids[~(((sample[:,0]<25)&(sample[:,1]>45)&(sample[:,2]>135))|((sample[:,0]>85)&(sample[:,0]<140)&(sample[:,1]>65)))]
         weight=np.maximum(np.abs(normals[ids]@direction),.01)**8
         # Choose a dominant view rather than averaging opposing textures.
         take=weight>best[ids]; ids=ids[take]; weight=weight[take]
