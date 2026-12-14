@@ -1,5 +1,5 @@
 import bpy, cv2, numpy as np, json
-from scipy.ndimage import label, gaussian_filter
+from scipy.ndimage import label, gaussian_filter, binary_closing, binary_fill_holes
 from skimage.measure import marching_cubes
 from mathutils import Vector
 
@@ -58,7 +58,8 @@ def generate(head,cells,root,out):
     accepted=np.flatnonzero(sizes>=minimum)
     volume=np.isin(labs,accepted)
     if volume.sum()<n**3*.002: return {'status':'blocked_low_volume','voxels':int(volume.sum()),'views':list(refs)}
-    field=gaussian_filter(np.pad(volume,1).astype(np.float32),.65)
+    volume=binary_fill_holes(binary_closing(np.pad(volume,2),iterations=1))[2:-2,2:-2,2:-2]
+    field=gaussian_filter(np.pad(volume,1).astype(np.float32),1.15)
     if field.max()<=.5: return {"status":"blocked_thin_hull"}
     v,f,_,_=marching_cubes(field,.5,spacing=tuple(spacing)); v+=lower-spacing
     mesh=bpy.data.meshes.new("hair_hull_diagnostic"); mesh.from_pydata(v.tolist(),[],f.tolist()); mesh.update()
@@ -66,13 +67,25 @@ def generate(head,cells,root,out):
     # Normal-weighted source colors, stored as a glTF-compatible color attribute.
     xyz=np.asarray([tuple(x.co) for x in mesh.vertices]); normals=np.asarray([tuple(x.normal) for x in mesh.vertices])
     colors=np.zeros((len(xyz),3)); weights=np.zeros(len(xyz))
+    best=np.zeros(len(xyz))
     for p,m,rgb in refs.values():
         direction=np.cross(p[0,:3],p[1,:3]); direction/=max(np.linalg.norm(direction),1e-9)
         uv=np.rint(xyz@p[:,:3].T+p[:,3]).astype(int); x,y=uv.T; h,w=m.shape
         valid=(x>=0)&(x<w)&(y>=0)&(y<h); ids=np.flatnonzero(valid); ids=ids[m[y[ids],x[ids]]]
-        weight=np.maximum(np.abs(normals[ids]@direction),.01)**4
-        colors[ids]+=rgb[y[ids],x[ids],::-1]/255.*weight[:,None]; weights[ids]+=weight
+        weight=np.maximum(np.abs(normals[ids]@direction),.01)**8
+        # Choose a dominant view rather than averaging opposing textures.
+        take=weight>best[ids]; ids=ids[take]; weight=weight[take]
+        colors[ids]=rgb[y[ids],x[ids],::-1]/255.*weight[:,None]; weights[ids]=weight; best[ids]=weight
     colors=np.divide(colors,weights[:,None],out=np.full_like(colors,.55),where=weights[:,None]>0)
+    scores={}
+    for name,(p,m,rgb) in refs.items():
+        uv=np.rint(xyz@p[:,:3].T+p[:,3]).astype(np.int32)
+        predicted=np.zeros(m.shape,np.uint8)
+        for tri in f:
+            cv2.fillConvexPoly(predicted,uv[tri],1)
+        pred=predicted>0
+        scores[name]=float((pred&m).sum()/max(1,(pred|m).sum()))
+    (out/"hair_hull_projection_audit.json").write_text(json.dumps({"iou":scores,"registration_verified":False},indent=2))
     attr=mesh.color_attributes.new(name="SourceColor",type="FLOAT_COLOR",domain="POINT")
     attr.data.foreach_set("color",np.column_stack((colors,np.ones(len(colors)))).astype(np.float32).ravel())
     mat=bpy.data.materials.new("Hair source projection"); mat.use_nodes=True
