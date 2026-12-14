@@ -617,6 +617,31 @@ for z in groups:
     if z<=0:continue
     for xx in (15,33):cube("stone_courtyard_guard",(xx,cy,z+.55),(.16,12,1.1),groups[z])
     for yy in (original_D,original_D+12):cube("stone_courtyard_guard",(24,yy,z+.55),(18,.16,1.1),groups[z])
+# Roof garden: reserve stair arrivals, roof voids and lift shaft.
+roof_reserved=[t["rect"] for t in s["stairs"] if t["to"]==roof_z]+s["floors"][-1].get("voids",[])+[[15,original_D,18,12],[W-9.2,original_D+4.8,2.4,2.4]]
+def roof_clear(x,y,w,d):
+    return x-w/2>4 and x+w/2<W-4 and y-d/2>4 and y+d/2<original_D-2 and not any(x+w/2+1>a and x-w/2-1<a+b and y+d/2+1>c and y-d/2-1<c+e for a,c,b,e in roof_reserved)
+for xx in (W*.25,W*.75):
+    for yy in (original_D*.25,original_D*.65):
+        if not roof_clear(xx,yy,5,4):continue
+        cube("grass_roof_garden_lawn",(xx,yy,roof_z+.065),(5,4,.13),roof)
+        for dx in (-2.4,2.4):cube("stone_roof_planter_edge",(xx+dx,yy,roof_z+.22),(.18,4,.35),roof)
+        for dy in (-1.9,1.9):cube("stone_roof_planter_edge",(xx,yy+dy,roof_z+.22),(5,.18,.35),roof)
+        for i in range(10):
+            x=xx+(i%5-2)*.7;y=yy+(i//5-.5)*1.3
+            cylinder("foliage_roof_flower_stem",(x,y,roof_z+.3),.025,.35,roof,8)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.15,location=(x,y,roof_z+.52))
+            ob=bpy.context.object;ob.name=("flower_red" if i%2 else "flower_gold")+"_roof_bloom";ob.parent=roof
+        cube("wood_roof_garden_bench",(xx,yy-1.3,roof_z+.55),(2,.48,.12),roof)
+        for dx in (-.7,.7):cube("stone_roof_bench_leg",(xx+dx,yy-1.3,roof_z+.32),(.2,.4,.5),roof)
+for xx,yy in ((W/2,original_D*.4),(W/2,original_D*.75),(W*.25,original_D*.5)):
+    if not roof_clear(xx,yy,4,4):continue
+    cylinder("stone_roof_fountain_base",(xx,yy,roof_z+.25),1.5,.5,roof)
+    cylinder("water_roof_fountain_surface",(xx,yy,roof_z+.52),1.3,.035,roof)
+    cylinder("stone_roof_fountain_column",(xx,yy,roof_z+.95),.25,.85,roof)
+    cylinder("stone_roof_fountain_bowl",(xx,yy,roof_z+1.4),.65,.15,roof)
+    cylinder("water_roof_fountain_surface",(xx,yy,roof_z+1.49),.55,.025,roof)
+    break
 # Rope lift visual assembly; platform stops are defined in exported metadata.
 lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(W-8,original_D+6,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
