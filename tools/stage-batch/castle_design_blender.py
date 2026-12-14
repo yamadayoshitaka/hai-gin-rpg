@@ -857,6 +857,16 @@ for ob in bpy.context.scene.objects:
         issues.append({"object":ob.name,"issue":"invalid dimensions"})
     if ob.get("break_removes_collision") and not ob.get("guard_section"):
         issues.append({"object":ob.name,"issue":"missing guard section"})
+# Check fixture hierarchy and exported light ownership before saving.
+fixture_rows=[]
+for fixture in bpy.context.scene.objects:
+    if fixture.type!="EMPTY" or not fixture.name.startswith(("castle_lantern_fixture","chandelier_fixture")):continue
+    lights=[o for o in fixture.children if o.type=="LIGHT"]
+    meshes=[o for o in fixture.children if o.type=="MESH"]
+    valid=bool(lights and meshes) and all(o.get("fixture_group")==fixture.name for o in lights+meshes)
+    fixture_rows.append({"fixture":fixture.name,"lights":len(lights),"meshes":len(meshes),"pass":valid})
+    if not valid:issues.append({"object":fixture.name,"issue":"incomplete fixture ownership"})
+(out/"fixture-audit.json").write_text(json.dumps(fixture_rows,indent=2))
 (out/"geometry-audit.json").write_text(json.dumps({"issues":issues,"mesh_count":sum(o.type=="MESH" for o in bpy.context.scene.objects),"guard_count":sum(bool(o.get("break_removes_collision")) for o in bpy.context.scene.objects),"navigation_validated":False},indent=2))
 if issues:raise ValueError(issues)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
