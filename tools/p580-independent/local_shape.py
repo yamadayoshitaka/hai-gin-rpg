@@ -79,6 +79,37 @@ def source_regress(obj, views, out, max_shift=.001, limit=1000, seconds=90, prot
         field=cv2.distanceTransform(1-mask,cv2.DIST_L2,5)-cv2.distanceTransform(mask,cv2.DIST_L2,5)
         gy,gx=np.gradient(field)
         refs[str(i)]=(v,field,gx,gy)
+    # Global fitting against fixed reference projections before local correction.
+    if not protected:
+        from regression import evaluate
+        from pathlib import Path
+        reference={k:v[0] for k,v in refs.items()}
+        baseline=evaluate([obj],reference,Path(out)/"before_global")
+        center=original.mean(axis=0)
+        points=original.copy()
+        for step in (.12,.06,.03,.015):
+            for axis in range(3):
+                for sign in (-1,1):
+                    for mode in ("scale","translate"):
+                        trial=points.copy()
+                        if mode=="scale":
+                            trial[:,axis]=center[axis]+(points[:,axis]-center[axis])*(1+sign*step)
+                        else:
+                            trial[:,axis]+=sign*step*max(np.ptp(original[:,axis]),.001)
+                        try:
+                            for vert,p in zip(obj.data.vertices,trial): vert.co=p
+                            obj.data.update()
+                            bpy.context.view_layer.update()
+                            candidate=evaluate([obj],reference)
+                            if all(candidate[k]["iou"]>=baseline[k]["iou"] for k in baseline) and any(candidate[k]["iou"]>baseline[k]["iou"] for k in baseline):
+                                baseline=candidate
+                                points=trial.copy()
+                        finally:
+                            for vert,p in zip(obj.data.vertices,points): vert.co=p
+                            obj.data.update()
+                            bpy.context.view_layer.update()
+        original=points.copy()
+        evaluate([obj],reference,Path(out)/"after_global")
     def propose(objects, references, best, iteration):
         points=np.asarray([tuple(v.co) for v in obj.data.vertices])
         xyz=points@linear.T+world[:3,3]
