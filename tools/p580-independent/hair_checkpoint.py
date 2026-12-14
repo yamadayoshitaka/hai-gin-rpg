@@ -17,6 +17,7 @@ def restore(cells,root,head,components):
     import bpy
     dest=key(cells,root)
     if not all((dest/n).is_file() for n in ("complete.json","scene.blend")): return None
+    if not (dest/"provisional_hair"/"hair_hull_diagnostic.glb").is_file(): return None
     meta=json.loads((dest/"complete.json").read_text())
     bpy.ops.wm.open_mainfile(filepath=str(dest/"scene.blend"))
     for name in ("provisional_hair","hair_measurement"):
@@ -27,7 +28,7 @@ def save(cells,root,head,components,report):
     import bpy
     root=Path(root); dest=key(cells,root)
     if (dest/"complete.json").exists(): return
-    if not all((root/"provisional_hair"/n).is_file() for n in ("hair_only.glb","head_hair_review_only.glb")): return
+    if not all((root/"provisional_hair"/n).is_file() for n in ("hair_only.glb","head_hair_review_only.glb","hair_hull_diagnostic.glb")): return
     tmp=dest.with_name(dest.name+".tmp")
     shutil.rmtree(tmp,ignore_errors=True); tmp.mkdir(parents=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(tmp/"scene.blend"),copy=True)
