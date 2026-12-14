@@ -594,8 +594,8 @@ for ob in list(bpy.context.scene.objects):
 # Hinged entrance gates, iron cell doors, room furnishings and lift.
 for side in (-1,1):
     pivot=bpy.data.objects.new("castle_gate_leaf",None);bpy.context.collection.objects.link(pivot);pivot.parent=groups[0];pivot.location=(W/2+side*2.45,.25,0);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["door_sign"]=side
-    for i in range(9):cube("metal_gate_bar",(-side*(.12+i*.27),0,2),(.09,.13,4),pivot)
-    for zz in (.2,1.8,3.8):cube("metal_gate_crossbar",(-side*1.2,0,zz),(2.4,.16,.12),pivot)
+    for i in range(9):cube("metal_gate_bar",(-side*(.12+i*.27),0,2),(.09,.13,4),pivot)["damage_group"]=f"entrance_gate_{side}"
+    for zz in (.2,1.8,3.8):cube("metal_gate_crossbar",(-side*1.2,0,zz),(2.4,.16,.12),pivot)["damage_group"]=f"entrance_gate_{side}"
 for f in s["floors"]:
     z=f["z"];gg=groups[z]
     for room in f["rooms"]:
@@ -683,9 +683,12 @@ for xx in (W*.25,W*.75):
         for dy in (-1.9,1.9):cube("stone_roof_planter_edge",(xx,yy+dy,roof_z+.22),(5,.18,.35),roof)
         for i in range(10):
             x=xx+(i%5-2)*.7;y=yy+(i//5-.5)*1.3
-            cylinder("foliage_roof_flower_stem",(x,y,roof_z+.3),.025,.35,roof,8)
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.15,location=(x,y,roof_z+.52))
-            ob=bpy.context.object;ob.name=("flower_red" if i%2 else "flower_gold")+"_roof_bloom";ob.parent=roof
+            group=f"roof_flower_{x}_{y}"
+            cylinder("foliage_roof_flower_stem",(x,y,roof_z+.3),.025,.35,roof,8)["damage_group"]=group
+            for j in range(7):
+                a=j*math.tau/7
+                sculpt_ellipsoid(("flower_red" if i%2 else "flower_gold")+"_roof_petal",(x+.075*math.cos(a),y+.075*math.sin(a),roof_z+.52),(.055,.055,.025),roof,group)
+            sculpt_ellipsoid("flower_gold_roof_center",(x,y,roof_z+.54),(.045,.045,.025),roof,group)
         cube("wood_roof_garden_bench",(xx,yy-1.3,roof_z+.55),(2,.48,.12),roof)
         for dx in (-.7,.7):cube("stone_roof_bench_leg",(xx+dx,yy-1.3,roof_z+.32),(.2,.4,.5),roof)
 for xx,yy in ((W/2,original_D*.4),(W/2,original_D*.75),(W*.25,original_D*.5)):
