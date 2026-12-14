@@ -96,13 +96,23 @@ save("01_head")
 checkpoint("head",{"vertices":len(head.data.vertices)})
 # Hair-only silhouettes are preferred; Assy is used to bound the external volume.
 hairvol,_=volume(views["hair"])
+from scipy.ndimage import label, binary_closing, binary_erosion
+# Preserve independently reconstructed hair before assembly.
+hair_preview=surface('HairIndependent',hairvol,axes)
+bpy.ops.export_scene.gltf(filepath=str(out/'independent.glb'),export_format='GLB')
+bpy.data.objects.remove(hair_preview,do_unlink=True)
+# Use the assembled outer silhouette as an alternative envelope, not an additional destructive intersection.
 if "assy" in views and len(views["assy"])>=4:
-    assyvol,_=volume(views["assy"]);hairvol &= assyvol
-hairvol &= ~headvol
+    assyvol,_=volume(views["assy"])
+    hairvol |= assyvol & ~headvol
+hairvol &= ~binary_erosion(headvol,iterations=2)
+hairvol=binary_closing(hairvol,iterations=2)
+labels,n=label(hairvol); counts=np.bincount(labels.ravel());counts[0]=0
+if counts.max(): hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.015)))
 if not hairvol.any():raise ValueError("Empty hair after head subtraction")
 hair=surface("UnifiedHair",hairvol,axes)
 save("02_assy")
-checkpoint("hair",{"vertices":len(hair.data.vertices),"interpolated_angles":360,"method":"silhouette support interpolation"})
+checkpoint("hair",{"volume_voxels":int(hairvol.sum()),"vertices":len(hair.data.vertices),"interpolated_angles":360,"method":"silhouette support interpolation"})
 for obj in (head,hair):
     bpy.context.view_layer.objects.active=obj
     mod=obj.modifiers.new("Review topology","DECIMATE");mod.ratio=min(1,45000/max(1,len(obj.data.polygons)))
