@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {findRoute,stepRoute,ChunkStreamer,sail,PORTS} from '../src/silver-reign-streaming.js';
+test('shortest path',()=>assert.deepEqual(findRoute([{id:'a'},{id:'b'},{id:'c'}],[{from:'a',to:'c',cost:10},{from:'a',to:'b',cost:2},{from:'b',to:'c',cost:2}],'a','c'),['a','b','c']));
+test('movement budget',()=>{const s={x:0,z:0},r=[{x:3,z:0},{x:6,z:0}];assert.equal(stepRoute(s,r,1,4),false);assert.equal(s.x,4);});
+test('stream lifecycle',async()=>{let released=0;const s=new ChunkStreamer({load:async c=>c,release:async()=>{released++;}});await s.update(0,0,0);await s.update(128,0,0);assert.equal(released,1);await s.dispose();assert.equal(released,2);});
+test('ship voyage',()=>{const [a,b]=PORTS;const s={...a};assert.ok(sail(s,a.id,b.id)>0);assert.equal(s.continentId,b.continentId);});
