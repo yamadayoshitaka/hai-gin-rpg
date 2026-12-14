@@ -216,3 +216,5 @@ jobs:
 # Run fringe mesh cutting and crown surface correction
 
 # Run fringe overlay removal and rearward hair sweep
+
+# Run volumetric braid and bun reconstruction
