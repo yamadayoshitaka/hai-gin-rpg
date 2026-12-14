@@ -844,6 +844,52 @@ for f in s["floors"]:
                     ob["damageable"]=True;ob["damage_group"]=key
 for xx in (28.7,33.3):
     cube("stone_courtyard_access_paving",(xx,32.5,.065),(1.25,5,.03),groups[0])
+# Original reusable painted canvases: packed image textures survive GLB export.
+import random
+for variant in range(4):
+    rng=random.Random(910+variant)
+    size=512
+    img=bpy.data.images.new("castle_gallery_canvas_%d"%variant,width=size,height=size,alpha=False)
+    pixels=[]
+    for iy in range(size):
+        y=iy/(size-1)
+        for ix in range(size):
+            x=ix/(size-1)
+            ridge=.40+.09*math.sin(x*13+variant)+.045*math.sin(x*31+variant)
+            near=.24+.045*math.sin(x*18+variant)
+            if y<near:rgb=(.15,.22,.12)
+            elif y<ridge:rgb=(.24,.30,.25)
+            else:rgb=(.22+.25*(1-y),.35+.24*(1-y),.48+.16*(1-y))
+            if (x-.74)**2+(y-.77)**2<.003:rgb=(.91,.71,.35)
+            grain=rng.uniform(-.025,.025)+.012*math.sin(ix*2.1)*math.sin(iy*2.1)
+            pixels.extend([max(0,min(1,v+grain)) for v in rgb]+[1])
+    img.pixels.foreach_set(pixels);img.pack()
+    mat=bpy.data.materials.new("castle_canvas_%d"%variant);mat.use_nodes=True
+    bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=.87
+    tex=mat.node_tree.nodes.new("ShaderNodeTexImage");tex.image=img
+    mat.node_tree.links.new(tex.outputs["Color"],bs.inputs["Base Color"])
+    for ob in bpy.context.scene.objects:
+        if ob.type!="MESH" or not ob.name.startswith("painting_gallery_landscape") or abs(ob.dimensions.y-1.24)>.02 or abs(ob.dimensions.z-.92)>.02:continue
+        if int(round(ob.location.y))//10%4!=variant:continue
+        ob.data.materials.clear();ob.data.materials.append(mat)
+        for poly in ob.data.polygons:
+            for li in poly.loop_indices:
+                v=ob.data.vertices[ob.data.loops[li].vertex_index].co
+                ob.data.uv_layers.active.data[li].uv=(v.y/1.24+.5,v.z/.92+.5)
+        ob.location.x+=.04 if ob.location.x<W/2 else -.04
+# Recessed wall heraldry, away from corner openings and floor clearance.
+for f in s["floors"]:
+    z=f["z"]
+    if z<0 or z==roof_z:continue
+    gg=groups[z]
+    for side in (0,1):
+        x=.64 if side==0 else W-.64
+        for yy in range(12,int(D)-5,10):
+            shield=cube("metal_gallery_heraldic_shield",(x,yy,z+2.1),(.12,.48,.64),gg)
+            shield["damageable"]=True
+            for dz in (-.18,.18):
+                ob=cube("brocade_gallery_heraldry",(x+(.07 if side==0 else -.07),yy,z+2.1+dz),(.035,.30,.08),gg)
+                ob["damageable"]=True
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
