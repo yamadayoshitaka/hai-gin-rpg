@@ -218,10 +218,30 @@ for f in s["floors"]:
     for room in f["rooms"]:
         x,y,w,d=room["rect"]
         for yy in (y+2,y+d-2):
-            xx=x+w-.5
-            cube("metal_wall_lantern",(xx,yy,z+2.2),(.24,.24,.5),groups[z])
-            lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=65;lamp.color=(1,.75,.45);lamp.shadow_soft_size=.35
-            ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.3,yy,z+2.2);ob.parent=groups[z]
+            # Grand hall has no room walls; its lanterns belong on the columns.
+            if room["id"]=="grand_hall":
+                continue
+            wall=x+w-.1
+            xx=wall-.34
+            gg=groups[z]
+            cube("metal_lantern_wall_plate",(wall-.04,yy,z+2.2),(.08,.26,.46),gg)
+            cube("metal_lantern_bracket",(wall-.17,yy,z+1.94),(.34,.12,.12),gg)
+            for dz in (-.25,.25):
+                cube("metal_lantern_cap",(xx,yy,z+2.2+dz),(.32,.32,.07),gg)
+            for dx in (-.135,.135):
+                for dy in (-.135,.135):
+                    cube("metal_lantern_frame",(xx+dx,yy+dy,z+2.2),(.035,.035,.48),gg)
+            glass=cube("lantern_warm_diffuser",(xx,yy,z+2.2),(.22,.22,.42),gg)
+            mat=bpy.data.materials.get("lantern_warm_diffuser")
+            if mat is None:
+                mat=bpy.data.materials.new("lantern_warm_diffuser");mat.use_nodes=True
+                bs=mat.node_tree.nodes.get("Principled BSDF")
+                bs.inputs["Base Color"].default_value=(.85,.48,.16,1)
+                bs.inputs["Emission Color"].default_value=(1,.48,.12,1)
+                bs.inputs["Emission Strength"].default_value=.35
+            glass.data.materials.append(mat)
+            lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=12;lamp.color=(1,.68,.38);lamp.shadow_soft_size=.45
+            ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
 # Continuous roof perimeter guards, independently destructible bays.
 for a,b in [((3.8,.5),(W-3.8,.5)),((W-.5,3.8),(W-.5,D-3.8)),((W-3.8,D-.5),(3.8,D-.5)),((.5,D-3.8),(.5,3.8))]:
     length=math.dist(a,b);n=math.ceil(length/1.2)
