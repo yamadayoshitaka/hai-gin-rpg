@@ -12,6 +12,9 @@ def cube(name,c,d,g):
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata([(-a,-b,-h),(a,-b,-h),(a,b,-h),(-a,b,-h),(-a,-b,h),(a,-b,h),(a,b,h),(-a,b,h)],[],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
     mesh.update()
+    uv=mesh.uv_layers.new(name="UVMap")
+    for poly in mesh.polygons:
+        for li,xy in zip(poly.loop_indices,((0,0),(1,0),(1,1),(0,1))):uv.data[li].uv=xy
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g
     return o
 W,D=s["footprint"];groups={}
@@ -29,6 +32,8 @@ for f in s["floors"]:
         if abs(xx-W/2)<4:continue
         cube("stone_facade_buttress",(xx,.02,z+h/2),(.65,.85,h),g)
         cube("stone_facade_capital",(xx,-.12,z+h-.25),(.95,1.05,.35),g)
+        cube("stone_facade_base",(xx,-.12,z+.18),(.95,1.05,.36),g)
+        cube("stone_facade_cornice",(xx,-.15,z+h-.06),(1.12,1.12,.12),g)
     for x in (.25,W-.25):
         edges=[0]+[v for yy in range(5,int(D)-3,5) for v in (yy-.65,yy+.65)]+[D]
         for i,(a,b) in enumerate(zip(edges,edges[1:])):
@@ -73,6 +78,8 @@ for x in (12.5,35.5):
     for y in (7,13,19,25):cube("stone_grand_column",(x,y,5),(.9,.9,10),g)
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
 cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
+cube("stone_throne_step",(24,25.25,.125),(4,.5,.25),g)
+cube("metal_throne_dais_edge",(24,25.53,.48),(5.8,.06,.045),g)
 cube("wood_throne_seat",(24,27,.95),(1.4,1.2,.35),g)
 for tx in (23.45,24.55):
     for ty in (26.55,27.45):
@@ -410,7 +417,7 @@ def mount_lantern(wall,yy,z,gg):
     for dz in (-.31,.31):
         cube("metal_lantern_trim",(xx,yy,z+2.2+dz),(.39,.39,.055),gg)
     cube("metal_lantern_finial",(xx,yy,z+2.57),(.09,.09,.12),gg)
-    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=24;lamp.color=(1,.72,.44);lamp.shadow_soft_size=.28
+    lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=24;lamp.color=(1,.72,.44);lamp.shadow_soft_size=.38
     ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
     ob["fixture_group"]=fixture.name
     for part in fixture.children:
@@ -492,6 +499,8 @@ for y in (7,13,19,25):
 for xx in (8,16,32,40):
     cube("stone_garden_planter",(xx,-4,.3),(3,2,.6),groups[0])
     cube("grass_garden_bed",(xx,-4,.62),(2.7,1.7,.12),groups[0])
+    for dx in (-1.4,1.4):cube("stone_planter_rim",(xx+dx,-4,.65),(.2,2,.14),groups[0])
+    for dy in (-.9,.9):cube("stone_planter_rim",(xx,-4+dy,.65),(2.6,.2,.14),groups[0])
     cylinder("stone_statue_plinth",(xx,-7,.45),.65,.9,groups[0])
     cylinder("stone_statue_body",(xx,-7,1.6),.32,1.4,groups[0])
     cylinder("stone_statue_plinth_trim",(xx,-7,.91),.72,.12,groups[0])
