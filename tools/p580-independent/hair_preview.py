@@ -386,7 +386,7 @@ def preview_hair(head,cells,root,refs=None):
         report["fixed_camera_hull_constraint"]={"before":before,"after":after,"accepted":accepted,"views":list(registered),"complete_ten_views":len(registered)==10}
     # Carve a bounded stock using fixed assembly cameras. Retain only missing
     # exterior volume, never replace the scalp with an opaque full-head shell.
-    if len(registered)>=3:
+    if len(registered)==10 and all(v.get('hair_only_verified',False) for v in registered.values()):
         from skimage.measure import marching_cubes
         from scipy.ndimage import binary_dilation, label
         resolution=160
@@ -443,6 +443,8 @@ def preview_hair(head,cells,root,refs=None):
                 parts.append(ob); additions.append(ob.name); baseline=trial
             else: bpy.data.objects.remove(ob,do_unlink=True)
         report["stock_recovery"]={"resolution":resolution,"added":additions,"views":list(registered),"scores":evaluate([head]+parts,registered,out/"after_stock"),"semantic_verified":False}
+    else:
+        report["stock_recovery"]={"skipped":True,"reason":"Requires ten independently calibrated hair-only masks; assembly masks cannot identify hair."}
     # Preserve the accepted silhouette across downstream attachment and accessory fitting.
     baseline_final=evaluate([head]+parts,registered,out/"pre_assy_4k") if registered else {}
     neutral_snapshot=[(o,np.array([tuple(v.co) for v in o.data.vertices]),o.matrix_world.copy()) for o in parts]
@@ -464,6 +466,15 @@ def preview_hair(head,cells,root,refs=None):
             report["assy_rollback"]=True
         report["final_overlay"]=final
         report["silhouette_gate"]=len(refs)==10 and all(v["iou"]>=.95 for v in final.values())
+    # Reject runaway geometry before export; evaluate world-space bounds.
+    rejected=[]
+    for ob in list(parts):
+        coords=np.asarray([tuple(ob.matrix_world@v.co) for v in ob.data.vertices])
+        if not len(coords) or not np.isfinite(coords).all() or np.any(coords<lo-span*.45) or np.any(coords>hi+span*.45):
+            rejected.append(ob.name)
+            parts.remove(ob)
+            bpy.data.objects.remove(ob,do_unlink=True)
+    report["runaway_geometry_rejected"]=rejected
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
