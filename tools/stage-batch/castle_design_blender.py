@@ -575,16 +575,22 @@ surface_specs={
     "stone":((.24,.23,.21,1),(.65,.62,.55,1),.86,0,18,.045),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
     "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
+    "grass":((.025,.065,.012,1),(.19,.32,.055,1),.92,0,65,.025),
+    "foliage":((.018,.055,.012,1),(.12,.27,.045,1),.78,0,38,.018),
 }
 for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     mat=bpy.data.materials.new("castle_surface_"+family);mat.use_nodes=True
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
     bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=rough;bs.inputs["Metallic"].default_value=metallic
+    bs.inputs["Base Color"].default_value=tuple((a+b)/2 for a,b in zip(dark,light))
+    mat.diffuse_color=bs.inputs["Base Color"].default_value[:]
     coord=nodes.new("ShaderNodeTexCoord");noise=nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=scale
     mapping=nodes.new("ShaderNodeVectorMath");mapping.operation="MULTIPLY";mapping.inputs[1].default_value=(8,8,.5) if family=="wood" else (1,1,1)
     links.new(coord.outputs["Object"],mapping.inputs[0]);links.new(mapping.outputs["Vector"],noise.inputs["Vector"])
     ramp=nodes.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].color=dark;ramp.color_ramp.elements[1].color=light
     links.new(noise.outputs["Fac"],ramp.inputs[0]);links.new(ramp.outputs["Color"],bs.inputs["Base Color"])
+    noise.inputs["Detail"].default_value=4
+    noise.inputs["Roughness"].default_value=.68
     bn=nodes.new("ShaderNodeBump");bn.inputs["Strength"].default_value=.35;bn.inputs["Distance"].default_value=bump
     links.new(noise.outputs["Fac"],bn.inputs["Height"]);links.new(bn.outputs["Normal"],bs.inputs["Normal"])
     for ob in bpy.context.scene.objects:
