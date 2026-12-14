@@ -196,7 +196,10 @@ def preview_hair(head,cells,root):
         braid=next((o for o in parts if o.name=="hair_braid"),None)
         bun=next((o for o in parts if o.name=="hair_bun"),None)
         if braid is not None:
-            diameter=float(np.clip(report["braid"]["width"],span[0]*.12,span[0]*.24))
+            # Scale the isolated braid relative to the measured head width.
+            diameter=float(np.clip(report["braid"]["width"]*1.55,span[0]*.18,span[0]*.30))
+            report["braid"]["fitted_diameter"]=diameter
+            report["braid"]["width_scale"]=diameter/max(report["braid"]["width"],1e-9)
             def strand(name, centers, radius, material):
                 centers=np.asarray(centers); vv=[]; ff=[]; uvv=[]
                 for j,p in enumerate(centers):
@@ -221,19 +224,23 @@ def preview_hair(head,cells,root):
             for side in (-1,1):
                 paths=[[],[],[]]
                 for t in np.linspace(0,1,144):
-                    theta=side*(2.65-2.38*t)
-                    z=lo[2]+span[2]*(.96-.39*t)
+                    theta=side*(2.85-2.70*t)
+                    z=lo[2]+span[2]*(.98-.49*t**1.35)
                     radial=np.array([np.sin(theta),np.cos(theta),0.])
                     tangent=np.array([radial[1],-radial[0],0.])
                     center=mid.copy(); center[2]=z
                     hit,_,_,_=tree.ray_cast(Vector(center+radial*max(span)*2),Vector(-radial))
                     if hit is None: continue
-                    base=np.array(hit)+radial*(diameter*.62+span[0]*.035)
+                    base=np.array(hit)+radial*(diameter*.43+span[0]*.025)
+                    if t<.32:
+                        top,_,_,_=tree.ray_cast(Vector((base[0],base[1],hi[2]+span[2])),Vector((0,0,-1)))
+                        if top is not None: base[2]=max(base[2],top.z+diameter*.25*(1-t/.32))
                     for k in range(3):
-                        phase=2*np.pi*(5*t+k/3)
-                        paths[k].append(base+diameter*.24*(tangent*np.cos(phase)+radial*np.sin(phase)))
+                        phase=2*np.pi*(8*t+k/3)
+                        paths[k].append(base+diameter*.28*(tangent*np.cos(phase)+radial*np.sin(phase)))
                 for k,path in enumerate(paths):
-                    if len(path)>2: strand("braid_%s_%d"%(side,k),path,diameter*.24,rear.data.materials[0])
+                    if len(path)>2: strand("braid_%s_%d"%(side,k),path,diameter*.30,rear.data.materials[0])
+                if len(paths[0])>2: report["braid"]["path_length_"+str(side)]=float(np.linalg.norm(np.diff(paths[0],axis=0),axis=1).sum())
             parts.remove(braid); braid.hide_set(True); braid.hide_render=True
             report["braid"]["method"]="three-strand bilateral swept geometry; path provisional"
             if bun is not None:
@@ -243,13 +250,15 @@ def preview_hair(head,cells,root):
                 hit,_,_,_=tree.ray_cast(Vector(c+np.array([0,max(span)*2,0])),Vector((0,-1,0)))
                 if hit is not None:
                     c=np.array(hit)+np.array([0,diameter*.65,0])
-                    w=float(np.clip(report["bun"]["width"],span[0]*.24,span[0]*.55))
+                    w=float(np.clip(report["bun"]["width"]*1.65,span[0]*.48,span[0]*.78))
+                    report["bun"]["fitted_width"]=w
+                    report["bun"]["width_scale"]=w/max(report["bun"]["width"],1e-9)
                     for k in range(5):
                         path=[]
                         for t in np.linspace(0,1,96):
                             ang=2*np.pi*t+k*2*np.pi/5
-                            path.append(c+np.array([w*.42*np.cos(ang),diameter*.28*np.sin(ang*2+k),w*.30*np.sin(ang)]))
-                        strand("bun_coil_%d"%k,path,diameter*.22,rear.data.materials[0])
+                            path.append(c+np.array([w*.42*np.cos(ang),diameter*.42*np.sin(ang*2+k),w*.34*np.sin(ang)]))
+                        strand("bun_coil_%d"%k,path,diameter*.30,rear.data.materials[0])
                     parts.remove(bun); bun.hide_set(True); bun.hide_render=True
                     report["bun"]["method"]="overlapping volumetric coils; placement provisional"
 
