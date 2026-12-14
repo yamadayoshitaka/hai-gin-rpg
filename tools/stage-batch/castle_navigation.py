@@ -47,6 +47,27 @@ for f in spec["floors"]:
                 if p in cells and p not in visited:visited.add(p);q.append(p)
         passed=bool(seeds) and len(visited)>=max(1,len(cells)*.85)
         rooms.append({"floor":z,"room":room["id"],"free_cells":len(cells),"reachable":len(visited),"pass":passed})
+# Continuous front-approach and rear-courtyard route checks at player height.
+# Three lateral lanes verify a practical 0.5 m player corridor rather than a single ray.
+courtyard_paths=[]
+path_specs=[
+    ("front_forecourt_to_entrance",24.0,-14.5,0.5,(-.5,0,.5)),
+    ("rear_hall_to_courtyard",24.0,original_D if "original_D" in globals() else 36.0,48.5,(-.5,0,.5)),
+]
+for name,cx,y0,y1,lanes in path_specs:
+    issues=[];samples=0
+    count=max(1,math.ceil((y1-y0)/.35))
+    for i in range(count+1):
+        y=y0+(y1-y0)*i/count
+        for lane in lanes:
+            samples+=1
+            hit,pos,n,_,obj,_=bpy.context.scene.ray_cast(deps,Vector((cx+lane,y,1.85)),Vector((0,0,-1)),distance=2.05)
+            if not hit or abs(pos.z)>.18 or n.z<.5:
+                issues.append({"x":cx+lane,"y":y,"issue":"missing_or_nonwalkable_floor","object":obj.name if hit and obj else None})
+                continue
+            blocked,_,_,_,overhead,_=bpy.context.scene.ray_cast(deps,Vector((cx+lane,y,.18)),Vector((0,0,1)),distance=1.77)
+            if blocked:issues.append({"x":cx+lane,"y":y,"issue":"headroom","object":overhead.name if overhead else None})
+    courtyard_paths.append({"route":name,"sample_count":samples,"issues":issues,"pass":not issues})
 # Verify lift geometry, landing gates and shaft clearance at every stop.
 lift=bpy.data.objects.get("medieval_lift")
 gates=[o for o in bpy.context.scene.objects if o.get("lift_safety_gate")]
@@ -56,6 +77,6 @@ for z in stops:
     matching=[o for o in gates if o.get("lift_stop")==z]
     lift_rows.append({"floor":z,"gate_count":len(matching),"pass":lift is not None and len(matching)==1})
 out.mkdir(parents=True,exist_ok=True)
-passed=all(r["pass"] for r in rooms+lift_rows) and all(r["sampled_centerline_pass"] for r in rows)
-(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
+passed=all(r["pass"] for r in rooms+lift_rows+courtyard_paths) and all(r["sampled_centerline_pass"] for r in rows)
+(out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"courtyard_paths":courtyard_paths,"sampled_geometry_pass":passed,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
