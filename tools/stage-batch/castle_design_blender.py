@@ -18,7 +18,7 @@ W,D=s["footprint"];groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[26,30,10,5]] if z>0 else [])+([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
@@ -40,10 +40,12 @@ for f in s["floors"]:
     for i in range(math.ceil(W/3)):
         a=i*3;b=min(W,a+3)
         cube("stone_north_wall",((a+b)/2,D-.25,z+h/2),(b-a,.5,h),g)
-    for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,W),):
+    for a,b in ((0,W/2-2.5),(W/2+2.5,W)) if z==0 else ((0,19),(21,W)) if z in (5,14,22) else ((0,W),):
         for i in range(math.ceil((b-a)/3)):
             aa=a+i*3;bb=min(b,aa+3)
             cube("stone_south_wall",((aa+bb)/2,.25,z+h/2),(bb-aa,.5,h),g)
+    if z in (5,14,22):
+        cube("stone_balcony_lintel",(20,.25,z+(h+2.5)/2),(2,.5,h-2.5),g)
     if z==0:cube("stone_gate_lintel",(W/2,.25,4.5),(5,.5,1),g)
     for room in f["rooms"]:
         if room["id"]=="grand_hall":continue
@@ -500,6 +502,34 @@ for xx in (10,38):
     cylinder("stone_fountain_base",(xx,-11,.25),1.7,.5,groups[0])
     cylinder("stone_fountain_column",(xx,-11,.9),.35,1.3,groups[0])
     cylinder("stone_fountain_bowl",(xx,-11,1.55),.8,.18,groups[0])
+# Walkable front balconies with hinged doors and supported balustrades.
+for z in (5,14,22):
+    gg=groups[z]
+    cube("stone_balcony_floor",(20,-2,z-.2),(8,4,.4),gg)
+    for xx in (16.1,23.9):
+        cube("stone_balcony_guard",(xx,-2,z+.55),(.2,4,1.1),gg)
+        beam("stone_balcony_bracket",(xx,.1,z-2),(xx,-3.5,z-.3),.45,gg)
+    for i in range(17):
+        cube("stone_baluster",(16+i*.5,-3.9,z+.5),(.18,.18,1),gg)
+    cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
+    door=bpy.data.objects.new("balcony_door_hinge",None);bpy.context.collection.objects.link(door);door.parent=gg;door.location=(19,.25,z);door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1
+    cube("wood_balcony_door",(1,0,1.2),(1.94,.14,2.4),door)
+# Open sky courtyard in the rear central circulation zone.
+gg=groups[0]
+cube("stone_courtyard_paving",(31,32.5,.025),(10,5,.05),gg)
+cylinder("stone_fountain_base",(31,32.5,.3),1.6,.6,gg)
+cylinder("stone_fountain_column",(31,32.5,.95),.32,1.3,gg)
+cylinder("stone_fountain_bowl",(31,32.5,1.6),.85,.2,gg)
+for xx in (27,35):
+    for yy in (31,34):
+        cube("stone_planter",(xx,yy,.35),(1.1,1.1,.7),gg)
+        cylinder("wood_tree_trunk",(xx,yy,1.1),.12,1.5,gg)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.8,location=(xx,yy,2))
+        ob=bpy.context.object;ob.name="foliage_courtyard_tree";ob.parent=gg
+for z in groups:
+    if z<=0:continue
+    for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
+    for yy in (30,35):cube("stone_courtyard_guard",(31,yy,z+.55),(10,.16,1.1),groups[z])
 # Rope lift visual assembly; platform stops are defined in exported metadata.
 lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,2.2,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
