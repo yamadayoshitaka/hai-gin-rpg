@@ -20,8 +20,11 @@ def generate(head,cells,root,out):
         p=np.asarray(camera["projection"],float).copy()
         h,w=m.shape
         ch,cw=camera["shape"]
-        if abs((w/h)/(cw/ch)-1)>.02: continue
-        p[0]*=w/cw; p[1]*=h/ch
+        # Isotropic crop transform; differing aspect ratios are valid.
+        scale=min(w/cw,h/ch)
+        p[:,:3]*=scale; p[:,3]*=scale
+        p[:,3]+=np.array([(w-cw*scale)/2,(h-ch*scale)/2])
+        if rgb.shape[:2]!=m.shape: rgb=cv2.resize(rgb,(w,h))
         refs[d]=(p,m>0,rgb)
     if len(refs)<6: return {"status":"blocked_insufficient_views","views":list(refs),"available_cameras":list(cameras),"hair_directions":[c.get("direction") for c in cells if c["group"]=="hair"]}
     pts=np.array([tuple(head.matrix_world@Vector(v)) for v in head.bound_box])
