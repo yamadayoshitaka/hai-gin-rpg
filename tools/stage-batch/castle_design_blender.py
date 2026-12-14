@@ -327,6 +327,11 @@ for f in s["floors"]:
                 occupied.append(b);found=True;break
             if not found:
                 for o in group:o["placement_unresolved"]=True
+        # Remove unresolved furniture assemblies from circulation rather than leaving blockers.
+        for ob in parts:
+            if ob.get("placement_unresolved"):
+                print("CLEARANCE OMIT",ob.name,flush=True)
+                bpy.data.objects.remove(ob,do_unlink=True)
         # Audit unresolved layouts rather than silently claiming clearance.
 # Protect every stair opening, leaving only the arrival landing open.
 for t in s["stairs"]:
