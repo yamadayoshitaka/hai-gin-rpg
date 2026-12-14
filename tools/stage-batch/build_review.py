@@ -9,6 +9,9 @@ def main():
     subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
     def run(script,*args):
+        script_path=HERE/script
+        if not script_path.is_file():
+            raise FileNotFoundError(f"Required stage generator missing: {script_path}; cannot complete stage or publish replacement assets")
         subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=5400 if script=="castle_render.py" else 1200)
     jobs.sort(key=lambda j:j["kind"]!="castle_design")
     cache=a.output.parent/".stage-checkpoints"
