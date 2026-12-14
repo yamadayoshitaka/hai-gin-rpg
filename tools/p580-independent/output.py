@@ -71,15 +71,27 @@ def export(objects,out,audit):
         reviews(objects,out/"review")
         bpy.ops.wm.save_as_mainfile(filepath=str((out/"candidate.blend").resolve()))
         required=("source_gate","silhouette_gate","intersection_gate","motion_gate","texture_gate","local_shape_gate","face_parts_gate","hair_parts_gate")
-        if not all(audit.get(k) is True for k in required):
-            raise RuntimeError("Quality gates incomplete; GLB export blocked")
+        audit["failed_candidate_gates"]=[k for k in required if audit.get(k) is not True]
+        audit["review_only"]=True
         bpy.ops.object.select_all(action="DESELECT")
         for obj in objects:
             obj.select_set(True)
-        target=out/"candidate.glb"
+        target=out/"review_candidate.glb"
         bpy.ops.export_scene.gltf(filepath=str(target.resolve()),export_format="GLB",use_selection=True,export_animations=True)
         audit["glb_sha256"]=hashlib.sha256(target.read_bytes()).hexdigest()
         audit["candidate_exported"]=True
+        audit["review_glb"]=target.name
+        before=set(bpy.data.objects)
+        expected={k.name for o in objects if o.data.shape_keys for k in o.data.shape_keys.key_blocks if k.name!="Basis"}
+        try:
+            bpy.ops.import_scene.gltf(filepath=str(target.resolve()))
+            imported=[o for o in bpy.data.objects if o not in before and o.type=="MESH"]
+            actual={k.name for o in imported if o.data.shape_keys for k in o.data.shape_keys.key_blocks if k.name!="Basis"}
+            audit["gltf_roundtrip"]={"mesh_count":len(imported),"missing_morphs":sorted(expected-actual),"passed":bool(imported) and expected<=actual}
+        finally:
+            for o in list(bpy.data.objects):
+                if o not in before: bpy.data.objects.remove(o,do_unlink=True)
+        audit["releaseApproved"]=False
     finally:
         (out/"audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
 
