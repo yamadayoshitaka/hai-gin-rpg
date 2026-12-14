@@ -169,7 +169,10 @@ for t in s["stairs"]:
 def table(x,y,z,w,d,g):
     cube("wood_table_top",(x,y,z+.82),(w,d,.12),g)
     for dx in (-w*.4,w*.4):
-        for dy in (-d*.4,d*.4):cube("wood_table_leg",(x+dx,y+dy,z+.38),(.12,.12,.76),g)
+        for dy in (-d*.4,d*.4):
+            small_lathe("wood_table_leg",(x+dx,y+dy,z),[(.085,0),(.085,.06),(.055,.12),(.045,.36),(.075,.59),(.065,.72),(.08,.76)],g,12)
+    for dy in (-d*.4,d*.4):cube("wood_table_apron",(x,y+dy,z+.69),(w*.8,.08,.14),g)
+    for dx in (-w*.4,w*.4):cube("wood_table_apron",(x+dx,y,z+.69),(.08,d*.8,.14),g)
 def shelf(x,y,z,g):
     for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
     for k in range(5):
@@ -225,6 +228,15 @@ for f in s["floors"]:
                     bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=.19,location=(ax+side*.32,ay,z+1.52))
                     ob=bpy.context.object;ob.name="metal_armor_pauldron";ob.parent=g0
                 small_lathe("metal_armor_helmet",(ax,ay,z+1.65),[(.20,0),(.23,.12),(.18,.25),(.001,.32)],g0,24)
+                cube("metal_armor_visor",(ax,ay-.205,z+1.79),(.32,.075,.13),g0)
+                cube("charcoal_armor_eye_slit",(ax,ay-.247,z+1.82),(.25,.012,.027),g0)
+                for side in (-1,1):
+                    for k in range(3):
+                        small_lathe("metal_armor_arm_plate",(ax+side*.34,ay,z+1.18-k*.105),[(.105,0),(.13,.035),(.115,.13)],g0,16)
+                    for k in range(3):
+                        cube("metal_armor_skirt_plate",(ax+side*.13,ay-.16,z+1.02-k*.065),(.24,.12,.085),g0)
+                for k in range(5):
+                    cube("metal_armor_chest_rivet",(ax+(k-2)*.085,ay-.285,z+1.30),(.025,.025,.025),g0)
                 cube("wood_training_dummy",(x+w-1,ay,z+.9),(.35,.35,1.6),g0)
                 cube("wood_training_dummy_arms",(x+w-1,ay,z+1.35),(.25,1,.18),g0)
                 cube("wood_training_shelter_post",(x+w-1,ay+.6,z+1.3),(.14,.14,2.6),g0)
