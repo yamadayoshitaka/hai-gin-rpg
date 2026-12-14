@@ -673,21 +673,8 @@ for z in (5,14,22):
     cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
     door=bpy.data.objects.new("balcony_door_hinge",None);bpy.context.collection.objects.link(door);door.parent=gg;door.location=(19,.25,z);door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1
     cube("wood_balcony_door",(1,0,1.2),(1.94,.14,2.4),door)
-def garden_tile(name,x,y,z,w,d,g,thickness=.08):
-    ob=cube(name,(x,y,z-thickness/2),(w,d,thickness),g)
-    ob["map_tile"]=True;ob["tile_width"]=w;ob["tile_depth"]=d
-    return ob
-def garden_surface(name,x,y,z,w,d,g,step=2):
-    nx=math.ceil(w/step);ny=math.ceil(d/step)
-    for ix in range(nx):
-        for iy in range(ny):
-            garden_tile(name,x-w/2+(ix+.5)*w/nx,y-d/2+(iy+.5)*d/ny,z,w/nx,d/ny,g)
-def garden_fountain(x,y,z,g,r=2.1):
-    small_lathe("stone_fountain_basin",(x,y,z),[(0,.0),(r*.94,0),(r,.12),(r,.48),(r*.92,.56),(r*.84,.48),(r*.84,.18),(0,.18)],g,48)
-    cylinder("water_fountain_surface",(x,y,z+.43),r*.83,.025,g,48)
-    small_lathe("stone_fountain_pedestal",(x,y,z),[(0,.18),(.48,.18),(.48,.32),(.25,.45),(.20,1.25),(.43,1.42),(0,1.42)],g,32)
-    small_lathe("stone_fountain_upper_bowl",(x,y,z),[(0,1.35),(.32,1.35),(.75,1.55),(.85,1.72),(.78,1.8),(.68,1.66),(0,1.52)],g,48)
-    cylinder("water_fountain_surface",(x,y,z+1.65),.65,.02,g,40)
+from garden_geometry import garden_factory
+garden_tile, garden_surface, garden_fountain = garden_factory(cube, cylinder, small_lathe)
 # Expanded rear garden court, 18 x 12 m, with unobstructed central paths.
 gg=groups[0]
 cy=original_D+6
