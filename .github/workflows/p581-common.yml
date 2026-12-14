@@ -76,6 +76,8 @@ jobs:
           key: p581-head-v1-${{ inputs.source || 'lucia' }}-${{ github.run_id }}
           restore-keys: |
             p581-head-v1-${{ inputs.source || 'lucia' }}-
+      - name: Invalidate hair and head geometry checkpoints
+        run: rm -rf work/p581-head-cache work/p581-hair-cache
       - name: Blender validation
         env:
           SOURCE: ${{ inputs.source || 'lucia' }}
@@ -110,6 +112,11 @@ jobs:
             work/p580-output/final/review_candidate.glb
             work/p580-output/joint_head_review/full_review.glb
           if-no-files-found: warn
+      - name: Require all three hair review models
+        run: |
+          for name in hair_hull_diagnostic.glb hair_hollow_diagnostic.glb hair_head_assy.glb; do
+            test -n "$(find work/p580-output -name "$name" -size +0c -print -quit)" || { echo "::error::Missing $name"; exit 1; }
+          done
       - name: Upload new hair hull GLB
         if: always()
         uses: actions/upload-artifact@v4
@@ -118,6 +125,7 @@ jobs:
           path: |
             work/p580-output/**/hair_hull_diagnostic.glb
             work/p580-output/**/hair_hollow_diagnostic.glb
+            work/p580-output/**/hair_head_assy.glb
           if-no-files-found: error
       - name: Publish isolated review model
         if: success()
