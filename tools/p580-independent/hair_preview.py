@@ -24,6 +24,7 @@ def preview_hair(head,cells,root,refs=None):
         if m is None or not m.any(): continue
         yy,xx=np.nonzero(m); top,bottom=yy.min(),yy.max()
         if bottom<=top: continue
+        # Isolated hair crops lack absolute calibration; use only as provisional profiles.
         scale=span[2]/max(1,bottom-top)
         center=(xx.min()+xx.max())/2
         intervals=[]
@@ -162,6 +163,7 @@ def preview_hair(head,cells,root,refs=None):
             for j,t in enumerate(np.linspace(0,1,rings)):
                 end_z=(.61+.045*np.sin(index*2.4)) if front else (.28+.15*abs(np.sin(theta))+.035*np.sin(index*2.4))
                 # Use measured outer support to extend locks where source coverage exceeds scalp.
+                if j==0: measured_end=end_z
                 if len(profiles)>=3 and j==0:
                     radial0=np.array([np.sin(theta),np.cos(theta),0.])
                     tangent0=np.array([radial0[1],-radial0[0],0.])
@@ -406,12 +408,27 @@ def preview_hair(head,cells,root,refs=None):
                 parts.append(ob); additions.append(ob.name); baseline=trial
             else: bpy.data.objects.remove(ob,do_unlink=True)
         report["stock_recovery"]={"resolution":resolution,"added":additions,"views":list(registered),"scores":evaluate([head]+parts,registered,out/"after_stock"),"semantic_verified":False}
+    # Preserve the accepted silhouette across downstream attachment and accessory fitting.
+    baseline_final=evaluate([head]+parts,registered,out/"pre_assy_4k") if registered else {}
+    neutral_snapshot=[(o,np.array([tuple(v.co) for v in o.data.vertices]),o.matrix_world.copy()) for o in parts]
     report["attachment_fit"]=fit_attachment(parts,head,tree,lo,hi)
     from hair_registered_fit import fit
     report["registered_regression"]=fit(head,parts,refs or {},root)
     report["accessory_fit"]=fit_accessories(parts,span)
     from regression import evaluate
-    if refs: report["final_overlay"]=evaluate([head]+parts,refs,out/"final_overlay")
+    if refs:
+        final=evaluate([head]+parts,refs,out/"final_overlay")
+        if any(final[k]["iou"]<baseline_final[k]["iou"] for k in baseline_final):
+            for ob,coords,matrix in neutral_snapshot:
+                if len(ob.data.vertices)==len(coords):
+                    ob.data.vertices.foreach_set("co",coords.astype(np.float32).ravel())
+                    ob.data.update()
+                ob.matrix_world=matrix
+            bpy.context.view_layer.update()
+            final=evaluate([head]+parts,refs,out/"final_overlay")
+            report["assy_rollback"]=True
+        report["final_overlay"]=final
+        report["silhouette_gate"]=len(refs)==10 and all(v["iou"]>=.95 for v in final.values())
     if not parts: raise ValueError("No isolated hair sources available")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in parts: obj.select_set(True)
