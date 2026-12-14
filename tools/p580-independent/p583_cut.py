@@ -52,6 +52,10 @@ for g,vs in views.items():
         scale=(y1-y0)/.24
         p,d=calibrate(n,[(x0+x1)/2,(y0+y1)/2],scale)
         p[0]*=w/rw;p[1]*=h/rh
+        if g=="hair" and n in angles:
+            hx0,hy0,hx1,hy1=v["bbox"]
+            p[0,3]=(hx0+hx1)/2
+            p[1,3]=hy0+p[1,2]*(-.135)
         v.update(projection=p,direction=d)
 # Interpolate measured silhouette support per height and angle, not invented photographs.
 # Original masks are retained as the authoritative carving constraints.
@@ -105,18 +109,9 @@ head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 checkpoint("head",{"vertices":len(head.data.vertices)})
 # Hair-only silhouettes are preferred; Assy is used to bound the external volume.
-hairvol,_=volume(views["hair"],.625,True)
-from scipy.ndimage import label,binary_closing,binary_dilation,binary_erosion
-# The assembled silhouette bounds the exterior; hair masks are evidence, not hard vetoes.
-if "assy" not in views: raise ValueError("Assy references required")
-outer,_=volume(views["assy"],.875,True)
-# Preserve crown from assembled exterior; exclude deep head interior and unsupported lower regions.
-z=axes[2][None,None,:]
-head_top=axes[2][np.where(headvol)[2].max()]
-upper=z>=head_top-.065
-hairvol=outer & (binary_dilation(hairvol,iterations=2) | (upper & ~headvol))
-hairvol &= ~binary_erosion(headvol,iterations=2)
-checkpoint("hair_carving",{"method":"assy bounded multi-view voting","hair_votes_fraction":.625,"assy_votes_fraction":.875,"vertical_views_excluded_pending_calibration":True})
+hairvol,_=volume(views["hair"],.875,True)
+from scipy.ndimage import label,binary_closing
+checkpoint("hair_carving",{"method":"hair-only silhouette constraints","assy_fill":False,"vertical_calibration_pending":True})
 hairvol=binary_closing(hairvol,iterations=1)
 labels,n=label(hairvol);counts=np.bincount(labels.ravel());counts[0]=0
 hairvol=np.isin(labels,np.flatnonzero(counts>=max(64,counts.max()*.01)))
@@ -128,10 +123,14 @@ for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
     obj.data.materials.clear();obj.data.materials.append(mat)
     for poly in obj.data.polygons:poly.use_smooth=True
 checkpoint("hair",{"voxels":int(hairvol.sum()),"vertices":len(hair.data.vertices)})
+checkpoint("texture",{"head":bake(head,list(views["bald"].values()),size=4096,unlit=True),"hair":bake(hair,list(views["hair"].values()),size=4096,unlit=True)})
+bpy.ops.object.select_all(action="DESELECT")
+head.select_set(True)
+bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 bpy.ops.object.select_all(action="DESELECT")
 hair.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"hair_only.glb"),export_format="GLB",use_selection=True)
 head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_hair.glb"),export_format="GLB",use_selection=True)
 save("head_hair")
-checkpoint("outputs",{"qualityVerified":False,"geometryOnly":True})
+checkpoint("outputs",{"qualityVerified":False,"geometryOnly":False})
