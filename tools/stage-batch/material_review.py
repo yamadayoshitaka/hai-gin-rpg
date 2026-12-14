@@ -12,6 +12,10 @@ palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65
 palette.update({"paper":((.76,.66,.46,1),.88),"painting":((.35,.24,.16,1),.75),"charcoal":((.045,.035,.025,1),.9),"flame":((1,.38,.04,1),.4)})
 palette["map"]=((.72,.59,.36,1),.86)
 palette["royal_crest"]=((.07,.12,.32,1),.83)
+def delivery_size(key):
+    if key in ("stone","floor","roof","plaster","ceiling_plaster","room_tile","painting","map","royal_crest") or key.startswith("carpet_"):return 2048
+    if key in ("wax","flame","flower_red","flower_gold","paper","charcoal"):return 512
+    return 1024
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
     audit=Path("stage-output/texture-intake/audit.json")
@@ -21,11 +25,11 @@ def texture(key,color):
             im=bpy.data.images.load(str(dedicated.resolve()),check_existing=True)
             if min(im.size)>=4096:
                 # Keep 4K source intact; use repeated 1024px material tiles for mobile delivery.
-                im.scale(1024,1024)
+                im.scale(delivery_size(key),delivery_size(key))
                 im.pack()
                 return im
     # Unsegmented sheet crops and their upscales must never be assigned as materials.
-    size=4096 if src.name.startswith('castle_design') else 1024
+    size=delivery_size(key)
     rng=np.random.default_rng(42)
     y,x=np.mgrid[0:size,0:size].astype(np.float32)/size
     grain=rng.normal(0,.045,(size,size))
@@ -89,14 +93,15 @@ def texture(key,color):
     if size==4096:
         folder=out/"source-textures-4k";folder.mkdir(exist_ok=True)
         im.filepath_raw=str((folder/(key+".png")).resolve());im.file_format="PNG";im.save()
-        im.scale(1024,1024)
+        im.scale(delivery_size(key),delivery_size(key))
     im.pack()
     return im
 policy=json.loads(Path("assets/stage-source/object-lifecycle-policy.json").read_text())
 for o in bpy.context.scene.objects:
     if o.type!="MESH": continue
     if True:
-        key=next((k for k in palette if k in o.name.lower()),"stone")
+        key=next((k for k in sorted(palette,key=len,reverse=True) if k in o.name.lower()),"stone")
+        o["material_fallback"]=not any(k in o.name.lower() for k in palette)
         if "stained_glass" in o.name.lower(): key="stained_glass"
         elif "banner" in o.name.lower(): key="banner"
         elif "plaster" in o.name.lower(): key="plaster"
@@ -174,13 +179,18 @@ for o in bpy.context.scene.objects:
     if not o.data.uv_layers: o.data.uv_layers.new(name="MaterialUV")
     uv=o.data.uv_layers.active.data
     tile={"stone":1.8,"wood":1.1,"roof":1.0,"floor":1.0,"metal":.5,"leaf":.5}.get(key,1.0)
+    bounds=[o.matrix_world @ v.co for v in o.data.vertices]
+    lo=[min((v[i] for v in bounds),default=0) for i in range(3)]
+    hi=[max((v[i] for v in bounds),default=0) for i in range(3)]
     for face in o.data.polygons:
         normal=o.matrix_world.to_3x3().inverted_safe().transposed() @ face.normal
         axis=max(range(3),key=lambda i:abs(normal[i]))
         axes=[i for i in range(3) if i!=axis]
         for li in face.loop_indices:
             v=o.matrix_world @ o.data.vertices[o.data.loops[li].vertex_index].co
-            uv[li].uv=((v.x-(8 if v.x<24 else 36))/1.7+.5,(v.z%1 if False else (v.z-(0 if v.z<5 else 10 if v.z<15 else 18)-.96)/2.4)) if key=="royal_crest" else (v[axes[0]]/tile,v[axes[1]]/tile)
+            if key in ("royal_crest","painting","map") or key.startswith("carpet_"):
+                uv[li].uv=tuple((v[i]-lo[i])/max(hi[i]-lo[i],1e-6) for i in axes)
+            else:uv[li].uv=(v[axes[0]]/tile,v[axes[1]]/tile)
     name=o.name.lower()
     surface="glass" if "glass" in name else "fabric" if any(t in name for t in ("fabric","carpet","runner","banner")) else key
     o["surface_material"]=surface
@@ -254,7 +264,7 @@ if src.name.startswith("castle_design"):
                 folder=out/"state-textures-4k";folder.mkdir(exist_ok=True)
                 im.filepath_raw=str((folder/(state+"_"+key+".png")).resolve());im.file_format="PNG";im.save()
                 bpy.data.images.remove(high)
-            im.scale(1024,1024);im.pack();node.image=im;generated.append(im)
+            im.scale(delivery_size(key),delivery_size(key));im.pack();node.image=im;generated.append(im)
             if state=="burning" and any(k in key for k in ("wood","fabric","leaf","banner")):
                 bs.inputs["Emission Color" if "Emission Color" in bs.inputs else "Emission"].default_value=(.6,.08,.005,1)
                 if "Emission Strength" in bs.inputs:bs.inputs["Emission Strength"].default_value=.25
@@ -278,13 +288,16 @@ for material in doc.get("materials",[]):
 (out/"material-audit.json").write_text(json.dumps({"status":"review_only","source":str(src),"triangles":sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=="MESH"),"limitations":["native material patch gate 512px per axis; undersized source rejected; procedural preview only when source unavailable","procedural bump may not export to GLB","visual match unverified","AI enhanced candidates are not approved seamless materials"]},indent=2))
 
 # Portable mesh and texture coverage regression report.
-issues=[];counts={"mesh_objects":0,"textured_objects":0,"unresolved_placement":0}
+issues=[];fallbacks=[];counts={"mesh_objects":0,"textured_objects":0,"unresolved_placement":0}
 for o in bpy.context.scene.objects:
     if o.type!="MESH":continue
     counts["mesh_objects"]+=1
+    if o.get("material_fallback"):fallbacks.append(o.name)
     if o.get("placement_unresolved"):counts["unresolved_placement"]+=1
     valid=bool(o.data.uv_layers) and bool(o.data.materials) and all(m and m.use_nodes and any(n.type=="TEX_IMAGE" and n.image and min(n.image.size)>0 for n in m.node_tree.nodes) for m in o.data.materials)
+    if valid:
+        valid=all(math.isfinite(c) for u in o.data.uv_layers.active.data for c in u.uv)
     if valid:counts["textured_objects"]+=1
     else:issues.append(o.name)
-(out/"coverage-regression.json").write_text(json.dumps({"counts":counts,"missing_texture_or_uv":issues,"visual_review_required":True},indent=2))
+(out/"coverage-regression.json").write_text(json.dumps({"counts":counts,"missing_texture_or_uv":issues,"material_fallbacks":fallbacks,"delivery_resolution":{k:delivery_size(k) for k in palette},"visual_review_required":True},indent=2))
 if issues:raise RuntimeError("Texture coverage failure: "+str(issues[:20]))
