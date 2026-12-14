@@ -972,10 +972,10 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
 # Keep walkable and moving collision geometry unchanged.
 for ob in list(bpy.context.scene.objects):
     if ob.type!="MESH" or ob.get("interactive_door") or ob.get("lift_safety_gate"):continue
-    if not ob.name.startswith(("wood_table_top","wood_table_leg","wood_bookcase_side","wood_bookcase_cornice","wood_throne","stone_facade_capital","stone_facade_base","stone_column_base","stone_column_capital","stone_fireplace_mantel","metal_chest_strap")):continue
+    if not ob.name.startswith(("wood_table_top","wood_table_leg","wood_bookcase_side","wood_bookcase_cornice","wood_throne","stone_facade_capital","stone_facade_base","stone_column_base","stone_column_capital","stone_fireplace_mantel","metal_chest_strap","metal_gallery_frame","metal_gallery_frame_rosette","metal_gallery_heraldic_shield","brocade_gallery_heraldry")):continue
     if len(ob.data.vertices)>128:continue
     mod=ob.modifiers.new("close_view_edge_refinement","BEVEL")
-    mod.width=.018 if ob.name.startswith("wood_") else .025
+    mod.width=.008 if ob.name.startswith("brocade_gallery_") else (.018 if ob.name.startswith("wood_") else (.012 if "gallery" in ob.name else .025))
     mod.segments=3
     mod.limit_method="ANGLE"
     mod.angle_limit=.6
