@@ -8,7 +8,7 @@ scene=bpy.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.device="CPU"
 scene.cycles.samples=8
-scene.cycles.use_denoising=False
+scene.cycles.use_denoising=True
 scene.render.threads_mode="FIXED"
 scene.render.threads=2
 scene.render.resolution_x=4096
@@ -17,6 +17,7 @@ scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="JPEG"
 scene.render.image_settings.quality=90
 scene.world.color=(.35,.35,.35)
+scene.view_settings.view_transform='AgX'
 meshes=[o for o in scene.objects if o.type=="MESH"]
 pts=[o.matrix_world@Vector(v) for o in meshes for v in o.bound_box]
 lo=Vector(tuple(min(v[i] for v in pts) for i in range(3)))
