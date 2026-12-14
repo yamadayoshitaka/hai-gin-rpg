@@ -518,6 +518,15 @@ for z in (5,14,22):
 # Open sky courtyard in the rear central circulation zone.
 gg=groups[0]
 cube("stone_courtyard_paving",(31,32.5,.025),(10,5,.05),gg)
+for xx in (27.7,34.3):
+    cube("grass_courtyard_lawn",(xx,32.5,.075),(3,4,.1),gg)
+    cube("soil_flowerbed",(xx,32.5,.18),(1.2,2.2,.18),gg)
+    for i in range(12):
+        x=xx+(i%3-1)*.32;y=31.7+(i//3)*.48
+        cylinder("foliage_flower_stem",(x,y,.43),.025,.35,gg)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.13,location=(x,y,.65))
+        ob=bpy.context.object;ob.name=("flower_red" if i%2 else "flower_gold")+"_bloom";ob.parent=gg
+cylinder("water_fountain_surface",(31,32.5,1.71),.76,.025,gg)
 cylinder("stone_fountain_base",(31,32.5,.3),1.6,.6,gg)
 cylinder("stone_fountain_column",(31,32.5,.95),.32,1.3,gg)
 cylinder("stone_fountain_bowl",(31,32.5,1.6),.85,.2,gg)
@@ -527,6 +536,11 @@ for xx in (27,35):
         cylinder("wood_tree_trunk",(xx,yy,1.1),.12,1.5,gg)
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.8,location=(xx,yy,2))
         ob=bpy.context.object;ob.name="foliage_courtyard_tree";ob.parent=gg
+        ob.scale=(.8,.8,1.15)
+        for i in range(5):
+            a=i*2.399
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.43,location=(xx+.48*math.cos(a),yy+.48*math.sin(a),2.05+.12*(i%3)))
+            leaf=bpy.context.object;leaf.name="foliage_courtyard_cluster";leaf.parent=gg
 for z in groups:
     if z<=0:continue
     for xx in (26,36):cube("stone_courtyard_guard",(xx,32.5,z+.55),(.16,5,1.1),groups[z])
@@ -597,6 +611,14 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
         ob.data.materials.append(mat)
         ob["surface_family"]=family
         ob["surface_requires_bake"]=True
+# GLTF-compatible garden materials, deliberately independent of stone atlas.
+garden_colors={"grass":(.09,.27,.035,1),"foliage":(.035,.19,.045,1),"soil":(.12,.065,.025,1),"flower_red":(.65,.035,.08,1),"flower_gold":(.9,.52,.035,1),"water":(.055,.34,.46,1)}
+for family,color in garden_colors.items():
+    mat=bpy.data.materials.new("garden_"+family);mat.use_nodes=True;mat.diffuse_color=color
+    bs=mat.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=color;bs.inputs["Roughness"].default_value=.18 if family=="water" else .88
+    for ob in bpy.context.scene.objects:
+        if ob.type=="MESH" and ob.name.startswith(family+"_"):
+            ob.data.materials.clear();ob.data.materials.append(mat);ob["surface_family"]=family
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
