@@ -34,9 +34,9 @@ for c in cells:
     img=cv2.resize(img,(round(w*ratio),round(h*ratio)),interpolation=cv2.INTER_LANCZOS4)
     rgb=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
     mask,_=(head_silhouette(rgb) if group=="bald" else extract(rgb))
-    if group=="hair":
-        mask=cv2.imread(str(source/"sam_masks"/(name+".png")),0)
-        if mask is None or mask.shape!=rgb.shape[:2]: raise ValueError("Missing calibrated SAM hair mask "+name)
+    if group in ("hair","bald"):
+        mask=cv2.imread(str(source/"sam_masks"/(group+"_"+name+".png")),0)
+        if mask is None or mask.shape!=rgb.shape[:2]: raise ValueError("Missing SAM mask "+name)
     y,x=np.where(mask>0)
     views.setdefault(group,{})[name]={"name":name,"rgb":rgb,"mask":mask,"bbox":[int(x.min()),int(y.min()),int(x.max()),int(y.max())],"native":list(native)}
     folder=out/"sources"/group;folder.mkdir(parents=True,exist_ok=True)
@@ -96,6 +96,9 @@ bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=Fals
 headvol,axes=volume(views["bald"])
 head=surface("UnifiedHead",headvol,axes)
 save("01_head")
+bpy.ops.object.select_all(action="DESELECT")
+head.select_set(True)
+bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
 checkpoint("head",{"vertices":len(head.data.vertices)})
 # Hair-only silhouettes are preferred; Assy is used to bound the external volume.
 hairvol,_=volume(views["hair"])
