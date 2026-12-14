@@ -562,6 +562,18 @@ for z in (5,10,14,18,22):
     for xx in (6,12,30,36,42):
         cube("stone_facade_relief",(xx,-.48,z+.55),(.75,.24,.85),groups[z])
         cube("metal_facade_crest",(xx,-.63,z+.55),(.36,.08,.36),groups[z])
+# Furniture finishing: bevel exposed edges, add carved seat and throne details.
+for ob in list(bpy.context.scene.objects):
+    if ob.type!="MESH":continue
+    if ob.name.startswith(("wood_table","wood_throne","wood_chair","wood_armchair","wood_drawer","wood_storage_chest","wood_royal_bed","wood_guest_bed","wood_bookcase","wood_wardrobe")):
+        mod=ob.modifiers.new("Furniture edge craftsmanship","BEVEL")
+        mod.width=.025;mod.segments=2;mod.limit_method="ANGLE"
+        norm=ob.modifiers.new("Furniture weighted normals","WEIGHTED_NORMAL")
+        ob["collision_shape"]="mesh"
+for side in (-1,1):
+    cylinder("metal_throne_arm_finial",(24+side*.7,26.45,hall_z+1.45),.13,.22,groups[hall_z])
+    cube("metal_throne_back_trim",(24+side*.65,27.35,hall_z+1.85),(.08,.08,1.8),groups[hall_z])
+cube("fabric_throne_cushion",(24,27,hall_z+1.17),(1.24,1.05,.12),groups[hall_z])
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
@@ -625,5 +637,5 @@ for ob in bpy.context.scene.objects:
 (out/"geometry-audit.json").write_text(json.dumps({"issues":issues,"mesh_count":sum(o.type=="MESH" for o in bpy.context.scene.objects),"guard_count":sum(bool(o.get("break_removes_collision")) for o in bpy.context.scene.objects),"navigation_validated":False},indent=2))
 if issues:raise ValueError(issues)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"castle_design-review.blend").resolve()))
-bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True)
+bpy.ops.export_scene.gltf(filepath=str((out/"castle_design-review.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_apply=True)
 (out/"audit.json").write_text(json.dumps({"status":"review_only","layout_errors":errors,"limitations":["structural prototype","tower access and room navigation not validated","navigation and detailed furniture not validated"]}))
