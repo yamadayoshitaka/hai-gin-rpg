@@ -113,8 +113,10 @@ jobs:
           git switch --orphan p581-review-${GITHUB_RUN_ID}
           cp /tmp/p581-head.glb head_review.glb
           cp /tmp/p581-audit.json audit.json
-          git add head_review.glb audit.json
+          python -c 'import json,hashlib,os; from pathlib import Path; p=Path("head_review.glb"); Path("review_manifest.json").write_text(json.dumps({"schema":1,"reviewOnly":True,"releaseApproved":False,"runId":os.environ["GITHUB_RUN_ID"],"model":p.name,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()},indent=2))'
+          git add head_review.glb audit.json review_manifest.json
           git commit -m "Review-only model and quality evidence"
           git push origin HEAD
           echo "[Review GLB](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/head_review.glb)" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Review manifest](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/p581-review-$GITHUB_RUN_ID/review_manifest.json)" >> "$GITHUB_STEP_SUMMARY"
           echo "REVIEW ONLY - RELEASE BLOCKED" >> "$GITHUB_STEP_SUMMARY"
