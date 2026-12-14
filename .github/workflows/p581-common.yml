@@ -220,3 +220,5 @@ jobs:
 # Run volumetric braid and bun reconstruction
 
 # Run head-relative braid and bun dimension fitting
+
+# Run shared hair attachment refinement
