@@ -28,6 +28,8 @@ for mat in list(bpy.data.materials):
         if channel!="Base Color": img.colorspace_settings.name="Non-Color"
         target=nodes.new("ShaderNodeTexImage")
         target.image=img
+        for node in nodes: node.select=False
+        target.select=True
         nodes.active=target
         output=next(n for n in nodes if n.type=="OUTPUT_MATERIAL" and n.is_active_output)
         old=output.inputs["Surface"].links[0].from_socket
@@ -38,7 +40,11 @@ for mat in list(bpy.data.materials):
             links.new(emission.outputs[0],output.inputs["Surface"])
         try:
             bpy.ops.object.bake(type=kind,margin=8)
+            if not img.has_data or tuple(img.size)!=(512,512):
+                raise RuntimeError(f"Bake image missing or invalid: {img.name}")
             img.pack()
+            if not img.packed_file:
+                raise RuntimeError(f"Bake image not packed: {img.name}")
         finally:
             if emission:
                 nodes.remove(emission)
@@ -65,4 +71,20 @@ for obj in list(scene.objects):
     bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"material-review.blend"))
 bpy.ops.export_scene.gltf(filepath=str(out/"material-review.glb"),export_format="GLB",export_extras=True)
+import struct
+glb=out/"material-review.glb"
+with glb.open("rb") as f:
+    magic,version,total=struct.unpack("<4sII",f.read(12))
+    if magic!=b"glTF" or version!=2 or total!=glb.stat().st_size:
+        raise RuntimeError("Invalid material review GLB")
+    length,kind=struct.unpack("<I4s",f.read(8))
+    if kind!=b"JSON": raise RuntimeError("GLB JSON chunk missing")
+    doc=json.loads(f.read(length))
+for entry in audit:
+    exported=next((m for m in doc.get("materials",[]) if m.get("name")==entry["material"]),None)
+    if exported is None: raise RuntimeError("Missing exported material: "+entry["material"])
+    pbr=exported.get("pbrMetallicRoughness",{})
+    for channel in entry["channels"]:
+        present={"Base Color":"baseColorTexture" in pbr,"Roughness":"metallicRoughnessTexture" in pbr,"Normal":"normalTexture" in exported}[channel]
+        if not present: raise RuntimeError(f"Missing exported texture: {entry['material']} / {channel}")
 (out/"material-audit.json").write_text(json.dumps(audit,indent=2))
