@@ -187,6 +187,68 @@ for f in s["floors"]:
                 beam("metal_spear",(x+w-1,yy,z+.2),(x+w-1,yy,z+2.2),.07,g0)
         elif role=="storage":
             for j in range(5):cube("wood_storage_crate",(x+w-1.4,y+2+j*2,z+.5),(1.2,1.2,1),g0)
+        elif role in ("toilet","bath","laundry"):
+            # Stone basin with a recessed bowl formed by a bottom and four walls.
+            cx=x+w-2;cy=y+2
+            cube("stone_basin_pedestal",(cx,cy,z+.4),(.65,.65,.8),g0)
+            cube("stone_basin_bottom",(cx,cy,z+.84),(1,.8,.12),g0)
+            for dx in (-.45,.45):cube("stone_basin_rim",(cx+dx,cy,z+1),(.1,.8,.24),g0)
+            for dy in (-.35,.35):cube("stone_basin_rim",(cx,cy+dy,z+1),(1,.1,.24),g0)
+            if role=="toilet":
+                cy=y+d-2
+                cube("stone_latrine_base",(cx,cy,z+.23),(.85,.85,.46),g0)
+                for dx in (-.36,.36):cube("wood_latrine_seat",(cx+dx,cy,z+.5),(.18,.85,.08),g0)
+                for dy in (-.35,.35):cube("wood_latrine_seat",(cx,cy+dy,z+.5),(.55,.15,.08),g0)
+                cube("wood_privacy_screen",(cx-1.2,cy,z+1.1),(.12,2,2.2),g0)
+            else:
+                cy=y+d-3
+                cube("metal_bath_bottom",(cx,cy,z+.18),(1.3,2.4,.22),g0)
+                for dx in (-.6,.6):cube("metal_bath_side",(cx+dx,cy,z+.55),(.12,2.4,.75),g0)
+                for dy in (-1.15,1.15):cube("metal_bath_end",(cx,cy+dy,z+.55),(1.3,.12,.75),g0)
+                table(x+2,y+2,z,1.6,.8,g0)
+        elif role in ("wine","pantry","treasury"):
+            for j in range(4):
+                cy=y+2+j*2
+                if role=="wine":
+                    cylinder("wood_wine_barrel",(x+w-1.4,cy,z+.65),.55,1.3,g0)
+                    for zz in (.2,1.05):cylinder("metal_barrel_band",(x+w-1.4,cy,z+zz),.57,.08,g0)
+                else:
+                    cube("wood_storage_chest",(x+w-1.4,cy,z+.4),(1.3,.85,.8),g0)
+                    cube("metal_chest_lock",(x+w-1.4,cy-.44,z+.52),(.18,.06,.2),g0)
+        elif role in ("dining","office","laboratory","study","dressing","guest","chapel","armory","dungeon"):
+            cx=x+w/2;cy=y+d/2
+            if role=="dining":
+                table(cx,cy,z,min(w-3,7),1.5,g0)
+                for j in range(4):
+                    for side in (-1,1):
+                        xx=cx-2.4+j*1.6;yy=cy+side*1.3
+                        cube("wood_dining_bench",(xx,yy,z+.48),(1.2,.45,.12),g0)
+                        for dx in (-.45,.45):cube("wood_bench_leg",(xx+dx,yy,z+.21),(.15,.4,.42),g0)
+                        cylinder("metal_dining_plate",(xx,cy+side*.45,z+.9),.19,.035,g0)
+            elif role=="chapel":
+                cube("stone_altar",(cx,y+d-2,z+.55),(2.4,1,1.1),g0)
+                for j in range(3):
+                    yy=y+2+j*2
+                    cube("wood_pew_seat",(cx,yy,z+.5),(3,.55,.14),g0)
+                    for dx in (-1.3,1.3):cube("wood_pew_leg",(cx+dx,yy,z+.22),(.18,.55,.44),g0)
+            elif role=="dungeon":
+                for j in range(7):cylinder("metal_cell_bar",(x+w-2,y+2+j*.5,z+1.35),.045,2.7,g0)
+                cube("wood_prison_bench",(x+w-1, y+3,z+.3),(.5,2,.6),g0)
+            elif role=="armory":
+                for j in range(5):
+                    yy=y+2+j*1.6
+                    cube("wood_weapon_rack",(x+w-1,yy,z+.9),(.4,.8,1.8),g0)
+                    beam("metal_spear",(x+w-1,yy,z+.2),(x+w-1,yy,z+2.2),.07,g0)
+            elif role=="guest":
+                cube("wood_guest_bed",(x+w-2,y+d-3,z+.3),(1.5,2.5,.6),g0)
+                cube("fabric_guest_mattress",(x+w-2,y+d-3,z+.67),(1.4,2.4,.14),g0)
+                table(x+2,y+2,z,1.4,.8,g0)
+            else:
+                table(x+w-2,y+3,z,2.5,1.1,g0)
+                shelf(x+w-1.2,y+d-2,z,g0)
+                if role=="laboratory":
+                    for j in range(4):cylinder("metal_alchemy_vessel",(x+w-2.8+j*.45,y+3,z+1.08),.13,.4,g0)
+                if role=="dressing":cube("wood_wardrobe",(x+w-1,y+5,z+1.15),(.8,1.8,2.3),g0)
         elif role=="council":
             table(x+w/2,y+d/2,z,10,2.5,g0)
             for j in range(8):
