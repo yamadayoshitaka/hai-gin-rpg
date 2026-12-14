@@ -327,6 +327,18 @@ jobs:
               p=root/m["url"]
               if not p.is_file() or p.stat().st_size<20: raise RuntimeError("Castle GLB missing: "+str(p))
           PY
+      - name: Cache and validate recorded castle soundtrack
+        shell: bash
+        run: |
+          mkdir -p pages-dist/stage-output/audio
+          dest=pages-dist/stage-output/audio/alla-hornpipe.opus
+          if [ ! -s "$dest" ]; then
+            curl --fail --location --retry 3 --user-agent 'HaiGinRPG/1.0 (GitHub Actions; public domain soundtrack)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' -o "$dest.tmp"
+            test "$(head -c 4 "$dest.tmp")" = OggS
+            mv "$dest.tmp" "$dest"
+          fi
+          test "$(head -c 4 "$dest")" = OggS
+          printf '%s\n' 'Handel: Water Music, Alla hornpipe. Performance: United States Marine Band Chamber Orchestra.' 'Source: Wikimedia Commons, original file page; public-domain designation must be retained.' 'https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' > pages-dist/stage-output/audio/SOURCE.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-stage-${{ github.run_attempt }}
