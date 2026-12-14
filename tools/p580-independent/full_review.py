@@ -14,6 +14,9 @@ def run(head, components, cells, root, front):
             process(cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB),target)
         except ValueError as e:
             report["stages"][c["id"]]=str(e)
+    from hair_measurement_review import measure
+    measurement=measure(cells,root)
+    report['hair_measurement']={'records':len(measurement['records']),'semantic_registration_verified':False}
     from hair_preview import preview_hair
     try:
         report["hair"]=preview_hair(head,cells,root)
