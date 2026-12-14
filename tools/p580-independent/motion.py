@@ -88,26 +88,35 @@ def audit_frames(objects, frames, allowed_pairs=()):
 
 
 def speech_clip(objects, cues, fps):
-    if fps<=0 or not cues: raise ValueError('Timed phoneme cues required')
-    previous=-1.
+    import math
+    from speech_timeline import animate, VOWELS
+    if not math.isfinite(fps) or fps<=0 or not cues:
+        raise ValueError("Timed phoneme cues required")
+    previous=0.
     for cue in cues:
-        start,end=float(cue['start']),float(cue['end'])
-        if start<previous or end<=start or cue['phoneme'] not in ('a','i','u','e','o','closed'):
-            raise ValueError('Invalid phoneme timeline')
+        start,end=float(cue["start"]),float(cue["end"])
+        if not (math.isfinite(start) and math.isfinite(end) and previous<=start<end):
+            raise ValueError("Invalid phoneme timeline")
+        if cue["phoneme"] not in VOWELS and cue["phoneme"]!="closed":
+            raise ValueError("Unsupported phoneme")
         previous=end
+    reports={}
     for obj in objects.values():
         keys=obj.data.shape_keys
-        if not keys: continue
-        blocks=[k for k in keys.key_blocks if k.name in ('a','i','u','e','o','closed')]
-        if not blocks: continue
-        action=bpy.data.actions.new(obj.name+'_speech')
-        keys.animation_data_create(); keys.animation_data.action=action
-        for cue in cues:
-            start,end=cue['start']*fps+1,cue['end']*fps+1
-            for k in blocks:
-                for frame,value in ((start,0.),((start+end)/2,float(k.name==cue['phoneme'])),(end,0.)):
-                    k.value=value; k.keyframe_insert(data_path='value',frame=frame)
-        track=keys.animation_data.nla_tracks.new(); track.name='speech'; track.strips.new('speech',1,action); track.mute=True
-        keys.animation_data.action=None
-        for k in blocks: k.value=0.
-    return {'cue_count':len(cues),'fps':fps,'audio_alignment_verified':False}
+        if not keys or not any(n in keys.key_blocks for n in ("a","i","u","e","o")):
+            continue
+        action=bpy.data.actions.new(obj.name+"_speech")
+        keys.animation_data_create()
+        keys.animation_data.action=action
+        try:
+            reports[obj.name]=animate(obj,cues,previous,fps)
+            track=keys.animation_data.nla_tracks.new()
+            track.name="speech"
+            track.strips.new("speech",1,action)
+            track.mute=True
+        finally:
+            keys.animation_data.action=None
+            for k in keys.key_blocks:
+                if k.name!="Basis": k.value=0.
+    if not reports: raise ValueError("No animated mouth meshes")
+    return {"cue_count":len(cues),"fps":fps,"parts":reports,"audio_alignment_verified":False}
