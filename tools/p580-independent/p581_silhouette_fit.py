@@ -130,11 +130,12 @@ def fit_hidden(cells,facial):
             obj=candidate
         else:
             bpy.data.objects.remove(candidate,do_unlink=True)
+    # Fixed source cameras: do not refit them to a damaged mesh.
     # Alternate hidden camera fitting with surface correction. Facial cameras remain anchored.
     from regression import project
     from scipy.optimize import minimize
     camera_history=[]
-    for cycle in range(2):
+    for cycle in range(0):
         for name,v in calibrated.items():
             if name in {c["direction"] for c,m,f in fixed}: continue
             original=v["projection"].copy()
@@ -289,6 +290,8 @@ def fit_hidden(cells,facial):
         v["mask"]=v.pop("raw_mask")
     import json
     (out/"review_cameras.json").write_text(json.dumps({k:{"projection":v["projection"].tolist(),"direction":v["direction"].tolist(),"shape":list(v["mask"].shape)} for k,v in calibrated.items()}))
+    from local_shape import source_regress
+    overlay_report=source_regress(obj,list(calibrated.values()),out/"fixed_original_overlay",limit=40,seconds=60)
     # Measure local facial recesses before texture projection.
     from face_recess import apply as cut_recesses
     local_views={}
@@ -330,7 +333,7 @@ def fit_hidden(cells,facial):
             v=calibrated[name]
             rgb=cv2.cvtColor(cv2.imread(c["processed_file"]),cv2.COLOR_BGR2RGB)
             texture_views.append({**v,"rgb":rgb,"name":name})
-        texture_report=bake(obj,texture_views,size=4096,unlit=True)
+        texture_report=bake(obj,texture_views,size=4096,unlit=False)
     else:
         # High-density fallback: project original colors onto vertices in bounded batches.
         from projected_color import apply
@@ -342,4 +345,4 @@ def fit_hidden(cells,facial):
     save(cells,facial,obj,components,front_source,out)
     from full_review import run
     full_report=run(obj,components,cells,out.parent,front_source)
-    return {"full_review":full_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"overlay_reconstruction":reconstruction_report,"surface_smoothing":smooth_history,"jaw_reconstruction":jaw_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
+    return {"full_review":full_report,"fixed_original_overlay":overlay_report,"passed":False,"candidates":results,"joint_shape_scores":report,"baseline_scores":baseline,"recovery_history":history,"camera_history":camera_history,"texture":texture_report,"overlay_reconstruction":reconstruction_report,"surface_smoothing":smooth_history,"jaw_reconstruction":jaw_report,"face_recess":recess_report,"face_components":component_report,"reason":"Review-only geometry; independent validation pending"}
