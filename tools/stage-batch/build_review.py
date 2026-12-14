@@ -18,7 +18,7 @@ def main():
     jobs=[j for j in jobs if a.target=="all" or j["id"]==a.target or (a.target in ("castle-grand-hall-v1","garden-tiles") and j.get("garden_tile"))];results=[];seen=set()
     if not jobs:raise ValueError("Unknown target: "+a.target)
     def run(script,*args):
-        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=5400 if script=="castle_render.py" else 1200)
+        subprocess.run([a.blender,"--background","--python-exit-code","1","--python",str(HERE/script),"--",*map(str,args)],check=True,timeout=5400 if script=="castle_render.py" else 3600 if script=="castle_design_blender.py" else 1200)
     jobs.sort(key=lambda j:j["kind"]!="castle_design")
     cache=a.output.parent/".stage-checkpoints"
     cache.mkdir(exist_ok=True)
