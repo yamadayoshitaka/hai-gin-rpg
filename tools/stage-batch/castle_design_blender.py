@@ -42,6 +42,11 @@ for f in s["floors"]:
             cube("stone_facade_molding",(xx,-.18,zz),(.88,.96,.10),g)
         for dx in (-.16,0,.16):
             cube("stone_facade_fluting",(xx+dx,-.435,z+h/2),(.045,.055,max(.1,h-1.05)),g)
+        for dx in (-.32,.32):
+            for zz in (z+.56,z+h-.62):
+                cube("stone_facade_carved_block",(xx+dx,-.47,zz),(.13,.12,.18),g)
+        for k in range(5):
+            cube("stone_facade_dentil",(xx+(k-2)*.17,-.55,z+h-.23),(.10,.15,.13),g)
     # Ground-floor corner tower access: reserve openings through both perimeter walls.
     def wall_segment(name,a,b,axis,fixed):
         spans=[(a,b)]
@@ -191,7 +196,7 @@ for y in (10,19):
         a=i*math.tau/12;b=(i+1)*math.tau/12
         beam("metal_chandelier_ring",(24+1.5*math.cos(a),y+1.5*math.sin(a),7),(24+1.5*math.cos(b),y+1.5*math.sin(b),7),.09,fixture)
         cylinder("wax_candle",(24+1.5*math.cos(a),y+1.5*math.sin(a),7.25),.065,.4,fixture,12)
-    lamp=bpy.data.lights.new("chandelier_light","POINT");lamp.energy=160;lamp.color=(1,.82,.58);lamp.shadow_soft_size=.8
+    lamp=bpy.data.lights.new("chandelier_light","POINT");lamp.energy=240;lamp.color=(1,.85,.65);lamp.shadow_soft_size=1.15
     light=bpy.data.objects.new("chandelier_light",lamp);bpy.context.collection.objects.link(light);light.parent=fixture;light.location=(24,y,6.7)
     for part in fixture.children:part["fixture_group"]=fixture.name;part["damage_group"]=fixture.name
 for x in (14,34):
@@ -599,6 +604,12 @@ for side in (-1,1):
             crown=bpy.context.object;crown.name="foliage_garden_crown";crown.parent=groups[0]
             for poly in crown.data.polygons:poly.use_smooth=True
             crown.scale=(.85+.08*(k%3),1.05-.06*(k%3),.85+.12*(k%2))
+            beam("wood_tree_branch",(xx,yy,1.45),(xx+.43*math.cos(a),yy+.43*math.sin(a),1.96),.055,gg)
+        for k in range(12):
+            a=k*math.tau/12
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.16,location=(xx+.54*math.cos(a),yy+.54*math.sin(a),2.15+.16*math.sin(3*a)))
+            leaf=bpy.context.object;leaf.name="foliage_courtyard_leaf_cluster";leaf.parent=gg;leaf.scale=(1.25,.8,1.1)
+            for poly in leaf.data.polygons:poly.use_smooth=True
 for yy in (-8,D+8):
     cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
 for xx in range(6,int(W)-4,6):
