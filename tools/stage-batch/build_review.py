@@ -19,7 +19,8 @@ def main():
             if p.is_file():
                 h.update(str(p).encode());h.update(hashlib.sha256(p.read_bytes()).digest())
         return h.hexdigest()
-    common=list(HERE.glob("*.py"))
+    common=[HERE/n for n in ("geometry_detail.py","material_review.py","project_texture.py")]
+    blender_version=subprocess.check_output([a.blender,"--version"],text=True)
     assets=list((HERE.parent.parent/"assets/stage-source").rglob("*"))
     for job in jobs:
         id=job["id"]
@@ -27,7 +28,7 @@ def main():
         seen.add(id);out=a.output/id
         try:
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
-            key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+            key=hashlib.sha256((digest(common+[HERE/GENERATORS[job["kind"]]]+([p for p in HERE.glob("castle_*.py")]+[HERE/"lod_blender.py"] if job["kind"]=="castle_design" else [])+assets)+json.dumps(job,sort_keys=True)+blender_version).encode()).hexdigest()
             saved=cache/id/key
             if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file():
                 shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete"))
@@ -40,7 +41,7 @@ def main():
                 subprocess.run([sys.executable,str(HERE/"castle_source.py"),str(HERE.parent.parent/"assets/stage-source/sheets/castle-grand-hall-originals.zip"),str(a.output/"castle-source")],check=True)
             def checkpoint(label, scripts, action):
                 # Snapshot only successful stages; restore immutable copies on retry.
-                stagekey=hashlib.sha256((digest([source,*[HERE/p for p in scripts],*assets])+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+                stagekey=hashlib.sha256((digest([source,*[HERE/p for p in scripts],*assets])+json.dumps(job,sort_keys=True)+blender_version).encode()).hexdigest()
                 folder=cache/id/"steps"/label/stagekey
                 def manifest(root):
                     return {str(p.relative_to(root)):hashlib.file_digest(p.open("rb"),"sha256").hexdigest() for p in root.rglob("*") if p.is_file() and p.name not in (".complete",".manifest.json")}
