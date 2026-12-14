@@ -123,7 +123,17 @@ for obj,color in ((head,(.65,.42,.32,1)),(hair,(.42,.37,.32,1))):
     obj.data.materials.clear();obj.data.materials.append(mat)
     for poly in obj.data.polygons:poly.use_smooth=True
 checkpoint("hair",{"voxels":int(hairvol.sum()),"vertices":len(hair.data.vertices)})
-checkpoint("texture",{"head":bake(head,list(views["bald"].values()),size=4096,unlit=True),"hair":bake(hair,list(views["hair"].values()),size=4096,unlit=True)})
+# Bound UV island count before baking; retain original 4K source images.
+for obj in (head,hair):
+    bpy.context.view_layer.objects.active=obj
+    mod=obj.modifiers.new("Texture review topology","DECIMATE")
+    mod.ratio=min(1.,18000/max(1,len(obj.data.polygons)))
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+bpy.ops.export_scene.gltf(filepath=str(out/"geometry.glb"),export_format="GLB")
+save("geometry_checkpoint")
+checkpoint("texture_head",bake(head,list(views["bald"].values()),size=2048,unlit=True))
+save("texture_head_checkpoint")
+checkpoint("texture_hair",bake(hair,list(views["hair"].values()),size=2048,unlit=True))
 bpy.ops.object.select_all(action="DESELECT")
 head.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"head_only.glb"),export_format="GLB",use_selection=True)
