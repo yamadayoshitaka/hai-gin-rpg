@@ -33,6 +33,7 @@ for f in s["floors"]:
         cube("stone_facade_buttress",(xx,.02,z+h/2),(.65,.85,h),g)
         cube("stone_facade_capital",(xx,-.12,z+h-.25),(.95,1.05,.35),g)
         cube("stone_facade_base",(xx,-.12,z+.18),(.95,1.05,.36),g)
+        for dx in (-.24,.24):cube("stone_facade_pilaster_trim",(xx+dx,-.43,z+h/2),(.08,.09,max(.1,h-.85)),g)
         cube("stone_facade_cornice",(xx,-.15,z+h-.06),(1.12,1.12,.12),g)
     for x in (.25,W-.25):
         edges=[0]+[v for yy in range(5,int(D)-3,5) for v in (yy-.65,yy+.65)]+[D]
@@ -81,6 +82,8 @@ for x in (12.5,35.5):
         for zz,ww in ((.18,1.18),(.42,1.05),(9.65,1.05),(9.88,1.18)):
             cube("stone_grand_column_molding",(x,y,zz),(ww,ww,.18),g)
 cube("fabric_grand_carpet",(24,16,.025),(5,22,.05),g)
+for xx in (21.65,26.35):cube("fabric_carpet_border",(xx,16,.053),(.12,21.8,.012),g)
+for yy in (5.15,26.85):cube("fabric_carpet_border",(24,yy,.053),(4.8,.12,.012),g)
 cube("stone_throne_dais",(24,27,.25),(6,3,.5),g)
 cube("stone_throne_step",(24,25.25,.125),(4,.5,.25),g)
 cube("metal_throne_dais_edge",(24,25.53,.48),(5.8,.06,.045),g)
