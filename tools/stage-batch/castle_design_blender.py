@@ -797,6 +797,37 @@ for f in s["floors"]:
     z=f["z"];gg=groups[z]
     gate=cube("metal_lift_safety_gate",(24,3.4,z+.65),(2.4,.12,1.3),gg)
     gate["lift_safety_gate"]=True;gate["lift_stop"]=z
+# Recessed gallery decoration on solid perimeter wall spans, clear of doorways.
+for f in s["floors"]:
+    z=f["z"]
+    if z<0:continue
+    gg=groups[z]
+    for side in (0,1):
+        x=.54 if side==0 else W-.54
+        sign=1 if side==0 else -1
+        for j in range(7,int(D)-4,10):
+            key=f"gallery_{z}_{side}_{j}"
+            parts=[cube("wood_gallery_picture_back",(x,j,z+2.05),(.08,1.32,1.02),gg)]
+            for yy in (j-.69,j+.69):
+                parts.append(cube("metal_gallery_frame",(x+sign*.06,yy,z+2.05),(.09,.08,1.14),gg))
+            for zz in (z+1.51,z+2.59):
+                parts.append(cube("metal_gallery_frame",(x+sign*.06,j,zz),(.09,1.46,.08),gg))
+            # Original stylized landscape relief in a framed panel.
+            for k,(color,yy,zz,ww,hh) in enumerate([((.12,.24,.38,1),0,0,1.24,.92),((.35,.48,.30,1),0,-.28,1.24,.34),((.23,.32,.25,1),-.32,-.08,.52,.38),((.62,.45,.22,1),.34,.20,.18,.18)]):
+                ob=cube("painting_gallery_landscape",(x+sign*(.05+k*.008),j+yy,z+2.05+zz),(.012,ww,hh),gg)
+                name="gallery_pigment_"+str(k)
+                mat=bpy.data.materials.get(name) or bpy.data.materials.new(name)
+                mat.diffuse_color=color;mat.use_nodes=True
+                mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
+                ob.data.materials.append(mat);parts.append(ob)
+            for ob in parts:
+                ob["damageable"]=True;ob["damage_group"]=key
+            if j%20==7:
+                xx=x+sign*.30
+                ob=cube("stone_gallery_display_shelf",(xx,j+1.25,z+1.05),(.42,.65,.10),gg)
+                ob["damageable"]=True
+                ob=cylinder("ceramic_gallery_vase",(xx,j+1.25,z+1.32),.16,.44,gg,20)
+                ob["damageable"]=True
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
