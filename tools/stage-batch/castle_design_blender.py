@@ -83,6 +83,13 @@ for x in (23.3,24.7):cube("wood_throne_arm",(x,27,1.35),(.2,1.2,.2),g)
 def cylinder(name,c,r,depth,g,vertices=24):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=r,depth=depth,location=c)
     o=bpy.context.object;o.name=name;o.parent=g;return o
+def small_lathe(name,c,profile,g,segments=32):
+    verts=[(rad*math.cos(i*math.tau/segments),rad*math.sin(i*math.tau/segments),h) for rad,h in profile for i in range(segments)]
+    faces=[(j*segments+i,j*segments+(i+1)%segments,(j+1)*segments+(i+1)%segments,(j+1)*segments+i) for j in range(len(profile)-1) for i in range(segments)]
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.parent=g;o.location=c
+    for p in mesh.polygons:p.use_smooth=True
+    return o
 def beam(name,a,b,width,g):
     from mathutils import Vector
     a,b=Vector(a),Vector(b);v=b-a
@@ -158,7 +165,11 @@ def shelf(x,y,z,g):
     for dx in (-.65,.65):cube("wood_bookcase_side",(x+dx,y,z+1.2),(.12,.55,2.4),g)
     for k in range(5):
         cube("wood_bookcase_shelf",(x,y,z+.2+k*.5),(1.3,.55,.09),g)
-        for j in range(6):cube("fabric_book",(x-.5+j*.19,y,z+.39+k*.5),(.13,.36,.29),g)
+        for j in range(6):
+            bx=x-.5+j*.19;bh=.24+.035*(j%3);bz=z+.245+k*.5+bh/2
+            cube("fabric_book_cover",(bx,y,bz),(.13,.36,bh),g)
+            cube("paper_book_pages",(bx,y-.015,bz),(.105,.345,bh-.035),g)
+            for dz in (-bh*.32,bh*.32):cube("metal_book_spine_trim",(bx,y+.183,bz+dz),(.125,.012,.014),g)
 def hearth(x,y,z,g):
     for dx in (-.85,.85):cube("stone_fireplace_pier",(x+dx,y,z+.85),(.4,.75,1.7),g)
     cube("stone_fireplace_mantel",(x,y,z+1.8),(2.2,.95,.22),g)
@@ -237,7 +248,9 @@ for f in s["floors"]:
                         xx=cx-2.4+j*1.6;yy=cy+side*1.3
                         cube("wood_dining_bench",(xx,yy,z+.48),(1.2,.45,.12),g0)
                         for dx in (-.45,.45):cube("wood_bench_leg",(xx+dx,yy,z+.21),(.15,.4,.42),g0)
-                        cylinder("metal_dining_plate",(xx,cy+side*.45,z+.9),.19,.035,g0)
+                        small_lathe("ceramic_dining_plate",(xx,cy+side*.45,z+.9),[(.001,0),(.12,0),(.19,.035),(.195,.05),(.18,.05),(.12,.018),(.001,.018)],g0)
+                        small_lathe("metal_goblet",(xx+.26,cy+side*.45,z+.9),[(.001,0),(.065,0),(.065,.015),(.018,.025),(.018,.12),(.055,.15),(.07,.23),(.06,.23),(.045,.16),(.001,.145)],g0)
+                        cube("metal_cutlery",(xx-.25,cy+side*.45,z+.91),(.025,.24,.018),g0)
             elif role=="chapel":
                 cube("stone_altar",(cx,y+d-2,z+.55),(2.4,1,1.1),g0)
                 for j in range(3):
