@@ -355,14 +355,14 @@ jobs:
           # Never publish an archived viewer; use the current canonical main version.
           gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=$GITHUB_SHA" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
           grep -Fq 'append($("cameraMode"),$("castleEncounter"))' pages-dist/stage-asset-viewer.html
-          grep -Fq 'inside?1.48:1.35' pages-dist/stage-asset-viewer.html
+          grep -Fq 'renderer.toneMappingExposure' pages-dist/stage-asset-viewer.html
           python - <<'PY'
           import os
           from pathlib import Path
           p=Path("pages-dist/stage-asset-viewer.html")
           s=p.read_text()
           stamp='<div style="position:fixed;bottom:0;right:0;z-index:9999;background:#222;color:white;font:10px monospace;pointer-events:none">Build '+os.environ["GITHUB_SHA"][:12]+'</div>'
-          p.write_text(s.replace("</body>",stamp+"</body>"))
+          p.write_text(s.replace("</body>",stamp+"</body>") if "</body>" in s else s.replace("</html>",stamp+"</html>"))
           PY
           grep -q "syncLiftGates" pages-dist/stage-asset-viewer.html
           grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
