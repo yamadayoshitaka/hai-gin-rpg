@@ -613,6 +613,7 @@ for side in (-1,1):
 for yy in (-8,D+8):
     cube("stone_garden_walk",(W/2,yy,-.12),(W+19,3,.24),groups[0])
 for xx in range(6,int(W)-4,6):
+    if abs(xx-W/2)<4:continue
     cube("stone_garden_planter",(xx,D+12,.25),(3,2,.5),groups[0])
     cube("grass_garden_bed",(xx,D+12,.52),(2.7,1.7,.08),groups[0])
     for dx in (-.85,0,.85):
@@ -649,6 +650,23 @@ for side in (-1,1):
     for yy in range(8,int(D)-2,8):
         garden_bench(gx+side*2.05,yy,side*math.pi/2)
     for yy in range(0,int(D)+1,10):garden_lamp(gx+side*2.15,yy)
+# Rear garden fountain plaza, outside the continuous perimeter route.
+fx,fy=W/2,D+15
+cube("stone_garden_fountain_plaza",(fx,fy,-.12),(8,8,.24),g)
+cube("stone_garden_walk",(fx,D+11.5,-.12),(3,7,.24),g)
+cylinder("stone_fountain_base",(fx,fy,.25),1.7,.5,g,32)
+cylinder("stone_fountain_column",(fx,fy,.9),.35,1.3,g,24)
+cylinder("stone_fountain_bowl",(fx,fy,1.55),.85,.18,g,32)
+water=cylinder("water_fountain_surface",(fx,fy,1.67),.65,.025,g,32)
+water["decorative_water"]=True
+mat=bpy.data.materials.get("castle_fountain_water")
+if mat:water.data.materials.append(mat)
+for k in range(24):
+    a=k*math.tau/24;b=(k+1)*math.tau/24
+    beam("stone_fountain_rim",(fx+.77*math.cos(a),fy+.77*math.sin(a),1.69),(fx+.77*math.cos(b),fy+.77*math.sin(b),1.69),.12,g)
+for side in (-1,1):
+    garden_bench(fx+side*3,fy,side*math.pi/2)
+    garden_lamp(fx+side*3.5,fy+2.5)
 for yy,side in ((-8,-1),(D+8,1)):
     for xx in (W*.25,W*.75):garden_bench(xx,yy+side*2.05,0 if side>0 else math.pi)
     for xx in (W*.12,W*.38,W*.62,W*.88):garden_lamp(xx,yy+side*2.15)
