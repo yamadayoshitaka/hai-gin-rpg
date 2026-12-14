@@ -10,6 +10,7 @@ palette.update({"ceramic":((.78,.76,.68,1),.28),"copper":((.55,.23,.09,1),.38),"
 palette.update({"carpet_red":((.42,.045,.055,1),.88),"carpet_blue":((.045,.13,.34,1),.88),"carpet_green":((.06,.25,.13,1),.88),"carpet_purple":((.23,.06,.29,1),.88),"carpet_gold":((.48,.28,.065,1),.88),"room_tile":((.62,.58,.49,1),.7),"door_oak":((.32,.17,.07,1),.72),"ceiling_plaster":((.68,.65,.58,1),.9)})
 palette.update({"grass":((.12,.30,.045,1),.92),"flower_red":((.72,.04,.10,1),.65),"flower_gold":((.92,.55,.04,1),.65),"marble":((.73,.70,.65,1),.42),"wax":((.83,.74,.49,1),.65),"glass":((.38,.58,.68,1),.24)})
 palette.update({"paper":((.76,.66,.46,1),.88),"painting":((.35,.24,.16,1),.75),"charcoal":((.045,.035,.025,1),.9),"flame":((1,.38,.04,1),.4)})
+palette["map"]=((.72,.59,.36,1),.86)
 palette["royal_crest"]=((.07,.12,.32,1),.83)
 def texture(key,color):
     dedicated=Path("assets/stage-source/materials")/(key+".png")
@@ -59,6 +60,14 @@ def texture(key,color):
         u=x-.5;v=y-.5
         gold=(np.abs(u)>.44)|(np.abs(v)>.46)|((np.abs(u)+np.abs(v)*.7<.23)&(np.abs(u)+np.abs(v)*.7>.19))|((np.abs(u)<.025)&(np.abs(v)<.20))|((np.abs(v-.06)<.025)&(np.abs(u)<.13))
         rgba[gold,:3]=np.array([.83,.58,.15])
+    if key=="map":
+        coast=np.sin(x*13+np.sin(y*9))+np.cos(y*11+x*4)
+        rgba[coast<-.25,:3]=(.28,.43,.49)
+        rgba[np.abs(coast+.25)<.055,:3]=(.24,.18,.10)
+        grid=(np.mod(x*8,1)<.009)|(np.mod(y*8,1)<.009)
+        rgba[grid,:3]*=.72
+        route=np.abs(y-(.5+.18*np.sin(x*8)))<.008
+        rgba[route&(coast>=-.25),:3]=(.45,.15,.08)
     if key=="painting":
         # Original procedural landscape: sky, distant mountains, forest and river.
         horizon=.47+.045*np.sin(x*19)+.025*np.sin(x*43)
@@ -107,6 +116,7 @@ for o in bpy.context.scene.objects:
         elif any(t in name for t in ("cell_bar","weapon","gate_bar","chest_lock")):key="iron"
         elif "mattress" in name:key="linen"
         elif "fabric_book" in name:key="leather"
+        elif name.startswith("paper_wall_map"):key="map"
         elif name.startswith("paper_"):key="paper"
         elif name.startswith("painting_"):key="painting"
         elif name.startswith("ceramic_"):key="ceramic"
