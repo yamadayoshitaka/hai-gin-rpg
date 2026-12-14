@@ -19,6 +19,21 @@ def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
         targets=build_targets(objects,neutral_views,expression_views,part_indices,radius,max_shift)
         names=morphs(objects,targets,registered)
         expression_clips(objects,names)
+        import math
+        deformation={}
+        for name in names:
+            parts={}
+            for part,obj in objects.items():
+                keys=obj.data.shape_keys
+                if not keys or name not in keys.key_blocks: continue
+                basis=keys.key_blocks["Basis"]
+                target=keys.key_blocks[name]
+                distances=[(v.co-b.co).length for v,b in zip(target.data,basis.data)]
+                parts[part]={"vertices":len(distances),"changed":sum(d>1e-7 for d in distances),"max_shift":max(distances,default=0.),"finite":all(math.isfinite(d) for d in distances)}
+            deformation[name]={"parts":parts,"passed":bool(parts) and all(v["finite"] for v in parts.values()) and any(v["changed"] for v in parts.values())}
+        audit["morph_deformation"]=deformation
+        required={"blink","closed","gaze","a","i","u","e","o"}
+        audit["morph_deformation_gate"]=required.issubset(deformation) and all(v["passed"] for v in deformation.values())
         audit["hair_motion"]={}
         for name,spec in hair_specs.items():
             audit["hair_motion"][name]=hair_motion(objects[name],spec["roots"],spec["offsets"])
@@ -63,7 +78,7 @@ def finalize(objects, neutral_views, expression_views, part_indices, hair_specs,
                         key.value=0.
         bpy.context.view_layer.update()
         audit["combined_motion_checks"]=combined
-        audit["motion_gate"]=bool(combined) and audit["expression_collision_gate"] and not any(r["intersections"] for r in combined)
+        audit["motion_gate"]=audit["morph_deformation_gate"] and bool(combined) and audit["expression_collision_gate"] and not any(r["intersections"] for r in combined)
         from animated_hair_audit import inspect as inspect_animation
         audit["animated_collision"]=inspect_animation(objects["head"],[objects[n] for n in hair_specs],out)
         audit["motion_gate"]=audit["motion_gate"] and audit["animated_collision"]["sampled_pass"]
