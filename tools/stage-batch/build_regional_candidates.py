@@ -9,6 +9,13 @@ master=site_root/"stage-output/object-master.json";rows=json.loads(master.read_t
 by_id={x["id"]:x for x in rows if x.get("url")}
 def reset():
     bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+    # Free prior site geometry and imported images; keep reusable generated materials.
+    for mesh in list(bpy.data.meshes):
+        if not mesh.users:bpy.data.meshes.remove(mesh)
+    for mat in list(bpy.data.materials):
+        if not mat.users and not mat.name.startswith("candidate_"):bpy.data.materials.remove(mat)
+    for image in list(bpy.data.images):
+        if not image.users:bpy.data.images.remove(image)
 def material(name,color,rough=.9):
     m=bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.diffuse_color=(*color,1);m.use_nodes=True
@@ -69,13 +76,13 @@ def build_town(s):
         if p["assetId"] not in templates:templates[p["assetId"]]=load_template(p["assetId"])
         instance_template(templates[p["assetId"]],p)
     if s["type"]=="capital":
-        # A distinct central civic keep, with a clear ground-level entrance.
-        for x in (-5.5,5.5):box("stone_wall_keep",x,-d/2+7,3.2,1.0,12,6.4,stone)
-        box("stone_wall_keep_rear",0,-d/2+1.5,3.2,12,1,6.4,stone)
-        for x in (-4.0,4.0):box("stone_wall_keep_front",x,-d/2+12.5,3.2,3.5,1,6.4,stone)
-        box("stone_door_lintel",0,-d/2+12.5,5,4.5,1,2.8,stone)
-        box("roof_slab_keep",0,-d/2+7,6.65,12.8,13,.5,stone)
-        box("floor_keep",0,-d/2+7,.08,10.5,11,.12,stone)
+        # A distinct central civic keep, open toward the main plaza.
+        for x in (-5.5,5.5):box("stone_wall_keep",x,d/2-7,3.2,1.0,12,6.4,stone)
+        box("stone_wall_keep_rear",0,d/2-1.5,3.2,12,1,6.4,stone)
+        for x in (-4.0,4.0):box("stone_wall_keep_front",x,d/2-12.5,3.2,3.5,1,6.4,stone)
+        box("stone_door_lintel",0,d/2-12.5,5,4.5,1,2.8,stone)
+        box("roof_slab_keep",0,d/2-7,6.65,12.8,13,.5,stone)
+        box("floor_keep",0,d/2-7,.08,10.5,11,.12,stone)
     for root,items,mid in templates.values():
         for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
         bpy.data.objects.remove(root,do_unlink=True)
@@ -128,6 +135,9 @@ def build_dungeon(s):
 audit=[]
 for site in layout:
     reset()
+    theme=site.get("theme","silver")
+    palette={"silver":(.42,.39,.33),"frost":(.49,.52,.57),"iron":(.44,.28,.22),"wind":(.46,.42,.31),"sanctuary":(.62,.59,.50),"gold":(.52,.39,.25),"coast":(.42,.46,.43)}
+    color=palette.get(theme,palette["silver"]);stone.diffuse_color=(*color,1);stone.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(*color,1)
     if site["type"] in ("town","capital"):build_town(site)
     else:build_dungeon(site)
     p=export(site["id"])
