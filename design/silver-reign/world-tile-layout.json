@@ -9,63 +9,63 @@
         0
       ],
       "radiusKm": [
-        25,
-        20
+        1.375,
+        1.1
       ]
     },
     {
       "id": "zepharis",
       "centerKm": [
-        -65,
-        45
+        -3.575,
+        2.475
       ],
       "radiusKm": [
-        13,
-        10
+        0.715,
+        0.55
       ]
     },
     {
       "id": "lagnas",
       "centerKm": [
-        -60,
-        -45
+        -3.3,
+        -2.475
       ],
       "radiusKm": [
-        15,
-        12
+        0.825,
+        0.66
       ]
     },
     {
       "id": "nordia",
       "centerKm": [
-        60,
-        50
+        3.3,
+        2.75
       ],
       "radiusKm": [
-        14,
-        11
+        0.77,
+        0.605
       ]
     },
     {
       "id": "orvana",
       "centerKm": [
-        70,
+        3.85,
         0
       ],
       "radiusKm": [
-        15,
-        13
+        0.825,
+        0.715
       ]
     },
     {
       "id": "aster",
       "centerKm": [
-        10,
-        -65
+        0.55,
+        -3.575
       ],
       "radiusKm": [
-        16,
-        10
+        0.88,
+        0.55
       ]
     }
   ],
@@ -89,5 +89,14 @@
   ],
   "standaloneTrees": false,
   "otherBuildings": false,
-  "source": "provisional geometry, not traced from atlas"
+  "source": "provisional scaled atlas layout; actual walking route not validated",
+  "worldScale": {
+    "walkingSpeedMetersPerSecond": 4,
+    "targetDiagonalWalkSeconds": 3600,
+    "widthMeters": 10182.337649086283,
+    "depthMeters": 10182.337649086283,
+    "referenceDiagonalMeters": 14400,
+    "actualRouteTimeRequiresTerrainValidation": true,
+    "chunkSizeMeters": 128
+  }
 }
