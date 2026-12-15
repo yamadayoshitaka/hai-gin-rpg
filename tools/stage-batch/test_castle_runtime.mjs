@@ -70,7 +70,7 @@ const unseen={combat:false,alert:.65,vertical:.1,distance:2.1,visible:false,clea
 assert.ok(eligible(unseen));assert.ok(!eligible({...unseen,combat:true}));assert.ok(!eligible({...unseen,visible:true}));assert.ok(!eligible({...unseen,clear:false}));assert.ok(!eligible({...unseen,distance:2.5}));assert.ok(eligible({...unseen,distance:3,range:3.2}));assert.ok(!eligible({...unseen,vertical:1}));assert.ok(!eligible({...unseen,alert:.98}));
 for(const s of ['mergeGeometries(clones,false)','idx.array.set(indices.subarray','castleBatchedSources.has(o)','castleEntranceRemoved','for(const angle of [0,-sweep*.5,sweep*.5,-sweep,sweep])','for(const h of [.65,1.25,1.75])','emitCastleDust(hit.point','b.max.y>-7.5&&power>=50','const best=combat?candidates.sort','castleJob()==="regent"'])assert.ok(viewer.includes(s),s);
 for(const s of ["id==='lucia'?'regent':id==='commander-female'?'swordsman'","'high_quick','high_heavy','double_slash','triple_slash'"])assert.ok(studio.includes(s),s);
-for(const s of ['def mount_lantern(wall,yy,z,gg,side=-1)','mount_lantern(wall,yy,z,groups[z],side)','abs(p.x-W/2)<2.4'])assert.ok(generator.includes(s),s);
+for(const s of ['def mount_lantern(wall,yy,z,gg,side=-1,axis="x")','mount_lantern(wall,yy,z,groups[z],side)','abs(p.x-W/2)<2.4'])assert.ok(generator.includes(s),s);
 const shared=readFileSync('src/swordsman-quality-v60.mjs','utf8');
 const extractShared=(a,b)=>shared.slice(shared.indexOf('export function '+a),shared.indexOf('export function '+b)).replace('export function','function');
 const attackWindow=vm.runInNewContext(extractShared('attackWindow','segmentDistance')+';attackWindow');
@@ -81,4 +81,11 @@ const cmd={active:true,strength:'weak',hit:true,phase:.6,count:1,queued:true};
 assert.ok(combo(cmd));assert.ok(!combo({...cmd,count:3}));assert.ok(!combo({...cmd,hit:false}));assert.ok(combo({...cmd,hit:false,phase:.9}));assert.ok(!combo({...cmd,strength:'strong'}));assert.ok(!combo({...cmd,queued:false}));
 for(const s of ['castleBladeContact','bladeCapsuleDistance(start.toArray()','h.hitObjects.clear()','h.hitEnemies.clear()','h.fallbackWindow!==window','walkAction?.time','castleAfterDraw','castleObjectAttack','castleEvadeMotion','castleGuardStart','u.stunUntil','castleCamScanAt>=140','castleBatchRevision!==castleNavRevision','matrixAutoUpdate=false','castleRayCandidates(ray,local)','u.p.distanceToSquared(next)<.43'])assert.ok(viewer.includes(s),s);
 for(const s of ["'castle_blade_base','castle_blade_tip'","equipment.bladeSegment()","'dash_slash','riposte','guard_counter'"])assert.ok(studio.includes(s),s);
-console.log('Castle runtime: shared attack windows, combo constraints, collision, camera, render and weapon export contracts passed.');
+const exposure=vm.runInNewContext(between('function castleExposureFactor','function stealthVisible')+';castleExposureFactor');
+assert.ok(exposure(0)<exposure(1));assert.ok(exposure(1)<exposure(2));assert.equal(exposure(10),1.12);assert.equal(exposure(-10),.70);
+const search=vm.runInNewContext(between('function castleSearchOffset','function guardPatrol')+';castleSearchOffset');
+for(let i=0;i<9;i++){const v=search(i);assert.ok(v.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...v)-(1.1+Math.floor(i/3)*.75))<1e-8);}
+assert.ok(JSON.stringify(search(0))!==JSON.stringify(search(1)));
+for(const s of ['fixtureRevision===castleNavRevision','fixture_group!==f.key','castleLocalLight=near.filter','o.intensity=0;o.visible=false','castleExposureFactor(castleLocalLight)','correction=T.MathUtils.clamp(.39-gap','castleRayCandidates(coverRay','u.searchReached=true','u.searchTarget','u.attackWindup&&(d>=1.9','footHeard?feet:castleNoise.p','castleNoise={p:hit.point.clone()'])assert.ok(viewer.includes(s),s);
+for(const s of ['fixture["fixture_axis"]=axis','part.rotation_euler.z+=math.pi/2','math.ceil((w-4)/6)','mount_lantern(edge,xx,z,groups[z],sign,"y")'])assert.ok(generator.includes(s),s);
+console.log('Castle runtime: combat, search patterns, corridor lights, cover spacing, rendering and weapon export contracts passed.');
