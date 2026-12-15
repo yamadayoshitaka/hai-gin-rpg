@@ -173,9 +173,27 @@ for x in (0,W):
         for base in [f["z"] for f in s["floors"] if f["z"]>=0]:
             cylinder("stone_tower_floor",(x,y,base-.15),3.35,.3,groups[base])
         cylinder("stone_tower_crown",(x,y,roof_z+3.8),3.6,.6,roof)
-        bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=3.65,radius2=.12,depth=6,location=(x,y,roof_z+8))
-        spire=bpy.context.object;spire.name="roof_tower_spire";spire.parent=roof
-        cylinder("metal_spire_finial",(x,y,roof_z+11.4),.09,1.2,roof)
+        # Curved slate spire with continuous metric UVs and raised eave/finial trim.
+        rings=[(3.68,4.85),(3.48,5.25),(2.85,6.45),(2.16,7.9),(1.48,9.35),(.76,10.65),(.14,11.65)]
+        n=64;verts=[(r*math.cos(k*math.tau/n),r*math.sin(k*math.tau/n),z) for r,z in rings for k in range(n)]
+        faces=[(j*n+k,j*n+(k+1)%n,(j+1)*n+(k+1)%n,(j+1)*n+k) for j in range(len(rings)-1) for k in range(n)]
+        faces.append(tuple(reversed(range(n))));faces.append(tuple((len(rings)-1)*n+k for k in range(n)))
+        mesh=bpy.data.meshes.new("roof_tower_spire");mesh.from_pydata(verts,[],faces);mesh.update()
+        uv=mesh.uv_layers.new(name="UVMap")
+        for poly in mesh.polygons:
+            if poly.index<(len(rings)-1)*n:
+                j,k=divmod(poly.index,n)
+                for li,u,v in zip(poly.loop_indices,(k/n,(k+1)/n,(k+1)/n,k/n),(rings[j][1],rings[j][1],rings[j+1][1],rings[j+1][1])):
+                    uv.data[li].uv=(u*math.tau*3.4,v-4.85)
+                poly.use_smooth=True
+            else:
+                for li in poly.loop_indices:
+                    v=mesh.vertices[mesh.loops[li].vertex_index].co;uv.data[li].uv=(v.x,v.y)
+        spire=bpy.data.objects.new("roof_tower_spire",mesh);bpy.context.collection.objects.link(spire);spire.location=(x,y,roof_z);spire.parent=roof
+        spire["castle_required_asset"]="textured_spire";required_displays.append(spire)
+        cylinder("metal_spire_eave",(x,y,roof_z+4.86),3.72,.12,roof,vertices=64)
+        cylinder("metal_spire_finial",(x,y,roof_z+11.95),.11,1.0,roof)
+        cylinder("metal_spire_finial_base",(x,y,roof_z+11.65),.23,.16,roof)
         for zz in [f["z"] for f in s["floors"] if f["z"]>0]:
             for k in range(32):
                 a=k*math.tau/32;bb=(k+1)*math.tau/32
@@ -823,7 +841,8 @@ for z in (5,14,22):
     cube("stone_balcony_floor",(20,-2,z-.2),(8,4,.4),gg)
     for xx in (16.1,23.9):
         cube("stone_balcony_guard",(xx,-2,z+.55),(.2,4,1.1),gg)
-        beam("stone_balcony_bracket",(xx,.1,z-2),(xx,-3.5,z-.3),.45,gg)
+        bx=21.0 if z==5 and xx>W/2-2.5 else xx
+        beam("stone_balcony_bracket",(bx,.1,z-2),(bx,-3.5,z-.3),.45,gg)
     for i in range(17):
         cube("stone_balcony_baluster",(16+i*.5,-3.9,z+.5),(.18,.18,1),gg)
     cube("stone_balcony_handrail",(20,-3.9,z+1.05),(8,.25,.2),gg)
@@ -1025,6 +1044,7 @@ surface_specs={
     "flame":((.95,.28,.04,1),(1,.80,.20,1),.45,0,12,0),
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
     "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
+    "roof":((.065,.095,.14,1),(.25,.34,.43,1),.70,.05,16,.025),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
     "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
     "brocade":((.22,.10,.025,1),(.72,.48,.15,1),.62,.15,75,.009),
@@ -1070,18 +1090,18 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
         links.new(micro.outputs["Fac"],roughmap.inputs["Value"])
     links.new(roughmap.outputs["Result"],bs.inputs["Roughness"])
     # Material-specific surface structure, retained in the baked PBR channels.
-    if family=="stone":
+    if family in ("stone","roof"):
         brick=nodes.new("ShaderNodeTexBrick")
         brick.inputs["Scale"].default_value=1
-        brick.inputs["Brick Width"].default_value=.5
-        brick.inputs["Row Height"].default_value=.25
+        brick.inputs["Brick Width"].default_value=.28 if family=="roof" else .5
+        brick.inputs["Row Height"].default_value=.18 if family=="roof" else .25
         brick.inputs["Mortar Size"].default_value=.012
         brick.inputs["Mortar Smooth"].default_value=.008
         brick.inputs["Color1"].default_value=light
         brick.inputs["Color2"].default_value=dark
-        brick.inputs["Mortar"].default_value=(.16,.15,.13,1)
+        brick.inputs["Mortar"].default_value=(.035,.045,.065,1) if family=="roof" else (.16,.15,.13,1)
         links.new(coord.outputs["UV"],brick.inputs["Vector"])
-        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.35
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.22 if family=="roof" else .35
         links.new(brick.outputs["Color"],mix.inputs[1]);links.new(ramp.outputs["Color"],mix.inputs[2])
         links.new(mix.outputs[0],bs.inputs["Base Color"])
         links.new(brick.outputs["Fac"],bn.inputs["Height"])
@@ -1170,8 +1190,9 @@ expected_area=sum((b-a)*(e-c) for a,b in zip(rx,rx[1:]) for c,e in zip(ry,ry[1:]
 actual_area=sum((b-a)*(e-c) for ob,(a,c,b,e) in roof_slabs if ob.name in bpy.context.scene.objects)
 expected_training=3*sum(r["id"] in ("guard","armory","training") for f in s["floors"] for r in f["rooms"])
 actual_training=sum(ob.get("castle_required_asset")=="training_shield" for ob in required_displays if ob.name in bpy.context.scene.objects)
+spire_count=sum(ob.get("castle_required_asset")=="textured_spire" and ob.data.materials and ob.data.materials[0].name=="castle_surface_roof" for ob in required_displays if ob.name in bpy.context.scene.objects)
 required=[ob.name for ob,_ in roof_slabs]+[ob.name for ob in required_displays]
-asset_audit={"roof_area_expected":expected_area,"roof_area_actual":actual_area,"roof_holes":roof_holes,"training_shields_expected":expected_training,"training_shields_actual":actual_training,"required_meshes":required,"pass":abs(actual_area-expected_area)<.001 and expected_area>0 and actual_training==expected_training}
+asset_audit={"roof_area_expected":expected_area,"roof_area_actual":actual_area,"roof_holes":roof_holes,"training_shields_expected":expected_training,"training_shields_actual":actual_training,"textured_spires":spire_count,"required_meshes":required,"pass":abs(actual_area-expected_area)<.001 and expected_area>0 and actual_training==expected_training and spire_count==4}
 (out/"castle-required-assets.json").write_text(json.dumps(asset_audit,indent=2))
 if not asset_audit["pass"]:raise RuntimeError("Castle required roof or shield geometry missing")
 (out/"furniture-placement-audit.json").write_text(json.dumps({"unresolved":[o.name for o in bpy.context.scene.objects if o.get("placement_unresolved")],"assembly_count":len({o.get("furniture_assembly") for o in bpy.context.scene.objects if o.get("furniture_assembly")}),"omitted":placement_omissions},indent=2))
