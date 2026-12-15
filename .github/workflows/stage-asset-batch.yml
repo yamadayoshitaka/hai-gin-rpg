@@ -65,6 +65,7 @@ jobs:
             tools/stage-batch/castle_design_blender.py
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/retire_castle_entry.py
+            tools/stage-batch/publish_object_master.py
             tools/stage-batch/test_pages_stage_guard.py
           sparse-checkout-cone-mode: false
       - name: Verify source and run lightweight castle regressions
@@ -406,6 +407,7 @@ jobs:
             src/arena-element-fx.mjs
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/retire_castle_entry.py
+            tools/stage-batch/publish_object_master.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
@@ -543,6 +545,8 @@ jobs:
           fi
           test "$(head -c 4 "$dest")" = OggS
           printf '%s\n' 'Handel: Water Music, Alla hornpipe. Performance: United States Marine Band Chamber Orchestra.' 'Source: Wikimedia Commons, original file page; public-domain designation must be retained.' 'https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' > pages-dist/stage-output/audio/SOURCE.txt
+      - name: Publish canonical object master and quality audit
+        run: python tools/stage-batch/publish_object_master.py pages-dist
       - name: Retire redundant castle infiltration entry and buttons
         run: python tools/stage-batch/retire_castle_entry.py pages-dist
       - uses: actions/upload-pages-artifact@v3
