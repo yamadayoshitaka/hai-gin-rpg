@@ -1,11 +1,6 @@
 name: P586 P535 baseline review
 on:
   workflow_dispatch:
-    inputs:
-      source_run:
-        description: Run containing p535-input artifact (GLB, calibration.json, reference masks)
-        required: true
-        type: string
 permissions:
   contents: read
   actions: read
@@ -19,12 +14,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy pillow
-      - uses: actions/download-artifact@v4
-        with:
-          name: p535-input
-          run-id: ${{ inputs.source_run }}
-          github-token: ${{ github.token }}
-          path: work/p586/input
+      - name: Load fixed P535 input
+        run: |
+          mkdir -p work/p586/input work/p586/output
+          if [ ! -f assets/face-jobs/lucia/p586-input/lucia_P535_silver_hair.glb ]; then
+            echo "P535 input package not registered" | tee work/p586/output/input_error.txt
+            exit 1
+          fi
+          cp -a assets/face-jobs/lucia/p586-input/. work/p586/input/
       - uses: ./.github/actions/setup-blender
       - name: Baseline and ten-view render
         shell: bash
