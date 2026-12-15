@@ -187,3 +187,12 @@ assert.ok(guardTap(400));assert.ok(!guardTap(600));
 const guardDepleted=vm.runInNewContext(between('function castleGuardActive','const guardButton=')+';castleGuardActive',{walking:true,castleCombatActive:()=>true,stageSP:5,guardUntil:550,castleGuardHeld:true});
 assert.ok(!guardDepleted(400));
 for(const s of ['castleWindowSun(now,hour,sun,observer)','stone_window_sill','castleWindowFx.length','castleRayCandidates(probe,stealthOccluders(start,end))','-webkit-touch-callout:none','addEventListener("contextmenu"','addEventListener("selectstart"','guardUntil=now+550','castleBeginGuard(true)','collisionSweep:','break collisionSweep','Math.min(t,1/30)','now-propLastTick<125'])assert.ok(viewer.includes(s),s);
+
+const spellCatalog=vm.runInNewContext(readFileSync('src/arena-magic-catalog.mjs','utf8').replace(/^export /gm,'')+';({ARENA_MAGIC,LUCIA_COMBAT})');
+assert.equal(spellCatalog.LUCIA_COMBAT.ordinaryRangedSpell,'qi_bolt');assert.equal(spellCatalog.LUCIA_COMBAT.meleePrimary,false);
+assert.equal(spellCatalog.LUCIA_COMBAT.ultimateSpell,'silver_resonance');
+const availableMagic=vm.runInNewContext(between('const castleMagicSupported=','function castleMagicDialog')+';castleMagicAvailable');
+for(const id of ['qi_bolt','fireball','ice_lance','slow','sleep','attack_down','silver_resonance','heal'])assert.ok(availableMagic(spellCatalog.ARENA_MAGIC.find(t=>t.id===id)),id);
+assert.ok(!availableMagic(spellCatalog.ARENA_MAGIC.find(t=>t.id==='dispel')));
+for(const s of ['m.decompose(inner.position,inner.quaternion,inner.scale)','inner.matrixAutoUpdate=true','actor.userData.stageBodyProfile','castle_head_crown','castle_head_chin',"['fire','ice','lightning','holy','heal']","stageExport&&equipmentState.job==='swordsman'"])assert.ok(studio.includes(s),s);
+for(const s of ['-pose8-trs9','castleAuditCastBody(g.scene,id)','ratio-profile.headRatio','castleOpenMagicTargets("qi_bolt")','castleOpenMagicList()','LUCIA_COMBAT.ultimateSpell','castleTickSpell();updateStageCull()','t.castSeconds*1000','stageMP-=t.mp;stageSP-=t.sp','castleSpell=null;castlePendingHit=null'])assert.ok(viewer.includes(s),s);
