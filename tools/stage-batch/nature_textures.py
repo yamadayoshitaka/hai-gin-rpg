@@ -27,8 +27,21 @@ def maps(key, size=None):
         h+=.10*np.sin(2*np.pi*(31*x+7*y))*np.sin(2*np.pi*(3*x+41*y))
     if key=="birch":h+=.18*np.sin(2*np.pi*(2*x+35*y))
     if key in ("foam","river","deepsea","shore"):h+=.13*np.sin(2*np.pi*(11*x+5*y))
+    # Fine stochastic surface detail; retain seamless edges and avoid increasing GPU texture size.
+    detail=rng.uniform(-1,1,(size,size)).astype(np.float32)
+    detail=(detail+np.roll(detail,1,axis=0)+np.roll(detail,1,axis=1))*.333333
+    if key not in ("water","river","deepsea","shore","foam","ice"):
+        h+=detail*(.032 if key in ("leaf","pine","drygrass") else .052)
+    if key=="bark":
+        furrow=np.sin(2*np.pi*(22*x+.7*np.sin(2*np.pi*y)+.15*np.sin(2*np.pi*3*y)))
+        h-=.075*np.maximum(0,furrow)**6
+    if key=="birch":
+        h-=.06*np.maximum(0,np.sin(2*np.pi*(44*y+2*x)))**8
     base=np.array(colors.get(key,colors["soil"]),dtype=np.float32)
     rgb=np.clip(base[None,None,:]*(1+h[:,:,None]*1.25),0,1)
+    if key in ("stone","cliff","gravel","soil","bark","birch","sand"):
+        weathering=np.clip(.5+.5*h,0,1)
+        rgb=np.clip(rgb*(1+weathering[:,:,None]*np.array([.045,.005,-.045],dtype=np.float32)),0,1)
     dx=(np.roll(h,-1,1)-np.roll(h,1,1))*3*size/1024;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*3*size/1024
     n=np.stack([-dx,-dy,np.ones_like(h)],axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
     rough=np.clip((.16 if key in ("water","shore","deepsea","river","ice") else .48 if key=="mud" else .85)+h*.22,.05,1)
