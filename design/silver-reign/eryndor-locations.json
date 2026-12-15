@@ -1,0 +1,697 @@
+{
+  "version": 1,
+  "continentId": "eryndor",
+  "name": "エリンドル大陸",
+  "coordinateUnit": "m",
+  "status": "provisional",
+  "nations": [
+    {
+      "id": "celestia",
+      "name": "セレスティア連邦"
+    },
+    {
+      "id": "norvein",
+      "name": "ノルヴェイン王国"
+    },
+    {
+      "id": "valgras",
+      "name": "ヴァルグラス帝国"
+    },
+    {
+      "id": "leandor",
+      "name": "レアンドル公国"
+    },
+    {
+      "id": "iris",
+      "name": "イリス教国"
+    },
+    {
+      "id": "almarest",
+      "name": "アルマレスト王国"
+    },
+    {
+      "id": "estria",
+      "name": "エストリア同盟"
+    }
+  ],
+  "locations": [
+    {
+      "id": "celestia-capital",
+      "nationId": "celestia",
+      "type": "capital",
+      "name": "王都セレスティア",
+      "position": [
+        0,
+        -55
+      ],
+      "level": [
+        1,
+        8
+      ],
+      "status": "existing",
+      "assetId": "castle-grand-hall-v1"
+    },
+    {
+      "id": "celestia-town",
+      "nationId": "celestia",
+      "type": "town",
+      "name": "白銀の宿場町",
+      "position": [
+        170,
+        -55
+      ],
+      "level": [
+        1,
+        8
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "celestia-cave",
+      "nationId": "celestia",
+      "type": "cave",
+      "name": "星見の洞窟",
+      "position": [
+        0,
+        95
+      ],
+      "level": [
+        2,
+        10
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "celestia-dungeon",
+      "nationId": "celestia",
+      "type": "dungeon",
+      "name": "旧王国地下遺構",
+      "position": [
+        -170,
+        -55
+      ],
+      "level": [
+        4,
+        12
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "celestia-tower",
+      "nationId": "celestia",
+      "type": "tower",
+      "name": "黎明の塔",
+      "position": [
+        0,
+        -205
+      ],
+      "level": [
+        6,
+        14
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "norvein-capital",
+      "nationId": "norvein",
+      "type": "capital",
+      "name": "王都ノルヴェイン",
+      "position": [
+        -420,
+        -710
+      ],
+      "level": [
+        5,
+        12
+      ],
+      "status": "planned",
+      "assetId": null
+    },
+    {
+      "id": "norvein-town",
+      "nationId": "norvein",
+      "type": "town",
+      "name": "霜麦の村",
+      "position": [
+        -318,
+        -590
+      ],
+      "level": [
+        4,
+        12
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "norvein-cave",
+      "nationId": "norvein",
+      "type": "cave",
+      "name": "凍風洞窟",
+      "position": [
+        -556,
+        -620
+      ],
+      "level": [
+        6,
+        14
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "norvein-dungeon",
+      "nationId": "norvein",
+      "type": "dungeon",
+      "name": "北境砦地下牢",
+      "position": [
+        -522,
+        -830
+      ],
+      "level": [
+        8,
+        16
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "norvein-tower",
+      "nationId": "norvein",
+      "type": "tower",
+      "name": "白狼の監視塔",
+      "position": [
+        -284,
+        -800
+      ],
+      "level": [
+        10,
+        18
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "valgras-capital",
+      "nationId": "valgras",
+      "type": "capital",
+      "name": "帝都ヴァルグラス",
+      "position": [
+        690,
+        -440
+      ],
+      "level": [
+        9,
+        16
+      ],
+      "status": "planned",
+      "assetId": null
+    },
+    {
+      "id": "valgras-town",
+      "nationId": "valgras",
+      "type": "town",
+      "name": "黒鉄の鉱山町",
+      "position": [
+        642,
+        -296
+      ],
+      "level": [
+        8,
+        16
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "valgras-cave",
+      "nationId": "valgras",
+      "type": "cave",
+      "name": "赤鉄坑道",
+      "position": [
+        527,
+        -483
+      ],
+      "level": [
+        10,
+        18
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "valgras-dungeon",
+      "nationId": "valgras",
+      "type": "dungeon",
+      "name": "帝国旧兵器庫",
+      "position": [
+        738,
+        -584
+      ],
+      "level": [
+        12,
+        20
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "valgras-tower",
+      "nationId": "valgras",
+      "type": "tower",
+      "name": "黒鷲の塔",
+      "position": [
+        853,
+        -398
+      ],
+      "level": [
+        14,
+        22
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "leandor-capital",
+      "nationId": "leandor",
+      "type": "capital",
+      "name": "公都レアンドル",
+      "position": [
+        -920,
+        -180
+      ],
+      "level": [
+        13,
+        20
+      ],
+      "status": "planned",
+      "assetId": null
+    },
+    {
+      "id": "leandor-town",
+      "nationId": "leandor",
+      "type": "town",
+      "name": "風車の町",
+      "position": [
+        -1080,
+        -128
+      ],
+      "level": [
+        12,
+        20
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "leandor-cave",
+      "nationId": "leandor",
+      "type": "cave",
+      "name": "風鳴りの洞窟",
+      "position": [
+        -979,
+        -321
+      ],
+      "level": [
+        14,
+        22
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "leandor-dungeon",
+      "nationId": "leandor",
+      "type": "dungeon",
+      "name": "自由騎士の廃砦",
+      "position": [
+        -760,
+        -232
+      ],
+      "level": [
+        16,
+        24
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "leandor-tower",
+      "nationId": "leandor",
+      "type": "tower",
+      "name": "西境の灯塔",
+      "position": [
+        -861,
+        -39
+      ],
+      "level": [
+        18,
+        26
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "iris-capital",
+      "nationId": "iris",
+      "type": "capital",
+      "name": "聖都イリス",
+      "position": [
+        90,
+        -530
+      ],
+      "level": [
+        17,
+        24
+      ],
+      "status": "planned",
+      "assetId": null
+    },
+    {
+      "id": "iris-town",
+      "nationId": "iris",
+      "type": "town",
+      "name": "巡礼宿場",
+      "position": [
+        -52,
+        -612
+      ],
+      "level": [
+        16,
+        24
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "iris-cave",
+      "nationId": "iris",
+      "type": "cave",
+      "name": "聖泉洞窟",
+      "position": [
+        183,
+        -656
+      ],
+      "level": [
+        18,
+        26
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "iris-dungeon",
+      "nationId": "iris",
+      "type": "dungeon",
+      "name": "封印の地下聖堂",
+      "position": [
+        232,
+        -448
+      ],
+      "level": [
+        20,
+        28
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "iris-tower",
+      "nationId": "iris",
+      "type": "tower",
+      "name": "月祈りの塔",
+      "position": [
+        -3,
+        -404
+      ],
+      "level": [
+        22,
+        30
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "almarest-capital",
+      "nationId": "almarest",
+      "type": "capital",
+      "name": "商都アルマレスト",
+      "position": [
+        -460,
+        520
+      ],
+      "level": [
+        21,
+        28
+      ],
+      "status": "planned",
+      "assetId": null
+    },
+    {
+      "id": "almarest-town",
+      "nationId": "almarest",
+      "type": "town",
+      "name": "黄金市の町",
+      "position": [
+        -471,
+        370
+      ],
+      "level": [
+        20,
+        28
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "almarest-cave",
+      "nationId": "almarest",
+      "type": "cave",
+      "name": "琥珀の洞窟",
+      "position": [
+        -290,
+        511
+      ],
+      "level": [
+        22,
+        30
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "almarest-dungeon",
+      "nationId": "almarest",
+      "type": "dungeon",
+      "name": "没落貴族の地下宮殿",
+      "position": [
+        -449,
+        670
+      ],
+      "level": [
+        24,
+        32
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "almarest-tower",
+      "nationId": "almarest",
+      "type": "tower",
+      "name": "黄金の塔",
+      "position": [
+        -630,
+        530
+      ],
+      "level": [
+        26,
+        34
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "estria-capital",
+      "nationId": "estria",
+      "type": "capital",
+      "name": "港都エストリア",
+      "position": [
+        760,
+        540
+      ],
+      "level": [
+        25,
+        32
+      ],
+      "status": "planned",
+      "assetId": null
+    },
+    {
+      "id": "estria-town",
+      "nationId": "estria",
+      "type": "town",
+      "name": "潮風の町",
+      "position": [
+        890,
+        443
+      ],
+      "level": [
+        24,
+        32
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "estria-cave",
+      "nationId": "estria",
+      "type": "cave",
+      "name": "海蝕洞窟",
+      "position": [
+        870,
+        654
+      ],
+      "level": [
+        26,
+        34
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "estria-dungeon",
+      "nationId": "estria",
+      "type": "dungeon",
+      "name": "密輸団の地下水路",
+      "position": [
+        631,
+        637
+      ],
+      "level": [
+        28,
+        36
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "estria-tower",
+      "nationId": "estria",
+      "type": "tower",
+      "name": "海峡の灯塔",
+      "position": [
+        650,
+        426
+      ],
+      "level": [
+        30,
+        38
+      ],
+      "status": "planned"
+    }
+  ],
+  "routes": [
+    {
+      "from": "celestia-capital",
+      "to": "celestia-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "norvein-capital",
+      "to": "norvein-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "norvein-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "valgras-capital",
+      "to": "valgras-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "valgras-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "leandor-capital",
+      "to": "leandor-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "leandor-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "iris-capital",
+      "to": "iris-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "iris-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "almarest-capital",
+      "to": "almarest-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "almarest-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "estria-capital",
+      "to": "estria-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "estria-capital",
+      "type": "highway",
+      "status": "planned"
+    }
+  ],
+  "biomes": [
+    {
+      "id": "central-meadow",
+      "name": "中央草原",
+      "type": "meadow",
+      "center": [
+        -160,
+        160
+      ],
+      "radius": 270
+    },
+    {
+      "id": "iron-waste",
+      "name": "赤鉄荒野",
+      "type": "wasteland",
+      "center": [
+        780,
+        -160
+      ],
+      "radius": 210
+    },
+    {
+      "id": "west-wood",
+      "name": "西境森林",
+      "type": "forest",
+      "center": [
+        -720,
+        120
+      ],
+      "radius": 250
+    },
+    {
+      "id": "north-highlands",
+      "name": "北境高地",
+      "type": "highlands",
+      "center": [
+        -300,
+        -650
+      ],
+      "radius": 240
+    }
+  ],
+  "notes": [
+    "Location coordinates verified on dry land, not route passability.",
+    "Only Celestia castle is an existing 3D destination. Other locations are definitions; no new model requested."
+  ]
+}
