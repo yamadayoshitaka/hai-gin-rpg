@@ -343,7 +343,13 @@ for f in s["floors"]:
                         xx=cx-2.4+j*1.6;yy=cy+side*1.3
                         cube("wood_dining_bench",(xx,yy,z+.48),(1.2,.45,.12),g0)
                         for dx in (-.45,.45):cube("wood_bench_leg",(xx+dx,yy,z+.21),(.15,.4,.42),g0)
-                        cylinder("metal_dining_plate",(xx,cy+side*.45,z+.9),.19,.035,g0)
+                        plate=cylinder("ceramic_dining_plate",(xx,cy+side*.45,z+.898),.19,.035,g0,32)
+                        plate["damageable"]=True
+                        cup=cylinder("ceramic_dining_cup",(xx+.24,cy+side*.23,z+.958),.063,.15,g0,20)
+                        cup["damageable"]=True
+                        # Pewter cutlery is deformable, unlike ceramic tableware.
+                        cube("metal_dining_knife",(xx-.25,cy+side*.45,z+.889),(.035,.20,.015),g0)
+                        cube("metal_dining_fork",(xx+.25,cy+side*.49,z+.889),(.04,.19,.015),g0)
             elif role=="chapel":
                 cube("stone_altar",(cx,y+d-2,z+.55),(2.4,1,1.1),g0)
                 for j in range(3):
@@ -930,6 +936,7 @@ for f in s["floors"]:
                     ob["damageable"]=True;ob["damage_group"]=key
 # Authored procedural surface design, shared by material family.
 surface_specs={
+    "ceramic":((.46,.43,.36,1),(.83,.80,.70,1),.28,0,32,.003),
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
     "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
