@@ -1,0 +1,91 @@
+name: P599 publish hair viewer only
+on:
+  push:
+    branches: [character-face-hair-equipment-viewers]
+    paths: ['.github/workflows/p599-publish-hair-viewer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  await-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Require successful pinned generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run watch 49574544411 -R "$GITHUB_REPOSITORY" --exit-status --interval 15
+          gh run view 49574544411 -R "$GITHUB_REPOSITORY" --json conclusion,headSha --jq '.conclusion+" "+.headSha' | grep -Fx 'success 6ef940b16052e531e8b23bafe415e0ef0f10f044'
+  publish:
+    needs: await-geometry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Restore active successful Pages baseline and download verified hair package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id" || { echo "::error::No active successful Pages baseline"; exit 1; }
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact" || { echo "::error::Current Pages archive unavailable; do not deploy"; exit 1; }
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          gh run download 49574544411 -R "$GITHUB_REPOSITORY" -n p599-lucia-hair-viewer -D /tmp/p599
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+          echo "P599 baseline deployment run: $id"
+      - name: Add isolated hair viewer and exact GLBs without replacing other site files
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,struct,shutil,hashlib
+          from pathlib import Path
+          base=Path("pages-dist")
+          src=Path("/tmp/p599")
+          dest=base/"hair-studio"
+          assert not dest.exists(), "Existing hair-studio path; refuse overwrite"
+          m=json.loads((src/"p599-hair/manifest.json").read_text())
+          assert m["strand_count"]==100000 and m["character"]=="lucia"
+          required=("lucia_skinhead.glb","lucia_hair_base.glb","lucia_straight_preview.glb","lucia_straight_100000.glb")
+          for name in required:
+              p=src/"p599-hair"/name
+              with p.open("rb") as f: hdr=f.read(12)
+              assert struct.unpack("<4sII",hdr)==(b"glTF",2,p.stat().st_size)
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json")}
+          dest.mkdir()
+          html=(src/"hair-viewer.html").read_text()
+          html=html.replace('href="./face-viewer.html"','href="../face-regression-viewer.html"').replace('<a href="./character-parts-viewer.html?mode=hair">髪パーツ</a>','').replace('<a href="./character-parts-viewer.html?mode=assembly">顔＆髪</a>','')
+          (dest/"index.html").write_text(html)
+          shutil.copytree(src/"p599-hair",dest/"p599-hair")
+          for name,digest in old.items():
+              assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P599 overlay verified",len(old),"existing web files unchanged")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p599-hair-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p599-hair-${{ github.run_attempt }}
