@@ -4,7 +4,7 @@ from register_models import register
 HERE=Path(__file__).resolve().parent
 GENERATORS={"castle_design":"castle_design_blender.py","prop":"prop_blender.py","building":"building_blender.py","terrain":"terrain_blender.py","vegetation":"vegetation_blender.py"}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");p.add_argument("--target",default="all");p.add_argument("--skip-render",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--jobs",type=Path,required=True);p.add_argument("--output",type=Path,default=Path("stage-output"));p.add_argument("--blender",default="blender");p.add_argument("--target",default="all");p.add_argument("--skip-render",action="store_true");p.add_argument("--material-only",action="store_true");a=p.parse_args()
     a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
     subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
@@ -60,6 +60,8 @@ def main():
                     if any(actual.get(p)!=h for p,h in expected.items()):raise RuntimeError("Checkpoint restore verification failed: "+label)
                     print("REUSED STEP",id,label,flush=True)
                 else:
+                    if a.material_only and label in ("01-geometry","02-detail"):
+                        raise RuntimeError("Material-only requires verified geometry checkpoint: "+label+"; run build_review explicitly")
                     action()
                     tmp=folder.with_name(folder.name+".tmp")
                     if tmp.exists():shutil.rmtree(tmp)
