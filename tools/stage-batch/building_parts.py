@@ -33,11 +33,15 @@ def add_parts(spec,groups,cube):
             if kind in {"door","window"}:
                 # Hinge is an explicitly measured world-space coordinate.
                 hinge=Vector(part["hinge"]);pivot=bpy.data.objects.new(part["id"]+"_hinge",None);bpy.context.collection.objects.link(pivot);pivot.parent=parent;pivot.location=hinge
+                if kind=="door":
+                    pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["door_sign"]=1;pivot["dynamicCollision"]=True
                 obj.parent=pivot;obj.location=Vector(center)-hinge
+                if kind=="door":obj["damageable"]=True;obj["damage_group"]=pivot.name;obj["dynamicCollision"]=True
                 if kind=="door":
                     style=part.get("style","plank");x,y,z=center;w,t,h=size
                     def attached(name,c,sz):
                         a=cube(name,c,sz,parent);a.parent=pivot;a.location=Vector(c)-hinge
+                        a["damageable"]=True;a["damage_group"]=pivot.name;a["dynamicCollision"]=True
                     if style=="iron":
                         bpy.data.objects.remove(obj,do_unlink=True)
                         for i in range(9):attached("metal_gate_bar",(x-w*.46+w*.92*i/8,y,z),(.065,t,h))
