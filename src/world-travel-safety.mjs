@@ -12,3 +12,23 @@ export function groundSealRects(rect,excluded=[],step=2){
 }
 export function travelOffsets(max=12){const out=[[0,0]];for(let r=1;r<=max;r+=1)for(let i=0;i<Math.max(8,Math.ceil(r*4));i++){const a=i*Math.PI*2/Math.max(8,Math.ceil(r*4));out.push([Math.cos(a)*r,Math.sin(a)*r]);}return out;}
 export function safeTravelPosition(x,z,check,max=12){if(!Number.isFinite(x)||!Number.isFinite(z))return null;for(const [dx,dz] of travelOffsets(max)){const y=check(x+dx,z+dz);if(Number.isFinite(y))return {x:x+dx,y,z:z+dz};}return null;}
+
+// Project the complete basement flight and opening perimeter onto the repair plane,
+// not merely the two steps whose height intersects the plane.
+export function basementPortalRect(name,box){
+ const {min,max}=box;
+ if(!/stair|landing|arrival|departure|lift|shaft|atrium|opening_guard|opening_baluster|basement.*(?:entry|entrance|access)|(?:entry|entrance|access).*basement/i.test(name))return null;
+ if(max.y< -8.6||min.y>1.1||max.x-min.x<.04||max.z-min.z<.04)return null;
+ const pad=/stair|landing|arrival|departure/i.test(name)?.65:.45;
+ return [min.x-pad,max.x+pad,min.z-pad,max.z+pad];
+}
+export function repairSupport(rects,excluded,x,z,y){
+ if(!Number.isFinite(y)||y<-.38||excluded.some(r=>containsXZ(r,x,z)))return null;
+ return rects.some(r=>containsXZ(r,x,z))?-.13:null;
+}
+
+// Clear the exposed seam beside descending stairs as well as the tread footprint.
+// Keep the same exclusion for render geometry and analytic support.
+export function basementSideClearance(portals=[]){
+ return portals.filter(p=>/stair|landing|arrival|departure/i.test(p.name)&&p.y<.4).map(p=>[p.rect[0]-.85,p.rect[1]+.85,p.rect[2]-.85,p.rect[3]+.85]);
+}
