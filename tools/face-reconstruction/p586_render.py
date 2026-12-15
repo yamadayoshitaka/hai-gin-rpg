@@ -16,7 +16,7 @@ scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"
 scene.render.image_settings.color_mode="RGB"
 scene.display.shading.light="FLAT"
-scene.display.shading.color_type="SINGLE"
+scene.display.shading.color_type="OBJECT"
 scene.display.shading.single_color=(1,1,1)
 scene.display.shading.background_type="WORLD"
 scene.display.shading.show_shadows=False
@@ -26,7 +26,9 @@ scene.world=bpy.data.worlds.new("MaskWorld")
 scene.world.color=(0,0,0)
 scene.view_settings.view_transform="Standard"
 for o in scene.objects:
-    if o.type=="MESH": o.hide_render=o not in hair
+    if o.type=="MESH":
+        o.hide_render=False
+        o.color=(1,1,1,1) if o in hair else (0,0,0,1)
 cam=bpy.data.objects.new("P586_camera",bpy.data.cameras.new("P586_camera"))
 scene.collection.objects.link(cam)
 scene.camera=cam
