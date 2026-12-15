@@ -17,18 +17,21 @@ if not floors or not stairs:raise RuntimeError("Navigation scope has no authored
 # scene-wide depsgraph ray caster tens of thousands of times.
 objects=[]
 for ob in bpy.context.scene.objects:
-    if ob.type!="MESH" or ob.hide_render:continue
+    if ob.type!="MESH" or not ob.visible_get():continue
     ev=ob.evaluated_get(deps)
     corners=[ev.matrix_world@Vector(v) for v in ev.bound_box]
     objects.append((ob,min(v.z for v in corners),max(v.z for v in corners)))
 trees={}
 ray_count=0
+bvh_builds=0
+parity_samples=0
 def is_door(ob):
     while ob:
         if ob.get("interactive_door"):return True
         ob=ob.parent
     return False
 def get_tree(lo,hi,opened=False):
+    global bvh_builds
     key=(lo,hi,opened)
     if key in trees:return trees[key]
     # Only one range at a time; avoids accumulating BVHs across all floors.
@@ -50,20 +53,28 @@ def get_tree(lo,hi,opened=False):
     if not faces:raise RuntimeError("Empty navigation BVH: "+str(key))
     tree=BVHTree.FromPolygons(vertices,faces,all_triangles=True)
     print("NAV BVH",key,"triangles",len(faces),flush=True)
+    bvh_builds+=1
     trees[key]=(tree,owners)
     return trees[key]
 def caster(lo,hi,opened=False):
     tree,owners=get_tree(lo,hi,opened)
+    checked=0
     def cast(origin,direction,distance):
-        global ray_count
+        nonlocal checked
+        global ray_count,parity_samples
         ray_count+=1
         pos,normal,index,dist=tree.ray_cast(origin,direction,distance)
+        if not opened and checked<3:
+            checked+=1;parity_samples+=1
+            hit,p,n,*_=bpy.context.scene.ray_cast(deps,origin,direction,distance=distance)
+            if hit!=(pos is not None) or hit and (p-pos).length>.015:
+                raise RuntimeError("Navigation BVH parity mismatch; refusing partial audit")
         return (pos is not None,pos,normal,index,owners[index] if index is not None else None,None)
     return cast
 rows=[]
 for stair in stairs:
     x,y,w,d=stair["rect"];lo=stair["from"];hi=stair["to"]
-    samples=[];cast=caster(lo-.35,hi+2.5)
+    samples=[];cast=caster(lo-.5,hi+2.5)
     for lane in (-.9,0,.9):
       for i in range(41):
         t=i/40
@@ -165,5 +176,5 @@ passed=all(r["pass"] for r in rooms+lift_rows+doorways+corners) and all(r["sampl
 (out/"navigation-audit.json").write_text(json.dumps({"stairs":rows,"rooms":rooms,"lift_landings":lift_rows,"corner_clearance":corners,"doorway_clearance":doorways,"doorway_clearance_pass":all(r["pass"] for r in doorways),"sampled_geometry_pass":passed,"scope":scope,"full_navigation_verified":False,"runtime_lift_verified":False},indent=2))
 checks={"stairs":{"passed":sum(r["sampled_centerline_pass"] for r in rows),"total":len(rows)},"rooms":{"passed":sum(r["pass"] for r in rooms),"total":len(rooms)},"doors":{"passed":sum(r["pass"] for r in doorways),"total":len(doorways)},"corners":{"passed":sum(r["pass"] for r in corners),"total":len(corners)},"lift_geometry":{"passed":sum(r["pass"] for r in lift_rows),"total":len(lift_rows)}}
 for item in checks.values():item["percent"]=round(100*item["passed"]/item["total"],2) if item["total"] else None
-(out/"navigation-metrics.json").write_text(json.dumps({"checks":checks,"scope":scope,"ray_count":ray_count,"seconds":round(time.monotonic()-started,3),"runtime_verified":False},indent=2))
+(out/"navigation-metrics.json").write_text(json.dumps({"checks":checks,"scope":scope,"ray_count":ray_count,"bvh_builds":bvh_builds,"parity_samples":parity_samples,"seconds":round(time.monotonic()-started,3),"runtime_verified":False},indent=2))
 if not passed:raise RuntimeError("Castle navigation geometry audit failed; see navigation-audit.json")
