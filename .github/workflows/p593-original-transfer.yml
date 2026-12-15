@@ -23,9 +23,14 @@ jobs:
         run: |
           set -euo pipefail
           python -m py_compile tools/face-reconstruction/p593_restore_registered.py
+          failed=0
           for c in altea garan lucia asshi; do
-            python tools/face-reconstruction/p593_restore_registered.py --character "$c" --out "work/p593/$c"
+            if ! python tools/face-reconstruction/p593_restore_registered.py --character "$c" --out "work/p593/$c"; then
+              echo "::error::Original integrity check failed for $c"
+              failed=1
+            fi
           done
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

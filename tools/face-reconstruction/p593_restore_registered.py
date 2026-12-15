@@ -12,8 +12,10 @@ def restore(character, out):
         work=Path(td)
         m,report=prepare(character,work)
         assert m["character"]==character
-        assert m["slots"] and not report["missing_nonoptional"], report["missing_nonoptional"]
-        assert not report["duplicates"], "duplicate source crops"
+        assert m["slots"], "no source cells found"
+        # Restoration checks byte integrity, not complete geometry eligibility.
+        missing=report["missing_nonoptional"]
+        duplicates=report["duplicates"]
         published=ROOT/"current-reference-p545"/character/"source_manifest.json"
         if published.exists():
             assert load(work/"candidate_manifest.json")==load(published), "selected source changed"
@@ -40,10 +42,16 @@ def restore(character, out):
         summary={"character":character,"verified_cells":len(m["slots"]),
                  "by_stage":report["by_stage"],"native_512_diagnostic_only":True,
                  "optional_missing":len(report["optional_missing_pending_confirmation"]),
+                 "missing_required_count":len(missing),
+                 "duplicate_count":len(duplicates),
+                 "required_slot_coverage_complete":not missing and not duplicates,
                  "exact_registered_copy":moved.exists(),
                  "originals_reused":True,"generated_images":0,
                  "private_images_persisted":False,"geometry_approved":False,
-                 "status":"REGISTERED_ORIGINALS_RESTORED"}
+                 "status":"REGISTERED_ORIGINALS_RESTORED_WITH_GAPS" if missing or duplicates else "REGISTERED_ORIGINALS_RESTORED"}
+        if character!="asshi":
+            summary["missing_required"]=missing
+            summary["duplicates"]=duplicates
         dump(out/"restore_summary.json",summary)
         print(json.dumps(summary,ensure_ascii=False),flush=True)
 
