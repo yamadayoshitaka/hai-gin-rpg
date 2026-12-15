@@ -1,0 +1,95 @@
+name: P586 P535 baseline review
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Run containing p535-input artifact (GLB, calibration.json, reference masks)
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: p535-input
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: work/p586/input
+      - uses: ./.github/actions/setup-blender
+      - name: Baseline and ten-view render
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/p586/output
+          src=work/p586/input/lucia_P535_silver_hair.glb
+          test -s "$src"
+          test -s work/p586/input/calibration.json
+          python tools/face-reconstruction/p586_validate_input.py work/p586/input | tee work/p586/output/input_audit.json
+          cp "$src" work/p586/output/P535_original.glb
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_baseline.py -- "$src" work/p586/output
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_render.py -- "$src" work/p586/input/calibration.json work/p586/output/render
+          python tools/face-reconstruction/p586_compare.py work/p586/input/reference work/p586/output/render work/p586/output/diff
+      - name: Candidate deformation and acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=tools/face-reconstruction
+          w=work/p586
+          "$BLENDER_BIN" -b --python-exit-code 1 --python-expr "import sys,subprocess; subprocess.check_call([sys.executable,'-m','pip','install','pillow','scipy'])"
+          if test -s "$w/input/landmarks.json"; then
+            python "$p/p586_align.py" "$w/input/reference" "$w/input/landmarks.json" "$w/output/aligned"
+            ref="$w/output/aligned"
+          else
+            ref="$w/input/reference"
+          fi
+          python "$p/p586_compare.py" "$ref" "$w/output/render" "$w/output/diff"
+          cp "$w/output/P535_original.glb" "$w/output/P586_best.glb"
+          best_render="$w/output/render"
+          best_diff="$w/output/diff"
+          for iteration in 1 2 3; do
+          mkdir -p "$w/output/iteration-$iteration"
+          cp "$w/output/P586_best.glb" "$w/output/iteration-$iteration/input.glb"
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python "$p/p586_deform.py" -- "$w/output/iteration-$iteration/input.glb" "$w/input/calibration.json" "$ref" "$best_render" "$w/output/iteration-$iteration"
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python "$p/p586_render.py" -- "$w/output/iteration-$iteration/P586_candidate.glb" "$w/input/calibration.json" "$w/output/iteration-$iteration/render"
+          python "$p/p586_compare.py" "$ref" "$w/output/iteration-$iteration/render" "$w/output/iteration-$iteration/diff"
+          python "$p/p586_accept.py" "$w/output/iteration-$iteration/input.glb" "$w/output/iteration-$iteration/P586_candidate.glb" "$best_diff/p586_comparison.json" "$w/output/iteration-$iteration/diff/p586_comparison.json" "$w/output"
+          cp "$w/output/acceptance.json" "$w/output/iteration-$iteration/acceptance.json"
+          if python -c 'import json,sys;sys.exit(not json.load(open(sys.argv[1]))["accepted"])' "$w/output/acceptance.json"; then
+            best_render="$w/output/iteration-$iteration/render"
+            best_diff="$w/output/iteration-$iteration/diff"
+          else
+            break
+          fi
+          done
+          python "$p/p586_checkpoint.py" "$w/output/P535_original.glb" "$w/output/P586_best.glb" "$w/output/rig_audit.json"
+      - name: Build review JPG
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          files=sorted(Path('work/p586/output/diff').glob('*_diff.png'))
+          assert len(files)==10
+          sheet=Image.new('RGB',(2560,1100),'white')
+          draw=ImageDraw.Draw(sheet)
+          for i,p in enumerate(files):
+              x,y=(i%5)*512,(i//5)*550
+              sheet.paste(ImageOps.contain(Image.open(p),(512,512)),(x,y))
+              draw.text((x+8,y+518),p.stem,fill='black')
+          sheet.save('work/p586/output/P586_review.jpg',quality=95)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p586-baseline-review
+          path: work/p586/output
+          if-no-files-found: error
