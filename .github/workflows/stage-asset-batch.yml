@@ -36,11 +36,20 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
+          sparse-checkout: |
+            stage-asset-viewer.html
+            body-action-studio.html
+            tools/stage-batch/test_castle_runtime.mjs
+            tools/stage-batch/castle_design_blender.py
+            tools/stage-batch/pages_stage_guard.py
+            tools/stage-batch/test_pages_stage_guard.py
+          sparse-checkout-cone-mode: false
       - name: Verify source and run lightweight castle regressions
         run: |
           test "$GITHUB_REF_NAME" = stage-asset-batch-v2
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           node tools/stage-batch/test_castle_runtime.mjs
+          python -m unittest discover -s tools/stage-batch -p test_pages_stage_guard.py
           python - <<'PY'
           import re, subprocess, tempfile
           from pathlib import Path
@@ -70,6 +79,8 @@ jobs:
           python-version: '3.12'
       - name: Install preparation dependencies
         run: pip install pillow numpy
+      - name: Regression tests
+        run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Inspect and extract original archive
         if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: |
@@ -172,8 +183,6 @@ jobs:
       - name: Audit dedicated 4K material sources
         if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: python tools/stage-batch/texture_intake.py
-      - name: Regression tests
-        run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Validate authored job selection before Blender installation
         if: (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
@@ -297,6 +306,7 @@ jobs:
           name: stage-source-audit
           path: stage-output/
           if-no-files-found: error
+          compression-level: 1
 
 # Expanded fourteen-asset review ac83a14
 
@@ -333,7 +343,10 @@ jobs:
         run: |
           set -euo pipefail
           # Use latest successful deployment across all workflows, not just game builds.
-          if [ -d /tmp/stage-preview ]; then test "$(cat /tmp/stage-preview/stage-output/source-commit.txt)" = "$GITHUB_SHA"; fi
+          if [ -d /tmp/stage-preview ]; then
+            test "$(cat /tmp/stage-preview/stage-output/source-commit.txt)" = "$GITHUB_SHA"
+            python tools/stage-batch/pages_stage_guard.py /tmp/stage-preview/stage-output --allow-non-castle
+          fi
           trap 'echo "::error::Pages restore failed at line $LINENO: $BASH_COMMAND"' ERR
           restored=false
           for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
