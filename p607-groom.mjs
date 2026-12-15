@@ -109,13 +109,13 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
    const braided=s.braidSides&&r>clamp(s.braidStart,.12,.85)&&Math.abs(a)>.85;
    const pull=braided?1:amount;
    if(pull>0){
-    const startA=sign*clamp(Math.abs(a),.80,2.15),height=top-H*(1-clamp(s.braidHeight,.35,.90));
-    const startY=mix(y,height,.8),bw=H*clamp(s.braidWidth,.012,.10);
+    const startA=sign*(braided?1.05:clamp(Math.abs(a),.80,2.15)),height=top-H*(1-clamp(s.braidHeight,.35,.90));
+    const startY=braided?height:mix(y,height,.8),bw=H*clamp(s.braidWidth,.012,.10);
     // Stable root allocation into three constituent locks and a local
     // cross-section spread; opposite sides share geometry parameters.
     const lane=Math.floor(random*3),phase=hash(i+17233)*TAU,spread=Math.sqrt(hash(i+70333));
     for(let j=1;j<S;j++){
-     const t=j/(S-1),u=smooth(clamp(t/.85,0,1)),ang=sign*mix(Math.abs(startA),Math.PI,u);
+     const t=j/(S-1),u=smooth(clamp((t-.20)/.65,0,1)),ang=sign*mix(Math.abs(startA),Math.PI,u);
      const yy=mix(startY,joinY,u)+Math.sin(Math.PI*u)*.035*H;
      const rad=clearance(d,ang,yy)+.028*H+(1-u)*.018*H;
      let q=[cx+Math.sin(ang)*rad,yy,cz+Math.cos(ang)*rad];
@@ -132,7 +132,7 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
      }
      const toJoin=smooth(clamp((t-.76)/.24,0,1));
      q=q.map((v,k)=>mix(v,join[k]+(k===1?(random-.5)*H*.025:0),toJoin));
-     const blend=pull*smooth(clamp(t/.23,0,1));points[j]=points[j].map((v,k)=>mix(v,q[k],blend));
+     const blend=pull*smooth(clamp(t/.26,0,1));points[j]=points[j].map((v,k)=>mix(v,q[k],blend));
      const p=points[j],aa=Math.atan2(p[0]-cx,p[2]-cz),rr=Math.hypot(p[0]-cx,p[2]-cz),safe=clearance(d,aa,p[1])+.008*H;
      if(rr<safe){p[0]=cx+Math.sin(aa)*safe;p[2]=cz+Math.cos(aa)*safe}
     }
