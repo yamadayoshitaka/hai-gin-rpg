@@ -266,3 +266,21 @@ for(const name of ['stone_room_wall','stone_landing_guard','wood_stair_rail','st
 for(const marker of ['if(castleShellVisible(o,meta))return true','if(castleShellVisible(o,meta))return false','castleBatchPass={index:0}','n<(walking?8:24)','if(castleBatchedSources.has(o))continue','rise=castleStepHeight(feet.y,support?.point.y)','h+rise','if(rise>0&&next.distanceToSquared(feet)>.000001)','ray.ray.intersectsBox(box)','castlePortalNearby)||castleFarView'])assert.ok(viewer.includes(marker),marker);
 
 for(const marker of ['o.userData.visual_detail>=2&&band>0','Math.max(o.userData.visual_detail??0,castleLodDetail(o.name))','!!o.userData.architecture_shell','(?:castle|shared)_surface_roof'])assert.ok(viewer.includes(marker),marker);
+
+// Open roof gallery fixtures have no perimeter wall; repair retained GLBs and future exports.
+assert.ok(generator.includes('# Recessed gallery decoration on solid perimeter wall spans, clear of doorways.\nfor f in s["floors"]:\n    z=f["z"]\n    if z<0 or z==roof_z:continue'));
+const roofGalleryOrphan=vm.runInNewContext(between('function castleRoofGalleryOrphan','function castleRemoveRoofGallery')+';castleRoofGalleryOrphan');
+for(const name of ['wood_gallery_picture_back','metal_gallery_frame.001','painting_gallery_landscape','stone_gallery_display_shelf','ceramic_gallery_vase']){
+ const node={name,isMesh:true,userData:{},parent:{userData:{floor_label:'Roof',floor_elevation:27}}};
+ assert.ok(roofGalleryOrphan(node),name);node.parent.userData={floor_label:'6F',floor_elevation:22};assert.ok(!roofGalleryOrphan(node),name);
+}
+assert.ok(!roofGalleryOrphan({name:'metal_roof_guard',isMesh:true,userData:{},parent:{userData:{floor_label:'Roof'}}}));
+assert.ok(viewer.includes('root=g.scene;castleRemoveRoofGallery(root);'));
+// Manual camera selection and lock-off survive combat state changes.
+const viewRule=between('function castleViewIsThird','function castleLockWanted');
+for(const [thirdPerson,castleViewManual,combat,expected] of [[true,true,false,true],[true,true,true,true],[false,true,true,false],[false,false,true,true],[false,false,false,false]]){
+ assert.equal(vm.runInNewContext(viewRule+';castleViewIsThird()', {thirdPerson,castleViewManual,castleCombatActive:()=>combat}),expected);
+}
+const lockRule=between('function castleLockWanted','const chaseRay');
+for(const [castleLockOff,valid,expected] of [[true,true,false],[false,true,true],[false,false,false]])assert.equal(vm.runInNewContext(lockRule+';castleLockWanted()', {castleLockOff,castleLock:{},validCastleLock:()=>valid}),expected);
+for(const marker of ['thirdPerson=!castleViewIsThird();castleViewManual=true','castleLockOff=true;castleLock=null','castleLock=!castleLockOff&&validCastleLock(targetUnit)','castleSwordDrawn,castleLockWanted()','castleMoveYaw=Math.atan2','if(!castleLockOff)castleLock=target||null','castleFxLaunch(c,from,to,now)','castleFxRing(feet,t,1.1','castleClearSpellFx()'])assert.ok(viewer.includes(marker),marker);
