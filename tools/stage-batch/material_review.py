@@ -86,17 +86,17 @@ for mat in list(bpy.data.materials):
         
         mean=float(rgb.mean())
         # Deterministic CPU fallback for failed Cycles bake; retain material palette.
-        invalid=(not np.isfinite(rgb).all() or (channel=="Base Color" and mean<.015) or (channel=="Roughness" and mean<.15) or (channel=="Normal" and float(rgb[:,2].mean())<.5))
+        invalid=(not np.isfinite(rgb).all() or (channel=="Base Color" and (mean>.65 or float(np.mean(rgb>.95))>.02)) or (channel=="Base Color" and mean<.015) or (channel=="Roughness" and mean<.15) or (channel=="Normal" and float(rgb[:,2].mean())<.5))
         if invalid:
             family=mat.name.removeprefix("castle_surface_")
             ramps=[n for n in nodes if n.type=="VALTORGB"]
             y,x=np.mgrid[0:resolution,0:resolution].astype(np.float32)/resolution
-            grain=(.5+.22*np.sin(2*np.pi*(13*x+3*y))+.13*np.cos(2*np.pi*(7*x-19*y))+.08*np.sin(2*np.pi*(53*x+47*y))).clip(0,1)
+            grain=(.5+.12*np.sin(2*np.pi*(13*x+3*y))+.07*np.cos(2*np.pi*(7*x-19*y))+.04*np.sin(2*np.pi*(53*x+47*y))).clip(0,1)
             if family=="stone":
                 mortar=((y*4)%1<.045)|(((x*2+np.floor(y*4)*.5)%1)<.035)
-                grain=np.where(mortar,.05,grain)
+                grain=np.where(mortar,.32,grain)
             elif family in ("wood","fabric","brocade"):
-                grain=(grain*.65+.35*(.5+.5*np.sin(2*np.pi*x*(24 if family=="wood" else 96)))).clip(0,1)
+                grain=(.5+.16*np.sin(2*np.pi*(x*(24 if family=="wood" else 96)+.15*np.sin(y*19)))+.06*np.sin(2*np.pi*(x*71+y*.3))).clip(0,1)
             rgba=np.ones((resolution,resolution,4),dtype=np.float32)
             if channel=="Base Color":
                 lo=np.array(ramps[0].color_ramp.elements[0].color[:3] if ramps else bs.inputs["Base Color"].default_value[:3],dtype=np.float32)
@@ -116,6 +116,7 @@ for mat in list(bpy.data.materials):
             print("CPU_PBR_FALLBACK "+img.name,flush=True)
         print(f"BAKE {img.name}: mean={mean:.6f}, max={float(rgb.max()):.6f}",flush=True)
         if not np.isfinite(rgb).all(): raise RuntimeError("Nonfinite bake: "+img.name)
+        if channel=="Base Color" and (mean>.65 or float(np.mean(rgb>.95))>.02): raise RuntimeError("Overbright base color bake: "+img.name)
         if channel=="Base Color" and mean<.015: raise RuntimeError("Black base color bake: "+img.name)
         if channel=="Roughness" and mean<.15: raise RuntimeError("Excessively glossy bake: "+img.name)
         if channel=="Normal" and float(rgb[:,2].mean())<.5: raise RuntimeError("Invalid tangent normal bake: "+img.name)
@@ -137,12 +138,14 @@ for mat in list(bpy.data.materials):
         if channel=="Normal":
             normal=nodes.new("ShaderNodeNormalMap")
             links.new(target.outputs["Color"],normal.inputs["Color"])
+            normal.inputs["Strength"].default_value=.18
             links.new(normal.outputs["Normal"],bs.inputs[channel])
         else:
             links.new(target.outputs["Color"],bs.inputs[channel])
     family=mat.name.removeprefix("castle_surface_")
     if family not in ("metal","brocade"):
         bs.inputs["Metallic"].default_value=0.0
+        bs.inputs["Specular IOR Level"].default_value=.22
     audit.append({"material":mat.name,"channels":[c for c,_,_ in baked],"resolution":resolution,"metallic":float(bs.inputs["Metallic"].default_value),"pixel_checks":[label for _,_,label in baked]})
 if not audit: raise RuntimeError("No castle surface materials baked")
 for entry in audit:
