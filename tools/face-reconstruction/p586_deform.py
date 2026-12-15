@@ -35,6 +35,10 @@ for view,direction in views.items():
     actual=np.asarray(Image.open(renders/(view+".png")).convert("L"))>127
     if ref.shape!=(4096,4096) or actual.shape!=ref.shape or not ref.any(): raise ValueError(view)
     dist,idx=distance_transform_edt(~ref,return_indices=True)
+    from scipy.ndimage import binary_erosion
+    missing=ref&~actual
+    boundary=actual&~binary_erosion(actual,iterations=3)
+    md,mi=distance_transform_edt(~missing,return_indices=True) if missing.any() else (None,None)
     right=cam.matrix_world.to_3x3()@Vector((1,0,0))
     up=cam.matrix_world.to_3x3()@Vector((0,1,0))
     for o in parts:
@@ -42,8 +46,12 @@ for view,direction in views.items():
             p=world_to_camera_view(scene,cam,o.matrix_world@vert.co)
             x,y=int(p.x*4096),int((1-p.y)*4096)
             if not (0<=x<4096 and 0<=y<4096 and p.z>0): continue
-            if not actual[y,x] or ref[y,x] or dist[y,x]>256: continue
-            dy,dx=idx[:,y,x]-[y,x]
+            if actual[y,x] and not ref[y,x] and dist[y,x]<=256:
+                dy,dx=idx[:,y,x]-[y,x]
+            elif md is not None and boundary[y,x] and ref[y,x] and 0<md[y,x]<=96:
+                dy,dx=mi[:,y,x]-[y,x]
+            else:
+                continue
             move=(right*float(dx)-up*float(dy))*(scale/4096)
             delta[o.name][i]+=np.array(move)
             votes[o.name][i]+=1
