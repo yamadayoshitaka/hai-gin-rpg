@@ -175,7 +175,8 @@ for x in (0,W):
         cylinder("stone_tower_crown",(x,y,roof_z+3.8),3.6,.6,roof)
         # Curved slate spire with continuous metric UVs and raised eave/finial trim.
         rings=[(3.68,4.85),(3.48,5.25),(2.85,6.45),(2.16,7.9),(1.48,9.35),(.76,10.65),(.14,11.65)]
-        n=64;verts=[(r*math.cos(k*math.tau/n),r*math.sin(k*math.tau/n),z) for r,z in rings for k in range(n)]
+        concept=s.get("concept",{});height_scale=concept.get("spire_height",1);rings=[(r,4.85+(z-4.85)*height_scale) for r,z in rings]
+        n=concept.get("spire_sides",64);verts=[(r*math.cos(k*math.tau/n),r*math.sin(k*math.tau/n),z) for r,z in rings for k in range(n)]
         faces=[(j*n+k,j*n+(k+1)%n,(j+1)*n+(k+1)%n,(j+1)*n+k) for j in range(len(rings)-1) for k in range(n)]
         faces.append(tuple(reversed(range(n))));faces.append(tuple((len(rings)-1)*n+k for k in range(n)))
         mesh=bpy.data.meshes.new("roof_tower_spire");mesh.from_pydata(verts,[],faces);mesh.update()
@@ -192,8 +193,8 @@ for x in (0,W):
         spire=bpy.data.objects.new("roof_tower_spire",mesh);bpy.context.collection.objects.link(spire);spire.location=(x,y,roof_z);spire.parent=roof
         spire["castle_required_asset"]="textured_spire";required_displays.append(spire)
         cylinder("metal_spire_eave",(x,y,roof_z+4.86),3.72,.12,roof,vertices=64)
-        cylinder("metal_spire_finial",(x,y,roof_z+11.95),.11,1.0,roof)
-        cylinder("metal_spire_finial_base",(x,y,roof_z+11.65),.23,.16,roof)
+        cylinder("metal_spire_finial",(x,y,roof_z+4.85+7.10*height_scale),.11,1.0,roof)
+        cylinder("metal_spire_finial_base",(x,y,roof_z+4.85+6.80*height_scale),.23,.16,roof)
         for zz in [f["z"] for f in s["floors"] if f["z"]>0]:
             for k in range(32):
                 a=k*math.tau/32;bb=(k+1)*math.tau/32
@@ -1076,6 +1077,8 @@ surface_specs={
     "foliage":((.018,.055,.012,1),(.12,.27,.045,1),.78,0,38,.018),
 }
 for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
+    if family in ("stone","roof") and s.get("concept"):
+        tint=s["concept"]["stone_tint"];dark=tuple(min(.95,dark[i]*tint[i]) for i in range(3))+(1,);light=tuple(min(.95,light[i]*tint[i]) for i in range(3))+(1,)
     mat=bpy.data.materials.new("castle_surface_"+family);mat.use_nodes=True
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
     bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=rough;bs.inputs["Metallic"].default_value=metallic
