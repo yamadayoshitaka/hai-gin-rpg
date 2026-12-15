@@ -66,7 +66,7 @@ jobs:
             const page=await browser.newPage({viewport:{width:411,height:915},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});
             page.on('pageerror',e=>report.errors.push(e.message));
             await page.goto(url+'silver-reign-field.html?perfAudit='+process.env.GITHUB_RUN_ID,{waitUntil:'domcontentloaded',timeout:90000});
-            await page.waitForFunction(()=>typeof window.castlePerformance==='function'&&document.querySelector('#walkPad')&&!document.querySelector('#walkPad').hidden,{timeout:240000});
+            await page.waitForFunction(()=>typeof window.castlePerformance==='function'&&document.querySelector('#walkPad')&&!document.querySelector('#walkPad').hidden,null,{timeout:240000});
             const select=page.getByRole('combobox',{name:'描画品質'});
             const quantile=(a,q)=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)*q)]:null;};
             for(const mode of ['0','1','2','auto']){
@@ -75,7 +75,7 @@ jobs:
               const old=await page.evaluate(()=>window.castlePerformance().length);
               await page.waitForTimeout(12000);
               const all=await page.evaluate(()=>window.castlePerformance());
-              const rows=all.slice(Math.max(0,Math.min(old,all.length-1),all.length-20));
+              const added=all.length-old;const rows=all.slice(-Math.min(12,added>0?added:12));
               const metric=k=>rows.map(r=>r[k]);
               report.profiles.push({mode,samples:rows.length,fpsMedian:quantile(metric('fps'),.5),fpsP10:quantile(metric('fps'),.1),cpuP95:quantile(metric('frameCpuMs'),.95),drawCallsP95:quantile(metric('drawCalls'),.95),trianglesP95:quantile(metric('triangles'),.95),texturesP95:quantile(metric('textures'),.95),geometriesP95:quantile(metric('geometries'),.95),raw:rows});
             }
