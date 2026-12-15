@@ -15,7 +15,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '1634ae3255299d80fdd6784bbd8fee4cd71d5614'
+  WORLD_SOURCE: '68d3f8fdfe9b7e5ca83d5b796961746a139a86b5'
+  AUDIO_SOURCE: 'd4f71725a0fe9569f4249dfc0bed4cb708d9441e'
   CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
   NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
@@ -40,12 +41,6 @@ jobs:
             design/silver-reign/eryndor-locations.json
             qa/world-damage.test.mjs
             qa/world-area-music.test.mjs
-            assets/audio/battle/coast.ogg
-            assets/audio/battle/forest.ogg
-            assets/audio/battle/siege.ogg
-            assets/audio/battle/battle.ogg
-            assets/audio/battle/*.txt
-            assets/audio/battle/*.md
             qa/world-collision.test.mjs
             tools/world-preview/split_castle.py
             tools/world-preview/prop_blender.py
@@ -70,6 +65,21 @@ jobs:
           Path('/tmp/world-check.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
           PY
           node --check /tmp/world-check.mjs
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const s=fs.readFileSync('silver-reign-field.html','utf8');
+          const start=s.indexOf('const castleDialogueReadings=');
+          const end=s.indexOf('function speakCastleLine',start);
+          assert.ok(start>=0&&end>start);
+          const parse=new Function(s.slice(start,end)+';return castleLineData;')();
+          assert.equal(parse('ここから先へは通さん！').reading,'ここからさきへはとおさん！');
+          assert.equal(parse('ここは通さん！').reading,'ここはとおさん！');
+          assert.equal(parse({text:'王都',reading:'おうと'}).reading,'おうと');
+          assert.equal(parse('未登録').reading,'');
+          assert.ok(s.includes('speakCastleLine(speaker,entry.reading,actor)'));
+          console.log('Japanese dialogue reading regression passed');
+          JS
           node --input-type=module - <<'JS'
           import fs from "node:fs";
           import {coastDistance,waterSample} from "./src/world-heightfield.mjs";
@@ -188,6 +198,14 @@ jobs:
           (root/"stage-asset-viewer.html").write_text(original)
           print("Explicitly applied requested original castle viewer fall/lock-off fix")
           PY
+      - name: Checkout pinned CC0 battle music and licenses
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.AUDIO_SOURCE }}
+          path: audio-snapshot
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            assets/audio/battle
       - name: Restore missing world music from pinned source and verify
         shell: bash
         run: |
@@ -195,7 +213,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import shutil
-          source=Path("assets/audio/battle")
+          source=Path("audio-snapshot/assets/audio/battle")
           dest=Path("pages-dist/assets/audio/battle")
           dest.mkdir(parents=True,exist_ok=True)
           def valid(p):
@@ -205,12 +223,13 @@ jobs:
               src=source/name
               assert valid(src), f"Invalid pinned source: {src}"
               target=dest/name
-              if not valid(target):
+              if not valid(target) or target.read_bytes()!=src.read_bytes():
                   shutil.copy2(src,target)
-                  print("Restored missing or invalid audio:",target)
-          for src in source.iterdir():
-              if src.is_file() and src.suffix.lower() in (".txt",".md") and not (dest/src.name).exists():
-                  shutil.copy2(src,dest/src.name)
+                  print("Restored pinned CC0 audio:",target)
+          for name in ("LICENSES.md","STAGE_LICENSES.md"):
+              src=source/name
+              assert src.is_file() and "CC0" in src.read_text(),src
+              shutil.copy2(src,dest/name)
           PY
           dest=pages-dist/stage-output/audio/alla-hornpipe.opus
           mkdir -p "$(dirname "$dest")"
@@ -271,6 +290,8 @@ jobs:
           (root/"world-preview/nature-source.json").write_text(json.dumps(found,ensure_ascii=False,indent=2))
           print(json.dumps(found,ensure_ascii=False))
           PY
+      - name: Retire redundant castle infiltration entry and buttons
+        run: python publication-policy/tools/stage-batch/retire_castle_entry.py pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
