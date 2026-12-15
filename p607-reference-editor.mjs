@@ -1,0 +1,100 @@
+import * as THREE from 'three';
+import {analyzeHair,initialFromViews} from './p606-auto-analysis.mjs';
+import {VIEWS,SIZE,extractMask,scoreViews,guideFromTwo} from './p604-reference.mjs';
+import {PARTS,buildGroom} from './p607-groom.mjs';
+const labels={front:'正面',left:'左側面',right:'右側面',back:'背面'};
+export function installReferenceEditor(api){
+ const $=id=>document.getElementById(id),panel=$('referencePanel'),canvas=$('referenceCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});canvas.width=canvas.height=SIZE;
+ const refs={};for(const v of VIEWS)refs[v]={cal:{x:64,y:12,scale:84},samples:[],stroke:[],mask:new Uint8Array(SIZE*SIZE),image:null,pred:null};
+ let current='front',mode='sample',drag=false,running=false;const msg=s=>$('refMessage').textContent=s;
+ const target=new THREE.WebGLRenderTarget(SIZE,SIZE,{depthBuffer:true,stencilBuffer:false});const white=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}),black=new THREE.MeshBasicMaterial({color:0x000000,side:THREE.DoubleSide});
+ function currentRef(){return refs[current]}
+ function draw(){const r=currentRef();ctx.fillStyle='#283442';ctx.fillRect(0,0,SIZE,SIZE);if(r.image)ctx.putImageData(r.image,0,0);const show=$('refOverlay').checked;if(show){const im=ctx.getImageData(0,0,SIZE,SIZE);for(let i=0;i<r.mask.length;i++){const a=r.mask[i],b=r.pred?.[i]||0;if(!a&&!b)continue;const k=i*4;const col=a&&b?[70,210,100]:a?[255,160,45]:[40,190,250];for(let c=0;c<3;c++)im.data[k+c]=Math.round(im.data[k+c]*.58+col[c]*.42)}ctx.putImageData(im,0,0)}ctx.strokeStyle='#f8e18a';ctx.beginPath();ctx.moveTo(r.cal.x-5,r.cal.y);ctx.lineTo(r.cal.x+5,r.cal.y);ctx.moveTo(r.cal.x,r.cal.y-5);ctx.lineTo(r.cal.x,r.cal.y+5);ctx.stroke();ctx.strokeStyle='#ff8aeb';ctx.lineWidth=1.5;if(r.stroke.length){ctx.beginPath();r.stroke.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke()}ctx.lineWidth=1}
+ function sync(){const r=currentRef();$('refX').value=r.cal.x;$('refY').value=r.cal.y;$('refScale').value=r.cal.scale;for(const b of $('refTabs').children)b.setAttribute('aria-pressed',String(b.dataset.view===current));$('refReady').textContent=VIEWS.map(v=>labels[v]+(refs[v].image?' ✓':' 未読込')).join(' / ');draw()}
+ for(const v of VIEWS){const b=document.createElement('button');b.textContent=labels[v];b.dataset.view=v;b.onclick=()=>{current=v;sync()};$('refTabs').append(b);const l=document.createElement('label');l.textContent=labels[v]+'原画';const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{try{const file=f.files[0];if(!file)return;const im=await createImageBitmap(file),c=document.createElement('canvas');c.width=c.height=SIZE;const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,SIZE,SIZE);const k=Math.min(SIZE/im.width,SIZE/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(SIZE-w)/2,(SIZE-h)/2,w,h);im.close();const r=refs[v];r.image=x.getImageData(0,0,SIZE,SIZE);r.samples=[];r.stroke=[];r.mask.fill(0);r.pred=null;current=v;sync();msg('髪の色を数箇所タップし、必要に応じてマスクを塗り足してください。')}catch(e){msg(e.message)}};l.append(f);$('refFiles').append(l)}
+ function remask(){const r=currentRef();if(r.image)r.mask=extractMask(r.image.data,SIZE,SIZE,r.samples,Number($('refTolerance').value));draw()}
+ $('refTolerance').oninput=remask;$('refOverlay').onchange=draw;
+ for(const [id,k] of [['refX','x'],['refY','y'],['refScale','scale']])$(id).oninput=()=>{currentRef().cal[k]=Number($(id).value);currentRef().pred=null;draw()};
+ for(const b of document.querySelectorAll('[data-refmode]'))b.onclick=()=>{mode=b.dataset.refmode;for(const x of document.querySelectorAll('[data-refmode]'))x.setAttribute('aria-pressed',String(x===b));msg(mode==='guide'?'毛束の根元から毛先へ経路を描いてください。':'画像上で髪領域を指定してください。')};
+ function point(e){const b=canvas.getBoundingClientRect();return [Math.max(0,Math.min(SIZE-1,(e.clientX-b.left)/b.width*SIZE)),Math.max(0,Math.min(SIZE-1,(e.clientY-b.top)/b.height*SIZE))]}
+ function paint(e,start){const r=currentRef();if(!r.image)return;const p=point(e),x=Math.round(p[0]),y=Math.round(p[1]);if(mode==='sample'){if(!start)return;const k=(y*SIZE+x)*4;r.samples.push(Array.from(r.image.data.slice(k,k+3)));remask();return}if(mode==='guide'){if(start)r.stroke=[];r.stroke.push(p);draw();return}const rad=Number($('refBrush').value);for(let yy=Math.max(0,y-rad);yy<=Math.min(SIZE-1,y+rad);yy++)for(let xx=Math.max(0,x-rad);xx<=Math.min(SIZE-1,x+rad);xx++)if((xx-x)**2+(yy-y)**2<=rad**2)r.mask[yy*SIZE+xx]=mode==='erase'?0:1;draw()}
+ canvas.onpointerdown=e=>{drag=true;canvas.setPointerCapture(e.pointerId);paint(e,true)};canvas.onpointermove=e=>{if(drag)paint(e,false)};canvas.onpointerup=canvas.onpointercancel=()=>drag=false;
+ $('refClear').onclick=()=>{const r=currentRef();r.samples=[];r.stroke=[];r.mask.fill(0);r.pred=null;draw()};
+ function check(){if(!api.getGroom())throw Error('頭部の読込が終わっていません');for(const v of VIEWS){const r=refs[v];if(!r.image||r.mask.reduce((a,b)=>a+b,0)<20)throw Error(labels[v]+'の原画と髪領域を指定してください')}}
+ function cameraFor(v){const d=api.getGroom().meta,H=d.head_height,[cx,top,cz]=d.center,c=refs[v].cal,s=H/c.scale;const cam=new THREE.OrthographicCamera(-c.x*s,(SIZE-c.x)*s,c.y*s,(c.y-SIZE)*s,.01,20);const vec={front:[0,0,1],back:[0,0,-1],left:[-1,0,0],right:[1,0,0]}[v];cam.position.set(cx+vec[0]*5,top,cz+vec[2]*5);cam.lookAt(cx,top,cz);cam.updateProjectionMatrix();cam.updateMatrixWorld();return cam}
+ function renderMasks(data){const {renderer,scene,head,base,stubble,hairRoot,root}=api.getScene();const temp=new THREE.Group(),saved=[],oldBG=scene.background,oldT=renderer.getRenderTarget(),oldAuto=renderer.autoClear,oldTone=renderer.toneMapping;const vstate=[head,base,stubble,hairRoot].map(o=>[o,o.visible]);
+ try{scene.background=new THREE.Color(0);renderer.autoClear=true;renderer.toneMapping=THREE.NoToneMapping;head.visible=true;base.visible=true;stubble.visible=false;hairRoot.visible=false;for(const [o,mat] of [[head,black],[base,white]])o.traverse(x=>{if(x.isMesh){saved.push([x,x.material]);x.material=mat}});for(const id of PARTS){const p=data[id];if(!p.count)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p.position,3));g.setIndex(new THREE.BufferAttribute(p.index,1));temp.add(new THREE.Mesh(g,white))}root.add(temp);const out={};for(const v of VIEWS){renderer.setRenderTarget(target);renderer.render(scene,cameraFor(v));const pix=new Uint8Array(SIZE*SIZE*4);renderer.readRenderTargetPixels(target,0,0,SIZE,SIZE,pix);const m=new Uint8Array(SIZE*SIZE);for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)m[y*SIZE+x]=pix[((SIZE-1-y)*SIZE+x)*4]>127?1:0;out[v]=m}return out}
+ finally{temp.traverse(o=>o.geometry?.dispose());temp.removeFromParent();for(const [o,m] of saved)o.material=m;for(const [o,v] of vstate)o.visible=v;scene.background=oldBG;renderer.autoClear=oldAuto;renderer.toneMapping=oldTone;renderer.setRenderTarget(oldT)}
+ }
+ function evaluate(settings,global,parting,count=2200){const d=api.getGroom();const g=buildGroom(d,settings,parting,count,false,global);const pred=renderMasks(g),result=scoreViews(pred,Object.fromEntries(VIEWS.map(v=>[v,refs[v].mask])));return {pred,result}}
+ function report(r){for(const v of VIEWS)refs[v].pred=r.pred[v];draw();$('refScores').textContent='輪郭IoU: '+VIEWS.map(v=>labels[v]+' '+Math.round(r.result.views[v].iou*100)+'%').join(' / ')+'　平均 '+Math.round(r.result.mean*100)+'%'}
+ $('refCompare').onclick=()=>{try{check();const s=api.getSettings();report(evaluate(s.settings,s.global,s.parting,12000))}catch(e){msg(e.message)}};
+ $('refGuide').onclick=()=>{try{const d=api.getGroom();if(!d)throw Error('頭部未読込');const side=refs.left.stroke.length>=2?'left':'right';const g=guideFromTwo(refs.back.stroke,refs[side].stroke,side,d.meta,refs.back.cal,refs[side].cal);api.setGuide(api.getSelected(),g);msg('選択パーツに3D経路を登録。結髪方式を選択して確認してください。')}catch(e){msg(e.message)}};
+ async function autoFit(character,progress=()=>{},alive=()=>true){
+ if(running)throw Error('生成中です');running=true;$('refFit').disabled=true;
+ try{
+  const d=api.getGroom();if(!d)throw Error('専用頭部モデル未登録');
+  const state=api.getSettings(),clone=x=>JSON.parse(JSON.stringify(x)),analysis={};
+  progress('4方向原画を分析中');
+  for(const v of VIEWS){const r=refs[v];if(!r.image)throw Error(labels[v]+'の原画なし');analysis[v]=analyzeHair(r.image,r.mask,r.sourceKind==='assy');r.mask=analysis[v].mask;r.pred=null}
+  const initial=initialFromViews(analysis,d.meta,state.settings,state.global,character);
+  // Explicit requested structure for the two current characters.
+  // Silhouette alone cannot decide braid topology: keep both side braids
+  // and shared rear junction as constraints during the search.
+  const required=['lucia','altea'].includes(character);
+  if(required){Object.assign(initial.settings.side,{braidSides:true,gather:.76,braidWidth:.045,braidPitch:7,braidStart:.35,braidHeight:.68,tieY:.58,tieX:0,tieZ:-1});initial.settings.side.length=Math.max(.35,initial.settings.side.length);initial.settings.side.arrange='loose'}
+  for(const v of VIEWS)refs[v].cal=initial.cal[v];sync();check();
+  const pause=()=>new Promise(r=>setTimeout(r,0)),density=1800;
+  let best=clone(required?initial.settings:state.settings),part=required?initial.parting:state.parting,global=clone(state.global),bestR=evaluate(best,global,part,density),trial=0;
+  const baseline=bestR.result.mean;
+  const attempt=async(candidate,pp,gg=global)=>{
+   if(!alive())throw Error('生成を中止しました');
+   const r=evaluate(candidate,gg,pp,density);trial++;
+   if(r.result.mean>bestR.result.mean+.0002){best=clone(candidate);part=pp;global=clone(gg);bestR=r}
+   if(trial%3===0){progress('髪型候補 '+trial+'件比較中・輪郭 '+Math.round(bestR.result.mean*100)+'%');await pause()}
+  };
+  // Initial source-measured style is a real candidate, followed by a
+  // bounded coordinate search, not a predetermined character hairstyle.
+  await attempt(initial.settings,initial.parting,initial.global);
+  for(const p of [-.6,0,.6])await attempt(best,p);
+  for(const id of PARTS){
+   const seed=initial.settings[id].length;
+   for(const length of [...new Set([0,Math.max(.12,seed*.72),seed,Math.min(2.5,seed*1.28),best[id].length])]){const c=clone(best);if(required&&id==='side'&&length<.35)continue;c[id].length=length;await attempt(c,part)}
+   for(const cut of id==='fringe'?['blunt','shaggy','layered']:['natural','layered']){const c=clone(best);c[id].cut=cut;await attempt(c,part)}
+   for(const direction of [-35,35]){const c=clone(best);c[id].direction=direction;await attempt(c,part)}
+  }
+  // Test source-informed rear gathering; do not claim a silhouette can
+  // establish the actual braid topology.
+  const b=analysis.back,l=analysis.left;
+  if(required){for(const gather of [.48,.72,1]){const c=clone(best);c.side.gather=gather;await attempt(c,part)}for(const tieY of [.46,.58,.70]){const c=clone(best);c.side.tieY=tieY;await attempt(c,part)}for(const braidWidth of [.028,.045,.062]){const c=clone(best);c.side.braidWidth=braidWidth;await attempt(c,part)}for(const braidHeight of [.55,.68,.80]){const c=clone(best);c.side.braidHeight=braidHeight;await attempt(c,part)}}
+  if(initial.likelyTie&&!required){
+   const rail=f=>f.rows.filter(r=>r.n>2).slice(Math.floor(f.rows.length*.42)).map(r=>[r.c,r.y]);
+   try{const guide=guideFromTwo(rail(b),rail(l),'left',d.meta,refs.back.cal,refs.left.cal);for(const arrange of ['tie','braid','bun']){const c=clone(best),gg={...global,guides:{...(global.guides||{}),rear:guide}};c.rear.arrange=arrange;await attempt(c,part,gg)}}catch(e){msg('結髪経路候補は高さ不一致のため省略')}
+  }
+  if(!alive())throw Error('生成を中止しました');
+  progress('12,000本で最終比較中');await pause();
+  const old=evaluate(state.settings,state.global,state.parting,12000),next=evaluate(best,global,part,12000);
+  // A low-resolution search must not overwrite a better full-density
+  // candidate. Keep source-derived colors independently of geometry.
+  const accepted=required||next.result.mean>=old.result.mean,chosen=accepted?best:clone(state.settings);
+  for(const id of PARTS){chosen[id].color=initial.settings[id].color;chosen[id].tip=initial.settings[id].tip}
+  api.apply(chosen,accepted?global:state.global,accepted?part:state.parting);const final=accepted?next:old;report(final);
+  const result={character,mean:final.result.mean,views:Object.fromEntries(VIEWS.map(v=>[v,final.result.views[v].iou])),trials:trial,baseline:old.result.mean,accepted,reviewOnly:true,requiredBilateralBraids:required,source:'assy',topologyReviewRequired:true};
+  msg('自動生成完了・輪郭一致 '+Math.round(result.mean*100)+'%（推定マスク基準）');return result;
+ }finally{running=false;$('refFit').disabled=false}
+ }
+ $('refFit').onclick=async()=>{try{await api.autoGenerate()}catch(e){msg(e.message)}};
+ let loadEpoch=0;
+ async function loadRegistered(entry,baseUrl){
+  const epoch=++loadEpoch;for(const v of VIEWS){const r=refs[v];r.image=null;r.mask.fill(0);r.samples=[];r.stroke=[];r.pred=null}
+  sync();$('refScores').textContent='';msg('登録済み原画を取得中');
+  const rows=await Promise.all(VIEWS.map(async v=>{
+   const item=entry.hair.views[v],get=async url=>{const res=await fetch(new URL(url,baseUrl));if(!res.ok)throw Error(url);return createImageBitmap(await res.blob())};
+   const im=await get(item.url),c=document.createElement('canvas');c.width=c.height=SIZE;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#ffffff';x.fillRect(0,0,SIZE,SIZE);const k=Math.min(SIZE/im.width,SIZE/im.height),w=im.width*k,h=im.height*k,ox=(SIZE-w)/2,oy=(SIZE-h)/2;x.drawImage(im,ox,oy,w,h);im.close();const image=x.getImageData(0,0,SIZE,SIZE),mask=new Uint8Array(SIZE*SIZE);
+   if(item.mask){const mi=await get(item.mask);x.fillStyle='#000';x.fillRect(0,0,SIZE,SIZE);x.drawImage(mi,ox,oy,w,h);mi.close();const a=x.getImageData(0,0,SIZE,SIZE).data;for(let i=0;i<mask.length;i++)mask[i]=a[i*4]>127?1:0}
+   const box=item.bbox||[0,0,item.native_size[0],item.native_size[1]];return [v,{image,mask,sourceKind:item.source_kind,samples:item.median_rgb?[item.median_rgb]:[],stroke:[],pred:null,cal:{x:ox+(box[0]+box[2])*.5*k,y:oy+box[1]*k,scale:Math.max(25,Math.min(180,(box[3]-box[1])*k*.85))}}]
+  }));
+  if(epoch!==loadEpoch)return;for(const [v,r] of rows)refs[v]=r;current='front';sync();msg('4方向原画を自動設定。輪郭マスク・位置は初期推定のため確認してください。');
+ }
+ sync();return {refs,loadRegistered,autoFit,dispose:()=>target.dispose()};
+}
