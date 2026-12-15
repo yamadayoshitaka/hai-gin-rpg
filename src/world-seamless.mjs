@@ -25,7 +25,7 @@ export async function createSeamlessLandscape(scene,frame,report){
  const mat=new T.MeshStandardMaterial({vertexColors:true,...createGroundTextures(),roughness:.95,normalScale:new T.Vector2(.65,.65)});
  const trunkGeo=new T.CylinderGeometry(.16,.24,1,8),proxyMat=new T.MeshBasicMaterial(),chunks=new Map();
  const bounds=new WeakMap(),v=new T.Vector3(),sky=new T.Color(0x9cc9e4),sun=new T.Vector3(30,90,20);
- let wanted=new Set(),queue=[],center='',tickAt=0,detailAt=0,visAt=0,elapsed=0,ready=false,disposed=false;
+ let wanted=new Set(),queue=[],center='',tickAt=0,detailAt=0,visAt=0,elapsed=0,ready=false,disposed=false,boundMap=null;
  function toWorld(p){return {x:p.x-ox,z:p.z-oz};}
  function groundGeometry(cx,cz){
  const d=buildChunk(layout,cx,cz,[],32),indices=[];
@@ -42,19 +42,19 @@ export async function createSeamlessLandscape(scene,frame,report){
  const ground=new T.Mesh(groundGeometry(cx,cz),mat);ground.name='world_terrain_ground_'+id;ground.userData.damageable=false;group.add(ground);ground.updateWorldMatrix(true,false);bounds.set(ground,new T.Box3().setFromObject(ground));
  const placements=forestPlacements(layout,cx,cz).filter(t=>!excluded(t.x,t.z)).map(t=>({...t,y:height(t.x,t.z)}));
  const trees=forest.build(placements,false),proxies=[];
- for(const t of placements){const h=(t.type==='pine'||t.type==='cedar'?7:5)*t.scale,m=new T.Mesh(trunkGeo,proxyMat);m.name='world_tree_trunk_collision_'+t.id;m.userData.damageable=false;m.position.set(t.x,t.y+h*.35,t.z);m.scale.set(t.scale,h*.7,t.scale);m.layers.set(4);group.add(m);m.updateWorldMatrix(true,false);bounds.set(m,new T.Box3().setFromObject(m));proxies.push(m);}
+ for(const t of placements){const h=({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[t.type]??5)*t.scale,m=new T.Mesh(trunkGeo,proxyMat);m.name='world_tree_trunk_collision_'+t.id;m.userData.damageable=false;m.position.set(t.x,t.y+h*.35,t.z);m.scale.set(t.scale,h*.7,t.scale);m.layers.set(4);group.add(m);m.updateWorldMatrix(true,false);bounds.set(m,new T.Box3().setFromObject(m));proxies.push(m);}
  let water=null;if(!((cx+1)*CHUNK>town[0]&&cx*CHUNK<town[1]&&(cz+1)*CHUNK>town[2]&&cz*CHUNK<town[3]))water=ocean.build(layout,cx,cz);
  if(water)water.frustumCulled=true;
  chunks.set(id,{ground,placements,trees,proxies,water,cover:null});
  }
- function remove(id){const c=chunks.get(id);if(!c)return;group.remove(c.ground);c.ground.geometry.dispose();forest.remove(c.trees);for(const p of c.proxies)group.remove(p);if(c.cover)cover.remove(c.cover);ocean.remove(c.water);chunks.delete(id);}
+ function remove(id){const c=chunks.get(id);if(!c)return;group.remove(c.ground);boundMap?.delete(c.ground);c.ground.geometry.dispose();forest.remove(c.trees);for(const p of c.proxies){group.remove(p);boundMap?.delete(p);}if(c.cover)cover.remove(c.cover);ocean.remove(c.water);chunks.delete(id);}
  function schedule(p){const w=toWorld(p),cx=Math.floor(w.x/CHUNK),cz=Math.floor(w.z/CHUNK),id=key(cx,cz);if(id===center)return;center=id;wanted=new Set();queue=[];const half=layout.worldScale.widthMeters/2;
  for(let x=cx-2;x<=cx+2;x++)for(let z=cz-2;z<=cz+2;z++){if(x*CHUNK>half||z*CHUNK>half||(x+1)*CHUNK<-half||(z+1)*CHUNK<-half)continue;const k=key(x,z);wanted.add(k);if(!chunks.has(k))queue.push([x,z]);}
  queue.sort((a,b)=>Math.hypot(a[0]-cx,a[1]-cz)-Math.hypot(b[0]-cx,b[1]-cz));for(const k of chunks.keys())if(!wanted.has(k))remove(k);
  }
  function updateDetails(p,quality){const w=toWorld(p),prev=new Set(detail.ids),all=[...chunks.values()].flatMap(c=>c.placements);if(!detail.update(all,w.x,w.z,quality))return;for(const c of chunks.values())if(c.placements.some(t=>prev.has(t.id)||detail.ids.has(t.id))){forest.remove(c.trees);c.trees=forest.build(c.placements.filter(t=>!detail.ids.has(t.id)),false);}}
  async function warm(p){schedule(p);const w=toWorld(p),cx=Math.floor(w.x/CHUNK),cz=Math.floor(w.z/CHUNK);const near=queue.filter(([x,z])=>Math.max(Math.abs(x-cx),Math.abs(z-cz))<=1);for(let i=0;i<near.length;i++){const q=near[i];report('世界地形 '+(i+1)+'/'+near.length);add(...q);queue=queue.filter(v=>key(...v)!==key(...q));await new Promise(r=>requestAnimationFrame(r));}report('樹木の詳細GLBを準備中');await detail.load();if(disposed)return;ready=true;updateDetails(p,1);report('森林：詳細GLB '+detail.types.length+'種');}
- function nearby(p,collisionBounds){const w=toWorld(p),cx=Math.floor(w.x/CHUNK),cz=Math.floor(w.z/CHUNK),items=[];for(let x=cx-1;x<=cx+1;x++)for(let z=cz-1;z<=cz+1;z++){const c=chunks.get(key(x,z));if(!c)continue;for(const m of [c.ground,...c.proxies]){const b=bounds.get(m);if(b&&b.distanceToPoint(p)<9){collisionBounds.set(m,b);items.push(m);}}}return items;}
+ function nearby(p,collisionBounds){boundMap=collisionBounds;const w=toWorld(p),cx=Math.floor(w.x/CHUNK),cz=Math.floor(w.z/CHUNK),items=[];for(let x=cx-1;x<=cx+1;x++)for(let z=cz-1;z<=cz+1;z++){const c=chunks.get(key(x,z));if(!c)continue;for(const m of [c.ground,...c.proxies]){const b=bounds.get(m);if(b&&b.distanceToPoint(p)<9){collisionBounds.set(m,b);items.push(m);}}}return items;}
  // This is a terrain constraint, not a second player movement implementation.
  function waterBlocked(p){const w=toWorld(p);if(excluded(w.x,w.z))return false;return coastDistance(layout,w.x,w.z)>=1||waterSample(layout,w.x,w.z).depth>.65;}
  function tick(p,camera,dt,quality,now){if(disposed)return;elapsed+=dt;schedule(p);if(queue.length&&now-tickAt>120){tickAt=now;add(...queue.shift());}if(ready&&now-detailAt>600){detailAt=now;updateDetails(p,quality);}forest.wind(elapsed,.25);ocean.update({time:elapsed,wind:.25,wave:.2,sky,sun,light:.8,fogNear:110,fogFar:280});
