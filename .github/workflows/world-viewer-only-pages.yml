@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'fde0989ebeca927bafb8ea45912b96f1a6f626b6'
+  WORLD_SOURCE: '64fa29799311ccfc887332244a6f789dd43065cb'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -54,6 +54,14 @@ jobs:
           for x in ('composeWorldTownDefenses','worldTownGate','movingDoorMeshes','entry:worldMode?[0,.05,162]','menuToggle.remove()','!o.userData.townGround','worldClockHud.textContent'):
               assert x in s, x
           assert 'function walkTick' in s and 'createSeamlessLandscape' in s
+          import re
+          grid=s.split('<div class="castleCombatGrid">',1)[1].split('</div>',1)[0]
+          assert re.findall(r'<button id="([^"]+)"',grid)==['aimAttack','stageGuard','attackLow','breakGuard','attackHigh','magicAttack','castleDash','castleCombatBreak','combatStealthStrike']
+          assert 'if(!worldMode)$("toolbar").append($("cameraMode"))' in s
+          assert 'takedown=null;thirdPerson=' not in s
+          assert 'worldAreaHud.hidden=fighting' in s and 'dungeonMapButton.hidden=!worldMode||!show' in s
+          assert 'castleIndoorCull(o,box,feet)' in s and 'tickCastleSlashFX();castleTickSpell();' in s
+          assert "if(inside){if(dialog.open)dialog.close();return;}" in Path('src/world-seamless.mjs').read_text()
           assert 'stone_gate_buttress' in Path('src/world-town-defenses.mjs').read_text()
           assert 'townMap()' in Path('src/world-radar.mjs').read_text()
           for x in ('worldAreaHud','dungeonMapDialog','master-job-v1','JOB_COMBAT[castleJob()]','worldMode?1:0'):
@@ -95,7 +103,7 @@ jobs:
           import hashlib, os, re, shutil
           root=Path("pages-dist")
           srcs=list(Path("src").glob("world-*.mjs"))+[Path("src/environment-clock.mjs"),Path("src/weather-runtime.mjs")]
-          allowed={"silver-reign-field.html","world-action-export.html","world-preview/source-commit.txt"}|{"world-preview/src/"+p.name for p in srcs}
+          allowed={"silver-reign-field.html","world-preview/source-commit.txt"}|{"world-preview/src/"+p.name for p in srcs}
           def protected():
               return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and str(p.relative_to(root)) not in allowed}
           before=protected()
@@ -123,7 +131,6 @@ jobs:
           exporter=Path("world-action-export.html").read_text()
           for rel in re.findall(r'["\x27]\.\/world-preview/action-src/([^"\x27?]+)',exporter):
               assert (root/"world-preview/action-src"/rel).is_file(),rel
-          (root/"world-action-export.html").write_text(exporter)
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Unrelated public file changed: refusing release"
           print("Verified byte-identical protected files:",len(before))
