@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-const paths=['stage-output/review-catalog.json','assets/stage-models/review-catalog.json','assets/stage-models/manifest.json'];
+const paths=['world-preview/nature/catalog.json','stage-output/review-catalog.json','assets/stage-models/review-catalog.json','assets/stage-models/manifest.json'];
 const variants=['oak','pine','birch','cedar','willow'];
 const normalize=s=>String(s??'').toLowerCase().replaceAll('_','-');
 export function chooseTreeEntry(rows,type){
@@ -40,7 +40,7 @@ export function createDetailedTrees(scene){
  let triangles=0;for(const t of candidates){const n=models.get(t.type).triangles;if(selected.length>=limit)break;if(triangles+n>budget)continue;triangles+=n;selected.push(t);}
  const next=selected.map(t=>t.id).sort().join('|');if(next===signature)return false;signature=next;for(const m of meshes){scene.remove(m);m.dispose();}meshes.length=0;ids.clear();
  for(const t of selected)ids.add(t.id);
- for(const [type,{parts}] of models){const trees=selected.filter(t=>t.type===type);if(!trees.length)continue;const cells=new Map();for(const t of trees){const key=Math.floor(t.x/24)+','+Math.floor(t.z/24);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(t);}for(const cell of cells.values())for(const p of parts){const m=new T.InstancedMesh(p.geometry,p.material,cell.length);cell.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);dummy.scale.setScalar((type==='pine'?7:5)*t.scale);dummy.rotation.set(0,t.yaw,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});m.computeBoundingSphere();scene.add(m);meshes.push(m);}}
+ for(const [type,{parts}] of models){const trees=selected.filter(t=>t.type===type);if(!trees.length)continue;const cells=new Map();for(const t of trees){const key=Math.floor(t.x/24)+','+Math.floor(t.z/24);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(t);}for(const cell of cells.values())for(const p of parts){const m=new T.InstancedMesh(p.geometry,p.material,cell.length);cell.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);dummy.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[type]??5)*t.scale);dummy.rotation.set(0,t.yaw,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});m.computeBoundingSphere();scene.add(m);meshes.push(m);}}
  return true;}
  function season(name,snow){for(const {parts} of models.values())for(const p of parts)if(p.key==='leaf'&&p.base){p.material.color.copy(p.base).multiply(tint.setHex(({spring:0xddeebc,summer:0xffffff,autumn:0xdb943c,winter:0xbac7c8})[name]??0xffffff)).lerp(tint.setHex(0xffffff),snow*.25);}}
  return {load,update,season,ids,get registered(){return registered;},get types(){return [...models.keys()];}};
