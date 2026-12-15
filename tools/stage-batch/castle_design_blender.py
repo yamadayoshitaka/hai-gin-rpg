@@ -396,7 +396,7 @@ for f in s["floors"]:
                     for dx in (-1.3,1.3):cube("wood_pew_leg",(cx+dx,yy,z+.22),(.18,.55,.44),g0)
             elif role=="dungeon":
                 for j in range(13):cylinder("metal_cell_bar",(x+w-2,y+1+j*.45,z+1.35),.045,2.7,g0)
-                for zz in (.15,1.35,2.55):cube("metal_cell_crossbar",(x+w-2,y+3.7,z+zz),(.12,5.5,.1),g0)
+                for zz in (.15,1.35,2.55):cube("metal_cell_crossbar",(x+w-2,y+4.375,z+zz),(.12,4.05,.1),g0)
                 for yy in (y+1,y+6.4):
                     for j in range(5):cylinder("metal_cell_side_bar",(x+w-2+j*.4,yy,z+1.35),.045,2.7,g0)
                 cube("wood_prison_bench",(x+w-1, y+3,z+.3),(.5,2,.6),g0)
@@ -633,14 +633,28 @@ for f in s["floors"]:
         xx=x+w if x<12 else x
         cube("stone_door_lintel",(xx,y+d/2,z+2.5),(.3,1.6,.3),groups[z])
         if f["height"]>2.65:cube("stone_door_upper_wall",(xx,y+d/2,z+(f["height"]+2.65)/2),(.2,1.6,f["height"]-2.65),groups[z])
-        door=cube("wood_room_door",(xx,y+d/2,z+1.15),(.12,1.44,2.3),groups[z])
-        door["interactive_door"]=True
-        door["room_role"]=room["id"]
-        door["door_axis"]="z"
-        for side in (-1,1):
-            for dz in (.55,1.65):
-                panel=cube("wood_door_raised_panel",(side*.075,0,dz-1.15),(.035,1.12,.68),door)
-                panel["dynamicCollision"]=True
+        if room["id"]=="dungeon":
+            door=bpy.data.objects.new("iron_dungeon_entry",None);bpy.context.collection.objects.link(door);door.parent=groups[z];door.location=(xx,y+d/2-.72,z)
+            door["interactive_door"]=True;door["hinge_pivot"]=True;door["door_sign"]=1 if x<12 else -1;door["room_role"]="dungeon"
+            for j in range(7):
+                part=cube("metal_dungeon_entry_bar",(0,.10+j*.205,1.15),(.09,.085,2.3),door)
+                part["dynamicCollision"]=True;part["damage_group"]=door.name
+            for zz in (.10,1.12,2.20):
+                part=cube("metal_dungeon_entry_crossbar",(0,.72,zz),(.13,1.44,.12),door)
+                part["dynamicCollision"]=True;part["damage_group"]=door.name
+            for yy in (.04,1.40):
+                part=cube("metal_dungeon_entry_frame",(0,yy,1.15),(.15,.10,2.3),door)
+                part["dynamicCollision"]=True;part["damage_group"]=door.name
+            lock=cube("metal_dungeon_entry_lock",(-.09,1.28,1.12),(.14,.18,.19),door);lock["damage_group"]=door.name
+        else:
+            door=cube("wood_room_door",(xx,y+d/2,z+1.15),(.12,1.44,2.3),groups[z])
+            door["interactive_door"]=True
+            door["room_role"]=room["id"]
+            door["door_axis"]="z"
+            for side in (-1,1):
+                for dz in (.55,1.65):
+                    panel=cube("wood_door_raised_panel",(side*.075,0,dz-1.15),(.035,1.12,.68),door)
+                    panel["dynamicCollision"]=True
         for yy in (y+d/2-.8,y+d/2+.8):cube("stone_door_jamb",(xx,yy,z+1.2),(.3,.16,2.4),groups[z])
     for x in (.25,W-.25):
         for y in range(5,int(D)-3,5):
@@ -823,10 +837,20 @@ for f in s["floors"]:
         if role=="kitchen":
             cube("stone_kitchen_sink",(x+1,y+d-1,z+.85),(1.3,.8,.2),gg)
             cube("wood_sink_stand",(x+1,y+d-1,z+.35),(1.2,.7,.7),gg)
+        if role in ("dungeon","office","armory"):
+            # A narrow service counter against the back wall, not in the entry aisle.
+            cx=x+min(1.1,w*.22);cy=y+d-.65
+            if w>=5 and d>=5:
+                key=f"service_counter_{z}_{role}_{x}_{y}"
+                pieces=[cube("wood_service_counter_top",(cx,cy,z+1.05),(1.65,.65,.12),gg),cube("wood_service_counter_front",(cx,cy+.22,z+.52),(1.55,.12,.93),gg),cube("wood_service_counter_base",(cx,cy,z+.08),(1.60,.58,.16),gg)]
+                for dx in (-.72,.72):pieces.append(cube("wood_service_counter_side",(cx+dx,cy,z+.53),(.12,.58,.94),gg))
+                for ob in pieces:ob["damage_group"]=key;ob["furniture_assembly"]=key
         if role=="dungeon":
             pivot=bpy.data.objects.new("iron_cell_door",None);bpy.context.collection.objects.link(pivot);pivot.parent=gg;pivot.location=(x+w-2,y+1,z);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True
             for j in range(5):cube("metal_cell_door_bar",(0,j*.27,1.35),(.09,.09,2.7),pivot)
-            for zz in (.15,2.55):cube("metal_cell_door_frame",(0,.55,zz),(.12,1.2,.12),pivot)
+            for zz in (.15,1.35,2.55):cube("metal_cell_door_frame",(0,.675,zz),(.12,1.35,.12),pivot)
+            pivot["door_sign"]=1
+            for part in pivot.children:part["damage_group"]=pivot.name;part["dynamicCollision"]=True
             for ob in list(gg.children):
                 if ob.name.startswith("metal_cell_bar") and abs(ob.location.x-(x+w-2))<.1 and y+.9<=ob.location.y<y+2.25:bpy.data.objects.remove(ob,do_unlink=True)
 # Open-air entrance courtyard, outside the main circulation axis.
@@ -1138,6 +1162,21 @@ for ob in list(bpy.context.scene.objects):
     normal=ob.modifiers.new("weighted_surface_normals","WEIGHTED_NORMAL")
     normal.keep_sharp=True
     normal.weight=50
+# Associate independently authored vegetation and fountain parts with a physical assembly.
+tree_trunks=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.name.startswith("wood_tree_trunk")]
+fountain_bases=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.name.startswith("stone_fountain_base")]
+for ob in bpy.context.scene.objects:
+    if ob.type!="MESH":continue
+    if ob.name.startswith(("wood_tree_trunk","wood_tree_branch","foliage_garden_tree","foliage_garden_crown","foliage_garden_leaf_cluster","foliage_courtyard_tree","foliage_courtyard_crown")):
+        anchors=[a for a in tree_trunks if a.parent==ob.parent and math.hypot(a.location.x-ob.location.x,a.location.y-ob.location.y)<1.3]
+        if anchors:
+            a=min(anchors,key=lambda t:math.hypot(t.location.x-ob.location.x,t.location.y-ob.location.y))
+            ob["support_assembly"]="tree:"+a.name
+    if ob.name.startswith(("stone_fountain_base","stone_fountain_column","stone_fountain_bowl","stone_fountain_rim","water_fountain_surface")):
+        anchors=[a for a in fountain_bases if a.parent==ob.parent and math.hypot(a.location.x-ob.location.x,a.location.y-ob.location.y)<2]
+        if anchors:
+            a=min(anchors,key=lambda t:math.hypot(t.location.x-ob.location.x,t.location.y-ob.location.y))
+            ob["support_assembly"]="fountain:"+a.name
 # Explicit material lifecycle metadata for castle meshes.
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
