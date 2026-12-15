@@ -1,6 +1,6 @@
 """Split existing static castle GLB into exterior and first-floor assets.
 No Blender or original model mutation. Preserve transforms and referenced PBR data."""
-import copy, json, re, struct, sys
+import copy, hashlib, json, re, struct, sys
 from pathlib import Path
 EXTERIOR=re.compile(r'outer_wall|north_wall|south_wall|facade|tower_(?:wall|crown|cornice|merlon|spire)|spire_|window_(?:sill|lintel|bar|frame|jamb|ledge)|gate_(?:lintel|column|capital|bar|crossbar)|castle_gate|balcony|royal_banner|banner_rod|roof_(?:guard|slab)|rooftop|corner_passage_lintel',re.I)
 def load(p):
@@ -100,11 +100,24 @@ def split(doc,data,kind):
     blob=struct.pack('<4sII',b'glTF',2,12+8+len(raw)+8+len(out))+struct.pack('<II',len(raw),0x4e4f534a)+raw+struct.pack('<II',len(out),0x004e4942)+out
     return blob,len(chosen)
 def main(root):
-    catalog=root/'stage-output/review-catalog.json'; models=json.loads(catalog.read_text())['models']
-    entry=next(x for x in models if x.get('id')=='castle-grand-hall-v1' or x.get('name')=='castle-grand-hall-v1' or 'castle-grand-hall-v1' in x.get('url','').split('/'))
+    # Mirror castleRegisteredModel selection in the original exploration viewer.
+    rows=[]
+    for path in ('stage-output/review-catalog.json','assets/stage-models/review-catalog.json','assets/stage-models/manifest.json'):
+        catalog=root/path
+        if not catalog.is_file():continue
+        raw=json.loads(catalog.read_text())
+        for x in raw.get('models',raw.get('assets',[])):
+            rel=x.get('url') or x.get('glb')
+            if rel:rows.append((x,catalog,rel))
+    dedup={}
+    for x,cat,rel in reversed(rows):dedup[x.get('id') or str((cat.parent/rel).resolve())]=(x,cat,rel)
+    target='castle-grand-hall-v1'
+    matches=[(x,cat,rel) for x,cat,rel in dedup.values() if any(v==target or target in v.split('?')[0].split('/') for v in (x.get('id'),x.get('name'),rel) if isinstance(v,str))]
+    if not matches:raise RuntimeError('Registered castle is missing')
+    entry,catalog,exact=max(matches,key=lambda q:(100 if re.search(r'/materials/material-review\.glb$',q[2],re.I) else 0)+(10 if q[0].get('id')==target else 0)+(5 if q[0].get('lod_variants') else 0))
     output=root/'world-preview/castle';output.mkdir(parents=True,exist_ok=True)
     # Prefer exact full geometry and preserve original surface shape. LOD is fallback if needed.
-    candidates=[entry['url'],entry.get('lod_variants',{}).get('lod-1'),entry.get('lod_variants',{}).get('lod-2')]
+    candidates=[exact]
     for rel in filter(None,candidates):
         try:
             source=(catalog.parent/rel).resolve();doc,data=load(source)
@@ -115,7 +128,7 @@ def main(root):
                 results[kind]=(blob,count)
             for kind,(blob,count) in results.items():
                 (output/(kind+'.glb')).write_bytes(blob);print(kind,count,len(blob))
-            (output/'manifest.json').write_text(json.dumps({'source':rel,'parts':{k:{'nodes':v[1],'bytes':len(v[0])} for k,v in results.items()}},indent=2))
+            (output/'manifest.json').write_text(json.dumps({'source':rel,'catalog':str(catalog.relative_to(root)),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'model_id':entry.get('id'),'parts':{k:{'nodes':v[1],'bytes':len(v[0])} for k,v in results.items()}},indent=2))
             return
         except Exception as e:print('Castle split candidate failed:',rel,e)
     raise RuntimeError('No source could be split into exterior and first floor; refusing to publish box fallback')
