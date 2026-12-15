@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import path from 'node:path';
+import {VIEWS,project,extractMask,scoreMasks,scoreViews,guideFromTwo,sampleGuide} from '../../p604-reference.mjs';
+import {parseGroom,buildGroom,PARTS,DEFAULTS} from '../../p604-groom.mjs';
+const dir=process.argv[2],meta=JSON.parse(fs.readFileSync(path.join(dir,'groom.json'),'utf8')),b=fs.readFileSync(path.join(dir,'groom.bin')),d=parseGroom(meta,b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));
+const cal={x:64,y:12,scale:84},H=meta.head_height,[cx,top,cz]=meta.center;
+assert.deepEqual(project([cx,top,cz],'front',cal,H,meta.center).slice(0,2),[64,12]);
+assert(project([cx+.1,top,cz],'front',cal,H,meta.center)[0]>64);
+assert(project([cx+.1,top,cz],'back',cal,H,meta.center)[0]<64);
+const mask=extractMask(Uint8Array.from([200,200,200,255,25,30,40,255,200,200,200,0]),3,1,[[200,200,200]],10);assert.deepEqual([...mask],[1,0,0]);
+assert.equal(scoreMasks(mask,mask).iou,1);assert.equal(scoreMasks(mask,Uint8Array.from([0,1,0])).iou,0);
+assert.equal(scoreViews(Object.fromEntries(VIEWS.map(v=>[v,mask])),Object.fromEntries(VIEWS.map(v=>[v,mask]))).mean,1);
+const guide=guideFromTwo([[64,60],[64,80],[68,100]],[[28,60],[20,80],[24,100]],'left',meta,cal,cal);assert.equal(guide.points.length,24);assert(guide.verticalError<.02);assert(sampleGuide(guide,.5).every(Number.isFinite));
+const st=structuredClone(DEFAULTS);st.rear.arrange='braid';const a=buildGroom(d,st,0,2000,false,{}),g=buildGroom(d,st,0,2000,false,{guides:{rear:guide}});
+assert.notDeepEqual(a.rear.position,g.rear.position);assert(g.rear.position.every(Number.isFinite));for(const id of PARTS.filter(x=>x!=='rear'))assert.deepEqual(a[id].position,g[id].position);
+console.log('P604_REFERENCE_TEST four view projection, color mask, IoU, 3D guide and independent groom geometry passed');
