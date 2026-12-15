@@ -74,6 +74,12 @@ jobs:
             report.portalAudit=await page.evaluate(()=>window.castlePortalAudit?.()??null);
             if(!report.portalAudit||!report.portalAudit.basementStairs||report.portalAudit.blocked.length)report.violations.push('Basement access audit missing or repair geometry overlaps authored portals');
             if(await page.evaluate(()=>typeof window.castleAuditFloor)!=='function')report.violations.push('Published runtime lacks floor audit; source update may still be deploying');
+            report.commandDeck=await page.evaluate(()=>{
+              const deck=document.querySelector('#exploreCommands'),combat=document.querySelector('.castleCombatGrid'),menu=document.querySelector('#castleActionMenu');
+              return {exploreIds:[...deck.querySelectorAll(':scope > button')].map(b=>b.id),combatIds:[...combat.querySelectorAll(':scope > button')].map(b=>b.id),menuPosition:menu.hidden?null:getComputedStyle(menu).position};
+            });
+            if(report.commandDeck.exploreIds.slice().sort().join(',')!==['cameraMode','stealthStrike','wallCover','castleCrouch','castleObjectAttack','castleInspect'].sort().join(','))report.violations.push('Exploration deck contains extra or missing controls');
+
             const quantile=(a,q)=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)*q)]:null;};
             for(const mode of ['0','1','2','auto']){
               await select.selectOption(mode);
@@ -105,6 +111,7 @@ jobs:
             await page.screenshot({path:output+'/viewer.png'});
             if(!eligible.length)report.violations.push('Insufficient outdoor performance samples');
             if(report.errors.length)report.violations.push('Browser runtime errors');
+            console.log(JSON.stringify({publishedRevision:report.publishedRevision,portalAudit:report.portalAudit,commandDeck:report.commandDeck,floorProfiles:report.floorProfiles.map(({raw,...x})=>x),violations:report.violations,errors:report.errors}));
             if(report.violations.length)process.exitCode=1;
           }catch(e){report.errors.push(String(e));process.exitCode=1;}
           finally{await fs.writeFile(output+'/performance.json',JSON.stringify(report,null,2));await browser.close();}
