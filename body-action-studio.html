@@ -382,7 +382,7 @@ function stageStealthPose(id,phase){
 }
 function bakeCastActions(){
  const ids=[...new Set(['idle','walk','run','jump','talk','wave','hit_light','hit_heavy','fall_back','recover',...(JOB_COMBAT[equipmentState.job]||[]).filter(k=>COMBAT[k]?.kind==='attack').slice(0,2),...(JOB_COMBAT[equipmentState.job]||[]).filter(k=>COMBAT[k]?.kind==='defense').slice(0,1)])].filter(k=>originalActionDuration(k)||COMBAT[k]);
- const swordReady=equipmentState.job==='swordsman'&&!!equipment.sheathFrame();if(swordReady)ids.push('draw_sword','sheathe_sword','combat_idle','combat_walk');
+ const stageMode=new URLSearchParams(location.search).has('stageExport'),swordReady=stageMode&&equipmentState.job==='swordsman'&&!!equipment.sheathFrame();if(swordReady)ids.push('draw_sword','sheathe_sword','combat_idle','combat_walk');
  ids.push(...Object.keys(STAGE_STEALTH_CLIPS));
  const weaponNodes=[];actor.traverse(o=>{if(o.userData.part==='weapon'||o.userData.part==='scabbard')weaponNodes.push(o)});
  const nodes=[...new Set([actor,...bones.values(),...weaponNodes])],morphNodes=[];actor.traverse(o=>{if(o.isMesh&&o.visible&&o.morphTargetInfluences?.length)morphNodes.push(o)});
