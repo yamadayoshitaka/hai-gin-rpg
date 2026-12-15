@@ -43,6 +43,16 @@ jobs:
             qa/world-collision.test.mjs
             tools/world-preview/split_castle.py
             tools/world-preview/prop_blender.py
+      - name: Checkout castle entry retirement policy
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: publication-policy
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/stage-batch/retire_castle_entry.py
+      - name: Test castle entry retirement policy
+        run: python publication-policy/tools/stage-batch/retire_castle_entry.py --test
       - name: Verify world source and tests
         run: |
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
@@ -157,16 +167,13 @@ jobs:
                   q=dest/p.relative_to(src)
                   q.parent.mkdir(parents=True,exist_ok=True)
                   shutil.copy2(p,q)
-          for name in ("world-action-castle.html","world-action-export.html"):
+          for name in ("world-action-export.html",):
               html=Path(name).read_text()
               for rel in re.findall(r'["\x27]\.\/world-preview/action-src/([^"\x27?]+)',html):
                   assert (dest/rel).is_file(),rel
               (root/name).write_text(html)
-          assert "castleWalkSpeed" in (root/"world-action-castle.html").read_text()
           assert "window.stageExportCast" in (root/"world-action-export.html").read_text()
           (dest/"snapshot.json").write_text(json.dumps({"source_branch":"stage-asset-batch-v2","source_commit":os.environ["ACTION_SOURCE"]}))
-          target="silver-reign-field.html?v=seamless-1"
-          (root/"world-castle-entry.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+target.replace("&","&amp;")+'"><a href="'+target.replace("&","&amp;")+'">城・潜伏探索</a>')
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
@@ -228,6 +235,8 @@ jobs:
               with p.open("rb") as f: assert f.read(4)==b"OggS", str(p)
               print("Verified audio:",rel,p.stat().st_size)
           PY
+      - name: Retire redundant castle infiltration entry and buttons
+        run: python publication-policy/tools/stage-batch/retire_castle_entry.py pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
