@@ -15,6 +15,9 @@ on:
 permissions:
   contents: read
   actions: read
+  deployments: read
+  pages: write
+  id-token: write
 concurrency:
   group: unified-asset-quality
   cancel-in-progress: false
@@ -218,7 +221,7 @@ jobs:
           pattern: unified-*
           path: collected
           merge-multiple: false
-      - name: Summarize results without release
+      - name: Summarize candidate results before verified release
         env:
           ACTION_RESULT: ${{ needs.action.result }}
           EQUIPMENT_RESULT: ${{ needs.equipment.result }}
@@ -235,7 +238,7 @@ jobs:
           d['sources']={k:os.environ[k+'_SHA'] for k in ('STAGE','WORLD')}
           p.write_text(json.dumps(d,ensure_ascii=False,indent=2))
           PY
-          echo "### Unified quality candidates (no public deploy)" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Unified quality candidates (publish after successful lanes)" >> "$GITHUB_STEP_SUMMARY"
           echo "Action: $ACTION_RESULT / Equipment: $EQUIPMENT_RESULT / Objects: $OBJECT_RESULT" >> "$GITHUB_STEP_SUMMARY"
           echo "Source: $STAGE_SHA / world: $WORLD_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo 'Physical Android FPS, artistic quality and runtime adoption require separate evidence.' >> "$GITHUB_STEP_SUMMARY"
@@ -244,3 +247,12 @@ jobs:
           name: unified-quality-report
           path: collected/integrated-quality-report.json
           retention-days: 7
+
+  publish-verified:
+    needs: [snapshot,action,equipment,objects,report]
+    if: ${{ needs.action.result == 'success' && needs.equipment.result == 'success' && needs.objects.result == 'success' && needs.report.result == 'success' }}
+    uses: ./.github/workflows/unified-quality-publication.yml
+    with:
+      quality_run: ${{ format('{0}', github.run_id) }}
+      stage_sha: ${{ needs.snapshot.outputs.stage }}
+      world_sha: ${{ needs.snapshot.outputs.world }}
