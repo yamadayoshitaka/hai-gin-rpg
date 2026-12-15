@@ -381,7 +381,7 @@ function stageStealthPose(id,phase){
  actor.updateMatrixWorld(true);
 }
 function bakeCastActions(){
- const stageExport=new URLSearchParams(location.search).has('stageExport'),jobMoves=JOB_COMBAT[equipmentState.job]||[],selected=stageExport?['slash_down','slash_diag','slash_horizontal','thrust','high_quick','high_heavy','double_slash','triple_slash','circle_slash','sword_guard','parry','arena_evade','low_guard','high_guard','dash_slash','riposte','guard_counter','low_cut_true'].filter(k=>jobMoves.includes(k)):[...jobMoves.filter(k=>COMBAT[k]?.kind==='attack').slice(0,2),...jobMoves.filter(k=>COMBAT[k]?.kind==='defense').slice(0,1)];
+ const stageExport=new URLSearchParams(location.search).has('stageExport'),jobMoves=JOB_COMBAT[equipmentState.job]||[],selected=stageExport?['slash_down','slash_diag','slash_horizontal','thrust','high_quick','high_heavy','double_slash','triple_slash','circle_slash','sword_guard','parry','arena_evade','low_guard','high_guard','dash_slash','riposte','guard_counter','low_cut_true','low_cut','low_sweep','step_slash','rising_cut'].filter(k=>jobMoves.includes(k)):[...jobMoves.filter(k=>COMBAT[k]?.kind==='attack').slice(0,2),...jobMoves.filter(k=>COMBAT[k]?.kind==='defense').slice(0,1)];
  const ids=[...new Set(['idle','walk','run','jump','talk','wave','hit_light','hit_heavy','fall_back','recover',...selected])].filter(k=>originalActionDuration(k)||COMBAT[k]);
  const stageMode=new URLSearchParams(location.search).has('stageExport'),swordReady=stageMode&&equipmentState.job==='swordsman'&&!!equipment.sheathFrame();if(swordReady)ids.push('draw_sword','sheathe_sword','combat_idle','combat_walk');
  ids.push(...Object.keys(STAGE_STEALTH_CLIPS));
