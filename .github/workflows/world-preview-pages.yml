@@ -1,0 +1,111 @@
+name: World preview - publish only
+on:
+  workflow_dispatch:
+  push:
+    branches: [world-openworld]
+    paths:
+      - '.github/workflows/world-preview-pages.yml'
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    if: github.ref_name == 'world-openworld'
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            src/world-*.mjs
+            src/environment-clock.mjs
+            src/weather-runtime.mjs
+            design/silver-reign/world-tile-layout.json
+            qa/world-damage.test.mjs
+            qa/world-collision.test.mjs
+      - name: Verify world source and tests
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs
+          for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('silver-reign-field.html').read_text()
+          Path('/tmp/world-check.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
+          PY
+          node --check /tmp/world-check.mjs
+      - name: Restore latest successful Pages snapshot without rollback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id" || { echo "::error::Latest successful deployment has no run identifier"; exit 1; }
+            break
+          done
+          test -n "$id" || { echo "::error::No successful Pages deployment found"; exit 1; }
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact" || { echo "::error::Latest Pages archive unavailable; refusing rollback"; exit 1; }
+          mkdir -p /tmp/pages-restore pages-dist
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-restore
+          tar -xf /tmp/pages-restore/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/game.html
+          test -s pages-dist/stage-asset-viewer.html
+          test -s pages-dist/stage-output/review-catalog.json
+          echo "Restored successful run $id"
+      - name: Overlay world preview only
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, re, shutil, os
+          root=Path("pages-dist")
+          def protected():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html")}
+          before=protected()
+          s=Path("silver-reign-field.html").read_text()
+          names=re.findall(r"from ['\x22]\./src/([^'\x22]+)['\x22]",s)
+          assert names
+          for name in set(names):
+              assert "/" not in name and name.endswith(".mjs"),name
+              src=Path("src")/name
+              assert src.is_file(),src
+              dst=root/"world-preview"/"src"/name
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(src,dst)
+          for p in (root/"world-preview"/"src").glob("*.mjs"):
+              for name in re.findall(r"from ['\x22]\./([^'\x22]+)['\x22]",p.read_text()):
+                  assert (p.parent/name).is_file(),name
+          layout=root/"world-preview/design/silver-reign/world-tile-layout.json"
+          layout.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copy2("design/silver-reign/world-tile-layout.json",layout)
+          json.loads(layout.read_text())
+          s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
+          (root/"silver-reign-field.html").write_text(s)
+          (root/"world-preview/source-commit.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
+          assert before==protected(),"Existing site files changed"
+          print("Verified unchanged existing files:",len(before))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-world-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-world-${{ github.run_attempt }}
