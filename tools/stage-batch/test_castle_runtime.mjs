@@ -88,4 +88,11 @@ for(let i=0;i<9;i++){const v=search(i);assert.ok(v.every(Number.isFinite));asser
 assert.ok(JSON.stringify(search(0))!==JSON.stringify(search(1)));
 for(const s of ['fixtureRevision===castleNavRevision','fixture_group!==f.key','castleLocalLight=near.filter','o.intensity=0;o.visible=false','castleExposureFactor(castleLocalLight)','correction=T.MathUtils.clamp(.39-gap','castleRayCandidates(coverRay','u.searchReached=true','u.searchTarget','u.attackWindup&&(d>=1.9','footHeard?feet:castleNoise.p','castleNoise={p:hit.point.clone()'])assert.ok(viewer.includes(s),s);
 for(const s of ['fixture["fixture_axis"]=axis','part.rotation_euler.z+=math.pi/2','math.ceil((w-4)/6)','mount_lantern(edge,xx,z,groups[z],sign,"y")'])assert.ok(generator.includes(s),s);
-console.log('Castle runtime: combat, search patterns, corridor lights, cover spacing, rendering and weapon export contracts passed.');
+const cullFar=vm.runInNewContext(between('function castleCullFar','function castleBatchPrepare')+';castleCullFar');
+const player={y:22},roofBox={min:{y:26.6},max:{y:27},distanceToPoint:()=>5};
+for(const q of [0,1,2])assert.ok(!cullFar(roofBox,player,q,true));
+assert.ok(cullFar({min:{y:31},max:{y:32},distanceToPoint:()=>10},player,0,true));
+assert.ok(cullFar({min:{y:18},max:{y:19},distanceToPoint:()=>4},player,0,true));
+for(const s of ['if(walking)cut=false','if(walking)$(id).value=""','if(walking)stopWalk();$("floor").value=n','castle_required_asset','castleResetBatches();clearFires()','castleBatchRevision=-1;cullLast=0'])assert.ok(viewer.includes(s),s);
+for(const s of ['if 0<z<roof_z else []','slab["castle_required_asset"]="roof_slab"','shield["castle_required_asset"]="training_shield"','shield["castle_required_asset"]="gallery_shield"','expected_training=3*sum','castle-required-assets.json','actual_training==expected_training'])assert.ok(generator.includes(s),s);
+console.log('Castle runtime: combat, lighting, exploration, roof visibility and required display contracts passed.');
