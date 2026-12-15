@@ -8,6 +8,7 @@ on:
     paths: ['.github/workflows/world-runtime-optimization.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: world-runtime-optimization
   cancel-in-progress: false
@@ -30,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
-          node --test qa/world-movement-policy.test.mjs qa/world-travel-safety.test.mjs qa/world-landscape-variants.test.mjs qa/world-render-policy.test.mjs qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs
+          node --test qa/world-movement-policy.test.mjs qa/world-travel-safety.test.mjs qa/world-landscape-variants.test.mjs qa/world-render-policy.test.mjs qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs qa/world-continent-sites.test.mjs
           for f in src/world-*.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
@@ -53,6 +54,8 @@ jobs:
           npm install --save-exact playwright@1.58.2
           npx playwright install --with-deps chromium
       - name: Measure published viewer, compare quality candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cat >/tmp/world-perf/measure.mjs <<'JS'
           import {chromium} from 'playwright';
@@ -60,7 +63,7 @@ jobs:
           const output=process.env.GITHUB_WORKSPACE+'/perf-report';
           const url='https://yamadayoshitaka.github.io/hai-gin-rpg/';
           const revision=await fetch(url+'world-preview/source-commit.txt?audit='+process.env.GITHUB_RUN_ID).then(r=>r.ok?r.text():'unknown').catch(()=> 'unknown');
-          const report={sourceUnderTest:process.env.GITHUB_SHA,publishedRevision:revision.trim(),environment:'Linux Chromium software WebGL, mobile viewport; not Android hardware',target:{fps:60,cpuMs:16.7},profiles:[],errors:[]};
+          const report={sourceUnderTest:process.env.GITHUB_SHA,publishedRevision:revision.trim(),environment:'Linux Chromium software WebGL, mobile viewport; not Android hardware',target:{fps:60,cpuMs:16.7},profiles:[],floorProfiles:[],errors:[],violations:[]};
           const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
           try{
             const page=await browser.newPage({viewport:{width:411,height:915},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});
@@ -68,6 +71,9 @@ jobs:
             await page.goto(url+'silver-reign-field.html?perfAudit='+process.env.GITHUB_RUN_ID,{waitUntil:'domcontentloaded',timeout:90000});
             await page.waitForFunction(()=>typeof window.castlePerformance==='function'&&document.querySelector('#walkPad')&&!document.querySelector('#walkPad').hidden,null,{timeout:240000});
             const select=page.getByRole('combobox',{name:'描画品質'});
+            report.portalAudit=await page.evaluate(()=>window.castlePortalAudit?.()??null);
+            if(!report.portalAudit||!report.portalAudit.basementStairs||report.portalAudit.blocked.length)report.violations.push('Basement access audit missing or repair geometry overlaps authored portals');
+            if(await page.evaluate(()=>typeof window.castleAuditFloor)!=='function')report.violations.push('Published runtime lacks floor audit; source update may still be deploying');
             const quantile=(a,q)=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)*q)]:null;};
             for(const mode of ['0','1','2','auto']){
               await select.selectOption(mode);
@@ -79,17 +85,64 @@ jobs:
               const metric=k=>rows.map(r=>r[k]);
               report.profiles.push({mode,samples:rows.length,fpsMedian:quantile(metric('fps'),.5),fpsP10:quantile(metric('fps'),.1),cpuP95:quantile(metric('frameCpuMs'),.95),drawCallsP95:quantile(metric('drawCalls'),.95),trianglesP95:quantile(metric('triangles'),.95),texturesP95:quantile(metric('textures'),.95),geometriesP95:quantile(metric('geometries'),.95),raw:rows});
             }
+            await select.selectOption('auto');
+            for(const [slot,name] of [[2,'1F'],[1,'B1'],[0,'B2']]){
+              const ok=await page.evaluate(slot=>window.castleAuditFloor?.(slot)??false,slot);
+              if(!ok){report.violations.push('Safe access failed: '+name);continue;}
+              await page.waitForTimeout(14000);
+              const rows=await page.evaluate(()=>window.castlePerformance().slice(-8));
+              const valid=rows.filter(r=>r.area==='castle'&&r.streamFloor===slot);
+              if(valid.length<3){report.violations.push('Floor samples missing: '+name);continue;}
+              const metric=k=>valid.map(r=>r[k]);
+              report.floorProfiles.push({name,slot,samples:valid.length,fpsMedian:quantile(metric('fps'),.5),cpuP95:quantile(metric('frameCpuMs'),.95),drawCallsP95:quantile(metric('drawCalls'),.95),trianglesP95:quantile(metric('triangles'),.95),raw:valid});
+              await page.screenshot({path:output+'/'+name+'.png'});
+            }
             const eligible=report.profiles.filter(p=>p.samples>=3&&Number.isFinite(p.fpsMedian)&&Number.isFinite(p.cpuP95));
             const passing=eligible.filter(p=>p.fpsP10>=50&&p.cpuP95<=20);
             report.recommended=(passing.sort((a,b)=>Number(b.mode==='auto'?1:b.mode)-Number(a.mode==='auto'?1:a.mode))[0]??eligible.sort((a,b)=>b.fpsMedian-a.fpsMedian||a.cpuP95-b.cpuP95)[0])?.mode??null;
             report.meetsTarget=eligible.some(p=>p.fpsP10>=55&&p.cpuP95<=16.7);
             report.note='Candidate recommendation only; no public deployment or asset deletion. Actual Android FPS requires device evidence.';
             await page.screenshot({path:output+'/viewer.png'});
-            if(!eligible.length)throw Error('Insufficient performance samples');
+            if(!eligible.length)report.violations.push('Insufficient outdoor performance samples');
+            if(report.errors.length)report.violations.push('Browser runtime errors');
+            if(report.violations.length)process.exitCode=1;
           }catch(e){report.errors.push(String(e));process.exitCode=1;}
           finally{await fs.writeFile(output+'/performance.json',JSON.stringify(report,null,2));await browser.close();}
           JS
           node /tmp/world-perf/measure.mjs
+      - name: Compare like-for-like floor performance against previous measurement
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s perf-report/performance.json ]; then exit 1; fi
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/world-runtime-optimization.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].id' | head -1)
+          if [ -n "$id" ]; then
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n world-runtime-optimization-report -D /tmp/world-baseline || true
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('perf-report/performance.json');d=json.loads(p.read_text())
+          baseline=Path('/tmp/world-baseline/performance.json')
+          prev=json.loads(baseline.read_text()) if baseline.is_file() else {}
+          old={s['name']:s for s in prev.get('floorProfiles',[])}
+          regressions=[]
+          for cur in d.get('floorProfiles',[]):
+              before=old.get(cur['name'])
+              if not before:continue
+              for metric in ('cpuP95','drawCallsP95','trianglesP95'):
+                  a,b=before.get(metric),cur.get(metric)
+                  if a and b and b>a*1.25:regressions.append({'floor':cur['name'],'metric':metric,'before':a,'after':b})
+              a,b=before.get('fpsMedian'),cur.get('fpsMedian')
+              if a and b and b<a*.8:regressions.append({'floor':cur['name'],'metric':'fpsMedian','before':a,'after':b})
+          d['performanceRegressions']=regressions
+          d['baselineRevision']=prev.get('publishedRevision')
+          d['baselineComparableFloors']=len(old)
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2))
+          for item in regressions:print('::error::Performance regression',item)
+          if regressions:raise SystemExit(1)
+          PY
       - name: Publish measurement evidence as Actions artifact
         if: always()
         uses: actions/upload-artifact@v4
