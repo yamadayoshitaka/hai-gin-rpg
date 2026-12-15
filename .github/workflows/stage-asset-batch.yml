@@ -28,7 +28,32 @@ concurrency:
   group: stage-asset-build
   cancel-in-progress: false
 jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Verify source and run lightweight castle regressions
+        run: |
+          test "$GITHUB_REF_NAME" = stage-asset-batch-v2
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node tools/stage-batch/test_castle_runtime.mjs
+          python - <<'PY'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as tmp:
+              for name in ("stage-asset-viewer.html","body-action-studio.html"):
+                  html=Path(name).read_text()
+                  scripts=re.findall(r'<script\b([^>]*)>(.*?)</script>',html,re.S|re.I)
+                  module=Path(tmp)/ (name+".mjs")
+                  module.write_text("\n".join(body for attrs,body in scripts if "importmap" not in attrs and "src=" not in attrs))
+                  subprocess.run(["node","--check",str(module)],check=True)
+          PY
   inventory:
+    needs: preflight
     if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -77,6 +102,7 @@ jobs:
         run: python tools/stage-batch/crop_review.py
       - uses: actions/cache@v4
         id: sr-cache
+        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         with:
           path: stage-output/super-resolution
           key: stage-sr-v2-${{ hashFiles('assets/stage-source/sheets/**', 'tools/stage-batch/crop_review.py') }}
@@ -148,8 +174,6 @@ jobs:
         run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
-      - name: Castle runtime geometry and navigation regression
-        run: node tools/stage-batch/test_castle_runtime.mjs
       - name: Validate authored job selection before Blender installation
         if: (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
@@ -170,8 +194,7 @@ jobs:
             sudo add-apt-repository -y universe
             sudo apt-get update && sudo apt-get install -y blender
           fi
-          sudo apt-get update
-          sudo apt-get install -y python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          sudo apt-get install -y python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers || { sudo apt-get update; sudo apt-get install -y python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers; }
           ldconfig -p | grep libEGL.so.1
           LIBGL_ALWAYS_SOFTWARE=1 blender --background --python-exit-code 1 --python-expr 'import bpy; s=bpy.context.scene; s.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"; s.render.resolution_x=32; s.render.resolution_y=32; s.render.resolution_percentage=100; bpy.ops.render.render()'
           blender --version
@@ -233,9 +256,6 @@ jobs:
       - name: Audit mobile asset budgets and stair dimensions
         if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[castle-only]')) || ((inputs.mode == 'build_review' || inputs.mode == 'material_only') && inputs.target == 'all')
         run: python tools/stage-batch/quality_gate.py
-      - name: Register review models
-        if: success() && (inputs.mode == 'build_review' || inputs.mode == 'material_only')
-        run: python tools/stage-batch/register_models.py stage-output
       - name: Assemble portable stage preview
         if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         run: |
@@ -261,6 +281,8 @@ jobs:
                       target.parent.mkdir(parents=True,exist_ok=True)
                       shutil.copy2(audit,target)
           (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
+          for name in ("build-performance.json","build-audit.json","quality-gate.json"):
+              if (src/name).is_file():shutil.copy2(src/name,dst/name)
           print("Preview GLB bytes:",sum(p.stat().st_size for p in dst.rglob("*.glb")))
           PY
       - uses: actions/upload-artifact@v4
@@ -268,6 +290,7 @@ jobs:
         with:
           name: stage-portable-preview
           path: stage-preview/
+          compression-level: 0
       - uses: actions/upload-artifact@v4
         if: always() && (inputs.full_audit == true || failure())
         with:
@@ -281,8 +304,8 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
-    needs: inventory
-    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only') || inputs.mode == 'viewer_only')
+    needs: [preflight, inventory]
+    if: always() && needs.preflight.result == 'success' && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only') || inputs.mode == 'viewer_only')
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -290,6 +313,15 @@ jobs:
     steps:
       - name: Verify dedicated castle branch
         run: test "$GITHUB_REF_NAME" = stage-asset-batch-v2
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            stage-asset-viewer.html
+            body-action-studio.html
+            tools/stage-batch/pages_stage_guard.py
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
         with:
@@ -337,8 +369,9 @@ jobs:
           PY
             cp -a /tmp/stage-preview/. pages-dist/
           fi
-          # Recover missing stage models from retained successful stage releases.
-          for rid in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage-asset-batch.yml/runs?status=completed&per_page=100" --jq '.workflow_runs[].id'); do
+          # Recover only when the live catalog is incomplete; stop as soon as all declared assets are present.
+          if ! python tools/stage-batch/pages_stage_guard.py pages-dist/stage-output; then
+          for rid in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage-asset-batch.yml/runs?status=completed&per_page=100" --jq '.workflow_runs[] | select(.conclusion=="success") | .id'); do
             art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/artifacts" --jq '[.artifacts[] | select(.name=="stage-portable-preview" and (.expired|not))] | first | .name // ""')
             [ -n "$art" ] || continue
             tmp=$(mktemp -d)
@@ -367,12 +400,14 @@ jobs:
           PY
             fi
             rm -rf "$tmp"
+            if python tools/stage-batch/pages_stage_guard.py pages-dist/stage-output; then break; fi
           done
-          # Never publish an archived viewer; use the current canonical main version.
-          gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=$GITHUB_SHA" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
+          fi
+          # Never publish an archived viewer; use the exact tested branch commit.
+          cp stage-asset-viewer.html pages-dist/stage-asset-viewer.html
           grep -Fq 'append($("cameraMode"),$("castleEncounter"))' pages-dist/stage-asset-viewer.html
           grep -Fq 'renderer.toneMappingExposure' pages-dist/stage-asset-viewer.html
-          gh api "repos/$GITHUB_REPOSITORY/contents/body-action-studio.html?ref=$GITHUB_SHA" --jq .content | base64 -d > pages-dist/stage-action-export.html
+          cp body-action-studio.html pages-dist/stage-action-export.html
           grep -Fq "window.stageExportCast" pages-dist/stage-action-export.html
           python - <<'PY'
           import os
@@ -386,48 +421,11 @@ jobs:
           grep -q "updateCastleMap" pages-dist/stage-asset-viewer.html
           grep -q "setEntranceFeet" pages-dist/stage-asset-viewer.html
           grep -q "lookWalk" pages-dist/stage-asset-viewer.html
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          html=Path('pages-dist/stage-asset-viewer.html').read_text()
-          scripts=re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.S)
-          Path('/tmp/stage-viewer-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
-          PY
-          node --check /tmp/stage-viewer-check.mjs
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          html=Path('pages-dist/stage-action-export.html').read_text()
-          scripts=re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.S)
-          Path('/tmp/stage-action-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
-          PY
-          node --check /tmp/stage-action-check.mjs
           grep -Fq 'castle-player-motion-v2' pages-dist/stage-asset-viewer.html
           grep -Fq 'function stealthOccluders' pages-dist/stage-asset-viewer.html
           grep -Fq 'function stageStealthPose' pages-dist/stage-action-export.html
           test -s pages-dist/stage-output/review-catalog.json || { echo "::error::No stage catalog recovered from retained stage-portable-preview artifacts; run build_review to regenerate"; exit 1; }
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root=Path("pages-dist/stage-output")
-          models=json.loads((root/"review-catalog.json").read_text())["models"]
-          import struct
-          for m in models:
-              refs=[m["url"],*m.get("state_variants",{}).values(),*m.get("lod_variants",{}).values()]
-              for ref in refs:
-                  p=(root/ref).resolve()
-                  if not p.is_relative_to(root.resolve()) or not p.is_file():raise RuntimeError("Missing or invalid asset reference: "+ref)
-                  with p.open("rb") as f:
-                      header=f.read(12)
-                  if len(header)!=12 or struct.unpack("<4sII",header)!=(b"glTF",2,p.stat().st_size):raise RuntimeError("Invalid GLB: "+ref)
-          missing=[str(m.get("id",m.get("url"))) for m in models if not (root/m["url"]).is_file() or (root/m["url"]).stat().st_size<20]
-          if missing: raise RuntimeError("Refusing incomplete stage publication: "+", ".join(missing))
-          castles=[m for m in models if "castle-grand-hall-v1" in str(m.get("id",m.get("url","")))]
-          if not castles: raise RuntimeError("Current castle missing; refusing to replace live Pages")
-          for m in castles:
-              p=root/m["url"]
-              if not p.is_file() or p.stat().st_size<20: raise RuntimeError("Castle GLB missing: "+str(p))
-          PY
+          python tools/stage-batch/pages_stage_guard.py pages-dist/stage-output
       - name: Cache and validate recorded castle soundtrack
         shell: bash
         run: |
