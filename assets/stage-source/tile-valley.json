@@ -1,0 +1,12 @@
+{
+  "kind": "tile",
+  "pattern": "valley",
+  "footprint": [
+    8,
+    8
+  ],
+  "cell_size": 2,
+  "height": 3,
+  "subdivisions": 8,
+  "grass_density": 24
+}
