@@ -198,8 +198,18 @@ for(const s of ['m.decompose(inner.position,inner.quaternion,inner.scale)','inne
 for(const s of ['-pose8-trs9','castleAuditCastBody(g.scene,id)','ratio-profile.headRatio','castleOpenMagicTargets("qi_bolt")','castleOpenMagicList()','LUCIA_COMBAT.ultimateSpell','castleTickSpell();updateStageCull()','t.castSeconds*1000','stageMP-=t.mp;stageSP-=t.sp','castleSpell=null;castlePendingHit=null'])assert.ok(viewer.includes(s),s);
 
 for(const s of ['iron_dungeon_entry','metal_dungeon_entry_bar','metal_dungeon_entry_crossbar','wood_service_counter_top','wood_service_counter_side','support_assembly','tree_trunks=','fountain_bases=','pivot["door_sign"]=1'])assert.ok(generator.includes(s),s);
-for(const s of ['castleIndexSupportAssemblies(root)','castleBreakAssembly(o)','castleDebrisSurfaces(p)','p=n.clone(false)','p.matrixAutoUpdate=true;p.layers.mask=1','d.floor===undefined?-Infinity','castleBatchRevision=-1;cullLast=0;savePlacement()','castlePreparePracticeTile(root)','castle_practice_floor','castleActionMode?castlePracticeCount:10','f.userData.floor_label!=="1F"','action-practice:'])assert.ok(viewer.includes(s),s);
+for(const s of ['castleIndexSupportAssemblies(root)','castleBreakAssembly(o)','castleDebrisSurfaces(p)','p=n.clone(false)','p.matrixAutoUpdate=true;p.layers.mask=1','d.floor===undefined?-Infinity','castleBatchRevision=-1;cullLast=0;savePlacement()','castlePreparePracticeTile(root)','castle_practice_floor','castleActionMode?castlePracticeCount:10','root.userData.royalTown?"城下町":"1F"','action-practice:'])assert.ok(viewer.includes(s),s);
 for(const s of ['castle-action-bridge:start','castle-grand-hall-v1','登録マップチップ・実戦テスト','url.searchParams.set("from","action")','url.searchParams.set("cast",cast)','url.searchParams.set("enemies"','e.stopImmediatePropagation()'])assert.ok(studio.includes(s),s);
 const child={isMesh:true,userData:{},name:'metal_dungeon_entry_bar'},door={userData:{interactive_door:true},traverse:fn=>fn(child)};child.parent=door;
 const partSet=vm.runInNewContext(between('function castleBreakAssembly','function castleDebrisSurfaces')+';castleBreakAssembly',{root:{},doorMotion:new Map(),castleSupportGroups:new Map()});
 assert.ok(partSet(child).has(child));assert.ok(door.userData.broken);
+
+const royalPlan=vm.runInNewContext(between('function castleTownPlan','async function castleComposeRoyalTown')+';castleTownPlan')();
+const registeredTownIds=new Set(JSON.parse(readFileSync('assets/stage-source/jobs.json','utf8')).map(a=>a.id));
+assert.equal(royalPlan.tiles.length,110);assert.equal(royalPlan.objects.length,14);
+assert.equal(new Set(royalPlan.tiles.map(p=>p.x+','+p.z)).size,110);
+for(const p of [...royalPlan.tiles,...royalPlan.objects])assert.ok(registeredTownIds.has(p.id),p.id);
+assert.equal(royalPlan.tiles.filter(p=>p.id==='tile-cross').length,2);
+assert.ok(royalPlan.tiles.filter(p=>p.x===0).every(p=>['tile-straight','tile-cross'].includes(p.id)));
+for(const s of ['castleComposeRoyalTown(g.scene)','城下町の登録モデル不足','templates.get(p.id)','src.clone(true)','mergeGeometries(clones,false)','townGround=true','townDecoration=true','root.userData.royalTown?"城下町":"1F"','castleActionParams.get("stage")==="royal-castle"','root.userData.townEntry'])assert.ok(viewer.includes(s),s);
+assert.ok(studio.includes('["royal-castle","castle-grand-hall-v1","tiles"].includes(stage.value)'));
