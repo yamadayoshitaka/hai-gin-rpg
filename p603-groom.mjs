@@ -41,7 +41,16 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
   else if(id==='side'){dx=side*ax;dz=side*az-.13}
   else{dx=side*.55*ax;dz=-.85+side*.35*az}
   const turn=s.direction*Math.PI/180*(id==='antenna'?sgn:1),u=dx*Math.cos(turn)+dz*Math.sin(turn),v=-dx*Math.sin(turn)+dz*Math.cos(turn);
-  const [tx,tz]=diskTarget(sx,sz,u,v),dest=Math.atan2(tx,tz),edge=scalp(d,dest,1,global.forehead)[0],edgeY=edge[1];
+  const [tx,tz]=diskTarget(sx,sz,u,v);
+  // All crown roots first move perpendicular to a continuous part line.
+  // Then bend towards their own region. This removes the radial whorl
+  // produced by assigning the crown a single polar origin.
+  const crownBlend=smooth(clamp((.72-r)/.72,0,1)),reach=Math.min(.36,Math.hypot(tx-sx,tz-sz)*.65);
+  let bx=mix((sx+tx)*.5,sx+side*ax*reach,crownBlend),bz=mix((sz+tz)*.5,sz+side*az*reach,crownBlend);
+  const bnorm=Math.hypot(bx,bz);if(bnorm>.98){bx*=.98/bnorm;bz*=.98/bnorm}
+  // Antenna symmetry is independent of the global parting angle.
+  if(id==='antenna'){bx=(sx+tx)*.5;bz=(sz+tz)*.5}
+  const dest=Math.atan2(tx,tz),edge=scalp(d,dest,1,global.forehead)[0],edgeY=edge[1];
   const isNape=id==='rear'&&r>.65,trim=s.cut==='undercut'||(isNape&&global.nape==='undercut'),fade=s.cut==='fade'||(isNape&&global.nape==='fade'),short=trim||fade;
   let endY=top-clamp(s.length,0,2.5)*H+(random-.5)*H*(s.cut==='blunt'?.004:s.cut==='shaggy'?.13:s.cut==='layered'?.18:.045);
   if(s.cut==='layered')endY+=H*.12*(1-r);
@@ -59,7 +68,7 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
    let p;
    if(j===0)p=start;
    else if(j<=headSteps){
-    const t=j/headSteps,qx=mix(sx,tx,t*travel),qz=mix(sz,tz,t*travel),rr=Math.min(1,Math.hypot(qx,qz)),aa=Math.atan2(qx,qz),[q,n]=scalp(d,aa,rr,global.forehead);
+    const t=j/headSteps,k=t*travel,qx=(1-k)**2*sx+2*k*(1-k)*bx+k*k*tx,qz=(1-k)**2*sz+2*k*(1-k)*bz+k*k*tz,rr=Math.min(1,Math.hypot(qx,qz)),aa=Math.atan2(qx,qz),[q,n]=scalp(d,aa,rr,global.forehead);
     const lift=short?H*(.002+.009*t*(fade?r:0)):mix(.003*H,layer,smooth(t));
     p=q.map((v,k)=>v+n[k]*lift);
    }else{
@@ -88,7 +97,7 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
    if(lines){g.position.push(...p);g.color.push(...c);if(j)g.index.push(base+j-1,base+j);continue}
    const before=points[Math.max(0,j-1)],after=points[Math.min(S-1,j+1)],T=unit(...after.map((v,k)=>v-before[k])),normal=unit(p[0]-cx,Math.max(0,p[1]-(top-H*.30)),p[2]-cz);
    let B=unit(T[1]*normal[2]-T[2]*normal[1],T[2]*normal[0]-T[0]*normal[2],T[0]*normal[1]-T[1]*normal[0]);if(Math.hypot(...B)<.1)B=[Math.cos(dest),0,-Math.sin(dest)];
-   const width=ww*(.80+.30*(1-r)*Math.sin(Math.PI*t))*(s.cut==='blunt'?1-.10*t:1-.78*t**4);
+   const width=ww*(.80+.45*(1-r)*Math.sin(Math.PI*t)+.35*crownBlend*(1-t))*(s.cut==='blunt'?1-.10*t:1-.78*t**4);
    for(const k of [-1,1]){g.position.push(p[0]+k*B[0]*width,p[1]+k*B[1]*width,p[2]+k*B[2]*width);g.color.push(...c);g.uv.push(k<0?0:1,t)}
    if(j){const b=base+j*2;g.index.push(b-2,b-1,b,b-1,b+1,b)}
   }
