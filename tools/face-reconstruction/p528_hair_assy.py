@@ -74,18 +74,19 @@ morphs={n for m in j["meshes"] for n in m.get("extras",{}).get("targetNames",[])
 assert set("AIUEOM")<=morphs
 report={"character":character,"source":"P527_hair_motion.glb","head_reference":"P516","transform":[list(row) for row in mat],"head_only":True,"body_generated":False,"hair_parts":[o.name for o in hair],"skins":len(j["skins"]),"animations":[a.get("name","") for a in j["animations"]],"morphs":sorted(morphs),"collision_samples":checks,"runtime_physics":False,"collision_method":"sampled signed nearest surface, open mesh and root contact may affect sign","releaseApproved":False}
 (O/"P528_hair_assembly_audit.json").write_text(json.dumps(report,indent=2))
-# Render four actual assembly views, using the same world scale.
-p=np.concatenate([points(o) for o in hair]);lo,hi=p.min(0),p.max(0);center=Vector((lo+hi)*.5);span=float(np.max(hi-lo))*1.40
-scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=10;scene.cycles.use_denoising=True
-scene.render.resolution_x=480;scene.render.resolution_y=480;scene.render.resolution_percentage=100;scene.render.image_settings.file_format="PNG"
-scene.world.use_nodes=True;scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.35,.35,.35,1);scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.7
-cd=bpy.data.cameras.new("HairReview");cam=bpy.data.objects.new("HairReview",cd);scene.collection.objects.link(cam);scene.camera=cam;cd.type="ORTHO";cd.ortho_scale=span
-ld=bpy.data.lights.new("HairReviewLight","AREA");light=bpy.data.objects.new("HairReviewLight",ld);scene.collection.objects.link(light);ld.energy=140*span*span;ld.shape="DISK";ld.size=span
-sheet=Image.new("RGB",(4*480,510),(29,34,40));dr=ImageDraw.Draw(sheet)
-for i,(name,v) in enumerate([("front",(0,-1,0)),("left",(1,0,0)),("back",(0,1,0)),("right",(-1,0,0))]):
-    d=Vector(v).normalized();cam.location=center+d*span*3;cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
-    light.location=center+d*span*1.4+Vector((.25,0,.35))*span;light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
-    dest=O/("hair_assy_"+name+".png");scene.render.filepath=str(dest.resolve());bpy.ops.render.render(write_still=True)
-    sheet.paste(Image.open(dest).convert("RGB"),(i*480,30));dr.text((i*480+8,7),name+" | fitted hair",fill="white")
-sheet.save(O/"P528_hair_assembly_review.jpg",quality=94)
+if os.environ.get("P589_GLB_ONLY") != "1":
+    # Render four actual assembly views, using the same world scale.
+    p=np.concatenate([points(o) for o in hair]);lo,hi=p.min(0),p.max(0);center=Vector((lo+hi)*.5);span=float(np.max(hi-lo))*1.40
+    scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=10;scene.cycles.use_denoising=True
+    scene.render.resolution_x=480;scene.render.resolution_y=480;scene.render.resolution_percentage=100;scene.render.image_settings.file_format="PNG"
+    scene.world.use_nodes=True;scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.35,.35,.35,1);scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.7
+    cd=bpy.data.cameras.new("HairReview");cam=bpy.data.objects.new("HairReview",cd);scene.collection.objects.link(cam);scene.camera=cam;cd.type="ORTHO";cd.ortho_scale=span
+    ld=bpy.data.lights.new("HairReviewLight","AREA");light=bpy.data.objects.new("HairReviewLight",ld);scene.collection.objects.link(light);ld.energy=140*span*span;ld.shape="DISK";ld.size=span
+    sheet=Image.new("RGB",(4*480,510),(29,34,40));dr=ImageDraw.Draw(sheet)
+    for i,(name,v) in enumerate([("front",(0,-1,0)),("left",(1,0,0)),("back",(0,1,0)),("right",(-1,0,0))]):
+        d=Vector(v).normalized();cam.location=center+d*span*3;cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+        light.location=center+d*span*1.4+Vector((.25,0,.35))*span;light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
+        dest=O/("hair_assy_"+name+".png");scene.render.filepath=str(dest.resolve());bpy.ops.render.render(write_still=True)
+        sheet.paste(Image.open(dest).convert("RGB"),(i*480,30));dr.text((i*480+8,7),name+" | fitted hair",fill="white")
+    sheet.save(O/"P528_hair_assembly_review.jpg",quality=94)
 print("P528_HAIR_ASSEMBLY_COMPLETE",report,flush=True)
