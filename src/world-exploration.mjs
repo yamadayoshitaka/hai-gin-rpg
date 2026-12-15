@@ -16,7 +16,7 @@ export function bindExplorationInput(stick,knob,canvas){
 }
 async function heroineBlob(report){
  const id='commander-female';let cache=null,key=null;
- try{const {registeredHero}=await import('../../src/hero-master-v781.js');const hero=await registeredHero(id);if(hero?.batchRevision&&'caches' in window){cache=await caches.open('castle-player-motion-v2');key=new URL('./stage-motion-cache/'+encodeURIComponent(id)+'/'+encodeURIComponent(String(hero.batchRevision)+'-pose8-trs9'),location.href).href;const cached=await cache.match(key);if(cached)return cached.blob();}}catch(e){console.warn('Shared cast cache unavailable',e);}
+ try{const {registeredHero}=await import(new URL('./src/hero-master-v781.js',location.href).href);const hero=await registeredHero(id);if(hero?.batchRevision&&'caches' in window){cache=await caches.open('castle-player-motion-v2');key=new URL('./stage-motion-cache/'+encodeURIComponent(id)+'/'+encodeURIComponent(String(hero.batchRevision)+'-pose8-trs9'),location.href).href;const cached=await cache.match(key);if(cached)return cached.blob();}}catch(e){console.warn('Shared cast cache unavailable',e);}
  report('女主人公：アクション工房から読込中');
  const frame=document.createElement('iframe');frame.src='./stage-action-export.html?stageExport=1&motion=pose8-trs9';frame.style.cssText='position:fixed;width:320px;height:240px;left:-10000px;top:0;pointer-events:none';document.body.append(frame);
  try{const start=performance.now();while(typeof frame.contentWindow?.stageExportCast!=='function'){if(performance.now()-start>60000)throw Error('アクション工房接続タイムアウト');await new Promise(r=>setTimeout(r,250));}
