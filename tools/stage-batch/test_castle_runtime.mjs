@@ -49,7 +49,7 @@ for(const [r,w,h] of [[.1,.06,.01],[.02,.01,.003],[.18,.15,.018]]){
 }
 const generator=readFileSync('tools/stage-batch/castle_design_blender.py','utf8');
 for(const s of ['ceramic_dining_plate','ceramic_dining_cup','metal_dining_knife','metal_dining_fork','"ceramic":'])assert.ok(generator.includes(s),s);
-for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose7'])assert.ok(viewer.includes(s),s);
+for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose8'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes('peekBlend=lean*lean*(3-2*lean)'));
 for(const s of ['metal_armory_sword_blade','metal_armory_sword_crossguard','wood_armory_sword_grip','wood_bed_footboard','fabric_bed_headboard_upholstery','paper_desk_document','ceramic_desk_inkpot','ceramic_bedside_pitcher','wood_kitchen_cutting_board','ceramic_alchemy_jar','paper_guard_roster','room-object-inventory.json','placement_omissions','metal_dining_plate','Emission Strength'])assert.ok(generator.includes(s),s);
 for(const s of ['castleShadowFocus','light.shadow.mapSize.x','authoredHP','pitcher|tray|inkpot|document','kitchen_counter|shelf'])assert.ok(viewer.includes(s),s);
@@ -63,7 +63,7 @@ assert.equal(change(true,true,true),null);assert.equal(change(false,false,true),
 assert.ok(hasSword(['draw_sword','sheathe_sword','combat_idle','combat_walk'].map(name=>({name}))));
 assert.ok(!hasSword(['idle','walk','draw_sword'].map(name=>({name}))));
 assert.ok(!attackClip({name:'draw_sword'}));assert.ok(!attackClip({name:'sheathe_sword'}));assert.ok(attackClip({name:'slash_down'}));
-for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.state==="combat"','if(!engaged&&(!u.actor','戦闘 "+combatCount','-pose7'])assert.ok(viewer.includes(s),s);
+for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.state==="combat"','if(!engaged&&(!u.actor','戦闘 "+combatCount','-pose8'])assert.ok(viewer.includes(s),s);
 for(const s of ["stageMode&&equipmentState.job==='swordsman'","weaponNodes.push(o)","'draw_sword','sheathe_sword','combat_idle','combat_walk'","equipment.setWeaponWorld(stored,'sheathed')"])assert.ok(studio.includes(s),s);
 const eligible=vm.runInNewContext(between('function castleTakedownEligible','function castleJob')+';castleTakedownEligible');
 const unseen={combat:false,alert:.65,vertical:.1,distance:2.1,visible:false,clear:true,range:2.4};
@@ -86,7 +86,7 @@ assert.ok(exposure(0)<exposure(1));assert.ok(exposure(1)<exposure(2));assert.equ
 const search=vm.runInNewContext(between('function castleSearchOffset','function guardPatrol')+';castleSearchOffset');
 for(let i=0;i<9;i++){const v=search(i);assert.ok(v.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...v)-(1.1+Math.floor(i/3)*.75))<1e-8);}
 assert.ok(JSON.stringify(search(0))!==JSON.stringify(search(1)));
-for(const s of ['fixtureRevision===castleNavRevision','fixture_group!==f.key','castleLocalLight=near.filter','o.intensity=0;o.visible=false','castleExposureFactor(castleLocalLight)','correction=T.MathUtils.clamp(.39-gap','castleRayCandidates(coverRay','u.searchReached=true','u.searchTarget','u.attackWindup&&(now>u.attackWindup+1000||d>=1.9','footHeard?feet:castleNoise.p','castleNoise={p:hit.point.clone()'])assert.ok(viewer.includes(s),s);
+for(const s of ['fixtureRevision===castleNavRevision','fixture_group!==f.key','castleLocalLight=near.filter','o.intensity=0;o.visible=false','castleExposureFactor(castleLocalLight)','correction=T.MathUtils.clamp(.32-gap','castleRayCandidates(coverRay','u.searchReached=true','u.searchTarget','u.attackWindup&&(now>u.attackWindup+1000||d>=1.9','footHeard?feet:castleNoise.p','castleNoise={p:hit.point.clone()'])assert.ok(viewer.includes(s),s);
 for(const s of ['fixture["fixture_axis"]=axis','part.rotation_euler.z+=math.pi/2','math.ceil((w-4)/6)','mount_lantern(edge,xx,z,groups[z],sign,"y")'])assert.ok(generator.includes(s),s);
 const cullFar=vm.runInNewContext(between('function castleCullFar','function castleBatchPrepare')+';castleCullFar');
 const player={y:22},roofBox={min:{y:26.6},max:{y:27},distanceToPoint:()=>5};
@@ -126,4 +126,11 @@ assert.equal(hp(false),10);assert.equal(hp(true),100);assert.equal(enemyDamage(f
 const doorScore=vm.runInNewContext(between('function castleDoorScore','function toggleNearbyDoor')+';castleDoorScore');
 assert.ok(doorScore(1,0,1)<doorScore(1,0,-1));assert.equal(doorScore(2.7,0,1),Infinity);assert.equal(doorScore(1,2,1),Infinity);assert.ok(Number.isFinite(doorScore(2.4,0,-1)));
 for(const s of ['enqueueAttack(castleAttackBuffer','recognizeTechnique(sequence)','techniqueWindow(h.technique,phase)','techniqueImpact(h.technique,window)','limit:MAX_CHAIN','castleCommand("low")','castleCommand("mid")','castleCommand("high")','castleEnemyGlobalUntil=now+1000','castlePlayerInvUntil=now+750','walking?feet.clone().add(new T.Vector3(0,1.05,0))','castleDoorScore(dist,vertical,face)','castleTechniqueDialog.showModal()'])assert.ok(viewer.includes(s),s);
-console.log('Castle runtime: all seven arena command techniques, enemy balance, camera-independent doors and previous contracts passed.');
+const gap=vm.runInNewContext(between('function castleCoverGap','function wallRayAt')+';castleCoverGap');
+for(const g of [.10,.24,.32,.53,.72,1.24])assert.ok(Math.abs(g+gap(g)-.32)<1e-8);
+assert.equal(gap(2),-.92);
+const deathClip=vm.runInNewContext(between('function castleDeathClip','function castleStartDeath')+';castleDeathClip');
+for(const [names,expected] of [[['idle','fall_back'],'fall_back'],[['fall_back','defeated'],'defeated'],[['down','idle'],'down'],[['idle'],null]])assert.equal(deathClip(names.map(name=>({name})))?.name??null,expected);
+for(const s of ['const p=castleCoverPosition(h,n);if(!p)return false;feet.copy(p)','coverAnchor=h.object','walkActor.rotation.y=Math.atan2(n.x,n.z)','castleCoverGap(gap)','if(!floor||Math.abs(floor.point.y-feet.y)>.20)','h.distance<.72&&dir.dot','coverPeekBlend));walkMixer.update(0)','if(walking&&drag&&!coverNormal)','id="castleWorkspace"','flex-direction:column;min-height:0;overflow:hidden','flex-direction:row','view.append(renderer.domElement,$("playerLife"),$("enemyLife"),fpsHud)','new ResizeObserver(resize).observe($("walkPad"))','if(u.hp<=0){castleTickDeath(u,dt);continue;}','u.mixer.stopAllAction();u.action=null','action.clampWhenFinished=true','u.action.time=u.action.getClip().duration','if(u.corpseSettled)return','u.actor.position.y+=u.p.y+.025-box.min.y','if(u.hp<=0)castleStartDeath(u,true)'])assert.ok(viewer.includes(s),s);
+assert.ok(studio.includes("if(stageExport)for(const id of ['defeated','down'])"));
+console.log('Castle runtime: commands, enemy death, physical cover and separated viewport contracts passed.');
