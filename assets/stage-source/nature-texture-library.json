@@ -1,0 +1,38 @@
+{
+  "resolution": 1024,
+  "channels": [
+    "albedo",
+    "normal",
+    "roughness"
+  ],
+  "keys": [
+    "leaf",
+    "soil",
+    "gravel",
+    "stone",
+    "bark",
+    "snow",
+    "charred",
+    "ice",
+    "water",
+    "sand",
+    "leaf_spring",
+    "leaf_autumn",
+    "leaf_winter",
+    "pine",
+    "birch",
+    "moss",
+    "mud",
+    "cliff",
+    "ash",
+    "crack",
+    "foam",
+    "river",
+    "deepsea",
+    "shore",
+    "drygrass",
+    "flower"
+  ],
+  "generation": "on demand",
+  "validation": "pending"
+}
