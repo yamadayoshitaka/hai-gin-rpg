@@ -49,7 +49,7 @@ for(const [r,w,h] of [[.1,.06,.01],[.02,.01,.003],[.18,.15,.018]]){
 }
 const generator=readFileSync('tools/stage-batch/castle_design_blender.py','utf8');
 for(const s of ['ceramic_dining_plate','ceramic_dining_cup','metal_dining_knife','metal_dining_fork','"ceramic":'])assert.ok(generator.includes(s),s);
-for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose6'])assert.ok(viewer.includes(s),s);
+for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose7'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes('peekBlend=lean*lean*(3-2*lean)'));
 for(const s of ['metal_armory_sword_blade','metal_armory_sword_crossguard','wood_armory_sword_grip','wood_bed_footboard','fabric_bed_headboard_upholstery','paper_desk_document','ceramic_desk_inkpot','ceramic_bedside_pitcher','wood_kitchen_cutting_board','ceramic_alchemy_jar','paper_guard_roster','room-object-inventory.json','placement_omissions','metal_dining_plate','Emission Strength'])assert.ok(generator.includes(s),s);
 for(const s of ['castleShadowFocus','light.shadow.mapSize.x','authoredHP','pitcher|tray|inkpot|document','kitchen_counter|shelf'])assert.ok(viewer.includes(s),s);
@@ -63,7 +63,7 @@ assert.equal(change(true,true,true),null);assert.equal(change(false,false,true),
 assert.ok(hasSword(['draw_sword','sheathe_sword','combat_idle','combat_walk'].map(name=>({name}))));
 assert.ok(!hasSword(['idle','walk','draw_sword'].map(name=>({name}))));
 assert.ok(!attackClip({name:'draw_sword'}));assert.ok(!attackClip({name:'sheathe_sword'}));assert.ok(attackClip({name:'slash_down'}));
-for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.state==="combat"','if(!engaged&&(!u.actor','戦闘 "+combatCount','-pose6'])assert.ok(viewer.includes(s),s);
+for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.state==="combat"','if(!engaged&&(!u.actor','戦闘 "+combatCount','-pose7'])assert.ok(viewer.includes(s),s);
 for(const s of ["stageMode&&equipmentState.job==='swordsman'","weaponNodes.push(o)","'draw_sword','sheathe_sword','combat_idle','combat_walk'","equipment.setWeaponWorld(stored,'sheathed')"])assert.ok(studio.includes(s),s);
 const eligible=vm.runInNewContext(between('function castleTakedownEligible','function castleJob')+';castleTakedownEligible');
 const unseen={combat:false,alert:.65,vertical:.1,distance:2.1,visible:false,clear:true,range:2.4};
@@ -86,7 +86,7 @@ assert.ok(exposure(0)<exposure(1));assert.ok(exposure(1)<exposure(2));assert.equ
 const search=vm.runInNewContext(between('function castleSearchOffset','function guardPatrol')+';castleSearchOffset');
 for(let i=0;i<9;i++){const v=search(i);assert.ok(v.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...v)-(1.1+Math.floor(i/3)*.75))<1e-8);}
 assert.ok(JSON.stringify(search(0))!==JSON.stringify(search(1)));
-for(const s of ['fixtureRevision===castleNavRevision','fixture_group!==f.key','castleLocalLight=near.filter','o.intensity=0;o.visible=false','castleExposureFactor(castleLocalLight)','correction=T.MathUtils.clamp(.39-gap','castleRayCandidates(coverRay','u.searchReached=true','u.searchTarget','u.attackWindup&&(d>=1.9','footHeard?feet:castleNoise.p','castleNoise={p:hit.point.clone()'])assert.ok(viewer.includes(s),s);
+for(const s of ['fixtureRevision===castleNavRevision','fixture_group!==f.key','castleLocalLight=near.filter','o.intensity=0;o.visible=false','castleExposureFactor(castleLocalLight)','correction=T.MathUtils.clamp(.39-gap','castleRayCandidates(coverRay','u.searchReached=true','u.searchTarget','u.attackWindup&&(now>u.attackWindup+1000||d>=1.9','footHeard?feet:castleNoise.p','castleNoise={p:hit.point.clone()'])assert.ok(viewer.includes(s),s);
 for(const s of ['fixture["fixture_axis"]=axis','part.rotation_euler.z+=math.pi/2','math.ceil((w-4)/6)','mount_lantern(edge,xx,z,groups[z],sign,"y")'])assert.ok(generator.includes(s),s);
 const cullFar=vm.runInNewContext(between('function castleCullFar','function castleBatchPrepare')+';castleCullFar');
 const player={y:22},roofBox={min:{y:26.6},max:{y:27},distanceToPoint:()=>5};
@@ -103,4 +103,27 @@ const combatMarkup=viewer.slice(viewer.indexOf('id="combatCommands"'),viewer.ind
 const order=['castleCombatBreak','aimAttack','castleDash','stageGuard','attackLow','breakGuard','attackHigh','magicAttack'];
 assert.ok(order.every((id,i)=>combatMarkup.indexOf('id="'+id+'"')>=0&&(i===0||combatMarkup.indexOf('id="'+id+'"')>combatMarkup.indexOf('id="'+order[i-1]+'"'))));
 for(const s of ['guardButton.onpointerdown','guardButton.onpointerup=guardButton.onpointercancel=guardButton.onlostpointercapture','castleGuardQueueUntil=now+2200','walkAction.time=clip.duration*.57','if(castleGuardActive(performance.now()))','castleGuardHeld)stageSP','castleGuardResult(now-castleGuardStart','castleCoverInput(axis,stickY,coverEdge)','peekHeld?1:coverPeekAmount','castleIsPeeking()?.68:.40','castleDashUntil=performance.now()+1600','power>=65?32','castleSetCommand("aimAttack",castleLock?"ロック ON":"ロック OFF")'])assert.ok(viewer.includes(s),s);
-console.log('Castle runtime: arena command layout, held guard, perfect guard, analog corner peek and all previous contracts passed.');
+const techSource=readFileSync('src/arena-techniques.mjs','utf8').replace(/^export /gm,'');
+const techApi=vm.runInNewContext(techSource+';({LEVEL_LABELS,MAX_CHAIN,COMBO_TECHNIQUES,recognizeTechnique,enqueueAttack,techniqueWindow,techniqueImpact})');
+const simulateCommand=vm.runInNewContext(between('function castleComboClear','function castleAttackPhase')+between('function tickCastleAttack','function castleSlabPlan')+`
+function simulateCommand(t){
+ let motionLog=[],damageLog=[];walking=true;stageHP=100;stageSP=100;stageMP=100;castleComboClear();castleAfterDraw=null;castlePendingHit=null;castleMotionUntil=stageAttackAt=0;
+ castlePlayMotion=(pattern,rate)=>{const clip=pattern.source.slice(1,-1);motionLog.push(clip);walkAction={time:0,getClip:()=>({duration:1})};return 1000/rate;};
+ resolveCastleStrike=(p,r,c,h,i)=>{if(i)damageLog.push(i);};
+ t.levels.forEach(level=>castleCommand(level));
+ const reserved=castleAttackBuffer.length;
+ for(let i=1;i<t.levels.length;i++){walkAction.time=.90;tickCastleAttack();}
+ const finisher=castlePendingHit?.motion,recognized=castlePendingHit?.technique?.id;
+ for(const [a,b] of t.hitWindows){walkAction.time=(a+b)/2;tickCastleAttack();}
+ walkAction.time=1;tickCastleAttack();
+ return {reserved,finisher,recognized,damageLog,motionLog,cleared:castlePendingHit===null&&castleSequence.length===0};
+}
+;simulateCommand`,{...techApi,comboDecision:combo,walking:true,stageHP:100,stageSP:100,stageMP:100,takedown:null,walkActor:{},castleGuardActive:()=>false,castleJob:()=>'swordsman',castleHasSword:()=>false,castleCombatActive:()=>true,walkClips:['low_cut_true','slash_horizontal','high_heavy','low_sweep','double_slash','circle_slash','triple_slash','step_slash'].map(name=>({name})),castleSwordDrawn:true,castleSwordTransitionUntil:0,castleAfterDraw:null,castleObjectUntil:0,castleDashUntil:0,castleMotionUntil:0,stageAttackAt:0,castleAttackBuffer:[],castleSequence:[],castleCurrentTechnique:null,castleComboCount:0,castleQueuedAttack:null,castlePendingHit:null,castlePlayMotion:()=>0,walkAction:null,castleAttackPhase:()=>0,castleBladeContact:()=>null,resolveCastleStrike:()=>{},performance:{now:()=>100},$:()=>({textContent:''})});
+for(const t of techApi.COMBO_TECHNIQUES){const v=simulateCommand(t);assert.equal(v.reserved,t.levels.length-1);assert.equal(v.finisher,t.clip);assert.equal(v.recognized,t.id);assert.equal(v.damageLog.length,t.hitWindows.length);assert.ok(v.damageLog.at(-1).knockdown);assert.ok(v.cleared);assert.ok(studio.includes("'"+t.clip+"'"));}
+const hp=vm.runInNewContext(between('function castleEnemyMaxHP','function castleEnemyRawDamage')+';castleEnemyMaxHP');
+const enemyDamage=vm.runInNewContext(between('function castleEnemyRawDamage','function castleAttackInterval')+';castleEnemyRawDamage');
+assert.equal(hp(false),10);assert.equal(hp(true),100);assert.equal(enemyDamage(false),28);assert.equal(enemyDamage(true,2),60);
+const doorScore=vm.runInNewContext(between('function castleDoorScore','function toggleNearbyDoor')+';castleDoorScore');
+assert.ok(doorScore(1,0,1)<doorScore(1,0,-1));assert.equal(doorScore(2.7,0,1),Infinity);assert.equal(doorScore(1,2,1),Infinity);assert.ok(Number.isFinite(doorScore(2.4,0,-1)));
+for(const s of ['enqueueAttack(castleAttackBuffer','recognizeTechnique(sequence)','techniqueWindow(h.technique,phase)','techniqueImpact(h.technique,window)','limit:MAX_CHAIN','castleCommand("low")','castleCommand("mid")','castleCommand("high")','castleEnemyGlobalUntil=now+1000','castlePlayerInvUntil=now+750','walking?feet.clone().add(new T.Vector3(0,1.05,0))','castleDoorScore(dist,vertical,face)','castleTechniqueDialog.showModal()'])assert.ok(viewer.includes(s),s);
+console.log('Castle runtime: all seven arena command techniques, enemy balance, camera-independent doors and previous contracts passed.');
