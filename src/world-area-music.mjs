@@ -1,13 +1,17 @@
 // Single channel: no overlapping area BGM or duplicate battle playback.
 export const WORLD_TRACKS=Object.freeze({town:'./assets/audio/battle/coast.ogg',castle:'./stage-output/audio/alla-hornpipe.opus',field:'./assets/audio/battle/forest.ogg',battle:'./assets/audio/battle/siege.ogg',boss:'./assets/audio/battle/battle.ogg'});
-export function worldMusicArea(p,frame,previous='town'){
+export function worldAreaAt(p,frame,previous='field'){
  if(!frame||!p)return previous;
- const [x0,x1,z0,z1]=frame.castleBounds,[ox,,oz]=frame.origin;
- const inside=(a,b,c,d,pad=0)=>p.x>=a-pad&&p.x<=b+pad&&p.z>=c-pad&&p.z<=d+pad;
- if(inside(x0,x1,z0,z1,previous==='castle'?1.2:0))return 'castle';
- if(inside(ox-33,ox+33,oz,oz+96,previous==='town'?2:0))return 'town';
+ const [ox,,oz]=frame.origin;
+ const town=frame.townBounds??[ox-33,ox+33,oz,oz+96],castle=frame.castleBounds;
+ const inside=(r,pad=0)=>r&&p.x>=r[0]-pad&&p.x<=r[1]+pad&&p.z>=r[2]-pad&&p.z<=r[3]+pad;
+ // The gate separates the town extending toward positive Z from the castle.
+ if(inside(town)&&p.z>=oz)return 'town';
+ if(inside(castle,previous==='castle'?1.2:0)&&p.z<oz)return 'castle';
+ if(inside(town,previous==='town'?2:0))return 'town';
  return 'field';
 }
+export function worldMusicArea(p,frame,previous='town'){return worldAreaAt(p,frame,previous);}
 export function worldMusicCue(area,{combat=false,boss=false,event='',silent=false}={}){
  if(silent)return null;
  if(combat)return boss?WORLD_TRACKS.boss:WORLD_TRACKS.battle;
