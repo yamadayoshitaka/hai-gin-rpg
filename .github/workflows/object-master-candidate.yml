@@ -1,0 +1,93 @@
+name: Object master integration candidate (no Pages deployment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage-asset-batch-v2]
+    paths:
+      - '.github/workflows/object-master-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            src/object-master-definitions.js
+            src/object-catalog.js
+            src/battle-wide-bridge-clearance.js
+            stage-asset-viewer.html
+            tools/stage-batch/publish_object_master.py
+            tools/stage-batch/extract_master_assemblies.py
+            tools/stage-batch/merge_object_master_backends.py
+            tools/stage-batch/retire_castle_entry.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 1300a2443dbf3c0f5201fb581bf27fc74c926597
+          path: world-candidate
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+      - name: Validate source definitions and both consumer scripts
+        run: |
+          node --check src/object-catalog.js
+          node --input-type=module -e "import {OBJECT_CATALOG} from './src/object-master-definitions.js'; console.log(JSON.stringify(OBJECT_CATALOG))" > /tmp/runtime-definitions.json
+          python -m py_compile tools/stage-batch/*.py
+          python tools/stage-batch/retire_castle_entry.py --test
+          python - <<'PY'
+          from pathlib import Path
+          import re,subprocess,tempfile
+          for p in (Path('stage-asset-viewer.html'),Path('world-candidate/silver-reign-field.html')):
+              s=p.read_text()
+              assert 'await applyMasterFurniture(g.scene,url)' in s
+              assert 'm.roughnessMap=null' not in s[s.index('const correctedMaterials=new Set()'):s.index('const correctedMaterials=new Set()')+1000]
+              with tempfile.TemporaryDirectory() as tmp:
+                  q=Path(tmp)/'viewer.mjs'
+                  q.write_text('\n'.join(body for attrs,body in re.findall(r'<script\b([^>]*)>(.*?)</script>',s,re.S|re.I) if 'importmap' not in attrs and 'src=' not in attrs))
+                  subprocess.run(['node','--check',str(q)],check=True)
+          PY
+      - name: Restore fixed published baseline into candidate directory only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=49579523917
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p /tmp/restore candidate
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/restore
+          tar -xf /tmp/restore/artifact.tar -C candidate
+      - name: Extract and audit master backends
+        run: |
+          cp stage-asset-viewer.html candidate/stage-asset-viewer.html
+          cp world-candidate/silver-reign-field.html candidate/silver-reign-field.html
+          python tools/stage-batch/publish_object_master.py candidate
+          python tools/stage-batch/merge_object_master_backends.py candidate /tmp/runtime-definitions.json
+          python tools/stage-batch/retire_castle_entry.py candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('candidate/stage-output/object-master.json').read_text())
+          assert not d['summary']['missing_references']
+          assert d['summary']['independent_furniture_assemblies']>0
+          assert d['summary']['runtime_definitions']==63
+          assert len({x['id'] for x in d['runtime_definitions']})==63
+          for p in d['assembly_packs']:
+              assert (Path('candidate/stage-output')/p['pack']).stat().st_size>20
+              assert p['parts']==sum(len(x['parts']) for x in p['assemblies'])
+          print(json.dumps(d['summary'],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: object-master-integration-candidate
+          path: |
+            candidate/stage-output/object-master.json
+            candidate/stage-output/object-master/
+            candidate/stage-asset-viewer.html
+            candidate/silver-reign-field.html
+          if-no-files-found: error
