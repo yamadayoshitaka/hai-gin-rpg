@@ -6,9 +6,9 @@ for(const id of ['lucia','altea']){
  const e=m.characters[id],dir=path.join(root,e.model.groom),meta=JSON.parse(fs.readFileSync(path.join(dir,'groom.json')));assert.equal(meta.character,id);
  const d=parseGroom(meta,ab(fs.readFileSync(path.join(dir,'groom.bin')))),analysis={};
  for(const v of ['front','left','right','back']){
-  assert.equal(e.hair.views[v].source_kind,'assy');assert.equal(e.hair.views[v].sha256,e.face.slots['assy/'+v].sha256);
+  assert.equal(e.hair.views[v].source_kind,'assy');assert.equal(e.hair.views[v].sha256,e.face.slots[e.hair.views[v].source_slot].sha256);
   const a=new Uint8ClampedArray(fs.readFileSync(path.join(raw,id+'-'+v+'.rgba'))),mask=new Uint8Array(fs.readFileSync(path.join(raw,id+'-'+v+'.mask')));
-  const q=analyzeHair({data:a,width:128,height:128},mask,true);assert.deepEqual(q.mask,mask);analysis[v]=q;
+  const q=analyzeHair({data:a,width:128,height:128},mask,true);assert.deepEqual(q.mask,mask);assert(q.bounds.n>128*128*.07&&q.bounds.y1-q.bounds.y0>128*.23,id+' '+v+' incomplete hair mask');analysis[v]=q;
  }
  const init=initialFromViews(analysis,meta,DEFAULTS,{},id),st=init.settings;
  st.side.length=Math.max(.35,st.side.length);Object.assign(st.side,{braidSides:true,gather:.76,braidWidth:.045,braidPitch:7,braidStart:.35,braidHeight:.68,tieY:.58,tieX:0,arrange:'loose',cut:'natural'});
