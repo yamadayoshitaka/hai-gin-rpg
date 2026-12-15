@@ -20,7 +20,7 @@ export async function createSeamlessLandscape(scene,frame,report){
  group.position.set(ox,oy,oz);group.updateMatrixWorld(true);
  const castle=[box[0]-ox,box[1]-ox,box[2]-oz,box[3]-oz],town=(frame.townBounds??[o[0]-33,o[0]+33,o[2],o[2]+96]).map((v,i)=>v-(i<2?ox:oz));
  const riverStrip=[town[0],town[1],o[2]+60-oz,o[2]+66-oz];const terrainHoles=[castle.map((v,i)=>v+(i%2===0?.35:-.35)),town];const excluded=(x,z)=>distRect(x,z,castle)<2||distRect(x,z,town)<2;
- const height=(x,z)=>{const t=T.MathUtils.smoothstep(Math.min(distRect(x,z,castle),distRect(x,z,town)),0,22);const y=T.MathUtils.lerp(-oy-.12,elevation(layout,x,z),t);return inRect(x,z,riverStrip)?y-.85:y;};
+ const height=(x,z)=>{const distance=Math.min(distRect(x,z,castle),distRect(x,z,town)),nearRoad=Math.abs(x)<16&&Math.abs(z)<710,blendDistance=nearRoad?92:58;const t=T.MathUtils.smoothstep(distance,0,blendDistance);const y=T.MathUtils.lerp(-oy-.12,elevation(layout,x,z),t);return inRect(x,z,riverStrip)?y-.85:y;};
  const forest=makeForestRenderer(group),detail=createDetailedTrees(group),cover=createGroundCover(group),ocean=createWaterRenderer(group);
  const chips=await createMapChipLibrary(report);const mat=chips.groundMaterial.clone();mat.vertexColors=false;ocean.setTemplates(chips.loaded);
  const trunkGeo=new T.CylinderGeometry(.16,.24,1,8),proxyMat=new T.MeshBasicMaterial(),chunks=new Map();
