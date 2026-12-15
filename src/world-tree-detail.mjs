@@ -35,7 +35,7 @@ export function createDetailedTrees(scene){
  root.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
  }catch(e){console.warn('Detailed tree unavailable',type,e);}
  }return models.size;})();return loadPromise;}
- function update(placements,x,z,quality=1){const range=[36,58,76][quality]??58,limit=[12,24,40][quality]??24,budget=[180000,350000,600000][quality]??350000;
+ function update(placements,x,z,quality=1){const range=[32,52,76][quality]??52,limit=[10,20,40][quality]??20,budget=[120000,240000,600000][quality]??240000;
  const selected=[],candidates=placements.filter(t=>models.has(t.type)&&!t.fallen&&!t.burning&&!t.frozen&&!t.charred&&!t.scorched&&Math.hypot(t.x-x,t.z-z)<range).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z));
  let triangles=0;for(const t of candidates){const n=models.get(t.type).triangles;if(selected.length>=limit)break;if(triangles+n>budget)continue;triangles+=n;selected.push(t);}
  const next=selected.map(t=>t.id).sort().join('|');if(next===signature)return false;signature=next;for(const m of meshes){scene.remove(m);m.dispose();}meshes.length=0;ids.clear();
