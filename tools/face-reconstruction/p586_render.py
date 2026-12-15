@@ -1,7 +1,7 @@
 """Blender background renderer. Calibration JSON supplies center, ortho_scale and optional per-view camera overrides in Blender world coordinates."""
 import bpy,sys,json,math
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Vector, Matrix
 src,cal,out=map(Path,sys.argv[sys.argv.index("--")+1:][:3])
 cfg=json.loads(cal.read_text())
 out.mkdir(parents=True,exist_ok=True)
@@ -27,7 +27,7 @@ scene.world.color=(0,0,0)
 scene.view_settings.view_transform="Standard"
 for o in scene.objects:
     if o.type=="MESH":
-        o.hide_render=False
+        o.hide_render=bool(cfg.get('hair_only',False) and o not in hair)
         o.color=(1,1,1,1) if o in hair else (0,0,0,1)
 cam=bpy.data.objects.new("P586_camera",bpy.data.cameras.new("P586_camera"))
 scene.collection.objects.link(cam)
@@ -41,7 +41,13 @@ for name,direction in views.items():
     if scale<=0: raise ValueError("Invalid camera scale")
     d=Vector(v.get("direction",direction)).normalized()
     cam.location=center+d*max(3,scale*3)
-    cam.rotation_euler=(-d).to_track_quat("-Z","Y").to_euler()
+    if "up" in v:
+        up=Vector(v["up"]).normalized()
+        right=up.cross(d).normalized()
+        up=d.cross(right).normalized()
+        cam.rotation_euler=Matrix((right,up,d)).transposed().to_euler()
+    else:
+        cam.rotation_euler=(-d).to_track_quat("-Z","Y").to_euler()
     cam.data.ortho_scale=scale
     scene.render.filepath=str(out/(name+".png"))
     bpy.ops.render.render(write_still=True)
