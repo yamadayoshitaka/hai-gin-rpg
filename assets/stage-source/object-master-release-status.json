@@ -46,5 +46,30 @@
       "evidence": "Visual comparison and Pixel 8a performance/navigation/destruction regression."
     }
   ],
-  "publication": "manual release only; no public deploy before all evidence accepted"
+  "publication": "manual release only; no public deploy before all evidence accepted",
+  "progress": {
+    "integration": {
+      "run_id": 49582782447,
+      "result": "success",
+      "registered": 75,
+      "independent_furniture_assemblies": 148,
+      "furniture_parts": 2326,
+      "main_runtime_definitions": 63
+    },
+    "all_authored_lod_build": {
+      "run_id": 49584523531,
+      "status": "candidate",
+      "source": "fbf9b9efbfb70f85c99811dea2b273b937f6e1aa"
+    },
+    "legacy_pbr_and_runtime_glb": {
+      "run_id": 49584427687,
+      "status": "candidate"
+    },
+    "remaining": [
+      "Verify model geometry and quality against prior catalog; retain concept assets",
+      "Adopt exported main runtime GLBs without changing interaction/collision contracts",
+      "Replace remaining independent world LODs and validate lifecycle transitions",
+      "Browser and physical Android device verification"
+    ]
+  }
 }
