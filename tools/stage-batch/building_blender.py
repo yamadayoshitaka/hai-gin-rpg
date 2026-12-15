@@ -176,6 +176,25 @@ elif family in ("inn","weapon_shop","item_shop"):
 
 elif family=="house":
     detail("stone_chimney",(W*.8,D*.7,h+min(W,D)*.28),(.65,.65,h*.85))
+# Concept-specific architectural components; kept outside circulation paths.
+if spec.get("concept"):
+    style=spec["concept"]["detail_style"]
+    for xx in (W*.18,W*.82):
+        if style==0:detail("stone_facade_buttress",(xx,-.21,h*.45),(.42,.42,h*.9))
+        elif style==1:
+            detail("wood_timber_post",(xx,-.12,h*.5),(.19,.23,h))
+            detail("wood_timber_crossbeam",(xx,-.16,h*.78),(W*.19,.20,.17))
+        elif style==2:
+            detail("stone_window_ledge",(xx,-.24,h*.57),(1.55,.4,.15))
+            detail("stone_facade_pilaster",(xx,-.12,h*.5),(.24,.22,h))
+        elif style==3:
+            detail("wood_balcony_platform",(xx,-.66,h*.82),(W*.21,1.1,.20))
+            for dx in (-W*.09,W*.09):detail("wood_balcony_post",(xx+dx,-1.1,h*.82+.5),(.12,.12,1.0))
+            detail("wood_balcony_rail",(xx,-1.1,h*.82+1.0),(W*.21,.12,.13))
+        else:
+            detail("stone_facade_base",(xx,-.28,.22),(.65,.55,.44))
+            detail("stone_facade_column",(xx,-.22,h*.49),(.36,.38,h*.9))
+    detail("roof_eave_trim",(W*.5,-.38,sum(float(fl["height"]) for fl in spec["floors"])),(W+.72,.24,.19))
 from interior_design import furnish
 interior_audit=[]
 for floor in spec["floors"]:
