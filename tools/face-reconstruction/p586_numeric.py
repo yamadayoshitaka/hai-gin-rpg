@@ -18,14 +18,23 @@ def inspect(path):
     d,b=load(path)
     nodes=d.get("nodes",[])
     def name(i): return nodes[i].get("name",str(i))
+    def view(index,offset,count,k,dt):
+        v=d["bufferViews"][index]
+        if v.get("buffer",0)!=0: raise ValueError("external buffer")
+        return np.ndarray((count,k),dtype=dt,buffer=b,offset=v.get("byteOffset",0)+offset,strides=(v.get("byteStride",dt.itemsize*k),dt.itemsize)).copy()
     def read(i):
         a=d["accessors"][i]
-        if "sparse" in a: raise ValueError("sparse accessor not supported in strict audit")
-        v=d["bufferViews"][a["bufferView"]]
-        if v.get("buffer",0)!=0: raise ValueError("external buffer")
         dt=np.dtype({5120:"i1",5121:"u1",5122:"<i2",5123:"<u2",5125:"<u4",5126:"<f4"}[a["componentType"]])
         k={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4,"MAT4":16}[a["type"]]
-        return np.ndarray((a["count"],k),dtype=dt,buffer=b,offset=v.get("byteOffset",0)+a.get("byteOffset",0),strides=(v.get("byteStride",dt.itemsize*k),dt.itemsize)).copy()
+        result=view(a["bufferView"],a.get("byteOffset",0),a["count"],k,dt) if "bufferView" in a else np.zeros((a["count"],k),dtype=dt)
+        if "sparse" in a:
+            sp=a["sparse"]
+            idx=sp["indices"]; val=sp["values"]
+            it=np.dtype({5121:"u1",5123:"<u2",5125:"<u4"}[idx["componentType"]])
+            indices=view(idx["bufferView"],idx.get("byteOffset",0),sp["count"],1,it).ravel()
+            if np.any(indices>=a["count"]): raise ValueError("sparse index out of range")
+            result[indices]=view(val["bufferView"],val.get("byteOffset",0),sp["count"],k,dt)
+        return result
     data={}
     def put(key,val):
         if key in data: raise ValueError("duplicate audit key "+key)
