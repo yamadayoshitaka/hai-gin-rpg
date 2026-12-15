@@ -1,0 +1,73 @@
+name: P598 Independent hair part library and viewer preview
+on:
+  push:
+    branches: [character-face-hair-equipment-viewers]
+    paths: ['.github/workflows/p598-character-parts.yml','tools/character-parts/**','character-parts-viewer.html','face-viewer.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2623234fa9cf5c689b56786a37a18699e5fa6430
+          path: source-repo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy<2' scipy==1.15.3 Pillow==11.3.0 opencv-contrib-python==4.11.0.86
+      - name: Validate viewer script syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('character-parts-viewer','face-viewer'):
+              text=Path(name+'.html').read_text()
+              script=re.search(r'<script type="module">([\s\S]*?)</script>',text)
+              assert script,name
+              Path('/tmp/'+name+'.mjs').write_text(script[1])
+          PY
+          node --check /tmp/character-parts-viewer.mjs
+          node --check /tmp/face-viewer.mjs
+          python -m py_compile tools/character-parts/build_hair_library.py
+      - name: Restore exact sources and build independent hair GLBs
+        run: python tools/character-parts/build_hair_library.py --source-repo source-repo --out work/p598/hair-library
+      - name: Validate generated part files and prepare viewer package
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,struct,hashlib
+          root=Path('work/p598/hair-library');m=json.loads((root/'manifest.json').read_text());assert m['review_only']
+          for e in m['parts']:
+              b=(root/e['glb']).read_bytes()
+              assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
+              n,t=struct.unpack_from('<I4s',b,12);assert t==b'JSON'
+              g=json.loads(b[20:20+n]);assert g['meshes'] and g['images']
+              assert hashlib.sha256(b).hexdigest()==e['glb_sha256']
+          print('P598_GENERATED',len(m['parts']),{c:sum(x['character']==c for x in m['parts']) for c in ('lucia','altea')})
+          PY
+          cp character-parts-viewer.html face-viewer.html work/p598/
+          mkdir -p work/p598/src
+          cp src/body-demographic-rig-v3.js src/p245-face-action.mjs work/p598/src/
+          printf '%s\n' 'Use a local HTTP server (python -m http.server) or deploy these files alongside the existing RPG site. Load a local GLB. The part meshes and attachment positions are review candidates.' > work/p598/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p598-hair-library
+          path: work/p598/hair-library
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p598-viewer-preview
+          path: |
+            work/p598/character-parts-viewer.html
+            work/p598/face-viewer.html
+            work/p598/src
+            work/p598/hair-library
+            work/p598/README.txt
+          if-no-files-found: error
+          retention-days: 7
