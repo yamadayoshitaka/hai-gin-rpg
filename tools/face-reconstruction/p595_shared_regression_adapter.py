@@ -92,6 +92,12 @@ def p595_lower_hair(stock,axes,cavity,views,H,pitch):
     lateral=np.abs(xx-cx)>hw*.52
     rear=yy>cy+.035*H
     zones={"nape":{"removed":0,"restored":0},"side_left":{"removed":0,"restored":0},"side_right":{"removed":0,"restored":0}}
+    candidates=("right","left","back","right_45","left_45","right_rear_45","left_rear_45")
+    available=tuple(n for n in candidates if n in views)
+    missing=tuple(n for n in candidates if n not in views)
+    assert len(available)>=4 and "back" in available,(available,missing)
+    assert any(n.startswith("right") for n in available) and any(n.startswith("left") for n in available)
+    print("P595_AVAILABLE_HAIR_VIEWS",available,"missing",missing,flush=True)
     for k,z in enumerate(axes[2]):
         if z>ec[2]+.18*H or z<hi[2]-.98*H:continue
         slab=stock[:,:,k].copy()
@@ -102,15 +108,13 @@ def p595_lower_hair(stock,axes,cavity,views,H,pitch):
         if not len(ids):continue
         p=np.column_stack((xx.ravel()[ids],yy.ravel()[ids],np.full(len(ids),z)))
         yes=np.zeros(len(ids),np.int8);no=yes.copy()
-        signed=[]
-        for name in ("right","left","back","right_45","left_45","right_rear_45","left_rear_45"):
+        for name in available:
             v=views[name];sd=sample(v,"sdf",p)
             dep=depths(v,p);gap=dot3(p,v["d"])-dep
             radial=dot3(p-np.array([cx,cy,0.]),v["d"])
             visible=(radial>.035*H)&((dep<-1.5)|(gap>-.003))
             yes+=(visible&(sd>pitch)).astype(np.int8)
             no+=(visible&(sd<-2*pitch)).astype(np.int8)
-            signed.append(np.where(visible,sd,np.nan))
         old=slab.ravel()[ids].copy()
         # No unsupported extrapolation and no change to crown or scalp.
         cut=(no>=2)&(yes==0)&(old>0)
@@ -121,7 +125,7 @@ def p595_lower_hair(stock,axes,cavity,views,H,pitch):
         for name,mask in (("nape",p[:,1]>cy+.035*H),("side_left",(p[:,1]<=cy+.035*H)&(p[:,0]<cx)),("side_right",(p[:,1]<=cy+.035*H)&(p[:,0]>=cx))):
             zones[name]["removed"]+=int(np.count_nonzero(cut&mask))
             zones[name]["restored"]+=int(np.count_nonzero(add&mask))
-    return {"zones":zones,"source_views":7,"minimum_independent_support":2,"max_restore_distance":3*pitch,"cavity_protected":True,"review_only":True}
+    return {"zones":zones,"source_views":len(available),"available_views":list(available),"missing_views":list(missing),"minimum_independent_support":2,"max_restore_distance":3*pitch,"cavity_protected":True,"review_only":True}
 p595_hair=p595_lower_hair(field,ax,occ,V,H,step)
 (O/"P595_lower_hair_audit.json").write_text(json.dumps(p595_hair,indent=2))
 print("P595_LOWER_HAIR",p595_hair,flush=True)''')
