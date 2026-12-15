@@ -1,6 +1,7 @@
 import bpy,sys,json,math,random
 from mathutils import Vector
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 s=json.loads(src.read_text());kind=s["kind"]
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
@@ -25,16 +26,34 @@ elif kind=="tree":
         bpy.ops.mesh.primitive_cone_add(vertices=12,radius1=r,radius2=r*.35,depth=v.length,location=(a+b)/2)
         o=bpy.context.object;o.name=name;o.rotation_euler=v.to_track_quat('Z','Y').to_euler()
     cone("wood_stump",(0,0,.18),.28,.23,.36)
-    for i in range(7):
-        z0=.36+(h-.36)*i/7;z1=.36+(h-.36)*(i+1)/7
-        branch("wood_trunk",(0,0,z0),(0,0,z1),.24*(1-i/8))
+    # Continuous trunk rings instead of disconnected tapered cones.
+    verts=[];faces=[];rings=15;sides=16
+    for i in range(rings):
+        t=i/(rings-1);z=.36+(h-.36)*t;rad=.24*(1-t)**.85+.012
+        cx=.12*math.sin(t*4)*t;cy=.08*math.sin(t*7)*t
+        for j in range(sides):
+            a=j*math.tau/sides;r0=rad*(1+.08*math.sin(a*5+t*9))
+            verts.append((cx+r0*math.cos(a),cy+r0*math.sin(a),z))
+    for i in range(rings-1):
+        for j in range(sides):
+            k=(j+1)%sides;faces.append((i*sides+j,i*sides+k,(i+1)*sides+k,(i+1)*sides+j))
+    faces.extend([tuple(reversed(range(sides))),tuple((rings-1)*sides+j for j in range(sides))])
+    me=bpy.data.meshes.new("continuous_trunk");me.from_pydata(verts,[],faces);me.update()
+    tr=bpy.data.objects.new("wood_trunk",me);bpy.context.collection.objects.link(tr)
+    uv=me.uv_layers.new(name="BarkUV").data
+    for p in me.polygons:
+        for li in p.loop_indices:
+            vi=me.loops[li].vertex_index;uv[li].uv=(vi%sides/sides,verts[vi][2]/1.5)
     for i in range(18):
         a=i*2.39996;z=h*(.35+.58*i/18)
         reach=(1.8 if variant in ("oak","willow") else 1.15)*(1-i/22)*rng.uniform(.8,1.2)
         tip=(math.cos(a)*reach,math.sin(a)*reach,z+(.2 if variant=="willow" else .65))
         branch("wood_trunk_branch",(0,0,z),tip,.075*(1-i/25))
-        for j in range(5):
-            p=tuple(t+rng.uniform(-.35,.35) for t in tip);size=rng.uniform(.32,.62)
+        for j in range(3):
+            a2=a+(j-1)*.65;twig=(tip[0]+.48*math.cos(a2),tip[1]+.48*math.sin(a2),tip[2]+rng.uniform(.15,.45))
+            branch("wood_trunk_twig",tip,twig,.023)
+        for j in range(7):
+            p=tuple(t+rng.uniform(-.46,.46) for t in tip);size=rng.uniform(.24,.52)
             ball("leaf_cluster",p,(size,size,size*(.65 if variant in ("pine","cedar") else 1)))
 elif kind=="rock":
     rng=random.Random(int(s.get("seed",31)))
@@ -77,6 +96,12 @@ if kind in ("tree","rock","bush"):
         elif o.name.startswith("stone"):
             for m in stone:o.data.materials.append(m)
             for p in o.data.polygons:p.material_index=(p.index*17+i)%5
+    for o in list(bpy.context.scene.objects):
+        if o.type=="MESH" and not o.data.uv_layers:
+            uv=o.data.uv_layers.new(name="NaturalUV").data
+            for p in o.data.polygons:
+                for li in p.loop_indices:
+                    v=o.data.vertices[o.data.loops[li].vertex_index].co;uv[li].uv=(v.x+v.y*.35,v.z+v.y*.25)
     for label,col in [("charred",(.035,.025,.02)),("frozen",(.55,.75,.88)),("snow",(.88,.92,.95))]:
         nature_material(label,col,.75).use_fake_user=True
 # Preview destruction as a named animation, retaining a stationary stump.
