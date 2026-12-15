@@ -40,6 +40,12 @@ jobs:
             design/silver-reign/eryndor-locations.json
             qa/world-damage.test.mjs
             qa/world-area-music.test.mjs
+            assets/audio/battle/coast.ogg
+            assets/audio/battle/forest.ogg
+            assets/audio/battle/siege.ogg
+            assets/audio/battle/battle.ogg
+            assets/audio/battle/*.txt
+            assets/audio/battle/*.md
             qa/world-collision.test.mjs
             tools/world-preview/split_castle.py
             tools/world-preview/prop_blender.py
@@ -182,6 +188,46 @@ jobs:
           (root/"stage-asset-viewer.html").write_text(original)
           print("Explicitly applied requested original castle viewer fall/lock-off fix")
           PY
+      - name: Restore missing world music from pinned source and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path("assets/audio/battle")
+          dest=Path("pages-dist/assets/audio/battle")
+          dest.mkdir(parents=True,exist_ok=True)
+          def valid(p):
+              if not p.is_file() or p.stat().st_size<=100:return False
+              with p.open("rb") as f:return f.read(4)==b"OggS"
+          for name in ("coast.ogg","forest.ogg","siege.ogg","battle.ogg"):
+              src=source/name
+              assert valid(src), f"Invalid pinned source: {src}"
+              target=dest/name
+              if not valid(target):
+                  shutil.copy2(src,target)
+                  print("Restored missing or invalid audio:",target)
+          for src in source.iterdir():
+              if src.is_file() and src.suffix.lower() in (".txt",".md") and not (dest/src.name).exists():
+                  shutil.copy2(src,dest/src.name)
+          PY
+          dest=pages-dist/stage-output/audio/alla-hornpipe.opus
+          mkdir -p "$(dirname "$dest")"
+          if [ ! -s "$dest" ] || [ "$(head -c 4 "$dest")" != OggS ]; then
+            curl --fail --location --retry 3 --user-agent 'HaiGinRPG/1.0 (GitHub Actions; public domain soundtrack)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' -o "$dest.tmp"
+            test "$(head -c 4 "$dest.tmp")" = OggS
+            mv "$dest.tmp" "$dest"
+            printf '%s\n' 'Handel: Water Music, Alla hornpipe. Performance: United States Marine Band Chamber Orchestra.' 'Source: Wikimedia Commons; public-domain designation must be retained.' 'https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' > "$(dirname "$dest")/SOURCE.txt"
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          for rel in ("assets/audio/battle/coast.ogg","stage-output/audio/alla-hornpipe.opus","assets/audio/battle/forest.ogg","assets/audio/battle/siege.ogg","assets/audio/battle/battle.ogg"):
+              p=Path("pages-dist")/rel
+              assert p.is_file() and p.stat().st_size>100, str(p)
+              with p.open("rb") as f: assert f.read(4)==b"OggS", str(p)
+              print("Verified audio:",rel,p.stat().st_size)
+          PY
       - name: Generate and register shared castle map chips
         shell: bash
         run: |
@@ -225,18 +271,6 @@ jobs:
           (root/"world-preview/nature-source.json").write_text(json.dumps(found,ensure_ascii=False,indent=2))
           print(json.dumps(found,ensure_ascii=False))
           PY
-      - name: Verify all world music assets exist in publication
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          for rel in ("assets/audio/battle/coast.ogg","stage-output/audio/alla-hornpipe.opus","assets/audio/battle/forest.ogg","assets/audio/battle/siege.ogg","assets/audio/battle/battle.ogg"):
-              p=Path("pages-dist")/rel
-              assert p.is_file() and p.stat().st_size>100, str(p)
-              with p.open("rb") as f: assert f.read(4)==b"OggS", str(p)
-              print("Verified audio:",rel,p.stat().st_size)
-          PY
-      - name: Retire redundant castle infiltration entry and buttons
-        run: python publication-policy/tools/stage-batch/retire_castle_entry.py pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
