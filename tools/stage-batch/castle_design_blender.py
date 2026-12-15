@@ -21,15 +21,19 @@ def cube(name,c,d,g):
     o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.location=c;o.parent=g
     return o
 W,D=s["footprint"];groups={}
+roof_slabs=[];required_displays=[];roof_holes=[]
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=([[26,30,10,5]] if z>0 else [])+([[42.3,33.25,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[26,30,10,5]] if 0<z<roof_z else [])+([[42.3,33.25,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    if z==roof_z:roof_holes=list(holes)
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
             if any(x<(a+b)/2<x+w and y<(c+e)/2<y+d for x,y,w,d in holes):continue
-            cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
+            slab=cube("stone_floor",((a+b)/2,(c+e)/2,z-.2),(b-a,e-c,.4),g)
+            if z==roof_z:
+                slab["castle_required_asset"]="roof_slab";roof_slabs.append((slab,(a,c,b,e)))
     if z==roof_z:continue
     for xx in range(3,int(W)-2,6):
         if abs(xx-W/2)<4 or (z==0 and min(xx,W-xx)<3.5):continue
@@ -968,7 +972,7 @@ for f in s["floors"]:
         x=.64 if side==0 else W-.64
         for yy in range(12,int(D)-5,10):
             shield=cube("metal_gallery_heraldic_shield",(x,yy,z+2.1),(.12,.48,.64),gg)
-            shield["damageable"]=True
+            shield["damageable"]=True;shield["castle_required_asset"]="gallery_shield";required_displays.append(shield)
             for dz in (-.18,.18):
                 ob=cube("brocade_gallery_heraldry",(x+(.07 if side==0 else -.07),yy,z+2.1+dz),(.035,.30,.08),gg)
                 ob["damageable"]=True
@@ -986,6 +990,7 @@ def training_shield(cx,cy,cz,g,key):
             v=mesh.vertices[mesh.loops[li].vertex_index].co
             uv.data[li].uv=(v.x+.5,v.z+.5)
     shield=bpy.data.objects.new("wood_training_shield",mesh);bpy.context.collection.objects.link(shield);shield.parent=g;shield.location=(cx,cy,cz)
+    shield["castle_required_asset"]="training_shield";required_displays.append(shield)
     parts=[shield]
     for i,(xx,zz) in enumerate(profile):
         nx,nz=profile[(i+1)%n]
@@ -1001,7 +1006,7 @@ for f in s["floors"]:
         if role not in ("guard","armory","training"):continue
         x,y,w,d=room["rect"]
         for j in range(3):
-            training_shield(x+1.25+j*1.05,y+d-.26,z+1.75,gg,f"training_shield_{z}_{role}_{j}")
+            training_shield(x+w*.47+j*1.05,y+d-.26,z+2.0,gg,f"training_shield_{z}_{role}_{j}")
         if role in ("guard","training"):
             for j in range(2):
                 cx=x+1.25+j*1.25;cy=y+d-1.05
@@ -1159,6 +1164,16 @@ for t in s["stairs"]:
     rise=t["to"]-t["from"];n=math.ceil(rise/.17);run=t["rect"][3]-3
     stair_audit.append({"from":t["from"],"to":t["to"],"riser":rise/n,"tread":run/n,"width":3,"landing":1.5,"dimension_pass":rise/n<=.18 and run/n>=.25})
 out.mkdir(parents=True,exist_ok=True)
+# Audit actual authored roof area and mandatory displays, independent of navigation scope.
+rx=sorted({0,W,*[v for x,y,w,d in roof_holes for v in (x,x+w)]});ry=sorted({0,D,*[v for x,y,w,d in roof_holes for v in (y,y+d)]})
+expected_area=sum((b-a)*(e-c) for a,b in zip(rx,rx[1:]) for c,e in zip(ry,ry[1:]) if not any(x<(a+b)/2<x+w and y<(c+e)/2<y+d for x,y,w,d in roof_holes))
+actual_area=sum((b-a)*(e-c) for ob,(a,c,b,e) in roof_slabs if ob.name in bpy.context.scene.objects)
+expected_training=3*sum(r["id"] in ("guard","armory","training") for f in s["floors"] for r in f["rooms"])
+actual_training=sum(ob.get("castle_required_asset")=="training_shield" for ob in required_displays if ob.name in bpy.context.scene.objects)
+required=[ob.name for ob,_ in roof_slabs]+[ob.name for ob in required_displays]
+asset_audit={"roof_area_expected":expected_area,"roof_area_actual":actual_area,"roof_holes":roof_holes,"training_shields_expected":expected_training,"training_shields_actual":actual_training,"required_meshes":required,"pass":abs(actual_area-expected_area)<.001 and expected_area>0 and actual_training==expected_training}
+(out/"castle-required-assets.json").write_text(json.dumps(asset_audit,indent=2))
+if not asset_audit["pass"]:raise RuntimeError("Castle required roof or shield geometry missing")
 (out/"furniture-placement-audit.json").write_text(json.dumps({"unresolved":[o.name for o in bpy.context.scene.objects if o.get("placement_unresolved")],"assembly_count":len({o.get("furniture_assembly") for o in bpy.context.scene.objects if o.get("furniture_assembly")}),"omitted":placement_omissions},indent=2))
 (out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 (out/"room-object-inventory.json").write_text(json.dumps(room_inventory,indent=2))
