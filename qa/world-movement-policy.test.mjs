@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {slopeTravel,walkableNormal,movementBudget,MAX_WALK_GRADE} from '../src/world-movement-policy.mjs';
+test('ordinary inclines retain flat-ground horizontal speed at 15/30/60 FPS',()=>{for(const fps of [15,30,60])for(const grade of [-.65,-.3,0,.3,.65]){let x=0,y=0;for(let i=0;i<fps*5;i++){const d=5.6/fps,p=slopeTravel(y,y+d*grade,y+(d+.45)*grade,d);assert.ok(p.walkable);assert.ok(!p.blocked);x+=d;y+=p.rise;}assert.ok(Math.abs(x-28)<1e-9);assert.ok(Math.abs(y-x*grade)<1e-9);}});
+test('cliffs and missing ground are never traversed by ramp snapping',()=>{assert.ok(slopeTravel(0,1,2,.1).blocked);assert.equal(slopeTravel(0,-1,-2,.1).walkable,false);assert.equal(slopeTravel(0,null,2,.1).walkable,false);assert.equal(slopeTravel(0,.02,null,.1).walkable,false);assert.ok(walkableNormal(1));assert.ok(!walkableNormal(0));assert.ok(MAX_WALK_GRADE<1);});
+test('pressure lowers noncritical update frequency, not movement or collision quality',()=>{const a=movementBudget({fps:60,cpu:12,calls:350}),b=movementBudget({fps:28,cpu:30,calls:706});assert.ok(b.detailMs>a.detailMs&&b.visibilityMs>a.visibilityMs&&b.chunkMs>a.chunkMs);assert.equal(a.propsRange,b.propsRange);assert.ok(movementBudget({quality:0}).propsRange<movementBudget({quality:2}).propsRange);});
