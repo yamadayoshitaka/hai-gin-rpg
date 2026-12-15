@@ -1,0 +1,191 @@
+name: P608 fit Lucia base to Altea and improve source hair analysis
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p608-hair-fit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 753e761212fe60238875f32cb368f4e420b9cd8f
+          sparse-checkout: |
+            p608-groom.mjs
+            p608-auto-analysis.mjs
+            p608-reference-editor.mjs
+            p608-hair-viewer.html
+            p604-reference.mjs
+            tools/character-parts/p608_fit_lucia_base.py
+            tools/character-parts/p608_test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reuse successful P607 original images and both head models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16912529139" --jq '.expired == false and .workflow_run.id == 49610010750' | grep -Fx true
+          gh run download 49610010750 -R "$GITHUB_REPOSITORY" -n p607-character-studio -D /tmp/p607
+          mkdir -p work/p608 /tmp/p608-rgba
+          cp -a /tmp/p607/character-sources work/p608/
+          cp p608-hair-viewer.html work/p608/hair-viewer.html
+          cp p608-groom.mjs p608-auto-analysis.mjs p608-reference-editor.mjs p604-reference.mjs work/p608/
+      - name: Fit Altea base on exact head and test both characters
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==1.26.4 Pillow==11.3.0 scipy==1.13.1 trimesh==4.6.13
+          mkdir -p /tmp/p608-fit
+          cp -a work/p608/character-sources/lucia work/p608/character-sources/altea /tmp/p608-fit/
+          python tools/character-parts/p608_fit_lucia_base.py /tmp/p608-fit
+          cp -a /tmp/p608-fit/altea/model work/p608/character-sources/altea/model-p608
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          root=Path("work/p608/character-sources")
+          m=json.loads((root/"manifest-p607.json").read_text());a=m["characters"]["altea"]
+          p=root/"altea/model-p608";old=root/a["model"]["skinhead"]
+          assert hashlib.sha256(old.read_bytes()).digest()==hashlib.sha256((p/"lucia_skinhead.glb").read_bytes()).digest()
+          a["model"]["groom"]="altea/model-p608/"
+          a["model"]["provenance"]="P608 Lucia topology fitted to Altea P597 head; head bytes unchanged"
+          m["hairRevision"]="P608";(root/"manifest-p608.json").write_text(json.dumps(m,ensure_ascii=False,indent=2))
+          PY
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from PIL import Image
+          root=Path("work/p608/character-sources");out=Path("/tmp/p608-rgba")
+          m=json.loads((root/"manifest-p608.json").read_text())
+          for c in ("lucia","altea"):
+              for v,q in m["characters"][c]["hair"]["views"].items():
+                  im=Image.open(root/q["url"]).convert("RGBA");w,h=im.size;k=min(128/w,128/h);size=(round(w*k),round(h*k));xy=((128-size[0])//2,(128-size[1])//2)
+                  canvas=Image.new("RGBA",(128,128),"white");canvas.paste(im.resize(size,Image.Resampling.BILINEAR),xy);(out/(c+"-"+v+".rgba")).write_bytes(canvas.tobytes())
+                  mask=Image.new("L",(128,128));mask.paste(Image.open(root/q["mask"]).convert("L").resize(size,Image.Resampling.BILINEAR),xy)
+                  (out/(c+"-"+v+".mask")).write_bytes(bytes(int(x>127) for x in mask.getdata()))
+          s=Path("p608-hair-viewer.html").read_text();q=re.search(r'<script type="module">([\s\S]*?)</script>',s);assert q
+          Path("/tmp/p608.mjs").write_text(q[1])
+          PY
+          for x in p608-groom.mjs p608-auto-analysis.mjs p608-reference-editor.mjs /tmp/p608.mjs; do node --check "$x"; done
+          node tools/character-parts/p608_test.mjs work/p608/character-sources /tmp/p608-rgba
+          echo PASS > work/p608/p608-test.ok
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p608-character-studio
+          path: work/p608
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p608-character-studio
+          path: /tmp/p608
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P608 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p608");dest=base/"hair-studio"
+          source=base/"character-sources"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest) and p!=source/"manifest-p608.json"}
+          assert (src/"p608-test.ok").read_text().strip()=="PASS"
+          # Restore missing baseline files from verified P606, never overwrite
+          # existing face/head data, original images or unrelated viewers.
+          for p in (src/"character-sources").rglob("*"):
+              if not p.is_file():continue
+              target=source/p.relative_to(src/"character-sources")
+              if target.exists() and target!=source/"manifest-p608.json":
+                  assert hashlib.sha256(target.read_bytes()).digest()==hashlib.sha256(p.read_bytes()).digest(),str(target)
+              else:
+                  target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)
+          reg=json.loads((source/"manifest-p608.json").read_text())
+          for c in ("lucia","altea"):
+              for v,q in reg["characters"][c]["hair"]["views"].items():
+                  assert q["source_kind"]=="assy"
+                  assert hashlib.sha256((source/q["url"]).read_bytes()).hexdigest()==q["sha256"]
+                  assert hashlib.sha256((source/q["mask"]).read_bytes()).hexdigest()==q["mask_sha256"]
+          dest.mkdir(exist_ok=True)
+          for name in ("p608-groom.mjs","p608-auto-analysis.mjs","p608-reference-editor.mjs","p604-reference.mjs"):
+              shutil.copyfile(src/name,dest/name)
+          (dest/"index.html").write_text((src/"hair-viewer.html").read_text())
+          # Face viewer already reads P606 registration records; keep it intact.
+          assert (base/"face-viewer.html").exists() and (base/"p606-hair-registry.mjs").exists()
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P608 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p608-retry-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p608-retry-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p608-retry-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p608-retry-${{ github.run_attempt }}
