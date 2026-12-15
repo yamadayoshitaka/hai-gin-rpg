@@ -1,0 +1,72 @@
+name: Runtime GLB master registration (no Pages deployment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage-asset-batch-v2]
+    paths:
+      - '.github/workflows/object-master-runtime-registration.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            src/
+            assets/stage-source/object-lifecycle-policy.json
+            tools/stage-batch/export_runtime_master.cjs
+            tools/stage-batch/runtime-master-export.html
+            tools/stage-batch/register_models.py
+            tools/stage-batch/register_runtime_glb_master.py
+      - name: Restore verified master and exact 2.2 cell GLBs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p candidate
+          gh run download 49584427687 -R "$GITHUB_REPOSITORY" -n object-master-integration-candidate -D candidate
+          test -f candidate/stage-output/object-master.json
+          mkdir -p candidate/stage-output/object-master/runtime-2.2
+          gh run download 49584427687 -R "$GITHUB_REPOSITORY" -n main-runtime-glb-candidate -D candidate/stage-output/object-master/runtime-2.2
+      - name: Install exact runtime export environment
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts three@0.160.1 playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Export actual battle scale 1.0 objects
+        run: |
+          python -m http.server 8765 >/tmp/master-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/package.json >/dev/null && break; sleep 1; done
+          node tools/stage-batch/export_runtime_master.cjs candidate/stage-output/object-master/runtime-1 1
+      - name: Register both variants and lifecycle contract
+        run: |
+          base=candidate/stage-output
+          python tools/stage-batch/register_runtime_glb_master.py "$base/object-master.json" "$base/object-master/runtime-2.2" object-master/runtime-2.2
+          python tools/stage-batch/register_runtime_glb_master.py "$base/object-master.json" "$base/object-master/runtime-1" object-master/runtime-1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('candidate/stage-output/object-master.json')
+          d=json.loads(p.read_text())
+          d['lifecycle_policy']=json.loads(Path('assets/stage-source/object-lifecycle-policy.json').read_text())
+          assert not d['summary']['without_normal_maps']
+          assert d['summary']['runtime_glb_candidates']==63
+          assert d['summary']['runtime_glb_variant_count']==126
+          assert d['summary']['runtime_glb_adopted']==0
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-master-runtime-candidate
+          path: |
+            candidate/stage-output/object-master.json
+            candidate/stage-output/object-master/
+          if-no-files-found: warn
+          compression-level: 0
