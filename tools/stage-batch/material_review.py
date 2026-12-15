@@ -15,6 +15,18 @@ for mat in list(bpy.data.materials):
     nodes=mat.node_tree.nodes
     links=mat.node_tree.links
     bs=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
+    # Flame luminance belongs to emission, not the diffuse PBR texture.
+    # Normalize the authored flame palette here so verified geometry checkpoints
+    # remain reusable; keep the original Base Color validation for every family.
+    if mat.name=="castle_surface_flame":
+        dark=(.42,.12,.015,1);light=(.78,.42,.08,1)
+        for ramp in (n for n in nodes if n.type=="VALTORGB"):
+            ramp.color_ramp.elements[0].color=dark
+            ramp.color_ramp.elements[-1].color=light
+        bs.inputs["Base Color"].default_value=tuple((a+b)/2 for a,b in zip(dark,light))
+        bs.inputs["Emission Color"].default_value=(1,.46,.09,1)
+        bs.inputs["Emission Strength"].default_value=3.0
+        mat.diffuse_color=bs.inputs["Base Color"].default_value[:]
     bpy.ops.mesh.primitive_plane_add(size=2)
     proxy=bpy.context.object
     bake_mat=mat.copy()
@@ -179,6 +191,12 @@ for entry in audit:
     factor=pbr.get("metallicFactor",1.0)
     if abs(factor-entry["metallic"])>.001: raise RuntimeError("Unexpected exported metallic factor: "+entry["material"])
     entry["exported_pbr"]=pbr
+    if entry["material"]=="castle_surface_flame":
+        emission=exported.get("emissiveFactor",[0,0,0])
+        if max(emission)<=0:raise RuntimeError("Flame emission missing from GLB")
+        entry["emissive_factor"]=emission
+        entry["emissive_strength"]=exported.get("extensions",{}).get("KHR_materials_emissive_strength",{}).get("emissiveStrength",1)
+
     for channel in entry["channels"]:
         present={"Base Color":"baseColorTexture" in pbr,"Roughness":"metallicRoughnessTexture" in pbr,"Normal":"normalTexture" in exported}[channel]
         if not present: raise RuntimeError(f"Missing exported texture: {entry['material']} / {channel}")
