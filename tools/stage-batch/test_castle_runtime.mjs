@@ -25,7 +25,7 @@ const rate=vm.runInNewContext(between('function castleMotionRate','function cast
 const points=[{x:-.01,y:0,z:0},{x:.08,y:0,z:0},{x:9,y:0,z:0},{x:9,y:.1,z:0}];
 assert.equal(JSON.stringify(pairs(points)),JSON.stringify([[0,1],[2,3]]));
 assert.equal(pairs([]).length,0);
-assert.equal(rate(0,1,1),.45);assert.equal(rate(1,1,1),1);assert.equal(rate(10,1,1),1.65);
+assert.equal(rate(0,1,1),.45);assert.equal(rate(1,1,1),1);assert.equal(rate(10,1,1),3.3);
 for(const s of ['stageQualityControl','originalStageLayers','castleSuspicionMeter','playerGroundSpeed','d.navRevision!==castleNavRevision','debrisFloorAt'])assert.ok(viewer.includes(s),s);
 const overlap=vm.runInNewContext(between('function castleSegmentBoxOverlap','function stealthRayClear')+';castleSegmentBoxOverlap');
 const daylight=vm.runInNewContext(between('function castleDayVisibility','function stealthVisible')+';castleDayVisibility');
@@ -156,3 +156,9 @@ for(const s of ["lod_variants:Object.fromEntries","castleGeometryLodCompatible",
 
 for(const s of ["id=\"castleCrouch\"","$(\"castleCrouch\").onclick","function castleTakedownReason","castleReinforce(u,seen,engaged,now)","engaged.push(u)","castleJoinCombat(u,now)","一撃必殺・実行可","castleEntranceRemoved=removed","o.geometry.setAttribute(\"uv\""])assert.ok(viewer.includes(s),s);
 assert.ok(!viewer.includes('if(sneaking&&!coverNormal&&inputActive&&coverNow>coverCooldown'));
+
+const walkSpeed2=vm.runInNewContext(between('function castleWalkSpeed','let playerActuallyMoving')+';castleWalkSpeed');
+assert.equal(walkSpeed2(false,false,false),5.6);assert.equal(walkSpeed2(false,false,true),4.6);assert.equal(walkSpeed2(false,true,false),1.64);assert.equal(walkSpeed2(true,true,false),1.4);
+const shouldDown=vm.runInNewContext(between('function castleShouldDown','function castleStartDown')+';castleShouldDown');
+assert.ok(shouldDown(50,'high',false));assert.ok(shouldDown(65,null,false));assert.ok(shouldDown(35,'mid',true));assert.ok(!shouldDown(20,'low',false));
+for(const s of ["castleStartDown(u,power>=65?2.8:1.8)","if(castleTickDown(u,dt))continue","u.knockdown||now<(u.stunUntil??0)","coverNarrow?0:coverEdge||coverSide||1","coverNarrow?2.65:2.25","castleEntranceCandidates=gateCandidates","function castleIsGate","const clear=points.some","城門を開く","if(coverNormal)releaseCover();toggleNearbyDoor(a.value)"])assert.ok(viewer.includes(s),s);
