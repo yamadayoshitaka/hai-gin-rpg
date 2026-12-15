@@ -44,7 +44,7 @@ export async function createMapChipLibrary(report=()=>{}){
  const axis=(start,edges)=>[...new Set([...Array.from({length:CHUNK/step+1},(_,i)=>start+i*step),...edges.filter(v=>v>start&&v<start+CHUNK)])].sort((a,b)=>a-b);
  const xs=axis(sx,rects.flatMap(r=>r.slice(0,2))),zs=axis(sz,rects.flatMap(r=>r.slice(2,4))),batches=new Map(),materials=new Map();
  const inRect=(x,z,r)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
- function material(id){const src=loaded.get(id),p=src?.parts[0]??loaded.get('tile-soil').parts[0];return p.mat;}
+ function material(id){const src=loaded.get(id),road=/^tile-(straight|corner|cross|junction)$/.test(id),p=(road?src?.parts.find(q=>/gravel|road/i.test(q.mat.name)):null)??src?.parts[0]??loaded.get('tile-soil').parts[0];return p.mat;}
  function point(x,z){const y=height(x,z),dx=(height(x+1,z)-height(x-1,z))*.5,dz=(height(x,z+1)-height(x,z-1))*.5,n=Math.hypot(dx,1,dz);return [x,y,z,-dx/n,1/n,-dz/n,x/2,z/2];}
  const vertices=zs.map(z=>xs.map(x=>point(x,z)));
  for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){
