@@ -1,15 +1,24 @@
 name: Stage asset batch v2
 # Review revision ba66de5: facade and interior
 on:
+  push:
+    branches: [stage-asset-batch-v2]
+    paths:
+      - '.github/workflows/stage-asset-batch.yml'
   workflow_dispatch:
     inputs:
+      release:
+        description: Publish only after full object master acceptance and explicit approval
+        type: boolean
+        default: false
+        required: true
       target:
         description: Asset ID, all, concept-family, or concept-family-NN
-        default: castle-grand-hall-v1
+        default: all
       navigation_scope:
         type: choice
         options: [first_floor, all]
-        default: first_floor
+        default: all
         description: Navigation audit scope (full castle geometry retained)
       visual_review:
         type: boolean
@@ -275,7 +284,7 @@ jobs:
         if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }} ${{ inputs.mode == 'material_only' && '--material-only' || '' }} --navigation-scope "${{ inputs.navigation_scope || 'all' }}"
+        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ (github.event_name == 'push' || inputs.visual_review == false) && '--skip-render' || '' }} ${{ inputs.mode == 'material_only' && '--material-only' || '' }} --navigation-scope "${{ inputs.navigation_scope || 'all' }}"
       - name: Compact stage checkpoints before upload
         if: always() && (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         run: |
@@ -387,7 +396,7 @@ jobs:
       group: pages
       cancel-in-progress: false
     needs: [preflight, inventory]
-    if: always() && needs.preflight.result == 'success' && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only') || inputs.mode == 'viewer_only')
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.release == true && vars.OBJECT_MASTER_RELEASE_APPROVED == 'true' && needs.preflight.result == 'success' && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only') || inputs.mode == 'viewer_only')
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
