@@ -17,7 +17,7 @@ def write(p,d,b):
     j=json.dumps(d,separators=(",",":"),ensure_ascii=False).encode();j+=b" "*(-len(j)%4);b+=b"\0"*(-len(b)%4)
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_bytes(struct.pack("<4sII",b"glTF",2,28+len(j)+len(b))+struct.pack("<I4s",len(j),b"JSON")+j+struct.pack("<I4s",len(b),b"BIN\x00")+b)
-def candidate(src,dst):
+def candidate(src,dst,allow_new_maps=True):
     d,blob=read(src);original=copy.deepcopy(d);old=blob
     if len(d.get("buffers",[]))!=1 or d["buffers"][0].get("uri"):raise ValueError("external buffer")
     views=d.setdefault("bufferViews",[]);images=d.setdefault("images",[]);textures=d.setdefault("textures",[]);samplers=d.setdefault("samplers",[])
@@ -78,7 +78,7 @@ def candidate(src,dst):
         i=len(images);images.append({"bufferView":append_view(f.getvalue()),"mimeType":"image/png","name":name})
         if not samplers:samplers.append({"magFilter":9729,"minFilter":9987})
         t=len(textures);textures.append({"source":i,"sampler":0});return t
-    for i,m in enumerate(mats):
+    for i,m in enumerate(mats) if allow_new_maps else []:
         pbr=m.setdefault("pbrMetallicRoughness",{});name=m.get("name","").lower()
         if "normalTexture" in m and "metallicRoughnessTexture" in pbr:continue
         if m.get("alphaMode","OPAQUE")!="OPAQUE" or re.search("glass|water|flame|eye|emiss",name) or "KHR_materials_unlit" in m.get("extensions",{}):continue
@@ -123,11 +123,30 @@ def candidate(src,dst):
     d["buffers"][0]["byteLength"]=len(b);write(dst,d,bytes(b))
     return {"status":"candidate","before":src.stat().st_size,"after":dst.stat().st_size,"trials":trials,"changes":events,"skips":skips,"original_geometry_unchanged":True,"artistic_approved":False}
 if __name__=="__main__":
-    a=argparse.ArgumentParser();a.add_argument("source",type=Path);a.add_argument("output",type=Path);a.add_argument("--budget",type=int,default=5400);x=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("source",type=Path);a.add_argument("output",type=Path);a.add_argument("--budget",type=int,default=5400);a.add_argument("--runtime-policy",action="store_true");x=a.parse_args()
     x.output.mkdir(parents=True,exist_ok=True);start=time.monotonic();rows=[]
+    # LOD identity comes from the current source catalog, not invented distance thresholds.
+    # Shared / unknown assets may be visible far away and must remain cost-neutral.
+    roles={}
+    if x.runtime_policy:
+        for filename in ("review-catalog.json","object-master.json"):
+            registry=x.source/filename
+            if not registry.is_file():continue
+            for item in json.loads(registry.read_text()).get("models",[]):
+                lod=item.get("lod_variants") or {}
+                base=item.get("url")
+                def mark(rel,tier):
+                    if not rel:return
+                    p=(x.source/rel.split("?")[0]).resolve()
+                    if p.is_relative_to(x.source.resolve()):roles.setdefault(p,set()).add(tier)
+                mark(base,"near-only" if "lod-1" in lod and "lod-2" in lod and all((x.source/lod[k].split("?")[0]).is_file() for k in ("lod-1","lod-2")) else "shared")
+                for key,rel in lod.items():mark(rel,"mid" if key=="lod-1" else "far")
+                for rel in (item.get("state_variants") or {}).values():mark(rel,"shared")
     paths=sorted(x.source.rglob("*.glb"))
     for p in paths:
         rel=p.relative_to(x.source)
+        tier=roles.get(p.resolve(),{"unclassified"}) if x.runtime_policy else {"review-only"}
+        allow_new_maps=not x.runtime_policy or tier=={"near-only"}
         if time.monotonic()-start>x.budget:row={"status":"deferred_budget"}
         else:
             try:
@@ -137,7 +156,7 @@ if __name__=="__main__":
                     for iteration in range(4):
                         if time.monotonic()-start>x.budget:break
                         next_path=Path(temp)/f"pass-{iteration}.glb"
-                        result=candidate(current,next_path);passes.append(result)
+                        result=candidate(current,next_path,allow_new_maps);passes.append(result)
                         if result["status"]=="unchanged":break
                         current=next_path
                     if not passes:row={"status":"deferred_budget"}
@@ -152,7 +171,7 @@ if __name__=="__main__":
                 for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
             return h.hexdigest()
         if row["status"]=="candidate":row["source_sha256"]=digest(p);row["candidate_sha256"]=digest(x.output/rel)
-        rows.append({"asset":str(rel),**row})
+        rows.append({"asset":str(rel),"runtime_tiers":sorted(tier),"new_maps_allowed_as_review_only":allow_new_maps,**row})
         (x.output/"texture-report.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     print("TEXTURE",len(rows),{k:sum(r["status"]==k for r in rows) for k in ("candidate","unchanged","blocked","deferred_budget")})
     if not paths or any(r["status"] in ("blocked","deferred_budget") for r in rows):raise SystemExit(1)
