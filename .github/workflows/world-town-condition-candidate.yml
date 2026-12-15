@@ -1,0 +1,113 @@
+name: World town map, season and damaged building candidate (no Pages)
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage-asset-batch-v2]
+    paths:
+      - '.github/workflows/world-town-condition-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-world:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 30ca99cbd0ed19bd2cd0a6364780848b88593a86
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            src/world-*.mjs
+            src/environment-clock.mjs
+            qa/world-damage.test.mjs
+            qa/world-collision.test.mjs
+            qa/world-area-music.test.mjs
+      - name: Verify scripts, calendar and map integration
+        run: |
+          for p in src/world-*.mjs; do node --check "$p"; done
+          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs
+          python - <<'PY'
+          import re,subprocess,tempfile
+          from pathlib import Path
+          s=Path('silver-reign-field.html').read_text()
+          for marker in ('worldClockHud','worldIndoor=inside','worldLandscape?.season(season,stageSnow)','townBounds:','town-palisade','town-gate','a.state_variants?.[state]','stage-output/object-master.json'):
+              assert marker in s,marker
+          with tempfile.TemporaryDirectory() as t:
+              p=Path(t)/'field.mjs'
+              p.write_text('\n'.join(b for a,b in re.findall(r'<script\b([^>]*)>(.*?)</script>',s,re.S|re.I) if 'importmap' not in a and 'src=' not in a))
+              subprocess.run(['node','--check',str(p)],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-town-source-candidate
+          path: |
+            silver-reign-field.html
+            src/world-*.mjs
+            src/environment-clock.mjs
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/stage-batch/
+            assets/stage-source/materials/
+      - name: Restore latest all-model build (no publication)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49585236251 -R "$GITHUB_REPOSITORY" -n stage-portable-preview -D /tmp/source
+          test -s /tmp/source/stage-output/house-review/materials/material-review.glb
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Build master gate and fence
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+        run: |
+          mkdir -p candidate/stage-output
+          blender -b --python-exit-code 1 --python tools/stage-batch/town_defences_blender.py -- candidate/stage-output
+      - name: Generate all six core building families and four ruin states
+        run: |
+          set -euo pipefail
+          for family in house inn church weapon_shop item_shop manor; do
+            id="$family-review"
+            mkdir -p "candidate/stage-output/$id/materials"
+            blender -b --python-exit-code 1 --python tools/stage-batch/building_state_blender.py -- "/tmp/source/stage-output/$id/materials/material-review.glb" "candidate/stage-output/$id/materials"
+          done
+      - name: Register master state patch and verify actual openings
+        run: |
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'tools/stage-batch')
+          from register_models import inspect
+          root=Path('candidate/stage-output')
+          patch={'models':[],'state_variants':{}}
+          for id in ('town-palisade','town-gate'):
+              p=root/id/'model.glb';m=inspect(p);assert m['triangles']>0 and m['texture_count']>0 and m['normal_map_count']>0
+              patch['models'].append(dict(id=id,name=id,display_name={'town-palisade':'城下町の木柵','town-gate':'城下町の門'}[id],url=f'{id}/model.glb',category='building_component',status='review_only',**m))
+          for family in ('house','inn','church','weapon_shop','item_shop','manor'):
+              id=family+'-review';folder=root/id/'materials';rows=json.loads((folder/'building-state-audit.json').read_text())
+              assert len(rows)==4
+              variants={}
+              for e in rows:
+                  assert 0<e['roof_faces_removed']<e['roof_faces_before']
+                  if e['state']!='ruined-light':assert e['wall_faces_removed']>0
+                  p=folder/e['glb'];m=inspect(p);assert m['triangles']>0 and m['texture_count']>0
+                  variants[e['state']]=p.relative_to(root).as_posix()
+              patch['state_variants'][id]=variants
+          (root/'world-town-master-patch.json').write_text(json.dumps(patch,ensure_ascii=False,indent=2))
+          print('MASTER PATCH',len(patch['models']),sum(map(len,patch['state_variants'].values())))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-town-master-candidate
+          path: candidate/
+          if-no-files-found: warn
+          compression-level: 0
