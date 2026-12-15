@@ -21,8 +21,14 @@ jobs:
           sparse-checkout: |
             tools/character-parts/p601_beard_base.py
             tools/character-parts/p601_scalp_master.py
-            .github/actions/setup-blender
             p601-hair-viewer.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: |
+            .github/actions/setup-blender
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -39,7 +45,7 @@ jobs:
           mkdir -p work/p516
           cp /tmp/p599-preview/p599-hair/lucia_skinhead.glb work/p516/P516_head_assy.glb
           python -m pip install numpy==1.26.4 Pillow==11.3.0
-      - uses: ./.github/actions/setup-blender
+      - uses: ./blender-support/.github/actions/setup-blender
       - name: Rebuild scalp sideburn geometry on the exact existing head
         run: |
           set -euo pipefail
@@ -48,8 +54,8 @@ jobs:
       - name: UV base and non-destructive fringe cut
         run: |
           set -euo pipefail
-          python -m py_compile tools/character-parts/p601_blunt_fringe.py
-          python tools/character-parts/p601_blunt_fringe.py --master work/p601/p601-hair/lucia_straight_100000_master.npz --out work/p601/p601-hair
+          python -m py_compile tools/character-parts/p601_beard_base.py
+          python tools/character-parts/p601_beard_base.py --master work/p601/p601-hair/lucia_straight_100000_master.npz --out work/p601/p601-hair
           cp p601-hair-viewer.html work/p601/hair-viewer.html
           python - <<'PY'
           import json,struct,re
