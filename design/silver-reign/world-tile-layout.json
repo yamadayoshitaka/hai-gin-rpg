@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "tileSizeMeters": 128,
+  "continents": [
+    {
+      "id": "eryndor",
+      "centerKm": [
+        0,
+        0
+      ],
+      "radiusKm": [
+        25,
+        20
+      ]
+    },
+    {
+      "id": "zepharis",
+      "centerKm": [
+        -65,
+        45
+      ],
+      "radiusKm": [
+        13,
+        10
+      ]
+    },
+    {
+      "id": "lagnas",
+      "centerKm": [
+        -60,
+        -45
+      ],
+      "radiusKm": [
+        15,
+        12
+      ]
+    },
+    {
+      "id": "nordia",
+      "centerKm": [
+        60,
+        50
+      ],
+      "radiusKm": [
+        14,
+        11
+      ]
+    },
+    {
+      "id": "orvana",
+      "centerKm": [
+        70,
+        0
+      ],
+      "radiusKm": [
+        15,
+        13
+      ]
+    },
+    {
+      "id": "aster",
+      "centerKm": [
+        10,
+        -65
+      ],
+      "radiusKm": [
+        16,
+        10
+      ]
+    }
+  ],
+  "tiles": [
+    "grass",
+    "road",
+    "sand",
+    "rock",
+    "water"
+  ],
+  "objects": [
+    {
+      "type": "castle",
+      "nation": "celestia",
+      "position": [
+        0,
+        0,
+        -55
+      ]
+    }
+  ],
+  "standaloneTrees": false,
+  "otherBuildings": false,
+  "source": "provisional geometry, not traced from atlas"
+}
