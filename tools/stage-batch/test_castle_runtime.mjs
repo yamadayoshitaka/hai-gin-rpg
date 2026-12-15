@@ -49,7 +49,7 @@ for(const [r,w,h] of [[.1,.06,.01],[.02,.01,.003],[.18,.15,.018]]){
 }
 const generator=readFileSync('tools/stage-batch/castle_design_blender.py','utf8');
 for(const s of ['ceramic_dining_plate','ceramic_dining_cup','metal_dining_knife','metal_dining_fork','"ceramic":'])assert.ok(generator.includes(s),s);
-for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose5'])assert.ok(viewer.includes(s),s);
+for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose6'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes('peekBlend=lean*lean*(3-2*lean)'));
 for(const s of ['metal_armory_sword_blade','metal_armory_sword_crossguard','wood_armory_sword_grip','wood_bed_footboard','fabric_bed_headboard_upholstery','paper_desk_document','ceramic_desk_inkpot','ceramic_bedside_pitcher','wood_kitchen_cutting_board','ceramic_alchemy_jar','paper_guard_roster','room-object-inventory.json','placement_omissions','metal_dining_plate','Emission Strength'])assert.ok(generator.includes(s),s);
 for(const s of ['castleShadowFocus','light.shadow.mapSize.x','authoredHP','pitcher|tray|inkpot|document','kitchen_counter|shelf'])assert.ok(viewer.includes(s),s);
@@ -63,7 +63,7 @@ assert.equal(change(true,true,true),null);assert.equal(change(false,false,true),
 assert.ok(hasSword(['draw_sword','sheathe_sword','combat_idle','combat_walk'].map(name=>({name}))));
 assert.ok(!hasSword(['idle','walk','draw_sword'].map(name=>({name}))));
 assert.ok(!attackClip({name:'draw_sword'}));assert.ok(!attackClip({name:'sheathe_sword'}));assert.ok(attackClip({name:'slash_down'}));
-for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.state==="combat"','if(!engaged&&(!u.actor','戦闘 "+combatCount','-pose5'])assert.ok(viewer.includes(s),s);
+for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.state==="combat"','if(!engaged&&(!u.actor','戦闘 "+combatCount','-pose6'])assert.ok(viewer.includes(s),s);
 for(const s of ["stageMode&&equipmentState.job==='swordsman'","weaponNodes.push(o)","'draw_sword','sheathe_sword','combat_idle','combat_walk'","equipment.setWeaponWorld(stored,'sheathed')"])assert.ok(studio.includes(s),s);
 const eligible=vm.runInNewContext(between('function castleTakedownEligible','function castleJob')+';castleTakedownEligible');
 const unseen={combat:false,alert:.65,vertical:.1,distance:2.1,visible:false,clear:true,range:2.4};
@@ -71,4 +71,14 @@ assert.ok(eligible(unseen));assert.ok(!eligible({...unseen,combat:true}));assert
 for(const s of ['mergeGeometries(clones,false)','idx.array.set(indices.subarray','castleBatchedSources.has(o)','castleEntranceRemoved','for(const angle of [0,-sweep*.5,sweep*.5,-sweep,sweep])','for(const h of [.65,1.25,1.75])','emitCastleDust(hit.point','b.max.y>-7.5&&power>=50','const best=combat?candidates.sort','castleJob()==="regent"'])assert.ok(viewer.includes(s),s);
 for(const s of ["id==='lucia'?'regent':id==='commander-female'?'swordsman'","'high_quick','high_heavy','double_slash','triple_slash'"])assert.ok(studio.includes(s),s);
 for(const s of ['def mount_lantern(wall,yy,z,gg,side=-1)','mount_lantern(wall,yy,z,groups[z],side)','abs(p.x-W/2)<2.4'])assert.ok(generator.includes(s),s);
-console.log('Castle runtime: geometry, navigation, combat, takedowns, batched rendering and corridor lighting contracts passed.');
+const shared=readFileSync('src/swordsman-quality-v60.mjs','utf8');
+const extractShared=(a,b)=>shared.slice(shared.indexOf('export function '+a),shared.indexOf('export function '+b)).replace('export function','function');
+const attackWindow=vm.runInNewContext(extractShared('attackWindow','segmentDistance')+';attackWindow');
+const phase=vm.runInNewContext(between('function castleAttackPhase','function castleBladeContact')+';castleAttackPhase',{attackWindow});
+for(const [id,u,w] of [['slash_down',.2,-1],['slash_down',.5,0],['slash_down',.9,-1],['double_slash',.33,0],['double_slash',.5,-1],['double_slash',.69,1],['triple_slash',.28,0],['triple_slash',.49,1],['triple_slash',.77,2]])assert.equal(phase(id,u),w);
+const combo=vm.runInNewContext(extractShared('comboDecision','impactProfile')+';comboDecision');
+const cmd={active:true,strength:'weak',hit:true,phase:.6,count:1,queued:true};
+assert.ok(combo(cmd));assert.ok(!combo({...cmd,count:3}));assert.ok(!combo({...cmd,hit:false}));assert.ok(combo({...cmd,hit:false,phase:.9}));assert.ok(!combo({...cmd,strength:'strong'}));assert.ok(!combo({...cmd,queued:false}));
+for(const s of ['castleBladeContact','bladeCapsuleDistance(start.toArray()','h.hitObjects.clear()','h.hitEnemies.clear()','h.fallbackWindow!==window','walkAction?.time','castleAfterDraw','castleObjectAttack','castleEvadeMotion','castleGuardStart','u.stunUntil','castleCamScanAt>=140','castleBatchRevision!==castleNavRevision','matrixAutoUpdate=false','castleRayCandidates(ray,local)','u.p.distanceToSquared(next)<.43'])assert.ok(viewer.includes(s),s);
+for(const s of ["'castle_blade_base','castle_blade_tip'","equipment.bladeSegment()","'dash_slash','riposte','guard_counter'"])assert.ok(studio.includes(s),s);
+console.log('Castle runtime: shared attack windows, combo constraints, collision, camera, render and weapon export contracts passed.');
