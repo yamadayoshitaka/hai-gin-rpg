@@ -54,7 +54,10 @@ def nature_material(name,color,roughness):
     m=bpy.data.materials.new(name);m.use_nodes=True
     bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Roughness"].default_value=roughness
     m.diffuse_color=(*color,1);key="leaf" if name.startswith("leaf") else "stone" if name.startswith("stone") else {"bark":"bark","charred":"charred","frozen":"ice","snow":"snow"}.get(name);
-    if key:attach(m,key)
+    if key:
+        if key=="leaf":key={"spring":"leaf_spring","autumn":"leaf_autumn","winter":"leaf_winter"}.get(s.get("season"),"pine" if s.get("variant") in ("pine","cedar") else "leaf")
+        if key=="bark" and s.get("variant")=="birch":key="birch"
+        attach(m,key)
     return m
 if kind in ("tree","rock","bush"):
     season=s.get("season","summer")
