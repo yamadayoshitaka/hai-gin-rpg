@@ -141,3 +141,10 @@ assert.ok(!viewer.includes('id="stealthToggle"'));assert.ok(!viewer.includes('$(
 for(const s of ['function castlePostureLabel','if(coverNormal||sneaking){releaseCover();sneaking=false','castleLockRange(Math.abs(u.p.y-feet.y)','castleLockSight(u)','desiredPitch=Math.atan2(delta.y+.1','o.getVertexPosition(i,v)','o.skeleton.update()','castleCorpseOffset(supports)','function castleBreakAttack','strikeStage(150','h.breaking?null:castleBladeContact(h)','attack?.breaking?feet.y+2.15','attack?.breaking?null:contact','p.matrixAutoUpdate=true;p.layers.mask=1'])assert.ok(viewer.includes(s),s);
 for(const s of ['"roof":((.065,.095,.14,1)','mesh=bpy.data.meshes.new("roof_tower_spire")','spire["castle_required_asset"]="textured_spire"','spire_count==4','bx=21.0 if z==5','brick.inputs["Row Height"].default_value=.18 if family=="roof"'])assert.ok(generator.includes(s),s);
 console.log('Castle runtime: stair targeting, single posture control, grounded skinned corpses, structural destruction and authored slate roof contracts passed.');
+
+
+const lodBand=vm.runInNewContext(between('function castleLodBand','function castleLodDetail')+';castleLodBand');
+for(const [distance,previous,expected] of [[5,-1,0],[25,-1,1],[65,-1,2],[19,0,0],[44,2,2],[41,2,1],[15,1,0]])assert.equal(lodBand(distance,previous),expected);
+const lodDetail=vm.runInNewContext(between('function castleLodDetail','function castleRenderDetail')+';castleLodDetail');
+for(const [name,expected] of [['roof_tower_spire',0],['stone_outer_wall',0],['metal_training_shield',0],['wood_chair',1],['metal_fork_tine',2]])assert.equal(lodDetail(name),expected);
+for(const s of ['castleRepairSpireMaterials(root)','castle_slate_runtime','castleSpireMaterialAudit','castleRenderDetail(e.o,e.box)','castleLodCounts','map.wrapS=map.wrapT=T.RepeatWrapping'])assert.ok(viewer.includes(s),s);
