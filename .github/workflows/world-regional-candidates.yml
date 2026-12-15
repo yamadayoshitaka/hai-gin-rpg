@@ -1,0 +1,67 @@
+name: Celestia regional candidate models
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage-asset-batch-v2]
+    paths: ['.github/workflows/world-regional-candidates.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    if: github.ref_name == 'stage-asset-batch-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/stage-batch/build_regional_candidates.py
+            tools/stage-batch/merge_object_master_backends.py
+      - uses: actions/checkout@v4
+        with:
+          ref: '614a41117ff75b3e5f720b363cd0f63216fa3899'
+          path: world-source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/world-regional-design.mjs
+            qa/world-regional-design.test.mjs
+      - name: Validate design and export layout
+        run: |
+          node --test world-source/qa/world-regional-design.test.mjs
+          node --input-type=module -e "import {REGIONAL_SITES} from './world-source/src/world-regional-design.mjs';console.log(JSON.stringify(REGIONAL_SITES))" > regional-layout.json
+          python -m py_compile tools/stage-batch/build_regional_candidates.py tools/stage-batch/merge_object_master_backends.py
+      - name: Restore verified published object master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=49603407648
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p /tmp/regional-restore pages-dist
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/regional-restore
+          tar -xf /tmp/regional-restore/artifact.tar -C pages-dist
+          test -s pages-dist/stage-output/object-master.json
+      - name: Generate candidate geometry
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y blender; fi
+          blender -b -P tools/stage-batch/build_regional_candidates.py -- regional-layout.json pages-dist regional-output
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("regional-output")
+          a=json.loads((p/"regional-candidate-audit.json").read_text())
+          assert len(a)==4 and all((p/x["file"]).stat().st_size>100 for x in a)
+          for x in a:
+              with (p/x["file"]).open("rb") as f: assert f.read(4)==b"glTF"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: celestia-regional-candidate
+          path: |
+            regional-layout.json
+            regional-output/
+          if-no-files-found: error
