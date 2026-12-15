@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Runtime object master export</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+try {
+ const T=await import('three'), {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');
+ const {OBJECT_CATALOG,createCatalogObject}=await import('/src/object-catalog.js');
+ window.runtimeMasterExporter={ids:Object.keys(OBJECT_CATALOG),async export(id){
+  const root=createCatalogObject(id,{cellSize:2.2,season:'summer'});root.updateMatrixWorld(true);
+  const box=new T.Box3().setFromObject(root);const min=box.min.toArray(),max=box.max.toArray();
+  let meshes=0,triangles=0;const nodeNames=[];
+  root.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;nodeNames.push(o.name);}});
+  if(!meshes||![...min,...max].every(Number.isFinite))throw Error('Empty/invalid geometry '+id);
+  const binary=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:false,maxTextureSize:2048});
+  const bytes=new Uint8Array(binary);let encoded='';for(let i=0;i<bytes.length;i+=32768)encoded+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  return {id,name:OBJECT_CATALOG[id].name,kind:OBJECT_CATALOG[id].kind,definition:OBJECT_CATALOG[id],meshes,triangles,nodeNames,bounds:{min,max},base64:btoa(encoded)};
+ }};
+} catch(e){window.runtimeMasterError=String(e.stack||e);console.error(e);}
+</script></html>
