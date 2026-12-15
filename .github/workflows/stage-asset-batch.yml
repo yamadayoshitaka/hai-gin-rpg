@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Asset ID or all
+        description: Asset ID, all, concept-family, or concept-family-NN
         default: castle-grand-hall-v1
       navigation_scope:
         type: choice
@@ -46,6 +46,18 @@ jobs:
             body-action-studio.html
             tools/stage-batch/test_castle_runtime.mjs
             assets/stage-source/jobs.json
+            assets/stage-source/*-design-1.json
+            assets/stage-source/castle-grand-hall-design.json
+            tools/stage-batch/concept_library.py
+            tools/stage-batch/test_concept_library.py
+            tools/stage-batch/building_layout.py
+            tools/stage-batch/building-patterns.json
+            tools/stage-batch/castle_design_validate.py
+            tools/stage-batch/building_blender.py
+            tools/stage-batch/prop_blender.py
+            tools/stage-batch/shared_surface.py
+            tools/stage-batch/material_review.py
+            tools/stage-batch/build_review.py
             src/swordsman-quality-v60.mjs
             src/arena-techniques.mjs
             src/arena-magic-catalog.mjs
@@ -59,6 +71,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           node tools/stage-batch/test_castle_runtime.mjs
           python -m unittest discover -s tools/stage-batch -p test_pages_stage_guard.py
+          python -m unittest discover -s tools/stage-batch -p test_concept_library.py
+          python -m compileall -q tools/stage-batch
           python - <<'PY'
           import re, subprocess, tempfile
           from pathlib import Path
@@ -327,6 +341,12 @@ jobs:
               for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
                   q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
               m["name"]=Path(m["url"]).parts[0]
+              if m["name"].startswith("concept-"):
+                  source=Path("assets/stage-source")/(m["name"]+".json")
+                  if source.is_file():
+                      spec=json.loads(source.read_text())
+                      m["display_name"]=spec["name"]
+                      m["concept_group"]=m["name"].removeprefix("concept-").rsplit("-",1)[0]
               for name in ("room-object-inventory.json","furniture-placement-audit.json","navigation-metrics.json","quality-summary.json","navigation-audit.json","castle-required-assets.json","castle-export-asset-audit.json"):
                   audit=src/m["name"]/name
                   if audit.is_file():
