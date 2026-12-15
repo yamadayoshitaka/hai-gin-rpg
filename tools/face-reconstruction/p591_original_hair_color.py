@@ -30,7 +30,8 @@ def reference_palette(root,character):
     assert manifest['character']==character,'reference identity mismatch'
     bins=np.linspace(0,1,21); per_view=[]; audit=[]
     for key,rec in sorted(manifest['slots'].items()):
-        if not key.startswith('hair/'):continue
+        # Use only directional hair photographs, never isolated jewelry/ribbon slots.
+        if key not in {'hair/'+v for v in ('front','back','left','right','left_profile','right_profile','left_45','right_45','left_rear_45','right_rear_45','top','bottom')}:continue
         path=root/rec['path']
         assert path.resolve().is_relative_to(root.resolve())
         raw=path.read_bytes()
