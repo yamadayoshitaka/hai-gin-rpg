@@ -146,6 +146,12 @@ if __name__=="__main__":
                         row={"status":"candidate","before":p.stat().st_size,"after":target.stat().st_size,"passes":passes,"converged":passes[-1]["status"]=="unchanged","original_geometry_unchanged":True,"artistic_approved":False}
                     else:row={**passes[-1],"passes":passes,"converged":True}
             except Exception as e:row={"status":"blocked","error":str(e)}
+        def digest(path):
+            h=hashlib.sha256()
+            with path.open("rb") as f:
+                for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+            return h.hexdigest()
+        if row["status"]=="candidate":row["source_sha256"]=digest(p);row["candidate_sha256"]=digest(x.output/rel)
         rows.append({"asset":str(rel),**row})
         (x.output/"texture-report.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     print("TEXTURE",len(rows),{k:sum(r["status"]==k for r in rows) for k in ("candidate","unchanged","blocked","deferred_budget")})
