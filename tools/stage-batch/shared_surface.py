@@ -117,11 +117,13 @@ def apply_shared_surfaces(scene):
     mats={};audit={}
     for ob in scene.objects:
         if ob.type!="MESH":continue
-        existing=[authored_pbr(m) for m in ob.data.materials]
+        used={p.material_index for p in ob.data.polygons}
+        existing=[authored_pbr(m) for i,m in enumerate(ob.data.materials) if i in used]
         if existing and all(existing) and ob.data.uv_layers:
             for entry in existing:audit[entry["material"]]=entry
             continue
-        fam=family_for(ob.name)
+        fam=ob.get("surface_family") or family_for(ob.name)
+        if fam not in PALETTE:fam=family_for(ob.name)
         if fam not in mats:
             mats[fam],entry=material(fam,2048 if fam in ("stone","wood","roof","brick") else 1024);audit[entry["material"]]=entry
         if ob.data.users>1:ob.data=ob.data.copy()
