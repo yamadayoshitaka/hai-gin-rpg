@@ -14,8 +14,14 @@ def write(name,s):
     p.write_text(s)
 
 s=(ROOT/"p516_assy.py").read_text()
-s=change(s,"def profile(v):","def mesh_profile(v):")
-s=change(s,"cur=profile(v);m=active>.75","cur=mesh_profile(v);m=active>.75")
+# P589 already renamed the lip sampler to avoid shadowing the source profile.
+if "def profile(v):" in s:
+    s=change(s,"def profile(v):","def mesh_profile(v):")
+    s=change(s,"cur=profile(v);m=active>.75","cur=mesh_profile(v);m=active>.75")
+else:
+    assert s.count("def sampled_lip_profile(v):")==1
+    assert s.count("cur=sampled_lip_profile(v);m=active>.75")==1
+    print("P562_COMPAT: existing sampled_lip_profile retained",flush=True)
 # The old P516 used Lucia-specific cheek carrier dimensions. Keep the
 # continuous-section reconstruction, derive its carrier from side evidence.
 s=change(s,"carrier=PchipInterpolator(knots,guide,extrapolate=True)(np.clip(zrow,knots[0],knots[-1]))",

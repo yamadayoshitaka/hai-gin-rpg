@@ -4,6 +4,7 @@ on:
     branches: [p589-reproduce-p535-from-originals]
     paths:
       - '.github/workflows/p594-altea-glb.yml'
+      - 'tools/face-reconstruction/p562_consumer_adapter.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -114,7 +115,7 @@ jobs:
           test -s work/p528/${CHARACTER}_P528_head_hair_motion.glb
           echo "P562 full review GLB exported"
       - name: Verify and collect direct GLB review output
-        if: always()
+        if: success()
         run: |
           set -euo pipefail
           mkdir -p work/p562-export
@@ -167,7 +168,7 @@ jobs:
           PY
           test -s "work/p562-export/${CHARACTER}_P594_head_hair_motion.glb"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: altea-P594-glb
           path: work/p562-export/altea_P594_head_hair_motion.glb
