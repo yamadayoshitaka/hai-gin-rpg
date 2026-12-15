@@ -51,7 +51,7 @@ s=patch(s,'min(48,ang+4)','min(28,ang+4)')
 # external photograph (which otherwise duplicates the ear shadow).
 s=patch(s,'    for surface in (outer,inner):','''    # Keep the outer photo, but remove isolated strongly red edge pixels
     # only at the outermost crop band (not natural concha color).
-    rim=(dist<64)&(mask>0)
+    rim=(ndi.distance_transform_edt(mask)<64)&(mask>0)
     rgbf=tex.astype(np.float32)
     red=rim&(rgbf[:,:,0]-rgbf[:,:,1]>65)&(rgbf[:,:,0]-rgbf[:,:,2]>50)
     if red.any():
