@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '614a41117ff75b3e5f720b363cd0f63216fa3899'
+  WORLD_SOURCE: 'a8eaba397334f34ec5c9b3c7f0bd415d0de4677a'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -59,6 +59,8 @@ jobs:
               assert x in s,x
           e=Path('world-action-export.html').read_text()
           assert 'stageExport?jobMoves.filter' in e
+          for x in ('worldAreaAt(feet','stickPointer','combatStealthStrike','zone:town','castleQueuedAttack=deferred'):
+              assert x in s,x
           Path('/tmp/world-export-check.mjs').write_text(e.split('<script type="module">',1)[1].split('</script>',1)[0])
           PY
           node --check /tmp/world-check.mjs
@@ -108,6 +110,13 @@ jobs:
               assert (root/"world-preview/action-src"/rel).is_file(),rel
           for f in ("world-preview/design/silver-reign/world-tile-layout.json","world-preview/design/silver-reign/eryndor-locations.json"):
               assert (root/f).is_file(),f
+          revision=os.environ["WORLD_SOURCE"][:12]
+          # Cache-bust only world modules, including nested dependencies.
+          for p in srcs:
+              target=dst/p.name
+              raw=target.read_text()
+              target.write_text(re.sub(r"(?P<path>\./(?:world-[\w-]+|environment-clock|weather-runtime)\.mjs)(?=['\x22])",lambda m:m.group("path")+"?v="+revision,raw))
+          s=re.sub(r"(?P<path>\./world-preview/src/(?:world-[\w-]+|environment-clock|weather-runtime)\.mjs)(?=['\x22])",lambda m:m.group("path")+"?v="+revision,s)
           (root/"silver-reign-field.html").write_text(s)
           exporter=Path("world-action-export.html").read_text()
           for rel in re.findall(r'["\x27]\.\/world-preview/action-src/([^"\x27?]+)',exporter):
