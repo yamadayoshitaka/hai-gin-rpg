@@ -284,3 +284,7 @@ for(const [thirdPerson,castleViewManual,combat,expected] of [[true,true,false,tr
 const lockRule=between('function castleLockWanted','const chaseRay');
 for(const [castleLockOff,valid,expected] of [[true,true,false],[false,true,true],[false,false,false]])assert.equal(vm.runInNewContext(lockRule+';castleLockWanted()', {castleLockOff,castleLock:{},validCastleLock:()=>valid}),expected);
 for(const marker of ['thirdPerson=!castleViewIsThird();castleViewManual=true','castleLockOff=true;castleLock=null','castleLock=!castleLockOff&&validCastleLock(targetUnit)','castleSwordDrawn,castleLockWanted()','castleMoveYaw=Math.atan2','if(!castleLockOff)castleLock=target||null','castleFxLaunch(c,from,to,now)','castleFxRing(feet,t,1.1','castleClearSpellFx()'])assert.ok(viewer.includes(marker),marker);
+
+// 1v1 spell rendering is copied verbatim, not the former simplified castle renderer.
+for(const marker of ['const castleDuelFx=','const n=Math.min(count,128-particles.length)','new T.OctahedronGeometry(.15)','new T.TorusGeometry(.19,.016,5,20)','new T.ConeGeometry(.13,.58,8)','shard.scale.set(.48,.65,2.4)','flame.scale.setScalar(1-i*.10)','arc.rotation.set(i*.9,i*.7,i*.4)','q.t.element===\'wind\'?8:3','q.sparkAt=.065','burst(from,false)','if(!c.fxShot?.done)return','q.target.done=true','sparkPool.push(e.o)','Math.max(impact[0],t.radiusXZ)'])assert.ok(viewer.includes(marker),marker);
+assert.ok(!viewer.includes('function castleSpellEffect('));
