@@ -1,0 +1,178 @@
+name: Publish verified unified quality and object master
+on:
+  workflow_call:
+    inputs:
+      quality_run:
+        type: string
+        required: true
+      stage_sha:
+        type: string
+        required: true
+      world_sha:
+        type: string
+        required: true
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unified-quality-publication.yml'
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - id: refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ inputs.stage_sha || '' }}
+          WORLD: ${{ inputs.world_sha || '' }}
+        run: |
+          stage="${STAGE:-$(gh api repos/$GITHUB_REPOSITORY/branches/stage-asset-batch-v2 --jq .commit.sha)}"
+          world="${WORLD:-$(gh api repos/$GITHUB_REPOSITORY/branches/world-openworld --jq .commit.sha)}"
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+          echo "world=$world" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.refs.outputs.stage }}
+          path: source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            src/
+            tools/quality-batch/
+            tools/stage-batch/
+            assets/stage-source/object-lifecycle-policy.json
+            stage-asset-viewer.html
+            object-master-viewer.html
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.refs.outputs.world }}
+          path: world
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            src/world-*.mjs
+            src/environment-clock.mjs
+            src/weather-runtime.mjs
+            qa/world-damage.test.mjs
+            qa/world-collision.test.mjs
+            qa/world-area-music.test.mjs
+            design/silver-reign/
+      - name: Check actual world and inventory source before publication
+        run: |
+          python -m py_compile source/tools/quality-batch/*.py
+          python source/tools/stage-batch/retire_castle_entry.py --test
+          cd world
+          for f in src/*.mjs; do node --check "$f"; done
+          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs
+          cd ..
+          node --input-type=module -e "import {OBJECT_CATALOG} from './source/src/object-master-definitions.js'; console.log(JSON.stringify(OBJECT_CATALOG))" >/tmp/runtime-definitions.json
+      - name: Restore latest successful public snapshot, refuse any rollback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id"
+            break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact" || { echo "::error::Latest Pages snapshot unavailable; no rollback"; exit 1; }
+          mkdir -p pages-dist /tmp/pages-restore
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-restore
+          tar -xf /tmp/pages-restore/artifact.tar -C pages-dist
+          rm -rf /tmp/pages-restore
+          test -s pages-dist/stage-output/review-catalog.json
+          echo "RESTORED_PAGE_RUN=$id" >> "$GITHUB_ENV"
+      - name: Get successful authored and town master assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for spec in 'stage-asset-batch.yml:stage-portable-preview:authored' 'world-town-condition-candidate.yml:world-town-master-candidate:town'; do
+            IFS=: read -r workflow artifact folder <<< "$spec"
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=stage-asset-batch-v2&status=success&per_page=15" --jq '.workflow_runs[].id' | while read -r run; do
+              found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq ".artifacts[] | select(.name==\"$artifact\" and .expired==false) | .id" | head -1)
+              if [ -n "$found" ]; then echo "$run"; break; fi
+            done)
+            if [ -n "$id" ]; then
+              gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "/tmp/$folder"
+              test -d "/tmp/$folder/stage-output"
+              echo "${folder^^}_ROOT=/tmp/$folder/stage-output" >> "$GITHUB_ENV"
+            elif [ "$folder" = town ]; then
+              test -f pages-dist/stage-output/house-review/materials/state-ruined-light.glb || { echo "::error::Missing town state source"; exit 1; }
+            fi
+          done
+      - name: Get all successful quality candidate artifacts from the calling run
+        if: inputs.quality_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUALITY_RUN: ${{ inputs.quality_run }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/quality
+          for name in unified-action-vfx unified-equipment unified-objects; do
+            gh run download "$QUALITY_RUN" -R "$GITHUB_REPOSITORY" -n "$name" -D /tmp/quality
+          done
+          echo "QUALITY_ROOT=/tmp/quality" >> "$GITHUB_ENV"
+      - name: Assemble common master and only verified quality changes
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${AUTHORED_ROOT:-}" ]; then args+=(--authored "$AUTHORED_ROOT"); fi
+          if [ -n "${TOWN_ROOT:-}" ]; then args+=(--town "$TOWN_ROOT"); fi
+          if [ -n "${QUALITY_ROOT:-}" ]; then args+=(--quality "$QUALITY_ROOT"); fi
+          python source/tools/quality-batch/assemble_quality_release.py pages-dist --source source --world world --definitions /tmp/runtime-definitions.json "${args[@]}"
+          python - <<'PY'
+          from pathlib import Path
+          import re,subprocess,tempfile,json,os
+          root=Path('pages-dist')
+          for file in ('object-list.html','silver-reign-field.html','stage-asset-viewer.html'):
+              text=(root/file).read_text()
+              with tempfile.TemporaryDirectory() as tmp:
+                  p=Path(tmp)/'script.mjs'
+                  p.write_text('\n'.join(s for a,s in re.findall(r'<script\b([^>]*)>(.*?)</script>',text,re.S|re.I) if 'importmap' not in a and 'src=' not in a))
+                  subprocess.run(['node','--check',str(p)],check=True)
+          p=root/'quality-release-report.json';d=json.loads(p.read_text());d['baseline_run']=os.environ['RESTORED_PAGE_RUN'];d['source_stage']='${{ steps.refs.outputs.stage }}';d['source_world']='${{ steps.refs.outputs.world }}';p.write_text(json.dumps(d,ensure_ascii=False,indent=2))
+          (root/'world-preview/source-commit.txt').write_text(d['source_world']+'\n')
+          PY
+          du -sh pages-dist
+      - name: Upload actual object inventory evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-published-inventory
+          path: |
+            pages-dist/quality-release-report.json
+            pages-dist/stage-output/object-list-index.json
+            pages-dist/stage-output/object-master.json
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-unified-${{ github.run_attempt }}
+          path: pages-dist
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-unified-${{ github.run_attempt }}
