@@ -524,11 +524,13 @@ for xx in (20.8,27.2):
     cube("stone_hall_floor_border",(xx,16,hall_z+.035),(.22,23,.035),groups[hall_z])
 # Only hinged iron gate leaves are generated; no static gate braces.
 # Room lighting fixtures, with bounded light intensity.
-def mount_lantern(wall,yy,z,gg,side=-1):
+def mount_lantern(wall,yy,z,gg,side=-1,axis="x"):
     fixture=bpy.data.objects.new("castle_lantern_fixture",None)
     bpy.context.collection.objects.link(fixture)
     fixture.parent=gg
     fixture["damage_group"]=fixture.name
+    fixture["fixture_axis"]=axis
+    fixture["fixture_side"]=side
     gg=fixture
     xx=wall+side*.34
     cube("metal_lantern_wall_plate",(wall,yy,z+2.2),(.12,.26,.46),gg)
@@ -556,6 +558,12 @@ def mount_lantern(wall,yy,z,gg,side=-1):
     for part in fixture.children:
         part["damage_group"]=fixture.name
         part["fixture_group"]=fixture.name
+    if axis=="y":
+        # Rotate around the actual wall mount point, not the castle origin.
+        for part in fixture.children:
+            px,py,pz=part.location
+            part.location=(yy-(py-yy),wall+(px-wall),pz)
+            part.rotation_euler.z+=math.pi/2
 
 for f in s["floors"]:
     z=f["z"]
@@ -570,6 +578,13 @@ for f in s["floors"]:
         wall=x+w+.10 if side==1 else x-.10
         for yy in (y+1.65,y+d-1.65):
             if abs(yy-(y+d/2))>1.25:mount_lantern(wall,yy,z,groups[z],side)
+        # Front/rear transverse passages: wall-mounted lights spaced at <= 6m.
+        if w>=12:
+            for edge,sign in ((y-.10,-1),(y+d+.10,1)):
+                count=max(1,math.ceil((w-4)/6))
+                for j in range(count):
+                    xx=x+2+(w-4)*(j+.5)/count
+                    mount_lantern(edge,xx,z,groups[z],sign,"y")
 # Mount hall fixtures on the actual inner-facing surface of the right columns.
 for yy in (7,13,19,25):
     mount_lantern(35.5-.45,yy,hall_z,groups[hall_z])
