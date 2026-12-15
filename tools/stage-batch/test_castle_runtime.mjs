@@ -176,3 +176,14 @@ for(const [name,level] of [['body',0],['hair_main',0],['weapon_sword',0],['teeth
 for(const [distance,previous,band] of [[2,-1,0],[12,-1,1],[25,-1,2],[8.5,0,0],[18,2,2],[6,1,0]])assert.equal(gameParts.castleCharacterBand(distance,previous),band);
 const enemyApproach=vm.runInNewContext(between('function castleEnemyApproach','function initStealth')+';castleEnemyApproach');assert.equal(enemyApproach(8),2.55);assert.equal(enemyApproach(2),1.45);
 for(const s of ["castlePrimeFloors()","castleKeepStructure(meta,horizontal,dy)","castleFloorMeshes.set(floor,[])","castleSafeCamera(eye,castleCamPosition)","castleGroundMovingPose(u)","attack?.breaking?0:","range:hp<=0?16:7","u.lastNoiseId!==castleNoise.id","u.state=\"search\"","castleCharacterLod(u,camera.position.distanceTo(u.p))","u.gameParts=castleCharacterParts(actor)","characterLodBands","floorStructuralMeshes","u.attackWindup&&performance.now()>=(u.motionUntil??0)"])assert.ok(viewer.includes(s),s);
+
+const dayProfile=vm.runInNewContext(between('function castleDaylightProfile','function castleWindowInit')+';castleDaylightProfile',{T:{MathUtils:{smoothstep:(x,min,max)=>{const t=Math.max(0,Math.min(1,(x-min)/(max-min)));return t*t*(3-2*t);}}}});
+const morning=dayProfile(Math.sin(Math.PI/12),true),nightLight=dayProfile(0,true);
+assert.ok(morning.hemi>1);assert.ok(morning.exposure>1.4);assert.ok(morning.direct>.6);assert.ok(nightLight.hemi<.5);assert.equal(nightLight.direct,0);
+const guardState=vm.runInNewContext(between('function castleGuardActive','const guardButton=')+';castleGuardActive',{walking:true,castleCombatActive:()=>true,stageSP:50,guardUntil:100,castleGuardHeld:true});
+assert.ok(guardState(3000));
+const guardTap=vm.runInNewContext(between('function castleGuardActive','const guardButton=')+';castleGuardActive',{walking:true,castleCombatActive:()=>true,stageSP:50,guardUntil:550,castleGuardHeld:false});
+assert.ok(guardTap(400));assert.ok(!guardTap(600));
+const guardDepleted=vm.runInNewContext(between('function castleGuardActive','const guardButton=')+';castleGuardActive',{walking:true,castleCombatActive:()=>true,stageSP:5,guardUntil:550,castleGuardHeld:true});
+assert.ok(!guardDepleted(400));
+for(const s of ['castleWindowSun(now,hour,sun,observer)','stone_window_sill','castleWindowFx.length','castleRayCandidates(probe,stealthOccluders(start,end))','-webkit-touch-callout:none','addEventListener("contextmenu"','addEventListener("selectstart"','guardUntil=now+550','castleBeginGuard(true)','collisionSweep:','break collisionSweep','Math.min(t,1/30)','now-propLastTick<125'])assert.ok(viewer.includes(s),s);
