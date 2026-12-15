@@ -1,0 +1,111 @@
+name: P599 Lucia scalp and 100000 straight hair master
+on:
+  push:
+    branches: [character-face-hair-equipment-viewers]
+    paths: ['.github/workflows/p599-straight-hair.yml','tools/character-parts/p599_straight_master.py','hair-viewer.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CHARACTER: lucia
+      P589_GLB_ONLY: '1'
+      HEAD_GLB_NAME: P516_head_assy.glb
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '2'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: source-repo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate viewer and generation code
+        run: |
+          python -m py_compile tools/character-parts/p599_straight_master.py
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('hair-viewer.html').read_text()
+          Path('/tmp/p599-viewer.mjs').write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s)[1])
+          PY
+          node --check /tmp/p599-viewer.mjs
+      - uses: actions/cache/restore@v4
+        id: head
+        with:
+          path: source-repo/work/p516/P516_head_assy.glb
+          key: p599-lucia-p595-head-c579da1e-v1
+      - name: Restore and measure original Lucia bald sources
+        if: steps.head.outputs.cache-hit != 'true'
+        working-directory: source-repo
+        run: |
+          set -euo pipefail
+          python -m pip install 'numpy<2' Pillow==11.3.0 scipy==1.15.3 opencv-python-headless==4.11.0.86
+          mkdir -p work/p506
+          python tools/face-reconstruction/p503_intake.py --character lucia --out work/p506/intake
+          python tools/face-reconstruction/p506_measure.py
+          python tools/face-reconstruction/p595_shared_regression_adapter.py --character lucia
+      - uses: ./source-repo/.github/actions/setup-blender
+      - name: Recreate exact P595 skinhead stage (no legacy hair)
+        if: steps.head.outputs.cache-hit != 'true'
+        working-directory: source-repo
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p516_assy.py
+          test -s work/p516/P516_head_assy.glb
+      - uses: actions/cache/save@v4
+        if: steps.head.outputs.cache-hit != 'true'
+        with:
+          path: source-repo/work/p516/P516_head_assy.glb
+          key: p599-lucia-p595-head-c579da1e-v1
+      - name: Generate scalp and 100000 strands
+        working-directory: source-repo
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python ../tools/character-parts/p599_straight_master.py -- ../work/p599/p599-hair
+      - name: Validate geometry and package viewer
+        run: |
+          set -euo pipefail
+          python -m pip install 'numpy<2'
+          python - <<'PY'
+          from pathlib import Path
+          import json,struct,numpy as np
+          p=Path('work/p599/p599-hair');m=json.loads((p/'manifest.json').read_text());assert m['strand_count']==100000
+          with np.load(p/'lucia_straight_100000_master.npz') as a:
+              assert a['points'].shape==(100000,17,3) and np.isfinite(a['points']).all()
+              assert len(a['root_triangle'])==100000
+          for name in ('lucia_skinhead','lucia_hair_base','lucia_straight_preview','lucia_straight_100000'):
+              b=(p/(name+'.glb')).read_bytes()
+              assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
+              n,t=struct.unpack_from('<I4s',b,12);assert t==b'JSON'
+              g=json.loads(b[20:20+n]);assert g['meshes']
+              if name=='lucia_straight_100000':
+                  assert g['meshes'][0]['primitives'][0]['mode']==1
+                  assert g['accessors'][0]['count']==1700000 and g['accessors'][1]['count']==3200000
+          print('P599_VALIDATED',m)
+          PY
+          cp hair-viewer.html work/p599/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p599-lucia-hair-viewer
+          path: |
+            work/p599/hair-viewer.html
+            work/p599/p599-hair/*.glb
+            work/p599/p599-hair/manifest.json
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p599-lucia-100000-master
+          path: |
+            work/p599/p599-hair/lucia_straight_100000_master.npz
+            work/p599/p599-hair/manifest.json
+          if-no-files-found: error
+          retention-days: 7
