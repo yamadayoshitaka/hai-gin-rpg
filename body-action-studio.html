@@ -364,19 +364,20 @@ const STAGE_STEALTH_CLIPS={cover_idle:1.2,cover_left:1.15,cover_right:1.15,crouc
 function stageStealthPose(id,phase){
  poseRest();
  const crouch=id.startsWith('crouch'),walk=id==='crouch_walk',sideMove=/^cover_(left|right)$/.test(id),peek=id.startsWith('cover_peek'),sign=id.endsWith('left')?-1:1,wave=Math.sin(phase*2*Math.PI),breath=Math.sin(phase*2*Math.PI)*.012;
+ const lean=peek?Math.min(1,Math.max(0,phase*3)):0,peekBlend=lean*lean*(3-2*lean);
  for(const [i,side] of ['l','r'].entries()){
-  const k=i===0?1:-1,step=walk?wave*k:0,lead=sideMove?(k===sign?1:-1):0,lift=sideMove?Math.max(0,wave*lead):0;
-  const spread=crouch?.15:sideMove?.20+.15*lift-.08*Math.max(0,-wave*lead):peek?.16:.12;
-  leg(side,crouch?.72+.23*step:.13+.18*lift,crouch?1.36+.17*step:.26+.36*lift,spread,crouch?.03*step:0);
-  arm(side,crouch?.42+.12*step:peek?.22:.15+.06*lift,crouch?.96-.10*step:peek?.76:.52,peek?.29:.23);
+  const k=i===0?1:-1,step=walk?wave*k:0,lead=sideMove?(k===sign?1:-1):0,lift=sideMove?Math.max(0,wave*lead):walk?Math.max(0,step):0;
+  const spread=crouch?.15:sideMove?.19+.15*lift-.06*Math.max(0,-wave*lead):.12+.045*peekBlend;
+  leg(side,crouch?.75+.20*step:.13+.16*lift,crouch?1.34+.22*lift:.25+.34*lift,spread,crouch?.035*step:0);
+  arm(side,crouch?.40+.11*step:.15+.06*lift+.10*peekBlend,crouch?.94-.10*step:.52+.24*peekBlend,.23+.06*peekBlend);
  }
- rotateWorld('spine_01',crouch?.30:breath,0,peek?.10*sign:sideMove?.035*wave*sign:0);
- rotateWorld('spine_02',crouch?.17:breath,peek?.20*sign:0,peek?.14*sign:0);
- rotateWorld('neck_01',crouch?-.20:0,peek?.45*sign:sideMove?.08*sign:0,peek?-.04*sign:0);
+ rotateWorld('spine_01',crouch?.32:breath,0,peek?.10*sign*peekBlend:sideMove?.035*wave*sign:0);
+ rotateWorld('spine_02',crouch?.16:breath,peek?.20*sign*peekBlend:0,peek?.14*sign*peekBlend:0);
+ rotateWorld('neck_01',crouch?-.20:0,peek?.45*sign*peekBlend:sideMove?.08*sign:0,peek?-.04*sign*peekBlend:0);
  actor.updateMatrixWorld(true);
  const y=Math.min(...['l','r'].map(s=>supportHeight(s)));
  if(Number.isFinite(y))actor.position.y+=groundRef*actor.scale.y-y;
- actor.position.x+=(peek?sign*.085:sideMove?sign*.025*wave:0)*actor.scale.x;
+ actor.position.x+=(peek?sign*.12*peekBlend:sideMove?sign*.025*wave:0)*actor.scale.x;
  actor.updateMatrixWorld(true);
 }
 function bakeCastActions(){
