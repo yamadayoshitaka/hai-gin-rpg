@@ -278,5 +278,20 @@
     "id": "tree-willow",
     "kind": "prop",
     "source": "tree-willow.json"
+  },
+  {
+    "id": "tile-sea",
+    "kind": "terrain",
+    "source": "tile-sea.json"
+  },
+  {
+    "id": "tile-shore",
+    "kind": "terrain",
+    "source": "tile-shore.json"
+  },
+  {
+    "id": "tile-deepsea",
+    "kind": "terrain",
+    "source": "tile-deepsea.json"
   }
 ]
