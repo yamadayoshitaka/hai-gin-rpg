@@ -1,6 +1,6 @@
 import hashlib,subprocess,shutil,zipfile
 from pathlib import Path,PurePosixPath
-import tempfile
+import tempfile,os,urllib.request,urllib.error,json,base64
 out=Path("work/p586/input")
 name="lucia_P535_silver_hair.glb"
 expected="6d4325c9641cfc51c6b24e977985222c9b8fbb129876e0ae1270166730892905"
@@ -46,4 +46,32 @@ for ref in ("HEAD","refs/remotes/origin/main"):
                 for c in chunks: subprocess.run(["git","show",ref+":"+c],stdout=target,check=True)
             if verified(tmp):
                 shutil.copyfile(tmp,dest); print("Verified chunks",ref,chunks); raise SystemExit(0)
-raise SystemExit("Exact P535 original not found in current branch or main; no substitute selected")
+# Git object lookup works independently of branch and upload folder.
+token=os.getenv("GH_TOKEN")
+repo=os.getenv("GITHUB_REPOSITORY")
+def download_blob(sha,path):
+    url=f"https://api.github.com/repos/{repo}/git/blobs/{sha}"
+    req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28"})
+    try:
+        with urllib.request.urlopen(req,timeout=90) as response,path.open("wb") as target:
+            if "json" in response.headers.get("Content-Type",""):
+                doc=json.load(response)
+                target.write(base64.b64decode(doc["content"]))
+            else: shutil.copyfileobj(response,target)
+        return True
+    except (urllib.error.URLError,KeyError,ValueError) as exc:
+        print("Blob unavailable",sha,str(exc),flush=True); return False
+if token and repo:
+    with tempfile.TemporaryDirectory() as td:
+        tmp=Path(td)/name
+        if download_blob("a9965f5f1bc317b62628cfb19ddf984a86639a13",tmp) and verified(tmp):
+            shutil.copyfile(tmp,dest); print("Verified direct Git blob"); raise SystemExit(0)
+        shas=["fa40893a08acb74421cc0351f3956acc136db174","8432640b79049bad212c20c90044a990452a792c","38e0edeff35b4688ac76c747c25fccf82d486e17"]
+        chunks=[Path(td)/str(i) for i in range(3)]
+        if all([download_blob(sha,p) for sha,p in zip(shas,chunks)]):
+            with tmp.open("wb") as target:
+                for p in chunks:
+                    with p.open("rb") as source: shutil.copyfileobj(source,target)
+            if verified(tmp):
+                shutil.copyfile(tmp,dest); print("Verified Git blob chunks"); raise SystemExit(0)
+raise SystemExit("Exact P535 original not found in branches or Git objects; no substitute selected")
