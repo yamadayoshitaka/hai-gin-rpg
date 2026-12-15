@@ -1,0 +1,163 @@
+name: P602 four-part editable Lucia groom and rounded hairline
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p602-hair-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 70ec5718348b3ef07b47afd2759c9792a2e9fb76
+          sparse-checkout: |
+            tools/character-parts/p601_beard_base.py
+            tools/character-parts/p602_round_scalp.py
+            tools/character-parts/p602_pack_groom.py
+            tools/character-parts/p602_test_export.mjs
+            p602-groom.mjs
+            p602-hair-viewer.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: |
+            .github/actions/setup-blender
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download verified P599 master and same skinhead
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 49574544411 -R "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion | grep -Fx success
+          gh run download 49574544411 -R "$GITHUB_REPOSITORY" -n p599-lucia-hair-viewer -D /tmp/p599-preview
+          mkdir -p work/p602/p602-hair
+          mkdir -p work/p516
+          cp /tmp/p599-preview/p599-hair/lucia_skinhead.glb work/p516/P516_head_assy.glb
+          python -m pip install numpy==1.26.4 Pillow==11.3.0
+      - uses: ./blender-support/.github/actions/setup-blender
+      - name: Rebuild scalp sideburn geometry on the exact existing head
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/character-parts/p602_round_scalp.py -- work/p602/p602-hair
+          cp /tmp/p599-preview/p599-hair/lucia_skinhead.glb work/p602/p602-hair/
+      - name: Build UV base and short fibers; retain uncut master
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/character-parts/p602_round_scalp.py tools/character-parts/p602_pack_groom.py tools/character-parts/p601_beard_base.py
+          python tools/character-parts/p601_beard_base.py --master work/p602/p602-hair/lucia_straight_100000_master.npz --out work/p602/p602-hair
+          python tools/character-parts/p602_pack_groom.py --master work/p602/p602-hair/lucia_straight_100000_master.npz --out work/p602/p602-hair
+          mv work/p602/p602-hair/lucia_straight_100000_master.npz work/p602/lucia_p602_uncut_master.npz
+          rm work/p602/p602-hair/lucia_straight_100000.glb work/p602/p602-hair/lucia_straight_preview.glb work/p602/p602-hair/lucia_remaining_hair.glb
+          rm work/p602/lucia_p601_cut_master.npz
+          cp p602-hair-viewer.html work/p602/hair-viewer.html
+          cp p602-groom.mjs work/p602/
+          node --check p602-groom.mjs
+          node --check tools/character-parts/p602_test_export.mjs
+          node --max-old-space-size=4096 tools/character-parts/p602_test_export.mjs work/p602/p602-hair
+          python - <<'PY'
+          import json,hashlib,struct,re
+          from pathlib import Path
+          p=Path("work/p602/p602-hair")
+          m=json.loads((p/"groom.json").read_text())
+          assert m["strand_count"]==100000
+          assert hashlib.sha256((p/"groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          assert (p/"lucia_skinhead.glb").read_bytes()==Path("/tmp/p599-preview/p599-hair/lucia_skinhead.glb").read_bytes()
+          for name in ["lucia_hair_base","lucia_base_short_fibers","lucia_fringe","lucia_antenna","lucia_side","lucia_rear"]:
+              b=(p/(name+".glb")).read_bytes();assert struct.unpack_from("<4sII",b)==(b"glTF",2,len(b))
+              n,t=struct.unpack_from("<I4s",b,12);assert t==b"JSON"
+              g=json.loads(b[20:20+n]);q=g["meshes"][0]["primitives"][0]
+              assert q["mode"]==4
+              if name=="lucia_hair_base":assert "TEXCOORD_0" in q["attributes"] and g["images"]
+          s=Path("work/p602/hair-viewer.html").read_text()
+          Path("/tmp/p602.mjs").write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s)[1])
+          PY
+          node --check /tmp/p602.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p602-lucia-hair-viewer
+          path: |
+            work/p602/hair-viewer.html
+            work/p602/p602-groom.mjs
+            work/p602/p602-hair
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p602-lucia-uncut-master
+          path: work/p602/lucia_p602_uncut_master.npz
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: cut
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p602-lucia-hair-viewer
+          path: /tmp/p602
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P602 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p602");dest=base/"hair-studio"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest)}
+          dest.mkdir(exist_ok=True)
+          m=json.loads((src/"p602-hair/groom.json").read_text());assert m["revision"]=="P602" and m["strand_count"]==100000
+          assert hashlib.sha256((src/"p602-hair/groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          assert json.loads((src/"p602-hair/groom-audit.json").read_text())["independentEdit"]
+          shutil.copyfile(src/"p602-groom.mjs",dest/"p602-groom.mjs")
+          html=(src/"hair-viewer.html").read_text().replace('href="./face-viewer.html"','href="../face-regression-viewer.html"').replace('<a href="./character-parts-viewer.html?mode=hair">髪パーツ</a>','').replace('<a href="./character-parts-viewer.html?mode=assembly">顔＆髪</a>','')
+          (dest/"index.html").write_text(html)
+          shutil.copytree(src/"p602-hair",dest/"p602-hair",dirs_exist_ok=True)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P602 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p602-hair-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p602-hair-${{ github.run_attempt }}
