@@ -8,7 +8,7 @@ const townGroups={
  noble:['formal-lawn','symmetrical-garden','stone-terrace','garden-cross','green-courtyard','tree-court'],
  civic:['chapel-garden','plaza-edge','rest-garden','procession-court','public-green','stone-walk'],
  riverside:['river-green','bank-path','reed-edge','river-rest','gravel-bank','meadow-bank'],
- outskirts:['rough-grass','farm-strip','pasture','woodland-edge','dry-field','garden-plot']
+ outskirts:['rough-grass','farm-strip','pasture','town-woodland-edge','dry-field','garden-plot']
 };
 export const TOWN_VARIANTS=Object.freeze(Object.entries(townGroups).flatMap(([zone,names])=>names.map((id,i)=>Object.freeze({id,zone,base:i%5===4?'soil':'grass',style:i%6,props:i%3===0?'bush-review':i%3===1?'rock-review':null,orientation:(i+names.length)%4,scale:.78+(i%4)*.065}))));
 const fieldGroups={
