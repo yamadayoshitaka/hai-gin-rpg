@@ -178,7 +178,7 @@ jobs:
           except (OSError,ValueError,KeyError,TypeError):ok=False
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('rebuild='+str(not ok).lower()+'\n')
           PY
-      - name: Rebuild all 34 regional GLBs using the Celestia reference family
+      - name: Rebuild all 34 regional GLBs using actual royal castle surfaces and master components
         if: steps.regional.outputs.rebuild == 'true'
         run: |
           set -euo pipefail
