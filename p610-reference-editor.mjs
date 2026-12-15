@@ -43,7 +43,7 @@ export function installReferenceEditor(api){
   const initial=initialFromViews(analysis,d.meta,state.settings,state.global,character);
   // No rear deletion in automatic fitting: a zero/undercut is only an explicit manual choice.
   const minRear=Math.max(.45,Math.min(1.5,initial.settings.rear.length*.78));
-  initial.settings.rear.length=Math.max(minRear,initial.settings.rear.length);initial.settings.rear.cut='natural';initial.settings.rear.arrange='loose';
+  initial.settings.rear.length=Math.max(minRear,initial.settings.rear.length);initial.settings.rear.cut='natural';initial.settings.rear.arrange='loose';initial.settings.rear.visible=true;
   initial.global.nape='natural';
   // Separate frontal lock estimates using local edge height and source tangent.
   const ff=analysis.front,mid=(ff.bounds.x0+ff.bounds.x1)*.5,span=Math.max(1,ff.bounds.x1-ff.bounds.x0);
@@ -59,12 +59,12 @@ export function installReferenceEditor(api){
   // Explicit requested structure for the two current characters.
   // Silhouette alone cannot decide braid topology: keep both side braids
   // and shared rear junction as constraints during the search.
-  const required=['lucia','altea'].includes(character);
+  const required=!manual&&['lucia','altea'].includes(character);
   if(character==='lucia'){initial.settings.fringe.length=Math.min(.43,initial.settings.fringe.length);initial.settings.fringe.cut='shaggy';Object.assign(initial.global,{fringeLeftAngle:-35,fringeRightAngle:35,fringeLeftCurve:.45,fringeRightCurve:.45});}
   if(required){Object.assign(initial.settings.side,{braidSides:true,gather:.76,braidWidth:.045,braidPitch:7,braidStart:.35,braidHeight:.68,tieY:.58,tieX:0,tieZ:-1});initial.settings.side.length=Math.max(.35,initial.settings.side.length);initial.settings.side.arrange='loose'}
   for(const v of VIEWS)refs[v].cal=initial.cal[v];sync();check();
   const pause=()=>new Promise(r=>setTimeout(r,0)),density=1400;
-  let best=clone(required?initial.settings:state.settings),part=required?initial.parting:state.parting,global=clone(initial.global),bestR=evaluate(best,global,part,density),trial=0;
+  let best=clone(initial.settings),part=initial.parting,global=clone(initial.global),bestR=evaluate(best,global,part,density),trial=0;
   const baseline=bestR.result.mean;
   const attempt=async(candidate,pp,gg=global)=>{
    if(!alive())throw Error('生成を中止しました');
@@ -107,7 +107,7 @@ export function installReferenceEditor(api){
   const old=evaluate(state.settings,state.global,state.parting,12000),next=evaluate(best,global,part,12000);
   // A low-resolution search must not overwrite a better full-density
   // candidate. Keep source-derived colors independently of geometry.
-  const accepted=required||state.settings.rear.length<minRear||next.objective>=old.objective,chosen=accepted?best:clone(state.settings);
+  const accepted=required||manual||state.settings.rear.length<minRear||next.objective>=old.objective,chosen=accepted?best:clone(state.settings);
   for(const id of PARTS){chosen[id].color=initial.settings[id].color;chosen[id].tip=initial.settings[id].tip}
   api.apply(chosen,accepted?global:state.global,accepted?part:state.parting);const final=accepted?next:old;report(final);
   const result={character,mean:final.result.mean,views:Object.fromEntries(VIEWS.map(v=>[v,final.result.views[v].iou])),trials:trial,baseline:old.result.mean,accepted,reviewOnly:true,requiredBilateralBraids:required,source:manual?'manual-four-views':(refs.front.sourceKind||'registered'),topologyReviewRequired:true,flowAgreement:final.flow,combinedScore:final.objective};
