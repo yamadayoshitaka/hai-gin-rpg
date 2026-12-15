@@ -25,6 +25,7 @@ jobs:
           set -euo pipefail
           base=assets/face-jobs/lucia/p586-input
           if [ -d "$base" ]; then cp -a "$base/." work/p586/input/; fi
+          ls -lh "$base" | tee work/p586/output/registered_files.txt
           git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
           python tools/face-reconstruction/p586_reference_inventory.py || true
           python tools/face-reconstruction/p586_resolve_input.py 2>&1 | tee work/p586/output/input_resolution.txt
