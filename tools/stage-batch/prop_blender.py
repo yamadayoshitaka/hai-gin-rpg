@@ -105,6 +105,9 @@ elif kind=="concept":
         for j in range(count):
             a=j*math.tau/count;rr=.32 if count>1 else 0;x=rr*math.cos(a);y=rr*math.sin(a)
             if count>1:cube("metal_lamp_arm",(x/2,y/2,h),(.10+abs(x),.10+abs(y),.07))
+            if i==3:cube("metal_wall_lamp_plate",(0,.24,h),(.22,.07,.32))
+            if i==4:cone("metal_lantern_hanger",(x,y,h+.60),.018,.018,.38)
+            if i==9:cube("metal_gate_lamp_bracket",(0,.15,h),(.19,.28,.10))
             if i in (0,1,2,8):
                 cone("wax_candle",(x,y,h+.10),.055,.045,.2);ball("flame_candle",(x,y,h+.25),(.035,.035,.09))
             else:
@@ -131,7 +134,9 @@ elif kind=="concept":
             if i==5:
                 for x in (-.57,.57):cube("wood_well_post",(x,0,.94),(.12,.12,1.8))
                 cube("wood_well_beam",(0,0,1.80),(1.32,.15,.15))
-        elif i==3:table(1.55,.48,.46)
+        elif i==3:
+            cube("stone_bench_seat",(0,0,.44),(1.55,.48,.14))
+            for x in (-.53,.53):cube("stone_bench_leg",(x,0,.20),(.24,.40,.40))
         elif i==4:
             cube("stone_statue_plinth",(0,0,.23),(.62,.62,.46));ball("stone_statue_body",(0,0,1.0),(.22,.17,.55));ball("stone_statue_head",(0,0,1.62),(.14,.14,.18))
         elif i==7:cone("stone_column",(0,0,.8),.26,.20,1.6);cone("stone_column_cap",(0,0,1.64),.34,.31,.13)
@@ -145,7 +150,10 @@ elif kind=="concept":
                 elif i==4:ball("wood_shield",(x,-.22,.95),(.115,.055,.23))
                 elif i==5:cone("glass_bottle",(x,-.10,.55),.075,.05,.27)
                 elif i==6:cone("fabric_roll",(x,-.10,.60),.085,.085,.42)
-                else:cube("wood_goods_box",(x,-.07,.51),(.21,.28,.20))
+                elif i==2:cube("wood_goods_crate",(x,-.07,.52),(.23,.30,.25));cube("wood_crate_brace",(x,-.23,.52),(.06,.03,.28))
+                elif i==7:
+                    cone("wood_goods_basket",(x,-.07,.55),.12,.09,.25);cone("wood_basket_rim",(x,-.07,.68),.13,.13,.045)
+                else:cone("ceramic_goods_jar",(x,-.07,.55),.105,.075,.27)
         else:
             table(1.2,.65,.85 if i==8 else .92)
             if i==8:
