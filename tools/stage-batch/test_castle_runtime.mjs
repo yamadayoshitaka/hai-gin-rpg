@@ -162,3 +162,11 @@ assert.equal(walkSpeed2(false,false,false),5.6);assert.equal(walkSpeed2(false,fa
 const shouldDown=vm.runInNewContext(between('function castleShouldDown','function castleStartDown')+';castleShouldDown');
 assert.ok(shouldDown(50,'high',false));assert.ok(shouldDown(65,null,false));assert.ok(shouldDown(35,'mid',true));assert.ok(!shouldDown(20,'low',false));
 for(const s of ["castleStartDown(u,power>=65?2.8:1.8)","if(castleTickDown(u,dt))continue","u.knockdown||now<(u.stunUntil??0)","coverNarrow?0:coverEdge||coverSide||1","coverNarrow?2.65:2.25","castleEntranceCandidates=gateCandidates","function castleIsGate","const clear=points.some","城門を開く","if(coverNormal)releaseCover();toggleNearbyDoor(a.value)"])assert.ok(viewer.includes(s),s);
+
+const stream=vm.runInNewContext(between('function castleFloorSlot','function castlePortalKey')+';({castleFloorSlot,castleAdjacentFloors,castleExteriorMesh,castleFloorVisibility,castleFarExterior})');
+assert.equal(JSON.stringify(stream.castleAdjacentFloors(2)), '[1,2,3]');
+assert.equal(JSON.stringify(stream.castleAdjacentFloors(0)), '[0,1]');
+assert.equal(stream.castleFloorSlot(5,undefined,2),3);assert.equal(stream.castleFloorSlot(4.7,undefined,3),3);assert.equal(stream.castleFloorSlot(4.2,undefined,3),2);assert.equal(stream.castleFloorSlot(0,undefined,1),2);
+assert.ok(stream.castleFloorVisibility(5,[1,2,3],[],true,5,12));assert.ok(!stream.castleFloorVisibility(5,[1,2,3],[],false,5,12));assert.ok(stream.castleFloorVisibility(1,[2,3,4],[1,2,3],false,5,4));
+assert.ok(stream.castleExteriorMesh('roof_tower_spire'));assert.ok(!stream.castleExteriorMesh('wood_table_top'));assert.ok(stream.castleFarExterior(41,false));assert.ok(stream.castleFarExterior(35,true));assert.ok(!stream.castleFarExterior(29,true));
+for(const s of ["castleWarmUntil=now+1600","castlePortalCells.add","castlePreviousFloors.includes(meta.floor)","castleStreamCull(e.box,feet,stageQuality,e.o)","castleCullPass={wanted:[0,0,0]}","deadline=performance.now()+2.5","castleEnemyWarmAt=now+140","now-u.warmAwayAt>6500","castleFarView&&level!==2","farExterior:castleFarView","refreshAll?castleBatches:addedBatches"])assert.ok(viewer.includes(s),s);
