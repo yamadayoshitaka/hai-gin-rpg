@@ -1,0 +1,101 @@
+name: P602 publish only - metadata guarded retry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p602-publish-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - name: Retrieve verified P602 result without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16902038181" --jq '.expired == false and .workflow_run.id == 49584556678' | grep -Fx true
+          gh run download 49584556678 -R "$GITHUB_REPOSITORY" -n p602-lucia-hair-viewer -D /tmp/p602
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P602 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p602");dest=base/"hair-studio"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest)}
+          dest.mkdir(exist_ok=True)
+          m=json.loads((src/"p602-hair/groom.json").read_text());assert m["revision"]=="P602" and m["strand_count"]==100000
+          assert hashlib.sha256((src/"p602-hair/groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          assert json.loads((src/"p602-hair/groom-audit.json").read_text())["independentEdit"]
+          shutil.copyfile(src/"p602-groom.mjs",dest/"p602-groom.mjs")
+          html=(src/"hair-viewer.html").read_text().replace('href="./face-viewer.html"','href="../face-regression-viewer.html"').replace('<a href="./character-parts-viewer.html?mode=hair">髪パーツ</a>','').replace('<a href="./character-parts-viewer.html?mode=assembly">顔＆髪</a>','')
+          (dest/"index.html").write_text(html)
+          shutil.copytree(src/"p602-hair",dest/"p602-hair",dirs_exist_ok=True)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P602 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p602-retry-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p602-retry-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p602-retry-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p602-retry-${{ github.run_attempt }}
