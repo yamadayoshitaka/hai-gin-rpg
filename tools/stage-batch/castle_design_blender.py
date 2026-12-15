@@ -24,7 +24,7 @@ W,D=s["footprint"];groups={}
 roof_z=s["floors"][-1]["z"];hall_z=next(f["z"] for f in s["floors"] if any(r["id"]=="grand_hall" for r in f["rooms"]))
 for f in s["floors"]:
     z=f["z"];h=f["height"];g=bpy.data.objects.new("floor_"+str(len(groups)),None);bpy.context.collection.objects.link(g);groups[z]=g;g["floor_elevation"]=z;g["floor_label"]={-8:"B2",-4:"B1",0:"1F",5:"2F",10:"3F",14:"4F",18:"5F",22:"6F",27:"Roof"}.get(z,str(z))
-    holes=([[26,30,10,5]] if z>0 else [])+([[22.8,1,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
+    holes=([[26,30,10,5]] if z>0 else [])+([[42.3,33.25,2.4,2.4]] if z>-8 else [])+f.get("voids",[])+[t["rect"] for t in s["stairs"] if t["to"]==z]
     xs=sorted({0,W,*[v for x,y,w,d in holes for v in (x,x+w)]});ys=sorted({0,D,*[v for x,y,w,d in holes for v in (y,y+d)]})
     for a,b in zip(xs,xs[1:]):
         for c,e in zip(ys,ys[1:]):
@@ -780,23 +780,21 @@ for fx,fy,base,gg in [(10,-11,1.55,groups[0]),(38,-11,1.55,groups[0]),(31,32.5,1
         bs.inputs["Metallic"].default_value=.18
         mat.diffuse_color=(.035,.22,.28,1)
     water.data.materials.append(mat)
-# Rope lift visual assembly; platform stops are defined in exported metadata.
-lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(24,2.2,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
+# Enclosed rope lift at the upper-right landing of the castle map.
+LIFT_X,LIFT_Y=43.5,34.45
+lift=bpy.data.objects.new("medieval_lift",None);bpy.context.collection.objects.link(lift);lift.parent=groups[-8];lift.location=(LIFT_X,LIFT_Y,-8);lift["lift_platform"]=True;lift["lift_stops"]=json.dumps([f["z"] for f in s["floors"]])
 cube("wood_lift_platform",(0,0,.1),(2,2,.2),lift)
 for dx in (-.9,.9):
     for dy in (-.9,.9):cube("wood_lift_post",(dx,dy,1.1),(.12,.12,2),lift)
-    beam("metal_lift_rope",(24+dx,2.2,-6),(24+dx,2.2,roof_z+1),.045,groups[0])
-# Guard the lift shaft on three sides, leaving the north approach open.
+    beam("metal_lift_rope",(LIFT_X+dx,LIFT_Y,-6),(LIFT_X+dx,LIFT_Y,roof_z+1),.045,groups[0])
+# Stone shaft enclosure, with a west-facing landing opening.
 for f in s["floors"]:
-    z=f["z"]
-    for xx in (22.8,25.2):
-        cube("metal_lift_shaft_guard",(xx,2.2,z+.55),(.1,2.4,1.1),groups[z])
-    cube("metal_lift_shaft_guard",(24,1,z+.55),(2.4,.1,1.1),groups[z])
-# Landing safety gates, opened only when the platform is present.
-for f in s["floors"]:
-    z=f["z"];gg=groups[z]
-    gate=cube("metal_lift_safety_gate",(24,3.4,z+.65),(2.4,.12,1.3),gg)
-    gate["lift_safety_gate"]=True;gate["lift_stop"]=z
+    z=f["z"];gg=groups[z];h=f["height"] if z!=roof_z else 2.5
+    for yy in (LIFT_Y-1.28,LIFT_Y+1.28):
+        cube("stone_lift_shaft_wall",(LIFT_X,yy,z+h/2),(2.56,.16,h),gg)
+    cube("stone_lift_shaft_wall",(LIFT_X+1.28,LIFT_Y,z+h/2),(.16,2.56,h),gg)
+    gate=cube("metal_lift_safety_gate",(LIFT_X-1.2,LIFT_Y,z+.65),(.12,2.4,1.3),gg)
+    gate["lift_safety_gate"]=True;gate["lift_stop"]=z;gate["lift_gate_axis"]="x"
 # Recessed gallery decoration on solid perimeter wall spans, clear of doorways.
 for f in s["floors"]:
     z=f["z"]
