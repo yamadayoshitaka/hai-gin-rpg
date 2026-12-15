@@ -18,14 +18,22 @@ jobs:
           python-version: '3.11'
       - run: pip install numpy pillow
       - name: Load fixed P535 input
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p work/p586/input work/p586/output
           set -euo pipefail
           base=assets/face-jobs/lucia/p586-input
           if [ -d "$base" ]; then cp -a "$base/." work/p586/input/; fi
           git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+          python tools/face-reconstruction/p586_reference_inventory.py || true
           python tools/face-reconstruction/p586_resolve_input.py 2>&1 | tee work/p586/output/input_resolution.txt
       - uses: ./.github/actions/setup-blender
+      - name: Restore verified baseline checkpoint
+        uses: actions/cache@v4
+        with:
+          path: work/p586/cache
+          key: p586-baseline-6d4325c9641cfc51-${{ runner.os }}-${{ hashFiles('tools/face-reconstruction/p586_baseline.py', 'tools/face-reconstruction/p586_checkpoint.py', '.github/actions/setup-blender/**') }}
       - name: Baseline and ten-view render
         shell: bash
         run: |
@@ -34,7 +42,17 @@ jobs:
           src=work/p586/input/lucia_P535_silver_hair.glb
           test -s "$src"
           cp "$src" work/p586/output/P535_original.glb
-          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_baseline.py -- "$src" work/p586/output
+          mkdir -p work/p586/cache
+          export PYTHONPATH="$PWD/tools/face-reconstruction"
+          if python -c 'from p586_checkpoint import reusable; import sys; sys.exit(not reusable("work/p586/cache/baseline.json",["work/p586/input/lucia_P535_silver_hair.glb","tools/face-reconstruction/p586_baseline.py"],["work/p586/cache/p586_baseline.blend","work/p586/cache/p586_baseline_audit.json"]))'; then
+            echo "Verified baseline checkpoint reused"
+          else
+            "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_baseline.py -- "$src" work/p586/cache
+            python -c 'from p586_checkpoint import checkpoint; checkpoint("work/p586/cache/baseline.json",["work/p586/input/lucia_P535_silver_hair.glb","tools/face-reconstruction/p586_baseline.py"],["work/p586/cache/p586_baseline.blend","work/p586/cache/p586_baseline_audit.json"])'
+          fi
+          cp work/p586/cache/p586_baseline* work/p586/output/
+          python tools/face-reconstruction/p586_numeric.py "$src" "$src" work/p586/output/baseline_numeric_audit.json
+          python tools/face-reconstruction/p586_reference_inventory.py
           if [ ! -s work/p586/input/calibration.json ] || [ ! -d work/p586/input/reference ]; then
             echo "P535 baseline recovered; reference masks or calibration missing; regression not executed" | tee work/p586/output/input_error.txt
             exit 1
@@ -75,12 +93,15 @@ jobs:
           fi
           done
           python "$p/p586_checkpoint.py" "$w/output/P535_original.glb" "$w/output/P586_best.glb" "$w/output/rig_audit.json"
+          python "$p/p586_numeric.py" "$w/output/P535_original.glb" "$w/output/P586_best.glb" "$w/output/numeric_audit.json"
+          mkdir -p "$w/output/best_diff"
+          cp "$best_diff/"* "$w/output/best_diff/"
       - name: Build review JPG
         run: |
           python - <<'PY'
           from PIL import Image, ImageOps, ImageDraw
           from pathlib import Path
-          files=sorted(Path('work/p586/output/diff').glob('*_diff.png'))
+          files=sorted(Path('work/p586/output/best_diff').glob('*_diff.png'))
           assert len(files)==10
           sheet=Image.new('RGB',(2560,1100),'white')
           draw=ImageDraw.Draw(sheet)
