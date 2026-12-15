@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-const paths=['stage-output/review-catalog.json'];
+const paths=['stage-output/object-master.json'];
 const variants=['oak','pine','birch','cedar','willow'];
 const normalize=s=>String(s??'').toLowerCase().replaceAll('_','-');
 export function chooseTreeEntry(rows,type){
@@ -19,7 +19,7 @@ export function createDetailedTrees(scene){
  registered=variants.filter(t=>chooseTreeEntry(rows,t)).length;
  for(const type of variants){
  const entry=chooseTreeEntry(rows,type);if(!entry)continue;
- try{const root=(await loader.loadAsync(new URL(entry.url||entry.glb,entry.base).href)).scene;root.updateMatrixWorld(true);
+ try{const root=(await loader.loadAsync(new URL(entry.url||entry.glb,entry.base).href)).scene;root.updateMatrixWorld(true);root.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material||[]))for(const k of ['map','normalMap','roughnessMap','aoMap'])if(m[k]){m[k].anisotropy=Math.max(m[k].anisotropy||1,4);m[k].needsUpdate=true;}});
  const bounds=new T.Box3().setFromObject(root),h=bounds.max.y-bounds.min.y;if(!Number.isFinite(h)||h<=0)continue;
  const center=bounds.getCenter(new T.Vector3()),groups=new Map();
  root.traverse(o=>{if(!o.isMesh||!o.geometry||Array.isArray(o.material))return;const key=(o.name+' '+o.material?.name).toLowerCase(),leaf=/leaf|crown|foliage|needle/.test(key);
