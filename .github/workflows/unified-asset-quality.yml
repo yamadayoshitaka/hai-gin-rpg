@@ -224,7 +224,7 @@ jobs:
           assert paths
           Path('quality-out/objects/source.json').write_text(json.dumps({'run':os.environ.get('OBJECT_SOURCE_RUN'),'source_commit':os.environ.get('GITHUB_SHA'),'glbs':len(paths),'coverage':'retained authored, runtime and town candidate files; missing source artifacts must not be interpreted as complete coverage'},indent=2))
           PY
-          /tmp/quality-env/bin/python tools/quality-batch/texture_candidates.py "$OBJECT_ROOT" quality-out/objects --budget 7800
+          /tmp/quality-env/bin/python tools/quality-batch/texture_candidates.py "$OBJECT_ROOT" quality-out/objects --budget 7800 --runtime-policy
       - uses: actions/upload-artifact@v4
         if: always()
         with:
