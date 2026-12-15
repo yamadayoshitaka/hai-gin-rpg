@@ -26,6 +26,8 @@ jobs:
             tools/stage-batch/extract_master_assemblies.py
             tools/stage-batch/merge_object_master_backends.py
             tools/stage-batch/retire_castle_entry.py
+            tools/stage-batch/repair_legacy_pbr.py
+            assets/stage-source/object-lifecycle-policy.json
       - uses: actions/checkout@v4
         with:
           ref: 1300a2443dbf3c0f5201fb581bf27fc74c926597
@@ -62,12 +64,19 @@ jobs:
           mkdir -p /tmp/restore candidate
           gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/restore
           tar -xf /tmp/restore/artifact.tar -C candidate
+      - name: Repair five legacy castle materials in the isolated candidate
+        run: |
+          python -m venv /tmp/master-venv
+          /tmp/master-venv/bin/pip install numpy pillow
+          /tmp/master-venv/bin/python tools/stage-batch/repair_legacy_pbr.py candidate/stage-output
       - name: Extract and audit master backends
         run: |
           cp stage-asset-viewer.html candidate/stage-asset-viewer.html
           cp world-candidate/silver-reign-field.html candidate/silver-reign-field.html
           python tools/stage-batch/publish_object_master.py candidate
           python tools/stage-batch/merge_object_master_backends.py candidate /tmp/runtime-definitions.json
+          cp assets/stage-source/object-lifecycle-policy.json candidate/stage-output/object-master/lifecycle-policy.json
+          cp candidate/stage-output/legacy-pbr-repair-audit.json candidate/stage-output/object-master/legacy-pbr-repair-audit.json
           python tools/stage-batch/retire_castle_entry.py candidate
           python - <<'PY'
           import json
@@ -91,3 +100,36 @@ jobs:
             candidate/stage-asset-viewer.html
             candidate/silver-reign-field.html
           if-no-files-found: error
+
+  runtime-glb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            src/
+            tools/stage-batch/export_runtime_master.cjs
+            tools/stage-batch/runtime-master-export.html
+            tools/stage-batch/register_models.py
+      - name: Install pinned export runtime
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts three@0.160.1 playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Export every main runtime object as GLB
+        run: |
+          python -m http.server 8765 > /tmp/master-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/package.json >/dev/null && break; sleep 1; done
+          node tools/stage-batch/export_runtime_master.cjs runtime-master
+          python tools/stage-batch/register_models.py runtime-master
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: main-runtime-glb-candidate
+          path: runtime-master/
+          if-no-files-found: warn
+          compression-level: 0
