@@ -1,0 +1,145 @@
+name: P601 Lucia sideburns and Garan-style short scalp fibers
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p601-hair-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0d253b6e9eedec0f335ead2208af2e1f2d5e5739
+          sparse-checkout: |
+            tools/character-parts/p601_beard_base.py
+            tools/character-parts/p601_scalp_master.py
+            .github/actions/setup-blender
+            p601-hair-viewer.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download verified P599 master and same skinhead
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 49574544411 -R "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion | grep -Fx success
+          gh run download 49574544411 -R "$GITHUB_REPOSITORY" -n p599-lucia-100000-master -D /tmp/p599-master
+          gh run download 49574544411 -R "$GITHUB_REPOSITORY" -n p599-lucia-hair-viewer -D /tmp/p599-preview
+          mkdir -p work/p601/p601-hair
+          mkdir -p work/p516
+          cp /tmp/p599-preview/p599-hair/lucia_skinhead.glb work/p516/P516_head_assy.glb
+          python -m pip install numpy==1.26.4 Pillow==11.3.0
+      - uses: ./.github/actions/setup-blender
+      - name: Rebuild scalp sideburn geometry on the exact existing head
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/character-parts/p601_scalp_master.py -- work/p601/p601-hair
+          cp /tmp/p599-preview/p599-hair/lucia_skinhead.glb work/p601/p601-hair/
+      - name: UV base and non-destructive fringe cut
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/character-parts/p601_blunt_fringe.py
+          python tools/character-parts/p601_blunt_fringe.py --master work/p601/p601-hair/lucia_straight_100000_master.npz --out work/p601/p601-hair
+          cp p601-hair-viewer.html work/p601/hair-viewer.html
+          python - <<'PY'
+          import json,struct,re
+          from pathlib import Path
+          p=Path("work/p601/p601-hair")
+          m=json.loads((p/"manifest.json").read_text())
+          assert m["strand_count"]==100000 and m["fringe_strands"]>3000 and m["base_short_fibers"]==24000
+          assert (p/"lucia_skinhead.glb").read_bytes()==Path("/tmp/p599-preview/p599-hair/lucia_skinhead.glb").read_bytes()
+          for name in ["lucia_hair_base","lucia_straight_preview","lucia_straight_100000","lucia_fringe","lucia_remaining_hair","lucia_base_short_fibers"]:
+              b=(p/(name+".glb")).read_bytes();assert struct.unpack_from("<4sII",b)==(b"glTF",2,len(b))
+              n,t=struct.unpack_from("<I4s",b,12);assert t==b"JSON"
+              g=json.loads(b[20:20+n]);q=g["meshes"][0]["primitives"][0]
+              if name=="lucia_hair_base":assert "TEXCOORD_0" in q["attributes"] and g["images"]
+              if name in ["lucia_straight_preview","lucia_fringe"]:assert q["mode"]==4
+          s=Path("work/p601/hair-viewer.html").read_text()
+          Path("/tmp/p601.mjs").write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s)[1])
+          PY
+          node --check /tmp/p601.mjs
+          mv work/p601/p601-hair/lucia_straight_100000_master.npz work/p601/lucia_p601_uncut_master.npz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p601-lucia-hair-viewer
+          path: |
+            work/p601/hair-viewer.html
+            work/p601/p601-hair
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p601-lucia-cut-master
+          path: |
+            work/p601/lucia_p601_cut_master.npz
+            work/p601/lucia_p601_uncut_master.npz
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: cut
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p601-lucia-hair-viewer
+          path: /tmp/p601
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P601 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p601");dest=base/"hair-studio"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest)}
+          dest.mkdir(exist_ok=True)
+          m=json.loads((src/"p601-hair/manifest.json").read_text());assert m["revision"]=="P601"
+          html=(src/"hair-viewer.html").read_text().replace('href="./face-viewer.html"','href="../face-regression-viewer.html"').replace('<a href="./character-parts-viewer.html?mode=hair">髪パーツ</a>','').replace('<a href="./character-parts-viewer.html?mode=assembly">顔＆髪</a>','')
+          (dest/"index.html").write_text(html)
+          shutil.copytree(src/"p601-hair",dest/"p601-hair",dirs_exist_ok=True)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P601 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p601-hair-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p601-hair-${{ github.run_attempt }}
