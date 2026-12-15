@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '2eef4ff49d2abe84b901a92a135d1f7c4c193323'
+  WORLD_SOURCE: '1634ae3255299d80fdd6784bbd8fee4cd71d5614'
   CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
   NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
@@ -39,13 +39,14 @@ jobs:
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
             qa/world-damage.test.mjs
+            qa/world-area-music.test.mjs
             qa/world-collision.test.mjs
             tools/world-preview/split_castle.py
             tools/world-preview/prop_blender.py
       - name: Verify world source and tests
         run: |
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
-          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
@@ -216,6 +217,16 @@ jobs:
                       found.append({"id":ident,"url":url,"catalog":name,"present":asset.is_file(),"bytes":asset.stat().st_size if asset.is_file() else None})
           (root/"world-preview/nature-source.json").write_text(json.dumps(found,ensure_ascii=False,indent=2))
           print(json.dumps(found,ensure_ascii=False))
+          PY
+      - name: Verify all world music assets exist in publication
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for rel in ("assets/audio/battle/coast.ogg","stage-output/audio/alla-hornpipe.opus","assets/audio/battle/forest.ogg","assets/audio/battle/siege.ogg","assets/audio/battle/battle.ogg"):
+              p=Path("pages-dist")/rel
+              assert p.is_file() and p.stat().st_size>100, str(p)
+              with p.open("rb") as f: assert f.read(4)==b"OggS", str(p)
+              print("Verified audio:",rel,p.stat().st_size)
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
