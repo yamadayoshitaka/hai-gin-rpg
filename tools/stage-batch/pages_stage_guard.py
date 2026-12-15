@@ -4,13 +4,13 @@ import struct
 import sys
 from pathlib import Path
 
-def check(root):
+def check(root, require_castle=True):
     root=Path(root).resolve()
     catalog=json.loads((root/"review-catalog.json").read_text())
     models=catalog["models"]
     if not isinstance(models,list) or not models:
         raise ValueError("Empty stage catalog")
-    if not any("castle-grand-hall-v1" in str(m.get("id",m.get("url",""))) for m in models):
+    if require_castle and not any("castle-grand-hall-v1" in str(m.get("id",m.get("url",""))) for m in models):
         raise ValueError("Castle missing from catalog")
     checked=set()
     for model in models:
@@ -28,7 +28,7 @@ def check(root):
 
 if __name__=="__main__":
     try:
-        count=check(sys.argv[1])
+        count=check(sys.argv[1], require_castle='--allow-non-castle' not in sys.argv[2:])
         print(f"Stage catalog valid: {count} unique GLBs")
     except (OSError,ValueError,KeyError,TypeError,struct.error) as exc:
         print(f"Stage catalog incomplete: {exc}",file=sys.stderr)
