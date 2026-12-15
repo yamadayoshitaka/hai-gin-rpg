@@ -1,0 +1,148 @@
+name: P604 four-view reference hairstyle editor
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p604-reference-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b9a3b0fa68fc962518fbc92d7aa63d1038e6d050
+          sparse-checkout: |
+            p604-groom.mjs
+            p604-reference.mjs
+            p604-reference-editor.mjs
+            p604-hair-viewer.html
+            tools/character-parts/p604_reference_test.mjs
+          sparse-checkout-cone-mode: false
+      - name: Retrieve exact P603 root master and head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16903021465" --jq '.expired == false and .workflow_run.id == 49588432675' | grep -Fx true
+          gh run download 49588432675 -R "$GITHUB_REPOSITORY" -n p603-lucia-hair-viewer -D /tmp/p603
+          mkdir -p work/p604
+          cp -a /tmp/p603/p603-hair work/p604/p603-hair
+          cp p604-hair-viewer.html work/p604/hair-viewer.html
+          cp p604-groom.mjs p604-reference.mjs p604-reference-editor.mjs work/p604/
+      - name: Validate reference matching and guide geometry
+        run: |
+          set -euo pipefail
+          node --check p604-groom.mjs
+          node --check p604-reference.mjs
+          node --check p604-reference-editor.mjs
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path("p604-hair-viewer.html").read_text()
+          Path("/tmp/p604.mjs").write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s)[1])
+          PY
+          node --check /tmp/p604.mjs
+          node tools/character-parts/p604_reference_test.mjs work/p604/p603-hair
+          echo PASS > work/p604/p604-test.ok
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p604-lucia-hair-viewer
+          path: work/p604
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p604-lucia-hair-viewer
+          path: /tmp/p604
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P604 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p604");dest=base/"hair-studio"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest)}
+          dest.mkdir(exist_ok=True)
+          # P604 uses the exact published P603 model data; only editor code changes.
+          assets=dest/"p603-hair"
+          if not assets.exists():shutil.copytree(src/"p603-hair",assets)
+          m=json.loads((assets/"groom.json").read_text());assert m["revision"]=="P602" and m["strand_count"]==100000
+          assert hashlib.sha256((assets/"groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          assert json.loads((assets/"groom-audit.json").read_text())["zeroRemovesGeometry"]
+          assert (src/"p604-test.ok").read_text().strip()=="PASS"
+          for name in ("p604-groom.mjs","p604-reference.mjs","p604-reference-editor.mjs"):shutil.copyfile(src/name,dest/name)
+          (dest/"index.html").write_text((src/"hair-viewer.html").read_text())
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P604 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p604-retry-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p604-retry-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p604-retry-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p604-retry-${{ github.run_attempt }}
