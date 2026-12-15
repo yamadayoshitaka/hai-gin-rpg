@@ -21,7 +21,7 @@ jobs:
             tools/stage-batch/merge_object_master_backends.py
       - uses: actions/checkout@v4
         with:
-          ref: '614a41117ff75b3e5f720b363cd0f63216fa3899'
+          ref: 'a8eaba397334f34ec5c9b3c7f0bd415d0de4677a'
           path: world-source
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          id=49603407648
+          id=49605721429
           artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
           test -n "$artifact"
           mkdir -p /tmp/regional-restore pages-dist
@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v blender >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y blender; fi
-          blender -b -P tools/stage-batch/build_regional_candidates.py -- regional-layout.json pages-dist regional-output
+          blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-layout.json pages-dist regional-output
           python - <<'PY'
           import json
           from pathlib import Path
