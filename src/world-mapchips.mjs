@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CHUNK,elevation,waterSample,riverProfile,coastDistance} from './world-heightfield.mjs';
+import {fieldSurface,fieldTint} from './world-landscape-variants.mjs';
 const terrainIds=['grass','soil','straight','corner','cross','junction','slope','hill','river','riverbank','cliff','sea','shore','deepsea','mountain','valley'].map(n=>'tile-'+n);
 const propIds=['rock-review','bush-review'];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -34,7 +35,7 @@ export async function createMapChipLibrary(report=()=>{}){
  return {id,parts,grass,water,box:groundBox,size};})();templates.set(id,promise);try{return await promise;}catch(e){templates.delete(id);throw e;}}
  const core=['tile-grass','tile-soil','tile-straight','tile-slope','tile-hill','tile-mountain','tile-valley','tile-cliff','tile-river','tile-riverbank','tile-shore','tile-sea','tile-deepsea','rock-review','bush-review'];
  const loaded=new Map();let done=0;await Promise.all([0,1].map(async n=>{for(let i=n;i<core.length;i+=2){const id=core[i];const t=await get(id);loaded.set(id,t);report('城マップチップ '+(++done)+'/'+core.length+' '+id);}}));
- const fallback=loaded.get('tile-grass').parts[0].mat;
+ const fallback=loaded.get('tile-grass').parts[0].mat;const terrainMaterials=new Map();
  // Source GLB geometry and material are used directly. The only deformation
  // is fitting tile boundaries to the world elevation and castle footprint.
  // Resample the registered terrain materials onto a continuous world-space lattice.
@@ -44,17 +45,17 @@ export async function createMapChipLibrary(report=()=>{}){
  const axis=(start,edges)=>[...new Set([...Array.from({length:CHUNK/step+1},(_,i)=>start+i*step),...edges.filter(v=>v>start&&v<start+CHUNK)])].sort((a,b)=>a-b);
  const xs=axis(sx,rects.flatMap(r=>r.slice(0,2))),zs=axis(sz,rects.flatMap(r=>r.slice(2,4))),batches=new Map(),materials=new Map();
  const inRect=(x,z,r)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
- function material(id){const src=loaded.get(id),road=/^tile-(straight|corner|cross|junction)$/.test(id),p=(road?src?.parts.find(q=>/gravel|road/i.test(q.mat.name)):null)??src?.parts[0]??loaded.get('tile-soil').parts[0];return p.mat;}
+ function material(id){const src=loaded.get(id),road=/^tile-(straight|corner|cross|junction)$/.test(id),p=(road?src?.parts.find(q=>/gravel|road/i.test(q.mat.name)):null)??src?.parts[0]??loaded.get('tile-soil').parts[0];if(!terrainMaterials.has(p.mat)){const m=p.mat.clone();m.vertexColors=true;terrainMaterials.set(p.mat,m);}return terrainMaterials.get(p.mat);}
  const heights=new Map();function sample(x,z){const k=x+","+z;if(!heights.has(k))heights.set(k,height(x,z));return heights.get(k);}function point(x,z){const y=sample(x,z),dx=(sample(x+4,z)-sample(x-4,z))*.125,dz=(sample(x,z+4)-sample(x,z-4))*.125,n=Math.hypot(dx,1,dz);return [x,y,z,-dx/n,1/n,-dz/n,x/2,z/2];}
  const vertices=zs.map(z=>xs.map(x=>point(x,z)));
  for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){
  const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;if(rects.some(r=>inRect(x,z,r)))continue;
- const ix=Math.floor(x/16),iz=Math.floor(z/16),idKey=ix+','+iz;let mat=materials.get(idKey);if(!mat){mat=material(selectMapChip(layout,ix*16+8,iz*16+8));materials.set(idKey,mat);}
- const key=far?mat.uuid:mat.uuid+'|'+Math.floor(x/64)+','+Math.floor(z/64);if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],idx:[],verts:new Map()});
- const b=batches.get(key);function index(ii,jj){const k=jj*xs.length+ii;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));b.verts.set(k,v);return v;}
+ const ix=Math.floor(x/16),iz=Math.floor(z/16),idKey=ix+','+iz;let entry=materials.get(idKey);if(!entry){const px=ix*16+8,pz=iz*16+8,base=selectMapChip(layout,px,pz),id=fieldSurface(layout,px,pz,elevation(layout,px,pz),base);entry={id,mat:material(id)};materials.set(idKey,entry);}const {id,mat}=entry;
+ const key=far?mat.uuid:mat.uuid+'|'+Math.floor(x/64)+','+Math.floor(z/64);if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],col:[],idx:[],verts:new Map()});
+ const b=batches.get(key);function index(ii,jj){const k=(jj*xs.length+ii)+'|'+id;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));b.col.push(...fieldTint(layout,p[0],p[2],p[1],id));b.verts.set(k,v);return v;}
  const a=index(i,j),d=index(i,j+1),e=index(i+1,j),f=index(i+1,j+1);b.idx.push(a,d,e,e,d,f);
  }
- return [...batches.values()].map(b=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g.setIndex(b.idx);g.computeBoundingSphere();const m=new T.Mesh(g,b.mat);return m;});
+ return [...batches.values()].map(b=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g.setAttribute('color',new T.Float32BufferAttribute(b.col,3));g.setIndex(b.idx);g.computeBoundingSphere();const m=new T.Mesh(g,b.mat);return m;});
  }
  function prop(id,placements){const src=loaded.get(id),out=[],dummy=new T.Object3D();if(!src||!placements.length)return out;const center=src.box.getCenter(new T.Vector3());for(const part of src.parts){const g=part.geo.clone();g.translate(-center.x,-src.box.min.y,-center.z);const mesh=new T.InstancedMesh(g,part.mat,placements.length);placements.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,p.yaw,0);dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});mesh.computeBoundingSphere();out.push(mesh);}return out;}
  function grassPatches(placements,season='summer'){const src=loaded.get('tile-grass'),out=[],dummy=new T.Object3D();if(!src?.grass.length||!placements.length)return out;const center=src.box.getCenter(new T.Vector3());for(const part of src.grass){const g=part.geo.clone();g.morphAttributes={};g.translate(-center.x,-src.box.min.y,-center.z);const mesh=new T.InstancedMesh(g,part.mat,placements.length);placements.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,p.yaw,0);dummy.scale.set(1,season==='winter'?.3:season==='spring'?.85:1,1);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);const c=new T.Color().setScalar(.83+.17*(.5+.5*Math.sin(p.x*2.19+p.z*1.47)));mesh.setColorAt(i,c);});mesh.computeBoundingSphere();out.push(mesh);}return out;}
