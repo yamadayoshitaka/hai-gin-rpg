@@ -1,4 +1,5 @@
-import bpy,sys,json,math
+import bpy,sys,json,math,random
+from mathutils import Vector
 from pathlib import Path
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 s=json.loads(src.read_text());kind=s["kind"]
@@ -17,15 +18,35 @@ elif kind=="barrel":
     cone("wood_barrel",(0,0,.5),.42,.42,1)
     for z in (.15,.85):cone("metal_band",(0,0,z),.44,.44,.08)
 elif kind=="tree":
-    cone("wood_stump",(0,0,.18),.24,.21,.36)
-    cone("wood_trunk",(0,0,1.68),.21,.09,2.64)
+    rng=random.Random(int(s.get("seed",17))); variant=s.get("variant","oak")
+    h={"oak":5.8,"pine":8.5,"birch":7.0,"cedar":9.0,"willow":5.2}.get(variant,5.8)
+    def branch(name,a,b,r):
+        a,b=Vector(a),Vector(b);v=b-a
+        bpy.ops.mesh.primitive_cone_add(vertices=12,radius1=r,radius2=r*.35,depth=v.length,location=(a+b)/2)
+        o=bpy.context.object;o.name=name;o.rotation_euler=v.to_track_quat('Z','Y').to_euler()
+    cone("wood_stump",(0,0,.18),.28,.23,.36)
     for i in range(7):
-        a=i*2.39996;ball("leaf_cluster",(math.cos(a)*.65,math.sin(a)*.65,2.6+i*.13),(1,1,.8))
+        z0=.36+(h-.36)*i/7;z1=.36+(h-.36)*(i+1)/7
+        branch("wood_trunk",(0,0,z0),(0,0,z1),.24*(1-i/8))
+    for i in range(18):
+        a=i*2.39996;z=h*(.35+.58*i/18)
+        reach=(1.8 if variant in ("oak","willow") else 1.15)*(1-i/22)*rng.uniform(.8,1.2)
+        tip=(math.cos(a)*reach,math.sin(a)*reach,z+(.2 if variant=="willow" else .65))
+        branch("wood_trunk_branch",(0,0,z),tip,.075*(1-i/25))
+        for j in range(5):
+            p=tuple(t+rng.uniform(-.35,.35) for t in tip);size=rng.uniform(.32,.62)
+            ball("leaf_cluster",p,(size,size,size*(.65 if variant in ("pine","cedar") else 1)))
 elif kind=="rock":
-    ball("stone_rock",(0,0,.45),(.9,.65,.65))
+    rng=random.Random(int(s.get("seed",31)))
+    for i in range(int(s.get("pieces",3))):
+        ball("stone_rock",(i*.32,0,.38),(.7*rng.uniform(.7,1.3),.65,.5))
+        o=bpy.context.object
+        for v in o.data.vertices:v.co*=rng.uniform(.78,1.18)
 elif kind=="bush":
-    for i in range(5):
-        a=i*2.39996;ball("leaf_bush",(math.cos(a)*.35,math.sin(a)*.35,.45),(.5,.5,.5))
+    rng=random.Random(int(s.get("seed",41)))
+    for i in range(22):
+        a=i*2.39996;r=rng.uniform(.1,.65);size=rng.uniform(.18,.36)
+        ball("leaf_bush",(math.cos(a)*r,math.sin(a)*r,.2+rng.random()*.45),(size,size,size*.85))
 else:raise ValueError(kind)
 # Preview destruction as a named animation, retaining a stationary stump.
 from mathutils import Matrix
