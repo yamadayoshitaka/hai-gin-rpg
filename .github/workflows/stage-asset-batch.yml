@@ -35,7 +35,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: stage-asset-batch-v2
+          ref: ${{ github.sha }}
+      - name: Verify castle source branch and exact commit
+        run: |
+          test "$GITHUB_REF_NAME" = stage-asset-batch-v2
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -235,6 +239,7 @@ jobs:
         run: |
           mkdir -p stage-preview/stage-output
           cp stage-asset-viewer.html stage-preview/
+          printf '%s\n' "$GITHUB_SHA" > stage-preview/stage-output/source-commit.txt
           python - <<'PY'
           import json, shutil
           from pathlib import Path
@@ -275,6 +280,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Verify dedicated castle branch
+        run: test "$GITHUB_REF_NAME" = stage-asset-batch-v2
       - uses: actions/download-artifact@v4
         if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
         with:
@@ -286,6 +293,7 @@ jobs:
         run: |
           set -euo pipefail
           # Use latest successful deployment across all workflows, not just game builds.
+          if [ -d /tmp/stage-preview ]; then test "$(cat /tmp/stage-preview/stage-output/source-commit.txt)" = "$GITHUB_SHA"; fi
           trap 'echo "::error::Pages restore failed at line $LINENO: $BASH_COMMAND"' ERR
           restored=false
           for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
@@ -378,6 +386,17 @@ jobs:
           Path('/tmp/stage-viewer-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
           PY
           node --check /tmp/stage-viewer-check.mjs
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('pages-dist/stage-action-export.html').read_text()
+          scripts=re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.S)
+          Path('/tmp/stage-action-check.mjs').write_text('\n'.join(x for x in scripts if x.strip() and not x.strip().startswith('{')))
+          PY
+          node --check /tmp/stage-action-check.mjs
+          grep -Fq 'castle-player-motion-v2' pages-dist/stage-asset-viewer.html
+          grep -Fq 'function stealthOccluders' pages-dist/stage-asset-viewer.html
+          grep -Fq 'function stageStealthPose' pages-dist/stage-action-export.html
           test -s pages-dist/stage-output/review-catalog.json || { echo "::error::No stage catalog recovered from retained stage-portable-preview artifacts; run build_review to regenerate"; exit 1; }
           python - <<'PY'
           import json
