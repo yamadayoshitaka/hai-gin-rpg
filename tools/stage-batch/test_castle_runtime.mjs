@@ -20,4 +20,11 @@ const direct=route({x:0,z:0},{x:3,z:0},()=>true);assert.equal(direct.length,3);
 assert.ok(route({x:0,z:0},{x:100,z:0},()=>true,5).length<=5);
 for(const s of ['cover_idle','cover_left','cover_right','cover_peek_left','cover_peek_right','crouch_idle','crouch_walk']){assert.ok(viewer.includes(s));assert.ok(studio.includes(s));}
 for(const s of ['floorHoles','wallHoles','carveCastleFloor','carveCastleWall','stageStealthAudit','guardPathBudget=1','castle-player-motion-v2','stealthOccluders','playerActuallyMoving','peekHeld=false'])assert.ok(viewer.includes(s),s);
-console.log('Castle runtime: slab area, bounded obstacle paths and integration contracts passed.');
+const pairs=vm.runInNewContext(between('function castleDebrisPairs','let lastDebrisSound')+';castleDebrisPairs');
+const rate=vm.runInNewContext(between('function castleMotionRate','function castleFoot')+';castleMotionRate');
+const points=[{x:-.01,y:0,z:0},{x:.08,y:0,z:0},{x:9,y:0,z:0},{x:9,y:.1,z:0}];
+assert.equal(JSON.stringify(pairs(points)),JSON.stringify([[0,1],[2,3]]));
+assert.equal(pairs([]).length,0);
+assert.equal(rate(0,1,1),.45);assert.equal(rate(1,1,1),1);assert.equal(rate(10,1,1),1.65);
+for(const s of ['stageQualityControl','originalStageLayers','castleSuspicionMeter','playerGroundSpeed','d.navRevision!==castleNavRevision','debrisFloorAt'])assert.ok(viewer.includes(s),s);
+console.log('Castle runtime: slab area, bounded obstacle paths, debris pairs, locomotion rate and integration contracts passed.');
