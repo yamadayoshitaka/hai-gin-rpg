@@ -55,6 +55,18 @@ jobs:
           sparse-checkout: |
             tools/stage-batch/retire_castle_entry.py
             tools/stage-batch/publish_object_master.py
+            assets/stage-source/object-master-release-status.json
+      - name: Require full object master acceptance before release
+        if: inputs.release == true
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("publication-policy/assets/stage-source/object-master-release-status.json")
+          data=json.loads(p.read_text())
+          assert data["release_ready"] is True, "Object master release remains frozen"
+          assert data["required"] and all(x["status"]=="accepted" and x.get("evidence_ref") for x in data["required"]), "Missing acceptance evidence"
+          PY
       - name: Test castle entry retirement policy
         run: python publication-policy/tools/stage-batch/retire_castle_entry.py --test
       - name: Verify world source and tests
