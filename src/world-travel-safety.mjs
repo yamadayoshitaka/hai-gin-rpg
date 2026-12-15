@@ -26,3 +26,9 @@ export function repairSupport(rects,excluded,x,z,y){
  if(!Number.isFinite(y)||y<-.38||excluded.some(r=>containsXZ(r,x,z)))return null;
  return rects.some(r=>containsXZ(r,x,z))?-.13:null;
 }
+
+// Clear the exposed seam beside descending stairs as well as the tread footprint.
+// Keep the same exclusion for render geometry and analytic support.
+export function basementSideClearance(portals=[]){
+ return portals.filter(p=>/stair|landing|arrival|departure/i.test(p.name)&&p.y<.4).map(p=>[p.rect[0]-.85,p.rect[1]+.85,p.rect[2]-.85,p.rect[3]+.85]);
+}
