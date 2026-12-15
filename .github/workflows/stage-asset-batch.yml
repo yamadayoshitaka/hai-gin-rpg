@@ -79,8 +79,6 @@ jobs:
           python-version: '3.12'
       - name: Install preparation dependencies
         run: pip install pillow numpy
-      - name: Regression tests
-        run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Inspect and extract original archive
         if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: |
@@ -183,6 +181,8 @@ jobs:
       - name: Audit dedicated 4K material sources
         if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: python tools/stage-batch/texture_intake.py
+      - name: Regression tests
+        run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Validate authored job selection before Blender installation
         if: (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
@@ -340,12 +340,15 @@ jobs:
       - name: Restore latest verified deployed Pages archive
         env:
           GH_TOKEN: ${{ github.token }}
+          STAGE_TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
           # Use latest successful deployment across all workflows, not just game builds.
           if [ -d /tmp/stage-preview ]; then
             test "$(cat /tmp/stage-preview/stage-output/source-commit.txt)" = "$GITHUB_SHA"
-            python tools/stage-batch/pages_stage_guard.py /tmp/stage-preview/stage-output --allow-non-castle
+            guard_args=()
+            if [[ "$STAGE_TARGET" != castle-grand-hall-v1 && "$STAGE_TARGET" != all ]]; then guard_args+=(--allow-non-castle); fi
+            python tools/stage-batch/pages_stage_guard.py /tmp/stage-preview/stage-output "${guard_args[@]}"
           fi
           trap 'echo "::error::Pages restore failed at line $LINENO: $BASH_COMMAND"' ERR
           restored=false
