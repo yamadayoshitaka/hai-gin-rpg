@@ -6,10 +6,11 @@ rows=[]
 for level,ratio in ((1,.55),(2,.25)):
     bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
     for o in bpy.context.scene.objects:
-        if o.type!="MESH" or o.data.shape_keys or o.animation_data or o.get("guard_section"):continue
+        if o.type!="MESH" or o.data.shape_keys or o.animation_data or o.get("guard_section") or o.get("interactive_door") or o.get("dynamicCollision") or o.get("castle_required_asset"):continue
         o.data.calc_loop_triangles()
         before=len(o.data.loop_triangles)
         if before<400:continue
+        if o.data.users>1:o.data=o.data.copy()
         bpy.context.view_layer.objects.active=o
         m=o.modifiers.new("Distant LOD","DECIMATE");m.ratio=ratio
         bpy.ops.object.modifier_apply(modifier=m.name)
