@@ -64,7 +64,8 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+          blender --background --python-exit-code 1 --python-expr 'import bpy, numpy, bmesh; print("Blender dependencies OK", bpy.app.version_string, numpy.__version__)'
       - name: Build master gate and fence
         env:
           OPENBLAS_NUM_THREADS: '2'
