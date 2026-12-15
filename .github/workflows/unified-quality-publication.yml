@@ -67,6 +67,7 @@ jobs:
             qa/world-collision.test.mjs
             qa/world-area-music.test.mjs
             qa/world-continent-sites.test.mjs
+            qa/world-travel-safety.test.mjs
             qa/world-regional-design.test.mjs
             design/silver-reign/
       - name: Check actual world and inventory source before publication
@@ -136,7 +137,7 @@ jobs:
         run: |
           set -euo pipefail
           cd world
-          node --test qa/world-continent-sites.test.mjs qa/world-regional-design.test.mjs
+          node --test qa/world-continent-sites.test.mjs qa/world-regional-design.test.mjs qa/world-travel-safety.test.mjs
           node --input-type=module -e "import fs from 'node:fs';import {continentSites,validateContinentSites} from './src/world-continent-sites.mjs';const a=JSON.parse(fs.readFileSync('design/silver-reign/eryndor-locations.json')),l=JSON.parse(fs.readFileSync('design/silver-reign/world-tile-layout.json')),s=continentSites(a,l);validateContinentSites(s,a);console.log(JSON.stringify(s));" > ../regional-layout.json
           cd ..
           python -m py_compile source/tools/stage-batch/build_regional_candidates.py source/tools/stage-batch/register_regional_master.py
