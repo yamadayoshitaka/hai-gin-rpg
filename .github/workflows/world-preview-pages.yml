@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'f9d1ccf87dda3e9111c4fb238a606aed81ce04b0'
+  WORLD_SOURCE: '44c76931b9af479087addc0a88f4965c1ddac283'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
   prepare:
