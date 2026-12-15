@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "release_ready": false,
+  "scope": "stage and world shared object master",
+  "baseline": {
+    "run_id": 49579523917,
+    "registered": 75,
+    "available": 75,
+    "shared_mapchips": 23,
+    "without_normal_maps": 5
+  },
+  "required": [
+    {
+      "id": "full_authored_rebuild",
+      "status": "pending",
+      "evidence": "All authored jobs and retained concept assets rebuilt with quality audit; compare to prior catalog."
+    },
+    {
+      "id": "all_pbr",
+      "status": "pending",
+      "evidence": "Per-model texture, roughness, normal-map and visual comparison; explicit exemptions only."
+    },
+    {
+      "id": "embedded_objects",
+      "status": "pending",
+      "evidence": "Furniture/props independent master assets and placements; stable collision and lifecycle IDs."
+    },
+    {
+      "id": "main_runtime",
+      "status": "pending",
+      "evidence": "Game main environment object loading through canonical master; distinguish characters, VFX, terrain algorithms."
+    },
+    {
+      "id": "world_runtime",
+      "status": "pending",
+      "evidence": "Verify all world stage objects/LOD resolve to master, with no divergent replacement geometry."
+    },
+    {
+      "id": "retired_entry",
+      "status": "pending",
+      "evidence": "No redundant castle infiltration launch controls in actual browser pages."
+    },
+    {
+      "id": "runtime_visual_mobile",
+      "status": "pending",
+      "evidence": "Visual comparison and Pixel 8a performance/navigation/destruction regression."
+    }
+  ],
+  "publication": "manual release only; no public deploy before all evidence accepted"
+}
