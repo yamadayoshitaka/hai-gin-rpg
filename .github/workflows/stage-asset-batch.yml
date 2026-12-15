@@ -16,7 +16,7 @@ on:
         description: Upload full source audit
       mode:
         type: choice
-        options: [inventory, validate, prepare, reconstruct, export, build_review, viewer_only]
+        options: [inventory, validate, prepare, reconstruct, export, build_review, material_only, viewer_only]
         default: build_review
 permissions:
   contents: read
@@ -145,7 +145,7 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
       - name: Validate authored job selection before Blender installation
-        if: inputs.mode == 'build_review'
+        if: (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
           TARGET: ${{ inputs.target }}
         run: |
@@ -158,7 +158,7 @@ jobs:
           PY
           python -m compileall -q tools/stage-batch
       - name: Install Blender
-        if: github.event_name == 'push' || inputs.mode == 'export' || inputs.mode == 'reconstruct' || inputs.mode == 'build_review'
+        if: github.event_name == 'push' || inputs.mode == 'export' || inputs.mode == 'reconstruct' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         run: |
           if ! command -v blender >/dev/null 2>&1; then
             sudo add-apt-repository -y universe
@@ -171,7 +171,7 @@ jobs:
           blender --version
           blender --background --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inventory and source validation
-        if: inputs.mode != 'build_review'
+        if: inputs.mode != 'build_review' && inputs.mode != 'material_only'
         env:
           TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
           MODE: ${{ inputs.mode || 'inventory' }}
@@ -195,24 +195,24 @@ jobs:
           TARGET: ${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}
         run: python tools/stage-batch/pipeline.py --target "$TARGET"
       - uses: actions/cache/restore@v4
-        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         with:
           path: .stage-checkpoints
           key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             stage-checkpoints-v1-
       - name: Build authored stage review assets
-        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }}
+        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }} ${{ inputs.mode == 'material_only' && '--material-only' || '' }}
       - uses: actions/cache/save@v4
-        if: always() && (github.event_name == 'push' || inputs.mode == 'build_review') && hashFiles('.stage-checkpoints/**') != ''
+        if: always() && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')) && hashFiles('.stage-checkpoints/**') != ''
         with:
           path: .stage-checkpoints
           key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify generated review GLBs
-        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         run: |
           python - <<'PY'
           import json
@@ -225,13 +225,13 @@ jobs:
               if not p.is_file() or p.stat().st_size<20: raise RuntimeError(str(p))
           PY
       - name: Audit mobile asset budgets and stair dimensions
-        if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[castle-only]')) || (inputs.mode == 'build_review' && inputs.target == 'all')
+        if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[castle-only]')) || ((inputs.mode == 'build_review' || inputs.mode == 'material_only') && inputs.target == 'all')
         run: python tools/stage-batch/quality_gate.py
       - name: Register review models
-        if: success() && inputs.mode == 'build_review'
+        if: success() && (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         run: python tools/stage-batch/register_models.py stage-output
       - name: Assemble portable stage preview
-        if: github.event_name == 'push' || inputs.mode == 'build_review'
+        if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         run: |
           mkdir -p stage-preview/stage-output
           cp stage-asset-viewer.html stage-preview/
@@ -251,7 +251,7 @@ jobs:
           print("Preview GLB bytes:",sum(p.stat().st_size for p in dst.rglob("*.glb")))
           PY
       - uses: actions/upload-artifact@v4
-        if: success() && (github.event_name == 'push' || inputs.mode == 'build_review')
+        if: success() && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only'))
         with:
           name: stage-portable-preview
           path: stage-preview/
@@ -269,7 +269,7 @@ jobs:
       group: pages
       cancel-in-progress: false
     needs: inventory
-    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || inputs.mode == 'build_review' || inputs.mode == 'viewer_only')
+    if: always() && (needs.inventory.result == 'success' || inputs.mode == 'viewer_only' || contains(github.event.head_commit.message, '[viewer-only]')) && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only') || inputs.mode == 'viewer_only')
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
