@@ -66,6 +66,94 @@ elif kind=="bush":
     for i in range(22):
         a=i*2.39996;r=rng.uniform(.1,.65);size=rng.uniform(.18,.36)
         ball("leaf_bush",(math.cos(a)*r,math.sin(a)*r,.2+rng.random()*.45),(size,size,size*.85))
+elif kind=="concept":
+    family=s["family"];i=int(s["index"]);key=s["id"]
+    def legs(w,d,h=.72):
+        for x in (-w*.4,w*.4):
+            for y in (-d*.38,d*.38):cube("wood_leg",(x,y,h/2),(.12,.12,h))
+    def table(w,d,h):
+        legs(w,d,h-.09);cube("wood_table_top",(0,0,h-.045),(w,d,.09))
+    def shelf(w,h,levels):
+        for x in (-w/2,w/2):cube("wood_shelf_side",(x,0,h/2),(.09,.46,h))
+        cube("wood_shelf_back",(0,.22,h/2),(w,.07,h))
+        for j in range(levels):cube("wood_shelf_board",(0,0,.12+j*(h-.18)/max(1,levels-1)),(w,.48,.075))
+    if family=="furniture":
+        if i==0:table(1.65,.9,.8)
+        elif i==1:
+            table(1.4,.75,.78)
+            for x in (-.45,.45):cube("wood_desk_drawer",(x,-.28,.65),(.42,.32,.16));cube("metal_drawer_handle",(x,-.46,.65),(.12,.04,.05))
+        elif i==2:shelf(1.15,1.7,5)
+        elif i in (3,4):
+            w=.52 if i==3 else 1.65;table(w,.48,.48);cube("wood_chair_back",(0,.21,.80),(w,.09,.65))
+            for x in (-w*.43,w*.43):cube("wood_back_post",(x,.21,.68),(.08,.09,.70))
+        elif i==5:
+            table(1.15,2,.42);cube("fabric_mattress",(0,0,.53),(1.08,1.9,.22));cube("wood_headboard",(0,.96,.68),(1.18,.09,1.1));cube("fabric_pillow",(0,.68,.70),(.64,.38,.15))
+        elif i==6:
+            shelf(1.25,1.9,3)
+            for x in (-.31,.31):cube("wood_cabinet_door",(x,-.25,.95),(.60,.08,1.70));cube("metal_door_handle",(x*.2,-.31,.95),(.06,.06,.16))
+        elif i==7:
+            cube("wood_chest_body",(0,0,.31),(.88,.52,.62));cube("wood_chest_lid",(0,0,.66),(.91,.56,.12))
+            for x in (-.32,.32):cube("metal_chest_strap",(x,-.27,.36),(.09,.045,.70))
+            cube("metal_chest_lock",(0,-.29,.61),(.14,.055,.16))
+        elif i==8:
+            table(1.8,.7,1.05);cube("wood_counter_front",(0,.31,.53),(1.72,.09,.93))
+        else:shelf(1.55,1.35,4)
+    elif family=="lighting":
+        h=[.28,.35,1.0,1.3,.65,2.4,1.8,.50,.85,1.65][i]
+        cone("metal_lamp_base",(0,0,.055),.22,.18,.11);cone("metal_lamp_post",(0,0,h/2),.045,.035,h)
+        count=3 if i==1 else 6 if i==6 else 1
+        for j in range(count):
+            a=j*math.tau/count;rr=.32 if count>1 else 0;x=rr*math.cos(a);y=rr*math.sin(a)
+            if count>1:cube("metal_lamp_arm",(x/2,y/2,h),(.10+abs(x),.10+abs(y),.07))
+            if i in (0,1,2,8):
+                cone("wax_candle",(x,y,h+.10),.055,.045,.2);ball("flame_candle",(x,y,h+.25),(.035,.035,.09))
+            else:
+                cube("glass_lantern_body",(x,y,h+.16),(.20,.20,.30))
+                for dx in (-.115,.115):
+                    for dy in (-.115,.115):cube("metal_lantern_frame",(x+dx,y+dy,h+.16),(.028,.028,.35))
+                cone("metal_lantern_cap",(x,y,h+.36),.19,.035,.12)
+    elif family=="garden":
+        if i in (0,1,6):
+            w=1.4 if i==1 else .75;cube("stone_planter_base",(0,0,.10),(w,.72,.20))
+            for x in (-w/2,w/2):cube("stone_planter_wall",(x,0,.30),(.12,.72,.45))
+            for y in (-.36,.36):cube("stone_planter_wall",(0,y,.30),(w,.12,.45))
+            cube("soil_planter",(0,0,.40),(w-.16,.50,.10))
+            for j in range(7):
+                x=(j-3)*w/8;ball("foliage_leaf",(x,0,.56),(.13,.16,.24 if i==6 else .13))
+                if i==1:ball("fabric_flower",(x,0,.71),(.09,.09,.06))
+        elif i in (2,5,9):
+            r=.8 if i==2 else .56;cone("stone_basin_base",(0,0,.12),r,r,.24)
+            for j in range(16):
+                a=j*math.tau/16;x=r*.92*math.cos(a);y=r*.92*math.sin(a)
+                cube("stone_basin_rim",(x,y,.38),(.19,.19,.38))
+            cone("water_basin",(0,0,.28),r*.78,r*.78,.035)
+            if i==2:cone("stone_fountain_column",(0,0,.64),.13,.10,.75);cone("stone_fountain_bowl",(0,0,1.0),.36,.40,.12)
+            if i==5:
+                for x in (-.57,.57):cube("wood_well_post",(x,0,.94),(.12,.12,1.8))
+                cube("wood_well_beam",(0,0,1.80),(1.32,.15,.15))
+        elif i==3:table(1.55,.48,.46)
+        elif i==4:
+            cube("stone_statue_plinth",(0,0,.23),(.62,.62,.46));ball("stone_statue_body",(0,0,1.0),(.22,.17,.55));ball("stone_statue_head",(0,0,1.62),(.14,.14,.18))
+        elif i==7:cone("stone_column",(0,0,.8),.26,.20,1.6);cone("stone_column_cap",(0,0,1.64),.34,.31,.13)
+        else:cone("stone_sundial_column",(0,0,.4),.18,.13,.8);cone("stone_sundial_plate",(0,0,.84),.4,.4,.09);cube("metal_sundial_needle",(0,0,.96),(.24,.035,.20))
+    elif family=="shop":
+        if i in (0,2,3,4,5,6,7):
+            shelf(1.25,1.5,3 if i in (3,4) else 4)
+            for j in range(4):
+                x=(j-1.5)*.26
+                if i==3:cube("metal_weapon_blade",(x,-.18,.83),(.065,.035,.75));cube("wood_weapon_grip",(x,-.18,.38),(.06,.06,.17))
+                elif i==4:ball("wood_shield",(x,-.22,.95),(.115,.055,.23))
+                elif i==5:cone("glass_bottle",(x,-.10,.55),.075,.05,.27)
+                elif i==6:cone("fabric_roll",(x,-.10,.60),.085,.085,.42)
+                else:cube("wood_goods_box",(x,-.07,.51),(.21,.28,.20))
+        else:
+            table(1.2,.65,.85 if i==8 else .92)
+            if i==8:
+                cone("metal_scale_pillar",(0,0,1.0),.045,.035,.33);cube("metal_scale_beam",(0,0,1.17),(.62,.045,.045))
+                for x in (-.28,.28):cone("metal_scale_pan",(x,0,.98),.14,.14,.04)
+    else:raise ValueError(family)
+    for ob in bpy.context.scene.objects:
+        if ob.type=="MESH":ob["damageable"]=True;ob["damage_group"]=key;ob["furniture_assembly"]=key
 else:raise ValueError(kind)
 # Exportable PBR material variants; procedural color variation is baked into material slots.
 from nature_textures import attach
