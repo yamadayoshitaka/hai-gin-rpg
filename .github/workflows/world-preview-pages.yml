@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'bdd04bcd2d23a5eae17f53702134ce6da9faf628'
+  WORLD_SOURCE: 'c3ce22b99ddc76f725df40265fde55c059e5f003'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
