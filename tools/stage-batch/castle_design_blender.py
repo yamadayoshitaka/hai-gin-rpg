@@ -930,7 +930,7 @@ for f in s["floors"]:
 # Recessed gallery decoration on solid perimeter wall spans, clear of doorways.
 for f in s["floors"]:
     z=f["z"]
-    if z<0:continue
+    if z<0 or z==roof_z:continue
     gg=groups[z]
     for side in (0,1):
         x=.54 if side==0 else W-.54
