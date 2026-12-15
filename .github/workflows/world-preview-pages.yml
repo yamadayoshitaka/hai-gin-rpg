@@ -15,7 +15,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'd6991eb2042926171e3f3d566f1c6841343288e8'
+  WORLD_SOURCE: 'f9d1ccf87dda3e9111c4fb238a606aed81ce04b0'
+  ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -28,6 +29,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             silver-reign-field.html
+            world-action-castle.html
+            world-action-export.html
             src/world-*.mjs
             src/environment-clock.mjs
             src/weather-runtime.mjs
@@ -46,6 +49,13 @@ jobs:
           Path('/tmp/world-check.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
           PY
           node --check /tmp/world-check.mjs
+      - name: Checkout pinned character action source from castle branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ACTION_SOURCE }}
+          path: action-snapshot
+          sparse-checkout: |
+            src
       - name: Restore latest successful Pages snapshot without rollback
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,7 +87,7 @@ jobs:
           import hashlib, json, re, shutil, os
           root=Path("pages-dist")
           def protected():
-              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html","world-castle-entry.html")}
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html","world-castle-entry.html","world-action-castle.html","world-action-export.html")}
           before=protected()
           s=Path("silver-reign-field.html").read_text()
           names=re.findall(r"from ['\x22]\./src/([^'\x22]+)['\x22]",s)
@@ -98,10 +108,24 @@ jobs:
           json.loads(layout.read_text())
           s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
           (root/"silver-reign-field.html").write_text(s)
-          original=(root/"stage-asset-viewer.html").read_text()
-          assert 'castleTownRequested' in original and 'castleWalkSpeed' in original, "Original infiltration runtime not available"
-          # Old entry URL remains compatible, but never copies or forks the original runtime.
-          target="stage-asset-viewer.html?from=action&stage=royal-castle&cast=commander-female&enemies=1&v=town-launch-2"
+          # Independent byte copies, not imports into original viewers.
+          src=Path("action-snapshot/src")
+          dest=root/"world-preview/action-src"
+          dest.mkdir(parents=True,exist_ok=True)
+          for p in src.rglob("*"):
+              if p.is_file() and p.suffix in (".js",".mjs",".json"):
+                  q=dest/p.relative_to(src)
+                  q.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(p,q)
+          for name in ("world-action-castle.html","world-action-export.html"):
+              html=Path(name).read_text()
+              for rel in re.findall(r'["\x27]\.\/world-preview/action-src/([^"\x27?]+)',html):
+                  assert (dest/rel).is_file(),rel
+              (root/name).write_text(html)
+          assert "castleWalkSpeed" in (root/"world-action-castle.html").read_text()
+          assert "window.stageExportCast" in (root/"world-action-export.html").read_text()
+          (dest/"snapshot.json").write_text(json.dumps({"source_branch":"stage-asset-batch-v2","source_commit":os.environ["ACTION_SOURCE"]}))
+          target="world-action-castle.html?from=action&stage=royal-castle&cast=commander-female&enemies=1&v=world-copy-1"
           (root/"world-castle-entry.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+target.replace("&","&amp;")+'"><a href="'+target.replace("&","&amp;")+'">城・潜伏探索</a>')
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Existing site files changed"
