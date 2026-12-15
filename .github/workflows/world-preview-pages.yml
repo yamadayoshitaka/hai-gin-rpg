@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'c3ce22b99ddc76f725df40265fde55c059e5f003'
+  WORLD_SOURCE: 'd9d618af08ca783c5c3ad8abf8fe9e0f3f0d3eb3'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -34,6 +34,7 @@ jobs:
             design/silver-reign/world-tile-layout.json
             qa/world-damage.test.mjs
             qa/world-collision.test.mjs
+            tools/world-preview/split_castle.py
       - name: Verify world source and tests
         run: |
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
@@ -76,7 +77,7 @@ jobs:
           import hashlib, json, re, shutil, os
           root=Path("pages-dist")
           def protected():
-              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html")}
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html","world-castle-entry.html")}
           before=protected()
           s=Path("silver-reign-field.html").read_text()
           names=re.findall(r"from ['\x22]\./src/([^'\x22]+)['\x22]",s)
@@ -97,10 +98,20 @@ jobs:
           json.loads(layout.read_text())
           s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
           (root/"silver-reign-field.html").write_text(s)
+          entry=(root/"stage-asset-viewer.html").read_text()
+          old='if(castleActionMode){const cast=castleActionParams.get("cast");'
+          assert old in entry, "Published castle viewer launch hook missing"
+          entry=entry.replace(old,'if(castleActionMode||castleActionParams.get("from")==="world"){const cast=castleActionParams.get("cast");',1)
+          old='const target=castleActionParams.get("stage");if(castleTownRequested(castleActionParams))'
+          assert old in entry, "Published castle target hook missing"
+          entry=entry.replace(old,'const target=castleActionParams.get("stage");if(castleActionParams.get("from")==="world"){const a=castleRegisteredModel(entries,"castle-grand-hall-v1");if(!a){castleLaunchNotice("城モデル未登録",true);return;}$("asset").value=a.url;$("panel").hidden=true;const ok=await load(a.url);if(!ok)return;if(!walking)$("explore").click();const back=document.createElement("button");back.textContent="世界マップへ";back.onclick=()=>location.href="silver-reign-field.html";$("toolbar").append(back);return;}if(castleTownRequested(castleActionParams))',1)
+          (root/"world-castle-entry.html").write_text(entry)
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
           PY
+      - name: Extract actual castle surface and furnished first floor
+        run: python tools/world-preview/split_castle.py pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
