@@ -9,7 +9,7 @@ materials={}
 def mat(family,variant=0):
     key=(family,variant)
     if key not in materials:
-        if (family,0) not in materials:materials[(family,0)]=material(family,512)
+        if (family,0) not in materials:materials[(family,0)]=material(family,512)[0]
         m=materials[(family,0)]
         if variant:
             m=m.copy();m.name=family+"_job_"+str(variant)
