@@ -1,0 +1,35 @@
+name: P593 restore registered original images
+on:
+  workflow_dispatch:
+  push:
+    branches: [p589-reproduce-p535-from-originals]
+    paths:
+      - 'tools/face-reconstruction/p593_restore_registered.py'
+      - '.github/workflows/p593-original-transfer.yml'
+      - 'assets/face-jobs/**/p592-original-input/**'
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Restore and verify same-character original inputs
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/face-reconstruction/p593_restore_registered.py
+          for c in altea garan lucia asshi; do
+            python tools/face-reconstruction/p593_restore_registered.py --character "$c" --out "work/p593/$c"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p593-original-restore-summary
+          path: work/p593/*/restore_summary.json
+          if-no-files-found: error
+          retention-days: 7

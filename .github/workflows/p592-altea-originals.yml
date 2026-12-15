@@ -16,12 +16,16 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
-      - name: Check Altea original registration (no Lucia fallback)
-        run: |
-          python tools/face-reconstruction/p592_character_preflight.py --character "$CHARACTER"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Restore archived Altea source cells before geometry gate
+        run: |
+          python -m pip install Pillow==11.3.0
+          python tools/face-reconstruction/p593_restore_registered.py --character "$CHARACTER" --out work/p592/registered
+      - name: Check Altea original registration (no Lucia fallback)
+        run: |
+          python tools/face-reconstruction/p592_character_preflight.py --character "$CHARACTER"
       - name: Validate original inputs and restore exact native images
         run: |
           set -euo pipefail
