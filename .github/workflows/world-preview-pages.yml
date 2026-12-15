@@ -15,10 +15,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'a9b1afa62749816173e018e39e3bd920477fbdb6'
+  WORLD_SOURCE: '928c2147f06d957e03fc26ac7d90684f91b31915'
   AUDIO_SOURCE: 'd4f71725a0fe9569f4249dfc0bed4cb708d9441e'
   CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
-  NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
+  NATURE_SOURCE: '5df5a218955a7234f15dbe74356e6482ada5a853'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
   prepare:
@@ -52,6 +52,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             tools/stage-batch/retire_castle_entry.py
+            tools/stage-batch/publish_object_master.py
       - name: Test castle entry retirement policy
         run: python publication-policy/tools/stage-batch/retire_castle_entry.py --test
       - name: Verify world source and tests
@@ -320,6 +321,10 @@ jobs:
           dest.write_text(json.dumps(summary,ensure_ascii=False,indent=2))
           print(json.dumps({k:v for k,v in summary.items() if k!="objects"},ensure_ascii=False))
           PY
+      - name: Publish canonical object master and quality audit
+        run: |
+          python -m py_compile publication-policy/tools/stage-batch/publish_object_master.py
+          python publication-policy/tools/stage-batch/publish_object_master.py pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
