@@ -58,7 +58,7 @@ def load_template(asset):
 def instance_template(data,p):
     original,items,mid=data
     root=bpy.data.objects.new("placement_"+p["assetId"],None);bpy.context.collection.objects.link(root)
-    root.location=(p["x"],p["z"],0);root.rotation_euler.z=p.get("yaw",0);root["object_master_id"]=p["assetId"]
+    root.location=(p["x"],p["z"],p.get("height",0));root.rotation_euler.z=p.get("yaw",0);root["object_master_id"]=p["assetId"]
     # Preserve the source node hierarchy, mesh data and relative transforms.
     copies={}
     for o in items:
@@ -66,10 +66,25 @@ def instance_template(data,p):
     for o,c in copies.items():
         if o.parent in copies:c.parent=copies[o.parent];c.matrix_parent_inverse=o.matrix_parent_inverse.copy();c.matrix_basis=o.matrix_basis.copy()
         else:c.parent=root;c.matrix_parent_inverse=o.matrix_parent_inverse.copy();c.matrix_basis=o.matrix_basis.copy();c.location-=mid
+def registered_surface(asset, fallback):
+    # Reuse the source PBR material rather than synthesizing a flat replacement.
+    root,items,mid=load_template(asset)
+    mats=[m for o in items if o.type=="MESH" for m in o.data.materials if m]
+    def score(m):
+        return sum(n.type=="TEX_IMAGE" and n.image is not None for n in m.node_tree.nodes) if m.use_nodes else 0
+    best=max(mats,key=score,default=None)
+    result=best.copy() if best and score(best)>0 else fallback
+    if result is not fallback:result.name="regional_surface_"+asset
+    for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
+    bpy.data.objects.remove(root,do_unlink=True)
+    return result
 def build_town(s):
-    w,d=s["size"];box("ground_town",0,0,-.2,w,d,.4,ground)
-    box("ground_main_road",0,0,.015,12,d,.03,road)
-    for z in (-d*.27,0,d*.27):box("ground_cross_road",0,z,.025,w,6,.03,road)
+    w,d=s["size"];
+    lawn=registered_surface("tile-grass",ground)
+    paving=registered_surface("tile-straight",road)
+    box("ground_town",0,0,-.2,w,d,.4,lawn)
+    box("ground_main_road",0,0,.015,12,d,.03,paving)
+    for z in (-d*.27,0,d*.27):box("ground_cross_road",0,z,.025,w,6,.03,paving)
     box("ground_market_square",0,0,.04,20,20,.04,stone)
     templates={}
     for p in s["buildings"]:
@@ -96,6 +111,8 @@ def build_town(s):
         bpy.data.objects.remove(root,do_unlink=True)
 def build_dungeon(s):
     w,d=s["size"];floors=s["floors"];height=4.8;descending=s["type"]!="tower"
+    wall_material=registered_surface("tile-cliff",stone)
+    # Retain the authored room graph and stair geometry; use the registered rock surface.
     for f in floors:
         level=f["level"];z=(-level if descending else level)*height
         box("floor_level_"+str(level),w/2,d/2,z-.2,w,d,.4,stone)
@@ -117,13 +134,13 @@ def build_dungeon(s):
                 start=y if axis=="y" else x;mid=start+span/2;segments=[(start,mid-1.25),(mid+1.25,start+span)] if opening else [(start,start+span)]
                 for a,b in segments:
                     name="stone_wall_"+str(level)+"_"+ident+"_"+side
-                    if axis=="y":box(name,along,(a+b)/2,z+1.9,.38,b-a,3.8,stone)
-                    else:box(name,(a+b)/2,along,z+1.9,b-a,.38,3.8,stone)
+                    if axis=="y":box(name,along,(a+b)/2,z+1.9,.38,b-a,3.8,wall_material)
+                    else:box(name,(a+b)/2,along,z+1.9,b-a,.38,3.8,wall_material)
                 if opening:
-                    if axis=="y":box("stone_door_lintel",along,mid,z+3.35,.48,2.5,.9,stone)
-                    else:box("stone_door_lintel",mid,along,z+3.35,2.5,.48,.9,stone)
+                    if axis=="y":box("stone_door_lintel",along,mid,z+3.35,.48,2.5,.9,wall_material)
+                    else:box("stone_door_lintel",mid,along,z+3.35,2.5,.48,.9,wall_material)
             for xx in (x+.55,x1-.55):
-                for yy in (y+.55,y1-.55):box("stone_column",xx,yy,z+1.9,.55,.55,3.8,stone)
+                for yy in (y+.55,y1-.55):box("stone_column",xx,yy,z+1.9,.55,.55,3.8,wall_material)
         # External stair landing connects the first room on each storey.
         cy=rooms[0]["rect"][1]+rooms[0]["rect"][3]/2
         box("floor_stair_landing",-2,cy,z-.18,4,3.8,.36,stone)
