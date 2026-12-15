@@ -37,7 +37,7 @@ jobs:
           WORLD: ${{ inputs.world_sha || '' }}
         run: |
           stage="${STAGE:-$(gh api repos/$GITHUB_REPOSITORY/branches/stage-asset-batch-v2 --jq .commit.sha)}"
-          world="${WORLD:-$(gh api repos/$GITHUB_REPOSITORY/branches/world-openworld --jq .commit.sha)}"
+          world="${WORLD:-$(gh api repos/$GITHUB_REPOSITORY/branches/main --jq .commit.sha)}"
           echo "stage=$stage" >> "$GITHUB_OUTPUT"
           echo "world=$world" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -66,6 +66,8 @@ jobs:
             qa/world-damage.test.mjs
             qa/world-collision.test.mjs
             qa/world-area-music.test.mjs
+            qa/world-continent-sites.test.mjs
+            qa/world-regional-design.test.mjs
             design/silver-reign/
       - name: Check actual world and inventory source before publication
         run: |
@@ -129,6 +131,39 @@ jobs:
             gh run download "$QUALITY_RUN" -R "$GITHUB_REPOSITORY" -n "$name" -D /tmp/quality
           done
           echo "QUALITY_ROOT=/tmp/quality" >> "$GITHUB_ENV"
+      - name: Resolve all regional sites and validate refresh revision
+        id: regional
+        run: |
+          set -euo pipefail
+          cd world
+          node --test qa/world-continent-sites.test.mjs qa/world-regional-design.test.mjs
+          node --input-type=module -e "import fs from 'node:fs';import {continentSites,validateContinentSites} from './src/world-continent-sites.mjs';const a=JSON.parse(fs.readFileSync('design/silver-reign/eryndor-locations.json')),l=JSON.parse(fs.readFileSync('design/silver-reign/world-tile-layout.json')),s=continentSites(a,l);validateContinentSites(s,a);console.log(JSON.stringify(s));" > ../regional-layout.json
+          cd ..
+          python -m py_compile source/tools/stage-batch/build_regional_candidates.py source/tools/stage-batch/register_regional_master.py
+          revision=$(cat regional-layout.json source/tools/stage-batch/build_regional_candidates.py source/tools/stage-batch/register_regional_master.py | sha256sum | cut -d' ' -f1)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          python - "$revision" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          root=Path('pages-dist');p=root/'world-preview/regional/manifest.json'
+          try:
+              d=json.loads(p.read_text());ids={s['id'] for s in json.loads(Path('regional-layout.json').read_text())}
+              rows=json.loads((root/'stage-output/review-catalog.json').read_text())['models']
+              existing={r['id'] for r in rows}
+              ok=d.get('revision')==sys.argv[1] and {s['id'] for s in d['sites']}==ids and all((root/'stage-output/object-master/regional'/f'{i}.glb').is_file() and 'regional-'+i in existing for i in ids)
+          except (OSError,ValueError,KeyError,TypeError):ok=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('rebuild='+str(not ok).lower()+'\n')
+          PY
+      - name: Rebuild all 34 regional GLBs using the Celestia reference family
+        if: steps.regional.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          unset PYTHONPATH PYTHONHOME
+          /usr/bin/blender -b --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)"
+          /usr/bin/blender -b --python-exit-code 1 -P source/tools/stage-batch/build_regional_candidates.py -- regional-layout.json pages-dist regional-output
+          python source/tools/stage-batch/register_regional_master.py pages-dist --layout regional-layout.json --generated regional-output --revision "${{ steps.regional.outputs.revision }}"
       - name: Assemble common master and only verified quality changes
         run: |
           set -euo pipefail
@@ -150,7 +185,17 @@ jobs:
           p=root/'quality-release-report.json';d=json.loads(p.read_text());d['baseline_run']=os.environ['RESTORED_PAGE_RUN'];d['source_stage']='${{ steps.refs.outputs.stage }}';d['source_world']='${{ steps.refs.outputs.world }}';p.write_text(json.dumps(d,ensure_ascii=False,indent=2))
           (root/'world-preview/source-commit.txt').write_text(d['source_world']+'\n')
           PY
+          python source/tools/stage-batch/register_regional_master.py pages-dist --verify
           du -sh pages-dist
+      - name: Retain refreshed regional models for hourly quality regression
+        if: steps.regional.outputs.rebuild == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: regional-master-refresh
+          path: pages-dist/stage-output/object-master/regional/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
       - name: Upload actual object inventory evidence
         uses: actions/upload-artifact@v4
         with:
@@ -159,6 +204,7 @@ jobs:
             pages-dist/quality-release-report.json
             pages-dist/stage-output/object-list-index.json
             pages-dist/stage-output/object-master.json
+            pages-dist/world-preview/regional/manifest.json
           retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         with:
