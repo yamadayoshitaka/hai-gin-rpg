@@ -1,0 +1,246 @@
+name: Unified action equipment object quality regression
+on:
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+    inputs:
+      rebuild_objects:
+        description: Rebuild all authored object sources instead of reusing successful geometry
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unified-asset-quality.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: unified-asset-quality
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    outputs:
+      stage: ${{ steps.refs.outputs.stage }}
+      world: ${{ steps.refs.outputs.world }}
+    steps:
+      - id: refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "stage=$(gh api repos/$GITHUB_REPOSITORY/branches/stage-asset-batch-v2 --jq .commit.sha)" >> "$GITHUB_OUTPUT"
+          echo "world=$(gh api repos/$GITHUB_REPOSITORY/branches/world-openworld --jq .commit.sha)" >> "$GITHUB_OUTPUT"
+  action:
+    needs: snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.stage }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            src/
+            qa/
+            tools/quality-batch/
+            tools/report-job-motion-coverage.mjs
+            job-motion-registry.json
+            motions/candidates/catalog.json
+            body-action-studio.html
+      - name: Generate and regress all authored action curves
+        run: |
+          mkdir -p quality-out/action
+          node tools/quality-batch/action_candidates.mjs quality-out/action
+          node --test qa/job-combat-motion-v5.test.mjs qa/original-body-motion-v2.test.mjs qa/swordsman-quality-v60.test.mjs
+          node tools/report-job-motion-coverage.mjs
+          cp reports/job-motion-coverage.json quality-out/action/
+      - name: Generate original transparent combat effect atlases
+        if: always()
+        run: |
+          python3 -m venv /tmp/vfx-env
+          /tmp/vfx-env/bin/pip install numpy pillow
+          /tmp/vfx-env/bin/python tools/quality-batch/vfx_atlas.py quality-out/vfx
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-action-vfx
+          path: quality-out/
+          if-no-files-found: warn
+          retention-days: 3
+  equipment:
+    needs: snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.stage }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            src/
+            tools/quality-batch/
+            tools/stage-batch/
+            assets/equipment-studio/
+            assets/stage-source/materials/
+            qa/
+      - name: Enumerate every current occupation and equipment slot
+        run: node tools/quality-batch/equipment_inventory.mjs quality-out/equipment
+      - name: Install CPU Blender and PBR dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          blender -b --python-exit-code 1 --python-expr 'import bpy,numpy; print(bpy.app.version_string,numpy.__version__)'
+          python3 -m venv /tmp/quality-env
+          /tmp/quality-env/bin/pip install numpy pillow
+      - name: Improve every existing studio GLB with texture and immutable rig gates
+        run: /tmp/quality-env/bin/python tools/quality-batch/texture_candidates.py assets/equipment-studio quality-out/equipment/existing --budget 3000
+      - name: Generate new PBR equipment for all occupations
+        if: always()
+        run: |
+          test -s quality-out/equipment/jobs.json
+          blender -b --python-exit-code 1 --python tools/quality-batch/new_equipment_blender.py -- quality-out/equipment/jobs.json quality-out/equipment/new
+          python tools/stage-batch/register_models.py quality-out/equipment/new
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-equipment
+          path: quality-out/
+          if-no-files-found: warn
+          retention-days: 3
+          compression-level: 0
+  objects:
+    needs: snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.stage }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/quality-batch/
+            tools/stage-batch/
+            assets/stage-source/
+            assets/stage-models/
+            src/
+            package.json
+      - name: Locate exact last successful authored master build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.rebuild_objects || false }}
+        run: |
+          mkdir -p quality-out/objects
+          if [ "$FORCE" != true ]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage-asset-batch.yml/runs?branch=stage-asset-batch-v2&status=success&per_page=10" --jq '.workflow_runs[].id' | while read id; do
+              found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="stage-portable-preview" and .expired==false) | .id' | head -1)
+              if [ -n "$found" ]; then echo "$id"; break; fi
+            done)
+            if [ -n "$run" ]; then
+              gh run download "$run" -R "$GITHUB_REPOSITORY" -n stage-portable-preview -D /tmp/object-source
+              if [ -d /tmp/object-source/stage-output ]; then echo "OBJECT_ROOT=/tmp/object-source/stage-output" >> "$GITHUB_ENV"; echo "OBJECT_SOURCE_RUN=$run" >> "$GITHUB_ENV"; fi
+            fi
+          fi
+      - name: Rebuild authored objects if requested or prior candidate expired
+        if: env.OBJECT_ROOT == ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+          blender -b --python-exit-code 1 --python-expr 'import numpy,bpy'
+          mkdir -p stage-output
+          python3 -m venv /tmp/source-env
+          /tmp/source-env/bin/pip install numpy pillow
+          /tmp/source-env/bin/python tools/stage-batch/material_v3.py
+          LIBGL_ALWAYS_SOFTWARE=1 python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target all --skip-render --navigation-scope all
+          echo "OBJECT_ROOT=$PWD/stage-output" >> "$GITHUB_ENV"
+          echo "OBJECT_SOURCE_RUN=rebuilt-${{ github.run_id }}" >> "$GITHUB_ENV"
+      - name: Restore latest town states and runtime master variants if available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for spec in 'world-town-condition-candidate.yml:world-town-master-candidate' 'object-master-runtime-registration.yml:unified-master-runtime-candidate'; do
+            workflow=${spec%%:*}; artifact=${spec#*:}
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=stage-asset-batch-v2&status=success&per_page=5" --jq '.workflow_runs[].id' | while read id; do
+              found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq ".artifacts[] | select(.name==\"$artifact\" and .expired==false) | .id" | head -1)
+              if [ -n "$found" ]; then echo "$id"; break; fi
+            done)
+            if [ -n "$run" ]; then
+              dest="/tmp/$artifact";gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "$dest"
+              if [ -d "$dest/stage-output" ]; then
+                if [ "$artifact" = world-town-master-candidate ]; then cp -a "$dest/stage-output/." "$OBJECT_ROOT/"; else
+                  test -d "$dest/stage-output/object-master"
+                  mkdir -p "$OBJECT_ROOT/object-master";cp -a "$dest/stage-output/object-master/." "$OBJECT_ROOT/object-master/"
+                fi
+              else
+                echo "::warning::Unrecognized candidate artifact layout: $artifact"
+              fi
+            else
+              echo "::warning::No retained successful candidate $artifact"
+            fi
+          done
+      - name: Texture candidate regression over all retained small props buildings mapchips LOD and states
+        run: |
+          python3 -m venv /tmp/quality-env
+          /tmp/quality-env/bin/pip install numpy pillow
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['OBJECT_ROOT'])
+          paths=list(root.rglob('*.glb'))
+          assert paths
+          Path('quality-out/objects/source.json').write_text(json.dumps({'run':os.environ.get('OBJECT_SOURCE_RUN'),'source_commit':os.environ.get('GITHUB_SHA'),'glbs':len(paths),'coverage':'retained authored, runtime and town candidate files; missing source artifacts must not be interpreted as complete coverage'},indent=2))
+          PY
+          /tmp/quality-env/bin/python tools/quality-batch/texture_candidates.py "$OBJECT_ROOT" quality-out/objects --budget 7800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-objects
+          path: quality-out/
+          if-no-files-found: warn
+          retention-days: 3
+          compression-level: 0
+  report:
+    if: always()
+    needs: [snapshot,action,equipment,objects]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.stage }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/quality-batch/quality-report.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unified-*
+          path: collected
+          merge-multiple: false
+      - name: Summarize results without release
+        env:
+          ACTION_RESULT: ${{ needs.action.result }}
+          EQUIPMENT_RESULT: ${{ needs.equipment.result }}
+          OBJECT_RESULT: ${{ needs.objects.result }}
+          STAGE_SHA: ${{ needs.snapshot.outputs.stage }}
+          WORLD_SHA: ${{ needs.snapshot.outputs.world }}
+        run: |
+          python tools/quality-batch/quality-report.py collected
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('collected/integrated-quality-report.json');d=json.loads(p.read_text())
+          d['job_results']={k:os.environ[k+'_RESULT'] for k in ('ACTION','EQUIPMENT','OBJECT')}
+          d['sources']={k:os.environ[k+'_SHA'] for k in ('STAGE','WORLD')}
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2))
+          PY
+          echo "### Unified quality candidates (no public deploy)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Action: $ACTION_RESULT / Equipment: $EQUIPMENT_RESULT / Objects: $OBJECT_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: $STAGE_SHA / world: $WORLD_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo 'Physical Android FPS, artistic quality and runtime adoption require separate evidence.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-quality-report
+          path: collected/integrated-quality-report.json
+          retention-days: 7
