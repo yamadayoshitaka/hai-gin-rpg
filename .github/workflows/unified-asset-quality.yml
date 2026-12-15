@@ -20,7 +20,8 @@ permissions:
   id-token: write
 concurrency:
   group: unified-asset-quality
-  cancel-in-progress: false
+  # A policy-changing push supersedes an older quality run; hourly schedules never interrupt active work.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   snapshot:
     runs-on: ubuntu-24.04
