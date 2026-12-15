@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'cf41306e2247ff7e5775969ceca378027619618a'
+  WORLD_SOURCE: 'fdcfdd02383b7f24dd8d9b82523260dc761d1dd5'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -33,21 +33,25 @@ jobs:
             qa/world-damage.test.mjs
             qa/world-area-music.test.mjs
             qa/world-collision.test.mjs
+            qa/world-town-defenses.test.mjs
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
       - name: Verify pinned source and existing regression tests
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
-          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs
+          npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
+          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
           s=Path("silver-reign-field.html").read_text()
           Path("/tmp/world-check.mjs").write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
-          for x in ('composeWorldTownDefenses','worldTownGate','stone_gate_buttress','entry:worldMode?[0,.05,162]','menuToggle.remove()','!o.userData.townGround','worldClockHud.textContent'):
+          for x in ('composeWorldTownDefenses','worldTownGate','movingDoorMeshes','entry:worldMode?[0,.05,162]','menuToggle.remove()','!o.userData.townGround','worldClockHud.textContent'):
               assert x in s, x
           assert 'function walkTick' in s and 'createSeamlessLandscape' in s
+          assert 'stone_gate_buttress' in Path('src/world-town-defenses.mjs').read_text()
+          assert 'townMap()' in Path('src/world-radar.mjs').read_text()
           PY
           node --check /tmp/world-check.mjs
       - name: Restore latest successful Pages artifact without rollback
