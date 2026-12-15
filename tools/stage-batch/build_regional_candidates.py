@@ -62,12 +62,20 @@ def instance_template(data,p):
 def build_town(s):
     w,d=s["size"];box("ground_town",0,0,-.2,w,d,.4,ground)
     box("ground_main_road",0,0,.015,12,d,.03,road)
-    for z in (-28,0,28):box("ground_cross_road",0,z,.025,w,6,.03,road)
+    for z in (-d*.27,0,d*.27):box("ground_cross_road",0,z,.025,w,6,.03,road)
     box("ground_market_square",0,0,.04,20,20,.04,stone)
     templates={}
     for p in s["buildings"]:
         if p["assetId"] not in templates:templates[p["assetId"]]=load_template(p["assetId"])
         instance_template(templates[p["assetId"]],p)
+    if s["type"]=="capital":
+        # A distinct central civic keep, with a clear ground-level entrance.
+        for x in (-5.5,5.5):box("stone_wall_keep",x,-d/2+7,3.2,1.0,12,6.4,stone)
+        box("stone_wall_keep_rear",0,-d/2+1.5,3.2,12,1,6.4,stone)
+        for x in (-4.0,4.0):box("stone_wall_keep_front",x,-d/2+12.5,3.2,3.5,1,6.4,stone)
+        box("stone_door_lintel",0,-d/2+12.5,5,4.5,1,2.8,stone)
+        box("roof_slab_keep",0,-d/2+7,6.65,12.8,13,.5,stone)
+        box("floor_keep",0,-d/2+7,.08,10.5,11,.12,stone)
     for root,items,mid in templates.values():
         for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
         bpy.data.objects.remove(root,do_unlink=True)
@@ -120,7 +128,7 @@ def build_dungeon(s):
 audit=[]
 for site in layout:
     reset()
-    if site["type"]=="town":build_town(site)
+    if site["type"] in ("town","capital"):build_town(site)
     else:build_dungeon(site)
     p=export(site["id"])
     audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"status":"candidate_geometry_navigation_not_verified"})
