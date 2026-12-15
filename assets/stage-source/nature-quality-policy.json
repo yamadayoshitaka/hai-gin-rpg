@@ -1,0 +1,64 @@
+{
+  "reference": "FF15 environment visual benchmark; targets not measured",
+  "assets": {
+    "mountain": {
+      "method": "heightfield",
+      "slopeDegrees": [
+        0,
+        65
+      ],
+      "azimuthDegrees": [
+        0,
+        360
+      ],
+      "heightMeters": [
+        0,
+        80
+      ],
+      "checks": [
+        "edge continuity",
+        "normal continuity",
+        "walkability",
+        "LOD seams"
+      ]
+    },
+    "tree": {
+      "id": "tree-review",
+      "checks": [
+        "trunk bark",
+        "branch silhouette",
+        "leaf density",
+        "LOD",
+        "ground contact"
+      ]
+    },
+    "rock": {
+      "id": "rock-review",
+      "checks": [
+        "silhouette",
+        "surface normals",
+        "texture",
+        "ground contact"
+      ]
+    },
+    "grass": {
+      "id": "tile-grass",
+      "checks": [
+        "blade density",
+        "color variation",
+        "wind",
+        "LOD"
+      ]
+    },
+    "bush": {
+      "id": "bush-review",
+      "checks": [
+        "leaf density",
+        "silhouette",
+        "LOD"
+      ]
+    }
+  },
+  "qualityStatus": "unmeasured",
+  "publishRequiresReview": true
+}
