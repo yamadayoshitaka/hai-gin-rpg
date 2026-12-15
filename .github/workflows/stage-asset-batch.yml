@@ -6,9 +6,14 @@ on:
       target:
         description: Asset ID or all
         default: castle-grand-hall-v1
+      navigation_scope:
+        type: choice
+        options: [first_floor, all]
+        default: first_floor
+        description: Navigation audit scope (full castle geometry retained)
       visual_review:
         type: boolean
-        default: true
+        default: false
         description: Render castle quality review
       full_audit:
         type: boolean
@@ -243,7 +248,31 @@ jobs:
         if: github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }} ${{ inputs.mode == 'material_only' && '--material-only' || '' }}
+        run: /usr/bin/time -v python tools/stage-batch/build_review.py --jobs assets/stage-source/jobs.json --target "${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}" ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review == false && '--skip-render' || '' }} ${{ inputs.mode == 'material_only' && '--material-only' || '' }} --navigation-scope "${{ inputs.navigation_scope || 'all' }}"
+      - name: Compact stage checkpoints before upload
+        if: always() && (inputs.mode == 'build_review' || inputs.mode == 'material_only')
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          root=Path(".stage-checkpoints")
+          if not root.exists():raise SystemExit(0)
+          folders=[p.parent for p in root.rglob(".complete") if p.is_file()]
+          def size(p):return sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
+          before=sum(size(p) for p in folders)
+          groups={}
+          for p in folders:groups.setdefault(p.parent,[]).append(p)
+          for group in groups.values():
+              group.sort(key=lambda p:(p/".complete").stat().st_mtime,reverse=True)
+              for p in group[2:]:shutil.rmtree(p)
+          folders=[p.parent for p in root.rglob(".complete") if p.is_file()]
+          rows=sorted([(p,size(p)) for p in folders],key=lambda row:(row[0]/".complete").stat().st_mtime)
+          total=sum(n for _,n in rows)
+          for p,n in rows:
+              if total<=2*1024**3:break
+              shutil.rmtree(p);total-=n
+          print(f"Checkpoint bytes: {before} -> {total}; reduction {(1-total/max(1,before))*100:.1f}%")
+          PY
       - uses: actions/cache/save@v4
         if: always() && (github.event_name == 'push' || (inputs.mode == 'build_review' || inputs.mode == 'material_only')) && hashFiles('.stage-checkpoints/**') != ''
         with:
@@ -283,7 +312,7 @@ jobs:
               for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
                   q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
               m["name"]=Path(m["url"]).parts[0]
-              for name in ("room-object-inventory.json","furniture-placement-audit.json"):
+              for name in ("room-object-inventory.json","furniture-placement-audit.json","navigation-metrics.json","quality-summary.json","navigation-audit.json"):
                   audit=src/m["name"]/name
                   if audit.is_file():
                       target=dst/m["name"]/name
@@ -304,7 +333,11 @@ jobs:
         if: always() && (inputs.full_audit == true || failure())
         with:
           name: stage-source-audit
-          path: stage-output/
+          path: |
+            stage-output/**/*.json
+            stage-output/**/*.jpg
+            ${{ inputs.full_audit && 'stage-output/**/*.blend' || '!stage-output/**/*.blend' }}
+            ${{ inputs.full_audit && 'stage-output/**/*.glb' || '!stage-output/**/*.glb' }}
           if-no-files-found: error
           compression-level: 1
 
