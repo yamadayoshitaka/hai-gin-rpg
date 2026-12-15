@@ -59,15 +59,13 @@ vertices=[];normals=[]
 p,n=ray(0,0);vertices.append(p);normals.append(n)
 boundary_actual=[]
 for a in angles:
-    z=boundary(a);l=0.;r=math.pi*.97
-    # Find angular edge by a monotone binary search. At shallow angles,
-    # the scalp ray exits the crown; at steep angles it exits the neck.
-    for _ in range(22):
-        e=(l+r)*.5
-        p,n=ray(a,e)
-        if p[2]>z:l=e
-        else:r=e
-    boundary_actual.append((l+r)*.5)
+    z=boundary(a)
+    d=np.array([math.sin(a),-math.cos(a),0.])
+    origin=np.array([cx,cy,z])+d*2*H
+    hit,_,_,_=skull.ray_cast(Vector(origin),Vector(-d),4*H)
+    if hit is None:raise RuntimeError("missing scalp edge at "+str(a))
+    q=np.array(hit)-center
+    boundary_actual.append(math.atan2(np.linalg.norm(q[:2]),q[2]))
 for j in range(1,R+1):
     for a,e in zip(angles,boundary_actual):
         p,n=ray(a,e*j/R);vertices.append(p);normals.append(n)
