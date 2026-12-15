@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '1bd12b0b83981aea5b86ceb9cfb8a49e6f5a4dde'
+  WORLD_SOURCE: 'b6d5c59aff0f9c3138a6255b876f734557850957'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -39,6 +39,7 @@ jobs:
             qa/world-regional-design.test.mjs
             qa/world-render-policy.test.mjs
             qa/world-landscape-variants.test.mjs
+            qa/world-travel-safety.test.mjs
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
       - name: Verify pinned source and existing regression tests
@@ -46,7 +47,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
           npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
-          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs qa/world-render-policy.test.mjs qa/world-landscape-variants.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs qa/world-render-policy.test.mjs qa/world-landscape-variants.test.mjs qa/world-travel-safety.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
@@ -64,7 +65,13 @@ jobs:
           assert 'castleIndoorCull(o,box,feet)' in s and 'tickCastleSlashFX();castleTickSpell();' in s
           assert 'composeTownExterior(town,origin,plan,templates,audit)' in s
           assert 'fieldTint(layout' in Path('src/world-mapchips.mjs').read_text()
-          assert "if(inside){if(dialog.open)dialog.close();return;}" in Path('src/world-seamless.mjs').read_text()
+          seam=Path('src/world-seamless.mjs').read_text()
+          radar=Path('src/world-radar.mjs').read_text()
+          assert "if(fighting){if(dialog.open)dialog.close();return;}" in seam
+          assert 'groundSealRects(terrainHoles[0]' in seam and 'prepareWarp' in seam
+          assert 'safeTravelPosition(target.x,target.z' in s and 'castleGroundKeep' in s
+          assert 'grid-template-areas:"strike cover" "crouch break" "inspect camera"' in s
+          assert 'travel.onclick=async' in radar and 'dungeonWarp.onclick=async' in s
           assert 'stone_gate_buttress' in Path('src/world-town-defenses.mjs').read_text()
           assert 'townMap()' in Path('src/world-radar.mjs').read_text()
           for x in ('worldAreaHud','dungeonMapDialog','master-job-v1','JOB_COMBAT[castleJob()]','worldMode?1:0'):
