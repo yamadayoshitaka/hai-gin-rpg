@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'b5138a595373b4d6d5190db12a21318359569d2f'
+  WORLD_SOURCE: '614a41117ff75b3e5f720b363cd0f63216fa3899'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -27,6 +27,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             silver-reign-field.html
+            world-action-export.html
             src/world-*.mjs
             src/environment-clock.mjs
             src/weather-runtime.mjs
@@ -35,6 +36,7 @@ jobs:
             qa/world-collision.test.mjs
             qa/world-town-defenses.test.mjs
             qa/world-masonry.test.mjs
+            qa/world-regional-design.test.mjs
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
       - name: Verify pinned source and existing regression tests
@@ -42,7 +44,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
           npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
-          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
@@ -53,8 +55,14 @@ jobs:
           assert 'function walkTick' in s and 'createSeamlessLandscape' in s
           assert 'stone_gate_buttress' in Path('src/world-town-defenses.mjs').read_text()
           assert 'townMap()' in Path('src/world-radar.mjs').read_text()
+          for x in ('worldAreaHud','dungeonMapDialog','master-job-v1','JOB_COMBAT[castleJob()]','worldMode?1:0'):
+              assert x in s,x
+          e=Path('world-action-export.html').read_text()
+          assert 'stageExport?jobMoves.filter' in e
+          Path('/tmp/world-export-check.mjs').write_text(e.split('<script type="module">',1)[1].split('</script>',1)[0])
           PY
           node --check /tmp/world-check.mjs
+          node --check /tmp/world-export-check.mjs
       - name: Restore latest successful Pages artifact without rollback
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,7 +91,7 @@ jobs:
           import hashlib, os, re, shutil
           root=Path("pages-dist")
           srcs=list(Path("src").glob("world-*.mjs"))+[Path("src/environment-clock.mjs"),Path("src/weather-runtime.mjs")]
-          allowed={"silver-reign-field.html","world-preview/source-commit.txt"}|{"world-preview/src/"+p.name for p in srcs}
+          allowed={"silver-reign-field.html","world-action-export.html","world-preview/source-commit.txt"}|{"world-preview/src/"+p.name for p in srcs}
           def protected():
               return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and str(p.relative_to(root)) not in allowed}
           before=protected()
@@ -101,6 +109,10 @@ jobs:
           for f in ("world-preview/design/silver-reign/world-tile-layout.json","world-preview/design/silver-reign/eryndor-locations.json"):
               assert (root/f).is_file(),f
           (root/"silver-reign-field.html").write_text(s)
+          exporter=Path("world-action-export.html").read_text()
+          for rel in re.findall(r'["\x27]\.\/world-preview/action-src/([^"\x27?]+)',exporter):
+              assert (root/"world-preview/action-src"/rel).is_file(),rel
+          (root/"world-action-export.html").write_text(exporter)
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Unrelated public file changed: refusing release"
           print("Verified byte-identical protected files:",len(before))
