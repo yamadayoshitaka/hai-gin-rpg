@@ -45,6 +45,7 @@ jobs:
             stage-asset-viewer.html
             body-action-studio.html
             tools/stage-batch/test_castle_runtime.mjs
+            src/swordsman-quality-v60.mjs
             tools/stage-batch/castle_design_blender.py
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/test_pages_stage_guard.py
