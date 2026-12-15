@@ -1067,8 +1067,8 @@ surface_specs={
     "paper":((.43,.33,.20,1),(.85,.77,.58,1),.88,0,45,.002),
     "wax":((.56,.45,.27,1),(.88,.80,.61,1),.62,0,18,.001),
     "flame":((.95,.28,.04,1),(1,.80,.20,1),.45,0,12,0),
-    "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
-    "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
+    "wood":((.20,.105,.055,1),(.46,.30,.16,1),.73,0,3.5,.035),
+    "stone":((.32,.30,.27,1),(.62,.59,.54,1),.84,0,6.5,.018),
     "roof":((.065,.095,.14,1),(.25,.34,.43,1),.70,.05,16,.025),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
     "fabric":((.12,.018,.025,1),(.42,.07,.09,1),.85,0,95,.018),
@@ -1122,24 +1122,24 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
         brick.inputs["Scale"].default_value=1
         brick.inputs["Brick Width"].default_value=.28 if family=="roof" else .5
         brick.inputs["Row Height"].default_value=.18 if family=="roof" else .25
-        brick.inputs["Mortar Size"].default_value=.012
-        brick.inputs["Mortar Smooth"].default_value=.008
+        brick.inputs["Mortar Size"].default_value=.009
+        brick.inputs["Mortar Smooth"].default_value=.006
         brick.inputs["Color1"].default_value=light
         brick.inputs["Color2"].default_value=dark
         brick.inputs["Mortar"].default_value=(.035,.045,.065,1) if family=="roof" else (.16,.15,.13,1)
         links.new(coord.outputs["UV"],brick.inputs["Vector"])
-        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.22 if family=="roof" else .35
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.18 if family=="roof" else .16
         links.new(brick.outputs["Color"],mix.inputs[1]);links.new(ramp.outputs["Color"],mix.inputs[2])
         links.new(mix.outputs[0],bs.inputs["Base Color"])
         links.new(brick.outputs["Fac"],bn.inputs["Height"])
-        bn.inputs["Strength"].default_value=.55
+        bn.inputs["Strength"].default_value=.32
         bn.invert=True
     elif family in ("fabric","brocade","wood"):
         wave=nodes.new("ShaderNodeTexWave");wave.wave_type="BANDS"
-        wave.bands_direction="X";wave.inputs["Scale"].default_value=12 if family=="wood" else 65
+        wave.bands_direction="X";wave.inputs["Scale"].default_value=5.5 if family=="wood" else 42
         wave.inputs["Distortion"].default_value=5 if family=="wood" else .3
         links.new(coord.outputs["UV"],wave.inputs["Vector"])
-        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.24
+        mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.12 if family=="wood" else .18
         links.new(ramp.outputs["Color"],mix.inputs[1]);links.new(wave.outputs["Color"],mix.inputs[2])
         links.new(mix.outputs[0],bs.inputs["Base Color"])
         links.new(wave.outputs["Fac"],fine.inputs["Height"])
