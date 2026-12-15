@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'fdcfdd02383b7f24dd8d9b82523260dc761d1dd5'
+  WORLD_SOURCE: 'b5138a595373b4d6d5190db12a21318359569d2f'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -34,6 +34,7 @@ jobs:
             qa/world-area-music.test.mjs
             qa/world-collision.test.mjs
             qa/world-town-defenses.test.mjs
+            qa/world-masonry.test.mjs
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
       - name: Verify pinned source and existing regression tests
@@ -41,7 +42,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
           npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
-          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
