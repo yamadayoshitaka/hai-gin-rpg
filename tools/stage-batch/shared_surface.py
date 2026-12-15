@@ -56,6 +56,13 @@ def material(family,n=1024):
     low=smooth_noise(rng,n,8);mid=smooth_noise(rng,n,32);fine=smooth_noise(rng,n,128)
     h=.50+.18*(low-.5)+.14*(mid-.5)+.09*(fine-.5)
     y,x=np.mgrid[0:n,0:n].astype(np.float32)/n
+    micro=smooth_noise(rng,n,256)
+    if family not in ("glass","water","flame"):h+=.045*(micro-.5)
+    if family=="wood":
+        knots=np.sin(2*np.pi*(x*19+.24*np.sin(2*np.pi*y*3)+.18*low))
+        h+=.035*knots
+    if family in ("stone","brick","plaster"):
+        h+=.032*np.maximum(0,(fine-.65)*3)
     mortar=None
     if family in ("stone","roof","floor","brick"):
         rows=8 if family in ("roof","brick") else 5
@@ -89,7 +96,7 @@ def material(family,n=1024):
     dx=(np.roll(h,-1,axis=1)-np.roll(h,1,axis=1))*strength
     dy=(np.roll(h,-1,axis=0)-np.roll(h,1,axis=0))*strength
     normal=np.stack((-dx,-dy,np.ones_like(h)),axis=2);normal=normal/np.linalg.norm(normal,axis=2,keepdims=True)*.5+.5
-    roughmap=np.repeat(np.clip(rough+.16*(h-.5),.16,.98)[:,:,None],3,axis=2)
+    roughmap=np.repeat(np.clip(rough+.22*(h-.5)+.035*(micro-.5),.16,.98)[:,:,None],3,axis=2)
     name="shared_surface_"+family
     mat=bpy.data.materials.new(name);mat.use_nodes=True;nodes=mat.node_tree.nodes;links=mat.node_tree.links;bs=nodes.get("Principled BSDF")
     bs.inputs["Roughness"].default_value=rough;bs.inputs["Metallic"].default_value=metal
