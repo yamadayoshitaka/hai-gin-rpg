@@ -313,7 +313,7 @@ jobs:
               for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
                   q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
               m["name"]=Path(m["url"]).parts[0]
-              for name in ("room-object-inventory.json","furniture-placement-audit.json","navigation-metrics.json","quality-summary.json","navigation-audit.json"):
+              for name in ("room-object-inventory.json","furniture-placement-audit.json","navigation-metrics.json","quality-summary.json","navigation-audit.json","castle-required-assets.json","castle-export-asset-audit.json"):
                   audit=src/m["name"]/name
                   if audit.is_file():
                       target=dst/m["name"]/name
