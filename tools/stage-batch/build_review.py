@@ -1,4 +1,4 @@
-import argparse,json,subprocess,sys,hashlib,shutil,time,os
+import argparse,json,subprocess,sys,hashlib,shutil,time
 from pathlib import Path
 from register_models import register
 HERE=Path(__file__).resolve().parent
@@ -45,7 +45,7 @@ def main():
         try:
             return (folder/".complete").read_text()==key and manifest(folder)==json.loads((folder/".manifest.json").read_text())
         except (OSError,ValueError):return False
-    common=list(HERE.glob("*.py"))
+    common=[p for p in HERE.glob("*.py") if not p.name.startswith("test_") and p.name!="pages_stage_guard.py"]
     assets=list((HERE.parent.parent/"assets/stage-source").rglob("*"))
     for job in jobs:
         id=job["id"]
@@ -88,14 +88,14 @@ def main():
                     if folder.exists():shutil.rmtree(folder)
                     tmp.rename(folder)
                 perf["steps"].append({"id":id,"step":label,"reused":valid,"seconds":round(time.monotonic()-start,3)})
-            chain=[GENERATORS[kind]]
+            chain=[GENERATORS[kind]]+(["castle_design_validate.py"] if kind=="castle_design" else [])
             checkpoint("01-geometry",chain,lambda:run(GENERATORS[kind],source,out))
             chain=chain+["geometry_detail.py"]
             checkpoint("02-detail",chain,lambda:run("geometry_detail.py",out/(kind+"-review.blend")))
             chain=chain+["material_review.py"]
             checkpoint("03-material",chain,lambda:run("material_review.py",out/(kind+"-review.blend"),out/"materials"))
             if kind=="castle_design":
-                chain=chain+["castle_supports.py"]
+                chain=chain+["castle_supports.py","castle_damage.py"]
                 checkpoint("04-support",chain,lambda:run("castle_supports.py",out/"materials/material-review.blend",out))
                 chain=chain+["lod_blender.py"]
                 checkpoint("05-lod",chain,lambda:run("lod_blender.py",out/"materials/material-review.blend",out/"materials"))
