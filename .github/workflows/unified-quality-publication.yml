@@ -177,6 +177,12 @@ jobs:
           from pathlib import Path
           import re,subprocess,tempfile,json,os
           root=Path('pages-dist')
+          # Pin changed world modules to the exact publication revision, including nested imports.
+          revision='${{ steps.refs.outputs.world }}'
+          html=root/'silver-reign-field.html'
+          html.write_text(re.sub(r"(from\s+['\x22]\./world-preview/src/[^'\x22?]+\.mjs)(['\x22])",lambda m:m[1]+'?v='+revision+m[2],html.read_text()))
+          for module in (root/'world-preview/src').glob('world-*.mjs'):
+              module.write_text(re.sub(r"(from\s+['\x22]\./[^'\x22?]+\.mjs)(['\x22])",lambda m:m[1]+'?v='+revision+m[2],module.read_text()))
           for file in ('object-list.html','silver-reign-field.html','stage-asset-viewer.html'):
               text=(root/file).read_text()
               with tempfile.TemporaryDirectory() as tmp:
