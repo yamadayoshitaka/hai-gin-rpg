@@ -1,0 +1,44 @@
+{
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "layers": [
+    "baseColor",
+    "normal",
+    "roughness",
+    "snow",
+    "char",
+    "ice",
+    "crack"
+  ],
+  "elements": [
+    "physical",
+    "fire",
+    "ice",
+    "lightning",
+    "wind"
+  ],
+  "assets": [
+    "tree",
+    "rock",
+    "grass",
+    "bush",
+    "ground",
+    "mountain"
+  ],
+  "combat": {
+    "authority": "existing action viewer one-on-one combat",
+    "adapter": "src/nature-runtime.mjs",
+    "integration": "pending existing combat event binding",
+    "singleSourceRequired": true
+  },
+  "collision": {
+    "ground": "rebuild heightfield after crater",
+    "tree": "replace standing collider with fallen collider",
+    "status": "pending"
+  },
+  "textureStatus": "specification only"
+}
