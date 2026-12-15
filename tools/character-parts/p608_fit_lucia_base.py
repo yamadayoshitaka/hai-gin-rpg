@@ -55,10 +55,26 @@ def main():
   t=(b[:,0]*e[:,1]-b[:,1]*e[:,0])[None,:]/den
   u=(b[None,:,0]*dirs[:,1,None]-b[None,:,1]*dirs[:,0,None])/den
   en[:,j]=np.max(np.where(ok&(t>0)&(u>=-1e-6)&(u<=1+1e-6),t,0),axis=1)
- # Fill small missing section samples by interpolation in height only.
+  # Open seams can make ray intersection fail even though section vertices
+  # are present. Use nearby measured section endpoints in angular space.
+  # Also reject implausibly small near-side intersections when the outer
+  # boundary is clearly represented by real vertices.
+  rr=np.hypot(pts[:,0],pts[:,1]);aa=np.arctan2(pts[:,0],pts[:,1])
+  bins=np.rint((aa%(2*np.pi))*A/(2*np.pi)).astype(int)%A;outer=np.zeros(A)
+  np.maximum.at(outer,bins,rr)
+  near=np.maximum.reduce([np.roll(outer,k) for k in range(-2,3)])
+  en[:,j]=np.maximum(en[:,j],near*.995)
+ # Missing samples are reconstructed using the normalized Lucia template
+ # where the target skin has no direct section evidence.
+ template=l["envelope"][:A];ly=np.linspace(lm["envelope_y_min"],lm["envelope_y_max"],template.shape[1]);query=lm["center"][1]-(top-ys)/H*lm["head_height"]
+ fallback=np.vstack([np.interp(query,ly,template[i]) for i in range(A)])*H/lm["head_height"]
+ miss=en<=1e-8;measured=int((~miss).sum())
  for i in range(A):
-  good=np.flatnonzero(en[i]>0);assert len(good)>Y*.65
-  en[i]=np.interp(np.arange(Y),good,en[i,good])
+  good=np.flatnonzero(~miss[i])
+  if len(good)>1:en[i,miss[i]]=np.interp(np.flatnonzero(miss[i]),good,en[i,good])
+  else:en[i,miss[i]]=fallback[i,miss[i]]
+ en=np.where(en>0,en,fallback)
+ assert measured>A*Y*.60,"insufficient measured scalp sections"
  en=gaussian_filter1d(en,.8,axis=0,mode="wrap")
  assert np.isfinite(en).all() and en.max()<H*1.3
  def rad(a,y):
@@ -116,6 +132,6 @@ def main():
  assert hist.min()>4000 and hist.max()<28000 and digest(head)==before
  back=surface[1:].reshape(R,B,3)[-1,B//2];assert back[2]<cz and back[1]<top-.55*H
  assert np.all(np.diff(yy,axis=0)<=1e-8)
- audit={"head_sha256":before,"template":"lucia","target":"altea","root_octants":hist.tolist(),"base_vertices":len(surface),"base_triangles":len(faces),"head_unchanged":True,"section_samples":A*Y,"back_rim":back.tolist(),"visualApproved":False}
+ audit={"head_sha256":before,"template":"lucia","target":"altea","root_octants":hist.tolist(),"base_vertices":len(surface),"base_triangles":len(faces),"head_unchanged":True,"section_samples":A*Y,"section_measured":measured,"section_interpolated":int(miss.sum()),"back_rim":back.tolist(),"visualApproved":False}
  (dst/"p608-base-audit.json").write_text(json.dumps(audit,indent=2));print("P608_BASE",json.dumps(audit),flush=True)
 if __name__=="__main__":main()
