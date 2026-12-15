@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 81c7b3548d133ab7c53086516cf4daaf5a30c540
+          ref: 21079a04f478afe94c7506196bbdf1734856d356
           sparse-checkout: |
             p609-base.mjs
             p612-groom.mjs
@@ -71,7 +71,7 @@ jobs:
           m=re.search(r'<script type="module">([\s\S]*?)</script>',s);assert m
           Path("/tmp/p612.mjs").write_text(m[1])
           PY
-          for f in p609-base.mjs p612-source-analysis.mjs p612-cpu-score.mjs p612-spline.mjs p611-landmarks.mjs p612-groom.mjs p608-auto-analysis.mjs p612-reference-editor.mjs /tmp/p612.mjs; do node --check "$f"; done
+          for f in p609-base.mjs p612-source-analysis.mjs p612-cpu-score.mjs p612-spline.mjs p611-landmarks.mjs p612-groom.mjs p608-auto-analysis.mjs p612-reference-editor.mjs tools/character-parts/p612_test.mjs /tmp/p612.mjs; do node --check "$f"; done
           node --max-old-space-size=4096 tools/character-parts/p612_test.mjs work/p612/character-sources
           echo PASS > work/p612/p612-test.ok
       - uses: actions/upload-artifact@v4
