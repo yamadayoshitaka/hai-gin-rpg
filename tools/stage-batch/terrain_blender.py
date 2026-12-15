@@ -3,6 +3,7 @@ from pathlib import Path
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from building_parts import animate
+from nature_textures import attach
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 s=json.loads(src.read_text());w,d=s["footprint"];u=float(s["cell_size"])
 if not all(isinstance(x,int) and 1<=x<=256 for x in (w,d)) or u<=0:raise ValueError("invalid footprint")
@@ -58,6 +59,10 @@ elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
     m=bpy.data.materials.new("ocean_"+pattern);m.use_nodes=True
     bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=({"sea":(.025,.24,.35,1),"shore":(.08,.45,.43,1),"deepsea":(.008,.055,.14,1)}[pattern]);bs.inputs["Roughness"].default_value=.18
     o.data.materials.append(m)
+    uv=o.data.uv_layers.new(name='WaterUV').data
+    for loop in o.data.loops:
+        v=o.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/size,v.y/depth)
+    attach(m,'water')
     for p in o.data.polygons:p.use_smooth=True
     o.shape_key_add(name="Basis");k=o.shape_key_add(name="wave")
     for v in k.data:
@@ -113,7 +118,7 @@ if kind=="tile":
         for i,k in enumerate((.72,.9,1.05,1.22)):
             m=bpy.data.materials.new(key+"_surface_"+str(i));m.use_nodes=True
             bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*[min(1,v*k) for v in base],1);bs.inputs["Roughness"].default_value=.92
-            o.data.materials.append(m)
+            attach(m,key);o.data.materials.append(m)
         for p in o.data.polygons:p.material_index=(p.index*13+sum(map(ord,o.name)))%4
         if not o.data.uv_layers:o.data.uv_layers.new(name="TerrainUV")
         uv=o.data.uv_layers.active.data
@@ -124,4 +129,4 @@ out.mkdir(parents=True,exist_ok=True)
 bpy.context.scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"terrain-review.blend").resolve()))
 bpy.ops.export_scene.gltf(filepath=str((out/"terrain-review.glb").resolve()),export_format="GLB",export_animations=True)
-(out/"audit.json").write_text(json.dumps({"status":"review_only","kind":kind,"footprint":[w,d],"limitations":["no texture","no runtime collision integration","animation export unverified"]}))
+(out/"audit.json").write_text(json.dumps({"status":"review_only","kind":kind,"footprint":[w,d],"limitations":["procedural textures not visually validated","no runtime collision integration","animation export unverified"]}))
