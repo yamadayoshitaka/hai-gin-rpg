@@ -1,0 +1,40 @@
+name: P588 Image face with retained hair
+on:
+  workflow_dispatch:
+  push:
+    branches: [p587-image-to-face]
+    paths: ['.github/workflows/p588-face-preserve-hair.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lucia-P587-glb
+          run-id: 49444566819
+          github-token: ${{ github.token }}
+          path: work/p588/face
+      - uses: actions/download-artifact@v4
+        with:
+          name: p586-baseline-review
+          run-id: 49441766542
+          github-token: ${{ github.token }}
+          path: work/p588/prior
+      - uses: ./.github/actions/setup-blender
+      - name: Assemble without old facial geometry or new low-quality hair
+        run: |
+          test -s work/p588/face/lucia_P587.glb
+          test -s work/p588/prior/P586_best.glb
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/p580-independent/p588_preserve_hair.py -- work/p588/face/lucia_P587.glb work/p588/prior/P586_best.glb work/p588/output/lucia_P588.glb
+          test -s work/p588/output/lucia_P588.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lucia-P588-glb
+          path: work/p588/output/lucia_P588.glb
+          if-no-files-found: error
+          compression-level: 0
