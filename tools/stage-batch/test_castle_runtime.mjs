@@ -105,7 +105,7 @@ assert.ok(order.every((id,i)=>combatMarkup.indexOf('id="'+id+'"')>=0&&(i===0||co
 for(const s of ['guardButton.onpointerdown','guardButton.onpointerup=guardButton.onpointercancel=guardButton.onlostpointercapture','castleGuardQueueUntil=now+2200','walkAction.time=clip.duration*.57','if(castleGuardActive(performance.now()))','castleGuardHeld)stageSP','castleGuardResult(now-castleGuardStart','castleCoverInput(axis,stickY,coverEdge)','peekHeld?1:coverPeekAmount','coverNormal?.85:sneaking?.78:1','castleDashUntil=performance.now()+1600','power>=65?32','castleSetCommand("aimAttack",castleLock?"ロック ON":"ロック OFF")'])assert.ok(viewer.includes(s),s);
 const techSource=readFileSync('src/arena-techniques.mjs','utf8').replace(/^export /gm,'');
 const techApi=vm.runInNewContext(techSource+';({LEVEL_LABELS,MAX_CHAIN,COMBO_TECHNIQUES,recognizeTechnique,enqueueAttack,techniqueWindow,techniqueImpact})');
-const simulateCommand=vm.runInNewContext(between('function castleComboClear','function castleAttackPhase')+between('function tickCastleAttack','function castleSlabPlan')+`
+const simulateCommand=vm.runInNewContext(between('function castleComboClear','let castleSpell=null')+between('function castleBreakAttack','function castleAttackPhase')+between('function tickCastleAttack','function castleSlabPlan')+`
 function simulateCommand(t){
  let motionLog=[],damageLog=[];walking=true;stageHP=100;stageSP=100;stageMP=100;castleComboClear();castleAfterDraw=null;castlePendingHit=null;castleMotionUntil=stageAttackAt=0;
  castlePlayMotion=(pattern,rate)=>{const clip=pattern.source.slice(1,-1);motionLog.push(clip);walkAction={time:0,getClip:()=>({duration:1})};return 1000/rate;};
