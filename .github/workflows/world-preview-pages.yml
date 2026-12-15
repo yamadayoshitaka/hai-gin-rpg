@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'ee53a67126368a749a419c491f285d2b561ba68c'
+  WORLD_SOURCE: '04ed74e8bbdfdf2897f8112d17de55f3f96e86fb'
   NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
