@@ -23,10 +23,11 @@ def install(root,layout,generated,revision):
         ident=s['id'];a=audits[ident];src=generated/a['file']
         assert src.name==ident+'.glb' and src.stat().st_size==a['bytes'],ident
         verify_glb(src)
+        assert a.get('reference')=='castle-grand-hall-v1' and set(a.get('reference_components',[]))=={'floor','wall','column','base','capital'},ident+' missing royal reference evidence'
         rel='object-master/regional/'+ident+'.glb';dst=stage/rel;shutil.copy2(src,dst)
         rows[:]=[r for r in rows if r.get('id') not in (ident,'regional-'+ident) and not str(r.get('url','')).split('?')[0].endswith('/regional/'+ident+'.glb')]
         category='settlement' if s['type'] in ('town','capital') else 'dungeon'
-        entry={'id':'regional-'+ident,'name':s['name'],'category':category,'url':rel,'sha256':digest(dst),'bytes':dst.stat().st_size,'regional_id':ident,'site_type':s['type'],'nation_id':s['nationId'],'source_template':'celestia-town' if category=='settlement' else 'celestia-regional-layout','geometry_status':'generated_navigation_pending','state_variants':{},'lod_variants':{}}
+        entry={'id':'regional-'+ident,'name':s['name'],'category':category,'url':rel,'sha256':digest(dst),'bytes':dst.stat().st_size,'regional_id':ident,'site_type':s['type'],'nation_id':s['nationId'],'source_template':'castle-grand-hall-v1 + celestia-town' if category=='settlement' else 'castle-grand-hall-v1 + celestia-regional-layout','reference_components':a['reference_components'],'geometry_status':'generated_navigation_pending','state_variants':{},'lod_variants':{}}
         rows.append(entry)
         registered.append(dict(s,asset='../../stage-output/'+rel,status='placed',object_master_id=entry['id'],sha256=entry['sha256']))
     write(catalog,d)
