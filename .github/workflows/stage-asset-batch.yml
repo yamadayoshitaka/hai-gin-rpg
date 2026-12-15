@@ -148,6 +148,8 @@ jobs:
         run: python tools/stage-batch/texture_intake.py
       - name: Regression tests
         run: python -m unittest discover -s tools/stage-batch -p 'test_*.py'
+      - name: Castle runtime geometry and navigation regression
+        run: node tools/stage-batch/test_castle_runtime.mjs
       - name: Validate authored job selection before Blender installation
         if: (inputs.mode == 'build_review' || inputs.mode == 'material_only')
         env:
