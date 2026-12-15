@@ -2,7 +2,7 @@
 import bpy,sys,json
 from pathlib import Path
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from bpy_extras.object_utils import world_to_camera_view
 from PIL import Image
 from scipy.ndimage import distance_transform_edt
@@ -28,7 +28,13 @@ for view,direction in views.items():
     scale=float(v.get("ortho_scale",cfg["ortho_scale"]))
     d=Vector(v.get("direction",direction)).normalized()
     cam.location=center+d*max(3,scale*3)
-    cam.rotation_euler=(-d).to_track_quat("-Z","Y").to_euler()
+    if "up" in v:
+        up=Vector(v["up"]).normalized()
+        right=up.cross(d).normalized()
+        up=d.cross(right).normalized()
+        cam.rotation_euler=Matrix((right,up,d)).transposed().to_euler()
+    else:
+        cam.rotation_euler=(-d).to_track_quat("-Z","Y").to_euler()
     cam.data.ortho_scale=scale
     bpy.context.view_layer.update()
     ref=np.asarray(Image.open(refs/(view+".png")).convert("L"))>127
