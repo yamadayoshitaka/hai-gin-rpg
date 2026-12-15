@@ -26,7 +26,13 @@ def export(id):
     bpy.ops.export_scene.gltf(filepath=str(p),export_format="GLB",export_extras=True,export_animations=False)
     return p
 def load_template(asset):
-    row=by_id.get(asset)
+    def matches(row):
+        return any(isinstance(v,str) and (v==asset or asset in v.split("?")[0].split("#")[0].split("/")) for v in (row.get("id"),row.get("name"),row.get("url"),row.get("glb")))
+    def score(row):
+        p=str(row.get("url") or row.get("glb") or "").split("?")[0]
+        return 200*bool(row.get("shared_mapchip") and row.get("id")==asset)+100*p.endswith("/materials/material-review.glb")+10*(row.get("id")==asset)+5*bool(row.get("lod_variants"))
+    candidates=sorted((row for row in rows if matches(row)),key=score,reverse=True)
+    row=candidates[0] if candidates else None
     if row is None:raise RuntimeError("Unregistered regional asset "+asset)
     p=(master.parent/row["url"].split("?")[0]).resolve()
     if not p.is_relative_to(site_root.resolve()) or not p.is_file():raise RuntimeError("Missing registered asset "+asset)
