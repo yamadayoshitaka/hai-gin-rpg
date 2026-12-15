@@ -27,3 +27,10 @@ test('single audio channel switches only after fade and pauses on mute',async()=
  assert.equal(a.src,WORLD_TRACKS.castle);assert.equal(a.plays,2);
  m.pause();assert.ok(a.paused);assert.equal(a.volume,0);
 });
+
+test('expanded town overrides stale castle overlap and covers whole footprint',()=>{
+ const expanded={origin:[10,0,20],castleBounds:[-20,40,-40,190],townBounds:[-47,67,20,176]};
+ for(const [x,z] of [[10,160],[-44,120],[65,173],[10,20]])assert.equal(worldMusicArea({x,z},expanded,'castle'),'town');
+ assert.equal(worldMusicArea({x:10,z:190},expanded,'field'),'field');
+ assert.equal(worldMusicArea({x:10,z:0},expanded,'town'),'castle');
+});
