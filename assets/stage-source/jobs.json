@@ -253,5 +253,30 @@
     "id": "castle-grand-hall-v1",
     "kind": "castle_design",
     "source": "castle-grand-hall-design.json"
+  },
+  {
+    "id": "tree-oak",
+    "kind": "prop",
+    "source": "tree-oak.json"
+  },
+  {
+    "id": "tree-pine",
+    "kind": "prop",
+    "source": "tree-pine.json"
+  },
+  {
+    "id": "tree-birch",
+    "kind": "prop",
+    "source": "tree-birch.json"
+  },
+  {
+    "id": "tree-cedar",
+    "kind": "prop",
+    "source": "tree-cedar.json"
+  },
+  {
+    "id": "tree-willow",
+    "kind": "prop",
+    "source": "tree-willow.json"
   }
 ]
