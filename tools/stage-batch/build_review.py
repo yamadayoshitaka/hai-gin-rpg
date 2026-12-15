@@ -8,7 +8,10 @@ def main():
     a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=True)
     subprocess.run([sys.executable,str(HERE/"castle_damage.py")],check=True)
     jobs=json.loads(a.jobs.read_text());results=[];seen=set()
-    if a.target!="all":
+    if a.target.startswith("concept-"):
+        from concept_library import prepare
+        jobs=prepare(a.target)
+    elif a.target!="all":
         jobs=[j for j in jobs if j["id"]==a.target]
         if not jobs:raise ValueError("Unknown stage target: "+a.target)
     def run(script,*args):
@@ -90,7 +93,7 @@ def main():
                     if folder.exists():shutil.rmtree(folder)
                     tmp.rename(folder)
                 perf["steps"].append({"id":id,"step":label,"reused":valid,"seconds":round(time.monotonic()-start,3)})
-            chain=[GENERATORS[kind]]+(["castle_design_validate.py"] if kind=="castle_design" else [])
+            chain=[GENERATORS[kind],"concept_library.py"]+(["castle_design_validate.py"] if kind=="castle_design" else [])
             checkpoint("01-geometry",chain,lambda:run(GENERATORS[kind],source,out))
             chain=chain+["geometry_detail.py"]
             checkpoint("02-detail",chain,lambda:run("geometry_detail.py",out/(kind+"-review.blend")))
