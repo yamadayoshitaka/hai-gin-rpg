@@ -233,3 +233,8 @@ for(const stage of ['royal-castle','castle-grand-hall-v1',null])assert.ok(townRe
 assert.ok(!townRequested(launchParams('action','tiles')));assert.ok(!townRequested(launchParams(null,'royal-castle')));
 for(const s of ['await load(a.url,"intact",{royalTown:true})','options.royalTown||castleTownRequested','城下町の組み立て未完了','if(!ok)return','if(!walking)$("explore").click()','menuToggle.click();castleLaunchNotice("")','城下町の読込失敗：','指定されたステージが登録されていません'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes('stage.value==="tiles"?"tiles":"royal-castle"'));
+
+const royalQuota=vm.runInNewContext(between('const castleRoyalPatrolQuotas=','function castleTownWaterBlocked')+';({castleRoyalPatrolQuotas,castleRoyalPatrolQuota})');
+assert.equal(Object.values(royalQuota.castleRoyalPatrolQuotas).reduce((a,b)=>a+b,0),50);
+for(const [floor,n] of [['城下町',12],['1F',8],['2F',6],['3F',5],['4F',5],['5F',4],['6F',4],['B1',3],['B2',3],['Roof',0]])assert.equal(royalQuota.castleRoyalPatrolQuota(floor),n);
+for(const s of ['root.userData.royalTown&&!castleRoyalPatrolQuota(f.userData.floor_label)','quota=root.userData.royalTown?castleRoyalPatrolQuota(f.userData.floor_label)','window.castlePatrolAudit={planned:50','attachRadius2=royal?24*24:729','retainRadius2=royal?28*28:900','if(seen||!root?.userData.royalTown','if(u.state==="search")return false;u.state="search"'])assert.ok(viewer.includes(s),s);
