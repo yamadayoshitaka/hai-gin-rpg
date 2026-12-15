@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'd9d618af08ca783c5c3ad8abf8fe9e0f3f0d3eb3'
+  WORLD_SOURCE: 'd6991eb2042926171e3f3d566f1c6841343288e8'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -98,14 +98,11 @@ jobs:
           json.loads(layout.read_text())
           s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
           (root/"silver-reign-field.html").write_text(s)
-          entry=(root/"stage-asset-viewer.html").read_text()
-          old='if(castleActionMode){const cast=castleActionParams.get("cast");'
-          assert old in entry, "Published castle viewer launch hook missing"
-          entry=entry.replace(old,'if(castleActionMode||castleActionParams.get("from")==="world"){const cast=castleActionParams.get("cast");',1)
-          old='const target=castleActionParams.get("stage");if(castleTownRequested(castleActionParams))'
-          assert old in entry, "Published castle target hook missing"
-          entry=entry.replace(old,'const target=castleActionParams.get("stage");if(castleActionParams.get("from")==="world"){const a=castleRegisteredModel(entries,"castle-grand-hall-v1");if(!a){castleLaunchNotice("城モデル未登録",true);return;}$("asset").value=a.url;$("panel").hidden=true;const ok=await load(a.url);if(!ok)return;if(!walking)$("explore").click();const back=document.createElement("button");back.textContent="世界マップへ";back.onclick=()=>location.href="silver-reign-field.html";$("toolbar").append(back);return;}if(castleTownRequested(castleActionParams))',1)
-          (root/"world-castle-entry.html").write_text(entry)
+          original=(root/"stage-asset-viewer.html").read_text()
+          assert 'castleTownRequested' in original and 'castleWalkSpeed' in original, "Original infiltration runtime not available"
+          # Old entry URL remains compatible, but never copies or forks the original runtime.
+          target="stage-asset-viewer.html?from=action&stage=royal-castle&cast=commander-female&enemies=1&v=town-launch-2"
+          (root/"world-castle-entry.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+target.replace("&","&amp;")+'"><a href="'+target.replace("&","&amp;")+'">城・潜伏探索</a>')
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
