@@ -467,8 +467,18 @@ jobs:
           cp body-action-studio.html pages-dist/stage-action-export.html
           grep -Fq "window.stageExportCast" pages-dist/stage-action-export.html
           python - <<'PY'
-          import os
+          import os,re
           from pathlib import Path
+          studio=Path("pages-dist/body-action-studio.html")
+          bridge=re.search(r'<!-- castle-action-bridge:start -->.*?<!-- castle-action-bridge:end -->',Path("body-action-studio.html").read_text(),re.S)
+          if not bridge: raise SystemExit("Missing castle action bridge")
+          if studio.is_file():
+              old=studio.read_text()
+              old=re.sub(r'<!-- castle-action-bridge:start -->.*?<!-- castle-action-bridge:end -->','',old,flags=re.S)
+              if "</html>" not in old: raise SystemExit("Action viewer HTML invalid")
+              studio.write_text(old.replace("</html>",bridge.group(0)+"\n</html>"))
+          else:
+              studio.write_text(Path("body-action-studio.html").read_text())
           p=Path("pages-dist/stage-asset-viewer.html")
           s=p.read_text()
           stamp='<div style="position:fixed;bottom:0;right:0;z-index:9999;background:#222;color:white;font:10px monospace;pointer-events:none">Build '+os.environ["GITHUB_SHA"][:12]+'</div>'
