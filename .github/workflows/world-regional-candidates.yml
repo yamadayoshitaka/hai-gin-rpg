@@ -47,8 +47,11 @@ jobs:
       - name: Generate candidate geometry
         run: |
           set -euo pipefail
-          if ! command -v blender >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y blender; fi
-          blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-layout.json pages-dist regional-output
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          unset PYTHONPATH PYTHONHOME
+          /usr/bin/blender -b --python-exit-code 1 --python-expr "import numpy; print('NumPy:',numpy.__version__)"
+          /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-layout.json pages-dist regional-output
           python - <<'PY'
           import json
           from pathlib import Path
