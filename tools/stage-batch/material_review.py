@@ -8,6 +8,11 @@ scene=bpy.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.samples=16
 audit=[]
+# Non-castle assets previously had no common material path; use shared metric PBR.
+if not any(o.type=="MESH" and any(slot.material and slot.material.name.startswith("castle_surface_") for slot in o.material_slots) for o in scene.objects):
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from shared_surface import apply_shared_surfaces
+    audit.extend(apply_shared_surfaces(scene))
 # Bake each shared procedural material on a UV plane using its object coordinates.
 for mat in list(bpy.data.materials):
     if not mat.use_nodes or not mat.name.startswith("castle_surface_") or not any(o.type=="MESH" and any(slot.material==mat for slot in o.material_slots) for o in scene.objects):
@@ -159,7 +164,7 @@ for mat in list(bpy.data.materials):
         bs.inputs["Metallic"].default_value=0.0
         bs.inputs["Specular IOR Level"].default_value=.22
     audit.append({"material":mat.name,"channels":[c for c,_,_ in baked],"resolution":resolution,"metallic":float(bs.inputs["Metallic"].default_value),"pixel_checks":[label for _,_,label in baked]})
-if not audit: raise RuntimeError("No castle surface materials baked")
+if not audit: raise RuntimeError("No PBR surface materials prepared")
 for entry in audit:
     missing={"Base Color","Roughness","Normal"}-set(entry["channels"])
     if missing:raise RuntimeError(f"Incomplete PBR material {entry['material']}: {sorted(missing)}")
