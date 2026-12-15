@@ -8,7 +8,7 @@ export function canWalk(layout,active,from,to,craters=[],radius=.45){
  const h=surfaceHeight(layout,active,to.x,to.z,craters),old=surfaceHeight(layout,active,from.x,from.z,craters);
  if(Math.abs(h-old)>Math.max(.12,dist*1.2))return false;
  const cx=Math.floor(to.x/CHUNK),cz=Math.floor(to.z/CHUNK);
- for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++)for(const t of active.get(i+','+j)?.placements??[]){const next=treeObstacleDistance(t,to.x,to.z);if(next<radius&&next<treeObstacleDistance(t,from.x,from.z))return false;}
- for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++)for(const rock of active.get(i+','+j)?.cover?.rocks??[]){const next=Math.hypot(to.x-rock.x,to.z-rock.z);if(next<radius+rock.s&&next<Math.hypot(from.x-rock.x,from.z-rock.z))return false;}
+ for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++)for(const t of active.get(i+','+j)?.placements??[]){if(Math.abs(to.x-t.x)>10||Math.abs(to.z-t.z)>10)continue;const next=treeObstacleDistance(t,to.x,to.z);if(next<radius&&next<treeObstacleDistance(t,from.x,from.z))return false;}
+ for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++)for(const rock of active.get(i+','+j)?.cover?.rocks??[]){if(Math.abs(to.x-rock.x)>3||Math.abs(to.z-rock.z)>3)continue;const next=Math.hypot(to.x-rock.x,to.z-rock.z);if(next<radius+rock.s&&next<Math.hypot(from.x-rock.x,from.z-rock.z))return false;}
  return true;
 }
