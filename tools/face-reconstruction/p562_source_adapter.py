@@ -128,6 +128,18 @@ def main():
     expected={stage+"/"+v["id"] for stage,s in contract["sheets"].items() for v in s["slots"]}
     optional={stage+"/"+v["id"] for stage,s in contract["sheets"].items() for v in s["slots"] if v["allow_absent"]}
     src=out/"source";src.mkdir(exist_ok=True);m,cov=prepare(c,src);slots=m["slots"]
+    # When an explicit restored source is supplied, verify it against the
+    # archive selection and use those exact files as the working inputs.
+    restored=os.environ.get("P594_REGISTERED_SOURCE")
+    if restored:
+        import shutil
+        source=Path(restored).resolve()
+        assert load(source/"candidate_manifest.json")==load(src/"candidate_manifest.json"),"registered source manifest mismatch"
+        for key,r in slots.items():
+            p=(source/r["path"]).resolve()
+            assert p.is_relative_to(source) and sha(p.read_bytes())==r["sha256"],key
+            shutil.copyfile(p,src/r["path"])
+        print("P594_REGISTERED_SOURCE_VERIFIED",c,len(slots),flush=True)
     missing=expected-set(slots);assert not missing-optional,"missing required source"
     assert all(sha((src/r["path"]).read_bytes())==r["sha256"] for r in slots.values())
     # The character's adopted-sheet bundle is the identity provenance here,
