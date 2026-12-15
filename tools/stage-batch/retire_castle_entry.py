@@ -32,6 +32,7 @@ def retire_markup(source):
     # Internal action launch calls survive through the canonical shared runtime.
     source = source.replace("world-action-castle.html", "stage-asset-viewer.html")
     source = source.replace("world-castle-entry.html", "silver-reign-field.html")
+    source = source.replace("本城と城下町・潜入", "本城と城下町")
     return source, removed
 
 def retire(root):
@@ -52,6 +53,18 @@ def retire(root):
         if raw != cleaned:
             p.write_text(cleaned, encoding="utf-8")
             modified[p.name] = removed
+    # Dynamic controls can be recreated by older JS after static markup cleanup.
+    guard = r"""<script id="retired-castle-launch-guard">(()=>{const label=/^(?:城[・･\\s]*(?:潜入|潜伏)(?:[・･\\s]*(?:探索|ビューア|ビューワー|ビューアー|テスト|起動))?|城潜入専用ビューア)(?:を開く)?$/;let queued=false;function clean(){queued=false;for(const el of document.querySelectorAll('button,a,[role="button"]')){const t=(el.textContent||'').trim().replace(/^[^\\p{L}\\p{N}]+/u,'');if(label.test(t))el.remove();}for(const el of document.querySelectorAll('option'))if(el.textContent==='本城と城下町・潜入')el.textContent='本城と城下町';}function schedule(){if(!queued){queued=true;requestAnimationFrame(clean);}}clean();new MutationObserver(records=>{if(records.some(r=>r.addedNodes.length))schedule();}).observe(document.body||document.documentElement,{childList:true,subtree:true});})();</script>"""
+    for name in ("index.html","game.html","body-action-studio.html","stage-asset-viewer.html","silver-reign-field.html"):
+        p=root/name
+        if not p.is_file():continue
+        raw=p.read_text()
+        # Only real full pages, not minimal fixtures used by the unit test.
+        if "<html" not in raw.lower() or "retired-castle-launch-guard" in raw:continue
+        if "</body>" in raw:raw=raw.replace("</body>",guard+"</body>",1)
+        elif "</html>" in raw:raw=raw.replace("</html>",guard+"</html>",1)
+        else:raw+=guard
+        p.write_text(raw)
     assert all(not (root / name).exists() for name in RETIRED)
     print("Retired duplicate castle pages:", deleted, "removed launch controls:", modified)
     return modified
