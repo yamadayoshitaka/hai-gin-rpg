@@ -263,6 +263,19 @@ def hearth(x,y,z,g):
         arch=cube("stone_fireplace_arch",(x+.68*math.cos(a),y-.32,z+.88+.68*math.sin(a)),(.22,.12,.25),g)
         arch.rotation_euler.y=-a
     cube("metal_fireplace_grate",(x,y,z+.14),(1.05,.48,.08),g)
+def display_sword(x,y,z,g,key):
+    parts=[cube("metal_armory_sword_blade",(x,y,z+.45),(.075,.035,.78),g),
+           cube("metal_armory_sword_fuller",(x,y-.02,z+.46),(.018,.009,.65),g),
+           cube("metal_armory_sword_crossguard",(x,y,z+.86),(.23,.075,.055),g),
+           cylinder("wood_armory_sword_grip",(x,y,z+.98),.035,.19,g,12),
+           cylinder("metal_armory_sword_pommel",(x,y,z+1.09),.048,.065,g,12)]
+    tip=cube("metal_armory_sword_point",(x,y,z+.045),(.052,.029,.09),g)
+    for v in tip.data.vertices:
+        if v.co.z<0:v.co.x*=.12
+    parts.append(tip)
+    for ob in parts:ob["damage_group"]=key;ob["damageable"]=True
+    return parts
+placement_omissions=[]
 for f in s["floors"]:
     z=f["z"];g0=groups[z]
     for room in f["rooms"]:
@@ -390,6 +403,49 @@ for f in s["floors"]:
                     cube("fabric_chair_back_pad",(cx,cy+side*.22,z+1.02),(.48,.06,.48),g0)
                     for dx in (-.24,.24):
                         for dy in (-.24,.24):cube("wood_chair_leg",(cx+dx,cy+dy,z+.2),(.08,.08,.4),g0)
+        # Role-specific small props: attach to the actual tabletop or cabinet, not to the room floor.
+        if role in ("guard","armory"):
+            for j in range(3):
+                yy=y+(6+j*.8 if role=="guard" else 2+j*1.6)
+                if yy<y+d-.45:display_sword(x+w-1.24,yy,z+.20,g0,f"sword_{z}_{role}_{x}_{j}")
+        if role=="royal":
+            cx=x+w-2;cy=y+d-3
+            cube("wood_bed_footboard",(cx,cy-1.39,z+.52),(2.05,.12,.45),g0)
+            for dx in (-.94,.94):
+                cube("brocade_bed_cover_border",(cx+dx,cy-.45,z+.83),(.055,1.85,.025),g0)
+            cube("fabric_bed_headboard_upholstery",(cx,cy+1.31,z+1.08),(1.72,.07,.58),g0)
+        if role=="guest":
+            cx=x+w-2;cy=y+d-3
+            cube("fabric_guest_cover",(cx,cy-.35,z+.80),(1.37,1.48,.08),g0)
+            cube("wood_guest_footboard",(cx,cy-1.18,z+.46),(1.42,.1,.35),g0)
+        # Add props on supported surfaces before connected furniture placement.
+        tables=[ob for ob in g0.children if ob not in before and ob.name.startswith("wood_table_top")]
+        for ti,top in enumerate(tables):
+            tx,ty,tz=top.location;surface=tz+max(v.co.z for v in top.data.vertices)
+            if role in ("office","study","library","council"):
+                cube("paper_desk_document",(tx-.25,ty,surface+.009),(.28,.39,.018),g0)
+                cylinder("paper_desk_scroll",(tx+.19,ty,surface+.055),.055,.32,g0,12).rotation_euler.y=math.pi/2
+                cylinder("ceramic_desk_inkpot",(tx+.39,ty+.18,surface+.045),.058,.09,g0,16)
+                beam("wood_desk_quill",(tx+.40,ty+.18,surface+.075),(tx+.49,ty+.18,surface+.30),.013,g0)
+            elif role in ("royal","guest","dressing"):
+                cylinder("ceramic_bedside_pitcher",(tx-.18,ty,surface+.13),.105,.26,g0,20)
+                cylinder("metal_bedside_tray",(tx+.19,ty,surface+.02),.12,.04,g0,20)
+            elif role=="kitchen":
+                cube("wood_kitchen_cutting_board",(tx,ty,surface+.025),(.48,.32,.05),g0)
+                cube("metal_kitchen_knife",(tx+.18,ty,surface+.06),(.045,.22,.018),g0)
+            elif role=="laboratory":
+                cylinder("ceramic_alchemy_jar",(tx-.43,ty,surface+.12),.095,.24,g0,20)
+                cylinder("ceramic_alchemy_bowl",(tx+.30,ty+.18,surface+.055),.12,.11,g0,24)
+            elif role=="guard":
+                cube("paper_guard_roster",(tx-.22,ty,surface+.01),(.32,.42,.02),g0)
+                cylinder("metal_guard_mug",(tx+.22,ty,surface+.09),.08,.18,g0,16)
+            if role in ("office","study","library","council","royal","guest"):
+                # Candle fixture has a distinct break group and a support surface.
+                px=tx;py=ty-.26;key=f"room_candle_{z}_{role}_{x}_{y}_{ti}"
+                parts=[cylinder("metal_room_candle_base",(px,py,surface+.025),.075,.05,g0,16),
+                       cylinder("wax_room_candle",(px,py,surface+.12),.035,.14,g0,16),
+                       cylinder("flame_candle",(px,py,surface+.21),.016,.04,g0,10)]
+                for ob in parts:ob["damage_group"]=key
         # Role-specific furniture variants, included in the placement pass.
         if role in ("royal","guest","office","study","library"):
             cx=x+2;yy=y+d-2
@@ -443,6 +499,7 @@ for f in s["floors"]:
         for ob in parts:
             if ob.get("placement_unresolved"):
                 print("CLEARANCE OMIT",ob.name,flush=True)
+                placement_omissions.append({"floor":z,"room":role,"object":ob.name,"reason":"no circulation-safe placement"})
                 bpy.data.objects.remove(ob,do_unlink=True)
         # Audit unresolved layouts rather than silently claiming clearance.
 # Protect every stair opening, leaving only the arrival landing open.
@@ -937,6 +994,8 @@ for f in s["floors"]:
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "ceramic":((.46,.43,.36,1),(.83,.80,.70,1),.28,0,32,.003),
+    "paper":((.43,.33,.20,1),(.85,.77,.58,1),.88,0,45,.002),
+    "wax":((.56,.45,.27,1),(.88,.80,.61,1),.62,0,18,.001),
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
     "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
@@ -1056,7 +1115,7 @@ for t in s["stairs"]:
     rise=t["to"]-t["from"];n=math.ceil(rise/.17);run=t["rect"][3]-3
     stair_audit.append({"from":t["from"],"to":t["to"],"riser":rise/n,"tread":run/n,"width":3,"landing":1.5,"dimension_pass":rise/n<=.18 and run/n>=.25})
 out.mkdir(parents=True,exist_ok=True)
-(out/"furniture-placement-audit.json").write_text(json.dumps({"unresolved":[o.name for o in bpy.context.scene.objects if o.get("placement_unresolved")],"assembly_count":len({o.get("furniture_assembly") for o in bpy.context.scene.objects if o.get("furniture_assembly")})},indent=2))
+(out/"furniture-placement-audit.json").write_text(json.dumps({"unresolved":[o.name for o in bpy.context.scene.objects if o.get("placement_unresolved")],"assembly_count":len({o.get("furniture_assembly") for o in bpy.context.scene.objects if o.get("furniture_assembly")}),"omitted":placement_omissions},indent=2))
 (out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
 bpy.context.view_layer.update()
 issues=[]
