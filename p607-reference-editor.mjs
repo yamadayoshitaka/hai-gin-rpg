@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {analyzeHair,initialFromViews} from './p606-auto-analysis.mjs';
+import {analyzeHair,initialFromViews} from './p607-auto-analysis.mjs';
 import {VIEWS,SIZE,extractMask,scoreViews,guideFromTwo} from './p604-reference.mjs';
 import {PARTS,buildGroom} from './p607-groom.mjs';
 const labels={front:'正面',left:'左側面',right:'右側面',back:'背面'};
