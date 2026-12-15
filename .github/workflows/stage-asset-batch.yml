@@ -202,7 +202,12 @@ jobs:
           from pathlib import Path
           jobs=json.loads(Path("assets/stage-source/jobs.json").read_text())
           ids=[j["id"] for j in jobs]
-          if os.environ["TARGET"] not in ["all",*ids]: raise SystemExit("Unknown authored target: "+os.environ["TARGET"]+"; valid: "+", ".join(ids))
+          if os.environ["TARGET"].startswith("concept-"):
+              import sys
+              sys.path.insert(0,"tools/stage-batch")
+              from concept_library import select
+              if not select(os.environ["TARGET"]): raise SystemExit("Unknown concept target")
+          elif os.environ["TARGET"] not in ["all",*ids]: raise SystemExit("Unknown authored target: "+os.environ["TARGET"]+"; valid: "+", ".join(ids))
           PY
           python -m compileall -q tools/stage-batch
       - name: Install Blender
@@ -290,6 +295,12 @@ jobs:
           from pathlib import Path
           jobs=json.loads(Path('assets/stage-source/jobs.json').read_text())
           target="${{ inputs.target || (contains(github.event.head_commit.message, '[castle-only]') && 'castle-grand-hall-v1') || 'all' }}"
+          if target.startswith("concept-"):
+              import sys
+              sys.path.insert(0,"tools/stage-batch")
+              from concept_library import select
+              jobs=[j for j,_ in select(target)]
+              target="all"
           for j in jobs:
               if target!='all' and j['id']!=target: continue
               p=Path('stage-output')/j['id']/'materials'/'material-review.glb'
