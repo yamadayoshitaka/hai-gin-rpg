@@ -78,6 +78,20 @@ def publish(root,improve=True):
                 if e.get("sha256"):e["sha256"]=hashlib.sha256(asset.read_bytes()).hexdigest()
             rows[ident]=e
     if not rows:raise RuntimeError("Empty object master")
+    # Keep the generation catalog fingerprint valid after sampler-only changes.
+    for cat in CATALOGS:
+        path=root/cat
+        if not path.is_file():continue
+        data=json.loads(path.read_text());dirty=False
+        for e in data.get("models",data.get("assets",[])):
+            url=e.get("url") or e.get("glb")
+            if not url:continue
+            asset=resolve(root,path.parent,url)
+            if asset in files and files[asset]["sampling_upgraded"]:
+                e["bytes"]=files[asset]["bytes"]
+                if e.get("sha256"):e["sha256"]=hashlib.sha256(asset.read_bytes()).hexdigest()
+                dirty=True
+        if dirty:path.write_text(json.dumps(data,ensure_ascii=False,indent=2))
     models=list(rows.values())
     summary={"registered":len(models),"available":sum(e["available"] for e in models),"missing_references":missing,"categories":dict(collections.Counter(e["category"] for e in models)),"unique_glb_files":len(files),"sampling_upgraded":sum(x["sampling_upgraded"] for x in files.values()),"without_textures":[e["id"] for e in models if not e.get("texture_count")],"without_normal_maps":[e["id"] for e in models if not e.get("normal_map_count")],"shared_mapchips":sum(bool(e.get("shared_mapchip")) and not e.get("alias_of") for e in models)}
     master.write_text(json.dumps({"schema_version":1,"models":models,"summary":summary},ensure_ascii=False,indent=2))
@@ -92,6 +106,7 @@ def publish(root,improve=True):
     for name in ("world-mapchips.mjs","world-tree-detail.mjs"):
         p=root/"world-preview/src"/name
         if p.is_file():p.write_text(p.read_text().replace("stage-output/review-catalog.json","stage-output/object-master.json"))
+    if missing:print("OBJECT MASTER missing references:",len(missing))
     print("OBJECT MASTER",json.dumps(summary,ensure_ascii=False))
     return summary
 if __name__=="__main__":
