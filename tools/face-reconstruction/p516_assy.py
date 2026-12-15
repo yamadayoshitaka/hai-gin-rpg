@@ -409,7 +409,7 @@ ee=edges[mask_edges]
 # Vectorized bin-by-bin exact crossing of the fixed z coordinates.
 z1=p[ee[:,0],2];z2=p[ee[:,1],2]
 edge_lists=[np.flatnonzero((np.minimum(z1,z2)<=z)&(np.maximum(z1,z2)>=z)&(np.abs(z2-z1)>1e-10)) for z in zq]
-def profile(v):
+def sampled_lip_profile(v):
     vals=np.full(len(zq),np.nan)
     for i,(z,ids) in enumerate(zip(zq,edge_lists)):
         if len(ids):
@@ -419,7 +419,7 @@ def profile(v):
     good=np.isfinite(vals);assert good.sum()>len(vals)//2
     return np.interp(zq,zq[good],vals[good])
 def error(v):
-    cur=profile(v);m=active>.75
+    cur=sampled_lip_profile(v);m=active>.75
     return float(np.mean(np.abs(cur[m]-target[m]))),cur
 def report(cur):
     out={}
