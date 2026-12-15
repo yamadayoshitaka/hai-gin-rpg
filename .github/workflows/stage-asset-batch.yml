@@ -45,6 +45,7 @@ jobs:
             stage-asset-viewer.html
             body-action-studio.html
             tools/stage-batch/test_castle_runtime.mjs
+            assets/stage-source/jobs.json
             src/swordsman-quality-v60.mjs
             src/arena-techniques.mjs
             src/arena-magic-catalog.mjs
