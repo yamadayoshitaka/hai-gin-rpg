@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'b6d5c59aff0f9c3138a6255b876f734557850957'
+  WORLD_SOURCE: 'fb78c2872ffee40034ebac3bf447d42bd5c41d68'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -40,6 +40,7 @@ jobs:
             qa/world-render-policy.test.mjs
             qa/world-landscape-variants.test.mjs
             qa/world-travel-safety.test.mjs
+            qa/world-movement-policy.test.mjs
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
       - name: Verify pinned source and existing regression tests
@@ -47,7 +48,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
           npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
-          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs qa/world-render-policy.test.mjs qa/world-landscape-variants.test.mjs qa/world-travel-safety.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs qa/world-render-policy.test.mjs qa/world-landscape-variants.test.mjs qa/world-travel-safety.test.mjs qa/world-movement-policy.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
@@ -72,6 +73,8 @@ jobs:
           assert 'safeTravelPosition(target.x,target.z' in s and 'castleGroundKeep' in s
           assert 'grid-template-areas:"strike cover" "crouch break" "inspect camera"' in s
           assert 'travel.onclick=async' in radar and 'dungeonWarp.onclick=async' in s
+          assert 'slopeTravel(outdoorNow,outdoorNext,outdoorAhead,stride)' in s and 'movementBudget({fps:' in s
+          assert 'cachedHeight(x0,z0)' in seam and 'budget.chunkMs' in seam
           assert 'stone_gate_buttress' in Path('src/world-town-defenses.mjs').read_text()
           assert 'townMap()' in Path('src/world-radar.mjs').read_text()
           for x in ('worldAreaHud','dungeonMapDialog','master-job-v1','JOB_COMBAT[castleJob()]','worldMode?1:0'):
