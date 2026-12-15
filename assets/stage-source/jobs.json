@@ -293,5 +293,15 @@
     "id": "tile-deepsea",
     "kind": "terrain",
     "source": "tile-deepsea.json"
+  },
+  {
+    "id": "tile-mountain",
+    "kind": "terrain",
+    "source": "tile-mountain.json"
+  },
+  {
+    "id": "tile-valley",
+    "kind": "terrain",
+    "source": "tile-valley.json"
   }
 ]
