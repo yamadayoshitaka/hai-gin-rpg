@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '6e452e3ffbf9ac48e547c025c46b141f180d95fd'
+  WORLD_SOURCE: '2eef4ff49d2abe84b901a92a135d1f7c4c193323'
   CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
   NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
