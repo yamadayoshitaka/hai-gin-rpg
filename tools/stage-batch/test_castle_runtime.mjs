@@ -148,3 +148,8 @@ for(const [distance,previous,expected] of [[5,-1,0],[25,-1,1],[65,-1,2],[19,0,0]
 const lodDetail=vm.runInNewContext(between('function castleLodDetail','function castleRenderDetail')+';castleLodDetail');
 for(const [name,expected] of [['roof_tower_spire',0],['stone_outer_wall',0],['metal_training_shield',0],['wood_chair',1],['metal_fork_tine',2]])assert.equal(lodDetail(name),expected);
 for(const s of ['castleRepairSpireMaterials(root)','castle_slate_runtime','castleSpireMaterialAudit','castleRenderDetail(e.o,e.box)','castleLodCounts','map.wrapS=map.wrapT=T.RepeatWrapping'])assert.ok(viewer.includes(s),s);
+
+const triCount=vm.runInNewContext(between('function castleTriangleCount','function castleGeometryLodCandidate')+';castleTriangleCount');
+assert.equal(triCount({index:{count:1200},attributes:{position:{count:300}}}),400);
+assert.equal(triCount({attributes:{position:{count:900}}}),300);
+for(const s of ["lod_variants:Object.fromEntries","castleGeometryLodCompatible","castleGeometryLodRequest(level)","p.raycast=()=>{}","p.geometry=g;p.material=o.material","castleGeometryLodSync();castleBatchSync(now)","geometryLodDraws","castleResetGeometryLod();castleResetBatches()","o.userData.broken||!visibleTree(o)","cullLastNav===castleNavRevision"])assert.ok(viewer.includes(s),s);
