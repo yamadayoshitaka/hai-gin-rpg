@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '68d3f8fdfe9b7e5ca83d5b796961746a139a86b5'
+  WORLD_SOURCE: 'a9b1afa62749816173e018e39e3bd920477fbdb6'
   AUDIO_SOURCE: 'd4f71725a0fe9569f4249dfc0bed4cb708d9441e'
   CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
   NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
@@ -292,6 +292,34 @@ jobs:
           PY
       - name: Retire redundant castle infiltration entry and buttons
         run: python publication-policy/tools/stage-batch/retire_castle_entry.py pages-dist
+      - name: Publish object master inventory and asset availability audit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          from urllib.parse import urlsplit, unquote
+          import json
+          root=Path("pages-dist")
+          rows=[]
+          for name in ("stage-output/review-catalog.json","assets/stage-models/review-catalog.json","assets/stage-models/manifest.json"):
+              path=root/name
+              if not path.is_file():continue
+              data=json.loads(path.read_text())
+              for e in data.get("models",data.get("assets",[])):
+                  url=e.get("url") or e.get("glb")
+                  if not url:continue
+                  loc=urlsplit(url)
+                  asset=(path.parent/unquote(loc.path)).resolve()
+                  present=not loc.scheme and not loc.netloc and asset.is_relative_to(root.resolve()) and asset.is_file()
+                  rows.append({"id":e.get("id") or e.get("name"),"category":e.get("category") or e.get("kind") or "unclassified","catalog":name,"url":url,"present":present,"bytes":asset.stat().st_size if present else None,"shared_mapchip":bool(e.get("shared_mapchip")),"alias_of":e.get("alias_of"),"lods":list((e.get("lod_variants") or {}).keys()),"states":list((e.get("state_variants") or {}).keys())})
+          unique={}
+          for e in reversed(rows):unique[e["id"] or e["url"]]=e
+          items=list(unique.values())
+          summary={"unique":len(items),"available":sum(e["present"] for e in items),"missing":sum(not e["present"] for e in items),"shared_mapchips":sum(e["shared_mapchip"] and not e["alias_of"] for e in items),"categories":dict(Counter(e["category"] for e in items)),"objects":items}
+          dest=root/"world-preview/object-master-audit.json"
+          dest.write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          print(json.dumps({k:v for k,v in summary.items() if k!="objects"},ensure_ascii=False))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
