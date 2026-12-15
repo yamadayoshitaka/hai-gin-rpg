@@ -5,6 +5,7 @@ on:
     branches: [stage-asset-batch-v2]
     paths:
       - '.github/workflows/stage-asset-batch.yml'
+      - 'tools/stage-batch/test_castle_runtime.mjs'
   workflow_dispatch:
     inputs:
       release:
@@ -417,7 +418,18 @@ jobs:
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/retire_castle_entry.py
             tools/stage-batch/publish_object_master.py
+            assets/stage-source/object-master-release-status.json
           sparse-checkout-cone-mode: false
+      - name: Require full object master acceptance before release
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("assets/stage-source/object-master-release-status.json")
+          data=json.loads(p.read_text())
+          assert data["release_ready"] is True, "Object master release remains frozen"
+          assert data["required"] and all(x["status"]=="accepted" and x.get("evidence_ref") for x in data["required"]), "Missing acceptance evidence"
+          PY
       - uses: actions/download-artifact@v4
         if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
         with:
