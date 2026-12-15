@@ -15,10 +15,10 @@ def find(name):
     paths=list(archive.rglob(name))
     if len(paths)!=1: raise ValueError(f"Expected exactly one {name}, got {paths}")
     return paths[0]
-audit=json.loads(find("audit.json").read_text())
+audit=json.loads((archive/"p584-output"/"audit.json").read_text())
 cal=audit["stages"]["calibration"]
 def mask(group,v):
-    return Image.open(find(group+"_"+v+".png")).convert("L").point(lambda p:255 if p>127 else 0)
+    return Image.open(archive/"p580-originals"/"sam_masks"/(group+"_"+v+".png")).convert("L").point(lambda p:255 if p>127 else 0)
 def bbox(im):
     q=im.getbbox()
     if q is None: raise ValueError("empty source mask")
