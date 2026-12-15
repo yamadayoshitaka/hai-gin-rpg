@@ -125,6 +125,29 @@ if kind=="tile":
         for p in o.data.polygons:
             for li in p.loop_indices:
                 v=o.data.vertices[o.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+# Merge static ground surfaces, preserving UVs and material assignments.
+if kind=="tile":
+    ground=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.name.split("_")[0] in ("leaf","soil","gravel") and "_tile" in o.name and not o.data.shape_keys]
+    if ground:
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in ground:o.select_set(True)
+        bpy.context.view_layer.objects.active=ground[0]
+        bpy.ops.object.join()
+        merged=bpy.context.object;merged.name="terrain_merged_surface"
+        merged["tile_width"]=w*u;merged["tile_depth"]=d*u;merged["source_cells"]=w*d
+        merged["destruction_mode"]="runtime_local_mesh_update"
+        # Deduplicate identical texture sets to reduce material primitives.
+        slots=list(merged.data.materials);unique=[];mapping={}
+        for i,m in enumerate(slots):
+            key=m.name.split("_surface_")[0] if m else ""
+            match=next((j for j,(k,_) in enumerate(unique) if k==key),None)
+            if match is None:match=len(unique);unique.append((key,m))
+            mapping[i]=match
+        indices=[mapping.get(p.material_index,0) for p in merged.data.polygons]
+        merged.data.materials.clear()
+        for _,m in unique:
+            if m:merged.data.materials.append(m)
+        for p,i in zip(merged.data.polygons,indices):p.material_index=i
 out.mkdir(parents=True,exist_ok=True)
 bpy.context.scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"terrain-review.blend").resolve()))
