@@ -1,4 +1,4 @@
-import argparse,json,subprocess,sys,hashlib,shutil
+import argparse,json,subprocess,sys,hashlib,shutil,time,os
 from pathlib import Path
 from register_models import register
 HERE=Path(__file__).resolve().parent
@@ -19,12 +19,32 @@ def main():
     jobs.sort(key=lambda j:j["kind"]!="castle_design")
     cache=a.output.parent/".stage-checkpoints"
     cache.mkdir(exist_ok=True)
+    version=subprocess.check_output([a.blender,"--version"],text=True)
+    fingerprints={}
+    perf={"source_hash_reads":0,"source_hash_hits":0,"steps":[]}
     def digest(paths):
         h=hashlib.sha256()
         for p in sorted(set(paths)):
             if p.is_file():
-                h.update(str(p).encode());h.update(hashlib.sha256(p.read_bytes()).digest())
+                stat=p.stat();stamp=(stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
+                item=fingerprints.get(p)
+                if item and item[0]==stamp:
+                    value=item[1];perf["source_hash_hits"]+=1
+                else:
+                    with p.open("rb") as fd:value=hashlib.file_digest(fd,"sha256").digest()
+                    fingerprints[p]=(stamp,value);perf["source_hash_reads"]+=1
+                h.update(str(p).encode());h.update(value)
         return h.hexdigest()
+    def manifest(root):
+        result={}
+        for p in sorted(root.rglob("*")):
+            if p.is_file() and p.name not in (".complete",".manifest.json"):
+                with p.open("rb") as fd:result[str(p.relative_to(root))]=hashlib.file_digest(fd,"sha256").hexdigest()
+        return result
+    def verified(folder,key):
+        try:
+            return (folder/".complete").read_text()==key and manifest(folder)==json.loads((folder/".manifest.json").read_text())
+        except (OSError,ValueError):return False
     common=list(HERE.glob("*.py"))
     assets=list((HERE.parent.parent/"assets/stage-source").rglob("*"))
     for job in jobs:
@@ -33,11 +53,11 @@ def main():
         seen.add(id);out=a.output/id
         try:
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
-            key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+str(a.skip_render)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+            key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+str(a.skip_render)+version).encode()).hexdigest()
             saved=cache/id/key
-            if (saved/".complete").is_file() and (saved/"materials/material-review.glb").is_file() and (job["kind"]!="castle_design" or (saved/"navigation-metrics.json").is_file()):
-                shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete"))
-                results.append({"id":id,"status":"review_only","reused":True})
+            if verified(saved,key) and (saved/"materials/material-review.glb").is_file() and (job["kind"]!="castle_design" or (saved/"navigation-metrics.json").is_file()):
+                shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete",".manifest.json"))
+                perf["steps"].append({"id":id,"step":"complete","reused":True});results.append({"id":id,"status":"review_only","reused":True})
                 print("REUSED",id,flush=True)
                 continue
             source=(a.jobs.parent/job["source"]).resolve()
@@ -46,13 +66,9 @@ def main():
                 subprocess.run([sys.executable,str(HERE/"castle_source.py"),str(HERE.parent.parent/"assets/stage-source/sheets/castle-grand-hall-originals.zip"),str(a.output/"castle-source")],check=True)
             def checkpoint(label, scripts, action):
                 # Snapshot only successful stages; restore immutable copies on retry.
-                stagekey=hashlib.sha256((digest([source,*[HERE/p for p in scripts],*assets])+json.dumps(job,sort_keys=True)+subprocess.check_output([a.blender,"--version"],text=True)).encode()).hexdigest()
+                stagekey=hashlib.sha256((digest([source,*[HERE/p for p in scripts],*assets])+json.dumps(job,sort_keys=True)+version).encode()).hexdigest()
                 folder=cache/id/"steps"/label/stagekey
-                def manifest(root):
-                    return {str(p.relative_to(root)):hashlib.file_digest(p.open("rb"),"sha256").hexdigest() for p in root.rglob("*") if p.is_file() and p.name not in (".complete",".manifest.json")}
-                valid=False
-                if (folder/".complete").is_file() and (folder/".manifest.json").is_file():
-                    valid=(folder/".complete").read_text()==stagekey and manifest(folder)==json.loads((folder/".manifest.json").read_text())
+                start=time.monotonic();valid=verified(folder,stagekey)
                 if valid:
                     shutil.copytree(folder,out,dirs_exist_ok=True,ignore=shutil.ignore_patterns(".complete",".manifest.json"))
                     expected=json.loads((folder/".manifest.json").read_text())
@@ -71,6 +87,7 @@ def main():
                     (tmp/".complete").write_text(stagekey)
                     if folder.exists():shutil.rmtree(folder)
                     tmp.rename(folder)
+                perf["steps"].append({"id":id,"step":label,"reused":valid,"seconds":round(time.monotonic()-start,3)})
             chain=[GENERATORS[kind]]
             checkpoint("01-geometry",chain,lambda:run(GENERATORS[kind],source,out))
             chain=chain+["geometry_detail.py"]
@@ -106,6 +123,7 @@ def main():
             saved.parent.mkdir(parents=True,exist_ok=True)
             if saved.exists():shutil.rmtree(saved)
             shutil.copytree(out,saved)
+            (saved/".manifest.json").write_text(json.dumps(manifest(saved),sort_keys=True))
             (saved/".complete").write_text(key)
             results.append({"id":id,"status":"review_only","artifacts":[str(p.relative_to(out)) for p in sorted(out.rglob("*")) if p.is_file() and p.suffix in (".glb",".json",".jpg",".blend")]})
         except Exception as e:
@@ -113,6 +131,7 @@ def main():
             results.append({"id":id,"status":"blocked","error":str(e)})
     subprocess.run([sys.executable,str(HERE/"visual_compare.py"),str(a.output)],check=True)
     errors=register(a.output)
+    (a.output/"build-performance.json").write_text(json.dumps(perf,indent=2))
     (a.output/"build-audit.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
     if errors or not results or any(r["status"]=="blocked" for r in results):raise SystemExit(2)
 if __name__=="__main__":main()
