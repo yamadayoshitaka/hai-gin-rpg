@@ -14,7 +14,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'a8eaba397334f34ec5c9b3c7f0bd415d0de4677a'
+  WORLD_SOURCE: 'fde0989ebeca927bafb8ea45912b96f1a6f626b6'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
@@ -37,6 +37,7 @@ jobs:
             qa/world-town-defenses.test.mjs
             qa/world-masonry.test.mjs
             qa/world-regional-design.test.mjs
+            qa/world-render-policy.test.mjs
             design/silver-reign/world-tile-layout.json
             design/silver-reign/eryndor-locations.json
       - name: Verify pinned source and existing regression tests
@@ -44,7 +45,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
           npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
-          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-area-music.test.mjs qa/world-collision.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs qa/world-render-policy.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
@@ -58,6 +59,7 @@ jobs:
           for x in ('worldAreaHud','dungeonMapDialog','master-job-v1','JOB_COMBAT[castleJob()]','worldMode?1:0'):
               assert x in s,x
           e=Path('world-action-export.html').read_text()
+          assert 'worldTownMeshVisible' in s and 'improveArchitectureMaterials(root' in s
           assert 'stageExport?jobMoves.filter' in e
           for x in ('worldAreaAt(feet','stickPointer','combatStealthStrike','zone:town','castleQueuedAttack=deferred'):
               assert x in s,x
