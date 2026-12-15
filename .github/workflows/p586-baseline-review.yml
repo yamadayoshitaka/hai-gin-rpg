@@ -52,7 +52,7 @@ jobs:
             python -c 'from p586_checkpoint import checkpoint; checkpoint("work/p586/cache/baseline.json",["work/p586/input/lucia_P535_silver_hair.glb","tools/face-reconstruction/p586_baseline.py"],["work/p586/cache/p586_baseline.blend","work/p586/cache/p586_baseline_audit.json"])'
           fi
           cp work/p586/cache/p586_baseline* work/p586/output/
-          python tools/face-reconstruction/p586_numeric.py "$src" "$src" work/p586/output/baseline_numeric_audit.json
+          python tools/face-reconstruction/p586_numeric.py "$src" "$src" work/p586/output/baseline_numeric_audit.json || { cat work/p586/output/baseline_numeric_audit.json; exit 1; }
           python tools/face-reconstruction/p586_reference_inventory.py
           if [ ! -s work/p586/input/calibration.json ] || [ ! -d work/p586/input/reference ]; then
             echo "P535 baseline recovered; reference masks or calibration missing; regression not executed" | tee work/p586/output/input_error.txt
