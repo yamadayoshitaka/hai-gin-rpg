@@ -17,6 +17,11 @@ jobs:
       - name: Load fixed P535 input
         run: |
           mkdir -p work/p586/input work/p586/output
+          base=assets/face-jobs/lucia/p586-input
+          if [ ! -f "$base/lucia_P535_silver_hair.glb" ] && [ -f "$base/lucia_P535_silver_hair.glb.part00" ] && [ -f "$base/lucia_P535_silver_hair.glb.part01" ] && [ -f "$base/lucia_P535_silver_hair.glb.part02" ]; then
+            cat "$base/lucia_P535_silver_hair.glb.part00" "$base/lucia_P535_silver_hair.glb.part01" "$base/lucia_P535_silver_hair.glb.part02" > "$base/lucia_P535_silver_hair.glb"
+            echo "6d4325c9641cfc51c6b24e977985222c9b8fbb129876e0ae1270166730892905  $base/lucia_P535_silver_hair.glb" | sha256sum -c -
+          fi
           if [ ! -f assets/face-jobs/lucia/p586-input/lucia_P535_silver_hair.glb ]; then
             echo "P535 input package not registered" | tee work/p586/output/input_error.txt
             exit 1
