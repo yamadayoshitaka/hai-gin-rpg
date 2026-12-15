@@ -254,6 +254,12 @@ jobs:
               for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
                   q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
               m["name"]=Path(m["url"]).parts[0]
+              for name in ("room-object-inventory.json","furniture-placement-audit.json"):
+                  audit=src/m["name"]/name
+                  if audit.is_file():
+                      target=dst/m["name"]/name
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copy2(audit,target)
           (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
           print("Preview GLB bytes:",sum(p.stat().st_size for p in dst.rglob("*.glb")))
           PY
