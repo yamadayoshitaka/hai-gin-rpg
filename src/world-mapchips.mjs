@@ -17,13 +17,13 @@ export function selectMapChip(layout,x,z){
  return 'tile-grass';
 }
 export async function createMapChipLibrary(report=()=>{}){
- const catalogURL=new URL('./stage-output/review-catalog.json',location.href);
+ const catalogURL=new URL('./stage-output/object-master.json',location.href);
  const response=await fetch(catalogURL,{cache:'no-cache'});if(!response.ok)throw Error('城マップチップ登録一覧が読めません');
  const rows=(await response.json()).models??[],registry=new Map(),templates=new Map(),textureCache=new Map(),loader=new GLTFLoader();
  for(const id of [...terrainIds,...propIds]){
  const e=rows.find(a=>a.id===id&&a.shared_mapchip===true);if(!e)throw Error('城マップチップ未登録：'+id);registry.set(id,e);
  }
- function shareMaterial(m){for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){const t=m[k];if(!t)continue;const name=t.name;if(!name)continue;const id=name+'|'+k+'|'+t.colorSpace+'|'+t.image?.width+'x'+t.image?.height;const old=textureCache.get(id);if(old){if(t!==old)t.dispose();m[k]=old;}else textureCache.set(id,t);}return m;}
+ function shareMaterial(m){for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){const t=m[k];if(!t)continue;t.anisotropy=Math.max(t.anisotropy||1,4);t.needsUpdate=true;const name=t.name;if(!name)continue;const id=name+'|'+k+'|'+t.colorSpace+'|'+t.image?.width+'x'+t.image?.height;const old=textureCache.get(id);if(old){if(t!==old)t.dispose();m[k]=old;}else textureCache.set(id,t);}return m;}
  async function get(id){if(templates.has(id))return templates.get(id);const e=registry.get(id);if(!e)throw Error('未登録マップチップ '+id);
  const promise=(async()=>{const g=(await loader.loadAsync(new URL(e.url,catalogURL).href)).scene;g.updateMatrixWorld(true);const parts=[],grass=[],water=[],groundBox=new T.Box3(),all=new T.Box3().setFromObject(g);
  g.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let n=o.name;for(let a=o.parent;a&&a!==g;a=a.parent)n+=' '+a.name;const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);geo.computeBoundingBox();const p={geo,mat:shareMaterial(o.material),name:n};
