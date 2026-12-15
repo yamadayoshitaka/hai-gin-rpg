@@ -28,21 +28,28 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             silver-reign-field.html
-            src/world-*.mjs
-            src/environment-clock.mjs
-            src/weather-runtime.mjs
+            src/*.mjs
             design/silver-reign/world-tile-layout.json
+            design/silver-reign/eryndor-locations.json
+            qa/world-render-policy.test.mjs
             qa/world-damage.test.mjs
             qa/world-collision.test.mjs
       - name: Verify world source and tests
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-render-policy.test.mjs
           for f in src/world-*.mjs src/environment-clock.mjs src/weather-runtime.mjs; do node --check "$f"; done
           python - <<'PY'
           from pathlib import Path
           s=Path('silver-reign-field.html').read_text()
           Path('/tmp/world-check.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
+          import re
+          grid=s.split('<div class="castleCombatGrid">',1)[1].split('</div>',1)[0]
+          assert re.findall(r'<button id="([^"]+)"',grid)==['aimAttack','stageGuard','attackLow','breakGuard','attackHigh','magicAttack','castleDash','castleCombatBreak','combatStealthStrike']
+          assert 'if(!worldMode)$("toolbar").append($("cameraMode"))' in s
+          assert 'takedown=null;thirdPerson=' not in s
+          assert 'worldAreaHud.hidden=fighting' in s and 'dungeonMapButton.hidden=!worldMode||!show' in s
+          assert 'castleIndoorCull(o,box,feet)' in s and 'tickCastleSlashFX();castleTickSpell();' in s
           PY
           node --check /tmp/world-check.mjs
       - name: Restore latest successful Pages snapshot without rollback
@@ -79,22 +86,25 @@ jobs:
               return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html")}
           before=protected()
           s=Path("silver-reign-field.html").read_text()
-          names=re.findall(r"from ['\x22]\./src/([^'\x22]+)['\x22]",s)
-          assert names
-          for name in set(names):
+          names=re.findall(r"from ['\x22]\./(?:world-preview/)?src/([^'\x22]+)['\x22]",s)
+          assert names, "No runtime imports found"
+          copied=set()
+          while names:
+              name=names.pop()
+              if name in copied: continue
               assert "/" not in name and name.endswith(".mjs"),name
               src=Path("src")/name
               assert src.is_file(),src
               dst=root/"world-preview"/"src"/name
               dst.parent.mkdir(parents=True,exist_ok=True)
               shutil.copy2(src,dst)
-          for p in (root/"world-preview"/"src").glob("*.mjs"):
-              for name in re.findall(r"from ['\x22]\./([^'\x22]+)['\x22]",p.read_text()):
-                  assert (p.parent/name).is_file(),name
-          layout=root/"world-preview/design/silver-reign/world-tile-layout.json"
-          layout.parent.mkdir(parents=True,exist_ok=True)
-          shutil.copy2("design/silver-reign/world-tile-layout.json",layout)
-          json.loads(layout.read_text())
+              copied.add(name)
+              names.extend(re.findall(r"from ['\x22]\./([^'\x22]+)['\x22]",src.read_text()))
+          for name in ("world-tile-layout.json","eryndor-locations.json"):
+              dst=root/"world-preview"/"design"/"silver-reign"/name
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(Path("design/silver-reign")/name,dst)
+              json.loads(dst.read_text())
           s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
           (root/"silver-reign-field.html").write_text(s)
           (root/"world-preview/source-commit.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
