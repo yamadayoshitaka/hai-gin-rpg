@@ -64,6 +64,7 @@ jobs:
             src/arena-element-fx.mjs
             tools/stage-batch/castle_design_blender.py
             tools/stage-batch/pages_stage_guard.py
+            tools/stage-batch/retire_castle_entry.py
             tools/stage-batch/test_pages_stage_guard.py
           sparse-checkout-cone-mode: false
       - name: Verify source and run lightweight castle regressions
@@ -71,6 +72,7 @@ jobs:
           test "$GITHUB_REF_NAME" = stage-asset-batch-v2
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           node tools/stage-batch/test_castle_runtime.mjs
+          python tools/stage-batch/retire_castle_entry.py --test
           python -m unittest discover -s tools/stage-batch -p test_pages_stage_guard.py
           python -m unittest discover -s tools/stage-batch -p test_concept_library.py
           python -m compileall -q tools/stage-batch
@@ -403,6 +405,7 @@ jobs:
             src/arena-magic-catalog.mjs
             src/arena-element-fx.mjs
             tools/stage-batch/pages_stage_guard.py
+            tools/stage-batch/retire_castle_entry.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         if: inputs.mode != 'viewer_only' && !contains(github.event.head_commit.message, '[viewer-only]')
@@ -540,6 +543,8 @@ jobs:
           fi
           test "$(head -c 4 "$dest")" = OggS
           printf '%s\n' 'Handel: Water Music, Alla hornpipe. Performance: United States Marine Band Chamber Orchestra.' 'Source: Wikimedia Commons, original file page; public-domain designation must be retained.' 'https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' > pages-dist/stage-output/audio/SOURCE.txt
+      - name: Retire redundant castle infiltration entry and buttons
+        run: python tools/stage-batch/retire_castle_entry.py pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-stage-${{ github.run_attempt }}
