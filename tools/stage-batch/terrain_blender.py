@@ -50,6 +50,22 @@ elif kind=="garden_tile":
     o=bpy.context.object;o.name=material+"_garden_tile";o.dimensions=(w*u,d*u,.08)
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     o["map_tile"]=True;o["tile_width"]=w*u;o["tile_depth"]=d*u;o["tile_material"]=material
+elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
+    pattern=s["pattern"];n=32;size=w*u;depth=d*u
+    verts=[(x*size/n,y*depth/n,0) for y in range(n+1) for x in range(n+1)]
+    faces=[(y*(n+1)+x,y*(n+1)+x+1,(y+1)*(n+1)+x+1,(y+1)*(n+1)+x) for y in range(n) for x in range(n)]
+    o=mesh("water_"+pattern,verts,faces)
+    m=bpy.data.materials.new("ocean_"+pattern);m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=({"sea":(.025,.24,.35,1),"shore":(.08,.45,.43,1),"deepsea":(.008,.055,.14,1)}[pattern]);bs.inputs["Roughness"].default_value=.18
+    o.data.materials.append(m)
+    for p in o.data.polygons:p.use_smooth=True
+    o.shape_key_add(name="Basis");k=o.shape_key_add(name="wave")
+    for v in k.data:
+        x,y=v.co.x/size,v.co.y/depth
+        v.co.z=.18*math.sin(2*math.pi*x)*math.sin(2*math.pi*y)
+    for frame,val in ((1,0),(25,1),(49,0),(73,-1),(97,0)):
+        k.value=val;k.keyframe_insert(data_path="value",frame=frame)
+    o.data.shape_keys.animation_data.action.name="ocean_wave"
 elif kind=="tile":
     pattern=s["pattern"]
     gv=[];gf=[];tips=[];rng=random.Random(int(s.get("seed",71)))
