@@ -49,10 +49,13 @@ elif kind=="bush":
         ball("leaf_bush",(math.cos(a)*r,math.sin(a)*r,.2+rng.random()*.45),(size,size,size*.85))
 else:raise ValueError(kind)
 # Exportable PBR material variants; procedural color variation is baked into material slots.
+from nature_textures import attach
 def nature_material(name,color,roughness):
     m=bpy.data.materials.new(name);m.use_nodes=True
     bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Roughness"].default_value=roughness
-    m.diffuse_color=(*color,1);return m
+    m.diffuse_color=(*color,1);key="leaf" if name.startswith("leaf") else "stone" if name.startswith("stone") else {"bark":"bark","charred":"charred","frozen":"ice","snow":"snow"}.get(name);
+    if key:attach(m,key)
+    return m
 if kind in ("tree","rock","bush"):
     season=s.get("season","summer")
     palette={"spring":(.25,.48,.08),"summer":(.08,.24,.035),"autumn":(.65,.22,.035),"winter":(.25,.32,.28)}
