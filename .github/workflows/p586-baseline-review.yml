@@ -30,6 +30,14 @@ jobs:
           python tools/face-reconstruction/p586_reference_inventory.py || true
           python tools/face-reconstruction/p586_resolve_input.py 2>&1 | tee work/p586/output/input_resolution.txt
       - uses: ./.github/actions/setup-blender
+      - name: Restore P584 original-mask evidence
+        if: ${{ hashFiles('assets/face-jobs/lucia/p586-input/calibration.json') == '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: p584-review
+          run-id: 49356233533
+          github-token: ${{ github.token }}
+          path: work/p586/prior-reference
       - name: Restore verified baseline checkpoint
         uses: actions/cache@v4
         with:
@@ -53,6 +61,10 @@ jobs:
           fi
           cp work/p586/cache/p586_baseline* work/p586/output/
           python tools/face-reconstruction/p586_numeric.py "$src" "$src" work/p586/output/baseline_numeric_audit.json || { cat work/p586/output/baseline_numeric_audit.json; exit 1; }
+          if [ ! -s work/p586/input/calibration.json ]; then
+            "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_reuse_reference.py -- "$src" work/p586/prior-reference work/p586/input
+            cp work/p586/input/reference_transfer_audit.json work/p586/output/
+          fi
           python tools/face-reconstruction/p586_reference_inventory.py
           if [ ! -s work/p586/input/calibration.json ] || [ ! -d work/p586/input/reference ]; then
             echo "P535 baseline recovered; reference masks or calibration missing; regression not executed" | tee work/p586/output/input_error.txt
@@ -97,6 +109,9 @@ jobs:
           python "$p/p586_numeric.py" "$w/output/P535_original.glb" "$w/output/P586_best.glb" "$w/output/numeric_audit.json"
           mkdir -p "$w/output/best_diff"
           cp "$best_diff/"* "$w/output/best_diff/"
+          if [ -f "$w/output/reference_transfer_audit.json" ]; then
+            echo '{"review_only":true,"quality_certified":false,"reason":"inferred prior calibration; independent landmark validation required"}' > "$w/output/quality_status.json"
+          fi
       - name: Build review JPG
         run: |
           python - <<'PY'
