@@ -10,7 +10,7 @@ export function selectMapChip(layout,x,z){
  if(d>=1)return d>1.2?'tile-deepsea':'tile-sea';
  if(d>.94)return 'tile-shore';
  const r=riverProfile(layout,x,z);if(r&&r.distance<r.width+3)return r.distance<r.width?'tile-river':'tile-riverbank';
- if(Math.abs(x)<12&&Math.abs(z)<710)return 'tile-straight';
+ if(Math.abs(x)<12&&Math.abs(z)<710)return 'tile-straight';if(layout.regions?.some(b=>b.type==='wasteland'&&Math.hypot(x-b.center[0],z-b.center[1])<b.radius))return 'tile-soil';
  const dx=elevation(layout,x+8,z)-elevation(layout,x-8,z),dz=elevation(layout,x,z+8)-elevation(layout,x,z-8),s=Math.hypot(dx,dz)/16;
  if(s>.72)return 'tile-cliff';if(h>45)return 'tile-mountain';if(s>.26)return 'tile-slope';
  if(h>22)return 'tile-hill';if(h<12&&elevation(layout,x+16,z)+elevation(layout,x-16,z)+elevation(layout,x,z+16)+elevation(layout,x,z-16)>4*h+2.5)return 'tile-valley';if(h<4&&d>.7)return 'tile-soil';
