@@ -61,6 +61,7 @@ jobs:
             src/swordsman-quality-v60.mjs
             src/arena-techniques.mjs
             src/arena-magic-catalog.mjs
+            src/arena-element-fx.mjs
             tools/stage-batch/castle_design_blender.py
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/test_pages_stage_guard.py
@@ -400,6 +401,7 @@ jobs:
             body-action-studio.html
             src/arena-techniques.mjs
             src/arena-magic-catalog.mjs
+            src/arena-element-fx.mjs
             tools/stage-batch/pages_stage_guard.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
@@ -496,6 +498,7 @@ jobs:
           mkdir -p pages-dist/src
           cp src/arena-techniques.mjs pages-dist/src/arena-techniques.mjs
           cp src/arena-magic-catalog.mjs pages-dist/src/arena-magic-catalog.mjs
+          cp src/arena-element-fx.mjs pages-dist/src/arena-element-fx.mjs
           cp body-action-studio.html pages-dist/stage-action-export.html
           grep -Fq "window.stageExportCast" pages-dist/stage-action-export.html
           python - <<'PY'
