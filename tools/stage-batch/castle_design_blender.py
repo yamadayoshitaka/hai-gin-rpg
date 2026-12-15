@@ -888,6 +888,46 @@ for f in s["floors"]:
             for dz in (-.18,.18):
                 ob=cube("brocade_gallery_heraldry",(x+(.07 if side==0 else -.07),yy,z+2.1+dz),(.035,.30,.08),gg)
                 ob["damageable"]=True
+# Wall-mounted shield displays and practice equipment in guard/armory rooms.
+# North wall positions keep the room doorway, circulation and lift approach clear.
+def training_shield(cx,cy,cz,g,key):
+    profile=[(-.33,.32),(.33,.32),(.33,-.03),(.22,-.26),(0,-.42),(-.22,-.26),(-.33,-.03)]
+    verts=[(x,y,z) for y in (-.065,.065) for x,z in profile]
+    n=len(profile)
+    faces=[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+    mesh=bpy.data.meshes.new("training_shield_profile");mesh.from_pydata(verts,[],faces);mesh.update()
+    uv=mesh.uv_layers.new(name="UVMap")
+    for p in mesh.polygons:
+        for li in p.loop_indices:
+            v=mesh.vertices[mesh.loops[li].vertex_index].co
+            uv.data[li].uv=(v.x+.5,v.z+.5)
+    shield=bpy.data.objects.new("wood_training_shield",mesh);bpy.context.collection.objects.link(shield);shield.parent=g;shield.location=(cx,cy,cz)
+    parts=[shield]
+    for i,(xx,zz) in enumerate(profile):
+        nx,nz=profile[(i+1)%n]
+        ob=beam("metal_training_shield_rim",(cx+xx,cy-.075,cz+zz),(cx+nx,cy-.075,cz+nz),.026,g)
+        if ob is not None:parts.append(ob)
+    parts.append(cube("metal_training_shield_boss",(cx,cy-.11,cz),(.20,.09,.20),g))
+    for ob in parts:
+        ob["damageable"]=True;ob["damage_group"]=key
+for f in s["floors"]:
+    z=f["z"];gg=groups[z]
+    for room in f["rooms"]:
+        role=room["id"]
+        if role not in ("guard","armory","training"):continue
+        x,y,w,d=room["rect"]
+        for j in range(3):
+            training_shield(x+1.25+j*1.05,y+d-.26,z+1.75,gg,f"training_shield_{z}_{role}_{j}")
+        if role in ("guard","training"):
+            for j in range(2):
+                cx=x+1.25+j*1.25;cy=y+d-1.05
+                key=f"training_dummy_{z}_{role}_{j}"
+                parts=[cube("wood_training_dummy_base",(cx,cy,z+.08),(.72,.66,.16),gg),
+                       cube("wood_training_dummy_post",(cx,cy,z+.73),(.14,.14,1.35),gg),
+                       cube("fabric_training_dummy_body",(cx,cy,z+1.12),(.48,.31,.72),gg),
+                       cube("wood_training_dummy_crossbar",(cx,cy,z+1.28),(.88,.13,.13),gg)]
+                for ob in parts:
+                    ob["damageable"]=True;ob["damage_group"]=key
 # Authored procedural surface design, shared by material family.
 surface_specs={
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
