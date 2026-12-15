@@ -361,7 +361,24 @@ window.__exportReviewPose=exportPose;
 // Bake actual rig samples into portable glTF animation tracks. Runtime-only
 // shader hair sway, voice and effects are not glTF animation channels.
 const STAGE_STEALTH_CLIPS={cover_idle:1.2,cover_left:1.15,cover_right:1.15,crouch_idle:1.4,crouch_walk:1.3,cover_peek_left:1.2,cover_peek_right:1.2};
-function stageStealthPose(id,phase){poseRest();const crouch=id.startsWith('crouch'),walk=id==='crouch_walk',sideMove=/^cover_(left|right)$/.test(id),peek=id.startsWith('cover_peek'),sign=id.endsWith('left')?-1:1,wave=Math.sin(phase*2*Math.PI);for(const [i,side] of ['l','r'].entries()){const k=i===0?1:-1,step=walk?wave*k:0;leg(side,crouch?.66+.23*step:.12+(sideMove?.12*Math.max(0,wave*k):0),crouch?1.22+.20*step:.24+(sideMove?.28*Math.max(0,wave*k):0),crouch?.13:sideMove?.20+.10*wave*k*sign:.14);arm(side,crouch?.40:.12,crouch?1.02:.48,crouch?.20:.25);}rotateWorld('spine_01',crouch?.26:0,0,peek?.13*sign:0);rotateWorld('spine_02',crouch?.19:0,peek?.22*sign:0,peek?.12*sign:0);rotateWorld('neck_01',crouch?-.17:0,peek?.48*sign:0,0);actor.updateMatrixWorld(true);const y=Math.min(...['l','r'].map(s=>supportHeight(s)));if(Number.isFinite(y))actor.position.y+=groundRef*actor.scale.y-y;actor.updateMatrixWorld(true);}
+function stageStealthPose(id,phase){
+ poseRest();
+ const crouch=id.startsWith('crouch'),walk=id==='crouch_walk',sideMove=/^cover_(left|right)$/.test(id),peek=id.startsWith('cover_peek'),sign=id.endsWith('left')?-1:1,wave=Math.sin(phase*2*Math.PI),breath=Math.sin(phase*2*Math.PI)*.012;
+ for(const [i,side] of ['l','r'].entries()){
+  const k=i===0?1:-1,step=walk?wave*k:0,lead=sideMove?(k===sign?1:-1):0,lift=sideMove?Math.max(0,wave*lead):0;
+  const spread=crouch?.15:sideMove?.20+.15*lift-.08*Math.max(0,-wave*lead):peek?.16:.12;
+  leg(side,crouch?.72+.23*step:.13+.18*lift,crouch?1.36+.17*step:.26+.36*lift,spread,crouch?.03*step:0);
+  arm(side,crouch?.42+.12*step:peek?.22:.15+.06*lift,crouch?.96-.10*step:peek?.76:.52,peek?.29:.23);
+ }
+ rotateWorld('spine_01',crouch?.30:breath,0,peek?.10*sign:sideMove?.035*wave*sign:0);
+ rotateWorld('spine_02',crouch?.17:breath,peek?.20*sign:0,peek?.14*sign:0);
+ rotateWorld('neck_01',crouch?-.20:0,peek?.45*sign:sideMove?.08*sign:0,peek?-.04*sign:0);
+ actor.updateMatrixWorld(true);
+ const y=Math.min(...['l','r'].map(s=>supportHeight(s)));
+ if(Number.isFinite(y))actor.position.y+=groundRef*actor.scale.y-y;
+ actor.position.x+=(peek?sign*.085:sideMove?sign*.025*wave:0)*actor.scale.x;
+ actor.updateMatrixWorld(true);
+}
 function bakeCastActions(){
  const ids=[...new Set(['idle','walk','run','jump','talk','wave','hit_light','hit_heavy','fall_back','recover',...(JOB_COMBAT[equipmentState.job]||[]).filter(k=>COMBAT[k]?.kind==='attack').slice(0,2),...(JOB_COMBAT[equipmentState.job]||[]).filter(k=>COMBAT[k]?.kind==='defense').slice(0,1)])].filter(k=>originalActionDuration(k)||COMBAT[k]);
  ids.push(...Object.keys(STAGE_STEALTH_CLIPS));
