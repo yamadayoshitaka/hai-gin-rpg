@@ -1,0 +1,100 @@
+name: World runtime scheduled optimization and performance regression
+on:
+  schedule:
+    - cron: '40 19 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/world-runtime-optimization.yml']
+permissions:
+  contents: read
+concurrency:
+  group: world-runtime-optimization
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            src/world-*.mjs
+            src/environment-clock.mjs
+            src/weather-runtime.mjs
+            qa/world-*.test.mjs
+            design/silver-reign/
+      - name: Verify runtime modules and slope safety
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts three@0.170.0
+          node --test qa/world-movement-policy.test.mjs qa/world-travel-safety.test.mjs qa/world-landscape-variants.test.mjs qa/world-render-policy.test.mjs qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs qa/world-town-defenses.test.mjs qa/world-masonry.test.mjs qa/world-regional-design.test.mjs
+          for f in src/world-*.mjs; do node --check "$f"; done
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('silver-reign-field.html').read_text()
+          Path('/tmp/world-runtime.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
+          for token in ('slopeTravel(outdoorNow,outdoorNext,outdoorAhead,stride)','movementBudget({fps:','castleGroundKeep','safeTravelPosition(target.x,target.z','composeTownExterior'):
+              assert token in s,token
+          PY
+          node --check /tmp/world-runtime.mjs
+  measure:
+    needs: regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Install isolated Chromium measurement environment
+        run: |
+          mkdir -p /tmp/world-perf perf-report
+          cd /tmp/world-perf
+          npm init -y >/dev/null
+          npm install --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Measure published viewer, compare quality candidates
+        run: |
+          cat >/tmp/world-perf/measure.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs/promises';
+          const output=process.env.GITHUB_WORKSPACE+'/perf-report';
+          const url='https://yamadayoshitaka.github.io/hai-gin-rpg/';
+          const revision=await fetch(url+'world-preview/source-commit.txt?audit='+process.env.GITHUB_RUN_ID).then(r=>r.ok?r.text():'unknown').catch(()=> 'unknown');
+          const report={sourceUnderTest:process.env.GITHUB_SHA,publishedRevision:revision.trim(),environment:'Linux Chromium software WebGL, mobile viewport; not Android hardware',target:{fps:60,cpuMs:16.7},profiles:[],errors:[]};
+          const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+          try{
+            const page=await browser.newPage({viewport:{width:411,height:915},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});
+            page.on('pageerror',e=>report.errors.push(e.message));
+            await page.goto(url+'silver-reign-field.html?perfAudit='+process.env.GITHUB_RUN_ID,{waitUntil:'domcontentloaded',timeout:90000});
+            await page.waitForFunction(()=>typeof window.castlePerformance==='function'&&document.querySelector('#walkPad')&&!document.querySelector('#walkPad').hidden,{timeout:240000});
+            const select=page.getByRole('combobox',{name:'描画品質'});
+            const quantile=(a,q)=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)*q)]:null;};
+            for(const mode of ['0','1','2','auto']){
+              await select.selectOption(mode);
+              await page.waitForTimeout(5000);
+              const old=await page.evaluate(()=>window.castlePerformance().length);
+              await page.waitForTimeout(12000);
+              const all=await page.evaluate(()=>window.castlePerformance());
+              const rows=all.slice(Math.max(0,Math.min(old,all.length-1),all.length-20));
+              const metric=k=>rows.map(r=>r[k]);
+              report.profiles.push({mode,samples:rows.length,fpsMedian:quantile(metric('fps'),.5),fpsP10:quantile(metric('fps'),.1),cpuP95:quantile(metric('frameCpuMs'),.95),drawCallsP95:quantile(metric('drawCalls'),.95),trianglesP95:quantile(metric('triangles'),.95),texturesP95:quantile(metric('textures'),.95),geometriesP95:quantile(metric('geometries'),.95),raw:rows});
+            }
+            const eligible=report.profiles.filter(p=>p.samples>=3&&Number.isFinite(p.fpsMedian)&&Number.isFinite(p.cpuP95));
+            const passing=eligible.filter(p=>p.fpsP10>=50&&p.cpuP95<=20);
+            report.recommended=(passing.sort((a,b)=>Number(b.mode==='auto'?1:b.mode)-Number(a.mode==='auto'?1:a.mode))[0]??eligible.sort((a,b)=>b.fpsMedian-a.fpsMedian||a.cpuP95-b.cpuP95)[0])?.mode??null;
+            report.meetsTarget=eligible.some(p=>p.fpsP10>=55&&p.cpuP95<=16.7);
+            report.note='Candidate recommendation only; no public deployment or asset deletion. Actual Android FPS requires device evidence.';
+            await page.screenshot({path:output+'/viewer.png'});
+            if(!eligible.length)throw Error('Insufficient performance samples');
+          }catch(e){report.errors.push(String(e));process.exitCode=1;}
+          finally{await fs.writeFile(output+'/performance.json',JSON.stringify(report,null,2));await browser.close();}
+          JS
+          node /tmp/world-perf/measure.mjs
+      - name: Publish measurement evidence as Actions artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-runtime-optimization-report
+          path: perf-report/
+          if-no-files-found: warn
+          retention-days: 14
