@@ -15,13 +15,14 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: 'd8ededdde5e56720bea3a327ee9b166d116ab6ec'
+  WORLD_SOURCE: '3bddaf88eca9ca8608b465667446fe709316054c'
+  NATURE_SOURCE: '2843248adcb860e656b58f462430df7f5c1c02ff'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +39,7 @@ jobs:
             qa/world-damage.test.mjs
             qa/world-collision.test.mjs
             tools/world-preview/split_castle.py
+            tools/world-preview/prop_blender.py
       - name: Verify world source and tests
         run: |
           test "$(git rev-parse HEAD)" = "$WORLD_SOURCE"
@@ -56,6 +58,15 @@ jobs:
           path: action-snapshot
           sparse-checkout: |
             src
+      - name: Checkout pinned nature specifications and PBR generator
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.NATURE_SOURCE }}
+          path: nature-snapshot
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/stage-batch/nature_textures.py
+            assets/stage-source/tree-*.json
       - name: Restore latest successful Pages snapshot without rollback
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,15 +101,13 @@ jobs:
               return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file() and p.relative_to(root).parts[0] not in ("world-preview","silver-reign-field.html","world-castle-entry.html","world-action-castle.html","world-action-export.html")}
           before=protected()
           s=Path("silver-reign-field.html").read_text()
-          names=re.findall(r"from ['\x22]\./src/([^'\x22]+)['\x22]",s)
-          assert names
-          for name in set(names):
-              assert "/" not in name and name.endswith(".mjs"),name
-              src=Path("src")/name
+          sources=list(Path("src").glob("world-*.mjs"))+[Path("src/environment-clock.mjs"),Path("src/weather-runtime.mjs")]
+          for src in sources:
               assert src.is_file(),src
-              dst=root/"world-preview"/"src"/name
+              dst=root/"world-preview"/"src"/src.name
               dst.parent.mkdir(parents=True,exist_ok=True)
               shutil.copy2(src,dst)
+          assert "createSeamlessLandscape" in s and "function walkTick" in s and "城・潜伏探索</button>" not in s
           for p in (root/"world-preview"/"src").glob("*.mjs"):
               for name in re.findall(r"from ['\x22]\./([^'\x22]+)['\x22]",p.read_text()):
                   assert (p.parent/name).is_file(),name
@@ -125,11 +134,53 @@ jobs:
           assert "castleWalkSpeed" in (root/"world-action-castle.html").read_text()
           assert "window.stageExportCast" in (root/"world-action-export.html").read_text()
           (dest/"snapshot.json").write_text(json.dumps({"source_branch":"stage-asset-batch-v2","source_commit":os.environ["ACTION_SOURCE"]}))
-          target="world-action-castle.html?from=action&stage=royal-castle&cast=commander-female&enemies=1&v=world-copy-1"
+          target="silver-reign-field.html?v=seamless-1"
           (root/"world-castle-entry.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+target.replace("&","&amp;")+'"><a href="'+target.replace("&","&amp;")+'">城・潜伏探索</a>')
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
+          PY
+      - name: Generate and validate five high-detail tree GLBs only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/world-preview/prop_blender.py
+          cp nature-snapshot/tools/stage-batch/nature_textures.py tools/world-preview/nature_textures.py
+          key=$(cat tools/world-preview/prop_blender.py tools/world-preview/nature_textures.py nature-snapshot/assets/stage-source/tree-{oak,pine,birch,cedar,willow}.json | sha256sum | cut -d' ' -f1)
+          dest=pages-dist/world-preview/nature
+          mkdir -p "$dest"
+          if [ "$(cat "$dest/source-key.txt" 2>/dev/null || true)" != "$key" ] || [ ! -s "$dest/catalog.json" ] || [ ! -s "$dest/tree-oak.glb" ] || [ ! -s "$dest/tree-pine.glb" ] || [ ! -s "$dest/tree-birch.glb" ] || [ ! -s "$dest/tree-cedar.glb" ] || [ ! -s "$dest/tree-willow.glb" ]; then
+            if ! command -v blender >/dev/null 2>&1; then
+              sudo apt-get update
+              sudo apt-get install -y blender python3-numpy
+            fi
+            export NATURE_TEXTURE_SIZE=1024
+            for kind in oak pine birch cedar willow; do
+              echo "Generating individual leaves and branches: $kind"
+              out="/tmp/world-tree-$kind"
+              blender --background --python-exit-code 1 --python tools/world-preview/prop_blender.py -- "nature-snapshot/assets/stage-source/tree-$kind.json" "$out"
+              test -s "$out/prop-review.glb"
+              cp "$out/prop-review.glb" "$dest/tree-$kind.glb"
+              rm -rf "$out"
+            done
+          fi
+          python - "$dest" "$key" <<'PY'
+          import json,struct,sys,hashlib
+          from pathlib import Path
+          root=Path(sys.argv[1]); models=[]
+          for kind in ("oak","pine","birch","cedar","willow"):
+              p=root/f"tree-{kind}.glb"
+              with p.open("rb") as f:
+                  magic,version,length=struct.unpack("<4sII",f.read(12))
+                  assert magic==b"glTF" and version==2 and length==p.stat().st_size
+                  n,t=struct.unpack("<II",f.read(8));assert t==0x4e4f534a
+                  doc=json.loads(f.read(n))
+              triangles=sum(doc["accessors"][pr["indices"]]["count"]//3 if "indices" in pr else doc["accessors"][pr["attributes"]["POSITION"]]["count"]//3 for m in doc["meshes"] for pr in m["primitives"])
+              assert triangles>=5000 and len(doc.get("images",[]))>=2 and any("individual" in n.get("name","") for n in doc["nodes"]), (kind,triangles)
+              models.append({"id":"tree-"+kind,"url":p.name,"triangles":triangles,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+          (root/"catalog.json").write_text(json.dumps({"models":models},indent=2))
+          (root/"source-key.txt").write_text(sys.argv[2])
+          print(json.dumps(models,indent=2))
           PY
       - name: Extract actual castle surface and furnished first floor
         run: python tools/world-preview/split_castle.py pages-dist
