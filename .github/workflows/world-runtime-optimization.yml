@@ -1,7 +1,7 @@
 name: World runtime scheduled optimization and performance regression
 on:
   schedule:
-    - cron: '40 19 * * *'
+    - cron: '40 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
