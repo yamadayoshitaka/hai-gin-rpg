@@ -264,3 +264,5 @@ assert.ok(stepRules.castleStepHeight(0,.17));assert.ok(stepRules.castleStepHeigh
 for(const name of ['stone_stair_step','wood_lift_platform','stone_garden_walk','stone_balcony_floor','town_bridge_deck_1','stone_floor'])assert.ok(stepRules.castleWalkGround({name}),name);
 for(const name of ['stone_room_wall','stone_landing_guard','wood_stair_rail','stone_ceiling'])assert.ok(!stepRules.castleWalkGround({name}),name);
 for(const marker of ['if(castleShellVisible(o,meta))return true','if(castleShellVisible(o,meta))return false','castleBatchPass={index:0}','n<(walking?8:24)','if(castleBatchedSources.has(o))continue','rise=castleStepHeight(feet.y,support?.point.y)','h+rise','if(rise>0&&next.distanceToSquared(feet)>.000001)','ray.ray.intersectsBox(box)','castlePortalNearby)||castleFarView'])assert.ok(viewer.includes(marker),marker);
+
+for(const marker of ['o.userData.visual_detail>=2&&band>0','Math.max(o.userData.visual_detail??0,castleLodDetail(o.name))','!!o.userData.architecture_shell','(?:castle|shared)_surface_roof'])assert.ok(viewer.includes(marker),marker);
