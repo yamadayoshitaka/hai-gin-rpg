@@ -2,7 +2,7 @@
 Original PBR maps are retained; missing channels receive deterministic trial maps.
 Evaluate lossless storage and perceptual fidelity, never claim artistic approval.
 """
-import argparse,copy,hashlib,io,json,math,re,struct,time
+import argparse,copy,hashlib,io,json,math,re,struct,time,tempfile,shutil
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -130,7 +130,21 @@ if __name__=="__main__":
         rel=p.relative_to(x.source)
         if time.monotonic()-start>x.budget:row={"status":"deferred_budget"}
         else:
-            try:row=candidate(p,x.output/rel)
+            try:
+                # Iterate actual candidates until convergence or four passes.
+                passes=[];current=p;target=x.output/rel
+                with tempfile.TemporaryDirectory(prefix="quality-regress-") as temp:
+                    for iteration in range(4):
+                        if time.monotonic()-start>x.budget:break
+                        next_path=Path(temp)/f"pass-{iteration}.glb"
+                        result=candidate(current,next_path);passes.append(result)
+                        if result["status"]=="unchanged":break
+                        current=next_path
+                    if not passes:row={"status":"deferred_budget"}
+                    elif current!=p:
+                        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(current,target)
+                        row={"status":"candidate","before":p.stat().st_size,"after":target.stat().st_size,"passes":passes,"converged":passes[-1]["status"]=="unchanged","original_geometry_unchanged":True,"artistic_approved":False}
+                    else:row={**passes[-1],"passes":passes,"converged":True}
             except Exception as e:row={"status":"blocked","error":str(e)}
         rows.append({"asset":str(rel),**row})
         (x.output/"texture-report.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
