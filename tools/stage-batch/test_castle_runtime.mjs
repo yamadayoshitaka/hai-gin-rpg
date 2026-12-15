@@ -125,7 +125,7 @@ const enemyDamage=vm.runInNewContext(between('function castleEnemyRawDamage','fu
 assert.equal(hp(false),10);assert.equal(hp(true),100);assert.equal(enemyDamage(false),28);assert.equal(enemyDamage(true,2),60);
 const doorScore=vm.runInNewContext(between('function castleDoorScore','function toggleNearbyDoor')+';castleDoorScore');
 assert.ok(doorScore(1,0,1)<doorScore(1,0,-1));assert.equal(doorScore(2.7,0,1),Infinity);assert.equal(doorScore(1,2,1),Infinity);assert.ok(Number.isFinite(doorScore(2.4,0,-1)));
-for(const s of ['enqueueAttack(castleAttackBuffer','recognizeTechnique(sequence)','techniqueWindow(h.technique,phase)','techniqueImpact(h.technique,window)','limit:MAX_CHAIN','castleCommand("low")','castleCommand("mid")','castleCommand("high")','castleEnemyGlobalUntil=now+1000','castlePlayerInvUntil=now+750','walking?feet.clone().add(new T.Vector3(0,1.05,0))','castleDoorScore(dist,vertical,face)','castleTechniqueDialog.showModal()'])assert.ok(viewer.includes(s),s);
+for(const s of ['enqueueAttack(castleAttackBuffer','recognizeTechnique(sequence)','techniqueWindow(h.technique,phase)','techniqueImpact(h.technique,window)','limit:MAX_CHAIN','castleCommand("low")','castleCommand("mid")','castleCommand("high")','castleEnemyGlobalUntil=now+360','castlePlayerInvUntil=now+750','walking?feet.clone().add(new T.Vector3(0,1.05,0))','castleDoorScore(dist,vertical,face)','castleTechniqueDialog.showModal()'])assert.ok(viewer.includes(s),s);
 const gap=vm.runInNewContext(between('function castleCoverGap','function wallRayAt')+';castleCoverGap');
 for(const g of [.10,.24,.32,.53,.72,1.24])assert.ok(Math.abs(g+gap(g)-.32)<1e-8);
 assert.equal(gap(2),-.92);
