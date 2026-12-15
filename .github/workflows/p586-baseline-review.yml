@@ -1,6 +1,9 @@
 name: P586 P535 baseline review
 on:
   workflow_dispatch:
+  push:
+    branches: [p586-p535-baseline-recovery]
+    paths: ['.github/workflows/p586-baseline-review.yml']
 permissions:
   contents: read
   actions: read
@@ -35,10 +38,13 @@ jobs:
           mkdir -p work/p586/output
           src=work/p586/input/lucia_P535_silver_hair.glb
           test -s "$src"
-          test -s work/p586/input/calibration.json
-          python tools/face-reconstruction/p586_validate_input.py work/p586/input | tee work/p586/output/input_audit.json
           cp "$src" work/p586/output/P535_original.glb
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_baseline.py -- "$src" work/p586/output
+          if [ ! -s work/p586/input/calibration.json ] || [ ! -d work/p586/input/reference ]; then
+            echo "P535 baseline recovered; reference masks or calibration missing; regression not executed" | tee work/p586/output/input_error.txt
+            exit 1
+          fi
+          python tools/face-reconstruction/p586_validate_input.py work/p586/input | tee work/p586/output/input_audit.json
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_render.py -- "$src" work/p586/input/calibration.json work/p586/output/render
           python tools/face-reconstruction/p586_compare.py work/p586/input/reference work/p586/output/render work/p586/output/diff
       - name: Candidate deformation and acceptance
