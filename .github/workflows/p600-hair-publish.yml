@@ -1,0 +1,133 @@
+name: P600 Lucia blunt fringe and UV hair viewer
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p600-hair-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d927137193e9559f889155606970ae96ac53a508
+          sparse-checkout: |
+            tools/character-parts/p600_blunt_fringe.py
+            p600-hair-viewer.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download verified P599 master and same skinhead
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 49574544411 -R "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion | grep -Fx success
+          gh run download 49574544411 -R "$GITHUB_REPOSITORY" -n p599-lucia-100000-master -D /tmp/p599-master
+          gh run download 49574544411 -R "$GITHUB_REPOSITORY" -n p599-lucia-hair-viewer -D /tmp/p599-preview
+          mkdir -p work/p600/p600-hair
+          cp /tmp/p599-preview/p599-hair/lucia_skinhead.glb work/p600/p600-hair/
+          python -m pip install numpy==1.26.4 Pillow==11.3.0
+      - name: UV base and non-destructive fringe cut
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/character-parts/p600_blunt_fringe.py
+          python tools/character-parts/p600_blunt_fringe.py --master /tmp/p599-master/lucia_straight_100000_master.npz --out work/p600/p600-hair
+          cp p600-hair-viewer.html work/p600/hair-viewer.html
+          python - <<'PY'
+          import json,struct,re
+          from pathlib import Path
+          p=Path("work/p600/p600-hair")
+          m=json.loads((p/"manifest.json").read_text())
+          assert m["strand_count"]==100000 and m["fringe_strands"]>3000
+          assert (p/"lucia_skinhead.glb").read_bytes()==Path("/tmp/p599-preview/p599-hair/lucia_skinhead.glb").read_bytes()
+          for name in ["lucia_hair_base","lucia_straight_preview","lucia_straight_100000","lucia_fringe","lucia_remaining_hair"]:
+              b=(p/(name+".glb")).read_bytes();assert struct.unpack_from("<4sII",b)==(b"glTF",2,len(b))
+              n,t=struct.unpack_from("<I4s",b,12);assert t==b"JSON"
+              g=json.loads(b[20:20+n]);q=g["meshes"][0]["primitives"][0]
+              if name=="lucia_hair_base":assert "TEXCOORD_0" in q["attributes"] and g["images"]
+              if name in ["lucia_straight_preview","lucia_fringe"]:assert q["mode"]==4
+          s=Path("work/p600/hair-viewer.html").read_text()
+          Path("/tmp/p600.mjs").write_text(re.search(r'<script type="module">([\s\S]*?)</script>',s)[1])
+          PY
+          node --check /tmp/p600.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p600-lucia-hair-viewer
+          path: |
+            work/p600/hair-viewer.html
+            work/p600/p600-hair
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p600-lucia-cut-master
+          path: work/p600/lucia_p600_cut_master.npz
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: cut
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p600-lucia-hair-viewer
+          path: /tmp/p600
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P600 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p600");dest=base/"hair-studio"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest)}
+          dest.mkdir(exist_ok=True)
+          m=json.loads((src/"p600-hair/manifest.json").read_text());assert m["revision"]=="P600"
+          html=(src/"hair-viewer.html").read_text().replace('href="./face-viewer.html"','href="../face-regression-viewer.html"').replace('<a href="./character-parts-viewer.html?mode=hair">髪パーツ</a>','').replace('<a href="./character-parts-viewer.html?mode=assembly">顔＆髪</a>','')
+          (dest/"index.html").write_text(html)
+          shutil.copytree(src/"p600-hair",dest/"p600-hair",dirs_exist_ok=True)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P600 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p600-hair-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p600-hair-${{ github.run_attempt }}
