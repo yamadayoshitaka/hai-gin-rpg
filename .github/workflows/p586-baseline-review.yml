@@ -34,6 +34,7 @@ jobs:
           src=work/p586/input/lucia_P535_silver_hair.glb
           test -s "$src"
           test -s work/p586/input/calibration.json
+          python tools/face-reconstruction/p586_validate_input.py work/p586/input | tee work/p586/output/input_audit.json
           cp "$src" work/p586/output/P535_original.glb
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_baseline.py -- "$src" work/p586/output
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_render.py -- "$src" work/p586/input/calibration.json work/p586/output/render
