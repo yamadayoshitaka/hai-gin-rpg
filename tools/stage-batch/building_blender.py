@@ -68,7 +68,7 @@ def stair_geometry(level,z,base,group,lower):
         cube("wood_landing_guard",(xx,y0+sd/2,z+.95),(.09,sd,.09),group)
         for i in range(math.ceil(sd/.8)+1):
             cube("wood_landing_guard_post",(xx,y0+sd*i/math.ceil(sd/.8),z+.45),(.07,.07,.9),group)
-    return dict(level=level,rise=(z-base)/n,tread=sd/n,landing=1.8,width=sw)
+    return dict(level=level,rise=(z-base)/n,tread=sd/n,landing=1.8,width=sw,dimension_pass=(z-base)/n<=.18 and sd/n>=.20 and sw>=1.0)
 stair_audit=[]
 for floor in spec["floors"]:
     level=floor["level"];z=float(floor["elevation"]);h=float(floor["height"])
@@ -96,7 +96,10 @@ for floor in spec["floors"]:
             if cursor<h:intervals.append((cursor,h))
             for lo,hi in intervals:
                 along=(a+b)/2;cross=th/2 if side in ("south","west") else (d if horizontal else w)*unit-th/2
-                cube("wall_"+side,(along,cross,z+(lo+hi)/2) if horizontal else (cross,along,z+(lo+hi)/2),(b-a,th,hi-lo) if horizontal else (th,b-a,hi-lo),group)
+                wall=cube("wall_"+side,(along,cross,z+(lo+hi)/2) if horizontal else (cross,along,z+(lo+hi)/2),(b-a,th,hi-lo) if horizontal else (th,b-a,hi-lo),group)
+                if wall:
+                    wall["surface_family"]={"timber":"plaster","plaster":"plaster","brick":"brick"}.get(spec["exterior"],"stone")
+                    wall["architecture_shell"]=True
     for room in floor["rooms"]:
         x,y,rw,rd=room["rect"]
         if level>=1 and family in ("castle","manor","inn","weapon_shop","item_shop","house"):continue
@@ -122,6 +125,14 @@ for floor in spec["floors"]:
         side=op["side"];horizontal=side in ("north","south");cross=D-th/2 if side=="north" else th/2 if side in ("south","west") else W-th/2
         for t in (a,a+ww):cube("wood_window_frame",(t,cross,zz) if horizontal else (cross,t,zz),(.12,.18,hh) if horizontal else (.18,.12,hh),g)
         for dz in (-hh/2,hh/2):cube("wood_window_frame",(a+ww/2,cross,zz+dz) if horizontal else (cross,a+ww/2,zz+dz),(ww,.18,.12) if horizontal else (.18,ww,.12),g)
+        outward=-1 if side in ("south","west") else 1
+        edge=cross+outward*(th/2+.12)
+        for name,height,depth in (("stone_window_sill",zz-hh/2-.05,.48),("stone_window_lintel",zz+hh/2+.06,.32)):
+            ob=cube(name,(a+ww/2,edge,height) if horizontal else (edge,a+ww/2,height),(ww+.30,depth,.14) if horizontal else (depth,ww+.30,.14),g)
+            if ob:ob["architecture_shell"]=True
+        # No opaque glass across the opening: exterior views remain available.
+        if family in ("church","manor"):
+            cube("wood_window_mullion",(a+ww/2,cross,zz) if horizontal else (cross,a+ww/2,zz),(.065,.11,hh) if horizontal else (.11,.065,hh),g)
     for opening in floor.get("exterior_openings",[]):
         if opening["side"]!="south" or opening.get("sill"):continue
         x=opening["offset"]*unit;ww=opening["width"]*unit;hh=opening["height"]
@@ -149,7 +160,12 @@ for floor in spec["floors"]:
             e=z+h+.12;r=min(W,D)*float(spec.get("roofPitch",.28))
             verts=[(-.35,-.35,e),(W+.35,-.35,e),(W+.35,D+.35,e),(-.35,D+.35,e),(W/2,-.35,e+r),(W/2,D+.35,e+r)]
             mesh=bpy.data.meshes.new("roof_mesh");mesh.from_pydata(verts,[],[(0,4,5,3),(4,1,2,5),(0,1,4),(3,5,2),(0,3,2,1)]);mesh.update()
-            roof=bpy.data.objects.new("wood_gabled_roof",mesh);bpy.context.collection.objects.link(roof);roof.parent=g
+            roof=bpy.data.objects.new("roof_gabled_roof",mesh);bpy.context.collection.objects.link(roof);roof.parent=g
+            roof["architecture_shell"]=True
+            cube("roof_ridge_cap",(W/2,D/2,e+r+.035),(.22,D+.82,.13),g)
+            for xx in (-.34,W+.34):
+                cube("wood_roof_eave_fascia",(xx,D/2,e-.07),(.13,D+.72,.23),g)
+                cube("metal_roof_gutter",(xx,D/2,e-.15),(.13,D+.78,.12),g)
 # Family-specific provisional architecture; dimensions require artwork verification.
 floor=spec["floors"][0];g=groups[floor["level"]];W=w*unit;D=d*unit;h=float(floor["height"]);family=spec["family"]
 def detail(name,c,sz):return cube(name,c,sz,g)
