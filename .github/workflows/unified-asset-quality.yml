@@ -33,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "stage=$(gh api repos/$GITHUB_REPOSITORY/branches/stage-asset-batch-v2 --jq .commit.sha)" >> "$GITHUB_OUTPUT"
-          echo "world=$(gh api repos/$GITHUB_REPOSITORY/branches/world-openworld --jq .commit.sha)" >> "$GITHUB_OUTPUT"
+          echo "world=$(gh api repos/$GITHUB_REPOSITORY/branches/main --jq .commit.sha)" >> "$GITHUB_OUTPUT"
   action:
     needs: snapshot
     runs-on: ubuntu-24.04
@@ -184,6 +184,34 @@ jobs:
               echo "::warning::No retained successful candidate $artifact"
             fi
           done
+      - name: Include all deployed regional master GLBs in hourly quality coverage
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,time,urllib.request,urllib.parse
+          from pathlib import Path
+          base='https://yamadayoshitaka.github.io/hai-gin-rpg/'
+          manifest_url=base+'world-preview/regional/manifest.json'
+          def fetch(url):
+              for n in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache'}),timeout=90) as r:return r.read()
+                  except Exception:
+                      if n==2:raise
+                      time.sleep(2)
+          manifest=json.loads(fetch(manifest_url+'?run='+os.environ['GITHUB_RUN_ID']))
+          sites=manifest['sites']
+          assert manifest.get('schema_version')==2 and len(sites)==34 and len({s['id'] for s in sites})==34,'Regional master refresh not yet deployed'
+          root=Path(os.environ['OBJECT_ROOT'])/'object-master/regional';root.mkdir(parents=True,exist_ok=True)
+          for site in sites:
+              ident=site['id'];sha=site['sha256']
+              assert ident.replace('-','').isalnum() and len(sha)==64
+              path='stage-output/object-master/regional/'+ident+'.glb'
+              assert urllib.parse.urljoin(manifest_url,site['asset'])==base+path
+              data=fetch(base+path+'?sha='+sha)
+              assert data[:4]==b'glTF' and hashlib.sha256(data).hexdigest()==sha,ident
+              (root/(ident+'.glb')).write_bytes(data)
+          print('Verified published regional GLBs for hourly improvement:',len(sites))
+          PY
       - name: Texture candidate regression over all retained small props buildings mapchips LOD and states
         run: |
           python3 -m venv /tmp/quality-env
