@@ -999,6 +999,7 @@ surface_specs={
     "ceramic":((.46,.43,.36,1),(.83,.80,.70,1),.28,0,32,.003),
     "paper":((.43,.33,.20,1),(.85,.77,.58,1),.88,0,45,.002),
     "wax":((.56,.45,.27,1),(.88,.80,.61,1),.62,0,18,.001),
+    "flame":((.95,.28,.04,1),(1,.80,.20,1),.45,0,12,0),
     "wood":((.19,.075,.025,1),(.48,.25,.10,1),.65,0,5, .08),
     "stone":((.30,.29,.26,1),(.72,.69,.62,1),.78,0,22,.035),
     "metal":((.12,.08,.035,1),(.55,.32,.12,1),.38,.8,35,.012),
@@ -1013,6 +1014,9 @@ for family,(dark,light,rough,metallic,scale,bump) in surface_specs.items():
     bs=nodes.get("Principled BSDF");bs.inputs["Roughness"].default_value=rough;bs.inputs["Metallic"].default_value=metallic
     bs.inputs["Base Color"].default_value=tuple((a+b)/2 for a,b in zip(dark,light))
     mat.diffuse_color=bs.inputs["Base Color"].default_value[:]
+    if family=="flame":
+        bs.inputs["Emission Color"].default_value=(1,.46,.09,1)
+        bs.inputs["Emission Strength"].default_value=3.0
     coord=nodes.new("ShaderNodeTexCoord");noise=nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=scale
     mapping=nodes.new("ShaderNodeVectorMath");mapping.operation="MULTIPLY";mapping.inputs[1].default_value=(8,8,.5) if family=="wood" else (1,1,1)
     links.new(coord.outputs["Object"],mapping.inputs[0]);links.new(mapping.outputs["Vector"],noise.inputs["Vector"])
@@ -1113,6 +1117,18 @@ for ob in bpy.context.scene.objects:
         ob["ruin_candidate"]=int(hashlib.sha256(ob.name.encode()).hexdigest()[:8],16)%5==0
     if ob.get("guard_section"):
         ob["ruin_candidate"]=int(hashlib.sha256(str(ob["guard_section"]).encode()).hexdigest()[:8],16)%7==0
+room_inventory=[]
+for f in s["floors"]:
+    z=f["z"];g=groups[z]
+    for room in f["rooms"]:
+        x,y,w,d=room["rect"];role=room["id"];counts={}
+        for ob in g.children:
+            if ob.type!="MESH":continue
+            p=ob.location
+            if not (x<=p.x<=x+w and y<=p.y<=y+d):continue
+            name=ob.name.split(".")[0]
+            counts[name]=counts.get(name,0)+1
+        room_inventory.append({"floor":z,"room":role,"rect":room["rect"],"object_counts":counts,"omitted":[v for v in placement_omissions if v["floor"]==z and v["room"]==role]})
 stair_audit=[]
 for t in s["stairs"]:
     rise=t["to"]-t["from"];n=math.ceil(rise/.17);run=t["rect"][3]-3
@@ -1120,6 +1136,7 @@ for t in s["stairs"]:
 out.mkdir(parents=True,exist_ok=True)
 (out/"furniture-placement-audit.json").write_text(json.dumps({"unresolved":[o.name for o in bpy.context.scene.objects if o.get("placement_unresolved")],"assembly_count":len({o.get("furniture_assembly") for o in bpy.context.scene.objects if o.get("furniture_assembly")}),"omitted":placement_omissions},indent=2))
 (out/"stair-audit.json").write_text(json.dumps(stair_audit,indent=2))
+(out/"room-object-inventory.json").write_text(json.dumps(room_inventory,indent=2))
 bpy.context.view_layer.update()
 issues=[]
 for ob in bpy.context.scene.objects:
