@@ -522,19 +522,17 @@ for t in s["stairs"]:
 # Decorative floor borders and entrance gate.
 for xx in (20.8,27.2):
     cube("stone_hall_floor_border",(xx,16,hall_z+.035),(.22,23,.035),groups[hall_z])
-for side in ():
-    for i in range(7):cube("metal_gate_bar",(W/2+side*2.4,.4+i*.36,2),(.12,.085,4),groups[0])
-    for zz in (.3,2,3.8):cube("metal_gate_crossbar",(W/2+side*2.4,1.48,zz),(.15,2.4,.12),groups[0])
+# Only hinged iron gate leaves are generated; no static gate braces.
 # Room lighting fixtures, with bounded light intensity.
-def mount_lantern(wall,yy,z,gg):
+def mount_lantern(wall,yy,z,gg,side=-1):
     fixture=bpy.data.objects.new("castle_lantern_fixture",None)
     bpy.context.collection.objects.link(fixture)
     fixture.parent=gg
     fixture["damage_group"]=fixture.name
     gg=fixture
-    xx=wall-.34
+    xx=wall+side*.34
     cube("metal_lantern_wall_plate",(wall,yy,z+2.2),(.12,.26,.46),gg)
-    cube("metal_lantern_bracket",(wall-.19,yy,z+1.96),(.42,.12,.14),gg)
+    cube("metal_lantern_bracket",(wall+side*.19,yy,z+1.96),(.42,.12,.14),gg)
     for dz in (-.25,.25):
         cube("metal_lantern_cap",(xx,yy,z+2.2+dz),(.32,.32,.07),gg)
     for dx in (-.135,.135):
@@ -553,7 +551,7 @@ def mount_lantern(wall,yy,z,gg):
         cube("metal_lantern_trim",(xx,yy,z+2.2+dz),(.39,.39,.055),gg)
     cube("metal_lantern_finial",(xx,yy,z+2.57),(.09,.09,.12),gg)
     lamp=bpy.data.lights.new("castle_lantern","POINT");lamp.energy=85;lamp.color=(1,.82,.62);lamp.shadow_soft_size=.55
-    ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx-.22,yy,z+2.2);ob.parent=gg
+    ob=bpy.data.objects.new("castle_lantern",lamp);bpy.context.collection.objects.link(ob);ob.location=(xx+side*.22,yy,z+2.2);ob.parent=gg
     ob["fixture_group"]=fixture.name
     for part in fixture.children:
         part["damage_group"]=fixture.name
@@ -567,6 +565,11 @@ for f in s["floors"]:
         for yy in (y+2,y+d-2):
             if abs(yy-(y+d/2))<=.95:continue
             mount_lantern(x+w-.1,yy,z,groups[z])
+        # Corridor side: mount on the opposite face of the room wall, away from its doorway.
+        side=1 if x<12 else -1
+        wall=x+w+.10 if side==1 else x-.10
+        for yy in (y+1.65,y+d-1.65):
+            if abs(yy-(y+d/2))>1.25:mount_lantern(wall,yy,z,groups[z],side)
 # Mount hall fixtures on the actual inner-facing surface of the right columns.
 for yy in (7,13,19,25):
     mount_lantern(35.5-.45,yy,hall_z,groups[hall_z])
@@ -1108,6 +1111,13 @@ for ob in bpy.context.scene.objects:
         ob["guard_section"]=ob.get("guard_section",ob.name)
     ob["lifecycle_states"]="intact,aged,damaged,destroyed"+(",burning,charred" if ob["combustible"] else "")
 
+# Remove only nonstructural wooden pieces intersecting the entrance opening.
+# Retain the stone lintel, columns and iron gate assemblies.
+for ob in list(groups[0].children):
+    if ob.type=="MESH" and ob.name.startswith("wood_"):
+        p=ob.location
+        if abs(p.x-W/2)<2.4 and abs(p.y-.25)<.85 and 0<=p.z<4.05:
+            bpy.data.objects.remove(ob,do_unlink=True)
 # Assign deterministic damage groups and audit stair dimensions.
 import hashlib
 for ob in bpy.context.scene.objects:
