@@ -39,6 +39,18 @@ jobs:
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_baseline.py -- "$src" work/p586/output
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_render.py -- "$src" work/p586/input/calibration.json work/p586/output/render
           python tools/face-reconstruction/p586_compare.py work/p586/input/reference work/p586/output/render work/p586/output/diff
+      - name: Candidate deformation and acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=tools/face-reconstruction
+          w=work/p586
+          "$BLENDER_BIN" -b --python-exit-code 1 --python-expr "import sys,subprocess; subprocess.check_call([sys.executable,'-m','pip','install','pillow','scipy'])"
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python "$p/p586_deform.py" -- "$w/output/P535_original.glb" "$w/input/calibration.json" "$w/input/reference" "$w/output/render" "$w/output/candidate"
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python "$p/p586_render.py" -- "$w/output/candidate/P586_candidate.glb" "$w/input/calibration.json" "$w/output/candidate/render"
+          python "$p/p586_compare.py" "$w/input/reference" "$w/output/candidate/render" "$w/output/candidate/diff"
+          python "$p/p586_accept.py" "$w/output/P535_original.glb" "$w/output/candidate/P586_candidate.glb" "$w/output/diff/p586_comparison.json" "$w/output/candidate/diff/p586_comparison.json" "$w/output"
+          python "$p/p586_checkpoint.py" "$w/output/P535_original.glb" "$w/output/P586_best.glb" "$w/output/rig_audit.json"
       - name: Build review JPG
         run: |
           python - <<'PY'
