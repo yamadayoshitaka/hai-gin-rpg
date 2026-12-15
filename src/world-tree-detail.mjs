@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-const paths=['world-preview/nature/catalog.json','stage-output/review-catalog.json','assets/stage-models/review-catalog.json','assets/stage-models/manifest.json'];
+const paths=['stage-output/review-catalog.json'];
 const variants=['oak','pine','birch','cedar','willow'];
 const normalize=s=>String(s??'').toLowerCase().replaceAll('_','-');
 export function chooseTreeEntry(rows,type){
@@ -15,7 +15,7 @@ export function createDetailedTrees(scene){
  async function load(){
  if(loadPromise)return loadPromise;
  loadPromise=(async()=>{const rows=[];
- for(const path of paths)try{const url=new URL(path,location.href),res=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!res.ok)continue;const c=await res.json();for(const e of c.models??c.assets??[])if(e.url||e.glb)rows.push({...e,base:url.href});}catch(e){console.warn('Tree catalog',e);}
+ for(const path of paths)try{const url=new URL(path,location.href),res=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!res.ok)continue;const c=await res.json();for(const e of c.models??c.assets??[])if(e.shared_mapchip&&(e.url||e.glb))rows.push({...e,base:url.href});}catch(e){console.warn('Tree catalog',e);}
  registered=variants.filter(t=>chooseTreeEntry(rows,t)).length;
  for(const type of variants){
  const entry=chooseTreeEntry(rows,type);if(!entry)continue;
