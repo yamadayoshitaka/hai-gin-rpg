@@ -1,12 +1,12 @@
 import * as T from 'three';
-import {elevation,coastDistance,CHUNK} from './world-heightfield.mjs';
+import {elevation,coastDistance,waterSample,CHUNK} from './world-heightfield.mjs';
 const fract=x=>x-Math.floor(x),rand=(x,z,k)=>fract(Math.sin(x*127.1+z*311.7+k*74.7)*43758.5453);
 export function forestPlacements(layout,cx,cz,craters=[]){
  const out=[];
  for(let j=0;j<16;j++)for(let i=0;i<16;i++){
  const gx=cx*16+i,gz=cz*16+j,x=gx*8+rand(gx,gz,1)*8,z=gz*8+rand(gx,gz,2)*8,y=elevation(layout,x,z,craters);
  const slope=Math.hypot(elevation(layout,x+1,z,craters)-elevation(layout,x-1,z,craters),elevation(layout,x,z+1,craters)-elevation(layout,x,z-1,craters))/2;
- if(coastDistance(layout,x,z)>.93||y<3||slope>.85||Math.abs(x)<12&&Math.abs(z)<710||Math.hypot(x,z+25)<85||craters.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius))continue;
+ if(waterSample(layout,x,z).depth>0||coastDistance(layout,x,z)>.93||y<3||slope>.85||Math.abs(x)<12&&Math.abs(z)<710||Math.hypot(x,z+25)<85||craters.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius))continue;
  const density=.25+.55*(.5+.5*Math.sin(x/78)*Math.cos(z/115));
  if(rand(gx,gz,3)>density)continue;
  out.push({id:gx+':'+gz,x,y,z,scale:.75+rand(gx,gz,4)*.7,yaw:rand(gx,gz,5)*Math.PI*2,type:y>32||rand(gx,gz,6)>.6?'pine':'oak'});
