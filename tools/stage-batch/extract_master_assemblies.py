@@ -89,6 +89,7 @@ def extract(source,output):
             # Existing placements remain authoritative. Standalone pack nodes
             # retain the original relative transform for lossless reassembly.
             part.setdefault("extras",{})["master_id"]=gid
+            part["extras"]["master_source_node"]=name
             children.append(len(out["nodes"]));out["nodes"].append(part)
             parts.append({"node":name,"damage_group":n.get("extras",{}).get("damage_group"),"source_node":i})
         records.append({"id":gid,"assembly":key,"node":gid,"parts":parts,"category":"furniture","backend":"glb_pack"})
