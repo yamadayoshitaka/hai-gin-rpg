@@ -7,7 +7,17 @@ export const DEFAULTS={fringe:{length:.37,type:'straight',width:1,color:'#d2d5df
 const TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,wrap=a=>((a%TAU)+TAU)%TAU,delta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),smooth=t=>t*t*(3-2*t),unit=(x,y,z)=>{const d=Math.hypot(x,y,z)||1;return [x/d,y/d,z/d]},hash=(i)=>{let v=Math.imul(i+1,0x9e3779b1);v^=v>>>16;v=Math.imul(v,0x85ebca6b);return ((v^(v>>>13))>>>0)/4294967296};
 export function parseGroom(meta,buffer){if(meta.revision!=='P602'||buffer.byteLength!==Object.values(meta.layout).reduce((n,r)=>Math.max(n,(r.offset+r.length)*4),0))throw Error('Invalid groom package');const d={meta};for(const [k,r] of Object.entries(meta.layout))d[k]=new Float32Array(buffer,r.offset*4,r.length);return d}
 function sample(d,a,r){const A=d.meta.azimuth_count,R=d.meta.rings;const u=wrap(a)*A/TAU,k=Math.floor(u),t=u-k,l=(k+1)%A,v=clamp(r,0,1)*R,j=Math.floor(v),w=v-j;const i=(j,k)=>j===0?0:1+(j-1)*A+k;const ids=[i(j,k),i(j,l),i(Math.min(R,j+1),k),i(Math.min(R,j+1),l)];const read=arr=>[0,1,2].map(c=>mix(mix(arr[ids[0]*3+c],arr[ids[1]*3+c],t),mix(arr[ids[2]*3+c],arr[ids[3]*3+c],t),w));return [read(d.surface),unit(...read(d.normals))]}
-function clearance(d,a,y){const m=d.meta,A=m.envelope_azimuth,N=m.layout.envelope.shape[1];if(y<m.envelope_y_min||y>m.envelope_y_max)return 0;const u=wrap(a)*A/TAU,k=Math.floor(u),t=u-k,v=clamp((y-m.envelope_y_min)/(m.envelope_y_max-m.envelope_y_min)*(N-1),0,N-1),j=Math.floor(v),w=v-j,l=Math.min(N-1,j+1);return mix(mix(d.envelope[k*N+j],d.envelope[k*N+l],w),mix(d.envelope[(k+1)*N+j],d.envelope[(k+1)*N+l],w),t)}
+export function clearance(d,a,y){
+ const m=d.meta,A=m.envelope_azimuth,N=m.layout.envelope.shape[1],rows=m.layout.envelope.shape[0];
+ if(!Number.isFinite(a)||!Number.isFinite(y))throw Error('nonfinite envelope query');
+ if(y<m.envelope_y_min||y>m.envelope_y_max)return 0;
+ if(!(A>0&&N>1&&(rows===A||rows===A+1)&&d.envelope.length===rows*N))throw Error('invalid envelope layout '+JSON.stringify({A,N,rows,length:d.envelope.length}));
+ const u=wrap(a)*A/TAU,raw=Math.floor(u),k=raw%A,t=u-raw,next=(k+1)%A;
+ const v=clamp((y-m.envelope_y_min)/(m.envelope_y_max-m.envelope_y_min)*(N-1),0,N-1),j=Math.floor(v),w=v-j,l=Math.min(N-1,j+1);
+ const value=mix(mix(d.envelope[k*N+j],d.envelope[k*N+l],w),mix(d.envelope[next*N+j],d.envelope[next*N+l],w),t);
+ if(!Number.isFinite(value))throw Error('invalid envelope sample '+JSON.stringify({character:m.character,a,y,k,next,j,l}));
+ return value;
+}
 function region(d,x,a,r){const deg=Math.abs(a)*180/Math.PI,side=a<0?0:1,front=d.meta.ear_angles[side][0];if(deg<52&&Math.abs(x-d.meta.center[0])<d.meta.width*.44)return 'fringe';if(r>.72&&deg>=52&&deg<front+1)return 'antenna';if(deg<128)return 'side';return 'rear'}
 export const GLOBAL_DEFAULTS={...BASE_DEFAULTS,...ARCH_DEFAULTS,nape:'natural',partAngle:0,fringeLeftAngle:-28,fringeRightAngle:28,fringeLeftCurve:.35,fringeRightCurve:.35,fringeLeftLength:1,fringeRightLength:1,fringeLeftWidth:1,fringeRightWidth:1,fringeLeftShaggy:.25,fringeRightShaggy:.25,braidLeftWidth:.045,braidRightWidth:.045,braidLeftPitch:7,braidRightPitch:7,braidLeftEnabled:true,braidRightEnabled:true,antennaLeftWidth:1,antennaRightWidth:1,antennaLeftCurve:0,antennaRightCurve:0};
 for(const id of PARTS)Object.assign(DEFAULTS[id],{cut:id==='fringe'?'shaggy':'natural',direction:0,arrange:'loose',braidDirection:1,tieX:0,tieY:.65,tieZ:-1,gather:0,braidSides:false,braidWidth:.045,braidPitch:7,braidStart:.35,braidHeight:.68,braidEnd:.58,fringeStyle:'center',antennaLocks:1,antennaSpread:.30,antennaCurve:0,tipTaper:.85});
