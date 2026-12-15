@@ -356,6 +356,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/contents/stage-asset-viewer.html?ref=$GITHUB_SHA" --jq .content | base64 -d > pages-dist/stage-asset-viewer.html
           grep -Fq 'append($("cameraMode"),$("castleEncounter"))' pages-dist/stage-asset-viewer.html
           grep -Fq 'renderer.toneMappingExposure' pages-dist/stage-asset-viewer.html
+          gh api "repos/$GITHUB_REPOSITORY/contents/body-action-studio.html?ref=$GITHUB_SHA" --jq .content | base64 -d > pages-dist/stage-action-export.html
+          grep -Fq "window.stageExportCast" pages-dist/stage-action-export.html
           python - <<'PY'
           import os
           from pathlib import Path
