@@ -48,6 +48,31 @@ elif kind=="bush":
         a=i*2.39996;r=rng.uniform(.1,.65);size=rng.uniform(.18,.36)
         ball("leaf_bush",(math.cos(a)*r,math.sin(a)*r,.2+rng.random()*.45),(size,size,size*.85))
 else:raise ValueError(kind)
+# Exportable PBR material variants; procedural color variation is baked into material slots.
+def nature_material(name,color,roughness):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Roughness"].default_value=roughness
+    m.diffuse_color=(*color,1);return m
+if kind in ("tree","rock","bush"):
+    season=s.get("season","summer")
+    palette={"spring":(.25,.48,.08),"summer":(.08,.24,.035),"autumn":(.65,.22,.035),"winter":(.25,.32,.28)}
+    base=palette.get(season,palette["summer"])
+    leaf=[nature_material("leaf_"+season+"_"+str(i),tuple(min(1,v*k) for v in base),.85) for i,k in enumerate((.65,.85,1,1.2,1.4))]
+    bark=nature_material("bark",(.45,.42,.35) if s.get("variant")=="birch" else (.19,.09,.035),.96)
+    stone=[nature_material("stone_"+str(i),(.22+i*.045,.23+i*.04,.24+i*.035),.92) for i in range(5)]
+    for i,o in enumerate(bpy.context.scene.objects):
+        if o.type!="MESH":continue
+        if o.name.startswith("leaf"):
+            o.data.materials.append(leaf[i%5])
+            for p in o.data.polygons:p.use_smooth=True
+        elif o.name.startswith("wood"):
+            o.data.materials.append(bark)
+            for p in o.data.polygons:p.use_smooth=True
+        elif o.name.startswith("stone"):
+            for m in stone:o.data.materials.append(m)
+            for p in o.data.polygons:p.material_index=(p.index*17+i)%5
+    for label,col in [("charred",(.035,.025,.02)),("frozen",(.55,.75,.88)),("snow",(.88,.92,.95))]:
+        nature_material(label,col,.75).use_fake_user=True
 # Preview destruction as a named animation, retaining a stationary stump.
 from mathutils import Matrix
 if kind=="tree":
