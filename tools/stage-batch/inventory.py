@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 VIEWS="front rear left right top bottom front_left front_right rear_left rear_right".split()
 def inventory():
-    src=(ROOT/"src/object-catalog.js").read_text()
+    src=(ROOT/"src/object-master-definitions.js").read_text()
     block=src.split("export const OBJECT_CATALOG=Object.freeze({",1)[1].split("\n});",1)[0]
     rows=[]
     for line in block.splitlines():
