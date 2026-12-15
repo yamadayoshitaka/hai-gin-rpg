@@ -19,7 +19,7 @@ assert.equal(route({x:0,z:0},{x:4,z:0},()=>false).length,0);
 const direct=route({x:0,z:0},{x:3,z:0},()=>true);assert.equal(direct.length,3);
 assert.ok(route({x:0,z:0},{x:100,z:0},()=>true,5).length<=5);
 for(const s of ['cover_idle','cover_left','cover_right','cover_peek_left','cover_peek_right','crouch_idle','crouch_walk']){assert.ok(viewer.includes(s));assert.ok(studio.includes(s));}
-for(const s of ['floorHoles','wallHoles','carveCastleFloor','carveCastleWall','stageStealthAudit','guardPathBudget=1','castle-player-motion-v2','stealthOccluders','playerActuallyMoving','peekHeld=false'])assert.ok(viewer.includes(s),s);
+for(const s of ['floorHoles','wallHoles','carveCastleFloor','carveCastleWall','stageStealthAudit','guardPathBudget=2','castle-player-motion-v2','stealthOccluders','playerActuallyMoving','peekHeld=false'])assert.ok(viewer.includes(s),s);
 const pairs=vm.runInNewContext(between('function castleDebrisPairs','const castlePerf=')+';castleDebrisPairs');
 const rate=vm.runInNewContext(between('function castleMotionRate','function castleFoot')+';castleMotionRate');
 const points=[{x:-.01,y:0,z:0},{x:.08,y:0,z:0},{x:9,y:0,z:0},{x:9,y:.1,z:0}];
@@ -67,7 +67,7 @@ for(const s of ['castleSwordTransitionUntil','u.swordDrawn','const engaged=u.sta
 for(const s of ["stageMode&&equipmentState.job==='swordsman'","weaponNodes.push(o)","'draw_sword','sheathe_sword','combat_idle','combat_walk'","equipment.setWeaponWorld(stored,'sheathed')"])assert.ok(studio.includes(s),s);
 const eligible=vm.runInNewContext(between('function castleTakedownEligible','function castleJob')+';castleTakedownEligible');
 const unseen={combat:false,alert:.65,vertical:.1,distance:2.1,visible:false,clear:true,range:2.4};
-assert.ok(eligible(unseen));assert.ok(!eligible({...unseen,combat:true}));assert.ok(!eligible({...unseen,visible:true}));assert.ok(!eligible({...unseen,clear:false}));assert.ok(!eligible({...unseen,distance:2.5}));assert.ok(eligible({...unseen,distance:3,range:3.2}));assert.ok(!eligible({...unseen,vertical:1}));assert.ok(!eligible({...unseen,alert:.98}));
+assert.ok(eligible(unseen));assert.ok(!eligible({...unseen,combat:true}));assert.ok(eligible({...unseen,visible:true}));assert.ok(!eligible({...unseen,clear:false}));assert.ok(!eligible({...unseen,distance:2.5}));assert.ok(eligible({...unseen,distance:3,range:3.2}));assert.ok(!eligible({...unseen,vertical:1}));assert.ok(!eligible({...unseen,alert:.98}));
 for(const s of ['mergeGeometries(clones,false)','idx.array.set(indices.subarray','castleBatchedSources.has(o)','castleEntranceRemoved','for(const angle of [0,-sweep*.5,sweep*.5,-sweep,sweep])','for(const h of [.65,1.25,1.75])','emitCastleDust(hit.point','b.max.y>-7.5&&power>=50','const best=combat?candidates.sort','castleJob()==="regent"'])assert.ok(viewer.includes(s),s);
 for(const s of ["id==='lucia'?'regent':id==='commander-female'?'swordsman'","'high_quick','high_heavy','double_slash','triple_slash'"])assert.ok(studio.includes(s),s);
 for(const s of ['def mount_lantern(wall,yy,z,gg,side=-1,axis="x")','mount_lantern(wall,yy,z,groups[z],side)','abs(p.x-W/2)<2.4'])assert.ok(generator.includes(s),s);
@@ -102,7 +102,7 @@ for(const [x,y,edge,leave,slide,peek] of [[0,0,0,false,0,0],[.8,0,0,false,1,0],[
 const combatMarkup=viewer.slice(viewer.indexOf('id="combatCommands"'),viewer.indexOf('id="playerLife"'));
 const order=['castleCombatBreak','aimAttack','castleDash','stageGuard','attackLow','breakGuard','attackHigh','magicAttack'];
 assert.ok(order.every((id,i)=>combatMarkup.indexOf('id="'+id+'"')>=0&&(i===0||combatMarkup.indexOf('id="'+id+'"')>combatMarkup.indexOf('id="'+order[i-1]+'"'))));
-for(const s of ['guardButton.onpointerdown','guardButton.onpointerup=guardButton.onpointercancel=guardButton.onlostpointercapture','castleGuardQueueUntil=now+2200','walkAction.time=clip.duration*.57','if(castleGuardActive(performance.now()))','castleGuardHeld)stageSP','castleGuardResult(now-castleGuardStart','castleCoverInput(axis,stickY,coverEdge)','peekHeld?1:coverPeekAmount','castleIsPeeking()?.68:.40','castleDashUntil=performance.now()+1600','power>=65?32','castleSetCommand("aimAttack",castleLock?"ロック ON":"ロック OFF")'])assert.ok(viewer.includes(s),s);
+for(const s of ['guardButton.onpointerdown','guardButton.onpointerup=guardButton.onpointercancel=guardButton.onlostpointercapture','castleGuardQueueUntil=now+2200','walkAction.time=clip.duration*.57','if(castleGuardActive(performance.now()))','castleGuardHeld)stageSP','castleGuardResult(now-castleGuardStart','castleCoverInput(axis,stickY,coverEdge)','peekHeld?1:coverPeekAmount','coverNormal?.85:sneaking?.78:1','castleDashUntil=performance.now()+1600','power>=65?32','castleSetCommand("aimAttack",castleLock?"ロック ON":"ロック OFF")'])assert.ok(viewer.includes(s),s);
 const techSource=readFileSync('src/arena-techniques.mjs','utf8').replace(/^export /gm,'');
 const techApi=vm.runInNewContext(techSource+';({LEVEL_LABELS,MAX_CHAIN,COMBO_TECHNIQUES,recognizeTechnique,enqueueAttack,techniqueWindow,techniqueImpact})');
 const simulateCommand=vm.runInNewContext(between('function castleComboClear','function castleAttackPhase')+between('function tickCastleAttack','function castleSlabPlan')+`
@@ -131,7 +131,7 @@ for(const g of [.10,.24,.32,.53,.72,1.24])assert.ok(Math.abs(g+gap(g)-.32)<1e-8)
 assert.equal(gap(2),-.92);
 const deathClip=vm.runInNewContext(between('function castleDeathClip','function castleStartDeath')+';castleDeathClip');
 for(const [names,expected] of [[['idle','fall_back'],'fall_back'],[['fall_back','defeated'],'defeated'],[['down','idle'],'down'],[['idle'],null]])assert.equal(deathClip(names.map(name=>({name})))?.name??null,expected);
-for(const s of ['const p=castleCoverPosition(h,n);if(!p)return false;feet.copy(p)','coverAnchor=h.object','walkActor.rotation.y=Math.atan2(n.x,n.z)','castleCoverGap(gap)','if(!floor||Math.abs(floor.point.y-feet.y)>.20)','h.distance<.72&&dir.dot','coverPeekBlend));walkMixer.update(0)','if(walking&&drag&&!coverNormal)','id="castleWorkspace"','flex-direction:column;min-height:0;overflow:hidden','flex-direction:row','view.append(renderer.domElement,$("playerLife"),$("enemyLife"),fpsHud)','new ResizeObserver(resize).observe($("walkPad"))','if(u.hp<=0){castleTickDeath(u,dt);continue;}','u.mixer.stopAllAction();u.action=null','action.clampWhenFinished=true','u.action.time=u.action.getClip().duration','if(u.corpseSettled)return','castleGroundCorpse(u);u.actor.updateMatrixWorld(true)','if(u.hp<=0)castleStartDeath(u,true)'])assert.ok(viewer.includes(s),s);
+for(const s of ['const p=castleCoverPosition(h,n);if(!p)return false;feet.copy(p)','coverAnchor=h.object','walkActor.rotation.y=Math.atan2(n.x,n.z)','castleCoverGap(gap)','if(!floor||Math.abs(floor.point.y-feet.y)>.20)','Wall cover is initiated only by the explicit wall-cover command','coverPeekBlend));walkMixer.update(0)','if(walking&&drag&&!coverNormal)','id="castleWorkspace"','flex-direction:column;min-height:0;overflow:hidden','flex-direction:row','view.append(renderer.domElement,$("playerLife"),$("enemyLife"),fpsHud)','new ResizeObserver(resize).observe($("walkPad"))','if(u.hp<=0){castleTickDeath(u,dt);continue;}','u.mixer.stopAllAction();u.action=null','action.clampWhenFinished=true','u.action.time=u.action.getClip().duration','if(u.corpseSettled)return','castleGroundCorpse(u);u.actor.updateMatrixWorld(true)','if(u.hp<=0)castleStartDeath(u,true)'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes("if(stageExport)for(const id of ['defeated','down'])"));
 const lockRange=vm.runInNewContext(between('function castleLockRange','function castleLockSight')+';castleLockRange');
 for(const [vertical,distance,expected] of [[0,2,true],[1.2,3,true],[4.9,8,true],[5.6,8,false],[2,18,false]])assert.equal(lockRange(vertical,distance),expected);
@@ -140,7 +140,7 @@ for(const [supports,expected] of [[[{floor:0,body:.4}],-.392],[[{floor:5,body:5.
 assert.ok(!viewer.includes('id="stealthToggle"'));assert.ok(!viewer.includes('$("stealthToggle")'));
 for(const s of ['function castlePostureLabel','if(coverNormal||sneaking){releaseCover();sneaking=false','castleLockRange(Math.abs(u.p.y-feet.y)','castleLockSight(u)','desiredPitch=Math.atan2(delta.y+.1','o.getVertexPosition(i,v)','o.skeleton.update()','castleCorpseOffset(supports)','function castleBreakAttack','strikeStage(150','h.breaking?null:castleBladeContact(h)','attack?.breaking?feet.y+2.15','attack?.breaking?null:contact','p.matrixAutoUpdate=true;p.layers.mask=1'])assert.ok(viewer.includes(s),s);
 for(const s of ['"roof":((.065,.095,.14,1)','mesh=bpy.data.meshes.new("roof_tower_spire")','spire["castle_required_asset"]="textured_spire"','spire_count==4','bx=21.0 if z==5','brick.inputs["Row Height"].default_value=.18 if family=="roof"'])assert.ok(generator.includes(s),s);
-console.log('Castle runtime: stair targeting, single posture control, grounded skinned corpses, structural destruction and authored slate roof contracts passed.');
+console.log('Castle runtime: stair targeting, independent posture controls, grounded skinned corpses, structural destruction and authored slate roof contracts passed.');
 
 
 const lodBand=vm.runInNewContext(between('function castleLodBand','function castleLodDetail')+';castleLodBand');
@@ -153,3 +153,6 @@ const triCount=vm.runInNewContext(between('function castleTriangleCount','functi
 assert.equal(triCount({index:{count:1200},attributes:{position:{count:300}}}),400);
 assert.equal(triCount({attributes:{position:{count:900}}}),300);
 for(const s of ["lod_variants:Object.fromEntries","castleGeometryLodCompatible","castleGeometryLodRequest(level)","p.raycast=()=>{}","p.geometry=g;p.material=o.material","castleGeometryLodSync();castleBatchSync(now)","geometryLodDraws","castleResetGeometryLod();castleResetBatches()","o.userData.broken||!visibleTree(o)","cullLastNav===castleNavRevision"])assert.ok(viewer.includes(s),s);
+
+for(const s of ["id=\"castleCrouch\"","$(\"castleCrouch\").onclick","function castleTakedownReason","castleReinforce(u,seen,engaged,now)","engaged.push(u)","castleJoinCombat(u,now)","一撃必殺・実行可","castleEntranceRemoved=removed","o.geometry.setAttribute(\"uv\""])assert.ok(viewer.includes(s),s);
+assert.ok(!viewer.includes('if(sneaking&&!coverNormal&&inputActive&&coverNow>coverCooldown'));
