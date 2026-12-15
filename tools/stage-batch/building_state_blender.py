@@ -2,6 +2,7 @@
 import bpy,bmesh,sys,math,json,random,re
 from pathlib import Path
 from mathutils import Vector
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 src,dst=map(Path,sys.argv[sys.argv.index("--")+1:]);dst.mkdir(parents=True,exist_ok=True)
 states={"ruined-light":(.23,.0),"ruined":(.48,.22),"ruined-heavy":(.77,.42),"charred":(.63,.25)}
 def hash01(s):
