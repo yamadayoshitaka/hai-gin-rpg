@@ -211,7 +211,7 @@ assert.equal(new Set(royalPlan.tiles.map(p=>p.x+','+p.z)).size,176);
 for(const p of [...royalPlan.tiles,...royalPlan.objects])assert.ok(registeredTownIds.has(p.id),p.id);
 assert.equal(royalPlan.tiles.filter(p=>p.id==='tile-cross').length,5);
 assert.ok(royalPlan.tiles.filter(p=>p.x===0&&p.row!==10).every(p=>['tile-straight','tile-cross'].includes(p.id)));
-for(const s of ['castleComposeRoyalTown(g.scene)','城下町の登録モデル不足','templates.get(p.id)','src.clone(true)','mergeGeometries(clones,false)','townGround=true','townDecoration=true','root.userData.royalTown&&f.userData.floor_label==="城下町"','castleActionParams.get("stage")==="royal-castle"','root.userData.townEntry'])assert.ok(viewer.includes(s),s);
+for(const s of ['castleComposeRoyalTown(g.scene)','城下町の登録モデル不足','templates.get(p.id)','src.clone(true)','mergeGeometries(clones,false)','townGround=true','townDecoration=true','root.userData.royalTown&&f.userData.floor_label==="城下町"','castleTownRequested(castleActionParams)','root.userData.townEntry'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes('["royal-castle","castle-grand-hall-v1","tiles"].includes(stage.value)'));
 
 const infiltration=vm.runInNewContext(between('function castleTownGuardBudget','async function castleComposeRoyalTown')+';({castleTownGuardBudget,castleTownWaterBlocked})');
@@ -226,3 +226,10 @@ assert.ok(!infiltration.castleTownWaterBlocked({x:0,z:63},[0,0,0]));
 assert.ok(!infiltration.castleTownWaterBlocked({x:24,z:63},[0,0,0]));
 assert.ok(!infiltration.castleTownWaterBlocked({x:12,z:60},[0,0,0]));
 for(const s of ['town_river_water_','town_bridge_deck_','p.distanceToSquared(entry)<18*18','if(root.userData.royalTown){sneaking=true;castlePostureLabel();}','picked.length<quota','castleTownWaterBlocked(next,root.userData.townOrigin)'])assert.ok(viewer.includes(s),s);
+
+const townRequested=vm.runInNewContext(between('function castleTownRequested','function castleLaunchNotice')+';castleTownRequested');
+const launchParams=(from,stage)=>({get:k=>k==='from'?from:stage});
+for(const stage of ['royal-castle','castle-grand-hall-v1',null])assert.ok(townRequested(launchParams('action',stage)));
+assert.ok(!townRequested(launchParams('action','tiles')));assert.ok(!townRequested(launchParams(null,'royal-castle')));
+for(const s of ['await load(a.url,"intact",{royalTown:true})','options.royalTown||castleTownRequested','城下町の組み立て未完了','if(!ok)return','if(!walking)$("explore").click()','menuToggle.click();castleLaunchNotice("")','城下町の読込失敗：','指定されたステージが登録されていません'])assert.ok(viewer.includes(s),s);
+assert.ok(studio.includes('stage.value==="tiles"?"tiles":"royal-castle"'));
