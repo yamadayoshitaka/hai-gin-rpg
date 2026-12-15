@@ -1,4 +1,4 @@
-import bpy,sys,json,math
+import bpy,sys,json,math,random
 from pathlib import Path
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -52,28 +52,28 @@ elif kind=="garden_tile":
     o["map_tile"]=True;o["tile_width"]=w*u;o["tile_depth"]=d*u;o["tile_material"]=material
 elif kind=="tile":
     pattern=s["pattern"]
-    gv=[];gf=[];tips=[]
+    gv=[];gf=[];tips=[];rng=random.Random(int(s.get("seed",71)))
     for y in range(d):
         for x in range(w):
             road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
             key="gravel" if road else "soil" if pattern=="soil" else "leaf"
             if pattern in ("river","riverbank") and x==w//2:key="water"
             def height(xx,yy):
-                if pattern=="slope":return yy*u*.25
+                if pattern=="slope":return (xx*u*math.sin(math.radians(float(s.get("azimuth",0))))+yy*u*math.cos(math.radians(float(s.get("azimuth",0)))))*math.tan(math.radians(float(s.get("slope_degrees",14))))
                 if pattern=="hill":return max(0,1.5-.45*((xx-w/2)**2+(yy-d/2)**2))
                 if pattern in ("river","riverbank"):return -.6 if abs(xx-w/2)<.6 else .25
                 if pattern=="cliff":return 1.8 if xx>=w//2 else 0
                 return 0
             mesh(key+"_tile",[(x*u,y*u,height(x,y)),((x+1)*u,y*u,height(x+1,y)),((x+1)*u,(y+1)*u,height(x+1,y+1)),(x*u,(y+1)*u,height(x,y+1))],[(0,1,2),(0,2,3)])
             if key=="leaf":
-                for j in range(48):
+                for j in range(96):
                     xx=(x+.06+.88*((j*37)%53)/53)*u;yy=(y+.06+.88*((j*19)%47)/47)*u
                     fx=xx/u-x;fy=yy/u-y
                     a,b,c,e=height(x,y),height(x+1,y),height(x+1,y+1),height(x,y+1)
                     zz=a+(b-a)*fx+(c-b)*fy if fx>=fy else a+(c-e)*fx+(e-a)*fy
-                    hh=.12+.12*((x*7+y*3+j*5)%6)
+                    hh=rng.uniform(.08,.42)*(.5+.5*math.sin(xx*2+yy)**2)
                     for blade in range(3):
-                        a=blade*2.094+j*.31;dx=.035*math.cos(a);dy=.035*math.sin(a);i=len(gv)
+                        a=blade*2.094+j*.31;dx=.018*math.cos(a);dy=.018*math.sin(a);i=len(gv)
                         gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
                         gf.append((i,i+1,i+2));tips.append((i+2,hh))
     if gv:
