@@ -2,6 +2,7 @@
 This produces candidates only; it does not alter the public master or deploy.
 """
 import bpy, json, math, sys
+from mathutils import Vector
 from pathlib import Path
 layout_path,site_root,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 layout=json.loads(layout_path.read_text()); out.mkdir(parents=True,exist_ok=True)
@@ -25,6 +26,14 @@ stone=material("candidate_stone",(.42,.39,.33));ground=material("candidate_groun
 def box(name,x,y,z,w,d,h,mat,role=None):
     if min(w,d,h)<=0:return
     bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,z));o=bpy.context.object;o.name=name;o.dimensions=(w,d,h);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(mat)
+    # Meter-scaled planar UVs prevent a single stone pattern stretching over a hall.
+    uv=o.data.uv_layers.active or o.data.uv_layers.new(name="UVMap")
+    for poly in o.data.polygons:
+        axis=max(range(3),key=lambda i:abs(poly.normal[i]))
+        a,b=[i for i in range(3) if i!=axis]
+        for li in poly.loop_indices:
+            co=o.data.vertices[o.data.loops[li].vertex_index].co
+            uv.data[li].uv=(co[a]/2.0,co[b]/2.0)
     if role:o["room_role"]=role
     o["damageable"]=not name.startswith(("floor_","stair_","ground_"))
     return o
@@ -78,6 +87,51 @@ def registered_surface(asset, fallback):
     for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
     bpy.data.objects.remove(root,do_unlink=True)
     return result
+# Import the actual approved royal castle once, rather than inventing new flat
+# materials and primitive columns for every site. Keep only the reused data.
+def royal_reference():
+    root,items,_=load_template("castle-grand-hall-v1")
+    def source(prefix,texture=False):
+        candidates=[o for o in items if o.type=="MESH" and o.name.startswith(prefix) and len(o.data.vertices)>0]
+        if not candidates:raise RuntimeError("Royal castle component missing: "+prefix)
+        def score(o):
+            return sum(n.type=="TEX_IMAGE" and n.image is not None for m in o.data.materials if m and m.use_nodes for n in m.node_tree.nodes)
+        result=max(candidates,key=score)
+        if texture and score(result)==0:raise RuntimeError("Untextured royal reference: "+prefix)
+        return result
+    def surface(prefix):
+        o=source(prefix,True)
+        candidates=[m for m in o.data.materials if m and m.use_nodes]
+        m=max(candidates,key=lambda m:sum(n.type=="TEX_IMAGE" and n.image is not None for n in m.node_tree.nodes))
+        m.use_fake_user=True
+        return m
+    def component(prefix):
+        o=source(prefix);mesh=o.data
+        mesh.use_fake_user=True
+        for m in mesh.materials:
+            if m:m.use_fake_user=True
+        coords=[v.co for v in mesh.vertices]
+        lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)))
+        hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)))
+        return mesh,lo,hi
+    data={"floor":surface("stone_floor"),"wall":surface("stone_room_wall"),
+          "column":component("stone_grand_column"),"base":component("stone_column_base"),
+          "capital":component("stone_column_capital")}
+    for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
+    bpy.data.objects.remove(root,do_unlink=True)
+    return data
+royal=royal_reference()
+def royal_part(key,name,x,y,z,w,d,h):
+    mesh,lo,hi=royal[key]
+    size=hi-lo
+    if min(size)<=1e-5:raise RuntimeError("Invalid royal component "+key)
+    scale=Vector((w/size.x,d/size.y,h/size.z))
+    center=(hi+lo)/2
+    o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o)
+    o.scale=scale;o.location=Vector((x,y,z))-Vector(tuple(center[i]*scale[i] for i in range(3)))
+    o["object_master_id"]="castle-grand-hall-v1";o["source_component"]=key
+    o["damageable"]=False
+    return o
 def build_town(s):
     w,d=s["size"];
     lawn=registered_surface("tile-grass",ground)
@@ -85,19 +139,24 @@ def build_town(s):
     box("ground_town",0,0,-.2,w,d,.4,lawn)
     box("ground_main_road",0,0,.015,12,d,.03,paving)
     for z in (-d*.27,0,d*.27):box("ground_cross_road",0,z,.025,w,6,.03,paving)
-    box("ground_market_square",0,0,.04,20,20,.04,stone)
+    box("ground_market_square",0,0,.04,20,20,.04,royal["floor"])
+    # Reuse registered street paving for each approach rather than bare soil/grass.
+    for p in s["buildings"]:
+        x,z=p["x"],p["z"]
+        direction=-1 if x>0 else 1
+        box("ground_house_approach",x+direction*5.5,z,.035,5,3,.04,paving)
     templates={}
     for p in s["buildings"]:
         if p["assetId"] not in templates:templates[p["assetId"]]=load_template(p["assetId"])
         instance_template(templates[p["assetId"]],p)
     if s["type"]=="capital":
         # A distinct central civic keep, open toward the main plaza.
-        for x in (-5.5,5.5):box("stone_wall_keep",x,d/2-7,3.2,1.0,12,6.4,stone)
-        box("stone_wall_keep_rear",0,d/2-1.5,3.2,12,1,6.4,stone)
-        for x in (-4.0,4.0):box("stone_wall_keep_front",x,d/2-12.5,3.2,3.5,1,6.4,stone)
-        box("stone_door_lintel",0,d/2-12.5,5,4.5,1,2.8,stone)
-        box("roof_slab_keep",0,d/2-7,6.65,12.8,13,.5,stone)
-        box("floor_keep",0,d/2-7,.08,10.5,11,.12,stone)
+        for x in (-5.5,5.5):box("stone_wall_keep",x,d/2-7,3.2,1.0,12,6.4,royal["wall"])
+        box("stone_wall_keep_rear",0,d/2-1.5,3.2,12,1,6.4,royal["wall"])
+        for x in (-4.0,4.0):box("stone_wall_keep_front",x,d/2-12.5,3.2,3.5,1,6.4,royal["wall"])
+        box("stone_door_lintel",0,d/2-12.5,5,4.5,1,2.8,royal["wall"])
+        box("roof_slab_keep",0,d/2-7,6.65,12.8,13,.5,royal["floor"])
+        box("floor_keep",0,d/2-7,.08,10.5,11,.12,royal["floor"])
     # The completed Celestia candidate supplies the same registered buildings,
     # market crossroad and courtyard grammar; regional plots add reusable props.
     for n,asset in enumerate(s.get("props",[])):
@@ -111,16 +170,21 @@ def build_town(s):
         bpy.data.objects.remove(root,do_unlink=True)
 def build_dungeon(s):
     w,d=s["size"];floors=s["floors"];height=4.8;descending=s["type"]!="tower"
-    wall_material=registered_surface("tile-cliff",stone)
+    wall_material=registered_surface("tile-cliff",royal["wall"]) if s["type"]=="cave" else royal["wall"]
+    floor_material=royal["floor"]
+    props={}
+    def room_prop(asset,x,y,z):
+        if asset not in props:props[asset]=load_template(asset)
+        instance_template(props[asset],{"assetId":asset,"x":x,"z":y,"height":z,"yaw":0})
     # Retain the authored room graph and stair geometry; use the registered rock surface.
     for f in floors:
         level=f["level"];z=(-level if descending else level)*height
-        box("floor_level_"+str(level),w/2,d/2,z-.2,w,d,.4,stone)
+        box("floor_level_"+str(level),w/2,d/2,z-.2,w,d,.4,floor_material)
         links={frozenset(e) for e in f["links"]}
         rooms=f["rooms"]
         for r in rooms:
             x,y,rw,rd=r["rect"];ident=r["id"];x1=x+rw;y1=y+rd
-            marker=box("room_floor_"+str(level)+"_"+ident,x+rw/2,y+rd/2,z+.015,rw,rd,.03,stone,r["name"])
+            marker=box("room_floor_"+str(level)+"_"+ident,x+rw/2,y+rd/2,z+.015,rw,rd,.03,floor_material,r["name"])
             marker["room_width"]=rw;marker["room_depth"]=rd;marker["floor_elevation"]=z
             for side,axis,along,span in [("west","y",x,rd),("east","y",x1,rd),("south","x",y,rw),("north","x",y1,rw)]:
                 other=None
@@ -140,10 +204,18 @@ def build_dungeon(s):
                     if axis=="y":box("stone_door_lintel",along,mid,z+3.35,.48,2.5,.9,wall_material)
                     else:box("stone_door_lintel",mid,along,z+3.35,2.5,.48,.9,wall_material)
             for xx in (x+.55,x1-.55):
-                for yy in (y+.55,y1-.55):box("stone_column",xx,yy,z+1.9,.55,.55,3.8,wall_material)
+                for yy in (y+.55,y1-.55):
+                    royal_part("column","stone_column_royal",xx,yy,z+1.9,.55,.55,3.8)
+                    royal_part("base","stone_column_base_royal",xx,yy,z+.12,.72,.72,.24)
+                    royal_part("capital","stone_column_capital_royal",xx,yy,z+3.68,.72,.72,.24)
+            # Keep the room center and linked doorway axes clear. Put storage props
+            # only in appropriate rooms, using the same master as the royal town.
+            if any(k in r["name"] for k in ("保管","倉庫","採掘","詰所","記録")):
+                room_prop("crate-review",x+2.4,y+2.4,z+.04)
+                room_prop("barrel-review",x+4.0,y+2.4,z+.04)
         # External stair landing connects the first room on each storey.
         cy=rooms[0]["rect"][1]+rooms[0]["rect"][3]/2
-        box("floor_stair_landing",-2,cy,z-.18,4,3.8,.36,stone)
+        box("floor_stair_landing",-2,cy,z-.18,4,3.8,.36,floor_material)
     for i in range(len(floors)-1):
         za=(-i if descending else i)*height;zb=(-(i+1) if descending else i+1)*height
         low=min(za,zb);cy=floors[i]["rooms"][0]["rect"][1]+floors[i]["rooms"][0]["rect"][3]/2
@@ -151,12 +223,15 @@ def build_dungeon(s):
         # Independent flights retained for subsequent navigation acceptance.
         for j in range(n):
             rise=height*(j+1)/n
-            box("stair_step_"+str(i)+"_"+str(j),lane,cy+(j+.5)*tread,low+rise-.09,2.6,tread,.18,stone)
-        box("floor_stair_lower_"+str(i),(lane-2)/2,cy,low-.18,abs(lane+2)+2.6,3.2,.36,stone)
-        box("floor_stair_upper_"+str(i),(lane-2)/2,cy+n*tread,max(za,zb)-.18,abs(lane+2)+2.6,3.2,.36,stone)
-        box("floor_stair_return_"+str(i),-2,cy+n*tread/2,max(za,zb)-.18,3.8,n*tread+.8,.36,stone)
+            box("stair_step_"+str(i)+"_"+str(j),lane,cy+(j+.5)*tread,low+rise-.09,2.6,tread,.18,floor_material)
+        box("floor_stair_lower_"+str(i),(lane-2)/2,cy,low-.18,abs(lane+2)+2.6,3.2,.36,floor_material)
+        box("floor_stair_upper_"+str(i),(lane-2)/2,cy+n*tread,max(za,zb)-.18,abs(lane+2)+2.6,3.2,.36,floor_material)
+        box("floor_stair_return_"+str(i),-2,cy+n*tread/2,max(za,zb)-.18,3.8,n*tread+.8,.36,floor_material)
     top=max(((-f["level"] if descending else f["level"])*height for f in floors))+height
-    box("roof_slab",w/2,d/2,top-.2,w,d,.4,stone)
+    box("roof_slab",w/2,d/2,top-.2,w,d,.4,floor_material)
+    for root,items,_ in props.values():
+        for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
+        bpy.data.objects.remove(root,do_unlink=True)
 audit=[]
 for site in layout:
     reset()
@@ -166,5 +241,5 @@ for site in layout:
     if site["type"] in ("town","capital"):build_town(site)
     else:build_dungeon(site)
     p=export(site["id"])
-    audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"status":"candidate_geometry_navigation_not_verified"})
+    audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"status":"candidate_geometry_navigation_not_verified"})
 (out/"regional-candidate-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2))
