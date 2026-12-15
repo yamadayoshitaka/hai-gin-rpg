@@ -15,14 +15,14 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '3bddaf88eca9ca8608b465667446fe709316054c'
-  NATURE_SOURCE: '2843248adcb860e656b58f462430df7f5c1c02ff'
+  WORLD_SOURCE: 'ee53a67126368a749a419c491f285d2b561ba68c'
+  NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
   prepare:
     if: github.ref_name == 'stage-asset-batch-v2'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,8 +65,17 @@ jobs:
           path: nature-snapshot
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            tools/stage-batch/prop_blender.py
+            tools/stage-batch/terrain_blender.py
+            tools/stage-batch/building_parts.py
             tools/stage-batch/nature_textures.py
+            tools/stage-batch/register_models.py
+            tools/stage-batch/publish_shared_mapchips.py
+            assets/stage-source/jobs.json
             assets/stage-source/tree-*.json
+            assets/stage-source/tile-*.json
+            assets/stage-source/rock-review.json
+            assets/stage-source/bush-review.json
       - name: Restore latest successful Pages snapshot without rollback
         env:
           GH_TOKEN: ${{ github.token }}
@@ -140,47 +149,26 @@ jobs:
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
           PY
-      - name: Generate and validate five high-detail tree GLBs only
+      - name: Generate and register shared castle map chips
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile tools/world-preview/prop_blender.py
-          cp nature-snapshot/tools/stage-batch/nature_textures.py tools/world-preview/nature_textures.py
-          key=$(cat tools/world-preview/prop_blender.py tools/world-preview/nature_textures.py nature-snapshot/assets/stage-source/tree-{oak,pine,birch,cedar,willow}.json | sha256sum | cut -d' ' -f1)
-          dest=pages-dist/world-preview/nature
-          mkdir -p "$dest"
-          if [ "$(cat "$dest/source-key.txt" 2>/dev/null || true)" != "$key" ] || [ ! -s "$dest/catalog.json" ] || [ ! -s "$dest/tree-oak.glb" ] || [ ! -s "$dest/tree-pine.glb" ] || [ ! -s "$dest/tree-birch.glb" ] || [ ! -s "$dest/tree-cedar.glb" ] || [ ! -s "$dest/tree-willow.glb" ]; then
-            if ! command -v blender >/dev/null 2>&1; then
-              sudo apt-get update
-              sudo apt-get install -y blender python3-numpy
-            fi
-            export NATURE_TEXTURE_SIZE=1024
-            for kind in oak pine birch cedar willow; do
-              echo "Generating individual leaves and branches: $kind"
-              out="/tmp/world-tree-$kind"
-              blender --background --python-exit-code 1 --python tools/world-preview/prop_blender.py -- "nature-snapshot/assets/stage-source/tree-$kind.json" "$out"
-              test -s "$out/prop-review.glb"
-              cp "$out/prop-review.glb" "$dest/tree-$kind.glb"
-              rm -rf "$out"
-            done
+          python -m py_compile nature-snapshot/tools/stage-batch/publish_shared_mapchips.py
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y blender python3-numpy
           fi
-          python - "$dest" "$key" <<'PY'
-          import json,struct,sys,hashlib
+          python nature-snapshot/tools/stage-batch/publish_shared_mapchips.py pages-dist --specs nature-snapshot/assets/stage-source
+          python - <<'PY'
+          import json
           from pathlib import Path
-          root=Path(sys.argv[1]); models=[]
-          for kind in ("oak","pine","birch","cedar","willow"):
-              p=root/f"tree-{kind}.glb"
-              with p.open("rb") as f:
-                  magic,version,length=struct.unpack("<4sII",f.read(12))
-                  assert magic==b"glTF" and version==2 and length==p.stat().st_size
-                  n,t=struct.unpack("<II",f.read(8));assert t==0x4e4f534a
-                  doc=json.loads(f.read(n))
-              triangles=sum(doc["accessors"][pr["indices"]]["count"]//3 if "indices" in pr else doc["accessors"][pr["attributes"]["POSITION"]]["count"]//3 for m in doc["meshes"] for pr in m["primitives"])
-              assert triangles>=5000 and len(doc.get("images",[]))>=2 and any("individual" in n.get("name","") for n in doc["nodes"]), (kind,triangles)
-              models.append({"id":"tree-"+kind,"url":p.name,"triangles":triangles,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
-          (root/"catalog.json").write_text(json.dumps({"models":models},indent=2))
-          (root/"source-key.txt").write_text(sys.argv[2])
-          print(json.dumps(models,indent=2))
+          root=Path("pages-dist/stage-output")
+          rows=json.loads((root/"review-catalog.json").read_text())["models"]
+          shared=[x for x in rows if x.get("shared_mapchip") and not x.get("alias_of")]
+          assert len(shared)==23, len(shared)
+          assert all((root/x["url"]).is_file() for x in shared)
+          assert len({x["id"] for x in shared})==23
+          print("Verified castle viewer and world shared map-chip registry:",len(shared))
           PY
       - name: Extract actual castle surface and furnished first floor
         run: python tools/world-preview/split_castle.py pages-dist
