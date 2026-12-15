@@ -15,7 +15,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '04ed74e8bbdfdf2897f8112d17de55f3f96e86fb'
+  WORLD_SOURCE: '6e452e3ffbf9ac48e547c025c46b141f180d95fd'
+  CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
   NATURE_SOURCE: 'a265ffe689e76b74e980fb39aa874b9d91d65feb'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
@@ -36,6 +37,7 @@ jobs:
             src/environment-clock.mjs
             src/weather-runtime.mjs
             design/silver-reign/world-tile-layout.json
+            design/silver-reign/eryndor-locations.json
             qa/world-damage.test.mjs
             qa/world-collision.test.mjs
             tools/world-preview/split_castle.py
@@ -51,6 +53,14 @@ jobs:
           Path('/tmp/world-check.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
           PY
           node --check /tmp/world-check.mjs
+          node --input-type=module - <<'JS'
+          import fs from "node:fs";
+          import {coastDistance,waterSample} from "./src/world-heightfield.mjs";
+          const layout=JSON.parse(fs.readFileSync("design/silver-reign/world-tile-layout.json"));
+          const atlas=JSON.parse(fs.readFileSync("design/silver-reign/eryndor-locations.json"));
+          for(const p of atlas.locations){if(coastDistance(layout,...p.position)>=1||waterSample(layout,...p.position).depth>0)throw Error("Submerged destination "+p.id);}
+          console.log("35 dry-land destination checks passed");
+          JS
       - name: Checkout pinned character action source from castle branch
         uses: actions/checkout@v4
         with:
@@ -76,6 +86,14 @@ jobs:
             assets/stage-source/tile-*.json
             assets/stage-source/rock-review.json
             assets/stage-source/bush-review.json
+      - name: Checkout original castle viewer fall and lock-off fix
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CASTLE_FIX_SOURCE }}
+          path: castle-fix
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            stage-asset-viewer.html
       - name: Restore latest successful Pages snapshot without rollback
         env:
           GH_TOKEN: ${{ github.token }}
@@ -124,6 +142,9 @@ jobs:
           layout.parent.mkdir(parents=True,exist_ok=True)
           shutil.copy2("design/silver-reign/world-tile-layout.json",layout)
           json.loads(layout.read_text())
+          shutil.copy2("design/silver-reign/eryndor-locations.json",layout.parent/"eryndor-locations.json")
+          atlas=json.loads((layout.parent/"eryndor-locations.json").read_text())
+          assert len(atlas["locations"])==35 and len({p["id"] for p in atlas["locations"]})==35
           s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
           (root/"silver-reign-field.html").write_text(s)
           # Independent byte copies, not imports into original viewers.
@@ -148,6 +169,10 @@ jobs:
           (root/"world-preview/source-commit.txt").write_text(os.environ["WORLD_SOURCE"]+"\n")
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
+          original=Path("castle-fix/stage-asset-viewer.html").read_text()
+          assert "function fallDamage" in original and "freeBodyYaw" in original
+          (root/"stage-asset-viewer.html").write_text(original)
+          print("Explicitly applied requested original castle viewer fall/lock-off fix")
           PY
       - name: Generate and register shared castle map chips
         shell: bash
