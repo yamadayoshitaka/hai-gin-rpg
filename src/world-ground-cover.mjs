@@ -1,0 +1,14 @@
+import * as T from 'three';
+import {CHUNK,elevation,coastDistance} from './world-heightfield.mjs';
+const fract=x=>x-Math.floor(x),rand=(x,z,k)=>fract(Math.sin(x*127.1+z*311.7+k*61.3)*43758.5453);
+export function createGroundCover(scene){
+ const grass=new T.BufferGeometry(),v=[],idx=[];
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5,x=Math.cos(a),z=Math.sin(a),k=v.length/3;v.push(-z*.045,0,x*.045,z*.045,0,-x*.045,x*.16,.34,z*.16,x*.24,.56,z*.24);idx.push(k,k+1,k+2,k+1,k+3,k+2);}
+ grass.setAttribute('position',new T.Float32BufferAttribute(v,3));grass.setIndex(idx);grass.computeVertexNormals();
+ const grassMat=new T.MeshStandardMaterial({color:0x719544,roughness:.94,side:T.DoubleSide}),rockGeo=new T.IcosahedronGeometry(1,1),rockMat=new T.MeshStandardMaterial({color:0x777970,roughness:.94});
+ const wind={value:0},time={value:0};grassMat.onBeforeCompile=s=>{s.uniforms.gust=wind;s.uniforms.tClock=time;s.vertexShader='uniform float gust,tClock;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.x+=position.y*position.y*gust*.45*sin(tClock*2.4+instanceMatrix[3].x*.12+instanceMatrix[3].z*.13);\n#endif');};grassMat.customProgramCacheKey=()=> 'ground-cover-v1';
+ const dummy=new T.Object3D(),color=new T.Color();
+ function batch(geo,mat,items){if(!items.length)return null;const m=new T.InstancedMesh(geo,mat,items.length);items.forEach((q,i)=>{dummy.position.set(q.x,q.y,q.z);dummy.rotation.set(0,q.yaw,0);dummy.scale.set(q.s,q.sy,q.s);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);color.setRGB(q.shade,q.shade,q.shade);m.setColorAt(i,color);});m.computeBoundingSphere();scene.add(m);return m;}
+ return {build(layout,cx,cz,craters){const plants=[],rocks=[];for(let j=0;j<32;j++)for(let i=0;i<32;i++){const gx=cx*32+i,gz=cz*32+j,x=(gx+rand(gx,gz,1))*4,z=(gz+rand(gx,gz,2))*4,y=elevation(layout,x,z,craters);if(y<.5||coastDistance(layout,x,z)>.96||Math.abs(x)<10&&Math.abs(z)<710||Math.hypot(x,z+55)<32||craters.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius))continue;const slope=Math.hypot(elevation(layout,x+1,z,craters)-elevation(layout,x-1,z,craters),elevation(layout,x,z+1,craters)-elevation(layout,x,z-1,craters))/2;const q={x,y,z,yaw:rand(gx,gz,3)*6.283,s:.55+rand(gx,gz,4),sy:.55+rand(gx,gz,5),shade:.68+rand(gx,gz,6)*.32};if(slope>.45||rand(gx,gz,7)<.045){if(rand(gx,gz,8)<.32){q.s*=.6;q.sy*=.45;q.y+=q.sy*.25;rocks.push(q);}}else if(rand(gx,gz,9)<.46)plants.push(q);}
+ return [batch(grass,grassMat,plants),batch(rockGeo,rockMat,rocks)].filter(Boolean);},remove(meshes){for(const m of meshes){scene.remove(m);m.dispose();}},update(t,w,season,snow){time.value=t;wind.value=w;grassMat.color.setHex(({spring:0x86a84b,summer:0x719544,autumn:0xa78c42,winter:0x777d57})[season]??0x719544).lerp(color.setHex(0xdde6ec),snow*.65);}};
+}
