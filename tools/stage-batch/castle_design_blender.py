@@ -290,7 +290,7 @@ for f in s["floors"]:
         if role=="kitchen":
             hearth(x+w-2,y+d-1,z,g0)
             table(x+w-2,y+4,z,2.5,1.2,g0)
-            for j in range(4):cylinder("metal_cooking_pot",(x+w-1.3,y+7+j*.85,z+.95),.3,.45,g0)
+            for j in range(4):cylinder("metal_cooking_pot",(x+w-1.3,y+7+j*.85,z+1.025),.3,.45,g0)
             cube("wood_kitchen_counter",(x+w-1.3,y+8.3,z+.4),(1.2,4,.8),g0)
         elif role=="royal":
             cx=x+w-2;cy=y+d-3
@@ -351,13 +351,16 @@ for f in s["floors"]:
             cx=x+w/2;cy=y+d/2
             if role=="dining":
                 table(cx,cy,z,min(w-3,7),1.5,g0)
-                for j in range(4):
+                table_width=min(w-3,7)
+                seat_count=max(1,min(4,int(table_width/.95)))
+                for j in range(seat_count):
                     for side in (-1,1):
-                        xx=cx-2.4+j*1.6;yy=cy+side*1.3
+                        xx=cx+(j-(seat_count-1)/2)*min(1.6,(table_width-.6)/max(1,seat_count-1));yy=cy+side*1.3
                         cube("wood_dining_bench",(xx,yy,z+.48),(1.2,.45,.12),g0)
                         for dx in (-.45,.45):cube("wood_bench_leg",(xx+dx,yy,z+.21),(.15,.4,.42),g0)
                         plate=cylinder("ceramic_dining_plate",(xx,cy+side*.45,z+.898),.19,.035,g0,32)
                         plate["damageable"]=True
+                        if j==0 and side==1:cylinder("metal_dining_plate",(xx,cy+side*.45,z+.875),.205,.012,g0,32)
                         cup=cylinder("ceramic_dining_cup",(xx+.24,cy+side*.23,z+.958),.063,.15,g0,20)
                         cup["damageable"]=True
                         # Pewter cutlery is deformable, unlike ceramic tableware.
@@ -475,7 +478,7 @@ for f in s["floors"]:
         while pending:
             seed=min(pending,key=lambda o:o.name);pending.remove(seed);group=[seed]
             for ob in group:
-                hits=sorted((p for p in pending if touch(boxes[ob],boxes[p])),key=lambda p:p.name)
+                hits=sorted((p for p in pending if touch(boxes[ob],boxes[p]) or (ob.get("damage_group") and ob.get("damage_group")==p.get("damage_group"))),key=lambda p:p.name)
                 group.extend(hits);pending.difference_update(hits)
             assemblies.append(group)
         occupied=[];doorx=x+w if x<12 else x;cy=y+d/2
@@ -491,7 +494,7 @@ for f in s["floors"]:
                 if b[0]<x+.25 or b[1]<y+.25 or b[2]>x+w-.25 or b[3]>y+d-.25:continue
                 if overlap(b,reserved) or any(overlap(b,q) for q in occupied):continue
                 for o in group:
-                    o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{idx}"
+                    o.location.x+=dx;o.location.y+=dy;o["furniture_assembly"]=f"{z}_{role}_{x}_{y}_{idx}"
                 occupied.append(b);found=True;break
             if not found:
                 for o in group:o["placement_unresolved"]=True
@@ -1092,8 +1095,8 @@ for ob in list(bpy.context.scene.objects):
 for ob in bpy.context.scene.objects:
     if ob.type!="MESH":continue
     mat=ob.name.split("_")[0]
-    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30,"brocade":35,"foliage":15,"grass":10}.get(mat,100)
-    ob["combustible"]=mat in ("wood","fabric","wax","brocade","foliage","grass")
+    ob["damageable"]=True;ob["damage_hp"]={"stone":300,"metal":250,"wood":100,"fabric":30,"brocade":35,"foliage":15,"grass":10,"ceramic":20,"glass":15,"paper":12,"wax":12}.get(mat,100)
+    ob["combustible"]=mat in ("wood","fabric","wax","paper","brocade","foliage","grass")
     ob["collision_shape"]="mesh"
     if ob.get("interactive_door"):ob["dynamicCollision"]=True
     if any(k in ob.name for k in ("guard","baluster","handrail","atrium_rail","merlon")):
