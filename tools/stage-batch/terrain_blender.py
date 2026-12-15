@@ -62,7 +62,7 @@ elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
     uv=o.data.uv_layers.new(name='WaterUV').data
     for loop in o.data.loops:
         v=o.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/size,v.y/depth)
-    attach(m,'water')
+    attach(m,pattern if pattern in ('shore','deepsea') else 'water')
     for p in o.data.polygons:p.use_smooth=True
     o.shape_key_add(name="Basis");k=o.shape_key_add(name="wave")
     for v in k.data:
@@ -118,7 +118,8 @@ if kind=="tile":
         for i,k in enumerate((.72,.9,1.05,1.22)):
             m=bpy.data.materials.new(key+"_surface_"+str(i));m.use_nodes=True
             bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*[min(1,v*k) for v in base],1);bs.inputs["Roughness"].default_value=.92
-            attach(m,key);o.data.materials.append(m)
+            texture_key='cliff' if s.get('pattern')=='cliff' else {'spring':'leaf_spring','autumn':'leaf_autumn','winter':'leaf_winter'}.get(s.get('season'),'leaf') if key=='leaf' else key
+            attach(m,texture_key);o.data.materials.append(m)
         for p in o.data.polygons:p.material_index=(p.index*13+sum(map(ord,o.name)))%4
         if not o.data.uv_layers:o.data.uv_layers.new(name="TerrainUV")
         uv=o.data.uv_layers.active.data
