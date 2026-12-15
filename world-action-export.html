@@ -63,26 +63,26 @@ body:not(.arenaMode) #settings{min-height:0;overflow-y:auto;overflow-x:hidden;to
 <small>独自13動作・163骨人体。足首目標IK・拳の向き・動作スタイル・日本語口パク対応。実機の接地、衝突、精密な加齢表現は検証中です。</small></section></main>
 <script type="module">
 import * as T from 'three';
-import {HERO_MASTER_CAST,PRIORITY_ORDER,masterRecord,deriveHero,registeredHero,saveRegisteredFull,downloadRegistered} from './src/hero-master-v781.js?v=7.8.17';
-import {createCastHead} from './src/cast-face-model-v779.js?v=7.7.9';
-import {CAST_WARDROBES} from './src/equipment-studio-design.mjs?v=7.8.17';
-import {createArena} from './src/swordsman-arena-v64.js?v=7.10.28';
-import {applySwordswomanHair,normalizeHair} from './src/swordswoman-hair-v56.js?v=7.6.6';
+import {HERO_MASTER_CAST,PRIORITY_ORDER,masterRecord,deriveHero,registeredHero,saveRegisteredFull,downloadRegistered} from './world-preview/action-src/hero-master-v781.js?v=7.8.17';
+import {createCastHead} from './world-preview/action-src/cast-face-model-v779.js?v=7.7.9';
+import {CAST_WARDROBES} from './world-preview/action-src/equipment-studio-design.mjs?v=7.8.17';
+import {createArena} from './world-preview/action-src/swordsman-arena-v64.js?v=7.10.28';
+import {applySwordswomanHair,normalizeHair} from './world-preview/action-src/swordswoman-hair-v56.js?v=7.6.6';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {AGE_PROFILES,BODY_PROFILES} from './src/character-demographics-v47.js?v=80-nine-age-bands';
-import {donorPath,canonicalBone,readHandoff,writeHandoff,crossSection,cropBody,deformBody,deformFace,neckTone,FACE_CUT,readRegressionFace} from './src/body-demographic-rig-v3.js?v=7.8.18';
-import {ACTIONS,CLIPS,sampleOriginal,AGING,originalActionDuration} from './src/original-body-motion-v2.mjs?v=7.10.9';
-import {STYLES,gaitTargets,actionEmotion} from './src/body-motion-refinement-v4.mjs?v=7.6.6';
-import {createBodySpeech} from './src/body-speech-v4.js?v=6.12-p528';
-import {readSelection,saveSelection,normalize,fillChoices,equipmentStats,equipmentSummary,defaultForJob} from './src/equipment-studio-catalog.mjs?v=7.10.2';
-import {makeEquipmentRig} from './src/equipment-studio-rig.js?v=7.10.28';
-import {REGENT_BASIC,REGENT_LABELS,characterJob} from './src/regent-profile.mjs';
-import {COMBAT,JOB_COMBAT,sampleCombat} from './src/job-combat-motion-v5.mjs?v=regent2';
-import {ATTACKS,EXTRA_ATTACKS,DEFAULTS,travel,footReturn,attackWindow,bladeCapsuleDistance,engagement,movingTarget,segmentDistance} from './src/swordsman-quality-v60.mjs?v=7.7.3';
-import {footPlan,combatEmotion,jumpHeight,fallAngle,injuryReaction} from './src/swordsman-regression-v53.mjs?v=7.7.3';
+import {AGE_PROFILES,BODY_PROFILES} from './world-preview/action-src/character-demographics-v47.js?v=80-nine-age-bands';
+import {donorPath,canonicalBone,readHandoff,writeHandoff,crossSection,cropBody,deformBody,deformFace,neckTone,FACE_CUT,readRegressionFace} from './world-preview/action-src/body-demographic-rig-v3.js?v=7.8.18';
+import {ACTIONS,CLIPS,sampleOriginal,AGING,originalActionDuration} from './world-preview/action-src/original-body-motion-v2.mjs?v=7.10.9';
+import {STYLES,gaitTargets,actionEmotion} from './world-preview/action-src/body-motion-refinement-v4.mjs?v=7.6.6';
+import {createBodySpeech} from './world-preview/action-src/body-speech-v4.js?v=6.12-p528';
+import {readSelection,saveSelection,normalize,fillChoices,equipmentStats,equipmentSummary,defaultForJob} from './world-preview/action-src/equipment-studio-catalog.mjs?v=7.10.2';
+import {makeEquipmentRig} from './world-preview/action-src/equipment-studio-rig.js?v=7.10.28';
+import {REGENT_BASIC,REGENT_LABELS,characterJob} from './world-preview/action-src/regent-profile.mjs';
+import {COMBAT,JOB_COMBAT,sampleCombat} from './world-preview/action-src/job-combat-motion-v5.mjs?v=regent2';
+import {ATTACKS,EXTRA_ATTACKS,DEFAULTS,travel,footReturn,attackWindow,bladeCapsuleDistance,engagement,movingTarget,segmentDistance} from './world-preview/action-src/swordsman-quality-v60.mjs?v=7.7.3';
+import {footPlan,combatEmotion,jumpHeight,fallAngle,injuryReaction} from './world-preview/action-src/swordsman-regression-v53.mjs?v=7.7.3';
 const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
 const scene=new T.Scene();scene.background=new T.Color(0x28313d);
 const camera=new T.PerspectiveCamera(35,1,.01,40),renderer=new T.WebGLRenderer({antialias:true});
@@ -458,7 +458,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(new URLSearchParams(location.search).has("stageExport"))return;
  const stage=document.getElementById("arenaStageChoice"),launch=document.getElementById("arenaLaunch");if(!stage||!launch)return;
  for(const [id,label] of [["castle-grand-hall-v1","本城と城下町・潜入"],["tiles","登録マップチップ・実戦テスト"]])if(!Array.from(stage.options).some(o=>o.value===id))stage.add(new Option(label,id));
- launch.addEventListener("click",e=>{if(!["royal-castle","castle-grand-hall-v1","tiles"].includes(stage.value))return;e.preventDefault();e.stopImmediatePropagation();const cast=document.getElementById("castWardrobe")?.value;if(!cast){alert("本編キャラクターを選択してください。");return;}const mode=document.getElementById("arenaModeChoice")?.value;if(!["duel","roam","army10"].includes(mode)){alert("共通戦闘の実戦テストは1対1・1対3・1対10に対応しています。");return;}const url=new URL("./stage-asset-viewer.html",location.href);url.searchParams.set("from","action");url.searchParams.set("stage",stage.value==="tiles"?"tiles":"royal-castle");url.searchParams.set("v","town-launch-2");url.searchParams.set("cast",cast);url.searchParams.set("enemies",mode==="duel"?"1":mode==="army10"?"10":"3");location.href=url.href;},true);
+ launch.addEventListener("click",e=>{if(!["royal-castle","castle-grand-hall-v1","tiles"].includes(stage.value))return;e.preventDefault();e.stopImmediatePropagation();const cast=document.getElementById("castWardrobe")?.value;if(!cast){alert("本編キャラクターを選択してください。");return;}const mode=document.getElementById("arenaModeChoice")?.value;if(!["duel","roam","army10"].includes(mode)){alert("共通戦闘の実戦テストは1対1・1対3・1対10に対応しています。");return;}const url=new URL("./world-action-castle.html",location.href);url.searchParams.set("from","action");url.searchParams.set("stage",stage.value==="tiles"?"tiles":"royal-castle");url.searchParams.set("v","town-launch-2");url.searchParams.set("cast",cast);url.searchParams.set("enemies",mode==="duel"?"1":mode==="army10"?"10":"3");location.href=url.href;},true);
 });
 </script>
 <!-- castle-action-bridge:end -->
