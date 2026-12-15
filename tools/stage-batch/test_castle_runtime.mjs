@@ -169,7 +169,7 @@ assert.equal(JSON.stringify(stream.castleAdjacentFloors(0)), '[0,1]');
 assert.equal(stream.castleFloorSlot(5,undefined,2),3);assert.equal(stream.castleFloorSlot(4.7,undefined,3),3);assert.equal(stream.castleFloorSlot(4.2,undefined,3),2);assert.equal(stream.castleFloorSlot(0,undefined,1),2);
 assert.ok(stream.castleFloorVisibility(5,[1,2,3],[],true,5,12));assert.ok(!stream.castleFloorVisibility(5,[1,2,3],[],false,5,12));assert.ok(stream.castleFloorVisibility(1,[2,3,4],[1,2,3],false,5,4));
 assert.ok(stream.castleExteriorMesh('roof_tower_spire'));assert.ok(!stream.castleExteriorMesh('wood_table_top'));assert.ok(stream.castleFarExterior(41,false));assert.ok(stream.castleFarExterior(35,true));assert.ok(!stream.castleFarExterior(29,true));
-for(const s of ["castleWarmUntil=now+1600","castlePortalCells.add","castlePreviousFloors.includes(meta.floor)","castleStreamCull(e.box,feet,stageQuality,e.o)","castleCullPass={wanted:[0,0,0]}","deadline=performance.now()+2.5","castleEnemyWarmAt=now+140","now-u.warmAwayAt>6500","castleFarView&&level!==2","farExterior:castleFarView","refreshAll?castleBatches:addedBatches"])assert.ok(viewer.includes(s),s);
+for(const s of ["castleWarmUntil=now+1600","castlePortalCells.add","castlePreviousFloors.includes(meta.floor)","castleStreamCull(e.box,feet,stageQuality,e.o)","castleCullPass={wanted:[0,0,0]}","deadline=performance.now()+2.5","castleEnemyWarmAt=now+140","now-u.warmAwayAt>6500","castleFarView&&level!==2","farExterior:castleFarView","castleBatchPass={index:0}"])assert.ok(viewer.includes(s),s);
 
 const gameParts=vm.runInNewContext(between('function castleCharacterPart','function castleCharacterParts')+';({castleCharacterPart,castleCharacterBand})');
 for(const [name,level] of [['body',0],['hair_main',0],['weapon_sword',0],['teeth',2],['eyelash_L',2],['earring',1]])assert.equal(gameParts.castleCharacterPart(name),level);
@@ -253,3 +253,14 @@ assert.equal(deployedTown.castleRegisteredModel([{id:'castle-grand-hall-v1',url:
 assert.equal(deployedTown.castleRegisteredModel([{id:'tile-river',url:'river.glb'}],'tile-river').url,'river.glb');
 assert.equal(deployedTown.castleRegisteredModel([{id:'unknown',url:'https://example.invalid/tile-river/materials/material-review.glb?v=2'}],'tile-river').id,'unknown');
 for(const marker of ['castleRequiredTownIds().filter(id=>!castleRegisteredModel(entries,id))','missing=ids.filter(id=>!castleRegisteredModel(entries,id))','const a=castleRegisteredModel(entries,id),g=await loader.loadAsync(a.url)','const a=castleRegisteredModel(entries,"castle-grand-hall-v1")'])assert.ok(viewer.includes(marker),marker);
+
+const exteriorShell=vm.runInNewContext(between('function castleShellMesh','function castleShellVisible')+';castleShellMesh');
+for(const name of ['stone_outer_wall','stone_north_wall','stone_tower_wall','roof_tower_spire','stone_facade_capital'])assert.ok(exteriorShell(name,{floor:7,exterior:true}),name);
+for(const name of ['wood_table_top','wood_chair','stone_room_wall','metal_clock_hand'])assert.ok(!exteriorShell(name,{floor:7,exterior:true}),name);
+assert.ok(!exteriorShell('stone_outer_wall',{floor:0,exterior:true}));
+assert.ok(exteriorShell('wall_south_town_1',{floor:2,exterior:false},true));
+const stepRules=vm.runInNewContext(between('function castleStepHeight','function walkTick')+';({castleStepHeight,castleWalkGround})');
+assert.ok(stepRules.castleStepHeight(0,.17));assert.ok(stepRules.castleStepHeight(4.7,4.99));assert.ok(!stepRules.castleStepHeight(0,.5));assert.ok(!stepRules.castleStepHeight(1,.83));
+for(const name of ['stone_stair_step','wood_lift_platform','stone_garden_walk','stone_balcony_floor','town_bridge_deck_1','stone_floor'])assert.ok(stepRules.castleWalkGround({name}),name);
+for(const name of ['stone_room_wall','stone_landing_guard','wood_stair_rail','stone_ceiling'])assert.ok(!stepRules.castleWalkGround({name}),name);
+for(const marker of ['if(castleShellVisible(o,meta))return true','if(castleShellVisible(o,meta))return false','castleBatchPass={index:0}','n<(walking?8:24)','if(castleBatchedSources.has(o))continue','rise=castleStepHeight(feet.y,support?.point.y)','h+rise','if(rise>0&&next.distanceToSquared(feet)>.000001)','ray.ray.intersectsBox(box)','castlePortalNearby)||castleFarView'])assert.ok(viewer.includes(marker),marker);
