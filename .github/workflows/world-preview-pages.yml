@@ -15,7 +15,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '44c76931b9af479087addc0a88f4965c1ddac283'
+  WORLD_SOURCE: 'd8ededdde5e56720bea3a327ee9b166d116ab6ec'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
   prepare:
@@ -133,6 +133,26 @@ jobs:
           PY
       - name: Extract actual castle surface and furnished first floor
         run: python tools/world-preview/split_castle.py pages-dist
+      - name: Audit registered nature models in restored publication
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("pages-dist")
+          found=[]
+          for name in ("stage-output/review-catalog.json","assets/stage-models/review-catalog.json","assets/stage-models/manifest.json"):
+              p=root/name
+              if not p.is_file():continue
+              c=json.loads(p.read_text())
+              for e in c.get("models",c.get("assets",[])):
+                  ident=str(e.get("id",e.get("name","")))
+                  if ident.startswith(("tree-","tile-grass","rock-")):
+                      url=e.get("url") or e.get("glb") or ""
+                      asset=(p.parent/url.split("?")[0]).resolve()
+                      found.append({"id":ident,"url":url,"catalog":name,"present":asset.is_file(),"bytes":asset.stat().st_size if asset.is_file() else None})
+          (root/"world-preview/nature-source.json").write_text(json.dumps(found,ensure_ascii=False,indent=2))
+          print(json.dumps(found,ensure_ascii=False))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
