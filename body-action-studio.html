@@ -382,16 +382,18 @@ function stageStealthPose(id,phase){
 }
 function bakeCastActions(){
  const ids=[...new Set(['idle','walk','run','jump','talk','wave','hit_light','hit_heavy','fall_back','recover',...(JOB_COMBAT[equipmentState.job]||[]).filter(k=>COMBAT[k]?.kind==='attack').slice(0,2),...(JOB_COMBAT[equipmentState.job]||[]).filter(k=>COMBAT[k]?.kind==='defense').slice(0,1)])].filter(k=>originalActionDuration(k)||COMBAT[k]);
+ const swordReady=!!equipment.sheathFrame();if(swordReady)ids.push('draw_sword','sheathe_sword','combat_idle','combat_walk');
  ids.push(...Object.keys(STAGE_STEALTH_CLIPS));
- const nodes=[actor,...new Set(bones.values())],morphNodes=[];actor.traverse(o=>{if(o.isMesh&&o.visible&&o.morphTargetInfluences?.length)morphNodes.push(o)});
+ const weaponNodes=[];actor.traverse(o=>{if(o.userData.part==='weapon'||o.userData.part==='scabbard')weaponNodes.push(o)});
+ const nodes=[...new Set([actor,...bones.values(),...weaponNodes])],morphNodes=[];actor.traverse(o=>{if(o.isMesh&&o.visible&&o.morphTargetInfluences?.length)morphNodes.push(o)});
  const prev={action,t,paused,qaSampling,weaponStored};const clips=[];
- try{for(const id of ids){const stealth=STAGE_STEALTH_CLIPS[id];if(!stealth)selectAction(id);paused=true;qaSampling=true;const baseDuration=stealth||COMBAT[id]?.duration||originalActionDuration(id),duration=baseDuration/AGING[$('age').value][0]/($('build').value==='fat'?(COMBAT[id]?.88:.87):1),frames=Math.max(2,Math.ceil(duration*15)),times=[],samples=nodes.map(o=>({o,p:[],q:[]})),weights=morphNodes.map(o=>({o,w:[]}));
-  for(let i=0;i<=frames;i++){t=duration*i/frames;times.push(t);if(stealth)stageStealthPose(id,i/frames);else updatePose(0);for(const a of samples){a.p.push(...a.o.position.toArray());const k=a.o.quaternion.toArray();if(a.q.length&&k.reduce((sum,x,j)=>sum+x*a.q[a.q.length-4+j],0)<0)for(let j=0;j<4;j++)k[j]*=-1;a.q.push(...k)}for(const a of weights)a.w.push(...a.o.morphTargetInfluences)}
+ try{for(const id of ids){const stealth=STAGE_STEALTH_CLIPS[id],source=id==='combat_idle'?'idle':id==='combat_walk'?'walk':id;if(!stealth)selectAction(source);weaponStored=swordReady&&(stealth||['idle','walk','run','draw_sword'].includes(id));paused=true;qaSampling=true;const baseDuration=stealth||COMBAT[source]?.duration||originalActionDuration(source),duration=baseDuration/AGING[$('age').value][0]/($('build').value==='fat'?(COMBAT[id]?.88:.87):1),frames=Math.max(2,Math.ceil(duration*15)),times=[],samples=nodes.map(o=>({o,p:[],q:[]})),weights=morphNodes.map(o=>({o,w:[]}));
+  for(let i=0;i<=frames;i++){t=duration*i/frames;times.push(t);if(stealth){stageStealthPose(id,i/frames);equipment.resetWeapon();if(swordReady){const stored=equipment.weaponPath('sheathe_sword',1);if(stored)equipment.setWeaponWorld(stored,'sheathed');}}else updatePose(0);for(const a of samples){a.p.push(...a.o.position.toArray());const k=a.o.quaternion.toArray();if(a.q.length&&k.reduce((sum,x,j)=>sum+x*a.q[a.q.length-4+j],0)<0)for(let j=0;j<4;j++)k[j]*=-1;a.q.push(...k)}for(const a of weights)a.w.push(...a.o.morphTargetInfluences)}
   const tracks=[];for(const a of samples){if(!a.p.every(Number.isFinite)||!a.q.every(Number.isFinite))throw Error('動作サンプル異常 '+id);tracks.push(new T.VectorKeyframeTrack(a.o.uuid+'.position',times,a.p),new T.QuaternionKeyframeTrack(a.o.uuid+'.quaternion',times,a.q))}
   for(const a of weights)if(a.w.every(Number.isFinite))tracks.push(new T.NumberKeyframeTrack(a.o.uuid+'.morphTargetInfluences',times,a.w));
   clips.push(new T.AnimationClip(id,duration,tracks).optimize());
  }}finally{selectAction(prev.action);t=prev.t;paused=prev.paused;qaSampling=prev.qaSampling;weaponStored=prev.weaponStored;poseRest();updatePose(0)}
- for(const id of ['idle','walk','run','jump','hit_light','hit_heavy','fall_back','recover'])if(!clips.some(c=>c.name===id&&c.tracks.length))throw Error('必須動作不足: '+id);return clips;
+ for(const id of ['idle','walk','run','jump','hit_light','hit_heavy','fall_back','recover',...(swordReady?['draw_sword','sheathe_sword','combat_idle','combat_walk']:[])])if(!clips.some(c=>c.name===id&&c.tracks.length))throw Error('必須動作不足: '+id);return clips;
 }
 window.__castActionDurations=()=>({walk:originalActionDuration('walk'),run:originalActionDuration('run')});
 let lastExportActionNames=[];
