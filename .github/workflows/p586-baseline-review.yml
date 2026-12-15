@@ -64,6 +64,7 @@ jobs:
           if [ ! -s work/p586/input/calibration.json ]; then
             "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python tools/face-reconstruction/p586_reuse_reference.py -- "$src" work/p586/prior-reference work/p586/input
             cp work/p586/input/reference_transfer_audit.json work/p586/output/
+            cp work/p586/input/calibration.json work/p586/output/calibration.json
           fi
           python tools/face-reconstruction/p586_reference_inventory.py
           if [ ! -s work/p586/input/calibration.json ] || [ ! -d work/p586/input/reference ]; then
