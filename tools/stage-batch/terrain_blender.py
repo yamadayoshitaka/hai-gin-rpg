@@ -98,6 +98,24 @@ elif kind=="tile":
         for frame,val in ((1,0),(30,1),(60,0)):k.value=val;k.keyframe_insert(data_path="value",frame=frame)
         o.data.shape_keys.animation_data.action.name="grass_wind"
 else:raise ValueError("unknown terrain kind")
+# Terrain material variation and exportable UVs.
+if kind=="tile":
+    palette={"leaf":(.16,.29,.065),"soil":(.27,.16,.08),"gravel":(.35,.31,.25)}
+    for o in bpy.context.scene.objects:
+        if o.type!="MESH" or o.name.startswith("water"):continue
+        key=o.name.split("_")[0]
+        if key not in palette:continue
+        base=palette[key]
+        for i,k in enumerate((.72,.9,1.05,1.22)):
+            m=bpy.data.materials.new(key+"_surface_"+str(i));m.use_nodes=True
+            bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*[min(1,v*k) for v in base],1);bs.inputs["Roughness"].default_value=.92
+            o.data.materials.append(m)
+        for p in o.data.polygons:p.material_index=(p.index*13+sum(map(ord,o.name)))%4
+        if not o.data.uv_layers:o.data.uv_layers.new(name="TerrainUV")
+        uv=o.data.uv_layers.active.data
+        for p in o.data.polygons:
+            for li in p.loop_indices:
+                v=o.data.vertices[o.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
 out.mkdir(parents=True,exist_ok=True)
 bpy.context.scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"terrain-review.blend").resolve()))
