@@ -50,7 +50,7 @@ export async function createMapChipLibrary(report=()=>{}){
  for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){
  const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;if(rects.some(r=>inRect(x,z,r)))continue;
  const ix=Math.floor(x/16),iz=Math.floor(z/16),idKey=ix+','+iz;let mat=materials.get(idKey);if(!mat){mat=material(selectMapChip(layout,ix*16+8,iz*16+8));materials.set(idKey,mat);}
- const key=mat.uuid+'|'+Math.floor(x/64)+','+Math.floor(z/64);if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],idx:[],verts:new Map()});
+ const key=far?mat.uuid:mat.uuid+'|'+Math.floor(x/64)+','+Math.floor(z/64);if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],idx:[],verts:new Map()});
  const b=batches.get(key);function index(ii,jj){const k=jj*xs.length+ii;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));b.verts.set(k,v);return v;}
  const a=index(i,j),d=index(i,j+1),e=index(i+1,j),f=index(i+1,j+1);b.idx.push(a,d,e,e,d,f);
  }
