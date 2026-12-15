@@ -1,0 +1,43 @@
+"""Original deterministic transparent VFX flipbooks, no external imagery or paid APIs."""
+import argparse,json,math
+from pathlib import Path
+import numpy as np
+from PIL import Image
+P={"fire":(255,99,20),"ice":(130,220,255),"lightning":(173,181,255),"water":(40,145,255),"earth":(188,126,69),"wind":(178,244,214),"light":(255,237,156),"dark":(127,66,209),"heal":(98,255,161),"slash":(217,237,255),"impact":(255,190,91),"smoke":(104,110,117),"barrier":(108,194,255),"poison":(153,212,62),"summon":(189,128,255),"dust":(182,156,115),"sleep":(133,160,239),"buff":(255,211,82),"debuff":(199,78,132)}
+def frame(kind,t,n):
+    y,x=np.mgrid[:n,:n]/(n-1)*2-1;y=-y;r=np.hypot(x,y);a=np.arctan2(y,x);fade=math.sin(math.pi*t)**.65
+    if kind in ("slash","wind"):
+        alpha=np.exp(-((r-(.40+.30*t))/.055)**2)*np.maximum(0,np.cos(a-2.5*t))**2
+    elif kind=="lightning":
+        center=.16*np.sin(y*19+t*12)+.07*np.cos(y*39-t*7)
+        alpha=np.exp(-((x-center)/.033)**2)*np.exp(-(y/.8)**6)
+        alpha+=.25*np.exp(-((x-center)/.10)**2)
+    elif kind in ("fire","smoke","dust","poison"):
+        radius=.20+.49*t;rr=np.hypot(x*(1.1 if kind=="fire" else 1),y-(.22*t if kind=="fire" else 0))
+        alpha=np.exp(-(rr/radius)**2*3)*(0.65+.35*np.sin(a*6+r*24-t*13)**2)
+        if kind=="fire":alpha*=np.clip((1+y)*.9,0,1)
+    elif kind=="ice":
+        alpha=np.exp(-((r-.5*t)/.12)**2)*np.abs(np.cos(a*3))**12
+    elif kind in ("barrier","heal","summon","buff","debuff","sleep","light","dark","water","earth"):
+        alpha=np.exp(-((r-(.14+.57*t))/.055)**2)*(.6+.4*np.cos(a*8-t*5)**2)+.3*np.exp(-((r-(.08+.48*t))/.10)**2)
+    else:alpha=np.exp(-((r-.65*t)/.07)**2)*np.abs(np.cos(a*9))**3+.6*np.exp(-(r/(.12+.22*t))**2)
+    alpha=np.clip(alpha*fade,0,1)*np.clip((1-r)*9,0,1)
+    rgb=np.array(P[kind],dtype=float);core=alpha**3
+    out=np.empty((n,n,4),np.uint8);out[:,:,:3]=np.uint8(np.clip(rgb+(255-rgb)*core[:,:,None],0,255));out[:,:,3]=np.uint8(alpha*255);return Image.fromarray(out,"RGBA")
+def main(out):
+    out.mkdir(parents=True,exist_ok=True);rows=[]
+    for kind in P:
+        reference=[frame(kind,i/15,256) for i in range(16)];trials=[];best=256
+        for n in (128,192,256):
+            frames=[frame(kind,i/15,n) for i in range(16)]
+            error=max(float(np.mean(np.abs(np.asarray(a.getchannel("A"),dtype=float)-np.asarray(b.resize((256,256),Image.Resampling.BILINEAR).getchannel("A"),dtype=float)))) for a,b in zip(reference,frames))
+            trials.append({"size":n,"alpha_mae":error})
+            if error<=1.0:best=min(best,n)
+        atlas=Image.new("RGBA",(4*best,4*best))
+        for i in range(16):atlas.paste(frame(kind,i/15,best),((i%4)*best,(i//4)*best))
+        p=out/(kind+".png");atlas.save(p,optimize=True)
+        assert atlas.getchannel("A").getextrema()[1]>0
+        rows.append({"id":kind,"url":p.name,"columns":4,"rows":4,"frames":16,"frameSize":best,"fps":24,"blend":"alpha" if kind in ("smoke","dust") else "additive","trials":trials,"license":"original procedural project asset","runtimeAdopted":False})
+    (out/"vfx-master.json").write_text(json.dumps({"effects":rows},indent=2));print("VFX",len(rows),"atlases")
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("out",type=Path);main(p.parse_args().out)
