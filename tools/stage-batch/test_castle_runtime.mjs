@@ -39,4 +39,16 @@ const sparse=Array.from({length:80},(_,i)=>pt(i*.5,0,0));
 assert.equal(pairs(sparse).length,0);
 const dense=Array.from({length:80},()=>pt(0,0,0));assert.equal(pairs(dense).length,3160);
 for(const s of ['castleNeighborhoodCache.clear()','castlePerformance','rayCandidateReduction','debrisPairReduction','exploreUiLast<100','cullLast<2000','enemyScansBefore'])assert.ok(viewer.includes(s),s);
-console.log('Castle runtime: geometry, routing, animation, broad phase and performance contracts passed.');
+const shard=vm.runInNewContext(between('function castleShardGeometry','function resolveCastleStrike')+';castleShardGeometry');
+for(const [r,w,h] of [[.1,.06,.01],[.02,.01,.003],[.18,.15,.018]]){
+ const {pos,uv}=shard(r,w,h);assert.equal(pos.length,108);assert.equal(uv.length,72);
+ assert.ok(pos.every(Number.isFinite));assert.ok(uv.every(v=>v>=0&&v<=1));
+ const edges=new Map();let volume=0;for(let i=0;i<pos.length;i+=9){const a=pos.slice(i,i+3),b=pos.slice(i+3,i+6),c=pos.slice(i+6,i+9);for(const [x,y] of [[a,b],[b,c],[c,a]]){const key=[x.join(','),y.join(',')].sort().join('|');edges.set(key,(edges.get(key)||0)+1);}
+ volume+=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;}
+ assert.ok([...edges.values()].every(n=>n===2));assert.ok(volume>0);
+}
+const generator=readFileSync('tools/stage-batch/castle_design_blender.py','utf8');
+for(const s of ['ceramic_dining_plate','ceramic_dining_cup','metal_dining_knife','metal_dining_fork','"ceramic":'])assert.ok(generator.includes(s),s);
+for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose3'])assert.ok(viewer.includes(s),s);
+assert.ok(studio.includes('peekBlend=lean*lean*(3-2*lean)'));
+console.log('Castle runtime: geometry, routing, animation, shatter topology and performance contracts passed.');
