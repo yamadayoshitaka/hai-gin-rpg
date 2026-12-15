@@ -68,6 +68,9 @@ jobs:
             qa/world-area-music.test.mjs
             qa/world-continent-sites.test.mjs
             qa/world-travel-safety.test.mjs
+            qa/world-render-policy.test.mjs
+            qa/world-asset-budget.mjs
+            qa/world-publication-performance.mjs
             qa/world-regional-design.test.mjs
             design/silver-reign/
       - name: Check actual world and inventory source before publication
@@ -76,7 +79,7 @@ jobs:
           python source/tools/stage-batch/retire_castle_entry.py --test
           cd world
           for f in src/*.mjs; do node --check "$f"; done
-          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs
+          node --test qa/world-damage.test.mjs qa/world-collision.test.mjs qa/world-area-music.test.mjs qa/world-render-policy.test.mjs
           cd ..
           node --input-type=module -e "import {OBJECT_CATALOG} from './source/src/object-master-definitions.js'; console.log(JSON.stringify(OBJECT_CATALOG))" >/tmp/runtime-definitions.json
       - name: Restore latest successful public snapshot, refuse any rollback
@@ -101,6 +104,26 @@ jobs:
           rm -rf /tmp/pages-restore
           test -s pages-dist/stage-output/review-catalog.json
           echo "RESTORED_PAGE_RUN=$id" >> "$GITHUB_ENV"
+      - name: Capture current canonical geometry and LOD budget
+        run: |
+          mkdir -p perf-gate
+          node world/qa/world-asset-budget.mjs snapshot pages-dist perf-gate/asset-baseline.json
+      - name: Install same-runner browser acceptance tools
+        run: |
+          mkdir -p /tmp/world-release-perf
+          cp world/qa/world-publication-performance.mjs /tmp/world-release-perf/
+          cd /tmp/world-release-perf
+          npm init -y >/dev/null
+          npm install --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Measure exact restored published baseline before changing assets
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory pages-dist >/tmp/world-baseline-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/silver-reign-field.html >/dev/null; then break; fi; sleep 1; done
+          node /tmp/world-release-perf/world-publication-performance.mjs http://127.0.0.1:8765/ perf-gate/runtime-baseline.json
       - name: Get successful authored and town master assets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -194,6 +217,25 @@ jobs:
           PY
           python source/tools/stage-batch/register_regional_master.py pages-dist --verify
           du -sh pages-dist
+      - name: Reject increases to existing asset geometry, texture and LOD budgets
+        run: |
+          node world/qa/world-asset-budget.mjs gate pages-dist perf-gate/asset-candidate.json perf-gate/asset-baseline.json
+      - name: Compare assembled candidate against baseline before Pages upload
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory pages-dist >/tmp/world-candidate-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/silver-reign-field.html >/dev/null; then break; fi; sleep 1; done
+          node /tmp/world-release-perf/world-publication-performance.mjs http://127.0.0.1:8765/ perf-gate/runtime-candidate.json perf-gate/runtime-baseline.json
+      - name: Save asset and runtime acceptance evidence even on rejection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-release-performance-gate
+          path: perf-gate/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Retain refreshed regional models for hourly quality regression
         if: steps.regional.outputs.rebuild == 'true'
         uses: actions/upload-artifact@v4
