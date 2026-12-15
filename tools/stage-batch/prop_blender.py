@@ -44,17 +44,43 @@ elif kind=="tree":
     for p in me.polygons:
         for li in p.loop_indices:
             vi=me.loops[li].vertex_index;uv[li].uv=(vi%sides/sides,verts[vi][2]/1.5)
-    for i in range(18):
-        a=i*2.39996;z=h*(.35+.58*i/18)
-        reach=(1.8 if variant in ("oak","willow") else 1.15)*(1-i/22)*rng.uniform(.8,1.2)
-        tip=(math.cos(a)*reach,math.sin(a)*reach,z+(.2 if variant=="willow" else .65))
-        branch("wood_trunk_branch",(0,0,z),tip,.075*(1-i/25))
-        for j in range(3):
-            a2=a+(j-1)*.65;twig=(tip[0]+.48*math.cos(a2),tip[1]+.48*math.sin(a2),tip[2]+rng.uniform(.15,.45))
-            branch("wood_trunk_twig",tip,twig,.023)
-        for j in range(7):
-            p=tuple(t+rng.uniform(-.46,.46) for t in tip);size=rng.uniform(.24,.52)
-            ball("leaf_cluster",p,(size,size,size*(.65 if variant in ("pine","cedar") else 1)))
+    # Individual bent leaf blades / needle sprays instead of solid leaf-cluster balls.
+    leaf_verts=[];leaf_faces=[];leaf_uv=[];leaf_material=[]
+    conifer=variant in ("pine","cedar")
+    def blade(center,length,width,heading,tilt,shade):
+        p=Vector(center);u=Vector((math.cos(heading),math.sin(heading),tilt)).normalized()
+        v=u.cross(Vector((0,0,1)))
+        if v.length<.01:v=Vector((1,0,0))
+        v.normalize();v.rotate(__import__("mathutils").Quaternion(u,rng.uniform(-.9,.9)))
+        n=u.cross(v).normalized();k=len(leaf_verts)
+        for t,w,curve in ((-.5,0,0),(-.16,.5,.08),(.22,.36,.12),(.5,0,0),(.22,-.36,.12),(-.16,-.5,.08)):
+            leaf_verts.append(tuple(p+u*(t*length)+v*(w*width)+n*(curve*length)))
+            leaf_uv.append((t+.5,w+.5))
+        leaf_verts.append(tuple(p+n*(.16*length)));leaf_uv.append((.5,.5))
+        for i in range(6):
+            leaf_faces.append((k+6,k+i,k+(i+1)%6));leaf_material.append(shade)
+    count=26 if conifer else 21
+    for i in range(count):
+        a=i*2.39996;t=i/(count-1);z=h*(.23+.71*t) if conifer else h*(.31+.61*t)
+        profile=(1-t)**.82 if conifer else (.52+.48*math.sin(t*math.pi))*(1-.42*t)
+        reach=(2.2 if variant=="cedar" else 1.85 if conifer else 2.3 if variant in ("oak","willow") else 1.62)*profile*rng.uniform(.85,1.15)+.1
+        lift=.12 if conifer else -.16 if variant=="willow" else .55
+        start=Vector((0,0,z));tip=Vector((math.cos(a)*reach,math.sin(a)*reach,z+lift))
+        branch("wood_trunk_branch",start,tip,.075*(1-.64*t))
+        for j in range(5):
+            u=.22+j*.18;origin=start.lerp(tip,u);a2=a+(1 if j%2 else -1)*rng.uniform(.65,1.22)
+            length=rng.uniform(.35,.65)*(1-.48*t);twig=origin+Vector((length*math.cos(a2),length*math.sin(a2),-.24 if variant=="willow" else .12))
+            branch("wood_trunk_twig",origin,twig,.016*(1-.3*t))
+            for k in range(24 if conifer else 13):
+                a3=a2+rng.uniform(-1.5,1.5);p=origin.lerp(twig,rng.uniform(.24,1))+Vector((rng.uniform(-.13,.13),rng.uniform(-.13,.13),rng.uniform(-.10,.13)))
+                l=rng.uniform(.09,.17) if conifer else rng.uniform(.13,.24)
+                blade(p,l,l*(.10 if conifer else .24 if variant=="willow" else .52),a3,rng.uniform(-.8,.8),rng.randrange(5))
+    me=bpy.data.meshes.new("individual_leaves");me.from_pydata(leaf_verts,[],leaf_faces);me.update()
+    foliage=bpy.data.objects.new("leaf_cluster_individual_blades",me);bpy.context.collection.objects.link(foliage)
+    uv=me.uv_layers.new(name="LeafUV").data
+    for poly in me.polygons:
+        for li in poly.loop_indices:uv[li].uv=leaf_uv[me.loops[li].vertex_index]
+    foliage["leaf_material_indices"]=leaf_material
 elif kind=="rock":
     rng=random.Random(int(s.get("seed",31)))
     for i in range(int(s.get("pieces",3))):
@@ -184,7 +210,12 @@ if kind in ("tree","rock","bush"):
     for i,o in enumerate(bpy.context.scene.objects):
         if o.type!="MESH":continue
         if o.name.startswith("leaf"):
-            o.data.materials.append(leaf[i%5])
+            if "leaf_material_indices" in o:
+                for m in leaf:m.use_backface_culling=False;o.data.materials.append(m)
+                slots=o["leaf_material_indices"]
+                for p in o.data.polygons:p.material_index=int(slots[p.index])
+                del o["leaf_material_indices"]
+            else:o.data.materials.append(leaf[i%5])
             for p in o.data.polygons:p.use_smooth=True
         elif o.name.startswith("wood"):
             o.data.materials.append(bark)
