@@ -1,0 +1,184 @@
+name: P606 automatic hairstyle and face registration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p606-auto-hair-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b610bb6548edb89d1bb76aa21306ea41bb1c7c8c
+          sparse-checkout: |
+            p604-groom.mjs
+            p604-reference.mjs
+            p606-auto-analysis.mjs
+            p606-reference-editor.mjs
+            p606-hair-registry.mjs
+            p606-hair-viewer.html
+            p606-face-viewer.html
+            tools/character-parts/p606_auto_test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reuse exact verified P605 source and model package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16906739481" --jq '.expired == false and .workflow_run.id == 49599096590' | grep -Fx true
+          gh run download 49599096590 -R "$GITHUB_REPOSITORY" -n p605-character-studio -D /tmp/p605
+          mkdir -p work/p606 /tmp/p606-rgba
+          cp -a /tmp/p605/character-sources work/p606/
+          cp p606-hair-viewer.html work/p606/hair-viewer.html
+          cp p606-face-viewer.html work/p606/face-viewer.html
+          cp p604-groom.mjs p604-reference.mjs p606-auto-analysis.mjs p606-reference-editor.mjs p606-hair-registry.mjs work/p606/
+      - name: Test actual source images and independent models
+        run: |
+          set -euo pipefail
+          python -m pip install Pillow==11.3.0
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from PIL import Image
+          root=Path("work/p606/character-sources");out=Path("/tmp/p606-rgba")
+          m=json.loads((root/"manifest.json").read_text())
+          for c,e in m["characters"].items():
+              if not e["model"]:continue
+              for v,q in e["hair"]["views"].items():
+                  im=Image.open(root/q["url"]).convert("RGBA");w,h=im.size;k=min(128/w,128/h);size=(round(w*k),round(h*k));xy=((128-size[0])//2,(128-size[1])//2)
+                  canvas=Image.new("RGBA",(128,128),"white");canvas.paste(im.resize(size,Image.Resampling.BILINEAR),xy);(out/(c+"-"+v+".rgba")).write_bytes(canvas.tobytes())
+                  mask=Image.new("L",(128,128))
+                  if q.get("mask"):mask.paste(Image.open(root/q["mask"]).convert("L").resize(size,Image.Resampling.BILINEAR),xy)
+                  (out/(c+"-"+v+".mask")).write_bytes(bytes(int(x>127) for x in mask.getdata()))
+          for n in ("hair","face"):
+              s=Path("work/p606/"+n+"-viewer.html").read_text()
+              t=re.search(r'<script type="module">([\s\S]*?)</script>',s);assert t
+              Path("/tmp/p606-"+n+".mjs").write_text(t[1])
+          PY
+          for x in p606-auto-analysis.mjs p606-reference-editor.mjs p606-hair-registry.mjs /tmp/p606-hair.mjs /tmp/p606-face.mjs; do node --check "$x"; done
+          node tools/character-parts/p606_auto_test.mjs work/p606/character-sources /tmp/p606-rgba
+          echo PASS > work/p606/p606-test.ok
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p606-character-studio
+          path: work/p606
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p606-character-studio
+          path: /tmp/p606
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P606 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p606");dest=base/"hair-studio"
+          source=base/"character-sources";face=base/"face-viewer.html";regmodule=base/"p606-hair-registry.mjs"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest) and not p.is_relative_to(source) and p not in (face,regmodule)}
+          dest.mkdir(exist_ok=True)
+          assert (src/"p606-test.ok").read_text().strip()=="PASS"
+          registry=json.loads((src/"character-sources/manifest.json").read_text());assert registry["revision"]=="P605"
+          for c,e in registry["characters"].items():
+              for q in [e["face"]["assy"],e["face"]["skinhead"],*e["hair"]["views"].values()]:
+                  assert hashlib.sha256((src/"character-sources"/q["url"]).read_bytes()).hexdigest()==q["sha256"]
+              if e["model"]:
+                  model=src/"character-sources"/e["model"]["groom"]
+                  m=json.loads((model/"groom.json").read_text());assert m["character"]==c and m["strand_count"]==100000
+                  assert hashlib.sha256((model/"groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          # Retain original source bytes and restore a missing directory if another
+          # viewer deployment lost it. Refuse to replace a different source file.
+          for p in (src/"character-sources").rglob("*"):
+              if p.is_file():
+                  target=source/p.relative_to(src/"character-sources")
+                  if target.exists():
+                      assert hashlib.sha256(target.read_bytes()).digest()==hashlib.sha256(p.read_bytes()).digest(),str(target)
+                  else:
+                      target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)
+          for name in ("p604-groom.mjs","p604-reference.mjs","p606-auto-analysis.mjs","p606-reference-editor.mjs"):
+              shutil.copyfile(src/name,dest/name)
+          shutil.copyfile(src/"p606-hair-registry.mjs",regmodule)
+          (dest/"index.html").write_text((src/"hair-viewer.html").read_text())
+          shutil.copyfile(src/"face-viewer.html",face)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P606 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p606-retry-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p606-retry-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p606-retry-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p606-retry-${{ github.run_attempt }}
