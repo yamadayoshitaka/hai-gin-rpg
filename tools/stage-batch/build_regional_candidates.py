@@ -83,6 +83,14 @@ def build_town(s):
         box("stone_door_lintel",0,d/2-12.5,5,4.5,1,2.8,stone)
         box("roof_slab_keep",0,d/2-7,6.65,12.8,13,.5,stone)
         box("floor_keep",0,d/2-7,.08,10.5,11,.12,stone)
+    # The completed Celestia candidate supplies the same registered buildings,
+    # market crossroad and courtyard grammar; regional plots add reusable props.
+    for n,asset in enumerate(s.get("props",[])):
+        if asset not in templates:templates[asset]=load_template(asset)
+        for sign in (-1,1):
+            x=sign*(8.5+n*1.6)
+            y=sign*(d/2-4.5)
+            instance_template(templates[asset],{"assetId":asset,"x":x,"z":y,"yaw":sign*math.pi/2})
     for root,items,mid in templates.values():
         for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
         bpy.data.objects.remove(root,do_unlink=True)
