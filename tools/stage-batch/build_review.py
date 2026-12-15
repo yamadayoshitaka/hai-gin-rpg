@@ -97,7 +97,7 @@ def main():
             checkpoint("01-geometry",chain,lambda:run(GENERATORS[kind],source,out))
             chain=chain+["geometry_detail.py"]
             checkpoint("02-detail",chain,lambda:run("geometry_detail.py",out/(kind+"-review.blend")))
-            chain=chain+["material_review.py"]
+            chain=chain+["material_review.py","shared_surface.py"]
             checkpoint("03-material",chain,lambda:run("material_review.py",out/(kind+"-review.blend"),out/"materials"))
             if kind=="castle_design":
                 chain=chain+["castle_supports.py","castle_damage.py"]
