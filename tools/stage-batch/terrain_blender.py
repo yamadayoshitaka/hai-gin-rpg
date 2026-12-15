@@ -68,39 +68,67 @@ elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
     for v in k.data:
         x,y=v.co.x/size,v.co.y/depth
         v.co.z=.18*math.sin(2*math.pi*x)*math.sin(2*math.pi*y)
+    k.slider_min=-1
     for frame,val in ((1,0),(25,1),(49,0),(73,-1),(97,0)):
         k.value=val;k.keyframe_insert(data_path="value",frame=frame)
     o.data.shape_keys.animation_data.action.name="ocean_wave"
 elif kind=="tile":
     pattern=s["pattern"]
     gv=[];gf=[];tips=[];rng=random.Random(int(s.get("seed",71)))
+    sub=int(s.get("subdivisions",8))
+    if sub not in (2,4,8,16):raise ValueError("invalid terrain subdivisions")
+    def height(xx,yy):
+        if pattern=="slope":return (xx*u*math.sin(math.radians(float(s.get("azimuth",0))))+yy*u*math.cos(math.radians(float(s.get("azimuth",0)))))*math.tan(math.radians(float(s.get("slope_degrees",14))))
+        envelope=max(0,math.sin(math.pi*xx/w)*math.sin(math.pi*yy/d))**2
+        if pattern in ("hill","mountain","valley"):
+            relief=float(s.get("height",1.5))*(1+.14*math.sin(6*xx)*math.cos(4*yy))
+            return envelope*relief*(-1 if pattern=="valley" else 1)
+        if pattern in ("river","riverbank"):
+            r=min(1,abs(xx-w/2)/.95);return -.65+.9*r*r*(3-2*r)
+        if pattern=="cliff":return 1.8*max(0,min(1,(xx-w/2)*4+.5))
+        return .035*envelope*math.sin(6*xx)*math.cos(5*yy)
+    def surface_key(x,y):
+        road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
+        if road:return "gravel"
+        if pattern=="soil":return "soil"
+        if pattern=="cliff":return "cliff"
+        if pattern in ("river","riverbank") and x==w//2:return "sand"
+        return "leaf"
+    # One indexed continuous mesh, no duplicate vertices at cell boundaries.
+    nx=w*sub;ny=d*sub
+    verts=[(i*u/sub,j*u/sub,height(i/sub,j/sub)) for j in range(ny+1) for i in range(nx+1)]
+    faces=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]
+    surface=mesh("terrain_merged_surface",verts,faces)
+    keys=sorted({surface_key(x,y) for y in range(d) for x in range(w)})
+    for key in keys:
+        mat=bpy.data.materials.new("terrain_"+key)
+        tex={"spring":"leaf_spring","autumn":"leaf_autumn","winter":"leaf_winter"}.get(s.get("season"),"leaf") if key=="leaf" else key
+        attach(mat,tex);surface.data.materials.append(mat)
+    uv=surface.data.uv_layers.new(name="TerrainUV").data
+    for p in surface.data.polygons:
+        i=p.index%nx;j=p.index//nx
+        p.material_index=keys.index(surface_key(i//sub,j//sub));p.use_smooth=pattern!="cliff"
+        for li in p.loop_indices:
+            v=surface.data.vertices[surface.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+    surface["source_cells"]=w*d;surface["tile_width"]=w*u;surface["tile_depth"]=d*u
+    if pattern in ("river","riverbank"):
+        a=(w/2-.67)*u;b=(w/2+.67)*u
+        water=mesh("water_river",[(a,0,-.18),(b,0,-.18),(b,d*u,-.18),(a,d*u,-.18)],[(0,1,2,3)])
+        mat=bpy.data.materials.new("river_surface");attach(mat,"river");water.data.materials.append(mat)
+        uv=water.data.uv_layers.new(name="WaterUV").data
+        for li in water.data.polygons[0].loop_indices:
+            v=water.data.vertices[water.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
     for y in range(d):
         for x in range(w):
-            road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
-            key="gravel" if road else "soil" if pattern=="soil" else "leaf"
-            if pattern in ("river","riverbank") and x==w//2:key="water"
-            def height(xx,yy):
-                if pattern=="slope":return (xx*u*math.sin(math.radians(float(s.get("azimuth",0))))+yy*u*math.cos(math.radians(float(s.get("azimuth",0)))))*math.tan(math.radians(float(s.get("slope_degrees",14))))
-                if pattern=="hill":return float(s.get("height",1.5))*max(0,math.sin(math.pi*xx/w)*math.sin(math.pi*yy/d))**2
-                if pattern in ("river","riverbank"):return -.6 if abs(xx-w/2)<.6 else .25
-                if pattern=="cliff":return 1.8 if xx>=w//2 else 0
-                return 0
-            sub=8
-            verts=[((x+i/sub)*u,(y+j/sub)*u,height(x+i/sub,y+j/sub)) for j in range(sub+1) for i in range(sub+1)]
-            faces=[(j*(sub+1)+i,j*(sub+1)+i+1,(j+1)*(sub+1)+i+1,(j+1)*(sub+1)+i) for j in range(sub) for i in range(sub)]
-            surface=mesh(key+"_tile",verts,faces)
-            for p in surface.data.polygons:p.use_smooth=pattern!="cliff"
-            if key=="leaf":
-                for j in range(96):
-                    xx=(x+.06+.88*((j*37)%53)/53)*u;yy=(y+.06+.88*((j*19)%47)/47)*u
-                    fx=xx/u-x;fy=yy/u-y
-                    a,b,c,e=height(x,y),height(x+1,y),height(x+1,y+1),height(x,y+1)
-                    zz=height(xx/u,yy/u)
-                    hh=rng.uniform(.08,.42)*(.5+.5*math.sin(xx*2+yy)**2)
-                    for blade in range(3):
-                        a=blade*2.094+j*.31;dx=.018*math.cos(a);dy=.018*math.sin(a);i=len(gv)
-                        gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
-                        gf.append((i,i+1,i+2));tips.append((i+2,hh))
+            if surface_key(x,y)!="leaf":continue
+            for j in range(int(s.get("grass_density",96))):
+                xx=(x+rng.uniform(.06,.94))*u;yy=(y+rng.uniform(.06,.94))*u
+                zz=height(xx/u,yy/u);hh=rng.uniform(.08,.42)
+                if pattern in ("river","riverbank") and zz<.02:continue
+                for blade in range(3):
+                    a=blade*2.094+j*.31;dx=.018*math.cos(a);dy=.018*math.sin(a);i=len(gv)
+                    gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
+                    gf.append((i,i+1,i+2));tips.append((i+2,hh))
     if gv:
         o=mesh("leaf_grass_meadow",gv,gf);o.shape_key_add(name="Basis");k=o.shape_key_add(name="wind")
         for idx,hh in tips:k.data[idx].co.x+=hh*.3
