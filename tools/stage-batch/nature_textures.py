@@ -7,10 +7,17 @@ def maps(key, size=1024):
     for freq,amp in [(4,.34),(11,.22),(29,.15),(71,.10),(173,.06)]:
         for j in range(3):
             a,b=rng.integers(1,freq+1,2);h+=amp/3*np.sin(2*np.pi*(a*x+b*y)+rng.uniform(0,6.28))
-    h+=rng.normal(0,.035,h.shape)
+    h+=rng.normal(0,.025,h.shape)
     if key=="bark":h+=.18*np.sin(2*np.pi*(48*x+1.5*np.sin(2*np.pi*y)))
     if key=="water":h=.12*np.sin(2*np.pi*(8*x+3*y))+.08*np.sin(2*np.pi*(3*x-13*y))
     colors={"leaf":(.17,.31,.075),"soil":(.30,.19,.10),"gravel":(.37,.34,.29),"stone":(.38,.39,.40),"bark":(.25,.13,.065),"snow":(.83,.89,.94),"charred":(.06,.045,.035),"ice":(.46,.68,.81),"water":(.045,.25,.36),"sand":(.64,.52,.34)}
+    colors.update({"leaf_spring":(.31,.48,.10),"leaf_autumn":(.58,.23,.045),"leaf_winter":(.24,.29,.19),"pine":(.075,.19,.095),"birch":(.66,.64,.55),"moss":(.18,.27,.075),"mud":(.17,.105,.06),"cliff":(.31,.30,.28),"ash":(.14,.13,.12),"crack":(.11,.09,.07),"foam":(.84,.92,.95),"river":(.08,.28,.24),"deepsea":(.015,.07,.15),"shore":(.09,.43,.38),"drygrass":(.52,.42,.17),"flower":(.55,.24,.36)})
+    if key in ("stone","cliff","crack"):
+        h+=.15*np.tanh(8*np.sin(2*np.pi*(7*x+3*y+.2*np.sin(2*np.pi*5*y))))
+    if key in ("leaf","leaf_spring","leaf_autumn","leaf_winter","pine","drygrass"):
+        h+=.10*np.sin(2*np.pi*(31*x+7*y))*np.sin(2*np.pi*(3*x+41*y))
+    if key=="birch":h+=.18*np.sin(2*np.pi*(2*x+35*y))
+    if key in ("foam","river","deepsea","shore"):h+=.13*np.sin(2*np.pi*(11*x+5*y))
     base=np.array(colors.get(key,colors["soil"]),dtype=np.float32)
     rgb=np.clip(base[None,None,:]*(1+h[:,:,None]*1.25),0,1)
     dx=(np.roll(h,-1,1)-np.roll(h,1,1))*3;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*3
