@@ -13,11 +13,11 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b610bb6548edb89d1bb76aa21306ea41bb1c7c8c
+          ref: 193aa224d7fce6b990547be384fa7e917b3044c4
           sparse-checkout: |
             p604-groom.mjs
             p604-reference.mjs
@@ -27,6 +27,16 @@ jobs:
             p606-hair-viewer.html
             p606-face-viewer.html
             tools/character-parts/p606_auto_test.mjs
+            tools/character-parts/p606_altea_scalp.py
+            tools/character-parts/p601_beard_base.py
+            tools/character-parts/p602_pack_groom.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: |
+            .github/actions/setup-blender
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -46,6 +56,33 @@ jobs:
           cp p606-hair-viewer.html work/p606/hair-viewer.html
           cp p606-face-viewer.html work/p606/face-viewer.html
           cp p604-groom.mjs p604-reference.mjs p606-auto-analysis.mjs p606-reference-editor.mjs p606-hair-registry.mjs work/p606/
+      - uses: ./blender-support/.github/actions/setup-blender
+      - name: Repair missing Altea groom from exact P597 head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHARACTER: altea
+        run: |
+          set -euo pipefail
+          gh run download 49566711206 -R "$GITHUB_REPOSITORY" -n altea-P597-glb -D /tmp/altea-p597
+          mkdir -p work/p516 /tmp/altea-groom
+          cp /tmp/altea-p597/altea_P597_head_hair_motion.glb work/p516/P516_head_assy.glb
+          python -m pip install numpy==1.26.4 Pillow==11.3.0
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/character-parts/p606_altea_scalp.py -- /tmp/altea-groom
+          python tools/character-parts/p601_beard_base.py --master /tmp/altea-groom/lucia_straight_100000_master.npz --out /tmp/altea-groom
+          python tools/character-parts/p602_pack_groom.py --master /tmp/altea-groom/lucia_straight_100000_master.npz --out /tmp/altea-groom
+          python - <<'PY'
+          import json,shutil,hashlib
+          from pathlib import Path
+          root=Path("work/p606/character-sources");src=Path("/tmp/altea-groom");dst=root/"altea/model"
+          dst.mkdir(exist_ok=True)
+          m=json.loads((src/"groom.json").read_text());m["character"]="altea";m["derived_from"]="P597 head, hair and detached rig marker removed"
+          assert m["strand_count"]==100000 and hashlib.sha256((src/"groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          (dst/"groom.json").write_text(json.dumps(m))
+          for n in ("groom.bin","lucia_skinhead.glb","lucia_hair_base.glb","lucia_base_short_fibers.glb"):shutil.copyfile(src/n,dst/n)
+          p=root/"manifest.json";r=json.loads(p.read_text());e=r["characters"]["altea"]
+          e["model"]={"groom":"altea/model/","skinhead":"altea/model/lucia_skinhead.glb","provenance":"P597 skin-only measured bounds"}
+          e["modelStatus"]="available";p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          PY
       - name: Test actual source images and independent models
         run: |
           set -euo pipefail
@@ -136,7 +173,13 @@ jobs:
           for p in (src/"character-sources").rglob("*"):
               if p.is_file():
                   target=source/p.relative_to(src/"character-sources")
-                  if target.exists():
+                  if target == source/"manifest.json" and target.exists():
+                      previous=json.loads(target.read_text());updated=json.loads(p.read_text())
+                      for c,e in previous["characters"].items():
+                          assert e["face"]==updated["characters"][c]["face"] and e["hair"]==updated["characters"][c]["hair"]
+                          if c!="altea":assert e==updated["characters"][c]
+                      shutil.copyfile(p,target)
+                  elif target.exists():
                       assert hashlib.sha256(target.read_bytes()).digest()==hashlib.sha256(p.read_bytes()).digest(),str(target)
                   else:
                       target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)
