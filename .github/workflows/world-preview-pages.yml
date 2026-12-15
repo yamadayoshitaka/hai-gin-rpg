@@ -17,9 +17,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  WORLD_SOURCE: '928c2147f06d957e03fc26ac7d90684f91b31915'
+  WORLD_SOURCE: '1300a2443dbf3c0f5201fb581bf27fc74c926597'
   AUDIO_SOURCE: 'd4f71725a0fe9569f4249dfc0bed4cb708d9441e'
-  CASTLE_FIX_SOURCE: '637581c6e707eb8e5c015bf452429481b1b78a20'
+  CASTLE_FIX_SOURCE: 'ecb91e54a36eeb2800e0b2b2c321d3f21b936d10'
   NATURE_SOURCE: '5df5a218955a7234f15dbe74356e6482ada5a853'
   ACTION_SOURCE: '059f514dabd964c268f9db5b0505e8dcb35e2192'
 jobs:
@@ -55,6 +55,12 @@ jobs:
           sparse-checkout: |
             tools/stage-batch/retire_castle_entry.py
             tools/stage-batch/publish_object_master.py
+            tools/stage-batch/extract_master_assemblies.py
+            tools/stage-batch/merge_object_master_backends.py
+            assets/stage-source/object-lifecycle-policy.json
+            src/object-master-definitions.js
+            src/battle-wide-bridge-clearance.js
+            package.json
             assets/stage-source/object-master-release-status.json
       - name: Require full object master acceptance before release
         if: inputs.release == true
@@ -339,12 +345,15 @@ jobs:
         run: |
           python -m py_compile publication-policy/tools/stage-batch/publish_object_master.py
           python publication-policy/tools/stage-batch/publish_object_master.py pages-dist
+          node --input-type=module -e "import {OBJECT_CATALOG} from './publication-policy/src/object-master-definitions.js'; console.log(JSON.stringify(OBJECT_CATALOG))" > /tmp/runtime-definitions.json
+          python publication-policy/tools/stage-batch/merge_object_master_backends.py pages-dist /tmp/runtime-definitions.json
       - uses: actions/upload-artifact@v4
         if: inputs.release != true || vars.OBJECT_MASTER_RELEASE_APPROVED != 'true'
         with:
           name: world-object-master-candidate
           path: |
             pages-dist/stage-output/object-master.json
+            pages-dist/stage-output/object-master/
             pages-dist/world-preview/object-master-audit.json
             pages-dist/world-preview/source-commit.txt
           if-no-files-found: error
