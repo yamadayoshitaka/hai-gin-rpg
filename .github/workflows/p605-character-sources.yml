@@ -1,0 +1,224 @@
+name: P605 character-selected original sources and separate face inputs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p605-character-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ead705ec5bc3a939e6d70e742109d5184aacbbd
+          sparse-checkout: |
+            p604-groom.mjs
+            p604-reference.mjs
+            p605-reference-editor.mjs
+            p605-hair-viewer.html
+            p605-face-viewer.html
+            tools/character-parts/p605_source_registry.py
+            tools/character-parts/p605_altea_scalp.py
+            tools/character-parts/p601_beard_base.py
+            tools/character-parts/p602_pack_groom.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2623234fa9cf5c689b56786a37a18699e5fa6430
+          path: source-repo
+          sparse-checkout: |
+            assets/face-jobs/hai-gin-originals-53-transfer.zip
+            assets/face-jobs/hai-gin-originals-selected-26.zip
+            assets/face-jobs/current-reference-p545/lucia/source_manifest.json
+            assets/face-jobs/current-reference-p545/altea/source_manifest.json
+            assets/face-jobs/current-reference-p545/garan/source_manifest.json
+            tools/face-reconstruction/p499_alpha_superres.py
+            .github/actions/setup-blender
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover exact original sheets and directional cells
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==1.26.4 Pillow==11.3.0 opencv-python-headless==4.11.0.86
+          python tools/character-parts/p605_source_registry.py --source source-repo --out work/p605/character-sources
+      - name: Load verified Lucia groom and face model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16904884744" --jq '.expired == false and .workflow_run.id == 49594569020' | grep -Fx true
+          gh run download 49594569020 -R "$GITHUB_REPOSITORY" -n p604-lucia-hair-viewer -D /tmp/p604
+          mkdir -p work/p605/character-sources/lucia/model
+          for file in groom.json groom.bin lucia_skinhead.glb lucia_hair_base.glb lucia_base_short_fibers.glb; do
+            cp "/tmp/p604/p603-hair/$file" work/p605/character-sources/lucia/model/
+          done
+      - uses: ./source-repo/.github/actions/setup-blender
+      - name: Recover Altea face from P597 and generate its own scalp and roots
+        id: altea
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHARACTER: altea
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16894491917" --jq '.expired == false and .workflow_run.id == 49566711206' | grep -Fx true
+          gh run download 49566711206 -R "$GITHUB_REPOSITORY" -n altea-P597-glb -D /tmp/altea-p597
+          mkdir -p work/p516 /tmp/altea-groom
+          cp /tmp/altea-p597/altea_P597_head_hair_motion.glb work/p516/P516_head_assy.glb
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/character-parts/p605_altea_scalp.py -- /tmp/altea-groom
+          python tools/character-parts/p601_beard_base.py --master /tmp/altea-groom/lucia_straight_100000_master.npz --out /tmp/altea-groom
+          python tools/character-parts/p602_pack_groom.py --master /tmp/altea-groom/lucia_straight_100000_master.npz --out /tmp/altea-groom
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("/tmp/altea-groom/groom.json");m=json.loads(p.read_text());m["character"]="altea";m["derived_from"]="altea_P597_head_hair_motion.glb, removed P527 hair";p.write_text(json.dumps(m))
+          PY
+          mkdir -p work/p605/character-sources/altea/model
+          for file in groom.json groom.bin lucia_skinhead.glb lucia_hair_base.glb lucia_base_short_fibers.glb; do
+            cp "/tmp/altea-groom/$file" work/p605/character-sources/altea/model/
+          done
+      - name: Validate source/model identity and viewer code
+        env:
+          ALTEA_RESULT: ${{ steps.altea.outcome }}
+        run: |
+          set -euo pipefail
+          cp p605-hair-viewer.html work/p605/hair-viewer.html
+          cp p605-face-viewer.html work/p605/face-viewer.html
+          cp p604-groom.mjs p604-reference.mjs p605-reference-editor.mjs work/p605/
+          python - <<'PY'
+          import json,os,hashlib,re
+          from pathlib import Path
+          root=Path("work/p605/character-sources");p=root/"manifest.json";m=json.loads(p.read_text())
+          for c in ("lucia","altea","garan"):
+              e=m["characters"][c];f=json.loads((root/e["face"]["input"]).read_text());assert f["character"]==c and all(k.startswith(("assy/","bald/")) for k in f["slots"])
+              d=root/c/"model"
+              if c=="lucia" or (c=="altea" and os.environ["ALTEA_RESULT"]=="success"):
+                  g=json.loads((d/"groom.json").read_text());assert g["character"]==c and g["strand_count"]==100000
+                  assert hashlib.sha256((d/"groom.bin").read_bytes()).hexdigest()==g["sha256"]
+                  for n in ("lucia_skinhead.glb","lucia_hair_base.glb","lucia_base_short_fibers.glb"):assert (d/n).read_bytes()[:4]==b"glTF"
+                  e["model"]={"groom":c+"/model/","skinhead":c+"/model/lucia_skinhead.glb","provenance":"P602" if c=="lucia" else "P597 face with old hair removed"}
+                  e["modelStatus"]="available"
+              else:e["modelStatus"]="unregistered" if c=="garan" else "altea_generation_failed"
+          p.write_text(json.dumps(m,ensure_ascii=False,indent=2))
+          print("P605_MODELS",[(c,e["modelStatus"]) for c,e in m["characters"].items()])
+          for name in ("hair","face"):
+              s=Path("work/p605/"+name+"-viewer.html").read_text()
+              q=re.search(r'<script type="module">([\s\S]*?)</script>',s);assert q
+              Path("/tmp/p605-"+name+".mjs").write_text(q[1])
+          PY
+          node --check /tmp/p605-hair.mjs
+          node --check /tmp/p605-face.mjs
+          node --check p605-reference-editor.mjs
+          node --check p604-groom.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p605-character-studio
+          path: work/p605
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p605-character-studio
+          path: /tmp/p605
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P605 hair studio, preserve P599 and unrelated assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          base=Path("pages-dist");src=Path("/tmp/p605");dest=base/"hair-studio"
+          source=base/"character-sources";face=base/"face-viewer.html"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and not p.is_relative_to(dest) and not p.is_relative_to(source) and p!=face}
+          dest.mkdir(exist_ok=True)
+          registry=json.loads((src/"character-sources/manifest.json").read_text());assert registry["revision"]=="P605"
+          for c,e in registry["characters"].items():
+              assert e["sourceVerified"] and set(e["hair"]["views"])=={"front","left","right","back"}
+              face_input=json.loads((src/"character-sources"/e["face"]["input"]).read_text())
+              assert face_input["character"]==c and all(k.startswith(("assy/","bald/")) for k in face_input["slots"])
+              for q in [e["face"]["assy"],e["face"]["skinhead"],*e["hair"]["views"].values()]:
+                  assert hashlib.sha256((src/"character-sources"/q["url"]).read_bytes()).hexdigest()==q["sha256"]
+              if e["model"]:
+                  model=src/"character-sources"/e["model"]["groom"]
+                  m=json.loads((model/"groom.json").read_text());assert m["character"]==c and m["strand_count"]==100000
+                  assert hashlib.sha256((model/"groom.bin").read_bytes()).hexdigest()==m["sha256"]
+          shutil.copytree(src/"character-sources",source,dirs_exist_ok=True)
+          for name in ("p604-groom.mjs","p604-reference.mjs","p605-reference-editor.mjs"):
+              shutil.copyfile(src/name,dest/name)
+          (dest/"index.html").write_text((src/"hair-viewer.html").read_text())
+          shutil.copyfile(src/"face-viewer.html",face)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P605 overlay verified",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p605-retry-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p605-retry-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p605-retry-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p605-retry-${{ github.run_attempt }}
