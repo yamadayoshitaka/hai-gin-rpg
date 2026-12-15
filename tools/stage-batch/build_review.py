@@ -58,7 +58,7 @@ def main():
             if out.exists():raise ValueError("Output already exists; use a fresh output directory")
             key=hashlib.sha256((digest([p for p in common if job["kind"]=="castle_design" or not p.name.startswith("castle_")]+assets)+json.dumps(job,sort_keys=True)+str(a.skip_render)+a.navigation_scope+version).encode()).hexdigest()
             saved=cache/id/key
-            if verified(saved,key) and (saved/"materials/material-review.glb").is_file() and (job["kind"]!="castle_design" or (saved/"navigation-metrics.json").is_file()):
+            if verified(saved,key) and all((saved/"materials"/f).is_file() for f in ("material-review.glb","lod-1.glb","lod-2.glb")) and (job["kind"]!="castle_design" or (saved/"navigation-metrics.json").is_file()):
                 shutil.copytree(saved,out,ignore=shutil.ignore_patterns(".complete",".manifest.json"))
                 if job["kind"]=="castle_design":
                     if json.loads((out/"navigation-metrics.json").read_text()).get("scope")!=a.navigation_scope:raise RuntimeError("Cached navigation scope mismatch")
@@ -115,6 +115,9 @@ def main():
                             print("NAVIGATION BLOCKERS",json.dumps(data.get("blocked_objects",[])),flush=True)
                         raise
                 checkpoint("06-navigation",chain,navigation_review)
+            if kind!="castle_design":
+                chain=chain+["lod_blender.py"]
+                checkpoint("05-lod",chain,lambda:run("lod_blender.py",out/"materials/material-review.blend",out/"materials"))
             if kind=="castle_design" and job.get("render_review",True) and not a.skip_render:
                 checkpoint("07-render",chain+["castle_render.py"],lambda:run("castle_render.py",out/"materials/material-review.blend",out/"renders"))
             if job.get("projection"):
