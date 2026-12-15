@@ -51,4 +51,6 @@ const generator=readFileSync('tools/stage-batch/castle_design_blender.py','utf8'
 for(const s of ['ceramic_dining_plate','ceramic_dining_cup','metal_dining_knife','metal_dining_fork','"ceramic":'])assert.ok(generator.includes(s),s);
 for(const s of ['shatterProp(n,n,undefined)','fragile:/ceramic|glass|porcelain/','previousY-d.p.position.y>.12','[2,4,6][stageQuality]','-pose3'])assert.ok(viewer.includes(s),s);
 assert.ok(studio.includes('peekBlend=lean*lean*(3-2*lean)'));
-console.log('Castle runtime: geometry, routing, animation, shatter topology and performance contracts passed.');
+for(const s of ['metal_armory_sword_blade','metal_armory_sword_crossguard','wood_armory_sword_grip','wood_bed_footboard','fabric_bed_headboard_upholstery','paper_desk_document','ceramic_desk_inkpot','ceramic_bedside_pitcher','wood_kitchen_cutting_board','ceramic_alchemy_jar','paper_guard_roster','room-object-inventory.json','placement_omissions','metal_dining_plate','Emission Strength'])assert.ok(generator.includes(s),s);
+for(const s of ['castleShadowFocus','light.shadow.mapSize.x','authoredHP','pitcher|tray|inkpot|document','kitchen_counter|shelf'])assert.ok(viewer.includes(s),s);
+console.log('Castle runtime: geometry, routing, animation, shatter, room inventory and performance contracts passed.');
