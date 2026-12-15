@@ -12,7 +12,7 @@ def merge(root,definitions):
     if source is None:raise RuntimeError("Castle source is not registered")
     src=(stage/source["url"]).resolve()
     pack=stage/"object-master"/"castle-furniture.glb"
-    report=extract(src,pack);report["pack"]="object-master/castle-furniture.glb"
+    report=extract(src,pack);report["pack"]="object-master/castle-furniture.glb";report["source_url"]=source["url"]
     pack.with_suffix(".json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     defs=json.loads(definitions.read_text())
     if not defs or any(key!=v["id"] for key,v in defs.items()):raise ValueError("Invalid runtime definition registry")
