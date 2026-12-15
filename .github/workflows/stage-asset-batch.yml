@@ -46,6 +46,7 @@ jobs:
             body-action-studio.html
             tools/stage-batch/test_castle_runtime.mjs
             src/swordsman-quality-v60.mjs
+            src/arena-techniques.mjs
             tools/stage-batch/castle_design_blender.py
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/test_pages_stage_guard.py
@@ -364,6 +365,7 @@ jobs:
           sparse-checkout: |
             stage-asset-viewer.html
             body-action-studio.html
+            src/arena-techniques.mjs
             tools/stage-batch/pages_stage_guard.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
@@ -457,6 +459,8 @@ jobs:
           cp stage-asset-viewer.html pages-dist/stage-asset-viewer.html
           grep -Fq 'append($("cameraMode"),$("castleEncounter"))' pages-dist/stage-asset-viewer.html
           grep -Fq 'renderer.toneMappingExposure' pages-dist/stage-asset-viewer.html
+          mkdir -p pages-dist/src
+          cp src/arena-techniques.mjs pages-dist/src/arena-techniques.mjs
           cp body-action-studio.html pages-dist/stage-action-export.html
           grep -Fq "window.stageExportCast" pages-dist/stage-action-export.html
           python - <<'PY'
