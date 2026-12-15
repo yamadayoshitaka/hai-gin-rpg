@@ -29,7 +29,17 @@ jobs:
           git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
           python tools/face-reconstruction/p586_reference_inventory.py || true
           python tools/face-reconstruction/p586_resolve_input.py 2>&1 | tee work/p586/output/input_resolution.txt
+      - name: Install headless rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+          ldconfig -p | grep libEGL.so.1
+          ldconfig -p | grep libGL.so.1
+          echo "LIBGL_ALWAYS_SOFTWARE=1" >> "$GITHUB_ENV"
       - uses: ./.github/actions/setup-blender
+      - name: Verify Blender scientific dependencies
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python-expr "import os,sys; sys.path.insert(0,os.environ['BLENDER_DEPS']); import numpy, PIL, scipy; print('Scientific dependencies ready')"
       - name: Restore P584 original-mask evidence
         if: ${{ hashFiles('assets/face-jobs/lucia/p586-input/calibration.json') == '' }}
         uses: actions/download-artifact@v4
@@ -80,7 +90,6 @@ jobs:
           set -euo pipefail
           p=tools/face-reconstruction
           w=work/p586
-          "$BLENDER_BIN" -b --python-exit-code 1 --python-expr "import sys,subprocess; subprocess.check_call([sys.executable,'-m','pip','install','pillow','scipy'])"
           if test -s "$w/input/landmarks.json"; then
             python "$p/p586_align.py" "$w/input/reference" "$w/input/landmarks.json" "$w/output/aligned"
             ref="$w/output/aligned"
@@ -94,7 +103,7 @@ jobs:
           for iteration in 1 2 3; do
           mkdir -p "$w/output/iteration-$iteration"
           cp "$w/output/P586_best.glb" "$w/output/iteration-$iteration/input.glb"
-          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python "$p/p586_deform.py" -- "$w/output/iteration-$iteration/input.glb" "$w/input/calibration.json" "$ref" "$best_render" "$w/output/iteration-$iteration"
+          "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python "$p/p586_deform.py" -- "$w/output/iteration-$iteration/input.glb" "$w/input/calibration.json" "$ref" "$best_render" "$w/output/iteration-$iteration"
           "$BLENDER_BIN" -b -t 4 --python-exit-code 1 --python "$p/p586_render.py" -- "$w/output/iteration-$iteration/P586_candidate.glb" "$w/input/calibration.json" "$w/output/iteration-$iteration/render"
           python "$p/p586_compare.py" "$ref" "$w/output/iteration-$iteration/render" "$w/output/iteration-$iteration/diff"
           python "$p/p586_accept.py" "$w/output/iteration-$iteration/input.glb" "$w/output/iteration-$iteration/P586_candidate.glb" "$best_diff/p586_comparison.json" "$w/output/iteration-$iteration/diff/p586_comparison.json" "$w/output"
