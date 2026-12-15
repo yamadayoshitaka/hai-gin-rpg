@@ -76,17 +76,21 @@ elif kind=="tile":
             if pattern in ("river","riverbank") and x==w//2:key="water"
             def height(xx,yy):
                 if pattern=="slope":return (xx*u*math.sin(math.radians(float(s.get("azimuth",0))))+yy*u*math.cos(math.radians(float(s.get("azimuth",0)))))*math.tan(math.radians(float(s.get("slope_degrees",14))))
-                if pattern=="hill":return max(0,1.5-.45*((xx-w/2)**2+(yy-d/2)**2))
+                if pattern=="hill":return float(s.get("height",1.5))*max(0,math.sin(math.pi*xx/w)*math.sin(math.pi*yy/d))**2
                 if pattern in ("river","riverbank"):return -.6 if abs(xx-w/2)<.6 else .25
                 if pattern=="cliff":return 1.8 if xx>=w//2 else 0
                 return 0
-            mesh(key+"_tile",[(x*u,y*u,height(x,y)),((x+1)*u,y*u,height(x+1,y)),((x+1)*u,(y+1)*u,height(x+1,y+1)),(x*u,(y+1)*u,height(x,y+1))],[(0,1,2),(0,2,3)])
+            sub=8
+            verts=[((x+i/sub)*u,(y+j/sub)*u,height(x+i/sub,y+j/sub)) for j in range(sub+1) for i in range(sub+1)]
+            faces=[(j*(sub+1)+i,j*(sub+1)+i+1,(j+1)*(sub+1)+i+1,(j+1)*(sub+1)+i) for j in range(sub) for i in range(sub)]
+            surface=mesh(key+"_tile",verts,faces)
+            for p in surface.data.polygons:p.use_smooth=pattern!="cliff"
             if key=="leaf":
                 for j in range(96):
                     xx=(x+.06+.88*((j*37)%53)/53)*u;yy=(y+.06+.88*((j*19)%47)/47)*u
                     fx=xx/u-x;fy=yy/u-y
                     a,b,c,e=height(x,y),height(x+1,y),height(x+1,y+1),height(x,y+1)
-                    zz=a+(b-a)*fx+(c-b)*fy if fx>=fy else a+(c-e)*fx+(e-a)*fy
+                    zz=height(xx/u,yy/u)
                     hh=rng.uniform(.08,.42)*(.5+.5*math.sin(xx*2+yy)**2)
                     for blade in range(3):
                         a=blade*2.094+j*.31;dx=.018*math.cos(a);dy=.018*math.sin(a);i=len(gv)
