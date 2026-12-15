@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/stage-asset-batch.yml'
       - 'tools/stage-batch/test_castle_runtime.mjs'
+      - 'tools/stage-batch/inventory.py'
   workflow_dispatch:
     inputs:
       release:
