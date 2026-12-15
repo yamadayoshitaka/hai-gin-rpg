@@ -1,10 +1,12 @@
 name: World preview - guarded stage publisher
 on:
   workflow_dispatch:
-  push:
-    branches: [stage-asset-batch-v2]
-    paths:
-      - '.github/workflows/world-preview-pages.yml'
+    inputs:
+      release:
+        description: Publish only after full object master acceptance and explicit approval
+        type: boolean
+        default: false
+        required: true
 permissions:
   contents: read
   actions: read
@@ -325,11 +327,22 @@ jobs:
         run: |
           python -m py_compile publication-policy/tools/stage-batch/publish_object_master.py
           python publication-policy/tools/stage-batch/publish_object_master.py pages-dist
+      - uses: actions/upload-artifact@v4
+        if: inputs.release != true || vars.OBJECT_MASTER_RELEASE_APPROVED != 'true'
+        with:
+          name: world-object-master-candidate
+          path: |
+            pages-dist/stage-output/object-master.json
+            pages-dist/world-preview/object-master-audit.json
+            pages-dist/world-preview/source-commit.txt
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
+        if: inputs.release == true && vars.OBJECT_MASTER_RELEASE_APPROVED == 'true'
         with:
           name: github-pages-world-${{ github.run_attempt }}
           path: pages-dist
   publish:
+    if: ${{ inputs.release == true && vars.OBJECT_MASTER_RELEASE_APPROVED == 'true' }}
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 15
