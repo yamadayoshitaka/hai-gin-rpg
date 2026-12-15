@@ -13,6 +13,10 @@ on:
         type: boolean
         default: false
         required: true
+      experimental_sr:
+        description: Optional Real-ESRGAN comparison, not required for authored PBR source
+        type: boolean
+        default: false
       target:
         description: Asset ID, all, concept-family, or concept-family-NN
         default: all
@@ -41,7 +45,7 @@ permissions:
   id-token: write
 concurrency:
   group: stage-asset-build
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   preflight:
     runs-on: ubuntu-24.04
@@ -148,12 +152,12 @@ jobs:
         run: python tools/stage-batch/crop_review.py
       - uses: actions/cache@v4
         id: sr-cache
-        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        if: inputs.experimental_sr == true && inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         with:
           path: stage-output/super-resolution
           key: stage-sr-v2-${{ hashFiles('assets/stage-source/sheets/**', 'tools/stage-batch/crop_review.py') }}
       - name: AI super resolution trial
-        if: steps.sr-cache.outputs.cache-hit != 'true' && inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        if: inputs.experimental_sr == true && steps.sr-cache.outputs.cache-hit != 'true' && inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: |
           sudo apt-get update && sudo apt-get install -y libvulkan1 mesa-vulkan-drivers
           curl -fL --retry 3 https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip -o /tmp/sr.zip
@@ -184,7 +188,7 @@ jobs:
               with Image.open(p) as im: print(p, im.size)
           PY
       - name: Export compact super resolution comparison
-        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        if: inputs.experimental_sr == true && inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         run: |
           python - <<'PY'
           from PIL import Image, ImageOps, ImageDraw
@@ -206,7 +210,7 @@ jobs:
           (root/"audit.json").write_text(json.dumps(rows,indent=2))
           PY
       - uses: actions/upload-artifact@v4
-        if: inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
+        if: inputs.experimental_sr == true && inputs.target != 'castle-grand-hall-v1' && !contains(github.event.head_commit.message, '[castle-only]')
         with:
           name: super-resolution-comparison
           path: |
@@ -418,6 +422,12 @@ jobs:
             tools/stage-batch/pages_stage_guard.py
             tools/stage-batch/retire_castle_entry.py
             tools/stage-batch/publish_object_master.py
+            tools/stage-batch/extract_master_assemblies.py
+            tools/stage-batch/merge_object_master_backends.py
+            src/object-master-definitions.js
+            src/battle-wide-bridge-clearance.js
+            package.json
+            assets/stage-source/object-lifecycle-policy.json
             assets/stage-source/object-master-release-status.json
           sparse-checkout-cone-mode: false
       - name: Require full object master acceptance before release
@@ -567,7 +577,11 @@ jobs:
           test "$(head -c 4 "$dest")" = OggS
           printf '%s\n' 'Handel: Water Music, Alla hornpipe. Performance: United States Marine Band Chamber Orchestra.' 'Source: Wikimedia Commons, original file page; public-domain designation must be retained.' 'https://commons.wikimedia.org/wiki/File:Handel%27s_Water_Music_-_12._Alla_hornpipe_-_Chamber_Orchestra_-_United_States_Marine_Band.opus' > pages-dist/stage-output/audio/SOURCE.txt
       - name: Publish canonical object master and quality audit
-        run: python tools/stage-batch/publish_object_master.py pages-dist
+        run: |
+          python tools/stage-batch/publish_object_master.py pages-dist
+          node --input-type=module -e "import {OBJECT_CATALOG} from './src/object-master-definitions.js'; console.log(JSON.stringify(OBJECT_CATALOG))" > /tmp/runtime-definitions.json
+          python tools/stage-batch/merge_object_master_backends.py pages-dist /tmp/runtime-definitions.json
+          cp assets/stage-source/object-lifecycle-policy.json pages-dist/stage-output/object-master/lifecycle-policy.json
       - name: Retire redundant castle infiltration entry and buttons
         run: python tools/stage-batch/retire_castle_entry.py pages-dist
       - uses: actions/upload-pages-artifact@v3
