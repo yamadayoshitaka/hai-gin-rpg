@@ -36,8 +36,8 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
   let id=region(d,x,a,r),random=hash(i);
   if(id==='antenna'){const pair=paired.get(i);if(!pair||hash(pair[2]+90123)>.35){id='side'}else{[a,r]=pair;random=hash(pair[2]+400001);const sign=Math.sign(a),k=Math.max(1,Math.min(3,Math.round(cfg.antenna.antennaLocks))),lane=Math.floor(random*k);a=sign*(1.02+lane*.13+(hash(pair[2]+124)-.5)*.055*cfg.antenna.antennaSpread);r=.84+(hash(pair[2]+125)-.5)*.07;const [p,n]=sample(d,a,r);[x,y,z]=p.map((v,k)=>v-n[k]*.002*H)}}
   const left=a<0,sideKey=left?'Left':'Right';let s={...cfg[id]};
-  if(id==='fringe'){s.length*=global['fringe'+sideKey+'Length'];s.width*=global['fringe'+sideKey+'Width'];s.shaggy=global['fringe'+sideKey+'Shaggy'];s.direction=global['fringe'+sideKey+'Angle'];s.fringeCurve=global['fringe'+sideKey+'Curve'];}
-  if(id==='antenna'){s.width*=global['antenna'+sideKey+'Width'];s.antennaCurve=global['antenna'+sideKey+'Curve'];}
+  if(id==='fringe'){s.length*=global['fringe'+sideKey+'Length'];s.width*=global['fringe'+sideKey+'Width'];s.shaggy=global['fringe'+sideKey+'Shaggy'];s.direction=clamp(s.direction+global['fringe'+sideKey+'Angle'],-85,85);s.fringeCurve=global['fringe'+sideKey+'Curve'];}
+  if(id==='antenna'){s.width*=global['antenna'+sideKey+'Width'];s.antennaCurve=clamp(s.antennaCurve+global['antenna'+sideKey+'Curve'],-1,1);}
   if(id==='side'){s.braidWidth=global['braid'+sideKey+'Width'];s.braidPitch=global['braid'+sideKey+'Pitch'];s.braidSides=s.braidSides&&global['braid'+sideKey+'Enabled'];}
   const braid=id==='side'&&s.braidSides&&r>clamp(s.braidStart,.12,.85)&&Math.abs(a)>.85&&s.cut!=='undercut'&&s.cut!=='fade';
   const outId=id==='fringe'?'fringe'+sideKey+'Top':id==='antenna'?'antenna'+sideKey:id==='side'?(braid?'braid':'side')+sideKey:id;
@@ -45,7 +45,7 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
   const sx=Math.sin(a)*r,sz=Math.cos(a)*r,phi=global.partAngle*Math.PI/180,ax=Math.cos(phi),az=Math.sin(phi);
   const side=(sx*ax+sz*az>=parting*.52)?1:-1,sgn=Math.sign(a)||1;
   let dx,dz;
-  if(id==='fringe'){dx=.65*(left?-1:1);dz=1}
+  if(id==='fringe'){const f=s.fringeStyle;dx=f==='left'?-.85:f==='right'?.85:f==='flat'?0:(f==='mshape'?.38:.65)*(left?-1:1);dz=1}
   else if(id==='antenna'){dx=.30*sgn;dz=.8}
   else if(id==='side'){dx=side*ax;dz=side*az-.13}
   else{dx=side*.55*ax;dz=-.85+side*.35*az}
@@ -63,7 +63,7 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
   const dest=Math.atan2(tx,tz),edge=scalp(d,dest,1,global.forehead)[0],edgeY=edge[1];
   const isNape=id==='rear'&&r>.65,trim=s.cut==='undercut'||(isNape&&global.nape==='undercut'),fade=s.cut==='fade'||(isNape&&global.nape==='fade'),short=trim||fade;
   let endY=top-clamp(s.length,0,2.5)*H+(random-.5)*H*(s.cut==='blunt'?.004:s.cut==='shaggy'?.13:s.cut==='layered'?.18:.045);
-  if(s.cut==='layered')endY+=H*.12*(1-r);if(id==='fringe'){endY=top-H*clamp(s.length,.05,.48)+(random-.5)*H*.09*clamp(s.shaggy,0,1)+H*.025*Math.sin(a*3);endY=Math.max(endY,top-.48*H)}
+  if(s.cut==='layered')endY+=H*.12*(1-r);if(id==='fringe'){endY=top-H*clamp(s.length,.05,.48)+(random-.5)*H*(s.cut==='blunt'?.004:.09*clamp(s.shaggy,0,1))+H*(s.cut==='blunt'?.003:.025)*Math.sin(a*3);endY=Math.max(endY,top-.48*H)}
   const start=baseWarp(d,[x,y,z],global.forehead);
   // True short cut: end on scalp before the perimeter. Never force
   // long hair when the slider is short.
@@ -165,7 +165,7 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
  if(!lines){const R=d.meta.rings,A=d.meta.azimuth_count;
   for(let j=0;j<Math.floor(R*.86);j++)for(let i=0;i<A;i++){
    const a=(i+.5)*TAU/A,rr=(j+.5)/R,[q]=sample(d,a,rr);let id=region(d,q[0],Math.atan2(Math.sin(a),Math.cos(a)),rr);
-   if(id==='antenna')id='side';const s=cfg[id],sideKey=Math.sin(a)<0?'Left':'Right',g=groups[splitOutput?(id==='fringe'?'fringe'+sideKey+'Top':id==='side'?'side'+sideKey:id):id];if(s.length<=0||s.cut==='undercut'||s.cut==='fade')continue;
+   if(id==='antenna')id='side';const s=cfg[id],sideKey=Math.sin(a)<0?'Left':'Right',g=groups[splitOutput?(id==='fringe'?'fringe'+sideKey+'Top':id==='side'?'side'+sideKey:id):id];if(s.length<=0||(id==='fringe'&&global['fringe'+sideKey+'Length']<=0)||s.cut==='undercut'||s.cut==='fade')continue;
    const corners=[[i,j],[i+1,j],[i,j+1],[i+1,j+1]],b=g.position.length/3;
    for(const [k,l] of corners){const aa=k*TAU/A,r=l/R,[p,n]=scalp(d,aa,r,global.forehead),lift=H*(.010+.022*(1-r));
     g.position.push(...p.map((v,z)=>v+n[z]*lift));const tone=.83+.11*Math.cos(aa*19+r*8);g.color.push(...s.rootColor.map(v=>v*tone));g.uv.push(k/A*12,r)}
