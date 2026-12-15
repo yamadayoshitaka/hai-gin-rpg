@@ -29,7 +29,7 @@ def build(name):
         for side in (-1,1):
             pivot=bpy.data.objects.new("entry_door_hinge",None);bpy.context.collection.objects.link(pivot)
             pivot.location=(side*2.85,0,0);pivot["interactive_door"]=True;pivot["hinge_pivot"]=True;pivot["dynamicCollision"]=True;pivot["door_sign"]=-side
-            # Door leaf open by default, folded outward into gate passage.
+            # Closed gate leaf, with independent hinge and collision metadata.
             for i in range(8):
                 o=cube("wood_gate_door_plank",(-side*(i+.5)*.35,0,1.65),(.35,.19,3.3),pivot)
                 o["damage_group"]="gate_leaf_"+str(side);o["dynamicCollision"]=True
