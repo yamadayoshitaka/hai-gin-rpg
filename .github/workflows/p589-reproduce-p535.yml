@@ -1,0 +1,80 @@
+name: P589 Reproduce P535 from originals
+on:
+  workflow_dispatch:
+  push:
+    branches: [p589-reproduce-p535-from-originals]
+    paths: ['.github/workflows/p589-reproduce-p535.yml']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CHARACTER: lucia
+      HEAD_GLB_NAME: P516_head_assy.glb
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '4'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate original inputs and restore exact native images
+        run: |
+          set -euo pipefail
+          python -m pip install 'numpy<2' Pillow==11.3.0 scipy==1.15.3 opencv-python-headless==4.11.0.86
+          mkdir -p work/p506 work/p527 work/p528
+          python -m py_compile tools/face-reconstruction/p{503_intake,506_measure,516_assy,518_hair_intake,527_carve,527_motion,528_face_motion,528_hair_assy,535_silver_hair}.py
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p506/intake
+          python tools/face-reconstruction/p506_measure.py
+          python tools/face-reconstruction/p518_hair_intake.py register --character "$CHARACTER" --out work/p527/intake --review-only
+          python tools/face-reconstruction/p503_intake.py --character "$CHARACTER" --out work/p528/face_input
+      - name: Install headless rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+          ldconfig -p | grep libEGL.so.1
+      - uses: ./.github/actions/setup-blender
+      - name: Verify scientific runtime
+        run: |
+          python -m pip install --no-deps --target work/blender-extra opencv-python-headless==4.11.0.86
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.path.abspath('work/blender-extra'));sys.path.insert(0,os.environ['BLENDER_DEPS']);import cv2,numpy,scipy,PIL"
+      - name: P516 new head and independent facial parts
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p516_assy.py
+          test -s work/p516/P516_head_assy.glb
+          mkdir -p work/p527-head work/p528-head
+          cp work/p516/P516_head_assy.glb work/p527-head/
+          cp work/p516/P516_head_assy.glb work/p528-head/
+          sha256sum work/p516/P516_head_assy.glb
+      - name: P527 new hair carving and separate rigged regions
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.path.abspath('work/blender-extra'));sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p527_carve.py
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p527_motion.py
+          test -s work/p527/P527_hair_motion.glb
+          mkdir -p work/p528-hair
+          cp work/p527/P527_hair_motion.glb work/p528-hair/
+      - name: P528 facial movements and hair assembly
+        run: |
+          set -euo pipefail
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.path.abspath('work/blender-extra'));sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_face_motion.py
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['BLENDER_DEPS'])" --python tools/face-reconstruction/p528_hair_assy.py
+          test -s work/p528/lucia_P528_head_hair_motion.glb
+      - name: P535 silver hair correction and GLB delivery
+        run: |
+          set -euo pipefail
+          python tools/face-reconstruction/p535_silver_hair.py work/p528/lucia_P528_head_hair_motion.glb work/p589
+          mv work/p589/lucia_P535_silver_hair.glb work/p589/lucia_P589.glb
+          test -s work/p589/lucia_P589.glb
+          sha256sum work/p589/lucia_P589.glb
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 2 --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.import_scene.gltf(filepath='work/p589/lucia_P589.glb'); meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']; assert len(meshes)>=20; print('P589 reimport',len(meshes),[a.name for a in bpy.data.actions])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lucia-P589-glb
+          path: work/p589/lucia_P589.glb
+          if-no-files-found: error
+          compression-level: 0
