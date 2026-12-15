@@ -98,28 +98,79 @@ def boundary(a):
     side=1 if math.sin(a)>=0 else -1
     deg=abs(math.degrees(math.atan2(math.sin(a),math.cos(a))))
     return float(curves[side](deg))
-def ray(a,e):
+def radial_ray(a,e):
     d=np.array([math.sin(a)*math.sin(e),-math.cos(a)*math.sin(e),math.cos(e)])
     hit,n,_,_=skull.ray_cast(Vector(center+d*2*H),Vector(-d),4*H)
-    if hit is None:raise RuntimeError("scalp ray missing")
+    if hit is None:return None
+    n=np.array(n,float)
+    if np.dot(n,d)<0:n=-n
+    return np.array(hit,float),n
+def section_ray(a,z):
+    d=np.array([math.sin(a),-math.cos(a),0.])
+    origin=np.array([cx,cy,z])+d*2*H
+    hit,n,_,_=skull.ray_cast(Vector(origin),Vector(-d),4*H)
+    if hit is None:return None
     n=np.array(n,float)
     if np.dot(n,d)<0:n=-n
     return np.array(hit,float),n
 A=160;R=48;angles=np.arange(A)*2*math.pi/A
 vertices=[];normals=[]
-p,n=ray(0,0);vertices.append(p);normals.append(n)
-boundary_actual=[]
+crown=radial_ray(0,0)
+if crown is None:
+    # Crown measured directly from the skin rather than a ray through a hole.
+    near=P[P[:,2]>=hi[2]-.003*H];q=near.mean(0)
+    crown=(q,np.array([0.,0.,1.]))
+p,n=crown;vertices.append(p);normals.append(n)
+boundary_actual=[];edge_heights=[]
 for a in angles:
-    z=boundary(a)
-    d=np.array([math.sin(a),-math.cos(a),0.])
-    origin=np.array([cx,cy,z])+d*2*H
-    hit,_,_,_=skull.ray_cast(Vector(origin),Vector(-d),4*H)
-    if hit is None:raise RuntimeError("missing scalp edge at "+str(a))
-    q=np.array(hit)-center
+    z=boundary(a);h=section_ray(a,z)
+    if h is None:
+        for dz in (.002,-.002,.005,-.005,.01,-.01,.02,-.02):
+            h=section_ray(a,z+dz*H)
+            if h is not None:break
+    if h is None:raise RuntimeError("missing scalp edge at "+str(a))
+    q=h[0]-center
     boundary_actual.append(math.atan2(np.linalg.norm(q[:2]),q[2]))
+    edge_heights.append(h[0][2])
+grid=np.full((R,A,3),np.nan);ngrid=grid.copy()
+radial_miss=0;section_recovered=0
 for j in range(1,R+1):
-    for a,e in zip(angles,boundary_actual):
-        p,n=ray(a,e*j/R);vertices.append(p);normals.append(n)
+    for i,(a,e) in enumerate(zip(angles,boundary_actual)):
+        h=radial_ray(a,e*j/R)
+        if h is None:
+            radial_miss+=1
+            # Switch to a horizontal section at the expected crown-to-edge
+            # height. It samples the actual skin, not an invented sphere.
+            z=hi[2]-(hi[2]-edge_heights[i])*(1-math.cos(math.pi*.5*j/R))
+            for dz in (0,-.002,.002,-.006,.006,-.012,.012):
+                h=section_ray(a,z+dz*H)
+                if h is not None:
+                    section_recovered+=1;break
+        if h is not None:grid[j-1,i],ngrid[j-1,i]=h
+missing=~np.isfinite(grid[:,:,0]);holes=int(missing.sum())
+print("P606_SCALP_RAYS",{"radial_miss":radial_miss,"section_recovered":section_recovered,"remaining":holes,"samples":R*A},flush=True)
+if holes:
+    # Fill bounded local holes using nearby measured grid samples with
+    # periodic azimuth, then project back to the closest skin triangle.
+    from scipy.spatial import cKDTree
+    good=np.argwhere(~missing)
+    assert holes < R*A*.12 and len(good)>0,"too many missing scalp measurements"
+    tiled=np.concatenate([good+[0,-A],good,good+[0,A]],axis=0)
+    lookup=np.tile(np.arange(len(good)),3)
+    tree2=cKDTree(tiled)
+    for j,i in np.argwhere(missing):
+        dist,ix=tree2.query([j,i],k=8)
+        assert dist[0]<=4,"nonlocal scalp gap"
+        ij=good[lookup[ix]];w=1/np.maximum(dist,.1)**2;w/=w.sum()
+        q=(grid[ij[:,0],ij[:,1]]*w[:,None]).sum(0)
+        n=(ngrid[ij[:,0],ij[:,1]]*w[:,None]).sum(0)
+        hit,hn,_,dd=skull.find_nearest(Vector(q),.045*H)
+        if hit is not None:q=np.array(hit,float);n=np.array(hn,float)
+        n/=max(np.linalg.norm(n),1e-9)
+        if np.dot(n,q-center)<0:n=-n
+        grid[j,i]=q;ngrid[j,i]=n
+assert np.isfinite(grid).all() and np.isfinite(ngrid).all()
+vertices.extend(grid.reshape(-1,3));normals.extend(ngrid.reshape(-1,3))
 v=np.asarray(vertices,np.float32);n=np.asarray(normals,np.float32)
 f=[]
 for i in range(A):f.append((0,1+i,1+(i+1)%A))
@@ -198,6 +249,6 @@ write_glb(out/"lucia_straight_100000.glb",gltfcoords(points).reshape(-1,3),idx,1
 pick=np.sort(rng.choice(N,12000,replace=False))
 i=np.arange(len(pick)*K,dtype=np.uint32).reshape(len(pick),K)
 write_glb(out/"lucia_straight_preview.glb",gltfcoords(points[pick]).reshape(-1,3),np.stack((i[:,:-1],i[:,1:]),axis=-1),1,[.65,.68,.74,1])
-report={"revision":"P602","character":"lucia","strand_count":N,"points_per_strand":K,"line_segments":N*(K-1),"preview_strands":len(pick),"scalp_vertices":len(v),"scalp_triangles":len(f),"root_embedding_H":.0015,"uncut_growth_drop_H":1.45,"hair_color":"neutral silver preview","head_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"ear_bounds":ear_bounds,"base_hairline":"ear front/back angular bounds, tapered sideburns, smooth ear notch and nape","collision_method":"sampled radial head envelope; not continuous collision proof","base_and_hair_coordinate_system":"same glTF X,Y,Z as exported skinhead; no per-part normalization","seconds":round(time.monotonic()-t0,2),"review_only":True,"releaseApproved":False}
+report={"revision":"P602","character":"lucia","strand_count":N,"points_per_strand":K,"line_segments":N*(K-1),"preview_strands":len(pick),"scalp_vertices":len(v),"scalp_triangles":len(f),"root_embedding_H":.0015,"uncut_growth_drop_H":1.45,"hair_color":"neutral silver preview","head_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"ear_bounds":ear_bounds,"base_hairline":"ear front/back angular bounds, tapered sideburns, smooth ear notch and nape","scalp_sampling":{"radial_miss":radial_miss,"section_recovered":section_recovered,"local_interpolated":holes},"collision_method":"sampled radial head envelope; not continuous collision proof","base_and_hair_coordinate_system":"same glTF X,Y,Z as exported skinhead; no per-part normalization","seconds":round(time.monotonic()-t0,2),"review_only":True,"releaseApproved":False}
 (out/"manifest.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
 print("P599_COMPLETE",json.dumps(report),flush=True)
