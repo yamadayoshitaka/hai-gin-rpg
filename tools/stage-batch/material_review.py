@@ -184,6 +184,16 @@ with glb.open("rb") as f:
     length,kind=struct.unpack("<I4s",f.read(8))
     if kind!=b"JSON": raise RuntimeError("GLB JSON chunk missing")
     doc=json.loads(f.read(length))
+# Verify mandatory roof slabs and shield bodies survive the final material GLB export.
+required_path=out.parent/"castle-required-assets.json"
+if required_path.exists():
+    required=json.loads(required_path.read_text())
+    exported_names={n.get("name") for n in doc.get("nodes",[]) if "mesh" in n}
+    missing=sorted(set(required["required_meshes"])-exported_names)
+    tagged=[n for n in doc.get("nodes",[]) if "mesh" in n and n.get("extras",{}).get("castle_required_asset")]
+    result={"required":len(required["required_meshes"]),"exported":len(required["required_meshes"])-len(missing),"missing":missing,"tagged":len(tagged),"pass":not missing and len(tagged)==len(required["required_meshes"])}
+    (out.parent/"castle-export-asset-audit.json").write_text(json.dumps(result,indent=2))
+    if not result["pass"]:raise RuntimeError("Required castle meshes missing from material GLB: "+str(missing))
 for entry in audit:
     exported=next((m for m in doc.get("materials",[]) if m.get("name")==entry["material"]),None)
     if exported is None: raise RuntimeError("Missing exported material: "+entry["material"])
