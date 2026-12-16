@@ -1,5 +1,10 @@
 name: Tree same-source LOD build
 on:
+  workflow_call:
+    inputs:
+      snapshot_run:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       snapshot_run:
