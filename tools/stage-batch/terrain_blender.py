@@ -136,6 +136,7 @@ elif kind=="tile":
             edge=min(xx,yy,w-xx,d-yy)
             if edge<.12:return "leaf"
             if pattern=="garden" and key=="leaf" and abs(xx-w/2)>.75 and math.sin(xx*3)*math.cos(yy*3)>.55:return "soil"
+        if pattern=="mud" and min(xx,yy,w-xx,d-yy)<.18:return "leaf"
         if key=="leaf" and pattern in ("river","riverbank") and height(xx,yy)<.08:return "sand"
         return key
     # One indexed continuous mesh, no duplicate vertices at cell boundaries.
