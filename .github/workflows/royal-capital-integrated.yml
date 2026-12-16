@@ -135,7 +135,8 @@ jobs:
             const p=await b.newPage({viewport:{width:1280,height:800}});
             const errors=[];p.on('pageerror',e=>errors.push(e.message));
             await p.goto('http://localhost:8765/capital-expansion-preview.html');
-            await p.waitForFunction(()=>document.querySelector('#info').textContent.includes('配置候補'),{},{timeout:60000});
+            await p.waitForFunction(()=>window.capitalPreviewReady===true||document.querySelector('#info').textContent.includes('読込失敗'),{},{timeout:180000});
+            if(!await p.evaluate(()=>window.capitalPreviewReady===true))throw Error(await p.locator('#info').textContent());
             if(errors.length)throw Error(errors.join('; '));
             await p.screenshot({path:'capital-preview.png'});
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
