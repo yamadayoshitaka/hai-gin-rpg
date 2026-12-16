@@ -66,3 +66,18 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  }
  root.userData.towerPlan=plan;return root;
 }
+
+export function renderTwinTower(THREE,{plan=createTowerPlan(),...options}={}){
+ const root=new THREE.Group();root.name='twin_tower_complex';
+ const a=plan.levels.find(l=>l.bridge)?.bridge;
+ if(!a)throw Error('Twin tower requires a bridge');
+ const levels=plan.levels.filter(l=>l.bridge).map(l=>l.level);
+ const secondary=createTowerPlan({floors:plan.floors,radius:plan.radius,rise:plan.rise,bridgeFloors:levels,bridgeAngle:a.angle+Math.PI,lift:Boolean(plan.lift)});
+ for(const l of secondary.levels)l.bridge=null;
+ const main=renderTower(THREE,{...options,plan});
+ const other=renderTower(THREE,{...options,plan:secondary});
+ const distance=plan.radius+secondary.radius+a.length;
+ other.position.set(distance*Math.cos(a.angle),0,distance*Math.sin(a.angle));
+ root.add(main,other);root.userData.towerComplex={distance,bridgeFloors:levels};
+ return root;
+}
