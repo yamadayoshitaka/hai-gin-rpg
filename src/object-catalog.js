@@ -5,6 +5,7 @@ import {BATTLE_BRIDGE_WIDTH_CELLS,BATTLE_BRIDGE_HALF_WIDTH_CELLS} from './battle
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {createCatalogBuildingStructure,renderCatalogBuildingStructure,renderSpiralStairBOM} from './building-structure.js?v=7.9.8';
+import {createSpiralStairPlan} from './spiral-staircase.js';
 import {roofAccessPlan} from './building-floor-navigation.js?v=7.7.3';
 
 
@@ -148,6 +149,7 @@ export const OBJECT_CATALOG=Object.freeze({
  treasure_chest_001:{id:'treasure_chest_001',name:'宝箱（開閉式）',category:'宝箱・アイテム',kind:'furniture',widthCells:1,depthCells:1,passable:false,openable:true,lootTable:'room_default'},
  cottage_stairs_001:{id:'cottage_stairs_001',name:'木製階段',category:'室内家具',kind:'furniture',widthCells:2,depthCells:4,passable:false},
  spiral_stairs_2f_001:{id:'spiral_stairs_2f_001',name:'螺旋階段（2階建て用）',category:'建築部品',kind:'building_component',widthCells:4,depthCells:4,passable:false,floors:2},
+ spiral_stairs_tower_001:{id:'spiral_stairs_tower_001',name:'塔の螺旋階段（階高4.8m）',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,floors:2,towerStair:true},
  spiral_stairs_castle_3f_001:{id:'spiral_stairs_castle_3f_001',name:'城の螺旋階段（3階建て用）',category:'建築部品',kind:'building_component',widthCells:12,depthCells:12,passable:false,floors:3},
  entry_door_lv1_001:{id:'entry_door_lv1_001',name:'入口扉（鍵Lv.1）',category:'建築部品',kind:'building_component',widthCells:2,depthCells:1,passable:false,lockLevel:1},
  entry_door_lv2_001:{id:'entry_door_lv2_001',name:'入口扉（鍵Lv.2）',category:'建築部品',kind:'building_component',widthCells:2,depthCells:1,passable:false,lockLevel:2},
@@ -209,7 +211,7 @@ export function createObjectById(id,{cellSize=2.2}={}){
   if(definition.floors){
    // The standalone catalogue item uses the same BOM as the actual building.
    const source=OBJECT_CATALOG[definition.floors===3?'castle_001':'town_house_001'];
-   const structure=createCatalogBuildingStructure(source,{cellSize});
+   const structure=definition.towerStair?{cellSize:1,floors:[{index:1},{index:2}],stair:createSpiralStairPlan({innerRadius:0.8,outerRadius:3.2,steps:30,rise:4.8,turns:.9},{floors:2})}:createCatalogBuildingStructure(source,{cellSize});
    const stairs=renderSpiralStairBOM(THREE,root,structure,{mergeGeometries});
    stairs.position.set(-structure.stair.stair.x,0,-structure.stair.stair.z);
    root.userData.stairBOM=structure.stair;
