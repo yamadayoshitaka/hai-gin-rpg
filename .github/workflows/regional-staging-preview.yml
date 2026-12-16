@@ -1,4 +1,4 @@
-name: Regional staging preview from completed run
+name: Regional and mapchip main Pages publication
 on:
   workflow_dispatch:
 permissions:
@@ -45,18 +45,14 @@ jobs:
           gh run download 49720013380 -n eryndor-all-regional-models -D regional-build
       - name: Install mapchip generation dependencies
         run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
-      - name: Build isolated staging subtree
+      - name: Merge regional and mapchip assets into current Pages snapshot
         run: |
           set -euo pipefail
-          mkdir -p /tmp/staging
-          cp -a pages-dist/. /tmp/staging/
-          rm -rf /tmp/staging/staging
-          python tools/stage-batch/register_regional_master.py /tmp/staging --layout regional-build/sites.json --generated regional-build/models --revision run-49720013380
-          python tools/stage-batch/publish_shared_mapchips.py /tmp/staging --specs assets/stage-source
-          python tools/stage-batch/publish_object_master.py /tmp/staging
-          test -s /tmp/staging/silver-reign-field.html
-          rm -rf pages-dist/staging
-          mv /tmp/staging pages-dist/staging
+          python tools/stage-batch/register_regional_master.py pages-dist --layout regional-build/sites.json --generated regional-build/models --revision run-49720013380
+          python tools/stage-batch/publish_shared_mapchips.py pages-dist --specs assets/stage-source
+          python tools/stage-batch/publish_object_master.py pages-dist
+          test -s pages-dist/silver-reign-field.html
+          test -s pages-dist/stage-output/object-master.json
           du -sh pages-dist
       - uses: actions/upload-pages-artifact@v3
         with:
