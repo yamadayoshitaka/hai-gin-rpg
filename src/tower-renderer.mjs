@@ -25,5 +25,18 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  const g=new THREE.BoxGeometry(2.2,.22,2.4);g.rotateY(Math.PI/2-angle);g.translate(3.1*Math.cos(angle),l.y-.11,3.1*Math.sin(angle));attach(root,[g],'tower_landing_'+l.level);
  }
  }
+ const wood=new THREE.MeshStandardMaterial({color:0x684a32,roughness:.86}),iron=new THREE.MeshStandardMaterial({color:0x45413d,metalness:.6,roughness:.5});
+ for(const l of plan.levels)for(const o of l.openings){
+ const frame=new THREE.Group();frame.name='tower_portal_'+l.level+'_'+o.kind;frame.position.set(plan.radius*Math.cos(o.angle),l.y,plan.radius*Math.sin(o.angle));frame.rotation.y=Math.PI/2-o.angle;root.add(frame);
+ const box=(w,h,d,x,y,z,material)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;frame.add(m);return m};
+ for(const side of [-1,1])box(.22,o.height,.85,side*(o.width/2+.11),o.height/2,0,mat);
+ box(o.width+.44,.25,.85,0,o.height+.125,0,mat);
+ if(o.kind==='door'){
+ const pivot=new THREE.Group();pivot.name='tower_door_hinge';pivot.position.x=-o.width/2;frame.add(pivot);
+ const leaf=new THREE.Mesh(new THREE.BoxGeometry(o.width-.08,o.height-.08,.16),wood);leaf.position.set((o.width-.08)/2,(o.height-.08)/2,0);pivot.add(leaf);
+ for(const y of [.65,2.1]){const bar=new THREE.Mesh(new THREE.BoxGeometry(o.width-.16,.09,.2),iron);bar.position.set(o.width/2,y,0);pivot.add(bar)}
+ pivot.userData.door={open:false,angle:Math.PI/2};
+ }
+ }
  root.userData.towerPlan=plan;return root;
 }
