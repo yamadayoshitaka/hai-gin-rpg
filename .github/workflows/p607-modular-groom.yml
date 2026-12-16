@@ -1,0 +1,31 @@
+name: P607 Modular Groom
+on:
+  workflow_dispatch:
+  push:
+    branches: [p585-independent-hair-strands]
+    paths:
+      - '.github/workflows/p607-modular-groom.yml'
+      - 'tools/modular-groom/**'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate module syntax and texture generation
+        run: |
+          for f in tools/modular-groom/*.mjs; do node --check "$f"; done
+          node --input-type=module <<'JS'
+          import {buildHairTextures} from './tools/modular-groom/p607-texture.mjs';
+          import {characterProfile} from './tools/modular-groom/p607-character.mjs';
+          import {auditGroom} from './tools/modular-groom/p607-audit.mjs';
+          const t=buildHairTextures(512,2048);
+          for(const k of ['albedo','normal','roughness']) if(t[k].length!==512*2048*4) throw Error(k);
+          for(const c of ['lucia','altea']) console.log(JSON.stringify(characterProfile(c)));
+          if(auditGroom({},null).pass) throw Error('Missing meshes accepted');
+          console.log('Module smoke tests passed');
+          JS
