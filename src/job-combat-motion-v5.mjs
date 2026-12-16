@@ -5,7 +5,19 @@ const P=(hip,chest,shift,drop,lean,hand,off,blade=[0,1,.15],grip=.9)=>({hip,ches
 const G=P(-9,-7,[0,-.01],.025,7,[-.13,.73,.19],[.13,.76,.15]);
 const S=P(-13,-8,[0,-.015],.018,4,[-.14,.66,.20],[.14,.59,.12],[.32,.78,.43],.94);
 const C=P(0,0,[0,-.025],.06,12,[-.10,.87,.13],[.10,.87,.13],[0,1,0],.8);
-const A=(label,prep,hit,{duration=1.45,kind='attack',sword=false,chant='',reading='',hold=false}={})=>({label,kind,duration,sword,chant,reading,keys:[{t:0,...(sword?S:G)},{t:.23,...prep},{t:.54,...hit},{t:.76,...(hold?hit:sword?S:G)},{t:1,...(sword?(label==='剣の構え'||label==='勝利の構え'?hit:S):G)}]});
+// Preserve the authored impact at .54 and add distinct anticipation,
+// acceleration and follow-through poses for non-held attacks.
+function attackPhases(label,prep,hit,{sword,hold,kind}){
+ const start=sword?S:G,end=sword&&(label==='剣の構え'||label==='勝利の構え')?hit:start;
+ const blend=(a,b,t)=>Object.fromEntries(Object.keys(a).map(k=>[k,Array.isArray(a[k])?a[k].map((v,i)=>mix(v,b[k][i],t)):mix(a[k],b[k],t)]));
+ if(hold||kind!=='attack')return [{t:0,...start},{t:.23,...prep},{t:.54,...hit},{t:.76,...(hold?hit:start)},{t:1,...end}];
+ const wind=blend(start,prep,.38),drive=blend(prep,hit,.32),follow=blend(hit,end,.20);
+ // Torso initiates the transition before the distal hand catches up.
+ drive.hip=mix(prep.hip,hit.hip,.58);drive.chest=mix(prep.chest,hit.chest,.44);
+ drive.shift=prep.shift.map((v,i)=>mix(v,hit.shift[i],.55));
+ return [{t:0,...start},{t:.10,...wind},{t:.23,...prep},{t:.39,...drive},{t:.54,...hit},{t:.64,...follow},{t:.76,...end},{t:1,...end}];
+}
+const A=(label,prep,hit,{duration=1.45,kind='attack',sword=false,chant='',reading='',hold=false}={})=>({label,kind,duration,sword,chant,reading,keys:attackPhases(label,prep,hit,{sword,hold,kind})});
 const D=(label,prep,hit,opts={})=>A(label,prep,hit,{...opts,kind:'defense',hold:true,duration:1.7});
 const M=(label,prep,hit,chant,reading,kind='attack')=>({label,kind,duration:2.8,chant,reading,keys:[{t:0,...G},{t:.18,...prep},{t:.49,...prep},{t:.72,...hit},{t:.86,...hit},{t:1,...G}]});
 const gather=P(0,0,[0,-.01],.025,4,[-.095,.76,.20],[.095,.76,.20],[0,1,0],.14);
