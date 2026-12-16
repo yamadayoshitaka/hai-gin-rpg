@@ -46,6 +46,7 @@ def furnish(family,floor,unit,g,cube):
                     for dy in (-sy*.40,sy*.40):piece("wood_bed_leg",(cx+dx,cy+dy,.13),(.11,.11,.26))
                 piece("fabric_mattress",(cx,cy,.52),(1.0,sy,.18))
                 piece("wood_bed_headboard",(cx+.48,cy,.62),(.09,sy,.82))
+                piece("wood_bed_headboard_cap",(cx+.48,cy,1.04),(.13,sy+.04,.07),True)
                 piece("fabric_pillow",(cx+.32,cy,.66),(.28,sy*.72,.10))
                 piece("fabric_bed_cover",(cx-.14,cy,.625),(.62,sy*.94,.035))
                 piece("fabric_bed_cover_hem",(cx-.43,cy,.65),(.035,sy*.92,.018),True)
@@ -62,6 +63,7 @@ def furnish(family,floor,unit,g,cube):
                 if item=="table":
                     piece("paper_document",(cx+.16,cy,h+.071),(.24,.20,.014),True,True)
                     piece("wood_book_cover",(cx-.19,cy,h+.09),(.22,.16,.045),True,True)
+                    piece("paper_book_edge",(cx-.19,cy-.075,h+.09),(.19,.015,.028),True,True)
             elif item in ("shelf","rack"):
                 for dx in (-.40,.40):piece("wood_"+item+"_side",(cx+dx,cy,.9),(.08,sy,1.8))
                 piece("wood_"+item+"_back",(cx+.38,cy,.9),(.06,sy,1.8))
