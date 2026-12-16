@@ -6,6 +6,13 @@ import {fieldSurface,fieldTint} from './world-landscape-variants.mjs';
 const terrainIds=['grass','soil','straight','corner','cross','junction','slope','hill','river','riverbank','cliff','sea','shore','deepsea','mountain','valley'].map(n=>'tile-'+n);
 const propIds=['rock-review','bush-review'];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// Hysteresis keeps mapchip LOD stable near distance boundaries.
+export function selectMapChipLOD(distance,previous=0){
+ if(!Number.isFinite(distance)||distance<0)return 0;
+ if(previous===2)return distance>=135?2:distance>=40?1:0;
+ if(previous===1)return distance>=165?2:distance<40?0:1;
+ return distance>=165?2:distance>=55?1:0;
+}
 export function selectMapChip(layout,x,z){
  const d=coastDistance(layout,x,z),h=elevation(layout,x,z);
  if(d>=1)return d>1.2?'tile-deepsea':'tile-sea';
