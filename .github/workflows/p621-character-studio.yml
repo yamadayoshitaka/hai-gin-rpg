@@ -1,0 +1,214 @@
+name: P621 Character Assembly Studio
+run-name: P621 ${{ inputs.character || 'lucia' }} · character assembly
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p621-character-studio.yml']
+  workflow_dispatch:
+    inputs:
+      character:
+        description: Character ID from the 42-person catalog
+        required: true
+        default: lucia
+      resume_run:
+        description: Optional completed checkpoint Run ID with identical request
+        required: false
+        default: ''
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: p621-manufacture
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHARACTER: ${{ inputs.character || 'lucia' }}
+      RESUME: ${{ inputs.resume_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            character-studio-p621
+            hair-studio-p620
+            data/character-system/character-profile-master.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: .github/actions/setup-blender
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Resolve four-view registration and immutable head
+        run: |
+          set -euo pipefail
+          python -m pip install Pillow==11.3.0 numpy==1.26.4 scipy==1.15.3 scikit-image==0.25.2
+          mkdir -p /tmp/p621-src /tmp/p621-intake work/p621
+          kind=$(python -c 'import json,os;print(next(c for c in json.load(open("character-studio-p621/registry.json"))["characters"] if c["id"]==os.environ["CHARACTER"])["registration"]["type"])')
+          if [[ "$kind" == seed ]]; then
+            test "$CHARACTER" = lucia
+            if ! gh run download 49646102182 -R "$GITHUB_REPOSITORY" -n p612-character-studio -D /tmp/p621-src; then
+              python - <<'PY'
+          import urllib.request,json,pathlib
+          root=pathlib.Path('/tmp/p621-src/character-sources');root.mkdir(parents=True,exist_ok=True)
+          base='https://yamadayoshitaka.github.io/hai-gin-rpg/character-sources/'
+          def get(p):
+              q=root/p;assert q.resolve().is_relative_to(root.resolve());q.parent.mkdir(parents=True,exist_ok=True)
+              urllib.request.urlretrieve(base+p,q)
+          get('manifest-p608.json')
+          m=json.loads((root/'manifest-p608.json').read_text())['characters']['lucia']['hair']['views']
+          for v in m.values():get(v['url']);get(v['mask'])
+          for f in ('lucia_skinhead.glb','lucia_hair_base.glb'):get('lucia/model/'+f)
+          PY
+            fi
+          fi
+          python character-studio-p621/prepare.py /tmp/p621-intake /tmp/p621-src/character-sources "$CHARACTER"
+          cp /tmp/p621-intake/request.json /tmp/p621-intake/*-reference.png work/p621/
+          python -m py_compile character-studio-p621/*.py
+          python - <<'PY'
+          from pathlib import Path
+          Path('/tmp/p621-ui.mjs').write_text(Path('character-studio-p621/index.html').read_text().split('<script type="module">')[-1].split('</script>')[0])
+          PY
+          node --check /tmp/p621-ui.mjs
+      - name: Resume matching completed manufacture checkpoint only
+        if: env.RESUME != ''
+        run: |
+          set -euo pipefail
+          [[ "$RESUME" =~ ^[0-9]+$ ]]
+          gh run download "$RESUME" -R "$GITHUB_REPOSITORY" -n p621-manufactured -D /tmp/resume
+          cmp /tmp/resume/request.json /tmp/p621-intake/request.json
+          test "$(cat /tmp/resume/passed.ok)" = PASS
+          (cd /tmp/resume && sha256sum -c checkpoint.sha256)
+          cp -a /tmp/resume/. work/p621/
+      - uses: ./blender-support/.github/actions/setup-blender
+        if: env.RESUME == ''
+      - name: CPU visual hull, independent hair fitting and assembly candidate
+        if: env.RESUME == ''
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+          blender_run() {
+            xvfb-run -a env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr 'import os,sys;sys.path.insert(0,os.environ["BLENDER_DEPS"])' --python "$@"
+          }
+          python character-studio-p621/hull.py /tmp/p621-intake work/p621
+          kind=$(python -c 'import json;print(json.load(open("/tmp/p621-intake/request.json"))["type"])')
+          if [[ "$kind" == seed ]]; then
+            mkdir -p /tmp/p621-hair
+            if blender_run hair-studio-p620/engine.py -- /tmp/p621-intake /tmp/p621-hair; then
+              cp -a /tmp/p621-hair/. work/p621/
+            else
+              echo "::warning::P620 new independent hair fit rejected; fallback to verified historical head/hair for preview only"
+              echo rejected > work/p621/hair-fit.status
+            fi
+          fi
+          blender_run character-studio-p621/build.py -- /tmp/p621-intake work/p621
+      - name: Japanese speech and prompt manifest
+        if: env.RESUME == ''
+        run: |
+          set -euo pipefail
+          if python -c 'import json,sys;sys.exit(not bool(json.load(open("/tmp/p621-intake/request.json"))["dialogue"].strip()))'; then
+            sudo apt-get install -y --no-install-recommends open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001 || echo "::warning::Japanese TTS voice unavailable"
+          fi
+          python character-studio-p621/speech.py /tmp/p621-intake work/p621
+      - name: Validate GLB, provenance, candidate status and create checkpoint
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,struct,pathlib
+          p=pathlib.Path('work/p621');r=json.loads((p/'request.json').read_text());a=json.loads((p/'character-audit.json').read_text())
+          assert len(r['source_audit'])==4 and all((p/(v+'-reference.png')).stat().st_size>0 for v in r['source_audit'])
+          with (p/'candidate.glb').open('rb') as f:
+              magic,version,length=struct.unpack('<4sII',f.read(12));assert magic==b'glTF' and version==2 and length==(p/'candidate.glb').stat().st_size
+              n,kind=struct.unpack('<I4s',f.read(8));assert kind==b'JSON';g=json.loads(f.read(n));assert g.get('meshes')
+          assert a['triangles']>0 and a['game_release_approved'] is False
+          (p/'passed.ok').write_text('PASS')
+          print('Verified preview candidate only',a)
+          PY
+          (cd work/p621 && find . -type f ! -name checkpoint.sha256 -print0 | sort -z | xargs -0 sha256sum > checkpoint.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p621-manufactured
+          path: work/p621
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: character-studio-p621
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: p621-manufactured
+          path: /tmp/p621
+      - name: Restore latest deployed Pages and verify P618/P619/P620
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          if [[ ! -s pages-dist/hair-studio/studio/index.html ]]; then
+            gh run download 49800474843 -R "$GITHUB_REPOSITORY" -n github-pages-p620-1 -D /tmp/p620-pages
+            mkdir /tmp/p620-base
+            tar -xf /tmp/p620-pages/artifact.tar -C /tmp/p620-base
+            cp -an /tmp/p620-base/hair-studio/. pages-dist/hair-studio/
+          fi
+          for f in index.html body-action-studio.html hair-studio/studio/index.html hair-studio/parts/altea/altea-skinhead.glb hair-studio/parts/altea-p619/altea-hair.glb; do test -s "pages-dist/$f"; done
+      - name: Publish isolated candidate and verify all existing model and action files unchanged
+        run: |
+          set -euo pipefail
+          find pages-dist -type f \( -name '*.glb' -o -name '*.gltf' -o -name '*action*' \) -print0 | sort -z | xargs -0 -r sha256sum > /tmp/p621-existing.sha
+          python character-studio-p621/publish.py pages-dist /tmp/p621 "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          sha256sum -c --quiet /tmp/p621-existing.sha
+          test -s pages-dist/character-studio/p621/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p621-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p621-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length") == 1 ]]; then sleep 30; exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p621-${{ github.run_attempt }}

@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "characters": [
+    {
+      "id": "commander-male",
+      "name": "男性主人公・軍師",
+      "role": "軍師",
+      "sex": "male",
+      "masterId": "commander-male",
+      "registration": null
+    },
+    {
+      "id": "commander-female",
+      "name": "女性主人公・軍師",
+      "role": "軍師",
+      "sex": "female",
+      "masterId": "commander-female",
+      "registration": null
+    },
+    {
+      "id": "lucia",
+      "name": "リュシア",
+      "role": "摂政",
+      "sex": "female",
+      "masterId": "lucia",
+      "registration": {
+        "version": "p612-lucia",
+        "type": "seed",
+        "active": true,
+        "dialogue": "",
+        "prompt": ""
+      }
+    },
+    {
+      "id": "garan",
+      "name": "ガラン",
+      "role": "老騎士",
+      "sex": "male",
+      "masterId": "garan",
+      "registration": null
+    },
+    {
+      "id": "iris",
+      "name": "イリス",
+      "role": "治癒師",
+      "sex": "female",
+      "masterId": "iris",
+      "registration": null
+    },
+    {
+      "id": "shion",
+      "name": "シオン",
+      "role": "忍び頭",
+      "sex": null,
+      "masterId": "shion",
+      "registration": null
+    },
+    {
+      "id": "kai",
+      "name": "カイ",
+      "role": "盗賊・斥候",
+      "sex": null,
+      "masterId": "kai",
+      "registration": null
+    },
+    {
+      "id": "leon",
+      "name": "レオン",
+      "role": "傭兵隊長",
+      "sex": null,
+      "masterId": "leon",
+      "registration": null
+    },
+    {
+      "id": "fio",
+      "name": "フィオ",
+      "role": "工兵長",
+      "sex": null,
+      "masterId": "fio",
+      "registration": null
+    },
+    {
+      "id": "edo",
+      "name": "エド",
+      "role": "元騎士・記録官",
+      "sex": null,
+      "masterId": "edo",
+      "registration": null
+    },
+    {
+      "id": "mina",
+      "name": "ミナ",
+      "role": "避難民の少女",
+      "sex": "female",
+      "masterId": "mina",
+      "registration": null
+    },
+    {
+      "id": "noel",
+      "name": "ノエル",
+      "role": "森守・使節",
+      "sex": null,
+      "masterId": "noel",
+      "registration": null
+    },
+    {
+      "id": "raizen",
+      "name": "ライゼン",
+      "role": "国境将軍",
+      "sex": null,
+      "masterId": "raizen",
+      "registration": null
+    },
+    {
+      "id": "vald",
+      "name": "ヴァルド",
+      "role": "皇帝",
+      "sex": "male",
+      "masterId": "vald",
+      "registration": null
+    },
+    {
+      "id": "selika",
+      "name": "セリカ",
+      "role": "皇女",
+      "sex": "female",
+      "masterId": "selika",
+      "registration": null
+    },
+    {
+      "id": "zahar",
+      "name": "ザハル",
+      "role": "宰相",
+      "sex": null,
+      "masterId": "zahar",
+      "registration": null
+    },
+    {
+      "id": "grad",
+      "name": "グラド",
+      "role": "重装将軍",
+      "sex": null,
+      "masterId": "grad",
+      "registration": null
+    },
+    {
+      "id": "altea",
+      "name": "アルテア",
+      "role": "女王",
+      "sex": "female",
+      "masterId": "altea",
+      "registration": null
+    },
+    {
+      "id": "orphe",
+      "name": "オルフェ",
+      "role": "艦隊司令",
+      "sex": null,
+      "masterId": "orphe",
+      "registration": null
+    },
+    {
+      "id": "meve",
+      "name": "メーヴ",
+      "role": "密偵長",
+      "sex": null,
+      "masterId": "meve",
+      "registration": null
+    },
+    {
+      "id": "elne",
+      "name": "エルネ",
+      "role": "最後の鐘守",
+      "sex": "female",
+      "masterId": "elne",
+      "registration": null
+    },
+    {
+      "id": "vess",
+      "name": "ヴェス",
+      "role": "記録院長",
+      "sex": null,
+      "masterId": "vess",
+      "registration": null
+    },
+    {
+      "id": "mob_female_01",
+      "name": "女性・町民",
+      "role": "町民",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_02",
+      "name": "女性・若い兵士",
+      "role": "若い兵士",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_03",
+      "name": "女性・商人",
+      "role": "商人",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_04",
+      "name": "女性・職人",
+      "role": "職人",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_05",
+      "name": "女性・農民",
+      "role": "農民",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_06",
+      "name": "女性・宿屋女将",
+      "role": "宿屋女将",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_07",
+      "name": "女性・旅人",
+      "role": "旅人",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_08",
+      "name": "女性・学者",
+      "role": "学者",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_09",
+      "name": "女性・年配の町民",
+      "role": "年配の町民",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_female_10",
+      "name": "女性・傭兵",
+      "role": "傭兵",
+      "sex": "female",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_01",
+      "name": "男性・町民",
+      "role": "町民",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_02",
+      "name": "男性・若い兵士",
+      "role": "若い兵士",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_03",
+      "name": "男性・商人",
+      "role": "商人",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_04",
+      "name": "男性・職人",
+      "role": "職人",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_05",
+      "name": "男性・農民",
+      "role": "農民",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_06",
+      "name": "男性・宿屋主人",
+      "role": "宿屋主人",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_07",
+      "name": "男性・旅人",
+      "role": "旅人",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_08",
+      "name": "男性・学者",
+      "role": "学者",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_09",
+      "name": "男性・長老",
+      "role": "長老",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    },
+    {
+      "id": "mob_male_10",
+      "name": "男性・傭兵",
+      "role": "傭兵",
+      "sex": "male",
+      "masterId": null,
+      "registration": null
+    }
+  ],
+  "unmatchedMasterIds": [
+    "royal-king",
+    "castle-sentinel",
+    "castle-guide",
+    "chapel-priest",
+    "innkeeper",
+    "weaponsmith",
+    "armorer",
+    "item-merchant",
+    "town-maiden",
+    "town-craftsman",
+    "elder",
+    "child",
+    "traveler",
+    "novice-adventurer",
+    "wealthy-citizen",
+    "town-matron",
+    "town-elder-woman",
+    "town-farmer",
+    "town-craftswoman",
+    "town-innkeeper",
+    "town-elder-man",
+    "town-merchant",
+    "town-librarian"
+  ]
+}
