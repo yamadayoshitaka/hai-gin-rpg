@@ -38,5 +38,12 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  pivot.userData.door={open:false,angle:Math.PI/2};
  }
  }
+ if(plan.lift){
+ const l=plan.lift,platform=new THREE.Group();platform.name='tower_lift_platform';platform.position.set(l.x,0,l.z);root.add(platform);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(l.width,.24,l.depth),wood);deck.position.y=-.12;platform.add(deck);
+ for(const x of [-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.1,1,l.depth),iron);rail.position.set(x*(l.width/2-.05),.5,0);platform.add(rail)}
+ const rope=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,plan.roof.y,8),new THREE.MeshStandardMaterial({color:0x9b815a,roughness:1}));rope.position.set(l.x,plan.roof.y/2,l.z);rope.name='tower_lift_rope';root.add(rope);
+ platform.userData.lift={stops:l.stops,currentFloor:1,shaft:l.shaft};
+ }
  root.userData.towerPlan=plan;return root;
 }
