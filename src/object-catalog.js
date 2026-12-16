@@ -150,6 +150,7 @@ export const OBJECT_CATALOG=Object.freeze({
  cottage_stairs_001:{id:'cottage_stairs_001',name:'木製階段',category:'室内家具',kind:'furniture',widthCells:2,depthCells:4,passable:false},
  spiral_stairs_2f_001:{id:'spiral_stairs_2f_001',name:'螺旋階段（2階建て用）',category:'建築部品',kind:'building_component',widthCells:4,depthCells:4,passable:false,floors:2},
  tower_skybridge_roofed_001:{id:'tower_skybridge_roofed_001',name:'塔の屋根付き石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true,roofed:true},
+ tower_round_shell_001:{id:'tower_round_shell_001',name:'円筒形石造塔（1階分）',category:'建築部品',kind:'building_component',widthCells:14,depthCells:14,passable:false,towerShell:true},
  tower_skybridge_001:{id:'tower_skybridge_001',name:'塔の石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true},
  spiral_stairs_tower_001:{id:'spiral_stairs_tower_001',name:'塔の螺旋階段（階高4.8m）',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,floors:2,towerStair:true},
  spiral_stairs_castle_3f_001:{id:'spiral_stairs_castle_3f_001',name:'城の螺旋階段（3階建て用）',category:'建築部品',kind:'building_component',widthCells:12,depthCells:12,passable:false,floors:3},
@@ -210,7 +211,21 @@ export function createObjectById(id,{cellSize=2.2}={}){
 
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
-  if(definition.skybridge){
+  if(definition.towerShell){
+   const surface=typeof document!=='undefined'?cottageSurface('stone'):null;
+   const stone=new THREE.MeshStandardMaterial({color:surface?0xffffff:0x89857c,roughness:.92,map:surface?.map??null,normalMap:surface?.normal??null,roughnessMap:surface?.roughness??null});
+   const parts=[],radius=6.6,count=48;
+   for(let i=0;i<count;i++){
+    const a=i*Math.PI*2/count;
+    const door=Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)))<.23;
+    const window=i%12===0;
+    const add=(bottom,top)=>{const g=new THREE.BoxGeometry(2*radius*Math.tan(Math.PI/count)+.025,top-bottom,.65);g.rotateY(Math.PI/2-a);g.translate(radius*Math.cos(a),(top+bottom)/2,radius*Math.sin(a));parts.push(g)};
+    if(door)add(2.8,4.8);else if(window){add(0,1.5);add(3.2,4.8)}else add(0,4.8);
+   }
+   const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());
+   const mesh=new THREE.Mesh(geometry,stone);mesh.name='tower_round_wall';mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);
+   root.userData.towerShell={radius,height:4.8,segments:count,doorAngle:Math.PI/2};
+  }else if(definition.skybridge){
    const surface=typeof document!=='undefined'?cottageSurface('stone'):null;
    const stone=new THREE.MeshStandardMaterial({color:surface?0xffffff:0x89857c,roughness:.92,map:surface?.map??null,normalMap:surface?.normal??null,roughnessMap:surface?.roughness??null});
    const parts=[];
