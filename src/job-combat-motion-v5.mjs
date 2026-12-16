@@ -91,4 +91,15 @@ function motionChannel(keys,i,f,get){
  const f2=f*f,f3=f2*f;
  return clamp((2*f3-3*f2+1)*x+(f3-2*f2+f)*h*tangent(i)+(-2*f3+3*f2)*y+(f3-f2)*h*tangent(i+1),Math.min(x,y),Math.max(x,y));
 }
-export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman'}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys[0],b=c.keys.at(-1),segment=0;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(c.keys,segment,f,q=>q[k]);for(const k of ['shift','hand','off','blade'])p[k]=a[k].map((x,i)=>motionChannel(c.keys,segment,f,q=>q[k][i]));const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
+// Interpolate weapon orientation on the unit sphere rather than shrinking
+// the blade direction during wide swings. Preserve authored endpoints.
+function bladeDirection(a,b,t){
+ const norm=v=>{const n=Math.hypot(...v);return n>1e-8?v.map(x=>x/n):[0,1,0]};
+ const x=norm(a),y=norm(b),dot=clamp(x.reduce((s,v,i)=>s+v*y[i],0),-1,1);
+ if(dot>.9995)return norm(x.map((v,i)=>mix(v,y[i],t)));
+ let axis=y.map((v,i)=>v-dot*x[i]);
+ if(Math.hypot(...axis)<1e-7){const basis=Math.abs(x[0])<.8?[1,0,0]:[0,1,0];const proj=x.reduce((s,v,i)=>s+v*basis[i],0);axis=basis.map((v,i)=>v-proj*x[i]);}
+ axis=norm(axis);const angle=Math.acos(dot)*t;
+ return norm(x.map((v,i)=>v*Math.cos(angle)+axis[i]*Math.sin(angle)));
+}
+export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman'}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys[0],b=c.keys.at(-1),segment=0;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(c.keys,segment,f,q=>q[k]);for(const k of ['shift','hand','off','blade'])p[k]=a[k].map((x,i)=>motionChannel(c.keys,segment,f,q=>q[k][i]));if(c.sword)p.blade=bladeDirection(a.blade,b.blade,s);const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
