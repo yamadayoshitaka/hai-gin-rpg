@@ -88,7 +88,7 @@ def candidate(src,dst,allow_new_maps=True):
         base=pbr.get("baseColorTexture")
         if base and (base.get("texCoord",0)!=0 or base.get("extensions")):continue
         if not all(uv_for(p) for p in uses[i]):skips.append({"material":i,"reason":"UV unsupported"});continue
-        family="metal" if pbr.get("metallicFactor",0)>.4 or re.search("steel|metal|silver|gold|iron",name) else "wood" if re.search("wood|bark",name) else "fabric" if re.search("cloth|fabric|linen|robe",name) else "leather" if "leather" in name else "stone"
+        family="metal" if pbr.get("metallicFactor",0)>.4 or re.search("steel|metal|silver|gold|iron",name) else "wood" if re.search("wood|bark",name) else "fabric" if re.search("cloth|fabric|linen|robe",name) else "leather" if "leather" in name else "foliage" if re.search("leaf|foliage|grass|plant",name) else "ceramic" if re.search("ceramic|pottery|porcelain|tile",name) else "soil" if re.search("soil|dirt|mud|sand",name) else "stone"
         key=(family,base["index"] if base else -1)
         if key not in cache:
             rng=np.random.default_rng(1301+sum(map(ord,family)));n=256;y,x=np.mgrid[:n,:n]/n
@@ -96,6 +96,10 @@ def candidate(src,dst,allow_new_maps=True):
             if family=="metal":h+=.02*np.sin(x*math.tau*37+y*.3)
             elif family=="wood":h+=.05*np.sin(x*math.tau*12+.8*np.sin(y*math.tau*3))
             elif family=="fabric":h+=.025*np.sin(x*math.tau*48)*np.sin(y*math.tau*48)
+            elif family=="leather":h+=.012*np.sin(x*math.tau*31)*np.sin(y*math.tau*29)
+            elif family=="foliage":h+=.014*np.sin((x+abs(y-.5))*math.tau*18)
+            elif family=="ceramic":h+=.004*np.sin(x*math.tau*9+y*math.tau*7)
+            elif family=="soil":h+=.025*rng.normal(0,1,(n,n))
             else:h+=.018*np.sin(x*math.tau*19+y*math.tau*13)
             if base:
                 try:
@@ -104,7 +108,8 @@ def candidate(src,dst,allow_new_maps=True):
                 except Exception:pass
             dx=(np.roll(h,-1,1)-np.roll(h,1,1));dy=(np.roll(h,-1,0)-np.roll(h,1,0))
             normal=np.stack((-dx,dy,np.ones_like(h)),axis=-1);normal/=np.linalg.norm(normal,axis=-1,keepdims=True)
-            orm=np.ones((n,n,3),dtype=np.uint8)*255;orm[:,:,1]=np.uint8(np.clip(.94+h,.75,1)*255)
+            orm=np.ones((n,n,3),dtype=np.uint8)*255;roughness={"metal":.38,"wood":.76,"fabric":.91,"leather":.68,"foliage":.83,"ceramic":.42,"soil":.94,"stone":.85}[family]
+            orm[:,:,1]=np.uint8(np.clip(roughness+h,.2,1)*255)
             cache[key]=(add(np.uint8((normal*.5+.5)*255),family+"_normal_candidate"),add(orm,family+"_rough_candidate"))
         normal,rough=cache[key];added=[]
         if "normalTexture" not in m:m["normalTexture"]={"index":normal,"scale":.3};added.append("normal")
