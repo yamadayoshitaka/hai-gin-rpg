@@ -1,6 +1,6 @@
 import {createTowerPlan} from './tower-structure.mjs';
 import {renderSpiralStairBOM} from './building-structure.js';
-export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,stairMaterial}={}){
+export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,stairMaterial,createObject}={}){
  const root=new THREE.Group();root.name='circular_tower';
  const mat=stone??new THREE.MeshStandardMaterial({color:0x89857c,roughness:.9});
  const attach=(parent,geos,name)=>{
@@ -44,6 +44,19 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  for(const x of [-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.1,1,l.depth),iron);rail.position.set(x*(l.width/2-.05),.5,0);platform.add(rail)}
  const rope=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,plan.roof.y,8),new THREE.MeshStandardMaterial({color:0x9b815a,roughness:1}));rope.position.set(l.x,plan.roof.y/2,l.z);rope.name='tower_lift_rope';root.add(rope);
  platform.userData.lift={stops:l.stops,currentFloor:1,shaft:l.shaft};
+ }
+ if(createObject){
+ const place=(id,x,y,z,angle=0)=>{const m=createObject(id,{cellSize:1});m.position.set(x,y,z);m.rotation.y=angle;root.add(m);return m};
+ if(plan.lift){
+ const l=plan.lift;
+ const platform=place(l.platformId,l.x,0,l.z);
+ platform.name='tower_lift_platform';platform.userData.stops=l.stops;
+ place(l.winchId,l.x,l.winchY,l.z);
+ }
+ for(const l of plan.levels)if(l.bridge){
+ const b=l.bridge,a=b.angle,r=plan.radius+b.length/2;
+ place(b.catalogId,r*Math.cos(a),b.y,r*Math.sin(a),Math.PI/2-a);
+ }
  }
  root.userData.towerPlan=plan;return root;
 }
