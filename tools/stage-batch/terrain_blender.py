@@ -121,12 +121,15 @@ elif kind=="tile":
     for y in range(d):
         for x in range(w):
             if surface_key(x,y)!="leaf":continue
-            for j in range(int(s.get("grass_density",96))):
+            # Spatially coherent meadow patches, bounded by the original density budget.
+            density=max(0,min(256,int(s.get("grass_density",96))))
+            patch=.55+.45*(.5+.5*math.sin(x*1.71+y*.83)*math.cos(y*1.37-x*.42))
+            for j in range(round(density*patch)):
                 xx=(x+rng.uniform(.06,.94))*u;yy=(y+rng.uniform(.06,.94))*u
-                zz=height(xx/u,yy/u);hh=rng.uniform(.08,.42)
+                zz=height(xx/u,yy/u);hh=rng.uniform(.08,.42)*(.65+.35*patch)
                 if pattern in ("river","riverbank") and zz<.02:continue
                 for blade in range(3):
-                    a=blade*2.094+j*.31;dx=.018*math.cos(a);dy=.018*math.sin(a);i=len(gv)
+                    a=blade*2.094+j*.31;width=rng.uniform(.012,.024);dx=width*math.cos(a);dy=width*math.sin(a);i=len(gv)
                     gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
                     gf.append((i,i+1,i+2));tips.append((i+2,hh))
     if gv:
