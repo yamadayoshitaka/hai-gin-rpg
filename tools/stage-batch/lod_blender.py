@@ -15,12 +15,19 @@ for level,ratio in ((1,.55),(2,.25)):
         if o.get("architecture_shell") or o.get("map_tile") or o.get("damageable"):continue
         if any(k in o.name.lower() for k in ("stair","floor","wall","collision","rail","door","terrain_merged")):continue
         if o.data.users>1:o.data=o.data.copy()
+        original=o.data.copy()
         bpy.context.view_layer.objects.active=o
         m=o.modifiers.new("Distant LOD","DECIMATE");m.ratio=ratio
         m.use_collapse_triangulate=True
         bpy.ops.object.modifier_apply(modifier=m.name)
         o.data.calc_loop_triangles()
-        rows.append({"level":level,"mesh":o.name,"before":before,"after":len(o.data.loop_triangles)})
+        after=len(o.data.loop_triangles)
+        if after>=before or after==0:
+            discarded=o.data;o.data=original
+            if discarded.users==0:bpy.data.meshes.remove(discarded)
+            after=before
+        elif original.users==0:bpy.data.meshes.remove(original)
+        rows.append({"level":level,"mesh":o.name,"before":before,"after":after})
     bpy.ops.export_scene.gltf(filepath=str((out/f"lod-{level}.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=85)
     (out/"lod-audit.json").write_text(json.dumps(rows,indent=2))
     totals={str(k):{"before":sum(r["before"] for r in rows if r["level"]==k),"after":sum(r["after"] for r in rows if r["level"]==k)} for k in (1,2)}
