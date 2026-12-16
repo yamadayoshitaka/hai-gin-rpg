@@ -3,6 +3,7 @@ import * as T from 'three';import {OrbitControls} from 'three/addons/controls/Or
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {PIXEL8A,indexPlacements,planVisuals,pressureSample} from './src/world-asset-budget.mjs';
 import {createVisualStream} from './src/world-asset-stream.mjs';
+import {loadImpostor,makeImpostor,updateImpostor,disposeImpostor} from './src/world-impostor.mjs';
 const info=document.querySelector('#info');
 try{
 const [terrain,plots,roads]=await Promise.all(['terrain','plots','roads'].map(async n=>{const r=await fetch('./capital-output/'+n+'.json');if(!r.ok)throw Error(n+' '+r.status);return r.json()}));
@@ -31,23 +32,19 @@ if(optimized){
  const cells=indexPlacements(placements),assets=optimized.assets;
  for(const a of Object.values(assets))for(const v of a.variants)v.url=new URL(v.url,manifestURL).href;
  function disposeTemplate(node){const gs=new Set(),ms=new Set(),ts=new Set();node.traverse(o=>{if(o.geometry)gs.add(o.geometry);for(const m of [].concat(o.material||[])){if(!m)continue;ms.add(m);for(const t of Object.values(m))if(t?.isTexture)ts.add(t)}});for(const t of ts)t.dispose();for(const m of ms)m.dispose();for(const g of gs)g.dispose()}
- const sprites=new Set(),texLoader=new T.TextureLoader();
+ const sprites=new Set();
  const stream=createVisualStream({load:async d=>{
   if(d.kind==='impostor'){
-   const meta=await fetch(d.url).then(r=>{if(!r.ok)throw Error('impostor manifest');return r.json()});
-   const textures=[];try{for(const f of meta.frames){const t=await texLoader.loadAsync(new URL(f.file,d.url).href);t.colorSpace=T.SRGBColorSpace;textures.push(t)}}catch(e){textures.forEach(t=>t.dispose());throw e}
-   return {meta,textures};
+   return loadImpostor(T,d.url);
   }
   const g=await loader.loadAsync(d.url);T.Cache.remove(d.url);return g.scene
  },instantiate:(src,p)=>{
   if(!src.textures)return place(src,p.x,p.y,p.z,p.rotation);
-  const s=new T.Sprite(new T.SpriteMaterial({map:src.textures[0],transparent:true,alphaTest:.12,depthWrite:true}));
-  s.scale.set(src.meta.ortho_size,src.meta.ortho_size,1);s.position.set(p.x,p.y+(src.meta.bounds.max[2]-src.meta.bounds.min[2])/2,p.z);
-  s.userData.views=src.textures;s.userData.yaw=p.rotation||0;sprites.add(s);scene.add(s);return s
- },remove:o=>{scene.remove(o);if(sprites.delete(o))o.material.dispose()},dispose:src=>src.textures?src.textures.forEach(t=>t.dispose()):disposeTemplate(src),onError:e=>console.warn('Visual streaming fallback',e)});
+  const s=makeImpostor(T,src,p);sprites.add(s);scene.add(s);return s
+ },remove:o=>{scene.remove(o);if(sprites.delete(o))o.material.dispose()},dispose:src=>src.textures?disposeImpostor(src):disposeTemplate(src),onError:e=>console.warn('Visual streaming fallback',e)});
  let previous=new Map(),pressure={avg:16.67,level:0,high:0,low:0},last=performance.now(),planAt=-Infinity,pos=camera.position.clone(),stats={};
- window.capitalOptimization=()=>({...stream.stats(),...stats,pressure:pressure.level});
- updateOptimization=()=>{const now=performance.now();pressure=pressureSample(pressure,now-last);last=now;for(const s of sprites){const a=Math.atan2(-(camera.position.z-s.position.z),camera.position.x-s.position.x)+s.userData.yaw;const i=((Math.round(a*4/Math.PI)%8)+8)%8;s.material.map=s.userData.views[i]}if(now-planAt<250)return;planAt=now;
+ window.capitalOptimization=()=>({...stream.stats(),...stats,pressure:pressure.level,renderTriangles:renderer.info.render.triangles,renderCalls:renderer.info.render.calls,baselineTriangles:2000000,reductionPercent:100*(1-renderer.info.render.triangles/2000000)});
+ updateOptimization=()=>{const now=performance.now();pressure=pressureSample(pressure,now-last);last=now;for(const s of sprites)updateImpostor(s,camera);if(now-planAt<250)return;planAt=now;
  const velocity={x:(camera.position.x-pos.x)*4,z:(camera.position.z-pos.z)*4};pos.copy(camera.position);
  const plan=planVisuals(cells,assets,camera.position,{previous,pressure:pressure.level,velocity,range:1200,profile:PIXEL8A});previous=plan.wanted;
  const {wanted,...rest}=plan;stats=rest;stream.update(wanted);
