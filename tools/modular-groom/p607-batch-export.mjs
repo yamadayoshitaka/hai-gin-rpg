@@ -19,7 +19,8 @@ try{
  await page.route('**/export.html',r=>r.fulfill({contentType:'text/html',body:'<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>'}));
  await page.goto('http://127.0.0.1:'+server.address().port+'/export.html');
  for(const c of ['lucia','altea']){
- const bytes=await page.evaluate(async c=>{
+ const downloadPromise=page.waitForEvent('download',{timeout:180000});
+ await page.evaluate(async c=>{
  const THREE=await import('three');
  const {GLTFExporter}=await import('/node_modules/three/examples/jsm/exporters/GLTFExporter.js');
  const {parseGroom}=await import('/tools/modular-groom/p607-groom.mjs');
@@ -29,8 +30,11 @@ try{
  const b=await fetch('/output/'+c+'-groom.bin').then(r=>r.arrayBuffer());
  const {groups,base}=assembleCharacterHair(c,parseGroom(meta,b));
  const glb=await exportModularHair(THREE,GLTFExporter,groups,base);
- return Array.from(new Uint8Array(glb));
+ const url=URL.createObjectURL(new Blob([glb],{type:'model/gltf-binary'}));
+ const a=document.createElement('a');a.href=url;a.download=c+'-P607.glb';document.body.appendChild(a);a.click();
  },c);
- await fs.writeFile('output/'+c+'-P607.glb',Buffer.from(bytes));
+ const download=await downloadPromise;
+ await download.saveAs('output/'+c+'-P607.glb');
+ const stat=await fs.stat('output/'+c+'-P607.glb');console.log(c,stat.size,'GLB bytes');
  }
 }finally{await browser?.close();server.close()}
