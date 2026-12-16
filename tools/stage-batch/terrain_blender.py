@@ -185,6 +185,32 @@ elif kind=="tile":
             for loop in obj.data.loops:
                 v=obj.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,v.y/2)
             obj["visual_only"]=True;obj["lod_detail"]=True
+    # Exposed rock strata and roadside edging, batched as visual-only geometry.
+    if pattern in ("mountain","hill","cliff","straight","corner","cross","junction"):
+        vs=[];fs=[]
+        nx_detail=min(128,max(4,w*8));ny_detail=min(128,max(4,d*8))
+        for j in range(ny_detail):
+            for i in range(nx_detail):
+                x=(i+.5)*w/nx_detail;y=(j+.5)*d/ny_detail
+                dx=w/nx_detail*.38;dy=d/ny_detail*.32
+                if pattern in ("mountain","hill","cliff"):
+                    slope=abs(height(x+dx,y)-height(x-dx,y))+abs(height(x,y+dy)-height(x,y-dy))
+                    if slope<.09 or (i+2*j)%5:continue
+                    lift=.025
+                else:
+                    if fine_surface(x,y)!="soil" or surface_key(int(x),int(y))!="gravel":continue
+                    lift=.035
+                if len(fs)>=1800:break
+                corners=[(x-dx,y-dy),(x+dx,y-dy),(x+dx,y+dy),(x-dx,y+dy)]
+                if any(not (0<xx<w and 0<yy<d) for xx,yy in corners):continue
+                n=len(vs);vs.extend((xx*u,yy*u,height(xx,yy)+lift) for xx,yy in corners);fs.append((n,n+1,n+2,n+3))
+        if fs:
+            obj=mesh("terrain_detail_strata_or_edging",vs,fs)
+            mat=bpy.data.materials.new("terrain_exposed_stone");attach(mat,"cliff" if pattern in ("mountain","hill","cliff") else "gravel");obj.data.materials.append(mat)
+            uv=obj.data.uv_layers.new(name="DetailUV").data
+            for loop in obj.data.loops:
+                v=obj.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,(v.y+v.z)/2)
+            obj["visual_only"]=True;obj["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
