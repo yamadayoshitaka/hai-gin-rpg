@@ -6,18 +6,40 @@ from PIL import Image
 P={"fire":(255,99,20),"ice":(130,220,255),"lightning":(173,181,255),"water":(40,145,255),"earth":(188,126,69),"wind":(178,244,214),"light":(255,237,156),"dark":(127,66,209),"heal":(98,255,161),"slash":(217,237,255),"impact":(255,190,91),"smoke":(104,110,117),"barrier":(108,194,255),"poison":(153,212,62),"summon":(189,128,255),"dust":(182,156,115),"sleep":(133,160,239),"buff":(255,211,82),"debuff":(199,78,132)}
 def frame(kind,t,n):
     y,x=np.mgrid[:n,:n]/(n-1)*2-1;y=-y;r=np.hypot(x,y);a=np.arctan2(y,x);fade=math.sin(math.pi*t)**.65
-    if kind in ("slash","wind"):
+    if kind=="slash":
+        arc=np.maximum(0,np.cos(a-2.5*t))**3
+        radius=.38+.36*t
+        alpha=np.exp(-((r-radius)/.026)**2)*arc
+        alpha+=.45*np.exp(-((r-radius+.065)/.065)**2)*arc
+        alpha+=.25*np.exp(-((r-radius-.09)/.025)**2)*np.maximum(0,np.cos(a*13-t*9))**16
+    elif kind=="wind":
         alpha=np.exp(-((r-(.40+.30*t))/.055)**2)*np.maximum(0,np.cos(a-2.5*t))**2
     elif kind=="lightning":
         center=.16*np.sin(y*19+t*12)+.07*np.cos(y*39-t*7)
         alpha=np.exp(-((x-center)/.033)**2)*np.exp(-(y/.8)**6)
         alpha+=.25*np.exp(-((x-center)/.10)**2)
-    elif kind in ("fire","smoke","dust","poison"):
+        for j in (-1,1):
+            branch=center+j*.48*np.maximum(0,j*y+.25)
+            alpha+=.48*np.exp(-((x-branch)/.019)**2)*np.exp(-((y-j*.36)/.32)**4)
+    elif kind=="fire":
+        alpha=np.zeros_like(r)
+        for j in range(7):
+            dx=(j-3)*.105+.045*np.sin(y*13+t*17+j)
+            height=.22+.45*t+.10*math.sin(j*2.4+t*7)
+            alpha+=.65*np.exp(-((x-dx)/(.09+.04*t))**2-((y-height+.28)/(.25+.15*t))**2)
+        alpha*=np.clip((1+y)*1.4,0,1)
+    elif kind in ("smoke","dust","poison"):
         radius=.20+.49*t;rr=np.hypot(x*(1.1 if kind=="fire" else 1),y-(.22*t if kind=="fire" else 0))
         alpha=np.exp(-(rr/radius)**2*3)*(0.65+.35*np.sin(a*6+r*24-t*13)**2)
         if kind=="fire":alpha*=np.clip((1+y)*.9,0,1)
     elif kind=="ice":
-        alpha=np.exp(-((r-.5*t)/.12)**2)*np.abs(np.cos(a*3))**12
+        alpha=np.exp(-((r-.5*t)/.085)**2)*np.abs(np.cos(a*3))**12
+        for j in range(6):
+            angle=j*math.pi/3
+            along=x*math.cos(angle)+y*math.sin(angle)
+            across=-x*math.sin(angle)+y*math.cos(angle)
+            alpha+=.65*np.exp(-(across/.018)**2)*np.clip(along*20,0,1)*np.clip((.18+.58*t-along)*18,0,1)
+            alpha+=.3*np.exp(-((np.abs(across)-.45*np.maximum(0,along-.22))/.02)**2)*np.exp(-((along-.4*t)/.12)**2)
     elif kind=="water":
         wave=.22+.48*t+.035*np.sin(a*7-t*12)
         alpha=np.exp(-((r-wave)/.045)**2)+.45*np.exp(-((r-wave+.12)/.065)**2)
