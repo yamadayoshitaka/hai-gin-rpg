@@ -20,3 +20,19 @@ export function expandCapitalPlan(core,terrain,plots,roads){
  for(let z=core.bounds[3]+6;z<depth-5;z+=12)roadPieces.push({x:0,z,length:12.1,width:8,yaw:0});
  return {...core,bounds,coreBounds:[...core.bounds],objects:[...core.objects,tower,...extra],expandedRoads:roadPieces,expandedTown:true,areaRatio:width*depth/(coreW*coreD),expandedPlots:extra.length};
 }
+
+// Castle local Y=0 is absolute elevation 40m. The old inner town and all
+// castle floors remain unchanged; only outer streets descend to the datum.
+export const CAPITAL_CASTLE_ELEVATION=40;
+export function capitalGroundY(x,z,core,pads=[]){
+ const d=Math.hypot(Math.max(core[0]-x,0,x-core[1]),Math.max(core[2]-z,0,z-core[3]));
+ const u=Math.min(1,d/275);
+ const natural=-.16-CAPITAL_CASTLE_ELEVATION*u*u*(3-2*u);
+ let chosen=null,weight=0;
+ for(const p of pads){
+  const b=p.bounds,dist=Math.hypot(Math.max(b[0]-x,0,x-b[1]),Math.max(b[2]-z,0,z-b[3]));
+  const a=Math.max(0,1-dist/8),k=a*a*(3-2*a);
+  if(k>weight){chosen=p;weight=k;}
+ }
+ return chosen?natural+(chosen.y-natural)*weight:natural;
+}
