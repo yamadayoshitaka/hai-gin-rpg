@@ -160,11 +160,26 @@ elif kind=="tile":
     surface["material_regions"]=len(keys);surface["source_cells"]=w*d;surface["tile_width"]=w*u;surface["tile_depth"]=d*u
     if pattern in ("river","riverbank"):
         a=(w/2-.67)*u;b=(w/2+.67)*u
-        water=mesh("water_river",[(a,0,-.18),(b,0,-.18),(b,d*u,-.18),(a,d*u,-.18)],[(0,1,2,3)])
+        cols=8;rows=min(128,max(8,d*8))
+        vv=[(a+(b-a)*i/cols,d*u*j/rows,-.18) for j in range(rows+1) for i in range(cols+1)]
+        ff=[(j*(cols+1)+i,j*(cols+1)+i+1,(j+1)*(cols+1)+i+1,(j+1)*(cols+1)+i) for j in range(rows) for i in range(cols)]
+        water=mesh("water_river",vv,ff)
+        water.shape_key_add(name="Basis")
+        for phase in (0,1):
+            k=water.shape_key_add(name="river_wave_"+str(phase))
+            for idx,v in enumerate(vv):
+                i=idx%(cols+1);j=idx//(cols+1)
+                k.data[idx].co.z+=.018*math.sin(math.pi*i/cols)*math.sin(math.pi*j/rows)*math.sin(math.tau*j/rows*3+phase*math.pi/2)
+            for frame in (1,16,31,46,61):
+                k.value=.5+.5*math.cos(math.tau*(frame-1)/60-phase*math.pi/2)
+                k.keyframe_insert(data_path="value",frame=frame)
+        water["visual_only"]=True
         mat=bpy.data.materials.new("river_surface");attach(mat,"river");water.data.materials.append(mat)
         uv=water.data.uv_layers.new(name="WaterUV").data
-        for li in water.data.polygons[0].loop_indices:
-            v=water.data.vertices[water.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+        for p in water.data.polygons:
+            p.use_smooth=True
+            for li in p.loop_indices:
+                v=water.data.vertices[water.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
     if pattern=="rice_paddy" and w>2 and d>2:
         a=u;b=(w-1)*u;c=u;e=(d-1)*u
         water=mesh("water_paddy",[(a,c,-.015),(b,c,-.015),(b,e,-.015),(a,e,-.015)],[(0,1,2,3)])
