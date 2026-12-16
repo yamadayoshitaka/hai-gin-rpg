@@ -41,7 +41,7 @@ try{
   for(const [field,key,q] of [['fpsMedian','fps',.5],['fpsP10','fps',.1],['cpuP95','frameCpuMs',.95],['callsP95','drawCalls',.95],['trianglesP95','triangles',.95],['texturesP95','textures',.95],['geometriesP95','geometries',.95]])p[field]=quantile(rows.map(r=>r[key]),q);
   if(Object.values(p).some(v=>v===null))throw Error('Invalid metrics: '+name);
   p.reductionFromInitial2000000=Number((100*(1-p.trianglesP95/2000000)).toFixed(2));
-  report.profiles.push(p);progress('completed '+name);
+  p.categories=await bounded('category triangles '+name,60000,()=>page.evaluate(()=>window.worldCategoryAudit?.()??null));report.profiles.push(p);progress('completed '+name);
  }
  await sample('town-start',null);
  for(const [name,slot] of [['1F',2],['B1',1],['B2',0]])await sample(name,slot);
