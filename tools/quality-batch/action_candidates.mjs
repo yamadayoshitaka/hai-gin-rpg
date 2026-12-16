@@ -29,6 +29,11 @@ for(const [job,ids] of Object.entries(JOB_COMBAT))for(const id of ids){
  for(let i=0;i<=120;i++){
   const t=clip.duration*i/120,r=sampleCombat(id,t,{job,hand:'r'}),l=sampleCombat(id,t,{job,hand:'l'});audit.poses+=2;
   flatten(r);flatten(l);
+  if(clip.sword){
+   const q=sampleCombat(id,t,{job,hand:'r',weaponLength:.7,gripSpacing:.12,twoHanded:true});
+   const distance=(a,b)=>Math.hypot(...a.map((v,j)=>v-b[j]));
+   if(!q.weaponGrip||!q.weaponTip||!q.secondaryGrip||Math.abs(distance(q.weaponGrip,q.weaponTip)-.7)>1e-6||Math.abs(distance(q.weaponGrip,q.secondaryGrip)-.12)>1e-6)audit.failures.push({job,id,t,reason:'equipment grip geometry mismatch'});
+  }
   if(clip.sword)audit.maxBladeNormError=Math.max(audit.maxBladeNormError,Math.abs(Math.hypot(...r.blade)-1),Math.abs(Math.hypot(...l.blade)-1));
   for(const k of ['hand','off','blade','shift'])for(let j=0;j<r[k].length;j++)audit.maxMirrorError=Math.max(audit.maxMirrorError,Math.abs(r[k][j]-(j===0?-l[k][j]:l[k][j])));
  }
