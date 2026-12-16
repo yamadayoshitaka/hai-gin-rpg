@@ -32,7 +32,7 @@ hit_low:{duration:.78,loop:false,keys:[N(0),K(.10,[15,-5],[34,14],[13,24],[45,65
  hit_head:{duration:.88,loop:false,keys:[N(0),K(.075,[0,-14],[12,22],[13,24],[24,48],-13,-.015,10,0,.8),K(.22,[14,-10],[32,37],[23,51],[43,84],-9,-.045,16,0,.85),K(.42,[23,8],[44,31],[25,64],[50,98],9,-.065,10,0,.85),K(.70,[10,1],[24,17],[14,33],[33,54],5,-.025,3),N(1)]},
  hit_light:{duration:.64,loop:false,keys:[N(0),K(.12,[10,-16],[23,16],[13,28],[39,58],0,-.025,-13,0,.8),K(.34,[16,-12],[30,22],[18,24],[42,49],4,-.035,-8,0,.8),K(.69,[4,-8],[15,12],[10,14],[20,28],3,-.012,0),N(1)]},
 hit_heavy:{duration:.92,loop:false,keys:[N(0),K(.10,[9,-23],[22,26],[15,43],[42,82],2,-.035,-18,0,.9),K(.30,[27,-12],[56,39],[26,51],[52,97],30,-.13,-25,0,.85),K(.52,[24,7],[48,32],[23,40],[49,77],23,-.085,-12),K(.76,[12,0],[26,15],[13,25],[33,52],10,-.035,-5),N(1)]},
-hit_side:{duration:1.4,loop:false,keys:[N(0),K(.23,[19,-13],[36,18],[40,10],[58,32],9,-.04,32,0,.75),N(1)]},
+hit_side:{duration:1.4,loop:false,keys:[N(0),K(.08,[8,-9],[20,15],[22,8],[30,20],4,-.02,18),K(.23,[19,-13],[36,18],[40,10],[58,32],9,-.04,32,0,.75),K(.43,[28,5],[48,32],[32,20],[45,38],16,-.08,20),K(.70,[12,2],[25,16],[15,12],[25,22],7,-.025,8),N(1)]},
 hit_back:{duration:1.4,loop:false,keys:[N(0),K(.21,[24,7],[40,22],[35,40],[44,50],32,-.06,10),N(1)]},
 knockback:{duration:2,loop:false,keys:[N(0),symmetric(.23,18,30,48,70,5,.07),symmetric(.5,34,48,65,80,8,.16),symmetric(1,8,15,12,18,2,0)]},
 kneel:{duration:1.9,loop:false,keys:[N(0),K(.34,[40,5],[65,48],[18,18],[38,40],20,-.12,5,0,.8),K(.72,[82,10],[90,100],[32,22],[65,52],27,-.27,5,0,.85),K(1,[82,10],[90,100],[32,22],[65,52],27,-.27,5,0,.85)]},
@@ -60,7 +60,24 @@ const gait={
 };
 export function originalActionDuration(action){return (gait[action]||CLIPS[action])?.duration||null;}
 function interval(keys,t,get=x=>x.t){for(let i=1;i<keys.length;i++)if(t<=get(keys[i])){const a=keys[i-1],b=keys[i];return [a,b,smooth(clamp((t-get(a))/(get(b)-get(a)),0,1))]}return [keys.at(-1),keys.at(-1),0]}
-function gaitLeg(c,u){const [a,b,f]=interval(c.keys,u,x=>x[0]);return {h:mix(a[1],b[1],f),k:mix(a[2],b[2],f),a:mix(a[3],b[3],f),e:mix(a[4],b[4],f),ankle:mix(a[5],b[5],f),contact:u<(c===gait.walk?.56:.35)}}
+const gaitCache=new WeakMap();
+function gaitLeg(c,u){
+ let segments=gaitCache.get(c);
+ if(!segments){
+  const keys=c.keys,last=keys.length-1;
+  const slope=(j,k)=>{
+   const l=j===0||j===last?last-1:j-1,m=j===last?0:j,r=j===0||j===last?1:j+1;
+   const hl=keys[m][0]-keys[l][0]+(m===0?1:0),hr=keys[r][0]-keys[m][0];
+   const dl=(keys[m][k]-keys[l][k])/hl,dr=(keys[r][k]-keys[m][k])/hr;
+   return dl*dr<=0?0:3*(hl+hr)/((2*hr+hl)/dl+(hr+2*hl)/dr);
+  };
+  segments=keys.slice(0,-1).map((a,i)=>{const b=keys[i+1],h=b[0]-a[0];return {start:a[0],end:b[0],channels:[1,2,3,4,5].map(k=>[a[k],b[k],h*slope(i,k),h*slope(i+1,k)])}});
+  gaitCache.set(c,segments);
+ }
+ const s=segments.find(q=>u<=q.end)||segments.at(-1),f=clamp((u-s.start)/(s.end-s.start),0,1),f2=f*f,f3=f2*f;
+ const [h,k,a,e,ankle]=s.channels.map(([x,y,m,n])=>clamp((2*f3-3*f2+1)*x+(f3-2*f2+f)*m+(-2*f3+3*f2)*y+(f3-f2)*n,Math.min(x,y),Math.max(x,y)));
+ return {h,k,a,e,ankle,contact:u<(c===gait.walk?.56:.35)};
+}
 function sampleGait(action,time){const c=gait[action],u=((time/c.duration)%1+1)%1,l=gaitLeg(c,u),r=gaitLeg(c,(u+.5)%1),air=!l.contact&&!r.contact;const phase=u%.5;const float=action==='run'?(air?.035*Math.sin(Math.PI*clamp((phase-.35)/.15,0,1)):-.018*Math.sin(Math.PI*clamp(phase/.35,0,1))):-.009*Math.cos(4*Math.PI*u);return {h:[l.h,r.h],k:[l.k,r.k],a:[l.a,r.a],e:[l.e,r.e],ankle:[l.ankle,r.ankle],contact:[l.contact,r.contact],b:action==='run'?11:3,y:float,tw:Math.sin(u*2*Math.PI)*(action==='run'?9:5),w:0,g:action==='run'?.23:.08,u,attach:false,reach:0}}
 export function sampleOriginal(action,time,{age='twenties',build='normal',side='r'}={}){
  const [tempo,amp,stoop]=AGING[age]||AGING.twenties;const heavy=build==='fat'?.87:1;let p;
