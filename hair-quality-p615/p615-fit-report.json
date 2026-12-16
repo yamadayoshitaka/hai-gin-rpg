@@ -1,0 +1,600 @@
+{
+  "schema": "p615-quality-1",
+  "note": "Single-reference projection metrics only. Source-projected color is not independent material accuracy. Full 3D fidelity not measurable without independent calibrated views.",
+  "parts": {
+    "fringe": {
+      "source": {
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "e16412cdcebe1f7de71235247ac7aa826b939d6329198b3dbae6083958b73f07",
+        "analysis_size": [
+          768,
+          768
+        ]
+      },
+      "modes": {
+        "locks": {
+          "initial": {
+            "geometry2D": 0.8590103869040133,
+            "silhouette": 0.8502322419848193,
+            "boundary": 0.8502583516652171,
+            "width": 0.8549605315463683,
+            "flow": 0.882486960180348,
+            "projectedColor": 0.9972718841034082,
+            "projectedLuminance": 0.9655331541832515,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 2644,
+            "refPixels": 17607,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "fit": {
+            "geometry2D": 0.9271584449591624,
+            "silhouette": 0.9162046908315565,
+            "boundary": 0.9834638514627693,
+            "width": 0.951044776119403,
+            "flow": 0.885308327664302,
+            "projectedColor": 0.9993603228274477,
+            "projectedLuminance": 0.9930637677394091,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 1572,
+            "refPixels": 17607,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "final": {
+            "geometry2D": 0.9258390980371497,
+            "silhouette": 0.9162214376124176,
+            "boundary": 0.975472908567182,
+            "width": 0.9529887835745906,
+            "flow": 0.8852304949702307,
+            "projectedColor": 0.9995593151487865,
+            "projectedLuminance": 0.9954946484648689,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 6288,
+            "refPixels": 70507,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "params": {
+            "grid": 176,
+            "threshold": 15,
+            "depth": 0.17,
+            "arch": 0.13,
+            "width": 1.35,
+            "turns": 4.5,
+            "phase": 0,
+            "spread": 1,
+            "grain": 0.045,
+            "segments": 84,
+            "sides": 12,
+            "snap": 0.035,
+            "repair": 2,
+            "plait": 0
+          },
+          "trials": 42,
+          "mesh": {
+            "vertices": 13806,
+            "triangles": 27552,
+            "groups": 15,
+            "depth": 0.2375295702368021,
+            "mode": "locks"
+          },
+          "topology": {
+            "finite": true,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "closedByEdges": true,
+            "intersectionsVerified": false
+          }
+        },
+        "relief": {
+          "initial": {
+            "geometry2D": 0.9747672289205398,
+            "silhouette": 0.9596975929734838,
+            "boundary": 0.9993906154783668,
+            "width": 0.9802831142568251,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 1,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 725,
+            "refPixels": 17607,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "fit": {
+            "geometry2D": 0.9991490327338742,
+            "silhouette": 0.9988653769784989,
+            "boundary": 1,
+            "width": 0.9988653769784989,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 1,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 20,
+            "refPixels": 17607,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "final": {
+            "geometry2D": 0.9788332951419797,
+            "silhouette": 0.9651467432202682,
+            "boundary": 0.999444290080578,
+            "width": 0.9855954040468043,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999994903,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 2501,
+            "refPixels": 70507,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "params": {
+            "grid": 256,
+            "threshold": 15,
+            "depth": 0.17,
+            "arch": 0.13,
+            "width": 1,
+            "turns": 4.5,
+            "phase": 0,
+            "spread": 1,
+            "grain": 0.045,
+            "segments": 84,
+            "sides": 12,
+            "snap": 0.035,
+            "repair": 0,
+            "plait": 0
+          },
+          "trials": 12,
+          "mesh": {
+            "vertices": 37576,
+            "triangles": 75192,
+            "groups": 1,
+            "depth": 0.35862870141863823,
+            "mode": "relief"
+          },
+          "topology": {
+            "finite": true,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "closedByEdges": true,
+            "intersectionsVerified": false
+          }
+        }
+      },
+      "qualityScope": "visible reference direction only"
+    },
+    "braid": {
+      "source": {
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "4839348c3abcfd998901309f4cc8a0231573cdb33845268780fbf9c50f3891e5",
+        "analysis_size": [
+          768,
+          768
+        ]
+      },
+      "modes": {
+        "braid": {
+          "initial": {
+            "geometry2D": 0.811027373525627,
+            "silhouette": 0.8916004906707986,
+            "boundary": 0.7176280140839106,
+            "width": 0.9139665534361119,
+            "flow": 0.6950663657004343,
+            "projectedColor": 0.9984288168562139,
+            "projectedLuminance": 0.9874716992486435,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 1679,
+            "refPixels": 15165,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "fit": {
+            "geometry2D": 0.8594654650946971,
+            "silhouette": 0.9229690090549675,
+            "boundary": 0.8197245753215903,
+            "width": 0.944920993227991,
+            "flow": 0.7383791896967734,
+            "projectedColor": 0.9982603920846124,
+            "projectedLuminance": 0.9870557030658584,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 1208,
+            "refPixels": 15165,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "final": {
+            "geometry2D": 0.8540469900998571,
+            "silhouette": 0.9225802337260653,
+            "boundary": 0.7932241040958086,
+            "width": 0.9442787353078697,
+            "flow": 0.7389130619763546,
+            "projectedColor": 0.9984169920409106,
+            "projectedLuminance": 0.9879884403341233,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 4856,
+            "refPixels": 60626,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "params": {
+            "grid": 176,
+            "threshold": 15,
+            "depth": 0.17,
+            "arch": 0.13,
+            "width": 1.04,
+            "turns": 3.5,
+            "phase": 0,
+            "spread": 1.05,
+            "grain": 0.045,
+            "segments": 84,
+            "sides": 12,
+            "snap": 0.035,
+            "repair": 0,
+            "plait": 0
+          },
+          "trials": 48,
+          "mesh": {
+            "vertices": 3030,
+            "triangles": 6048,
+            "groups": 3,
+            "depth": 0.4328949898481369,
+            "mode": "braid"
+          },
+          "topology": {
+            "finite": true,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "closedByEdges": true,
+            "intersectionsVerified": false
+          }
+        },
+        "relief": {
+          "initial": {
+            "geometry2D": 0.9862377334156256,
+            "silhouette": 0.9800965805272774,
+            "boundary": 0.9985693848354792,
+            "width": 0.9861883877724684,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999998985,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 305,
+            "refPixels": 15165,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "fit": {
+            "geometry2D": 0.9992095382385877,
+            "silhouette": 0.9989460509847836,
+            "boundary": 1,
+            "width": 0.9989460509847836,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999998979,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 16,
+            "refPixels": 15165,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "final": {
+            "geometry2D": 0.9885553506408056,
+            "silhouette": 0.9823896494266018,
+            "boundary": 1,
+            "width": 0.9894421037100185,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999996677,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 1078,
+            "refPixels": 60626,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "params": {
+            "grid": 256,
+            "threshold": 15,
+            "depth": 0.17,
+            "arch": 0.13,
+            "width": 1,
+            "turns": 4.5,
+            "phase": 0,
+            "spread": 1,
+            "grain": 0.045,
+            "segments": 84,
+            "sides": 12,
+            "snap": 0.035,
+            "repair": 0,
+            "plait": 0
+          },
+          "trials": 12,
+          "mesh": {
+            "vertices": 31454,
+            "triangles": 62924,
+            "groups": 1,
+            "depth": 0.34131526947021484,
+            "mode": "relief"
+          },
+          "topology": {
+            "finite": true,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "closedByEdges": true,
+            "intersectionsVerified": false
+          }
+        }
+      },
+      "qualityScope": "visible reference direction only"
+    },
+    "bun": {
+      "source": {
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "ee43e88cfb2b6312258525d1ad2b1e38c404e882992b43207988528ccc494812",
+        "analysis_size": [
+          768,
+          768
+        ]
+      },
+      "modes": {
+        "locks": {
+          "initial": {
+            "geometry2D": 0.824955299840963,
+            "silhouette": 0.9381834925751122,
+            "boundary": 0.6220509402799108,
+            "width": 0.938239272455176,
+            "flow": 0.7381432955466383,
+            "projectedColor": 0.9989455471350094,
+            "projectedLuminance": 0.9925868810820653,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 2148,
+            "refPixels": 34747,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "fit": {
+            "geometry2D": 0.9093428978290108,
+            "silhouette": 0.9712991361602746,
+            "boundary": 0.9427168076603942,
+            "width": 0.9801582815149802,
+            "flow": 0.7410245584223003,
+            "projectedColor": 0.9995344801110765,
+            "projectedLuminance": 0.9971879221915716,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 1020,
+            "refPixels": 34747,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "final": {
+            "geometry2D": 0.9065994573367446,
+            "silhouette": 0.9710153080238797,
+            "boundary": 0.9293590847334509,
+            "width": 0.9805970676558912,
+            "flow": 0.740927828128475,
+            "projectedColor": 0.9994953124355859,
+            "projectedLuminance": 0.9969121864069398,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 4122,
+            "refPixels": 139068,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "params": {
+            "grid": 176,
+            "threshold": 15,
+            "depth": 0.17,
+            "arch": 0.13,
+            "width": 1.35,
+            "turns": 4.5,
+            "phase": 0,
+            "spread": 1,
+            "grain": 0.045,
+            "segments": 84,
+            "sides": 12,
+            "snap": 0.015,
+            "repair": 2,
+            "plait": 0
+          },
+          "trials": 42,
+          "mesh": {
+            "vertices": 16498,
+            "triangles": 32928,
+            "groups": 17,
+            "depth": 0.43603442050516605,
+            "mode": "locks"
+          },
+          "topology": {
+            "finite": true,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "closedByEdges": true,
+            "intersectionsVerified": false
+          }
+        },
+        "relief": {
+          "initial": {
+            "geometry2D": 0.9911321123394076,
+            "silhouette": 0.987266238401142,
+            "boundary": 0.9988640104304498,
+            "width": 0.9911319621248963,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999998229,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 446,
+            "refPixels": 34747,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "fit": {
+            "geometry2D": 0.9994176683729223,
+            "silhouette": 0.999223557830563,
+            "boundary": 1,
+            "width": 0.999223557830563,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999998127,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 27,
+            "refPixels": 34747,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "final": {
+            "geometry2D": 0.9932128808125151,
+            "silhouette": 0.9900983015439209,
+            "boundary": 0.9989764585465711,
+            "width": 0.9936784616156475,
+            "flow": null,
+            "projectedColor": 1,
+            "projectedLuminance": 0.9999999999986419,
+            "textureIndependent": null,
+            "unseen3D": null,
+            "assemblyFit": null,
+            "overall": null,
+            "over": 1384,
+            "refPixels": 139068,
+            "coverage": {
+              "observedViews": 1,
+              "requiredViews": 4
+            }
+          },
+          "params": {
+            "grid": 256,
+            "threshold": 15,
+            "depth": 0.17,
+            "arch": 0.13,
+            "width": 1,
+            "turns": 4.5,
+            "phase": 0,
+            "spread": 1,
+            "grain": 0.045,
+            "segments": 84,
+            "sides": 12,
+            "snap": 0.035,
+            "repair": 0,
+            "plait": 0
+          },
+          "trials": 12,
+          "mesh": {
+            "vertices": 70760,
+            "triangles": 141576,
+            "groups": 1,
+            "depth": 0.3427224773913622,
+            "mode": "relief"
+          },
+          "topology": {
+            "finite": true,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "closedByEdges": true,
+            "intersectionsVerified": false
+          }
+        }
+      },
+      "qualityScope": "visible reference direction only"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+// glTF 2.0 binary export, separately grouped genuine triangle primitives.
+// Front image projection is optional; rear/hidden texture is not verified.
+function align(x){return (x+3)&~3}
+export function makeGLB(mesh,name,color,textureBytes=null){
+ let offset=0;const chunks=[],views=[],acc=[];
+ function view(bytes,target){const a=new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength),i=views.length;offset=align(offset);views.push({buffer:0,byteOffset:offset,byteLength:a.length,...(target?{target}:{})});chunks.push([offset,a]);offset+=a.length;return i}
+ function accessor(array,type,componentType,dimensions,target){const i=acc.length,v=view(array,target),o={bufferView:v,componentType,count:array.length/dimensions,type};if(type==='VEC3'&&acc.length===0){const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let i=0;i<array.length;i++){min[i%3]=Math.min(min[i%3],array[i]);max[i%3]=Math.max(max[i%3],array[i])}o.min=min;o.max=max}acc.push(o);return i}
+ const pos=accessor(mesh.positions,'VEC3',5126,3,34962),normal=accessor(mesh.normals,'VEC3',5126,3,34962),tex=accessor(mesh.uvs,'VEC2',5126,2,34962);
+ // One mesh per lock or braided constituent; each keeps independent triangle indices.
+ const meshes=[],nodes=[],materials=[{name:'hair-material',pbrMetallicRoughness:{baseColorFactor:color.map(v=>v/255).concat(1),metallicFactor:0,roughnessFactor:.5},doubleSided:true}];
+ if(textureBytes)materials.push({name:'unobserved-surface',pbrMetallicRoughness:{baseColorFactor:color.map(v=>v/255).concat(1),metallicFactor:0,roughnessFactor:.6},doubleSided:true});
+ for(const q of mesh.groups){const buckets=[[],[]];for(let i=q.start;i<q.start+q.count;i+=3){const tri=Array.from(mesh.indices.subarray(i,i+3)),f=tri.reduce((s,k)=>s+mesh.projected[k],0)/3;buckets[textureBytes&&f<.5?1:0].push(...tri)}const primitives=buckets.flatMap((a,material)=>a.length?[{attributes:{POSITION:pos,NORMAL:normal,TEXCOORD_0:tex},indices:accessor(new Uint32Array(a),'SCALAR',5125,1,34963),material}]:[]);meshes.push({name:q.id,primitives});nodes.push({name:q.id,mesh:meshes.length-1})}
+ const root={asset:{version:'2.0',generator:'P615 real triangle part lab'},scene:0,scenes:[{nodes:nodes.map((_,i)=>i)}],nodes,meshes,materials,accessors:acc,bufferViews:views,buffers:[],extras:{name,referenceProjection:!!textureBytes,hiddenGeometryVerified:false,scale:'normalized image-space; must be calibrated before game assembly'}};
+ if(textureBytes){const image=view(textureBytes);root.images=[{bufferView:image,mimeType:'image/png'}];root.samplers=[{magFilter:9729,minFilter:9729,wrapS:33071,wrapT:33071}];root.textures=[{sampler:0,source:0}];materials[0].pbrMetallicRoughness.baseColorFactor=[1,1,1,1];materials[0].pbrMetallicRoughness.baseColorTexture={index:0}}
+ const binLen=align(offset);root.buffers=[{byteLength:binLen}];const json=new TextEncoder().encode(JSON.stringify(root)),jsonLen=align(json.length),total=12+8+jsonLen+8+binLen,buf=new ArrayBuffer(total),dv=new DataView(buf),u=new Uint8Array(buf);dv.setUint32(0,0x46546c67,true);dv.setUint32(4,2,true);dv.setUint32(8,total,true);dv.setUint32(12,jsonLen,true);dv.setUint32(16,0x4e4f534a,true);u.fill(32,20,20+jsonLen);u.set(json,20);const b=20+jsonLen;dv.setUint32(b,binLen,true);dv.setUint32(b+4,0x004e4942,true);for(const [off,a] of chunks)u.set(a,b+8+off);return new Uint8Array(buf)
+}

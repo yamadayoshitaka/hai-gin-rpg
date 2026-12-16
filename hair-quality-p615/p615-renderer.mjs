@@ -1,0 +1,33 @@
+// Minimal dependency-free WebGL2 renderer. The original reference is never
+// drawn behind the model: output comes from triangle geometry and z buffer.
+const VS=`#version 300 es
+precision highp float;
+in vec3 aPosition;in vec3 aNormal;in vec2 aUv;in float aProjected;in vec2 aTangent;
+uniform vec2 uAngles;uniform vec2 uScale;uniform float uZoom;
+out vec3 vNormal;out vec2 vUv;out float vProjected;out vec2 vTangent;
+vec3 rotate(vec3 p){float a=uAngles.x,b=uAngles.y;vec3 q=vec3(cos(a)*p.x+sin(a)*p.z,p.y,-sin(a)*p.x+cos(a)*p.z);return vec3(q.x,cos(b)*q.y-sin(b)*q.z,sin(b)*q.y+cos(b)*q.z);}
+void main(){vec3 p=rotate(aPosition);vNormal=rotate(aNormal);vUv=aUv;vProjected=aProjected;vTangent=aTangent;gl_Position=vec4(p.xy*uScale*uZoom,-p.z/4.0,1.0);}
+`;
+const FS=`#version 300 es
+precision highp float;
+uniform sampler2D uImage;uniform int uMode;uniform vec3 uHair;
+in vec3 vNormal;in vec2 vUv;in float vProjected;in vec2 vTangent;out vec4 color;
+void main(){vec3 n=normalize(vNormal);vec4 tex=texture(uImage,vUv);vec3 l=normalize(vec3(-.4,.8,1.0));float lam=.55+.45*max(dot(n,l),0.);vec3 hair=uHair;
+ if(uMode==2){color=vec4(vec3(.59,.63,.69)*(.40+.6*max(dot(n,l),0.)),1.);return;}
+ if(uMode==0 && vProjected>.1 && tex.a>.5){color=vec4(tex.rgb,1.);return;}
+ // Procedural strand shading; independent color is not a texture from the image.
+ vec2 t=normalize(vTangent+vec2(.00001,.00001)),perp=vec2(-t.y,t.x);float grain=.90+.065*sin(dot(vUv,perp)*920.)+.035*sin(dot(vUv,perp)*2110.);
+ float shine=pow(max(0.,dot(n,normalize(vec3(-.25,.45,1.)))),24.)*.25;
+ color=vec4(clamp(hair*lam*grain+shine*vec3(1.,.91,.78),0.,1.),1.);
+}`;
+function shader(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+export class PartRenderer{
+ constructor(canvas){this.canvas=canvas;const gl=this.gl=canvas.getContext('webgl2',{alpha:true,preserveDrawingBuffer:true,antialias:true});if(!gl)throw Error('WebGL2が利用できません');const p=this.program=gl.createProgram();const vs=shader(gl,gl.VERTEX_SHADER,VS),fs=shader(gl,gl.FRAGMENT_SHADER,FS);gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));this.vao=null;this.buffers=[];this.tex=gl.createTexture();this.fb=null;this.yaw=0;this.pitch=0;this.zoom=.95;this.mode=0;this.source=null;gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);}
+ setSource(a){const g=this.gl;this.source=a;const d=new Uint8Array(a.data);for(let i=0;i<a.mask.length;i++)d[i*4+3]=a.mask[i]?255:0;g.bindTexture(g.TEXTURE_2D,this.tex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,a.width,a.height,0,g.RGBA,g.UNSIGNED_BYTE,d);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);}
+ setMesh(mesh){const g=this.gl,p=this.program;if(this.vao)g.deleteVertexArray(this.vao);for(const b of this.buffers)g.deleteBuffer(b);this.buffers=[];this.vao=g.createVertexArray();g.bindVertexArray(this.vao);for(const [name,array,n] of [['aPosition',mesh.positions,3],['aNormal',mesh.normals,3],['aUv',mesh.uvs,2],['aProjected',mesh.projected,1],['aTangent',mesh.tangent,2]]){const b=g.createBuffer(),l=g.getAttribLocation(p,name);this.buffers.push(b);g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,array,g.STATIC_DRAW);if(l>=0){g.enableVertexAttribArray(l);g.vertexAttribPointer(l,n,g.FLOAT,false,0,0)}}const b=g.createBuffer();this.buffers.push(b);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,b);g.bufferData(g.ELEMENT_ARRAY_BUFFER,mesh.indices,g.STATIC_DRAW);g.bindVertexArray(null);this.count=mesh.indices.length;this.mesh=mesh;}
+ draw(w,h,yaw=this.yaw,pitch=this.pitch,zoom=this.zoom,mode=this.mode){const g=this.gl,p=this.program;g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);if(!this.vao||!this.source)return;g.useProgram(p);g.bindVertexArray(this.vao);g.uniform2f(g.getUniformLocation(p,'uAngles'),yaw,pitch);g.uniform2f(g.getUniformLocation(p,'uScale'),Math.min(1,h/w),Math.min(1,w/h));g.uniform1f(g.getUniformLocation(p,'uZoom'),zoom);g.uniform1i(g.getUniformLocation(p,'uMode'),mode);g.uniform3fv(g.getUniformLocation(p,'uHair'),this.source.color.map(v=>v/255));g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.tex);g.uniform1i(g.getUniformLocation(p,'uImage'),0);g.drawElements(g.TRIANGLES,this.count,g.UNSIGNED_INT,0);g.bindVertexArray(null);}
+ render(){const g=this.gl,c=this.canvas,w=Math.max(1,Math.min(1280,Math.round(c.clientWidth* Math.min(devicePixelRatio||1,1.5)))),h=Math.max(1,Math.min(1280,Math.round(c.clientHeight*Math.min(devicePixelRatio||1,1.5))));if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.bindFramebuffer(g.FRAMEBUFFER,null);this.draw(w,h);}
+ capture(N=512,mode=0){const g=this.gl;if(this.fb?.size!==N){if(this.fb){g.deleteFramebuffer(this.fb.frame);g.deleteTexture(this.fb.color);g.deleteRenderbuffer(this.fb.depth)}const frame=g.createFramebuffer(),color=g.createTexture(),depth=g.createRenderbuffer();g.bindTexture(g.TEXTURE_2D,color);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,N,N,0,g.RGBA,g.UNSIGNED_BYTE,null);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.bindRenderbuffer(g.RENDERBUFFER,depth);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT16,N,N);g.bindFramebuffer(g.FRAMEBUFFER,frame);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,color,0);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,depth);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('比較用レンダーターゲット作成失敗');this.fb={frame,color,depth,size:N}}
+  g.bindFramebuffer(g.FRAMEBUFFER,this.fb.frame);this.draw(N,N,0,0,1,mode);const raw=new Uint8Array(N*N*4);g.readPixels(0,0,N,N,g.RGBA,g.UNSIGNED_BYTE,raw);g.bindFramebuffer(g.FRAMEBUFFER,null);const rgba=new Uint8ClampedArray(raw.length),mask=new Uint8Array(N*N);for(let y=0;y<N;y++){rgba.set(raw.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);for(let x=0;x<N;x++)mask[y*N+x]=rgba[(y*N+x)*4+3]>100?1:0}this.render();return {width:N,height:N,rgba,mask};}
+ dispose(){const g=this.gl;if(this.vao)g.deleteVertexArray(this.vao);for(const b of this.buffers)g.deleteBuffer(b);g.deleteTexture(this.tex);g.deleteProgram(this.program);if(this.fb){g.deleteFramebuffer(this.fb.frame);g.deleteTexture(this.fb.color);g.deleteRenderbuffer(this.fb.depth)}}
+}

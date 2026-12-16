@@ -1,0 +1,56 @@
+{
+  "schema": "p615-source-1",
+  "origin": "user-supplied source images in this turn",
+  "files": {
+    "11023.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "4839348c3abcfd998901309f4cc8a0231573cdb33845268780fbf9c50f3891e5"
+    },
+    "11024.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "ee43e88cfb2b6312258525d1ad2b1e38c404e882992b43207988528ccc494812"
+    },
+    "11026.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "e16412cdcebe1f7de71235247ac7aa826b939d6329198b3dbae6083958b73f07"
+    },
+    "11027.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "16c98cf162659de7bc3936734ae78b92758202a5d79e47ca47b35382aa5f9453"
+    },
+    "11028.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "1260db63f5e0b2b15e558d4c91a7b9f3c07fdc87675e3e2777d0f9dc59b9cd2e"
+    },
+    "11035.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "aeb9bd9c1bf70ccb8ad0da6092a1a974d82b648f78e5e8c40893884da5a093e9"
+    },
+    "11126.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "36dc6c6df57312ac871e6387fbd9d7b35a866c803314628d4d7507e14541d207"
+    },
+    "11129.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "254dc461ba7943c07756112cb275b7dbd2aba7d16f398edeb36a471ad69dc720"
+    },
+    "11132.webp": {
+      "width": 1536,
+      "height": 1536,
+      "sha256": "00a4ebfa90ff2b043facc57d653cf306eb2ed3b9c3b0f22797543c688fc7ae79"
+    },
+    "11133.webp": {
+      "width": 1523,
+      "height": 1536,
+      "sha256": "5efc8bba4da3f8f2c7973824ad6b8f48aa9460f2b9c4f2034ff4f63bfd76bf02"
+    }
+  }
+}
