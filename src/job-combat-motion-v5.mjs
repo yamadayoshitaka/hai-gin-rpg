@@ -61,7 +61,7 @@ function comboPhases(keys,phases){
  for(const k of ['shift','hand','off','blade'])p[k]=a[k].map((v,n)=>mix(v,b[k][n],w));
  return p;
  });
- return [...keys,...extra].sort((a,b)=>a.t-b.t);
+ return [...keys,...extra.filter(q=>!keys.some(k=>Math.abs(k.t-q.t)<1e-8))].sort((a,b)=>a.t-b.t);
 }
 export const COMBAT=Object.freeze({
  low_cut_true:A('下段・膝斬り',P(-26,-17,[-.025,-.03],.14,26,[-.18,.38,.09],[.12,.46,.14],[-.80,-.45,.22]),P(25,17,[.02,.06],.15,31,[-.02,.28,.39],[.12,.38,.18],[.48,-.59,.72]),{sword:true,duration:1.05}),
@@ -140,7 +140,7 @@ function compiledChannels(keys){
     if(j===0||j===values.length-1)return 0;
     const hl=keys[j].t-keys[j-1].t,hr=keys[j+1].t-keys[j].t;
     const dl=(v-values[j-1])/hl,dr=(values[j+1]-v)/hr;
-    if(dl*dr<=0)return 0;
+    if(hl<=0||hr<=0||!Number.isFinite(dl)||!Number.isFinite(dr)||dl*dr<=0)return 0;
     const w1=2*hr+hl,w2=hr+2*hl;
     return (w1+w2)/(w1/dl+w2/dr);
    });
@@ -171,7 +171,7 @@ function bladeDirection(a,b,t){
  const co=Math.cos(angle*t),si=Math.sin(angle*t);
  return norm(x.map((v,i)=>v*co+axis[i]*si));
 }
-export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman',weaponLength=.48,gripSpacing=.10,twoHanded=false}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys.at(-2),b=c.keys.at(-1),segment=c.keys.length-2;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};const channels=compiledChannels(c.keys);for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(channels[k][0],segment,f);for(const k of ['shift','hand','off','blade']){if(k==='blade'&&c.sword)continue;p[k]=channels[k].map(ch=>motionChannel(ch,segment,f));}if(c.sword){
+export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman',weaponLength=.48,gripSpacing=.10,twoHanded=false}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys.at(-2),b=c.keys.at(-1),segment=c.keys.length-2;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=b.t>a.t?clamp((u-a.t)/(b.t-a.t),0,1):0,s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};const channels=compiledChannels(c.keys);for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(channels[k][0],segment,f);for(const k of ['shift','hand','off','blade']){if(k==='blade'&&c.sword)continue;p[k]=channels[k].map(ch=>motionChannel(ch,segment,f));}if(c.sword){
  const moving=c.kind==='attack'&&segment>0&&segment<c.keys.length-2;
  // Keep a minimum angular progression during active swings; held poses
  // and entry/exit retain eased timing.
