@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 TILES=['grass','soil','straight','corner','cross','junction','slope','hill','river','riverbank','cliff','sea','shore','deepsea','mountain','valley']
 TREES=['oak','pine','birch','cedar','willow']
 NAMES={**dict(zip(['tile-'+x for x in TILES],['草原','土','直線道路','曲がり角','交差点','分岐','坂','丘','川','川岸','崖','海','浅瀬','深海','山','谷'])),**dict(zip(['tree-'+x for x in TREES],['オーク','松','白樺','杉','柳'])),'rock-review':'岩','bush-review':'茂み'}
-EXTRA={'tile-mud':'泥道','tile-farm':'農地','tile-rice_paddy':'水田','tile-garden':'庭園','tile-courtyard':'中庭'}
+EXTRA={'tile-mud':'泥道','tile-farm':'農地','tile-rice_paddy':'水田','tile-garden':'庭園','tile-courtyard':'中庭','tile-beach':'砂浜'}
 NAMES.update(EXTRA)
 IDS=list(NAMES)
 def digest(paths):
