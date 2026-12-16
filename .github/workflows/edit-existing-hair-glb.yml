@@ -2,7 +2,7 @@ name: Existing hair GLB editor
 on:
   push:
     branches: [p585-independent-hair-strands]
-    paths: ['.github/workflows/edit-existing-hair-glb.yml']
+    paths: ['.github/workflows/edit-existing-hair-glb.yml', 'tools/edit_existing_hair_glb.py']
   workflow_dispatch:
     inputs:
       model_path:
