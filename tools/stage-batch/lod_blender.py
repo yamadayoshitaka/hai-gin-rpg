@@ -19,6 +19,7 @@ for level,ratio in ((1,.55),(2,.25)):
         o.data.calc_loop_triangles()
         before=len(o.data.loop_triangles)
         if before<400:continue
+        if o.modifiers:continue
         # Keep source mesh sharing intact when no simplification is possible.
         if o.get("architecture_shell") or o.get("map_tile") or o.get("damageable"):continue
         if any(k in o.name.lower() for k in ("stair","floor","wall","collision","rail","door","terrain_merged")):continue
@@ -37,7 +38,10 @@ for level,ratio in ((1,.55),(2,.25)):
             continue
         o.data.calc_loop_triangles()
         after=len(o.data.loop_triangles)
-        if after>=before or after==0:
+        original.calc_loop_triangles()
+        used_materials={p.material_index for p in original.polygons}
+        remaining_materials={p.material_index for p in o.data.polygons}
+        if after>=before or after==0 or not used_materials.issubset(remaining_materials):
             discarded=o.data;o.data=original
             if discarded.users==0:bpy.data.meshes.remove(discarded)
             after=before
