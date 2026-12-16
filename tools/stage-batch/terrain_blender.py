@@ -146,6 +146,32 @@ elif kind=="tile":
                     a=blade*2.094+j*.31;width=rng.uniform(.012,.024);dx=width*math.cos(a);dy=width*math.sin(a);i=len(gv)
                     gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
                     gf.append((i,i+1,i+2));tips.append((i+2,hh))
+    # Bounded, deterministic surface accents in one mesh per material.
+    accents={}
+    def accent(key,xx,yy,radius,h):
+        vs,fs=accents.setdefault(key,([],[]))
+        z=height(xx/u,yy/u);i=len(vs)
+        vs.extend([(xx+radius*math.cos(a*math.pi/3),yy+radius*math.sin(a*math.pi/3),z) for a in range(6)])
+        vs.append((xx,yy,z+h))
+        fs.extend((i+a,i+(a+1)%6,i+6) for a in range(6))
+    ar=random.Random(int(s.get("seed",71))+917)
+    budget=min(1200,w*d*12)
+    for j in range(budget):
+        xx=ar.uniform(.08,w-.08)*u;yy=ar.uniform(.08,d-.08)*u
+        key=fine_surface(xx/u,yy/u)
+        if key=="leaf" and pattern not in ("cliff","mountain"):
+            if ar.random()<.22:
+                accent("flower",xx,yy,min(.045,u*.04),.10)
+        elif key in ("gravel","sand","cliff","soil"):
+            accent("stone",xx,yy,min(ar.uniform(.025,.09),u*.08),ar.uniform(.012,.045))
+    for key,(vs,fs) in accents.items():
+        obj=mesh("terrain_detail_"+key,vs,fs)
+        mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
+        bs=mat.node_tree.nodes.get("Principled BSDF")
+        bs.inputs["Base Color"].default_value=(.65,.42,.12,1) if key=="flower" else (.29,.26,.22,1)
+        bs.inputs["Roughness"].default_value=.88
+        obj.data.materials.append(mat)
+        obj["visual_only"]=True;obj["lod_detail"]=True
     if gv:
         o=mesh("leaf_grass_meadow",gv,gf);o.shape_key_add(name="Basis");k=o.shape_key_add(name="wind")
         for idx,hh in tips:k.data[idx].co.x+=hh*.3
