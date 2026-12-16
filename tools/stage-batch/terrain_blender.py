@@ -127,6 +127,10 @@ elif kind=="tile":
             for dx,dy,dist in ((-1,0,fx),(1,0,1-fx),(0,-1,fy),(0,1,1-fy)):
                 if 0<=x+dx<w and 0<=y+dy<d and surface_key(x+dx,y+dy)!="gravel":
                     if dist<.16+.035*math.sin(xx*11+yy*7):return "soil"
+        if pattern in ("soil","mud","garden","courtyard","farm"):
+            edge=min(xx,yy,w-xx,d-yy)
+            margin=.20+.06*math.sin(2*math.pi*xx)*math.sin(2*math.pi*yy)
+            if edge<margin:return "leaf"
         if pattern in ("garden","courtyard","farm"):
             # Keep the outermost strip consistent with the adjoining grass tile.
             edge=min(xx,yy,w-xx,d-yy)
