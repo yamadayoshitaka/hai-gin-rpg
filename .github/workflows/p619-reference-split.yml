@@ -1,0 +1,42 @@
+name: P619 Altea reference split
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/p619-reference-split.yml'
+      - 'altea_p619_references.zip'
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: altea_p619_references.zip
+          sparse-checkout-cone-mode: false
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import zipfile, pathlib, hashlib, json, io
+          from PIL import Image
+          out=pathlib.Path('p619');out.mkdir()
+          manifest=[]
+          with zipfile.ZipFile('altea_p619_references.zip') as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                  p=pathlib.Path(n)
+                  if p.stem not in ('11025','11033','11034','11041'):continue
+                  data=z.read(n);im=Image.open(io.BytesIO(data)).convert('RGBA')
+                  im.save(out/(p.stem+'.png'))
+                  manifest.append(dict(source=n,sha256=hashlib.sha256(data).hexdigest(),size=im.size))
+                  if p.stem=='11041':
+                      w,h=im.size
+                      for y in range(5):
+                          for x in range(4):
+                              im.crop((x*w//4,y*h//5,(x+1)*w//4,(y+1)*h//5)).save(out/f'11041-r{y+1}-c{x+1}.png')
+          assert len(manifest)==4,manifest
+          (out/'manifest.json').write_text(json.dumps({'sources':manifest,'grid':'4 columns x 5 rows; provisional crops require visual validation'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p619-reference-split
+          path: p619/
