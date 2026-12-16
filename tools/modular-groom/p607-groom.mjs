@@ -115,3 +115,22 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
  for(const g of Object.values(groups)){g.position=new Float32Array(g.position);g.color=new Float32Array(g.color);g.uv=new Float32Array(g.uv);g.index=new Uint32Array(g.index)}
  return groups;
 }
+
+/** Independent scalp underlay, using the measured P602 surface.
+ * Returns indexed geometry with UVs; no old hairstyle GLB required.
+ */
+export function buildBaseHair(d,{forehead=0,lift=.003,color:hex='#d2d5df',azimuth=128,rings=48}={}){
+ const A=Math.max(16,Math.min(256,Math.round(azimuth))),R=Math.max(8,Math.min(96,Math.round(rings)));
+ const position=[],uv=[],index=[],colors=[],c=color(hex);
+ for(let j=0;j<=R;j++)for(let k=0;k<=A;k++){
+  const a=k/A*TAU,r=j/R,[p,n]=scalp(d,a,r,forehead);
+  position.push(...p.map((v,i)=>v+n[i]*d.meta.head_height*lift));
+  uv.push(k/A,r);colors.push(...c);
+ }
+ for(let j=0;j<R;j++)for(let k=0;k<A;k++){
+  const a=j*(A+1)+k,b=a+A+1;
+  if(j>0)index.push(a,b,a+1);
+  index.push(a+1,b,b+1);
+ }
+ return {name:'base',position:new Float32Array(position),uv:new Float32Array(uv),color:new Float32Array(colors),index:new Uint32Array(index)};
+}
