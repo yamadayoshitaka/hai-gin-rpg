@@ -102,11 +102,19 @@ elif kind=="tile":
         if pattern in ("river","riverbank"):
             r=min(1,abs(xx-w/2)/.95);return -.65+.9*r*r*(3-2*r)
         if pattern=="cliff":return 1.8*max(0,min(1,(xx-w/2)*4+.5))
+        if pattern=="farm":return envelope*.09*(.5+.5*math.cos(xx*math.pi*4))
+        if pattern=="mud":return -.045*envelope*(math.exp(-((xx-w*.35)/.13)**2)+math.exp(-((xx-w*.65)/.13)**2))
+        if pattern=="rice_paddy":return -.10*envelope
         return .035*envelope*math.sin(6*xx)*math.cos(5*yy)
     def surface_key(x,y):
         road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
         if road:return "gravel"
-        if pattern=="soil":return "soil"
+        if pattern in ("soil","mud","farm","rice_paddy","garden","courtyard"):
+            if pattern=="farm":return "leaf" if x%3==1 else "soil"
+            if pattern=="rice_paddy":return "soil" if x==0 or y==0 or x==w-1 or y==d-1 else "sand"
+            if pattern=="garden":return "gravel" if x==w//2 else "leaf"
+            if pattern=="courtyard":return "gravel" if x==w//2 or y==d//2 else "leaf"
+            return "soil"
         if pattern=="cliff":return "cliff"
         if pattern in ("river","riverbank") and x==w//2:return "sand"
         return "leaf"
