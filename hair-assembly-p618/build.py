@@ -96,53 +96,71 @@ P=points(skin);lo=Vector(tuple(min(v[i] for v in P) for i in range(3)));hi=Vecto
 H=hi.z-lo.z;W=hi.x-lo.x;D=hi.y-lo.y;cx=(lo.x+hi.x)/2;cy=(lo.y+hi.y)/2
 assert H>1e-5 and .2<W/H<1.8 and .2<D/H<1.8
 E=points(ears);et=max(v.z for v in E);eb=min(v.z for v in E)
-skull=tree(skin);obstacle=tree([o for o in head if o.type=='MESH']);misses=0
+skull=tree(skin);scalp_tree=None;obstacle=tree([o for o in head if o.type=='MESH']);misses=0
 def cast(x,z,back=False):
  global misses
  direction=1 if back else -1
  p,n,_,_=skull.ray_cast(Vector((x,cy+direction*2*H,z)),Vector((0,-direction,0)),4*H)
+ if p is None and scalp_tree is not None:p,_,_,_=scalp_tree.ray_cast(Vector((x,cy+direction*2*H,z)),Vector((0,-direction,0)),4*H)
  if p is None:misses+=1
  return p
 def radial(a,z):
  global misses
  d=Vector((math.sin(a),-math.cos(a),0));p,n,_,_=skull.ray_cast(Vector((cx,cy,z))+2*H*d,-d,4*H)
- if p is None:misses+=1
+ if p is None and scalp_tree is not None:p,_,_,_=scalp_tree.ray_cast(Vector((cx,cy,z))+2*H*d,-d,4*H)
+ if p is None:
+  misses+=1
+  p,_,_,_=skull.find_nearest(Vector((cx,cy,z))+d*max(W,D)*.46)
  return p,d
 def bounds(k):
  p=packs[k]['positions'];return [(min(p[i::3]),max(p[i::3])) for i in range(3)]
 def normalize(q,b):return (q-b[0])/max(1e-9,b[1]-b[0])
 # Actual cap from the same P606/P597 head, no generic ellipsoid and no head geometry edit.
 cap=import_glb(cap_path);cap=[o for o in cap if o.type=='MESH'];assert cap
+scalp_tree=tree(cap)
 for o in cap:
  o.name='altea_scalp_base';o.data.materials.clear();o.data.materials.append(material('scalp underlayer',tuple(srgb(c/255)*.7 for c in packs['fringe']['color'])))
 hair={'scalp':cap}
 f=bounds('fringe')
 # Crown and ear anchors, separate from longest tendrils; sample real forward skin
 # at each vertex; outer locks retain the front image silhouette.
+# Fit a smooth front envelope from the measured skin and cap, avoiding
+# discontinuous per-vertex ray jumps along holes, eyelashes and facial seams.
+from mathutils.kdtree import KDTree
+front_samples=[v for v in P+points(cap) if v.y<cy and v.z>=eb-.02*H]
+kd=KDTree(len(front_samples))
+for i,v in enumerate(front_samples):kd.insert(Vector((v.x,0,v.z)),i)
+kd.balance()
+NX,NZ=25,25
+grid=[]
+for j in range(NZ):
+ row=[]
+ for i in range(NX):
+  X=cx+(i/(NX-1)-.5)*W*1.12;Z=eb+j/(NZ-1)*(hi.z-eb)
+  near=kd.find_n(Vector((X,0,Z)),32)
+  vals=sorted(front_samples[k].y for _,k,_ in near)
+  row.append(sum(vals[:8])/8)
+ grid.append(row)
+for _ in range(3):
+ grid=[[sum(grid[max(0,min(NZ-1,j+dj))][max(0,min(NX-1,i+di))] for di in (-1,0,1) for dj in (-1,0,1))/9 for i in range(NX)] for j in range(NZ)]
+def envelope(u,Z):
+ v=max(0,min(1,(Z-eb)/(hi.z-eb)));i=min(NX-2,int(u*(NX-1)));j=min(NZ-2,int(v*(NZ-1)));a=u*(NX-1)-i;b=v*(NZ-1)-j
+ return (1-b)*((1-a)*grid[j][i]+a*grid[j][i+1])+b*((1-a)*grid[j+1][i]+a*grid[j+1][i+1])
 def fringe(x,y,z):
  u=normalize(x,f[0]);v=normalize(y,f[1]);w=normalize(z,f[2])
  X=cx+(u-.5)*W*1.12
- Z=eb-.40*H+v*(hi.z-eb+.43*H)
- q=cast(X,min(Z,hi.z-.004*H))
- if q is None:
-  # At the silhouette shoulder/crown there may be no straight ray. Use
-  # nearest actual surface instead of a nose-plane or generic head.
-  near,_,_,_=skull.find_nearest(Vector((X,cy-.22*D,max(eb,min(Z,hi.z)))))
-  assert near is not None
-  front=near.y
- else:front=q.y
- # Below the temple, retain free-hanging ends; don't drape over the mouth.
- if Z<et and abs(X-cx)>.28*W:front=min(front,cy-.16*D)
- Y=front-H*(.018+.105*w)
+ Z=eb-.40*H+v*(hi.z-eb+.43*H)+H*.13*(1-abs(2*u-1))*(1-v)
+ Y=envelope(u,Z)-H*(.042+.11*w)
  return (X,Y,Z)
 hair['fringe']=create(packs['fringe'],materials['fringe'],'fringe',fringe)
 b=bounds('bun');root_z=eb+.38*(et-eb)
 # Back knot is a separate volume sitting behind the actual nape/back skull.
-q=cast(cx,root_z,True);assert q is not None,'no measured back attachment'
-back_y=q.y
+posterior=[v for v in points(cap) if v.y>cy and abs(v.x-cx)<.22*W and abs(v.z-root_z)<.12*H]
+assert len(posterior)>15,'no measured rear cap attachment'
+back_y=sorted(v.y for v in posterior)[int(.90*len(posterior))]
 def bun(x,y,z):
  u=normalize(x,b[0]);v=normalize(y,b[1]);w=normalize(z,b[2])
- return (cx-(u-.5)*W*.84,back_y+H*(.015+.31*w),root_z+(v-.5)*H*.52)
+ return (cx-(u-.5)*W*.84,back_y+H*(-.024+.25*w),root_z+(v-.5)*H*.52)
 hair['bun']=create(packs['bun'],materials['bun'],'bun',bun)
 # Diagonal source braid mapped onto each measured side from near crown to knot.
 # Its three interwoven strand meshes and cross sections remain separate.
@@ -156,10 +174,10 @@ tb,ub=(min(ts),max(ts)),(min(us),max(us));bb=bounds('braid')
 for side in (-1,1):
  def braid(x,y,z,side=side):
   t=normalize((x-mx)*T[0]+(y-my)*T[1],tb);u=normalize((x-mx)*U[0]+(y-my)*U[1],ub)-.5;w=normalize(z,bb[2])
-  a=side*(.58+2.13*t);Z=hi.z-H*(.13+.43*t)+u*.105*H
+  a=side*(.58+2.39*t);Z=hi.z-H*(.13+.43*t)+u*.105*H
   p,d=radial(a,Z)
   if p is None:raise RuntimeError('missing measured braid attachment')
-  p=p+d*H*(.024+.09*w);return (p.x,p.y,p.z)
+  p=p+d*H*(.018+.065*w);return (p.x,p.y,p.z)
  hair['braid-left' if side<0 else 'braid-right']=create(packs['braid'],materials['braid'],'braid-L' if side<0 else 'braid-R',braid,reverse=side<0)
 hair_objs=[o for obs in hair.values() for o in obs]
 # Per-part signed nearest-surface sample; separate intended scalp cap contact.
@@ -168,7 +186,8 @@ for k,obs in hair.items():
  if k=='scalp':continue
  n=inside=0
  for o in obs:
-  for v in o.data.vertices[::max(1,len(o.data.vertices)//160)]:
+  for i in range(0,len(o.data.vertices),max(1,len(o.data.vertices)//160)):
+   v=o.data.vertices[i]
    p=o.matrix_world@v.co;hit,no,_,dist=obstacle.find_nearest(p)
    if hit is not None:
     n+=1;inside+=int((p-hit).dot(no)<-H*.008)
