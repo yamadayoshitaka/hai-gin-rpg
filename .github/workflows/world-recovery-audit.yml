@@ -1,0 +1,40 @@
+name: World recovery asset audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage-portable-preview
+          run-id: 49277573738
+          github-token: ${{ github.token }}
+          path: recovery/castle
+      - uses: actions/download-artifact@v4
+        with:
+          name: eryndor-all-regional-models
+          run-id: 49720013380
+          github-token: ${{ github.token }}
+          path: recovery/regions
+      - name: Inventory retained files
+        run: |
+          find recovery -type f | sort > recovery-inventory.txt
+          find recovery -iname '*master*.json' -o -iname '*catalog*.json'
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          for p in Path('recovery').rglob('*.json'):
+              if 'master' in p.name or 'catalog' in p.name:
+                  try:
+                      d=json.loads(p.read_text())
+                      print(p, str(list(d)[:10]))
+                  except Exception as e: print(p,e)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-inventory
+          path: recovery-inventory.txt
