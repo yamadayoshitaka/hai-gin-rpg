@@ -15,7 +15,7 @@ def meshobs(obs):return [o for o in obs if o.type=='MESH']
 head=imp(p/'head.glb') if (p/'head.glb').exists() else []
 hair=[]
 if (q/'hair.glb').exists():hair=imp(q/'hair.glb');method='P620 independent hair fit'
-elif req['type']=='seed' and (p/'legacy-hair.glb').exists():hair=imp(p/'legacy-hair.glb');method='historical hair fallback; P620 candidate failed'
+elif req['type']=='seed' and (p/'legacy-hair.glb').exists():hair=imp(p/'legacy-hair.glb');method='P623 registered historical hair baseline; no new hair reconstruction'
 else:
     data=np.load(q/'hull.npz'); mesh=bpy.data.meshes.new('four-view-proposal');mesh.from_pydata(data['vertices'].tolist(),[],data['faces'].tolist());mesh.update()
     ob=bpy.data.objects.new(mesh.name,mesh);bpy.context.collection.objects.link(ob);hair=[ob];method='unrigged four-view silhouette research candidate'
