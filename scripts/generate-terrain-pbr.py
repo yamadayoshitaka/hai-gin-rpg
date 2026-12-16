@@ -55,9 +55,10 @@ def generate(name, index, size, root):
     dy=(np.roll(h,-1,0)-np.roll(h,1,0))*2
     length=np.sqrt(dx*dx+dy*dy+1)
     save("normal",np.stack([(1+dx/length)*127.5,(1+dy/length)*127.5,(1+1/length)*127.5],axis=2))
-    save("roughness",np.clip(rough+(h-.5)*.18,0,1)*255)
     avg=sum(np.roll(h,k,axis) for axis in (0,1) for k in (-4,4))/4
-    save("ao",(1-np.clip((avg-h)*1.5,0,.35))*255)
+    ao=1-np.clip((avg-h)*1.5,0,.35)
+    # glTF-compatible packed occlusion/roughness/metallic; terrain is nonmetallic.
+    save("orm",np.stack([ao*255,np.clip(rough+(h-.5)*.18,0,1)*255,np.zeros_like(h)],axis=2))
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
