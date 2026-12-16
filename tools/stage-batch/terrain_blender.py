@@ -253,6 +253,26 @@ elif kind=="tile":
             for loop in obj.data.loops:
                 v=obj.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,(v.y+v.z)/2)
             obj["visual_only"]=True;obj["lod_detail"]=True
+    if pattern in ("garden","courtyard") and w>=3 and d>=3:
+        # Low ornamental hedges, leaving the central path and tile edges open.
+        vs=[];fs=[]
+        for x in (.45,w-.45):
+            for j in range(min(80,int(d*4))):
+                y=.6+j*.25
+                if y>d-.6 or abs(y-d/2)<.65:continue
+                z=height(x,y);n=len(vs);rx=.15*u;ry=.14*u
+                X=x*u;Y=y*u
+                vs.extend([(X-rx,Y-ry,z),(X+rx,Y-ry,z),(X+rx,Y+ry,z),(X-rx,Y+ry,z),(X-rx,Y-ry,z+.42),(X+rx,Y-ry,z+.42),(X+rx,Y+ry,z+.42),(X-rx,Y+ry,z+.42)])
+                fs.extend(tuple(n+k for k in f) for f in ((0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7)))
+        if fs:
+            hedge=mesh("terrain_detail_garden_hedge",vs,fs)
+            mat=bpy.data.materials.new("garden_hedge_leaf");attach(mat,"leaf");hedge.data.materials.append(mat)
+            uv=hedge.data.uv_layers.new(name="HedgeUV").data
+            for p in hedge.data.polygons:
+                for li in p.loop_indices:
+                    v=hedge.data.vertices[hedge.data.loops[li].vertex_index].co
+                    uv[li].uv=(v.y if abs(p.normal.x)>.5 else v.x,v.z if abs(p.normal.z)<.5 else v.y)
+            hedge["visual_only"]=True;hedge["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
