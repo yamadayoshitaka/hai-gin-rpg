@@ -25,6 +25,8 @@ jobs:
           mkdir -p /tmp/tree-site tree-output
           tar -xf /tmp/tree-snapshot/artifact.tar -C /tmp/tree-site
           npm install --prefix /tmp/tree-ci @gltf-transform/cli
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
       - name: Generate same-source LODs
         run: |
           python3 - <<'PY'
@@ -49,6 +51,7 @@ jobs:
               source=(catalog.parent/unquote(url.path)).resolve()
               assert source.is_relative_to(root) and source.is_file()
               report[species]={'source_id':e.get('id'),'lod_variants':{}}
+              subprocess.run(['blender','-b','--python-exit-code','1','-P','tools/stage-batch/tree-impostor.py','--',str(source),str(pathlib.Path('tree-output')/species)],check=True)
               for level,ratio in [(1,.2),(2,.05)]:
                   out=pathlib.Path('tree-output')/f'tree-{species}-lod-{level}.glb'
                   subprocess.run([cli,'simplify',str(source),str(out),'--ratio',str(ratio),'--error','0.01'],check=True)
