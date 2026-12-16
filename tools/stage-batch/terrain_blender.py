@@ -273,6 +273,27 @@ elif kind=="tile":
                     v=hedge.data.vertices[hedge.data.loops[li].vertex_index].co
                     uv[li].uv=(v.y if abs(p.normal.x)>.5 else v.x,v.z if abs(p.normal.z)<.5 else v.y)
             hedge["visual_only"]=True;hedge["lod_detail"]=True
+    if pattern in ("garden","courtyard") and w>=4 and d>=4:
+        # Merge flower petals by colour; keep beds away from paths and hedges.
+        flowers={}
+        for bx in (1.15,w-1.15):
+            for by in (1.15,d-1.15):
+                if fine_surface(bx,by)=="gravel":continue
+                for j in range(12):
+                    x=bx+rng.uniform(-.25,.25);y=by+rng.uniform(-.25,.25)
+                    if fine_surface(x,y)=="gravel":continue
+                    X=x*u;Y=y*u;z=height(x,y)+rng.uniform(.13,.24)
+                    key=j%3;vs,fs=flowers.setdefault(key,([],[]))
+                    for petal in range(5):
+                        a=petal*math.tau/5;n=len(vs)
+                        dx=math.cos(a);dy=math.sin(a)
+                        vs.extend([(X,Y,z),(X+.045*dx-.025*dy,Y+.045*dy+.025*dx,z+.018),(X+.075*dx,Y+.075*dy,z+.025),(X+.045*dx+.025*dy,Y+.045*dy-.025*dx,z+.018)])
+                        fs.append((n,n+1,n+2,n+3))
+        for key,(vs,fs) in flowers.items():
+            o=mesh("terrain_detail_flower_bed_"+str(key),vs,fs)
+            mat=bpy.data.materials.new("flower_bed_colour_"+str(key))
+            mat.diffuse_color=((.75,.08,.18,1),(.95,.65,.08,1),(.65,.48,.85,1))[key]
+            o.data.materials.append(mat);o["visual_only"]=True;o["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
