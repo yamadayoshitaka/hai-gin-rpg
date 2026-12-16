@@ -75,8 +75,9 @@ jobs:
         run: |
           set -euo pipefail
           cd hair-assembly-p618
-          npm install --no-save three@0.160.1 playwright
-          npx playwright install --with-deps chromium
+          npm install --prefix "$PWD" --no-save three@0.160.1 playwright@1.56.1
+          test -d node_modules/three/build
+          ./node_modules/.bin/playwright install --with-deps chromium
           mkdir -p ../work/p618/vendor/three/examples
           cp -a node_modules/three/build ../work/p618/vendor/three/
           cp -a node_modules/three/examples/jsm ../work/p618/vendor/three/examples/
