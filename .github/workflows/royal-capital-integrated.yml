@@ -124,6 +124,27 @@ jobs:
           assert report['release_ready'] is False, 'Unexpected release state'
           print('Preview candidate assembled; live game remains unchanged; production release blocked.')
           PY
+      - name: Verify preview loads in browser
+        run: |
+          npm install --prefix /tmp/capital-qa playwright
+          /tmp/capital-qa/node_modules/.bin/playwright install --with-deps chromium
+          python3 -m http.server 8765 --directory site >/tmp/capital-http.log 2>&1 &
+          cat >/tmp/capital-qa/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader']});try{
+            const p=await b.newPage({viewport:{width:1280,height:800}});
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.goto('http://localhost:8765/capital-expansion-preview.html');
+            await p.waitForFunction(()=>document.querySelector('#info').textContent.includes('配置候補'),{},{timeout:60000});
+            if(errors.length)throw Error(errors.join('; '));
+            await p.screenshot({path:'capital-preview.png'});
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/capital-qa/check.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capital-preview-screenshot
+          path: capital-preview.png
       - name: Package complete candidate for manual review
         uses: actions/upload-artifact@v4
         with:
