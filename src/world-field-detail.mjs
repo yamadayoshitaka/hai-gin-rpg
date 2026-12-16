@@ -9,7 +9,7 @@ function texture(data,w,h){
 const patterns=new Map(),variants=new WeakMap();
 function weave(kind){
  if(patterns.has(kind))return patterns.get(kind);
- const size=128,data=new Uint8Array(size*size*4);
+ const size=128,data=new Uint8Array(size*size*4),surface=new Uint8Array(data.length);
  let seed=1897;
  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
   seed=(Math.imul(1664525,seed)+1013904223)>>>0;
@@ -17,24 +17,26 @@ function weave(kind){
   const grain=kind==='steel'?237+9*Math.sin(39*v+Math.sin(u))+8*r:
    kind==='leather'?209+28*r+9*Math.cos(16*u+Math.sin(13*v)):
    223+13*Math.sin(32*u)*Math.cos(32*v)+12*r;
-  const c=Math.round(grain);data.set([c,c,c,255],4*(i+j*size));
+  const c=Math.round(grain);
+  const rough=kind==='steel'?185+38*r+16*Math.sin(41*v):kind==='leather'?221+18*r+12*Math.cos(8*u+Math.sin(5*v)):239+13*Math.cos(32*v)*Math.sin(32*u);
+  data.set([c,c,c,255],4*(i+j*size));surface.set([255,Math.round(rough),255,255],4*(i+j*size));
  }
- const t=texture(data,size,size);patterns.set(kind,t);return t;
+ const t={color:texture(data,size,size),roughness:texture(surface,size,size)};patterns.set(kind,t);return t;
 }
 export function finishGear(actor){
  actor.traverse(o=>{
   const src=o.material;if(!o.isMesh||!o.geometry?.attributes.uv||!src?.isMeshStandardMaterial||src.transparent||src.alphaTest>0)return;
   const label=o.name+' '+src.name;
   if(/face|skin|brow|hair|eye|body|mouth|teeth/i.test(label))return;
-  const kind=/leather|strap|boot|belt|scabbard|glove/i.test(label)?'leather':
-   /steel|helmet|armor|armour|shield|blade|sword|mail|gauntlet|plate|buckle/i.test(label)?'steel':
-   /cloak|cloth|cape|tunic|sash|robe/i.test(label)?'fabric':null;
+  const kind=/leather|strap|boot|belt|scabbard|glove|bracer|pouch|satchel/i.test(label)?'leather':
+   /steel|helmet|armor|armour|shield|blade|sword|mail|gauntlet|plate|buckle|greave|pauldron|cuirass/i.test(label)?'steel':
+   /cloak|cloth|cape|tunic|sash|robe|scarf|mantle|tabard/i.test(label)?'fabric':null;
   if(!kind||src.map&&src.roughnessMap)return;
   let cache=variants.get(src);if(!cache)variants.set(src,cache=new Map());
   if(!cache.has(kind)){
    const m=src.clone();
-   if(!m.map)m.map=weave(kind);
-   if(!m.roughnessMap)m.roughnessMap=weave(kind);
+   if(!m.map)m.map=weave(kind).color;
+   if(!m.roughnessMap)m.roughnessMap=weave(kind).roughness;
    if(kind==='steel'&&!src.metalnessMap){m.metalness=Math.max(.38,m.metalness);if(!src.roughnessMap)m.roughness=Math.min(.48,m.roughness);}
    cache.set(kind,m);
   }

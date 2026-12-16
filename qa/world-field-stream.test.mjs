@@ -35,7 +35,7 @@ test('far site uses one preview, merges static leaves and swaps to full collisio
 test('material reuse and protected surfaces',()=>{
  const g=new T.Group(),mat=new T.MeshStandardMaterial();
  for(const name of ['armor','armor','face']){const m=new T.Mesh(new T.BoxGeometry(),mat);m.name=name;g.add(m);}
- finishGear(g);assert.equal(g.children[0].material,g.children[1].material);assert.ok(g.children[0].material.map);assert.equal(g.children[2].material,mat);
+ finishGear(g);assert.equal(g.children[0].material,g.children[1].material);assert.ok(g.children[0].material.map);assert.notEqual(g.children[0].material.map,g.children[0].material.roughnessMap);assert.ok(g.children[0].material.roughnessMap.image.data[1]>0);assert.equal(g.children[2].material,mat);
  const arc=taperArc(new T.RingGeometry(.72,1.02,24,1,.1,Math.PI*1.18));assert.ok(arc.attributes.position.array.every(Number.isFinite));assert.equal(strikeMap(false),strikeMap(false));
  const sites=[{bounds:[-10,10,-10,10]}];for(const id of ['tile-straight','tile-river','tile-cliff'])assert.equal(regionalSurface(sites,0,0,id),id);
  assert.equal(movementBudget({fps:1}).pressure,3);
@@ -46,4 +46,26 @@ test('preview resolution cap retains aspect ratio',async()=>{
  const m=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial({map:t}));
  await limitPreviewTextures(m,256);assert.equal(t.image.width,256);assert.equal(t.image.height,128);
  delete globalThis.createImageBitmap;
+});
+
+import {readFileSync} from 'node:fs';
+import {wallTravel,boxContact,slopeTravel,walkableNormal} from '../src/world-movement-policy.mjs';
+test('field collision sweep slides along straight and rotated walls at 10, 30 and 60 fps',()=>{
+ const html=readFileSync('silver-reign-field.html','utf8');
+ const code=html.slice(html.indexOf('const walkSpeed=castleWalkSpeed'),html.indexOf('playerGroundSpeed=Math.hypot'));
+ const step=new Function('T','local','feet','dir','dt','wallTravel','boxContact','slopeTravel','walkableNormal',`
+ const castleWalkSpeed=()=>5.6,castleCombatActive=()=>false,castleBuffs={},move='',magnitude=1,coverNormal=null,sneaking=false;
+ const castleWalkGround=()=>false,stageRay=(...args)=>new T.Raycaster(...args),castleRayCandidates=(r,o)=>o,worldLandscape=null,castleStepHeight=()=>false;
+ const ray=stageRay(),guardBoxes=[],wallBoxes=[],furnitureBoxes=[],root=null,stealthUnits=[],vy=0;
+ `+code);
+ for(const angle of [0,.42,1.2])for(const fps of [10,30,60]){
+  const wall=new T.Mesh(new T.BoxGeometry(.1,4,50),new T.MeshBasicMaterial({side:T.DoubleSide}));
+  wall.rotation.y=angle;wall.updateMatrixWorld(true);
+  const normal=new T.Vector3(1,0,0).applyQuaternion(wall.quaternion),along=new T.Vector3(0,0,1).applyQuaternion(wall.quaternion);
+  const feet=normal.clone().multiplyScalar(.265),dir=along.clone().addScaledVector(normal,-.26).normalize();
+  for(let i=0;i<fps;i++)step(T,[wall],feet,dir,1/fps,wallTravel,boxContact,slopeTravel,walkableNormal);
+  assert.ok(feet.dot(normal)>.24);assert.ok(feet.dot(along)>5.2);
+  const before=feet.clone();step(T,[wall],feet,normal.clone().negate(),1/fps,wallTravel,boxContact,slopeTravel,walkableNormal);
+  assert.ok(feet.distanceTo(before)<1e-6);
+ }
 });

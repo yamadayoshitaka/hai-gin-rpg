@@ -93,6 +93,12 @@ export async function createMapChipLibrary(report=()=>{},sites=[]){
  const key=mat.uuid;if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],col:[],idx:[],verts:new Map()});
  const b=batches.get(key);function index(ii,jj){const k=(jj*xs.length+ii)+'|'+id;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));const rgb=fieldTint(layout,p[0],p[2],p[1],id);
  const band=Math.cos(p[0]*Math.PI/4),wave=Math.sin(p[2]*.31+p[0]*.17);
+ if(id==='tile-straight'){
+  const shoulder=Math.min(1,Math.abs(p[0])/12),rut=Math.exp(-((Math.abs(p[0])-4)**2)/3);
+  rgb[0]*=1.06-.16*rut+.04*wave;rgb[1]*=.98+.09*shoulder-.18*rut;rgb[2]*=.9-.12*rut;
+ }
+ if(id==='tile-courtyard'){const joint=.94+.045*band*Math.cos(p[2]*Math.PI/4);rgb[0]*=joint*1.04;rgb[1]*=joint;rgb[2]*=joint*.96;}
+ if(id==='tile-garden'){rgb[0]*=.9+.05*wave;rgb[1]*=1.05+.06*wave;rgb[2]*=.91;}
  if(id==='tile-farm'){rgb[1]*=1.04+.16*band;rgb[0]*=.94-.08*band;}
  if(id==='tile-rice_paddy'){rgb[0]*=.71;rgb[1]*=.93+.09*band;rgb[2]*=1.06+.07*wave;}
  if(id==='tile-beach'){rgb[0]*=1.08;rgb[1]*=1.02;rgb[2]*=.9+.04*wave;}

@@ -49,8 +49,9 @@ export function createGroundTextures(size=512){
   if(kind==="wood"){
    const x=u*6,edge=Math.min(x%1,1-x%1),seam=Math.min(1,edge/.045);
    const fiber=.5+.5*Math.sin(tau*(47*u+Math.sin(tau*v*3)*.15+Math.sin(tau*v)*.2));
-   const h=seam*(.58+.10*fiber+.025*grain);
-   return {h,c:.26+.18*seam+.04*fiber+.025*grain,rough:.92-.10*fiber};
+   const plank=Math.sin(13*Math.floor(x)),ring=Math.sin(tau*(9*u+.12*Math.sin(tau*v)+.06*grain));
+   const h=seam*(.58+.10*fiber+.025*grain+.018*ring);
+   return {h,c:.26+.18*seam+.04*fiber+.025*grain+.029*plank+.018*ring,rough:.9-.10*fiber+.024*plank};
   }
   const row=Math.floor(v*12),fx=(u*8+(row%2)*.5)%1,fy=v*12-row;
   const seam=Math.min(1,Math.min(fx,1-fx,fy,1-fy)/.065);
@@ -84,7 +85,7 @@ export function createGroundTextures(size=512){
     if(t.generateMipmaps&&t.minFilter===T.LinearMipmapLinearFilter){const a=Math.max(1,Math.min(4,maxAnisotropy));if(t.anisotropy<a){t.anisotropy=a;t.needsUpdate=true;audit.sampledTextures++;}}
    }
    if(source.map||source.metalness>.35||/metal|hinge|glass|brass|handle|iron|cloth/i.test(o.name))return;
-   const name=o.name,kind=/^(?:roof_(?:gabled|tile|ridge|slate)|town_tower_roof)/i.test(name)?"roof":/^wood_(?:entry|door|wall|floor|beam|window|roof|plank|fence|town_gate)|(?:table|chair|bookcase|barrel|bench|crate|wardrobe|cabinet|bookshelf|timber)(?:[_. -]|$)/i.test(name)?"wood":null;
+   const name=o.name,kind=/^(?:roof_(?:gabled|tile|ridge|slate)|town_tower_roof)/i.test(name)?"roof":/^wood_(?:entry|door|wall|floor|beam|window|roof|plank|fence|town_gate)|(?:^|[_. -])(?:table|chair|bookcase|barrel|bench|crate|wardrobe|cabinet|bookshelf|timber|stool|desk|chest|shelf|counter|cart|drawer)(?:[_. -]|$)/i.test(name)?"wood":null;
    if(!kind)return;
    let perKind=clones.get(source);if(!perKind){perKind=new Map();clones.set(source,perKind);}
    if(!perKind.has(kind)){

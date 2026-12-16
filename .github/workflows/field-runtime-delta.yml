@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Stream regional LODs and publish field material improvements v2'
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Publish field stick and wall travel improvements v1'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
@@ -31,6 +31,8 @@ jobs:
             qa/world-movement-policy.test.mjs
             qa/world-render-policy.test.mjs
             tools/apply-field-detail.py
+            tools/apply-field-controls.py
+            silver-reign-field.html
       - name: Check regional transitions, material reuse, movement and visibility
         run: |
           set -euo pipefail
@@ -59,6 +61,7 @@ jobs:
           set -euo pipefail
           test -s pages-dist/world-preview/regional/manifest.json
           python tools/apply-field-detail.py pages-dist/silver-reign-field.html
+          python tools/apply-field-controls.py pages-dist/silver-reign-field.html
           for f in src/world-{regional-runtime,seamless,mapchips,surface-textures,movement-policy,field-detail}.mjs; do
             node --check "$f"
             cp "$f" pages-dist/world-preview/src/
