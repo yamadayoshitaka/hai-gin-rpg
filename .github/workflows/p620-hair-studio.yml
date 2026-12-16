@@ -1,0 +1,219 @@
+name: P620 Hair Assembly Studio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p620-hair-studio.yml']
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: Reference master ID
+        default: altea-ref-p619
+        required: true
+      head:
+        description: Skinhead master ID
+        default: altea-head-p618
+        required: true
+      baseline:
+        description: Existing output ID (optional)
+        default: altea-out-p618
+        required: false
+      mode:
+        type: choice
+        options: [full, parts, assembly]
+        default: full
+        required: true
+      parts:
+        description: Optional reusable part IDs (comma separated)
+        default: ''
+        required: false
+      name:
+        description: Output name (ASCII ID)
+        default: altea-p620
+        required: true
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: p620-manufacture
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REF_ID: ${{ inputs.reference || 'altea-ref-p619' }}
+      HEAD_ID: ${{ inputs.head || 'altea-head-p618' }}
+      BASE_ID: ${{ github.event_name == 'push' && 'altea-out-p618' || inputs.baseline }}
+      MODE: ${{ inputs.mode || 'full' }}
+      PART_IDS: ${{ inputs.parts }}
+      OUT_NAME: ${{ inputs.name || 'altea-p620' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hair-studio-p620
+            hair-assembly-p619
+            altea_p619_references.zip
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: .github/actions/setup-blender
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate master and resolve selected immutable input versions
+        run: |
+          set -euo pipefail
+          python -m pip install Pillow numpy scipy
+          mkdir -p work/p620
+          if ! curl -fsSL --retry 2 https://yamadayoshitaka.github.io/hai-gin-rpg/hair-studio/studio/results.json -o /tmp/results.json; then
+            # First run only; later registered resources must be retrievable.
+            test -z "$PART_IDS"
+            printf '{"schema":1,"outputs":[],"parts":[]}' > /tmp/results.json
+          fi
+          if [[ "$HEAD_ID" == altea-head-p618 ]]; then
+            if ! curl -fsI https://yamadayoshitaka.github.io/hai-gin-rpg/hair-studio/parts/altea/altea-skinhead.glb >/dev/null; then
+              gh run download 49790002728 -R "$GITHUB_REPOSITORY" -n p618-altea-assembly -D /tmp/p620-seed-fallback
+            fi
+          fi
+          python hair-studio-p620/resolve.py --reference "$REF_ID" --head "$HEAD_ID" --baseline "$BASE_ID" --mode "$MODE" --parts "$PART_IDS" --name "$OUT_NAME" --work /tmp/p620 --results /tmp/results.json
+          cp /tmp/p620/request.json work/p620/
+      - uses: ./blender-support/.github/actions/setup-blender
+      - name: Create independent parts, fit, regress and export GLB
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends xvfb xauth
+          fi
+          blender_run() {
+            xvfb-run -a env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr 'import os,sys;sys.path.insert(0,os.environ["BLENDER_DEPS"])' --python "$@"
+          }
+          if [[ "$REF_ID" == altea-ref-p619 && "$HEAD_ID" == altea-head-p618 && "$BASE_ID" == altea-out-p618 && "$MODE" != assembly && -z "$PART_IDS" ]]; then
+            gh run download 49790002728 -R "$GITHUB_REPOSITORY" -n p618-altea-assembly -D /tmp/p618
+            cmp /tmp/p620/head.glb /tmp/p618/altea-skinhead.glb
+            cmp /tmp/p620/baseline.glb /tmp/p618/altea-hair.glb
+            python hair-assembly-p619/prepare.py /tmp/p620/references.zip /tmp/raw
+            # P619 consumes completed P618 GLBs, not the raw P612 cap.
+            blender_run hair-assembly-p619/build.py -- /tmp/raw /tmp/p618 /tmp/p619-generated
+            python hair-studio-p620/seed.py /tmp/p619-generated work/p620 /tmp/p618 /tmp/p620
+          else
+            if [[ "$MODE" != assembly ]]; then python hair-studio-p620/prepare.py /tmp/p620; fi
+            blender_run hair-studio-p620/engine.py -- /tmp/p620 work/p620
+          fi
+          cmp /tmp/p620/head.glb work/p620/head.glb
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('work/p620');a=json.loads((p/'audit.json').read_text());r=json.loads((p/'request.json').read_text());parts=json.loads((p/'parts.json').read_text())
+          assert a['coverage_candidate']>=a['coverage_baseline']
+          assert a.get('new_hair_collision_fraction',a.get('collision_after',1))<=.055
+          assert parts or r['mode']=='assembly'
+          for part in parts:
+              assert (p/part['file']).open('rb').read(4)==b'glTF'
+          if r['mode']!='parts':assert (p/'hair.glb').open('rb').read(4)==b'glTF'
+          (p/'passed.ok').write_text('PASS')
+          PY
+      - name: Verify registry and client syntax
+        run: |
+          python -m py_compile hair-studio-p620/*.py
+          python - <<'PY'
+          from pathlib import Path
+          x=Path('hair-studio-p620/index.html').read_text().split('<script type="module">',1)[1].split('</script>',1)[0]
+          Path('/tmp/p620-ui.mjs').write_text(x)
+          PY
+          node --check /tmp/p620-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p620-manufactured
+          path: work/p620/
+          retention-days: 30
+          if-no-files-found: warn
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hair-studio-p620
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: p620-manufactured
+          path: /tmp/p620
+      - name: Restore latest successful Pages before adding version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+          # Never silently discard the two known working Altea viewers.
+          for pair in '49790002728 p618-altea-assembly altea' '49795924647 p619-altea-completion altea-p619'; do
+            read -r run art sub <<< "$pair"
+            target="pages-dist/hair-studio/parts/$sub"
+            if [[ ! -s "$target/altea-hair.glb" ]]; then
+              gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$art" -D "/tmp/$sub"
+              mkdir -p "$target"
+              cp -an "/tmp/$sub/." "$target/"
+              rm -f "$target"/*.blend
+            fi
+            test -s "$target/altea-skinhead.glb"
+          done
+      - name: Add immutable output and append master catalog, preserve existing files
+        run: |
+          set -euo pipefail
+          test "$(cat /tmp/p620/passed.ok)" = PASS
+          # Hash all existing model files before publication, verify afterwards.
+          find pages-dist -type f -name '*.glb' -print0 | sort -z | xargs -0 -r sha256sum > /tmp/models.sha
+          python hair-studio-p620/publish.py pages-dist /tmp/p620 hair-studio-p620 "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          sha256sum -c --quiet /tmp/models.sha
+          test -s pages-dist/hair-studio/studio/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p620-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Wait for artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p620-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length") == 1 ]]; then
+              sleep 30; exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p620-${{ github.run_attempt }}

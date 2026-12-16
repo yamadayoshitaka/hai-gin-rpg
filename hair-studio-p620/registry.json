@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "references": [
+    {"id":"altea-ref-p619","name":"アルテア P619 追加原画","kind":"reference","active":true,"format":"altea-sheet-v1","source":{"type":"repo","path":"altea_p619_references.zip"}}
+  ],
+  "heads": [
+    {"id":"altea-head-p618","name":"アルテア P618 スキンヘッド","kind":"head","active":true,"source":{"type":"pages","path":"hair-studio/parts/altea/altea-skinhead.glb"}}
+  ],
+  "outputs": [
+    {"id":"altea-out-p618","name":"アルテア P618","kind":"output","head":"altea-head-p618","reference":"altea-ref-p619","active":true,"source":{"type":"pages","path":"hair-studio/parts/altea/altea-hair.glb"}},
+    {"id":"altea-out-p619","name":"アルテア P619","kind":"output","head":"altea-head-p618","reference":"altea-ref-p619","active":true,"source":{"type":"pages","path":"hair-studio/parts/altea-p619/altea-hair.glb"}}
+  ]
+}
