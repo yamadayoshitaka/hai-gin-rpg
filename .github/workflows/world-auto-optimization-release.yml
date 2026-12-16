@@ -57,7 +57,15 @@ jobs:
           tar -xf /tmp/world-auto-base/artifact.tar -C site
           rm -rf /tmp/world-auto-base
           for p in index.html game.html body-action-studio.html face-regression-viewer.html silver-reign-field.html world-action-castle.html stage-output/object-master.json; do
-            curl -fsSL --retry 3 "https://yamadayoshitaka.github.io/hai-gin-rpg/$p?verify=$GITHUB_RUN_ID" -o /tmp/world-auto-live
+            echo "Verifying $p"
+            status=$(curl -sSL --retry 3 -w "%{http_code}" "https://yamadayoshitaka.github.io/hai-gin-rpg/$p?verify=$GITHUB_RUN_ID" -o /tmp/world-auto-live)
+            if [ "$status" = 404 ] && [ ! -e "site/$p" ]; then
+              case "$p" in
+                index.html|silver-reign-field.html|world-action-castle.html|stage-output/object-master.json) echo "::error::Required baseline missing: $p"; exit 1 ;;
+                *) echo "::notice::Optional viewer absent from both live and artifact: $p"; continue ;;
+              esac
+            fi
+            test "$status" = 200 || { echo "::error::HTTP $status for $p"; exit 1; }
             cmp /tmp/world-auto-live "site/$p"
           done
           echo "Baseline deployment run $id" >> "$GITHUB_STEP_SUMMARY"
