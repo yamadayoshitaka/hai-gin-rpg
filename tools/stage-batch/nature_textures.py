@@ -44,6 +44,8 @@ def maps(key, size=None):
     if key in ("water","river","deepsea","shore"):
         h=.055*np.sin(2*np.pi*(8*x+3*y))+.025*np.sin(2*np.pi*(3*x-13*y))+.012*np.sin(2*np.pi*(23*x+17*y))
     if key=="snow":h*=.35
+    if key=="ice":h*=.45
+    if key=="moss":h+=.035*np.sin(2*np.pi*(37*x+11*y))*np.sin(2*np.pi*(13*x-29*y))
     base=np.array(colors.get(key,colors["soil"]),dtype=np.float32)
     rgb=np.clip(base[None,None,:]*(1+h[:,:,None]*1.25),0,1)
     if key in ("stone","cliff","gravel","soil","bark","birch","sand"):
@@ -52,7 +54,7 @@ def maps(key, size=None):
     strength=1.2 if key in ("water","river","deepsea","shore","ice") else 3
     dx=(np.roll(h,-1,1)-np.roll(h,1,1))*strength*size/1024;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*strength*size/1024
     n=np.stack([-dx,-dy,np.ones_like(h)],axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
-    rough=np.clip((.16 if key in ("water","shore","deepsea","river","ice") else .48 if key=="mud" else .85)+h*.22,.05,1)
+    rough=np.clip((.16 if key in ("water","shore","deepsea","river","ice") else .48 if key=="mud" else .93 if key in ("snow","drygrass","ash") else .85)+h*.22,.05,1)
     def image(suffix,data,noncolor=False):
         im=bpy.data.images.new(key+"_"+suffix,width=size,height=size,alpha=True)
         if noncolor:im.colorspace_settings.name="Non-Color"
