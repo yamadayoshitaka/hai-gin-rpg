@@ -1,0 +1,32 @@
+name: World recovery catalog validation
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage-portable-preview
+          run-id: 49277573738
+          github-token: ${{ github.token }}
+          path: recovery
+      - name: Validate castle catalog
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit,unquote
+          p=Path('recovery/stage-output/review-catalog.json')
+          d=json.loads(p.read_text())
+          for m in d['models']:
+              u=m.get('url') or m.get('glb') or ''
+              q=urlsplit(u)
+              target=p.parent/unquote(q.path)
+              print(m.get('id'),u,'local exists:',target.is_file())
+          print('model count:',len(d['models']))
+          assert d['models']
+          PY
