@@ -13,7 +13,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -21,7 +21,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: stage-asset-batch-v2
-          sparse-checkout: tools/stage-batch/register_regional_master.py
+          sparse-checkout: |
+            tools/stage-batch/
+            assets/stage-source/
           sparse-checkout-cone-mode: false
       - name: Restore current Pages and completed regional artifact
         env:
@@ -41,6 +43,8 @@ jobs:
           gh run download "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
           gh run download 49720013380 -n eryndor-all-regional-models -D regional-build
+      - name: Install mapchip generation dependencies
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
       - name: Build isolated staging subtree
         run: |
           set -euo pipefail
@@ -48,6 +52,8 @@ jobs:
           cp -a pages-dist/. /tmp/staging/
           rm -rf /tmp/staging/staging
           python tools/stage-batch/register_regional_master.py /tmp/staging --layout regional-build/sites.json --generated regional-build/models --revision run-49720013380
+          python tools/stage-batch/publish_shared_mapchips.py /tmp/staging --specs assets/stage-source
+          python tools/stage-batch/publish_object_master.py /tmp/staging
           test -s /tmp/staging/silver-reign-field.html
           rm -rf pages-dist/staging
           mv /tmp/staging pages-dist/staging
