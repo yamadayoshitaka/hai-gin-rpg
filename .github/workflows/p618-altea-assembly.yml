@@ -1,0 +1,155 @@
+name: P618 Altea independent rear surfaces and first assembly
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p618-altea-assembly.yml','hair-assembly-p618/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hair-assembly-p618
+      - uses: actions/checkout@v4
+        with:
+          ref: c450f0d86ca81187510d7cb055dfd934977382fa
+          path: pinned-p615
+          sparse-checkout: hair-quality-p615
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load exact Altea P597-derived head and original measured cap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16930106944" --jq '.expired == false and .workflow_run.id == 49646102182' | grep -Fx true
+          gh run download 49646102182 -R "$GITHUB_REPOSITORY" -n p612-character-studio -D /tmp/p612
+          root=/tmp/p612/character-sources
+          test -s "$root/altea/model/lucia_skinhead.glb"
+          test -s "$root/altea/model/lucia_hair_base.glb"
+          sha256sum "$root/altea/model/lucia_skinhead.glb" "$root/altea/model/lucia_hair_base.glb"
+      - name: Build original P615 lock meshes and their inferred rear surfaces
+        run: |
+          set -euo pipefail
+          cp -a pinned-p615/hair-quality-p615 .
+          python -m pip install Pillow
+          python hair-assembly-p618/prepare.py hair-quality-p615 /tmp/raw
+          node --max-old-space-size=4096 hair-assembly-p618/parts.mjs /tmp/raw /tmp/parts
+      - name: Blender assemble against the measured head, export independent GLBs and five renders
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender xvfb xauth
+          mkdir -p work/p618
+          root=/tmp/p612/character-sources/altea/model
+          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python hair-assembly-p618/build.py -- /tmp/raw /tmp/parts work/p618 "$root/lucia_skinhead.glb" "$root/lucia_hair_base.glb"
+          cmp "$root/lucia_skinhead.glb" work/p618/altea-skinhead.glb
+          for f in fringe braid bun altea-hair altea-skinhead; do test -s "work/p618/$f.glb"; done
+          for f in front left right rear crown; do test -s "work/p618/$f.png"; done
+          cp /tmp/raw/{11023,11024,11026}.png work/p618/
+          cp hair-assembly-p618/{index.html,README.md} work/p618/
+      - name: Local Three runtime and mobile browser regression
+        run: |
+          set -euo pipefail
+          cd hair-assembly-p618
+          npm install --no-save three@0.160.1 playwright
+          npx playwright install --with-deps chromium
+          mkdir -p ../work/p618/vendor/three/examples
+          cp -a node_modules/three/build ../work/p618/vendor/three/
+          cp -a node_modules/three/examples/jsm ../work/p618/vendor/three/examples/
+          python -m http.server 8765 --bind 127.0.0.1 --directory ../work/p618 >/tmp/p618-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node browser-test.mjs http://127.0.0.1:8765/ /tmp/p618-mobile.png
+          cp /tmp/p618-mobile.png ../work/p618/mobile-review.png
+          echo PASS > ../work/p618/p618-test.ok
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p618-altea-assembly
+          path: work/p618/
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p618-altea-assembly
+          path: /tmp/p618
+      - name: Restore latest verified existing Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+          test -s pages-dist/hair-studio/parts/index.html
+      - name: Overlay candidate in P615 subdirectory only, preserve every other file
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil
+          base=Path("pages-dist");src=Path("/tmp/p618");dest=base/"hair-studio"/"parts"/"altea"
+          assert (src/"p618-test.ok").read_text().strip()=="PASS"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and not p.is_relative_to(dest)}
+          dest.mkdir(parents=True,exist_ok=True)
+          shutil.copytree(src,dest,dirs_exist_ok=True,ignore=shutil.ignore_patterns("*.blend","*.blend1"))
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("Preserved previous files:",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p618-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Confirm artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p618-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length") == 1 ]]; then
+              sleep 30; exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p618-${{ github.run_attempt }}
