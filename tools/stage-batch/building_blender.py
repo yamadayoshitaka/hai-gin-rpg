@@ -163,6 +163,13 @@ for floor in spec["floors"]:
             roof=bpy.data.objects.new("roof_gabled_roof",mesh);bpy.context.collection.objects.link(roof);roof.parent=g
             roof["architecture_shell"]=True
             cube("roof_ridge_cap",(W/2,D/2,e+r+.035),(.22,D+.82,.13),g)
+            for yy in (-.35,D+.35):
+                for sign in (-1,1):
+                    fascia=cube("wood_gable_rake",(W/2+sign*(W+.7)/4,yy,e+r/2),(math.hypot((W+.7)/2,r),.14,.16),g)
+                    if fascia:fascia.rotation_euler.y=sign*math.atan2(r,(W+.7)/2)
+            for xx in (-.34,W+.34):
+                cube("metal_rain_downpipe",(xx,D-.18,(e-.15)/2),(.09,.09,max(.1,e-.15)),g)
+
             for xx in (-.34,W+.34):
                 cube("wood_roof_eave_fascia",(xx,D/2,e-.07),(.13,D+.72,.23),g)
                 cube("metal_roof_gutter",(xx,D/2,e-.15),(.13,D+.78,.12),g)
