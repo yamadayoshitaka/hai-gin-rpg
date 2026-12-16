@@ -21,6 +21,7 @@ jobs:
           sparse-checkout: |
             tools/stage-batch/build_regional_candidates.py
             tools/stage-batch/lod_blender.py
+            tools/stage-batch/validate_regional_layout.py
             tools/stage-batch/publish_continent_sites.py
       - uses: actions/checkout@v4
         with:
@@ -45,6 +46,8 @@ jobs:
           node --input-type=module -e "import fs from 'node:fs';import {continentSites,validateContinentSites} from './src/world-continent-sites.mjs';const a=JSON.parse(fs.readFileSync('design/silver-reign/eryndor-locations.json')),l=JSON.parse(fs.readFileSync('design/silver-reign/world-tile-layout.json')),s=continentSites(a,l);validateContinentSites(s,a);fs.writeFileSync('../regional-build/sites.json',JSON.stringify(s));fs.writeFileSync('../regional-build/new-sites.json',JSON.stringify(s));"
           for f in src/world-*.mjs; do node --check "$f"; done
           cd ..
+      - name: Validate room connectivity before Blender generation
+        run: python tools/stage-batch/validate_regional_layout.py regional-build/sites.json
       - name: Restore verified object library for generation
         env:
           GH_TOKEN: ${{ github.token }}
