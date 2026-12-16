@@ -52,3 +52,9 @@ jobs:
           path: generated/terrain-pbr/
           compression-level: 0
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terrain-pbr-mobile-runtime
+          path: generated/terrain-pbr/1024/
+          retention-days: 14
+
