@@ -103,3 +103,83 @@ jobs:
         with:
           name: p607-geometry-audit
           path: output/
+  publish:
+    needs: validate
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p607-geometry-audit
+          path: /tmp/p607
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only P607 viewer
+        run: |
+          test -s /tmp/p607/index.html
+          test -s /tmp/p607/lucia-P607.glb
+          test -s /tmp/p607/altea-P607.glb
+          mkdir -p pages-dist/hair-p607
+          cp -a /tmp/p607/. pages-dist/hair-p607/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p607-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p607-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p607-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p607-${{ github.run_attempt }}
