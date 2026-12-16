@@ -4,8 +4,16 @@ src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
 out.mkdir(parents=True,exist_ok=True)
 rows=[]
+scene_totals={}
 for level,ratio in ((1,.55),(2,.25)):
     bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
+    def triangle_total():
+        total=0
+        for obj in bpy.context.scene.objects:
+            if obj.type=="MESH":
+                obj.data.calc_loop_triangles();total+=len(obj.data.loop_triangles)
+        return total
+    scene_before=triangle_total()
     for o in bpy.context.scene.objects:
         if o.type!="MESH" or o.data.shape_keys or o.animation_data or o.get("guard_section") or o.get("interactive_door") or o.get("dynamicCollision") or o.get("castle_required_asset"):continue
         o.data.calc_loop_triangles()
@@ -28,7 +36,9 @@ for level,ratio in ((1,.55),(2,.25)):
             after=before
         elif original.users==0:bpy.data.meshes.remove(original)
         rows.append({"level":level,"mesh":o.name,"before":before,"after":after})
+    scene_after=triangle_total()
+    scene_totals[str(level)]={"before":scene_before,"after":scene_after,"reduction":1-scene_after/max(1,scene_before)}
     bpy.ops.export_scene.gltf(filepath=str((out/f"lod-{level}.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=85)
     (out/"lod-audit.json").write_text(json.dumps(rows,indent=2))
     totals={str(k):{"before":sum(r["before"] for r in rows if r["level"]==k),"after":sum(r["after"] for r in rows if r["level"]==k)} for k in (1,2)}
-    (out/"lod-reduction-summary.json").write_text(json.dumps(totals,indent=2))
+    (out/"lod-reduction-summary.json").write_text(json.dumps({"modified_meshes":totals,"whole_scene":scene_totals},indent=2))
