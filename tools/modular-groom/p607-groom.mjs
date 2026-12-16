@@ -24,7 +24,7 @@ export function baseWarp(d,p,forehead=0){
 function scalp(d,a,r,forehead){const [p,n]=sample(d,a,r);return [baseWarp(d,p,forehead),n]}
 function diskTarget(x,z,dx,dz){const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const dot=x*dx+z*dz,k=Math.max(0,-dot+Math.sqrt(Math.max(0,dot*dot+1-x*x-z*z)));return [x+dx*k,z+dz*k]}
 export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={}){
- const m=d.meta,H=m.head_height,[cx,top,cz]=m.center,S=lines?19:15,groups={};global={...GLOBAL_DEFAULTS,...global};for(const id of OUTPUT_PARTS)groups[id]={position:[],color:[],uv:[],index:[],count:0,crown:0};
+ const m=d.meta,H=m.head_height,[cx,top,cz]=m.center,S=lines?25:25,groups={};global={...GLOBAL_DEFAULTS,...global};for(const id of OUTPUT_PARTS)groups[id]={position:[],color:[],uv:[],index:[],count:0,crown:0};
  count=Math.min(count,m.strand_count);const cfg={};for(const id of PARTS){const s={...DEFAULTS[id],...settings[id]};cfg[id]={...s,rootColor:color(s.color),tipColor:color(s.tip)}}
  // Paired antenna roots: exact same polar coordinate magnitude, random
  // seed and cut profile. Each side remains attached to its own scalp.
@@ -107,7 +107,8 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
    if(lines){g.position.push(...p);g.color.push(...c);if(j)g.index.push(base+j-1,base+j);continue}
    const before=points[Math.max(0,j-1)],after=points[Math.min(S-1,j+1)],T=unit(...after.map((v,k)=>v-before[k])),normal=unit(p[0]-cx,Math.max(0,p[1]-(top-H*.30)),p[2]-cz);
    let B=unit(T[1]*normal[2]-T[2]*normal[1],T[2]*normal[0]-T[0]*normal[2],T[0]*normal[1]-T[1]*normal[0]);if(Math.hypot(...B)<.1)B=[Math.cos(dest),0,-Math.sin(dest)];
-   const width=ww*(.80+.45*(1-r)*Math.sin(Math.PI*t)+.35*crownBlend*(1-t))*(s.cut==='blunt'?1-.10*t:1-.78*t**4);
+   const taper=clamp(Number(s.tipTaper??.92),0,.99), fullness=clamp(Number(s.bundleFullness??1),.5,1.8);
+   const width=ww*fullness*(.80+.45*(1-r)*Math.sin(Math.PI*t)+.35*crownBlend*(1-t))*(s.cut==='blunt'?1-.10*t:1-taper*smooth(t)**3);
    for(const k of [-1,1]){g.position.push(p[0]+k*B[0]*width,p[1]+k*B[1]*width,p[2]+k*B[2]*width);g.color.push(...c);g.uv.push(k<0?0:1,t)}
    if(j){const b=base+j*2;g.index.push(b-2,b-1,b,b-1,b+1,b)}
   }
