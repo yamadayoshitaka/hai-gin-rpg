@@ -51,6 +51,22 @@ elif kind=="garden_tile":
     o=bpy.context.object;o.name=material+"_garden_tile";o.dimensions=(w*u,d*u,.08)
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     o["map_tile"]=True;o["tile_width"]=w*u;o["tile_depth"]=d*u;o["tile_material"]=material
+    # Optional garden paving, kept within the original footprint.
+    if material=="grass" and s.get("garden_detail",True):
+        vs=[];fs=[]
+        width=w*u;depth=d*u
+        count=min(64,max(1,int(depth/.65)))
+        for i in range(count):
+            y=(i+.5)*depth/count
+            rx=min(.32,width*.18);ry=min(.25,depth/count*.36)
+            x=width*.5+.08*rx*math.sin(i*1.7)
+            n=len(vs);vs.extend([(x-rx,y-ry,.012),(x+rx,y-ry,.012),(x+rx,y+ry,.012),(x-rx,y+ry,.012)]);fs.append((n,n+1,n+2,n+3))
+        detail=mesh("terrain_detail_garden_path",vs,fs)
+        mat=bpy.data.materials.new("garden_path_stone");attach(mat,"stone");detail.data.materials.append(mat)
+        uv=detail.data.uv_layers.new(name="GardenUV").data
+        for loop in detail.data.loops:
+            v=detail.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,v.y/2)
+        detail["visual_only"]=True;detail["lod_detail"]=True
 elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
     pattern=s["pattern"];n=32;size=w*u;depth=d*u
     verts=[(x*size/n,y*depth/n,0) for y in range(n+1) for x in range(n+1)]
