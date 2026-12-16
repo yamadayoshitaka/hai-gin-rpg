@@ -8,7 +8,7 @@ for o in list(bpy.context.scene.objects):
     n=o.name.lower()
     dims=list(o.dimensions)
     if min(dims)<=0:continue
-    if not o.get("architecture_shell") and not o.get("map_tile") and len(o.data.polygons)<2000 and not any(k in n for k in ("guard","baluster","handrail","atrium_rail","merlon")) and not o.data.shape_keys and len(o.data.polygons)>=4 and min(dims)>.12 and not n.startswith(("wall_","floor_slab","room_floor","wood_stair_step")):
+    if not o.get("visual_detail") and not o.get("architecture_shell") and not o.get("map_tile") and len(o.data.polygons)<2000 and not any(k in n for k in ("guard","baluster","handrail","atrium_rail","merlon")) and not o.data.shape_keys and len(o.data.polygons)>=4 and min(dims)>.12 and not n.startswith(("wall_","floor_slab","room_floor","wood_stair_step")):
         # Bake bevel directly in mesh space without scene-wide operator evaluation.
         soft=any(k in n for k in ("fabric","mattress","pillow","runner","carpet"))
         width=min(.12 if soft else .065,min(dims)*(.24 if soft else .12))
@@ -26,6 +26,7 @@ for o in list(bpy.context.scene.objects):
         for mod in list(o.modifiers):
             if mod.name in ("Detail edge bevel","Weighted surface normals"):
                 bpy.ops.object.modifier_apply(modifier=mod.name)
-    rows.append({"name":o.name,"dimensions":dims,"vertices":len(o.data.vertices),"faces":len(o.data.polygons)})
+    o.data.calc_loop_triangles()
+    rows.append({"triangles":len(o.data.loop_triangles),"name":o.name,"dimensions":dims,"vertices":len(o.data.vertices),"faces":len(o.data.polygons)})
 bpy.ops.wm.save_as_mainfile(filepath=str(p))
 (p.parent/"geometry-detail-audit.json").write_text(json.dumps({"status":"review_only","original_match":None,"meshes":rows},indent=2))
