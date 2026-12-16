@@ -109,7 +109,7 @@ if mode!='assembly':
     # Distinct region volumes, each has closed boundary and independent mesh node.
     slots={'crown':(Z>=N*.75),'front':(Z<N*.75)&(Y<N*.33),'rear':(Z<N*.75)&(Y>N*.66),'side-left':(Z<N*.75)&(Y>=N*.33)&(Y<=N*.66)&(X<N*.5),'side-right':(Z<N*.75)&(Y>=N*.33)&(Y<=N*.66)&(X>=N*.5)}
     facespec=[((-1,0,0),[(0,0,0),(0,0,1),(0,1,1),(0,1,0)]),((1,0,0),[(1,0,0),(1,1,0),(1,1,1),(1,0,1)]),((0,-1,0),[(0,0,0),(1,0,0),(1,0,1),(0,0,1)]),((0,1,0),[(0,1,0),(0,1,1),(1,1,1),(1,1,0)]),((0,0,-1),[(0,0,0),(0,1,0),(1,1,0),(1,0,0)]),((0,0,1),[(0,0,1),(1,0,1),(1,1,1),(0,1,1)])]
-    m=material()
+    m=material();fallback_color=np.median(colors['front'][masks['front']],axis=0)
     for slot,mask in slots.items():
         vox=occupancy&mask;verts=[];idx={};faces=[]
         for x,y,z in np.argwhere(vox):
@@ -150,7 +150,7 @@ if mode!='assembly':
             for k,(row,col,w) in samples.items():
                 if k not in colors or not masks[k][row,col]:continue
                 w=max(.025,float(w))**2;accum+=colors[k][row,col]*w;weight+=w
-            c=accum/weight if weight>0 else np.median(colors['front'][masks['front']],axis=0)
+            c=accum/weight if weight>0 else fallback_color
             attr.data[i].color=(*c,1)
         for f in mesh.polygons:f.use_smooth=True
         o['slot']=slot;o['source']=req['reference']['id'];groups[slot]=[o]
