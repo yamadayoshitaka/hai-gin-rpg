@@ -40,3 +40,17 @@ export function createTowerLiftMotion(lift,{speed=1.5}={}){
  let y=lift.stops[0].y,target=y;
  return {get y(){return y},get moving(){return y!==target},request(level){const stop=lift.stops.find(s=>s.level===level);if(!stop)return false;target=stop.y;return true},tick(dt){const delta=target-y;y+=Math.sign(delta)*Math.min(Math.abs(delta),speed*Math.max(0,dt));return y},supports(x,z,feetY,margin=0){return Math.abs(x-lift.x)<=lift.width/2-margin&&Math.abs(z-lift.z)<=lift.depth/2-margin&&Math.abs(feetY-y)<=.25}};
 }
+
+export function bindTowerLift(tower,{speed=1.5}={}){
+ const lift=tower.userData.navigation?.lift;
+ const platform=tower.getObjectByName('tower_lift_platform');
+ if(!lift||!platform)return null;
+ const motion=createTowerLiftMotion(lift,{speed});
+ return {request:level=>motion.request(level),tick(dt,localFeet){
+ const old=motion.y;
+ const riding=localFeet&&motion.supports(localFeet.x,localFeet.z,localFeet.y);
+ const y=motion.tick(dt);platform.position.y=y;
+ if(riding)localFeet.y+=y-old;
+ return {y,riding:Boolean(riding),moving:motion.moving};
+ }};
+}
