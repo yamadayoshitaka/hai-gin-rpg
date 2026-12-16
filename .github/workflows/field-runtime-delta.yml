@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Align free chase camera with forward stick on main'
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Wait for Pages artifact visibility before publishing aligned camera'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
@@ -87,6 +87,33 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist
+      - name: Wait for the completed Pages upload to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in {1..24}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false and .size_in_bytes>0) | .id' | grep -Eq '^[0-9]+
+        id: deployment
+
+      - name: Compare deployed world modules and catalogs against uploaded bytes
+        run: |
+          set -euo pipefail
+          for file in silver-reign-field.html world-preview/src/world-{seamless,regional-runtime,mapchips,movement-policy,surface-textures,field-detail}.mjs; do
+            for i in {1..15}; do
+              if curl --max-time 30 -fsSL "${{ steps.deployment.outputs.page_url }}$file?release=$GITHUB_RUN_ID-$i" -o /tmp/live && cmp -s "/tmp/live" "pages-dist/$file"; then break; fi
+              sleep 6
+            done
+            cmp /tmp/live "pages-dist/$file"
+          done
+; then
+              sleep 10
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages upload did not appear in the run artifact list"
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
 
