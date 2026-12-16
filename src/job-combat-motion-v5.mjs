@@ -37,7 +37,19 @@ function castPhases(prep,hit,kind){
  const settle=blend(hit,G,kind==='defense'?.25:.42);
  return [{t:0,...G},{t:.09,...blend(G,prep,.35)},{t:.18,...prep},{t:.34,...gather},{t:.49,...charge},{t:.61,...release},{t:.72,...hit},{t:.86,...hit},{t:.94,...settle},{t:1,...G}];
 }
-const M=(label,prep,hit,chant,reading,kind='attack')=>({label,kind,duration:2.8,chant,reading,keys:castPhases(prep,hit,kind)});
+const M=(label,prep,hit,chant,reading,kind='attack')=>{
+ const keys=castPhases(prep,hit,kind);
+ const ritual=/召喚|精霊/.test(label),heal=/回復|治癒|祈り|加護/.test(label),lightning=/雷/.test(label);
+ for(const k of keys){
+  if(k.t<=.18||k.t>=.72)continue;
+  const phase=(k.t-.18)/.54,w=Math.sin(Math.PI*phase);
+  const spread=ritual?.065:heal?.035:lightning?.018:.025;
+  k.hand=[k.hand[0]-spread*w,k.hand[1]+(ritual?.045:.018)*w,k.hand[2]];
+  k.off=[k.off[0]+spread*w,k.off[1]+(heal?.04:.015)*w,k.off[2]];
+  k.chest+=(lightning?8:ritual?4:2)*w;
+ }
+ return {label,kind,duration:2.8,chant,reading,keys};
+};
 const gather=P(0,0,[0,-.01],.025,4,[-.095,.76,.20],[.095,.76,.20],[0,1,0],.14);
 const raise=P(0,0,[0,0],.015,-4,[-.16,.94,.12],[.16,.94,.12],[0,1,0],.13);
 const guard=P(-15,-8,[0,-.025],.045,9,[-.09,.80,.19],[.09,.81,.16],[0,1,.1],.95);
@@ -139,8 +151,7 @@ function compiledChannels(keys){
 }
 function motionChannel(channel,i,f){
  const [x,y,m0,m1]=channel[i];if(x===y)return x;
- const f2=f*f,f3=f2*f;
- return clamp((2*f3-3*f2+1)*x+(f3-2*f2+f)*m0+(-2*f3+3*f2)*y+(f3-f2)*m1,Math.min(x,y),Math.max(x,y));
+ return clamp(((2*x-2*y+m0+m1)*f+(-3*x+3*y-2*m0-m1))*f*f+m0*f+x,Math.min(x,y),Math.max(x,y));
 }
 // Interpolate weapon orientation on the unit sphere rather than shrinking
 // the blade direction during wide swings. Preserve authored endpoints.
