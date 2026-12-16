@@ -53,6 +53,10 @@ jobs:
           test -f "$MODEL_PATH"
           blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- "$MODEL_PATH" hair-edit-output/inventory.json
           cat hair-edit-output/inventory.json
+          if [ "$SOURCE" = "altea-p597" ] && [ -z "$EDITS_PATH" ]; then
+            printf '%s\n' '{"hair_side_L":{"scale":[1.01,1.01,1.01]},"hair_side_R":{"scale":[1.01,1.01,1.01]}}' > /tmp/altea-edit-test.json
+            EDITS_PATH=/tmp/altea-edit-test.json
+          fi
           if [ -n "$EDITS_PATH" ]; then
             test -f "$EDITS_PATH"
             blender -b --python-exit-code 1 -P tools/edit_existing_hair_glb.py -- "$MODEL_PATH" "$EDITS_PATH" hair-edit-output/edited.glb
