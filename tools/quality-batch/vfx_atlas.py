@@ -58,7 +58,22 @@ def frame(kind,t,n):
     elif kind=="barrier":
         alpha=np.exp(-((r-.68)/.035)**2)+.35*np.exp(-((r-.59)/.055)**2)
         alpha+=.5*np.exp(-((r-.62)/.10)**2)*np.abs(np.cos(a*6))**18
-    elif kind in ("heal","buff","debuff","sleep","light","dark"):
+    elif kind=="heal":
+        alpha=.65*np.exp(-((r-.18-.40*t)/.045)**2)
+        for j in range(12):
+            ang=j*2.399963+t*1.8
+            px=.48*math.cos(ang);py=.48*math.sin(ang)+.18*t
+            alpha+=.8*np.exp(-((x-px)/.025)**2-((y-py)/.065)**2)
+    elif kind=="light":
+        alpha=.7*np.exp(-(r/(.12+.25*t))**2)+.65*np.exp(-(r/.65)**4)*np.abs(np.cos(a*8+t))**24
+    elif kind=="dark":
+        alpha=np.exp(-((r-.40-.12*np.sin(a*3-t*8))/.075)**2)*(.4+.6*np.cos(a*4-t*5)**2)
+    elif kind=="sleep":
+        alpha=np.zeros_like(r)
+        for j in range(5):
+            px=.22*math.sin(j*2+t*4);py=-.55+j*.23+.15*t
+            alpha+=.65*np.exp(-((np.hypot(x-px,y-py)-.06-.02*j)/.018)**2)
+    elif kind in ("buff","debuff"):
         alpha=np.exp(-((r-(.14+.57*t))/.055)**2)*(.6+.4*np.cos(a*8-t*5)**2)+.3*np.exp(-((r-(.08+.48*t))/.10)**2)
     else:alpha=np.exp(-((r-.65*t)/.07)**2)*np.abs(np.cos(a*9))**3+.6*np.exp(-(r/(.12+.22*t))**2)
     alpha=np.clip(alpha*fade,0,1)*np.clip((1-r)*9,0,1)
