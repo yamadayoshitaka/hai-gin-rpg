@@ -1,0 +1,47 @@
+name: World recovery final check
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49760960197
+          github-token: ${{ github.token }}
+          path: archive
+      - name: Check recovered site
+        run: |
+          mkdir site
+          tar -xf archive/artifact.tar -C site
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from urllib.parse import urlsplit,unquote
+          root=Path('site').resolve()
+          p=root/'stage-output/object-master.json'
+          d=json.loads(p.read_text())
+          missing=[]
+          external=[]
+          for m in d.get('models') or d.get('assets') or []:
+              u=m.get('url') or m.get('glb')
+              if not isinstance(u,str): continue
+              q=urlsplit(u)
+              if q.scheme or q.netloc:
+                  external.append(u)
+                  continue
+              path=unquote(q.path)
+              target=(root/path.removeprefix('/hai-gin-rpg/').lstrip('/')) if path.startswith('/') else p.parent/path
+              if not target.is_file(): missing.append(u)
+          html=(root/'silver-reign-field.html').read_text()
+          for u in re.findall(r'''(?:from\s*|import\s*)["'](\./[^"']+)["']''',html):
+              if not (root/urlsplit(u).path).is_file(): missing.append(u)
+          print('External references:',len(external))
+          print('Missing references:',missing)
+          print('Hair viewer candidates:',[str(x.relative_to(root)) for x in root.glob('*hair*.html')])
+          assert not missing
+          PY
