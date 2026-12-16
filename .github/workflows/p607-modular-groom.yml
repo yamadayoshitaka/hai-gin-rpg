@@ -8,6 +8,7 @@ on:
       - 'tools/modular-groom/**'
 permissions:
   contents: read
+  actions: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -29,3 +30,38 @@ jobs:
           if(auditGroom({},null).pass) throw Error('Missing meshes accepted');
           console.log('Module smoke tests passed');
           JS
+      - name: Retrieve verified P606 measured scalp data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 49604597245 -R "$GITHUB_REPOSITORY" -n p606-character-studio -D /tmp/p606
+      - name: Generate and audit real character geometry
+        run: |
+          mkdir -p output
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+          import {parseGroom} from './tools/modular-groom/p607-groom.mjs';
+          import {assembleCharacterHair} from './tools/modular-groom/p607-character.mjs';
+          import {auditGroom} from './tools/modular-groom/p607-audit.mjs';
+          function find(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory()){if(e.name==='character-sources'&&fs.existsSync(path.join(p,'manifest.json')))return p;const q=find(p);if(q)return q}}}
+          const root=find('/tmp/p606');if(!root)throw Error('Missing character sources');
+          const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
+          for(const c of ['lucia','altea']){
+           const dir=path.join(root,manifest.characters[c].model.groom);
+           const meta=JSON.parse(fs.readFileSync(path.join(dir,'groom.json')));
+           const b=fs.readFileSync(path.join(dir,'groom.bin'));
+           if(meta.character!==c||crypto.createHash('sha256').update(b).digest('hex')!==meta.sha256)throw Error('Source mismatch '+c);
+           const d=parseGroom(meta,b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));
+           const {groups,base}=assembleCharacterHair(c,d);
+           const report=auditGroom(groups,base);
+           fs.writeFileSync('output/'+c+'-audit.json',JSON.stringify(report,null,2));
+           console.log(c,JSON.stringify(report));
+           if(!report.pass)process.exitCode=1;
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p607-geometry-audit
+          path: output/
