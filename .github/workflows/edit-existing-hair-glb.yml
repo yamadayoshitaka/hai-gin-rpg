@@ -61,6 +61,20 @@ jobs:
             test -f "$EDITS_PATH"
             blender -b --python-exit-code 1 -P tools/edit_existing_hair_glb.py -- "$MODEL_PATH" "$EDITS_PATH" hair-edit-output/edited.glb
             blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- hair-edit-output/edited.glb hair-edit-output/edited-inventory.json
+            python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("hair-edit-output")
+          a,b = [{m["name"]:m for m in json.loads((root/p).read_text())["meshes"]} for p in ("inventory.json","edited-inventory.json")]
+          errors=[]
+          if a.keys()!=b.keys(): errors.append("Mesh names changed")
+          for name in a.keys() & b.keys():
+              for key in ("vertices","polygons","materials","parent","shape_keys"):
+                  if a[name][key]!=b[name][key]: errors.append(f"{name}: {key} changed")
+          report={"passed":not errors,"mesh_count_before":len(a),"mesh_count_after":len(b),"errors":errors}
+          (root/"validation.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          if errors: raise SystemExit(1)
+          PY
           fi
       - uses: actions/upload-artifact@v4
         if: always()
