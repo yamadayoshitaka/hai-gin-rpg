@@ -34,3 +34,9 @@ export function towerGroundAt(towers,x,z,y,{stepHeight=.25,margin=0}={}){
  }
  return best;
 }
+
+export function createTowerLiftMotion(lift,{speed=1.5}={}){
+ if(!lift?.stops?.length||!(speed>0))throw Error('Invalid lift');
+ let y=lift.stops[0].y,target=y;
+ return {get y(){return y},get moving(){return y!==target},request(level){const stop=lift.stops.find(s=>s.level===level);if(!stop)return false;target=stop.y;return true},tick(dt){const delta=target-y;y+=Math.sign(delta)*Math.min(Math.abs(delta),speed*Math.max(0,dt));return y},supports(x,z,feetY,margin=0){return Math.abs(x-lift.x)<=lift.width/2-margin&&Math.abs(z-lift.z)<=lift.depth/2-margin&&Math.abs(feetY-y)<=.25}};
+}
