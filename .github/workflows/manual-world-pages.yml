@@ -33,6 +33,7 @@ jobs:
           mkdir -p /tmp/pages-site
           tar -xf /tmp/world-baseline/artifact.tar -C /tmp/pages-site
           cp silver-reign-field.html /tmp/pages-site/
+          cp -a src/. /tmp/pages-site/src/
           mkdir -p /tmp/pages-site/generated
           cp -a generated/terrain-ktx2 generated/terrain-pbr /tmp/pages-site/generated/
           test -s /tmp/pages-site/stage-output/object-master.json
