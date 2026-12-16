@@ -1,0 +1,204 @@
+import bpy,sys,json,math,random
+from pathlib import Path
+from mathutils import Vector
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from building_parts import animate
+from nature_textures import attach
+src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
+s=json.loads(src.read_text());w,d=s["footprint"];u=float(s["cell_size"])
+if not all(isinstance(x,int) and 1<=x<=256 for x in (w,d)) or u<=0:raise ValueError("invalid footprint")
+bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+def mesh(name,verts,faces):
+    m=bpy.data.meshes.new(name);m.from_pydata(verts,[],faces);m.update();o=bpy.data.objects.new(name,m);bpy.context.collection.objects.link(o);return o
+kind=s["kind"]
+if kind=="road":
+    verts=[(x*u,y*u,0) for y in range(d+1) for x in range(w+1)]
+    faces=[(y*(w+1)+x,y*(w+1)+x+1,(y+1)*(w+1)+x+1,(y+1)*(w+1)+x) for y in range(d) for x in range(w)]
+    o=mesh("continuous_road",verts,faces);o.shape_key_add(name="Basis");k=o.shape_key_add(name="crater")
+    cx,cy=s["crater_center"];radius=float(s["crater_radius"]);depth=float(s["crater_depth"])
+    if min(radius,depth)<=0:raise ValueError("invalid crater")
+    for v in k.data:
+        r=math.hypot(v.co.x-cx,v.co.y-cy)/radius
+        if r<1:v.co.z-=depth*(1-r*r)**2
+    k.value=0;k.keyframe_insert(data_path="value",frame=1);k.value=1;k.keyframe_insert(data_path="value",frame=45);k.value=0
+    o.data.shape_keys.animation_data.action.name="road_crater"
+elif kind=="bridge":
+    broken=set(s["collapse_segments"])
+    if not broken or not broken<=set(range(d)):raise ValueError("invalid collapse segments")
+    for i in range(d):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=(w*u/2,(i+.5)*u,0))
+        o=bpy.context.object;o.name=f"deck_{i:03}";o.dimensions=(w*u,u,float(s["deck_thickness"]));bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        if i in broken:
+            p=o.location.copy();animate(o,"bridge_collapse",[(1,p,(0,0,0)),(45,p+Vector((0,0,-float(s["drop_depth"]))),(0.6,0,0))])
+    def block(name,loc,dim):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=loc)
+        o=bpy.context.object;o.name=name;o.dimensions=dim;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);return o
+    for i in range(d):
+        y=(i+.5)*u
+        for x in (.15,w*u-.15):
+            block("stone_bridge_parapet",(x,y,.55),(.3,u,1.0))
+            if i%2==0:block("stone_bridge_pillar",(x,y,.65),(.48,.48,1.3))
+        if i%3==0:
+            block("stone_bridge_pier",(w*u/2,y,-1.5),(w*u*.8,.65,2.8))
+    for x in (.25,w*u-.25):
+        for i in range(d):
+            y=(i+.5)*u
+            block("stone_bridge_arch_rim",(x,y,-.35-.65*abs(math.cos(math.pi*(i+.5)/3))),(.45,u,.45))
+elif kind=="garden_tile":
+    material=s["material"]
+    if material not in ("grass","soil","stone","gravel","water"):raise ValueError("invalid garden material")
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(w*u/2,d*u/2,-.04))
+    o=bpy.context.object;o.name=material+"_garden_tile";o.dimensions=(w*u,d*u,.08)
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    o["map_tile"]=True;o["tile_width"]=w*u;o["tile_depth"]=d*u;o["tile_material"]=material
+elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
+    pattern=s["pattern"];n=32;size=w*u;depth=d*u
+    verts=[(x*size/n,y*depth/n,0) for y in range(n+1) for x in range(n+1)]
+    faces=[(y*(n+1)+x,y*(n+1)+x+1,(y+1)*(n+1)+x+1,(y+1)*(n+1)+x) for y in range(n) for x in range(n)]
+    o=mesh("water_"+pattern,verts,faces)
+    m=bpy.data.materials.new("ocean_"+pattern);m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=({"sea":(.025,.24,.35,1),"shore":(.08,.45,.43,1),"deepsea":(.008,.055,.14,1)}[pattern]);bs.inputs["Roughness"].default_value=.18
+    o.data.materials.append(m)
+    uv=o.data.uv_layers.new(name='WaterUV').data
+    for loop in o.data.loops:
+        v=o.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/size,v.y/depth)
+    attach(m,pattern if pattern in ('shore','deepsea') else 'water')
+    for p in o.data.polygons:p.use_smooth=True
+    o.shape_key_add(name="Basis");k=o.shape_key_add(name="wave")
+    for v in k.data:
+        x,y=v.co.x/size,v.co.y/depth
+        v.co.z=.18*math.sin(2*math.pi*x)*math.sin(2*math.pi*y)
+    k.slider_min=-1
+    for frame,val in ((1,0),(25,1),(49,0),(73,-1),(97,0)):
+        k.value=val;k.keyframe_insert(data_path="value",frame=frame)
+    o.data.shape_keys.animation_data.action.name="ocean_wave"
+elif kind=="tile":
+    pattern=s["pattern"]
+    gv=[];gf=[];tips=[];rng=random.Random(int(s.get("seed",71)))
+    sub=int(s.get("subdivisions",8))
+    if sub not in (2,4,8,16):raise ValueError("invalid terrain subdivisions")
+    def height(xx,yy):
+        if pattern=="slope":return (xx*u*math.sin(math.radians(float(s.get("azimuth",0))))+yy*u*math.cos(math.radians(float(s.get("azimuth",0)))))*math.tan(math.radians(float(s.get("slope_degrees",14))))
+        envelope=max(0,math.sin(math.pi*xx/w)*math.sin(math.pi*yy/d))**2
+        if pattern in ("hill","mountain","valley"):
+            relief=float(s.get("height",1.5))*(1+.14*math.sin(6*xx)*math.cos(4*yy))
+            return envelope*relief*(-1 if pattern=="valley" else 1)
+        if pattern in ("river","riverbank"):
+            r=min(1,abs(xx-w/2)/.95);return -.65+.9*r*r*(3-2*r)
+        if pattern=="cliff":return 1.8*max(0,min(1,(xx-w/2)*4+.5))
+        return .035*envelope*math.sin(6*xx)*math.cos(5*yy)
+    def surface_key(x,y):
+        road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
+        if road:return "gravel"
+        if pattern=="soil":return "soil"
+        if pattern=="cliff":return "cliff"
+        if pattern in ("river","riverbank") and x==w//2:return "sand"
+        return "leaf"
+    def fine_surface(xx,yy):
+        x=min(w-1,max(0,int(xx)));y=min(d-1,max(0,int(yy)))
+        key=surface_key(x,y)
+        if key=="gravel":
+            fx=xx-x;fy=yy-y
+            # Shoulder strips only where a road borders non-road cells.
+            for dx,dy,dist in ((-1,0,fx),(1,0,1-fx),(0,-1,fy),(0,1,1-fy)):
+                if 0<=x+dx<w and 0<=y+dy<d and surface_key(x+dx,y+dy)!="gravel":
+                    if dist<.16+.035*math.sin(xx*11+yy*7):return "soil"
+        if key=="leaf" and pattern in ("river","riverbank") and height(xx,yy)<.08:return "sand"
+        return key
+    # One indexed continuous mesh, no duplicate vertices at cell boundaries.
+    nx=w*sub;ny=d*sub
+    verts=[(i*u/sub,j*u/sub,height(i/sub,j/sub)) for j in range(ny+1) for i in range(nx+1)]
+    faces=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]
+    surface=mesh("terrain_merged_surface",verts,faces)
+    keys=sorted({fine_surface((i+.5)/sub,(j+.5)/sub) for j in range(ny) for i in range(nx)})
+    for key in keys:
+        mat=bpy.data.materials.new("terrain_"+key)
+        tex={"spring":"leaf_spring","autumn":"leaf_autumn","winter":"leaf_winter"}.get(s.get("season"),"leaf") if key=="leaf" else key
+        attach(mat,tex);surface.data.materials.append(mat)
+    uv=surface.data.uv_layers.new(name="TerrainUV").data
+    for p in surface.data.polygons:
+        i=p.index%nx;j=p.index//nx
+        p.material_index=keys.index(fine_surface((i+.5)/sub,(j+.5)/sub));p.use_smooth=pattern!="cliff"
+        for li in p.loop_indices:
+            v=surface.data.vertices[surface.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+    surface["material_regions"]=len(keys);surface["source_cells"]=w*d;surface["tile_width"]=w*u;surface["tile_depth"]=d*u
+    if pattern in ("river","riverbank"):
+        a=(w/2-.67)*u;b=(w/2+.67)*u
+        water=mesh("water_river",[(a,0,-.18),(b,0,-.18),(b,d*u,-.18),(a,d*u,-.18)],[(0,1,2,3)])
+        mat=bpy.data.materials.new("river_surface");attach(mat,"river");water.data.materials.append(mat)
+        uv=water.data.uv_layers.new(name="WaterUV").data
+        for li in water.data.polygons[0].loop_indices:
+            v=water.data.vertices[water.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+    grass_budget=18000
+    for y in range(d):
+        for x in range(w):
+            if surface_key(x,y)!="leaf" or grass_budget<=0:continue
+            # Spatially coherent meadow patches, bounded by the original density budget.
+            density=max(0,min(256,int(s.get("grass_density",96)),int(18000/max(1,w*d))))
+            patch=.55+.45*(.5+.5*math.sin(x*1.71+y*.83)*math.cos(y*1.37-x*.42))
+            for j in range(min(grass_budget,round(density*patch))):
+                xx=(x+rng.uniform(.06,.94))*u;yy=(y+rng.uniform(.06,.94))*u
+                if fine_surface(xx/u,yy/u)!="leaf":continue
+                zz=height(xx/u,yy/u);hh=rng.uniform(.08,.42)*(.65+.35*patch)
+                if pattern in ("river","riverbank") and zz<.02:continue
+                grass_budget-=1
+                for blade in range(3):
+                    a=blade*2.094+j*.31;width=rng.uniform(.012,.024);dx=width*math.cos(a);dy=width*math.sin(a);i=len(gv)
+                    gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
+                    gf.append((i,i+1,i+2));tips.append((i+2,hh))
+    if gv:
+        o=mesh("leaf_grass_meadow",gv,gf);o.shape_key_add(name="Basis");k=o.shape_key_add(name="wind")
+        for idx,hh in tips:k.data[idx].co.x+=hh*.3
+        for frame,val in ((1,0),(30,1),(60,0)):k.value=val;k.keyframe_insert(data_path="value",frame=frame)
+        o.data.shape_keys.animation_data.action.name="grass_wind"
+else:raise ValueError("unknown terrain kind")
+# Terrain material variation and exportable UVs.
+if kind=="tile":
+    palette={"leaf":(.16,.29,.065),"soil":(.27,.16,.08),"gravel":(.35,.31,.25)}
+    for o in bpy.context.scene.objects:
+        if o.type!="MESH" or o.name.startswith("water"):continue
+        key=o.name.split("_")[0]
+        if key not in palette:continue
+        base=palette[key]
+        for i,k in enumerate((.82,.94,1.04,1.14)):
+            m=bpy.data.materials.new(key+"_surface_"+str(i));m.use_nodes=True
+            bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*[min(1,v*k) for v in base],1);bs.inputs["Roughness"].default_value=.92
+            texture_key='cliff' if s.get('pattern')=='cliff' else {'spring':'leaf_spring','autumn':'leaf_autumn','winter':'leaf_winter'}.get(s.get('season'),'leaf') if key=='leaf' else key
+            attach(m,texture_key);o.data.materials.append(m)
+        for p in o.data.polygons:
+            center=p.center
+            variation=.5+.25*math.sin(center.x*2.1+center.y*.8)+.24*math.cos(center.y*1.7-center.x*.6)
+            p.material_index=max(0,min(3,int(variation*4)))
+        if not o.data.uv_layers:o.data.uv_layers.new(name="TerrainUV")
+        uv=o.data.uv_layers.active.data
+        for p in o.data.polygons:
+            for li in p.loop_indices:
+                v=o.data.vertices[o.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+# Merge static ground surfaces, preserving UVs and material assignments.
+if kind=="tile":
+    ground=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.name.split("_")[0] in ("leaf","soil","gravel") and "_tile" in o.name and not o.data.shape_keys]
+    if ground:
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in ground:o.select_set(True)
+        bpy.context.view_layer.objects.active=ground[0]
+        bpy.ops.object.join()
+        merged=bpy.context.object;merged.name="terrain_merged_surface"
+        merged["tile_width"]=w*u;merged["tile_depth"]=d*u;merged["source_cells"]=w*d
+        merged["destruction_mode"]="runtime_local_mesh_update"
+        # Deduplicate identical texture sets to reduce material primitives.
+        slots=list(merged.data.materials);unique=[];mapping={}
+        for i,m in enumerate(slots):
+            key=m.name.split("_surface_")[0] if m else ""
+            match=next((j for j,(k,_) in enumerate(unique) if k==key),None)
+            if match is None:match=len(unique);unique.append((key,m))
+            mapping[i]=match
+        indices=[mapping.get(p.material_index,0) for p in merged.data.polygons]
+        merged.data.materials.clear()
+        for _,m in unique:
+            if m:merged.data.materials.append(m)
+        for p,i in zip(merged.data.polygons,indices):p.material_index=i
+out.mkdir(parents=True,exist_ok=True)
+bpy.context.scene.frame_set(1)
+bpy.ops.wm.save_as_mainfile(filepath=str((out/"terrain-review.blend").resolve()))
+bpy.ops.export_scene.gltf(filepath=str((out/"terrain-review.glb").resolve()),export_format="GLB",export_animations=True)
+(out/"audit.json").write_text(json.dumps({"status":"review_only","kind":kind,"footprint":[w,d],"limitations":["procedural textures not visually validated","no runtime collision integration","animation export unverified"]}))
