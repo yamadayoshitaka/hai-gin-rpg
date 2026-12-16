@@ -177,4 +177,7 @@ export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',j
  // and entry/exit retain eased timing.
  p.blade=bladeDirection(a.blade,b.blade,moving?mix(s,f,.35):s);
  p.grip=clamp(p.grip,.85,1);
- }const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
+ // Export grip-space targets without changing the authored wrist path.
+ p.weaponGrip=p.hand.slice();
+ p.weaponTip=p.hand.map((v,i)=>v+p.blade[i]*.48);
+ }const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;if(p.weaponGrip){p.weaponGrip[0]*=mirror;p.weaponTip[0]*=mirror;}p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
