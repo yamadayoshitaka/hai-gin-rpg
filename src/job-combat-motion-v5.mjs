@@ -171,7 +171,7 @@ function bladeDirection(a,b,t){
  const co=Math.cos(angle*t),si=Math.sin(angle*t);
  return norm(x.map((v,i)=>v*co+axis[i]*si));
 }
-export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman'}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys.at(-2),b=c.keys.at(-1),segment=c.keys.length-2;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};const channels=compiledChannels(c.keys);for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(channels[k][0],segment,f);for(const k of ['shift','hand','off','blade']){if(k==='blade'&&c.sword)continue;p[k]=channels[k].map(ch=>motionChannel(ch,segment,f));}if(c.sword){
+export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman',weaponLength=.48,gripSpacing=.10,twoHanded=false}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys.at(-2),b=c.keys.at(-1),segment=c.keys.length-2;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};const channels=compiledChannels(c.keys);for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(channels[k][0],segment,f);for(const k of ['shift','hand','off','blade']){if(k==='blade'&&c.sword)continue;p[k]=channels[k].map(ch=>motionChannel(ch,segment,f));}if(c.sword){
  const moving=c.kind==='attack'&&segment>0&&segment<c.keys.length-2;
  // Keep a minimum angular progression during active swings; held poses
  // and entry/exit retain eased timing.
@@ -179,5 +179,10 @@ export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',j
  p.grip=clamp(p.grip,.85,1);
  // Export grip-space targets without changing the authored wrist path.
  p.weaponGrip=p.hand.slice();
- p.weaponTip=p.hand.map((v,i)=>v+p.blade[i]*.48);
- }const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;if(p.weaponGrip){p.weaponGrip[0]*=mirror;p.weaponTip[0]*=mirror;}p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
+ const length=Number.isFinite(weaponLength)?Math.max(0,weaponLength):.48;
+ p.weaponTip=p.hand.map((v,i)=>v+p.blade[i]*length);
+ if(twoHanded){
+  const spacing=Number.isFinite(gripSpacing)?clamp(gripSpacing,0,.35):.10;
+  p.secondaryGrip=p.hand.map((v,i)=>v-p.blade[i]*spacing);
+ }
+ }const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;if(p.weaponGrip){p.weaponGrip[0]*=mirror;p.weaponTip[0]*=mirror;if(p.secondaryGrip)p.secondaryGrip[0]*=mirror;}p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
