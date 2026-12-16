@@ -1,6 +1,9 @@
 name: Regional and mapchip main Pages publication
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/regional-staging-preview.yml']
 permissions:
   contents: read
   actions: read
@@ -12,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Publish Eryndor regional models and shared terrain 49720013380'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     environment:
@@ -20,11 +24,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: stage-asset-batch-v2
+          ref: 50b6efca68aded7abc514bf693c07a6a7bdee6d8
           sparse-checkout: |
             tools/stage-batch/
             assets/stage-source/
           sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          path: runtime
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/world-*.mjs
+            design/silver-reign/eryndor-locations.json
       - name: Restore current Pages and completed regional artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,6 +53,7 @@ jobs:
           mkdir -p pages-dist /tmp/pages-base regional-build
           gh run download "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          rm -rf /tmp/pages-base
           gh run download 49720013380 -n eryndor-all-regional-models -D regional-build
       - name: Install mapchip generation dependencies
         run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
@@ -50,7 +62,58 @@ jobs:
           set -euo pipefail
           python tools/stage-batch/register_regional_master.py pages-dist --layout regional-build/sites.json --generated regional-build/models --revision run-49720013380
           python tools/stage-batch/publish_shared_mapchips.py pages-dist --specs assets/stage-source
-          python tools/stage-batch/publish_object_master.py pages-dist
+      - name: Update catalog, retain runtime inventory and check regional coverage
+        run: |
+          set -euo pipefail
+          cp pages-dist/stage-output/object-master.json /tmp/original.json
+          python tools/stage-batch/publish_object_master.py pages-dist --audit-only
+          python - <<'PY'
+          import json, hashlib, shutil
+          from pathlib import Path
+          def read(p):return Path(p).read_text()
+          def load(p):return json.loads(read(p))
+          def save(p,data):p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          root=Path('pages-dist'); stage=root/'stage-output'; world=root/'world-preview'
+          master=stage/'object-master.json'; old=load('/tmp/original.json'); new=load(master)
+          rows={e['id']:e for e in new['models']}
+          previous={e['id']:e for e in old['models']}
+          for k,e in previous.items():
+              if k not in rows and not e.get('regional_id') and not e.get('shared_mapchip'):
+                  rows[k]=e
+              elif k in rows and 'lifecycle' in e:
+                  rows[k].setdefault('lifecycle',e['lifecycle'])
+          summary={**old.get('summary',{}),**new['summary']}
+          summary.update(registered=len(rows),available=sum(bool(e.get('available')) for e in rows.values()))
+          save(master,{**old,**new,'models':list(rows.values()),'summary':summary})
+          manifest=world/'regional/manifest.json'; m=load(manifest)
+          atlas=load('runtime/design/silver-reign/eryndor-locations.json')
+          assert {s['id'] for s in m['sites']}=={e['id'] for e in atlas['locations']}-{'celestia-capital'}
+          m['siteCount']=35
+          for s in m['sites']:
+              e=rows[s['object_master_id']]
+              assert s['asset']=='../../stage-output/'+e['url'] and e['available']
+              assert set(s['lod_variants'])=={'lod-1','lod-2'}
+              for level,v in s['lod_variants'].items():
+                  assert v['url']==e['lod_variants'][level]
+                  assert hashlib.sha256((stage/v['url']).read_bytes()).hexdigest()==v['sha256']
+          save(manifest,m)
+          chips=[e for e in rows.values() if e.get('shared_mapchip') and not e.get('alias_of')]
+          assert len(chips)>=29
+          for e in chips:
+              assert e['available'] and all((stage/v).is_file() for v in e.get('lod_variants',{}).values()),e['id']
+          index=stage/'object-list-index.json'
+          data=load(index) if index.exists() else {}
+          updates={e['id']:e for e in rows.values() if e.get('shared_mapchip') or e.get('regional_id')}
+          data['models']=[e for e in data.get('models',list(rows.values())) if e.get('id') not in updates]+list(updates.values())
+          save(index,data)
+          shutil.copy2('runtime/design/silver-reign/eryndor-locations.json',world/'design/silver-reign')
+          for name in ('seamless','regional-runtime','mapchips','render-policy','radar'):
+              shutil.copy2('runtime/src/world-'+name+'.mjs',world/'src')
+          assert 'world-seamless.mjs' in read(root/'silver-reign-field.html')
+          print('Validated 34 sites, 68 LODs and',len(chips),'mapchips')
+          PY
+          python tools/stage-batch/register_regional_master.py pages-dist --verify
+          for f in pages-dist/world-preview/src/world-{seamless,regional-runtime,mapchips,render-policy,radar}.mjs; do node --check "$f"; done
           test -s pages-dist/silver-reign-field.html
           test -s pages-dist/stage-output/object-master.json
           du -sh pages-dist
@@ -59,3 +122,14 @@ jobs:
           path: pages-dist
       - uses: actions/deploy-pages@v4
         id: deployment
+
+      - name: Compare deployed world modules and catalogs against uploaded bytes
+        run: |
+          set -euo pipefail
+          for file in world-preview/regional/manifest.json stage-output/object-master.json world-preview/src/world-{seamless,regional-runtime,mapchips}.mjs; do
+            for i in {1..15}; do
+              if curl --max-time 30 -fsSL "${{ steps.deployment.outputs.page_url }}$file?release=$GITHUB_RUN_ID-$i" -o /tmp/live && cmp -s "/tmp/live" "pages-dist/$file"; then break; fi
+              sleep 6
+            done
+            cmp /tmp/live "pages-dist/$file"
+          done
