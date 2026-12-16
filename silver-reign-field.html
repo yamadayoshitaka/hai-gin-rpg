@@ -101,7 +101,7 @@ let castleLockSightCache=new WeakMap();function validCastleLock(u){if(!u||!steal
 if(!castleLock){
  const combat=castleCombatActive(),back=3.2,rise=combat?1.35:.8;
  const forward=new T.Vector3(Math.sin(lookYaw),0,-Math.cos(lookYaw));
- const boom=forward.clone().multiplyScalar(-back);boom.y=rise;
+ const pitch=T.MathUtils.clamp(lookPitch,-.65,1.05);const boom=forward.clone().multiplyScalar(-back*Math.cos(pitch));boom.y=rise-back*Math.sin(pitch);const groundY=worldLandscape?.support(eye.clone().add(boom));if(Number.isFinite(groundY))boom.y=Math.max(boom.y,groundY+.35-eye.y);
  const safe=castleSafeCamera(eye,eye.clone().add(boom));
  const available=Math.min(1,safe.distanceTo(eye)/boom.length());
  const elapsed=Math.max(0,Math.min(.1,(frameNow-castleCamLast)/1000));
@@ -111,7 +111,7 @@ if(!castleLock){
  castleCamLast=frameNow;castleCamAngle=0;castleCamScanAt=-Infinity;
  camera.position.copy(eye).addScaledVector(boom,scale);
  const sight=forward.multiplyScalar(back+(combat?0:.65*Math.cos(lookPitch)));
- sight.y=1.15-(eye.y-feet.y)-rise+(combat?0:.65*Math.sin(lookPitch));
+ sight.y=1.15-(eye.y-feet.y)-boom.y*scale;
  castleCamPosition.copy(camera.position);
  castleCamFocus.copy(camera.position).add(sight);
  camera.lookAt(castleCamFocus);castleCamReady=true;
