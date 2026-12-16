@@ -18,5 +18,12 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  const g=new THREE.ExtrudeGeometry(shape,{depth:d.thickness,bevelEnabled:false,curveSegments:48});g.rotateX(Math.PI/2);g.translate(0,l.y,0);attach(group,[g],'tower_deck');
  }
  renderSpiralStairBOM(THREE,root,{stair:plan.stair,cellSize:1},{mergeGeometries,material:stairMaterial??mat});
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(plan.roof.radius,4.2,64),new THREE.MeshStandardMaterial({color:0x39444d,roughness:.88}));roof.position.y=plan.roof.y+2.1;roof.name='tower_conical_roof';roof.castShadow=true;root.add(roof);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(plan.roof.radius,plan.roof.radius,.35,64),mat);cap.position.y=plan.roof.y-.175;cap.name='tower_roof_cornice';root.add(cap);
+ for(const l of plan.levels){
+ for(const angle of new Set(l.landing?.angles??[])){
+ const g=new THREE.BoxGeometry(2.2,.22,2.4);g.rotateY(Math.PI/2-angle);g.translate(3.1*Math.cos(angle),l.y-.11,3.1*Math.sin(angle));attach(root,[g],'tower_landing_'+l.level);
+ }
+ }
  root.userData.towerPlan=plan;return root;
 }
