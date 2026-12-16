@@ -1,3 +1,4 @@
+import {renderTwinTower} from './tower-renderer.mjs';
 import * as THREE from 'three';
 import {makeTreeAsset,makeFenceAsset} from './shared-stage-assets.js?v=arena755';
 import {tuneWorldQualityMaterial} from './world-quality-pbr.js';
@@ -155,6 +156,7 @@ export const OBJECT_CATALOG=Object.freeze({
  tower_opening_rail_001:{id:'tower_opening_rail_001',name:'塔の円形開口部転落防止柵',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,towerRail:true},
  tower_stair_landing_001:{id:'tower_stair_landing_001',name:'塔の螺旋階段用踊り場',category:'建築部品',kind:'building_component',widthCells:3,depthCells:3,passable:true,towerLanding:true},
  tower_round_floor_001:{id:'tower_round_floor_001',name:'塔の円形床・螺旋階段開口付き',category:'建築部品',kind:'building_component',widthCells:14,depthCells:14,passable:true,towerFloor:true},
+ tower_twin_complex_001:{id:'tower_twin_complex_001',name:'双塔・渡り廊下付き',category:'建造物',kind:'tower_complex',enterable:true,widthCells:24,depthCells:10,passable:false},
  tower_round_shell_001:{id:'tower_round_shell_001',name:'円筒形石造塔（1階分）',category:'建築部品',kind:'building_component',widthCells:14,depthCells:14,passable:false,towerShell:true},
  tower_skybridge_001:{id:'tower_skybridge_001',name:'塔の石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true},
  spiral_stairs_tower_001:{id:'spiral_stairs_tower_001',name:'塔の螺旋階段（階高4.8m）',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,floors:2,towerStair:true},
@@ -213,6 +215,7 @@ export const OBJECT_CATALOG=Object.freeze({
 });
 export function createObjectById(id,{cellSize=2.2}={}){
  if(!OBJECT_CATALOG[id])throw Error('Unknown object: '+id);
+ if(id==='tower_twin_complex_001'){const surface=cottageSurface('stone');return renderTwinTower(THREE,{mergeGeometries,stone:new THREE.MeshStandardMaterial({map:surface.map,normalMap:surface.normal,roughnessMap:surface.roughness,roughness:.9}),createObject:createObjectById});}
 
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
