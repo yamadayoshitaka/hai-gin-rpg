@@ -1,0 +1,8 @@
+import {TEMPLATES,SLOTS,TEMPLATE_MAP} from './geometry.mjs';
+export const SCHEMA='p616-recipes-1',MAX_PARTS=48,CAPACITY=24;
+const vec=(v,lo,hi)=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=lo&&x<=hi);
+export const clone=o=>JSON.parse(JSON.stringify(o));
+export function validateRecipe(rec,allowed){if(!rec||!Array.isArray(rec.parts)||rec.parts.length>MAX_PARTS||!vec(rec.headScale,.65,1.5))throw Error('レシピの部品数または頭部尺度が不正');const ids=new Set();for(const p of rec.parts){if(!p||typeof p.instanceId!=='string'||p.instanceId.length>100||ids.has(p.instanceId)||!allowed.has(p.template)||!/^#[0-9a-f]{6}$/i.test(p.color)||!vec(p.scale,.1,3)||!vec(p.rotation,-360,360)||!vec(p.offset,-2,2)||typeof p.visible!=='boolean')throw Error('部品設定不正: '+(p?.instanceId||''));ids.add(p.instanceId)}return clone(rec)}
+export function createPart(template,color='#b3a28e'){return {instanceId:'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),template,color,scale:[1,1,1],rotation:[0,0,0],offset:[0,0,0],visible:true}}
+export function filtered(all,role,query,page=0){let q=query.trim().toLowerCase(),a=all.filter(p=>(role==='all'||p.role===role)&&(!q||[p.id,p.name,p.character].some(v=>String(v||'').toLowerCase().includes(q))));let pages=Math.max(1,Math.ceil(a.length/CAPACITY));page=Math.max(0,Math.min(pages-1,page));return {items:a.slice(page*CAPACITY,(page+1)*CAPACITY),count:a.length,page,pages}}
+export function importRecipes(data,roster,allowed){if(data.schema!==SCHEMA||typeof data.characters!=='object')throw Error('レシピ形式が違います');const out={};for(const [id,rec] of Object.entries(data.characters)){if(!roster.some(x=>x.id===id))throw Error('未知の人物ID: '+id);out[id]=validateRecipe(rec,allowed)}return out}

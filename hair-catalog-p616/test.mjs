@@ -1,0 +1,15 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import {TEMPLATES,templateMesh,headMesh,transform,meshCenter,normalizeSource} from './geometry.mjs';
+import {meshCheck} from './p615-core.mjs';
+import {filtered,validateRecipe,importRecipes,SCHEMA} from './recipes.mjs';import {exportGLB} from './export.mjs';
+const root=process.argv[2]||'.',read=f=>JSON.parse(fs.readFileSync(root+'/'+f)),r=read('roster.json'),s=read('source-parts.json');
+assert.equal(r.characters.length,42);assert.equal(new Set(r.characters.map(x=>x.id)).size,42);
+const all=[...TEMPLATES,...s.parts],allowed=new Set(all.filter(t=>t.kind==='shared-template'||t.geometryAvailable).map(t=>t.id));let total=0;for(const t of TEMPLATES){const m=templateMesh(t.id),q=meshCheck(m);assert(q.finite&&q.closedByEdges&&q.degenerateTriangles===0,t.id+JSON.stringify(q));total+=m.indices.length/3;assert(m.positions.length>0);assert(m.indices.every(x=>x<m.positions.length/3));}
+for(const c of r.characters)validateRecipe(c.draft,allowed);
+const l=r.characters.find(x=>x.id==='lucia'),a=r.characters.find(x=>x.id==='altea');assert(l.draft.parts.some(x=>x.template==='fringe-middle'));assert(!l.draft.parts.some(x=>x.template==='fringe-centre'));assert(l.draft.parts.some(x=>x.template==='bun-round')&&l.draft.parts.some(x=>x.template==='ribbon-bow'));assert(a.draft.parts.some(x=>x.template==='p615-bun'));
+const src=templateMesh('fringe-middle'),p=l.draft.parts.find(x=>x.template==='fringe-middle'),before=Array.from(src.positions.slice(0,12)),m=transform(src,{...p,scale:[1.2,.8,1.5],rotation:[12,45,-8],offset:[.1,.2,.3]},meshCenter(src));assert.notDeepEqual(Array.from(m.positions.slice(0,12)),before);assert.deepEqual(Array.from(src.positions.slice(0,12)),before);
+const glb=exportGLB([{id:'a',template:p.template,mesh:m,color:'#b6b2d1'},{id:'b',template:'braid-left',mesh:templateMesh('braid-left'),color:'#6e3212'}],l.id,l.draft);let d=new DataView(glb.buffer),json=JSON.parse(new TextDecoder().decode(glb.slice(20,20+d.getUint32(12,true))).trim());assert.equal(d.getUint32(0,true),0x46546c67);assert.equal(d.getUint32(8,true),glb.length);assert.equal(json.nodes.length,2);assert.notDeepEqual(json.materials[0],json.materials[1]);
+const catalog=Array.from({length:148},(_,i)=>({id:'sample'+i,role:'fringe',name:'a'}));let found=[];for(let page=0;page<7;page++){let f=filtered(catalog,'all','',page);found.push(...f.items.map(x=>x.id));assert(f.items.length<=24)}assert.equal(new Set(found).size,148);
+const imported=importRecipes({schema:SCHEMA,characters:Object.fromEntries(r.characters.map(c=>[c.id,c.draft]))},r.characters,allowed);assert.equal(Object.keys(imported).length,42);
+assert.throws(()=>importRecipes({schema:SCHEMA,characters:{lucia:{parts:[{...p,scale:[0,1,1]}],headScale:[1,1,1]}}},r.characters,allowed));
+fs.writeFileSync('/tmp/p616-test.glb',glb);console.log('P616_TEST_PASS',{people:r.characters.length,templates:TEMPLATES.length,templateTriangles:total,sourceCandidates:s.parts.length,pagination:148,nodes:json.nodes.length})
