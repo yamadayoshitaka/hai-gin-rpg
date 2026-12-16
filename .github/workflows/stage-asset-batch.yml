@@ -211,6 +211,15 @@ jobs:
         with:
           path: .stage-checkpoints
           key: stage-checkpoints-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Generate optional visual HLOD candidates
+        if: inputs.mode == 'build_review'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          for source in stage-output/*/materials/material-review.blend; do
+            [ -f "$source" ] || continue
+            python tools/stage-batch/run_hlod.py "$source" "$(dirname "$source")"
+          done
       - name: Verify generated review GLBs
         if: github.event_name == 'push' || inputs.mode == 'build_review'
         run: |
@@ -246,6 +255,14 @@ jobs:
               p=dst/m["url"];p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/m["url"],p)
               for state,rel in {**m.get("state_variants",{}),**m.get("lod_variants",{})}.items():
                   q=dst/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src/rel,q)
+              manifest=src/Path(m["url"]).parent/"hlod-manifest.json"
+              if manifest.is_file():
+                  h=json.loads(manifest.read_text())
+                  files=[manifest.parent/c["file"] for c in h["clusters"]]
+                  if all(f.is_file() for f in files):
+                      for f in [*files,manifest]:
+                          shutil.copy2(f,dst/f.relative_to(src))
+                      m["hlod_manifest"]=str(manifest.relative_to(src))
               m["name"]=Path(m["url"]).parts[0]
           (dst/"review-catalog.json").write_text(json.dumps({"models":models},indent=2))
           print("Preview GLB bytes:",sum(p.stat().st_size for p in dst.rglob("*.glb")))
