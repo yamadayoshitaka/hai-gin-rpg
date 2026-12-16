@@ -1,0 +1,188 @@
+name: P619 Altea modular hair completion and safe publication
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p619-altea-completion.yml'
+      - 'hair-assembly-p619/**'
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            hair-assembly-p619
+            altea_p619_references.zip
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: .github/actions/setup-blender
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover successful P618 and P619 inputs without modifying them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49790002728" --jq '.conclusion' | grep -Fx success
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49794098904" --jq '.conclusion' | grep -Fx success
+          gh run download 49790002728 -R "$GITHUB_REPOSITORY" -n p618-altea-assembly -D /tmp/p618
+          gh run download 49794098904 -R "$GITHUB_REPOSITORY" -n p619-reference-split -D /tmp/p619-old
+          test "$(find /tmp/p619-old -name '11041-r*-c*.png' | wc -l)" -eq 20
+          for f in altea-skinhead altea-hair fringe braid bun; do test -s "/tmp/p618/$f.glb"; done
+          test "$(git hash-object altea_p619_references.zip)" = 9443d5eb4c1d904cf9ac32f1500cb8eebd71fc8f
+          python -m pip install Pillow
+          python hair-assembly-p619/prepare.py altea_p619_references.zip /tmp/p619-raw
+          test "$(find /tmp/p619-raw -name 'r*c*.png' | wc -l)" -eq 20
+      - uses: ./blender-support/.github/actions/setup-blender
+      - name: Blender modular meshes, measured fit, rear closure, regression and independent GLB exports
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends xvfb xauth
+          fi
+          mkdir -p work/p619
+          xvfb-run -a env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr 'import os,sys;sys.path.insert(0,os.environ["BLENDER_DEPS"])' --python hair-assembly-p619/build.py -- /tmp/p619-raw /tmp/p618 work/p619
+          cmp /tmp/p618/altea-skinhead.glb work/p619/altea-skinhead.glb
+          for f in fringe braid bun; do cmp "/tmp/p618/$f.glb" "work/p619/$f.glb"; done
+          cp hair-assembly-p619/index.html work/p619/
+          cp /tmp/p619-raw/source.json work/p619/
+          mkdir -p work/p619/refs
+          cp /tmp/p619-raw/*.png work/p619/refs/
+          cp /tmp/p619-raw/rear-profile.json work/p619/
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('work/p619')
+          m=json.loads((p/'catalog.json').read_text());a=json.loads((p/'audit.json').read_text())
+          assert a['coverage_candidate']>=a['coverage_baseline'] and a['new_hair_collision_fraction']<=.035
+          assert len(m['parts'])>=8 and len({x['id'] for x in m['parts']})==len(m['parts'])
+          for x in m['parts']:
+              asset=p/x['file'];assert asset.stat().st_size>1000 and asset.open('rb').read(4)==b'glTF'
+          PY
+      - name: Test actual mobile WebGL viewer with every independent part
+        run: |
+          set -euo pipefail
+          cd hair-assembly-p619
+          npm install --no-save three@0.160.1 playwright@1.56.1
+          ./node_modules/.bin/playwright install --with-deps chromium
+          mkdir -p ../work/p619/vendor/three/examples
+          cp -a node_modules/three/build ../work/p619/vendor/three/
+          cp -a node_modules/three/examples/jsm ../work/p619/vendor/three/examples/
+          python -m http.server 8765 --bind 127.0.0.1 --directory ../work/p619 >/tmp/p619-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node browser-test.mjs http://127.0.0.1:8765/ /tmp/p619-mobile.png
+          cp /tmp/p619-mobile.png ../work/p619/mobile-review.png
+          echo PASS > ../work/p619/p619-test.ok
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p619-altea-completion
+          path: work/p619/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 1
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p619-altea-completion
+          path: /tmp/p619
+      - name: Restore latest successful Pages archive under shared publication lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+          test -s pages-dist/hair-studio/parts/index.html
+          # Restore known good Altea in case an unrelated earlier publication omitted it.
+          if [[ ! -s pages-dist/hair-studio/parts/altea/altea-hair.glb ]]; then
+            gh run download 49790002728 -R "$GITHUB_REPOSITORY" -n p618-altea-assembly -D /tmp/p618-save
+            mkdir -p pages-dist/hair-studio/parts/altea
+            cp -an /tmp/p618-save/. pages-dist/hair-studio/parts/altea/
+            rm -f pages-dist/hair-studio/parts/altea/*.blend
+          fi
+          test -s pages-dist/hair-studio/parts/altea/altea-skinhead.glb
+      - name: Add P619 without changing P618, register catalog links and verify retained files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil,json
+          root=Path('pages-dist');src=Path('/tmp/p619');dst=root/'hair-studio/parts/altea-p619'
+          assert (src/'p619-test.ok').read_text().strip()=='PASS'
+          headers={root/'hair-studio/parts/index.html':'./altea-p619/',root/'hair-studio/index.html':'./parts/altea-p619/',root/'hair-studio/catalog/index.html':'../parts/altea-p619/'}
+          old={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p not in headers and not p.is_relative_to(dst)}
+          if dst.exists():shutil.rmtree(dst)
+          shutil.copytree(src,dst)
+          for p,rel in headers.items():
+              if not p.is_file():continue
+              html=p.read_text();link=f'<a href="{rel}">P619 アルテア追加共通パーツ</a>'
+              if link not in html:
+                  if '</header>' in html:html=html.replace('</header>',link+'</header>',1)
+                  else:html=html.replace('</body>',link+'</body>',1)
+              assert link in html;p.write_text(html)
+          for name,sha in old.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name
+          assert (root/'hair-studio/parts/altea/altea-hair.glb').is_file()
+          print('Preserved files',len(old),'P619 registered',len(json.loads((dst/'catalog.json').read_text())['parts']))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p619-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p619-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length") == 1 ]]; then
+              sleep 30; exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-p619-${{ github.run_attempt }}
