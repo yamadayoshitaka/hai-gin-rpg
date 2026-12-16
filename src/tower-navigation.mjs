@@ -58,7 +58,7 @@ export function bindTowerLift(tower,{speed=1.5}={}){
 export function bindTowerComplexLifts(root,options={}){
  const bindings=root.children.filter(t=>t.userData.navigation?.lift).map(t=>({tower:t,lift:bindTowerLift(t,options)})).filter(b=>b.lift);
  return {request(index,level){return bindings[index]?.lift.request(level)??false},tick(dt,worldFeet){
- root.updateWorldMatrix(true,true);
+ root.updateWorldMatrix(true,false);
  return bindings.map(({tower,lift})=>{
  const local=worldFeet?tower.worldToLocal(worldFeet.clone()):null;
  const result=lift.tick(dt,local);
@@ -66,4 +66,16 @@ export function bindTowerComplexLifts(root,options={}){
  return result;
  });
  }};
+}
+
+export function bindTowerDetailVisibility(root){
+ const groups=[];
+ root.traverse(node=>{const m=/^tower_decor_(\d+)$/.exec(node.name);if(m)groups.push({node,floor:Number(m[1]),tower:node.parent});});
+ let previous='';
+ return function update(worldFeet,band){
+ const floors=groups.map(g=>{const p=g.tower.worldToLocal(worldFeet.clone());return Math.round(p.y/(g.tower.userData.towerPlan?.rise??4.8))+1});
+ const key=band+':'+floors.join(',');
+ if(key===previous)return;previous=key;
+ groups.forEach((g,i)=>{g.node.visible=band===0?Math.abs(g.floor-floors[i])<=1:band===1?g.floor===floors[i]:false});
+ };
 }
