@@ -48,6 +48,28 @@ jobs:
           assert d.get('meshes') and d.get('nodes')
           print(len(b),'bytes;',len(d['meshes']),'meshes')
           PY
+      - name: Generate visual LODs
+        run: |
+          npm install --prefix /tmp/tower-ci @gltf-transform/cli
+          for spec in '1 0.35' '2 0.12'; do
+            read -r level ratio <<< "$spec"
+            /tmp/tower-ci/node_modules/.bin/gltf-transform simplify tower-output/tower_twin_complex_001.glb "tower-output/tower_twin_complex_001-lod-$level.glb" --ratio "$ratio" --error 0.01
+          done
+      - name: Record model sizes
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,struct
+          report={}
+          for p in pathlib.Path('tower-output').glob('*.glb'):
+              b=p.read_bytes()
+              assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
+              n=struct.unpack_from('<I',b,12)[0]
+              d=json.loads(b[20:20+n])
+              assert d.get('meshes')
+              report[p.name]={'bytes':len(b),'meshes':len(d['meshes']),'triangles':sum(d['accessors'][q['indices']]['count']//3 if 'indices' in q else d['accessors'][q['attributes']['POSITION']]['count']//3 for m in d['meshes'] for q in m['primitives'] if q.get('mode',4)==4)}
+          pathlib.Path('tower-output/audit.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: tower-glb
