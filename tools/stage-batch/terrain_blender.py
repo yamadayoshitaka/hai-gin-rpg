@@ -345,6 +345,25 @@ elif kind=="tile":
             mat=bpy.data.materials.new("flower_bed_colour_"+str(key))
             mat.diffuse_color=((.75,.08,.18,1),(.95,.65,.08,1),(.65,.48,.85,1))[key]
             o.data.materials.append(mat);o["visual_only"]=True;o["lod_detail"]=True
+    if pattern=="farm":
+        cv=[];cf=[]
+        for x in range(1,w,3):
+            for j in range(min(256,int(d*4))):
+                xx=x+.5;yy=(j+.5)*.25
+                if yy>=d-.25 or fine_surface(xx,yy)!="leaf":continue
+                if len(cf)>=2400:break
+                X=xx*u;Y=yy*u;z=height(xx,yy);h=rng.uniform(.18,.32)
+                for k in range(5):
+                    a=k*math.tau/5;dx=math.cos(a);dy=math.sin(a);n=len(cv)
+                    cv.extend([(X,Y,z),(X+.08*dx-.035*dy,Y+.08*dy+.035*dx,z+h*.65),(X+.17*dx,Y+.17*dy,z+h),(X+.08*dx+.035*dy,Y+.08*dy-.035*dx,z+h*.65)])
+                    cf.append((n,n+1,n+2,n+3))
+        if cf:
+            crops=mesh("terrain_detail_farm_crops",cv,cf)
+            mat=bpy.data.materials.new("farm_crop_green");attach(mat,"leaf_spring");crops.data.materials.append(mat)
+            uv=crops.data.uv_layers.new(name="CropUV").data
+            for p in crops.data.polygons:
+                for li,coord in zip(p.loop_indices,((.5,0),(0,.5),(.5,1),(1,.5))):uv[li].uv=coord
+            crops["visual_only"]=True;crops["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
