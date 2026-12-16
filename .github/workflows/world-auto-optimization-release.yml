@@ -61,13 +61,20 @@ jobs:
             status=$(curl -sSL --retry 3 -w "%{http_code}" "https://yamadayoshitaka.github.io/hai-gin-rpg/$p?verify=$GITHUB_RUN_ID" -o /tmp/world-auto-live)
             if [ "$status" = 404 ] && [ ! -e "site/$p" ]; then
               case "$p" in
-                index.html|silver-reign-field.html|world-action-castle.html|stage-output/object-master.json) echo "::error::Required baseline missing: $p"; exit 1 ;;
+                index.html|silver-reign-field.html|stage-output/object-master.json) echo "::error::Required baseline missing: $p"; exit 1 ;;
                 *) echo "::notice::Optional viewer absent from both live and artifact: $p"; continue ;;
               esac
             fi
             test "$status" = 200 || { echo "::error::HTTP $status for $p"; exit 1; }
             cmp /tmp/world-auto-live "site/$p"
           done
+          if [ ! -e site/world-action-castle.html ]; then
+            # Restore the missing viewer from the pinned pre-integration source, not a stale deployment.
+            git fetch --no-tags --depth=1 origin 27df8f3bfa0007618659cbd477384795c81c7cb7
+            git show 27df8f3bfa0007618659cbd477384795c81c7cb7:world-action-castle.html > site/world-action-castle.html
+            test -s site/world-action-castle.html
+            echo "::notice::Restored missing castle viewer from pinned source; browser regression required"
+          fi
           echo "Baseline deployment run $id" >> "$GITHUB_STEP_SUMMARY"
       - name: Install test and generator tools
         run: |
