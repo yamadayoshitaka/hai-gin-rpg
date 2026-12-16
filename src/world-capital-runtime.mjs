@@ -22,12 +22,10 @@ export function expandCapitalPlan(core,terrain,plots,roads){
 }
 
 // Castle local Y=0 is absolute elevation 40m. The old inner town and all
-// castle floors remain unchanged; only outer streets descend to the datum.
+// castle floors remain unchanged; all city districts share a level plateau.
 export const CAPITAL_CASTLE_ELEVATION=40;
 export function capitalGroundY(x,z,core,pads=[]){
- const d=Math.hypot(Math.max(core[0]-x,0,x-core[1]),Math.max(core[2]-z,0,z-core[3]));
- const u=Math.min(1,d/275);
- const natural=-.16-CAPITAL_CASTLE_ELEVATION*u*u*(3-2*u);
+ const natural=-.16;
  let chosen=null,weight=0;
  for(const p of pads){
   const b=p.bounds,dist=Math.hypot(Math.max(b[0]-x,0,x-b[1]),Math.max(b[2]-z,0,z-b[3]));
