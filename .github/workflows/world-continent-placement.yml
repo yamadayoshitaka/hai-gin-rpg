@@ -1,0 +1,264 @@
+name: Eryndor all 35 sites - generate and guarded Pages placement
+on:
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Previous run ID (optional, same source only)
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+env:
+  WORLD_SOURCE: '4041278af1912a110f0ce115fa3c759918a43257'
+  REUSE_RUN: '49608113172'
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/stage-batch/build_regional_candidates.py
+            tools/stage-batch/lod_blender.py
+            tools/stage-batch/validate_regional_layout.py
+            tools/stage-batch/register_regional_master.py
+            tools/stage-batch/publish_continent_sites.py
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORLD_SOURCE }}
+          path: world-source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/world-*.mjs
+            src/environment-clock.mjs
+            src/weather-runtime.mjs
+            qa/world-*.test.mjs
+            design/silver-reign/
+            silver-reign-field.html
+      - name: Check Python generation and registration scripts
+        run: |
+          python -m py_compile tools/stage-batch/build_regional_candidates.py tools/stage-batch/lod_blender.py tools/stage-batch/validate_regional_layout.py tools/stage-batch/register_regional_master.py
+      - name: Validate all locations for full regeneration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p regional-build/models /tmp/reuse
+          cd world-source
+          node --test qa/world-continent-sites.test.mjs qa/world-regional-design.test.mjs qa/world-movement-policy.test.mjs qa/world-travel-safety.test.mjs qa/world-landscape-variants.test.mjs
+          node --input-type=module -e "import fs from 'node:fs';import {continentSites,validateContinentSites} from './src/world-continent-sites.mjs';const a=JSON.parse(fs.readFileSync('design/silver-reign/eryndor-locations.json')),l=JSON.parse(fs.readFileSync('design/silver-reign/world-tile-layout.json')),s=continentSites(a,l);validateContinentSites(s,a);fs.writeFileSync('../regional-build/sites.json',JSON.stringify(s));fs.writeFileSync('../regional-build/new-sites.json',JSON.stringify(s));"
+          for f in src/world-*.mjs; do node --check "$f"; done
+          cd ..
+      - name: Validate room connectivity before Blender generation
+        run: python tools/stage-batch/validate_regional_layout.py regional-build/sites.json
+      - name: Restore verified object library for generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id" && break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p /tmp/regional-base pages-dist
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/regional-base
+          tar -xf /tmp/regional-base/artifact.tar -C pages-dist
+          rm -rf /tmp/regional-base
+          test -s pages-dist/stage-output/object-master.json
+      - name: Restore previous regional checkpoints
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN: ${{ inputs.resume_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
+          mkdir -p /tmp/regional-resume
+          gh run download "$RESUME_RUN" -R "$GITHUB_REPOSITORY" -p 'regional-partial-*' -D /tmp/regional-resume
+          audit=$(find /tmp/regional-resume -name regional-candidate-audit.json | head -1)
+          test -n "$audit"
+          cp -a "$(dirname "$audit")/." regional-build/models/
+      - name: Build all 34 regional sites in Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          unset PYTHONPATH PYTHONHOME
+          /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-build/new-sites.json pages-dist regional-build/models --save-regional-blend --resume-regional
+          python - <<'PY'
+          import json,struct
+          from pathlib import Path
+          p=Path('regional-build');sites=json.loads((p/'sites.json').read_text())
+          a=json.loads((p/'models/regional-candidate-audit.json').read_text());assert len(a)==34
+          for s in sites:
+              f=p/'models'/(s['id']+'.glb')
+              with f.open('rb') as h:
+                  magic,version,size=struct.unpack('<4sII',h.read(12))
+                  assert magic==b'glTF' and version==2 and size==f.stat().st_size,s['id']
+          assert len(list((p/'models').glob('*.glb')))==34
+          PY
+      - name: Generate shared regional LOD variants
+        run: |
+          set -euo pipefail
+          for source in regional-build/models/*.blend; do
+            test -f "$source"
+            id=$(basename "$source" .blend)
+            /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/lod_blender.py -- "$source" "regional-build/lod/$id"
+            test -s "regional-build/lod/$id/lod-1.glb"
+            test -s "regional-build/lod/$id/lod-2.glb"
+            rm "$source"
+          done
+          python - <<'PY'
+          import json,struct
+          from pathlib import Path
+          p=Path('regional-build')
+          sites=json.loads((p/'sites.json').read_text())
+          for s in sites:
+              for level in (1,2):
+                  f=p/'lod'/s['id']/f'lod-{level}.glb'
+                  with f.open('rb') as h:
+                      magic,version,size=struct.unpack('<4sII',h.read(12))
+                  assert magic==b'glTF' and version==2 and size==f.stat().st_size,f
+          PY
+      - name: Validate regional audit and prepare canonical registration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('regional-build')
+          sites=json.loads((p/'sites.json').read_text())
+          audit=json.loads((p/'models/regional-candidate-audit.json').read_text())
+          assert len(sites)==len(audit)==34
+          assert {s['id'] for s in sites}=={a['id'] for a in audit}
+          for a in audit:
+              assert a['triangles']>0 and 0<a['unique_triangles']<=a['triangles'],a['id']
+          (p/'registration-readiness.json').write_text(json.dumps({'geometry_candidates':34,'navigation_verified':False,'lod_verified':False,'publication_allowed':False},indent=2))
+          PY
+      - name: Rehearse canonical registration without publishing
+        run: |
+          set -euo pipefail
+          python tools/stage-batch/register_regional_master.py pages-dist --layout regional-build/sites.json --generated regional-build/models --revision "$GITHUB_SHA"
+          cp pages-dist/stage-output/review-catalog.json regional-build/registration-candidate.json
+          cp pages-dist/world-preview/regional/manifest.json regional-build/manifest-candidate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eryndor-all-regional-models
+          path: regional-build/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Preserve partial generation diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regional-partial-${{ github.run_attempt }}
+          path: |
+            regional-build/*.json
+            regional-build/models/*.glb
+            regional-build/models/*.blend
+            regional-build/models/*.json
+            regional-build/lod/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+  publish:
+    if: ${{ false }} # Legacy runtime overlay disabled; publish through current guarded registration pipeline.
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/stage-batch/publish_continent_sites.py
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORLD_SOURCE }}
+          path: world-source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            src/world-*.mjs
+            src/environment-clock.mjs
+            src/weather-runtime.mjs
+            design/silver-reign/
+      - uses: actions/download-artifact@v4
+        with:
+          name: eryndor-all-regional-models
+          path: regional-build
+      - name: Restore latest successful Pages snapshot under shared publication lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id" && break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p /tmp/pages-base pages-dist
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          rm -rf /tmp/pages-base
+          test -s pages-dist/stage-output/object-master.json
+          test -s pages-dist/index.html
+      - name: Register all 34 site models and overlay validated world runtime
+        run: |
+          set -euo pipefail
+          python tools/stage-batch/publish_continent_sites.py pages-dist world-source regional-build "$WORLD_SOURCE"
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('pages-dist');m=json.loads((p/'world-preview/regional/manifest.json').read_text())
+          assert m['siteCount']==35 and len(m['sites'])==34
+          for s in m['sites']:assert (p/'stage-output/regional'/(s['id']+'.glb')).is_file()
+          s=(p/'silver-reign-field.html').read_text()
+          Path('/tmp/world-check.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
+          PY
+          node --check /tmp/world-check.mjs
+          du -sh pages-dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-placement-audit
+          path: regional-build/publication-audit.json
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-eryndor-${{ github.run_attempt }}
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-eryndor-${{ github.run_attempt }}
+      - name: Verify live map revision and 35 destination manifest
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/world-preview/regional/manifest.json?v=$WORLD_SOURCE" -o /tmp/live.json && python -c 'import os,json;d=json.load(open("/tmp/live.json"));assert d["revision"]==os.environ["WORLD_SOURCE"] and d["siteCount"]==35 and len(d["sites"])==34'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
