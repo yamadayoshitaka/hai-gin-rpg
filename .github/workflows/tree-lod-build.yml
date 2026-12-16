@@ -1,0 +1,62 @@
+name: Tree same-source LOD build
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_run:
+        description: Full Pages snapshot run ID
+        default: '49763605855'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: ${{ inputs.snapshot_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/tree-snapshot
+      - run: |
+          mkdir -p /tmp/tree-site tree-output
+          tar -xf /tmp/tree-snapshot/artifact.tar -C /tmp/tree-site
+          npm install --prefix /tmp/tree-ci @gltf-transform/cli
+      - name: Generate same-source LODs
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,subprocess,re
+          from urllib.parse import urlsplit,unquote
+          root=pathlib.Path('/tmp/tree-site')
+          catalog=root/'stage-output/object-master.json'
+          data=json.loads(catalog.read_text())
+          rows=data.get('models',data.get('assets',[]))
+          cli='/tmp/tree-ci/node_modules/.bin/gltf-transform'
+          report={}
+          for species in ['oak','pine','birch','cedar','willow']:
+              def match(e):
+                  return e.get('shared_mapchip') and any('tree-'+species in str(e.get(k,'')).lower().replace('_','-').split('/') for k in ['id','name','url','glb'])
+              candidates=[e for e in rows if match(e)]
+              if not candidates:
+                  report[species]={'status':'missing source'}
+                  continue
+              e=candidates[0]
+              url=urlsplit(e.get('url') or e.get('glb'))
+              assert not url.netloc and not url.scheme
+              source=(catalog.parent/unquote(url.path)).resolve()
+              assert source.is_relative_to(root) and source.is_file()
+              report[species]={'source_id':e.get('id'),'lod_variants':{}}
+              for level,ratio in [(1,.2),(2,.05)]:
+                  out=pathlib.Path('tree-output')/f'tree-{species}-lod-{level}.glb'
+                  subprocess.run([cli,'simplify',str(source),str(out),'--ratio',str(ratio),'--error','0.01'],check=True)
+                  report[species]['lod_variants'][f'lod-{level}']={'url':out.name,'source_id':e.get('id'),'bytes':out.stat().st_size}
+          pathlib.Path('tree-output/manifest.json').write_text(json.dumps(report,indent=2))
+          assert any(v.get('lod_variants') for v in report.values()), 'No registered tree sources found'
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-same-source-lods
+          path: tree-output/
