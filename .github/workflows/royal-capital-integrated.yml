@@ -83,3 +83,52 @@ jobs:
         with:
           name: integrated-audit
           path: integration-report.json
+  release-candidate:
+    needs: [trees,towers,capital-plan,integration-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: ${{ inputs.snapshot_run }}
+          github-token: ${{ github.token }}
+          path: snapshot
+      - uses: actions/download-artifact@v4
+        with:
+          path: candidates
+      - name: Assemble isolated candidate without replacing live assets
+        run: |
+          mkdir -p site/capital-output site/capital-candidates
+          tar -xf snapshot/artifact.tar -C site
+          test -s site/silver-reign-field.html
+          test -s site/stage-output/object-master.json
+          cp capital-expansion-preview.html site/
+          cp -a candidates/capital-plan/. site/capital-output/
+          cp -a candidates/tree-same-source-lods candidates/tower-glb candidates/integrated-audit site/capital-candidates/
+          for f in terrain plots roads chunks generation-audit; do test -s "site/capital-output/$f.json"; done
+      - name: Validate candidate data and catalog references
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('site')
+          def read(f): return json.loads((p/f).read_text())
+          t=read('capital-output/terrain.json')
+          plots=read('capital-output/plots.json')
+          chunks=read('capital-output/chunks.json')
+          assert len(t['heights'])==t['resolution']**2
+          assert sum(map(len,chunks.values()))==len(plots)
+          assert all(0<=x<=40 for x in t['heights'])
+          report=read('capital-candidates/integrated-audit/integration-report.json')
+          assert report['release_ready'] is False, 'Unexpected release state'
+          print('Preview candidate assembled; live game remains unchanged; production release blocked.')
+          PY
+      - name: Package complete candidate for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: capital-release-candidate
+          path: site/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
