@@ -249,7 +249,7 @@ if kind=="tree":
         if o.name.startswith(("wood_trunk","leaf_cluster")):
             world=o.matrix_world.copy();o.parent=pivot;o.matrix_world=world
     pivot["damage_target"]="trunk";pivot["collision_update"]="fallen"
-    for frame,angle in ((1,0),(12,0),(45,math.pi/2),(55,math.pi/2)):
+    for frame,angle in ((1,0),(12,0),(22,.12),(32,.48),(45,math.pi/2),(55,math.pi/2)):
         pivot.rotation_euler.y=angle;pivot.keyframe_insert(data_path="rotation_euler",frame=frame)
     pivot.animation_data.action.name="tree_fall"
     bpy.context.scene.frame_set(1)
@@ -257,7 +257,7 @@ elif kind in ("crate","barrel","rock","bush"):
     for i,o in enumerate(list(bpy.context.scene.objects)):
         if o.type!="MESH":continue
         origin=o.location.copy();rotation=o.rotation_euler.copy()
-        for frame,factor in ((1,0),(12,0),(35,1)):
+        for frame,factor in ((1,0),(12,0),(20,.45),(35,1)):
             a=i*2.39996;o.location=origin+__import__("mathutils").Vector((math.cos(a)*factor*.7,math.sin(a)*factor*.7,-origin.z*factor*.65))
             o.keyframe_insert(data_path="location",frame=frame)
             o.rotation_euler=(rotation.x+factor*.65*math.cos(a),rotation.y+factor*.65*math.sin(a),rotation.z+factor*.35)
