@@ -14,6 +14,13 @@ for level,ratio in ((1,.55),(2,.25)):
                 obj.data.calc_loop_triangles();total+=len(obj.data.loop_triangles)
         return total
     scene_before=triangle_total()
+    # Drop only explicitly marked visual-only terrain accents in far LOD.
+    if level==2:
+        for obj in list(bpy.context.scene.objects):
+            if obj.type=="MESH" and obj.get("visual_only") and obj.get("lod_detail") and obj.name.startswith("terrain_detail_") and not obj.get("damageable") and not obj.get("dynamicCollision"):
+                obj.data.calc_loop_triangles()
+                rows.append({"level":level,"mesh":obj.name,"before":len(obj.data.loop_triangles),"after":0,"removed_visual_detail":True})
+                bpy.data.objects.remove(obj,do_unlink=True)
     simplified_cache={}
     # Keep source datablocks alive while reusing identical static mesh results.
     source_meshes={o.data.as_pointer():o.data for o in bpy.context.scene.objects if o.type=="MESH" and o.data.users>1}
