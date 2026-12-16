@@ -8,7 +8,7 @@ const distance=(b,x,z)=>Math.hypot(Math.max(b[0]-x,0,x-b[1]),Math.max(b[2]-z,0,z
 export async function createRegionalRuntime(group,offset,report=()=>{}){
  const baseURL=new URL('./world-preview/regional/manifest.json',location.href);
  const manifest=await fetch(baseURL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
- const sites=manifest?.sites??[],byId=new Map(sites.map(s=>[s.id,s])),loaded=new Map(),pending=new Map(),failed=new Map(),loader=new GLTFLoader();let disposed=false,last=0,activeId=null,revision=0,lastObserver=null,lastQuality=1,lastPressure=0;
+ const sites=(manifest?.sites??[]).map(s=>({...s}));const northTower=sites.filter(s=>s.type==='tower'&&s.position?.[1]<0).sort((a,b)=>a.position[1]-b.position[1])[0];if(northTower){northTower.name='双塔複合施設';northTower.asset='../../capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb';northTower.lod_variants={};northTower.floors=null;northTower.entry=[0,0];}const byId=new Map(sites.map(s=>[s.id,s])),loaded=new Map(),pending=new Map(),failed=new Map(),loader=new GLTFLoader();let disposed=false,last=0,activeId=null,revision=0,lastObserver=null,lastQuality=1,lastPressure=0;
  const conditions=new Map();
  const ox=offset[0],oy=offset[1],oz=offset[2],key=(x,z)=>x+','+z;
  const world=p=>({x:p.x-ox,z:p.z-oz});
