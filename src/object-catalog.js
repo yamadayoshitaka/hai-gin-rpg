@@ -150,6 +150,7 @@ export const OBJECT_CATALOG=Object.freeze({
  cottage_stairs_001:{id:'cottage_stairs_001',name:'木製階段',category:'室内家具',kind:'furniture',widthCells:2,depthCells:4,passable:false},
  spiral_stairs_2f_001:{id:'spiral_stairs_2f_001',name:'螺旋階段（2階建て用）',category:'建築部品',kind:'building_component',widthCells:4,depthCells:4,passable:false,floors:2},
  tower_skybridge_roofed_001:{id:'tower_skybridge_roofed_001',name:'塔の屋根付き石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true,roofed:true},
+ tower_lift_winch_001:{id:'tower_lift_winch_001',name:'中世式昇降機・巻き上げ滑車',category:'建築部品',kind:'building_component',widthCells:3,depthCells:2,passable:false,towerWinch:true},
  tower_lift_platform_001:{id:'tower_lift_platform_001',name:'中世式昇降機・乗降台',category:'建築部品',kind:'building_component',widthCells:3,depthCells:3,passable:true,towerLift:true},
  tower_opening_rail_001:{id:'tower_opening_rail_001',name:'塔の円形開口部転落防止柵',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,towerRail:true},
  tower_stair_landing_001:{id:'tower_stair_landing_001',name:'塔の螺旋階段用踊り場',category:'建築部品',kind:'building_component',widthCells:3,depthCells:3,passable:true,towerLanding:true},
@@ -215,7 +216,16 @@ export function createObjectById(id,{cellSize=2.2}={}){
 
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
-  if(definition.towerLift){
+  if(definition.towerWinch){
+   const wood=new THREE.MeshStandardMaterial({color:0x795438,roughness:.85}),iron=new THREE.MeshStandardMaterial({color:0x45413d,metalness:.65,roughness:.48}),rope=new THREE.MeshStandardMaterial({color:0x9b815a,roughness:1});
+   const add=(g,mat,x,y,z)=>{const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=true;root.add(m);return m};
+   for(const x of [-1.05,1.05])add(new THREE.BoxGeometry(.22,1.8,.65),wood,x,.9,0);
+   add(new THREE.CylinderGeometry(.28,.28,1.9,24),wood,0,1.25,0).rotation.z=Math.PI/2;
+   for(const x of [-.85,.85])add(new THREE.CylinderGeometry(.43,.43,.12,24),iron,x,1.25,0).rotation.z=Math.PI/2;
+   for(let i=0;i<15;i++)add(new THREE.TorusGeometry(.29,.025,6,24),rope,-.7+i*.1,1.25,0).rotation.y=Math.PI/2;
+   add(new THREE.CylinderGeometry(.045,.045,1.2,8),rope,0,.6,.29);
+   root.userData.winch={axis:'x',ropeExit:[0,0,.29],drumRadius:.28};
+  }else if(definition.towerLift){
    const wood=new THREE.MeshStandardMaterial({color:0x795438,roughness:.85}),iron=new THREE.MeshStandardMaterial({color:0x45413d,metalness:.65,roughness:.48});
    const add=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m)};
    for(let i=0;i<8;i++)add(.29,.22,2.4,-1.05+i*.3,-.11,0,wood);
