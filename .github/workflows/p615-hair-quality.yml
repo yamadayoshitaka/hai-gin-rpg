@@ -1,0 +1,157 @@
+name: P615 high fidelity hair part quality lab
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p615-hair-quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c450f0d86ca81187510d7cb055dfd934977382fa
+          sparse-checkout: hair-quality-p615
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate actual geometry and immutable original images
+        run: |
+          set -euo pipefail
+          for f in hair-quality-p615/*.mjs; do node --check "$f"; done
+          python -m pip install --disable-pip-version-check Pillow
+          python hair-quality-p615/p615-prepare-images.py hair-quality-p615 /tmp/p615-raw
+          node --max-old-space-size=4096 hair-quality-p615/p615-test.mjs /tmp/p615-raw /tmp/p615-fit-report.json
+          cp /tmp/p615-fit-report.json hair-quality-p615/p615-fit-report.json
+      - name: Real WebGL and mobile layout test
+        run: |
+          set -euo pipefail
+          cd hair-quality-p615
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/p615-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node p615-browser-test.mjs http://127.0.0.1:8765/ /tmp/p615-browser
+      - name: Prepare isolated runtime
+        run: |
+          mkdir -p work/p615
+          cp hair-quality-p615/index.html hair-quality-p615/p615-{core,app,renderer,glb}.mjs hair-quality-p615/p615-{fit-report,source-manifest,round1}.json hair-quality-p615/README.md work/p615/
+          cp -a hair-quality-p615/references work/p615/
+          cp /tmp/p615-browser/browser-audit.json work/p615/
+          echo PASS > work/p615/p615-test.ok
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p615-hair-quality
+          path: work/p615
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p615-browser-review
+          path: /tmp/p615-browser/
+          if-no-files-found: ignore
+          retention-days: 7
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p615-hair-quality
+          path: /tmp/p615
+      - name: Restore currently deployed Pages archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '.[0] | select(.state=="success") | .log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            if [[ -n "$id" ]]; then break; fi
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/pages-base
+          mkdir pages-dist
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s pages-dist/body-action-studio.html
+      - name: Overlay only isolated quality lab and a link, preserve all existing assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil
+          base=Path("pages-dist");src=Path("/tmp/p615");dest=base/"hair-studio"/"parts"
+          header=base/"hair-studio"/"index.html"
+          assert header.is_file()
+          assert (src/"p615-test.ok").read_text().strip()=="PASS"
+          old={str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*") if p.is_file() and p.suffix in (".html",".js",".mjs",".json") and p!=header and not p.is_relative_to(dest)}
+          dest.mkdir(parents=True,exist_ok=True)
+          shutil.copytree(src,dest,dirs_exist_ok=True)
+          html=header.read_text()
+          anchor='<a href="./parts/">高精細パーツ品質ラボ</a>'
+          if anchor not in html:
+              if "</header>" in html:html=html.replace("</header>",anchor+"</header>",1)
+              else:html=html.replace("</body>",'<div>'+anchor+'</div></body>',1)
+          assert anchor in html
+          header.write_text(html)
+          for name,digest in old.items():assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
+          print("P615 preserved existing runtime files:",len(old))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-p615-${{ github.run_attempt }}
+          path: pages-dist
+      - name: Verify uploaded Pages artifact metadata is visible before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-p615-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false and .size_in_bytes > 0)] | length" || true)
+            if [[ "$found" == "1" ]]; then
+              echo "Artifact metadata confirmed; allow service propagation"
+              sleep 30
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages artifact metadata not visible; refuse deployment"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-p615-${{ github.run_attempt }}
+      - name: Allow metadata propagation before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v4
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        with:
+          artifact_name: github-pages-p615-${{ github.run_attempt }}
