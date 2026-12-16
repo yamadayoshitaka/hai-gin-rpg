@@ -104,7 +104,9 @@ elif kind=="tile":
         if pattern=="cliff":return 1.8*max(0,min(1,(xx-w/2)*4+.5))
         if pattern=="farm":return envelope*.09*(.5+.5*math.cos(xx*math.pi*4))
         if pattern=="mud":return -.045*envelope*(math.exp(-((xx-w*.35)/.13)**2)+math.exp(-((xx-w*.65)/.13)**2))
-        if pattern=="rice_paddy":return -.10*envelope
+        if pattern=="rice_paddy":
+            edge=min(xx,yy,w-xx,d-yy)
+            return -.10*envelope if edge>=1 else .08*math.sin(math.pi*max(0,edge))
         return .035*envelope*math.sin(6*xx)*math.cos(5*yy)
     def surface_key(x,y):
         road=(pattern=="straight" and x==w//2) or (pattern=="corner" and ((x==w//2 and y<=d//2) or (y==d//2 and x>=w//2))) or (pattern=="cross" and (x==w//2 or y==d//2)) or (pattern=="junction" and (x==w//2 or (y==d//2 and x>=w//2)))
@@ -364,6 +366,21 @@ elif kind=="tile":
             for p in crops.data.polygons:
                 for li,coord in zip(p.loop_indices,((.5,0),(0,.5),(.5,1),(1,.5))):uv[li].uv=coord
             crops["visual_only"]=True;crops["lod_detail"]=True
+    if pattern=="rice_paddy" and w>2 and d>2:
+        rv=[];rf=[]
+        for i in range(min(128,(w-2)*4)):
+            for j in range(min(128,(d-2)*4)):
+                if len(rf)>=2400:break
+                x=1+(i+.5)/4;y=1+(j+.5)/4
+                X=x*u;Y=y*u;z=height(x,y);h=rng.uniform(.26,.40)
+                for k in range(4):
+                    a=k*math.tau/4;dx=math.cos(a);dy=math.sin(a);n=len(rv)
+                    rv.extend([(X-.012*dy,Y+.012*dx,z),(X+.012*dy,Y-.012*dx,z),(X+.09*dx,Y+.09*dy,z+h)])
+                    rf.append((n,n+1,n+2))
+        if rf:
+            rice=mesh("terrain_detail_rice_rows",rv,rf)
+            mat=bpy.data.materials.new("rice_green");mat.diffuse_color=(.25,.48,.08,1)
+            rice.data.materials.append(mat);rice["visual_only"]=True;rice["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
