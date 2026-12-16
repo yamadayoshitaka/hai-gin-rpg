@@ -1,5 +1,8 @@
 name: Existing hair GLB editor
 on:
+  push:
+    branches: [p585-independent-hair-strands]
+    paths: ['.github/workflows/edit-existing-hair-glb.yml']
   workflow_dispatch:
     inputs:
       model_path:
@@ -31,7 +34,7 @@ jobs:
       - name: Inspect and optionally edit
         env:
           MODEL_PATH: ${{ inputs.model_path }}
-          SOURCE: ${{ inputs.source }}
+          SOURCE: ${{ inputs.source || 'altea-p597' }}
           GH_TOKEN: ${{ github.token }}
           EDITS_PATH: ${{ inputs.edits_path }}
         run: |
