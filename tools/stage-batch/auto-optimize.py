@@ -57,14 +57,24 @@ def main():
             orig,g=metrics(source)
             if not orig['triangles']:raise ValueError('No triangle mesh')
             v=[dict(level=0,url='../'+source.relative_to(root).as_posix(),**orig)]
-            digest=hashlib.sha256((sha(source)+sha(P(__file__))+cli_version+'simplify-v1').encode()).hexdigest();folder=out/digest;folder.mkdir(exist_ok=True)
+            digest=hashlib.sha256((sha(source)+sha(P(__file__))+cli_version+sha(P(__file__).with_name('blender-static-lod.py'))+'simplify-v2'+os.getenv('AUTO_OPT_BLENDER','0')).encode()).hexdigest();folder=out/digest;folder.mkdir(exist_ok=True)
             if not protected(g) and orig['triangles']>=1500 and not (a.catalog_only and e.get('lod_variants')):
                 for level,ratio in [(1,.25),(2,.05)]:
                     name=f'lod-{level}.glb';cached=cache/(digest+'-'+name);dst=folder/name
                     try:
                         if not cached.exists():
                             tmp=folder/('tmp-'+name)
-                            subprocess.run([a.cli,'simplify',str(source),str(tmp),'--ratio',str(ratio),'--error','0.08'],check=True,timeout=150)
+                            # Blender candidates are opt-in until visual and interaction regression validation.
+                            if os.getenv('AUTO_OPT_BLENDER')=='1' and shutil.which('blender'):
+                                try:
+                                    subprocess.run(['blender','-b','--python-exit-code','1','-P',str(P(__file__).with_name('blender-static-lod.py')),'--',str(source),str(tmp),str(ratio)],check=True,timeout=150)
+                                    bm,bg=metrics(tmp)
+                                    if not 0<bm['triangles']<orig['triangles'] or len(bg.get('materials',[]))!=len(g.get('materials',[])):raise ValueError('Blender candidate audit')
+                                except Exception as exc:
+                                    print('Blender fallback',id,exc)
+                                    tmp.unlink(missing_ok=True)
+                            if not tmp.exists():
+                                subprocess.run([a.cli,'simplify',str(source),str(tmp),'--ratio',str(ratio),'--error','0.08'],check=True,timeout=150)
                             m,h=metrics(tmp)
                             if not 0<m['triangles']<orig['triangles'] or len(h.get('materials',[]))!=len(g.get('materials',[])):raise ValueError('LOD geometry/material audit')
                             shutil.copy2(tmp,cached);tmp.unlink()
