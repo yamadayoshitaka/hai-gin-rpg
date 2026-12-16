@@ -1,0 +1,15 @@
+// Neutral, recolorable strand textures. Source texture represents observed side only.
+const sat=x=>Math.max(0,Math.min(255,x)),TAU=Math.PI*2;
+let atlas;
+export function fiberAtlas(){if(atlas)return atlas;const w=512,h=512,data=new Uint8Array(w*h);let seed=31879;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),lines=Array.from({length:w},()=>rand());for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=y/(h-1),u=x+2*Math.sin(TAU*t+.012*x)+.9*Math.sin(17*t+.09*x),i=Math.floor(u),f=u-i,noise=lines[(i+w)%w]*(1-f)+lines[(i+w+1)%w]*f;data[y*w+x]=sat(186+60*noise+13*Math.cos(x*.17+3*t)+7*Math.sin(x*1.7+t*6)-18*Math.exp(-t*12));}return atlas={w,h,data};}
+export function sourceAtlas(a){const w=a.width,h=a.height,data=new Uint8Array(w*h),values=[];for(let i=0;i<a.mask.length;i++)if(a.mask[i])values.push(a.lum[i]);values.sort((x,y)=>x-y);const median=values[Math.floor(values.length*.5)]||150;for(let i=0;i<data.length;i++)data[i]=a.mask[i]?sat(214*a.lum[i]/Math.max(45,median)):214;return {w,h,data};}
+// Standard 8-bit grayscale PNG, deterministic, no external browser library.
+const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c});
+function crc(a){let c=0xffffffff;for(let b of a)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function concat(arr){let out=new Uint8Array(arr.reduce((s,a)=>s+a.length,0)),off=0;for(let a of arr){out.set(a,off);off+=a.length}return out}
+function u32(n){return Uint8Array.of(n>>>24,n>>>16&255,n>>>8&255,n&255)}
+function chunk(name,bytes){let body=concat([new TextEncoder().encode(name),bytes]);return concat([u32(bytes.length),body,u32(crc(body))])}
+export function png(tex){const {w,h,data}=tex,raw=new Uint8Array((w+1)*h);for(let y=0;y<h;y++)raw.set(data.subarray(y*w,(y+1)*w),y*(w+1)+1);let z=[Uint8Array.of(0x78,1)],a=1,b=0;for(const v of raw){a=(a+v)%65521;b=(b+a)%65521}for(let i=0;i<raw.length;i+=65535){const n=Math.min(65535,raw.length-i),k=65535-n;z.push(Uint8Array.of(i+n===raw.length?1:0,n&255,n>>>8,k&255,k>>>8),raw.subarray(i,i+n))}z.push(u32((b<<16)|a));return concat([Uint8Array.of(137,80,78,71,13,10,26,10),chunk('IHDR',concat([u32(w),u32(h),Uint8Array.of(8,0,0,0,0)])),chunk('IDAT',concat(z)),chunk('IEND',new Uint8Array())]);}
+export const isHair=role=>!['clasp','ribbon','head'].includes(role);
+const flexRoles=new Set(['fringe','side_left','side_right','rear_base','nape','ribbon']);
+export function motionMesh(m,role,id){const v=m.positions.length/3,weight=new Float32Array(v);if(!flexRoles.has(role)&&id!=='braid-hanging'||id==='rear-up'||id==='ribbon-bow')return {...m,flex:weight};const amp=role==='fringe'?.035:role==='rear_base'?.075:role==='nape'?.025:.07;for(const group of m.groups||[{start:0,count:m.indices.length}]){const vs=new Set(m.indices.subarray(group.start,group.start+group.count));let lo=Infinity,hi=-Infinity;for(const i of vs){lo=Math.min(lo,m.positions[i*3+1]);hi=Math.max(hi,m.positions[i*3+1])}for(const i of vs){let t=(hi-m.positions[i*3+1])/Math.max(.02,hi-lo);weight[i]=amp*t*t}}return {...m,flex:weight};}
