@@ -11,6 +11,7 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  for(const l of plan.levels){
  const group=new THREE.Group();group.name='tower_floor_'+l.level;root.add(group);
  const walls=l.walls.filter(w=>w.height>0).map(w=>{const g=new THREE.BoxGeometry(2*w.radius*Math.tan(Math.PI/l.walls.length)+.025,w.height,w.thickness);g.rotateY(Math.PI/2-w.angle);g.translate(w.radius*Math.cos(w.angle),w.y+w.height/2,w.radius*Math.sin(w.angle));return g});
+ for(const w of l.walls)if(w.sill>0){const g=new THREE.BoxGeometry(2*w.radius*Math.tan(Math.PI/l.walls.length)+.025,w.sill,w.thickness);g.rotateY(Math.PI/2-w.angle);g.translate(w.radius*Math.cos(w.angle),w.baseY+w.sill/2,w.radius*Math.sin(w.angle));walls.push(g)}
  attach(group,walls,'tower_wall');
  const d=l.deck,shape=new THREE.Shape();shape.absarc(0,0,d.outerRadius,0,Math.PI*2,false);
  if(d.innerRadius){const h=new THREE.Path();h.absarc(0,0,d.innerRadius,0,Math.PI*2,true);shape.holes.push(h)}
@@ -27,10 +28,11 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  }
  const wood=new THREE.MeshStandardMaterial({color:0x684a32,roughness:.86}),iron=new THREE.MeshStandardMaterial({color:0x45413d,metalness:.6,roughness:.5});
  for(const l of plan.levels)for(const o of l.openings){
- const frame=new THREE.Group();frame.name='tower_portal_'+l.level+'_'+o.kind;frame.position.set(plan.radius*Math.cos(o.angle),l.y,plan.radius*Math.sin(o.angle));frame.rotation.y=Math.PI/2-o.angle;root.add(frame);
+ const frame=new THREE.Group();frame.name='tower_portal_'+l.level+'_'+o.kind;frame.position.set(plan.radius*Math.cos(o.angle),l.y+(o.sill??0),plan.radius*Math.sin(o.angle));frame.rotation.y=Math.PI/2-o.angle;root.add(frame);
  const box=(w,h,d,x,y,z,material)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;frame.add(m);return m};
  for(const side of [-1,1])box(.22,o.height,.85,side*(o.width/2+.11),o.height/2,0,mat);
  box(o.width+.44,.25,.85,0,o.height+.125,0,mat);
+ if(o.kind==='window'){box(o.width+.55,.18,1.05,0,-.09,0,mat);for(const x of [-.3,0,.3])box(.045,o.height,.045,x,o.height/2,0,iron);}
  if(o.kind==='door'){
  const pivot=new THREE.Group();pivot.name='tower_door_hinge';pivot.position.x=-o.width/2;frame.add(pivot);
  const leaf=new THREE.Mesh(new THREE.BoxGeometry(o.width-.08,o.height-.08,.16),wood);leaf.position.set((o.width-.08)/2,(o.height-.08)/2,0);pivot.add(leaf);
