@@ -229,6 +229,19 @@ def build_dungeon(s):
         box("floor_stair_return_"+str(i),-2,cy+n*tread/2,max(za,zb)-.18,3.8,n*tread+.8,.36,floor_material)
     top=max(((-f["level"] if descending else f["level"])*height for f in floors))+height
     box("roof_slab",w/2,d/2,top-.2,w,d,.4,floor_material)
+    # Tower exterior: preserve the existing entry and external stair lanes.
+    if s["type"]=="tower":
+        for xx in (.35,w-.35):
+            for yy in (.35,d-.35):
+                box("tower_corner_buttress",xx,yy,top/2,1.1,1.1,top,wall_material)
+        for yy in (.25,d-.25):
+            box("tower_cornice",w/2,yy,top+.15,w,.65,.5,wall_material)
+            for xx in range(1,int(w),3):
+                box("tower_merlon",xx,yy,top+.85,1.3,.65,1.1,wall_material)
+        for xx in (.25,w-.25):
+            box("tower_cornice",xx,d/2,top+.15,.65,d,.5,wall_material)
+            for yy in range(1,int(d),3):
+                box("tower_merlon",xx,yy,top+.85,.65,1.3,1.1,wall_material)
     for root,items,_ in props.values():
         for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
         bpy.data.objects.remove(root,do_unlink=True)
