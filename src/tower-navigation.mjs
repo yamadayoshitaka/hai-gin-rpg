@@ -89,3 +89,12 @@ export function bindTowerDetailVisibility(root){
  }
  };
 }
+
+/** Scheduling hint only: never suspend engaged enemies or their combat timers. */
+export function towerEnemyUpdateInterval({distance,floor,playerFloor,engaged=false,band=0}){
+ if(engaged)return 0;
+ const gap=Math.abs(floor-playerFloor);
+ if(band===2||gap>=2)return .5;
+ if(band===1||gap===1)return .2;
+ return distance<12?0:.1;
+}
