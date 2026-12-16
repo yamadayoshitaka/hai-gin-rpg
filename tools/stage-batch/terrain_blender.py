@@ -127,6 +127,11 @@ elif kind=="tile":
             for dx,dy,dist in ((-1,0,fx),(1,0,1-fx),(0,-1,fy),(0,1,1-fy)):
                 if 0<=x+dx<w and 0<=y+dy<d and surface_key(x+dx,y+dy)!="gravel":
                     if dist<.16+.035*math.sin(xx*11+yy*7):return "soil"
+        if pattern in ("garden","courtyard","farm"):
+            # Keep the outermost strip consistent with the adjoining grass tile.
+            edge=min(xx,yy,w-xx,d-yy)
+            if edge<.12:return "leaf"
+            if pattern=="garden" and key=="leaf" and abs(xx-w/2)>.75 and math.sin(xx*3)*math.cos(yy*3)>.55:return "soil"
         if key=="leaf" and pattern in ("river","riverbank") and height(xx,yy)<.08:return "sand"
         return key
     # One indexed continuous mesh, no duplicate vertices at cell boundaries.
@@ -197,7 +202,7 @@ elif kind=="tile":
         elif key in ("gravel","sand","cliff","soil"):
             accent("stone",xx,yy,min(ar.uniform(.025,.09),u*.08),ar.uniform(.012,.045))
     # Low relief paving: preserve ground collision and tile boundary coordinates.
-    if pattern in ("straight","corner","cross","junction"):
+    if pattern in ("straight","corner","cross","junction","garden","courtyard"):
         step=max(.28,u/5)
         cols=math.ceil(w*u/step);rows=math.ceil(d*u/step)
         stride=max(1,math.ceil(math.sqrt(cols*rows/2400)))
