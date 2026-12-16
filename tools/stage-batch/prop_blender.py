@@ -99,10 +99,15 @@ elif kind=="concept":
             for y in (-d*.38,d*.38):cube("wood_leg",(x,y,h/2),(.12,.12,h))
     def table(w,d,h):
         legs(w,d,h-.09);cube("wood_table_top",(0,0,h-.045),(w,d,.09))
+        for y in (-d*.36,d*.36):cube("wood_table_apron",(0,y,h-.15),(w*.83,.065,.13))
+        for x in (-w*.39,w*.39):cube("wood_table_apron",(x,0,h-.15),(.065,d*.72,.13))
     def shelf(w,h,levels):
         for x in (-w/2,w/2):cube("wood_shelf_side",(x,0,h/2),(.09,.46,h))
         cube("wood_shelf_back",(0,.22,h/2),(w,.07,h))
-        for j in range(levels):cube("wood_shelf_board",(0,0,.12+j*(h-.18)/max(1,levels-1)),(w,.48,.075))
+        for j in range(levels):
+            z=.12+j*(h-.18)/max(1,levels-1)
+            cube("wood_shelf_board",(0,0,z),(w,.48,.075))
+            cube("wood_shelf_edge",(0,-.235,z),(w,.035,.095))
     if family=="furniture":
         if i==0:table(1.65,.9,.8)
         elif i==1:
@@ -251,6 +256,8 @@ elif kind in ("crate","barrel","rock","bush"):
         for frame,factor in ((1,0),(12,0),(35,1)):
             a=i*2.39996;o.location=origin+__import__("mathutils").Vector((math.cos(a)*factor*.7,math.sin(a)*factor*.7,-origin.z*factor*.65))
             o.keyframe_insert(data_path="location",frame=frame)
+            o.rotation_euler=(factor*.65*math.cos(a),factor*.65*math.sin(a),factor*.35)
+            o.keyframe_insert(data_path="rotation_euler",frame=frame)
         o.animation_data.action.name="damage_preview_"+str(i)
     bpy.context.scene.frame_set(1)
 out.mkdir(parents=True,exist_ok=True)
