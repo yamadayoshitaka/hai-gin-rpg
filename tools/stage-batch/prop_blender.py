@@ -168,6 +168,7 @@ elif kind=="concept":
                 for x in (-.57,.57):cube("wood_well_post",(x,0,.94),(.12,.12,1.8))
                 cube("wood_well_beam",(0,0,1.80),(1.32,.15,.15))
                 cone("wood_well_axle",(0,0,1.40),.055,.055,.85)
+                bpy.context.object.rotation_euler.y=math.pi/2
                 cone("metal_well_rope",(0,0,.95),.014,.014,.75)
         elif i==3:
             cube("stone_bench_seat",(0,0,.44),(1.55,.48,.14))
