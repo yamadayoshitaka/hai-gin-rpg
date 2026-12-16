@@ -53,3 +53,15 @@ jobs:
                   with p.open("rb") as f: h=f.read(24)
                   assert h[:8]==b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",h[16:24])==(1024,1024),p
           PY
+      - name: Verify compressed maps
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          for m in ("grass","soil","wasteland","gravel","rock","stone","brick","moss","sand","char"):
+              for k in ("basecolor","normal","orm"):
+                  p=Path("generated/terrain-ktx2")/m/(k+".ktx2")
+                  with p.open("rb") as f: h=f.read(48)
+                  n=512 if k=="orm" else 1024
+                  assert h[:12]==bytes.fromhex("ab4b5458203230bb0d0a1a0a") and struct.unpack_from("<II",h,20)==(n,n) and struct.unpack_from("<I",h,40)[0]>1,p
+          PY
