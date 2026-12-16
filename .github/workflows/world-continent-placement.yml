@@ -83,6 +83,20 @@ jobs:
                   assert magic==b'glTF' and version==2 and size==f.stat().st_size,s['id']
           assert len(list((p/'models').glob('*.glb')))==34
           PY
+      - name: Validate regional audit and prepare canonical registration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('regional-build')
+          sites=json.loads((p/'sites.json').read_text())
+          audit=json.loads((p/'models/regional-candidate-audit.json').read_text())
+          assert len(sites)==len(audit)==34
+          assert {s['id'] for s in sites}=={a['id'] for a in audit}
+          for a in audit:
+              assert a['triangles']>0 and 0<a['unique_triangles']<=a['triangles'],a['id']
+          (p/'registration-readiness.json').write_text(json.dumps({'geometry_candidates':34,'navigation_verified':False,'lod_verified':False,'publication_allowed':False},indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: eryndor-all-regional-models
