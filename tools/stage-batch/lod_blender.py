@@ -14,6 +14,9 @@ for level,ratio in ((1,.55),(2,.25)):
                 obj.data.calc_loop_triangles();total+=len(obj.data.loop_triangles)
         return total
     scene_before=triangle_total()
+    simplified_cache={}
+    # Keep source datablocks alive while reusing identical static mesh results.
+    source_meshes=[o.data for o in bpy.context.scene.objects if o.type=="MESH"]
     for o in bpy.context.scene.objects:
         if o.type!="MESH" or o.data.shape_keys or o.animation_data or o.get("guard_section") or o.get("interactive_door") or o.get("dynamicCollision") or o.get("castle_required_asset"):continue
         o.data.calc_loop_triangles()
@@ -23,7 +26,13 @@ for level,ratio in ((1,.55),(2,.25)):
         # Keep source mesh sharing intact when no simplification is possible.
         if o.get("architecture_shell") or o.get("map_tile") or o.get("damageable"):continue
         if any(k in o.name.lower() for k in ("stair","floor","wall","collision","rail","door","terrain_merged")):continue
-        if o.data.users>1:o.data=o.data.copy()
+        source_key=o.data.as_pointer()
+        if source_key in simplified_cache:
+            o.data=simplified_cache[source_key]
+            rows.append({"level":level,"mesh":o.name,"before":before,"after":len(o.data.loop_triangles),"reused":True})
+            continue
+        shared=o.data.users>1
+        if shared:o.data=o.data.copy()
         original=o.data.copy()
         bpy.context.view_layer.objects.active=o
         m=o.modifiers.new("Distant LOD","DECIMATE");m.ratio=ratio
@@ -46,6 +55,7 @@ for level,ratio in ((1,.55),(2,.25)):
             if discarded.users==0:bpy.data.meshes.remove(discarded)
             after=before
         elif original.users==0:bpy.data.meshes.remove(original)
+        if shared and after<before:simplified_cache[source_key]=o.data
         rows.append({"level":level,"mesh":o.name,"before":before,"after":after})
     scene_after=triangle_total()
     scene_totals[str(level)]={"before":scene_before,"after":scene_after,"reduction":1-scene_after/max(1,scene_before)}
