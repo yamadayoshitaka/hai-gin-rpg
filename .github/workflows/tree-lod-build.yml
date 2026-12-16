@@ -90,6 +90,20 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           JS
           node /tmp/tree-ci/audit.mjs
+      - name: Prepare approved runtime manifest
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('tree-output')
+          report=json.loads((p/'manifest.json').read_text())
+          approved={}
+          for species,v in report.items():
+              variants=v.get('lod_variants',{})
+              if all(variants.get('lod-'+str(i),{}).get('audit',{}).get('pass') is True for i in (1,2)):
+                  approved[species]={'source_id':v['source_id'],'lod_variants':variants}
+          (p/'runtime-manifest.json').write_text(json.dumps(approved,indent=2))
+          print('Approved species:',list(approved))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: tree-same-source-lods
