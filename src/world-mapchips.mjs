@@ -4,6 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {CHUNK,elevation,waterSample,riverProfile,coastDistance} from './world-heightfield.mjs';
 import {fieldSurface,fieldTint} from './world-landscape-variants.mjs';
 const terrainIds=['grass','soil','straight','corner','cross','junction','slope','hill','river','riverbank','cliff','sea','shore','deepsea','mountain','valley'].map(n=>'tile-'+n);
+const extraIds=['mud','farm','rice_paddy','garden','courtyard','beach'].map(n=>'tile-'+n);
 const propIds=['rock-review','bush-review'];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 // Hysteresis keeps mapchip LOD stable near distance boundaries.
@@ -21,14 +22,28 @@ export function selectMapChip(layout,x,z){
  if(Math.abs(x)<12&&Math.abs(z)<710)return 'tile-straight';if(layout.regions?.some(b=>b.type==='wasteland'&&Math.hypot(x-b.center[0],z-b.center[1])<b.radius))return 'tile-soil';
  const dx=elevation(layout,x+8,z)-elevation(layout,x-8,z),dz=elevation(layout,x,z+8)-elevation(layout,x,z-8),s=Math.hypot(dx,dz)/16;
  if(s>.72)return 'tile-cliff';if(h>45)return 'tile-mountain';if(s>.26)return 'tile-slope';
+ if(d>.90&&h<12)return 'tile-beach';
  if(h>22)return 'tile-hill';if(h<12&&elevation(layout,x+16,z)+elevation(layout,x-16,z)+elevation(layout,x,z+16)+elevation(layout,x,z-16)>4*h+2.5)return 'tile-valley';if(h<4&&d>.7)return 'tile-soil';
  return 'tile-grass';
 }
-export async function createMapChipLibrary(report=()=>{}){
+export function regionalSurface(sites,x,z,base){
+ if(base!=='tile-grass'&&base!=='tile-soil')return base;
+ for(const {bounds:[west,east,south,north]} of sites){
+  const dx=Math.max(west-x,0,x-east),dz=Math.max(south-z,0,z-north);
+  if(dx>48||dz>48)continue;
+  if(!dx&&!dz)return 'tile-courtyard';
+  if(Math.max(dx,dz)<=16)return 'tile-garden';
+  if(dx&&dz)return 'tile-mud';
+  return dz?'tile-farm':'tile-rice_paddy';
+ }
+ return base;
+}
+export async function createMapChipLibrary(report=()=>{},sites=[]){
+ const settlements=sites.filter(s=>['town','capital'].includes(s.type)&&s.bounds);
  const catalogURL=new URL('./stage-output/object-master.json',location.href);
  const response=await fetch(catalogURL,{cache:'no-cache'});if(!response.ok)throw Error('城マップチップ登録一覧が読めません');
  const rows=(await response.json()).models??[],registry=new Map(),templates=new Map(),textureCache=new Map(),loader=new GLTFLoader();
- for(const id of [...terrainIds,...propIds]){
+ for(const id of [...terrainIds,...propIds,...extraIds]){
  const e=rows.find(a=>a.id===id&&a.shared_mapchip===true);if(!e)throw Error('城マップチップ未登録：'+id);registry.set(id,e);
  }
  function shareMaterial(m){for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){const t=m[k];if(!t)continue;t.anisotropy=Math.max(t.anisotropy||1,4);t.needsUpdate=true;const name=t.name;if(!name)continue;const id=name+'|'+k+'|'+t.colorSpace+'|'+t.image?.width+'x'+t.image?.height;const old=textureCache.get(id);if(old){if(t!==old)t.dispose();m[k]=old;}else textureCache.set(id,t);}return m;}
@@ -55,8 +70,8 @@ export async function createMapChipLibrary(report=()=>{}){
    get(job.id,job.level).catch(()=>{}).finally(()=>{activeLOD--;pumpLOD();});
   }
  }
- const core=['tile-grass','tile-soil','tile-straight','tile-slope','tile-hill','tile-mountain','tile-valley','tile-cliff','tile-river','tile-riverbank','tile-shore','tile-sea','tile-deepsea','rock-review','bush-review'];
- const loaded=new Map();let done=0;await Promise.all([0,1].map(async n=>{for(let i=n;i<core.length;i+=2){const id=core[i];const t=await get(id);loaded.set(id,t);report('城マップチップ '+(++done)+'/'+core.length+' '+id);}}));
+ const core=['tile-grass','tile-soil','tile-straight','tile-slope','tile-hill','tile-mountain','tile-valley','tile-cliff','tile-river','tile-riverbank','tile-shore','tile-sea','tile-deepsea','rock-review','bush-review',...extraIds];
+ const loaded=new Map();let done=0;await Promise.all([0,1].map(async n=>{for(let i=n;i<core.length;i+=2){const id=core[i];const t=await get(id,extraIds.includes(id)?2:0);loaded.set(id,t);report('城マップチップ '+(++done)+'/'+core.length+' '+id);}}));
  const fallback=loaded.get('tile-grass').parts[0].mat;const terrainMaterials=new Map();
  // Source GLB geometry and material are used directly. The only deformation
  // is fitting tile boundaries to the world elevation and castle footprint.
@@ -67,12 +82,13 @@ export async function createMapChipLibrary(report=()=>{}){
  const axis=(start,edges)=>[...new Set([...Array.from({length:CHUNK/step+1},(_,i)=>start+i*step),...edges.filter(v=>v>start&&v<start+CHUNK)])].sort((a,b)=>a-b);
  const xs=axis(sx,rects.flatMap(r=>r.slice(0,2))),zs=axis(sz,rects.flatMap(r=>r.slice(2,4))),batches=new Map(),materials=new Map();
  const inRect=(x,z,r)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
- function material(id){const src=loaded.get(id),road=/^tile-(straight|corner|cross|junction)$/.test(id),p=(road?src?.parts.find(q=>/gravel|road/i.test(q.mat.name)):null)??src?.parts[0]??loaded.get('tile-soil').parts[0];if(!terrainMaterials.has(p.mat)){const m=p.mat.clone();m.vertexColors=true;terrainMaterials.set(p.mat,m);}return terrainMaterials.get(p.mat);}
+ const surfaceNames={'tile-beach':/sand/i,'tile-courtyard':/gravel/i,'tile-farm':/soil/i,'tile-garden':/leaf/i,'tile-mud':/mud/i,'tile-rice_paddy':/water|sand/i};
+ function material(id){const src=loaded.get(id),road=/^tile-(straight|corner|cross|junction)$/.test(id),p=(surfaceNames[id]?src?.parts.find(q=>surfaceNames[id].test(q.mat.name)):null)??(road?src?.parts.find(q=>/gravel|road/i.test(q.mat.name)):null)??src?.parts[0]??loaded.get('tile-soil').parts[0];if(!terrainMaterials.has(p.mat)){const m=p.mat.clone();m.vertexColors=true;terrainMaterials.set(p.mat,m);}return terrainMaterials.get(p.mat);}
  const heights=new Map();function sample(x,z){const k=x+","+z;if(!heights.has(k))heights.set(k,height(x,z));return heights.get(k);}function point(x,z){const y=sample(x,z),dx=(sample(x+4,z)-sample(x-4,z))*.125,dz=(sample(x,z+4)-sample(x,z-4))*.125,n=Math.hypot(dx,1,dz);return [x,y,z,-dx/n,1/n,-dz/n,x/2,z/2];}
  const vertices=zs.map(z=>xs.map(x=>point(x,z)));
  for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){
  const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;if(rects.some(r=>inRect(x,z,r)))continue;
- const ix=Math.floor(x/16),iz=Math.floor(z/16),idKey=ix+','+iz;let entry=materials.get(idKey);if(!entry){const px=ix*16+8,pz=iz*16+8,base=selectMapChip(layout,px,pz),id=fieldSurface(layout,px,pz,elevation(layout,px,pz),base);entry={id,mat:material(id)};materials.set(idKey,entry);}const {id,mat}=entry;
+ const ix=Math.floor(x/16),iz=Math.floor(z/16),idKey=ix+','+iz;let entry=materials.get(idKey);if(!entry){const px=ix*16+8,pz=iz*16+8,base=selectMapChip(layout,px,pz),id=regionalSurface(settlements,px,pz,fieldSurface(layout,px,pz,elevation(layout,px,pz),base));entry={id,mat:material(id)};materials.set(idKey,entry);}const {id,mat}=entry;
  const key=far?mat.uuid:mat.uuid+'|'+Math.floor(x/64)+','+Math.floor(z/64);if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],col:[],idx:[],verts:new Map()});
  const b=batches.get(key);function index(ii,jj){const k=(jj*xs.length+ii)+'|'+id;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));b.col.push(...fieldTint(layout,p[0],p[2],p[1],id));b.verts.set(k,v);return v;}
  const a=index(i,j),d=index(i,j+1),e=index(i+1,j),f=index(i+1,j+1);b.idx.push(a,d,e,e,d,f);
