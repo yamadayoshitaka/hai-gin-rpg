@@ -116,7 +116,7 @@ elif kind=="tile":
             if pattern=="rice_paddy":return "soil" if x==0 or y==0 or x==w-1 or y==d-1 else "sand"
             if pattern=="garden":return "gravel" if x==w//2 else "leaf"
             if pattern=="courtyard":return "gravel" if x==w//2 or y==d//2 else "leaf"
-            return "soil"
+            return "mud" if pattern=="mud" else "soil"
         if pattern=="cliff":return "cliff"
         if pattern in ("river","riverbank") and x==w//2:return "sand"
         return "leaf"
@@ -381,6 +381,28 @@ elif kind=="tile":
             rice=mesh("terrain_detail_rice_rows",rv,rf)
             mat=bpy.data.materials.new("rice_green");mat.diffuse_color=(.25,.48,.08,1)
             rice.data.materials.append(mat);rice["visual_only"]=True;rice["lod_detail"]=True
+    if pattern=="mud":
+        pv=[];pf=[]
+        for x in (w*.35,w*.65):
+            for j in range(min(48,int(d*2))):
+                y=(j+.5)*.5
+                if y>=d-.3 or fine_surface(x,y)=="leaf":continue
+                if rng.random()>.45:continue
+                z=height(x,y)+.012
+                n=len(pv);pv.append((x*u,y*u,z))
+                for k in range(12):
+                    angle=k*math.tau/12
+                    xx=x+.075*math.cos(angle);yy=y+.19*math.sin(angle)
+                    pv.append((xx*u,yy*u,z))
+                pf.extend((n,n+1+k,n+1+(k+1)%12) for k in range(12))
+        if pf:
+            puddles=mesh("terrain_detail_mud_puddles",pv,pf)
+            mat=bpy.data.materials.new("mud_puddle");mat.use_nodes=True
+            bs=mat.node_tree.nodes.get("Principled BSDF")
+            bs.inputs["Base Color"].default_value=(.12,.085,.045,1)
+            bs.inputs["Roughness"].default_value=.19
+            puddles.data.materials.append(mat)
+            puddles["visual_only"]=True;puddles["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
