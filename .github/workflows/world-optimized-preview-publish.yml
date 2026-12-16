@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '3b61740da1aecd00f5e5b4bd0a8a2a2cce5afb74'
+          ref: '43d8ea853b61fb9b13afaa2cd2b5483e74c9a69f'
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             silver-reign-field.html
@@ -65,9 +65,21 @@ jobs:
         run: |
           set -euo pipefail
           gh run download 49823230145 -R "$GITHUB_REPOSITORY" -n world-auto-optimization-delta -D /tmp/opt-delta
-          gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n capital-plan -D site/world-opt-capital-output
-          gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n tower-glb -D site/world-opt-capital-candidates/tower-glb
-          gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n tree-same-source-lods -D site/world-opt-capital-candidates/tree-same-source-lods
+          if ! test -s site/world-opt-capital-output/terrain.json || ! test -s site/world-opt-capital-output/plots.json || ! test -s site/world-opt-capital-output/roads.json; then
+            gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n capital-plan -D /tmp/capital-plan
+            mkdir -p site/world-opt-capital-output
+            cp -a /tmp/capital-plan/. site/world-opt-capital-output/
+          fi
+          if ! test -s site/world-opt-capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb; then
+            gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n tower-glb -D /tmp/capital-tower
+            mkdir -p site/world-opt-capital-candidates/tower-glb
+            cp -a /tmp/capital-tower/. site/world-opt-capital-candidates/tower-glb/
+          fi
+          if ! test -s site/world-opt-capital-candidates/tree-same-source-lods/runtime-manifest.json; then
+            gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n tree-same-source-lods -D /tmp/capital-trees
+            mkdir -p site/world-opt-capital-candidates/tree-same-source-lods
+            cp -a /tmp/capital-trees/. site/world-opt-capital-candidates/tree-same-source-lods/
+          fi
       - name: Integrate expanded capital into playable world and verify asset identity
         run: |
           set -euo pipefail
@@ -77,7 +89,7 @@ jobs:
           from urllib.parse import unquote, urlsplit
           site=Path('site').resolve()
           assets=site/'world-opt-assets'
-          modules=site/'world-capital-src'
+          modules=site/'world-capital-40m-src'
           shutil.copytree('src',modules,dirs_exist_ok=True)
           manifests=list(Path('/tmp/opt-delta').rglob('auto-optimized/manifest.json'))
           assert len(manifests)==1, manifests
@@ -95,7 +107,7 @@ jobs:
               assert all((assets/unquote(urlsplit(v['url']).path)).resolve().is_file() for v in a['variants'])
               valid[key]=a
           m['assets']=valid
-          m['previewSource']='3b61740da1aecd00f5e5b4bd0a8a2a2cce5afb74'
+          m['previewSource']='43d8ea853b61fb9b13afaa2cd2b5483e74c9a69f'
           m['excludedSourceMismatch']=rejected
           (assets/'manifest.json').write_text(json.dumps(m,ensure_ascii=False))
           lod=modules/'world-registered-lod.mjs'
@@ -103,7 +115,7 @@ jobs:
           previous=site/'silver-reign-field-before-capital.html'
           if not previous.exists(): shutil.copy2(site/'silver-reign-field.html',previous)
           for original,target in [('silver-reign-field.html','silver-reign-field.html'),('silver-reign-field.html','silver-reign-field-optimized.html'),('capital-expansion-preview.html','capital-expansion-preview.html')]:
-              s=Path(original).read_text().replace('./src/','./world-capital-src/').replace('./auto-optimized/','./world-opt-assets/').replace('./capital-output/','./world-opt-capital-output/').replace('./capital-candidates/','./world-opt-capital-candidates/')
+              s=Path(original).read_text().replace('./src/','./world-capital-40m-src/').replace('./auto-optimized/','./world-opt-assets/').replace('./capital-output/','./world-opt-capital-output/').replace('./capital-candidates/','./world-opt-capital-candidates/')
               if target=='silver-reign-field-optimized.html':
                   s=s.replace('/silver-reign-field.html','/silver-reign-field-optimized.html')
               # Preserve the existing capital page too, if one already exists.
@@ -111,19 +123,19 @@ jobs:
               (site/target).write_text(s)
               code=s.split('<script type="module">',1)[1].split('</script>',1)[0]
               (Path('/tmp')/(target+'.mjs')).write_text(code)
-              for path in re.findall(r"""from\s*['"]\./world-capital-src/([^'"?]+)""",code):
+              for path in re.findall(r"""from\s*['"]\./world-capital-40m-src/([^'"?]+)""",code):
                   assert (modules/path).is_file(), path
           for f in ['terrain','plots','roads','chunks','generation-audit']:
               assert (site/'world-opt-capital-output'/(f+'.json')).stat().st_size
           assert (site/'world-opt-capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb').stat().st_size
-          (site/'world-opt-release.json').write_text(json.dumps({'source':m['previewSource'],'assetCount':len(valid),'mismatchedExcluded':len(rejected),'capitalRun':49800366793,'derivativeRun':49823230145,'performanceVerified':False,'capitalAreaRatio':10,'capitalIntegrated':True,'tower':'tower_twin_complex_001','terrain':'existing-level'}))
+          (site/'world-opt-release.json').write_text(json.dumps({'source':m['previewSource'],'assetCount':len(valid),'mismatchedExcluded':len(rejected),'capitalRun':49800366793,'derivativeRun':49823230145,'performanceVerified':False,'capitalAreaRatio':10,'capitalIntegrated':True,'tower':'tower_twin_complex_001','terrain':'graded-40m','castleElevationM':40}))
           print('Matched registered assets:',len(valid),'Excluded changed sources:',len(rejected))
           PY
           for f in /tmp/silver-reign-field.html.mjs /tmp/silver-reign-field-optimized.html.mjs /tmp/capital-expansion*.html.mjs; do node --check "$f"; done
-          node --check site/world-capital-src/world-registered-lod.mjs
-          node --check site/world-capital-src/world-capital-runtime.mjs
-          node --check site/world-capital-src/world-seamless.mjs
-          node --check site/world-capital-src/world-radar.mjs
+          node --check site/world-capital-40m-src/world-registered-lod.mjs
+          node --check site/world-capital-40m-src/world-capital-runtime.mjs
+          node --check site/world-capital-40m-src/world-seamless.mjs
+          node --check site/world-capital-40m-src/world-radar.mjs
           node --input-type=module <<'JS'
           import {readFileSync} from 'node:fs';
           import {expandCapitalPlan,TWIN_TOWER_ID} from './src/world-capital-runtime.mjs';
@@ -152,3 +164,53 @@ jobs:
             sleep 10
           done
           exit 1
+  measure:
+    name: Measure capital FPS separately from publication
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Install mobile-viewport Chromium
+        run: |
+          mkdir -p /tmp/capital-fps
+          npm install --prefix /tmp/capital-fps playwright@1.58.2
+          /tmp/capital-fps/node_modules/.bin/playwright install --with-deps chromium
+      - name: Measure capital street and tower
+        continue-on-error: true
+        run: |
+          mkdir -p evidence
+          cat >/tmp/capital-fps/measure.cjs <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs');
+          const out=process.cwd()+'/evidence/capital-fps.json',report={environment:'GitHub Linux Chromium SwiftShader, mobile viewport 411x915; not physical Pixel 8a',quality:'1',baselineTriangles:2000000,profiles:[],errors:[],status:'pending'};
+          const save=()=>fs.writeFileSync(out,JSON.stringify(report,null,2));
+          save();
+          const pct=(a,p)=>{const v=a.filter(Number.isFinite).sort((x,y)=>x-y);return v.length?v[Math.floor((v.length-1)*p)]:null;};
+          (async()=>{let browser;try{
+            browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+            const page=await browser.newPage({viewport:{width:411,height:915},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});
+            page.on('pageerror',e=>{report.errors.push(e.message);save()});
+            await page.goto('https://yamadayoshitaka.github.io/hai-gin-rpg/silver-reign-field.html?capitalFPS='+Date.now(),{waitUntil:'domcontentloaded',timeout:90000});
+            await page.waitForFunction(()=>window.worldCapitalAudit?.()&&!document.querySelector('#walkPad')?.hidden,{},{timeout:240000});
+            await page.getByRole('combobox',{name:'描画品質'}).selectOption('1');
+            report.capital=await page.evaluate(()=>window.worldCapitalAudit());save();
+            if(Math.abs(report.capital.areaRatio-10)>1e-6||report.capital.castleElevationM!==40||!report.capital.tower)throw Error('Capital runtime audit failed');
+            for(const site of ['start','tower','south']){
+              if(site!=='start'&&!await page.evaluate(s=>window.worldCapitalGo(s),site)){report.errors.push('Safe travel failed: '+site);save();continue;}
+              await page.waitForTimeout(4000);
+              await page.waitForTimeout(18000);
+              const rows=await page.evaluate(()=>window.castlePerformance().slice(-10));
+              const p={site,samples:rows.length,capital:await page.evaluate(()=>window.worldCapitalAudit()),fpsMedian:pct(rows.map(r=>r.fps),.5),fpsP10:pct(rows.map(r=>r.fps),.1),cpuP95:pct(rows.map(r=>r.frameCpuMs),.95),trianglesP95:pct(rows.map(r=>r.triangles),.95),drawCallsP95:pct(rows.map(r=>r.drawCalls),.95)};
+              p.reductionPercent=p.trianglesP95===null?null:100*(1-p.trianglesP95/2000000);report.profiles.push(p);save();
+              await page.screenshot({path:'evidence/'+site+'.png',timeout:30000}).catch(()=>{});
+            }
+            report.status=report.profiles.length===3&&report.profiles.every(p=>p.samples>=5)&&!report.errors.length?'complete':'partial';
+          }catch(e){report.errors.push(String(e));report.status='failed';}finally{save();console.log(JSON.stringify(report));if(browser)await browser.close();}if(report.status!=='complete')process.exitCode=1;})();
+          JS
+          timeout 9m node /tmp/capital-fps/measure.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capital-world-fps
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 14
