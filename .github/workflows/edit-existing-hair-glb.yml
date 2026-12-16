@@ -52,6 +52,7 @@ jobs:
           fi
           test -f "$MODEL_PATH"
           blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- "$MODEL_PATH" hair-edit-output/inventory.json
+          cat hair-edit-output/inventory.json
           if [ -n "$EDITS_PATH" ]; then
             test -f "$EDITS_PATH"
             blender -b --python-exit-code 1 -P tools/edit_existing_hair_glb.py -- "$MODEL_PATH" "$EDITS_PATH" hair-edit-output/edited.glb
