@@ -1,8 +1,9 @@
-name: Publish latest world viewer
+name: Prepare recovered world snapshot
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -19,17 +20,37 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49739542703
+          github-token: ${{ github.token }}
+          path: /tmp/world-baseline
       - name: Prepare site
         run: |
           test -f world-action-castle.html
           test -f generated/terrain-ktx2/grass/basecolor.ktx2
           mkdir -p /tmp/pages-site
-          git archive HEAD | tar -x -C /tmp/pages-site
-          rm -rf /tmp/pages-site/.github
+          tar -xf /tmp/world-baseline/artifact.tar -C /tmp/pages-site
+          cp silver-reign-field.html /tmp/pages-site/
+          mkdir -p /tmp/pages-site/generated
+          cp -a generated/terrain-ktx2 generated/terrain-pbr /tmp/pages-site/generated/
+          test -s /tmp/pages-site/stage-output/object-master.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/pages-site/stage-output/object-master.json')
+          d=json.loads(p.read_text())
+          models=d.get('models') or d.get('assets') or []
+          assert models, 'empty model catalog'
+          print('Recovered catalog entries:',len(models))
+          assert any('castle-grand-hall-v1' in str(m) for m in models)
+          PY
+          test -d /tmp/pages-site/world-preview
+          test -d /tmp/pages-site/src
           touch /tmp/pages-site/.nojekyll
           du -sh /tmp/pages-site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/pages-site
-      - uses: actions/deploy-pages@v4
-        id: deploy
+      # Deployment intentionally disabled until recovered snapshot is inspected.
