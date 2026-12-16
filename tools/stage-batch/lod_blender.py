@@ -11,6 +11,7 @@ for level,ratio in ((1,.55),(2,.25)):
         o.data.calc_loop_triangles()
         before=len(o.data.loop_triangles)
         if before<400:continue
+        # Keep source mesh sharing intact when no simplification is possible.
         if o.get("architecture_shell") or o.get("map_tile") or o.get("damageable"):continue
         if any(k in o.name.lower() for k in ("stair","floor","wall","collision","rail","door","terrain_merged")):continue
         if o.data.users>1:o.data=o.data.copy()
@@ -22,3 +23,5 @@ for level,ratio in ((1,.55),(2,.25)):
         rows.append({"level":level,"mesh":o.name,"before":before,"after":len(o.data.loop_triangles)})
     bpy.ops.export_scene.gltf(filepath=str((out/f"lod-{level}.glb").resolve()),export_format="GLB",export_extras=True,export_lights=True,export_image_format="JPEG",export_jpeg_quality=85)
     (out/"lod-audit.json").write_text(json.dumps(rows,indent=2))
+    totals={str(k):{"before":sum(r["before"] for r in rows if r["level"]==k),"after":sum(r["after"] for r in rows if r["level"]==k)} for k in (1,2)}
+    (out/"lod-reduction-summary.json").write_text(json.dumps(totals,indent=2))
