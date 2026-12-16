@@ -7,6 +7,8 @@ HERE=Path(__file__).resolve().parent
 TILES=['grass','soil','straight','corner','cross','junction','slope','hill','river','riverbank','cliff','sea','shore','deepsea','mountain','valley']
 TREES=['oak','pine','birch','cedar','willow']
 NAMES={**dict(zip(['tile-'+x for x in TILES],['草原','土','直線道路','曲がり角','交差点','分岐','坂','丘','川','川岸','崖','海','浅瀬','深海','山','谷'])),**dict(zip(['tree-'+x for x in TREES],['オーク','松','白樺','杉','柳'])),'rock-review':'岩','bush-review':'茂み'}
+EXTRA={'tile-mud':'泥道','tile-farm':'農地','tile-rice_paddy':'水田','tile-garden':'庭園','tile-courtyard':'中庭'}
+NAMES.update(EXTRA)
 IDS=list(NAMES)
 def digest(paths):
     h=hashlib.sha256()
@@ -21,7 +23,17 @@ def main():
     data=json.loads(catalog.read_text());jobs={j['id']:j for j in json.loads((args.specs/'jobs.json').read_text())}
     existing=data['models'];rows=[];changed=[];source=os.environ.get('NATURE_SOURCE','')
     texture_size='1024'
+    # Derive new tile specifications from the registered grass template.
+    base_job=jobs['tile-grass']
     for ident in IDS:
+        if ident in EXTRA and ident not in jobs:
+            spec_data=json.loads((args.specs/base_job['source']).read_text())
+            spec_data['pattern']=ident.removeprefix('tile-')
+            spec_data['kind']='tile'
+            spec_data['seed']=71+sum(map(ord,ident))
+            generated=args.specs/(ident+'.json')
+            generated.write_text(json.dumps(spec_data,ensure_ascii=False,sort_keys=True))
+            jobs[ident]={**base_job,'id':ident,'source':generated.name}
         job=jobs[ident];spec=args.specs/job['source'];generator=HERE/('terrain_blender.py' if job['kind']=='terrain' else 'prop_blender.py')
         files=[spec,generator,HERE/'nature_textures.py']
         if job['kind']=='terrain':files.append(HERE/'building_parts.py')
