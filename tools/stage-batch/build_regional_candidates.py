@@ -1,7 +1,7 @@
 """Build regional candidate GLBs from the shared site layout and the published object master.
 This produces candidates only; it does not alter the public master or deploy.
 """
-import bpy, json, math, sys
+import bpy, json, math, sys, hashlib, struct
 from mathutils import Vector
 from pathlib import Path
 layout_path,site_root,out=map(Path,sys.argv[sys.argv.index("--")+1:sys.argv.index("--")+4])
@@ -289,7 +289,27 @@ def build_dungeon(s):
         for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
         bpy.data.objects.remove(root,do_unlink=True)
 audit=[]
+checkpoint=out/"regional-candidate-audit.json"
+fingerprint=hashlib.sha256(layout_path.read_bytes()+master.read_bytes()+Path(__file__).read_bytes()).hexdigest()
+previous={}
+if "--resume-regional" in sys.argv and checkpoint.exists():
+    previous={a["id"]:a for a in json.loads(checkpoint.read_text()) if a.get("fingerprint")==fingerprint}
+def reusable(site):
+    a=previous.get(site["id"])
+    if not a:return None
+    p=out/(site["id"]+".glb")
+    try:
+        with p.open("rb") as f:magic,version,size=struct.unpack("<4sII",f.read(12))
+        if magic!=b"glTF" or version!=2 or size!=p.stat().st_size or size!=a["bytes"]:return None
+        if "--save-regional-blend" in sys.argv and not (out/(site["id"]+".blend")).is_file():return None
+        return a
+    except (OSError,struct.error,KeyError):return None
 for site in layout:
+    cached=reusable(site)
+    if cached:
+        audit.append(cached)
+        print("Resume: "+site["id"],flush=True)
+        continue
     reset()
     theme=site.get("theme","silver")
     palette={"silver":(.42,.39,.33),"frost":(.49,.52,.57),"iron":(.44,.28,.22),"wind":(.46,.42,.31),"sanctuary":(.62,.59,.50),"gold":(.52,.39,.25),"coast":(.42,.46,.43)}
@@ -318,7 +338,7 @@ for site in layout:
     if "--save-regional-blend" in sys.argv:
         bpy.ops.file.pack_all()
         bpy.ops.wm.save_as_mainfile(filepath=str((out/(site["id"]+".blend")).resolve()),copy=True)
-    audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"mesh_instances":len(meshes),"unique_meshes":len(unique),"triangles":triangles,"unique_triangles":unique_triangles,"status":"candidate_geometry_navigation_not_verified"})
+    audit.append({"fingerprint":fingerprint,"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"mesh_instances":len(meshes),"unique_meshes":len(unique),"triangles":triangles,"unique_triangles":unique_triangles,"status":"candidate_geometry_navigation_not_verified"})
     checkpoint=out/"regional-candidate-audit.json"
     temporary=checkpoint.with_suffix(".tmp")
     temporary.write_text(json.dumps(audit,ensure_ascii=False,indent=2))
