@@ -37,12 +37,20 @@ def maps(key, size=None):
         h-=.075*np.maximum(0,furrow)**6
     if key=="birch":
         h-=.06*np.maximum(0,np.sin(2*np.pi*(44*y+2*x)))**8
+    # Periodic material-specific microstructure, without additional maps.
+    if key in ("soil","mud","sand","gravel"):
+        grain=np.sin(2*np.pi*(53*x+17*y))*np.sin(2*np.pi*(19*x-47*y))
+        h+=grain*(.065 if key=="gravel" else .025)
+    if key in ("water","river","deepsea","shore"):
+        h=.055*np.sin(2*np.pi*(8*x+3*y))+.025*np.sin(2*np.pi*(3*x-13*y))+.012*np.sin(2*np.pi*(23*x+17*y))
+    if key=="snow":h*=.35
     base=np.array(colors.get(key,colors["soil"]),dtype=np.float32)
     rgb=np.clip(base[None,None,:]*(1+h[:,:,None]*1.25),0,1)
     if key in ("stone","cliff","gravel","soil","bark","birch","sand"):
         weathering=np.clip(.5+.5*h,0,1)
         rgb=np.clip(rgb*(1+weathering[:,:,None]*np.array([.045,.005,-.045],dtype=np.float32)),0,1)
-    dx=(np.roll(h,-1,1)-np.roll(h,1,1))*3*size/1024;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*3*size/1024
+    strength=1.2 if key in ("water","river","deepsea","shore","ice") else 3
+    dx=(np.roll(h,-1,1)-np.roll(h,1,1))*strength*size/1024;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*strength*size/1024
     n=np.stack([-dx,-dy,np.ones_like(h)],axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
     rough=np.clip((.16 if key in ("water","shore","deepsea","river","ice") else .48 if key=="mud" else .85)+h*.22,.05,1)
     def image(suffix,data,noncolor=False):
