@@ -55,6 +55,17 @@ jobs:
             read -r level ratio <<< "$spec"
             /tmp/tower-ci/node_modules/.bin/gltf-transform simplify tower-output/tower_twin_complex_001.glb "tower-output/tower_twin_complex_001-lod-$level.glb" --ratio "$ratio" --error 0.01
           done
+      - name: Deduplicate and compress visual LOD textures
+        run: |
+          cli=/tmp/tower-ci/node_modules/.bin/gltf-transform
+          for level in 1 2; do
+            f="tower-output/tower_twin_complex_001-lod-$level.glb"
+            "$cli" dedup "$f" /tmp/tower-dedup.glb
+            size=512
+            if [ "$level" = 2 ]; then size=256; fi
+            "$cli" resize /tmp/tower-dedup.glb /tmp/tower-resize.glb --width "$size" --height "$size"
+            "$cli" webp /tmp/tower-resize.glb "$f"
+          done
       - name: Record model sizes
         run: |
           python3 - <<'PY'
