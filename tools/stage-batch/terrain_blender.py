@@ -83,11 +83,16 @@ elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
     o.shape_key_add(name="Basis");k=o.shape_key_add(name="wave")
     for v in k.data:
         x,y=v.co.x/size,v.co.y/depth
-        v.co.z=.18*math.sin(2*math.pi*x)*math.sin(2*math.pi*y)
+        amplitude={"shore":.045,"sea":.12,"deepsea":.18}[pattern]
+        edge=math.sin(math.pi*x)*math.sin(math.pi*y)
+        v.co.z=amplitude*edge*(.72*math.sin(math.tau*(2*x+y))+.28*math.sin(math.tau*(x-3*y)))
     k.slider_min=-1
     for frame,val in ((1,0),(25,1),(49,0),(73,-1),(97,0)):
         k.value=val;k.keyframe_insert(data_path="value",frame=frame)
     o.data.shape_keys.animation_data.action.name="ocean_wave"
+    o["water_zone"]=pattern
+    o["tile_width"]=size;o["tile_depth"]=depth
+    o["visual_only"]=True
 elif kind=="tile":
     pattern=s["pattern"]
     gv=[];gf=[];tips=[];rng=random.Random(int(s.get("seed",71)))
