@@ -1,0 +1,59 @@
+name: Regional staging preview from completed run
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stage-asset-batch-v2
+          sparse-checkout: tools/stage-batch/register_regional_master.py
+          sparse-checkout-cone-mode: false
+      - name: Restore current Pages and completed regional artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id" && break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p pages-dist /tmp/pages-base regional-build
+          gh run download "$id" -n "$artifact" -D /tmp/pages-base
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          gh run download 49720013380 -n eryndor-all-regional-models -D regional-build
+      - name: Build isolated staging subtree
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/staging
+          cp -a pages-dist/. /tmp/staging/
+          rm -rf /tmp/staging/staging
+          python tools/stage-batch/register_regional_master.py /tmp/staging --layout regional-build/sites.json --generated regional-build/models --revision run-49720013380
+          test -s /tmp/staging/silver-reign-field.html
+          rm -rf pages-dist/staging
+          mv /tmp/staging pages-dist/staging
+          du -sh pages-dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
