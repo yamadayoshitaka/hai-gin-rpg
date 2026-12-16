@@ -36,6 +36,9 @@ jobs:
             qa/world-*.test.mjs
             design/silver-reign/
             silver-reign-field.html
+      - name: Check Python generation and registration scripts
+        run: |
+          python -m py_compile tools/stage-batch/build_regional_candidates.py tools/stage-batch/lod_blender.py tools/stage-batch/validate_regional_layout.py tools/stage-batch/register_regional_master.py
       - name: Validate all locations for full regeneration
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,6 +140,19 @@ jobs:
           path: regional-build/
           if-no-files-found: error
           retention-days: 14
+          compression-level: 0
+      - name: Preserve partial generation diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regional-partial-${{ github.run_attempt }}
+          path: |
+            regional-build/*.json
+            regional-build/models/*.glb
+            regional-build/models/*.json
+            regional-build/lod/
+          if-no-files-found: warn
+          retention-days: 7
           compression-level: 0
   publish:
     if: ${{ false }} # Legacy runtime overlay disabled; publish through current guarded registration pipeline.
