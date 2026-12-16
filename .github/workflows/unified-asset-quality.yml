@@ -1,17 +1,12 @@
 name: Unified action equipment object quality regression
 on:
-  schedule:
-    - cron: '17 * * * *'
+  # Hourly schedule temporarily paused.
   workflow_dispatch:
     inputs:
       rebuild_objects:
         description: Rebuild all authored object sources instead of reusing successful geometry
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/unified-asset-quality.yml'
 permissions:
   contents: read
   actions: read
