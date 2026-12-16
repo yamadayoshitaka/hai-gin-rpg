@@ -302,6 +302,17 @@ for site in layout:
     for mesh in unique:mesh.calc_loop_triangles()
     triangles=sum(len(o.data.loop_triangles) for o in meshes)
     unique_triangles=sum(len(m.loop_triangles) for m in unique)
+    # Geometry preflight: reject invalid transforms, empty meshes and nonfinite bounds.
+    bpy.context.view_layer.update()
+    for o in meshes:
+        if not o.data.vertices or not o.data.polygons:
+            raise RuntimeError(site["id"]+": empty mesh "+o.name)
+        if not all(math.isfinite(v) for row in o.matrix_world for v in row):
+            raise RuntimeError(site["id"]+": invalid transform "+o.name)
+        if not all(math.isfinite(v) for corner in o.bound_box for v in corner):
+            raise RuntimeError(site["id"]+": invalid bounds "+o.name)
+        if not any(m is not None for m in o.data.materials):
+            raise RuntimeError(site["id"]+": missing material "+o.name)
     p=export(site["id"])
     # Retain source for the shared LOD pipeline only when explicitly requested.
     if "--save-regional-blend" in sys.argv:
