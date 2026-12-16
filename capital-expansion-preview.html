@@ -1,5 +1,6 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>城下町拡張プレビュー</title><style>body{margin:0;background:#17232b;color:white;font:14px sans-serif}#info{position:absolute;top:12px;left:12px;background:#17232bdd;padding:12px;max-width:80vw}canvas{display:block}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><div id="info">城下町10倍拡張・配置検証用（建物は仮形状）</div><script type="module">
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>城下町拡張プレビュー</title><style>body{margin:0;background:#17232b;color:white;font:14px sans-serif}#info{position:absolute;top:12px;left:12px;background:#17232bdd;padding:12px;max-width:80vw}canvas{display:block}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><div id="info">城下町10倍拡張・配置検証用（登録GLB使用）</div><script type="module">
 import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const info=document.querySelector('#info');
 try{
 const [terrain,plots,roads]=await Promise.all(['terrain','plots','roads'].map(async n=>{const r=await fetch('./capital-output/'+n+'.json');if(!r.ok)throw Error(n+' '+r.status);return r.json()}));
@@ -7,9 +8,16 @@ const scene=new T.Scene();scene.background=new T.Color(0xa6bdcc);const camera=ne
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,12,0);controls.update();scene.add(new T.HemisphereLight(0xffffff,0x635846,2));const sun=new T.DirectionalLight(0xffffff,2);sun.position.set(100,200,50);scene.add(sun);
 const n=terrain.resolution,g=new T.PlaneGeometry(terrain.size.width,terrain.size.depth,n-1,n-1);g.rotateX(-Math.PI/2);for(let i=0;i<terrain.heights.length;i++)g.attributes.position.setY(i,terrain.heights[i]);g.computeVertexNormals();scene.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0x71845a})));
-const mat=new T.MeshStandardMaterial({color:0xb6a18b}),roof=new T.MeshStandardMaterial({color:0x714c42});
-for(const p of plots){const b=new T.Mesh(new T.BoxGeometry(12,7,12),mat);b.position.set(p.x,p.y+3.5,p.z);scene.add(b);const r=new T.Mesh(new T.ConeGeometry(9,4,4),roof);r.rotation.y=Math.PI/4;r.position.set(p.x,p.y+9,p.z);scene.add(r)}
-const castle=new T.Mesh(new T.BoxGeometry(48,28,36),new T.MeshStandardMaterial({color:0x9d9da3}));castle.position.set(terrain.castle.x,54,terrain.castle.z);scene.add(castle);
+const loader=new GLTFLoader(),catalogURL=new URL('./stage-output/object-master.json',location.href),catalog=await fetch(catalogURL).then(r=>{if(!r.ok)throw Error('catalog');return r.json()});
+const rows=catalog.models??catalog.assets??[],cache=new Map();
+async function template(id){if(!cache.has(id)){const e=rows.find(x=>x.id===id);if(!e)throw Error('Missing registered model '+id);cache.set(id,loader.loadAsync(new URL(e.url??e.glb,catalogURL).href).then(g=>g.scene));}return cache.get(id)}
+function place(src,x,y,z,rotation=0){const o=src.clone(true);o.rotation.y=rotation;o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),c=b.getCenter(new T.Vector3());o.position.add(new T.Vector3(x-c.x,y-b.min.y,z-c.z));scene.add(o);return o}
+await Promise.all([...new Set(plots.map(p=>p.id))].map(template));
+for(const p of plots)place(await template(p.id),p.x,p.y,p.z,p.rotation);
+const tower=await loader.loadAsync('./capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb');
+place(tower.scene,terrain.castle.x+65,terrain.castle.y,terrain.castle.z);
+place(await template('castle-grand-hall-v1'),terrain.castle.x,terrain.castle.y,terrain.castle.z);
+window.capitalPreviewReady=true;
 for(const r of roads){const a=new T.Vector3(r.a.x,r.a.y+.3,r.a.z),b=new T.Vector3(r.b.x,r.b.y+.3,r.b.z),d=b.clone().sub(a);const m=new T.Mesh(new T.BoxGeometry(r.width,.25,d.length()),new T.MeshStandardMaterial({color:0x988674}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());scene.add(m)}
 info.textContent+=' / '+plots.length+'配置候補 / 城標高40m / 道路は未修正の直線候補';
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.setAnimationLoop(()=>renderer.render(scene,camera));
