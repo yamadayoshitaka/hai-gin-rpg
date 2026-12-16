@@ -21,6 +21,21 @@ function sample(id,duration,fn,loop=false){
  return {id,duration,loop,referenceHz:120,frames:n+1,keys:best.inds.map(i=>({t:i*duration/n,pose:frames[i]})),maxError:best.measured,trials};
 }
 const basic=[],combat=[],gait=[],blocked=[];
+const audit={clips:0,keys:0,poses:0,maxBladeNormError:0,maxMirrorError:0,failures:[]};
+for(const [job,ids] of Object.entries(JOB_COMBAT))for(const id of ids){
+ const clip=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!clip)continue;
+ audit.clips++;audit.keys+=clip.keys.length;
+ for(let i=1;i<clip.keys.length;i++)if(!(clip.keys[i].t>clip.keys[i-1].t))audit.failures.push({job,id,reason:'non-increasing key times'});
+ for(let i=0;i<=120;i++){
+  const t=clip.duration*i/120,r=sampleCombat(id,t,{job,hand:'r'}),l=sampleCombat(id,t,{job,hand:'l'});audit.poses+=2;
+  flatten(r);flatten(l);
+  if(clip.sword)audit.maxBladeNormError=Math.max(audit.maxBladeNormError,Math.abs(Math.hypot(...r.blade)-1),Math.abs(Math.hypot(...l.blade)-1));
+  for(const k of ['hand','off','blade','shift'])for(let j=0;j<r[k].length;j++)audit.maxMirrorError=Math.max(audit.maxMirrorError,Math.abs(r[k][j]-(j===0?-l[k][j]:l[k][j])));
+ }
+}
+if(audit.maxBladeNormError>1e-6||audit.maxMirrorError>1e-6)audit.failures.push({reason:'weapon norm or handedness mismatch'});
+fs.writeFileSync(out+'/motion-audit.json',JSON.stringify(audit,null,2));
+if(audit.failures.length)throw Error('Motion audit failed: '+JSON.stringify(audit.failures));
 for(const id of Object.keys(ACTIONS)){const d=originalActionDuration(id);if(!d){blocked.push({id,reason:'no original duration'});continue;}for(const age of Object.keys(AGING))basic.push(sample(id+':'+age,d,t=>sampleOriginal(id,t,{age,side:'both'}),['walk','run','idle'].includes(id)));}
 for(const [job,ids] of Object.entries(JOB_COMBAT))for(const id of ids){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c){blocked.push({job,id,reason:'missing combat clip'});continue;}for(const hand of ['l','r'])combat.push({...sample(job+':'+id+':'+hand,c.duration,t=>sampleCombat(id,t,{job,hand})),job,action:id,hand,chant:c.chant||'',reading:c.reading||''});}
 for(const a of ['walk','run'])for(const style of Object.keys(STYLES))for(const combat of [false,true])gait.push(sample(a+':'+style+':'+combat,1,t=>gaitTargets(a,t,{style,combat}),true));
