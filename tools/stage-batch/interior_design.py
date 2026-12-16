@@ -13,7 +13,7 @@ RECIPES={
 }
 PLANS={"house":[["living","kitchen","bedroom"]],"inn":[["hall","kitchen","storage"],["guest","guest","guest"]],"castle":[["hall","hall","storage"],["bedroom","living","bedroom"],["library","library","hall"]],"manor":[["hall","living","kitchen"],["bedroom","library","bedroom"]],"weapon_shop":[["shop","forge","storage"],["living","bedroom","storage"]],"item_shop":[["shop","storage","kitchen"],["living","bedroom","storage"]],"church":[["chapel"]]}
 def furnish(family,floor,unit,g,cube):
-    z=float(floor["elevation"]);plans=PLANS[family];roles=plans[min(floor["level"],len(plans)-1)]
+    z=float(floor["elevation"]);plans=PLANS[family];roles=plans[max(0,min(floor["level"],len(plans)-1))]
     audit=[]
     for i,room in enumerate(floor["rooms"]):
         x,y,w,d=[v*unit for v in room["rect"]];role=roles[i%len(roles)];material,items=RECIPES[role]
@@ -48,6 +48,7 @@ def furnish(family,floor,unit,g,cube):
                 piece("wood_bed_headboard",(cx+.48,cy,.62),(.09,sy,.82))
                 piece("fabric_pillow",(cx+.32,cy,.66),(.28,sy*.72,.10))
                 piece("fabric_bed_cover",(cx-.14,cy,.625),(.62,sy*.94,.035))
+                piece("fabric_bed_cover_hem",(cx-.43,cy,.65),(.035,sy*.92,.018),True)
             elif item in ("table","bench","counter"):
                 h=.75 if item=="table" else .48 if item=="bench" else 1.02
                 piece("wood_"+item+"_top",(cx,cy,h),(1.0,sy,.12))
@@ -79,6 +80,7 @@ def furnish(family,floor,unit,g,cube):
                 piece("stone_hearth_base",(cx,cy,.065),(.90,sy,.13))
                 piece("stone_hearth_back",(cx+.34,cy,.56),(.12,sy,.92))
                 for dy in (-sy*.18,sy*.18):piece("wood_hearth_log",(cx-.04,cy+dy,.17),(.48,.10,.10))
+                piece("stone_hearth_mantel",(cx-.02,cy,1.23),(.94,sy+.12,.10),True)
             else:
                 piece("wood_chest_body",(cx,cy,.40),(.85,sy,.70))
                 piece("wood_chest_lid",(cx,cy,.78),(.88,sy+.025,.09))
