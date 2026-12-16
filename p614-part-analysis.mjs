@@ -107,6 +107,7 @@ export function segmentReviewed(profile,refs,hi,map=null){
   const regions=profile.regions[map?.[v]||v],priority=['rearFree','side','antenna','fringe','braid','bun'];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,u=(x-rect.x)/rect.w*256,z=(y-rect.y)/rect.h*256;if(u<0||u>=256||z<0||z>=256)continue;
    let k=0;if(f.mask[i])for(const key of priority)if(regions[key]?.some(p=>inside(u,z,p)))k=K[key];
+   if(!k&&profile.id==='lucia'&&regions.bun?.some(p=>inside(u,z,p))){const rr=a[i*4],gg=a[i*4+1],bb=a[i*4+2],mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb);if(mn>65&&mx-mn<42&&bb>=rr-9&&gg>=rr-18)k=K.bun;}
    if(regions.accessory?.some(p=>inside(u,z,p))&&accessoryPixel(a,i*4,profile.id))k=K.accessory;
    labels[i]=k;if(k)count[KINDS[k]]++
   }result[v]={labels,width:w,height:h,count}
@@ -121,6 +122,26 @@ export function reviewedGuides(profile,rect,cal,meta,parts=null,allCal=null,sour
    const z=sign*(xs[Math.floor(xs.length*.5)]/4-c.x)/c.scale;if(z>.04&&z<.85)values.push(z);
   }return values.length?values.reduce((a,b)=>a+b,0)/values.length:null};
  return Object.fromEntries(profile.frontGuides.map((line,i)=>[ids[i],{confidence:.85,reviewed:true,depthEstimated:true,points:line.map(([x,y])=>{const nx=((rect.x+x/256*rect.w)/4-cal.x)/cal.scale,ny=((rect.y+y/256*rect.h)/4-cal.y)/cal.scale;return [nx,ny,0,depthAt(ny)]})}]));
+}
+// Visible component centerline in four views. Occluded depth falls back to
+// the scalp route; every control remains an estimate, not hidden ground truth.
+export function longPartGuides(parts,cal,sourceViewSwap=false){
+ const out={};
+ const rowPoints=(p,kind,mid,sign)=>{const rows=[];for(let y=0;y<p.height;y++){const xs=[];for(let x=0;x<p.width;x++)if(p.labels[y*p.width+x]===K[kind]&&sign*(x-mid)>=0)xs.push(x);if(xs.length>=4)rows.push([xs[Math.floor(xs.length/2)],y])}return rows};
+ function depth(kind,ny,preferred){const order=preferred==='left'?['left','right']:['right','left'];for(const view of order){const p=parts[view],c=cal[view],row=Math.round((c.y+ny*c.scale)*4),xs=[];for(let y=Math.max(0,row-5);y<Math.min(p.height,row+6);y++)for(let x=0;x<p.width;x++)if(p.labels[y*p.width+x]===K[kind])xs.push(x);if(xs.length<5)continue;xs.sort((a,b)=>a-b);const sign=(view==='left'?1:-1)*(sourceViewSwap?-1:1);return clamp(sign*(xs[Math.floor(xs.length*.5)]/4-c.x)/c.scale,-.80,.8)}return null}
+ for(const [kind,view] of [['antenna','front'],['rearFree','back']]){
+  const p=parts[view],c=cal[view],flip=view==='back'?-1:1;
+  for(const [key,sign] of [['Left',-1],['Right',1]]){const rows=rowPoints(p,kind,c.x*4,sign*flip);if(rows.length<16)continue;
+   const lo=rows[Math.floor(rows.length*.05)][1],hi=rows[Math.floor(rows.length*.97)][1];
+   const points=Array.from({length:6},(_,i)=>{const y=lo+(hi-lo)*i/5,q=rows.reduce((best,r)=>Math.abs(r[1]-y)<Math.abs(best[1]-y)?r:best,rows[0]),ny=(q[1]/4-c.y)/c.scale,nx=flip*(q[0]/4-c.x)/c.scale;return [nx,ny,0,depth(kind,ny,key.toLowerCase())]});
+   out[kind+key]={points,confidence:.8,reviewed:true,depthEstimated:true}
+  }
+ }return out
+}
+export function applySourceLengths(profile,settings,parts,cal){
+ const m=measurements(parts),rb=m.back[profile.halfBun?'rearFree':'bun'].bounds,ab=m.front.antenna.bounds;
+ if(rb)settings.rear.length=clamp((rb[3]/4-cal.back.y)/cal.back.scale,.35,2.5);
+ if(ab)settings.antenna.length=clamp((ab[3]/4-cal.front.y)/cal.front.scale,.2,2.5);
 }
 export function measurements(parts){return Object.fromEntries(VIEWS.map(v=>{const p=parts[v],b=KINDS.map(()=>[Infinity,Infinity,-1,-1]);for(let i=0;i<p.labels.length;i++){const k=p.labels[i];if(!k)continue;const x=i%p.width,y=Math.floor(i/p.width),q=b[k];q[0]=Math.min(q[0],x);q[1]=Math.min(q[1],y);q[2]=Math.max(q[2],x);q[3]=Math.max(q[3],y)}return [v,Object.fromEntries(KINDS.slice(1).map(k=>[k,{pixels:p.count[k],visible:p.count[k]>30,bounds:p.count[k]?b[K[k]]:null}]))]}))}
 export function sourceColors(parts,refs){

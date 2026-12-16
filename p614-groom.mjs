@@ -189,12 +189,21 @@ export function buildGroom(d,settings,parting=0,count=12000,lines=false,global={
    }
    const p=points[join];if(Math.hypot(...p.map((v,k)=>v-anchor[k]))<H*.08)g.junctionCount=(g.junctionCount||0)+1;
   }
+  if(id==='rear'&&!rearTied&&!short){
+   const guideId='rearFree'+sideKey,ref=global.sourceGuides?.[guideId];
+   if(ref?.points?.length===6){
+    const controls=[start.slice()];
+    for(let j=1;j<6;j++){const q=ref.points[j],old=points[Math.round(j*(S-1)/5)],jitter=(random-.5)*H*.12;const measured=[cx+H*q[0]+jitter,top-H*q[1],Number.isFinite(q[3])?cz+H*q[3]:old[2]];const weight=.65+.22*j/5;controls.push(old.map((v,k)=>mix(v,measured[k],weight)))}
+    const curve=keepExterior(resampleSpline(controls,S,global.fringeSmoothness),m,(a,y)=>clearance(d,a,y));
+    points.splice(0,S,...curve);if(!g.guides)g.guides={};if(!g.guides[guideId])g.guides[guideId]={control:controls,path:curve};
+   }
+  }
   // Front and temple locks use explicit six-point 3D guides. Resample
   // the entire path by arc length, with C1 tangents at the joins.
   if((id==='fringe'||id==='antenna')&&!short){
    const lane=id==='fringe'?Number(lockId.at(-1))-1:Math.min(2,Math.floor(random*cfg.antenna.antennaLocks));
    const [rp,rn]=sample(d,a,r),guideId=id==='fringe'?lockId:'antenna'+sideKey;
-   const ctl=frontGuide({root:start,rootNormal:rn,route:points,meta:m,side:left?-1:1,lane,lock:{...lock,id:lockId,curve:s.fringeCurve??s.antennaCurve},settings:s,global,random,antenna:id==='antenna',clearance:(a,y)=>clearance(d,a,y),offsets:global.guideOffsets?.[guideId]});
+   const ctl=frontGuide({root:start,rootNormal:rn,route:points,meta:m,side:left?-1:1,lane,lock:{...lock,id:guideId,curve:s.fringeCurve??s.antennaCurve},settings:s,global,random,antenna:id==='antenna',clearance:(a,y)=>clearance(d,a,y),offsets:global.guideOffsets?.[guideId]});
    const curve=keepExterior(resampleSpline(ctl,S,global.fringeSmoothness),m,(a,y)=>clearance(d,a,y));
    points.splice(0,S,...curve);
    if(!g.guides)g.guides={};

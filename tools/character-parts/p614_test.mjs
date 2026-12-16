@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {recognizeReviewed,segmentReviewed,measurements,sourceTopology,applyReviewed,reviewedConstraint,reviewedGuides,reviewedCalibration,VIEWS} from '../../p614-part-analysis.mjs';
+import {recognizeReviewed,segmentReviewed,measurements,sourceTopology,applyReviewed,reviewedConstraint,reviewedGuides,reviewedCalibration,longPartGuides,applySourceLengths,VIEWS} from '../../p614-part-analysis.mjs';
 import {compareParts} from '../../p614-part-score.mjs';
 import {buildGroom,parseGroom,DEFAULTS,GLOBAL_DEFAULTS} from '../../p614-groom.mjs';
 import {analyzeHair,initialFromViews} from '../../p608-auto-analysis.mjs';
@@ -25,8 +25,8 @@ for(const id of ['lucia','altea']){
  // Actual source-derived analysis, not fixed all-white fixtures.
  const low=Object.fromEntries(VIEWS.map(v=>{const r=refs[id][v],a=new Uint8ClampedArray(128*128*4),p=new Uint8Array(128*128);for(let y=0;y<128;y++)for(let x=0;x<128;x++){const i=(y*128+x),k=(y*4*512+x*4);a.set(r.high.data.slice(k*4,k*4+4),i*4);p[i]=r.highMask[k]}return [v,analyzeHair({data:a,width:128,height:128},p,true)]}));
  const init=initialFromViews(low,meta,DEFAULTS,GLOBAL_DEFAULTS,id);init.cal=reviewedCalibration(profile,refs[id],match.viewMap);const topo=sourceTopology(profile,init.settings,init.global,parts,init.cal,refs[id]);
- applyReviewed(profile,init.settings,init.global,topo);
- init.global.sourceGuides=reviewedGuides(profile,refs[id].front.highRect,init.cal.front,meta,parts,init.cal,match.sourceViewSwap);
+ applySourceLengths(profile,init.settings,parts,init.cal);applyReviewed(profile,init.settings,init.global,topo);
+ init.global.sourceGuides={...reviewedGuides(profile,refs[id].front.highRect,init.cal.front,meta,parts,init.cal,match.sourceViewSwap),...longPartGuides(parts,init.cal,match.sourceViewSwap)};assert(init.global.sourceGuides.antennaLeft&&init.global.sourceGuides.antennaRight);if(id==='lucia')assert(init.global.sourceGuides.rearFreeLeft&&init.global.sourceGuides.rearFreeRight);
  assert(reviewedConstraint(profile,init.settings,init.global));assert(validTopology(init.settings,init.global,topo));
  const wrong=structuredClone(init.settings);wrong.fringe.fringeStyle=id==='lucia'?'center':'flat';assert(!reviewedConstraint(profile,wrong,init.global));
  wrong.fringe.fringeStyle=profile.fringe;wrong.rear.arrange='loose';assert(!reviewedConstraint(profile,wrong,init.global));

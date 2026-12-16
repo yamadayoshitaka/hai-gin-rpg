@@ -46,8 +46,8 @@ export function frontGuide({root,rootNormal,route,meta,side,lane,lock,settings,g
  const p5=front(tipX,tipY,H*.012);
  const ctrl=[root.slice(),p1,p2,p3,p4,p5];
  // Use measured signed horizontal drift, never force opposite sign by side.
- const ref=!antenna&&global.sourceGuides?.[lock.id];
- if(ref?.points?.length===6&&ref.confidence>.2){const w=clamp(.55+ref.confidence*.35,0,.92);for(let i=1;i<6;i++){const q=ref.points[i],prev=ref.points[0],x=H*(q[0]+(x0/H-prev[0])*.35*(1-i/5))+jitter*H*.018;const y=top-H*q[1];const measured=front(x,y,H*(.021+.025*L.thickness)+H*q[2]*.35);if(Number.isFinite(q[3]))measured[2]=Math.max(measured[2],cz+H*clamp(q[3],.04,.85));ctrl[i]=lerp(ctrl[i],measured,w)}}
+ const ref=global.sourceGuides?.[lock.id];
+ if(ref?.points?.length===6&&ref.confidence>.2){const w=clamp(.55+ref.confidence*.35,0,.92);for(let i=1;i<6;i++){const q=ref.points[i],prev=ref.points[0],x=H*(q[0]+(x0/H-prev[0])*.35*(1-i/5))+jitter*H*.018;const y=top-H*q[1];const measured=front(x,y,H*(.021+.025*L.thickness)+H*q[2]*.35);if(Number.isFinite(q[3]))measured[2]=antenna?cz+H*clamp(q[3],-.80,.85):Math.max(measured[2],cz+H*clamp(q[3],.04,.85));ctrl[i]=lerp(ctrl[i],measured,w)}}
  else if(!antenna&&['left','right','flat'].includes(settings.fringeStyle)){const direction=settings.fringeStyle==='left'?-1:settings.fringeStyle==='right'?1:0;for(let i=1;i<6;i++){const t=i/5,x=x0+direction*H*.24*t;ctrl[i]=lerp(ctrl[i],front(x,ctrl[i][1],H*.03),.8*t)}}
  for(let i=1;i<6;i++)if(Array.isArray(offsets?.[i]))for(let k=0;k<3;k++)ctrl[i][k]+=H*clamp(Number(offsets[i][k])||0,-.2,.2);
  return ctrl;

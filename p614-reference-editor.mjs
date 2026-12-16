@@ -1,4 +1,4 @@
-import {recognizeReviewed,segmentReviewed,reviewedGuides,measurements,sourceTopology,applyReviewed,reviewedConstraint,rectFor,sourceColors,reviewedCalibration} from './p614-part-analysis.mjs';
+import {recognizeReviewed,segmentReviewed,reviewedGuides,measurements,sourceTopology,applyReviewed,reviewedConstraint,rectFor,sourceColors,reviewedCalibration,longPartGuides,applySourceLengths} from './p614-part-analysis.mjs';
 import {compareParts} from './p614-part-score.mjs';
 import * as THREE from 'three';
 import {analyzeTopology,applyTopology,validTopology,topologyScore} from './p613-topology.mjs';
@@ -57,7 +57,7 @@ export function installReferenceEditor(api){
   const initial=initialFromViews(analysis,d.meta,state.settings,state.global,character);
   initial.cal=reviewedCalibration(reviewed,refs,match.viewMap);
   const source=inferGuides(hi,initial.cal,d.meta);
-  initial.global.sourceGuides=reviewedGuides(reviewed,refs.front.highRect,initial.cal.front,d.meta,partAnalysis,initial.cal,match.sourceViewSwap);
+  initial.global.sourceGuides={...reviewedGuides(reviewed,refs.front.highRect,initial.cal.front,d.meta,partAnalysis,initial.cal,match.sourceViewSwap),...longPartGuides(partAnalysis,initial.cal,match.sourceViewSwap)};
   initial.global.sourceGuideConfidence=null; // reviewed guides, not an automatic confidence
   initial.global.sourceViewSwap=match.sourceViewSwap; // match each actual side image against the reviewed orientation
   initial.settings.fringe.fringeStyle=reviewed.fringe;
@@ -79,11 +79,7 @@ export function installReferenceEditor(api){
    const angle=w?Math.max(-25,Math.min(25,(Math.PI/2-Math.abs(.5*Math.atan2(vy,vx)))*180/Math.PI*side*.45)):0;
    return [id,{...LOCK_DEFAULTS[id],length,angle,curve:side*.08,tipCurve:.12+k*.08,taper:.97,shaggy:.30+k*.08}]
   }));
-  const frontCal=initial.cal.front,backCal=initial.cal.back;
-  const boxOf=(view,k)=>{const m=measurements(partAnalysis)[view][k];return m.bounds};
-  const rearBox=boxOf('back',reviewed.halfBun?'rearFree':'bun'),antennaBox=boxOf('front','antenna');
-  if(rearBox)initial.settings.rear.length=Math.max(.35,Math.min(2.5,(rearBox[3]/4-backCal.y)/backCal.scale));
-  if(antennaBox)initial.settings.antenna.length=Math.max(.2,Math.min(2.5,(antennaBox[3]/4-frontCal.y)/frontCal.scale));
+  applySourceLengths(reviewed,initial.settings,partAnalysis,initial.cal);
   const required=reviewed.bilateral;
   const topology=sourceTopology(reviewed,initial.settings,state.global,partAnalysis,initial.cal,refs);
   applyReviewed(reviewed,initial.settings,initial.global,topology);const colors=sourceColors(partAnalysis,refs);for(const id of PARTS){const key=id==='rear'?(reviewed.halfBun?'rearFree':'bun'):id;const c=colors[key]||colors.fringe;if(c)initial.settings[id].color=initial.settings[id].tip=c}
@@ -117,7 +113,7 @@ export function installReferenceEditor(api){
   }
   for(const width of [.045,.07,.09])await attempt(best,part,{...global,braidLeftWidth:width,braidRightWidth:width});
   for(const antennaCurve of [-.5,0,.5]){const c=clone(best);c.antenna.antennaCurve=antennaCurve;await attempt(c,part)}
-  for(const id of FRINGE_LOCKS){for(const scale of [.87,1.13]){const next=clone(global);next.sourceGuides[id].points=next.sourceGuides[id].points.map((p,i)=>[p[0],p[1]*(1+(scale-1)*i/5),p[2],p[3]]);await attempt(best,part,next)}}
+  for(const id of [...FRINGE_LOCKS,'antennaLeft','antennaRight','rearFreeLeft','rearFreeRight'].filter(k=>global.sourceGuides[k])){for(const scale of [.87,1.13]){const next=clone(global);next.sourceGuides[id].points=next.sourceGuides[id].points.map((p,i)=>[p[0],p[1]*(1+(scale-1)*i/5),p[2],p[3]]);await attempt(best,part,next)}}
   for(const p of [initial.parting-.08,initial.parting+.08])await attempt(best,p);
   if(!alive())throw Error('生成を中止しました');
   progress('CPU 2,400本で最終比較中（表示モデル維持）');await pause();
