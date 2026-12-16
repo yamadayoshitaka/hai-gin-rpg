@@ -108,6 +108,7 @@ elif kind=="concept":
             z=.12+j*(h-.18)/max(1,levels-1)
             cube("wood_shelf_board",(0,0,z),(w,.48,.075))
             cube("wood_shelf_edge",(0,-.235,z),(w,.035,.095))
+        for x in (-w/2,w/2):cube("wood_shelf_foot",(x,0,.045),(.13,.49,.09))
     if family=="furniture":
         if i==0:table(1.65,.9,.8)
         elif i==1:
@@ -148,6 +149,7 @@ elif kind=="concept":
                 for dx in (-.115,.115):
                     for dy in (-.115,.115):cube("metal_lantern_frame",(x+dx,y+dy,h+.16),(.028,.028,.35))
                 cone("metal_lantern_cap",(x,y,h+.36),.19,.035,.12)
+                cube("metal_lantern_base",(x,y,h-.015),(.26,.26,.055))
     elif family=="garden":
         if i in (0,1,6):
             w=1.4 if i==1 else .75;cube("stone_planter_base",(0,0,.10),(w,.72,.20))
@@ -163,7 +165,9 @@ elif kind=="concept":
                 a=j*math.tau/16;x=r*.92*math.cos(a);y=r*.92*math.sin(a)
                 cube("stone_basin_rim",(x,y,.38),(.19,.19,.38))
             cone("water_basin",(0,0,.28),r*.78,r*.78,.035)
-            if i==2:cone("stone_fountain_column",(0,0,.64),.13,.10,.75);cone("stone_fountain_bowl",(0,0,1.0),.36,.40,.12)
+            if i==2:
+                cone("stone_fountain_column",(0,0,.64),.13,.10,.75);cone("stone_fountain_bowl",(0,0,1.0),.36,.40,.12)
+                cone("water_fountain_upper",(0,0,1.065),.30,.30,.018)
             if i==5:
                 for x in (-.57,.57):cube("wood_well_post",(x,0,.94),(.12,.12,1.8))
                 cube("wood_well_beam",(0,0,1.80),(1.32,.15,.15))
@@ -258,8 +262,8 @@ elif kind in ("crate","barrel","rock","bush"):
     for i,o in enumerate(list(bpy.context.scene.objects)):
         if o.type!="MESH":continue
         origin=o.location.copy();rotation=o.rotation_euler.copy()
-        for frame,factor in ((1,0),(12,0),(20,.45),(35,1)):
-            a=i*2.39996;o.location=origin+__import__("mathutils").Vector((math.cos(a)*factor*.7,math.sin(a)*factor*.7,-origin.z*factor*.65))
+        for frame,factor in ((1,0),(12,0),(20,.45),(35,1),(48,1)):
+            a=i*2.39996;o.location=origin+__import__("mathutils").Vector((math.cos(a)*factor*.7,math.sin(a)*factor*.7,-origin.z*factor*.65+.25*4*factor*(1-factor)))
             o.keyframe_insert(data_path="location",frame=frame)
             o.rotation_euler=(rotation.x+factor*.65*math.cos(a),rotation.y+factor*.65*math.sin(a),rotation.z+factor*.35)
             o.keyframe_insert(data_path="rotation_euler",frame=frame)
