@@ -1,0 +1,23 @@
+name: Audit backup castle stair assets
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: backup/main-full-20261215
+      - name: Locate castle source and reusable stairs
+        run: |
+          mkdir -p audit
+          git ls-files > audit/files.txt
+          git ls-files | grep -Ei 'castle|spiral|stair|regional|door' > audit/candidates.txt || true
+          git grep -inE 'spiral|helical|螺旋|らせん' -- '*.py' '*.mjs' '*.js' '*.html' > audit/stairs.txt || true
+          head -c 30000 audit/candidates.txt
+          cut -c1-240 audit/stairs.txt | head -100
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-castle-audit
+          path: audit/
