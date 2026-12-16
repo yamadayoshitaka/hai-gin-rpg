@@ -126,8 +126,10 @@ elif kind=="concept":
             cube("wood_chest_body",(0,0,.31),(.88,.52,.62));cube("wood_chest_lid",(0,0,.66),(.91,.56,.12))
             for x in (-.32,.32):cube("metal_chest_strap",(x,-.27,.36),(.09,.045,.70))
             cube("metal_chest_lock",(0,-.29,.61),(.14,.055,.16))
+            for x in (-.30,.30):cube("metal_chest_hinge",(x,.275,.61),(.10,.045,.14))
         elif i==8:
             table(1.8,.7,1.05);cube("wood_counter_front",(0,.31,.53),(1.72,.09,.93))
+            for x in (-.54,0,.54):cube("wood_counter_panel",(x,.365,.53),(.43,.035,.65))
         else:shelf(1.55,1.35,4)
     elif family=="lighting":
         h=[.28,.35,1.0,1.3,.65,2.4,1.8,.50,.85,1.65][i]
@@ -165,6 +167,8 @@ elif kind=="concept":
             if i==5:
                 for x in (-.57,.57):cube("wood_well_post",(x,0,.94),(.12,.12,1.8))
                 cube("wood_well_beam",(0,0,1.80),(1.32,.15,.15))
+                cone("wood_well_axle",(0,0,1.40),.055,.055,.85)
+                cone("metal_well_rope",(0,0,.95),.014,.014,.75)
         elif i==3:
             cube("stone_bench_seat",(0,0,.44),(1.55,.48,.14))
             for x in (-.53,.53):cube("stone_bench_leg",(x,0,.20),(.24,.40,.40))
@@ -252,11 +256,11 @@ if kind=="tree":
 elif kind in ("crate","barrel","rock","bush"):
     for i,o in enumerate(list(bpy.context.scene.objects)):
         if o.type!="MESH":continue
-        origin=o.location.copy()
+        origin=o.location.copy();rotation=o.rotation_euler.copy()
         for frame,factor in ((1,0),(12,0),(35,1)):
             a=i*2.39996;o.location=origin+__import__("mathutils").Vector((math.cos(a)*factor*.7,math.sin(a)*factor*.7,-origin.z*factor*.65))
             o.keyframe_insert(data_path="location",frame=frame)
-            o.rotation_euler=(factor*.65*math.cos(a),factor*.65*math.sin(a),factor*.35)
+            o.rotation_euler=(rotation.x+factor*.65*math.cos(a),rotation.y+factor*.65*math.sin(a),rotation.z+factor*.35)
             o.keyframe_insert(data_path="rotation_euler",frame=frame)
         o.animation_data.action.name="damage_preview_"+str(i)
     bpy.context.scene.frame_set(1)
