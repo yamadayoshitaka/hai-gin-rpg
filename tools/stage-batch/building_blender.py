@@ -232,7 +232,9 @@ def lantern(x,y,z,g,post=False):
     for dx in (-.15,.15):
         for dy in (-.15,.15):cube("metal_lantern_frame",(x+dx,y+dy,z+.23),(.035,.035,.45),g)
     cube("metal_lantern_cap",(x,y,z+.48),(.4,.4,.1),g)
+    cube("metal_lantern_finial",(x,y,z+.56),(.10,.10,.08),g)
     light=bpy.data.lights.new("Warm lantern","POINT");light.color=(1,.65,.32);light.energy=1.2+((int(x*13+y*7)%7)*.12);light.shadow_soft_size=.35
+    light.use_shadow=bool(post)
     obj=bpy.data.objects.new("Warm lantern",light);bpy.context.collection.objects.link(obj);obj.location=(x,y,z+.23);obj.parent=g
 for floor in spec["floors"]:
     g=groups[floor["level"]];z=float(floor["elevation"]);h=float(floor["height"])
