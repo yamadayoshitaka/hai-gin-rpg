@@ -94,12 +94,23 @@ elif kind=="tile":
         if pattern=="cliff":return "cliff"
         if pattern in ("river","riverbank") and x==w//2:return "sand"
         return "leaf"
+    def fine_surface(xx,yy):
+        x=min(w-1,max(0,int(xx)));y=min(d-1,max(0,int(yy)))
+        key=surface_key(x,y)
+        if key=="gravel":
+            fx=xx-x;fy=yy-y
+            # Shoulder strips only where a road borders non-road cells.
+            for dx,dy,dist in ((-1,0,fx),(1,0,1-fx),(0,-1,fy),(0,1,1-fy)):
+                if 0<=x+dx<w and 0<=y+dy<d and surface_key(x+dx,y+dy)!="gravel":
+                    if dist<.16+.035*math.sin(xx*11+yy*7):return "soil"
+        if key=="leaf" and pattern in ("river","riverbank") and height(xx,yy)<.08:return "sand"
+        return key
     # One indexed continuous mesh, no duplicate vertices at cell boundaries.
     nx=w*sub;ny=d*sub
     verts=[(i*u/sub,j*u/sub,height(i/sub,j/sub)) for j in range(ny+1) for i in range(nx+1)]
     faces=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]
     surface=mesh("terrain_merged_surface",verts,faces)
-    keys=sorted({surface_key(x,y) for y in range(d) for x in range(w)})
+    keys=sorted({fine_surface((i+.5)/sub,(j+.5)/sub) for j in range(ny) for i in range(nx)})
     for key in keys:
         mat=bpy.data.materials.new("terrain_"+key)
         tex={"spring":"leaf_spring","autumn":"leaf_autumn","winter":"leaf_winter"}.get(s.get("season"),"leaf") if key=="leaf" else key
@@ -107,10 +118,10 @@ elif kind=="tile":
     uv=surface.data.uv_layers.new(name="TerrainUV").data
     for p in surface.data.polygons:
         i=p.index%nx;j=p.index//nx
-        p.material_index=keys.index(surface_key(i//sub,j//sub));p.use_smooth=pattern!="cliff"
+        p.material_index=keys.index(fine_surface((i+.5)/sub,(j+.5)/sub));p.use_smooth=pattern!="cliff"
         for li in p.loop_indices:
             v=surface.data.vertices[surface.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
-    surface["source_cells"]=w*d;surface["tile_width"]=w*u;surface["tile_depth"]=d*u
+    surface["material_regions"]=len(keys);surface["source_cells"]=w*d;surface["tile_width"]=w*u;surface["tile_depth"]=d*u
     if pattern in ("river","riverbank"):
         a=(w/2-.67)*u;b=(w/2+.67)*u
         water=mesh("water_river",[(a,0,-.18),(b,0,-.18),(b,d*u,-.18),(a,d*u,-.18)],[(0,1,2,3)])
@@ -122,10 +133,11 @@ elif kind=="tile":
         for x in range(w):
             if surface_key(x,y)!="leaf":continue
             # Spatially coherent meadow patches, bounded by the original density budget.
-            density=max(0,min(256,int(s.get("grass_density",96))))
+            density=max(0,min(256,int(s.get("grass_density",96)),int(18000/max(1,w*d))))
             patch=.55+.45*(.5+.5*math.sin(x*1.71+y*.83)*math.cos(y*1.37-x*.42))
             for j in range(round(density*patch)):
                 xx=(x+rng.uniform(.06,.94))*u;yy=(y+rng.uniform(.06,.94))*u
+                if fine_surface(xx/u,yy/u)!="leaf":continue
                 zz=height(xx/u,yy/u);hh=rng.uniform(.08,.42)*(.65+.35*patch)
                 if pattern in ("river","riverbank") and zz<.02:continue
                 for blade in range(3):
