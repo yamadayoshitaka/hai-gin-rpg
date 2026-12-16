@@ -32,6 +32,10 @@ for(const [job,ids] of Object.entries(JOB_COMBAT))for(const id of ids){
   if(clip.sword){
    const q=sampleCombat(id,t,{job,hand:'r',weaponLength:.7,gripSpacing:.12,twoHanded:true});
    const distance=(a,b)=>Math.hypot(...a.map((v,j)=>v-b[j]));
+   const left=sampleCombat(id,t,{job,hand:'l',weaponLength:.7,gripSpacing:.12,twoHanded:true});
+   flatten(q);flatten(left);
+   if(q.secondaryGrip&&distance(q.off,q.secondaryGrip)>1e-6)audit.failures.push({job,id,t,reason:'off-hand grip mismatch'});
+   for(const k of ['weaponGrip','weaponTip','secondaryGrip','off'])if(q[k]&&left[k])for(let j=0;j<3;j++)audit.maxMirrorError=Math.max(audit.maxMirrorError,Math.abs(q[k][j]-(j===0?-left[k][j]:left[k][j])));
    if(!q.weaponGrip||!q.weaponTip||!q.secondaryGrip||Math.abs(distance(q.weaponGrip,q.weaponTip)-.7)>1e-6||Math.abs(distance(q.weaponGrip,q.secondaryGrip)-.12)>1e-6)audit.failures.push({job,id,t,reason:'equipment grip geometry mismatch'});
   }
   if(clip.sword)audit.maxBladeNormError=Math.max(audit.maxBladeNormError,Math.abs(Math.hypot(...r.blade)-1),Math.abs(Math.hypot(...l.blade)-1));
