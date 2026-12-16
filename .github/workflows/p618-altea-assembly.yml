@@ -23,6 +23,13 @@ jobs:
           ref: c450f0d86ca81187510d7cb055dfd934977382fa
           path: pinned-p615
           sparse-checkout: hair-quality-p615
+      - uses: actions/checkout@v4
+        with:
+          ref: c579da1e65f3be4e1a0a8fe0fc9f6fd0bb78175f
+          path: blender-support
+          sparse-checkout: |
+            .github/actions/setup-blender
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -47,14 +54,18 @@ jobs:
           python -m pip install Pillow
           python hair-assembly-p618/prepare.py hair-quality-p615 /tmp/raw
           node --max-old-space-size=4096 hair-assembly-p618/parts.mjs /tmp/raw /tmp/parts
+      - uses: ./blender-support/.github/actions/setup-blender
       - name: Blender assemble against the measured head, export independent GLBs and five renders
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender xvfb xauth
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends xvfb xauth
+          fi
+          env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b --factory-startup --python-exit-code 1 --python-expr 'import os,sys;sys.path.insert(0,os.environ["BLENDER_DEPS"]);import numpy,bpy; bpy.ops.export_scene.gltf.get_rna_type();print("P618_BLENDER_PREFLIGHT_OK",bpy.app.version_string,numpy.__version__)'
           mkdir -p work/p618
           root=/tmp/p612/character-sources/altea/model
-          xvfb-run -a blender -b -t 4 --factory-startup --python-exit-code 1 --python hair-assembly-p618/build.py -- /tmp/raw /tmp/parts work/p618 "$root/lucia_skinhead.glb" "$root/lucia_hair_base.glb"
+          xvfb-run -a env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$BLENDER_BIN" -b -t 4 --factory-startup --python-exit-code 1 --python-expr 'import os,sys;sys.path.insert(0,os.environ["BLENDER_DEPS"])' --python hair-assembly-p618/build.py -- /tmp/raw /tmp/parts work/p618 "$root/lucia_skinhead.glb" "$root/lucia_hair_base.glb"
           cmp "$root/lucia_skinhead.glb" work/p618/altea-skinhead.glb
           for f in fringe braid bun altea-hair altea-skinhead; do test -s "work/p618/$f.glb"; done
           for f in front left right rear crown; do test -s "work/p618/$f.png"; done
