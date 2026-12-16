@@ -319,4 +319,8 @@ for site in layout:
         bpy.ops.file.pack_all()
         bpy.ops.wm.save_as_mainfile(filepath=str((out/(site["id"]+".blend")).resolve()),copy=True)
     audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"mesh_instances":len(meshes),"unique_meshes":len(unique),"triangles":triangles,"unique_triangles":unique_triangles,"status":"candidate_geometry_navigation_not_verified"})
+    checkpoint=out/"regional-candidate-audit.json"
+    temporary=checkpoint.with_suffix(".tmp")
+    temporary.write_text(json.dumps(audit,ensure_ascii=False,indent=2))
+    temporary.replace(checkpoint)
 (out/"regional-candidate-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2))
