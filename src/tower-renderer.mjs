@@ -95,6 +95,7 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  }
  }
  }
+ root.userData.enemySpawns=plan.levels.flatMap(l=>Array.from({length:10},(_,i)=>{const angle=(i+.5)*Math.PI*2/10,r=plan.radius-2.8;return {id:'tower_guard_'+l.level+'_'+i,floor:l.level,x:r*Math.cos(angle),y:l.y,z:r*Math.sin(angle),role:l.level===plan.floors&&i===0?'boss':i%3===0?'ranged':'guard'}}).filter(p=>!plan.lift||Math.hypot(p.x-plan.lift.x,p.z-plan.lift.z)>2.2));
  root.userData.towerPlan=plan;return root;
 }
 
