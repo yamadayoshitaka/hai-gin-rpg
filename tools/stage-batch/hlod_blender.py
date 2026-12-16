@@ -46,6 +46,7 @@ for level,cell,ratio in ((1,24,.5),(2,96,.18)):
         q.data.calc_loop_triangles()
         file=q.name+".glb"
         bpy.ops.export_scene.gltf(filepath=str((out/file).resolve()),export_format="GLB",use_selection=True,export_extras=True)
-        audit.append({"level":level,"cell":key,"file":file,"sources":[o.name for o in objects],"before":before,"after":len(q.data.loop_triangles),"visual_only":True})
+        if not (out/file).is_file():raise RuntimeError("HLOD export missing: "+file)
+        audit.append({"level":level,"cell":key,"file":file,"sources":[o.name for o in objects],"bytes":(out/file).stat().st_size,"before":before,"after":len(q.data.loop_triangles),"visual_only":True})
         bpy.data.objects.remove(q,do_unlink=True)
 (out/"hlod-manifest.json").write_text(json.dumps({"status":"candidate_only","levels":{"1":{"cell":24,"distance":40},"2":{"cell":96,"distance":150}},"clusters":audit},indent=2))
