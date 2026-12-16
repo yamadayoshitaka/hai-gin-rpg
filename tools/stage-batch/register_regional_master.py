@@ -38,7 +38,7 @@ def install(root,layout,generated,revision):
             lod_dst.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(source,lod_dst)
             variants[f'lod-{level}']={'url':lod_rel,'bytes':lod_dst.stat().st_size,'sha256':digest(lod_dst)}
-        entry['lod_variants']=variants
+        entry['lod_variants']={k:v['url'] for k,v in variants.items()}
         rows.append(entry)
         registered.append(dict(s,asset='../../stage-output/'+rel,status='placed',object_master_id=entry['id'],sha256=entry['sha256'],lod_variants=variants))
     write(catalog,d)
