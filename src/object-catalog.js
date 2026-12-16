@@ -149,6 +149,7 @@ export const OBJECT_CATALOG=Object.freeze({
  treasure_chest_001:{id:'treasure_chest_001',name:'宝箱（開閉式）',category:'宝箱・アイテム',kind:'furniture',widthCells:1,depthCells:1,passable:false,openable:true,lootTable:'room_default'},
  cottage_stairs_001:{id:'cottage_stairs_001',name:'木製階段',category:'室内家具',kind:'furniture',widthCells:2,depthCells:4,passable:false},
  spiral_stairs_2f_001:{id:'spiral_stairs_2f_001',name:'螺旋階段（2階建て用）',category:'建築部品',kind:'building_component',widthCells:4,depthCells:4,passable:false,floors:2},
+ tower_skybridge_001:{id:'tower_skybridge_001',name:'塔の石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true},
  spiral_stairs_tower_001:{id:'spiral_stairs_tower_001',name:'塔の螺旋階段（階高4.8m）',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,floors:2,towerStair:true},
  spiral_stairs_castle_3f_001:{id:'spiral_stairs_castle_3f_001',name:'城の螺旋階段（3階建て用）',category:'建築部品',kind:'building_component',widthCells:12,depthCells:12,passable:false,floors:3},
  entry_door_lv1_001:{id:'entry_door_lv1_001',name:'入口扉（鍵Lv.1）',category:'建築部品',kind:'building_component',widthCells:2,depthCells:1,passable:false,lockLevel:1},
@@ -208,7 +209,20 @@ export function createObjectById(id,{cellSize=2.2}={}){
 
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
-  if(definition.floors){
+  if(definition.skybridge){
+   const stone=new THREE.MeshStandardMaterial({color:0x89857c,roughness:.92});
+   const parts=[];
+   const add=(w,h,d,x,y,z)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,z);parts.push(g)};
+   add(4,.45,12,0,-.225,0);
+   for(const side of [-1,1]){
+    add(.35,.35,12,side*1.825,.175,0);
+    add(.35,.22,12,side*1.825,1.12,0);
+    for(let z=-5.5;z<=5.5;z+=1)add(.24,.85,.24,side*1.825,.65,z);
+   }
+   const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());
+   const mesh=new THREE.Mesh(geometry,stone);mesh.name='skybridge_stone';mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);
+   root.userData.bridge={width:4,length:12,walkableWidth:3.3,deckY:0};
+  }else if(definition.floors){
    // The standalone catalogue item uses the same BOM as the actual building.
    const source=OBJECT_CATALOG[definition.floors===3?'castle_001':'town_house_001'];
    const structure=definition.towerStair?{cellSize:1,floors:[{index:1},{index:2}],stair:createSpiralStairPlan({innerRadius:0.8,outerRadius:3.2,steps:30,rise:4.8,turns:.9},{floors:2})}:createCatalogBuildingStructure(source,{cellSize});
