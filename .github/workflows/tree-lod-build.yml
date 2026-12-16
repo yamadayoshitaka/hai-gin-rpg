@@ -56,6 +56,40 @@ jobs:
           pathlib.Path('tree-output/manifest.json').write_text(json.dumps(report,indent=2))
           assert any(v.get('lod_variants') for v in report.values()), 'No registered tree sources found'
           PY
+      - name: Validate source and LOD geometry
+        run: |
+          npm install --prefix /tmp/tree-ci @gltf-transform/core
+          cat >/tmp/tree-ci/audit.mjs <<'JS'
+          import {NodeIO,getBounds} from '@gltf-transform/core';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const io=new NodeIO(),base='/tmp/tree-site/stage-output';
+          const catalog=JSON.parse(fs.readFileSync(base+'/object-master.json'));
+          const rows=catalog.models??catalog.assets??[];
+          const file='tree-output/manifest.json',report=JSON.parse(fs.readFileSync(file));
+          async function metrics(p){
+            const doc=await io.read(p),root=doc.getRoot(),scene=root.getDefaultScene()??root.listScenes()[0];
+            const bounds=getBounds(scene);
+            let triangles=0;
+            for(const m of root.listMeshes())for(const q of m.listPrimitives())if(q.getMode()===4)triangles+=(q.getIndices()?.getCount()??q.getAttribute('POSITION').getCount())/3;
+            return {bounds,triangles};
+          }
+          for(const [species,v] of Object.entries(report)){
+            if(!v.lod_variants)continue;
+            const entry=rows.find(e=>e.id===v.source_id);
+            if(!entry)throw Error('Missing source '+species);
+            const src=await metrics(path.resolve(base,decodeURIComponent((entry.url??entry.glb).split('?')[0])));
+            for(const [key,lod] of Object.entries(v.lod_variants)){
+              const m=await metrics(path.join('tree-output',lod.url));
+              const ratio=m.triangles/src.triangles;
+              const error=Math.max(...src.bounds.max.map((x,i)=>Math.abs((m.bounds.max[i]-m.bounds.min[i])-(x-src.bounds.min[i]))/Math.max(.001,x-src.bounds.min[i])));
+              lod.audit={triangles:m.triangles,ratio,boundsError:error,pass:ratio<=(key==='lod-1'?.2:.05)&&error<=.05};
+            }
+          }
+          fs.writeFileSync(file,JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          JS
+          node /tmp/tree-ci/audit.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: tree-same-source-lods
