@@ -165,6 +165,12 @@ def build_town(s):
             x=sign*(8.5+n*1.6)
             y=sign*(d/2-4.5)
             instance_template(templates[asset],{"assetId":asset,"x":x,"z":y,"yaw":sign*math.pi/2})
+    # Roadside planting and stone edging use existing materials and avoid plot entrances.
+    for sign in (-1,1):
+        for yy in (-d*.38,d*.38):
+            box("ground_plaza_border",sign*7.2,yy,.10,.35,4,.20,royal["wall"])
+            if "bush-review" in templates:
+                instance_template(templates["bush-review"],{"assetId":"bush-review","x":sign*8.2,"z":yy,"yaw":0})
     for root,items,mid in templates.values():
         for o in reversed(items):bpy.data.objects.remove(o,do_unlink=True)
         bpy.data.objects.remove(root,do_unlink=True)
@@ -213,6 +219,15 @@ def build_dungeon(s):
             if any(k in r["name"] for k in ("保管","倉庫","採掘","詰所","記録")):
                 room_prop("crate-review",x+2.4,y+2.4,z+.04)
                 room_prop("barrel-review",x+4.0,y+2.4,z+.04)
+            # Reuse existing textured masonry for room-specific furnishing bases.
+            if rw>=12 and rd>=12:
+                if any(k in r["name"] for k in ("祭壇","封印","守護")):
+                    box("room_altar",x+2.6,y1-2.6,z+.55,1.8,.9,1.1,royal["wall"],r["name"])
+                    box("room_altar_top",x+2.6,y1-2.6,z+1.16,2.0,1.1,.12,floor_material)
+                elif any(k in r["name"] for k in ("監視","記録","詰所")):
+                    box("room_workbench",x+2.6,y1-2.6,z+.8,1.8,.75,.16,wood,r["name"])
+                    for dx in (-.65,.65):
+                        box("room_workbench_leg",x+2.6+dx,y1-2.6,z+.36,.16,.65,.72,wood)
             # Reuse known registered props along room edges, away from doorway axes.
             if any(k in r["name"] for k in ("監視","守護","宝物","封印","祭壇")) and rw>=12 and rd>=12:
                 room_prop("crate-review",x1-2.5,y+2.5,z+.04)
@@ -266,6 +281,12 @@ for site in layout:
     color=palette.get(theme,palette["silver"]);stone.diffuse_color=(*color,1);stone.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(*color,1)
     if site["type"] in ("town","capital"):build_town(site)
     else:build_dungeon(site)
+    # Record geometry cost before export; never mark navigation or FPS as verified.
+    meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+    unique={o.data for o in meshes}
+    for mesh in unique:mesh.calc_loop_triangles()
+    triangles=sum(len(o.data.loop_triangles) for o in meshes)
+    unique_triangles=sum(len(m.loop_triangles) for m in unique)
     p=export(site["id"])
-    audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"status":"candidate_geometry_navigation_not_verified"})
+    audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"mesh_instances":len(meshes),"unique_meshes":len(unique),"triangles":triangles,"unique_triangles":unique_triangles,"status":"candidate_geometry_navigation_not_verified"})
 (out/"regional-candidate-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2))
