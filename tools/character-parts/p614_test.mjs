@@ -12,7 +12,7 @@ const read=(c,v)=>{const p=path.join(directory,c+'-'+v);return {high:{width:512,
 const refs=Object.fromEntries(['lucia','altea'].map(id=>[id,Object.fromEntries(VIEWS.map(v=>[v,read(id,v)]))]));
 assert.equal(recognizeReviewed({...refs.lucia,back:refs.altea.back}).verified,false,'mixed sources must not pass');
 assert.equal(recognizeReviewed({...refs.lucia,back:null}).verified,false);
-assert.equal(recognizeReviewed({...refs.altea,left:refs.altea.right,right:refs.altea.left}).viewMap.left,'right');
+const originalOrientation=recognizeReviewed(refs.altea);const reversedOrientation=recognizeReviewed({...refs.altea,left:refs.altea.right,right:refs.altea.left});assert(originalOrientation.verified&&reversedOrientation.verified);assert.notEqual(reversedOrientation.viewMap.left,originalOrientation.viewMap.left,'swapping sides must invert the matched view');
 for(const id of ['lucia','altea']){
  const match=recognizeReviewed(refs[id]);console.log('P614_SOURCE',id,JSON.stringify(match.distances));assert.equal(match.profile?.id,id,'source content mismatch');
  const profile=match.profile,hi=Object.fromEntries(VIEWS.map(v=>[v,{width:512,height:512,mask:refs[id][v].highMask}]));
