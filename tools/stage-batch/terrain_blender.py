@@ -276,6 +276,7 @@ elif kind=="tile":
     if pattern in ("garden","courtyard") and w>=4 and d>=4:
         # Merge flower petals by colour; keep beds away from paths and hedges.
         flowers={}
+        stems=[];stem_faces=[]
         for bx in (1.15,w-1.15):
             for by in (1.15,d-1.15):
                 if fine_surface(bx,by)=="gravel":continue
@@ -283,12 +284,23 @@ elif kind=="tile":
                     x=bx+rng.uniform(-.25,.25);y=by+rng.uniform(-.25,.25)
                     if fine_surface(x,y)=="gravel":continue
                     X=x*u;Y=y*u;z=height(x,y)+rng.uniform(.13,.24)
+                    ground=height(x,y);n=len(stems)
+                    stems.extend([(X-.009,Y,ground),(X+.009,Y,ground),(X+.009,Y,z),(X-.009,Y,z),(X,Y-.009,ground),(X,Y+.009,ground),(X,Y+.009,z),(X,Y-.009,z)])
+                    stem_faces.extend([(n,n+1,n+2,n+3),(n+4,n+5,n+6,n+7)])
+                    for side in (-1,1):
+                        n=len(stems);h=ground+(z-ground)*.45
+                        stems.extend([(X,Y,h),(X+side*.045,Y-.025,h+.035),(X+side*.09,Y,h+.06),(X+side*.045,Y+.025,h+.035)])
+                        stem_faces.append((n,n+1,n+2,n+3))
                     key=j%3;vs,fs=flowers.setdefault(key,([],[]))
                     for petal in range(5):
                         a=petal*math.tau/5;n=len(vs)
                         dx=math.cos(a);dy=math.sin(a)
                         vs.extend([(X,Y,z),(X+.045*dx-.025*dy,Y+.045*dy+.025*dx,z+.018),(X+.075*dx,Y+.075*dy,z+.025),(X+.045*dx+.025*dy,Y+.045*dy-.025*dx,z+.018)])
                         fs.append((n,n+1,n+2,n+3))
+        if stem_faces:
+            o=mesh("terrain_detail_flower_stems",stems,stem_faces)
+            mat=bpy.data.materials.new("flower_stem_green");mat.diffuse_color=(.12,.32,.06,1)
+            o.data.materials.append(mat);o["visual_only"]=True;o["lod_detail"]=True
         for key,(vs,fs) in flowers.items():
             o=mesh("terrain_detail_flower_bed_"+str(key),vs,fs)
             mat=bpy.data.materials.new("flower_bed_colour_"+str(key))
