@@ -10,16 +10,16 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.target.set
 const n=terrain.resolution,g=new T.PlaneGeometry(terrain.size.width,terrain.size.depth,n-1,n-1);g.rotateX(-Math.PI/2);for(let i=0;i<terrain.heights.length;i++)g.attributes.position.setY(i,terrain.heights[i]);g.computeVertexNormals();scene.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0x71845a})));
 const loader=new GLTFLoader(),catalogURL=new URL('./stage-output/object-master.json',location.href),catalog=await fetch(catalogURL).then(r=>{if(!r.ok)throw Error('catalog');return r.json()});
 const rows=catalog.models??catalog.assets??[],cache=new Map();
-async function template(id){if(!cache.has(id)){const e=rows.find(x=>x.id===id);if(!e)throw Error('Missing registered model '+id);cache.set(id,loader.loadAsync(new URL(e.url??e.glb,catalogURL).href).then(g=>g.scene));}return cache.get(id)}
+function castleRegisteredModel(rows,id){const candidates=rows.filter(a=>[a.id,a.name,a.url,a.glb].some(value=>typeof value==="string"&&(value===id||value.split(/[?#]/)[0].split("/").includes(id))));const score=a=>{const path=String(a.url??a.glb??a.id??"").split(/[?#]/)[0];return (a.shared_mapchip&&a.id===id?200:0)+(/\/materials\/material-review\.glb$/i.test(path)?100:0)+(a.id===id?10:0)+(a.lod_variants&&Object.keys(a.lod_variants).length?5:0);};return candidates.sort((a,b)=>score(b)-score(a))[0];}
+async function template(id){if(!cache.has(id)){const e=castleRegisteredModel(rows.filter(a=>a.url||a.glb),id);if(!e)throw Error('Missing registered model '+id);cache.set(id,loader.loadAsync(new URL(e.url??e.glb,catalogURL).href).then(g=>g.scene));}return cache.get(id)}
 function place(src,x,y,z,rotation=0){const o=src.clone(true);o.rotation.y=rotation;o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),c=b.getCenter(new T.Vector3());o.position.add(new T.Vector3(x-c.x,y-b.min.y,z-c.z));scene.add(o);return o}
 await Promise.all([...new Set(plots.map(p=>p.id))].map(template));
 for(const p of plots)place(await template(p.id),p.x,p.y,p.z,p.rotation);
 const tower=await loader.loadAsync('./capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb');
 place(tower.scene,terrain.castle.x+65,terrain.castle.y,terrain.castle.z);
 place(await template('castle-grand-hall-v1'),terrain.castle.x,terrain.castle.y,terrain.castle.z);
-window.capitalPreviewReady=true;
 for(const r of roads){const a=new T.Vector3(r.a.x,r.a.y+.3,r.a.z),b=new T.Vector3(r.b.x,r.b.y+.3,r.b.z),d=b.clone().sub(a);const m=new T.Mesh(new T.BoxGeometry(r.width,.25,d.length()),new T.MeshStandardMaterial({color:0x988674}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());scene.add(m)}
 info.textContent+=' / '+plots.length+'配置候補 / 城標高40m / 道路は未修正の直線候補';
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.render(scene,camera);window.capitalPreviewReady=true;renderer.setAnimationLoop(()=>renderer.render(scene,camera));
 }catch(e){info.textContent+=' / 読込失敗: '+e.message}
 </script></html>
