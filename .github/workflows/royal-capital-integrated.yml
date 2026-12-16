@@ -1,0 +1,74 @@
+name: Royal capital integrated build
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_run:
+        description: Validated full Pages snapshot run ID
+        default: '49763605855'
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: royal-capital-integrated
+  cancel-in-progress: false
+jobs:
+  trees:
+    uses: ./.github/workflows/tree-lod-build.yml
+    with:
+      snapshot_run: ${{ inputs.snapshot_run }}
+  towers:
+    uses: ./.github/workflows/tower-glb-build.yml
+  capital-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p capital-output
+          node --input-type=module <<'JS'
+          import {ROYAL_TOWN_PLAN as p,royalTownDimensions} from './src/royal-town-expansion.mjs';
+          import {writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          assert.equal(p.areaMultiplier,10);
+          assert.equal(p.castleElevation,40);
+          const ids=new Set([...p.districts,...p.gates].map(d=>d.id));
+          for(const road of p.roads) for(const id of road) assert(ids.has(id));
+          const d=royalTownDimensions(100,100);
+          assert(Math.abs(d.width*d.depth/10000-10)<1e-8);
+          writeFileSync('capital-output/plan.json',JSON.stringify(p,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capital-plan
+          path: capital-output/
+  integration-audit:
+    needs: [trees,towers,capital-plan]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: candidates
+      - name: Evaluate release readiness
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('candidates')
+          def read(name):
+              f=p/name
+              return json.loads(f.read_text()) if f.is_file() else {}
+          trees=read('tree-same-source-lods/runtime-manifest.json')
+          impostors=read('tree-same-source-lods/impostor-manifest.json')
+          tower=read('tower-glb/audit.json')
+          plan=read('capital-plan/plan.json')
+          report={'approved_tree_species':list(trees),'impostor_candidates':list(impostors),'tower_audit':tower,'capital_plan_valid':plan.get('areaMultiplier')==10,'release_ready':False,'blockers':['Runtime LOD integration and expanded terrain/building generation not implemented','Device performance and visual regression not verified']}
+          pathlib.Path('integration-report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-audit
+          path: integration-report.json
