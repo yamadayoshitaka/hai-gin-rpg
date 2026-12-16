@@ -1,0 +1,35 @@
+name: Publish latest world viewer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Prepare site
+        run: |
+          test -f world-action-castle.html
+          test -f generated/terrain-ktx2/grass/basecolor.ktx2
+          mkdir -p /tmp/pages-site
+          git archive HEAD | tar -x -C /tmp/pages-site
+          rm -rf /tmp/pages-site/.github
+          touch /tmp/pages-site/.nojekyll
+          du -sh /tmp/pages-site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/pages-site
+      - uses: actions/deploy-pages@v4
+        id: deploy
