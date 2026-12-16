@@ -418,6 +418,30 @@ elif kind=="tile":
             bs.inputs["Roughness"].default_value=.19
             puddles.data.materials.append(mat)
             puddles["visual_only"]=True;puddles["lod_detail"]=True
+    if pattern in ("river","riverbank"):
+        fv=[];ff=[];rv=[];rf=[]
+        for side in (-1,1):
+            for j in range(min(96,max(1,int(d*8)))):
+                y=(j+.5)*d/min(96,max(1,int(d*8)))
+                x=w/2+side*.53
+                if not .05<x<w-.05:continue
+                if height(x,y)<-.175 and rng.random()<.55:
+                    X=x*u;Y=y*u;n=len(fv);length=min(.10*u,d*u/200)
+                    fv.extend([(X-.025*u,Y-length,-.173),(X+.025*u,Y-length,-.173),(X+.04*u,Y+length,-.173),(X-.04*u,Y+length,-.173)])
+                    ff.append((n,n+1,n+2,n+3))
+                x=w/2+side*.85
+                if not .08<x<w-.08 or rng.random()>.3:continue
+                X=x*u;Y=y*u;z=height(x,y)
+                for k in range(3):
+                    n=len(rv);a=k*math.tau/3;dx=math.cos(a);dy=math.sin(a)
+                    rv.extend([(X-.018*dy,Y+.018*dx,z),(X+.018*dy,Y-.018*dx,z),(X+.07*dx,Y+.07*dy,z+rng.uniform(.28,.48))])
+                    rf.append((n,n+1,n+2))
+        for name,vs,fs,color in (("river_foam",fv,ff,(.82,.91,.93,1)),("river_reeds",rv,rf,(.22,.35,.09,1))):
+            if not fs:continue
+            o=mesh("terrain_detail_"+name,vs,fs)
+            mat=bpy.data.materials.new(name);mat.use_nodes=True
+            mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
+            o.data.materials.append(mat);o["visual_only"]=True;o["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
