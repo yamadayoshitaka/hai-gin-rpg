@@ -77,6 +77,15 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  const flame=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),glow);flame.position.set(x,l.y+2.9,z);decor.add(flame);
  }
  }
+ if(createObject){
+ for(const l of plan.levels){
+ const furniture=l.level===plan.floors?['treasure_chest_001','cottage_shelf_001']:l.level%2?['cottage_table_001','cottage_chair_001','cottage_barrel_001']:['cottage_shelf_001','cottage_barrel_001','cottage_barrel_001'];
+ for(let i=0;i<furniture.length;i++){
+ const a=[.85,2.25,5.35][i],r=plan.radius-1.6;
+ const obj=createObject(furniture[i],{cellSize:1});obj.position.set(r*Math.cos(a),l.y,r*Math.sin(a));obj.rotation.y=Math.PI/2-a;obj.name='tower_furniture_'+l.level+'_'+i;root.add(obj);
+ }
+ }
+ }
  root.userData.towerPlan=plan;return root;
 }
 
