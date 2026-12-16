@@ -27,7 +27,14 @@ for level,ratio in ((1,.55),(2,.25)):
         bpy.context.view_layer.objects.active=o
         m=o.modifiers.new("Distant LOD","DECIMATE");m.ratio=ratio
         m.use_collapse_triangulate=True
-        bpy.ops.object.modifier_apply(modifier=m.name)
+        try:
+            bpy.ops.object.modifier_apply(modifier=m.name)
+        except RuntimeError as exc:
+            if o.modifiers.get("Distant LOD"):o.modifiers.remove(o.modifiers["Distant LOD"])
+            discarded=o.data;o.data=original
+            if discarded.users==0:bpy.data.meshes.remove(discarded)
+            rows.append({"level":level,"mesh":o.name,"before":before,"after":before,"error":str(exc)})
+            continue
         o.data.calc_loop_triangles()
         after=len(o.data.loop_triangles)
         if after>=before or after==0:
