@@ -3,6 +3,7 @@ on:
   push:
     branches: [world-auto-optimization]
     paths:
+      - 'qa/world-publication-performance.mjs'
       - 'src/world-registered-lod.mjs'
       - 'silver-reign-field.html'
       - 'world-action-castle.html'
@@ -27,7 +28,7 @@ concurrency:
 jobs:
   integrate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
