@@ -1,5 +1,5 @@
 import {createSpiralStairPlan} from './spiral-staircase.js';
-export function createTowerPlan({floors=5,radius=9,rise=4.8,bridgeFloors=[2,4],bridgeAngle=0}={}){
+export function createTowerPlan({floors=5,radius=9,rise=4.8,bridgeFloors=[2,4],bridgeAngle=0,lift=true}={}){
  if(!Number.isInteger(floors)||floors<2||floors>12||radius<6||rise<3.6)throw Error('Invalid tower dimensions');
  const stair=createSpiralStairPlan({innerRadius:.8,outerRadius:3.2,steps:Math.ceil(rise/.16),rise,turns:.9},{floors});
  const levels=Array.from({length:floors},(_,i)=>{
@@ -8,5 +8,5 @@ export function createTowerPlan({floors=5,radius=9,rise=4.8,bridgeFloors=[2,4],b
  const walls=Array.from({length:64},(_,j)=>{const angle=(j+.5)*Math.PI/32;const opening=openings.find(o=>Math.abs(Math.atan2(Math.sin(angle-o.angle),Math.cos(angle-o.angle)))<Math.asin(o.width/(2*radius)));return {angle,y:y+(opening?.height??0),height:rise-(opening?.height??0),radius,thickness:.65};});
  return {level,y,walls,openings,deck:{outerRadius:radius-.3,innerRadius:i===0?0:3.6,thickness:.35},bridge:bridge?{angle:bridgeAngle,width:4,length:12,y,catalogId:'tower_skybridge_roofed_001'}:null};
  });
- return {kind:'circular_tower',radius,rise,floors,levels,stair,roof:{y:floors*rise,radius:radius+.5},materials:{wall:'stone',floor:'stone',roof:'roof'}};
+ return {lift:lift?{kind:'medieval_platform',x:radius-2,z:0,width:2.4,depth:2.4,stops:levels.map(l=>({level:l.level,y:l.y})),shaft:{width:2.8,depth:2.8},requiresFloorOpenings:true}:null,kind:'circular_tower',radius,rise,floors,levels,stair,roof:{y:floors*rise,radius:radius+.5},materials:{wall:'stone',floor:'stone',roof:'roof'}};
 }
