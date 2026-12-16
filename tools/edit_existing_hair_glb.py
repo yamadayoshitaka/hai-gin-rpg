@@ -7,6 +7,7 @@ import bpy
 import sys
 import json
 import math
+import struct
 from pathlib import Path
 from mathutils import Vector, Euler
 
@@ -33,4 +34,23 @@ for name, spec in edits.items():
         obj.data.vertices[int(index)].co += Vector(delta)
     obj.data.update()
 dst.parent.mkdir(parents=True, exist_ok=True)
-bpy.ops.export_scene.gltf(filepath=str(dst.resolve()), export_format="GLB")
+# For scale-only edits preserve the original GLB binary and all other nodes.
+if all(set(spec) == {"scale"} for spec in edits.values()):
+    raw = src.read_bytes()
+    magic, version, length = struct.unpack_from("<4sII", raw)
+    assert magic == b"glTF" and version == 2 and length == len(raw)
+    size, kind = struct.unpack_from("<I4s", raw, 12)
+    assert kind == b"JSON"
+    doc = json.loads(raw[20:20+size])
+    for name, spec in edits.items():
+        matches = [n for n in doc["nodes"] if n.get("name") == name and "mesh" in n]
+        if len(matches) != 1 or "matrix" in matches[0]:
+            raise ValueError("Cannot safely scale node: " + name)
+        node = matches[0]
+        node["scale"] = [a*b for a,b in zip(node.get("scale",[1,1,1]),spec["scale"])]
+    data = json.dumps(doc,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+    data += b" " * (-len(data)%4)
+    tail = raw[20+size:]
+    dst.write_bytes(struct.pack("<4sII",magic,version,20+len(data)+len(tail))+struct.pack("<I4s",len(data),b"JSON")+data+tail)
+else:
+    bpy.ops.export_scene.gltf(filepath=str(dst.resolve()), export_format="GLB")
