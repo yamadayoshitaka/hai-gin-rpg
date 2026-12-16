@@ -2,7 +2,9 @@ import {buildHairTextures} from './p607-texture.mjs';
 export function createGroomMeshes(THREE,groups,base,{width=512,height=2048}={}){
  const maps=buildHairTextures(width,height);
  const texture=(data,srgb=false)=>{
-  const t=new THREE.DataTexture(data,width,height,THREE.RGBAFormat);
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d');ctx.putImageData(new ImageData(new Uint8ClampedArray(data),width,height),0,0);
+  const t=new THREE.CanvasTexture(canvas);t.flipY=false;
   t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;
   t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;
   t.generateMipmaps=true;t.needsUpdate=true;return t;
