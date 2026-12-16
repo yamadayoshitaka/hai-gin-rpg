@@ -44,11 +44,13 @@ def maps(key, size=None):
     if key in ("water","river","deepsea","shore"):
         h=.055*np.sin(2*np.pi*(8*x+3*y))+.025*np.sin(2*np.pi*(3*x-13*y))+.012*np.sin(2*np.pi*(23*x+17*y))
     if key=="snow":h*=.35
+    if key=="ash":h*=.6
+    if key=="charred":h-=.08*np.maximum(0,np.sin(2*np.pi*(19*x+3*y)))**8
     if key=="ice":h*=.45
     if key=="moss":h+=.035*np.sin(2*np.pi*(37*x+11*y))*np.sin(2*np.pi*(13*x-29*y))
     base=np.array(colors.get(key,colors["soil"]),dtype=np.float32)
     rgb=np.clip(base[None,None,:]*(1+h[:,:,None]*1.25),0,1)
-    if key in ("stone","cliff","gravel","soil","bark","birch","sand"):
+    if key in ("stone","cliff","gravel","soil","bark","birch","sand","charred","ash"):
         weathering=np.clip(.5+.5*h,0,1)
         rgb=np.clip(rgb*(1+weathering[:,:,None]*np.array([.045,.005,-.045],dtype=np.float32)),0,1)
     strength=1.2 if key in ("water","river","deepsea","shore","ice") else 3
