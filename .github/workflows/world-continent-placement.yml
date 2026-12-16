@@ -1,6 +1,11 @@
 name: Eryndor all 35 sites - generate and guarded Pages placement
 on:
   workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Previous run ID (optional, same source only)
+        required: false
+        type: string
 permissions:
   contents: read
   actions: read
@@ -72,13 +77,26 @@ jobs:
           tar -xf /tmp/regional-base/artifact.tar -C pages-dist
           rm -rf /tmp/regional-base
           test -s pages-dist/stage-output/object-master.json
+      - name: Restore previous regional checkpoints
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN: ${{ inputs.resume_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
+          mkdir -p /tmp/regional-resume
+          gh run download "$RESUME_RUN" -R "$GITHUB_REPOSITORY" -p 'regional-partial-*' -D /tmp/regional-resume
+          audit=$(find /tmp/regional-resume -name regional-candidate-audit.json | head -1)
+          test -n "$audit"
+          cp -a "$(dirname "$audit")/." regional-build/models/
       - name: Build all 34 regional sites in Blender
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy
           unset PYTHONPATH PYTHONHOME
-          /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-build/new-sites.json pages-dist regional-build/models --save-regional-blend
+          /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-build/new-sites.json pages-dist regional-build/models --save-regional-blend --resume-regional
           python - <<'PY'
           import json,struct
           from pathlib import Path
@@ -149,6 +167,7 @@ jobs:
           path: |
             regional-build/*.json
             regional-build/models/*.glb
+            regional-build/models/*.blend
             regional-build/models/*.json
             regional-build/lod/
           if-no-files-found: warn
