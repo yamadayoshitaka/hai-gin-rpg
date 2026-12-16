@@ -5,3 +5,16 @@ const variants=[{level:0,url:'source',triangles:400000,bytes:20e6,draws:50},{lev
 test('placement registration, distance, pressure, no collision input mutation',()=>{const rows=[{key:'a',id:'tree',x:0,z:0},{key:'b',id:'tree',x:170,z:0},{key:'c',id:'tree',x:350,z:0},{key:'d',id:'tree',x:6000,z:0}];const original=JSON.stringify(rows);const cells=indexPlacements(rows);const assets={tree:{variants}};const plan=planVisuals(cells,assets,{x:0,z:0});assert.equal(plan.wanted.get('a').level,0);assert(!plan.wanted.has('d'));assert(plan.overBudget);const far=planVisuals(cells,assets,{x:0,z:100},{occluded:p=>p.key==='b'});assert(!far.wanted.has('b'));assert.equal(far.wanted.get('c').level,3);assert.equal(JSON.stringify(rows),original)});
 test('shared resource bytes and draw budgets',()=>{const cells=indexPlacements(Array.from({length:60},(_,i)=>({key:String(i),id:'x',x:250+i,z:0})));const a=planVisuals(cells,{x:{variants}},{x:0,z:0});assert.equal(a.bytes,50000);assert.equal(a.wanted.size,60);let p={avg:17,level:0,high:0,low:0};for(let i=0;i<80;i++)p=pressureSample(p,45);assert.equal(p.level,2)});
 test('stream shares templates, keeps old model until replacement and disposes',async()=>{let resolve;const disposed=[],removed=[];const s=createVisualStream({load:d=>d.url==='slow'?new Promise(r=>resolve=r):Promise.resolve(d.url),instantiate:(t,p)=>({t,p}),remove:n=>removed.push(n.t),dispose:t=>disposed.push(t)});const tick=()=>new Promise(r=>setTimeout(r,0));s.update(new Map([['a',{url:'fast',p:1}],['b',{url:'fast',p:2}]]));await tick();assert.equal(s.stats().active,2);s.update(new Map([['a',{url:'slow',p:1}]]));await tick();assert.equal(s.stats().active,1);resolve('slow');await tick();assert(disposed.includes('fast'));s.close();assert(disposed.includes('slow'))});
+
+test('static material batching does not encode texture pixels and keeps distinct textures separate',async()=>{
+ const T=await import('three'),{readFile}=await import('node:fs/promises');
+ const source=await readFile(new URL('../silver-reign-field.html',import.meta.url),'utf8');
+ const code=source.match(/const worldBatchMaterialKeys=new WeakMap\(\);\nfunction worldBatchMaterialKey[^\n]+/)[0];
+ const key=new Function('T',code+';return worldBatchMaterialKey;')(T);
+ const tex=new T.Texture();tex.source.toJSON=()=>{throw Error('pixel serialization must not be called');};
+ const a=new T.MeshStandardMaterial({map:tex}),b=a.clone(),c=a.clone();c.map=new T.Texture();
+ const obj=material=>({material,userData:{damageable:false}});
+ assert.equal(key(obj(a)),key(obj(b)));
+ assert.notEqual(key(obj(a)),key(obj(c)));
+ assert.notEqual(key({material:a,userData:{damageable:true}}),key({material:b,userData:{damageable:true}}));
+});
