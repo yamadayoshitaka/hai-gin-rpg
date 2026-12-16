@@ -1,0 +1,88 @@
+"""Build immutable visual derivatives from registered GLBs; never change originals."""
+import argparse, hashlib, json, pathlib, struct, subprocess, shutil, os, math
+from urllib.parse import unquote, urlsplit
+P=pathlib.Path
+def read_glb(p):
+    with p.open('rb') as f:
+        magic,version,total=struct.unpack('<4sII',f.read(12))
+        n,t=struct.unpack('<I4s',f.read(8))
+        if magic!=b'glTF' or version!=2 or t!=b'JSON' or total!=p.stat().st_size: raise ValueError(str(p))
+        return json.loads(f.read(n))
+def metrics(p):
+    g=read_glb(p); acc=g['accessors']; meshes=g.get('meshes',[])
+    counts=[]
+    for mesh in meshes:
+        tris=draws=0
+        for q in mesh['primitives']:
+            if q.get('mode',4)!=4: continue
+            tris+=acc[q.get('indices',q['attributes']['POSITION'])]['count']//3;draws+=1
+        counts.append((tris,draws))
+    nodes=g.get('nodes',[])
+    tris=sum(counts[n['mesh']][0] for n in nodes if 'mesh' in n)
+    draws=sum(counts[n['mesh']][1] for n in nodes if 'mesh' in n)
+    return {'triangles':tris,'draws':draws,'bytes':p.stat().st_size},g
+def resolve(root,base,url):
+    u=urlsplit(url)
+    if u.scheme or u.netloc: raise ValueError('nonlocal URL')
+    path=(base/unquote(u.path)).resolve()
+    if not path.is_relative_to(root) or not path.is_file(): raise ValueError('missing source '+str(path))
+    return path
+def select(rows,id):
+    def match(a):return any(isinstance(a.get(k),str) and (a[k]==id or id in urlsplit(a[k]).path.split('/')) for k in ('id','name','url','glb'))
+    def score(a):
+        return 200*bool(a.get('shared_mapchip') and a.get('id')==id)+100*str(a.get('url',a.get('glb',''))).endswith('/materials/material-review.glb')+10*(a.get('id')==id)+5*bool(a.get('lod_variants'))
+    return max((a for a in rows if match(a) and (a.get('url') or a.get('glb'))),key=score,default=None)
+def protected(g):
+    return bool(g.get('skins') or g.get('animations') or any(p.get('targets') or p.get('mode',4)!=4 for m in g.get('meshes',[]) for p in m['primitives']))
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--site',required=True);ap.add_argument('--cli',required=True);ap.add_argument('--all',action='store_true');a=ap.parse_args()
+    root=P(a.site).resolve();base=root/'stage-output';out=root/'auto-optimized';out.mkdir(exist_ok=True)
+    catalog=json.loads((base/'object-master.json').read_text());rows=catalog.get('models') or catalog.get('assets') or []
+    plots=json.loads((root/'capital-output/plots.json').read_text());ids={p['id'] for p in plots}|{'castle-grand-hall-v1'}
+    if a.all:ids.update(r['id'] for r in rows if r.get('id') and (r.get('url') or r.get('glb')))
+    records={}; failures={};cache=P(os.getenv('AUTO_OPT_CACHE','/tmp/auto-opt-cache'));cache.mkdir(parents=True,exist_ok=True)
+    for id in sorted(ids):
+        e=select(rows,id)
+        try:
+            if not e:raise ValueError('Unregistered model')
+            source=resolve(root,base,e.get('url') or e['glb'])
+            orig,g=metrics(source)
+            if not orig['triangles']:raise ValueError('No triangle mesh')
+            v=[dict(level=0,url='../'+source.relative_to(root).as_posix(),**orig)]
+            digest=hashlib.sha256((sha(source)+sha(P(__file__))+ 'simplify-v1').encode()).hexdigest();folder=out/digest;folder.mkdir(exist_ok=True)
+            if not protected(g) and orig['triangles']>=1500:
+                for level,ratio in [(1,.25),(2,.05)]:
+                    name=f'lod-{level}.glb';cached=cache/(digest+'-'+name);dst=folder/name
+                    try:
+                        if not cached.exists():
+                            tmp=folder/('tmp-'+name)
+                            subprocess.run([a.cli,'simplify',str(source),str(tmp),'--ratio',str(ratio),'--error','0.08'],check=True,timeout=150)
+                            m,h=metrics(tmp)
+                            if not 0<m['triangles']<orig['triangles'] or len(h.get('materials',[]))!=len(g.get('materials',[])):raise ValueError('LOD geometry/material audit')
+                            shutil.copy2(tmp,cached);tmp.unlink()
+                        shutil.copy2(cached,dst);m,h=metrics(dst)
+                        if not 0<m['triangles']<v[-1]['triangles'] or len(h.get('materials',[]))!=len(g.get('materials',[])):dst.unlink();continue
+                        v.append(dict(level=level,url='./'+digest+'/'+name,**m))
+                    except Exception as exc: print('LOD fallback',id,level,exc)
+            # Vegetation is a safe first use of view-dependent billboards; large
+            # architectural silhouettes remain geometric until visual acceptance.
+            if not protected(g) and 'tree' in id.lower():
+                try:
+                    image_cache=cache/(digest+'-impostor')
+                    if not (image_cache/'impostor.json').is_file():
+                        tmp=folder/'render'
+                        subprocess.run(['blender','-b','--python-exit-code','1','-P','tools/stage-batch/tree-impostor.py','--',str(source),str(tmp)],check=True,timeout=600)
+                        shutil.copytree(tmp,image_cache,dirs_exist_ok=True);shutil.rmtree(tmp)
+                    target=folder/'impostor';shutil.copytree(image_cache,target,dirs_exist_ok=True)
+                    meta=json.loads((target/'impostor.json').read_text())
+                    frames=meta['frames'];assert len(frames)==8 and all((target/f['file']).is_file() for f in frames)
+                    v.append(dict(level=3,kind='impostor',url='./'+digest+'/impostor/impostor.json',triangles=2,draws=1,bytes=8*512*512*4))
+                except Exception as exc: print('Impostor fallback',id,exc)
+            records[id]={'sourceHash':sha(source),'protected':protected(g),'variants':v}
+        except Exception as exc:failures[id]=str(exc)
+    report={'schema':1,'assets':records,'failures':failures,'scope':'all registered' if a.all else 'placed capital assets'}
+    (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    if failures:raise SystemExit('Missing or invalid registered sources: '+str(failures))
+if __name__=='__main__':main()

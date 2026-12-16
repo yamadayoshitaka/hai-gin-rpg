@@ -1,0 +1,79 @@
+name: World auto optimization candidate
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run:
+        description: Royal capital integrated candidate run
+        required: true
+        default: '49800366793'
+      all_registered:
+        description: Also generate derivatives for unplaced registered objects
+        type: boolean
+        default: false
+  push:
+    branches: [world-auto-optimization]
+    paths: ['src/world-asset-*.mjs','tools/stage-batch/auto-optimize.py','capital-expansion-preview.html','.github/workflows/world-auto-optimization.yml','qa/world-auto-optimization.test.mjs']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: world-auto-optimization-candidate
+  cancel-in-progress: false
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test qa/world-auto-optimization.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: capital-release-candidate
+          run-id: ${{ inputs.candidate_run || '49800366793' }}
+          github-token: ${{ github.token }}
+          path: candidate
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/auto-opt-cache
+          key: auto-world-v1-${{ inputs.candidate_run || '49800366793' }}-${{ github.sha }}
+          restore-keys: auto-world-v1-
+      - run: npm install --prefix /tmp/auto-opt-cli @gltf-transform/cli
+      - name: Install offline impostor renderer
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Generate and validate same-source derivatives
+        env:
+          ALL_REGISTERED: ${{ inputs.all_registered || false }}
+        run: |
+          extra=()
+          if [[ "$ALL_REGISTERED" == true ]]; then extra+=(--all); fi
+          python3 tools/stage-batch/auto-optimize.py --site candidate --cli /tmp/auto-opt-cli/node_modules/.bin/gltf-transform "${extra[@]}"
+          cp capital-expansion-preview.html candidate/
+          cp src/world-asset-*.mjs candidate/src/
+      - name: Capture browser evidence
+        run: |
+          npm install --prefix /tmp/auto-opt-qa playwright
+          /tmp/auto-opt-qa/node_modules/.bin/playwright install --with-deps chromium
+          python3 -m http.server 8765 --directory candidate >/tmp/auto-opt-server.log 2>&1 &
+          cat >/tmp/auto-opt-qa/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader']});try{
+            const p=await b.newPage({viewport:{width:411,height:915},isMobile:true,hasTouch:true});
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.goto('http://localhost:8765/capital-expansion-preview.html');
+            await p.waitForFunction(()=>window.capitalPreviewReady===true,{},{timeout:180000});
+            await p.waitForFunction(()=>window.capitalOptimization?.().active>0,{},{timeout:180000});
+            await p.screenshot({path:'optimized-capital.png'});
+            console.log(await p.evaluate(()=>window.capitalOptimization()));
+            if(errors.length)throw Error(errors.join('; '));
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/auto-opt-qa/check.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-auto-optimization-delta
+          path: |
+            candidate/auto-optimized/
+            candidate/src/world-asset-*.mjs
+            candidate/capital-expansion-preview.html
+            optimized-capital.png
+          retention-days: 7

@@ -1,0 +1,7 @@
+# World auto optimization candidate
+- Immutable registered source GLBs are retained. Generated variants are content-addressed by source and generator hash; Actions caches them across runs.
+- The asset-budget and asset-stream modules operate on visual-only placements. Collision, destruction, animation, equipment and UI remain with their existing host.
+- Capital preview uses spatial cells, near source / medium and far variants, optional eight-view vegetation impostors, pressure-based budgets, bounded asynchronous loads and reference-counted templates. Existing regional policy shares the concurrency default.
+- Hard limits are **targets** (180k triangles, 350 draw calls, 96 MiB estimated asset payload), not hardware measurements. Near assets remain full-resolution and can exceed the budget; the report exposes this. GPU allocations can differ from file bytes.
+- The candidate batch is intentionally read-only, not a Pages publisher. Existing deployment routing mandates a manual game release and a separate studio route. Never overlay an old snapshot onto live Pages without revision/byte verification.
+- Run via Actions > World auto optimization candidate. Default builds capital placements from run 49800366793; all_registered is optional, potentially expensive. Missing or rejected assets do not replace masters. Simplification failures fall back to originals. Real device FPS, visual fidelity, occlusion integration, collision chunk activation, gameplay runtime/viewer adoption, and production release are not yet validated.

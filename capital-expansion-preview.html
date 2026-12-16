@@ -1,6 +1,8 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>城下町拡張プレビュー</title><style>body{margin:0;background:#17232b;color:white;font:14px sans-serif}#info{position:absolute;top:12px;left:12px;background:#17232bdd;padding:12px;max-width:80vw}canvas{display:block}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><div id="info">城下町10倍拡張・配置検証用（登録GLB使用）</div><script type="module">
 import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {PIXEL8A,indexPlacements,planVisuals,pressureSample} from './src/world-asset-budget.mjs';
+import {createVisualStream} from './src/world-asset-stream.mjs';
 const info=document.querySelector('#info');
 try{
 const [terrain,plots,roads]=await Promise.all(['terrain','plots','roads'].map(async n=>{const r=await fetch('./capital-output/'+n+'.json');if(!r.ok)throw Error(n+' '+r.status);return r.json()}));
@@ -13,13 +15,46 @@ const rows=catalog.models??catalog.assets??[],cache=new Map();
 function castleRegisteredModel(rows,id){const candidates=rows.filter(a=>[a.id,a.name,a.url,a.glb].some(value=>typeof value==="string"&&(value===id||value.split(/[?#]/)[0].split("/").includes(id))));const score=a=>{const path=String(a.url??a.glb??a.id??"").split(/[?#]/)[0];return (a.shared_mapchip&&a.id===id?200:0)+(/\/materials\/material-review\.glb$/i.test(path)?100:0)+(a.id===id?10:0)+(a.lod_variants&&Object.keys(a.lod_variants).length?5:0);};return candidates.sort((a,b)=>score(b)-score(a))[0];}
 async function template(id){if(!cache.has(id)){const e=castleRegisteredModel(rows.filter(a=>a.url||a.glb),id);if(!e)throw Error('Missing registered model '+id);cache.set(id,loader.loadAsync(new URL(e.url??e.glb,catalogURL).href).then(g=>g.scene));}return cache.get(id)}
 function place(src,x,y,z,rotation=0){const o=src.clone(true);o.rotation.y=rotation;o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),c=b.getCenter(new T.Vector3());o.position.add(new T.Vector3(x-c.x,y-b.min.y,z-c.z));scene.add(o);return o}
-await Promise.all([...new Set(plots.map(p=>p.id))].map(template));
-for(const p of plots)place(await template(p.id),p.x,p.y,p.z,p.rotation);
+const manifestURL=new URL('./auto-optimized/manifest.json',location.href);
+const optimized=await fetch(manifestURL).then(r=>r.ok?r.json():null).catch(()=>null);
+if(!optimized){
+ // Existing unoptimized review artifact remains usable.
+ await Promise.all([...new Set(plots.map(p=>p.id))].map(template));
+ for(const p of plots)place(await template(p.id),p.x,p.y,p.z,p.rotation);
+ place(await template('castle-grand-hall-v1'),terrain.castle.x,terrain.castle.y,terrain.castle.z);
+}
 const tower=await loader.loadAsync('./capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb');
 place(tower.scene,terrain.castle.x+65,terrain.castle.y,terrain.castle.z);
-place(await template('castle-grand-hall-v1'),terrain.castle.x,terrain.castle.y,terrain.castle.z);
+let updateOptimization=()=>{};
+if(optimized){
+ const placements=[...plots,{id:'castle-grand-hall-v1',x:terrain.castle.x,y:terrain.castle.y,z:terrain.castle.z,rotation:0}].map((p,i)=>({...p,key:String(i)}));
+ const cells=indexPlacements(placements),assets=optimized.assets;
+ for(const a of Object.values(assets))for(const v of a.variants)v.url=new URL(v.url,manifestURL).href;
+ function disposeTemplate(node){const gs=new Set(),ms=new Set(),ts=new Set();node.traverse(o=>{if(o.geometry)gs.add(o.geometry);for(const m of [].concat(o.material||[])){if(!m)continue;ms.add(m);for(const t of Object.values(m))if(t?.isTexture)ts.add(t)}});for(const t of ts)t.dispose();for(const m of ms)m.dispose();for(const g of gs)g.dispose()}
+ const sprites=new Set(),texLoader=new T.TextureLoader();
+ const stream=createVisualStream({load:async d=>{
+  if(d.kind==='impostor'){
+   const meta=await fetch(d.url).then(r=>{if(!r.ok)throw Error('impostor manifest');return r.json()});
+   const textures=[];try{for(const f of meta.frames){const t=await texLoader.loadAsync(new URL(f.file,d.url).href);t.colorSpace=T.SRGBColorSpace;textures.push(t)}}catch(e){textures.forEach(t=>t.dispose());throw e}
+   return {meta,textures};
+  }
+  const g=await loader.loadAsync(d.url);T.Cache.remove(d.url);return g.scene
+ },instantiate:(src,p)=>{
+  if(!src.textures)return place(src,p.x,p.y,p.z,p.rotation);
+  const s=new T.Sprite(new T.SpriteMaterial({map:src.textures[0],transparent:true,alphaTest:.12,depthWrite:true}));
+  s.scale.set(src.meta.ortho_size,src.meta.ortho_size,1);s.position.set(p.x,p.y+(src.meta.bounds.max[2]-src.meta.bounds.min[2])/2,p.z);
+  s.userData.views=src.textures;s.userData.yaw=p.rotation||0;sprites.add(s);scene.add(s);return s
+ },remove:o=>{scene.remove(o);if(sprites.delete(o))o.material.dispose()},dispose:src=>src.textures?src.textures.forEach(t=>t.dispose()):disposeTemplate(src),onError:e=>console.warn('Visual streaming fallback',e)});
+ let previous=new Map(),pressure={avg:16.67,level:0,high:0,low:0},last=performance.now(),planAt=-Infinity,pos=camera.position.clone(),stats={};
+ window.capitalOptimization=()=>({...stream.stats(),...stats,pressure:pressure.level});
+ updateOptimization=()=>{const now=performance.now();pressure=pressureSample(pressure,now-last);last=now;for(const s of sprites){const a=Math.atan2(-(camera.position.z-s.position.z),camera.position.x-s.position.x)+s.userData.yaw;const i=((Math.round(a*4/Math.PI)%8)+8)%8;s.material.map=s.userData.views[i]}if(now-planAt<250)return;planAt=now;
+ const velocity={x:(camera.position.x-pos.x)*4,z:(camera.position.z-pos.z)*4};pos.copy(camera.position);
+ const plan=planVisuals(cells,assets,camera.position,{previous,pressure:pressure.level,velocity,range:1200,profile:PIXEL8A});previous=plan.wanted;
+ const {wanted,...rest}=plan;stats=rest;stream.update(wanted);
+ };updateOptimization();addEventListener('pagehide',()=>stream.close(),{once:true});
+}
 for(const r of roads){const a=new T.Vector3(r.a.x,r.a.y+.3,r.a.z),b=new T.Vector3(r.b.x,r.b.y+.3,r.b.z),d=b.clone().sub(a);const m=new T.Mesh(new T.BoxGeometry(r.width,.25,d.length()),new T.MeshStandardMaterial({color:0x988674}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());scene.add(m)}
 info.textContent+=' / '+plots.length+'配置候補 / 城標高40m / 道路は未修正の直線候補';
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.render(scene,camera);window.capitalPreviewReady=true;renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.render(scene,camera);window.capitalPreviewReady=true;renderer.setAnimationLoop(()=>{updateOptimization();renderer.render(scene,camera)});
 }catch(e){info.textContent+=' / 読込失敗: '+e.message}
 </script></html>
