@@ -1,0 +1,54 @@
+name: Terrain PBR offline generation
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: Native source resolution
+        type: choice
+        options: ['4096', '2048', '1024']
+        default: '4096'
+permissions:
+  contents: read
+concurrency:
+  group: terrain-pbr-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy Pillow
+      - run: python scripts/generate-terrain-pbr.py --size "$SIZE"
+        env:
+          SIZE: ${{ inputs.size }}
+      - name: Validate outputs
+        env:
+          SIZE: ${{ inputs.size }}
+        run: |
+          python - <<'PY'
+          import os, json, hashlib
+          from pathlib import Path
+          from PIL import Image
+          root=Path("generated/terrain-pbr")
+          manifest=[]
+          for n in (256,512,1024,2048,4096):
+              if n>int(os.environ["SIZE"]): continue
+              for material in ("grass","soil","wasteland","gravel","rock","stone","brick","moss","sand","char"):
+                  for kind in ("basecolor","normal","roughness","ao"):
+                      p=root/str(n)/material/(kind+".png")
+                      with Image.open(p) as im:
+                          assert im.size==(n,n), p
+                          im.load()
+                      manifest.append({"path":str(p.relative_to(root)),"size":n,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+          (root/"manifest.json").write_text(json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terrain-pbr-${{ inputs.size }}
+          path: generated/terrain-pbr/
+          compression-level: 0
+          retention-days: 14
