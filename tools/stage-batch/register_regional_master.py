@@ -28,8 +28,19 @@ def install(root,layout,generated,revision):
         rows[:]=[r for r in rows if r.get('id') not in (ident,'regional-'+ident) and not str(r.get('url','')).split('?')[0].endswith('/regional/'+ident+'.glb')]
         category='settlement' if s['type'] in ('town','capital') else 'dungeon'
         entry={'id':'regional-'+ident,'name':s['name'],'category':category,'url':rel,'sha256':digest(dst),'bytes':dst.stat().st_size,'regional_id':ident,'site_type':s['type'],'nation_id':s['nationId'],'source_template':'castle-grand-hall-v1 + celestia-town' if category=='settlement' else 'castle-grand-hall-v1 + celestia-regional-layout','reference_components':a['reference_components'],'geometry_status':'generated_navigation_pending','state_variants':{},'lod_variants':{}}
+        # Register only complete, validated visual variants; near geometry remains authoritative.
+        variants={}
+        for level in (1,2):
+            source=generated.parent/'lod'/ident/f'lod-{level}.glb'
+            verify_glb(source)
+            lod_rel=f'object-master/regional/{ident}/lod-{level}.glb'
+            lod_dst=stage/lod_rel
+            lod_dst.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(source,lod_dst)
+            variants[f'lod-{level}']={'url':lod_rel,'bytes':lod_dst.stat().st_size,'sha256':digest(lod_dst)}
+        entry['lod_variants']=variants
         rows.append(entry)
-        registered.append(dict(s,asset='../../stage-output/'+rel,status='placed',object_master_id=entry['id'],sha256=entry['sha256']))
+        registered.append(dict(s,asset='../../stage-output/'+rel,status='placed',object_master_id=entry['id'],sha256=entry['sha256'],lod_variants=variants))
     write(catalog,d)
     write(root/'world-preview'/'regional'/'manifest.json',{'schema_version':2,'revision':revision,'sites':registered,'navigation_verified':False})
 def verify(root):
