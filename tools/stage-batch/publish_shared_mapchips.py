@@ -36,11 +36,12 @@ def main():
             jobs[ident]={**base_job,'id':ident,'source':generated.name}
         job=jobs[ident];spec=args.specs/job['source'];generator=HERE/('terrain_blender.py' if job['kind']=='terrain' else 'prop_blender.py')
         files=[spec,generator,HERE/'nature_textures.py']
-        if job['kind']=='terrain':files.append(HERE/'building_parts.py')
+        if job['kind']=='terrain':files.extend([HERE/'building_parts.py',HERE/'lod_blender.py'])
         fingerprint=hashlib.sha256((digest(files)+texture_size).encode()).hexdigest()
         rel=f'{ident}/shared-mapchip/model.glb';dest=out/rel
         old=next((x for x in existing if x.get('id')==ident and x.get('shared_mapchip')),None)
         valid=old and old.get('source_key')==fingerprint and dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest()==old.get('sha256')
+        if job['kind']=='terrain':valid=valid and all((dest.parent/f'lod-{level}.glb').is_file() for level in (1,2))
         if not valid:
             # Reuse the already-generated identical tree GLB from the preceding preview.
             legacy=root/'world-preview/nature'/f'{ident}.glb'
@@ -55,10 +56,18 @@ def main():
                     subprocess.run(['blender','--background','--python-exit-code','1','--python',str(generator),'--',str(spec.resolve()),temp],check=True,env=env,timeout=900)
                     produced=Path(temp)/('terrain-review.glb' if job['kind']=='terrain' else 'prop-review.glb')
                     shutil.copy2(produced,dest)
+                    if job['kind']=='terrain':
+                        subprocess.run(['blender','--background','--python-exit-code','1','--python',str(HERE/'lod_blender.py'),'--',str(Path(temp)/'terrain-review.blend'),temp],check=True,env=env,timeout=900)
+                        for level in (1,2):
+                            candidate=Path(temp)/f'lod-{level}.glb'
+                            if inspect(candidate)['triangles']<1:raise ValueError(f'Empty LOD: {ident}/{level}')
+                            shutil.copy2(candidate,dest.parent/candidate.name)
             changed.append(ident)
         meta=inspect(dest)
         if meta['triangles']<1 or meta['texture_count']<1:raise ValueError(f'Missing geometry/materials: {ident}: {meta}')
         rows.append(dict(id=ident,name=ident,display_name=NAMES[ident],url=rel,shared_mapchip=True,source_branch='stage-asset-batch-v2',source_commit=source,source_key=fingerprint,sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),status='review_only',**meta))
+        if job['kind']=='terrain':
+            rows[-1]['lod_variants']={str(level):f'{ident}/shared-mapchip/lod-{level}.glb' for level in (1,2)}
         print('SHARED MAPCHIP',ident,meta['triangles'],meta['bytes'],flush=True)
     # Keep original castle, state variants and unrelated assets unchanged.
     data['models']=[x for x in existing if not any(matches(x,i) for i in IDS)]+rows
