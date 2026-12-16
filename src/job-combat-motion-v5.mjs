@@ -19,7 +19,17 @@ function attackPhases(label,prep,hit,{sword,hold,kind}){
 }
 const A=(label,prep,hit,{duration=1.45,kind='attack',sword=false,chant='',reading='',hold=false}={})=>({label,kind,duration,sword,chant,reading,keys:attackPhases(label,prep,hit,{sword,hold,kind})});
 const D=(label,prep,hit,opts={})=>A(label,prep,hit,{...opts,kind:'defense',hold:true,duration:1.7});
-const M=(label,prep,hit,chant,reading,kind='attack')=>({label,kind,duration:2.8,chant,reading,keys:[{t:0,...G},{t:.18,...prep},{t:.49,...prep},{t:.72,...hit},{t:.86,...hit},{t:1,...G}]});
+// Casting anticipation, sustained gathering, release and controlled recovery.
+// Preserve the authored release and hold times.
+function castPhases(prep,hit,kind){
+ const blend=(a,b,t)=>Object.fromEntries(Object.keys(a).map(k=>[k,Array.isArray(a[k])?a[k].map((v,i)=>mix(v,b[k][i],t)):mix(a[k],b[k],t)]));
+ const gather=blend(prep,hit,.08),charge=blend(prep,hit,.16),release=blend(prep,hit,.46);
+ gather.drop=prep.drop+.008;charge.drop=prep.drop+.012;
+ release.hip=mix(prep.hip,hit.hip,.62);release.chest=mix(prep.chest,hit.chest,.58);
+ const settle=blend(hit,G,kind==='defense'?.25:.42);
+ return [{t:0,...G},{t:.09,...blend(G,prep,.35)},{t:.18,...prep},{t:.34,...gather},{t:.49,...charge},{t:.61,...release},{t:.72,...hit},{t:.86,...hit},{t:.94,...settle},{t:1,...G}];
+}
+const M=(label,prep,hit,chant,reading,kind='attack')=>({label,kind,duration:2.8,chant,reading,keys:castPhases(prep,hit,kind)});
 const gather=P(0,0,[0,-.01],.025,4,[-.095,.76,.20],[.095,.76,.20],[0,1,0],.14);
 const raise=P(0,0,[0,0],.015,-4,[-.16,.94,.12],[.16,.94,.12],[0,1,0],.13);
 const guard=P(-15,-8,[0,-.025],.045,9,[-.09,.80,.19],[.09,.81,.16],[0,1,.1],.95);
