@@ -98,6 +98,7 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  root.userData.enemySpawns=plan.levels.flatMap(l=>Array.from({length:10},(_,i)=>{const angle=(i+.5)*Math.PI*2/10,r=plan.radius-2.8;return {id:'tower_guard_'+l.level+'_'+i,floor:l.level,x:r*Math.cos(angle),y:l.y,z:r*Math.sin(angle),role:l.level===plan.floors&&i===0?'boss':i%3===0?'ranged':'guard'}}).filter(p=>!plan.lift||Math.hypot(p.x-plan.lift.x,p.z-plan.lift.z)>2.2));
  root.userData.floorThemes=plan.levels.map(l=>({level:l.level,name:l.level===plan.floors?'ボスの間':l.level===1?'守衛詰所':l.level%2===0?'魔法研究室':'物資倉庫'}));
  root.userData.navigation={floors:plan.levels.map(l=>({level:l.level,y:l.y,outerRadius:l.deck.outerRadius,innerRadius:l.deck.innerRadius,liftOpening:l.deck.liftOpening,openings:l.openings,wallSegments:l.walls,landing:l.landing})),stair:plan.stair,lift:plan.lift,bridges:plan.levels.filter(l=>l.bridge).map(l=>l.bridge)};
+ root.userData.navigationFloors=plan.levels.map(l=>({level:l.level,y:l.y,outerRadius:l.deck.outerRadius,innerRadius:l.deck.innerRadius,liftOpening:l.deck.liftOpening,landings:l.landing.angles.map(a=>({x:3.1*Math.cos(a),z:3.1*Math.sin(a),width:2.4,depth:2.2})),bridge:l.bridge}));
  root.userData.towerPlan=plan;return root;
 }
 
