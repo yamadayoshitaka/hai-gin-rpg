@@ -1,0 +1,138 @@
+name: World optimized preview - instant publish
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/world-optimized-preview-publish.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2012a8df521ad8d23daa18804a80cc8f9cbd879d'
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            capital-expansion-preview.html
+            src/
+      - name: Restore current public site (never roll back)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id" || exit 1
+            break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p site /tmp/latest-pages
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/latest-pages
+          tar -xf /tmp/latest-pages/artifact.tar -C site
+          rm -rf /tmp/latest-pages
+          for p in index.html silver-reign-field.html stage-output/object-master.json; do
+            test -s "site/$p"
+            curl -fsSL --retry 3 "https://yamadayoshitaka.github.io/hai-gin-rpg/$p?verify=$GITHUB_RUN_ID" -o /tmp/live-check
+            cmp /tmp/live-check "site/$p"
+          done
+          echo "Restored current deployment $id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Download prior successful optimization and capital outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 49823230145 -R "$GITHUB_REPOSITORY" -n world-auto-optimization-delta -D /tmp/opt-delta
+          gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n capital-plan -D site/world-opt-capital-output
+          gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n tower-glb -D site/world-opt-capital-candidates/tower-glb
+          gh run download 49800366793 -R "$GITHUB_REPOSITORY" -n tree-same-source-lods -D site/world-opt-capital-candidates/tree-same-source-lods
+      - name: Assemble isolated preview and verify asset identity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, shutil, re, os
+          from urllib.parse import unquote, urlsplit
+          site=Path('site').resolve()
+          assets=site/'world-opt-assets'
+          modules=site/'world-opt-src'
+          shutil.copytree('src',modules,dirs_exist_ok=True)
+          manifests=list(Path('/tmp/opt-delta').rglob('auto-optimized/manifest.json'))
+          assert len(manifests)==1, manifests
+          shutil.copytree(manifests[0].parent,assets,dirs_exist_ok=True)
+          m=json.loads((assets/'manifest.json').read_text())
+          valid={}
+          rejected=[]
+          for key,a in m['assets'].items():
+              src=next((v for v in a['variants'] if v['level']==0),None)
+              if not src: rejected.append(key);continue
+              u=urlsplit(src['url'])
+              p=(assets/unquote(u.path)).resolve()
+              if u.scheme or u.netloc or not p.is_relative_to(site) or not p.is_file() or hashlib.file_digest(p.open('rb'),'sha256').hexdigest()!=a['sourceHash']:
+                  rejected.append(key);continue
+              assert all((assets/unquote(urlsplit(v['url']).path)).resolve().is_file() for v in a['variants'])
+              valid[key]=a
+          m['assets']=valid
+          m['previewSource']='2012a8df521ad8d23daa18804a80cc8f9cbd879d'
+          m['excludedSourceMismatch']=rejected
+          (assets/'manifest.json').write_text(json.dumps(m,ensure_ascii=False))
+          lod=modules/'world-registered-lod.mjs'
+          lod.write_text(lod.read_text().replace('./auto-optimized/manifest.json','./world-opt-assets/manifest.json'))
+          for original,target in [('silver-reign-field.html','silver-reign-field-optimized.html'),('capital-expansion-preview.html','capital-expansion-preview.html')]:
+              s=Path(original).read_text().replace('./src/','./world-opt-src/').replace('./auto-optimized/','./world-opt-assets/').replace('./capital-output/','./world-opt-capital-output/').replace('./capital-candidates/','./world-opt-capital-candidates/')
+              if original.startswith('silver'):
+                  s=s.replace('/silver-reign-field.html','/silver-reign-field-optimized.html')
+              # Preserve the existing capital page too, if one already exists.
+              if target=='capital-expansion-preview.html' and (site/target).exists(): target='capital-expansion-optimized.html'
+              (site/target).write_text(s)
+              code=s.split('<script type="module">',1)[1].split('</script>',1)[0]
+              (Path('/tmp')/(target+'.mjs')).write_text(code)
+              for path in re.findall(r"""from\s*['"]\./world-opt-src/([^'"?]+)""",code):
+                  assert (modules/path).is_file(), path
+          for f in ['terrain','plots','roads','chunks','generation-audit']:
+              assert (site/'world-opt-capital-output'/(f+'.json')).stat().st_size
+          assert (site/'world-opt-capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb').stat().st_size
+          (site/'world-opt-release.json').write_text(json.dumps({'source':m['previewSource'],'assetCount':len(valid),'mismatchedExcluded':len(rejected),'capitalRun':49800366793,'derivativeRun':49823230145,'performanceVerified':False}))
+          print('Matched registered assets:',len(valid),'Excluded changed sources:',len(rejected))
+          PY
+          for f in /tmp/silver-reign-field-optimized.html.mjs /tmp/capital-expansion*.html.mjs; do node --check "$f"; done
+          node --check site/world-opt-src/world-registered-lod.mjs
+          test -s site/silver-reign-field.html
+          test -s site/silver-reign-field-optimized.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: github-pages-world-instant-${{ github.run_attempt }}
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        with:
+          artifact_name: github-pages-world-instant-${{ github.run_attempt }}
+      - name: Verify public preview
+        run: |
+          set -euo pipefail
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          for i in $(seq 1 12); do
+            if curl -fsSL "$root/world-opt-release.json?verify=$GITHUB_RUN_ID-$i" -o /tmp/public-release && cmp -s /tmp/public-release site/world-opt-release.json && curl -fsSL "$root/silver-reign-field-optimized.html?verify=$GITHUB_RUN_ID-$i" -o /tmp/public-preview && cmp -s /tmp/public-preview site/silver-reign-field-optimized.html; then exit 0; fi
+            sleep 10
+          done
+          exit 1
