@@ -7,11 +7,16 @@ test('shared resource bytes and draw budgets',()=>{const cells=indexPlacements(A
 test('stream shares templates, keeps old model until replacement and disposes',async()=>{let resolve;const disposed=[],removed=[];const s=createVisualStream({load:d=>d.url==='slow'?new Promise(r=>resolve=r):Promise.resolve(d.url),instantiate:(t,p)=>({t,p}),remove:n=>removed.push(n.t),dispose:t=>disposed.push(t)});const tick=()=>new Promise(r=>setTimeout(r,0));s.update(new Map([['a',{url:'fast',p:1}],['b',{url:'fast',p:2}]]));await tick();assert.equal(s.stats().active,2);s.update(new Map([['a',{url:'slow',p:1}]]));await tick();assert.equal(s.stats().active,1);resolve('slow');await tick();assert(disposed.includes('fast'));s.close();assert(disposed.includes('slow'))});
 
 test('static material batching does not encode texture pixels and keeps distinct textures separate',async()=>{
- const T=await import('three'),{readFile}=await import('node:fs/promises');
+ const {readFile}=await import('node:fs/promises');
+ let serial=0;
+ class Texture {constructor(){this.uuid='tex'+(++serial);this.isTexture=true;this.source={toJSON(){throw Error('pixel serialization must not be called')}}}}
+ class Material {onBeforeCompile(){}}
+ class MeshStandardMaterial extends Material {constructor({map}){super();this.uuid='mat'+(++serial);this.map=map;this.isMeshStandardMaterial=true;}clone(){return new MeshStandardMaterial({map:this.map})}toJSON(meta){if(!meta.textures[this.map.uuid])this.map.source.toJSON();return {uuid:this.uuid,map:this.map.uuid,type:'MeshStandardMaterial'}}}
+ const T={Texture,Material,MeshStandardMaterial};
  const source=await readFile(new URL('../silver-reign-field.html',import.meta.url),'utf8');
  const code=source.match(/const worldBatchMaterialKeys=new WeakMap\(\);\nfunction worldBatchMaterialKey[^\n]+/)[0];
  const key=new Function('T',code+';return worldBatchMaterialKey;')(T);
- const tex=new T.Texture();tex.source.toJSON=()=>{throw Error('pixel serialization must not be called');};
+ const tex=new T.Texture();
  const a=new T.MeshStandardMaterial({map:tex}),b=a.clone(),c=a.clone();c.map=new T.Texture();
  const obj=material=>({material,userData:{damageable:false}});
  assert.equal(key(obj(a)),key(obj(b)));
