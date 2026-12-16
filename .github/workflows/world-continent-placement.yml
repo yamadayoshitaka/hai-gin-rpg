@@ -1,9 +1,6 @@
 name: Eryndor all 35 sites - generate and guarded Pages placement
 on:
   workflow_dispatch:
-  push:
-    branches: [stage-asset-batch-v2]
-    paths: ['.github/workflows/world-continent-placement.yml']
 permissions:
   contents: read
   actions: read
@@ -36,7 +33,7 @@ jobs:
             qa/world-*.test.mjs
             design/silver-reign/
             silver-reign-field.html
-      - name: Validate all locations and reuse four approved geometry candidates
+      - name: Validate all locations for full regeneration
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -44,20 +41,9 @@ jobs:
           mkdir -p regional-build/models /tmp/reuse
           cd world-source
           node --test qa/world-continent-sites.test.mjs qa/world-regional-design.test.mjs qa/world-movement-policy.test.mjs qa/world-travel-safety.test.mjs qa/world-landscape-variants.test.mjs
-          node --input-type=module -e "import fs from 'node:fs';import {continentSites,validateContinentSites} from './src/world-continent-sites.mjs';const a=JSON.parse(fs.readFileSync('design/silver-reign/eryndor-locations.json')),l=JSON.parse(fs.readFileSync('design/silver-reign/world-tile-layout.json')),s=continentSites(a,l);validateContinentSites(s,a);fs.writeFileSync('../regional-build/sites.json',JSON.stringify(s));fs.writeFileSync('../regional-build/new-sites.json',JSON.stringify(s.filter(q=>!q.reuse)));"
+          node --input-type=module -e "import fs from 'node:fs';import {continentSites,validateContinentSites} from './src/world-continent-sites.mjs';const a=JSON.parse(fs.readFileSync('design/silver-reign/eryndor-locations.json')),l=JSON.parse(fs.readFileSync('design/silver-reign/world-tile-layout.json')),s=continentSites(a,l);validateContinentSites(s,a);fs.writeFileSync('../regional-build/sites.json',JSON.stringify(s));fs.writeFileSync('../regional-build/new-sites.json',JSON.stringify(s));"
           for f in src/world-*.mjs; do node --check "$f"; done
           cd ..
-          gh run download "$REUSE_RUN" -R "$GITHUB_REPOSITORY" -n celestia-regional-candidate -D /tmp/reuse
-          python - <<'PY'
-          import json,shutil
-          from pathlib import Path
-          s=json.loads(Path('regional-build/sites.json').read_text());assert len(s)==34
-          for q in s:
-              if not q.get('reuse'):continue
-              found=list(Path('/tmp/reuse').rglob(q['id']+'.glb'));assert len(found)==1,found
-              shutil.copy2(found[0],Path('regional-build/models')/found[0].name)
-          assert len(list(Path('regional-build/models').glob('*.glb')))==4
-          PY
       - name: Restore verified object library for generation
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,7 +64,7 @@ jobs:
           tar -xf /tmp/regional-base/artifact.tar -C pages-dist
           rm -rf /tmp/regional-base
           test -s pages-dist/stage-output/object-master.json
-      - name: Build remaining 30 regional sites in Blender
+      - name: Build all 34 regional sites in Blender
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -89,7 +75,7 @@ jobs:
           import json,struct
           from pathlib import Path
           p=Path('regional-build');sites=json.loads((p/'sites.json').read_text())
-          a=json.loads((p/'models/regional-candidate-audit.json').read_text());assert len(a)==30
+          a=json.loads((p/'models/regional-candidate-audit.json').read_text());assert len(a)==34
           for s in sites:
               f=p/'models'/(s['id']+'.glb')
               with f.open('rb') as h:
@@ -105,6 +91,7 @@ jobs:
           retention-days: 14
           compression-level: 0
   publish:
+    if: ${{ false }} # Legacy runtime overlay disabled; publish through current guarded registration pipeline.
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 60
