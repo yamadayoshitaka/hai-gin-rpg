@@ -18,7 +18,25 @@ def frame(kind,t,n):
         if kind=="fire":alpha*=np.clip((1+y)*.9,0,1)
     elif kind=="ice":
         alpha=np.exp(-((r-.5*t)/.12)**2)*np.abs(np.cos(a*3))**12
-    elif kind in ("barrier","heal","summon","buff","debuff","sleep","light","dark","water","earth"):
+    elif kind=="water":
+        wave=.22+.48*t+.035*np.sin(a*7-t*12)
+        alpha=np.exp(-((r-wave)/.045)**2)+.45*np.exp(-((r-wave+.12)/.065)**2)
+        alpha+=.35*np.exp(-((r-.72*t)/.09)**2)*np.maximum(0,np.cos(a*11+t*4))**14
+    elif kind=="earth":
+        alpha=np.zeros_like(r)
+        for j in range(9):
+            ang=j*2.399963;dist=(.12+.55*t)*(.65+.35*math.sin(j*7)**2)
+            dx=x-dist*math.cos(ang);dy=y-dist*math.sin(ang)
+            alpha+=np.exp(-((np.abs(dx)+np.abs(dy))/(.045+.025*(1-t)))**4)
+        alpha+=.28*np.exp(-(r/(.18+.42*t))**2)
+    elif kind=="summon":
+        alpha=np.exp(-((r-.58)/.025)**2)+.6*np.exp(-((r-.44)/.018)**2)
+        alpha+=.7*np.exp(-((r-.51)/.08)**2)*np.abs(np.cos(a*6-t*3))**24
+        alpha+=.45*np.exp(-((r-.35-.07*np.sin(a*5+t*6))/.025)**2)
+    elif kind=="barrier":
+        alpha=np.exp(-((r-.68)/.035)**2)+.35*np.exp(-((r-.59)/.055)**2)
+        alpha+=.5*np.exp(-((r-.62)/.10)**2)*np.abs(np.cos(a*6))**18
+    elif kind in ("heal","buff","debuff","sleep","light","dark"):
         alpha=np.exp(-((r-(.14+.57*t))/.055)**2)*(.6+.4*np.cos(a*8-t*5)**2)+.3*np.exp(-((r-(.08+.48*t))/.10)**2)
     else:alpha=np.exp(-((r-.65*t)/.07)**2)*np.abs(np.cos(a*9))**3+.6*np.exp(-(r/(.12+.22*t))**2)
     alpha=np.clip(alpha*fade,0,1)*np.clip((1-r)*9,0,1)
