@@ -3,6 +3,8 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
  const entries=manifest.clusters.map(c=>({...c,state:"idle",mesh:null,alpha:0,wanted:false}));
  const near=manifest.levels["1"].distance,far=manifest.levels["2"].distance;
  let closed=false;
+ const ordered=[...entries].sort((a,b)=>b.level-a.level);
+ const sourceAlpha=new Map();
  function request(e){
   if(e.state!=="idle")return;
   e.state="loading";
@@ -14,7 +16,7 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
  function update(position,dt){
   if(closed)return;
   const covered=new Set(),desired=[];
-  for(const e of [...entries].sort((a,b)=>b.level-a.level)){
+  for(const e of ordered){
    const size=manifest.levels[String(e.level)].cell;
    const distance=Math.hypot(...e.cell.map((v,i)=>Math.max(0,Math.abs(position[i]-(v+.5)*size)-size/2)));
    const threshold=e.level===2?far:near;
@@ -24,11 +26,11 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
     desired.push(e);e.sources.forEach(s=>covered.add(s));
    }
   }
-  const selected=new Set(desired),sourceAlpha=new Map();
+  const selected=new Set(desired);sourceAlpha.clear();
   for(const e of entries){
    if(e.state!=="ready")continue;
    const target=selected.has(e)?1:0;
-   e.alpha=Math.max(0,Math.min(1,e.alpha+Math.sign(target-e.alpha)*Math.min(Math.abs(target-e.alpha),Math.max(0,dt)/fadeSeconds)));
+   e.alpha=Math.max(0,Math.min(1,e.alpha+Math.sign(target-e.alpha)*Math.min(Math.abs(target-e.alpha),Math.max(0,dt)/Math.max(.001,fadeSeconds))));
    showProxy(e.mesh,e.alpha);
    for(const s of e.sources)sourceAlpha.set(s,Math.max(sourceAlpha.get(s)||0,e.alpha));
   }
