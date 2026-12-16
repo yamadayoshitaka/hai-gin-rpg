@@ -297,6 +297,23 @@ elif kind=="tile":
                     v=bed.data.vertices[bed.data.loops[li].vertex_index].co
                     uv[li].uv=(v.x+v.y*.5,v.y+v.z)
             bed["visual_only"]=True;bed["lod_detail"]=True
+        sv=[];sf=[]
+        for bx in (1.15,w-1.15):
+            for by in (1.15,d-1.15):
+                if fine_surface(bx,by)=="gravel":continue
+                n=len(sv);sv.append((bx*u,by*u,height(bx,by)+.035))
+                for k in range(16):
+                    angle=k*math.tau/16
+                    x=bx+.34*math.cos(angle);y=by+.34*math.sin(angle)
+                    sv.append((x*u,y*u,height(x,y)+.018))
+                sf.extend((n,n+1+k,n+1+(k+1)%16) for k in range(16))
+        if sf:
+            soil=mesh("terrain_detail_flower_soil",sv,sf)
+            mat=bpy.data.materials.new("flower_bed_soil");attach(mat,"soil");soil.data.materials.append(mat)
+            uv=soil.data.uv_layers.new(name="SoilUV").data
+            for loop in soil.data.loops:
+                v=soil.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x,v.y)
+            soil["visual_only"]=True;soil["lod_detail"]=True
         flowers={}
         stems=[];stem_faces=[]
         for bx in (1.15,w-1.15):
