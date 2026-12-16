@@ -37,7 +37,7 @@ jobs:
       - name: Inspect and optionally edit
         env:
           MODEL_PATH: ${{ inputs.model_path }}
-          SOURCE: ${{ inputs.source || 'altea-p597' }}
+          SOURCE: ${{ inputs.source || 'lucia-p605' }}
           GH_TOKEN: ${{ github.token }}
           EDITS_PATH: ${{ inputs.edits_path }}
         run: |
