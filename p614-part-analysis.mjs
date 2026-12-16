@@ -24,6 +24,15 @@ const ll={
  accessory:[[[48,28],[94,27],[114,66],[93,89],[108,111],[89,218],[43,205],[17,150],[24,102],[53,78]]],
  rearFree:[[[13,111],[43,131],[77,135],[90,198],[110,255],[14,255]]]
 };
+const lr={
+ fringe:[[[78,9],[103,17],[112,35],[105,62],[93,100],[78,124],[58,107],[26,94],[16,54],[32,23]]],
+ antenna:[[[67,66],[90,85],[101,119],[106,164],[93,218],[93,255],[62,255],[62,193],[74,143]]],
+ side:[[[100,4],[161,4],[200,24],[222,60],[198,111],[180,140],[145,130],[100,90],[110,49]]],
+ braid:[[[90,5],[117,7],[134,32],[154,49],[180,68],[208,77],[215,96],[188,108],[159,93],[132,72],[112,49],[99,27]]],
+ bun:[[[207,35],[231,28],[250,37],[255,54],[255,81],[237,96],[213,83],[202,60]]],
+ accessory:[[[205,43],[229,35],[250,47],[251,84],[229,100],[253,122],[255,205],[229,221],[202,189],[195,128],[211,91],[199,75]]],
+ rearFree:[[[208,124],[255,136],[255,255],[183,255],[176,215],[196,154]]]
+};
 const lb={
  side:[[[70,17],[116,4],[163,6],[210,18],[211,53],[176,57],[155,32],[112,33],[89,60],[57,68]]],
  braid:[[[61,18],[91,30],[102,57],[90,92],[67,122],[39,104],[38,65]],[[172,24],[199,12],[223,49],[232,89],[214,121],[187,99],[171,68]]],
@@ -54,10 +63,10 @@ const ab={
  accessory:[[[44,56],[53,21],[79,3],[109,0],[151,0],[191,12],[211,49],[192,45],[157,30],[108,32],[77,44]]]
 };
 export const PROFILES={
- lucia:{id:'lucia',label:'額に下りる前髪＋左右編み込み＋上部お団子＋下ろした髪',fringe:'flat',mode:'half',halfBun:true,bilateral:true,bunRadius:.16,rearGather:.55,accessory:'金色留め具・紫リボン',regions:{front:lf,left:ll,right:mirror(ll),back:lb},
+ lucia:{id:'lucia',label:'額に下りる前髪＋左右編み込み＋上部お団子＋下ろした髪',fringe:'flat',mode:'half',halfBun:true,bilateral:true,bunRadius:.16,rearGather:.55,accessory:'金色留め具・紫リボン',sideReversed:false,calibration:{front:[130,10,205],left:[145,9,200],right:[126,9,200],back:[138,10,200]},regions:{front:lf,left:ll,right:lr,back:lb},
  // Six independently reviewed root -> tip paths. Coordinates use image left/right.
  frontGuides:[[[116,10],[111,24],[113,51],[116,76],[121,101],[130,129]],[[91,16],[85,29],[86,48],[91,70],[95,89],[111,115]],[[68,26],[59,43],[58,66],[59,83],[66,99],[69,112]],[[139,10],[144,25],[147,49],[146,72],[139,98],[130,129]],[[163,16],[174,31],[178,46],[174,68],[166,89],[151,109]],[[188,26],[198,43],[201,62],[197,79],[190,95],[185,111]]]},
- altea:{id:'altea',label:'中央分け＋左右編み込み＋低いお団子',fringe:'center',mode:'bun',halfBun:false,bilateral:true,bunRadius:.19,rearGather:1,accessory:'王冠・耳飾り（髪と分離）',regions:{front:af,left:al,right:mirror(al),back:ab},
+ altea:{id:'altea',label:'中央分け＋左右編み込み＋低いお団子',fringe:'center',mode:'bun',halfBun:false,bilateral:true,bunRadius:.19,rearGather:1,accessory:'王冠・耳飾り（髪と分離）',sideReversed:true,calibration:{front:[128,37,166],left:[130,27,176],right:[126,27,176],back:[128,38,166]},regions:{front:af,left:al,right:mirror(al),back:ab},
  frontGuides:[[[124,37],[117,42],[111,54],[104,65],[93,79],[77,96]],[[116,39],[103,45],[88,60],[77,77],[67,92],[62,115]],[[97,39],[80,54],[69,70],[58,91],[56,112],[56,136]],[[132,37],[142,44],[148,55],[156,66],[167,80],[181,97]],[[141,39],[153,46],[169,60],[180,77],[190,94],[195,116]],[[160,39],[178,55],[190,70],[199,91],[201,112],[201,136]]]}
 };
 export function rectFor(w,h,side=512){const s=Math.min(side/w,side/h);return {x:(side-w*s)/2,y:(side-h*s)/2,w:w*s,h:h*s}}
@@ -72,22 +81,30 @@ function signature(image,rect){
  }return out
 }
 export function recognizeReviewed(refs){
- const distances={};for(const [id,profile] of Object.entries(PROFILES)){
-  const d={};for(const v of VIEWS){const r=refs[v];if(!r?.high||!r.highRect){d[v]=Infinity;continue} const a=signature(r.high,r.highRect),b=SIGNATURES[id][v];d[v]=a.reduce((s,p,i)=>s+Math.abs(p-b[i]),0)/a.length}
-  distances[id]=d;
+ const distances={},options=[];
+ for(const [id,profile] of Object.entries(PROFILES)){
+  for(const swapped of [false,true]){
+   const map=Object.fromEntries(VIEWS.map(v=>[v,swapped?(v==='left'?'right':v==='right'?'left':v):v]));
+   const d={};for(const v of VIEWS){const r=refs[v];if(!r?.high||!r.highRect){d[v]=Infinity;continue}const a=signature(r.high,r.highRect),b=SIGNATURES[id][map[v]];d[v]=a.reduce((s,p,i)=>s+Math.abs(p-b[i]),0)/a.length}
+   const score=VIEWS.reduce((s,v)=>s+d[v],0)/4;
+   distances[id+(swapped?':swapped':'')]=d;options.push({id,profile,swapped,map,d,score})
+  }
  }
- const score=id=>VIEWS.reduce((s,v)=>s+distances[id][v],0)/4;
- const ids=Object.keys(PROFILES).sort((a,b)=>score(a)-score(b));const best=ids[0];const verified=score(best)<=19&&VIEWS.every(v=>distances[best][v]<=26)&&score(ids[1])-score(best)>=8;
- return {profile:verified?PROFILES[best]:null,distances,method:'four-view reviewed image signature; not general semantic AI',verified};
+ options.sort((a,b)=>a.score-b.score);
+ const best=options[0],other=options.find(q=>q.id!==best.id),verified=best.score<=19&&VIEWS.every(v=>best.d[v]<=26)&&other.score-best.score>=8;
+ return {profile:verified?best.profile:null,viewMap:best.map,sourceViewSwap:!!best.profile.sideReversed!==best.swapped,distances,method:'four-view reviewed image signature with per-image orientation matching; not general semantic AI',verified};
+}
+export function reviewedCalibration(profile,refs,map){
+ return Object.fromEntries(VIEWS.map(v=>{const r=refs[v].highRect,[x,y,h]=profile.calibration[map?.[v]||v];return [v,{x:(r.x+x*r.w/256)/4,y:(r.y+y*r.h/256)/4,scale:h*r.h/256/4}]}));
 }
 function inside(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[u,v]=p[j];if((b>y)!==(v>y)&&x<(u-a)*(y-b)/(v-b)+a)c=!c}return c}
 function accessoryPixel(a,k,id){const r=a[k],g=a[k+1],b=a[k+2];return (id==='lucia'&&b>g+9&&b>r+3&&Math.max(r,g,b)<180)||(r>g+7&&g>b+8&&r-b>23&&g>45)}
-export function segmentReviewed(profile,refs,hi){
+export function segmentReviewed(profile,refs,hi,map=null){
  const result={};for(const v of VIEWS){
   const r=refs[v],f=hi[v],{width:w,height:h}=f,rect=r.highRect,labels=new Uint8Array(w*h),count=Object.fromEntries(KINDS.map(k=>[k,0])),a=r.high.data;
   // Native-resolution segmentation is constrained by reviewed visible regions,
   // but accessory color is independent of the old hair mask.
-  const regions=profile.regions[v],priority=['rearFree','side','antenna','fringe','braid','bun'];
+  const regions=profile.regions[map?.[v]||v],priority=['rearFree','side','antenna','fringe','braid','bun'];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,u=(x-rect.x)/rect.w*256,z=(y-rect.y)/rect.h*256;if(u<0||u>=256||z<0||z>=256)continue;
    let k=0;if(f.mask[i])for(const key of priority)if(regions[key]?.some(p=>inside(u,z,p)))k=K[key];
    if(regions.accessory?.some(p=>inside(u,z,p))&&accessoryPixel(a,i*4,profile.id))k=K.accessory;
@@ -95,12 +112,12 @@ export function segmentReviewed(profile,refs,hi){
   }result[v]={labels,width:w,height:h,count}
  }return result
 }
-export function reviewedGuides(profile,rect,cal,meta,parts=null,allCal=null){
+export function reviewedGuides(profile,rect,cal,meta,parts=null,allCal=null,sourceViewSwap=profile.sideReversed){
  const ids=['fringeLeft1','fringeLeft2','fringeLeft3','fringeRight1','fringeRight2','fringeRight3'];
  const depthAt=y=>{if(!parts||!allCal)return null;const values=[];
   for(const v of ['left','right']){const p=parts[v],c=allCal[v],yy=Math.round((c.y+y*c.scale)*4),xs=[];
    for(let j=Math.max(0,yy-3);j<Math.min(p.height,yy+4);j++)for(let x=0;x<p.width;x++)if(p.labels[j*p.width+x]===K.fringe)xs.push(x);
-   if(xs.length<6)continue;xs.sort((a,b)=>a-b);const sign=(v==='left'?1:-1)*(profile.id==='altea'?-1:1);
+   if(xs.length<6)continue;xs.sort((a,b)=>a-b);const sign=(v==='left'?1:-1)*(sourceViewSwap?-1:1);
    const z=sign*(xs[Math.floor(xs.length*.5)]/4-c.x)/c.scale;if(z>.04&&z<.85)values.push(z);
   }return values.length?values.reduce((a,b)=>a+b,0)/values.length:null};
  return Object.fromEntries(profile.frontGuides.map((line,i)=>[ids[i],{confidence:.85,reviewed:true,depthEstimated:true,points:line.map(([x,y])=>{const nx=((rect.x+x/256*rect.w)/4-cal.x)/cal.scale,ny=((rect.y+y/256*rect.h)/4-cal.y)/cal.scale;return [nx,ny,0,depthAt(ny)]})}]));

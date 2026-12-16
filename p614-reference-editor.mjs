@@ -1,4 +1,4 @@
-import {recognizeReviewed,segmentReviewed,reviewedGuides,measurements,sourceTopology,applyReviewed,reviewedConstraint,rectFor,sourceColors} from './p614-part-analysis.mjs';
+import {recognizeReviewed,segmentReviewed,reviewedGuides,measurements,sourceTopology,applyReviewed,reviewedConstraint,rectFor,sourceColors,reviewedCalibration} from './p614-part-analysis.mjs';
 import {compareParts} from './p614-part-score.mjs';
 import * as THREE from 'three';
 import {analyzeTopology,applyTopology,validTopology,topologyScore} from './p613-topology.mjs';
@@ -52,13 +52,14 @@ export function installReferenceEditor(api){
   measured=analysis;
   const match=recognizeReviewed(refs);
   if(!match.verified||match.profile.id!==character){partAnalysis=null;reviewed=null;$('partStatus').textContent='4方向の確認済みパーツ資料と一致しません。未認識の髪型で自動置換しません。';throw Error('原画パーツ未確認：既存モデルを維持。手動調整または確認済み登録アッシーを選択してください')}
-  reviewed=match.profile;partAnalysis=segmentReviewed(reviewed,refs,hi);
+  reviewed=match.profile;partAnalysis=segmentReviewed(reviewed,refs,hi,match.viewMap);
   $('partStatus').textContent=reviewed.label+'／付属品：'+reviewed.accessory+'（原画上で分類・生成は未対応）';
   const initial=initialFromViews(analysis,d.meta,state.settings,state.global,character);
+  initial.cal=reviewedCalibration(reviewed,refs,match.viewMap);
   const source=inferGuides(hi,initial.cal,d.meta);
-  initial.global.sourceGuides=reviewedGuides(reviewed,refs.front.highRect,initial.cal.front,d.meta,partAnalysis,initial.cal);
+  initial.global.sourceGuides=reviewedGuides(reviewed,refs.front.highRect,initial.cal.front,d.meta,partAnalysis,initial.cal,match.sourceViewSwap);
   initial.global.sourceGuideConfidence=null; // reviewed guides, not an automatic confidence
-  initial.global.sourceViewSwap=reviewed.id==='altea'; // actual registered left and right face directions are reversed
+  initial.global.sourceViewSwap=match.sourceViewSwap; // match each actual side image against the reviewed orientation
   initial.settings.fringe.fringeStyle=reviewed.fringe;
   const est=estimateForehead(refs.front.high||refs.front.image,hi.front.mask,initial.cal.front);initial.global.autoForeheadEstimate=est;
   if(est.confidence>=.55&&!state.global.foreheadMeasurement){try{const q=measureForehead(est.pairs,initial.cal.front);q.source='automatic-visible-edge-estimate';const fit=fitForehead(d,initial.global,q);if(!fit.requiresReview){Object.assign(initial.global,{forehead:fit.forehead,hairlineHeight:fit.hairlineHeight,foreheadMeasurement:q,foreheadFitError:fit.error});$('landmarkStatus').textContent='自動推定：額 '+(q.ratio*100).toFixed(1)+'%（要確認）'}}catch(e){}}
@@ -78,6 +79,11 @@ export function installReferenceEditor(api){
    const angle=w?Math.max(-25,Math.min(25,(Math.PI/2-Math.abs(.5*Math.atan2(vy,vx)))*180/Math.PI*side*.45)):0;
    return [id,{...LOCK_DEFAULTS[id],length,angle,curve:side*.08,tipCurve:.12+k*.08,taper:.97,shaggy:.30+k*.08}]
   }));
+  const frontCal=initial.cal.front,backCal=initial.cal.back;
+  const boxOf=(view,k)=>{const m=measurements(partAnalysis)[view][k];return m.bounds};
+  const rearBox=boxOf('back',reviewed.halfBun?'rearFree':'bun'),antennaBox=boxOf('front','antenna');
+  if(rearBox)initial.settings.rear.length=Math.max(.35,Math.min(2.5,(rearBox[3]/4-backCal.y)/backCal.scale));
+  if(antennaBox)initial.settings.antenna.length=Math.max(.2,Math.min(2.5,(antennaBox[3]/4-frontCal.y)/frontCal.scale));
   const required=reviewed.bilateral;
   const topology=sourceTopology(reviewed,initial.settings,state.global,partAnalysis,initial.cal,refs);
   applyReviewed(reviewed,initial.settings,initial.global,topology);const colors=sourceColors(partAnalysis,refs);for(const id of PARTS){const key=id==='rear'?(reviewed.halfBun?'rearFree':'bun'):id;const c=colors[key]||colors.fringe;if(c)initial.settings[id].color=initial.settings[id].tip=c}
@@ -123,7 +129,7 @@ export function installReferenceEditor(api){
   global.partReviewId=reviewed.id;const accepted=!oldValid||next.objective>=old.objective-.0001,chosen=accepted?best:clone(state.settings);
   for(const id of PARTS){chosen[id].color=initial.settings[id].color;chosen[id].tip=initial.settings[id].tip}
   api.apply(chosen,accepted?global:state.global,accepted?part:state.parting);const final=accepted?next:old;report(final);
-  const result={character,mean:final.result.mean,views:Object.fromEntries(VIEWS.map(v=>[v,final.result.views[v].iou])),trials:trial,baseline:old.result.mean,accepted,reviewOnly:true,requiredBilateralBraids:required,source:manual?'manual-four-views':(refs.front.sourceKind||'registered'),topologyReviewRequired:true,foreheadMeasurement:global.foreheadMeasurement||null,splineRevision:'P614',partReviewId:reviewed.id,partRecognition:{method:match.method,distances:match.distances,measurements:measurements(partAnalysis),sourceLabel:reviewed.label,sourceColors:colors,accessoryGeometry:false,reviewRequired:true},topologyAnalysis:topology,topologyGeometry:final.metrics.topology,sourceGuideConfidence:null,sourceStyle:reviewed.fringe,metrics:final.metrics,approximate:true,flowAgreement:final.flow,combinedScore:final.objective};
+  const result={character,mean:final.result.mean,views:Object.fromEntries(VIEWS.map(v=>[v,final.result.views[v].iou])),trials:trial,baseline:old.result.mean,accepted,reviewOnly:true,requiredBilateralBraids:required,source:manual?'manual-four-views':(refs.front.sourceKind||'registered'),topologyReviewRequired:true,foreheadMeasurement:global.foreheadMeasurement||null,splineRevision:'P614',partReviewId:reviewed.id,partRecognition:{method:match.method,distances:match.distances,measurements:measurements(partAnalysis),sourceLabel:reviewed.label,sourceViewSwap:match.sourceViewSwap,viewMap:match.viewMap,calibration:initial.cal,sourceColors:colors,accessoryGeometry:false,reviewRequired:true},topologyAnalysis:topology,topologyGeometry:final.metrics.topology,sourceGuideConfidence:null,sourceStyle:reviewed.fringe,metrics:final.metrics,approximate:true,flowAgreement:final.flow,combinedScore:final.objective};
   msg('結髪 '+topology.mode+' / 自動生成完了・輪郭 '+Math.round(result.mean*100)+'% / 毛流れ '+Math.round(result.flowAgreement*100)+'%（推定）');return result;
  }finally{running=false;$('refFit').disabled=false}
  }
