@@ -54,3 +54,16 @@ export function bindTowerLift(tower,{speed=1.5}={}){
  return {y,riding:Boolean(riding),moving:motion.moving};
  }};
 }
+
+export function bindTowerComplexLifts(root,options={}){
+ const bindings=root.children.filter(t=>t.userData.navigation?.lift).map(t=>({tower:t,lift:bindTowerLift(t,options)})).filter(b=>b.lift);
+ return {request(index,level){return bindings[index]?.lift.request(level)??false},tick(dt,worldFeet){
+ root.updateWorldMatrix(true,true);
+ return bindings.map(({tower,lift})=>{
+ const local=worldFeet?tower.worldToLocal(worldFeet.clone()):null;
+ const result=lift.tick(dt,local);
+ if(result.riding)tower.localToWorld(local),worldFeet.copy(local);
+ return result;
+ });
+ }};
+}
