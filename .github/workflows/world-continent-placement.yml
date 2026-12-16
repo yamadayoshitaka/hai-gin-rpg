@@ -22,6 +22,7 @@ jobs:
             tools/stage-batch/build_regional_candidates.py
             tools/stage-batch/lod_blender.py
             tools/stage-batch/validate_regional_layout.py
+            tools/stage-batch/register_regional_master.py
             tools/stage-batch/publish_continent_sites.py
       - uses: actions/checkout@v4
         with:
@@ -124,6 +125,12 @@ jobs:
               assert a['triangles']>0 and 0<a['unique_triangles']<=a['triangles'],a['id']
           (p/'registration-readiness.json').write_text(json.dumps({'geometry_candidates':34,'navigation_verified':False,'lod_verified':False,'publication_allowed':False},indent=2))
           PY
+      - name: Rehearse canonical registration without publishing
+        run: |
+          set -euo pipefail
+          python tools/stage-batch/register_regional_master.py pages-dist --layout regional-build/sites.json --generated regional-build/models --revision "$GITHUB_SHA"
+          cp pages-dist/stage-output/review-catalog.json regional-build/registration-candidate.json
+          cp pages-dist/world-preview/regional/manifest.json regional-build/manifest-candidate.json
       - uses: actions/upload-artifact@v4
         with:
           name: eryndor-all-regional-models
