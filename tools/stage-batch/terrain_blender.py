@@ -480,6 +480,30 @@ elif kind=="tile":
             mat=bpy.data.materials.new("beach_shell");mat.use_nodes=True
             mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.78,.68,.53,1)
             shells.data.materials.append(mat);shells["visual_only"]=True;shells["lod_detail"]=True
+    if pattern=="beach":
+        for material,count in (("bark",min(24,w*d)),("stone",min(48,w*d*2))):
+            vv=[];ff=[]
+            for j in range(count):
+                x=rng.uniform(.25,w-.25);y=rng.uniform(.25,d-.25)
+                X=x*u;Y=y*u;angle=rng.uniform(0,math.tau)
+                length=min(.32*u,rng.uniform(.18,.45)) if material=="bark" else min(.16*u,rng.uniform(.07,.18))
+                radius=length*(.18 if material=="bark" else .65)
+                n=len(vv)
+                for end in (-1,1):
+                    for k in range(8):
+                        a=k*math.tau/8
+                        px=X+end*length*math.cos(angle)-radius*math.cos(a)*math.sin(angle)
+                        py=Y+end*length*math.sin(angle)+radius*math.cos(a)*math.cos(angle)
+                        vv.append((px,py,height(px/u,py/u)+radius*(1+math.sin(a))))
+                ff.extend((n+k,n+(k+1)%8,n+8+(k+1)%8,n+8+k) for k in range(8))
+                ff.extend((tuple(n+k for k in reversed(range(8))),tuple(n+8+k for k in range(8))))
+            if ff:
+                obj=mesh("terrain_detail_beach_"+material,vv,ff)
+                mat=bpy.data.materials.new("beach_"+material);attach(mat,material);obj.data.materials.append(mat)
+                uv=obj.data.uv_layers.new(name="BeachDetailUV").data
+                for loop in obj.data.loops:
+                    v=obj.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x+v.z,v.y+v.z)
+                obj["visual_only"]=True;obj["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
