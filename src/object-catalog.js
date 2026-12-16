@@ -211,9 +211,10 @@ export function createObjectById(id,{cellSize=2.2}={}){
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
   if(definition.skybridge){
-   const stone=new THREE.MeshStandardMaterial({color:0x89857c,roughness:.92});
+   const surface=typeof document!=='undefined'?cottageSurface('stone'):null;
+   const stone=new THREE.MeshStandardMaterial({color:surface?0xffffff:0x89857c,roughness:.92,map:surface?.map??null,normalMap:surface?.normal??null,roughnessMap:surface?.roughness??null});
    const parts=[];
-   const add=(w,h,d,x,y,z)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,z);parts.push(g)};
+   const add=(w,h,d,x,y,z)=>{const g=new THREE.BoxGeometry(w,h,d);const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){const px=p.getX(i)+x,py=p.getY(i)+y,pz=p.getZ(i)+z;uv.setXY(i,Math.abs(n.getX(i))>.5?pz/2:px/2,Math.abs(n.getY(i))>.5?pz/2:py/2);}g.translate(x,y,z);parts.push(g)};
    add(4,.45,12,0,-.225,0);
    for(const side of [-1,1]){
     add(.35,.35,12,side*1.825,.175,0);
