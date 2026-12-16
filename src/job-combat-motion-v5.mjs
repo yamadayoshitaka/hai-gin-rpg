@@ -117,19 +117,30 @@ export const JOB_COMBAT=Object.freeze({regent:Object.keys(REGENT_COMBAT).filter(
 // Shape-preserving time-aware Hermite interpolation: continuous velocity at
 // intermediate poses, zero velocity at endpoints and intentional holds.
 // Keeps authored extrema and timing; avoids stop/start at every combat key.
-function motionChannel(keys,i,f,get){
- const a=keys[i],b=keys[i+1],h=b.t-a.t,x=get(a),y=get(b),d=(y-x)/h;
- if(!d)return x;
- const tangent=(j)=>{
-  if(j===0||j===keys.length-1)return 0;
-  const l=keys[j-1],m=keys[j],r=keys[j+1],hl=m.t-l.t,hr=r.t-m.t;
-  const dl=(get(m)-get(l))/hl,dr=(get(r)-get(m))/hr;
-  if(dl*dr<=0)return 0;
-  const w1=2*hr+hl,w2=hr+2*hl;
-  return (w1+w2)/(w1/dl+w2/dr);
- };
+const channelCache=new WeakMap();
+function compiledChannels(keys){
+ let cached=channelCache.get(keys);if(cached)return cached;
+ cached={};
+ for(const [name,count] of [['hip',1],['chest',1],['drop',1],['lean',1],['grip',1],['shift',2],['hand',3],['off',3],['blade',3]]){
+  cached[name]=Array.from({length:count},(_,n)=>{
+   const values=keys.map(q=>Array.isArray(q[name])?q[name][n]:q[name]);
+   const slopes=values.map((v,j)=>{
+    if(j===0||j===values.length-1)return 0;
+    const hl=keys[j].t-keys[j-1].t,hr=keys[j+1].t-keys[j].t;
+    const dl=(v-values[j-1])/hl,dr=(values[j+1]-v)/hr;
+    if(dl*dr<=0)return 0;
+    const w1=2*hr+hl,w2=hr+2*hl;
+    return (w1+w2)/(w1/dl+w2/dr);
+   });
+   return values.slice(0,-1).map((x,i)=>{const y=values[i+1],h=keys[i+1].t-keys[i].t;return [x,y,h*slopes[i],h*slopes[i+1]]});
+  });
+ }
+ channelCache.set(keys,cached);return cached;
+}
+function motionChannel(channel,i,f){
+ const [x,y,m0,m1]=channel[i];if(x===y)return x;
  const f2=f*f,f3=f2*f;
- return clamp((2*f3-3*f2+1)*x+(f3-2*f2+f)*h*tangent(i)+(-2*f3+3*f2)*y+(f3-f2)*h*tangent(i+1),Math.min(x,y),Math.max(x,y));
+ return clamp((2*f3-3*f2+1)*x+(f3-2*f2+f)*m0+(-2*f3+3*f2)*y+(f3-f2)*m1,Math.min(x,y),Math.max(x,y));
 }
 // Interpolate weapon orientation on the unit sphere rather than shrinking
 // the blade direction during wide swings. Preserve authored endpoints.
@@ -142,4 +153,4 @@ function bladeDirection(a,b,t){
  axis=norm(axis);const angle=Math.acos(dot)*t;
  return norm(x.map((v,i)=>v*Math.cos(angle)+axis[i]*Math.sin(angle)));
 }
-export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman'}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys[0],b=c.keys.at(-1),segment=0;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(c.keys,segment,f,q=>q[k]);for(const k of ['shift','hand','off','blade'])p[k]=a[k].map((x,i)=>motionChannel(c.keys,segment,f,q=>q[k][i]));if(c.sword)p.blade=bladeDirection(a.blade,b.blade,s);const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
+export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',job='swordsman'}={}){const c=(job==='regent'?REGENT_COMBAT[id]:null)||COMBAT[id];if(!c)return null;const u=clamp(time*ageTempo*(build==='fat'?.88:1)/c.duration,0,1);let a=c.keys[0],b=c.keys.at(-1),segment=0;for(let i=1;i<c.keys.length;i++)if(u<=c.keys[i].t){a=c.keys[i-1];b=c.keys[i];segment=i-1;break}const f=clamp((u-a.t)/(b.t-a.t),0,1),s=f*f*(3-2*f),p={u,kind:c.kind,sword:!!c.sword,chant:c.chant||''};const channels=compiledChannels(c.keys);for(const k of ['hip','chest','drop','lean','grip'])p[k]=motionChannel(channels[k][0],segment,f);for(const k of ['shift','hand','off','blade']){if(k==='blade'&&c.sword)continue;p[k]=channels[k].map(ch=>motionChannel(ch,segment,f));}if(c.sword)p.blade=bladeDirection(a.blade,b.blade,s);const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
