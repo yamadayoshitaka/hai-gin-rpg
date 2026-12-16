@@ -93,14 +93,14 @@ def candidate(src,dst,allow_new_maps=True):
         if key not in cache:
             rng=np.random.default_rng(1301+sum(map(ord,family)));n=256;y,x=np.mgrid[:n,:n]/n
             h=rng.normal(0,.008,(n,n))
-            if family=="metal":h+=.02*np.sin(x*math.tau*37+y*.3)
-            elif family=="wood":h+=.05*np.sin(x*math.tau*12+.8*np.sin(y*math.tau*3))
+            if family=="metal":h+=.02*np.sin(x*math.tau*37+y*.3)+.006*np.sin(y*math.tau*61+x*2)
+            elif family=="wood":h+=.035*np.sin(x*math.tau*12+.8*np.sin(y*math.tau*3))+.012*np.sin(x*math.tau*43+1.2*np.sin(y*math.tau*2))
             elif family=="fabric":h+=.025*np.sin(x*math.tau*48)*np.sin(y*math.tau*48)
             elif family=="leather":h+=.012*np.sin(x*math.tau*31)*np.sin(y*math.tau*29)
             elif family=="foliage":h+=.014*np.sin((x+abs(y-.5))*math.tau*18)
             elif family=="ceramic":h+=.004*np.sin(x*math.tau*9+y*math.tau*7)
             elif family=="soil":h+=.025*rng.normal(0,1,(n,n))
-            else:h+=.018*np.sin(x*math.tau*19+y*math.tau*13)
+            else:h+=.012*np.sin(x*math.tau*19+y*math.tau*13)+.009*np.sin(x*math.tau*7-y*math.tau*11)
             if base:
                 try:
                     im=images[textures[base["index"]]["source"]];a=np.asarray(Image.open(io.BytesIO(data[im["bufferView"]])).convert("L").resize((n,n),Image.Resampling.LANCZOS),dtype=np.float32)/255
