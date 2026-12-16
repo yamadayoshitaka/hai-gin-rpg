@@ -114,3 +114,16 @@ export function renderTwinTower(THREE,{plan=createTowerPlan(),...options}={}){
  root.add(main,other);root.userData.towerComplex={distance,bridgeFloors:levels};
  return root;
 }
+
+export function renderTwinTower(THREE,{floors=5,radius=9,rise=4.8,...options}={}){
+ const root=new THREE.Group();root.name='twin_tower_complex';
+ const bridgeFloors=[2,4].filter(n=>n<=floors);
+ const main=renderTower(THREE,{...options,plan:createTowerPlan({floors,radius,rise,bridgeFloors,bridgeAngle:0})});
+ const secondaryPlan=createTowerPlan({floors,radius,rise,bridgeFloors,bridgeAngle:Math.PI});
+ for(const l of secondaryPlan.levels)l.bridge=null;
+ const secondary=renderTower(THREE,{...options,plan:secondaryPlan});
+ secondary.position.x=radius*2+12;
+ root.add(main,secondary);
+ root.userData.enemySpawns=[main,secondary].flatMap((t,i)=>t.userData.enemySpawns.map(p=>({...p,id:i+'_'+p.id,x:p.x+t.position.x})));
+ return root;
+}
