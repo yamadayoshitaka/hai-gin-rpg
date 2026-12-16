@@ -66,6 +66,17 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  place(b.catalogId,r*Math.cos(a),b.y,r*Math.sin(a),Math.PI/2-a);
  }
  }
+ const brass=new THREE.MeshStandardMaterial({color:0x9b7540,metalness:.65,roughness:.5});
+ const glow=new THREE.MeshStandardMaterial({color:0xffb45c,emissive:0xff8a32,emissiveIntensity:1.2});
+ for(const l of plan.levels){
+ const decor=new THREE.Group();decor.name='tower_decor_'+l.level;root.add(decor);
+ for(const a of [.75,2.35,3.9,5.5]){
+ const r=plan.radius-.85,x=r*Math.cos(a),z=r*Math.sin(a);
+ const bracket=new THREE.Mesh(new THREE.BoxGeometry(.18,.65,.18),iron);bracket.position.set(x,l.y+2.2,z);decor.add(bracket);
+ const lantern=new THREE.Mesh(new THREE.CylinderGeometry(.19,.14,.32,8),brass);lantern.position.set(x,l.y+2.65,z);decor.add(lantern);
+ const flame=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),glow);flame.position.set(x,l.y+2.9,z);decor.add(flame);
+ }
+ }
  root.userData.towerPlan=plan;return root;
 }
 
