@@ -138,6 +138,7 @@ elif kind=="tile":
             if pattern=="garden":return "gravel" if x==w//2 else "leaf"
             if pattern=="courtyard":return "gravel" if x==w//2 or y==d//2 else "leaf"
             return "mud" if pattern=="mud" else "soil"
+        if pattern=="beach":return "sand"
         if pattern=="cliff":return "cliff"
         if pattern in ("river","riverbank") and x==w//2:return "sand"
         return "leaf"
@@ -463,6 +464,22 @@ elif kind=="tile":
             mat=bpy.data.materials.new(name);mat.use_nodes=True
             mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=color
             o.data.materials.append(mat);o["visual_only"]=True;o["lod_detail"]=True
+    if pattern=="beach":
+        sv=[];sf=[]
+        for j in range(min(160,w*d*4)):
+            x=rng.uniform(.1,w-.1);y=rng.uniform(.1,d-.1)
+            X=x*u;Y=y*u;z=height(x,y)+.005
+            radius=rng.uniform(.025,.065);n=len(sv)
+            sv.append((X,Y,z+radius*.4))
+            for k in range(8):
+                a=k*math.tau/8
+                sv.append((X+radius*math.cos(a),Y+radius*.7*math.sin(a),z))
+            sf.extend((n,n+1+k,n+1+(k+1)%8) for k in range(8))
+        if sf:
+            shells=mesh("terrain_detail_beach_shells",sv,sf)
+            mat=bpy.data.materials.new("beach_shell");mat.use_nodes=True
+            mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.78,.68,.53,1)
+            shells.data.materials.append(mat);shells["visual_only"]=True;shells["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
