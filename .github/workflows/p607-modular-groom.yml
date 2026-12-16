@@ -92,6 +92,12 @@ jobs:
               assert len(d.get('images',[]))>=3
               print(c,'GLB parts, morph targets, animation channels and images verified')
           PY
+      - name: Package standalone viewer
+        run: |
+          mkdir -p output/vendor
+          cp tools/modular-groom/p607-viewer.html output/index.html
+          cp node_modules/three/build/three.module.js node_modules/three/build/three.core.js output/vendor/
+          cp -r node_modules/three/examples/jsm output/vendor/addons
       - uses: actions/upload-artifact@v4
         if: always()
         with:
