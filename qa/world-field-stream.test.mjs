@@ -69,3 +69,31 @@ test('field collision sweep slides along straight and rotated walls at 10, 30 an
   assert.ok(feet.distanceTo(before)<1e-6);
  }
 });
+
+test('unlocked chase keeps forward travel centered during turns and wall compression',()=>{
+ const html=readFileSync('silver-reign-field.html','utf8');
+ const start=html.indexOf('function lookWalk()');
+ const fn=html.slice(start,html.indexOf('$("cameraMode").onclick',start));
+ const make=new Function('T',`
+ let lookYaw=0,lookPitch=0,castleLock=null,castleCamReady=false,castleCamLast=0,castleCamAngle=.6,castleCamScanAt=0;
+ let castleCameraFrameAt=-Infinity,clearance=1,combat=false;
+ const feet=new T.Vector3(),camera=new T.PerspectiveCamera(60,1,.02,500),castleCamPosition=feet.clone(),castleCamFocus=feet.clone();
+ const validCastleLock=()=>false,tickWalkActor=()=>{},coverNormal=null,takedown=false,sneaking=false,thirdPerson=true,castleCombatActive=()=>combat;
+ const castleSafeCamera=(eye,end)=>eye.clone().lerp(end,clearance);
+ ${fn}
+ return (yaw,pitch,gap,battle)=>{
+  lookYaw=yaw;lookPitch=pitch;combat=battle;clearance=gap;castleCameraFrameAt=-Infinity;
+  castleCamLast=performance.now()-17;
+  const forward=new T.Vector3(Math.sin(yaw),0,-Math.cos(yaw));
+  feet.addScaledVector(forward,.17);
+  lookWalk();camera.updateMatrixWorld(true);
+  return {gap:camera.position.distanceTo(feet.clone().setY(1.65)),axis:camera.getWorldDirection(new T.Vector3()).setY(0).normalize().dot(forward),center:feet.clone().addScaledVector(forward,4).project(camera).x};
+ };
+ `);
+ const sample=make(T);
+ for(const combat of [false,true])for(const gap of [1,.22,.05,1])for(let i=0;i<24;i++){
+  const r=sample(i*Math.PI/12,Math.sin(i)*.95,gap,combat);
+  assert.ok(r.axis>.999999);assert.ok(Math.abs(r.center)<1e-8);
+  assert.ok(r.gap<=Math.hypot(3.2,combat?1.35:.8)*gap+1e-7);
+ }
+});

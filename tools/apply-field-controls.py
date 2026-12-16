@@ -16,4 +16,11 @@ for a,b in [["slopeTravel,walkableNormal,movementBudget}","slopeTravel,walkableN
     if b in html:continue
     if html.count(a)!=1:raise ValueError('Unexpected field source: '+a)
     html=html.replace(a,b)
+# Preserve any unrelated camera and combat changes in the live snapshot.
+marker="// Free chase uses the same horizontal axis"
+end="const distance=castleLock?T.MathUtils.clamp(2.8+castleLock.p.distanceTo(feet)*.18,3.2,4.8):3.2;"
+if marker not in html:
+    if html.count(end)!=1:raise ValueError("Unknown chase camera version")
+    first=source.index(marker)
+    html=html.replace(end,"\n"+source[first:source.index(end,first)]+end)
 p.write_text(html)

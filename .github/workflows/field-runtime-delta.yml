@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Publish field stick and wall travel improvements v1'
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Align free chase camera with forward stick on main'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
