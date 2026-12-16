@@ -275,6 +275,28 @@ elif kind=="tile":
             hedge["visual_only"]=True;hedge["lod_detail"]=True
     if pattern in ("garden","courtyard") and w>=4 and d>=4:
         # Merge flower petals by colour; keep beds away from paths and hedges.
+        # Low stone edging follows the terrain; keep the bed interior at ground level.
+        bv=[];bf=[]
+        for bx in (1.15,w-1.15):
+            for by in (1.15,d-1.15):
+                if fine_surface(bx,by)=="gravel":continue
+                for k in range(16):
+                    a=k*math.tau/16;b=(k+1)*math.tau/16
+                    n=len(bv)
+                    for radius,angle in ((.34,a),(.43,a),(.43,b),(.34,b)):
+                        x=bx+radius*math.cos(angle);y=by+radius*math.sin(angle)
+                        bv.append((x*u,y*u,height(x,y)))
+                    bv.extend((x,y,z+.10) for x,y,z in bv[n:n+4])
+                    bf.extend(tuple(n+i for i in f) for f in ((4,5,6,7),(1,2,6,5),(3,0,4,7)))
+        if bf:
+            bed=mesh("terrain_detail_flower_edging",bv,bf)
+            mat=bpy.data.materials.new("flower_edging_stone");attach(mat,"stone");bed.data.materials.append(mat)
+            uv=bed.data.uv_layers.new(name="EdgingUV").data
+            for p in bed.data.polygons:
+                for li in p.loop_indices:
+                    v=bed.data.vertices[bed.data.loops[li].vertex_index].co
+                    uv[li].uv=(v.x+v.y*.5,v.y+v.z)
+            bed["visual_only"]=True;bed["lod_detail"]=True
         flowers={}
         stems=[];stem_faces=[]
         for bx in (1.15,w-1.15):
