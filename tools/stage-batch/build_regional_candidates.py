@@ -165,6 +165,12 @@ def build_town(s):
             x=sign*(8.5+n*1.6)
             y=sign*(d/2-4.5)
             instance_template(templates[asset],{"assetId":asset,"x":x,"z":y,"yaw":sign*math.pi/2})
+    # Distinct civic streetscape; reuse textured masonry without blocking the main road.
+    for sign in (-1,1):
+        for yy in (-d*.44,d*.44):
+            royal_part("base","street_marker_base",sign*7.5,yy,.15,.85,.85,.3)
+            royal_part("column","street_marker_column",sign*7.5,yy,.85,.45,.45,1.4)
+            royal_part("capital","street_marker_cap",sign*7.5,yy,1.65,.65,.65,.2)
     # Roadside planting and stone edging use existing materials and avoid plot entrances.
     for sign in (-1,1):
         for yy in (-d*.38,d*.38):
@@ -249,6 +255,15 @@ def build_dungeon(s):
         box("floor_stair_return_"+str(i),-2,cy+n*tread/2,max(za,zb)-.18,3.8,n*tread+.8,.36,floor_material)
     top=max(((-f["level"] if descending else f["level"])*height for f in floors))+height
     box("roof_slab",w/2,d/2,top-.2,w,d,.4,floor_material)
+    # Decorative fixtures remain outside the central doorway and stair axes.
+    for f in floors:
+        zz=(-f["level"] if descending else f["level"])*height
+        for r in f["rooms"]:
+            x,y,rw,rd=r["rect"]
+            if rw<12 or rd<12:continue
+            for xx in (x+2,x+rw-2):
+                box("wall_lamp_bracket",xx,y+.28,zz+2.65,.18,.42,.18,wood)
+                box("wall_lamp_body",xx,y+.48,zz+2.82,.24,.24,.32,wood)
     # Frame the surface entrance without narrowing the existing 2.5m doorway.
     if descending:
         cy=floors[0]["rooms"][0]["rect"][1]+floors[0]["rooms"][0]["rect"][3]/2
