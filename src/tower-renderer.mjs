@@ -113,31 +113,9 @@ export function renderTwinTower(THREE,{plan=createTowerPlan(),...options}={}){
  const other=renderTower(THREE,{...options,plan:secondary});
  const distance=plan.radius+secondary.radius+a.length;
  other.position.set(distance*Math.cos(a.angle),0,distance*Math.sin(a.angle));
- root.add(main,other);root.userData.towerComplex={distance,bridgeFloors:levels};
- return root;
-}
-
-export function renderTwinTower(THREE,{floors=5,radius=9,rise=4.8,...options}={}){
- const root=new THREE.Group();root.name='twin_tower_complex';
- const bridgeFloors=[2,4].filter(n=>n<=floors);
- const main=renderTower(THREE,{...options,plan:createTowerPlan({floors,radius,rise,bridgeFloors,bridgeAngle:0})});
- const secondaryPlan=createTowerPlan({floors,radius,rise,bridgeFloors,bridgeAngle:Math.PI});
- for(const l of secondaryPlan.levels)l.bridge=null;
- const secondary=renderTower(THREE,{...options,plan:secondaryPlan});
- secondary.position.x=radius*2+12;
- root.add(main,secondary);
- root.userData.enemySpawns=[main,secondary].flatMap((t,i)=>t.userData.enemySpawns.map(p=>({...p,id:i+'_'+p.id,x:p.x+t.position.x})));
- return root;
-}
-
-export function renderTwinTower(THREE,options={}){
- const root=new THREE.Group();root.name='twin_tower';
- const mainPlan=createTowerPlan({bridgeAngle:0});
- const sidePlan=createTowerPlan({bridgeAngle:Math.PI,radius:8});
- const main=renderTower(THREE,{...options,plan:mainPlan});
- const side=renderTower(THREE,{...options,plan:sidePlan,includeBridges:false});
- side.position.x=mainPlan.radius+12+sidePlan.radius;
- root.add(main,side);
- root.userData.enemySpawns=[...(main.userData.enemySpawns??[]),...(side.userData.enemySpawns??[]).map(p=>({...p,id:'side_'+p.id,x:p.x+side.position.x}))];
+ root.add(main,other);
+ root.userData.towerComplex={distance,bridgeFloors:levels};
+ root.userData.enemySpawns=[main,other].flatMap((t,i)=>(t.userData.enemySpawns??[]).map(p=>({...p,id:i+'_'+p.id,x:p.x+t.position.x,z:p.z+t.position.z})));
+ root.userData.navigationTowers=[main,other].map(t=>({x:t.position.x,z:t.position.z,navigation:t.userData.navigation}));
  return root;
 }
