@@ -36,6 +36,7 @@ def furnish(family,floor,unit,g,cube):
                 piece("fabric_room_rug",(x+w*.5,cy,.045),(rw,rd,.025))
                 for side in (-1,1):
                     piece("fabric_rug_border",(x+w*.5+side*(rw/2-.045),cy,.060),(.06,rd,.008),True)
+                for side in (-1,1):piece("fabric_rug_end_border",(x+w*.5,cy+side*(rd/2-.045),.060),(rw,.06,.008),True)
                 continue
             if bay<.85 or w<2.5:continue
             sy=min(1.1,bay*.8)
@@ -53,6 +54,7 @@ def furnish(family,floor,unit,g,cube):
                 for dx in (-.36,.36):
                     for dy in (-sy*.35,sy*.35):piece("wood_"+item+"_leg",(cx+dx,cy+dy,(h-.06)/2),(.09,.09,h-.06))
                 for dx in (-.40,.40):piece("wood_"+item+"_apron",(cx+dx,cy,h-.12),(.07,sy*.80,.14))
+                for dy in (-sy*.38,sy*.38):piece("wood_"+item+"_apron",(cx,cy+dy,h-.12),(.78,.065,.14))
                 if item=="counter":
                     piece("wood_counter_front",(cx-.43,cy,.52),(.085,sy*.93,.85))
                     for dy in (-sy*.28,sy*.28):piece("wood_counter_panel",(cx-.49,cy+dy,.54),(.035,sy*.34,.54),True)
@@ -82,5 +84,6 @@ def furnish(family,floor,unit,g,cube):
                 piece("wood_chest_lid",(cx,cy,.78),(.88,sy+.025,.09))
                 for dy in (-sy*.34,sy*.34):piece("metal_chest_strap",(cx-.44,cy+dy,.42),(.035,.07,.73),True)
                 piece("metal_chest_lock",(cx-.46,cy,.65),(.05,.13,.16),True)
+                for dy in (-sy*.30,sy*.30):piece("metal_chest_hinge",(cx+.43,cy+dy,.72),(.045,.10,.13),True)
         audit.append({"room":room["id"],"role":role,"floor":material,"items":items})
     return audit
