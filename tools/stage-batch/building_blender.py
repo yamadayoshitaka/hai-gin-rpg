@@ -240,7 +240,16 @@ for x in (W*.18,W*.82):
     lantern(x,-2.2,2.5,g,True)
     cube("wood_outdoor_bench",(x,-3.5,.48),(1.6,.45,.12),g)
     for dx in (-.6,.6):cube("stone_bench_leg",(x+dx,-3.5,.22),(.2,.35,.44),g)
-    cube("stone_planter",(x,-4.5,.3),(1.2,.65,.6),g)
+    cube("stone_planter_base",(x,-4.5,.09),(1.2,.65,.18),g)
+    for dx in (-.54,.54):cube("stone_planter_wall",(x+dx,-4.5,.34),(.12,.65,.5),g)
+    for dy in (-.265,.265):cube("stone_planter_wall",(x,-4.5+dy,.34),(1.08,.12,.5),g)
+    cube("soil_planter",(x,-4.5,.43),(.96,.41,.12),g)
+    for j in range(5):
+        cube("leaf_planter_stem",(x+(j-2)*.18,-4.5,.59),(.035,.035,.22),g)
+        cube("leaf_planter_cluster",(x+(j-2)*.18,-4.5,.69),(.14,.18,.12),g)
+    cube("stone_bench_seat_trim",(x,-3.5,.54),(1.65,.48,.05),g)
+    cube("wood_bench_back",(x,-3.29,.81),(1.6,.09,.28),g)
+    for dx in (-.6,.6):cube("wood_bench_back_support",(x+dx,-3.29,.65),(.08,.08,.48),g)
 add_parts(spec,groups,cube)
 from placement_audit import resolve
 collision_audit=resolve()
