@@ -166,8 +166,12 @@ if __name__=="__main__":
                         current=next_path
                     if not passes:row={"status":"deferred_budget"}
                     elif current!=p:
-                        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(current,target)
-                        row={"status":"candidate","before":p.stat().st_size,"after":target.stat().st_size,"passes":passes,"converged":passes[-1]["status"]=="unchanged","original_geometry_unchanged":True,"artistic_approved":False}
+                        if x.runtime_policy and not allow_new_maps and current.stat().st_size>p.stat().st_size:
+                            row={"status":"unchanged","reason":"shared/medium/far asset size regression rejected","passes":passes}
+                            current=p
+                        else:
+                            target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(current,target)
+                        if current!=p:row={"status":"candidate","before":p.stat().st_size,"after":target.stat().st_size,"passes":passes,"converged":passes[-1]["status"]=="unchanged","original_geometry_unchanged":True,"artistic_approved":False}
                     else:row={**passes[-1],"passes":passes,"converged":True}
             except Exception as e:row={"status":"blocked","error":str(e)}
         def digest(path):
