@@ -47,6 +47,12 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  }
  if(createObject){
  const place=(id,x,y,z,angle=0)=>{const m=createObject(id,{cellSize:1});m.position.set(x,y,z);m.rotation.y=angle;root.add(m);return m};
+ for(const l of plan.levels)if(l.level>1){
+ const rail=place('tower_opening_rail_001',0,l.y,0);
+ rail.name='tower_floor_rail_'+l.level;
+ // Two access directions are required by the stair flight.
+ const angles=l.landing?.angles??[0];rail.rotation.y=-angles[0];
+ }
  if(plan.lift){
  const l=plan.lift;
  const platform=place(l.platformId,l.x,0,l.z);
