@@ -1,9 +1,6 @@
 name: P621 Character Assembly Studio
 run-name: P621 ${{ inputs.character || 'lucia' }} · character assembly
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/p621-character-studio.yml']
   workflow_dispatch:
     inputs:
       character:
@@ -183,13 +180,14 @@ jobs:
             gh run download 49800474843 -R "$GITHUB_REPOSITORY" -n github-pages-p620-1 -D /tmp/p620-pages
             mkdir /tmp/p620-base
             tar -xf /tmp/p620-pages/artifact.tar -C /tmp/p620-base
+            mkdir -p pages-dist/hair-studio
             cp -an /tmp/p620-base/hair-studio/. pages-dist/hair-studio/
           fi
           for f in index.html body-action-studio.html hair-studio/studio/index.html hair-studio/parts/altea/altea-skinhead.glb hair-studio/parts/altea-p619/altea-hair.glb; do test -s "pages-dist/$f"; done
       - name: Publish isolated candidate and verify all existing model and action files unchanged
         run: |
           set -euo pipefail
-          find pages-dist -type f \( -name '*.glb' -o -name '*.gltf' -o -name '*action*' \) -print0 | sort -z | xargs -0 -r sha256sum > /tmp/p621-existing.sha
+          find pages-dist -type f ! -path 'pages-dist/character-studio/p621/action-candidates.json' \( -name '*.glb' -o -name '*.gltf' -o -name '*action*' \) -print0 | sort -z | xargs -0 -r sha256sum > /tmp/p621-existing.sha
           python character-studio-p621/publish.py pages-dist /tmp/p621 "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           sha256sum -c --quiet /tmp/p621-existing.sha
           test -s pages-dist/character-studio/p621/index.html
