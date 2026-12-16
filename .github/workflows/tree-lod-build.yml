@@ -57,7 +57,7 @@ jobs:
               subprocess.run(['blender','-b','--python-exit-code','1','-P','tools/stage-batch/tree-impostor.py','--',str(source),str(pathlib.Path('tree-output')/species)],check=True)
               for level,ratio in [(1,.2),(2,.05)]:
                   out=pathlib.Path('tree-output')/f'tree-{species}-lod-{level}.glb'
-                  subprocess.run([cli,'simplify',str(source),str(out),'--ratio',str(ratio),'--error','0.01'],check=True)
+                  subprocess.run([cli,'simplify',str(source),str(out),'--ratio',str(ratio),'--error','0.08'],check=True)
                   report[species]['lod_variants'][f'lod-{level}']={'url':out.name,'source_id':e.get('id'),'bytes':out.stat().st_size}
           pathlib.Path('tree-output/manifest.json').write_text(json.dumps(report,indent=2))
           assert any(v.get('lod_variants') for v in report.values()), 'No registered tree sources found'
@@ -108,6 +108,17 @@ jobs:
               if all(variants.get('lod-'+str(i),{}).get('audit',{}).get('pass') is True for i in (1,2)):
                   approved[species]={'source_id':v['source_id'],'lod_variants':variants}
           (p/'runtime-manifest.json').write_text(json.dumps(approved,indent=2))
+          impostors={}
+          for species,v in report.items():
+              folder=p/species
+              meta=folder/'impostor.json'
+              if not meta.exists(): continue
+              m=json.loads(meta.read_text())
+              if len(m.get('frames',[]))!=8: continue
+              if not all((folder/f['file']).is_file() and (folder/f['file']).stat().st_size>0 for f in m['frames']): continue
+              impostors[species]={'source_id':v['source_id'],'metadata':species+'/impostor.json','frames':[species+'/'+f['file'] for f in m['frames']]}
+          (p/'impostor-manifest.json').write_text(json.dumps(impostors,indent=2))
+          print('Impostor candidates:',list(impostors))
           print('Approved species:',list(approved))
           PY
       - uses: actions/upload-artifact@v4
