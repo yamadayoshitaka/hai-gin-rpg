@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d5d871efdb43ff40e30329167e3bb61ad3a10fb1
+          ref: d5ddde07e8e8b34be5d4e3d4c895509e9601c752
           sparse-checkout: |
             p609-base.mjs
             p614-groom.mjs
