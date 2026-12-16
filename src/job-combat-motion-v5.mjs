@@ -18,7 +18,15 @@ function attackPhases(label,prep,hit,{sword,hold,kind}){
  return [{t:0,...start},{t:.10,...wind},{t:.23,...prep},{t:.39,...drive},{t:.54,...hit},{t:.64,...follow},{t:.76,...end},{t:1,...end}];
 }
 const A=(label,prep,hit,{duration=1.45,kind='attack',sword=false,chant='',reading='',hold=false}={})=>({label,kind,duration,sword,chant,reading,keys:attackPhases(label,prep,hit,{sword,hold,kind})});
-const D=(label,prep,hit,opts={})=>A(label,prep,hit,{...opts,kind:'defense',hold:true,duration:1.7});
+const D=(label,prep,hit,opts={})=>{
+ const c=A(label,prep,hit,{...opts,kind:'defense',hold:true,duration:1.7});
+ const start=c.keys[0],end=c.keys.at(-1);
+ const blend=(a,b,t)=>Object.fromEntries(Object.keys(prep).map(k=>[k,Array.isArray(a[k])?a[k].map((v,i)=>mix(v,b[k][i],t)):mix(a[k],b[k],t)]));
+ const brace=blend(start,prep,.65),absorb=blend(prep,hit,.75);
+ absorb.drop=Math.max(prep.drop,hit.drop)+.008;
+ c.keys=[start,{t:.12,...brace},{t:.23,...prep},{t:.40,...absorb},{t:.54,...hit},{t:.76,...hit},{t:.90,...blend(hit,end,.65)},end];
+ return c;
+};
 // Casting anticipation, sustained gathering, release and controlled recovery.
 // Preserve the authored release and hold times.
 function castPhases(prep,hit,kind){
