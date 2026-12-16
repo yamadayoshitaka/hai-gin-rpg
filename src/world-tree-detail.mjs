@@ -1,3 +1,4 @@
+import {loadApprovedTreeLODs} from './tree-lod-policy.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -12,11 +13,14 @@ export function chooseTreeEntry(rows,type){
 export function createDetailedTrees(scene){
  const models=new Map(),meshes=[],ids=new Set();let signature='',loadPromise=null,registered=0;
  const loader=new GLTFLoader(),dummy=new T.Object3D(),tint=new T.Color();
+ let approvedLODs=new Map();
  async function load(){
  if(loadPromise)return loadPromise;
  loadPromise=(async()=>{const rows=[];
  for(const path of paths)try{const url=new URL(path,location.href),res=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!res.ok)continue;const c=await res.json();for(const e of c.models??c.assets??[])if(e.shared_mapchip&&(e.url||e.glb))rows.push({...e,base:url.href});}catch(e){console.warn('Tree catalog',e);}
  registered=variants.filter(t=>chooseTreeEntry(rows,t)).length;
+ approvedLODs=await loadApprovedTreeLODs();
+ for(const [type,v] of approvedLODs)if(chooseTreeEntry(rows,type)?.id!==v.sourceId)approvedLODs.delete(type);
  for(const type of variants){
  const entry=chooseTreeEntry(rows,type);if(!entry)continue;
  try{const root=(await loader.loadAsync(new URL(entry.url||entry.glb,entry.base).href)).scene;root.updateMatrixWorld(true);root.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material||[]))for(const k of ['map','normalMap','roughnessMap','aoMap'])if(m[k]){m[k].anisotropy=Math.max(m[k].anisotropy||1,4);m[k].needsUpdate=true;}});
@@ -43,5 +47,5 @@ export function createDetailedTrees(scene){
  for(const [type,{parts}] of models){const trees=selected.filter(t=>t.type===type);if(!trees.length)continue;const cells=new Map();for(const t of trees){const key=Math.floor(t.x/24)+','+Math.floor(t.z/24);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(t);}for(const cell of cells.values())for(const p of parts){const m=new T.InstancedMesh(p.geometry,p.material,cell.length);cell.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);dummy.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[type]??5)*t.scale);dummy.rotation.set(0,t.yaw,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});m.userData.seasonLeaf=p.key==='leaf'&&!['pine','cedar'].includes(type);m.visible=!(activeSeason==='winter'&&m.userData.seasonLeaf);m.computeBoundingSphere();scene.add(m);meshes.push(m);}}
  return true;}
  let activeSeason='spring';function season(name,snow){activeSeason=name;for(const {parts} of models.values())for(const p of parts)if(p.key==='leaf'&&p.base){p.material.color.copy(p.base).multiply(tint.setHex(({spring:0xddeebc,summer:0xffffff,autumn:0xdb943c,winter:0xbac7c8})[name]??0xffffff)).lerp(tint.setHex(0xffffff),snow*.25);}for(const m of meshes)m.visible=!(name==='winter'&&m.userData.seasonLeaf);}
- function fallingModel(t){const src=models.get(t.type);if(!src)return null;const g=new T.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=t.yaw;g.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[t.type]??5)*t.scale);for(const p of src.parts)g.add(new T.Mesh(p.geometry,p.material));return g;}return {load,update,season,fallingModel,ids,get registered(){return registered;},get types(){return [...models.keys()];}};
+ function fallingModel(t){const src=models.get(t.type);if(!src)return null;const g=new T.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=t.yaw;g.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[t.type]??5)*t.scale);for(const p of src.parts)g.add(new T.Mesh(p.geometry,p.material));return g;}return {load,update,season,fallingModel,ids,get approvedLODs(){return approvedLODs;},get registered(){return registered;},get types(){return [...models.keys()];}};
 }
