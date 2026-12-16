@@ -6,7 +6,7 @@ on:
         description: Native source resolution
         type: choice
         options: ['4096', '2048', '1024']
-        default: '4096'
+        default: '2048'
 permissions:
   contents: read
 concurrency:
@@ -35,7 +35,7 @@ jobs:
           from PIL import Image
           root=Path("generated/terrain-pbr")
           manifest=[]
-          for n in (256,512,1024,2048,4096):
+          for n in sorted({int(os.environ["SIZE"]), min(1024,int(os.environ["SIZE"]))}):
               if n>int(os.environ["SIZE"]): continue
               for material in ("grass","soil","wasteland","gravel","rock","stone","brick","moss","sand","char"):
                   for kind in ("basecolor","normal","roughness","ao"):
