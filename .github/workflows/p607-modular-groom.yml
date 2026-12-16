@@ -51,6 +51,9 @@ jobs:
           const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
           for(const c of ['lucia','altea']){
            const dir=path.join(root,manifest.characters[c].model.groom);
+           const head=fs.readFileSync(path.join(root,manifest.characters[c].model.skinhead));
+           if(head.toString('ascii',0,4)!=='glTF'||head.readUInt32LE(8)!==head.length)throw Error('Invalid skinhead '+c);
+           fs.writeFileSync('output/'+c+'-skinhead.glb',head);
            const meta=JSON.parse(fs.readFileSync(path.join(dir,'groom.json')));
            const b=fs.readFileSync(path.join(dir,'groom.bin'));
            if(meta.character!==c||crypto.createHash('sha256').update(b).digest('hex')!==meta.sha256)throw Error('Source mismatch '+c);
