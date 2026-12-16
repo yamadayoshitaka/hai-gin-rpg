@@ -1,0 +1,56 @@
+name: Promote mobile terrain textures
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful terrain generation run ID
+        required: true
+        default: '49752621682'
+      artifact:
+        description: Full source artifact name
+        required: true
+        default: terrain-pbr-2048
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: terrain-pbr-promote
+  cancel-in-progress: false
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.run_id }}
+          name: ${{ inputs.artifact }}
+          path: /tmp/terrain-pbr
+      - name: Verify and copy runtime maps only
+        run: |
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          root=Path("/tmp/terrain-pbr")
+          entries={e["path"]:e for e in json.loads((root/"manifest.json").read_text())}
+          paths=[f"1024/{m}/{k}.png" for m in ("grass","soil","wasteland","gravel","rock","stone","brick","moss","sand","char") for k in ("basecolor","normal","orm")]
+          for p in paths:
+              src=root/p
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==entries[p]["sha256"],p
+          for p in paths:
+              dst=Path("generated/terrain-pbr")/p
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(root/p,dst)
+          PY
+      - name: Commit runtime maps
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f generated/terrain-pbr/1024
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Promote validated mobile terrain textures"
+          git pull --rebase origin main
+          git push origin HEAD:main
