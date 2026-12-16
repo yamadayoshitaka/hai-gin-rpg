@@ -4,7 +4,7 @@ This produces candidates only; it does not alter the public master or deploy.
 import bpy, json, math, sys
 from mathutils import Vector
 from pathlib import Path
-layout_path,site_root,out=map(Path,sys.argv[sys.argv.index("--")+1:])
+layout_path,site_root,out=map(Path,sys.argv[sys.argv.index("--")+1:sys.argv.index("--")+4])
 layout=json.loads(layout_path.read_text()); out.mkdir(parents=True,exist_ok=True)
 master=site_root/"stage-output/object-master.json";rows=json.loads(master.read_text())["models"]
 by_id={x["id"]:x for x in rows if x.get("url")}
@@ -303,5 +303,8 @@ for site in layout:
     triangles=sum(len(o.data.loop_triangles) for o in meshes)
     unique_triangles=sum(len(m.loop_triangles) for m in unique)
     p=export(site["id"])
+    # Retain source for the shared LOD pipeline only when explicitly requested.
+    if "--save-regional-blend" in sys.argv:
+        bpy.ops.wm.save_as_mainfile(filepath=str((out/(site["id"]+".blend")).resolve()))
     audit.append({"id":site["id"],"name":site["name"],"size":site["size"],"floors":len(site.get("floors",[])),"rooms":sum(len(f["rooms"]) for f in site.get("floors",[])),"buildings":len(site.get("buildings",[])),"file":p.name,"bytes":p.stat().st_size,"reference":"castle-grand-hall-v1","reference_components":["floor","wall","column","base","capital"],"mesh_instances":len(meshes),"unique_meshes":len(unique),"triangles":triangles,"unique_triangles":unique_triangles,"status":"candidate_geometry_navigation_not_verified"})
 (out/"regional-candidate-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2))
