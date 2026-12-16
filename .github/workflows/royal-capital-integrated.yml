@@ -48,6 +48,8 @@ jobs:
           writeFileSync('capital-output/terrain-preview.json',JSON.stringify({...terrain,referenceDimensions:[100,100],previewOnly:true}));
           writeFileSync('capital-output/road-audit.json',JSON.stringify({grades,steep:grades.filter(g=>g.grade>.12),previewOnly:true},null,2));
           JS
+      - name: Generate expanded capital candidate
+        run: node tools/stage-batch/generate-capital.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: capital-plan
@@ -72,7 +74,8 @@ jobs:
           impostors=read('tree-same-source-lods/impostor-manifest.json')
           tower=read('tower-glb/audit.json')
           plan=read('capital-plan/plan.json')
-          report={'approved_tree_species':list(trees),'impostor_candidates':list(impostors),'tower_audit':tower,'capital_plan_valid':plan.get('areaMultiplier')==10,'release_ready':False,'blockers':['Runtime LOD integration and expanded terrain/building generation not implemented','Device performance and visual regression not verified']}
+          generation=read('capital-plan/generation-audit.json')
+          report={'approved_tree_species':list(trees),'impostor_candidates':list(impostors),'tower_audit':tower,'capital_plan_valid':plan.get('areaMultiplier')==10,'capital_generation':generation,'release_ready':False,'blockers':['Runtime LOD integration and expanded terrain/building generation not implemented','Device performance and visual regression not verified']}
           pathlib.Path('integration-report.json').write_text(json.dumps(report,indent=2))
           print(json.dumps(report,indent=2))
           PY
