@@ -213,6 +213,11 @@ def build_dungeon(s):
             if any(k in r["name"] for k in ("保管","倉庫","採掘","詰所","記録")):
                 room_prop("crate-review",x+2.4,y+2.4,z+.04)
                 room_prop("barrel-review",x+4.0,y+2.4,z+.04)
+            # Reuse known registered props along room edges, away from doorway axes.
+            if any(k in r["name"] for k in ("監視","守護","宝物","封印","祭壇")) and rw>=12 and rd>=12:
+                room_prop("crate-review",x1-2.5,y+2.5,z+.04)
+            if any(k in r["name"] for k in ("記録","詰所","保管")) and rw>=12 and rd>=12:
+                room_prop("barrel-review",x1-2.5,y1-2.5,z+.04)
         # External stair landing connects the first room on each storey.
         cy=rooms[0]["rect"][1]+rooms[0]["rect"][3]/2
         box("floor_stair_landing",-2,cy,z-.18,4,3.8,.36,floor_material)
@@ -229,6 +234,14 @@ def build_dungeon(s):
         box("floor_stair_return_"+str(i),-2,cy+n*tread/2,max(za,zb)-.18,3.8,n*tread+.8,.36,floor_material)
     top=max(((-f["level"] if descending else f["level"])*height for f in floors))+height
     box("roof_slab",w/2,d/2,top-.2,w,d,.4,floor_material)
+    # Frame the surface entrance without narrowing the existing 2.5m doorway.
+    if descending:
+        cy=floors[0]["rooms"][0]["rect"][1]+floors[0]["rooms"][0]["rect"][3]/2
+        for yy in (cy-2.1,cy+2.1):
+            royal_part("column","entrance_column",-.55,yy,1.9,.65,.65,3.8)
+            royal_part("base","entrance_base",-.55,yy,.15,.85,.85,.3)
+            royal_part("capital","entrance_capital",-.55,yy,3.65,.85,.85,.3)
+        box("entrance_cornice",-.55,cy,4.05,1.2,5.2,.45,wall_material)
     # Tower exterior: preserve the existing entry and external stair lanes.
     if s["type"]=="tower":
         for xx in (.35,w-.35):
