@@ -38,7 +38,7 @@ jobs:
           for n in sorted({int(os.environ["SIZE"]), min(1024,int(os.environ["SIZE"]))}):
               if n>int(os.environ["SIZE"]): continue
               for material in ("grass","soil","wasteland","gravel","rock","stone","brick","moss","sand","char"):
-                  for kind in ("basecolor","normal","roughness","ao"):
+                  for kind in ("basecolor","normal","orm"):
                       p=root/str(n)/material/(kind+".png")
                       with Image.open(p) as im:
                           assert im.size==(n,n), p
