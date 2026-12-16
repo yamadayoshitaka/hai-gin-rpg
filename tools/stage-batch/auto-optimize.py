@@ -1,5 +1,5 @@
 """Build immutable visual derivatives from registered GLBs; never change originals."""
-import argparse, hashlib, json, pathlib, struct, subprocess, shutil, os, math
+import argparse, hashlib, json, pathlib, struct, subprocess, shutil, os, math, re
 from urllib.parse import unquote, urlsplit
 P=pathlib.Path
 def read_glb(p):
@@ -72,9 +72,9 @@ def main():
                         if not 0<m['triangles']<v[-1]['triangles'] or len(h.get('materials',[]))!=len(g.get('materials',[])):dst.unlink();continue
                         v.append(dict(level=level,url='./'+digest+'/'+name,**m))
                     except Exception as exc: print('LOD fallback',id,level,exc)
-            # Vegetation is a safe first use of view-dependent billboards; large
-            # architectural silhouettes remain geometric until visual acceptance.
-            if not protected(g) and 'tree' in id.lower() and not a.catalog_only:
+            # Generate candidate impostors for static exterior assets. Runtime activation
+            # remains subject to visual acceptance; originals are unchanged.
+            if not protected(g) and not a.catalog_only and re.search(r'(tree|house|shop|castle|tower|dungeon|rock|boulder|building|forest)', id, re.I):
                 try:
                     image_cache=cache/(digest+'-impostor')
                     if not (image_cache/'impostor.json').is_file():
