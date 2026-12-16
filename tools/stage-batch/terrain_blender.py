@@ -153,6 +153,14 @@ elif kind=="tile":
         uv=water.data.uv_layers.new(name="WaterUV").data
         for li in water.data.polygons[0].loop_indices:
             v=water.data.vertices[water.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+    if pattern=="rice_paddy" and w>2 and d>2:
+        a=u;b=(w-1)*u;c=u;e=(d-1)*u
+        water=mesh("water_paddy",[(a,c,-.015),(b,c,-.015),(b,e,-.015),(a,e,-.015)],[(0,1,2,3)])
+        mat=bpy.data.materials.new("paddy_water");attach(mat,"river");water.data.materials.append(mat)
+        uv=water.data.uv_layers.new(name="WaterUV").data
+        for loop in water.data.loops:
+            v=water.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,v.y/2)
+        water["visual_only"]=True
     grass_budget=18000
     for y in range(d):
         for x in range(w):
@@ -184,7 +192,7 @@ elif kind=="tile":
         xx=ar.uniform(.08,w-.08)*u;yy=ar.uniform(.08,d-.08)*u
         key=fine_surface(xx/u,yy/u)
         if key=="leaf" and pattern not in ("cliff","mountain"):
-            if ar.random()<.22:
+            if ar.random()<(.65 if pattern=="garden" else .22):
                 accent("flower",xx,yy,min(.045,u*.04),.10)
         elif key in ("gravel","sand","cliff","soil"):
             accent("stone",xx,yy,min(ar.uniform(.025,.09),u*.08),ar.uniform(.012,.045))
