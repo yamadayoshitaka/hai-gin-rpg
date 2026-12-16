@@ -90,6 +90,22 @@ elif kind=="tile" and s["pattern"] in ("sea","shore","deepsea"):
     for frame,val in ((1,0),(25,1),(49,0),(73,-1),(97,0)):
         k.value=val;k.keyframe_insert(data_path="value",frame=frame)
     o.data.shape_keys.animation_data.action.name="ocean_wave"
+    if pattern=="shore":
+        # Narrow foam ribbons on the animated shallow-water surface.
+        vv=[];ff=[]
+        for j in range(3):
+            for i in range(32):
+                x0=i/32;x1=(i+1)/32
+                y0=.18+j*.12+.018*math.sin(math.tau*x0*2+j)
+                y1=.18+j*.12+.018*math.sin(math.tau*x1*2+j)
+                n0=len(vv);vv.extend([(x0*size,y0*depth,.052),(x1*size,y1*depth,.052),(x1*size,(y1+.008)*depth,.052),(x0*size,(y0+.008)*depth,.052)])
+                ff.append((n0,n0+1,n0+2,n0+3))
+        foam=mesh("terrain_detail_shore_foam",vv,ff)
+        mat=bpy.data.materials.new("shore_foam");attach(mat,"foam");foam.data.materials.append(mat)
+        uv=foam.data.uv_layers.new(name="FoamUV").data
+        for loop in foam.data.loops:
+            v=foam.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,v.y/2)
+        foam["visual_only"]=True;foam["lod_detail"]=True
     o["water_zone"]=pattern
     o["tile_width"]=size;o["tile_depth"]=depth
     o["visual_only"]=True
