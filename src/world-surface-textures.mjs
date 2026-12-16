@@ -35,7 +35,7 @@ export function createGroundTextures(size=512){
  }
  export function improveUntexturedMasonry(root){
   let fallback=null;const materials=new Map();let meshes=0;
-  root.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes.uv||Array.isArray(o.material)||!o.material?.isMeshStandardMaterial||o.material.map||o.material.transparent||!/(?:stone_(?:outer_wall|wall|tower|gate|buttress)|castle_wall)/i.test(o.name))return;
+  root.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes.uv||Array.isArray(o.material)||!o.material?.isMeshStandardMaterial||o.material.map||o.material.transparent||!/(?:stone_(?:outer_wall|wall|tower|gate|buttress)|castle_wall|stone_(?:pillar|column|arch|stair|floor)|masonry_(?:base|capital|arch))/i.test(o.name))return;
    if(!materials.has(o.material)){fallback??=createMasonryTextures();const m=o.material.clone();Object.assign(m,fallback);m.color.setHex(0xffffff);m.roughness=.96;m.normalScale.set(.65,.65);materials.set(o.material,m);}
    o.material=materials.get(o.material);meshes++;
   });return {meshes,materials:materials.size,textureSize:fallback?512:0};
@@ -83,8 +83,8 @@ export function createGroundTextures(size=512){
     if(t.magFilter===T.NearestFilter||t.minFilter===T.NearestFilter||t.minFilter===T.NearestMipmapNearestFilter||t.minFilter===T.NearestMipmapLinearFilter)continue;
     if(t.generateMipmaps&&t.minFilter===T.LinearMipmapLinearFilter){const a=Math.max(1,Math.min(4,maxAnisotropy));if(t.anisotropy<a){t.anisotropy=a;t.needsUpdate=true;audit.sampledTextures++;}}
    }
-   if(source.map||source.metalness>.35)return;
-   const name=o.name,kind=/^(?:roof_(?:gabled|tile|ridge|slate)|town_tower_roof)/i.test(name)?"roof":/^wood_(?:entry|door|wall|floor|beam|window|roof|plank|fence|town_gate)/i.test(name)?"wood":null;
+   if(source.map||source.metalness>.35||/metal|hinge|glass|brass|handle|iron|cloth/i.test(o.name))return;
+   const name=o.name,kind=/^(?:roof_(?:gabled|tile|ridge|slate)|town_tower_roof)/i.test(name)?"roof":/^wood_(?:entry|door|wall|floor|beam|window|roof|plank|fence|town_gate)|(?:table|chair|bookcase|barrel|bench|crate|wardrobe|cabinet|bookshelf|timber)(?:[_. -]|$)/i.test(name)?"wood":null;
    if(!kind)return;
    let perKind=clones.get(source);if(!perKind){perKind=new Map();clones.set(source,perKind);}
    if(!perKind.has(kind)){

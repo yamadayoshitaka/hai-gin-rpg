@@ -8,6 +8,6 @@ export function slopeTravel(currentY,nextY,aheadY,step,lookAhead=.45){
 }
 export function walkableNormal(y){return Number.isFinite(y)&&y>=Math.cos(42*Math.PI/180);}
 export function movementBudget({fps=60,cpu=0,calls=0,quality=1}={}){
- const pressure=Math.max(0,Math.min(3,(fps<40?1:0)+(cpu>23?1:0)+(calls>650?1:0)));
+ const pressure=Math.max(fps<15?3:fps<26?2:0,Math.min(3,(fps<40?1:0)+(cpu>23?1:0)+(calls>650?1:0)));
  return {pressure,detailMs:pressure>=2?1500:900,visibilityMs:pressure>=2?450:300,chunkMs:pressure>=2?240:120,propsRange:[70,105,150][quality]??105};
 }

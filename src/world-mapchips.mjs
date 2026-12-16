@@ -1,3 +1,4 @@
+import {limitPreviewTextures} from './world-field-detail.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -46,9 +47,9 @@ export async function createMapChipLibrary(report=()=>{},sites=[]){
  for(const id of [...terrainIds,...propIds,...extraIds]){
  const e=rows.find(a=>a.id===id&&a.shared_mapchip===true);if(!e)throw Error('城マップチップ未登録：'+id);registry.set(id,e);
  }
- function shareMaterial(m){for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){const t=m[k];if(!t)continue;t.anisotropy=Math.max(t.anisotropy||1,4);t.needsUpdate=true;const name=t.name;if(!name)continue;const id=name+'|'+k+'|'+t.colorSpace+'|'+t.image?.width+'x'+t.image?.height;const old=textureCache.get(id);if(old){if(t!==old)t.dispose();m[k]=old;}else textureCache.set(id,t);}return m;}
+ function shareMaterial(m){for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){const t=m[k];if(!t)continue;t.anisotropy=Math.max(t.anisotropy||1,2);t.needsUpdate=true;const name=t.name;if(!name)continue;const id=name+'|'+k+'|'+t.colorSpace+'|'+t.image?.width+'x'+t.image?.height;const old=textureCache.get(id);if(old){if(t!==old)t.dispose();m[k]=old;}else textureCache.set(id,t);}return m;}
  async function get(id,level=0){const cacheKey=id+'|'+level;if(templates.has(cacheKey))return templates.get(cacheKey);const e=registry.get(id);if(!e)throw Error('未登録マップチップ '+id);
- const promise=(async()=>{const g=(await loader.loadAsync(new URL(e.lod_variants?.[String(level)]??e.url,catalogURL).href)).scene;g.updateMatrixWorld(true);const parts=[],grass=[],water=[],groundBox=new T.Box3(),all=new T.Box3().setFromObject(g);
+ const promise=(async()=>{const url=new URL(e.lod_variants?.[String(level)]??e.url,catalogURL).href;const g=(await loader.loadAsync(url)).scene;T.Cache?.remove(url);if(level)await limitPreviewTextures(g,level===2?256:512);g.updateMatrixWorld(true);const parts=[],grass=[],water=[],groundBox=new T.Box3(),all=new T.Box3().setFromObject(g);
  g.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let n=o.name;for(let a=o.parent;a&&a!==g;a=a.parent)n+=' '+a.name;const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);geo.computeBoundingBox();const p={geo,mat:shareMaterial(o.material),name:n};
  if(/water_|ocean_/i.test(n))water.push(p);else if(/grass_meadow/i.test(n))grass.push(p);else {parts.push(p);groundBox.union(geo.boundingBox);}
  });
@@ -89,8 +90,14 @@ export async function createMapChipLibrary(report=()=>{},sites=[]){
  for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){
  const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;if(rects.some(r=>inRect(x,z,r)))continue;
  const ix=Math.floor(x/16),iz=Math.floor(z/16),idKey=ix+','+iz;let entry=materials.get(idKey);if(!entry){const px=ix*16+8,pz=iz*16+8,base=selectMapChip(layout,px,pz),id=regionalSurface(settlements,px,pz,fieldSurface(layout,px,pz,elevation(layout,px,pz),base));entry={id,mat:material(id)};materials.set(idKey,entry);}const {id,mat}=entry;
- const key=far?mat.uuid:mat.uuid+'|'+Math.floor(x/64)+','+Math.floor(z/64);if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],col:[],idx:[],verts:new Map()});
- const b=batches.get(key);function index(ii,jj){const k=(jj*xs.length+ii)+'|'+id;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));b.col.push(...fieldTint(layout,p[0],p[2],p[1],id));b.verts.set(k,v);return v;}
+ const key=mat.uuid;if(!batches.has(key))batches.set(key,{mat,pos:[],nor:[],uv:[],col:[],idx:[],verts:new Map()});
+ const b=batches.get(key);function index(ii,jj){const k=(jj*xs.length+ii)+'|'+id;if(b.verts.has(k))return b.verts.get(k);const p=vertices[jj][ii],v=b.pos.length/3;b.pos.push(...p.slice(0,3));b.nor.push(...p.slice(3,6));b.uv.push(...p.slice(6));const rgb=fieldTint(layout,p[0],p[2],p[1],id);
+ const band=Math.cos(p[0]*Math.PI/4),wave=Math.sin(p[2]*.31+p[0]*.17);
+ if(id==='tile-farm'){rgb[1]*=1.04+.16*band;rgb[0]*=.94-.08*band;}
+ if(id==='tile-rice_paddy'){rgb[0]*=.71;rgb[1]*=.93+.09*band;rgb[2]*=1.06+.07*wave;}
+ if(id==='tile-beach'){rgb[0]*=1.08;rgb[1]*=1.02;rgb[2]*=.9+.04*wave;}
+ if(id==='tile-mud'){rgb[0]*=.82+.07*wave;rgb[1]*=.77;rgb[2]*=.71;}
+ b.col.push(...rgb);b.verts.set(k,v);return v;}
  const a=index(i,j),d=index(i,j+1),e=index(i+1,j),f=index(i+1,j+1);b.idx.push(a,d,e,e,d,f);
  }
  return [...batches.values()].map(b=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g.setAttribute('color',new T.Float32BufferAttribute(b.col,3));g.setIndex(b.idx);g.computeBoundingSphere();const m=new T.Mesh(g,b.mat);return m;});

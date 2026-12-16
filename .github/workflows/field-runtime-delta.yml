@@ -1,0 +1,99 @@
+name: World runtime performance and material delta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/field-runtime-delta.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Stream regional LODs and publish field material improvements v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/world-*.mjs
+            qa/world-field-stream.test.mjs
+            qa/world-movement-policy.test.mjs
+            qa/world-render-policy.test.mjs
+            tools/apply-field-detail.py
+      - name: Check regional transitions, material reuse, movement and visibility
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund --no-save three@0.170.0
+          node --test qa/world-*.test.mjs
+      - name: Restore latest live snapshot under Pages lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id" && break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p pages-dist /tmp/pages-base
+          gh run download "$id" -n "$artifact" -D /tmp/pages-base
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          rm -rf /tmp/pages-base
+      - name: Preserve published assets and update runtime only
+        run: |
+          set -euo pipefail
+          test -s pages-dist/world-preview/regional/manifest.json
+          python tools/apply-field-detail.py pages-dist/silver-reign-field.html
+          for f in src/world-{regional-runtime,seamless,mapchips,surface-textures,movement-policy,field-detail}.mjs; do
+            node --check "$f"
+            cp "$f" pages-dist/world-preview/src/
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('pages-dist')
+          html=(root/'silver-reign-field.html').read_text()
+          Path('/tmp/field.mjs').write_text(html.split('<script type="module">',1)[1].split('</script>',1)[0])
+          sites=json.loads((root/'world-preview/regional/manifest.json').read_text())['sites']
+          assert len(sites)==34
+          sizes=[0,0,0]
+          for s in sites:
+              sizes[0]+=(root/'world-preview/regional'/s['asset']).stat().st_size
+              for i in (1,2):
+                  sizes[i]+=(root/'stage-output'/s['lod_variants'][f'lod-{i}']['url']).stat().st_size
+          print('Regional GLB byte totals near, middle, far:',sizes)
+          rows=json.loads((root/'stage-output/object-master.json').read_text())['models']
+          assert len([e for e in rows if e.get('shared_mapchip') and not e.get('alias_of')])>=29
+          PY
+          node --check /tmp/field.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+      - name: Compare deployed world modules and catalogs against uploaded bytes
+        run: |
+          set -euo pipefail
+          for file in silver-reign-field.html world-preview/src/world-{seamless,regional-runtime,mapchips,movement-policy,surface-textures,field-detail}.mjs; do
+            for i in {1..15}; do
+              if curl --max-time 30 -fsSL "${{ steps.deployment.outputs.page_url }}$file?release=$GITHUB_RUN_ID-$i" -o /tmp/live && cmp -s "/tmp/live" "pages-dist/$file"; then break; fi
+              sleep 6
+            done
+            cmp /tmp/live "pages-dist/$file"
+          done
