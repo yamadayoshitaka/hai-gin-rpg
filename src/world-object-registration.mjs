@@ -1,3 +1,4 @@
+import {designRegisteredAsset} from './world-object-design.mjs';
 // Reuse existing authored regional layouts; registration is a candidate until GLB and gameplay QA pass.
 const aliases=Object.freeze({'inn-review':'inn_001','weapon_shop-review':'weapon_shop_001','item_shop-review':'item_shop_001','church-review':'church_001','manor-review':'manor_noble_001','house-review':'town_house_001','crate-review':'town_crate_001','barrel-review':'cottage_barrel_001','tree-review':'tree_deciduous_001'});
 export function buildWorldObjectRegistration(sites,catalog={}){
@@ -10,5 +11,5 @@ export function buildWorldObjectRegistration(sites,catalog={}){
   for(const b of s.buildings??[]){const key=aliases[b.assetId]??b.assetId;add(key,{name:catalog[key]?.name??key,kind:'building',sourceAsset:b.assetId,reuse:!!catalog[key]});placements.push({assetId:key,siteId:s.id,localPosition:[b.x,0,b.z],yaw:b.yaw});}
   for(const p of s.props??[]){const key=aliases[p]??p;add(key,{name:catalog[key]?.name??key,kind:'prop',sourceAsset:p,reuse:!!catalog[key]});}
  }
- return {version:1,status:'candidate',assets:[...assets.values()],placements};
+ return {version:1,status:'candidate',assets:[...assets.values()].map(a=>designRegisteredAsset(a,catalog)),placements};
 }
