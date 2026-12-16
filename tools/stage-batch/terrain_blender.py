@@ -164,6 +164,27 @@ elif kind=="tile":
                 accent("flower",xx,yy,min(.045,u*.04),.10)
         elif key in ("gravel","sand","cliff","soil"):
             accent("stone",xx,yy,min(ar.uniform(.025,.09),u*.08),ar.uniform(.012,.045))
+    # Low relief paving: preserve ground collision and tile boundary coordinates.
+    if pattern in ("straight","corner","cross","junction"):
+        step=max(.28,u/5)
+        cols=math.ceil(w*u/step);rows=math.ceil(d*u/step)
+        stride=max(1,math.ceil(math.sqrt(cols*rows/2400)))
+        vs=[];fs=[]
+        for iy in range(0,rows,stride):
+            for ix in range(0,cols,stride):
+                xx=(ix+.5)*step;yy=(iy+.5)*step
+                if xx>=w*u or yy>=d*u or fine_surface(xx/u,yy/u)!="gravel":continue
+                rx=step*.43;ry=step*.38
+                corners=[(xx-rx,yy-ry),(xx+rx,yy-ry),(xx+rx,yy+ry),(xx-rx,yy+ry)]
+                if any(not (0<x<w*u and 0<y<d*u) or fine_surface(x/u,y/u)!="gravel" for x,y in corners):continue
+                i=len(vs);vs.extend((x,y,height(x/u,y/u)+.012) for x,y in corners);fs.append((i,i+1,i+2,i+3))
+        if fs:
+            obj=mesh("terrain_detail_paving",vs,fs)
+            mat=bpy.data.materials.new("terrain_paving");attach(mat,"gravel");obj.data.materials.append(mat)
+            uv=obj.data.uv_layers.new(name="PavingUV").data
+            for loop in obj.data.loops:
+                v=obj.data.vertices[loop.vertex_index].co;uv[loop.index].uv=(v.x/2,v.y/2)
+            obj["visual_only"]=True;obj["lod_detail"]=True
     for key,(vs,fs) in accents.items():
         obj=mesh("terrain_detail_"+key,vs,fs)
         mat=bpy.data.materials.new("terrain_detail_"+key);mat.use_nodes=True
