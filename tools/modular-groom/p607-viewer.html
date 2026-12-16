@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P607 髪ビューア</title><style>body{margin:0;background:#252932;color:white;font:16px sans-serif}header{padding:12px}canvas{display:block}select,button{font:inherit}#status{padding:8px}</style><header><select id="character"><option value="lucia">リュシア</option><option value="altea">アルテア</option></select> <label>顔表示<input id="headVisible" type="checkbox" checked></label> <button id="motion">揺れ ON/OFF</button> <span id="status"></span> <select id="part"><option value="base">ベース</option><option value="fringe">前髪</option><option value="antenna_L">左触覚</option><option value="antenna_R">右触覚</option><option value="side_L">左サイド</option><option value="side_R">右サイド</option><option value="rear">後ろ髪</option></select> <label>表示<input id="visible" type="checkbox" checked></label> <label>色<input id="color" type="color" value="#ffffff"></label> <label>縮尺<input id="scale" type="range" min="0.8" max="1.2" step="0.01" value="1"></label></header><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script><script type="module">
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P607 髪ビューア</title><style>body{margin:0;background:#252932;color:white;font:16px sans-serif}header{padding:12px}canvas{display:block}select,button{font:inherit}#status{padding:8px}</style><header><select id="character"><option value="lucia">リュシア</option><option value="altea">アルテア</option></select> <label>顔表示<input id="headVisible" type="checkbox" checked></label> <button id="motion">揺れ ON/OFF</button> <button id="audit">貫通検査</button> <span id="status"></span> <select id="part"><option value="base">ベース</option><option value="fringe">前髪</option><option value="antenna_L">左触覚</option><option value="antenna_R">右触覚</option><option value="side_L">左サイド</option><option value="side_R">右サイド</option><option value="rear">後ろ髪</option></select> <label>表示<input id="visible" type="checkbox" checked></label> <label>色<input id="color" type="color" value="#ffffff"></label> <label>縮尺<input id="scale" type="range" min="0.8" max="1.2" step="0.01" value="1"></label></header><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script><script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -16,5 +16,30 @@ part.onchange=sync;visible.onchange=()=>{const m=selected();if(m)m.visible=visib
 color.oninput=()=>{const m=selected();if(m)m.material.color.set(color.value)};
 scale.oninput=()=>{const m=selected();if(m)m.scale.setScalar(Number(scale.value))};
 document.querySelector("#headVisible").onchange=e=>{if(head)head.visible=e.target.checked};select.onchange=load;document.querySelector('#motion').onclick=()=>playing=!playing;
+
+async function penetrationAudit(){
+ const current=model;if(!current||!head)return;
+ const button=document.querySelector('#audit');button.disabled=true;
+ try{
+ current.updateMatrixWorld(true);
+ const meshes=[];head.traverse(x=>{if(x.isMesh)meshes.push(x)});
+ const bounds=new THREE.Box3().setFromObject(head),ray=new THREE.Raycaster(),p=new THREE.Vector3(),dir=new THREE.Vector3(1,.173,.317).normalize(),report=[];
+ for(const m of current.children.flatMap(o=>{const a=[];o.traverse(x=>{if(x.isMesh&&x.name.startsWith('Hair_'))a.push(x)});return a})){
+ const pos=m.geometry.attributes.position;let tested=0,inside=0;
+ for(let i=0;i<pos.count;i+=Math.max(1,Math.ceil(pos.count/256))){
+ p.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld);tested++;
+ if(!bounds.containsPoint(p))continue;
+ ray.set(p,dir);const hits=ray.intersectObjects(meshes,false);if(hits.length&&hits[0].face){
+ const n=hits[0].face.normal.clone().applyMatrix3(new THREE.Matrix3().getNormalMatrix(hits[0].object.matrixWorld));
+ if(n.dot(dir)>0)inside++;
+ }
+ }
+ report.push({part:m.name,tested,suspected:inside});await new Promise(resolve=>setTimeout(resolve,0));if(current!==model)return;
+ }
+ console.table(report);status.textContent='貫通候補（標本）: '+report.map(x=>x.part.replace('Hair_','')+' '+x.suspected+'/'+x.tested).join(' / ');
+ }finally{button.disabled=false}
+}
+
+document.querySelector('#audit').onclick=penetrationAudit;
 function resize(){const w=innerWidth,h=Math.max(100,innerHeight-document.querySelector('header').offsetHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();renderer.setAnimationLoop(()=>{const dt=clock.getDelta();if(playing)mixer?.update(dt);controls.update();renderer.render(scene,camera)});load();
 </script></html>
