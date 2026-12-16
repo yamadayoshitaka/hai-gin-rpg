@@ -70,6 +70,25 @@ jobs:
           pathlib.Path('tower-output/audit.json').write_text(json.dumps(report,indent=2))
           print(json.dumps(report,indent=2))
           PY
+      - name: Check tower geometry and navigation metadata
+        run: |
+          python3 - <<'PY'
+          import json,struct,pathlib
+          p=pathlib.Path('tower-output/tower_twin_complex_001.glb')
+          b=p.read_bytes(); n=struct.unpack_from('<I',b,12)[0]
+          d=json.loads(b[20:20+n])
+          nodes=d['nodes']
+          names=[x.get('name','') for x in nodes]
+          assert sum(x.startswith('tower_lift_platform') for x in names)>=2, 'Missing lift platforms'
+          assert sum(x.startswith('tower_conical_roof') for x in names)>=2, 'Missing roofs'
+          assert sum(x.startswith('tower_floor_') for x in names)>=10, 'Missing floors'
+          assert d.get('textures'), 'Missing textures'
+          report=json.loads(pathlib.Path('tower-output/audit.json').read_text())
+          base=report[p.name]['triangles']
+          for name,v in report.items():
+              v['triangle_ratio']=v['triangles']/base
+          pathlib.Path('tower-output/audit.json').write_text(json.dumps(report,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: tower-glb
