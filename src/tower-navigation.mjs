@@ -69,13 +69,23 @@ export function bindTowerComplexLifts(root,options={}){
 }
 
 export function bindTowerDetailVisibility(root){
- const groups=[];
- root.traverse(node=>{const m=/^tower_decor_(\d+)$/.exec(node.name);if(m)groups.push({node,floor:Number(m[1]),tower:node.parent});});
- let previous='';
+ const towers=new Map();
+ root.traverse(node=>{
+ const m=/^tower_(?:decor|furniture)_(\d+)(?:_|$)/.exec(node.name);
+ if(!m)return;
+ let tower=node.parent;while(tower&&!tower.userData.towerPlan)tower=tower.parent;
+ if(!tower)return;
+ if(!towers.has(tower))towers.set(tower,{groups:[],key:null});
+ towers.get(tower).groups.push({node,floor:Number(m[1])});
+ });
  return function update(worldFeet,band){
- const floors=groups.map(g=>{const p=g.tower.worldToLocal(worldFeet.clone());return Math.round(p.y/(g.tower.userData.towerPlan?.rise??4.8))+1});
- const key=band+':'+floors.join(',');
- if(key===previous)return;previous=key;
- groups.forEach((g,i)=>{g.node.visible=band===0?Math.abs(g.floor-floors[i])<=1:band===1?g.floor===floors[i]:false});
+ for(const [tower,state] of towers){
+ const p=tower.worldToLocal(worldFeet.clone()),plan=tower.userData.towerPlan;
+ const floor=Math.max(1,Math.min(plan.floors,Math.round(p.y/plan.rise)+1));
+ const inside=Math.hypot(p.x,p.z)<plan.radius&&p.y>=-.5&&p.y<plan.floors*plan.rise;
+ const key=band+':'+floor+':'+inside;
+ if(key===state.key)continue;state.key=key;
+ for(const g of state.groups)g.node.visible=band===0?(inside?Math.abs(g.floor-floor)<=1:true):band===1&&inside&&g.floor===floor;
+ }
  };
 }
