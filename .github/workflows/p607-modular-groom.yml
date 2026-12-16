@@ -34,6 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 49604597245 -R "$GITHUB_REPOSITORY" -n p606-character-studio -D /tmp/p606
+      - name: Install browser export dependencies
+        run: npm install --no-save --package-lock=false three@0.180.0 playwright@1.56.1 && npx playwright install --with-deps chromium
       - name: Generate and audit real character geometry
         run: |
           mkdir -p output
@@ -58,8 +60,14 @@ jobs:
            fs.writeFileSync('output/'+c+'-audit.json',JSON.stringify(report,null,2));
            console.log(c,JSON.stringify(report));
            if(!report.pass)process.exitCode=1;
+           fs.copyFileSync(path.join(dir,'groom.json'),'output/'+c+'-groom.json');
+           fs.copyFileSync(path.join(dir,'groom.bin'),'output/'+c+'-groom.bin');
           }
           JS
+      - name: Export GLB in Chromium
+        run: |
+          node tools/modular-groom/p607-batch-export.mjs
+          rm output/*-groom.bin output/*-groom.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
