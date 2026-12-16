@@ -35,8 +35,8 @@ export function createDetailedTrees(scene){
  root.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
  }catch(e){console.warn('Detailed tree unavailable',type,e);}
  }return models.size;})();return loadPromise;}
- function update(placements,x,z,quality=1){const range=[32,52,76][quality]??52,limit=[10,20,40][quality]??20,budget=[120000,240000,600000][quality]??240000;
- const selected=[],candidates=placements.filter(t=>models.has(t.type)&&!t.fallen&&!t.burning&&!t.frozen&&!t.charred&&!t.scorched&&Math.hypot(t.x-x,t.z-z)<range).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z));
+ function update(placements,x,z,quality=1){const range=[26,38,48][quality]??38,limit=[8,14,22][quality]??14,budget=[100000,180000,300000][quality]??180000;
+ const selected=[],candidates=placements.filter(t=>models.has(t.type)&&!t.fallen&&!t.burning&&!t.frozen&&!t.charred&&!t.scorched&&Math.hypot(t.x-x,t.z-z)<range+(ids.has(t.id)?8:0)).sort((a,b)=>(Math.hypot(a.x-x,a.z-z)-(ids.has(a.id)?4:0))-(Math.hypot(b.x-x,b.z-z)-(ids.has(b.id)?4:0)));
  let triangles=0;for(const t of candidates){const n=models.get(t.type).triangles;if(selected.length>=limit)break;if(triangles+n>budget)continue;triangles+=n;selected.push(t);}
  const next=selected.map(t=>t.id).sort().join('|');if(next===signature)return false;signature=next;for(const m of meshes){scene.remove(m);m.dispose();}meshes.length=0;ids.clear();
  for(const t of selected)ids.add(t.id);

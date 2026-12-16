@@ -2,7 +2,7 @@ name: World preview - publish only
 on:
   workflow_dispatch:
   push:
-    branches: [world-openworld]
+    branches: [main, world-openworld]
     paths:
       - '.github/workflows/world-preview-pages.yml'
 permissions:
@@ -13,8 +13,9 @@ permissions:
   id-token: write
 jobs:
   publish:
-    if: github.ref_name == 'world-openworld'
+    if: github.ref_name == 'main' || github.ref_name == 'world-openworld'
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -34,6 +35,7 @@ jobs:
             qa/world-render-policy.test.mjs
             qa/world-damage.test.mjs
             qa/world-collision.test.mjs
+            qa/world-publication-performance.mjs
       - name: Verify world source and tests
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -76,6 +78,25 @@ jobs:
           test -s pages-dist/stage-asset-viewer.html
           test -s pages-dist/stage-output/review-catalog.json
           echo "Restored successful run $id"
+      - name: Set up high-quality same-runner baseline
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/world-release-perf perf-gate
+          cp qa/world-publication-performance.mjs /tmp/world-release-perf/
+          cd /tmp/world-release-perf
+          npm init -y >/dev/null
+          npm install --save-exact playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Measure the restored high-quality Pages baseline
+        env:
+          WORLD_PERF_QUALITY: '2'
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory pages-dist >/tmp/world-baseline-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/silver-reign-field.html >/dev/null; then break; fi; sleep 1; done
+          node /tmp/world-release-perf/world-publication-performance.mjs http://127.0.0.1:8765/ perf-gate/runtime-baseline.json
       - name: Overlay world preview only
         run: |
           python - <<'PY'
@@ -106,11 +127,34 @@ jobs:
               shutil.copy2(Path("design/silver-reign")/name,dst)
               json.loads(dst.read_text())
           s=s.replace("'./src/","'./world-preview/src/").replace("'./design/silver-reign/world-tile-layout.json'","'./world-preview/design/silver-reign/world-tile-layout.json'")
+          revision=os.environ['GITHUB_SHA']
+          s=re.sub(r"(from\s+['\x22]\./world-preview/src/[^'\x22?]+\.mjs)(['\x22])",lambda m:m[1]+'?v='+revision+m[2],s)
+          for name in copied:
+              dst=root/'world-preview'/'src'/name
+              dst.write_text(re.sub(r"(from\s+['\x22]\./[^'\x22?]+\.mjs)(['\x22])",lambda m:m[1]+'?v='+revision+m[2],dst.read_text()))
           (root/"silver-reign-field.html").write_text(s)
           (root/"world-preview/source-commit.txt").write_text(os.environ["GITHUB_SHA"]+"\n")
           assert before==protected(),"Existing site files changed"
           print("Verified unchanged existing files:",len(before))
           PY
+      - name: Check high-quality candidate against same-runner baseline
+        env:
+          WORLD_PERF_QUALITY: '2'
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory pages-dist >/tmp/world-candidate-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/silver-reign-field.html >/dev/null; then break; fi; sleep 1; done
+          node /tmp/world-release-perf/world-publication-performance.mjs http://127.0.0.1:8765/ perf-gate/runtime-candidate.json perf-gate/runtime-baseline.json
+      - name: Save high-quality baseline and candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-high-quality-performance
+          path: perf-gate/
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-world-${{ github.run_attempt }}
