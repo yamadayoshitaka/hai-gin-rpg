@@ -32,14 +32,14 @@ hit_low:{duration:.78,loop:false,keys:[N(0),K(.10,[15,-5],[34,14],[13,24],[45,65
  hit_head:{duration:.88,loop:false,keys:[N(0),K(.075,[0,-14],[12,22],[13,24],[24,48],-13,-.015,10,0,.8),K(.22,[14,-10],[32,37],[23,51],[43,84],-9,-.045,16,0,.85),K(.42,[23,8],[44,31],[25,64],[50,98],9,-.065,10,0,.85),K(.70,[10,1],[24,17],[14,33],[33,54],5,-.025,3),N(1)]},
  hit_light:{duration:.64,loop:false,keys:[N(0),K(.12,[10,-16],[23,16],[13,28],[39,58],0,-.025,-13,0,.8),K(.34,[16,-12],[30,22],[18,24],[42,49],4,-.035,-8,0,.8),K(.69,[4,-8],[15,12],[10,14],[20,28],3,-.012,0),N(1)]},
 hit_heavy:{duration:.92,loop:false,keys:[N(0),K(.10,[9,-23],[22,26],[15,43],[42,82],2,-.035,-18,0,.9),K(.30,[27,-12],[56,39],[26,51],[52,97],30,-.13,-25,0,.85),K(.52,[24,7],[48,32],[23,40],[49,77],23,-.085,-12),K(.76,[12,0],[26,15],[13,25],[33,52],10,-.035,-5),N(1)]},
-hit_side:{duration:1.4,loop:false,keys:[N(0),K(.23,[19,-13],[36,18],[40,10],[58,32],9,-.04,32,0,.75),N(1)]},
-hit_back:{duration:1.4,loop:false,keys:[N(0),K(.21,[24,7],[40,22],[35,40],[44,50],32,-.06,10),N(1)]},
-knockback:{duration:2,loop:false,keys:[N(0),symmetric(.23,18,30,48,70,5,.07),symmetric(.5,34,48,65,80,8,.16),symmetric(1,8,15,12,18,2,0)]},
+hit_side:{duration:1.4,loop:false,keys:[N(0),K(.08,[8,-9],[20,15],[22,8],[30,20],4,-.02,18),K(.23,[19,-13],[36,18],[40,10],[58,32],9,-.04,32,0,.75),K(.43,[28,5],[48,32],[32,20],[45,38],16,-.08,20),K(.70,[12,2],[25,16],[15,12],[25,22],7,-.025,8),N(1)]},
+hit_back:{duration:1.4,loop:false,keys:[N(0),K(.07,[12,-6],[20,15],[20,24],[25,30],16,-.02,5),K(.21,[24,7],[40,22],[35,40],[44,50],32,-.06,10),K(.42,[35,18],[62,42],[45,38],[52,45],40,-.12,8),K(.70,[16,8],[30,22],[20,18],[30,25],15,-.04,3),N(1)]},
+knockback:{duration:2,loop:false,keys:[N(0),K(.08,[8,-12],[20,15],[25,35],[40,50],-8,-.025,5),K(.23,[18,26],[30,42],[48,55],[70,65],5,.07,8),K(.5,[34,24],[48,60],[65,55],[80,70],8,.16,5),K(.72,[25,38],[60,75],[35,42],[45,55],18,-.08,3),K(.88,[12,18],[30,40],[18,25],[25,30],8,-.035,1),symmetric(1,8,15,12,18,2,0)]},
 kneel:{duration:1.9,loop:false,keys:[N(0),K(.34,[40,5],[65,48],[18,18],[38,40],20,-.12,5,0,.8),K(.72,[82,10],[90,100],[32,22],[65,52],27,-.27,5,0,.85),K(1,[82,10],[90,100],[32,22],[65,52],27,-.27,5,0,.85)]},
-fall_front:{duration:1.8,loop:false,keys:[N(0),symmetric(.3,26,50,40,65,26,-.1),symmetric(.6,33,65,68,40,35,-.20),symmetric(1,3,12,18,15,0,0)]},
+fall_front:{duration:1.8,loop:false,keys:[N(0),K(.12,[12,-8],[24,15],[18,12],[25,20],12,-.025,5),K(.30,[32,20],[58,42],[45,35],[65,55],26,-.10,8),K(.48,[48,30],[85,60],[80,65],[35,45],43,-.23,5),K(.60,[33,45],[65,78],[68,75],[40,45],35,-.20,3),K(.78,[12,20],[30,42],[35,28],[22,25],12,-.06,1),symmetric(.92,3,12,18,15,0,0),symmetric(1,3,12,18,15,0,0)]},
 fall_back:{duration:1.6,loop:false,keys:[N(0),K(.11,[8,-18],[24,19],[18,25],[29,38],0,-.025,-12),K(.25,[32,-9],[76,47],[30,14],[42,28],5,-.16,-13),K(.40,[57,16],[95,64],[40,24],[36,30],14,-.27,-5),K(.58,[35,48],[62,83],[34,45],[25,39],17,-.19,5),K(.73,[17,30],[35,48],[19,28],[19,25],8,-.09,3),K(.88,[7,11],[18,22],[13,16],[15,17],1,-.01,0),symmetric(1,4,12,12,15,0,0)]},
 recover:{duration:3.0,loop:false,keys:[symmetric(0,4,12,12,15,0,0),symmetric(.16,62,90,20,38,12,-.02),symmetric(.32,108,124,35,48,24,-.08),symmetric(.46,95,128,52,66,32,-.16),symmetric(.60,78,120,35,50,36,-.26),symmetric(.75,65,105,29,40,29,-.24),symmetric(.88,30,52,17,26,15,-.10),N(1)]},
-defeated:{duration:2.1,loop:false,keys:[N(0),symmetric(.32,24,40,17,35,15,-.09),symmetric(.65,25,45,35,45,25,-.15),symmetric(1,3,10,12,12,0,0)]},
+defeated:{duration:2.1,loop:false,keys:[N(0),K(.12,[8,-12],[20,25],[18,30],[32,50],-5,-.025,-8),K(.32,[30,12],[55,42],[22,35],[40,55],18,-.11,-10),K(.48,[55,22],[90,65],[36,48],[55,65],30,-.24,8),K(.65,[25,45],[45,72],[35,45],[45,40],25,-.15,5),K(.83,[8,16],[20,30],[18,22],[20,25],5,-.035,2),symmetric(.94,3,10,12,12,0,0),symmetric(1,3,10,12,12,0,0)]},
  idle:{duration:3.6,loop:true,keys:[N(0),K(.3,[1,-1],[7,5],[5,3],[12,9],1,.002,1),K(.7,[-1,1],[5,7],[3,5],[9,12],0,-.001,-1),N(1)]},
  jump:{duration:1.8,loop:false,keys:[N(0),symmetric(.18,35,65,-28,25,19,-.10),symmetric(.30,-7,4,60,18,-3,.03),symmetric(.48,22,43,100,28,4,.22),symmetric(.63,12,22,65,25,5,.13),symmetric(.75,28,55,-5,30,17,-.07),N(1)]},
  sit:{duration:1.9,loop:false,keys:[N(0),symmetric(.22,28,35,14,27,22,-.06),symmetric(.62,75,87,25,45,18,-.24),symmetric(1,88,95,7,55,7,-.25)]},
@@ -60,8 +60,25 @@ const gait={
 };
 export function originalActionDuration(action){return (gait[action]||CLIPS[action])?.duration||null;}
 function interval(keys,t,get=x=>x.t){for(let i=1;i<keys.length;i++)if(t<=get(keys[i])){const a=keys[i-1],b=keys[i];return [a,b,smooth(clamp((t-get(a))/(get(b)-get(a)),0,1))]}return [keys.at(-1),keys.at(-1),0]}
-function gaitLeg(c,u){const [a,b,f]=interval(c.keys,u,x=>x[0]);return {h:mix(a[1],b[1],f),k:mix(a[2],b[2],f),a:mix(a[3],b[3],f),e:mix(a[4],b[4],f),ankle:mix(a[5],b[5],f),contact:u<(c===gait.walk?.56:.35)}}
-function sampleGait(action,time){const c=gait[action],u=((time/c.duration)%1+1)%1,l=gaitLeg(c,u),r=gaitLeg(c,(u+.5)%1),air=!l.contact&&!r.contact;const float=action==='run'&&air?.035*Math.sin(Math.PI*clamp((u% .5-.35)/.15,0,1)):0;return {h:[l.h,r.h],k:[l.k,r.k],a:[l.a,r.a],e:[l.e,r.e],ankle:[l.ankle,r.ankle],contact:[l.contact,r.contact],b:action==='run'?11:3,y:float,tw:Math.sin(u*2*Math.PI)*(action==='run'?9:5),w:0,g:action==='run'?.23:.08,u,attach:false,reach:0}}
+const gaitCache=new WeakMap();
+function gaitLeg(c,u){
+ let segments=gaitCache.get(c);
+ if(!segments){
+  const keys=c.keys,last=keys.length-1;
+  const slope=(j,k)=>{
+   const l=j===0||j===last?last-1:j-1,m=j===last?0:j,r=j===0||j===last?1:j+1;
+   const hl=keys[m][0]-keys[l][0]+(m===0?1:0),hr=keys[r][0]-keys[m][0];
+   const dl=(keys[m][k]-keys[l][k])/hl,dr=(keys[r][k]-keys[m][k])/hr;
+   return dl*dr<=0?0:3*(hl+hr)/((2*hr+hl)/dl+(hr+2*hl)/dr);
+  };
+  segments=keys.slice(0,-1).map((a,i)=>{const b=keys[i+1],h=b[0]-a[0];return {start:a[0],end:b[0],channels:[1,2,3,4,5].map(k=>[a[k],b[k],h*slope(i,k),h*slope(i+1,k)])}});
+  gaitCache.set(c,segments);
+ }
+ const s=segments.find(q=>u<=q.end)||segments.at(-1),f=clamp((u-s.start)/(s.end-s.start),0,1),f2=f*f,f3=f2*f;
+ const [h,k,a,e,ankle]=s.channels.map(([x,y,m,n])=>clamp((2*f3-3*f2+1)*x+(f3-2*f2+f)*m+(-2*f3+3*f2)*y+(f3-f2)*n,Math.min(x,y),Math.max(x,y)));
+ return {h,k,a,e,ankle,contact:u<(c===gait.walk?.56:.35)};
+}
+function sampleGait(action,time){const c=gait[action],u=((time/c.duration)%1+1)%1,l=gaitLeg(c,u),r=gaitLeg(c,(u+.5)%1),air=!l.contact&&!r.contact;const phase=u%.5;const float=action==='run'?(air?.035*Math.sin(Math.PI*clamp((phase-.35)/.15,0,1)):-.018*Math.sin(Math.PI*clamp(phase/.35,0,1))):-.009*Math.cos(4*Math.PI*u);return {h:[l.h,r.h],k:[l.k,r.k],a:[l.a,r.a],e:[l.e,r.e],ankle:[l.ankle,r.ankle],contact:[l.contact,r.contact],b:action==='run'?11:3,y:float,tw:Math.sin(u*2*Math.PI)*(action==='run'?9:5),w:0,g:action==='run'?.23:.08,u,attach:false,reach:0}}
 export function sampleOriginal(action,time,{age='twenties',build='normal',side='r'}={}){
  const [tempo,amp,stoop]=AGING[age]||AGING.twenties;const heavy=build==='fat'?.87:1;let p;
  if(gait[action])p=sampleGait(action,time*tempo*heavy);
