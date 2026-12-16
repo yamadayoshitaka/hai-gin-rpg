@@ -158,12 +158,15 @@ if kind=="tile":
         key=o.name.split("_")[0]
         if key not in palette:continue
         base=palette[key]
-        for i,k in enumerate((.72,.9,1.05,1.22)):
+        for i,k in enumerate((.82,.94,1.04,1.14)):
             m=bpy.data.materials.new(key+"_surface_"+str(i));m.use_nodes=True
             bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*[min(1,v*k) for v in base],1);bs.inputs["Roughness"].default_value=.92
             texture_key='cliff' if s.get('pattern')=='cliff' else {'spring':'leaf_spring','autumn':'leaf_autumn','winter':'leaf_winter'}.get(s.get('season'),'leaf') if key=='leaf' else key
             attach(m,texture_key);o.data.materials.append(m)
-        for p in o.data.polygons:p.material_index=(p.index*13+sum(map(ord,o.name)))%4
+        for p in o.data.polygons:
+            center=p.center
+            variation=.5+.25*math.sin(center.x*2.1+center.y*.8)+.24*math.cos(center.y*1.7-center.x*.6)
+            p.material_index=max(0,min(3,int(variation*4)))
         if not o.data.uv_layers:o.data.uv_layers.new(name="TerrainUV")
         uv=o.data.uv_layers.active.data
         for p in o.data.polygons:
