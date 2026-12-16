@@ -55,6 +55,15 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  // Two access directions are required by the stair flight.
  const angles=l.landing?.angles??[0];rail.rotation.y=-angles[0];
  }
+ for(const l of plan.levels){
+ const ids=l.level===plan.floors?['treasure_chest_001','cottage_chair_001']:l.level%2?['cottage_barrel_001','cottage_shelf_001']:['cottage_chair_001','cottage_shelf_001'];
+ for(let i=0;i<ids.length;i++){
+ const angle=i===0?2.35:5.5,r=plan.radius-1.5;
+ const x=r*Math.cos(angle),z=r*Math.sin(angle);
+ if(plan.lift&&Math.hypot(x-plan.lift.x,z-plan.lift.z)<2.5)continue;
+ const obj=place(ids[i],x,l.y,z,Math.PI/2-angle);obj.name='tower_furniture_'+l.level+'_'+ids[i];
+ }
+ }
  if(plan.lift){
  const l=plan.lift;
  const platform=place(l.platformId,l.x,0,l.z);
