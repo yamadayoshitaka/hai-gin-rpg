@@ -1,6 +1,6 @@
 import {createTowerPlan} from './tower-structure.mjs';
 import {renderSpiralStairBOM} from './building-structure.js';
-export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,stairMaterial,createObject}={}){
+export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,stairMaterial,createObject,includeBridges=true}={}){
  const root=new THREE.Group();root.name='circular_tower';
  const mat=stone??new THREE.MeshStandardMaterial({color:0x89857c,roughness:.9});
  const attach=(parent,geos,name)=>{
@@ -70,7 +70,7 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  platform.name='tower_lift_platform';platform.userData.stops=l.stops;
  place(l.winchId,l.x,l.winchY,l.z);
  }
- for(const l of plan.levels)if(l.bridge){
+ for(const l of plan.levels)if(includeBridges&&l.bridge){
  const b=l.bridge,a=b.angle,r=plan.radius+b.length/2;
  place(b.catalogId,r*Math.cos(a),b.y,r*Math.sin(a),Math.PI/2-a);
  }
@@ -125,5 +125,17 @@ export function renderTwinTower(THREE,{floors=5,radius=9,rise=4.8,...options}={}
  secondary.position.x=radius*2+12;
  root.add(main,secondary);
  root.userData.enemySpawns=[main,secondary].flatMap((t,i)=>t.userData.enemySpawns.map(p=>({...p,id:i+'_'+p.id,x:p.x+t.position.x})));
+ return root;
+}
+
+export function renderTwinTower(THREE,options={}){
+ const root=new THREE.Group();root.name='twin_tower';
+ const mainPlan=createTowerPlan({bridgeAngle:0});
+ const sidePlan=createTowerPlan({bridgeAngle:Math.PI,radius:8});
+ const main=renderTower(THREE,{...options,plan:mainPlan});
+ const side=renderTower(THREE,{...options,plan:sidePlan,includeBridges:false});
+ side.position.x=mainPlan.radius+12+sidePlan.radius;
+ root.add(main,side);
+ root.userData.enemySpawns=[...(main.userData.enemySpawns??[]),...(side.userData.enemySpawns??[]).map(p=>({...p,id:'side_'+p.id,x:p.x+side.position.x}))];
  return root;
 }
