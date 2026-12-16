@@ -40,7 +40,7 @@ def generate(name, index, size, root):
     color, rough = PALETTES[name]
     def save(kind, array):
         img=Image.fromarray(np.clip(array,0,255).astype(np.uint8))
-        for n in sorted(set([size,2048,1024,512,256]),reverse=True):
+        for n in sorted(set([size, min(size,1024)]),reverse=True):
             if n>size: continue
             dest=root/str(n)/name
             dest.mkdir(parents=True,exist_ok=True)
@@ -61,7 +61,7 @@ def generate(name, index, size, root):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--size",type=int,default=4096,choices=[256,512,1024,2048,4096])
+    p.add_argument("--size",type=int,default=2048,choices=[256,512,1024,2048,4096])
     p.add_argument("--output",type=Path,default=Path("generated/terrain-pbr"))
     p.add_argument("--material",choices=PALETTES)
     args=p.parse_args()
