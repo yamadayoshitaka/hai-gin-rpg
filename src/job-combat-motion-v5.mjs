@@ -184,5 +184,7 @@ export function sampleCombat(id,time,{ageTempo=1,amp=1,hand='r',build='normal',j
  if(twoHanded){
   const spacing=Number.isFinite(gripSpacing)?clamp(gripSpacing,0,.35):.10;
   p.secondaryGrip=p.hand.map((v,i)=>v-p.blade[i]*spacing);
+  // Explicit two-handed clips use the same grip target for the off-hand.
+  p.off=p.secondaryGrip.slice();
  }
  }const mirror=hand==='l'?-1:1;p.hip*=mirror*amp*R;p.chest*=mirror*amp*R;p.lean*=R;p.shift[0]*=mirror*amp;p.shift[1]*=amp;p.hand[0]*=mirror;p.off[0]*=mirror;p.blade[0]*=mirror;if(p.weaponGrip){p.weaponGrip[0]*=mirror;p.weaponTip[0]*=mirror;if(p.secondaryGrip)p.secondaryGrip[0]*=mirror;}p.drop*=amp;p.handSide=hand;p.offSide=hand==='l'?'r':'l';return p}
