@@ -1,0 +1,22 @@
+// Runtime adapter for the approved 10x capital plan. Keep the existing castle, river,
+// and inner town at their authored elevation; grade the outer districts separately later.
+export const TWIN_TOWER_ID='tower_twin_complex_001';
+export const TWIN_TOWER_NAME='双塔複合施設';
+export function expandCapitalPlan(core,terrain,plots,roads){
+ const coreW=core.bounds[1]-core.bounds[0],coreD=core.bounds[3]-core.bounds[2];
+ const width=Number(terrain.size.width),depth=Number(terrain.size.depth);
+ if(!Number.isFinite(width)||!Number.isFinite(depth)||Math.abs(width*depth/(coreW*coreD)-10)>1e-6)throw Error('Capital expansion area mismatch');
+ const bounds=[-width/2,width/2,0,depth],offset=depth/2;
+ const outsideCore=(x,z,pad=0)=>x<core.bounds[0]-pad||x>core.bounds[1]+pad||z>core.bounds[3]+pad;
+ const tower={id:TWIN_TOWER_ID,x:Math.max(85,core.bounds[1]+28),z:27,rotate:0,expanded:true};
+ const extra=plots.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)&&outsideCore(p.x,p.z+offset,12)&&p.z+offset>12&&p.z+offset<depth-12&&Math.abs(p.x)<width/2-12&&Math.hypot(p.x-tower.x,p.z+offset-tower.z)>34)
+ .map(p=>({id:p.id,x:p.x,z:p.z+offset,rotate:p.rotation||0,expanded:true,district:p.district,condition:'intact'}));
+ const roadPieces=[];
+ for(const r of roads){
+  const dx=r.b.x-r.a.x,dz=r.b.z-r.a.z,length=Math.hypot(dx,dz),n=Math.ceil(length/12);
+  for(let i=0;i<n;i++){const f=(i+.5)/n,x=r.a.x+dx*f,z=r.a.z+dz*f+offset;if(outsideCore(x,z,9)&&Math.abs(x)<width/2&&z>0&&z<depth)roadPieces.push({x,z,length:length/n+.08,width:r.width,yaw:Math.atan2(dx,dz)});}
+ }
+ // Keep the existing inner gate as a connection between the old and new districts.
+ for(let z=core.bounds[3]+6;z<depth-5;z+=12)roadPieces.push({x:0,z,length:12.1,width:8,yaw:0});
+ return {...core,bounds,coreBounds:[...core.bounds],objects:[...core.objects,tower,...extra],expandedRoads:roadPieces,expandedTown:true,areaRatio:width*depth/(coreW*coreD),expandedPlots:extra.length};
+}
