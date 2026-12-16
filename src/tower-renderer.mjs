@@ -1,3 +1,4 @@
+import {createTowerLiftMotion} from './tower-navigation.mjs';
 import {createTowerPlan} from './tower-structure.mjs';
 import {renderSpiralStairBOM} from './building-structure.js';
 export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,stairMaterial,createObject,includeBridges=true}={}){
@@ -99,6 +100,7 @@ export function renderTower(THREE,{plan=createTowerPlan(),mergeGeometries,stone,
  root.userData.floorThemes=plan.levels.map(l=>({level:l.level,name:l.level===plan.floors?'ボスの間':l.level===1?'守衛詰所':l.level%2===0?'魔法研究室':'物資倉庫'}));
  root.userData.navigation={floors:plan.levels.map(l=>({level:l.level,y:l.y,outerRadius:l.deck.outerRadius,innerRadius:l.deck.innerRadius,liftOpening:l.deck.liftOpening,openings:l.openings,wallSegments:l.walls,landing:l.landing})),stair:plan.stair,lift:plan.lift,bridges:plan.levels.filter(l=>l.bridge).map(l=>l.bridge)};
  root.userData.navigationFloors=plan.levels.map(l=>({level:l.level,y:l.y,outerRadius:l.deck.outerRadius,innerRadius:l.deck.innerRadius,liftOpening:l.deck.liftOpening,landings:l.landing.angles.map(a=>({x:3.1*Math.cos(a),z:3.1*Math.sin(a),width:2.4,depth:2.2})),bridge:l.bridge}));
+ if(plan.lift){const platform=root.getObjectByName('tower_lift_platform');if(platform){const motion=createTowerLiftMotion(plan.lift);root.userData.liftMotion=motion;root.userData.tickLift=dt=>{platform.position.y=motion.tick(dt);return platform.position.y};}}
  root.userData.towerPlan=plan;return root;
 }
 
