@@ -98,3 +98,13 @@ export function towerEnemyUpdateInterval({distance,floor,playerFloor,engaged=fal
  if(band===1||gap===1)return .2;
  return distance<12?0:.1;
 }
+
+export function createTowerEnemyScheduler(){
+ const elapsed=new Map();
+ return {shouldUpdate(id,dt,context){
+ const interval=towerEnemyUpdateInterval(context);
+ const time=(elapsed.get(id)??0)+Math.max(0,dt);
+ if(interval===0||time>=interval){elapsed.set(id,0);return true}
+ elapsed.set(id,time);return false;
+ },remove(id){elapsed.delete(id)},clear(){elapsed.clear()}};
+}
