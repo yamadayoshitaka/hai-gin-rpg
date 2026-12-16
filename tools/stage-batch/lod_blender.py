@@ -2,6 +2,7 @@ import bpy,sys,json
 from pathlib import Path
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
 bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
+out.mkdir(parents=True,exist_ok=True)
 rows=[]
 for level,ratio in ((1,.55),(2,.25)):
     bpy.ops.wm.open_mainfile(filepath=str(src.resolve()))
@@ -10,9 +11,12 @@ for level,ratio in ((1,.55),(2,.25)):
         o.data.calc_loop_triangles()
         before=len(o.data.loop_triangles)
         if before<400:continue
+        if o.get("architecture_shell") or o.get("map_tile") or o.get("damageable"):continue
+        if any(k in o.name.lower() for k in ("stair","floor","wall","collision","rail","door","terrain_merged")):continue
         if o.data.users>1:o.data=o.data.copy()
         bpy.context.view_layer.objects.active=o
         m=o.modifiers.new("Distant LOD","DECIMATE");m.ratio=ratio
+        m.use_collapse_triangulate=True
         bpy.ops.object.modifier_apply(modifier=m.name)
         o.data.calc_loop_triangles()
         rows.append({"level":level,"mesh":o.name,"before":before,"after":len(o.data.loop_triangles)})
