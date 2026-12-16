@@ -1,0 +1,55 @@
+name: Terrain runtime preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active=False
+                  self.parts=[]
+                  self.scripts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=="script":
+                      a=dict(attrs)
+                      self.active="src" not in a and a.get("type","").lower() in ("","module","text/javascript","application/javascript")
+                      self.parts=[]
+              def handle_data(self,data):
+                  if self.active: self.parts.append(data)
+              def handle_endtag(self,tag):
+                  if tag=="script" and self.active:
+                      self.scripts.append("".join(self.parts))
+                      self.active=False
+          p=Scripts()
+          p.feed(Path("world-action-castle.html").read_text())
+          assert p.scripts
+          for i,s in enumerate(p.scripts):
+              f=Path(f"/tmp/terrain-script-{i}.mjs")
+              f.write_text(s)
+              subprocess.run(["node","--check",str(f)],check=True)
+          PY
+      - name: Verify mobile maps
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          for m in ("grass","soil","wasteland","gravel","rock","stone","brick","moss","sand","char"):
+              for k in ("basecolor","normal","orm"):
+                  p=Path("generated/terrain-pbr/1024")/m/(k+".png")
+                  with p.open("rb") as f: h=f.read(24)
+                  assert h[:8]==b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",h[16:24])==(1024,1024),p
+          PY
