@@ -1,4 +1,5 @@
 name: World preview - publish only
+# Regressions remain blocking; retry after instancing and bounded render-range correction.
 on:
   workflow_dispatch:
   push:

@@ -21,10 +21,10 @@ test('visibility has separate enter and exit radii and never flickers inside hys
  assert.ok(stableRenderRange(26,22,true,6));
  assert.equal(stableRenderRange(26,22,false,6),false);
  assert.equal(stableRenderRange(29,22,true,6),false);
- assert.ok(townRenderVisible({shell:true,distance:190,quality:0}));
- assert.ok(townRenderVisible({detail:2,distance:26,quality:1,previousVisible:true}));
- assert.equal(townRenderVisible({detail:2,distance:28,quality:1,previousVisible:true}),false);
- assert.ok(regionalRenderVisible({name:'outer_wall',distance:180,pressure:3,quality:2}).visible);
+ assert.ok(townRenderVisible({shell:true,distance:150,quality:2}));
+ assert.ok(townRenderVisible({detail:2,distance:20,quality:1,previousVisible:true}));
+ assert.equal(townRenderVisible({detail:2,distance:22,quality:1,previousVisible:true}),false);
+ assert.ok(regionalRenderVisible({name:'outer_wall',distance:145,pressure:3,quality:2}).visible);
  assert.ok(regionalRenderVisible({name:'chair',distance:15,pressure:3,quality:2}).visible);
  assert.equal(castleLodDetail('wall_clock'),1);
  assert.equal(castleLodDetail('wall_rivet'),2);
@@ -37,3 +37,5 @@ test('regional buildings are requested before the old visible radius and retaine
  assert.deepEqual([...normal.retained],[...busy.retained]);
  assert.equal(busy.concurrency,1);
 });
+
+test('separate prefetch and draw budgets prevent warming from expanding GPU workload',()=>{const site={id:'remote',bounds:[210,240,-5,5]};assert.ok(regionalStreamPlan([site],0,0,2,0).near.length);assert.equal(regionalRenderVisible({name:'outer_wall',distance:210,quality:2}).visible,false);assert.equal(townRenderVisible({detail:0,distance:65,quality:2,previousVisible:true}),false);assert.equal(townRenderVisible({decoration:true,distance:23,quality:2,previousVisible:true}),false);});

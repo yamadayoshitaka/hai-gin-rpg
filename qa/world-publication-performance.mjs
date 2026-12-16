@@ -13,14 +13,16 @@ try{
  await page.goto(url+'silver-reign-field.html?perfAudit='+Date.now(),{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>typeof window.castlePerformance==='function'&&document.querySelector('#walkPad')&&!document.querySelector('#walkPad').hidden,null,{timeout:240000});
  await page.getByRole('combobox',{name:'描画品質'}).selectOption(quality);
+ // Identical weather and sunlight eliminate wall-clock driven changes in shadow/light load.
+ await page.evaluate(()=>{for(const [id,value] of [['dayPhase','12'],['stageWeather','clear']]){const e=document.getElementById(id);if(!e)throw Error('Missing comparison control '+id);e.value=value;e.dispatchEvent(new Event('change',{bubbles:true}));}});report.conditions={hour:12,weather:'clear'};
  report.portalAudit=await page.evaluate(()=>window.castlePortalAudit?.()??null);
  async function sample(name,slot){
   if(slot!==null){const ok=await page.evaluate(s=>window.castleAuditFloor?.(s)??false,slot);if(!ok)throw Error('Safe floor entry failed: '+name);}
-  await page.waitForTimeout(7000);
-  await page.waitForTimeout(14000);
-  const all=await page.evaluate(()=>window.castlePerformance().slice(-8));
+  await page.waitForTimeout(10000);
+  await page.waitForTimeout(22000);
+  const all=await page.evaluate(()=>window.castlePerformance().slice(-12));
   const rows=slot===null?all:all.filter(r=>r.area==='castle'&&r.streamFloor===slot);
-  if(rows.length<3)throw Error('Insufficient samples: '+name);
+  if(rows.length<8)throw Error('Insufficient samples: '+name);
   const p={name,samples:rows.length};
   for(const [field,key,q] of [['fpsMedian','fps',.5],['fpsP10','fps',.1],['cpuP95','frameCpuMs',.95],['callsP95','drawCalls',.95],['trianglesP95','triangles',.95],['texturesP95','textures',.95],['geometriesP95','geometries',.95]])p[field]=quantile(rows.map(r=>r[key]),q);
   if(Object.values(p).some(v=>v===null))throw Error('Invalid metrics: '+name);
@@ -31,7 +33,7 @@ try{
  if(baseline){
   const old=JSON.parse(await fs.readFile(baseline,'utf8'));
   if(old.errors.length||old.profiles.length!==report.profiles.length)throw Error('Incomplete baseline; refuse publication');
-  if((old.quality??'1')!==quality)throw Error('Quality mismatch with baseline');
+  if((old.quality??'1')!==quality||JSON.stringify(old.conditions)!==JSON.stringify(report.conditions))throw Error('Comparison conditions mismatch with baseline');
   const prev=new Map(old.profiles.map(p=>[p.name,p]));report.workloadReduction=[];
   for(const p of report.profiles){
    const b=prev.get(p.name);if(!b)throw Error('Missing baseline '+p.name);

@@ -11,11 +11,12 @@ export function regionalStreamPlan(sites,x,z,quality=1,pressure=0){
 }
 export function townRenderVisible({ground=false,water=false,decoration=false,shell=false,defense=false,detail=0,distance=0,quality=1,previousVisible=false}={}){
  if(ground||water)return true;
- if(defense)return stableRenderRange(distance,180,previousVisible,24);
- if(shell)return stableRenderRange(distance,[200,240,300][quality]??240,previousVisible,28);
- if(decoration||detail===2)return stableRenderRange(distance,[18,22,26][quality]??22,previousVisible,5);
- if(detail===0)return stableRenderRange(distance,[75,105,140][quality]??105,previousVisible,16);
- return stableRenderRange(distance,[30,42,56][quality]??42,previousVisible,8);
+ if(decoration)return stableRenderRange(distance,18,previousVisible,3);
+ if(defense)return stableRenderRange(distance,180,previousVisible,8);
+ if(shell)return stableRenderRange(distance,[75,110,150][quality]??110,previousVisible,8);
+ if(detail===2)return stableRenderRange(distance,18,previousVisible,3);
+ if(detail===0)return stableRenderRange(distance,[25,38,52][quality]??38,previousVisible,4);
+ return stableRenderRange(distance,[25,38,52][quality]??38,previousVisible,4);
 }
 export function castleStructuralVisible({critical=false,shell=false,distance=0,verticalDistance=0}={}){
  return shell||critical&&distance<15&&verticalDistance<12;
@@ -34,6 +35,6 @@ export function regionalRenderVisible({name='',distance=0,verticalDistance=0,ins
  if(ground||portal&&distance<15)return {visible:true,band,detail};
  // Keep full silhouettes; only detail meshes lose their render layer. High pressure
  // may defer far tiny items, never nearby architecture, portals, or furniture.
- const limit=detail===0?(inside?[45,60,80][q]:[200,240,300][q]):detail===1?(pressure>=2?[20,22,26][q]:[32,44,58][q]):[18,22,26][q];
- return {visible:stableRenderRange(distance,limit,previousVisible,detail===0?20:detail===1?8:5),band,detail};
+ const limit=detail===0?(inside?[35,46,56][q]:[75,110,150][q]):detail===1?(pressure>=2?[20,22,26][q]:[25,38,52][q]) :[16,18,20][q];
+ return {visible:stableRenderRange(distance,limit,previousVisible,detail===0?8:detail===1?4:3),band,detail};
 }
