@@ -81,11 +81,13 @@ def furnish(family,floor,unit,g,cube):
                 piece("stone_hearth_lintel",(cx,cy,1.1),(.85,sy,.2))
                 piece("stone_hearth_base",(cx,cy,.065),(.90,sy,.13))
                 piece("stone_hearth_back",(cx+.34,cy,.56),(.12,sy,.92))
+                piece("charred_hearth_inner",(cx+.265,cy,.46),(.025,sy*.65,.65),True)
                 for dy in (-sy*.18,sy*.18):piece("wood_hearth_log",(cx-.04,cy+dy,.17),(.48,.10,.10))
                 piece("stone_hearth_mantel",(cx-.02,cy,1.23),(.94,sy+.12,.10),True)
             else:
                 piece("wood_chest_body",(cx,cy,.40),(.85,sy,.70))
                 piece("wood_chest_lid",(cx,cy,.78),(.88,sy+.025,.09))
+                piece("wood_chest_base_trim",(cx,cy,.065),(.89,sy+.035,.06),True)
                 for dy in (-sy*.34,sy*.34):piece("metal_chest_strap",(cx-.44,cy+dy,.42),(.035,.07,.73),True)
                 piece("metal_chest_lock",(cx-.46,cy,.65),(.05,.13,.16),True)
                 for dy in (-sy*.30,sy*.30):piece("metal_chest_hinge",(cx+.43,cy+dy,.72),(.045,.10,.13),True)
