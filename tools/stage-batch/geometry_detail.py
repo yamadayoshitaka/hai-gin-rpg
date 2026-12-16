@@ -18,7 +18,7 @@ for o in list(bpy.context.scene.objects):
         if edges:bmesh.ops.bevel(bm,geom=edges,offset=width,segments=3 if soft else 1,affect="EDGES",clamp_overlap=True)
         bm.normal_update();bm.to_mesh(o.data);bm.free();o.data.update()
         # Avoid expensive weighted-normal bake on repeated architecture meshes.
-    if any(k in n for k in ("leaf","trunk","rock","barrel","fabric","pillow","mattress","candle")):
+    if not o.get("map_tile") and any(k in n for k in ("leaf","trunk","rock","barrel","fabric","pillow","mattress","candle")):
         for face in o.data.polygons:face.use_smooth=True
     # Bake modifiers before UV generation so bevel faces receive material coordinates.
     if not o.data.shape_keys and o.modifiers:
