@@ -20,6 +20,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             tools/stage-batch/build_regional_candidates.py
+            tools/stage-batch/lod_blender.py
             tools/stage-batch/publish_continent_sites.py
       - uses: actions/checkout@v4
         with:
@@ -70,7 +71,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy
           unset PYTHONPATH PYTHONHOME
-          /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-build/new-sites.json pages-dist regional-build/models
+          /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/build_regional_candidates.py -- regional-build/new-sites.json pages-dist regional-build/models --save-regional-blend
           python - <<'PY'
           import json,struct
           from pathlib import Path
@@ -82,6 +83,29 @@ jobs:
                   magic,version,size=struct.unpack('<4sII',h.read(12))
                   assert magic==b'glTF' and version==2 and size==f.stat().st_size,s['id']
           assert len(list((p/'models').glob('*.glb')))==34
+          PY
+      - name: Generate shared regional LOD variants
+        run: |
+          set -euo pipefail
+          for source in regional-build/models/*.blend; do
+            test -f "$source"
+            id=$(basename "$source" .blend)
+            /usr/bin/blender -b --python-exit-code 1 -P tools/stage-batch/lod_blender.py -- "$source" "regional-build/lod/$id"
+            test -s "regional-build/lod/$id/lod-1.glb"
+            test -s "regional-build/lod/$id/lod-2.glb"
+            rm "$source"
+          done
+          python - <<'PY'
+          import json,struct
+          from pathlib import Path
+          p=Path('regional-build')
+          sites=json.loads((p/'sites.json').read_text())
+          for s in sites:
+              for level in (1,2):
+                  f=p/'lod'/s['id']/f'lod-{level}.glb'
+                  with f.open('rb') as h:
+                      magic,version,size=struct.unpack('<4sII',h.read(12))
+                  assert magic==b'glTF' and version==2 and size==f.stat().st_size,f
           PY
       - name: Validate regional audit and prepare canonical registration
         run: |
