@@ -19,10 +19,15 @@ try{
  async function sample(name,slot){
   if(slot!==null){const ok=await page.evaluate(s=>window.castleAuditFloor?.(s)??false,slot);if(!ok)throw Error('Safe floor entry failed: '+name);}
   await page.waitForTimeout(10000);
-  await page.waitForTimeout(22000);
-  const all=await page.evaluate(()=>window.castlePerformance().slice(-12));
-  const rows=slot===null?all:all.filter(r=>r.area==='castle'&&r.streamFloor===slot);
-  if(rows.length<8)throw Error('Insufficient samples: '+name);
+  const deadline=Date.now()+240000;
+  let rows=[];
+  do {
+   await page.waitForTimeout(10000);
+   const all=await page.evaluate(()=>window.castlePerformance().slice(-12));
+   rows=slot===null?all:all.filter(r=>r.area==='castle'&&r.streamFloor===slot);
+   if(rows.length>=12)break;
+  }while(Date.now()<deadline);
+  if(rows.length<8)throw Error('Insufficient samples: '+name+' count='+rows.length);
   const p={name,samples:rows.length};
   for(const [field,key,q] of [['fpsMedian','fps',.5],['fpsP10','fps',.1],['cpuP95','frameCpuMs',.95],['callsP95','drawCalls',.95],['trianglesP95','triangles',.95],['texturesP95','textures',.95],['geometriesP95','geometries',.95]])p[field]=quantile(rows.map(r=>r[key]),q);
   if(Object.values(p).some(v=>v===null))throw Error('Invalid metrics: '+name);
