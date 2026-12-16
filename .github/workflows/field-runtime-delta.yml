@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Stream regional LODs and publish field material improvements v1'
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Stream regional LODs and publish field material improvements v2'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment:
