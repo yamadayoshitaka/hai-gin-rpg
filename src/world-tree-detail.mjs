@@ -14,6 +14,36 @@ export function createDetailedTrees(scene){
  const models=new Map(),meshes=[],ids=new Set();let signature='',loadPromise=null,registered=0;
  const loader=new GLTFLoader(),dummy=new T.Object3D(),tint=new T.Color();
  let approvedLODs=new Map();
+ const lodCache=new Map();
+ async function loadLOD(type,level){
+ const key=type+':'+level;
+ if(lodCache.has(key))return lodCache.get(key);
+ const url=approvedLODs.get(type)?.levels.get(level);
+ if(!url)return null;
+ const promise=(async()=>{
+ try{
+ const root=(await loader.loadAsync(url)).scene;
+ root.updateMatrixWorld(true);
+ const bounds=new T.Box3().setFromObject(root);
+ const height=bounds.max.y-bounds.min.y;
+ if(!Number.isFinite(height)||height<=0)throw Error('Invalid tree bounds');
+ const center=bounds.getCenter(new T.Vector3());
+ const parts=[];
+ root.traverse(o=>{
+ if(!o.isMesh||!o.geometry||Array.isArray(o.material))return;
+ const geometry=o.geometry.clone();
+ geometry.applyMatrix4(o.matrixWorld);
+ geometry.translate(-center.x,-bounds.min.y,-center.z);
+ geometry.scale(1/height,1/height,1/height);
+ geometry.computeBoundingSphere();
+ parts.push({geometry,material:o.material,key:/leaf|crown|foliage|needle/i.test(o.name+' '+o.material?.name)?'leaf':'wood'});
+ });
+ return parts.length?parts:null;
+ }catch(e){console.warn('Tree LOD load failed',type,level,e);lodCache.delete(key);return null;}
+ })();
+ lodCache.set(key,promise);return promise;
+ }
+
  async function load(){
  if(loadPromise)return loadPromise;
  loadPromise=(async()=>{const rows=[];
@@ -47,5 +77,5 @@ export function createDetailedTrees(scene){
  for(const [type,{parts}] of models){const trees=selected.filter(t=>t.type===type);if(!trees.length)continue;const cells=new Map();for(const t of trees){const key=Math.floor(t.x/24)+','+Math.floor(t.z/24);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(t);}for(const cell of cells.values())for(const p of parts){const m=new T.InstancedMesh(p.geometry,p.material,cell.length);cell.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);dummy.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[type]??5)*t.scale);dummy.rotation.set(0,t.yaw,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});m.userData.seasonLeaf=p.key==='leaf'&&!['pine','cedar'].includes(type);m.visible=!(activeSeason==='winter'&&m.userData.seasonLeaf);m.computeBoundingSphere();scene.add(m);meshes.push(m);}}
  return true;}
  let activeSeason='spring';function season(name,snow){activeSeason=name;for(const {parts} of models.values())for(const p of parts)if(p.key==='leaf'&&p.base){p.material.color.copy(p.base).multiply(tint.setHex(({spring:0xddeebc,summer:0xffffff,autumn:0xdb943c,winter:0xbac7c8})[name]??0xffffff)).lerp(tint.setHex(0xffffff),snow*.25);}for(const m of meshes)m.visible=!(name==='winter'&&m.userData.seasonLeaf);}
- function fallingModel(t){const src=models.get(t.type);if(!src)return null;const g=new T.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=t.yaw;g.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[t.type]??5)*t.scale);for(const p of src.parts)g.add(new T.Mesh(p.geometry,p.material));return g;}return {load,update,season,fallingModel,ids,get approvedLODs(){return approvedLODs;},get registered(){return registered;},get types(){return [...models.keys()];}};
+ function fallingModel(t){const src=models.get(t.type);if(!src)return null;const g=new T.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=t.yaw;g.scale.setScalar(({oak:5.8,pine:8.5,birch:7,cedar:9,willow:5.2}[t.type]??5)*t.scale);for(const p of src.parts)g.add(new T.Mesh(p.geometry,p.material));return g;}return {load,update,season,fallingModel,ids,loadLOD,get approvedLODs(){return approvedLODs;},get registered(){return registered;},get types(){return [...models.keys()];}};
 }
