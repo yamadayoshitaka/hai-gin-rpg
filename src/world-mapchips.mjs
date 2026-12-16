@@ -40,6 +40,21 @@ export async function createMapChipLibrary(report=()=>{}){
  if(groundBox.isEmpty())groundBox.copy(all);
  const size=groundBox.getSize(new T.Vector3());if(id.startsWith('tile-')&&(!parts.length&&!water.length||size.x<=0||size.z<=0))throw Error('無効な地形GLB '+id);
  return {id,parts,grass,water,box:groundBox,size};})();templates.set(cacheKey,promise);try{return await promise;}catch(e){templates.delete(cacheKey);if(level!==0)return get(id,0);throw e;}}
+ const pendingLOD=new Map();let activeLOD=0;
+ function prefetchLOD(id,level){
+  if(!registry.get(id)?.lod_variants?.[String(level)]||templates.has(id+'|'+level))return;
+  const key=id+'|'+level;
+  if(!pendingLOD.has(key)&&pendingLOD.size<24)pendingLOD.set(key,{id,level});
+  pumpLOD();
+ }
+ function pumpLOD(){
+  while(activeLOD<2&&pendingLOD.size){
+   const [key,job]=pendingLOD.entries().next().value;pendingLOD.delete(key);
+   if(templates.has(key))continue;
+   activeLOD++;
+   get(job.id,job.level).catch(()=>{}).finally(()=>{activeLOD--;pumpLOD();});
+  }
+ }
  const core=['tile-grass','tile-soil','tile-straight','tile-slope','tile-hill','tile-mountain','tile-valley','tile-cliff','tile-river','tile-riverbank','tile-shore','tile-sea','tile-deepsea','rock-review','bush-review'];
  const loaded=new Map();let done=0;await Promise.all([0,1].map(async n=>{for(let i=n;i<core.length;i+=2){const id=core[i];const t=await get(id);loaded.set(id,t);report('城マップチップ '+(++done)+'/'+core.length+' '+id);}}));
  const fallback=loaded.get('tile-grass').parts[0].mat;const terrainMaterials=new Map();
@@ -67,5 +82,5 @@ export async function createMapChipLibrary(report=()=>{}){
  function prop(id,placements){const src=loaded.get(id),out=[],dummy=new T.Object3D();if(!src||!placements.length)return out;const center=src.box.getCenter(new T.Vector3());for(const part of src.parts){const g=part.geo.clone();g.translate(-center.x,-src.box.min.y,-center.z);const mesh=new T.InstancedMesh(g,part.mat,placements.length);placements.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,p.yaw,0);dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});mesh.computeBoundingSphere();out.push(mesh);}return out;}
  function grassPatches(placements,season='summer'){const src=loaded.get('tile-grass'),out=[],dummy=new T.Object3D();if(!src?.grass.length||!placements.length)return out;const center=src.box.getCenter(new T.Vector3());for(const part of src.grass){const g=part.geo.clone();g.morphAttributes={};g.translate(-center.x,-src.box.min.y,-center.z);const mesh=new T.InstancedMesh(g,part.mat,placements.length);placements.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,p.yaw,0);dummy.scale.set(1,season==='winter'?.3:season==='spring'?.85:1,1);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);const c=new T.Color().setScalar(.83+.17*(.5+.5*Math.sin(p.x*2.19+p.z*1.47)));mesh.setColorAt(i,c);});mesh.computeBoundingSphere();out.push(mesh);}return out;}
  function waterMaterial(id){const src=loaded.get(id);return src?.water[0]?.mat??null;}
- const plantMaterials=new Map();for(const id of ['tile-grass','bush-review']){const src=loaded.get(id);for(const p of [...(src?.grass??[]),...(id==='bush-review'?src?.parts??[]:[])])if(p.mat.color)plantMaterials.set(p.mat,p.mat.color.clone());}function season(name,snow){const tint=new T.Color(({spring:0xb7e58b,summer:0xffffff,autumn:0xc29a57,winter:0xb5b39a})[name]??0xffffff);for(const [m,base] of plantMaterials)m.color.copy(base).multiply(tint).lerp(new T.Color(0xdce4e7),snow*.3);}return {terrain,prop,grassPatches,waterMaterial,loaded,registry,season,getLOD:(id,level)=>get(id,level===2?2:level===1?1:0),groundMaterial:fallback};
+ const plantMaterials=new Map();for(const id of ['tile-grass','bush-review']){const src=loaded.get(id);for(const p of [...(src?.grass??[]),...(id==='bush-review'?src?.parts??[]:[])])if(p.mat.color)plantMaterials.set(p.mat,p.mat.color.clone());}function season(name,snow){const tint=new T.Color(({spring:0xb7e58b,summer:0xffffff,autumn:0xc29a57,winter:0xb5b39a})[name]??0xffffff);for(const [m,base] of plantMaterials)m.color.copy(base).multiply(tint).lerp(new T.Color(0xdce4e7),snow*.3);}return {terrain,prop,grassPatches,waterMaterial,loaded,registry,season,prefetchLOD,getLOD:(id,level)=>get(id,level===2?2:level===1?1:0),groundMaterial:fallback};
 }
