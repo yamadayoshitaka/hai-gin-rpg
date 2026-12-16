@@ -150,6 +150,7 @@ export const OBJECT_CATALOG=Object.freeze({
  cottage_stairs_001:{id:'cottage_stairs_001',name:'木製階段',category:'室内家具',kind:'furniture',widthCells:2,depthCells:4,passable:false},
  spiral_stairs_2f_001:{id:'spiral_stairs_2f_001',name:'螺旋階段（2階建て用）',category:'建築部品',kind:'building_component',widthCells:4,depthCells:4,passable:false,floors:2},
  tower_skybridge_roofed_001:{id:'tower_skybridge_roofed_001',name:'塔の屋根付き石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true,roofed:true},
+ tower_round_floor_001:{id:'tower_round_floor_001',name:'塔の円形床・螺旋階段開口付き',category:'建築部品',kind:'building_component',widthCells:14,depthCells:14,passable:true,towerFloor:true},
  tower_round_shell_001:{id:'tower_round_shell_001',name:'円筒形石造塔（1階分）',category:'建築部品',kind:'building_component',widthCells:14,depthCells:14,passable:false,towerShell:true},
  tower_skybridge_001:{id:'tower_skybridge_001',name:'塔の石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true},
  spiral_stairs_tower_001:{id:'spiral_stairs_tower_001',name:'塔の螺旋階段（階高4.8m）',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,floors:2,towerStair:true},
@@ -211,7 +212,17 @@ export function createObjectById(id,{cellSize=2.2}={}){
 
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
-  if(definition.towerShell){
+  if(definition.towerFloor){
+   const surface=typeof document!=='undefined'?cottageSurface('stone'):null;
+   const stone=new THREE.MeshStandardMaterial({color:surface?0xffffff:0x89857c,roughness:.92,map:surface?.map??null,normalMap:surface?.normal??null,roughnessMap:surface?.roughness??null});
+   const shape=new THREE.Shape();shape.absarc(0,0,6.6,0,Math.PI*2,false);
+   const hole=new THREE.Path();hole.absarc(0,0,3.6,0,Math.PI*2,true);shape.holes.push(hole);
+   const geometry=new THREE.ExtrudeGeometry(shape,{depth:.35,bevelEnabled:false,curveSegments:48});geometry.rotateX(Math.PI/2);
+   const p=geometry.attributes.position,uv=geometry.attributes.uv;
+   for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/2,p.getZ(i)/2);
+   const mesh=new THREE.Mesh(geometry,stone);mesh.name='tower_annular_floor';mesh.receiveShadow=true;root.add(mesh);
+   root.userData.towerFloor={outerRadius:6.6,openingRadius:3.6,deckY:0,thickness:.35};
+  }else if(definition.towerShell){
    const surface=typeof document!=='undefined'?cottageSurface('stone'):null;
    const stone=new THREE.MeshStandardMaterial({color:surface?0xffffff:0x89857c,roughness:.92,map:surface?.map??null,normalMap:surface?.normal??null,roughnessMap:surface?.roughness??null});
    const parts=[],radius=6.6,count=48;
