@@ -60,6 +60,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             silver-reign-field.html
+            tools/stage-batch/auto-optimize.py
             src/world-*.mjs
             src/environment-clock.mjs
             src/weather-runtime.mjs
@@ -217,6 +218,14 @@ jobs:
           PY
           python source/tools/stage-batch/register_regional_master.py pages-dist --verify
           du -sh pages-dist
+      - name: Refresh immutable registered-object LOD catalog after every asset update
+        run: |
+          set -euo pipefail
+          if [[ -f world/tools/stage-batch/auto-optimize.py ]]; then
+            npm install --prefix /tmp/world-auto-cli @gltf-transform/cli
+            python3 world/tools/stage-batch/auto-optimize.py --site pages-dist --catalog-only --cli /tmp/world-auto-cli/node_modules/.bin/gltf-transform
+            cp world/src/world-registered-lod.mjs world/src/world-asset-budget.mjs world/src/world-asset-stream.mjs pages-dist/src/
+          fi
       - name: Reject increases to existing asset geometry, texture and LOD budgets
         run: |
           node world/qa/world-asset-budget.mjs gate pages-dist perf-gate/asset-candidate.json perf-gate/asset-baseline.json

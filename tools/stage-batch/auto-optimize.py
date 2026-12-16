@@ -37,22 +37,28 @@ def protected(g):
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--site',required=True);ap.add_argument('--cli',required=True);ap.add_argument('--all',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--site',required=True);ap.add_argument('--cli',required=True);ap.add_argument('--all',action='store_true');ap.add_argument('--catalog-only',action='store_true');a=ap.parse_args()
     root=P(a.site).resolve();base=root/'stage-output';out=root/'auto-optimized';out.mkdir(exist_ok=True)
     catalog=json.loads((base/'object-master.json').read_text());rows=catalog.get('models') or catalog.get('assets') or []
-    plots=json.loads((root/'capital-output/plots.json').read_text());ids={p['id'] for p in plots}|{'castle-grand-hall-v1'}
+    plots=[] if a.catalog_only else json.loads((root/'capital-output/plots.json').read_text());ids={p['id'] for p in plots}|{'castle-grand-hall-v1'}
+    if a.catalog_only: a.all=True;ids=set()
     if a.all:ids.update(r['id'] for r in rows if r.get('id') and (r.get('url') or r.get('glb')))
-    records={}; failures={};cache=P(os.getenv('AUTO_OPT_CACHE','/tmp/auto-opt-cache'));cache.mkdir(parents=True,exist_ok=True)
+    cli_version=subprocess.check_output([a.cli,'--version'],text=True).strip()
+    records={}; failures={}; skipped={};cache=P(os.getenv('AUTO_OPT_CACHE','/tmp/auto-opt-cache'));cache.mkdir(parents=True,exist_ok=True)
     for id in sorted(ids):
         e=select(rows,id)
         try:
             if not e:raise ValueError('Unregistered model')
-            source=resolve(root,base,e.get('url') or e['glb'])
+            if a.catalog_only:
+                try: source=resolve(root,base,e.get('url') or e['glb'])
+                except ValueError as exc: skipped[id]=str(exc);continue
+                if source.suffix.lower()!='.glb':skipped[id]='not an embedded GLB';continue
+            else: source=resolve(root,base,e.get('url') or e['glb'])
             orig,g=metrics(source)
             if not orig['triangles']:raise ValueError('No triangle mesh')
             v=[dict(level=0,url='../'+source.relative_to(root).as_posix(),**orig)]
-            digest=hashlib.sha256((sha(source)+sha(P(__file__))+ 'simplify-v1').encode()).hexdigest();folder=out/digest;folder.mkdir(exist_ok=True)
-            if not protected(g) and orig['triangles']>=1500:
+            digest=hashlib.sha256((sha(source)+sha(P(__file__))+cli_version+'simplify-v1').encode()).hexdigest();folder=out/digest;folder.mkdir(exist_ok=True)
+            if not protected(g) and orig['triangles']>=1500 and not (a.catalog_only and e.get('lod_variants')):
                 for level,ratio in [(1,.25),(2,.05)]:
                     name=f'lod-{level}.glb';cached=cache/(digest+'-'+name);dst=folder/name
                     try:
@@ -68,7 +74,7 @@ def main():
                     except Exception as exc: print('LOD fallback',id,level,exc)
             # Vegetation is a safe first use of view-dependent billboards; large
             # architectural silhouettes remain geometric until visual acceptance.
-            if not protected(g) and 'tree' in id.lower():
+            if not protected(g) and 'tree' in id.lower() and not a.catalog_only:
                 try:
                     image_cache=cache/(digest+'-impostor')
                     if not (image_cache/'impostor.json').is_file():
@@ -82,7 +88,7 @@ def main():
                 except Exception as exc: print('Impostor fallback',id,exc)
             records[id]={'sourceHash':sha(source),'protected':protected(g),'variants':v}
         except Exception as exc:failures[id]=str(exc)
-    report={'schema':1,'assets':records,'failures':failures,'scope':'all registered' if a.all else 'placed capital assets'}
+    report={'schema':1,'assets':records,'failures':failures,'skipped':skipped,'scope':'all registered' if a.all else 'placed capital assets'}
     (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if failures:raise SystemExit('Missing or invalid registered sources: '+str(failures))
 if __name__=='__main__':main()

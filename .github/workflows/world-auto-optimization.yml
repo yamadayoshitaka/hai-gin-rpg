@@ -12,7 +12,7 @@ on:
         default: false
   push:
     branches: [world-auto-optimization]
-    paths: ['src/world-asset-*.mjs','tools/stage-batch/auto-optimize.py','capital-expansion-preview.html','.github/workflows/world-auto-optimization.yml','qa/world-auto-optimization.test.mjs']
+    paths: ['src/world-registered-lod.mjs','silver-reign-field.html','world-action-castle.html','qa/world-registered-lod.test.mjs','src/world-asset-*.mjs','tools/stage-batch/auto-optimize.py','capital-expansion-preview.html','.github/workflows/world-auto-optimization.yml','qa/world-auto-optimization.test.mjs']
 permissions:
   contents: read
   actions: read
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: node --test qa/world-auto-optimization.test.mjs
+      - run: node --test qa/world-auto-optimization.test.mjs qa/world-registered-lod.test.mjs qa/world-render-policy.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: capital-release-candidate

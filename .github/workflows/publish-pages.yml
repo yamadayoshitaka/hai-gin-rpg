@@ -950,6 +950,13 @@ jobs:
           cp /tmp/r53hero-deps/node_modules/three/LICENSE pages-dist/preview/r53-hero/vendor/three/
           python3 -m http.server 8768 --bind 127.0.0.1 --directory pages-dist >/tmp/r53hero-http.log 2>&1 &
           node qa/r53-hero-online.cjs
+      - name: Refresh registered world LODs on game publication
+        if: steps.scope.outputs.studio != 'true'
+        run: |
+          if [[ -f pages-dist/stage-output/object-master.json ]]; then
+            npm install --prefix /tmp/world-auto-cli @gltf-transform/cli
+            python3 tools/stage-batch/auto-optimize.py --site pages-dist --catalog-only --cli /tmp/world-auto-cli/node_modules/.bin/gltf-transform
+          fi
       - uses: actions/configure-pages@v6
       # A re-run must not upload a second artifact with the same name.
       # Use a different name for each run attempt, not only each run ID.
