@@ -4,14 +4,20 @@ on:
     inputs:
       model_path:
         description: Repository-relative input GLB path
-        required: true
+        required: false
         type: string
+      source:
+        description: Model source
+        type: choice
+        options: [repository, altea-p597]
+        default: repository
       edits_path:
         description: Optional repository-relative edits JSON (empty = inspection only)
         required: false
         type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   edit:
     runs-on: ubuntu-latest
@@ -25,10 +31,16 @@ jobs:
       - name: Inspect and optionally edit
         env:
           MODEL_PATH: ${{ inputs.model_path }}
+          SOURCE: ${{ inputs.source }}
+          GH_TOKEN: ${{ github.token }}
           EDITS_PATH: ${{ inputs.edits_path }}
         run: |
           set -euo pipefail
           mkdir -p hair-edit-output
+          if [ "$SOURCE" = "altea-p597" ]; then
+            gh run download 49566711206 -R "$GITHUB_REPOSITORY" -n altea-P597-glb -D /tmp/altea-p597
+            MODEL_PATH=/tmp/altea-p597/altea_P597_head_hair_motion.glb
+          fi
           test -f "$MODEL_PATH"
           blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- "$MODEL_PATH" hair-edit-output/inventory.json
           if [ -n "$EDITS_PATH" ]; then
