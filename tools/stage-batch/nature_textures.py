@@ -53,6 +53,11 @@ def maps(key, size=None):
     if key in ("stone","cliff","gravel","soil","bark","birch","sand","charred","ash"):
         weathering=np.clip(.5+.5*h,0,1)
         rgb=np.clip(rgb*(1+weathering[:,:,None]*np.array([.045,.005,-.045],dtype=np.float32)),0,1)
+    # Seamless macro colour variation, independent of fine normal detail.
+    if key in ("leaf","leaf_spring","leaf_autumn","leaf_winter","soil","mud","gravel","cliff","sand"):
+        macro=.55*np.sin(2*np.pi*(2*x+y))+.45*np.cos(2*np.pi*(x-3*y))
+        tint=np.array([.10,.07,-.045],dtype=np.float32)
+        rgb=np.clip(rgb*(1+macro[:,:,None]*tint),0,1)
     strength=1.2 if key in ("water","river","deepsea","shore","ice") else 3
     dx=(np.roll(h,-1,1)-np.roll(h,1,1))*strength*size/1024;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*strength*size/1024
     n=np.stack([-dx,-dy,np.ones_like(h)],axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
