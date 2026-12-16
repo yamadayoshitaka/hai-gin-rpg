@@ -9,7 +9,7 @@ on:
       source:
         description: Model source
         type: choice
-        options: [repository, altea-p597]
+        options: [repository, altea-p597, lucia-p605]
         default: repository
       edits_path:
         description: Optional repository-relative edits JSON (empty = inspection only)
@@ -40,6 +40,9 @@ jobs:
           if [ "$SOURCE" = "altea-p597" ]; then
             gh run download 49566711206 -R "$GITHUB_REPOSITORY" -n altea-P597-glb -D /tmp/altea-p597
             MODEL_PATH=/tmp/altea-p597/altea_P597_head_hair_motion.glb
+          elif [ "$SOURCE" = "lucia-p605" ]; then
+            gh run download 49599096590 -R "$GITHUB_REPOSITORY" -n p605-character-studio -D /tmp/p605
+            MODEL_PATH=$(python3 -c 'import json,pathlib; root=pathlib.Path("/tmp/p605/character-sources"); m=json.loads((root/"manifest.json").read_text()); print(root/m["characters"]["lucia"]["face"]["assy"]["url"])')
           fi
           test -f "$MODEL_PATH"
           blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- "$MODEL_PATH" hair-edit-output/inventory.json
