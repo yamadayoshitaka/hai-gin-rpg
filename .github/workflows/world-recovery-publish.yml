@@ -1,0 +1,35 @@
+name: Publish validated world recovery
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49762350891
+          github-token: ${{ github.token }}
+          path: archive
+      - run: |
+          mkdir site
+          tar -xf archive/artifact.tar -C site
+          test -s site/stage-output/object-master.json
+          test -s site/silver-reign-field.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
