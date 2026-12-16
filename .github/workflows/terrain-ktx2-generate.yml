@@ -1,0 +1,43 @@
+name: Terrain KTX2 compression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compress:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned KTX Software
+        run: |
+          curl --fail --location --retry 3 https://github.com/KhronosGroup/KTX-Software/releases/download/v4.3.2/KTX-Software-4.3.2-Linux-x86_64.deb -o /tmp/ktx.deb
+          sudo apt-get install -y /tmp/ktx.deb
+          toktx --version
+          python -m pip install Pillow
+      - name: Encode mobile maps
+        run: python scripts/compress-terrain-ktx2.py
+      - name: Verify output count and sizes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          files=list(Path("generated/terrain-ktx2").glob("*/*.ktx2"))
+          assert len(files)==30, len(files)
+          for p in files:
+              h=p.read_bytes()[:48]
+              assert h[:12]==bytes.fromhex("ab4b5458203230bb0d0a1a0a"),p
+              n=512 if p.stem=="orm" else 1024
+              assert struct.unpack_from("<II",h,20)==(n,n),p
+              assert struct.unpack_from("<I",h,40)[0]>1,p
+          print("Total compressed bytes:",sum(p.stat().st_size for p in files))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terrain-ktx2-mobile
+          path: generated/terrain-ktx2/
+          if-no-files-found: error
+          retention-days: 14
