@@ -1,6 +1,9 @@
 name: P621 Character Assembly Studio
 run-name: P621 ${{ inputs.character || 'lucia' }} · character assembly
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p621-character-studio.yml']
   workflow_dispatch:
     inputs:
       character:
@@ -27,7 +30,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CHARACTER: ${{ inputs.character || 'lucia' }}
-      RESUME: ${{ inputs.resume_run }}
+      RESUME: ${{ inputs.resume_run || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -101,10 +104,10 @@ jobs:
           kind=$(python -c 'import json;print(json.load(open("/tmp/p621-intake/request.json"))["type"])')
           if [[ "$kind" == seed ]]; then
             mkdir -p /tmp/p621-hair
-            if blender_run hair-studio-p620/engine.py -- /tmp/p621-intake /tmp/p621-hair; then
+            if blender_run character-studio-p621/hair_refine.py -- /tmp/p621-intake /tmp/p621-hair; then
               cp -a /tmp/p621-hair/. work/p621/
             else
-              echo "::warning::P620 new independent hair fit rejected; fallback to verified historical head/hair for preview only"
+              echo "::warning::P622 refined independent hair fit rejected; fallback to verified historical head/hair for preview only"
               echo rejected > work/p621/hair-fit.status
             fi
           fi
