@@ -1,0 +1,44 @@
+name: Existing hair GLB editor
+on:
+  workflow_dispatch:
+    inputs:
+      model_path:
+        description: Repository-relative input GLB path
+        required: true
+        type: string
+      edits_path:
+        description: Optional repository-relative edits JSON (empty = inspection only)
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Inspect and optionally edit
+        env:
+          MODEL_PATH: ${{ inputs.model_path }}
+          EDITS_PATH: ${{ inputs.edits_path }}
+        run: |
+          set -euo pipefail
+          mkdir -p hair-edit-output
+          test -f "$MODEL_PATH"
+          blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- "$MODEL_PATH" hair-edit-output/inventory.json
+          if [ -n "$EDITS_PATH" ]; then
+            test -f "$EDITS_PATH"
+            blender -b --python-exit-code 1 -P tools/edit_existing_hair_glb.py -- "$MODEL_PATH" "$EDITS_PATH" hair-edit-output/edited.glb
+            blender -b --python-exit-code 1 -P tools/inspect_existing_hair_glb.py -- hair-edit-output/edited.glb hair-edit-output/edited-inventory.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hair-edit-output
+          path: hair-edit-output/
+          if-no-files-found: warn
