@@ -8,8 +8,7 @@ export function expandCapitalPlan(core,terrain,plots,roads){
  if(!Number.isFinite(width)||!Number.isFinite(depth)||Math.abs(width*depth/(coreW*coreD)-10)>1e-6)throw Error('Capital expansion area mismatch');
  const bounds=[-width/2,width/2,0,depth],offset=depth/2;
  const outsideCore=(x,z,pad=0)=>x<core.bounds[0]-pad||x>core.bounds[1]+pad||z>core.bounds[3]+pad;
- const tower={id:TWIN_TOWER_ID,x:Math.max(85,core.bounds[1]+28),z:27,rotate:0,expanded:true};
- const extra=plots.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)&&outsideCore(p.x,p.z+offset,12)&&p.z+offset>12&&p.z+offset<depth-12&&Math.abs(p.x)<width/2-12&&Math.hypot(p.x-tower.x,p.z+offset-tower.z)>34)
+ const extra=plots.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)&&outsideCore(p.x,p.z+offset,12)&&p.z+offset>12&&p.z+offset<depth-12&&Math.abs(p.x)<width/2-12)
  .map(p=>({id:p.id,x:p.x,z:p.z+offset,rotate:p.rotation||0,expanded:true,district:p.district,condition:'intact'}));
  const roadPieces=[];
  for(const r of roads){
@@ -18,7 +17,7 @@ export function expandCapitalPlan(core,terrain,plots,roads){
  }
  // Keep the existing inner gate as a connection between the old and new districts.
  for(let z=core.bounds[3]+6;z<depth-5;z+=12)roadPieces.push({x:0,z,length:12.1,width:8,yaw:0});
- return {...core,bounds,coreBounds:[...core.bounds],objects:[...core.objects,tower,...extra],expandedRoads:roadPieces,expandedTown:true,areaRatio:width*depth/(coreW*coreD),expandedPlots:extra.length};
+ return {...core,bounds,coreBounds:[...core.bounds],objects:[...core.objects,...extra],expandedRoads:roadPieces,expandedTown:true,areaRatio:width*depth/(coreW*coreD),expandedPlots:extra.length};
 }
 
 // Castle local Y=0 is absolute elevation 40m. The old inner town and all
