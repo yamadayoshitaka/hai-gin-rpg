@@ -39,6 +39,14 @@ jobs:
           const d=royalTownDimensions(100,100);
           assert(Math.abs(d.width*d.depth/10000-10)<1e-8);
           writeFileSync('capital-output/plan.json',JSON.stringify(p,null,2));
+          const {sampleRoyalTown}=await import('./src/royal-town-terrain.mjs');
+          const terrain=sampleRoyalTown(100,100,129);
+          assert.equal(terrain.heights.length,129*129);
+          assert(terrain.heights.every(h=>Number.isFinite(h)&&h>=0&&h<=40));
+          assert.equal(terrain.castle.y,40);
+          const grades=terrain.roads.flatMap(road=>road.slice(1).map((b,i)=>{const a=road[i];return {from:a.id,to:b.id,grade:Math.abs(b.y-a.y)/Math.hypot(b.x-a.x,b.z-a.z)}}));
+          writeFileSync('capital-output/terrain-preview.json',JSON.stringify({...terrain,referenceDimensions:[100,100],previewOnly:true}));
+          writeFileSync('capital-output/road-audit.json',JSON.stringify({grades,steep:grades.filter(g=>g.grade>.12),previewOnly:true},null,2));
           JS
       - uses: actions/upload-artifact@v4
         with:
