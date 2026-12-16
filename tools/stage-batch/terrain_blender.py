@@ -129,17 +129,19 @@ elif kind=="tile":
         uv=water.data.uv_layers.new(name="WaterUV").data
         for li in water.data.polygons[0].loop_indices:
             v=water.data.vertices[water.data.loops[li].vertex_index].co;uv[li].uv=(v.x/2,v.y/2)
+    grass_budget=18000
     for y in range(d):
         for x in range(w):
-            if surface_key(x,y)!="leaf":continue
+            if surface_key(x,y)!="leaf" or grass_budget<=0:continue
             # Spatially coherent meadow patches, bounded by the original density budget.
             density=max(0,min(256,int(s.get("grass_density",96)),int(18000/max(1,w*d))))
             patch=.55+.45*(.5+.5*math.sin(x*1.71+y*.83)*math.cos(y*1.37-x*.42))
-            for j in range(round(density*patch)):
+            for j in range(min(grass_budget,round(density*patch))):
                 xx=(x+rng.uniform(.06,.94))*u;yy=(y+rng.uniform(.06,.94))*u
                 if fine_surface(xx/u,yy/u)!="leaf":continue
                 zz=height(xx/u,yy/u);hh=rng.uniform(.08,.42)*(.65+.35*patch)
                 if pattern in ("river","riverbank") and zz<.02:continue
+                grass_budget-=1
                 for blade in range(3):
                     a=blade*2.094+j*.31;width=rng.uniform(.012,.024);dx=width*math.cos(a);dy=width*math.sin(a);i=len(gv)
                     gv.extend([(xx-dx,yy-dy,zz),(xx+dx,yy+dy,zz),(xx+dy*3,yy-dx*3,zz+hh)])
