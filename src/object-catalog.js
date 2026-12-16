@@ -150,6 +150,7 @@ export const OBJECT_CATALOG=Object.freeze({
  cottage_stairs_001:{id:'cottage_stairs_001',name:'木製階段',category:'室内家具',kind:'furniture',widthCells:2,depthCells:4,passable:false},
  spiral_stairs_2f_001:{id:'spiral_stairs_2f_001',name:'螺旋階段（2階建て用）',category:'建築部品',kind:'building_component',widthCells:4,depthCells:4,passable:false,floors:2},
  tower_skybridge_roofed_001:{id:'tower_skybridge_roofed_001',name:'塔の屋根付き石造渡り廊下',category:'建築部品',kind:'building_component',widthCells:4,depthCells:12,passable:true,skybridge:true,roofed:true},
+ tower_lift_platform_001:{id:'tower_lift_platform_001',name:'中世式昇降機・乗降台',category:'建築部品',kind:'building_component',widthCells:3,depthCells:3,passable:true,towerLift:true},
  tower_opening_rail_001:{id:'tower_opening_rail_001',name:'塔の円形開口部転落防止柵',category:'建築部品',kind:'building_component',widthCells:8,depthCells:8,passable:false,towerRail:true},
  tower_stair_landing_001:{id:'tower_stair_landing_001',name:'塔の螺旋階段用踊り場',category:'建築部品',kind:'building_component',widthCells:3,depthCells:3,passable:true,towerLanding:true},
  tower_round_floor_001:{id:'tower_round_floor_001',name:'塔の円形床・螺旋階段開口付き',category:'建築部品',kind:'building_component',widthCells:14,depthCells:14,passable:true,towerFloor:true},
@@ -214,7 +215,14 @@ export function createObjectById(id,{cellSize=2.2}={}){
 
  if(OBJECT_CATALOG[id].kind==='building_component'){
   const definition=OBJECT_CATALOG[id],root=new THREE.Group();root.name=id;
-  if(definition.towerRail){
+  if(definition.towerLift){
+   const wood=new THREE.MeshStandardMaterial({color:0x795438,roughness:.85}),iron=new THREE.MeshStandardMaterial({color:0x45413d,metalness:.65,roughness:.48});
+   const add=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m)};
+   for(let i=0;i<8;i++)add(.29,.22,2.4,-1.05+i*.3,-.11,0,wood);
+   for(const x of [-1.15,1.15]){add(.1,1,.1,x,.5,-1.1,iron);add(.1,1,.1,x,.5,1.1,iron);add(.1,.1,2.4,x,1,0,iron);}
+   add(2.4,.1,.1,0,1,-1.1,iron);
+   root.userData.liftPlatform={width:2.4,depth:2.4,deckY:0,entrySide:'south'};
+  }else if(definition.towerRail){
    const metal=new THREE.MeshStandardMaterial({color:0x45413d,metalness:.65,roughness:.48});
    const radius=3.65,parts=[],start=.65,end=Math.PI*2-.65;
    const points=Array.from({length:65},(_,i)=>{const a=start+(end-start)*i/64;return new THREE.Vector3(radius*Math.cos(a),1.05,radius*Math.sin(a))});
