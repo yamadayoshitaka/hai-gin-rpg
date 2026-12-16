@@ -1,0 +1,26 @@
+name: P624 rounded carving smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'character-studio-p624/rounded_carve.py'
+      - '.github/workflows/p624-carve-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 pillow==11.2.1 scikit-image==0.25.2
+      - run: python character-studio-p624/rounded_carve.py . work/p624 --synthetic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p624-synthetic-carve
+          path: work/p624/
