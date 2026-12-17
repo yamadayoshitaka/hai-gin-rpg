@@ -10045,177 +10045,6 @@
             ]
           },
           {
-            "id": "furnish-35",
-            "objectId": "arch-assembly-fireplace",
-            "position": [
-              -7.6,
-              0.25,
-              -6
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "furnish-36",
-            "objectId": "arch-assembly-table",
-            "position": [
-              -2,
-              0.25,
-              -4
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "furnish-37",
-            "objectId": "arch-assembly-chair",
-            "position": [
-              -2,
-              0.25,
-              -3
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              180,
-              0
-            ]
-          },
-          {
-            "id": "furnish-38",
-            "objectId": "arch-assembly-chair",
-            "position": [
-              -2,
-              0.25,
-              -5
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "furnish-39",
-            "objectId": "arch-assembly-table",
-            "position": [
-              -2,
-              0.25,
-              0
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "furnish-40",
-            "objectId": "arch-assembly-chair",
-            "position": [
-              -2,
-              0.25,
-              1
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              180,
-              0
-            ]
-          },
-          {
-            "id": "furnish-41",
-            "objectId": "arch-assembly-chair",
-            "position": [
-              -2,
-              0.25,
-              -1
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "furnish-42",
-            "objectId": "arch-assembly-bed",
-            "position": [
-              -7,
-              3.75,
-              -5
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "furnish-43",
-            "objectId": "arch-assembly-shelf",
-            "position": [
-              -8,
-              3.75,
-              0
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ],
-            "rotation": [
-              0,
-              90,
-              0
-            ]
-          },
-          {
             "id": "furnish-44",
             "objectId": "arch-assembly-flowerbed",
             "position": [
@@ -13121,6 +12950,690 @@
               0,
               0
             ]
+          },
+          {
+            "id": "living-1",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -6.5,
+              0.25,
+              2.5
+            ],
+            "scale": [
+              4,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-2",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -0.5,
+              0.25,
+              2.5
+            ],
+            "scale": [
+              4,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.5,
+              0.25,
+              -4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.5,
+              0.25,
+              -4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.5,
+              0.25,
+              4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-6",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.5,
+              0.25,
+              4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-8",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -6.5,
+              3.75,
+              2.5
+            ],
+            "scale": [
+              4,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-9",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -0.5,
+              3.75,
+              2.5
+            ],
+            "scale": [
+              4,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-10",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.5,
+              3.75,
+              -4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-11",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.5,
+              3.75,
+              -4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-12",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.5,
+              3.75,
+              4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-13",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.5,
+              3.75,
+              4.75
+            ],
+            "scale": [
+              0.25,
+              3.25,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-14",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7.65,
+              0.25,
+              -2.5
+            ],
+            "scale": [
+              1.7000000000000002,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-15",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.3000000000000003,
+              0.25,
+              -2.5
+            ],
+            "scale": [
+              4.2,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-16",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.85,
+              0.25,
+              -2.5
+            ],
+            "scale": [
+              3.3,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-17",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7.65,
+              3.75,
+              -2.5
+            ],
+            "scale": [
+              1.7000000000000002,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-18",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.3000000000000003,
+              3.75,
+              -2.5
+            ],
+            "scale": [
+              4.2,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-19",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.85,
+              3.75,
+              -2.5
+            ],
+            "scale": [
+              3.3,
+              3.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-20",
+            "objectId": "arch-assembly-kitchen-counter",
+            "position": [
+              -7,
+              0.25,
+              -5.8
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-21",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              -5,
+              0.25,
+              -5.8
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-22",
+            "objectId": "arch-assembly-sink",
+            "position": [
+              -7,
+              0.25,
+              -3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-23",
+            "objectId": "arch-assembly-bathtub",
+            "position": [
+              -1,
+              0.25,
+              -5.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-24",
+            "objectId": "arch-assembly-washbasin",
+            "position": [
+              1,
+              0.25,
+              -5.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-25",
+            "objectId": "arch-assembly-toilet",
+            "position": [
+              4,
+              0.25,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-26",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0.25,
+              4.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-27",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0.25,
+              3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-28",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0.25,
+              5.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-29",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -7,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-30",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -3,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-31",
+            "objectId": "arch-assembly-wall-clock",
+            "position": [
+              -8.3,
+              1.5,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-32",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              3.75,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-33",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              0,
+              3.75,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-34",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              3.75,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-35",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              4,
+              3.75,
+              -5.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-36",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              4,
+              3.75,
+              -3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "living-37",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -3,
+              3.75,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -13147,36 +13660,191 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "kitchen",
             "type": "room",
-            "name": "大型民家・広間",
+            "name": "厨房",
             "position": [
-              0,
+              -6,
               0.25,
-              0
+              -4.5
             ],
             "size": [
-              17,
+              4.5,
               1,
-              13
+              4
             ],
             "floor": 1
           },
           {
-            "id": "room1",
+            "id": "bath",
             "type": "room",
-            "name": "2階",
+            "name": "浴室",
+            "position": [
+              -0.5,
+              0.25,
+              -4.5
+            ],
+            "size": [
+              5.5,
+              1,
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "toilet",
+            "type": "room",
+            "name": "トイレ",
+            "position": [
+              4,
+              0.25,
+              -4.5
+            ],
+            "size": [
+              2.5,
+              1,
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "living",
+            "type": "room",
+            "name": "居間",
+            "position": [
+              -3,
+              0.25,
+              0
+            ],
+            "size": [
+              10,
+              1,
+              4.5
+            ],
+            "floor": 1
+          },
+          {
+            "id": "dining",
+            "type": "room",
+            "name": "食堂",
+            "position": [
+              -6,
+              0.25,
+              4.5
+            ],
+            "size": [
+              4.5,
+              1,
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "entryhall",
+            "type": "room",
+            "name": "玄関ホール",
             "position": [
               0,
+              0.25,
+              4.5
+            ],
+            "size": [
+              5.5,
+              1,
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "bedroom1",
+            "type": "room",
+            "name": "主寝室",
+            "position": [
+              -6,
+              3.75,
+              -4.5
+            ],
+            "size": [
+              4.5,
+              1,
+              4
+            ],
+            "floor": 2
+          },
+          {
+            "id": "bedroom2",
+            "type": "room",
+            "name": "寝室",
+            "position": [
+              -0.5,
+              3.75,
+              -4.5
+            ],
+            "size": [
+              5.5,
+              1,
+              4
+            ],
+            "floor": 2
+          },
+          {
+            "id": "storage",
+            "type": "room",
+            "name": "収納室",
+            "position": [
+              4,
+              3.75,
+              -4.5
+            ],
+            "size": [
+              2.5,
+              1,
+              4
+            ],
+            "floor": 2
+          },
+          {
+            "id": "upperhall",
+            "type": "room",
+            "name": "二階ホール",
+            "position": [
+              -3,
               3.75,
               0
             ],
             "size": [
-              17,
+              10,
               1,
-              13
+              4.5
             ],
             "floor": 2
+          },
+          {
+            "id": "bedroom3",
+            "type": "room",
+            "name": "客室",
+            "position": [
+              -6,
+              3.75,
+              4.5
+            ],
+            "size": [
+              4.5,
+              1,
+              4
+            ],
+            "floor": 2
+          },
+          {
+            "id": "stairs1",
+            "type": "stairs",
+            "name": "階段",
+            "position": [
+              7.5,
+              0.25,
+              4
+            ],
+            "floor": 1
           }
         ]
       }
