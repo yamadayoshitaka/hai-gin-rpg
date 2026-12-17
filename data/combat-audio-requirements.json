@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "sourcePolicy": {
+    "commercialUse": true,
+    "redistributionAllowed": true,
+    "licenseVerified": true
+  },
+  "candidateSources": [
+    {
+      "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+      "status": "pending_verification"
+    }
+  ],
+  "events": [
+    {
+      "event": "attackWeak",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "attackMedium",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "attackStrong",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "attackSpecial",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "swordSwing",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "swordHit",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "bluntHit",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "guard",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "parry",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "stagger",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "fall",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "woodBreak",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "stoneBreak",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "metalBreak",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "magicCast",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "magicImpact",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "rifleShot",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "event": "reload",
+      "category": "effect",
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    }
+  ]
+}
