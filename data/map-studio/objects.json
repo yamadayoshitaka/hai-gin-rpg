@@ -66582,7 +66582,7 @@
       "objectLayer": "small-prop"
     },
     {
-      "id": "arch-assembly-castle-buttress",
+      "id": "arch-assembly-castle-buttress-tall",
       "name": "城壁控え壁",
       "categoryId": "structure",
       "dimensions": {
@@ -66688,7 +66688,7 @@
       "objectLayer": "small-prop"
     },
     {
-      "id": "arch-assembly-castle-spire",
+      "id": "arch-assembly-castle-spire-compact",
       "name": "尖塔屋根",
       "categoryId": "structure",
       "dimensions": {
@@ -66794,7 +66794,7 @@
       "objectLayer": "small-prop"
     },
     {
-      "id": "arch-assembly-castle-cornice",
+      "id": "arch-assembly-castle-cornice-band",
       "name": "石造帯装飾",
       "categoryId": "structure",
       "dimensions": {
