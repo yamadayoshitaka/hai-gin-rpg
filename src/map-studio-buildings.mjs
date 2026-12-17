@@ -21,3 +21,10 @@ export function restoreBuildings(T,baked){
  return group;
 }
 export {disposeBuildingModel};
+
+ // Conservative world-space part bounds; horizontal deck surfaces only.
+export function buildingCollision(baked){
+ const result=[];for(const p of baked?.placements||[]){const c=Math.cos(p.yaw),s=Math.sin(p.yaw),k=p.scale;for(const leaf of baked.definitions[p.objectId].leaves){if(!leaf.collision)continue;const points=leaf.corners.map(([x,y,z])=>[p.position[0]+k*(c*x+s*z),p.position[1]+k*y,p.position[2]+k*(-s*x+c*z)]);const min=[0,1,2].map(i=>Math.min(...points.map(v=>v[i]))),max=[0,1,2].map(i=>Math.max(...points.map(v=>v[i])));result.push({min,max,walkable:leaf.collision.walkable===true&&leaf.shape==='box'&&Math.abs(leaf.matrix[1])+Math.abs(leaf.matrix[9])<1e-6,path:p.id+'/'+leaf.path})}}return result;
+}
+export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(const p of parts||[])if(p.walkable&&x>=p.min[0]&&x<=p.max[0]&&z>=p.min[2]&&z<=p.max[2]&&p.max[1]<=feet+step)y=Math.max(y,p.max[1]);return y}
+export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>p.max[1]>feet+.35&&p.min[1]<feet+height-.05&&Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]))<radius)}
