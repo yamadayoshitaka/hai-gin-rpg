@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "status": "unvalidated",
+  "coordinate": "foreground_bbox_normalized_top_left",
+  "limitations": [
+    "upright humanoid",
+    "upright monster only",
+    "conventional roofed building",
+    "overlapping proposals are not semantic masks"
+  ],
+  "categories": {
+    "human": [
+      {
+        "id": "head",
+        "type": "head",
+        "views": {
+          "front": [
+            0.25,
+            0,
+            0.75,
+            0.24
+          ],
+          "right": [
+            0.25,
+            0,
+            0.75,
+            0.24
+          ],
+          "back": [
+            0.25,
+            0,
+            0.75,
+            0.24
+          ],
+          "left": [
+            0.25,
+            0,
+            0.75,
+            0.24
+          ]
+        }
+      },
+      {
+        "id": "torso",
+        "type": "torso",
+        "views": {
+          "front": [
+            0.2,
+            0.22,
+            0.8,
+            0.65
+          ],
+          "right": [
+            0.2,
+            0.22,
+            0.8,
+            0.65
+          ],
+          "back": [
+            0.2,
+            0.22,
+            0.8,
+            0.65
+          ],
+          "left": [
+            0.2,
+            0.22,
+            0.8,
+            0.65
+          ]
+        }
+      },
+      {
+        "id": "hair",
+        "type": "hair",
+        "views": {
+          "front": [
+            0.15,
+            0,
+            0.85,
+            0.5
+          ],
+          "right": [
+            0.15,
+            0,
+            0.85,
+            0.5
+          ],
+          "back": [
+            0.15,
+            0,
+            0.85,
+            0.5
+          ],
+          "left": [
+            0.15,
+            0,
+            0.85,
+            0.5
+          ]
+        }
+      },
+      {
+        "id": "leg_region",
+        "type": "leg",
+        "views": {
+          "front": [
+            0.15,
+            0.58,
+            0.85,
+            1
+          ],
+          "right": [
+            0.15,
+            0.58,
+            0.85,
+            1
+          ],
+          "back": [
+            0.15,
+            0.58,
+            0.85,
+            1
+          ],
+          "left": [
+            0.15,
+            0.58,
+            0.85,
+            1
+          ]
+        }
+      }
+    ],
+    "monster": [
+      {
+        "id": "head_candidate",
+        "type": "head",
+        "views": {
+          "front": [
+            0.2,
+            0,
+            0.8,
+            0.35
+          ],
+          "right": [
+            0.2,
+            0,
+            0.8,
+            0.35
+          ],
+          "back": [
+            0.2,
+            0,
+            0.8,
+            0.35
+          ],
+          "left": [
+            0.2,
+            0,
+            0.8,
+            0.35
+          ]
+        }
+      },
+      {
+        "id": "torso",
+        "type": "torso",
+        "views": {
+          "front": [
+            0.15,
+            0.25,
+            0.85,
+            0.8
+          ],
+          "right": [
+            0.15,
+            0.25,
+            0.85,
+            0.8
+          ],
+          "back": [
+            0.15,
+            0.25,
+            0.85,
+            0.8
+          ],
+          "left": [
+            0.15,
+            0.25,
+            0.85,
+            0.8
+          ]
+        }
+      },
+      {
+        "id": "limb_region",
+        "type": "limb",
+        "views": {
+          "front": [
+            0,
+            0.55,
+            1,
+            1
+          ],
+          "right": [
+            0,
+            0.55,
+            1,
+            1
+          ],
+          "back": [
+            0,
+            0.55,
+            1,
+            1
+          ],
+          "left": [
+            0,
+            0.55,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "building": [
+      {
+        "id": "roof",
+        "type": "roof",
+        "views": {
+          "front": [
+            0,
+            0,
+            1,
+            0.35
+          ],
+          "right": [
+            0,
+            0,
+            1,
+            0.35
+          ],
+          "back": [
+            0,
+            0,
+            1,
+            0.35
+          ],
+          "left": [
+            0,
+            0,
+            1,
+            0.35
+          ]
+        }
+      },
+      {
+        "id": "wall",
+        "type": "wall",
+        "views": {
+          "front": [
+            0,
+            0.3,
+            1,
+            0.95
+          ],
+          "right": [
+            0,
+            0.3,
+            1,
+            0.95
+          ],
+          "back": [
+            0,
+            0.3,
+            1,
+            0.95
+          ],
+          "left": [
+            0,
+            0.3,
+            1,
+            0.95
+          ]
+        }
+      },
+      {
+        "id": "foundation",
+        "type": "foundation",
+        "views": {
+          "front": [
+            0,
+            0.9,
+            1,
+            1
+          ],
+          "right": [
+            0,
+            0.9,
+            1,
+            1
+          ],
+          "back": [
+            0,
+            0.9,
+            1,
+            1
+          ],
+          "left": [
+            0,
+            0.9,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "door_candidate",
+        "type": "door",
+        "views": {
+          "front": [
+            0.3,
+            0.55,
+            0.7,
+            1
+          ]
+        }
+      }
+    ]
+  }
+}
