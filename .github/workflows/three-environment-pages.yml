@@ -242,3 +242,5 @@ jobs:
           exit 1
 
 # DEV release: analog joystick and six tile model definitions
+
+# Release DEV live performance and left joystick controls
