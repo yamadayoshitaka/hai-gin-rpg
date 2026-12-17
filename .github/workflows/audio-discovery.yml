@@ -1,0 +1,24 @@
+name: Audio package discovery
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/audio-discovery.yml'
+      - 'scripts/discover-audio-packages.py'
+      - 'data/audio-source-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/discover-audio-packages.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audio-package-inventory
+          path: generated/audio-discovery/
