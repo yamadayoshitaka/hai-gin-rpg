@@ -11,7 +11,36 @@
       "appearance": {
         "type": "capsule",
         "color": "#527da8"
+      },
+      "physics": {
+        "bodyType": "character",
+        "gravityEnabled": true,
+        "gravityScale": 1,
+        "collisionShape": "capsule",
+        "friction": 0.6,
+        "restitution": 0,
+        "massUnit": "kg",
+        "massMode": "explicit-or-body-volume",
+        "equipmentMassMode": "additive",
+        "centerOfMass": "pelvis",
+        "fallDamageEnabled": true,
+        "bodyMassKg": 70,
+        "massSource": "test-placeholder",
+        "equipmentMassKg": 0
       }
     }
-  ]
+  ],
+  "physicsDefaults": {
+    "bodyType": "character",
+    "gravityEnabled": true,
+    "gravityScale": 1,
+    "collisionShape": "capsule",
+    "friction": 0.6,
+    "restitution": 0,
+    "massUnit": "kg",
+    "massMode": "explicit-or-body-volume",
+    "equipmentMassMode": "additive",
+    "centerOfMass": "pelvis",
+    "fallDamageEnabled": true
+  }
 }
