@@ -46,6 +46,7 @@ jobs:
           sparse-checkout: |
             map-studio.html
             map-development-menu.html
+            object-catalog.html
             data/map-studio/
             silver-reign-field.html
             capital-expansion-preview.html
@@ -156,11 +157,12 @@ jobs:
           studio.mkdir(exist_ok=True)
           shutil.copy2('dev-src/map-studio.html',studio/'map-studio.html')
           shutil.copy2('dev-src/map-development-menu.html',studio/'index.html')
+          shutil.copy2('dev-src/object-catalog.html',studio/'object-catalog.html')
           (studio/'src').mkdir(exist_ok=True)
           shutil.copy2('dev-src/src/map-studio-renderer.mjs',studio/'src/map-studio-renderer.mjs')
           shutil.copytree('dev-src/data/map-studio',studio/'data/map-studio',dirs_exist_ok=True)
           subprocess.run(['node','--check',str(studio/'src/map-studio-renderer.mjs')],check=True)
-          for page in ['index.html','map-studio.html']:
+          for page in ['object-catalog.html','map-studio.html']:
               code=(studio/page).read_text().split('<script type="module">',1)[1].split('</script>',1)[0]
               pathlib.Path('/tmp/map-studio.mjs').write_text(code)
               subprocess.run(['node','--check','/tmp/map-studio.mjs'],check=True)
@@ -187,7 +189,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for attempt in $(seq 1 15); do
             ok=true
-            for p in map-studio-dev/index.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
+            for p in map-studio-dev/index.html map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
               if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file || ! cmp -s "/tmp/public-file" "site/$p"; then ok=false; break; fi
             done
             if $ok; then
