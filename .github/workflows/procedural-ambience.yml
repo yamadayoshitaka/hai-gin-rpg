@@ -1,0 +1,50 @@
+name: Procedural ambience generation
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/procedural-ambience.yml'
+      - 'scripts/generate-procedural-ambience.py'
+      - 'data/procedural-ambience-master.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install audio converter
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate deterministic WAV assets
+        run: python3 scripts/generate-procedural-ambience.py data/procedural-ambience-master.json generated/procedural-wav
+      - name: Encode OGG and validate output
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, math
+          src=pathlib.Path("generated/procedural-wav")
+          out=pathlib.Path("generated/procedural-audio")
+          out.mkdir(parents=True, exist_ok=True)
+          inventory=json.loads((src/"procedural-inventory.json").read_text())
+          specs={x["id"]:x for x in json.loads(pathlib.Path("data/procedural-ambience-master.json").read_text())}
+          assert len(inventory)==len(specs)
+          registry={}
+          for item in inventory:
+              ident=item["id"]
+              spec=specs[ident]
+              target=out/(ident+".ogg")
+              subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(src/item["file"]),"-c:a","libvorbis","-q:a","4","-ar","22050","-ac","1",str(target)],check=True)
+              duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(target)],text=True))
+              assert math.isfinite(duration) and abs(duration-item["durationSeconds"])<0.1 and target.stat().st_size>0
+              registry[ident]={"url":target.name,"category":spec["category"],"duration":duration,"loop":item["loop"],"loopStart":0,"loopEnd":duration,"volume":1,"source":"procedural","sourceUrl":"https://github.com/yamadayoshitaka/hai-gin-rpg/blob/dev/scripts/generate-procedural-ambience.py","licenseStatus":"project_generated_pending_policy_review","scope":spec["scope"],"event":spec["event"]}
+          (out/"procedural-registry.json").write_text(json.dumps(registry,indent=2))
+          print("Validated",len(registry),"OGG assets; pending master integration")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: procedural-ambience
+          path: generated/procedural-audio/
+          if-no-files-found: error
+          retention-days: 7
