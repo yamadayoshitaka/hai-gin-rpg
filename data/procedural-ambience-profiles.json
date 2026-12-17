@@ -1,0 +1,119 @@
+{
+  "categoriesDefaults": {},
+  "classes": {
+    "weather:rain": {
+      "events": {
+        "rain": {
+          "assetId": "procedural_weather_rain",
+          "loop": true
+        }
+      }
+    },
+    "weather:heavyRain": {
+      "events": {
+        "heavyRain": {
+          "assetId": "procedural_weather_heavy_rain",
+          "loop": true
+        }
+      }
+    },
+    "weather:wind": {
+      "events": {
+        "wind": {
+          "assetId": "procedural_weather_wind",
+          "loop": true
+        }
+      }
+    },
+    "weather:stormWind": {
+      "events": {
+        "stormWind": {
+          "assetId": "procedural_weather_storm_wind",
+          "loop": true
+        }
+      }
+    },
+    "weather:snowWind": {
+      "events": {
+        "snowWind": {
+          "assetId": "procedural_weather_snow_wind",
+          "loop": true
+        }
+      }
+    },
+    "weather:thunder": {
+      "events": {
+        "thunder": {
+          "assetId": "procedural_weather_thunder",
+          "loop": false
+        }
+      }
+    },
+    "object:river": {
+      "events": {
+        "river": {
+          "assetId": "procedural_object_river",
+          "loop": true
+        }
+      }
+    },
+    "object:waterfall": {
+      "events": {
+        "waterfall": {
+          "assetId": "procedural_object_waterfall",
+          "loop": true
+        }
+      }
+    },
+    "object:fountain": {
+      "events": {
+        "fountain": {
+          "assetId": "procedural_object_fountain",
+          "loop": true
+        }
+      }
+    },
+    "object:fireplace": {
+      "events": {
+        "fireplace": {
+          "assetId": "procedural_object_fireplace",
+          "loop": true
+        }
+      }
+    },
+    "object:torch": {
+      "events": {
+        "torch": {
+          "assetId": "procedural_object_torch",
+          "loop": true
+        }
+      }
+    },
+    "area:ocean": {
+      "events": {
+        "ocean": {
+          "assetId": "procedural_area_ocean",
+          "loop": true
+        }
+      }
+    },
+    "area:forest": {
+      "events": {
+        "forest": {
+          "assetId": "procedural_area_forest",
+          "loop": true
+        }
+      }
+    },
+    "area:dungeonWind": {
+      "events": {
+        "dungeonWind": {
+          "assetId": "procedural_area_dungeon_wind",
+          "loop": true
+        }
+      }
+    }
+  },
+  "masters": {},
+  "instances": {}
+}
