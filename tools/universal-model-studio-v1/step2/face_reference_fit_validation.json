@@ -1,0 +1,89 @@
+{
+  "status": "partial_candidate_only",
+  "fit": {
+    "parameters": {
+      "lip_width": {
+        "requested": 1.0309574737739065,
+        "accepted": true
+      },
+      "eye_width": {
+        "requested": 1.019553457830318,
+        "accepted": true
+      },
+      "eye_height": {
+        "requested": 0.8838213573223367,
+        "accepted": true
+      }
+    },
+    "ready": true,
+    "automatic_image_fit_verified": false,
+    "auto_approve": false,
+    "geometry_source": "head-master-v1",
+    "voxel_usage": "measurement_only",
+    "missing_parameters": [
+      "head_width",
+      "head_depth",
+      "head_height",
+      "neck_width",
+      "hair_length",
+      "eye_spacing",
+      "nose_projection",
+      "lip_volume",
+      "hair_volume"
+    ],
+    "fit_complete": false,
+    "requires_matching_semantic_regions": true,
+    "source_relative_eye_fit": {
+      "target": {
+        "eye_width": 0.4330030857400519,
+        "eye_height": 0.13602977104498845
+      },
+      "reference": {
+        "eye_width": 0.42469875651396755,
+        "eye_height": 0.15391093450955984
+      },
+      "target_sha256": "dacc648a8371618414825872ffad4d20052629cb705538b2698f81005c7e7f92",
+      "reference_sha256": "2244373ad92e97a755c595e46139e4fa757df21e1e47abf18688dd6f5a1452de",
+      "method": "mean bilateral axis-aligned eye aperture divided by horizontal iris spacing",
+      "baseline_master_reference_assumed": true,
+      "metric": false,
+      "geometry_accuracy_verified": false
+    }
+  },
+  "glb_sha256": "58b96f24906858056727b546761106a66a60918b594c45cfa5623de12a4ec0ce",
+  "master_build_git_blob": "3ae40c03811cfe97e6231f3499e2acf699c5f0b2",
+  "mesh_count": 218,
+  "triangles": 356034,
+  "roundtrip_triangles": 356034,
+  "invalid_vertices": 0,
+  "dimension_check": {
+    "eye_width": {
+      "baseline_model_m": 0.028400002047419548,
+      "candidate_model_m": 0.02895531803369522,
+      "actual_ratio": 1.0195533783887925,
+      "requested_ratio": 1.019553457830318,
+      "axis_gltf": 0
+    },
+    "eye_height": {
+      "baseline_model_m": 0.013599999248981476,
+      "candidate_model_m": 0.012019969522953033,
+      "actual_ratio": 0.8838213372587669,
+      "requested_ratio": 0.8838213573223367,
+      "axis_gltf": 1
+    },
+    "lip_width": {
+      "baseline_model_m": 0.04399999976158142,
+      "candidate_model_m": 0.04536212980747223,
+      "actual_ratio": 1.0309575012107193,
+      "requested_ratio": 1.0309574737739065,
+      "axis_gltf": 0
+    }
+  },
+  "limitations": [
+    "Inherited Reina hair shape, vertex color and skin texture; not Altea visual reconstruction.",
+    "Eye width and height are inferred relative controls from corresponding reference image, not physical geometry ground truth.",
+    "Nine controls missing. No auto approval."
+  ],
+  "four_views_rendered_from_candidate_glb": true,
+  "review_sha256": "2314ccece5fd9c928a3164d74d63385d614483be76e0616567fc2118a8bb604e"
+}
