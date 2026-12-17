@@ -1,6 +1,11 @@
 name: Universal model studio DEV checks
 on:
   workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/universal-model-studio-v1.yml'
+      - 'tools/universal-model-studio-v1/**'
 permissions:
   contents: read
 concurrency:
