@@ -1,0 +1,56 @@
+name: Universal reference 4K validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/universal-reference-4k.yml'
+      - 'tools/universal-model-studio-v1/step2/prepare_4k.py'
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/universal-model-studio-v1/step2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/universal-model-studio-v1/step2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy pillow
+      - name: Extract four head reference regions
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          im=Image.open('reina_head_fit_validation/source.webp')
+          assert im.size==(1536,1024)
+          p=Path('reference_input');p.mkdir()
+          for v,b in {'front':(65,400,225,625),'right':(295,400,440,625),'back':(515,400,685,625),'left':(790,400,935,625)}.items():
+              im.crop(b).save(p/(v+'.png'))
+          PY
+      - run: python prepare_4k.py reference_input reference_4k
+      - name: Verify output
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          import json
+          from pathlib import Path
+          p=Path('reference_4k')
+          report=json.loads((p/'preprocessing.json').read_text())
+          for v in ('front','right','back','left'):
+              with Image.open(p/(v+'.png')) as im:
+                  assert max(im.size)==4096 and im.mode=='RGBA'
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-4k-review
+          path: |
+            tools/universal-model-studio-v1/step2/reference_input
+            tools/universal-model-studio-v1/step2/reference_4k
