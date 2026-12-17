@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "status": "master-linked-runtime-pending",
+  "environmentSource": "environment-layers.json",
+  "budget": {
+    "targetFPS": 60,
+    "grassTriangles": 2000,
+    "waterTriangles": 500,
+    "snowExtraTriangles": 0,
+    "footprintMarks": 128,
+    "adaptiveSampleIntervalMs": 1000,
+    "recoveryDelayMs": 5000
+  },
+  "optimization": {
+    "terrain": {
+      "merge": "chunk",
+      "preserveSourceIds": true,
+      "farBake": true,
+      "cull": true
+    },
+    "static": {
+      "merge": "compatible-static-material-only",
+      "preserveSourceIds": true,
+      "farBake": true,
+      "cull": true
+    },
+    "dynamic": {
+      "merge": "instance-only",
+      "preserveSourceIds": true,
+      "farBake": true,
+      "cull": true
+    },
+    "water": {
+      "merge": "connected-water-chunk",
+      "preserveSourceIds": true,
+      "farBake": true,
+      "cull": true
+    }
+  },
+  "environment": {
+    "ground": {
+      "snow": true,
+      "footprints": true,
+      "wetness": true
+    },
+    "grass": {
+      "snow": true,
+      "footprints": true,
+      "wetness": true,
+      "layer": "grass",
+      "wind": true
+    },
+    "water": {
+      "layer": "water",
+      "rainRipples": true,
+      "footstepRipples": true
+    },
+    "outdoor": {
+      "snow": true,
+      "wetness": true
+    },
+    "vegetation": {
+      "snow": true,
+      "wetness": true,
+      "wind": true
+    },
+    "indoor": {}
+  },
+  "animation": {
+    "none": {},
+    "wind": {
+      "mode": "shared-gpu-vertex"
+    },
+    "water": {
+      "mode": "shared-gpu-material"
+    }
+  },
+  "audio": {
+    "none": {},
+    "ground": {
+      "mode": "surface-footstep",
+      "assetStatus": "pending"
+    },
+    "water": {
+      "mode": "surface-water",
+      "assetStatus": "pending"
+    },
+    "outdoor": {
+      "mode": "weather-ambient",
+      "assetStatus": "pending"
+    }
+  },
+  "defaults": {
+    "tile": {
+      "optimization": "terrain",
+      "environment": "ground",
+      "animation": "none",
+      "audio": "ground"
+    },
+    "object": {
+      "optimization": "static",
+      "environment": "outdoor",
+      "animation": "none",
+      "audio": "none"
+    }
+  },
+  "categoryRules": {
+    "tree": {
+      "optimization": "dynamic",
+      "environment": "vegetation",
+      "animation": "wind",
+      "audio": "outdoor"
+    },
+    "plant": {
+      "optimization": "dynamic",
+      "environment": "vegetation",
+      "animation": "wind",
+      "audio": "outdoor"
+    },
+    "furniture": {
+      "environment": "indoor"
+    },
+    "decor": {
+      "environment": "indoor"
+    },
+    "storage": {
+      "environment": "indoor"
+    },
+    "lighting": {
+      "environment": "indoor"
+    },
+    "door": {
+      "optimization": "dynamic"
+    }
+  },
+  "tileFamilyRules": {
+    "grass": {
+      "environment": "grass",
+      "animation": "wind"
+    },
+    "water": {
+      "optimization": "water",
+      "environment": "water",
+      "animation": "water",
+      "audio": "water"
+    }
+  }
+}

@@ -31,6 +31,12 @@
         "normal": true,
         "variantTint": "#65834e",
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
       }
     },
     {
@@ -62,6 +68,12 @@
         "normal": true,
         "variantTint": "#b5a58b",
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -93,6 +105,12 @@
         "normal": true,
         "variantTint": "#527e9d",
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
       }
     },
     {
@@ -124,6 +142,12 @@
         "normal": true,
         "variantTint": "#92928b",
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -155,6 +179,12 @@
         "normal": true,
         "variantTint": "#c4ae79",
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -186,6 +216,12 @@
         "normal": true,
         "variantTint": "#987552",
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -221,7 +257,13 @@
       "name": "草地 / short",
       "categoryId": "tile-family-grass",
       "baseTileId": "grass",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      }
     },
     {
       "id": "grass-long",
@@ -256,7 +298,13 @@
       "name": "草地 / long",
       "categoryId": "tile-family-grass",
       "baseTileId": "grass",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      }
     },
     {
       "id": "grass-wild",
@@ -291,7 +339,13 @@
       "name": "草地 / wild",
       "categoryId": "tile-family-grass",
       "baseTileId": "grass",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      }
     },
     {
       "id": "grass-dry",
@@ -326,7 +380,13 @@
       "name": "草地 / dry",
       "categoryId": "tile-family-grass",
       "baseTileId": "grass",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      }
     },
     {
       "id": "dirt-red",
@@ -361,7 +421,13 @@
       "name": "土 / red",
       "categoryId": "tile-family-dirt",
       "baseTileId": "dirt",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "dirt-black",
@@ -396,7 +462,13 @@
       "name": "土 / black",
       "categoryId": "tile-family-dirt",
       "baseTileId": "dirt",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "dirt-dry",
@@ -431,7 +503,13 @@
       "name": "土 / dry",
       "categoryId": "tile-family-dirt",
       "baseTileId": "dirt",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "dirt-wet",
@@ -466,7 +544,13 @@
       "name": "土 / wet",
       "categoryId": "tile-family-dirt",
       "baseTileId": "dirt",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "sand-beach",
@@ -501,6 +585,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -536,6 +626,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -571,6 +667,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -606,6 +708,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -641,6 +749,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -676,6 +790,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -711,7 +831,13 @@
       "name": "街道 / dirt",
       "categoryId": "tile-family-road",
       "baseTileId": "road",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "road-gravel",
@@ -746,7 +872,13 @@
       "name": "街道 / gravel",
       "categoryId": "tile-family-road",
       "baseTileId": "road",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "road-paved",
@@ -781,7 +913,13 @@
       "name": "街道 / paved",
       "categoryId": "tile-family-road",
       "baseTileId": "road",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "road-mountain",
@@ -816,7 +954,13 @@
       "name": "街道 / mountain",
       "categoryId": "tile-family-road",
       "baseTileId": "road",
-      "visualVariant": true
+      "visualVariant": true,
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      }
     },
     {
       "id": "water-sea",
@@ -851,6 +995,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
       }
     },
     {
@@ -886,6 +1036,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
       }
     },
     {
@@ -921,6 +1077,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
       }
     },
     {
@@ -956,6 +1118,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
       }
     },
     {
@@ -991,6 +1159,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
       }
     },
     {
@@ -1026,6 +1200,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -1061,6 +1241,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -1096,6 +1282,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -1131,6 +1323,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -1166,6 +1364,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     },
     {
@@ -1201,6 +1405,12 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
       }
     }
   ]

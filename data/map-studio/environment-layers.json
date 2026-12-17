@@ -46,7 +46,8 @@
         }
       ],
       "fade": true,
-      "visibleChunksOnly": true
+      "visibleChunksOnly": true,
+      "maxVisibleClumps": 1000
     },
     "season": {
       "spring": {
@@ -106,12 +107,12 @@
     ],
     "geometry": "shared surface mesh separate from riverbed",
     "material": {
-      "animatedNormalLayers": 2,
+      "animatedNormalLayers": 1,
       "flowDirection": "river-vector",
       "depthTint": true,
       "depthTransparency": true,
       "fresnel": true,
-      "reflection": "shared environment map",
+      "reflection": "shared environment map, no render pass",
       "shoreFoam": true,
       "rainRipples": true,
       "footstepRipples": true
@@ -138,7 +139,8 @@
     "targetFPS": 60,
     "measured": false,
     "sharedMaterials": true,
-    "visibleChunksOnly": true
+    "visibleChunksOnly": true,
+    "budgetRef": "common-profiles.json#budget"
   },
   "implementation": {
     "renderer": "pending",

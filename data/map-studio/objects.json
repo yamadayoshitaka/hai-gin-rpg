@@ -29,6 +29,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -59,6 +65,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -88,6 +100,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -117,6 +135,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -146,6 +170,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -175,6 +205,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -204,6 +240,12 @@
       },
       "lod": {
         "status": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -244,6 +286,12 @@
         "labels": [],
         "distanceMeters": null,
         "directionDegrees": null
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -284,6 +332,12 @@
         "labels": [],
         "distanceMeters": null,
         "directionDegrees": null
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -324,6 +378,12 @@
         "labels": [],
         "distanceMeters": null,
         "directionDegrees": null
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -364,6 +424,12 @@
         "labels": [],
         "distanceMeters": null,
         "directionDegrees": null
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -404,6 +470,12 @@
         "labels": [],
         "distanceMeters": null,
         "directionDegrees": null
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     },
     {
@@ -444,6 +516,12 @@
         "labels": [],
         "distanceMeters": null,
         "directionDegrees": null
+      },
+      "profileRefs": {
+        "optimization": "dynamic",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
       }
     }
   ]
