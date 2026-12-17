@@ -154,4 +154,14 @@ export function resolveBuildingFall(part,previous,next,supports){
  if(!Number.isFinite(floor))return next;
  return {position:[next.position[0],floor-b.min[1],next.position[2]],velocity:[next.velocity[0],0,next.velocity[2]]};
 }
+// Damage uses game durability points, not physical energy units.
+export function applyBuildingDamage(part,state,damage){
+ if(!Number.isFinite(damage)||damage<0)throw Error('Invalid damage');
+ const max=part.destruction?.durability;
+ if(!part.destruction?.enabled||!Number.isFinite(max)||max<=0)return {...state};
+ const hp=state.hp??max;
+ if(!Number.isFinite(hp)||hp<0||hp>max)throw Error('Invalid durability state');
+ const remaining=Math.max(0,hp-damage);
+ return {...state,hp:remaining,destroyed:remaining===0,justDestroyed:hp>0&&remaining===0};
+}
 export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
