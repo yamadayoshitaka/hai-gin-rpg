@@ -41,3 +41,6 @@ IDは不変。国家と勢力は別管理。所属変更はイベントで履歴
 - {"id":"iris","name":"イリス教国"}： 聖都イリス (iris-capital)、巡礼宿場 (iris-town)、聖泉洞窟 (iris-cave)、封印の地下聖堂 (iris-dungeon)、月祈りの塔 (iris-tower)
 - {"id":"almarest","name":"アルマレスト王国"}： 商都アルマレスト (almarest-capital)、黄金市の町 (almarest-town)、琥珀の洞窟 (almarest-cave)、没落貴族の地下宮殿 (almarest-dungeon)、黄金の塔 (almarest-tower)
 - {"id":"estria","name":"エストリア同盟"}： 港都エストリア (estria-capital)、潮風の町 (estria-town)、海蝕洞窟 (estria-cave)、密輸団の地下水路 (estria-dungeon)、海峡の灯塔 (estria-tower)
+
+## 残り5大陸の地理定義の照合結果
+取得済み world-tile-layout.json には6大陸の中心座標・半径が存在するが、objects はセレスティアの城1件のみ。取得済み地点台帳はエリンドル専用であり、他5大陸の国家・都市・ダンジョンの既存名称は確認できない。未確認の国家IDや施設IDを捏造せず、人物の大陸配属のみ維持する。追加の既存台帳を発見した場合に照合して登録する。
