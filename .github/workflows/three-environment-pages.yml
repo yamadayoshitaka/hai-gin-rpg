@@ -219,7 +219,7 @@ jobs:
           copy_changed('dev-src/object-catalog.html',studio/'object-catalog.html')
           copy_changed('dev-src/building-studio.html',studio/'building-studio.html')
           (studio/'src').mkdir(exist_ok=True)
-          for module in ['map-studio-renderer.mjs','map-studio-profiles.mjs','map-studio-material-pixels.mjs','map-studio-eryndor.mjs','map-studio-object-models.mjs','building-compiler.mjs']:
+          for module in ['map-studio-buildings.mjs','map-studio-renderer.mjs','map-studio-profiles.mjs','map-studio-material-pixels.mjs','map-studio-eryndor.mjs','map-studio-object-models.mjs','building-compiler.mjs']:
               copy_changed('dev-src/src/'+module,studio/'src'/module)
               subprocess.run(['node','--check',str(studio/'src'/module)],check=True)
           data=pathlib.Path('dev-src/data/map-studio')
