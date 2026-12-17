@@ -75,7 +75,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "commander-male",
@@ -161,7 +162,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "commander-female",
@@ -253,7 +255,19 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-1-line-1",
+            "chapter-4-line-3",
+            "chapter-5-line-3",
+            "chapter-10-line-2",
+            "chapter-12-line-3",
+            "chapter-13-line-3",
+            "chapter-15-line-2",
+            "chapter-16-line-3",
+            "chapter-19-line-2",
+            "chapter-20-line-2"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "lucia",
@@ -360,7 +374,16 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-1-line-2",
+            "chapter-2-line-3",
+            "chapter-5-line-2",
+            "chapter-9-line-3",
+            "chapter-15-line-3",
+            "chapter-18-line-2",
+            "chapter-20-line-3"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "garan",
@@ -446,7 +469,16 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-1-line-3",
+            "chapter-2-line-2",
+            "chapter-6-line-2",
+            "chapter-8-line-2",
+            "chapter-10-line-3",
+            "chapter-14-line-2",
+            "chapter-17-line-2"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "iris",
@@ -539,7 +571,13 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-3-line-2",
+            "chapter-8-line-3",
+            "chapter-9-line-1",
+            "chapter-16-line-2"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "shion",
@@ -625,7 +663,14 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-3-line-3",
+            "chapter-4-line-2",
+            "chapter-7-line-3",
+            "chapter-9-line-2",
+            "chapter-12-line-2"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "kai",
@@ -711,7 +756,12 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-4-line-1",
+            "chapter-6-line-3",
+            "chapter-17-line-1"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "leon",
@@ -789,7 +839,13 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-7-line-1",
+            "chapter-11-line-1",
+            "chapter-14-line-3",
+            "chapter-17-line-3"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "fio",
@@ -867,7 +923,10 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-6-line-1"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "edo",
@@ -945,7 +1004,12 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-2-line-1",
+            "chapter-13-line-1",
+            "chapter-19-line-3"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "mina",
@@ -1031,7 +1095,12 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-3-line-1",
+            "chapter-7-line-2",
+            "chapter-11-line-2"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "noel",
@@ -1109,7 +1178,12 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-5-line-1",
+            "chapter-10-line-1",
+            "chapter-16-line-1"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "raizen",
@@ -1187,7 +1261,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "vald",
@@ -1265,7 +1340,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "selika",
@@ -1343,7 +1419,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "zahar",
@@ -1421,7 +1498,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "grad",
@@ -1499,7 +1577,14 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-8-line-1",
+            "chapter-11-line-3",
+            "chapter-12-line-1",
+            "chapter-13-line-2",
+            "chapter-19-line-1"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "altea",
@@ -1577,7 +1662,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "orphe",
@@ -1655,7 +1741,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "meve",
@@ -1733,7 +1820,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "elne",
@@ -1811,7 +1899,10 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": [
+            "chapter-18-line-1"
+          ]
         },
         "appearance": {
           "sourceCharacterId": "vess",
@@ -1889,7 +1980,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_01",
@@ -1968,7 +2060,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_02",
@@ -2046,7 +2139,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_03",
@@ -2124,7 +2218,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_04",
@@ -2202,7 +2297,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_05",
@@ -2280,7 +2376,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_06",
@@ -2358,7 +2455,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_07",
@@ -2436,7 +2534,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_08",
@@ -2514,7 +2613,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_09",
@@ -2592,7 +2692,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_female_10",
@@ -2670,7 +2771,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_01",
@@ -2749,7 +2851,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_02",
@@ -2827,7 +2930,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_03",
@@ -2905,7 +3009,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_04",
@@ -2983,7 +3088,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_05",
@@ -3061,7 +3167,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_06",
@@ -3139,7 +3246,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_07",
@@ -3217,7 +3325,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_08",
@@ -3295,7 +3404,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_09",
@@ -3373,7 +3483,8 @@
             "thanks",
             "work"
           ],
-          "synthesisStatus": "pending-speaker-and-license"
+          "synthesisStatus": "pending-speaker-and-license",
+          "storyDialogueIds": []
         },
         "appearance": {
           "sourceCharacterId": "mob_male_10",
@@ -40795,6 +40906,632 @@
       "rate",
       "pitchSemitones",
       "engineVersion"
+    ]
+  },
+  "storyDialogueMaster": {
+    "source": "src/story-chapters.js",
+    "sourceSha": "2b232883ed7bb86f28533450a4593c63a807e1d2",
+    "lines": [
+      {
+        "id": "chapter-1-line-1",
+        "chapter": 1,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "勝つだけなら将軍を呼びます。あなたには、何のために勝つかを決めてほしい。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-1-line-2",
+        "chapter": 1,
+        "speaker": "老騎士ガラン",
+        "characterId": "garan",
+        "text": "命令は紙一枚だ。だが戦場の命は、一枚では数え切れん。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-1-line-3",
+        "chapter": 1,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "鐘が鳴った夜、礼拝堂の死者名簿から文字が消えました。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-2-line-1",
+        "chapter": 2,
+        "speaker": "少女ミナ",
+        "characterId": "mina",
+        "text": "父さんは帰らなかった。でも井戸から、私を呼ぶ声がするの。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-2-line-2",
+        "chapter": 2,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "これは治療の記録ではありません。死後に何を奪ったかの記録です。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-2-line-3",
+        "chapter": 2,
+        "speaker": "ガラン",
+        "characterId": "garan",
+        "text": "死者を糧にするなら、我々は何を守る騎士なのだ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-3-line-1",
+        "chapter": 3,
+        "speaker": "森守ノエル",
+        "characterId": "noel",
+        "text": "あなたの地図には道しかない。ここには誰かの墓があります。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-3-line-2",
+        "chapter": 3,
+        "speaker": "シオン",
+        "characterId": "shion",
+        "text": "屋根も森も、上から見れば同じだ。逃げ道だけは残しておく。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-3-line-3",
+        "chapter": 3,
+        "speaker": "カイ",
+        "characterId": "kai",
+        "text": "盗んで軽くなる品と、一生重くなる品がある。あの石は後者だ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-4-line-1",
+        "chapter": 4,
+        "speaker": "レオン",
+        "characterId": "leon",
+        "text": "金で人は雇える。だが明日どちらを向くかまでは買えない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-4-line-2",
+        "chapter": 4,
+        "speaker": "カイ",
+        "characterId": "kai",
+        "text": "積荷を沈めりゃ証拠は消える。でも川まで忘れたふりはしてくれない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-4-line-3",
+        "chapter": 4,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "その取引は、私の知らない王印で承認されています。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-5-line-1",
+        "chapter": 5,
+        "speaker": "ライゼン",
+        "characterId": "raizen",
+        "text": "城門を開けろ。城は失っても、人を失えば取り戻せん。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-5-line-2",
+        "chapter": 5,
+        "speaker": "ガラン",
+        "characterId": "garan",
+        "text": "敵将の方が、我々の騎士道を覚えておるとはな。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-5-line-3",
+        "chapter": 5,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "あの人をただの敵として報告するのは、私にはできません。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-6-line-1",
+        "chapter": 6,
+        "speaker": "エド",
+        "characterId": "edo",
+        "text": "胸が苦しいんです。でも、誰のために泣けばいいのか分からない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-6-line-2",
+        "chapter": 6,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "忘れたのは愛情ではありません。奪われたのは思い出す力です。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-6-line-3",
+        "chapter": 6,
+        "speaker": "レオン",
+        "characterId": "leon",
+        "text": "戦場の損失は人数だけで数えるな。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-7-line-1",
+        "chapter": 7,
+        "speaker": "フィオ",
+        "characterId": "fio",
+        "text": "この子は武器じゃない。わたしが呼ぶたび、誰かを思い出している。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-7-line-2",
+        "chapter": 7,
+        "speaker": "ノエル",
+        "characterId": "noel",
+        "text": "森も獣も、人の都合だけでは生きていない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-7-line-3",
+        "chapter": 7,
+        "speaker": "カイ",
+        "characterId": "kai",
+        "text": "物を盗むのは得意だが、記憶の返し方は知らない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-8-line-1",
+        "chapter": 8,
+        "speaker": "アルテア",
+        "characterId": "altea",
+        "text": "わが森の一滴の水にも、先祖の名が宿っている。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-8-line-2",
+        "chapter": 8,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "守りたいという心が、誰かを閉じ込めることもあるのですね。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-8-line-3",
+        "chapter": 8,
+        "speaker": "シオン",
+        "characterId": "shion",
+        "text": "敵陣の鍵なら開けられる。あの女王の心の鍵は、どうだろうな。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-9-line-1",
+        "chapter": 9,
+        "speaker": "シオン",
+        "characterId": "shion",
+        "text": "窓から入れる。鍵の向こうの嘘までは斬れないがな。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-9-line-2",
+        "chapter": 9,
+        "speaker": "カイ",
+        "characterId": "kai",
+        "text": "選ばれなかった名前が、こんなにあるのか。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-9-line-3",
+        "chapter": 9,
+        "speaker": "ガラン",
+        "characterId": "garan",
+        "text": "勝者が記す歴史には、空白もまた罪として残る。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-10-line-1",
+        "chapter": 10,
+        "speaker": "ライゼン",
+        "characterId": "raizen",
+        "text": "先王を殺したのは国境の向こうの兵ではない。三国の記録院だ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-10-line-2",
+        "chapter": 10,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "父がなぜ死んだか、私は教えられたことがありません。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-10-line-3",
+        "chapter": 10,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "名前を消すことは、死をもう一度与えることです。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-11-line-1",
+        "chapter": 11,
+        "speaker": "フィオ",
+        "characterId": "fio",
+        "text": "この召喚獣の瞳、知らない村の子どもに似ている。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-11-line-2",
+        "chapter": 11,
+        "speaker": "ノエル",
+        "characterId": "noel",
+        "text": "木々が生きているからといって、森が無事とは限らない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-11-line-3",
+        "chapter": 11,
+        "speaker": "アルテア",
+        "characterId": "altea",
+        "text": "罪を認めましょう。それでも民を飢えさせない方法を、あなたは持っていますか。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-12-line-1",
+        "chapter": 12,
+        "speaker": "アルテア",
+        "characterId": "altea",
+        "text": "私たちは先祖の罪を継ぎ、先祖の恩恵で生きてきました。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-12-line-2",
+        "chapter": 12,
+        "speaker": "カイ",
+        "characterId": "kai",
+        "text": "鍵を開けたのは俺だ。中身をどうするかは、軍師の仕事だ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-12-line-3",
+        "chapter": 12,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "誓いを取り戻せるなら、国の形が変わっても構いません。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-13-line-1",
+        "chapter": 13,
+        "speaker": "ミナ",
+        "characterId": "mina",
+        "text": "お偉い人なら、父さんの名前も知っていますか。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-13-line-2",
+        "chapter": 13,
+        "speaker": "アルテア",
+        "characterId": "altea",
+        "text": "知らない。だが、知らなかったことを忘れないと約束する。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-13-line-3",
+        "chapter": 13,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "条約には書けない約束です。それでも私は守ります。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-14-line-1",
+        "chapter": 14,
+        "speaker": "エルネの残響",
+        "characterId": null,
+        "text": "死者の声は、燃料ではありません。私たちはその約束から始めたのです。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-14-line-2",
+        "chapter": 14,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "祈りと技術は、どこで別の道になってしまったのでしょう。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-14-line-3",
+        "chapter": 14,
+        "speaker": "フィオ",
+        "characterId": "fio",
+        "text": "この声が、召喚獣たちの悲しみに似ている。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-15-line-1",
+        "chapter": 15,
+        "speaker": "エルネの残響",
+        "characterId": null,
+        "text": "あなたが特別なのは血ではない。断ることができる、その自由です。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-15-line-2",
+        "chapter": 15,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "あなたを国のために使うつもりはありません。選んでください。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-15-line-3",
+        "chapter": 15,
+        "speaker": "ガラン",
+        "characterId": "garan",
+        "text": "若者に重すぎる役目だ。だからこそ、隣に立つ者が要る。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-16-line-1",
+        "chapter": 16,
+        "speaker": "ライゼン",
+        "characterId": "raizen",
+        "text": "今日だけは旗を下ろす。明日もそうできるかは、今日の我々次第だ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-16-line-2",
+        "chapter": 16,
+        "speaker": "シオン",
+        "characterId": "shion",
+        "text": "敵の背後を取るのは慣れている。今夜は隣を守るとしよう。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-16-line-3",
+        "chapter": 16,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "これは領土戦ではありません。世界の記憶を守る戦いです。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-17-line-1",
+        "chapter": 17,
+        "speaker": "レオン",
+        "characterId": "leon",
+        "text": "総力戦だ。敵を倒すだけの部隊など、一つもない。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-17-line-2",
+        "chapter": 17,
+        "speaker": "イリス",
+        "characterId": "iris",
+        "text": "間に合わなかった人のためにも、間に合う人を救います。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-17-line-3",
+        "chapter": 17,
+        "speaker": "フィオ",
+        "characterId": "fio",
+        "text": "あの子たちも戦いたくない。だから帰る場所を残したい。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-18-line-1",
+        "chapter": 18,
+        "speaker": "ヴェス",
+        "characterId": "vess",
+        "text": "あなたたちは明日の飢えを知らない。魔法を失えば、民は冬に死ぬ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-18-line-2",
+        "chapter": 18,
+        "speaker": "ガラン",
+        "characterId": "garan",
+        "text": "民を救うために民を燃やす。そんな勘定書があるものか。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-18-line-3",
+        "chapter": 18,
+        "speaker": "エルネの残響",
+        "characterId": null,
+        "text": "答えは、私たちが使えなかった言葉にある。同意です。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-19-line-1",
+        "chapter": 19,
+        "speaker": "アルテア",
+        "characterId": "altea",
+        "text": "森が枯れる未来も、記憶が囚われる未来も、簡単には選べません。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-19-line-2",
+        "chapter": 19,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "王に最善を決める権利はあっても、他人の魂を差し出す権利はありません。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-19-line-3",
+        "chapter": 19,
+        "speaker": "ミナ",
+        "characterId": "mina",
+        "text": "父さんの名前を呼べたら、それだけで少し、帰ってきた気がする。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-20-line-1",
+        "chapter": 20,
+        "speaker": "エルネの残響",
+        "characterId": null,
+        "text": "どうか、私たちの過ちを繰り返さないでください。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-20-line-2",
+        "chapter": 20,
+        "speaker": "リュシア",
+        "characterId": "lucia",
+        "text": "あなたが何を選んでも、世界にその責任を背負わせはしません。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-20-line-3",
+        "chapter": 20,
+        "speaker": "ガラン",
+        "characterId": "garan",
+        "text": "勝ったのだな。いや、まだだ。生きて戻るまでが、我々の戦だ。",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-20-line-4",
+        "chapter": 20,
+        "speaker": "flame-fort",
+        "characterId": null,
+        "text": "green-capital",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      },
+      {
+        "id": "chapter-20-line-5",
+        "chapter": 20,
+        "speaker": "flame-fort",
+        "characterId": null,
+        "text": "green-capital",
+        "reading": null,
+        "readingStatus": "pending-verification",
+        "emotion": null
+      }
     ]
   }
 }
