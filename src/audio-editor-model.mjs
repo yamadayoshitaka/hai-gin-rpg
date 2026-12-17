@@ -6,6 +6,7 @@ export function createAudioEditorModel(initial){
  function check(group,id){if(!groups.has(group)||typeof id!=='string'||!id.trim()||['__proto__','constructor','prototype'].includes(id))throw new Error('Invalid audio editor target');}
  return {
   importJson:raw=>{const next=JSON.parse(raw);if(!next||next.schemaVersion!==2||!Array.isArray(next.assets))throw new Error('Invalid audio registry schema');const result=validateAudioRegistry(next);if(!result.valid)throw new Error(JSON.stringify(result.errors));draft=structuredClone(next);},
+  mergeJson:raw=>{const patch=JSON.parse(raw);if(!patch||typeof patch!=='object'||Array.isArray(patch))throw new Error('Invalid patch');const next=structuredClone(draft);for(const group of groups){for(const [id,value] of Object.entries(patch[group]??{})){check(group,id);if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid profile');(next[group]??={})[id]=structuredClone(value);}}if(patch.assets){if(!Array.isArray(patch.assets))throw new Error('Invalid assets');const assets=new Map(next.assets.map(a=>[a.audioId,a]));for(const a of patch.assets)assets.set(a.audioId,structuredClone(a));next.assets=[...assets.values()];}const result=validateAudioRegistry(next);if(!result.valid)throw new Error(JSON.stringify(result.errors));draft=next;},
   snapshot:()=>structuredClone(draft),
   list:group=>{if(!groups.has(group))throw new Error('Invalid group');return Object.keys(draft[group]??{});},
   get:(group,id)=>{check(group,id);return structuredClone(draft[group]?.[id]??null);},
