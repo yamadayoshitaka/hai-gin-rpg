@@ -76,6 +76,21 @@
         "far": "plane",
         "long": "surface"
       }
+    },
+    {
+      "id": "dirt",
+      "color": "#987552",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      }
     }
   ]
 }
