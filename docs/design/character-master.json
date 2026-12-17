@@ -37,8 +37,8 @@
     {
       "id": "CHAR-003",
       "name": "リュシア",
-      "faction": "未確定",
-      "country": "現行地図との照合待ち",
+      "faction": "セレスティア連邦",
+      "country": "セレスティア連邦",
       "occupation": "摂政",
       "role": "内政と外交、遠距離支援",
       "personality": "理性的",
@@ -48,17 +48,19 @@
       "continentId": "eryndor",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null,
+      "countryId": "celestia",
       "legacyId": "lucia",
       "legacySecret": "先王の偽造王印を密かに調べている",
       "legacyArc": "王家の正統性より民の記憶を選ぶ",
-      "assignmentStatus": "大陸配属案・国家ID未照合"
+      "assignmentStatus": "現行地図ID照合済み・人物配属は設計案",
+      "homeLocationId": "celestia-capital",
+      "homeLocationName": "王都セレスティア"
     },
     {
       "id": "CHAR-004",
       "name": "ガラン",
-      "faction": "未確定",
-      "country": "現行地図との照合待ち",
+      "faction": "ノルヴェイン王国",
+      "country": "ノルヴェイン王国",
       "occupation": "老騎士",
       "role": "軍事顧問・護衛",
       "personality": "忠義",
@@ -68,17 +70,19 @@
       "continentId": "eryndor",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null,
+      "countryId": "norvein",
       "legacyId": "garan",
       "legacySecret": "先の戦争で鐘守を護れなかった",
       "legacyArc": "戦功ではなく撤退と救命の価値を伝える",
-      "assignmentStatus": "大陸配属案・国家ID未照合"
+      "assignmentStatus": "現行地図ID照合済み・人物配属は設計案",
+      "homeLocationId": "norvein-capital",
+      "homeLocationName": "王都ノルヴェイン"
     },
     {
       "id": "CHAR-005",
       "name": "イリス",
-      "faction": "未確定",
-      "country": "現行地図との照合待ち",
+      "faction": "イリス教国",
+      "country": "イリス教国",
       "occupation": "治癒師",
       "role": "救護・民間人保護",
       "personality": "慈愛",
@@ -88,11 +92,13 @@
       "continentId": "eryndor",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null,
+      "countryId": "iris",
       "legacyId": "iris",
       "legacySecret": "礼拝堂の死者名簿が魔法の燃料だった",
       "legacyArc": "記録院の罪を生者に伝える",
-      "assignmentStatus": "大陸配属案・国家ID未照合"
+      "assignmentStatus": "現行地図ID照合済み・人物配属は設計案",
+      "homeLocationId": "iris-capital",
+      "homeLocationName": "聖都イリス"
     },
     {
       "id": "CHAR-006",
@@ -197,8 +203,8 @@
     {
       "id": "CHAR-011",
       "name": "ミナ",
-      "faction": "未確定",
-      "country": "現行地図との照合待ち",
+      "faction": "無所属",
+      "country": "無所属",
       "occupation": "避難民の少女",
       "role": "民間人視点・復興イベント",
       "personality": "素直",
@@ -212,7 +218,9 @@
       "legacyId": "mina",
       "legacySecret": "井戸から亡父の声を聴く",
       "legacyArc": "戦争を終える理由を軍師に与える",
-      "assignmentStatus": "大陸配属案・国家ID未照合"
+      "assignmentStatus": "現行地図ID照合済み・人物配属は設計案",
+      "homeLocationId": "celestia-town",
+      "homeLocationName": "白銀の宿場町"
     },
     {
       "id": "CHAR-012",
