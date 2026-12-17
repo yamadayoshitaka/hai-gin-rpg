@@ -15,6 +15,14 @@ export function gridParts(master,grid){
  const d=o.dimensions;return {id:cell.id,objectId:cell.objectId,position:[(a[0]+b[0]/2)*unit,a[1]*unit,(a[2]+b[2]/2)*unit],scale:[b[0]*unit/d.width,b[1]*unit/d.height,b[2]*unit/d.depth],rotation:cell.rotation??[0,0,0]};});
 }
 export function gridBuildingParts(grid){if(!grid||grid.version!==1||!Number.isFinite(grid.unit)||grid.unit<=0||grid.unit>1||!Array.isArray(grid.cells)||grid.cells.length>1000)throw Error('Invalid building grid');const u=grid.unit;return grid.cells.map((cell,i)=>{const p=vec(cell.origin,'grid origin'),s=vec(cell.size,'grid size',true);if([...p,...s].some(n=>!Number.isInteger(n)))throw Error('Grid coordinates must be integers');return {id:cell.id||'grid-'+i,objectId:cell.objectId,position:[(p[0]+s[0]/2)*u,p[1]*u,(p[2]+s[2]/2)*u],scale:s.map(n=>n*u),rotation:cell.rotation||[0,0,0]}})}
+// Volume in cubic metres, including nested transforms and nonuniform scaling.
+export function buildingPartVolume(shape,m){
+ const det=m[0]*(m[5]*m[10]-m[9]*m[6])-m[4]*(m[1]*m[10]-m[9]*m[2])+m[8]*(m[1]*m[6]-m[5]*m[2]);
+ const factor={box:1,cylinder:Math.PI/4,gable:.5}[shape];
+ const volume=Math.abs(det)*factor;
+ if(!Number.isFinite(volume)||volume<=0)throw Error('Invalid part volume');
+ return volume;
+}
 export function compileBuilding(master,id){
  const lookup=new Map(master.objects.map(o=>[o.id,o]));if(lookup.size!==master.objects.length)throw Error('Duplicate object ID');
  const leaves=[],connections=[],anchors=[],mapFeatures=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
@@ -32,7 +40,7 @@ export function compileBuilding(master,id){
  const d=o.dimensions;const [w,h,z]=vec([d.width,d.height,d.depth],'dimensions',true);
  const matrix=mul(m,[w,0,0,0,0,h,0,0,0,0,z,0,0,0,0,1]);
  const corners=[-.5,.5].flatMap(x=>[0,1].flatMap(y=>[-.5,.5].map(z=>point(matrix,[x,y,z]))));
- leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision});
+ leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision,volumeM3:buildingPartVolume(o.model.shape,matrix)});
  }else throw Error('Unsupported building component '+o.id)}
  visit(root,identity(),id,[]);
  const bounds={min:[0,1,2].map(i=>Math.min(...leaves.flatMap(p=>p.corners.map(v=>v[i])))),max:[0,1,2].map(i=>Math.max(...leaves.flatMap(p=>p.corners.map(v=>v[i]))))};
