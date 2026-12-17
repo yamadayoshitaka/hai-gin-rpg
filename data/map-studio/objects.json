@@ -42,12 +42,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.22,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "guardrail-estimate"
       }
     },
     {
@@ -91,12 +92,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.76,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "guardrail-estimate"
       }
     },
     {
@@ -139,12 +141,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "analytic-wedge"
       }
     },
     {
@@ -187,12 +190,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "analytic-wedge"
       }
     },
     {
@@ -235,12 +239,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 1,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "current-box-geometry"
       }
     },
     {
@@ -283,12 +288,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 1,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "current-box-geometry"
       }
     },
     {
@@ -331,12 +337,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.55,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "analytic-stair-blocks"
       }
     },
     {
@@ -390,12 +397,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.25,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "signpost-estimate"
       }
     },
     {
@@ -449,12 +457,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.25,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "signpost-estimate"
       }
     },
     {
@@ -508,12 +517,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 1,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "current-box-geometry"
       }
     },
     {
@@ -567,12 +577,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 1,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "current-box-geometry"
       }
     },
     {
@@ -626,12 +637,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 1,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "current-box-geometry"
       }
     },
     {
@@ -685,12 +697,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.25,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": "dynamic",
-        "destructionGravityEnabled": true
+        "destructionGravityEnabled": true,
+        "solidFractionSource": "signpost-estimate"
       }
     },
     {
@@ -734,12 +747,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -783,12 +797,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -832,12 +847,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -881,12 +897,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -930,12 +947,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -979,12 +997,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -1028,12 +1047,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -1459,12 +1479,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.22,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -1803,12 +1824,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.75,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -2148,12 +2170,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -2420,12 +2443,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.28,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -2813,12 +2837,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4396,12 +4421,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4445,12 +4471,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4494,12 +4521,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4543,12 +4571,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4592,12 +4621,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4641,12 +4671,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4690,12 +4721,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4739,12 +4771,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4788,12 +4821,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4837,12 +4871,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4886,12 +4921,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4935,12 +4971,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -4984,12 +5021,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5033,12 +5071,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5082,12 +5121,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5131,12 +5171,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5180,12 +5221,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5229,12 +5271,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5278,12 +5321,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5327,12 +5371,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5376,12 +5421,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5425,12 +5471,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5474,12 +5521,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5523,12 +5571,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5572,12 +5621,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5621,12 +5671,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5670,12 +5721,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5719,12 +5771,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5768,12 +5821,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5817,12 +5871,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5866,12 +5921,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5915,12 +5971,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -5964,12 +6021,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6013,12 +6071,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6062,12 +6121,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6111,12 +6171,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6160,12 +6221,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6209,12 +6271,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6258,12 +6321,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6307,12 +6371,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6356,12 +6421,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6405,12 +6471,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6454,12 +6521,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6503,12 +6571,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6552,12 +6621,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6601,12 +6671,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6650,12 +6721,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6699,12 +6771,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6748,12 +6821,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6797,12 +6871,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6846,12 +6921,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6895,12 +6971,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6944,12 +7021,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -6993,12 +7071,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7042,12 +7121,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7091,12 +7171,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7140,12 +7221,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7189,12 +7271,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7238,12 +7321,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7287,12 +7371,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7336,12 +7421,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7385,12 +7471,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7542,12 +7629,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7718,12 +7806,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -7913,12 +8002,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8088,12 +8178,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8283,12 +8374,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8421,12 +8513,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8578,12 +8671,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8734,12 +8828,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8890,12 +8985,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -8989,12 +9085,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -9165,12 +9262,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -9587,12 +9685,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -9952,12 +10051,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -10203,12 +10303,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -10340,12 +10441,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -10515,12 +10617,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -10671,12 +10774,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -10808,12 +10912,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -15219,12 +15324,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -18630,12 +18736,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -22842,12 +22949,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -30665,12 +30773,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -33075,12 +33184,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -34858,12 +34968,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44112,12 +44223,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.18,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44270,12 +44382,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44447,12 +44560,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44605,12 +44719,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44687,12 +44802,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44788,12 +44904,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -44889,12 +45006,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45066,12 +45184,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45167,12 +45286,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45268,12 +45388,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45388,12 +45509,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45470,12 +45592,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45571,12 +45694,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45653,12 +45777,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45735,12 +45860,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45817,12 +45943,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45899,12 +46026,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -45981,12 +46109,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -46063,12 +46192,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -46145,12 +46275,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -46227,12 +46358,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -46328,12 +46460,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -46410,12 +46543,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -62480,12 +62614,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -62529,12 +62664,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -62578,12 +62714,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -62627,12 +62764,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -62676,12 +62814,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -62914,12 +63053,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -63076,12 +63216,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -63181,12 +63322,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -63324,12 +63466,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -63451,12 +63594,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -63748,12 +63892,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -63874,12 +64019,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64000,12 +64146,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64544,12 +64691,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64708,12 +64856,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64815,12 +64964,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64864,12 +65014,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64913,12 +65064,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -64962,12 +65114,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65011,12 +65164,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65060,12 +65214,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.5,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65255,12 +65410,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65374,12 +65530,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65474,12 +65631,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65669,12 +65827,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -65883,12 +66042,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -66477,12 +66637,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -66824,12 +66985,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -66962,12 +67124,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -67404,12 +67567,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -67846,12 +68010,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -68003,12 +68168,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -68388,12 +68554,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -68507,12 +68674,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -68664,12 +68832,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -68783,12 +68952,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -68902,12 +69072,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69021,12 +69192,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69121,12 +69293,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69259,12 +69432,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69359,12 +69533,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69668,12 +69843,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69768,12 +69944,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     },
     {
@@ -69868,12 +70045,13 @@
         "gravityEnabled": false,
         "massKg": null,
         "massMode": "estimated-volume",
-        "solidFraction": null,
+        "solidFraction": 0.2,
         "centerOfMass": "geometry",
         "sleepEnabled": true,
         "collisionEnabled": true,
         "destructionBodyType": null,
-        "destructionGravityEnabled": false
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate"
       }
     }
   ],
@@ -70313,6 +70491,15 @@
       "centerOfMass": "geometry",
       "sleepEnabled": true
     },
-    "massPolicy": "Use measured mesh volume or explicit mass; bounding-box estimates require a solid fraction. Static bodies retain mass metadata without dynamic simulation."
+    "massPolicy": "Use measured mesh volume or explicit mass; bounding-box estimates require a solid fraction. Static bodies retain mass metadata without dynamic simulation.",
+    "volumePolicy": {
+      "priority": [
+        "explicit-mass",
+        "measured-mesh-volume",
+        "analytic-shape",
+        "estimated-solid-fraction"
+      ],
+      "estimateWarning": "Building and component fractions are provisional; replace with measured closed mesh volumes when available."
+    }
   }
 }
