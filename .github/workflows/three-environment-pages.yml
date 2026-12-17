@@ -1,0 +1,156 @@
+name: Publish dev and stage playable previews
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/three-environment-pages.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Pin environment heads
+        id: refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for branch in dev stage; do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha)
+            [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+            echo "$branch=$sha" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.refs.outputs.dev }}
+          path: dev-src
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            capital-expansion-preview.html
+            src/
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.refs.outputs.stage }}
+          path: stage-src
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            capital-expansion-preview.html
+            src/
+      - name: Restore current public artifact without rollback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            [[ "$id" =~ ^[0-9]+$ ]] || exit 1
+            break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p site /tmp/latest-pages
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$artifact" -D /tmp/latest-pages
+          tar -xf /tmp/latest-pages/artifact.tar -C site
+          rm -rf /tmp/latest-pages
+          for p in index.html silver-reign-field.html stage-output/object-master.json; do
+            test -s "site/$p"
+            curl -fsSL --retry 3 "https://yamadayoshitaka.github.io/hai-gin-rpg/$p?verify=$GITHUB_RUN_ID" -o /tmp/live-check
+            cmp /tmp/live-check "site/$p"
+          done
+          sha256sum site/index.html site/silver-reign-field.html site/stage-output/object-master.json >/tmp/prod.sha
+          echo "BASE_RUN=$id" >> "$GITHUB_ENV"
+      - name: Build isolated dev and stage runtime
+        env:
+          DEV_SHA: ${{ steps.refs.outputs.dev }}
+          STAGE_SHA: ${{ steps.refs.outputs.stage }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,shutil,subprocess
+          site=pathlib.Path('site')
+          manifest={'baseDeploymentRun':os.environ['BASE_RUN'],'environments':{}}
+          for required in ['world-opt-capital-output/terrain.json','world-opt-capital-output/plots.json','world-opt-capital-output/roads.json','world-opt-assets/manifest.json','world-opt-capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb']:
+              assert (site/required).is_file(),required
+          for env in ['dev','stage']:
+              src=pathlib.Path(env+'-src')
+              sha=os.environ[env.upper()+'_SHA']
+              d=site/('world-runtime-'+env+'-src')
+              if d.exists(): shutil.rmtree(d)
+              shutil.copytree(src/'src',d)
+              def storage(s):
+                  return re.sub(r'(?<![\w.])(?:window\.)?localStorage\b','window.__silverPreviewStorage',s)
+              for p in d.rglob('*'):
+                  if p.suffix in ('.js','.mjs') and p.is_file():
+                      s=p.read_text()
+                      s=s.replace('../../capital-candidates/','../../world-opt-capital-candidates/').replace('./auto-optimized/manifest.json','./world-opt-assets/manifest.json')
+                      p.write_text(storage(s))
+                      if p.name.startswith('world-') and p.suffix=='.mjs':
+                          subprocess.run(['node','--check',str(p)],check=True)
+              for original in ['silver-reign-field.html','capital-expansion-preview.html']:
+                  target=original.replace('.html','-'+env+'.html')
+                  s=(src/original).read_text().replace('./src/','./'+d.name+'/').replace('./auto-optimized/','./world-opt-assets/').replace('./capital-output/','./world-opt-capital-output/').replace('./capital-candidates/','./world-opt-capital-candidates/')
+                  s=s.replace('silver-reign-field.html','silver-reign-field-'+env+'.html')
+                  s=storage(s)
+                  init="<script>window.__silverPreviewStorage={getItem:k=>window.localStorage.getItem('sr:"+env+":'+k),setItem:(k,v)=>window.localStorage.setItem('sr:"+env+":'+k,v),removeItem:k=>window.localStorage.removeItem('sr:"+env+":'+k)};window.SILVER_REIGN_ENV="+json.dumps({'name':env,'revision':sha})+";</script>"
+                  assert '</title>' in s
+                  s=s.replace('</title>','</title>'+init,1)
+                  s=re.sub(r'(<title[^>]*>)',r'\1['+env.upper()+'] ',s,count=1,flags=re.I)
+                  (site/target).write_text(s)
+                  code=s.split('<script type="module">',1)[1].split('</script>',1)[0]
+                  temp=pathlib.Path('/tmp')/(target+'.mjs')
+                  temp.write_text(code)
+                  subprocess.run(['node','--check',str(temp)],check=True)
+                  for path in re.findall(r"""from\s*['"]\./"""+re.escape(d.name)+r"""/([^'"?]+)""",code):
+                      assert (d/path).is_file(),path
+              manifest['environments'][env]={'source':sha,'page':'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built'}
+          manifest['environments']['main']={'source':None,'page':'silver-reign-field.html','status':'unchanged existing deployment'}
+          manifest['productionSha256']=hashlib.sha256((site/'silver-reign-field.html').read_bytes()).hexdigest()
+          (site/'world-environments.json').write_text(json.dumps(manifest,indent=2))
+          links=''.join('<li><a href="'+e['page']+'?mode=world">'+name.upper()+' — '+(e['source'] or 'current public release')[:12]+'</a></li>' for name,e in manifest['environments'].items())
+          (site/'world-environments.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 環境選択</title><style>body{background:#151a20;color:#eee;font:18px system-ui;margin:48px auto;max-width:640px;padding:16px}a{color:#c1d8e9}li{padding:18px}</style><h1>SILVER REIGN</h1><p>開発・検証・本番</p><ul>'+links+'</ul></html>')
+          PY
+          sha256sum -c /tmp/prod.sha
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: github-pages-environments-${{ github.run_attempt }}
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        with:
+          artifact_name: github-pages-environments-${{ github.run_attempt }}
+      - name: Verify public URLs and production identity
+        run: |
+          set -euo pipefail
+          root=https://yamadayoshitaka.github.io/hai-gin-rpg
+          for attempt in $(seq 1 15); do
+            ok=true
+            for p in world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
+              if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file || ! cmp -s "/tmp/public-file" "site/$p"; then ok=false; break; fi
+            done
+            if $ok; then
+              printf '%s\n' "DEV: $root/silver-reign-field-dev.html?mode=world" "STAGE: $root/silver-reign-field-stage.html?mode=world" "MAIN: $root/silver-reign-field.html" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
