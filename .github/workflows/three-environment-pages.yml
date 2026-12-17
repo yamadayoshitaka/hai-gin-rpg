@@ -248,3 +248,5 @@ jobs:
 # DEV release: touch camera orbit
 
 # DEV release: hierarchical catalog detail and map picker
+
+# DEV release: camera pitch, world boot and baked map playback
