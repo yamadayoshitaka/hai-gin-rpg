@@ -18,5 +18,23 @@
   "current": "revision 4 multi-scale procedural materials and baked land transitions; visual acceptance pending",
   "textureResolution": 512,
   "bakedTileResolution": 128,
-  "boundaryBlendPixels": 16
+  "boundaryBlendPixels": 16,
+  "replacementPolicy": {
+    "mode": "replace-in-place",
+    "preserveReferencedTileIds": true,
+    "retainDistinctVisualVariants": true,
+    "obsoleteGeneratedAssets": "delete only after replacement passes visual and reference checks",
+    "oldBakedPackages": "invalidate by material revision; remove superseded cache entries after successful replacement",
+    "rollback": "Git history only; no duplicate active assets",
+    "patterns": [
+      "light",
+      "dark",
+      "warm",
+      "cool",
+      "irregular",
+      "fine",
+      "coarse"
+    ],
+    "qualityGate": "FF13 reference visual review plus environment audit; no automatic deletion before validation"
+  }
 }

@@ -40,7 +40,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -87,7 +88,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -134,7 +136,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "water",
@@ -181,7 +184,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -228,7 +232,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -275,7 +280,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -322,7 +328,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "草地 / short",
       "categoryId": "tile-family-grass",
@@ -373,7 +380,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "草地 / long",
       "categoryId": "tile-family-grass",
@@ -424,7 +432,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "草地 / wild",
       "categoryId": "tile-family-grass",
@@ -475,7 +484,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "草地 / dry",
       "categoryId": "tile-family-grass",
@@ -526,7 +536,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "土 / red",
       "categoryId": "tile-family-dirt",
@@ -577,7 +588,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "土 / black",
       "categoryId": "tile-family-dirt",
@@ -628,7 +640,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "土 / dry",
       "categoryId": "tile-family-dirt",
@@ -679,7 +692,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "土 / wet",
       "categoryId": "tile-family-dirt",
@@ -734,7 +748,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -785,7 +800,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -836,7 +852,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -887,7 +904,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -938,7 +956,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -989,7 +1008,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1036,7 +1056,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "街道 / dirt",
       "categoryId": "tile-family-road",
@@ -1087,7 +1108,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "街道 / gravel",
       "categoryId": "tile-family-road",
@@ -1138,7 +1160,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "街道 / paved",
       "categoryId": "tile-family-road",
@@ -1189,7 +1212,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "name": "街道 / mountain",
       "categoryId": "tile-family-road",
@@ -1244,7 +1268,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1295,7 +1320,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1346,7 +1372,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1397,7 +1424,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1448,7 +1476,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1499,7 +1528,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1550,7 +1580,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1601,7 +1632,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1652,7 +1684,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1703,7 +1736,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1754,7 +1788,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1801,7 +1836,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1852,7 +1888,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1903,7 +1940,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1954,7 +1992,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2005,7 +2044,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2056,7 +2096,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2107,7 +2148,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2158,7 +2200,8 @@
           "normal"
         ],
         "boundary": "baked-land-blend",
-        "validation": "visual-pending"
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation"
       },
       "profileRefs": {
         "optimization": "terrain",
