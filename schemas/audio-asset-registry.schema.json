@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audio asset registry",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": [
+      "url",
+      "category",
+      "license",
+      "sourceUrl",
+      "commercialUse"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "enum": [
+          "bgm",
+          "effect",
+          "voice",
+          "ambience"
+        ]
+      },
+      "license": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sourceUrl": {
+        "type": "string",
+        "format": "uri"
+      },
+      "commercialUse": {
+        "const": true
+      },
+      "attribution": {
+        "type": "string"
+      },
+      "author": {
+        "type": "string"
+      },
+      "loop": {
+        "type": "boolean"
+      },
+      "loopStart": {
+        "type": "number",
+        "minimum": 0
+      },
+      "loopEnd": {
+        "type": "number",
+        "minimum": 0
+      },
+      "duration": {
+        "type": "number",
+        "minimum": 0
+      },
+      "volume": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "redistributionAllowed": {
+        "type": "boolean"
+      },
+      "licenseVerified": {
+        "type": "boolean"
+      },
+      "licenseEvidenceUrl": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}
