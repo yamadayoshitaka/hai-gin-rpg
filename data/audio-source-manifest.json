@@ -19,14 +19,17 @@
     "id": "impact_sounds",
     "category": "effect",
     "sourceUrl": "https://kenney.nl/assets/impact-sounds",
-    "license": null,
-    "licenseVerified": false,
-    "commercialUse": false,
-    "redistributionAllowed": false,
+    "license": "CC0-1.0",
+    "licenseVerified": true,
+    "commercialUse": true,
+    "redistributionAllowed": true,
     "downloadUrl": null,
     "sha256": null,
-    "licenseEvidenceUrl": null,
-    "status": "pending_individual_verification"
+    "licenseEvidenceUrl": "https://kenney.nl/assets/impact-sounds",
+    "status": "pending_verified_archive",
+    "package": true,
+    "downloadMethod": "kenney_free_browser",
+    "author": "Kenney"
   },
   {
     "id": "interface_sounds",
