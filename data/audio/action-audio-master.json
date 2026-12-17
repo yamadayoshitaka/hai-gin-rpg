@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "registry": "../audio/audio-master.json",
+  "defaults": {
+    "start": null,
+    "motion": null,
+    "hit": null,
+    "guard": null,
+    "parry": null,
+    "cast": null,
+    "release": null,
+    "finish": null,
+    "voice": null,
+    "timeline": []
+  },
+  "actions": {}
+}
