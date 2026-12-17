@@ -14,6 +14,17 @@ export function environmentFlags(def){const e=def?.resolvedProfile?.environment|
 export function rampGeometryProfile(def){const d=def?.dimensions;if(def?.model?.type!=='ramp'||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;return {width:d.width,depth:d.depth,height:d.height,angleDegrees:Math.atan2(d.height,d.depth)*180/Math.PI,material:def.material,walkable:def.collision?.walkable===true};}
 export function createRampGeometry(profile){const {width:w,depth:d,height:h}=profile||{};if(![w,d,h].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid ramp dimensions');const v=[[-w/2,0,-d/2],[w/2,0,-d/2],[-w/2,0,d/2],[w/2,0,d/2],[-w/2,h,d/2],[w/2,h,d/2]];const faces=[[0,4,1],[1,4,5],[0,4,2],[1,3,5],[2,4,3],[3,4,5],[0,2,1],[1,2,3]];const pos=[],uv=[];for(const f of faces){for(let i=0;i<3;i++){pos.push(...v[f[i]]);uv.push(...[[0,0],[0,1],[1,1]][i])}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;}
 export function elevationGeometryProfile(def){const d=def?.dimensions,type=def?.model?.type;if(!['step','cliff','stairs'].includes(type)||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;const count=type==='stairs'?Math.max(1,Math.min(64,Math.ceil(d.height/.2))):1;return {type,width:d.width,depth:d.depth,height:d.height,material:def.material,walkable:def.collision?.walkable===true,parts:Array.from({length:count},(_,i)=>{const h=d.height*(i+1)/count;return {position:[0,h/2,-d.depth/2+d.depth*(i+.5)/count],size:[d.width,h,d.depth/count]}})};}
+export function buildMultiFloorFacility(facility,{floors=[],obstacles=[],links=[],spacing=1.5,edgeMargin=.6,radius=.35,height=1.8}={}){
+ const points=[],levels=[],ids=new Set();
+ for(const floor of floors){if(!floor.id||ids.has(floor.id)||!Array.isArray(floor.position)||!floor.dimensions)continue;ids.add(floor.id);
+ const walkable=createFacilityWalkability({floors:floor.supports||[],obstacles:[...obstacles,...(floor.obstacles||[])],radius,height});
+ const result=buildFacilitySpawnPoints({...facility,...floor,id:facility.id+':'+floor.id,capacity:floor.capacity},{spacing,edgeMargin,isWalkable:walkable});
+ points.push(...result.spawnPoints.map(p=>({...p,floorId:floor.id})));levels.push({id:floor.id,capacity:result.capacity});
+ }
+ const transitions=links.filter(l=>['stairs','elevator','ramp'].includes(l.type)&&ids.has(l.fromFloorId)&&ids.has(l.toFloorId)&&l.fromFloorId!==l.toFloorId&&l.enabled!==false).map(l=>({...l,status:'requires-navigation-validation'}));
+ const limit=Number.isInteger(facility.capacity)&&facility.capacity>=0?facility.capacity:points.length;
+ return {...facility,capacity:Math.min(limit,points.length),spawnPoints:points,levels,transitions};
+}
 export function createFacilityWalkability({floors=[],obstacles=[],radius=.35,height=1.8,tolerance=.08}={}){
  const valid=b=>Array.isArray(b?.min)&&Array.isArray(b?.max)&&b.min.length===3&&b.max.length===3&&b.min.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b.max[i])&&v<=b.max[i]);
  const supports=floors.filter(b=>valid(b)&&b.walkable===true),blocks=obstacles.filter(b=>valid(b)&&b.collisionEnabled!==false);
