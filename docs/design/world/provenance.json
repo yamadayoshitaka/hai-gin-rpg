@@ -1,0 +1,48 @@
+{
+  "run": 49940371688,
+  "artifact": 17064098611,
+  "files": {
+    "world-tile-layout.json": {
+      "source": "world-preview/design/silver-reign/world-tile-layout.json",
+      "sha256": "1ee21538554f77b0fea660f01be8a860d6d3e741e52abcc59f8d993b88616c74",
+      "keys": [
+        "version",
+        "tileSizeMeters",
+        "continents",
+        "tiles",
+        "objects",
+        "standaloneTrees",
+        "otherBuildings",
+        "source",
+        "worldScale"
+      ]
+    },
+    "eryndor-locations.json": {
+      "source": "world-preview/design/silver-reign/eryndor-locations.json",
+      "sha256": "2b08ae9484cea5e136ff0edf35d413f7c4d44d8938d8898d3b082ab836609ee1",
+      "keys": [
+        "version",
+        "continentId",
+        "name",
+        "coordinateUnit",
+        "status",
+        "nations",
+        "locations",
+        "routes",
+        "biomes",
+        "notes"
+      ]
+    },
+    "manifest.json": {
+      "source": "world-preview/regional/manifest.json",
+      "sha256": "ca069cc02b9a03fcd2cbdf18461093713c57d2c34f4ea881e64af3486fc9a8a0",
+      "keys": [
+        "schema_version",
+        "revision",
+        "sites",
+        "navigation_verified",
+        "siteCount"
+      ]
+    }
+  }
+}

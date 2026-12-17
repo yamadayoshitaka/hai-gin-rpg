@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "tileSizeMeters": 128,
+  "continents": [
+    {
+      "id": "eryndor",
+      "centerKm": [
+        0,
+        0
+      ],
+      "radiusKm": [
+        1.375,
+        1.1
+      ]
+    },
+    {
+      "id": "zepharis",
+      "centerKm": [
+        -3.575,
+        2.475
+      ],
+      "radiusKm": [
+        0.715,
+        0.55
+      ]
+    },
+    {
+      "id": "lagnas",
+      "centerKm": [
+        -3.3,
+        -2.475
+      ],
+      "radiusKm": [
+        0.825,
+        0.66
+      ]
+    },
+    {
+      "id": "nordia",
+      "centerKm": [
+        3.3,
+        2.75
+      ],
+      "radiusKm": [
+        0.77,
+        0.605
+      ]
+    },
+    {
+      "id": "orvana",
+      "centerKm": [
+        3.85,
+        0
+      ],
+      "radiusKm": [
+        0.825,
+        0.715
+      ]
+    },
+    {
+      "id": "aster",
+      "centerKm": [
+        0.55,
+        -3.575
+      ],
+      "radiusKm": [
+        0.88,
+        0.55
+      ]
+    }
+  ],
+  "tiles": [
+    "grass",
+    "road",
+    "sand",
+    "rock",
+    "water"
+  ],
+  "objects": [
+    {
+      "type": "castle",
+      "nation": "celestia",
+      "position": [
+        0,
+        0,
+        -55
+      ]
+    }
+  ],
+  "standaloneTrees": false,
+  "otherBuildings": false,
+  "source": "provisional scaled atlas layout; actual walking route not validated",
+  "worldScale": {
+    "walkingSpeedMetersPerSecond": 4,
+    "targetDiagonalWalkSeconds": 3600,
+    "widthMeters": 10182.337649086283,
+    "depthMeters": 10182.337649086283,
+    "referenceDiagonalMeters": 14400,
+    "actualRouteTimeRequiresTerrainValidation": true,
+    "chunkSizeMeters": 128
+  }
+}
