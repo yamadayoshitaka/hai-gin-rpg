@@ -8,7 +8,7 @@ export function expandCapitalPlan(core,terrain,plots,roads){
  if(!Number.isFinite(width)||!Number.isFinite(depth)||Math.abs(width*depth/(coreW*coreD)-10)>1e-6)throw Error('Capital expansion area mismatch');
  const bounds=[-width/2,width/2,0,depth],offset=depth/2;
  const outsideCore=(x,z,pad=0)=>x<core.bounds[0]-pad||x>core.bounds[1]+pad||z>core.bounds[3]+pad;
- const extra=plots.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)&&outsideCore(p.x,p.z+offset,12)&&p.z+offset>12&&p.z+offset<depth-12&&Math.abs(p.x)<width/2-12)
+ const towerX=Math.max(85,core.bounds[1]+28),towerZ=27;const extra=plots.filter(p=>Math.hypot(p.x-towerX,p.z+offset-towerZ)>34&&Number.isFinite(p.x)&&Number.isFinite(p.z)&&outsideCore(p.x,p.z+offset,12)&&p.z+offset>12&&p.z+offset<depth-12&&Math.abs(p.x)<width/2-12)
  .map(p=>({id:p.id,x:p.x,z:p.z+offset,rotate:p.rotation||0,expanded:true,district:p.district,condition:'intact'}));
  const roadPieces=[];
  for(const r of roads){
