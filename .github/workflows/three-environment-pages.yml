@@ -56,6 +56,21 @@ jobs:
             [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
             echo "$branch=$sha" >> "$GITHUB_OUTPUT"
           done
+      - name: Require successful DEV environment audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEV_SHA: ${{ steps.refs.outputs.dev }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/map-environment-audit.yml/runs?head_sha=$DEV_SHA&per_page=10" --jq '.workflow_runs[0] // {} | [.status,.conclusion] | join(" ")')
+            case "$result" in
+              "completed success") exit 0 ;;
+              completed*) echo "DEV audit did not pass: $result"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "DEV audit unavailable or timed out"; exit 1
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.refs.outputs.dev }}
@@ -63,6 +78,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             map-studio.html
+            eryndor-map.html
             map-development-menu.html
             object-catalog.html
             data/map-studio/
@@ -194,10 +210,13 @@ jobs:
           studio=site/'map-studio-dev'
           studio.mkdir(exist_ok=True)
           copy_changed('dev-src/map-studio.html',studio/'map-studio.html')
+          copy_changed('dev-src/eryndor-map.html',studio/'eryndor-map.html')
           copy_changed('dev-src/map-development-menu.html',studio/'index.html')
           copy_changed('dev-src/object-catalog.html',studio/'object-catalog.html')
           (studio/'src').mkdir(exist_ok=True)
-          copy_changed('dev-src/src/map-studio-renderer.mjs',studio/'src/map-studio-renderer.mjs')
+          for module in ['map-studio-renderer.mjs','map-studio-profiles.mjs','map-studio-material-pixels.mjs','map-studio-eryndor.mjs']:
+              copy_changed('dev-src/src/'+module,studio/'src'/module)
+              subprocess.run(['node','--check',str(studio/'src'/module)],check=True)
           data=pathlib.Path('dev-src/data/map-studio')
           target=studio/'data/map-studio'
           for p in data.rglob('*'):
@@ -206,7 +225,7 @@ jobs:
               if p.is_file() and not (data/p.relative_to(target)).is_file(): p.unlink()
           manifest['mapStudioCheckpoint']=os.environ['DEV_SHA']
           subprocess.run(['node','--check',str(studio/'src/map-studio-renderer.mjs')],check=True)
-          for page in ['object-catalog.html','map-studio.html']:
+          for page in ['object-catalog.html','map-studio.html','eryndor-map.html']:
               code=(studio/page).read_text().split('<script type="module">',1)[1].split('</script>',1)[0]
               pathlib.Path('/tmp/map-studio.mjs').write_text(code)
               subprocess.run(['node','--check','/tmp/map-studio.mjs'],check=True)
@@ -233,7 +252,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for attempt in $(seq 1 15); do
             ok=true
-            for p in map-studio-dev/index.html map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
+            for p in map-studio-dev/index.html map-studio-dev/eryndor-map.html map-studio-dev/src/map-studio-material-pixels.mjs map-studio-dev/src/map-studio-profiles.mjs map-studio-dev/src/map-studio-eryndor.mjs map-studio-dev/data/map-studio/chapter-01-eryndor-map2d.json map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
               if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file || ! cmp -s "/tmp/public-file" "site/$p"; then ok=false; break; fi
             done
             if $ok; then
