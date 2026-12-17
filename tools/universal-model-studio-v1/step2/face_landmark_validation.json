@@ -1,0 +1,458 @@
+{
+  "status": "partial_candidate_only",
+  "baseline_glb_git_blob": "9e1074ee4389a677c7f6894af7c180bdfbed1949",
+  "input_sources": {
+    "reina": "reina_head_fit_validation/source.webp",
+    "altea": "アルテア女王キャラクター設定画.png (Library source, not added to repository)"
+  },
+  "views": {
+    "altea_back": {
+      "sha256": "dacc648a8371618414825872ffad4d20052629cb705538b2698f81005c7e7f92",
+      "image_size": [
+        1774,
+        887
+      ],
+      "crop_xyxy": [
+        985,
+        3,
+        1087,
+        120
+      ],
+      "view": "back",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 0,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        408,
+        468
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "rejected",
+      "reason": "expected exactly one face"
+    },
+    "altea_front": {
+      "sha256": "dacc648a8371618414825872ffad4d20052629cb705538b2698f81005c7e7f92",
+      "image_size": [
+        1774,
+        887
+      ],
+      "crop_xyxy": [
+        1132,
+        4,
+        1477,
+        655
+      ],
+      "view": "front",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 1,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        543,
+        1024
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "detected",
+      "landmark_count": 478,
+      "native_pixels": {
+        "iris_image_left": [
+          1268.5434204041958,
+          213.21854770183563
+        ],
+        "iris_image_right": [
+          1366.8218631744385,
+          210.12557116150856
+        ],
+        "mouth_image_left": [
+          1288.046763509512,
+          318.2916293144226
+        ],
+        "mouth_image_right": [
+          1353.9952750205994,
+          315.06100046634674
+        ],
+        "nose_tip": [
+          1318.776939034462,
+          279.99115031957626
+        ],
+        "chin": [
+          1322.9278255701065,
+          374.5485268831253
+        ]
+      },
+      "distances_px": {
+        "iris_spacing": 98.32710113301867,
+        "mouth_width": 66.02759372627516,
+        "eye_image_left_width": 42.957245068684934,
+        "eye_image_right_width": 43.07595002322964,
+        "eye_image_left_opening": 14.056782661530272,
+        "eye_image_right_opening": 13.753115393207153,
+        "visible_face_width": 206.5669208837474,
+        "visible_face_height": 234.55166349200528,
+        "nose_to_chin": 94.64844067184947,
+        "lip_visible_height": 25.797117828502202
+      },
+      "eye_width_symmetry": 0.9972442870213962,
+      "fit_ready": true,
+      "fit_reason": null,
+      "notes": "Model predictions, including occluded points; not independently annotated ground truth. No physical scale or true depth inferred.",
+      "fit_audit": {
+        "parameters": {
+          "lip_width": {
+            "requested": 1.0309574737739065,
+            "accepted": true
+          }
+        },
+        "ready": true,
+        "automatic_image_fit_verified": false,
+        "auto_approve": false,
+        "geometry_source": "head-master-v1",
+        "voxel_usage": "measurement_only",
+        "missing_parameters": [
+          "head_width",
+          "head_depth",
+          "head_height",
+          "neck_width",
+          "eye_width",
+          "eye_height",
+          "hair_length",
+          "eye_spacing",
+          "nose_projection",
+          "lip_volume",
+          "hair_volume"
+        ],
+        "fit_complete": false,
+        "requires_matching_semantic_regions": true
+      },
+      "target_lip_width_model_m": 0.04536212860025247
+    },
+    "altea_left": {
+      "sha256": "dacc648a8371618414825872ffad4d20052629cb705538b2698f81005c7e7f92",
+      "image_size": [
+        1774,
+        887
+      ],
+      "crop_xyxy": [
+        775,
+        3,
+        868,
+        120
+      ],
+      "view": "left",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 1,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        372,
+        468
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "detected",
+      "landmark_count": 478,
+      "native_pixels": {
+        "iris_image_left": [
+          786.6499140560627,
+          52.603616416454315
+        ],
+        "iris_image_right": [
+          794.5767537802458,
+          51.38038694858551
+        ],
+        "mouth_image_left": [
+          788.0532067865133,
+          70.10227990150452
+        ],
+        "mouth_image_right": [
+          793.2505022734404,
+          70.48435735702515
+        ],
+        "nose_tip": [
+          783.9774498641491,
+          62.81193548440933
+        ],
+        "chin": [
+          791.3026853948832,
+          81.2781291604042
+        ]
+      },
+      "distances_px": {
+        "iris_spacing": 8.020665704537842,
+        "mouth_width": 5.211320711724545,
+        "eye_image_left_width": 1.6759390330426864,
+        "eye_image_right_width": 5.165570246557728,
+        "eye_image_left_opening": 2.10102319072859,
+        "eye_image_right_opening": 2.679452257522489,
+        "visible_face_width": 23.183600953313533,
+        "visible_face_height": 41.04323710415128,
+        "nose_to_chin": 19.86603595235048,
+        "lip_visible_height": 4.182252067737831
+      },
+      "eye_width_symmetry": 0.32444414712190034,
+      "fit_ready": false,
+      "fit_reason": "non-frontal or invalid geometry",
+      "notes": "Model predictions, including occluded points; not independently annotated ground truth. No physical scale or true depth inferred."
+    },
+    "altea_right": {
+      "sha256": "dacc648a8371618414825872ffad4d20052629cb705538b2698f81005c7e7f92",
+      "image_size": [
+        1774,
+        887
+      ],
+      "crop_xyxy": [
+        565,
+        3,
+        666,
+        120
+      ],
+      "view": "right",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 0,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        404,
+        468
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "rejected",
+      "reason": "expected exactly one face"
+    },
+    "reina_back": {
+      "sha256": "2244373ad92e97a755c595e46139e4fa757df21e1e47abf18688dd6f5a1452de",
+      "image_size": [
+        1536,
+        1024
+      ],
+      "crop_xyxy": [
+        676,
+        87,
+        879,
+        330
+      ],
+      "view": "back",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 0,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        812,
+        972
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "rejected",
+      "reason": "expected exactly one face"
+    },
+    "reina_front": {
+      "sha256": "2244373ad92e97a755c595e46139e4fa757df21e1e47abf18688dd6f5a1452de",
+      "image_size": [
+        1536,
+        1024
+      ],
+      "crop_xyxy": [
+        20,
+        87,
+        243,
+        330
+      ],
+      "view": "front",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 1,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        892,
+        972
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "detected",
+      "landmark_count": 478,
+      "native_pixels": {
+        "iris_image_left": [
+          107.50795063376427,
+          195.46176293492317
+        ],
+        "iris_image_right": [
+          166.0081843137741,
+          195.11459040641785
+        ],
+        "mouth_image_left": [
+          118.65566709637642,
+          253.7440563440323
+        ],
+        "mouth_image_right": [
+          156.3253743648529,
+          253.3890552520752
+        ],
+        "nose_tip": [
+          136.37378388643265,
+          231.83969235420227
+        ],
+        "chin": [
+          137.84628003835678,
+          285.5312683582306
+        ]
+      },
+      "distances_px": {
+        "iris_spacing": 58.501263827205534,
+        "mouth_width": 37.671380004825956,
+        "eye_image_left_width": 24.53671898330758,
+        "eye_image_right_width": 25.554547273286303,
+        "eye_image_left_opening": 9.062387855626483,
+        "eye_image_right_opening": 9.383670782338513,
+        "visible_face_width": 117.66858389358728,
+        "visible_face_height": 133.0770432120028,
+        "nose_to_chin": 53.71176387639659,
+        "lip_visible_height": 14.492192388078085
+      },
+      "eye_width_symmetry": 0.9601703650198209,
+      "fit_ready": true,
+      "fit_reason": null,
+      "notes": "Model predictions, including occluded points; not independently annotated ground truth. No physical scale or true depth inferred.",
+      "fit_audit": {
+        "parameters": {
+          "lip_width": {
+            "requested": 0.9893014928590165,
+            "accepted": true
+          }
+        },
+        "ready": true,
+        "automatic_image_fit_verified": false,
+        "auto_approve": false,
+        "geometry_source": "head-master-v1",
+        "voxel_usage": "measurement_only",
+        "missing_parameters": [
+          "head_width",
+          "head_depth",
+          "head_height",
+          "neck_width",
+          "eye_width",
+          "eye_height",
+          "hair_length",
+          "eye_spacing",
+          "nose_projection",
+          "lip_volume",
+          "hair_volume"
+        ],
+        "fit_complete": false,
+        "requires_matching_semantic_regions": true
+      },
+      "target_lip_width_model_m": 0.04352926544992887
+    },
+    "reina_right": {
+      "sha256": "2244373ad92e97a755c595e46139e4fa757df21e1e47abf18688dd6f5a1452de",
+      "image_size": [
+        1536,
+        1024
+      ],
+      "crop_xyxy": [
+        464,
+        87,
+        669,
+        330
+      ],
+      "view": "right",
+      "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "mediapipe_version": "0.10.21",
+      "delegate": "CPU",
+      "face_count": 0,
+      "method": "mediapipe_face_landmarker_v1_native_pixels",
+      "inference_size": [
+        820,
+        972
+      ],
+      "unobserved": [
+        "skull_depth",
+        "hidden_skull",
+        "ears",
+        "hair",
+        "neck",
+        "nose_projection_m",
+        "lip_volume_m3",
+        "hair_volume_m3"
+      ],
+      "metric_scale_verified": false,
+      "auto_approve": false,
+      "status": "rejected",
+      "reason": "expected exactly one face"
+    }
+  },
+  "notes": [
+    "All coordinates from CPU inference on original native images. Crops specified by operator; no character-specific code.",
+    "No independent ground truth for Altea; detections are not accuracy scores.",
+    "Only lip width passed existing iris-normalized fit; no GLB exported."
+  ]
+}
