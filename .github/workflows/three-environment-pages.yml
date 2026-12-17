@@ -1,9 +1,11 @@
 name: Publish dev and stage playable previews
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/three-environment-pages.yml']
+    inputs:
+      publish_main:
+        description: 'Publish approved stage already merged into main (otherwise preserve production)'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -28,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for branch in dev stage; do
+          for branch in dev stage main; do
             sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha)
             [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
             echo "$branch=$sha" >> "$GITHUB_OUTPUT"
@@ -51,6 +53,17 @@ jobs:
             silver-reign-field.html
             capital-expansion-preview.html
             src/
+      - uses: actions/checkout@v4
+        if: inputs.publish_main == true
+        with:
+          ref: ${{ steps.refs.outputs.main }}
+          path: main-src
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            silver-reign-field.html
+            capital-expansion-preview.html
+            src/
+            docs/SILVER-REIGN-REQUIREMENTS.md
       - name: Restore current public artifact without rollback
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,6 +95,8 @@ jobs:
         env:
           DEV_SHA: ${{ steps.refs.outputs.dev }}
           STAGE_SHA: ${{ steps.refs.outputs.stage }}
+          MAIN_SHA: ${{ steps.refs.outputs.main }}
+          PROMOTE_MAIN: ${{ inputs.publish_main || false }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -90,14 +105,22 @@ jobs:
           manifest={'baseDeploymentRun':os.environ['BASE_RUN'],'environments':{}}
           for required in ['world-opt-capital-output/terrain.json','world-opt-capital-output/plots.json','world-opt-capital-output/roads.json','world-opt-assets/manifest.json','world-opt-capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb']:
               assert (site/required).is_file(),required
-          for env in ['dev','stage']:
+          promote=os.environ['PROMOTE_MAIN']=='true'
+          if promote:
+              assert pathlib.Path('main-src/docs/SILVER-REIGN-REQUIREMENTS.md').is_file(),'Merge reviewed stage into main first'
+              for n in ['silver-reign-field.html','capital-expansion-preview.html']:
+                  assert pathlib.Path('main-src',n).read_bytes()==pathlib.Path('stage-src',n).read_bytes(),'Stage and main runtime differ: '+n
+              def inventory(d):
+                  return {str(p.relative_to(d)):hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()}
+              assert inventory(pathlib.Path('main-src/src'))==inventory(pathlib.Path('stage-src/src')),'Stage and main modules differ'
+          for env in ['dev','stage']+(['main'] if promote else []):
               src=pathlib.Path(env+'-src')
               sha=os.environ[env.upper()+'_SHA']
               d=site/('world-runtime-'+env+'-src')
               if d.exists(): shutil.rmtree(d)
               shutil.copytree(src/'src',d)
               def storage(s):
-                  return re.sub(r'(?<![\w.])(?:window\.)?localStorage\b','window.__silverPreviewStorage',s)
+                  return re.sub(r'(?<![\w.])(?:window\.)?localStorage\b','window.__silverPreviewStorage',s) if env!='main' else s
               for p in d.rglob('*'):
                   if p.suffix in ('.js','.mjs') and p.is_file():
                       s=p.read_text()
@@ -106,14 +129,15 @@ jobs:
                       if p.name.startswith('world-') and p.suffix=='.mjs':
                           subprocess.run(['node','--check',str(p)],check=True)
               for original in ['silver-reign-field.html','capital-expansion-preview.html']:
-                  target=original.replace('.html','-'+env+'.html')
+                  target=original if env=='main' else original.replace('.html','-'+env+'.html')
                   s=(src/original).read_text().replace('./src/','./'+d.name+'/').replace('./auto-optimized/','./world-opt-assets/').replace('./capital-output/','./world-opt-capital-output/').replace('./capital-candidates/','./world-opt-capital-candidates/')
-                  s=s.replace('silver-reign-field.html','silver-reign-field-'+env+'.html')
-                  s=storage(s)
-                  init="<script>window.__silverPreviewStorage={getItem:k=>window.localStorage.getItem('sr:"+env+":'+k),setItem:(k,v)=>window.localStorage.setItem('sr:"+env+":'+k,v),removeItem:k=>window.localStorage.removeItem('sr:"+env+":'+k)};window.SILVER_REIGN_ENV="+json.dumps({'name':env,'revision':sha})+";</script>"
-                  assert '</title>' in s
-                  s=s.replace('</title>','</title>'+init,1)
-                  s=re.sub(r'(<title[^>]*>)',r'\1['+env.upper()+'] ',s,count=1,flags=re.I)
+                  if env!='main':
+                      s=s.replace('silver-reign-field.html','silver-reign-field-'+env+'.html')
+                      s=storage(s)
+                      init="<script>window.__silverPreviewStorage={getItem:k=>window.localStorage.getItem('sr:"+env+":'+k),setItem:(k,v)=>window.localStorage.setItem('sr:"+env+":'+k,v),removeItem:k=>window.localStorage.removeItem('sr:"+env+":'+k)};window.SILVER_REIGN_ENV="+json.dumps({'name':env,'revision':sha})+";</script>"
+                      assert '</title>' in s
+                      s=s.replace('</title>','</title>'+init,1)
+                      s=re.sub(r'(<title[^>]*>)',r'\1['+env.upper()+'] ',s,count=1,flags=re.I)
                   (site/target).write_text(s)
                   code=s.split('<script type="module">',1)[1].split('</script>',1)[0]
                   temp=pathlib.Path('/tmp')/(target+'.mjs')
@@ -121,14 +145,15 @@ jobs:
                   subprocess.run(['node','--check',str(temp)],check=True)
                   for path in re.findall(r"""from\s*['"]\./"""+re.escape(d.name)+r"""/([^'"?]+)""",code):
                       assert (d/path).is_file(),path
-              manifest['environments'][env]={'source':sha,'page':'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built'}
-          manifest['environments']['main']={'source':None,'page':'silver-reign-field.html','status':'unchanged existing deployment'}
+              manifest['environments'][env]={'source':sha,'page':'silver-reign-field.html' if env=='main' else 'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built'}
+          if not promote:
+              manifest['environments']['main']={'source':None,'page':'silver-reign-field.html','status':'unchanged existing deployment'}
           manifest['productionSha256']=hashlib.sha256((site/'silver-reign-field.html').read_bytes()).hexdigest()
           (site/'world-environments.json').write_text(json.dumps(manifest,indent=2))
           links=''.join('<li><a href="'+e['page']+'?mode=world">'+name.upper()+' — '+(e['source'] or 'current public release')[:12]+'</a></li>' for name,e in manifest['environments'].items())
           (site/'world-environments.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 環境選択</title><style>body{background:#151a20;color:#eee;font:18px system-ui;margin:48px auto;max-width:640px;padding:16px}a{color:#c1d8e9}li{padding:18px}</style><h1>SILVER REIGN</h1><p>開発・検証・本番</p><ul>'+links+'</ul></html>')
           PY
-          sha256sum -c /tmp/prod.sha
+          if [ "$PROMOTE_MAIN" != true ]; then sha256sum -c /tmp/prod.sha; else grep -v 'site/silver-reign-field.html$' /tmp/prod.sha | sha256sum -c -; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
