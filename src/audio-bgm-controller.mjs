@@ -16,10 +16,11 @@ export function createBgmController(registry,engine){
   const target=selectBgm(registry,contexts),request=++revision;
   queue=queue.catch(()=>{}).then(async()=>{
    if(request!==revision)return false;
-   if(!target){engine.stopBgm();current=null;return true;}
-   if(current===target.audioId)return true;
-   const ok=await engine.play(target.audioId,{channel:'bgm',volume:target.volume,loop:true});
-   current=ok?target.audioId:null;return ok;
+   if(!target){await engine.fadeBgm(0);if(request!==revision)return false;engine.stopBgm();current=null;return true;}
+   if(current===target.audioId){await engine.fadeBgm(engine.getBgmTargetVolume(target.audioId,target.volume));return true;}
+   if(current){await engine.fadeBgm(0);if(request!==revision)return false;}
+   const ok=await engine.play(target.audioId,{channel:'bgm',volume:0,loop:true});
+   current=ok?target.audioId:null;if(ok&&request===revision)await engine.fadeBgm(engine.getBgmTargetVolume(target.audioId,target.volume));return ok;
   });return queue;
  },reset(){revision++;queue=queue.catch(()=>{}).then(()=>{engine.stopBgm();current=null;});return queue;}};
 }
