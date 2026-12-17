@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createAudioPlaybackEngine} from '../src/audio-playback-engine.mjs';
 function setup(){
  const created=[],spoken=[];
- const engine=createAudioPlaybackEngine({registry:{masters:{castle:{events:{bgm:'castle',hit:'hit',off:null},voice:{pitch:2}},town:{events:{bgm:'town'}}}},assets:{castle:'castle.ogg',town:'town.ogg',hit:'hit.ogg'},createAudio(url){const a={url,paused:true,addEventListener(){},async play(){this.paused=false;},pause(){this.paused=true;}};created.push(a);return a;},speak(line){spoken.push(line);}});
+ const engine=createAudioPlaybackEngine({bgmFadeMs:0,registry:{masters:{castle:{events:{bgm:'castle',hit:'hit',off:null},voice:{pitch:2}},town:{events:{bgm:'town'}}}},assets:{castle:'castle.ogg',town:'town.ogg',hit:'hit.ogg'},createAudio(url){const a={url,paused:true,addEventListener(){},async play(){this.paused=false;},pause(){this.paused=true;}};created.push(a);return a;},speak(line){spoken.push(line);}});
  return {engine,created,spoken};
 }
 test('BGM deduplication and transition',async()=>{
@@ -119,4 +119,39 @@ test('ambience crossfade retires old loops and stopAll releases both generations
   assert.equal(engine.getActiveCount(),1);
  }finally{engine.stopAll();}
  assert.ok(created.every(a=>a.disposed));
+});
+
+import {createBgmContextRouter,buildBgmProfiles} from '../src/bgm-context-router.mjs';
+test('BGM priority and return to current building after combat',async()=>{
+ const master=load('bgm-context-master.json');
+ const assets=Object.fromEntries(master.profiles.map(p=>[p.id,p.id+'.ogg']));
+ const calls=[];
+ const router=createBgmContextRouter({master,assets,engine:{async setBgm(c){calls.push(c.classId);return true;}}});
+ const base={area:'bgm_town',building:'bgm_tavern'};
+ await router.update(base);
+ await router.update({...base,battle:'bgm_battle'});
+ await router.update({...base,battle:'bgm_battle',boss:'bgm_boss'});
+ await router.update(base);
+ await router.update(base);
+ assert.deepEqual(calls,['bgm_tavern','bgm_battle','bgm_boss','bgm_tavern']);
+ assert.equal(buildBgmProfiles(master).classes.bgm_tavern.events.bgm.assetId,'bgm_tavern');
+});
+test('BGM crossfade completes and rapid switching retires stale audio',async()=>{
+ let clock=0,seq=0;
+ const timers=new Map(),created=[];
+ const engine=createAudioPlaybackEngine({registry:{masters:Object.fromEntries(['a','b','c'].map(id=>[id,{events:{bgm:id}}]))},assets:{a:'a',b:'b',c:'c'},now:()=>clock,schedule(fn){timers.set(++seq,fn);return seq;},cancel(id){timers.delete(id);},createAudio(url){const a={url,paused:true,async play(){this.paused=false;},pause(){this.paused=true;}};created.push(a);return a;}});
+ function advance(ms){clock+=ms;const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn());}
+ await engine.setBgm({masterId:'a'});
+ await engine.setBgm({masterId:'b'});
+ advance(1000);
+ assert.equal(created[0].volume,0.5);
+ assert.equal(created[1].volume,0.5);
+ await engine.setBgm({masterId:'c'});
+ assert.equal(created[0].paused,true);
+ advance(2000);
+ assert.equal(created[1].paused,true);
+ assert.equal(created[2].volume,1);
+ engine.stopAll();
+ assert.ok(created.every(a=>a.paused));
+ assert.equal(timers.size,0);
 });
