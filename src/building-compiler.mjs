@@ -131,4 +131,13 @@ export function updateBuildingVisibility(group,frustum,occluded=false,near=false
  group.visible=result.visible;
  return result;
 }
+// Pure preview integration; collision response is supplied by the caller.
+export function stepBuildingGravity(part,state,dt){
+ if(!Number.isFinite(dt)||dt<0||dt>.1)throw Error('Invalid physics timestep');
+ const position=[...state.position],velocity=[...state.velocity];
+ if(part.bodyType==='dynamic'&&part.gravityEnabled){
+ for(let i=0;i<3;i++){const a=part.gravityAccelerationMps2[i];position[i]+=velocity[i]*dt+.5*a*dt*dt;velocity[i]+=a*dt;}
+ }
+ return {position,velocity};
+}
 export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
