@@ -15,6 +15,20 @@
         "middle": "plane",
         "far": "plane",
         "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true
       }
     },
     {
@@ -30,6 +44,20 @@
         "middle": "plane",
         "far": "plane",
         "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true
       }
     },
     {
@@ -45,6 +73,14 @@
         "middle": "plane",
         "far": "plane",
         "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water",
+        "renderer": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -60,6 +96,14 @@
         "middle": "plane",
         "far": "plane",
         "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "stone",
+        "renderer": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -75,6 +119,14 @@
         "middle": "plane",
         "far": "plane",
         "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand",
+        "renderer": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -90,6 +142,20 @@
         "middle": "plane",
         "far": "plane",
         "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true
       }
     }
   ]
