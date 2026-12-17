@@ -51462,6 +51462,4946 @@
               0,
               0
             ]
+          },
+          {
+            "id": "royal-exterior-0",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -63,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-1",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -63,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-2",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -63
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-3",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -63
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-4",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -60,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-5",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -60,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-6",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-7",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-8",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -57,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-9",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -57,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-10",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -57
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-11",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -57
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-12",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -54,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-13",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -54,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-14",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -54
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-15",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -54
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-16",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -51,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-17",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -51,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-18",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -51
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-19",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -51
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-20",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -48,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-21",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -48,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-22",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -48
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-23",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -48
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-24",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -45,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-25",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -45,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-26",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-27",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-28",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -42,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-29",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -42,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-30",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -42
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-31",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -42
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-32",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -39,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-33",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -39,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-34",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -39
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-35",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -39
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-36",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -36,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-37",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -36,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-38",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -36
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-39",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -36
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-40",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -33,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-41",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -33,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-42",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -33
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-43",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -33
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-44",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -30,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-45",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -30,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-46",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-47",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-48",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -27,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-49",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -27,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-50",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -27
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-51",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -27
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-52",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -24,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-53",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -24,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-54",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -24
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-55",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -24
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-56",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -21,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-57",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -21,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-58",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-59",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-60",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -18,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-61",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -18,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-62",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -18
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-63",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -18
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-64",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -15,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-65",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -15,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-66",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-67",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-68",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -12,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-69",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-70",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-71",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -9,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-72",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -9
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-73",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -9
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-74",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -6,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-75",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-76",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-77",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -3,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-78",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              -3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-79",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              -3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-80",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              0,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-81",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-82",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-83",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              3,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-84",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-85",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-86",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              6,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-87",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-88",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-89",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              9,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-90",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              9
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-91",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              9
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-92",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              12,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-93",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-94",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-95",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              15,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-96",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              15,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-97",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-98",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-99",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              18,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-100",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              18,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-101",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              18
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-102",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              18
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-103",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              21,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-104",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              21,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-105",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-106",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-107",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              24,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-108",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              24,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-109",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              24
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-110",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              24
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-111",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              27,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-112",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              27,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-113",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              27
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-114",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              27
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-115",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              30,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-116",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              30,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-117",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-118",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-119",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              33,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-120",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              33,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-121",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              33
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-122",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              33
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-123",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              36,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-124",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              36,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-125",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              36
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-126",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              36
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-127",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              39,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-128",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              39,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-129",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              39
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-130",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              39
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-131",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              42,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-132",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              42,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-133",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              42
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-134",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              42
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-135",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              45,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-136",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              45,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-137",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-138",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-139",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              48,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-140",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              48,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-141",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              48
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-142",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              48
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-143",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              51,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-144",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              51,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-145",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              51
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-146",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              51
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-147",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              54,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-148",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              54,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-149",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              54
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-150",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              54
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-151",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              57,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-152",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              57,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-153",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              57
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-154",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              57
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-155",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              60,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-156",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              60,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-157",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-158",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-159",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              63,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-160",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              63,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-161",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              -70,
+              10,
+              63
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-162",
+            "objectId": "arch-assembly-castle-crenellation",
+            "position": [
+              70,
+              10,
+              63
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-163",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-164",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-165",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -60,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-166",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-167",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-168",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -45,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-169",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-170",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-171",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -30,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-172",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-173",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-174",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -15,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-175",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-176",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-177",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              0,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-178",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-179",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-180",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              15,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-181",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-182",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-183",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              30,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-184",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-185",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-186",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              45,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-187",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -71.5,
+              0,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-188",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              71.5,
+              0,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-189",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              60,
+              0,
+              -71.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-190",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              -68,
+              21,
+              -68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-191",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              -68,
+              21,
+              68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-192",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              68,
+              21,
+              -68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-193",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              68,
+              21,
+              68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-194",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -25,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-195",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -20,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-196",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -15,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-197",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -10,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-198",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -5,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-199",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              0,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-200",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              5,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-201",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              10,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-202",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              15,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-203",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              20,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-204",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              25,
+              5,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-205",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -25,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-206",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -20,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-207",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -15,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-208",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -10,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-209",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -5,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-210",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              0,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-211",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              5,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-212",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              10,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-213",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              15,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-214",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              20,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-215",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              25,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-216",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -25,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-217",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -20,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-218",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -15,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-219",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -10,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-220",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -5,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-221",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              0,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-222",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              5,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-223",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              10,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-224",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              15,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-225",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              20,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-226",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              25,
+              15,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-227",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -25,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-228",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -20,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-229",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -15,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-230",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -10,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-231",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -5,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-232",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              0,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-233",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              5,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-234",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              10,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-235",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              15,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-236",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              20,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-237",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              25,
+              20,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-238",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -25,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-239",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -20,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-240",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -15,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-241",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -10,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-242",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -5,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-243",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              0,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-244",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              5,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-245",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              10,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-246",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              15,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-247",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              20,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-248",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              25,
+              25,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-249",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -25,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-250",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -20,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-251",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -15,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-252",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -10,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-253",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -5,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-254",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              0,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-255",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              5,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-256",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              10,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-257",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              15,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-258",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              20,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-259",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              25,
+              30,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -58316,6 +63256,411 @@
               0
             ],
             "id": "p4"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-crenellation",
+      "name": "城壁胸壁",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 3,
+        "height": 1.5999999999999999,
+        "depth": 1.3
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              3,
+              0.45,
+              1.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -0.95,
+              0.45,
+              0
+            ],
+            "scale": [
+              1.1,
+              1.15,
+              1.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0.95,
+              0.45,
+              0
+            ],
+            "scale": [
+              1.1,
+              1.15,
+              1.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-buttress",
+      "name": "城壁控え壁",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8,
+        "height": 7.35,
+        "depth": 3.2
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.5,
+              7,
+              1.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0,
+              0.6
+            ],
+            "scale": [
+              1.8,
+              2,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "scale": [
+              1.7,
+              0.35,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-spire",
+      "name": "尖塔屋根",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4,
+        "height": 6.7,
+        "depth": 4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              4,
+              0.4,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-roof",
+            "position": [
+              0,
+              0.4,
+              0
+            ],
+            "scale": [
+              4,
+              5,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              5.4,
+              0
+            ],
+            "scale": [
+              0.12,
+              1.3,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-cornice",
+      "name": "石造帯装飾",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 0.4,
+        "depth": 0.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              5,
+              0.22,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0.22,
+              0
+            ],
+            "scale": [
+              5,
+              0.18,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
           }
         ],
         "connections": [],
