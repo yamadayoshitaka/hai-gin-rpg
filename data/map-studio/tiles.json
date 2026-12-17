@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "tileSize": 5,
+  "tiles": [
+    {
+      "id": "grass",
+      "color": "#65834e",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      }
+    },
+    {
+      "id": "road",
+      "color": "#b5a58b",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      }
+    },
+    {
+      "id": "water",
+      "color": "#527e9d",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      }
+    },
+    {
+      "id": "stone",
+      "color": "#92928b",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      }
+    },
+    {
+      "id": "sand",
+      "color": "#c4ae79",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      }
+    }
+  ]
+}
