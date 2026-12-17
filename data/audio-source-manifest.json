@@ -3,14 +3,15 @@
     "id": "rpg_audio",
     "category": "effect",
     "sourceUrl": "https://kenney.nl/assets/rpg-audio",
-    "license": null,
-    "licenseVerified": false,
-    "commercialUse": false,
-    "redistributionAllowed": false,
-    "downloadUrl": null,
+    "license": "CC0-1.0",
+    "licenseVerified": true,
+    "commercialUse": true,
+    "redistributionAllowed": true,
+    "downloadUrl": "https://kenney.nl/media/pages/assets/rpg-audio/8e99002d76-1677590336/kenney_rpg-audio.zip",
     "sha256": null,
-    "licenseEvidenceUrl": null,
-    "status": "pending_individual_verification"
+    "licenseEvidenceUrl": "https://kenney.nl/assets/rpg-audio",
+    "status": "pending_archive_checksum_and_members",
+    "package": true
   },
   {
     "id": "impact_sounds",
