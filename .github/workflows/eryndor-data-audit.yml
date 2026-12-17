@@ -1,0 +1,51 @@
+name: Eryndor data audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/eryndor-data-audit.yml'
+      - 'map-studio.html'
+      - 'src/map-studio-eryndor.mjs'
+      - 'data/map-studio/chapter-01-eryndor*'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check editor syntax and generate all location regions
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {regionMap} from './src/map-studio-eryndor.mjs';
+          const html=fs.readFileSync('map-studio.html','utf8');
+          const scripts=[...html.matchAll(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/g)];
+          assert(scripts.length);
+          fs.writeFileSync('/tmp/map-editor.mjs',scripts.map(m=>m[1]).join('\n'));
+          const read=n=>JSON.parse(fs.readFileSync('data/map-studio/'+n+'.json','utf8'));
+          const d=read('chapter-01-eryndor-map2d'),t=read('chapter-01-eryndor-terrain');
+          const report=[];
+          for(const l of t.locations){
+            const m=regionMap(d,t,(l.position[0]-d.origin[0])/5,(l.position[1]-d.origin[1])/5);
+            assert.equal(m.tiles.length,m.width*m.height);
+            assert.equal(m.heights.length,(m.width+1)*(m.height+1));
+            assert(m.heights.every(Number.isFinite));
+            assert(m.tiles.every(x=>typeof x==='string'));
+            assert.equal(new Set(m.buildings.map(p=>p.id)).size,m.buildings.length);
+            assert(m.buildings.every(p=>p.position.every(Number.isFinite)));
+            const copy=JSON.parse(JSON.stringify(m));
+            assert.deepEqual(copy,m);
+            report.push({id:l.id,tiles:m.tiles.length,buildings:m.buildings.length,rails:m.guardrails.length});
+          }
+          fs.writeFileSync('eryndor-audit.json',JSON.stringify(report,null,2));
+          JS
+          node --check /tmp/map-editor.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eryndor-audit
+          path: eryndor-audit.json
