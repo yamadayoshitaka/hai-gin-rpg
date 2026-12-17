@@ -188,6 +188,9 @@ jobs:
                   for path in re.findall(r"""from\s*['"]\./"""+re.escape(d.name)+r"""/([^'"?]+)""",code):
                       assert (d/path).is_file(),path
               manifest['environments'][env]={'source':sha,'page':'silver-reign-field.html' if env=='main' else 'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built','fingerprint':fingerprint}
+          # Reuse the live game actor export and master without replacing production assets.
+          for required in ['world-action-export.html','src/hero-master-v781.js','src/world-field-detail.mjs']:
+              assert (site/required).is_file(),required
           studio=site/'map-studio-dev'
           studio.mkdir(exist_ok=True)
           copy_changed('dev-src/map-studio.html',studio/'map-studio.html')
@@ -252,3 +255,5 @@ jobs:
 # DEV release: camera pitch, world boot and baked map playback
 
 # DEV preview checkpoint: object catalog geometry and map environment 07abeb3
+
+# DEV heroine model and exploration controls checkpoint 90b948faf9e7
