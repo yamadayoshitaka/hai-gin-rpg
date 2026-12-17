@@ -1,5 +1,5 @@
 // Camera-relative spatial audio adapter. Coordinates use world units.
-export function createSpatialAudioAdapter(context){
+export function createSpatialAudioAdapter(context,{destination=context.destination}={}){
  const nodes=new WeakMap();
  function attach(audio){
   if(nodes.has(audio))return nodes.get(audio);
@@ -8,7 +8,7 @@ export function createSpatialAudioAdapter(context){
   panner.panningModel='HRTF';panner.distanceModel='inverse';
   // Distance attenuation is handled by the shared audio engine.
   panner.rolloffFactor=0;
-  source.connect(panner);panner.connect(context.destination);
+  source.connect(panner);panner.connect(destination);
   nodes.set(audio,panner);return panner;
  }
  function position(node,p){
