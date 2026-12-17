@@ -2,9 +2,40 @@
   "categoriesDefaults": {
     "human": {
       "events": {
-        "footstep": "kenney_rpg_footstep00",
-        "clothMove": "kenney_rpg_cloth1",
-        "equip": "kenney_rpg_beltHandle1"
+        "footstep": {
+          "assetIds": [
+            "kenney_rpg_footstep00",
+            "kenney_rpg_footstep01",
+            "kenney_rpg_footstep02",
+            "kenney_rpg_footstep03",
+            "kenney_rpg_footstep04",
+            "kenney_rpg_footstep05",
+            "kenney_rpg_footstep06",
+            "kenney_rpg_footstep07",
+            "kenney_rpg_footstep08",
+            "kenney_rpg_footstep09"
+          ]
+        },
+        "clothMove": {
+          "assetIds": [
+            "kenney_rpg_cloth1",
+            "kenney_rpg_cloth2",
+            "kenney_rpg_cloth3",
+            "kenney_rpg_cloth4"
+          ]
+        },
+        "equip": {
+          "assetIds": [
+            "kenney_rpg_beltHandle1",
+            "kenney_rpg_beltHandle2"
+          ]
+        },
+        "adjustBelt": {
+          "assetIds": [
+            "kenney_rpg_clothBelt",
+            "kenney_rpg_clothBelt2"
+          ]
+        }
       }
     },
     "object": {
@@ -14,50 +45,131 @@
   "classes": {
     "door": {
       "events": {
-        "open": "kenney_rpg_doorOpen_1",
-        "close": "kenney_rpg_doorClose_1"
+        "open": {
+          "assetIds": [
+            "kenney_rpg_doorOpen_1",
+            "kenney_rpg_doorOpen_2"
+          ]
+        },
+        "close": {
+          "assetIds": [
+            "kenney_rpg_doorClose_1",
+            "kenney_rpg_doorClose_2",
+            "kenney_rpg_doorClose_3",
+            "kenney_rpg_doorClose_4"
+          ]
+        }
       }
     },
     "book": {
       "events": {
-        "open": "kenney_rpg_bookOpen",
-        "close": "kenney_rpg_bookClose",
-        "pageFlip": "kenney_rpg_bookFlip1",
-        "place": "kenney_rpg_bookPlace1"
+        "open": {
+          "assetIds": [
+            "kenney_rpg_bookOpen"
+          ]
+        },
+        "close": {
+          "assetIds": [
+            "kenney_rpg_bookClose"
+          ]
+        },
+        "pageFlip": {
+          "assetIds": [
+            "kenney_rpg_bookFlip1",
+            "kenney_rpg_bookFlip2",
+            "kenney_rpg_bookFlip3"
+          ]
+        },
+        "place": {
+          "assetIds": [
+            "kenney_rpg_bookPlace1",
+            "kenney_rpg_bookPlace2",
+            "kenney_rpg_bookPlace3"
+          ]
+        }
       }
     },
     "wood": {
       "events": {
-        "chop": "kenney_rpg_chop",
-        "creak": "kenney_rpg_creak1"
+        "chop": {
+          "assetIds": [
+            "kenney_rpg_chop"
+          ]
+        },
+        "creak": {
+          "assetIds": [
+            "kenney_rpg_creak1",
+            "kenney_rpg_creak2",
+            "kenney_rpg_creak3"
+          ]
+        }
       }
     },
     "knife": {
       "events": {
-        "draw": "kenney_rpg_drawKnife1",
-        "slice": "kenney_rpg_knifeSlice"
+        "draw": {
+          "assetIds": [
+            "kenney_rpg_drawKnife1",
+            "kenney_rpg_drawKnife2",
+            "kenney_rpg_drawKnife3"
+          ]
+        },
+        "slice": {
+          "assetIds": [
+            "kenney_rpg_knifeSlice",
+            "kenney_rpg_knifeSlice2"
+          ]
+        }
       }
     },
     "coin": {
       "events": {
-        "handle": "kenney_rpg_handleCoins"
+        "handle": {
+          "assetIds": [
+            "kenney_rpg_handleCoins",
+            "kenney_rpg_handleCoins2"
+          ]
+        }
       }
     },
     "metal": {
       "events": {
-        "click": "kenney_rpg_metalClick",
-        "latch": "kenney_rpg_metalLatch"
+        "click": {
+          "assetIds": [
+            "kenney_rpg_metalClick"
+          ]
+        },
+        "latch": {
+          "assetIds": [
+            "kenney_rpg_metalLatch"
+          ]
+        }
       }
     },
     "cookware": {
       "events": {
-        "handle": "kenney_rpg_metalPot1"
+        "handle": {
+          "assetIds": [
+            "kenney_rpg_metalPot1",
+            "kenney_rpg_metalPot2",
+            "kenney_rpg_metalPot3"
+          ]
+        }
       }
     },
     "leather": {
       "events": {
-        "drop": "kenney_rpg_dropLeather",
-        "handle": "kenney_rpg_handleSmallLeather"
+        "drop": {
+          "assetIds": [
+            "kenney_rpg_dropLeather"
+          ]
+        },
+        "handle": {
+          "assetIds": [
+            "kenney_rpg_handleSmallLeather",
+            "kenney_rpg_handleSmallLeather2"
+          ]
+        }
       }
     }
   },
