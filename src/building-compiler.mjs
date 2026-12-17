@@ -36,7 +36,12 @@ function architectureTexture(T,d){
  if(s==='stone'||s==='roof'){const rows=s==='stone'?4:8,cols=s==='stone'?4:6,row=Math.floor(v*rows),x=fract(u*cols+(row%2)*.5),y=fract(v*rows),edge=Math.min(x,1-x,y,1-y),joint=Math.min(1,edge*24);relief=.15+.65*joint+.12*n;shade=(.56+.44*joint)*(.85+.25*hash(Math.floor(u*cols+(row%2)*.5)%cols,row));}
  else if(s==='wood'){const grain=Math.sin(2*Math.PI*(u*24+.18*wave(u*3,v*2)));relief=.5+.15*grain+.09*n;shade=.9+.15*grain;}
  else {relief=.45+.1*wave(u*5,v*7)+.15*n;shade=.9+.17*n;}
- shade*=.92+.13*wave(u*2,v*3);h[k]=relief;const rgb=base.clone().convertLinearToSRGB();albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.12*(n-.5))));rough.set([q,q,q,255],k*4);}
+ // Multi-scale weathering, damp stains, moss and surface abrasion.
+ const broad=.5+.5*wave(u*3,v*2),fine=.5+.5*wave(u*13,v*11),stain=Math.max(0,broad*.7+fine*.3-.58)*2;
+ const moss=s==='stone'?Math.max(0,broad*.6+fine*.4-.69)*1.7:0;
+ const scratch=s==='metal'?Math.pow(Math.max(0,Math.sin(2*Math.PI*(u*47+v*3))),18)*.13:0;
+ const cracks=s==='plaster'?Math.pow(Math.max(0,Math.cos(2*Math.PI*(u*5+v*3+.18*wave(u*3,v*4)))),42)*.13:0;
+ shade*=.92+.13*wave(u*2,v*3)-stain*.22-scratch-cracks;relief+=fine*.06-cracks*.6-scratch*.4;h[k]=relief;const rgb=base.clone().convertLinearToSRGB();if(moss>0)rgb.lerp(new T.Color(0x53613a).convertLinearToSRGB(),Math.min(.6,moss));albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.12*(n-.5))));rough.set([q,q,q,255],k*4);}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
  return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:tex(rough)};
