@@ -6,6 +6,10 @@ on:
       - '.github/workflows/audio-discovery.yml'
       - 'scripts/discover-audio-packages.py'
       - 'data/audio-source-manifest.json'
+      - 'scripts/register-kenney-rpg-audio.py'
+      - 'scripts/extract-audio-package.py'
+      - 'scripts/normalize-audio-package.py'
+      - 'data/kenney-rpg-audio-members.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +17,7 @@ jobs:
   discover:
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Install browser for official free download
@@ -27,4 +31,16 @@ jobs:
         with:
           name: audio-package-inventory
           path: generated/audio-discovery/
+          retention-days: 7
+      - name: Install audio converter
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Import individual assets
+        run: python3 scripts/import-audio-assets.py
+      - name: Register verified RPG effects
+        run: python3 scripts/register-kenney-rpg-audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registered-audio
+          path: generated/audio/
+          if-no-files-found: error
           retention-days: 7
