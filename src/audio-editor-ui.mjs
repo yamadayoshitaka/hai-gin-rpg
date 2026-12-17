@@ -1,3 +1,4 @@
+import {resolveAudioProfile} from './audio-profile-resolver.mjs';
 import {mountAudioProfileFields} from './audio-editor-fields.mjs';
 import {createAudioEditorModel} from './audio-editor-model.mjs';
 export function mountAudioEditor(root,registry,{onSave}={}){
@@ -16,7 +17,9 @@ export function mountAudioEditor(root,registry,{onSave}={}){
  const file=make('input');file.type='file';file.accept='.json,application/json';
  const mode=make('select');for(const [v,t] of [['merge','差分追加・更新'],['replace','全体置換']]){const o=make('option',t);o.value=v;mode.append(o);}
  const importButton=action('JSON取り込み',async()=>{const selected=file.files?.[0];if(!selected)throw new Error('JSONファイルを選択してください');if(mode.value==='replace'&&!window.confirm('編集中のマスタ全体を置換しますか？'))return;const raw=await selected.text();if(mode.value==='replace')model.importJson(raw);else model.mergeJson(raw);refresh();id.value='';json.value='{}';renderFields();file.value='';status.textContent='取り込み完了（未保存）';});
- root.replaceChildren(make('h2','共通音響設定'),file,mode,importButton,group,list,id,category,fields,json,
+ const preview=make('pre'),identity=make('div'),inputs={};for(const key of ['classId','masterId','instanceId']){const e=make('input');e.placeholder=key;inputs[key]=e;identity.append(e);}
+ const compare=action('継承結果を比較',()=>{const snapshot=model.snapshot();const target={category:category.value,...Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value||undefined]))};const before=resolveAudioProfile(snapshot,target);const value=JSON.parse(json.value);if(group.value!=='voiceProfiles'){const key=id.value.trim();if(!key||['__proto__','constructor','prototype'].includes(key))throw new Error('有効なIDを入力してください');(snapshot[group.value]??={})[key]=value;const field={categoriesDefaults:'category',classes:'classId',masters:'masterId',instances:'instanceId'}[group.value];target[field]=key;}preview.textContent=JSON.stringify({registered:before,edited:resolveAudioProfile(snapshot,target)},null,2);});
+ root.replaceChildren(make('h2','共通音響設定'),file,mode,importButton,group,list,id,category,fields,json,identity,compare,preview,
  action('登録・更新',()=>{model.set(group.value,id.value,JSON.parse(json.value));refresh();status.textContent='編集中のデータに反映';}),
  action('削除',()=>{model.remove(group.value,id.value);refresh();id.value='';json.value='{}';status.textContent='編集中のデータから削除';}),
  action('検査',()=>{status.textContent=JSON.stringify(model.validate(),null,2);}),
