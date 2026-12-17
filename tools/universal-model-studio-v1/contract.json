@@ -1,0 +1,138 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "units": {
+    "length": "m",
+    "rotation": "deg",
+    "coordinate": "right-handed Z-up"
+  },
+  "views": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "categories": {
+    "human": [
+      "head",
+      "face",
+      "hair",
+      "neck",
+      "torso",
+      "arm",
+      "hand",
+      "leg",
+      "foot",
+      "clothing",
+      "accessory"
+    ],
+    "monster": [
+      "head",
+      "jaw",
+      "torso",
+      "limb",
+      "wing",
+      "tail",
+      "horn",
+      "claw",
+      "skin",
+      "scale"
+    ],
+    "building": [
+      "foundation",
+      "floor",
+      "wall",
+      "column",
+      "beam",
+      "roof",
+      "window",
+      "door",
+      "stairs",
+      "interior"
+    ],
+    "prop": [
+      "body",
+      "panel",
+      "leg",
+      "handle",
+      "hinge"
+    ],
+    "nature": [
+      "trunk",
+      "branch",
+      "leaf",
+      "root",
+      "rock"
+    ],
+    "equipment": [
+      "blade",
+      "guard",
+      "grip",
+      "armor",
+      "fastener"
+    ]
+  },
+  "partContract": {
+    "required": [
+      "id",
+      "category",
+      "type",
+      "parentId",
+      "masterId",
+      "dimensions",
+      "translation",
+      "rotation",
+      "scale",
+      "anchors",
+      "source",
+      "confidence",
+      "status"
+    ],
+    "dimensions": [
+      "width",
+      "depth",
+      "height"
+    ],
+    "anchor": {
+      "id": "string",
+      "position": "XYZ meters",
+      "normal": "XYZ unit vector"
+    },
+    "source": {
+      "views": "array",
+      "observed": "boolean",
+      "notes": "string"
+    },
+    "status": [
+      "candidate",
+      "rejected",
+      "approved"
+    ],
+    "confidenceRange": [
+      0,
+      1
+    ]
+  },
+  "pipeline": [
+    "register",
+    "recognize",
+    "segment",
+    "measure",
+    "match",
+    "deform",
+    "assemble",
+    "validate",
+    "optimize",
+    "register_candidate"
+  ],
+  "policy": {
+    "unobserved": "inferred",
+    "autoApprove": false,
+    "preserveExisting": true
+  },
+  "adapters": {
+    "human": "tools/head-master-v1",
+    "building": "src/building-compiler.mjs",
+    "monster": null
+  }
+}
