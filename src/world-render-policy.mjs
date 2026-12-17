@@ -1,3 +1,4 @@
+import {PIXEL8A} from './world-asset-budget.mjs';
 // Shared rendering policy for static, batched, and streamed meshes. Collision is independent.
 // The enter radius is the preparation/display radius; a wider exit radius prevents chatter.
 export function stableRenderRange(distance,range,previousVisible=false,margin=8){
@@ -7,7 +8,7 @@ export function regionalStreamPlan(sites,x,z,quality=1,pressure=0){
  const q=[0,1,2][quality]??1,load=[210,255,300][q],retain=load+65;
  const byDistance=sites.map(s=>({s,d:Math.hypot(Math.max(s.bounds[0]-x,0,x-s.bounds[1]),Math.max(s.bounds[2]-z,0,z-s.bounds[3]))})).sort((a,b)=>a.d-b.d);
  // Never revoke a near site just because instantaneous FPS changed. Pressure limits concurrent work only.
- return {load,retain,near:byDistance.filter(o=>o.d<=load),retained:new Set(byDistance.filter(o=>o.d<=retain).map(o=>o.s.id)),concurrency:pressure>=2?1:2};
+ return {load,retain,near:byDistance.filter(o=>o.d<=load),retained:new Set(byDistance.filter(o=>o.d<=retain).map(o=>o.s.id)),concurrency:pressure>=2?1:PIXEL8A.concurrent};
 }
 export function townRenderVisible({ground=false,water=false,decoration=false,shell=false,defense=false,detail=0,distance=0,quality=1,previousVisible=false}={}){
  if(ground||water)return true;

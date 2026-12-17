@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import {mergeProceduralWorldObjects,proceduralWorldObjects} from '../../src/world-procedural-object-master.mjs';
+const path=process.argv[2];
+if(!path)throw Error('Usage: node register-world-procedural.mjs <object-master.json>');
+const original=JSON.parse(readFileSync(path,'utf8'));
+const merged=mergeProceduralWorldObjects(original);
+const ids=new Set(merged.models.map(a=>a.id));
+for(const a of proceduralWorldObjects)if(!ids.has(a.id))throw Error('Missing '+a.id);
+merged.procedural_models=proceduralWorldObjects.map(a=>({...a}));
+writeFileSync(path+'.tmp',JSON.stringify(merged,null,2)+'\n');
+renameSync(path+'.tmp',path);
+console.log(JSON.stringify({registered:proceduralWorldObjects.map(a=>a.id),total:merged.models.length}));
