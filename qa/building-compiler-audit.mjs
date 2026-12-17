@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {compileBuilding,point} from '../src/building-compiler.mjs';
 const data=JSON.parse(readFileSync(new URL('../data/map-studio/objects.json',import.meta.url)));
 for(const o of data.objects.filter(o=>o.model.type==='building-assembly')){
- const c=compileBuilding(data,o.id);assert.ok(c.leaves.length>0);assert.ok(c.groups.length<c.leaves.length);assert.ok(c.bounds.max.every((v,i)=>v>c.bounds.min[i]));console.log(o.id,c.stats,c.bounds);
+ const c=compileBuilding(data,o.id);assert.ok(c.leaves.length>0);const expected=new Set(c.leaves.map(p=>p.shape+'|'+p.material)).size;assert.equal(c.groups.length,expected,o.id+' grouping');assert.equal(c.groups.flat().length,c.leaves.length,o.id+' part preservation');assert.ok(c.groups.length<=c.leaves.length);assert.ok(c.bounds.max.every((v,i)=>v>c.bounds.min[i]));console.log(o.id,c.stats,c.bounds);
 }
 const bridge=compileBuilding(data,'arch-assembly-bridge');
 assert.deepEqual(bridge.anchors[0].position,[-10,3.6,0]);assert.ok(bridge.leaves.find(p=>p.path.endsWith('/deck')).collision.walkable);
