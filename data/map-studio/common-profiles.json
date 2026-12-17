@@ -88,6 +88,62 @@
     "outdoor": {
       "mode": "weather-ambient",
       "assetStatus": "pending"
+    },
+    "material:wood": {
+      "mode": "shared-audio-profile",
+      "classId": "material:wood"
+    },
+    "material:generic": {
+      "mode": "shared-audio-profile",
+      "classId": "material:generic"
+    },
+    "bgm_house": {
+      "mode": "shared-audio-profile",
+      "classId": "bgm_house"
+    },
+    "bgm_tower": {
+      "mode": "shared-audio-profile",
+      "classId": "bgm_tower"
+    },
+    "bgm_castle": {
+      "mode": "shared-audio-profile",
+      "classId": "bgm_castle"
+    },
+    "door": {
+      "mode": "shared-audio-profile",
+      "classId": "door"
+    },
+    "object:fireplace": {
+      "mode": "shared-audio-profile",
+      "classId": "object:fireplace"
+    },
+    "object:fountain": {
+      "mode": "shared-audio-profile",
+      "classId": "object:fountain"
+    },
+    "bgm_shop": {
+      "mode": "shared-audio-profile",
+      "classId": "bgm_shop"
+    },
+    "bgm_tavern": {
+      "mode": "shared-audio-profile",
+      "classId": "bgm_tavern"
+    },
+    "bgm_temple": {
+      "mode": "shared-audio-profile",
+      "classId": "bgm_temple"
+    },
+    "metal": {
+      "mode": "shared-audio-profile",
+      "classId": "metal"
+    },
+    "wood": {
+      "mode": "shared-audio-profile",
+      "classId": "wood"
+    },
+    "object:torch": {
+      "mode": "shared-audio-profile",
+      "classId": "object:torch"
     }
   },
   "defaults": {
