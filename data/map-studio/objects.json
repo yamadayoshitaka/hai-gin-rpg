@@ -2495,6 +2495,1576 @@
           }
         ]
       }
+    },
+    {
+      "id": "arch-assembly-house-garden",
+      "name": "中世二階建て民家・庭付き",
+      "categoryId": "house",
+      "dimensions": {
+        "width": 16,
+        "height": 9,
+        "depth": 18
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "grid": {
+          "version": 1,
+          "unit": 0.25,
+          "cells": [
+            {
+              "id": "foundation",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                -24,
+                0,
+                -20
+              ],
+              "size": [
+                48,
+                1,
+                40
+              ]
+            },
+            {
+              "id": "side-0--1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -24,
+                1,
+                -20
+              ],
+              "size": [
+                1,
+                12,
+                40
+              ]
+            },
+            {
+              "id": "side-0-1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                23,
+                1,
+                -20
+              ],
+              "size": [
+                1,
+                12,
+                40
+              ]
+            },
+            {
+              "id": "rear-0",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -24,
+                1,
+                -20
+              ],
+              "size": [
+                48,
+                12,
+                1
+              ]
+            },
+            {
+              "id": "front-0--1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -24,
+                1,
+                19
+              ],
+              "size": [
+                20,
+                12,
+                1
+              ]
+            },
+            {
+              "id": "front-0-1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                4,
+                1,
+                19
+              ],
+              "size": [
+                20,
+                12,
+                1
+              ]
+            },
+            {
+              "id": "lintel-0",
+              "objectId": "arch-part-timber",
+              "origin": [
+                -4,
+                11,
+                19
+              ],
+              "size": [
+                8,
+                2,
+                1
+              ]
+            },
+            {
+              "id": "side-1--1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -24,
+                14,
+                -20
+              ],
+              "size": [
+                1,
+                12,
+                40
+              ]
+            },
+            {
+              "id": "side-1-1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                23,
+                14,
+                -20
+              ],
+              "size": [
+                1,
+                12,
+                40
+              ]
+            },
+            {
+              "id": "rear-1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -24,
+                14,
+                -20
+              ],
+              "size": [
+                48,
+                12,
+                1
+              ]
+            },
+            {
+              "id": "front-1--1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -24,
+                14,
+                19
+              ],
+              "size": [
+                20,
+                12,
+                1
+              ]
+            },
+            {
+              "id": "front-1-1",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                4,
+                14,
+                19
+              ],
+              "size": [
+                20,
+                12,
+                1
+              ]
+            },
+            {
+              "id": "lintel-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                -4,
+                24,
+                19
+              ],
+              "size": [
+                8,
+                2,
+                1
+              ]
+            },
+            {
+              "id": "upper-front",
+              "objectId": "arch-part-plaster",
+              "origin": [
+                -4,
+                14,
+                19
+              ],
+              "size": [
+                8,
+                10,
+                1
+              ]
+            },
+            {
+              "id": "upper-floor-a",
+              "objectId": "arch-part-timber",
+              "origin": [
+                -24,
+                13,
+                -20
+              ],
+              "size": [
+                36,
+                1,
+                40
+              ]
+            },
+            {
+              "id": "upper-floor-b",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                13,
+                -20
+              ],
+              "size": [
+                12,
+                1,
+                16
+              ]
+            },
+            {
+              "id": "upper-floor-c",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                13,
+                8
+              ],
+              "size": [
+                12,
+                1,
+                12
+              ]
+            },
+            {
+              "id": "step-0",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                1,
+                18
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-1",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                2,
+                17
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-2",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                3,
+                16
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-3",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                4,
+                15
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-4",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                5,
+                14
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-5",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                6,
+                13
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-6",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                7,
+                12
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-7",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                8,
+                11
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-8",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                9,
+                10
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-9",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                10,
+                9
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-10",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                11,
+                8
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-11",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                12,
+                7
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "step-12",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                12,
+                13,
+                6
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "roof",
+              "objectId": "arch-part-roof",
+              "origin": [
+                -26,
+                26,
+                -22
+              ],
+              "size": [
+                52,
+                10,
+                44
+              ]
+            },
+            {
+              "id": "beam--6",
+              "objectId": "arch-part-timber",
+              "origin": [
+                -24,
+                1,
+                20
+              ],
+              "size": [
+                1,
+                25,
+                1
+              ]
+            },
+            {
+              "id": "beam--3",
+              "objectId": "arch-part-timber",
+              "origin": [
+                -12,
+                1,
+                20
+              ],
+              "size": [
+                1,
+                25,
+                1
+              ]
+            },
+            {
+              "id": "beam-0",
+              "objectId": "arch-part-timber",
+              "origin": [
+                0,
+                1,
+                20
+              ],
+              "size": [
+                1,
+                25,
+                1
+              ]
+            },
+            {
+              "id": "beam-3",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                1,
+                20
+              ],
+              "size": [
+                1,
+                25,
+                1
+              ]
+            },
+            {
+              "id": "beam-5.75",
+              "objectId": "arch-part-timber",
+              "origin": [
+                23,
+                1,
+                20
+              ],
+              "size": [
+                1,
+                25,
+                1
+              ]
+            },
+            {
+              "id": "garden-path",
+              "objectId": "arch-part-stone-deck",
+              "origin": [
+                -4,
+                0,
+                20
+              ],
+              "size": [
+                8,
+                1,
+                16
+              ]
+            },
+            {
+              "id": "garden-wall--8",
+              "objectId": "arch-part-stone-block",
+              "origin": [
+                -32,
+                0,
+                -32
+              ],
+              "size": [
+                1,
+                4,
+                68
+              ]
+            },
+            {
+              "id": "garden-wall-7.75",
+              "objectId": "arch-part-stone-block",
+              "origin": [
+                31,
+                0,
+                -32
+              ],
+              "size": [
+                1,
+                4,
+                68
+              ]
+            },
+            {
+              "id": "front-wall--8",
+              "objectId": "arch-part-stone-block",
+              "origin": [
+                -32,
+                0,
+                35
+              ],
+              "size": [
+                28,
+                4,
+                1
+              ]
+            },
+            {
+              "id": "front-wall-1",
+              "objectId": "arch-part-stone-block",
+              "origin": [
+                4,
+                0,
+                35
+              ],
+              "size": [
+                28,
+                4,
+                1
+              ]
+            },
+            {
+              "id": "bench-seat",
+              "objectId": "arch-part-timber",
+              "origin": [
+                -20,
+                2,
+                28
+              ],
+              "size": [
+                8,
+                1,
+                2
+              ]
+            },
+            {
+              "id": "bench-leg--5",
+              "objectId": "arch-part-stone-block",
+              "origin": [
+                -20,
+                0,
+                28
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ]
+            },
+            {
+              "id": "bench-leg--3.25",
+              "objectId": "arch-part-stone-block",
+              "origin": [
+                -13,
+                0,
+                28
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        "parts": [
+          {
+            "id": "foundation",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              12,
+              0.25,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "side-0--1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              -5.875,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.25,
+              3,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "side-0-1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              5.875,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.25,
+              3,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rear-0",
+            "objectId": "arch-part-plaster",
+            "position": [
+              0,
+              0.25,
+              -4.875
+            ],
+            "scale": [
+              12,
+              3,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front-0--1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              -3.5,
+              0.25,
+              4.875
+            ],
+            "scale": [
+              5,
+              3,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front-0-1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              3.5,
+              0.25,
+              4.875
+            ],
+            "scale": [
+              5,
+              3,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lintel-0",
+            "objectId": "arch-part-timber",
+            "position": [
+              0,
+              2.75,
+              4.875
+            ],
+            "scale": [
+              2,
+              0.5,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "side-1--1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              -5.875,
+              3.5,
+              0
+            ],
+            "scale": [
+              0.25,
+              3,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "side-1-1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              5.875,
+              3.5,
+              0
+            ],
+            "scale": [
+              0.25,
+              3,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rear-1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              0,
+              3.5,
+              -4.875
+            ],
+            "scale": [
+              12,
+              3,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front-1--1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              -3.5,
+              3.5,
+              4.875
+            ],
+            "scale": [
+              5,
+              3,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front-1-1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              3.5,
+              3.5,
+              4.875
+            ],
+            "scale": [
+              5,
+              3,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lintel-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              0,
+              6,
+              4.875
+            ],
+            "scale": [
+              2,
+              0.5,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-front",
+            "objectId": "arch-part-plaster",
+            "position": [
+              0,
+              3.5,
+              4.875
+            ],
+            "scale": [
+              2,
+              2.5,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-floor-a",
+            "objectId": "arch-part-timber",
+            "position": [
+              -1.5,
+              3.25,
+              0
+            ],
+            "scale": [
+              9,
+              0.25,
+              10
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-floor-b",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.5,
+              3.25,
+              -3
+            ],
+            "scale": [
+              3,
+              0.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-floor-c",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.5,
+              3.25,
+              3.5
+            ],
+            "scale": [
+              3,
+              0.25,
+              3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              0.25,
+              4.75
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              0.5,
+              4.5
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              0.75,
+              4.25
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              1,
+              4
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-4",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              1.25,
+              3.75
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-5",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              1.5,
+              3.5
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-6",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              1.75,
+              3.25
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-7",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              2,
+              3
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-8",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              2.25,
+              2.75
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-9",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              2.5,
+              2.5
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-10",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              2.75,
+              2.25
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-11",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              3,
+              2
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "step-12",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4,
+              3.25,
+              1.75
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "roof",
+            "objectId": "arch-part-roof",
+            "position": [
+              0,
+              6.5,
+              0
+            ],
+            "scale": [
+              13,
+              2.5,
+              11
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam--6",
+            "objectId": "arch-part-timber",
+            "position": [
+              -5.875,
+              0.25,
+              5.125
+            ],
+            "scale": [
+              0.25,
+              6.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam--3",
+            "objectId": "arch-part-timber",
+            "position": [
+              -2.875,
+              0.25,
+              5.125
+            ],
+            "scale": [
+              0.25,
+              6.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-0",
+            "objectId": "arch-part-timber",
+            "position": [
+              0.125,
+              0.25,
+              5.125
+            ],
+            "scale": [
+              0.25,
+              6.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-3",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.125,
+              0.25,
+              5.125
+            ],
+            "scale": [
+              0.25,
+              6.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-5.75",
+            "objectId": "arch-part-timber",
+            "position": [
+              5.875,
+              0.25,
+              5.125
+            ],
+            "scale": [
+              0.25,
+              6.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "garden-path",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              7
+            ],
+            "scale": [
+              2,
+              0.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "garden-wall--8",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -7.875,
+              0,
+              0.5
+            ],
+            "scale": [
+              0.25,
+              1,
+              17
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "garden-wall-7.75",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              7.875,
+              0,
+              0.5
+            ],
+            "scale": [
+              0.25,
+              1,
+              17
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front-wall--8",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -4.5,
+              0,
+              8.875
+            ],
+            "scale": [
+              7,
+              1,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front-wall-1",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              4.5,
+              0,
+              8.875
+            ],
+            "scale": [
+              7,
+              1,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bench-seat",
+            "objectId": "arch-part-timber",
+            "position": [
+              -4,
+              0.5,
+              7.25
+            ],
+            "scale": [
+              2,
+              0.25,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bench-leg--5",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -4.875,
+              0,
+              7.25
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bench-leg--3.25",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -3.125,
+              0,
+              7.25
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [
+          {
+            "id": "doorway",
+            "position": [
+              0,
+              0.25,
+              5
+            ]
+          }
+        ],
+        "mapFeatures": [
+          {
+            "id": "room1",
+            "type": "room",
+            "name": "居間",
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "size": [
+              11,
+              1,
+              9
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room2",
+            "type": "room",
+            "name": "寝室",
+            "position": [
+              0,
+              3.5,
+              0
+            ],
+            "size": [
+              6,
+              1,
+              9
+            ],
+            "floor": 2
+          },
+          {
+            "id": "stairs",
+            "type": "stairs",
+            "name": "階段",
+            "position": [
+              4,
+              0.25,
+              3
+            ],
+            "floor": 1
+          },
+          {
+            "id": "entry",
+            "type": "entrance",
+            "name": "玄関",
+            "position": [
+              0,
+              0.25,
+              5
+            ],
+            "floor": 1
+          }
+        ]
+      }
     }
   ],
   "architectureMaterials": {
