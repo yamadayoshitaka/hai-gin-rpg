@@ -11,5 +11,5 @@ export function buildWorldObjectRegistration(sites,catalog={}){
   for(const b of s.buildings??[]){const key=aliases[b.assetId]??b.assetId;add(key,{name:catalog[key]?.name??key,kind:'building',sourceAsset:b.assetId,reuse:!!catalog[key]});placements.push({assetId:key,siteId:s.id,localPosition:[b.x,0,b.z],yaw:b.yaw});}
   for(const p of s.props??[]){const key=aliases[p]??p;add(key,{name:catalog[key]?.name??key,kind:'prop',sourceAsset:p,reuse:!!catalog[key]});}
  }
- return {version:1,status:'candidate',assets:[...assets.values()].map(a=>({...designRegisteredAsset(a,catalog),audio:{collision:null,interact:null,open:null,close:null,destroy:null,motion:null,ambient:null,...catalog[a.id]?.audio,...a.audio}})),placements};
+ return {version:1,status:'candidate',assets:[...assets.values()].map(a=>({...designRegisteredAsset(a,catalog),audio:{collision:null,interact:null,open:null,close:null,destroy:null,motion:null,ambient:null,bgm:null,...catalog[a.id]?.audio,...a.audio}})),placements};
 }
