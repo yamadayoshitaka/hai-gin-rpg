@@ -47,6 +47,21 @@ jobs:
                   assert max(im.size)==4096 and im.mode=='RGBA'
           print(json.dumps(report,indent=2))
           PY
+      - name: Compare native and 4K reconstruction
+        run: |
+          python - <<'PY'
+          from reconstruct import analyze
+          from pathlib import Path
+          import json
+          reports={}
+          for name,folder in [('native','reference_input'),('4k','reference_4k')]:
+              paths={v:Path(folder)/(v+'.png') for v in ('front','right','back','left')}
+              reports[name]=analyze(paths,Path('comparison')/name,96,None,None,'human')
+          summary={k:{'iou':r['final_iou'],'mean_iou':sum(r['final_iou'].values())/4,'triangles':r['triangles'],'elapsed_s':r['elapsed_s']} for k,r in reports.items()}
+          summary['warning']='Self-mask silhouette consistency only; not semantic accuracy or head-master likeness.'
+          Path('comparison/summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -54,3 +69,4 @@ jobs:
           path: |
             tools/universal-model-studio-v1/step2/reference_input
             tools/universal-model-studio-v1/step2/reference_4k
+            tools/universal-model-studio-v1/step2/comparison
