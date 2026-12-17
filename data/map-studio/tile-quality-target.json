@@ -1,0 +1,19 @@
+{
+  "target": "FF13 environmental visual reference",
+  "acceptance": "pending visual and device test",
+  "criteria": [
+    "natural material variation",
+    "continuous boundaries",
+    "albedo and normal detail",
+    "season/weather consistency",
+    "grass silhouette and motion",
+    "water shoreline and reflection",
+    "Pixel 8a frame budget"
+  ],
+  "constraints": {
+    "noExtraSeasonMeshes": true,
+    "grassTriangles": 2000,
+    "targetFPS": 60
+  },
+  "current": "procedural textures; no verified FF13 equivalence"
+}
