@@ -19,6 +19,8 @@ return {map:tex(color,true),normalMap:tex(normal,false)};
 }
 
 const CHUNK=8, PIXELS=128;
+// One hexadecimal nibble per tile: grass=1, snow=2, water=4, footprints=8.
+export function environmentFlags(def){const e=def?.resolvedProfile?.environment||{};return (e.layer==='grass'?1:0)|(e.snow?2:0)|(e.layer==='water'?4:0)|(e.footprints?8:0)}
 export function heightAt(map,x,z){const h=map.heights;if(!h)return 0;const i=Math.max(0,Math.min(map.width-1,Math.floor(x))),j=Math.max(0,Math.min(map.height-1,Math.floor(z))),u=Math.max(0,Math.min(1,x-i)),v=Math.max(0,Math.min(1,z-j)),k=j*(map.width+1)+i,a=h[k],b=h[k+1],c=h[k+map.width+1],d=h[k+map.width+2];return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)}
 const frameYield=()=>new Promise(r=>setTimeout(r,0));
 function canvasOf(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
@@ -39,12 +41,13 @@ export async function compileMap(map,defs,person,tileSize,progress=()=>{}){
     progress('地面・道路を統合 '+(chunks.length+1)+' / '+total);await frameYield();
     const w=Math.min(CHUNK,map.width-x),h=Math.min(CHUNK,map.height-y),c=canvasOf(w*PIXELS,h*PIXELS),n=canvasOf(c.width,c.height),cg=c.getContext('2d'),ng=n.getContext('2d');
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const t=sources.get(map.tiles[(y+j)*map.width+x+i]);cg.drawImage(t.c,i*PIXELS,j*PIXELS,PIXELS,PIXELS);ng.drawImage(t.n,i*PIXELS,j*PIXELS,PIXELS,PIXELS)}
-    const [color,normal]=await Promise.all([toBlob(c,'image/webp',.92),toBlob(n,'image/png')]);const heights=Array.from({length:(w+1)*(h+1)},(_,i)=>map.heights?.[(y+Math.floor(i/(w+1)))*(map.width+1)+x+i%(w+1)]??0);chunks.push({x,y,w,h,color,normal,heights});
+    const [color,normal]=await Promise.all([toBlob(c,'image/webp',.92),toBlob(n,'image/png')]);const heights=Array.from({length:(w+1)*(h+1)},(_,i)=>map.heights?.[(y+Math.floor(i/(w+1)))*(map.width+1)+x+i%(w+1)]??0);const environmentMask=Array.from({length:w*h},(_,i)=>environmentFlags(defs.get(map.tiles[(y+Math.floor(i/w))*map.width+x+i%w])).toString(16)).join('');chunks.push({x,y,w,h,color,normal,heights,environmentMask});
   }
   return {format:'sr-map-baked-v1',width:map.width,height:map.height,tileSize,heights:map.heights,spawn:structuredClone(map.spawn),person:structuredClone(person),collision,chunks,sourceKey:JSON.stringify([map,person,tileSize,[...defs.values()]]),metrics:{beforeTriangles:map.tiles.length*2,afterTriangles:chunks.reduce((n,c)=>n+(c.heights.every(h=>h===c.heights[0])?2:c.w*c.h*2),0),imageBytes:chunks.reduce((n,c)=>n+c.color.size+c.normal.size,0),compileMs:performance.now()-start}};
 }
 function validatePackage(p){
   if(p?.format!=='sr-map-baked-v1'||!Number.isInteger(p.width)||!Number.isInteger(p.height)||p.width<1||p.height<1||!Number.isFinite(p.tileSize)||p.tileSize<=0||p.collision?.length!==p.width*p.height||!p.person||!p.spawn||!Array.isArray(p.chunks)||!p.chunks.length)throw Error('最適化済みマップが不正です');
+  if(p.chunks.some(c=>c.environmentMask!==undefined&&(typeof c.environmentMask!=='string'||c.environmentMask.length!==c.w*c.h||!/^[0-9a-f]+$/.test(c.environmentMask))))throw Error('環境マスクが不正です');
   if(p.chunks.some(c=>!(c.color instanceof Blob)||!(c.normal instanceof Blob)||![c.x,c.y,c.w,c.h].every(Number.isInteger)||c.w<1||c.h<1||c.x<0||c.y<0||c.x+c.w>p.width||c.y+c.h>p.height))throw Error('チャンクデータが不正です');
 }
 function database(){return new Promise((res,rej)=>{const r=indexedDB.open('silver-reign-map-packages',1);r.onupgradeneeded=()=>r.result.createObjectStore('maps');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -118,7 +121,7 @@ async function prepare(p,progress=()=>{}){
  validatePackage(p);await loadHeroine(progress);if(baked===p)return;
  const next=[];const loader=new THREE.TextureLoader();
  async function texture(blob,color){const url=URL.createObjectURL(blob);try{const t=await loader.loadAsync(url);t.colorSpace=color?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}finally{URL.revokeObjectURL(url)}}
- try{for(const c of p.chunks){progress('統合済み画像を読み込み '+(next.length+1)+' / '+p.chunks.length);const albedo=await texture(c.color,true);let normal;try{normal=await texture(c.normal,false)}catch(e){albedo.dispose();throw e}const flat=!c.heights||c.heights.every(h=>h===c.heights[0]);const geo=new THREE.PlaneGeometry(c.w*p.tileSize,c.h*p.tileSize,flat?1:c.w,flat?1:c.h);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,flat?(c.heights?.[0]??0):c.heights[i]);geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:albedo,normalMap:normal,normalScale:new THREE.Vector2(.65,.65),roughness:1}));mesh.position.set((c.x+c.w/2)*p.tileSize,0,(c.y+c.h/2)*p.tileSize);next.push(mesh)}}
+ try{for(const c of p.chunks){progress('統合済み画像を読み込み '+(next.length+1)+' / '+p.chunks.length);const albedo=await texture(c.color,true);let normal;try{normal=await texture(c.normal,false)}catch(e){albedo.dispose();throw e}const flat=!c.heights||c.heights.every(h=>h===c.heights[0]);const geo=new THREE.PlaneGeometry(c.w*p.tileSize,c.h*p.tileSize,flat?1:c.w,flat?1:c.h);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,flat?(c.heights?.[0]??0):c.heights[i]);geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:albedo,normalMap:normal,normalScale:new THREE.Vector2(.65,.65),roughness:1}));mesh.position.set((c.x+c.w/2)*p.tileSize,0,(c.y+c.h/2)*p.tileSize);mesh.userData.environmentMask=c.environmentMask||null;next.push(mesh)}}
  catch(e){for(const m of next){m.geometry.dispose();m.material.map.dispose();m.material.normalMap.dispose();m.material.dispose()}throw e}
  if(baked)for(const m of terrain.children){m.material.map?.dispose();m.material.normalMap?.dispose()}
  clear(terrain);for(const m of next)terrain.add(m);baked=p;signature='';
