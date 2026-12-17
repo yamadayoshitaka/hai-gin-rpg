@@ -25,6 +25,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
+      - run: node qa/eryndor-data-audit.mjs
       - run: node --check src/map-studio-renderer.mjs && node --check src/map-studio-profiles.mjs
       - run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/map-server.log 2>&1 &
