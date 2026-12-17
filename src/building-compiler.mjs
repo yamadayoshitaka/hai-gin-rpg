@@ -164,4 +164,17 @@ export function applyBuildingDamage(part,state,damage){
  const remaining=Math.max(0,hp-damage);
  return {...state,hp:remaining,destroyed:remaining===0,justDestroyed:hp>0&&remaining===0};
 }
+// Bounded deterministic debris descriptors; no mutation of the source master.
+export function createBuildingDebris(part,state,count=4){
+ if(!state.justDestroyed||!part.destruction?.enabled||!part.collider)return [];
+ if(!Number.isInteger(count)||count<2||count>8)throw Error('Invalid debris count');
+ const {min,max}=part.collider.bounds;
+ const axis=[0,1,2].reduce((a,b)=>max[b]-min[b]>max[a]-min[a]?b:a,0);
+ const step=(max[axis]-min[axis])/count;
+ if(!(step>0))return [];
+ return Array.from({length:count},(_,i)=>{
+ const lo=[...min],hi=[...max];lo[axis]=min[axis]+i*step;hi[axis]=i===count-1?max[axis]:lo[axis]+step;
+ return {path:part.path+'/debris-'+i,shape:'box',material:part.material,bodyType:'dynamic',gravityEnabled:true,gravityAccelerationMps2:[0,-9.81,0],massKg:part.massKg==null?null:part.massKg/count,volumeM3:part.volumeM3==null?null:part.volumeM3/count,collider:{type:'box',bounds:{min:lo,max:hi}},state:{position:[0,0,0],velocity:[0,0,0]}};
+ });
+}
 export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
