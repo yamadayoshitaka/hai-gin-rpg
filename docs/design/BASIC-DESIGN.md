@@ -244,3 +244,26 @@ Companion(characterId,state,joinEventId,leaveReason,availability,affiliationId)
 CharacterEvent(id,participants,chapterId,conditions,choices,effects,fallbackEventId)
 CharacterLife(characterId,state,causeEventId)
 既存人物ID参照、自己関係禁止、範囲検査、死亡者の通常同行禁止、離脱・死亡時の代替イベント、セーブ復元、恋愛の成人条件、全ルート到達可能性を検証する。追加固有人物の相関・配役は原本発見後に追加。現段階は設計のみ。
+
+## 軍議・国家運営・外交・戦争連動基本設計 v0.5（暫定案）
+### 軍議
+城の会議室、野営地、地域拠点で開催。参加者は統治者、軍師、将軍、内政・外交・諜報・救護担当等から議題別に選出。主人公は第6章まで独立軍師として提案・助言し、国家の最終決裁権は統治者に残す。最終章は所属と任命権限に応じて命令可能。軍議画面は情勢地図、議題、参加者、情報の確度、作戦案、必要資源、予想効果・リスク、賛否、決裁、任務一覧を表示する。自由探索で得た情報や人物関係により提案が増減する。決裁後は任務を生成し、結果を次の軍議へ返す。失敗時は撤退・救援・再交渉・再軍議を可能にする。
+### 国家運営
+国家単位で財政（通貨）、食料・資材（在庫）、人口、兵力、治安・民意・経済・軍事即応度（0〜100）、支配地域、外交関係を保持。地域単位の生産、消費、輸送、税、復興、損害を集計する。暫定的にゲーム内1日ごとに差分更新し、画面毎フレームの全国家計算を禁止。税率・徴兵・救援・公共事業・交易・防衛の政策は財政、民意、治安、供給に相互作用する。食料不足は士気・治安を悪化させるが、救援や交易で回復できる。第1〜6章は助言と現地任務を中心とし、国家運営の直接操作は最終章の権限に従う。既存OWの時間・季節・天候と連携する。
+### 外交
+国家間関係は友好度-100〜100、条約、交易、停戦、同盟、紛争、約束履歴を保持。条約には当事国、開始日、期限、条件、履行状況、解除条件を持たせる。軍議で交渉方針を決め、使節・護送・情報収集等の任務を通じて成立する。第1〜6章は国家間の戦争宣言・侵攻・代理戦争を禁止し、外交と一時協力は可能。最終章は同盟・離反・停戦・再交渉・宣戦を解禁する。裏切りには理由、信頼低下、条約違反、人物反応を記録する。全ルート共通の大義を維持し、思想・所属・外交関係を独立管理する。
+### 戦争
+第1〜6章は国内紛争のみ、同時戦闘最大50対50。最終章の国家間戦争は複数の戦域・作戦に分割し、初期実装は既存50対50戦闘を再利用する（最終章の同時戦闘上限は性能検証後に確定）。戦略層の総兵力と画面上の同時参加数を分離。軍議で目的（防衛、救援、制圧、撤退、停戦）、兵種、陣形、指揮官、補給、地形、時間帯を選択し、OW上で戦闘または交渉を実行する。勝敗は目的達成、士気、損耗、補給、民間被害を評価。領土変更は戦闘勝利だけで確定せず、占領・統治・条約・停戦条件を検査する。捕虜・負傷者・住民救援・復興も結果に含める。
+### 連動処理と保存
+情報取得→軍議→決裁→資源予約→任務生成→実行→結果確定→地域/国家/人物/外交更新→次回軍議。各処理は安定ID、状態、履歴を持ち、結果の二重適用を防止。セーブに軍議、作戦、条約、資源予約、戦闘結果、地域支配、時間を保存。画面外の情勢更新は軽量な論理計算とし、近距離の戦闘のみ3D描画する。既存OW地図IDを参照し、未定義地域は仮の国IDを発行しない。
+### 論理マスター
+CouncilSession(id,chapterId,locationId,participants,agenda,intelIds,proposalIds,decisionId,state)
+Proposal(id,councilId,authority,requirements,costs,risks,objectiveIds)
+NationState(countryId,treasury,food,materials,population,troops,security,approval,economy,readiness)
+RegionState(regionId,controllerId,production,consumption,damage,security)
+Treaty(id,partyIds,type,terms,startDay,endDay,state)
+Operation(id,decisionId,objective,regionIds,units,reservations,state)
+BattleResult(id,operationId,outcome,losses,civilianImpact,objectiveResults)
+WorldEffect(id,sourceId,targetId,delta,appliedAt)
+### 受入条件
+無所属軍師の権限制御、情報による提案変化、資源不足時の決裁拒否、国内紛争50対50制限、最終章前の国家間戦争拒否、外交条約の履行と解除、領土変更条件、敗北時の代替任務、結果二重適用防止、セーブ復元、三思想ルート到達、画面外計算の負荷検証。具体的な税率、資源単位、戦闘計算式、最終章同時戦闘上限、軍議UI詳細は未確定。実装・公開は別工程。
