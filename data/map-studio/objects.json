@@ -56402,6 +56402,3217 @@
               0,
               0
             ]
+          },
+          {
+            "id": "royal-exterior-0",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-1",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-2",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-3",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-4",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -60,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-5",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -60,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-6",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-7",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-8",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-9",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-10",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -55,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-11",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -55,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-12",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-13",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-14",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-15",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-16",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -50,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-17",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -50,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-18",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-19",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-20",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-21",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-22",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -45,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-23",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -45,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-24",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-25",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-26",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-27",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-28",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -40,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-29",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -40,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-30",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-31",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-32",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-33",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-34",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -35,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-35",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -35,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-36",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-37",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-38",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-39",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-40",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -30,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-41",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -30,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-42",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-43",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-44",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-45",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-46",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -25,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-47",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -25,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-48",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-49",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-50",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-51",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-52",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -20,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-53",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -20,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-54",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-55",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-56",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-57",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-58",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -15,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-59",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -15,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-60",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-61",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-62",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-63",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-64",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -10,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-65",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-66",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-67",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-68",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-69",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -5,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-70",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-71",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-72",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-73",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-74",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              0,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-75",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-76",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-77",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-78",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-79",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              5,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-80",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-81",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-82",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-83",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-84",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              10,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-85",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-86",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-87",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-88",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-89",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              15,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-90",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              15,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-91",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-92",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-93",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-94",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              20
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-95",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              20,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-96",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              20,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-97",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-98",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-99",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-100",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-101",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              25,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-102",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              25,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-103",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-104",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-105",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-106",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              30
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-107",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              30,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-108",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              30,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-109",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-110",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-111",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-112",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-113",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              35,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-114",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              35,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-115",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-116",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-117",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-118",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              40
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-119",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              40,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-120",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              40,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-121",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-122",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-123",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-124",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              45
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-125",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              45,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-126",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              45,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-127",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-128",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-129",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-130",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              50
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-131",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              50,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-132",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              50,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-133",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-134",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-135",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-136",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-137",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              55,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-138",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              55,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-139",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              -70,
+              10,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-140",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              -70,
+              0,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-141",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              70,
+              10,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-142",
+            "objectId": "arch-assembly-castle-plinth",
+            "position": [
+              70,
+              0,
+              60
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-143",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              60,
+              10,
+              -70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-144",
+            "objectId": "arch-assembly-castle-battlement",
+            "position": [
+              60,
+              10,
+              70
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-145",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              -68,
+              21,
+              -68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-146",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              -68,
+              21,
+              68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-147",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -30,
+              0,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-148",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -30,
+              30,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-149",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -30,
+              0,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-150",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -30,
+              30,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-151",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -30,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-152",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -30,
+              30,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-153",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -30,
+              0,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-154",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -30,
+              30,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-155",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              -30,
+              0,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-156",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              -30,
+              30,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-157",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              68,
+              21,
+              -68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-158",
+            "objectId": "arch-assembly-castle-spire",
+            "position": [
+              68,
+              21,
+              68
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-159",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              30,
+              0,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-160",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              30,
+              30,
+              -35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-161",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              30,
+              0,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-162",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              30,
+              30,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-163",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              30,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-164",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              30,
+              30,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-165",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              30,
+              0,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-166",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              30,
+              30,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-167",
+            "objectId": "arch-assembly-castle-buttress",
+            "position": [
+              30,
+              0,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-exterior-168",
+            "objectId": "arch-assembly-castle-cornice",
+            "position": [
+              30,
+              30,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -63654,6 +66865,688 @@
               5,
               0.18,
               0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-battlement",
+      "name": "城壁胸壁",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 1.75,
+        "depth": 5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              5,
+              0.65,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -2,
+              0.65,
+              0
+            ],
+            "scale": [
+              1,
+              1.1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0.65,
+              0
+            ],
+            "scale": [
+              1,
+              1.1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              2,
+              0.65,
+              0
+            ],
+            "scale": [
+              1,
+              1.1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-buttress",
+      "name": "控え壁",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 5,
+        "depth": 5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.5,
+              4,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              4,
+              0
+            ],
+            "scale": [
+              1.3,
+              1,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-spire",
+      "name": "尖塔屋根",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 7,
+        "depth": 5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              5,
+              0.52,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              0.5,
+              0
+            ],
+            "scale": [
+              4.58,
+              0.52,
+              4.58
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "scale": [
+              4.16,
+              0.52,
+              4.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              1.5,
+              0
+            ],
+            "scale": [
+              3.74,
+              0.52,
+              3.74
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "scale": [
+              3.3200000000000003,
+              0.52,
+              3.3200000000000003
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              2.5,
+              0
+            ],
+            "scale": [
+              2.9,
+              0.52,
+              2.9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p5"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "scale": [
+              2.48,
+              0.52,
+              2.48
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p6"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              3.5,
+              0
+            ],
+            "scale": [
+              2.06,
+              0.52,
+              2.06
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p7"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              4,
+              0
+            ],
+            "scale": [
+              1.6400000000000001,
+              0.52,
+              1.6400000000000001
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p8"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              4.5,
+              0
+            ],
+            "scale": [
+              1.2200000000000002,
+              0.52,
+              1.2200000000000002
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p9"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              5,
+              0
+            ],
+            "scale": [
+              0.7999999999999998,
+              0.52,
+              0.7999999999999998
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p10"
+          },
+          {
+            "objectId": "arch-part-roof-slate",
+            "position": [
+              0,
+              5.5,
+              0
+            ],
+            "scale": [
+              0.3799999999999999,
+              0.52,
+              0.3799999999999999
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p11"
+          },
+          {
+            "objectId": "arch-part-metal-copper",
+            "position": [
+              0,
+              6,
+              0
+            ],
+            "scale": [
+              0.12,
+              1,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p12"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-cornice",
+      "name": "石造軒飾り",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 0.5,
+        "depth": 5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              5,
+              0.3,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0.3,
+              0
+            ],
+            "scale": [
+              5,
+              0.2,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-castle-plinth",
+      "name": "苔むした基壇",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 0.65,
+        "depth": 5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              5,
+              0.65,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-moss",
+            "position": [
+              0,
+              0,
+              0.61
+            ],
+            "scale": [
+              5,
+              0.25,
+              0.04
             ],
             "rotation": [
               0,
