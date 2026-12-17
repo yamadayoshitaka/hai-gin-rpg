@@ -336,7 +336,7 @@
       "blend"
     ],
     "rendererIntegration": "partial",
-    "textures": "procedural tint for grass/dirt/road variants; other surfaces flat",
+    "textures": "procedural albedo and normal maps for all 35 registered tiles; slope and blend families pending",
     "catalogHierarchy": "implemented for visual variants",
     "boundarySelection": "pending"
   }

@@ -28,7 +28,9 @@
         "type": "procedural",
         "resolution": 512,
         "albedo": true,
-        "normal": true
+        "normal": true,
+        "variantTint": "#65834e",
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -57,7 +59,9 @@
         "type": "procedural",
         "resolution": 512,
         "albedo": true,
-        "normal": true
+        "normal": true,
+        "variantTint": "#b5a58b",
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -81,6 +85,14 @@
         "triangles": 2,
         "materialId": "water",
         "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#527e9d",
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -104,6 +116,14 @@
         "triangles": 2,
         "materialId": "stone",
         "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#92928b",
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -127,6 +147,14 @@
         "triangles": 2,
         "materialId": "sand",
         "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#c4ae79",
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -155,7 +183,9 @@
         "type": "procedural",
         "resolution": 512,
         "albedo": true,
-        "normal": true
+        "normal": true,
+        "variantTint": "#987552",
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -185,7 +215,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#73994e"
+        "variantTint": "#73994e",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "草地 / short",
       "categoryId": "tile-family-grass",
@@ -219,7 +250,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#527e38"
+        "variantTint": "#527e38",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "草地 / long",
       "categoryId": "tile-family-grass",
@@ -253,7 +285,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#697b46"
+        "variantTint": "#697b46",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "草地 / wild",
       "categoryId": "tile-family-grass",
@@ -287,7 +320,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#a4975d"
+        "variantTint": "#a4975d",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "草地 / dry",
       "categoryId": "tile-family-grass",
@@ -321,7 +355,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#a36b4e"
+        "variantTint": "#a36b4e",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "土 / red",
       "categoryId": "tile-family-dirt",
@@ -355,7 +390,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#514638"
+        "variantTint": "#514638",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "土 / black",
       "categoryId": "tile-family-dirt",
@@ -389,7 +425,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#a88961"
+        "variantTint": "#a88961",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "土 / dry",
       "categoryId": "tile-family-dirt",
@@ -423,7 +460,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#69513c"
+        "variantTint": "#69513c",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "土 / wet",
       "categoryId": "tile-family-dirt",
@@ -458,7 +496,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#cbb584"
+        "variantTint": "#cbb584",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -489,7 +531,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#d8c398"
+        "variantTint": "#d8c398",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -520,7 +566,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#a99e87"
+        "variantTint": "#a99e87",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -551,7 +601,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#858681"
+        "variantTint": "#858681",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -582,7 +636,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#a46e59"
+        "variantTint": "#a46e59",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -613,7 +671,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#4d5154"
+        "variantTint": "#4d5154",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -643,7 +705,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#a58a67"
+        "variantTint": "#a58a67",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "街道 / dirt",
       "categoryId": "tile-family-road",
@@ -677,7 +740,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#9b9588"
+        "variantTint": "#9b9588",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "街道 / gravel",
       "categoryId": "tile-family-road",
@@ -711,7 +775,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#a6a29a"
+        "variantTint": "#a6a29a",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "街道 / paved",
       "categoryId": "tile-family-road",
@@ -745,7 +810,8 @@
         "resolution": 512,
         "albedo": true,
         "normal": true,
-        "variantTint": "#807665"
+        "variantTint": "#807665",
+        "generator": "src/map-studio-renderer.mjs"
       },
       "name": "街道 / mountain",
       "categoryId": "tile-family-road",
@@ -780,7 +846,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#426f91"
+        "variantTint": "#426f91",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -811,7 +881,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#537e99"
+        "variantTint": "#537e99",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -842,7 +916,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#4f8790"
+        "variantTint": "#4f8790",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -873,7 +951,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#7da9a2"
+        "variantTint": "#7da9a2",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -904,7 +986,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#677c68"
+        "variantTint": "#677c68",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -935,7 +1021,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#9d9277"
+        "variantTint": "#9d9277",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -966,7 +1056,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#c8b582"
+        "variantTint": "#c8b582",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -997,7 +1091,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#777a75"
+        "variantTint": "#777a75",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -1028,7 +1126,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#92928b"
+        "variantTint": "#92928b",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -1059,7 +1161,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#a59a83"
+        "variantTint": "#a59a83",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     },
     {
@@ -1090,7 +1196,11 @@
       "visualVariant": true,
       "material": {
         "type": "procedural",
-        "variantTint": "#626568"
+        "variantTint": "#626568",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "generator": "src/map-studio-renderer.mjs"
       }
     }
   ]
