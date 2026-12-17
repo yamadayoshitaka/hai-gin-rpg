@@ -1,0 +1,35 @@
+name: Product object audio audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/product-object-audio.yml'
+      - 'scripts/audit-product-object-audio.mjs'
+      - 'src/product-object-audio-policy.mjs'
+      - 'src/shared-audio-profiles.mjs'
+      - 'src/bgm-context-router.mjs'
+      - 'data/map-studio/objects.json'
+      - 'data/rpg-effect-profiles.json'
+      - 'data/procedural-ambience-profiles.json'
+      - 'data/bgm-context-master.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-product-object-audio.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-object-audio-audit
+          path: generated/product-audio/
+          if-no-files-found: warn
+          retention-days: 7
