@@ -5,12 +5,20 @@ export function point(m,[x,y,z]){return [m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*
 function vec(v,name,positive=false){if(!Array.isArray(v)||v.length!==3||v.some(x=>!Number.isFinite(x)||Math.abs(x)>100000||(positive&&x<=0)))throw Error('Invalid '+name);return v}
 function transform(p){const [x,y,z]=vec(p.position,'position'),[sx,sy,sz]=vec(p.scale,'scale',true),[a,b,c]=vec(p.rotation,'rotation').map(x=>x*Math.PI/180);const [ca,cb,cc]=[a,b,c].map(Math.cos),[sa,sb,sc]=[a,b,c].map(Math.sin);
 const rx=[1,0,0,0,0,ca,sa,0,0,-sa,ca,0,0,0,0,1],ry=[cb,0,-sb,0,0,1,0,0,sb,0,cb,0,0,0,0,1],rz=[cc,sc,0,0,-sc,cc,0,0,0,0,1,0,0,0,0,1],s=[sx,0,0,0,0,sy,0,0,0,0,sz,0,0,0,0,1];const m=mul(mul(mul(rx,ry),rz),s);m[12]=x;m[13]=y;m[14]=z;return m}
+// Sparse XYZ grid: integer cell origins and rectangular spans, no dense voxel allocation.
+export function gridParts(master,grid){
+ const unit=grid?.unit??.25;if(!Number.isFinite(unit)||unit<=0||unit>1||!Array.isArray(grid.cells)||grid.cells.length>1000)throw Error('Invalid building grid');
+ const lookup=new Map(master.objects.map(o=>[o.id,o]));
+ return grid.cells.map(cell=>{const o=lookup.get(cell.objectId);if(o?.model?.type!=='building-part')throw Error('Invalid grid part '+cell.objectId);
+ const a=vec(cell.origin,'grid origin'),b=vec(cell.span,'grid span',true);if(!a.every(Number.isInteger)||!b.every(Number.isInteger))throw Error('Grid coordinates must be integers');
+ const d=o.dimensions;return {id:cell.id,objectId:cell.objectId,position:[(a[0]+b[0]/2)*unit,a[1]*unit,(a[2]+b[2]/2)*unit],scale:[b[0]*unit/d.width,b[1]*unit/d.height,b[2]*unit/d.depth],rotation:cell.rotation??[0,0,0]};});
+}
 export function compileBuilding(master,id){
  const lookup=new Map(master.objects.map(o=>[o.id,o]));if(lookup.size!==master.objects.length)throw Error('Duplicate object ID');
  const leaves=[],connections=[],anchors=[],mapFeatures=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
  function visit(o,m,path,stack){if(stack.includes(o.id))throw Error('Assembly cycle '+o.id);if(stack.length>24||leaves.length>=10000)throw Error('Assembly budget exceeded');
  if(o.model?.type==='building-assembly'){
- const parts=o.design?.parts;if(!Array.isArray(parts)||!parts.length||parts.length>1000)throw Error('Invalid parts '+o.id);
+ const parts=o.design?.grid?gridParts(master,o.design.grid):o.design?.parts;if(!Array.isArray(parts)||!parts.length||parts.length>1000)throw Error('Invalid parts '+o.id);
  const ids=new Set(parts.map(p=>p.id));if(ids.size!==parts.length||parts.some(p=>typeof p.id!=='string'||!p.id||p.id.includes('/')))throw Error('Invalid part IDs '+o.id);
  for(const c of o.design.connections||[]){if(!ids.has(c.from)||!ids.has(c.to)||c.from===c.to)throw Error('Broken connection '+o.id);connections.push({...c,from:path+'/'+c.from,to:path+'/'+c.to})}
  for(const f of o.design.mapFeatures||[]){if(!f.id||!['room','stairs','lift','door','entrance','exit','floor'].includes(f.type)||typeof f.name!=='string')throw Error('Invalid map feature '+o.id);const position=point(m,vec(f.position,'map feature'));const corners=f.size?[-.5,.5].flatMap(x=>[-.5,.5].map(z=>point(m,[f.position[0]+x*vec(f.size,'map feature size',true)[0],f.position[1],f.position[2]+z*f.size[2]]))):null;mapFeatures.push({id:path+'/'+f.id,type:f.type,name:f.name,position,corners,floor:Number.isInteger(f.floor)?f.floor:null,destinationId:f.destinationId??null})}
