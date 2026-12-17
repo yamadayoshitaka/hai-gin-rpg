@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rpg_audio",
+    "category": "effect",
+    "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+    "license": null,
+    "licenseVerified": false,
+    "commercialUse": false,
+    "redistributionAllowed": false,
+    "downloadUrl": null,
+    "sha256": null,
+    "licenseEvidenceUrl": null,
+    "status": "pending_individual_verification"
+  },
+  {
+    "id": "impact_sounds",
+    "category": "effect",
+    "sourceUrl": "https://kenney.nl/assets/impact-sounds",
+    "license": null,
+    "licenseVerified": false,
+    "commercialUse": false,
+    "redistributionAllowed": false,
+    "downloadUrl": null,
+    "sha256": null,
+    "licenseEvidenceUrl": null,
+    "status": "pending_individual_verification"
+  },
+  {
+    "id": "interface_sounds",
+    "category": "effect",
+    "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+    "license": null,
+    "licenseVerified": false,
+    "commercialUse": false,
+    "redistributionAllowed": false,
+    "downloadUrl": null,
+    "sha256": null,
+    "licenseEvidenceUrl": null,
+    "status": "pending_individual_verification"
+  },
+  {
+    "id": "fantasy_music",
+    "category": "bgm",
+    "sourceUrl": "https://opengameart.org/content/cc0-fantasy-music-sounds",
+    "license": null,
+    "licenseVerified": false,
+    "commercialUse": false,
+    "redistributionAllowed": false,
+    "downloadUrl": null,
+    "sha256": null,
+    "licenseEvidenceUrl": null,
+    "status": "pending_individual_verification"
+  }
+]
