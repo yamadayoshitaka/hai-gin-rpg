@@ -3,7 +3,7 @@
   "chapter": 1,
   "continentId": "eryndor",
   "name": "エリンドル大陸",
-  "status": "definition-only",
+  "status": "control-grid-generated",
   "source": {
     "atlas": "design/silver-reign/world-tile-layout.json",
     "locations": "design/silver-reign/eryndor-locations.json",
@@ -112,7 +112,10 @@
       "middle": "simplified mesh",
       "far": "terrain image or coarse mesh",
       "streaming": "visible chunks only"
-    }
+    },
+    "dataFile": "chapter-01-eryndor-terrain.json",
+    "controlGridSpacingMeters": 20,
+    "dataStatus": "generated; renderer integration pending"
   },
   "nations": [
     {
