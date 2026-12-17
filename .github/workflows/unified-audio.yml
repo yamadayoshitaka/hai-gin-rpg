@@ -1,0 +1,49 @@
+name: Unified audio build
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/unified-audio.yml'
+      - 'scripts/unify-audio-build.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  unify:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: registered-audio
+          run-id: 50053185830
+          github-token: ${{ github.token }}
+          path: generated/audio
+      - uses: actions/download-artifact@v4
+        with:
+          name: procedural-bgm
+          run-id: 50053536732
+          github-token: ${{ github.token }}
+          path: generated/bgm-audio
+      - name: Unify and validate inventory
+        run: |
+          python3 scripts/unify-audio-build.py
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("generated/audio-unified")
+          report=json.loads((root/"audio-build-report.json").read_text())
+          assert report["total"]==214,report
+          assert report["approved"]==181,report
+          assert len(report["pending"])==33,report
+          assert len(list(root.glob("*.ogg")))==214
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-audio
+          path: generated/audio-unified/
+          if-no-files-found: error
+          retention-days: 7
