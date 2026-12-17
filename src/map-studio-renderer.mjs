@@ -14,6 +14,16 @@ export function environmentFlags(def){const e=def?.resolvedProfile?.environment|
 export function rampGeometryProfile(def){const d=def?.dimensions;if(def?.model?.type!=='ramp'||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;return {width:d.width,depth:d.depth,height:d.height,angleDegrees:Math.atan2(d.height,d.depth)*180/Math.PI,material:def.material,walkable:def.collision?.walkable===true};}
 export function createRampGeometry(profile){const {width:w,depth:d,height:h}=profile||{};if(![w,d,h].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid ramp dimensions');const v=[[-w/2,0,-d/2],[w/2,0,-d/2],[-w/2,0,d/2],[w/2,0,d/2],[-w/2,h,d/2],[w/2,h,d/2]];const faces=[[0,4,1],[1,4,5],[0,4,2],[1,3,5],[2,4,3],[3,4,5],[0,2,1],[1,2,3]];const pos=[],uv=[];for(const f of faces){for(let i=0;i<3;i++){pos.push(...v[f[i]]);uv.push(...[[0,0],[0,1],[1,1]][i])}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;}
 export function elevationGeometryProfile(def){const d=def?.dimensions,type=def?.model?.type;if(!['step','cliff','stairs'].includes(type)||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;const count=type==='stairs'?Math.max(1,Math.min(64,Math.ceil(d.height/.2))):1;return {type,width:d.width,depth:d.depth,height:d.height,material:def.material,walkable:def.collision?.walkable===true,parts:Array.from({length:count},(_,i)=>{const h=d.height*(i+1)/count;return {position:[0,h/2,-d.depth/2+d.depth*(i+.5)/count],size:[d.width,h,d.depth/count]}})};}
+export function createFacilityWalkability({floors=[],obstacles=[],radius=.35,height=1.8,tolerance=.08}={}){
+ const valid=b=>Array.isArray(b?.min)&&Array.isArray(b?.max)&&b.min.length===3&&b.max.length===3&&b.min.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b.max[i])&&v<=b.max[i]);
+ const supports=floors.filter(b=>valid(b)&&b.walkable===true),blocks=obstacles.filter(b=>valid(b)&&b.collisionEnabled!==false);
+ return p=>{
+ if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||![radius,height,tolerance].every(Number.isFinite)||radius<=0||height<=0||tolerance<0)return false;
+ const [x,y,z]=p;
+ if(!supports.some(b=>Math.abs(y-b.max[1])<=tolerance&&x-radius>=b.min[0]&&x+radius<=b.max[0]&&z-radius>=b.min[2]&&z+radius<=b.max[2]))return false;
+ return !blocks.some(b=>b.max[1]>y+tolerance&&b.min[1]<y+height&&x+radius>b.min[0]&&x-radius<b.max[0]&&z+radius>b.min[2]&&z-radius<b.max[2]);
+ };
+}
 export function buildFacilitySpawnPoints(facility,{spacing=1.5,edgeMargin=.6,isWalkable}={}){
  const {id,position,dimensions,yaw=0}=facility||{},w=dimensions?.width,d=dimensions?.depth;
  if(!id||!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite)||![w,d,spacing,edgeMargin,yaw].every(Number.isFinite)||spacing<=0||edgeMargin<0||w<2*edgeMargin||d<2*edgeMargin||typeof isWalkable!=='function')return {capacity:0,spawnPoints:[],status:'requires-walkable-floor'};
