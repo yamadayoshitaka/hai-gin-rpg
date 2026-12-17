@@ -1,0 +1,43 @@
+name: Dialogue reading candidates
+on:
+  workflow_dispatch:
+    inputs:
+      dialogue_path:
+        description: Repository-relative dialogue JSON path
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install fugashi==1.4.0 unidic-lite==1.0.8
+      - name: Generate candidates
+        env:
+          DIALOGUE_PATH: ${{ inputs.dialogue_path }}
+        run: |
+          python -c 'import os,pathlib; p=pathlib.Path(os.environ["DIALOGUE_PATH"]).resolve(); assert p.is_relative_to(pathlib.Path.cwd()) and p.is_file() and p.suffix==".json"'
+          python scripts/generate-dialogue-readings.py --dictionary data/audio/pronunciation-dictionary.json --input "$DIALOGUE_PATH" --output dialogue-readings.json
+      - name: Quality report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=json.loads(Path('dialogue-readings.json').read_text())
+          report={'total':len(rows),'unknown':sum(bool(r['unknown']) for r in rows),'ambiguous':sum(bool(r['ambiguous']) for r in rows),'empty':sum(not r['reading'].strip() for r in rows),'approved':0}
+          Path('dialogue-reading-audit.json').write_text(json.dumps(report,indent=2))
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dialogue-reading-review
+          path: |
+            dialogue-readings.json
+            dialogue-reading-audit.json
