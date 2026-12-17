@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "status": "旧人物の暫定台帳。固有人物総数は旧原本照合待ち。国家・大陸は現行オープンワールド地図を正本とする。旧所属は歴史資料であり現行所属ではない。",
+  "status": "旧主要人物20人と主人公2種の暫定台帳。追加固有人物は調査中。大陸配属は新規設計案。国家は現行地図ID照合待ち。",
   "characters": [
     {
       "id": "CHAR-001",
@@ -39,16 +39,20 @@
       "name": "リュシア",
       "faction": "未確定",
       "country": "現行地図との照合待ち",
-      "occupation": "摂政・魔法使い",
+      "occupation": "摂政",
       "role": "内政と外交、遠距離支援",
       "personality": "理性的",
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "eryndor",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "lucia",
+      "legacySecret": "先王の偽造王印を密かに調べている",
+      "legacyArc": "王家の正統性より民の記憶を選ぶ",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-004",
@@ -61,10 +65,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "eryndor",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "garan",
+      "legacySecret": "先の戦争で鐘守を護れなかった",
+      "legacyArc": "戦功ではなく撤退と救命の価値を伝える",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-005",
@@ -77,10 +85,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "eryndor",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "iris",
+      "legacySecret": "礼拝堂の死者名簿が魔法の燃料だった",
+      "legacyArc": "記録院の罪を生者に伝える",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-006",
@@ -93,10 +105,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "aster",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "shion",
+      "legacySecret": "密書の送り主がかつての師",
+      "legacyArc": "敵将の娘を救い国境を越えた信義を結ぶ",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-007",
@@ -109,10 +125,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "zepharis",
       "status": "暫定",
-      "legacyFaction": "無所属",
-      "countryId": null
+      "legacyFaction": "灰銀",
+      "countryId": null,
+      "legacyId": "kai",
+      "legacySecret": "積荷の中に自身の出自の証拠を見つけた",
+      "legacyArc": "盗人から証人へ変わる",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-008",
@@ -125,10 +145,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "zepharis",
       "status": "暫定",
-      "legacyFaction": "無所属",
-      "countryId": null
+      "legacyFaction": "灰銀",
+      "countryId": null,
+      "legacyId": "leon",
+      "legacySecret": "紅炎に家族を残して戦う",
+      "legacyArc": "報酬より人命を選ぶ",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-009",
@@ -141,10 +165,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "nordia",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "fio",
+      "legacySecret": "橋と星鐘は同じ古代金属でできている",
+      "legacyArc": "攻城兵器を避難用の橋に作り替える",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-010",
@@ -157,10 +185,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "aster",
       "status": "暫定",
       "legacyFaction": "灰銀",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "edo",
+      "legacySecret": "軍報の戦死者数を改竄する命令を受けた",
+      "legacyArc": "隠された死者を歴史に残す",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-011",
@@ -173,10 +205,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "eryndor",
       "status": "暫定",
-      "legacyFaction": "無所属",
-      "countryId": null
+      "legacyFaction": "灰銀",
+      "countryId": null,
+      "legacyId": "mina",
+      "legacySecret": "井戸から亡父の声を聴く",
+      "legacyArc": "戦争を終える理由を軍師に与える",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-012",
@@ -189,10 +225,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "orvana",
       "status": "暫定",
       "legacyFaction": "中立",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "noel",
+      "legacySecret": "三国の境界に残る古い盟約の継承者",
+      "legacyArc": "どの王国にも属さない森を守る",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-013",
@@ -205,10 +245,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "nordia",
       "status": "暫定",
       "legacyFaction": "紅炎",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "raizen",
+      "legacySecret": "民を逃がして命令違反で裁かれた",
+      "legacyArc": "敵国の軍師と停戦に尽力する",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-014",
@@ -221,10 +265,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "lagnas",
       "status": "暫定",
       "legacyFaction": "紅炎",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "vald",
+      "legacySecret": "星鐘で亡き皇子を取り戻そうとしている",
+      "legacyArc": "執着を捨て紅炎を民に返す",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-015",
@@ -237,10 +285,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "lagnas",
       "status": "暫定",
       "legacyFaction": "紅炎",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "selika",
+      "legacySecret": "父王の密命を内密に破棄した",
+      "legacyArc": "処刑された鐘守の証人となる",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-016",
@@ -253,10 +305,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "lagnas",
       "status": "暫定",
       "legacyFaction": "紅炎",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "zahar",
+      "legacySecret": "戦争で回収した記憶を国家財政へ流す",
+      "legacyArc": "自らが隠した帳簿と向き合う",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-017",
@@ -269,10 +325,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "nordia",
       "status": "暫定",
       "legacyFaction": "紅炎",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "grad",
+      "legacySecret": "撤退命令に従わず城門を閉ざした",
+      "legacyArc": "守るべき城より守るべき人を知る",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-018",
@@ -285,10 +345,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "orvana",
       "status": "暫定",
       "legacyFaction": "翠嵐",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "altea",
+      "legacySecret": "星鐘停止で森の生命力が弱まることを知る",
+      "legacyArc": "自然と死者の自由を両立する道を探す",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-019",
@@ -301,10 +365,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "zepharis",
       "status": "暫定",
       "legacyFaction": "翠嵐",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "orphe",
+      "legacySecret": "星鐘の部品を海底に封じた",
+      "legacyArc": "海路を戦から救援へ転じる",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-020",
@@ -317,10 +385,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "orvana",
       "status": "暫定",
       "legacyFaction": "翠嵐",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "meve",
+      "legacySecret": "鐘守の血筋が三国全てに残ると知る",
+      "legacyArc": "密偵の情報を公開証言に変える",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-021",
@@ -333,10 +405,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "aster",
       "status": "暫定",
       "legacyFaction": "鐘守",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "elne",
+      "legacySecret": "千年前の記憶の回収儀式を止められなかった",
+      "legacyArc": "自らの過ちを軍師に委ねる",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     },
     {
       "id": "CHAR-022",
@@ -349,10 +425,14 @@
       "age": null,
       "heightCm": null,
       "weightKg": null,
-      "continentId": null,
+      "continentId": "aster",
       "status": "暫定",
       "legacyFaction": "記録院",
-      "countryId": null
+      "countryId": null,
+      "legacyId": "vess",
+      "legacySecret": "三国の戦死者を燃料として集計していた",
+      "legacyArc": "制度の告発を逃げずに受ける",
+      "assignmentStatus": "大陸配属案・国家ID未照合"
     }
   ],
   "genericModels": {
