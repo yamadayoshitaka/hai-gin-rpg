@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Character dialogue and audio masters",
+  "type": "object",
+  "required": [
+    "characters",
+    "dialogues",
+    "audioRegistry"
+  ],
+  "$defs": {
+    "voice": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "voiceURI": {
+          "type": "string"
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "voice": {
+          "$ref": "#/$defs/voice"
+        },
+        "events": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "const": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string"
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "volume": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "settings": {
+          "type": "object"
+        },
+        "timeline": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "required": [
+              "eventId"
+            ],
+            "properties": {
+              "eventId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "time": {
+                "type": "number",
+                "minimum": 0
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "text": {
+                "type": "string"
+              },
+              "reading": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "characters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "audioClassId": {
+            "type": "string"
+          },
+          "audioMasterId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dialogues": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "text",
+          "reading"
+        ],
+        "properties": {
+          "characterId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "voice": {
+            "$ref": "#/$defs/voice"
+          }
+        }
+      }
+    },
+    "audioRegistry": {
+      "type": "object",
+      "properties": {
+        "categoriesDefaults": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/profile"
+          }
+        },
+        "classes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/profile"
+          }
+        },
+        "masters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/profile"
+          }
+        },
+        "instances": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/profile"
+          }
+        }
+      }
+    }
+  }
+}
