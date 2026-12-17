@@ -28,10 +28,23 @@ export function compileBuilding(master,id){
  const groups=new Map();for(const p of leaves){const key=p.shape+'|'+p.material;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)}
  return {objectId:id,leaves,connections,anchors,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size}};
 }
+// Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
+function architectureTexture(T,d){
+ const N=256,base=new T.Color(d.color),h=new Float32Array(N*N),albedo=new Uint8Array(N*N*4),normal=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4);
+ const fract=x=>x-Math.floor(x),hash=(x,y)=>fract(Math.sin(x*127.1+y*311.7)*43758.5453),wave=(x,y)=>Math.sin(x*Math.PI*2)*Math.cos(y*Math.PI*2);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N,v=j/N,k=j*N+i,n=hash(i,j),s=d.surface;let relief=.5,shade=1;
+ if(s==='stone'||s==='roof'){const rows=s==='stone'?4:8,cols=s==='stone'?4:6,row=Math.floor(v*rows),x=fract(u*cols+(row%2)*.5),y=fract(v*rows),edge=Math.min(x,1-x,y,1-y),joint=Math.min(1,edge*24);relief=.15+.65*joint+.12*n;shade=(.56+.44*joint)*(.85+.25*hash(Math.floor(u*cols+(row%2)*.5)%cols,row));}
+ else if(s==='wood'){const grain=Math.sin(2*Math.PI*(u*24+.18*wave(u*3,v*2)));relief=.5+.15*grain+.09*n;shade=.9+.15*grain;}
+ else {relief=.45+.1*wave(u*5,v*7)+.15*n;shade=.9+.17*n;}
+ shade*=.92+.13*wave(u*2,v*3);h[k]=relief;const rgb=base.clone().convertLinearToSRGB();albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.12*(n-.5))));rough.set([q,q,q,255],k*4);}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
+ const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
+ return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:tex(rough)};
+}
 export function createBuildingModel(T,master,compiled,optimized=true){
  const group=new T.Group();group.userData={objectId:compiled.objectId,stats:compiled.stats};
  const mat=new Map(),geo=new Map();
- function resources(p){if(!mat.has(p.material)){const d=master.architectureMaterials[p.material];mat.set(p.material,new T.MeshStandardMaterial({color:d.color,roughness:d.roughness??.9,metalness:d.metalness??0}))}
+ function resources(p){if(!mat.has(p.material)){const d=master.architectureMaterials[p.material];mat.set(p.material,new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:d.metalness??0,...architectureTexture(T,d)}))}
  if(!geo.has(p.shape)){let g;if(p.shape==='box'){g=new T.BoxGeometry(1,1,1);g.translate(0,.5,0)}
  else if(p.shape==='cylinder'){g=new T.CylinderGeometry(.5,.5,1,24);g.translate(0,.5,0)}
  else{const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5)}geo.set(p.shape,g)}return [geo.get(p.shape),mat.get(p.material)]}
@@ -39,4 +52,4 @@ export function createBuildingModel(T,master,compiled,optimized=true){
  else for(const p of compiled.leaves){const [g,m]=resources(p),mesh=new T.Mesh(g,m);mesh.matrix.fromArray(p.matrix);mesh.matrixAutoUpdate=false;mesh.userData.path=p.path;group.add(mesh)}
  return group;
 }
-export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);r.dispose()}})}
+export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
