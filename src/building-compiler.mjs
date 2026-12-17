@@ -62,10 +62,13 @@ function architectureTexture(T,d){
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
  return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:tex(rough)};
 }
+// Share immutable material textures across live building models, with reference counting.
+const architectureCache=new WeakMap();
+function acquireArchitectureMaterial(T,d){let cache=architectureCache.get(T);if(!cache){cache=new Map();architectureCache.set(T,cache)}const key=JSON.stringify(d);let entry=cache.get(key);if(!entry){entry={refs:0,material:new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:d.metalness??0,...architectureTexture(T,d)})};cache.set(key,entry);entry.material.userData.architectureRelease=()=>{if(--entry.refs===0){for(const t of [entry.material.map,entry.material.normalMap,entry.material.roughnessMap])t?.dispose();entry.material.dispose();cache.delete(key)}}}entry.refs++;return entry.material}
 export function createBuildingModel(T,master,compiled,optimized=true){
  const group=new T.Group();group.userData={objectId:compiled.objectId,stats:compiled.stats};
  const mat=new Map(),geo=new Map();
- function resources(p){if(!mat.has(p.material)){const d=master.architectureMaterials[p.material];mat.set(p.material,new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:d.metalness??0,...architectureTexture(T,d)}))}
+ function resources(p){if(!mat.has(p.material)){const d=master.architectureMaterials[p.material];mat.set(p.material,acquireArchitectureMaterial(T,d))}
  if(!geo.has(p.shape)){let g;if(p.shape==='box'){g=new T.BoxGeometry(1,1,1);g.translate(0,.5,0)}
  else if(p.shape==='cylinder'){g=new T.CylinderGeometry(.5,.5,1,24);g.translate(0,.5,0)}
  else{const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5)}geo.set(p.shape,g)}return [geo.get(p.shape),mat.get(p.material)]}
@@ -73,4 +76,4 @@ export function createBuildingModel(T,master,compiled,optimized=true){
  else for(const p of compiled.leaves){const [g,m]=resources(p),mesh=new T.Mesh(g,m);mesh.matrix.fromArray(p.matrix);mesh.matrixAutoUpdate=false;mesh.userData.path=p.path;group.add(mesh)}
  return group;
 }
-export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
+export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
