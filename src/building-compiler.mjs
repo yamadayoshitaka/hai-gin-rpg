@@ -40,7 +40,12 @@ export function compileBuilding(master,id){
  const d=o.dimensions;const [w,h,z]=vec([d.width,d.height,d.depth],'dimensions',true);
  const matrix=mul(m,[w,0,0,0,0,h,0,0,0,0,z,0,0,0,0,1]);
  const corners=[-.5,.5].flatMap(x=>[0,1].flatMap(y=>[-.5,.5].map(z=>point(matrix,[x,y,z]))));
- leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision,volumeM3:buildingPartVolume(o.model.shape,matrix)});
+ const volumeM3=buildingPartVolume(o.model.shape,matrix);
+ const densityKgM3=mat.densityKgM3??null;
+ if(densityKgM3!==null&&(!Number.isFinite(densityKgM3)||densityKgM3<=0))throw Error('Invalid material density '+o.material);
+ const massKg=densityKgM3===null?null:volumeM3*densityKgM3;
+ if(massKg!==null&&!Number.isFinite(massKg))throw Error('Invalid mass '+o.id);
+ leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision,volumeM3,densityKgM3,massKg});
  }else throw Error('Unsupported building component '+o.id)}
  visit(root,identity(),id,[]);
  const bounds={min:[0,1,2].map(i=>Math.min(...leaves.flatMap(p=>p.corners.map(v=>v[i])))),max:[0,1,2].map(i=>Math.max(...leaves.flatMap(p=>p.corners.map(v=>v[i]))))};
