@@ -6,6 +6,11 @@ on:
     paths:
       - '.github/workflows/eryndor-data-audit.yml'
       - 'map-studio.html'
+      - 'building-studio.html'
+      - 'src/map-studio-renderer.mjs'
+      - 'src/map-studio-buildings.mjs'
+      - 'src/building-compiler.mjs'
+      - 'data/map-studio/objects.json'
       - 'src/map-studio-eryndor.mjs'
       - 'data/map-studio/chapter-01-eryndor*'
 jobs:
@@ -21,7 +26,8 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
-          import {regionMap} from './src/map-studio-eryndor.mjs';
+          import {compileBuilding} from './src/building-compiler.mjs';
+          import {regionMap,dungeonMap} from './src/map-studio-eryndor.mjs';
           const html=fs.readFileSync('map-studio.html','utf8');
           const scripts=[...html.matchAll(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/g)];
           assert(scripts.length);
@@ -41,9 +47,31 @@ jobs:
             assert.deepEqual(copy,m);
             report.push({id:l.id,tiles:m.tiles.length,buildings:m.buildings.length,rails:m.guardrails.length});
           }
+          const master=read('objects');
+          for(const o of master.objects.filter(o=>o.model?.type==='building-assembly')){
+            const b=compileBuilding(master,o.id);
+            assert(b.leaves.length);
+            assert(b.mapFeatures.every(f=>f.position.every(Number.isFinite)));
+            report.push({id:o.id,parts:b.leaves.length,mapFeatures:b.mapFeatures.length});
+          }
+          for(const l of t.locations.filter(l=>['cave','dungeon'].includes(l.type))){
+            for(let level=1;level<=(l.type==='cave'?2:3);level++){
+              const m=dungeonMap({destinationId:l.id,type:l.type,name:l.name},level);
+              assert.equal(m.tiles.length,m.width*m.height);
+              assert.equal(m.interior.floor,-level);
+              for(const p of [m.spawn,m.interior.exit,m.interior.stairsUp,m.interior.stairsDown].filter(Boolean))assert(m.interior.walkableTiles.includes(m.tiles[Math.floor(p.z)*m.width+Math.floor(p.x)]));
+              report.push({id:l.id,level,walkable:m.tiles.filter(x=>m.interior.walkableTiles.includes(x)).length});
+            }
+          }
+          const studio=fs.readFileSync('building-studio.html','utf8');
+          fs.writeFileSync('/tmp/building-editor.mjs',[...studio.matchAll(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n'));
           fs.writeFileSync('eryndor-audit.json',JSON.stringify(report,null,2));
           JS
           node --check /tmp/map-editor.mjs
+          node --check /tmp/building-editor.mjs
+          node --check src/map-studio-renderer.mjs
+          node --check src/map-studio-buildings.mjs
+          node --check src/building-compiler.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
