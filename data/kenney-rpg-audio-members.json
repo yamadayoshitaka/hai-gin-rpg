@@ -1,0 +1,319 @@
+{
+  "packageId": "rpg_audio",
+  "sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+  "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+  "license": "CC0-1.0",
+  "licenseVerified": true,
+  "commercialUse": true,
+  "redistributionAllowed": true,
+  "licenseEvidenceUrl": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "members": [
+    {
+      "id": "kenney_rpg_beltHandle1",
+      "member": "Audio/beltHandle1.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_beltHandle2",
+      "member": "Audio/beltHandle2.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_cloth1",
+      "member": "Audio/cloth1.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_cloth2",
+      "member": "Audio/cloth2.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_cloth3",
+      "member": "Audio/cloth3.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_cloth4",
+      "member": "Audio/cloth4.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_clothBelt",
+      "member": "Audio/clothBelt.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_clothBelt2",
+      "member": "Audio/clothBelt2.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_dropLeather",
+      "member": "Audio/dropLeather.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_handleSmallLeather",
+      "member": "Audio/handleSmallLeather.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_handleSmallLeather2",
+      "member": "Audio/handleSmallLeather2.ogg",
+      "category": "effect",
+      "group": "equipment"
+    },
+    {
+      "id": "kenney_rpg_bookClose",
+      "member": "Audio/bookClose.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookFlip1",
+      "member": "Audio/bookFlip1.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookFlip2",
+      "member": "Audio/bookFlip2.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookFlip3",
+      "member": "Audio/bookFlip3.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookOpen",
+      "member": "Audio/bookOpen.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookPlace1",
+      "member": "Audio/bookPlace1.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookPlace2",
+      "member": "Audio/bookPlace2.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_bookPlace3",
+      "member": "Audio/bookPlace3.ogg",
+      "category": "effect",
+      "group": "book"
+    },
+    {
+      "id": "kenney_rpg_chop",
+      "member": "Audio/chop.ogg",
+      "category": "effect",
+      "group": "wood"
+    },
+    {
+      "id": "kenney_rpg_creak1",
+      "member": "Audio/creak1.ogg",
+      "category": "effect",
+      "group": "wood"
+    },
+    {
+      "id": "kenney_rpg_creak2",
+      "member": "Audio/creak2.ogg",
+      "category": "effect",
+      "group": "wood"
+    },
+    {
+      "id": "kenney_rpg_creak3",
+      "member": "Audio/creak3.ogg",
+      "category": "effect",
+      "group": "wood"
+    },
+    {
+      "id": "kenney_rpg_doorClose_1",
+      "member": "Audio/doorClose_1.ogg",
+      "category": "effect",
+      "group": "door"
+    },
+    {
+      "id": "kenney_rpg_doorClose_2",
+      "member": "Audio/doorClose_2.ogg",
+      "category": "effect",
+      "group": "door"
+    },
+    {
+      "id": "kenney_rpg_doorClose_3",
+      "member": "Audio/doorClose_3.ogg",
+      "category": "effect",
+      "group": "door"
+    },
+    {
+      "id": "kenney_rpg_doorClose_4",
+      "member": "Audio/doorClose_4.ogg",
+      "category": "effect",
+      "group": "door"
+    },
+    {
+      "id": "kenney_rpg_doorOpen_1",
+      "member": "Audio/doorOpen_1.ogg",
+      "category": "effect",
+      "group": "door"
+    },
+    {
+      "id": "kenney_rpg_doorOpen_2",
+      "member": "Audio/doorOpen_2.ogg",
+      "category": "effect",
+      "group": "door"
+    },
+    {
+      "id": "kenney_rpg_drawKnife1",
+      "member": "Audio/drawKnife1.ogg",
+      "category": "effect",
+      "group": "weapon"
+    },
+    {
+      "id": "kenney_rpg_drawKnife2",
+      "member": "Audio/drawKnife2.ogg",
+      "category": "effect",
+      "group": "weapon"
+    },
+    {
+      "id": "kenney_rpg_drawKnife3",
+      "member": "Audio/drawKnife3.ogg",
+      "category": "effect",
+      "group": "weapon"
+    },
+    {
+      "id": "kenney_rpg_knifeSlice",
+      "member": "Audio/knifeSlice.ogg",
+      "category": "effect",
+      "group": "weapon"
+    },
+    {
+      "id": "kenney_rpg_knifeSlice2",
+      "member": "Audio/knifeSlice2.ogg",
+      "category": "effect",
+      "group": "weapon"
+    },
+    {
+      "id": "kenney_rpg_footstep00",
+      "member": "Audio/footstep00.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep01",
+      "member": "Audio/footstep01.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep02",
+      "member": "Audio/footstep02.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep03",
+      "member": "Audio/footstep03.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep04",
+      "member": "Audio/footstep04.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep05",
+      "member": "Audio/footstep05.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep06",
+      "member": "Audio/footstep06.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep07",
+      "member": "Audio/footstep07.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep08",
+      "member": "Audio/footstep08.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_footstep09",
+      "member": "Audio/footstep09.ogg",
+      "category": "effect",
+      "group": "footstep"
+    },
+    {
+      "id": "kenney_rpg_handleCoins",
+      "member": "Audio/handleCoins.ogg",
+      "category": "effect",
+      "group": "coins"
+    },
+    {
+      "id": "kenney_rpg_handleCoins2",
+      "member": "Audio/handleCoins2.ogg",
+      "category": "effect",
+      "group": "coins"
+    },
+    {
+      "id": "kenney_rpg_metalClick",
+      "member": "Audio/metalClick.ogg",
+      "category": "effect",
+      "group": "metal"
+    },
+    {
+      "id": "kenney_rpg_metalLatch",
+      "member": "Audio/metalLatch.ogg",
+      "category": "effect",
+      "group": "metal"
+    },
+    {
+      "id": "kenney_rpg_metalPot1",
+      "member": "Audio/metalPot1.ogg",
+      "category": "effect",
+      "group": "metal"
+    },
+    {
+      "id": "kenney_rpg_metalPot2",
+      "member": "Audio/metalPot2.ogg",
+      "category": "effect",
+      "group": "metal"
+    },
+    {
+      "id": "kenney_rpg_metalPot3",
+      "member": "Audio/metalPot3.ogg",
+      "category": "effect",
+      "group": "metal"
+    }
+  ]
+}
