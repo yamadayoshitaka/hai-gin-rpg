@@ -1169,6 +1169,28 @@
               0
             ]
           }
+        ],
+        "mapFeatures": [
+          {
+            "id": "entry-a",
+            "type": "entrance",
+            "name": "橋入口",
+            "position": [
+              -10,
+              3.6,
+              0
+            ]
+          },
+          {
+            "id": "entry-b",
+            "type": "exit",
+            "name": "橋出口",
+            "position": [
+              10,
+              3.6,
+              0
+            ]
+          }
         ]
       }
     },
@@ -1792,6 +1814,46 @@
               3
             ]
           }
+        ],
+        "mapFeatures": [
+          {
+            "id": "floor-1",
+            "type": "floor",
+            "name": "1F",
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "floor": 1
+          },
+          {
+            "id": "main-room",
+            "type": "room",
+            "name": "居室",
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "size": [
+              7.4,
+              1,
+              5.4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "doorway",
+            "type": "entrance",
+            "name": "入口",
+            "position": [
+              0,
+              0.25,
+              2.85
+            ],
+            "floor": 1
+          }
         ]
       }
     },
@@ -2390,6 +2452,46 @@
               0.3,
               8
             ]
+          }
+        ],
+        "mapFeatures": [
+          {
+            "id": "floor-1",
+            "type": "floor",
+            "name": "1F",
+            "position": [
+              0,
+              0.3,
+              0
+            ],
+            "floor": 1
+          },
+          {
+            "id": "courtyard",
+            "type": "room",
+            "name": "中庭",
+            "position": [
+              0,
+              0.3,
+              3.5
+            ],
+            "size": [
+              16,
+              1,
+              5
+            ],
+            "floor": 1
+          },
+          {
+            "id": "gate",
+            "type": "entrance",
+            "name": "城門",
+            "position": [
+              0,
+              0.3,
+              7.5
+            ],
+            "floor": 1
           }
         ]
       }
