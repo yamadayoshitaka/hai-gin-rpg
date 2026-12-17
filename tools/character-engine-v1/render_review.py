@@ -5,7 +5,7 @@ from mathutils import Vector
 out=Path(sys.argv[sys.argv.index('--')+1]);d=json.loads((out/'geometry.json').read_text())
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 bpy.ops.import_scene.gltf(filepath=str(out/'character_LOD0.glb'))
-scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=8
+scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=8;scene.cycles.use_denoising=False
 scene.render.resolution_x=256;scene.render.resolution_y=256;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.world.color=(.4,.4,.4)
 scene.render.film_transparent=False

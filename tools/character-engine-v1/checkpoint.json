@@ -1,0 +1,269 @@
+{
+  "checkpoint": "DEV character-engine-v1 / stage 1 partial",
+  "source_commit": "15799fccb2736343cad1f903e0658a02c9740f09",
+  "date_jst": "2026-12-18",
+  "source": "Reina 11354.webp, V8 original crop definitions (not automatic sheet layout)",
+  "test_suite": {
+    "passed": 8,
+    "failed": 0,
+    "scope": "unit + two synthetic shapes + synthetic part, not independent human holdouts"
+  },
+  "reference": {
+    "static_source_iou": {
+      "front": 0.9296289526594772,
+      "right": 0.8791848617176128,
+      "back": 0.9499906699011009,
+      "left": 0.8747836122331217
+    },
+    "pre_export_iou": {
+      "front": 0.9296289526594772,
+      "right": 0.8791848617176128,
+      "back": 0.9499906699011009,
+      "left": 0.8747836122331217
+    },
+    "lod_iou": {
+      "LOD0": {
+        "front": 0.9296289526594772,
+        "right": 0.8791848617176128,
+        "back": 0.9499906699011009,
+        "left": 0.8747836122331217
+      },
+      "LOD1": {
+        "front": 0.9296289526594772,
+        "right": 0.8791848617176128,
+        "back": 0.9499906699011009,
+        "left": 0.8747836122331217
+      },
+      "LOD2": {
+        "front": 0.9296289526594772,
+        "right": 0.8791848617176128,
+        "back": 0.9499906699011009,
+        "left": 0.8747836122331217
+      },
+      "LOD3": {
+        "front": 0.929446170718333,
+        "right": 0.8795110593713621,
+        "back": 0.9501679731243001,
+        "left": 0.8745674740484429
+      }
+    },
+    "mesh": [
+      {
+        "lod": 0,
+        "vertices": 97980,
+        "triangles": 195964,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "roundtrip_triangles": 195964,
+        "bytes": 5880060,
+        "sha256": "fa8763dd8c79adcd8af5d16b941fd1193d51c1f43eb5b52df2e4eb686f258166"
+      },
+      {
+        "lod": 1,
+        "vertices": 53888,
+        "triangles": 107780,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "roundtrip_triangles": 107780,
+        "bytes": 2587852,
+        "sha256": "0b144ef408cb2416413c1dde7ab0e22a0ed9e21e0a8095bc02a0fef365f743a0"
+      },
+      {
+        "lod": 2,
+        "vertices": 24493,
+        "triangles": 48990,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "roundtrip_triangles": 48990,
+        "bytes": 1176892,
+        "sha256": "56ecde77d27820dbd95ec4363786843c0dd3c626e806700d8937f8a9e363b82f"
+      },
+      {
+        "lod": 3,
+        "vertices": 9796,
+        "triangles": 19596,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "roundtrip_triangles": 19596,
+        "bytes": 471428,
+        "sha256": "b109b1d288375c49a1282d000b07a408825c8b8d5c40ae83dd6b23e41f73cdc9"
+      }
+    ],
+    "unobserved_views": "six estimated only; no reference score",
+    "gates": {
+      "silhouette_95": false,
+      "native_segmentation_verified": false,
+      "semantic_parts_verified": false,
+      "landmarks_verified": false,
+      "rig_and_dynamic_verified": false,
+      "material_and_license_verified": false,
+      "mobile_verified": false,
+      "independent_character_validated": false,
+      "mesh_closed": true
+    },
+    "auto_register": false,
+    "elapsed_s": 53.028,
+    "peak_python_rss_kib": 309568,
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "regression": {
+    "topology": {
+      "surface_nets_invalid_edges": 2,
+      "fallback": true,
+      "tetra_invalid_edges": 0
+    },
+    "objective": "lexicographic min and mean projected mesh IoU",
+    "history": [
+      {
+        "offset_grid": 0,
+        "sigma_grid": 0,
+        "iou": {
+          "front": 0.9266416174628735,
+          "right": 0.8795692830830264,
+          "back": 0.9402441246128621,
+          "left": 0.863802302723954
+        },
+        "accepted": true
+      },
+      {
+        "offset_grid": 0.4,
+        "sigma_grid": 0.65,
+        "iou": {
+          "front": 0.9260501235439463,
+          "right": 0.8810523369717325,
+          "back": 0.9287627209426889,
+          "left": 0.8607211670795486
+        },
+        "accepted": false
+      },
+      {
+        "offset_grid": 0.8,
+        "sigma_grid": 0.65,
+        "iou": {
+          "front": 0.9170570883220545,
+          "right": 0.8819157720891825,
+          "back": 0.9169295478443743,
+          "left": 0.8585313174946004
+        },
+        "accepted": false
+      },
+      {
+        "offset_grid": -0.25,
+        "sigma_grid": 0.65,
+        "iou": {
+          "front": 0.9305758017492711,
+          "right": 0.8815331010452961,
+          "back": 0.9479940564635958,
+          "left": 0.8714859437751004
+        },
+        "accepted": true
+      },
+      {
+        "offset_grid": 1.2,
+        "sigma_grid": 0.8,
+        "iou": {
+          "front": 0.9062233589087809,
+          "right": 0.8790344453485218,
+          "back": 0.9038693035253654,
+          "left": 0.8554313099041534
+        },
+        "accepted": false
+      },
+      {
+        "offset_grid": 0.1,
+        "sigma_grid": 1,
+        "iou": {
+          "front": 0.9253651585322408,
+          "right": 0.8805209513023783,
+          "back": 0.9364820846905537,
+          "left": 0.861358574610245
+        },
+        "accepted": false
+      }
+    ],
+    "best": {
+      "offset_grid": -0.25,
+      "sigma_grid": 0.65
+    }
+  },
+  "reproducibility": {
+    "independent_cpu_runs": 2,
+    "same_fingerprint": true,
+    "same_geometry_sha256": true,
+    "same_each_glb_sha256": {
+      "LOD0": true,
+      "LOD1": true,
+      "LOD2": true,
+      "LOD3": true
+    },
+    "repeat_elapsed_s": 51.987,
+    "resume_cache_verified": true,
+    "caveat": "Two local deterministic CLI executions, not a verified comparison of two ChatGPT model modes or GitHub runner environments."
+  },
+  "rendered_views": [
+    "back",
+    "bottom",
+    "diagonal_bl",
+    "diagonal_br",
+    "diagonal_fl",
+    "diagonal_fr",
+    "front",
+    "left",
+    "right",
+    "top"
+  ],
+  "legacy_adapter": {
+    "mesh_parts": 87,
+    "source_parts": 91,
+    "unsupported": [
+      {
+        "id": "shoulder_left",
+        "geometry": "shell",
+        "error": "shell"
+      },
+      {
+        "id": "shoulder_right",
+        "geometry": "shell",
+        "error": "shell"
+      },
+      {
+        "id": "hair_clasp",
+        "geometry": "radial_star",
+        "error": "radial_star"
+      },
+      {
+        "id": "ribbon",
+        "geometry": "cloth_strip",
+        "error": "cloth_strip"
+      },
+      {
+        "id": "cape",
+        "geometry": "draped_shell",
+        "error": "draped_shell"
+      },
+      {
+        "id": "coat_panels",
+        "geometry": "draped_shell",
+        "error": "draped_shell"
+      },
+      {
+        "id": "belt",
+        "geometry": "elliptic_band",
+        "error": "elliptic_band"
+      },
+      {
+        "id": "embroidery",
+        "geometry": "surface_decal",
+        "error": "surface_decal"
+      }
+    ],
+    "auto_register": false
+  },
+  "release": "blocked; no automatic master registration, no Stage/Prod",
+  "next": "native segmentation validation and model-assisted anatomy/part recognition, then V8 fitting per part to observed landmarks and image correspondence; no character hardcoding or quality claims before independent validation"
+}
