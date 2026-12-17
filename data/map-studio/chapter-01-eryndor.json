@@ -1,0 +1,630 @@
+{
+  "version": 1,
+  "chapter": 1,
+  "continentId": "eryndor",
+  "name": "エリンドル大陸",
+  "status": "definition-only",
+  "source": {
+    "atlas": "design/silver-reign/world-tile-layout.json",
+    "locations": "design/silver-reign/eryndor-locations.json",
+    "revision": "90b948faf9e7caf0fb457a1d2611e852d6208336"
+  },
+  "extent": {
+    "id": "eryndor",
+    "centerKm": [
+      0,
+      0
+    ],
+    "radiusKm": [
+      1.375,
+      1.1
+    ],
+    "widthMeters": 2750,
+    "depthMeters": 2200,
+    "shape": "preserve-source-outline"
+  },
+  "tileSizeMeters": 5,
+  "chunkSizeMeters": 80,
+  "terrain": {
+    "heightStorage": "shared-vertex-heightfield",
+    "slopeDegrees": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      30,
+      35,
+      45,
+      60,
+      90
+    ],
+    "maxWalkSlopeDegrees": 35,
+    "verticalCliffs": "separate cliff mesh",
+    "types": [
+      {
+        "id": "plain",
+        "slope": [
+          0,
+          5
+        ],
+        "tile": "grass"
+      },
+      {
+        "id": "hill",
+        "slope": [
+          5,
+          20
+        ],
+        "tile": "grass"
+      },
+      {
+        "id": "mountain",
+        "slope": [
+          20,
+          60
+        ],
+        "tile": "stone"
+      },
+      {
+        "id": "cliff",
+        "slope": [
+          60,
+          90
+        ],
+        "tile": "stone"
+      },
+      {
+        "id": "valley",
+        "tile": "grass"
+      },
+      {
+        "id": "river",
+        "tile": "water"
+      },
+      {
+        "id": "lake",
+        "tile": "water"
+      },
+      {
+        "id": "coast",
+        "tile": "sand"
+      },
+      {
+        "id": "sea",
+        "tile": "water"
+      },
+      {
+        "id": "road",
+        "tile": "road"
+      },
+      {
+        "id": "trail",
+        "tile": "dirt"
+      }
+    ],
+    "water": {
+      "surfaceSeparate": true,
+      "depthSeparate": true
+    },
+    "lod": {
+      "near": "heightfield",
+      "middle": "simplified mesh",
+      "far": "terrain image or coarse mesh",
+      "streaming": "visible chunks only"
+    }
+  },
+  "nations": [
+    {
+      "id": "celestia",
+      "name": "セレスティア連邦"
+    },
+    {
+      "id": "norvein",
+      "name": "ノルヴェイン王国"
+    },
+    {
+      "id": "valgras",
+      "name": "ヴァルグラス帝国"
+    },
+    {
+      "id": "leandor",
+      "name": "レアンドル公国"
+    },
+    {
+      "id": "iris",
+      "name": "イリス教国"
+    },
+    {
+      "id": "almarest",
+      "name": "アルマレスト王国"
+    },
+    {
+      "id": "estria",
+      "name": "エストリア同盟"
+    }
+  ],
+  "locationReservations": [
+    {
+      "id": "celestia-capital",
+      "nationId": "celestia",
+      "type": "capital",
+      "name": "王都セレスティア",
+      "position": [
+        0,
+        -55
+      ],
+      "placed": false
+    },
+    {
+      "id": "celestia-town",
+      "nationId": "celestia",
+      "type": "town",
+      "name": "白銀の宿場町",
+      "position": [
+        170,
+        -55
+      ],
+      "placed": false
+    },
+    {
+      "id": "celestia-cave",
+      "nationId": "celestia",
+      "type": "cave",
+      "name": "星見の洞窟",
+      "position": [
+        0,
+        95
+      ],
+      "placed": false
+    },
+    {
+      "id": "celestia-dungeon",
+      "nationId": "celestia",
+      "type": "dungeon",
+      "name": "旧王国地下遺構",
+      "position": [
+        -170,
+        -55
+      ],
+      "placed": false
+    },
+    {
+      "id": "celestia-tower",
+      "nationId": "celestia",
+      "type": "tower",
+      "name": "黎明の塔",
+      "position": [
+        0,
+        -205
+      ],
+      "placed": false
+    },
+    {
+      "id": "norvein-capital",
+      "nationId": "norvein",
+      "type": "capital",
+      "name": "王都ノルヴェイン",
+      "position": [
+        -420,
+        -710
+      ],
+      "placed": false
+    },
+    {
+      "id": "norvein-town",
+      "nationId": "norvein",
+      "type": "town",
+      "name": "霜麦の村",
+      "position": [
+        -318,
+        -590
+      ],
+      "placed": false
+    },
+    {
+      "id": "norvein-cave",
+      "nationId": "norvein",
+      "type": "cave",
+      "name": "凍風洞窟",
+      "position": [
+        -556,
+        -620
+      ],
+      "placed": false
+    },
+    {
+      "id": "norvein-dungeon",
+      "nationId": "norvein",
+      "type": "dungeon",
+      "name": "北境砦地下牢",
+      "position": [
+        -522,
+        -830
+      ],
+      "placed": false
+    },
+    {
+      "id": "norvein-tower",
+      "nationId": "norvein",
+      "type": "tower",
+      "name": "白狼の監視塔",
+      "position": [
+        -284,
+        -800
+      ],
+      "placed": false
+    },
+    {
+      "id": "valgras-capital",
+      "nationId": "valgras",
+      "type": "capital",
+      "name": "帝都ヴァルグラス",
+      "position": [
+        690,
+        -440
+      ],
+      "placed": false
+    },
+    {
+      "id": "valgras-town",
+      "nationId": "valgras",
+      "type": "town",
+      "name": "黒鉄の鉱山町",
+      "position": [
+        642,
+        -296
+      ],
+      "placed": false
+    },
+    {
+      "id": "valgras-cave",
+      "nationId": "valgras",
+      "type": "cave",
+      "name": "赤鉄坑道",
+      "position": [
+        527,
+        -483
+      ],
+      "placed": false
+    },
+    {
+      "id": "valgras-dungeon",
+      "nationId": "valgras",
+      "type": "dungeon",
+      "name": "帝国旧兵器庫",
+      "position": [
+        738,
+        -584
+      ],
+      "placed": false
+    },
+    {
+      "id": "valgras-tower",
+      "nationId": "valgras",
+      "type": "tower",
+      "name": "黒鷲の塔",
+      "position": [
+        853,
+        -398
+      ],
+      "placed": false
+    },
+    {
+      "id": "leandor-capital",
+      "nationId": "leandor",
+      "type": "capital",
+      "name": "公都レアンドル",
+      "position": [
+        -920,
+        -180
+      ],
+      "placed": false
+    },
+    {
+      "id": "leandor-town",
+      "nationId": "leandor",
+      "type": "town",
+      "name": "風車の町",
+      "position": [
+        -1080,
+        -128
+      ],
+      "placed": false
+    },
+    {
+      "id": "leandor-cave",
+      "nationId": "leandor",
+      "type": "cave",
+      "name": "風鳴りの洞窟",
+      "position": [
+        -979,
+        -321
+      ],
+      "placed": false
+    },
+    {
+      "id": "leandor-dungeon",
+      "nationId": "leandor",
+      "type": "dungeon",
+      "name": "自由騎士の廃砦",
+      "position": [
+        -760,
+        -232
+      ],
+      "placed": false
+    },
+    {
+      "id": "leandor-tower",
+      "nationId": "leandor",
+      "type": "tower",
+      "name": "西境の灯塔",
+      "position": [
+        -861,
+        -39
+      ],
+      "placed": false
+    },
+    {
+      "id": "iris-capital",
+      "nationId": "iris",
+      "type": "capital",
+      "name": "聖都イリス",
+      "position": [
+        90,
+        -530
+      ],
+      "placed": false
+    },
+    {
+      "id": "iris-town",
+      "nationId": "iris",
+      "type": "town",
+      "name": "巡礼宿場",
+      "position": [
+        -52,
+        -612
+      ],
+      "placed": false
+    },
+    {
+      "id": "iris-cave",
+      "nationId": "iris",
+      "type": "cave",
+      "name": "聖泉洞窟",
+      "position": [
+        183,
+        -656
+      ],
+      "placed": false
+    },
+    {
+      "id": "iris-dungeon",
+      "nationId": "iris",
+      "type": "dungeon",
+      "name": "封印の地下聖堂",
+      "position": [
+        232,
+        -448
+      ],
+      "placed": false
+    },
+    {
+      "id": "iris-tower",
+      "nationId": "iris",
+      "type": "tower",
+      "name": "月祈りの塔",
+      "position": [
+        -3,
+        -404
+      ],
+      "placed": false
+    },
+    {
+      "id": "almarest-capital",
+      "nationId": "almarest",
+      "type": "capital",
+      "name": "商都アルマレスト",
+      "position": [
+        -460,
+        520
+      ],
+      "placed": false
+    },
+    {
+      "id": "almarest-town",
+      "nationId": "almarest",
+      "type": "town",
+      "name": "黄金市の町",
+      "position": [
+        -471,
+        370
+      ],
+      "placed": false
+    },
+    {
+      "id": "almarest-cave",
+      "nationId": "almarest",
+      "type": "cave",
+      "name": "琥珀の洞窟",
+      "position": [
+        -290,
+        511
+      ],
+      "placed": false
+    },
+    {
+      "id": "almarest-dungeon",
+      "nationId": "almarest",
+      "type": "dungeon",
+      "name": "没落貴族の地下宮殿",
+      "position": [
+        -449,
+        670
+      ],
+      "placed": false
+    },
+    {
+      "id": "almarest-tower",
+      "nationId": "almarest",
+      "type": "tower",
+      "name": "黄金の塔",
+      "position": [
+        -630,
+        530
+      ],
+      "placed": false
+    },
+    {
+      "id": "estria-capital",
+      "nationId": "estria",
+      "type": "capital",
+      "name": "港都エストリア",
+      "position": [
+        760,
+        540
+      ],
+      "placed": false
+    },
+    {
+      "id": "estria-town",
+      "nationId": "estria",
+      "type": "town",
+      "name": "潮風の町",
+      "position": [
+        890,
+        443
+      ],
+      "placed": false
+    },
+    {
+      "id": "estria-cave",
+      "nationId": "estria",
+      "type": "cave",
+      "name": "海蝕洞窟",
+      "position": [
+        870,
+        654
+      ],
+      "placed": false
+    },
+    {
+      "id": "estria-dungeon",
+      "nationId": "estria",
+      "type": "dungeon",
+      "name": "密輸団の地下水路",
+      "position": [
+        631,
+        637
+      ],
+      "placed": false
+    },
+    {
+      "id": "estria-tower",
+      "nationId": "estria",
+      "type": "tower",
+      "name": "海峡の灯塔",
+      "position": [
+        650,
+        426
+      ],
+      "placed": false
+    }
+  ],
+  "roadReservations": [
+    {
+      "from": "celestia-capital",
+      "to": "celestia-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "norvein-capital",
+      "to": "norvein-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "norvein-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "valgras-capital",
+      "to": "valgras-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "valgras-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "leandor-capital",
+      "to": "leandor-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "leandor-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "iris-capital",
+      "to": "iris-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "iris-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "almarest-capital",
+      "to": "almarest-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "almarest-capital",
+      "type": "highway",
+      "status": "planned"
+    },
+    {
+      "from": "estria-capital",
+      "to": "estria-town",
+      "type": "road",
+      "status": "planned"
+    },
+    {
+      "from": "celestia-capital",
+      "to": "estria-capital",
+      "type": "highway",
+      "status": "planned"
+    }
+  ],
+  "objects": [],
+  "vegetation": [],
+  "placementPolicy": {
+    "buildings": false,
+    "trees": false,
+    "signposts": false,
+    "keepExistingCoordinates": true
+  },
+  "signpostMasterIds": [
+    "signpost-wood",
+    "signpost-junction",
+    "signpost-stone",
+    "milestone-stone",
+    "border-marker",
+    "warning-sign"
+  ]
+}

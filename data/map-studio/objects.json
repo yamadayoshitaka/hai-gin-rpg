@@ -205,6 +205,246 @@
       "lod": {
         "status": "pending"
       }
+    },
+    {
+      "id": "signpost-wood",
+      "name": "木製道しるべ",
+      "categoryId": "signpost",
+      "dimensions": {
+        "width": 1.2,
+        "height": 2.1,
+        "depth": 0.3
+      },
+      "material": "wood",
+      "placement": {
+        "type": "roadside",
+        "snap": 0.5,
+        "rotationStep": 15,
+        "alignToTerrain": true
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "footprint": "post-only"
+      },
+      "destructible": true,
+      "flammable": true,
+      "model": {
+        "type": "signpost",
+        "status": "procedural-preview",
+        "boards": 1
+      },
+      "lod": {
+        "near": "full",
+        "middle": "simplified",
+        "far": "hidden"
+      },
+      "sign": {
+        "destinationIds": [],
+        "labels": [],
+        "distanceMeters": null,
+        "directionDegrees": null
+      }
+    },
+    {
+      "id": "signpost-junction",
+      "name": "分岐道しるべ",
+      "categoryId": "signpost",
+      "dimensions": {
+        "width": 1.5,
+        "height": 2.4,
+        "depth": 0.4
+      },
+      "material": "wood",
+      "placement": {
+        "type": "roadside",
+        "snap": 0.5,
+        "rotationStep": 15,
+        "alignToTerrain": true
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "footprint": "post-only"
+      },
+      "destructible": true,
+      "flammable": true,
+      "model": {
+        "type": "signpost",
+        "status": "procedural-preview",
+        "boards": 3
+      },
+      "lod": {
+        "near": "full",
+        "middle": "simplified",
+        "far": "hidden"
+      },
+      "sign": {
+        "destinationIds": [],
+        "labels": [],
+        "distanceMeters": null,
+        "directionDegrees": null
+      }
+    },
+    {
+      "id": "signpost-stone",
+      "name": "石製道しるべ",
+      "categoryId": "signpost",
+      "dimensions": {
+        "width": 0.65,
+        "height": 1.3,
+        "depth": 0.4
+      },
+      "material": "stone",
+      "placement": {
+        "type": "roadside",
+        "snap": 0.5,
+        "rotationStep": 15,
+        "alignToTerrain": true
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "footprint": "post-only"
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "milestone",
+        "status": "procedural-preview",
+        "boards": 1
+      },
+      "lod": {
+        "near": "full",
+        "middle": "simplified",
+        "far": "hidden"
+      },
+      "sign": {
+        "destinationIds": [],
+        "labels": [],
+        "distanceMeters": null,
+        "directionDegrees": null
+      }
+    },
+    {
+      "id": "milestone-stone",
+      "name": "距離標石",
+      "categoryId": "signpost",
+      "dimensions": {
+        "width": 0.45,
+        "height": 0.85,
+        "depth": 0.4
+      },
+      "material": "stone",
+      "placement": {
+        "type": "roadside",
+        "snap": 0.5,
+        "rotationStep": 15,
+        "alignToTerrain": true
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "footprint": "post-only"
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "milestone",
+        "status": "procedural-preview",
+        "boards": 1
+      },
+      "lod": {
+        "near": "full",
+        "middle": "simplified",
+        "far": "hidden"
+      },
+      "sign": {
+        "destinationIds": [],
+        "labels": [],
+        "distanceMeters": null,
+        "directionDegrees": null
+      }
+    },
+    {
+      "id": "border-marker",
+      "name": "国境標石",
+      "categoryId": "signpost",
+      "dimensions": {
+        "width": 0.65,
+        "height": 1.5,
+        "depth": 0.5
+      },
+      "material": "stone",
+      "placement": {
+        "type": "roadside",
+        "snap": 0.5,
+        "rotationStep": 15,
+        "alignToTerrain": true
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "footprint": "post-only"
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "milestone",
+        "status": "procedural-preview",
+        "boards": 1
+      },
+      "lod": {
+        "near": "full",
+        "middle": "simplified",
+        "far": "hidden"
+      },
+      "sign": {
+        "destinationIds": [],
+        "labels": [],
+        "distanceMeters": null,
+        "directionDegrees": null
+      }
+    },
+    {
+      "id": "warning-sign",
+      "name": "危険・通行止め標識",
+      "categoryId": "signpost",
+      "dimensions": {
+        "width": 1,
+        "height": 1.6,
+        "depth": 0.3
+      },
+      "material": "wood",
+      "placement": {
+        "type": "roadside",
+        "snap": 0.5,
+        "rotationStep": 15,
+        "alignToTerrain": true
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "footprint": "post-only"
+      },
+      "destructible": true,
+      "flammable": true,
+      "model": {
+        "type": "signpost",
+        "status": "procedural-preview",
+        "boards": 1
+      },
+      "lod": {
+        "near": "full",
+        "middle": "simplified",
+        "far": "hidden"
+      },
+      "sign": {
+        "destinationIds": [],
+        "labels": [],
+        "distanceMeters": null,
+        "directionDegrees": null
+      }
     }
   ]
 }
