@@ -15,10 +15,10 @@ export function heightAt(map,x,z){const h=map.heights;if(!h)return 0;const i=Mat
 const frameYield=()=>new Promise(r=>setTimeout(r,0));
 function canvasOf(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function toBlob(c,type,quality){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('画像生成失敗')),type,quality))}
-export async function compileMap(map,defs,person,tileSize,progress=()=>{},objectMaster=null){
+export async function compileMap(map,defs,person,tileSize,progress=()=>{},objectMaster=null,previous=null){
   if(map.tiles.length!==map.width*map.height||map.tiles.some(id=>!defs.has(id)))throw Error('マップデータが不正です');
   const start=performance.now(),sources=new Map(),chunks=[],collision=map.tiles.map(id=>defs.get(id).walkable?1:0);
-  for(const id of new Set(map.tiles)){
+  async function prepareSource(id){if(sources.has(id))return;
     progress('素材画像を準備: '+id);await frameYield();
     const c=canvasOf(512,512),n=canvasOf(512,512),cg=c.getContext('2d'),ng=n.getContext('2d');
     if(['grass','dirt','road','water','stone','sand'].includes(defs.get(id).baseTileId||id)){
@@ -26,18 +26,18 @@ export async function compileMap(map,defs,person,tileSize,progress=()=>{},object
     }else{cg.fillStyle=defs.get(id).color;cg.fillRect(0,0,512,512);ng.fillStyle='rgb(128,128,255)';ng.fillRect(0,0,512,512)}
     sources.set(id,{c,n});
   }
-  const total=Math.ceil(map.width/CHUNK)*Math.ceil(map.height/CHUNK);
+  const total=Math.ceil(map.width/CHUNK)*Math.ceil(map.height/CHUNK),prior=new Map((previous?.width===map.width&&previous?.height===map.height&&previous?.tileSize===tileSize?previous.chunks:[]).map(c=>[c.x+','+c.y,c]));let reusedChunks=0;
   for(let y=0;y<map.height;y+=CHUNK)for(let x=0;x<map.width;x+=CHUNK){
     progress('地面・道路を統合 '+(chunks.length+1)+' / '+total);await frameYield();
-    const w=Math.min(CHUNK,map.width-x),h=Math.min(CHUNK,map.height-y),c=canvasOf(w*PIXELS,h*PIXELS),n=canvasOf(c.width,c.height),cg=c.getContext('2d'),ng=n.getContext('2d');
+    const w=Math.min(CHUNK,map.width-x),h=Math.min(CHUNK,map.height-y),ids=[],heightValues=[];for(let j=Math.max(0,y-1);j<Math.min(map.height,y+h+1);j++)for(let i=Math.max(0,x-1);i<Math.min(map.width,x+w+1);i++)ids.push(map.tiles[j*map.width+i]);for(let j=y;j<=y+h;j++)for(let i=x;i<=x+w;i++)heightValues.push(map.heights?.[j*(map.width+1)+i]??0);const unique=[...new Set(ids)],chunkKey=JSON.stringify([1,x,y,w,h,ids,heightValues,unique.map(id=>defs.get(id))]),old=prior.get(x+','+y);if(old?.chunkKey===chunkKey){chunks.push(old);reusedChunks++;continue}for(const id of unique)await prepareSource(id);const c=canvasOf(w*PIXELS,h*PIXELS),n=canvasOf(c.width,c.height),cg=c.getContext('2d'),ng=n.getContext('2d');
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const tx=x+i,tz=y+j,id=map.tiles[tz*map.width+tx],t=sources.get(id);cg.drawImage(t.c,i*PIXELS,j*PIXELS,PIXELS,PIXELS);ng.drawImage(t.n,i*PIXELS,j*PIXELS,PIXELS,PIXELS);
       // Bake soft land-material transitions; water boundaries stay exact for shoreline masks.
       for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1]]){const ax=tx+dx,az=tz+dz;if(ax<0||az<0||ax>=map.width||az>=map.height)continue;const other=map.tiles[az*map.width+ax];if(other===id||((environmentFlags(defs.get(id))|environmentFlags(defs.get(other)))&4))continue;const neighbor=sources.get(other),p=PIXELS,band=16,ox=i*p,oy=j*p;const bx=dx<0?0:dx>0?p-band:0,by=dz<0?0:dz>0?p-band:0,bw=dx?band:p,bh=dz?band:p;
       for(let k=0;k<band;k++){const q=1-k/band,alpha=.5*q*q,xx=dx<0?bx+k:dx>0?bx+band-1-k:bx,yy=dz<0?by+k:dz>0?by+band-1-k:by,sw=dx?1:bw,sh=dz?1:bh;for(const [ctx,img] of [[cg,neighbor.c],[ng,neighbor.n]]){ctx.globalAlpha=alpha;ctx.drawImage(img,xx*4,yy*4,sw*4,sh*4,ox+xx,oy+yy,sw,sh);ctx.globalAlpha=1}}}
     }
-    const [color,normal]=await Promise.all([toBlob(c,'image/webp',.92),toBlob(n,'image/png')]);const heights=Array.from({length:(w+1)*(h+1)},(_,i)=>map.heights?.[(y+Math.floor(i/(w+1)))*(map.width+1)+x+i%(w+1)]??0);const environmentMask=Array.from({length:w*h},(_,i)=>environmentFlags(defs.get(map.tiles[(y+Math.floor(i/w))*map.width+x+i%w])).toString(16)).join('');const waterEdges=Array.from({length:w*h},(_,k)=>{if(!(parseInt(environmentMask[k],16)&4))return '0';const i=x+k%w,j=y+Math.floor(k/w);let bits=0;for(const [dx,dz,bit] of [[-1,0,1],[1,0,2],[0,-1,4],[0,1,8]]){const a=i+dx,b=j+dz;if(a>=0&&b>=0&&a<map.width&&b<map.height&&!(environmentFlags(defs.get(map.tiles[b*map.width+a]))&4))bits|=bit}return bits.toString(16)}).join('');chunks.push({x,y,w,h,color,normal,heights,environmentMask,waterEdges});
+    const [color,normal]=await Promise.all([toBlob(c,'image/webp',.92),toBlob(n,'image/png')]);const heights=Array.from({length:(w+1)*(h+1)},(_,i)=>map.heights?.[(y+Math.floor(i/(w+1)))*(map.width+1)+x+i%(w+1)]??0);const environmentMask=Array.from({length:w*h},(_,i)=>environmentFlags(defs.get(map.tiles[(y+Math.floor(i/w))*map.width+x+i%w])).toString(16)).join('');const waterEdges=Array.from({length:w*h},(_,k)=>{if(!(parseInt(environmentMask[k],16)&4))return '0';const i=x+k%w,j=y+Math.floor(k/w);let bits=0;for(const [dx,dz,bit] of [[-1,0,1],[1,0,2],[0,-1,4],[0,1,8]]){const a=i+dx,b=j+dz;if(a>=0&&b>=0&&a<map.width&&b<map.height&&!(environmentFlags(defs.get(map.tiles[b*map.width+a]))&4))bits|=bit}return bits.toString(16)}).join('');chunks.push({x,y,w,h,color,normal,heights,environmentMask,waterEdges,chunkKey});
   }
-  return {format:'sr-map-baked-v1',width:map.width,height:map.height,tileSize,heights:map.heights,spawn:structuredClone(map.spawn),person:structuredClone(person),collision,chunks,guardrails:structuredClone(map.guardrails||[]),buildings:map.buildings?.length?bakeBuildings(map,objectMaster):null,sourceKey:JSON.stringify([map,person,tileSize,[...defs.values()],6,map.buildings?.length?objectMaster:null]),metrics:{beforeTriangles:map.tiles.length*2,afterTriangles:chunks.reduce((n,c)=>n+(c.heights.every(h=>h===c.heights[0])?2:c.w*c.h*2),0),imageBytes:chunks.reduce((n,c)=>n+c.color.size+c.normal.size,0),compileMs:performance.now()-start}};
+  return {format:'sr-map-baked-v1',width:map.width,height:map.height,tileSize,heights:map.heights,spawn:structuredClone(map.spawn),person:structuredClone(person),collision,chunks,guardrails:structuredClone(map.guardrails||[]),buildings:map.buildings?.length?bakeBuildings(map,objectMaster):null,sourceKey:JSON.stringify([map,person,tileSize,[...defs.values()],6,map.buildings?.length?objectMaster:null]),metrics:{reusedChunks,rebuiltChunks:chunks.length-reusedChunks,beforeTriangles:map.tiles.length*2,afterTriangles:chunks.reduce((n,c)=>n+(c.heights.every(h=>h===c.heights[0])?2:c.w*c.h*2),0),imageBytes:chunks.reduce((n,c)=>n+c.color.size+c.normal.size,0),compileMs:performance.now()-start}};
 }
 function validatePackage(p){
  if(p?.guardrails!==undefined&&(!Array.isArray(p.guardrails)||p.guardrails.length>100000||p.guardrails.some(r=>!['guardrail-wood','guardrail-stone'].includes(r.objectId)||![r.x,r.y,r.z,r.yaw,r.length].every(Number.isFinite)||r.length<=0||r.length>5.01)))throw Error('ガードレール配置データが不正です');
