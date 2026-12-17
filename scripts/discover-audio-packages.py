@@ -2,17 +2,19 @@ import hashlib,json,pathlib,urllib.request,urllib.parse,zipfile,io
 from html.parser import HTMLParser
 class Links(HTMLParser):
     def __init__(self):
-        super().__init__(); self.urls=[]
+        super().__init__(); self.urls=[]; self.links=[]
     def handle_starttag(self,tag,attrs):
         if tag=='a':
             href=dict(attrs).get('href','')
+            if href:self.links.append(href)
             if urllib.parse.urlsplit(href).path.lower().endswith('.zip'):self.urls.append(href)
 def official_zip(page):
     with urllib.request.urlopen(urllib.request.Request(page,headers={'User-Agent':'Mozilla/5.0'}),timeout=60) as r:
         parser=Links();parser.feed(r.read(2*1024*1024).decode('utf-8','replace'))
     urls=list(dict.fromkeys(urllib.parse.urljoin(page,u) for u in parser.urls))
     urls=[u for u in urls if urllib.parse.urlsplit(u).scheme=='https' and urllib.parse.urlsplit(u).hostname in ('kenney.nl','www.kenney.nl')]
-    if len(urls)!=1:raise ValueError('Expected one official ZIP link, found '+str(urls))
+    if len(urls)!=1:
+        raise ValueError('Expected one official ZIP link, found '+str(urls)+'; page links: '+str(parser.links[:80]))
     return urls[0]
 sources=json.loads(pathlib.Path("data/audio-source-manifest.json").read_text())
 out=pathlib.Path("generated/audio-discovery")
