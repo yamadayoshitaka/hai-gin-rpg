@@ -47467,7 +47467,802 @@
             ],
             "floor": 1
           }
+        ],
+        "mechanisms": [
+          {
+            "id": "royal-lift",
+            "type": "vertical-hoist",
+            "platformId": "arch-assembly-lift-platform",
+            "winchId": "arch-assembly-lift-winch",
+            "guideId": "arch-assembly-lift-rail",
+            "landingId": "arch-assembly-lift-landing",
+            "position": [
+              0,
+              0,
+              6
+            ],
+            "stops": [
+              {
+                "floor": -2,
+                "y": -9.5
+              },
+              {
+                "floor": -1,
+                "y": -4.5
+              },
+              {
+                "floor": 1,
+                "y": 0.5
+              },
+              {
+                "floor": 2,
+                "y": 5.5
+              },
+              {
+                "floor": 3,
+                "y": 10.5
+              },
+              {
+                "floor": 4,
+                "y": 15.5
+              },
+              {
+                "floor": 5,
+                "y": 20.5
+              },
+              {
+                "floor": 6,
+                "y": 25.5
+              },
+              {
+                "floor": 7,
+                "y": 30.5
+              }
+            ],
+            "speed": 1.2,
+            "capacity": 6
+          }
         ]
+      }
+    },
+    {
+      "id": "arch-part-hoist-rope",
+      "name": "巻上げロープ",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "rope-hemp",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "cylinder",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-hoist-wheel",
+      "name": "滑車",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "cylinder",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-hoist-guide",
+      "name": "昇降ガイド",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-hoist-brake",
+      "name": "制動部品",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-assembly-lift-platform",
+      "name": "木製昇降台",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.2,
+        "height": 5.1,
+        "depth": 3.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-timber",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              3.5,
+              0.3,
+              3.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.6,
+              0.3,
+              -1.6
+            ],
+            "scale": [
+              0.18,
+              2.6,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.6,
+              0.3,
+              1.6
+            ],
+            "scale": [
+              0.18,
+              2.6,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.6,
+              0.3,
+              -1.6
+            ],
+            "scale": [
+              0.18,
+              2.6,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.6,
+              0.3,
+              1.6
+            ],
+            "scale": [
+              0.18,
+              2.6,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.6,
+              1.2,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              3.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p5"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.6,
+              1.2,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              3.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p6"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              2.9,
+              0
+            ],
+            "scale": [
+              3.5,
+              0.2,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p7"
+          },
+          {
+            "objectId": "arch-part-hoist-rope",
+            "position": [
+              0,
+              3.1,
+              0
+            ],
+            "scale": [
+              0.12,
+              2,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p8"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-platform",
+        "animated": true
+      }
+    },
+    {
+      "id": "arch-assembly-lift-winch",
+      "name": "滑車式巻上げ機",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.2,
+        "height": 5.1,
+        "depth": 3.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              0.25,
+              1.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.8,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.25,
+              1.8,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.8,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.25,
+              1.8,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-hoist-wheel",
+            "position": [
+              0,
+              1.3,
+              0
+            ],
+            "scale": [
+              1,
+              0.3,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-hoist-brake",
+            "position": [
+              0.7,
+              0.7,
+              0
+            ],
+            "scale": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-winch",
+        "animated": true
+      }
+    },
+    {
+      "id": "arch-assembly-lift-rail",
+      "name": "昇降路ガイド",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.2,
+        "height": 5.1,
+        "depth": 3.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-hoist-guide",
+            "position": [
+              -1.9,
+              0,
+              0
+            ],
+            "scale": [
+              0.16,
+              5,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-hoist-guide",
+            "position": [
+              1.9,
+              0,
+              0
+            ],
+            "scale": [
+              0.16,
+              5,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-rail",
+        "animated": false
+      }
+    },
+    {
+      "id": "arch-assembly-lift-landing",
+      "name": "昇降機乗降口",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.2,
+        "height": 5.1,
+        "depth": 3.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -2,
+              0,
+              0
+            ],
+            "scale": [
+              0.2,
+              3,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "scale": [
+              0.2,
+              3,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "scale": [
+              4.2,
+              0.25,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              0.7
+            ],
+            "scale": [
+              4,
+              0.2,
+              1.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
       }
     }
   ],
@@ -47744,6 +48539,13 @@
       "roughness": 0.32,
       "metalness": 0,
       "pattern": "glaze"
+    },
+    "rope-hemp": {
+      "name": "麻製巻上げロープ",
+      "color": "#a28b62",
+      "surface": "fabric",
+      "roughness": 0.98,
+      "metalness": 0
     }
   }
 }
