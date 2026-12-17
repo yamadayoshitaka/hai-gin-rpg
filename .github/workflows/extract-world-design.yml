@@ -1,0 +1,54 @@
+name: Extract published world design data
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/extract-world-design.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Download verified publication artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49940371688 -R "$GITHUB_REPOSITORY" -n github-pages-world-instant-1 -D /tmp/world-pages
+      - name: Extract exact source JSON
+        run: |
+          python - <<'PY'
+          import tarfile,json,pathlib,hashlib
+          root=pathlib.Path('docs/design/world')
+          root.mkdir(parents=True,exist_ok=True)
+          wanted=['world-preview/design/silver-reign/world-tile-layout.json','world-preview/design/silver-reign/eryndor-locations.json','world-preview/regional/manifest.json']
+          archives=list(pathlib.Path('/tmp/world-pages').rglob('artifact.tar'))
+          assert len(archives)==1,archives
+          provenance={}
+          with tarfile.open(archives[0]) as t:
+              for path in wanted:
+                  matches=[m for m in t.getmembers() if m.isfile() and m.name.removeprefix('./')==path]
+                  assert len(matches)==1,(path,len(matches))
+                  raw=t.extractfile(matches[0]).read()
+                  data=json.loads(raw)
+                  assert isinstance(data,dict),path
+                  target=root/pathlib.Path(path).name
+                  target.write_bytes(raw)
+                  provenance[target.name]={'source':path,'sha256':hashlib.sha256(raw).hexdigest(),'keys':list(data)}
+                  print(target, len(raw),list(data))
+          (root/'provenance.json').write_text(json.dumps({'run':49940371688,'artifact':17064098611,'files':provenance},ensure_ascii=False,indent=2))
+          PY
+      - name: Commit exact map data to dev only
+        run: |
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/design/world
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import published world geography into design master"
+          git pull --rebase origin dev
+          git push origin HEAD:dev
