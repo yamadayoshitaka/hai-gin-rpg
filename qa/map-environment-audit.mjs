@@ -1,0 +1,32 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdir,writeFile } from 'node:fs/promises';
+const out='test-results/map-environment';await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:800,height:450},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/shader|webgl|glsl/i.test(m.text()))errors.push(m.text())});
+try{
+ await page.goto('http://127.0.0.1:4173/qa/map-environment-fixture.html');
+ const report=await page.evaluate(async()=>{
+ const {compileMap,createMapRenderer,exportMapPackage,importMapPackage}=await import('/src/map-studio-renderer.mjs');
+ const {resolveProfile}=await import('/src/map-studio-profiles.mjs');
+ const load=n=>fetch('/data/map-studio/'+n+'.json').then(r=>{if(!r.ok)throw Error(n);return r.json()});
+ const [tiles,profiles,objects]=await Promise.all(['tiles','common-profiles','objects'].map(load));
+ for(const o of objects.objects)resolveProfile(o,'object',profiles);
+ const defs=new Map(tiles.tiles.map(t=>[t.id,{...t,resolvedProfile:resolveProfile(t,'tile',profiles).resolved}]));
+ const map={width:12,height:8,spawn:{x:5,z:4},tiles:Array.from({length:96},(_,i)=>i%12<3?'water':'grass')};
+ const person={id:'qa-only',height:1.7,radius:.3,appearance:{color:'#657080'}};
+ const p=await compileMap(map,defs,person,5);const imported=await importMapPackage(JSON.parse(await (await exportMapPackage(p)).text()));
+ const r=createMapRenderer(document.querySelector('canvas'));await r.prepare(imported,()=>{},{environmentOnly:true});
+ const results=[];
+ for(const [season,weather] of [['summer','clear'],['winter','snow'],['autumn','storm']]){
+ r.setEnvironment({season,weather,hour:12});const samples=[];let last=performance.now(),metrics;
+ for(let i=0;i<36;i++){await new Promise(requestAnimationFrame);const now=performance.now();metrics=r.draw({w:800,h:450,map,defs,person,x:5+i*.13,z:4,yaw:1.5,bodyYaw:1.5,groundSpeed:5,tileSize:5,packageData:imported});if(i>5)samples.push(now-last);last=now;}
+ results.push({season,weather,meanFrameMs:samples.reduce((a,b)=>a+b,0)/samples.length,maxFrameMs:Math.max(...samples),...metrics});
+ }
+ return {scope:'software WebGL environment only; not Pixel 8a or heroine benchmark',chunks:p.chunks.length,maskBytes:p.chunks.reduce((n,c)=>n+c.environmentMask.length+c.waterEdges.length,0),shoreEdges:p.chunks.reduce((n,c)=>n+[...c.waterEdges].filter(x=>x!=='0').length,0),results};
+ });
+ await page.screenshot({path:out+'/environment.png'});await writeFile(out+'/report.json',JSON.stringify({...report,errors},null,2));
+ assert.equal(errors.length,0,errors.join('\n'));assert.ok(report.shoreEdges>0);assert.ok(report.results.every(r=>r.grassClumps<=1000&&r.footprints<=128&&Number.isFinite(r.meanFrameMs)));assert.ok(report.results[1].footprints>0,'snow footprints missing');
+ console.log(JSON.stringify(report,null,2));
+}finally{await browser.close()}
