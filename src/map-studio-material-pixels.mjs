@@ -14,6 +14,11 @@ if(variant==='grass-flowers'&&fine>.79){rgb=[190,177,95];h+=.1}
 if(variant.includes('moss')){const f=Math.max(0,(m-.35)*1.3);rgb=rgb.map((v,i)=>v*(1-f)+[55,92,39][i]*f)}
 if(variant==='dirt-cracked'){const crack=Math.max(0,1-Math.abs(m-.5)*35);rgb=rgb.map(v=>v*(1-crack*.45));h-=crack*.25}
 if(variant.startsWith('snow-')){const ice=variant==='snow-ice',slush=variant==='snow-melting'||variant==='snow-thin';h=(ice?.035:.12)*m+micro*.04;rgb=[190+n*30,200+n*30,210+n*30].map(v=>v*(slush?.8:1))}
-if(tint){const target=[parseInt(tint.slice(1,3),16),parseInt(tint.slice(3,5),16),parseInt(tint.slice(5,7),16)],lum=(rgb[0]+rgb[1]+rgb[2])/3/110;rgb=target.map(v=>v*(.65+.35*lum))}heights[i]=h;color.set([...rgb.map(v=>Math.min(255,v)),255],k)}
+// Layered natural surface detail, periodic in both axes.
+const blend=(target,f)=>{rgb=rgb.map((v,i)=>v*(1-f)+target[i]*f)};
+if(id==='grass'){const bare=Math.max(0,(macro*.6+vein*.4-.62)*1.7);blend([112,91,62],bare);h-=bare*.12;const dry=Math.max(0,(detail-.65)*1.8);blend([137,125,65],dry*.45);}
+if(id==='road'||id==='dirt'){const tracks=id==='road'&&['road-dirt','road-gravel','road-mountain','road-trail','road-rutted'].includes(variant);if(tracks){const u=x/N,offset=(vein-.5)*.035,dist=Math.min(Math.abs(u-.27-offset),Math.abs(u-.73-offset)),rut=Math.exp(-Math.pow(dist/.065,2));blend([83,66,49],rut*.42);h-=rut*.17;}const gravel=Math.max(0,(detail*.65+fine*.35-.69)*3);blend([156,145,125],Math.min(.65,gravel));h+=gravel*.15;}
+if(id==='stone'){const seam=Math.max(0,1-Math.abs(vein-.5)*32),weather=Math.max(0,(macro-.55)*1.6);blend([53,48,42],seam*.55);blend([112,99,78],weather*.4);h-=seam*.12;}
+if(tint){const target=[parseInt(tint.slice(1,3),16),parseInt(tint.slice(3,5),16),parseInt(tint.slice(5,7),16)],lum=(rgb[0]+rgb[1]+rgb[2])/3/110;rgb=target.map(v=>v*(.65+.35*lum))}heights[i]=h;color.set([...rgb.map(v=>Math.max(0,Math.min(255,v))),255],k)}
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){const at=(a,b)=>heights[((b+N)%N)*N+(a+N)%N],dx=(at(x-1,y)-at(x+1,y))*1.6,dy=(at(x,y-1)-at(x,y+1))*1.6,l=Math.hypot(dx,dy,1);normal.set([128+127*dx/l,128+127*dy/l,128+127/l,255],(y*N+x)*4)}
 const roughness=new Uint8Array(N*N*4),ao=new Uint8Array(N*N*4);for(let i=0;i<N*N;i++){const k=i*4,r=Math.round(255*(id==='water'?.12:variant==='snow-ice'?.18:variant.includes('wet')||variant.includes('mud')?.42:.83)),v=Math.max(0,Math.min(255,Math.round(220+heights[i]*35)));roughness.set([r,r,r,255],k);ao.set([v,v,v,255],k)}return {color,normal,roughness,ao,N};}
