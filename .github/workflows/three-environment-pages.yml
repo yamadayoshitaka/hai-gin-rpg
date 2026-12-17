@@ -5,6 +5,14 @@ on:
     paths: ['.github/workflows/three-environment-pages.yml']
   workflow_dispatch:
     inputs:
+      checkpoint_dev:
+        description: 'DEV checkpoint commit SHA (blank = latest)'
+        type: string
+        default: ''
+      checkpoint_stage:
+        description: 'STAGE checkpoint commit SHA (blank = latest)'
+        type: string
+        default: ''
       publish_main:
         description: 'Publish approved stage already merged into main (otherwise preserve production)'
         type: boolean
@@ -31,10 +39,20 @@ jobs:
         id: refs
         env:
           GH_TOKEN: ${{ github.token }}
+          DEV_CHECKPOINT: ${{ inputs.checkpoint_dev }}
+          STAGE_CHECKPOINT: ${{ inputs.checkpoint_stage }}
         run: |
           set -euo pipefail
           for branch in dev stage main; do
             sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha)
+            checkpoint=""
+            case "$branch" in dev) checkpoint="$DEV_CHECKPOINT";; stage) checkpoint="$STAGE_CHECKPOINT";; esac
+            if [ -n "$checkpoint" ]; then
+              [[ "$checkpoint" =~ ^[a-f0-9]{40}$ ]]
+              relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/$checkpoint...$sha" --jq .status)
+              [[ "$relation" == ahead || "$relation" == identical ]]
+              sha="$checkpoint"
+            fi
             [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
             echo "$branch=$sha" >> "$GITHUB_OUTPUT"
           done
@@ -110,6 +128,17 @@ jobs:
           import hashlib,json,os,pathlib,re,shutil,subprocess
           site=pathlib.Path('site')
           manifest={'baseDeploymentRun':os.environ['BASE_RUN'],'environments':{}}
+          try: previous=json.loads((site/'world-environments.json').read_text())
+          except (OSError,ValueError): previous={}
+          def digest(paths):
+              h=hashlib.sha256()
+              for p in sorted(paths):
+                  h.update(str(p).encode()); h.update(hashlib.sha256(p.read_bytes()).digest())
+              return h.hexdigest()
+          def copy_changed(src,dst):
+              src,dst=pathlib.Path(src),pathlib.Path(dst)
+              if dst.is_file() and src.read_bytes()==dst.read_bytes(): return
+              dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dst)
           for required in ['world-opt-capital-output/terrain.json','world-opt-capital-output/plots.json','world-opt-capital-output/roads.json','world-opt-assets/manifest.json','world-opt-capital-candidates/tower-glb/tower_twin_complex_001-lod-2.glb']:
               assert (site/required).is_file(),required
           promote=os.environ['PROMOTE_MAIN']=='true'
@@ -124,6 +153,12 @@ jobs:
               src=pathlib.Path(env+'-src')
               sha=os.environ[env.upper()+'_SHA']
               d=site/('world-runtime-'+env+'-src')
+              fingerprint=digest([src/'silver-reign-field.html',src/'capital-expansion-preview.html']+[p for p in (src/'src').rglob('*') if p.is_file()])
+              old=previous.get('environments',{}).get(env,{})
+              if env!='main' and old.get('fingerprint')==fingerprint and old.get('source')==sha and d.is_dir() and all((site/n.replace('.html','-'+env+'.html')).is_file() for n in ['silver-reign-field.html','capital-expansion-preview.html']):
+                  manifest['environments'][env]=old
+                  print('Reuse checkpoint:',env,sha)
+                  continue
               if d.exists(): shutil.rmtree(d)
               shutil.copytree(src/'src',d)
               def storage(s):
@@ -152,15 +187,21 @@ jobs:
                   subprocess.run(['node','--check',str(temp)],check=True)
                   for path in re.findall(r"""from\s*['"]\./"""+re.escape(d.name)+r"""/([^'"?]+)""",code):
                       assert (d/path).is_file(),path
-              manifest['environments'][env]={'source':sha,'page':'silver-reign-field.html' if env=='main' else 'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built'}
+              manifest['environments'][env]={'source':sha,'page':'silver-reign-field.html' if env=='main' else 'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built','fingerprint':fingerprint}
           studio=site/'map-studio-dev'
           studio.mkdir(exist_ok=True)
-          shutil.copy2('dev-src/map-studio.html',studio/'map-studio.html')
-          shutil.copy2('dev-src/map-development-menu.html',studio/'index.html')
-          shutil.copy2('dev-src/object-catalog.html',studio/'object-catalog.html')
+          copy_changed('dev-src/map-studio.html',studio/'map-studio.html')
+          copy_changed('dev-src/map-development-menu.html',studio/'index.html')
+          copy_changed('dev-src/object-catalog.html',studio/'object-catalog.html')
           (studio/'src').mkdir(exist_ok=True)
-          shutil.copy2('dev-src/src/map-studio-renderer.mjs',studio/'src/map-studio-renderer.mjs')
-          shutil.copytree('dev-src/data/map-studio',studio/'data/map-studio',dirs_exist_ok=True)
+          copy_changed('dev-src/src/map-studio-renderer.mjs',studio/'src/map-studio-renderer.mjs')
+          data=pathlib.Path('dev-src/data/map-studio')
+          target=studio/'data/map-studio'
+          for p in data.rglob('*'):
+              if p.is_file(): copy_changed(p,target/p.relative_to(data))
+          for p in target.rglob('*'):
+              if p.is_file() and not (data/p.relative_to(target)).is_file(): p.unlink()
+          manifest['mapStudioCheckpoint']=os.environ['DEV_SHA']
           subprocess.run(['node','--check',str(studio/'src/map-studio-renderer.mjs')],check=True)
           for page in ['object-catalog.html','map-studio.html']:
               code=(studio/page).read_text().split('<script type="module">',1)[1].split('</script>',1)[0]
