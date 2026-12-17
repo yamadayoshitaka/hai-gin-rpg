@@ -9451,7 +9451,7 @@
       "dimensions": {
         "width": 19,
         "height": 11.75,
-        "depth": 19
+        "depth": 22
       },
       "material": "masonry-stone",
       "placement": {
@@ -12867,6 +12867,253 @@
               0,
               0
             ]
+          },
+          {
+            "id": "finish-178",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -8.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              14
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-179",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -5,
+              0,
+              6.85
+            ],
+            "scale": [
+              8,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-180",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              8.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              14
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-181",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              5,
+              0,
+              6.85
+            ],
+            "scale": [
+              8,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-182",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -6.85
+            ],
+            "scale": [
+              18,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-183",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -9.35,
+              7.1,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-184",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              9.35,
+              7.1,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-185",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              11.65,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-186",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -7,
+              0,
+              9.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-187",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -8,
+              0,
+              10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-188",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              7,
+              0,
+              9.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-189",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              8,
+              0,
+              10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-190",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              9
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -12934,7 +13181,7 @@
       "dimensions": {
         "width": 16,
         "height": 11,
-        "depth": 17
+        "depth": 20
       },
       "material": "masonry-stone",
       "placement": {
@@ -15590,6 +15837,253 @@
               0,
               0
             ]
+          },
+          {
+            "id": "finish-138",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -7.35,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-139",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -4.25,
+              0,
+              5.85
+            ],
+            "scale": [
+              6.5,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-140",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              7.35,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-141",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              4.25,
+              0,
+              5.85
+            ],
+            "scale": [
+              6.5,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-142",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -5.85
+            ],
+            "scale": [
+              15,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-143",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -7.85,
+              7.1,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-144",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              7.85,
+              7.1,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-145",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              10.9,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-146",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -5.5,
+              0,
+              8.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-147",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -6.5,
+              0,
+              9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-148",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              5.5,
+              0,
+              8.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-149",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              6.5,
+              0,
+              9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-150",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              8
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -15657,7 +16151,7 @@
       "dimensions": {
         "width": 21,
         "height": 12.25,
-        "depth": 21
+        "depth": 24
       },
       "material": "masonry-stone",
       "placement": {
@@ -19225,6 +19719,272 @@
               0,
               0
             ]
+          },
+          {
+            "id": "finish-186",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -9.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-187",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -5.5,
+              0,
+              7.85
+            ],
+            "scale": [
+              9,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-188",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              9.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-189",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              5.5,
+              0,
+              7.85
+            ],
+            "scale": [
+              9,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-190",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -7.85
+            ],
+            "scale": [
+              20,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-191",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -10.35,
+              7.1,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              17
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-192",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              10.35,
+              7.1,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              17
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-193",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              12.15,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              17
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-194",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -8,
+              0,
+              10.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-195",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -9,
+              0,
+              11.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-196",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              8,
+              0,
+              10.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-197",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              9,
+              0,
+              11.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-198",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              10
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-199",
+            "objectId": "arch-assembly-well",
+            "position": [
+              -8,
+              0,
+              10.5
+            ],
+            "scale": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -19292,7 +20052,7 @@
       "dimensions": {
         "width": 25,
         "height": 15.75,
-        "depth": 23
+        "depth": 26
       },
       "material": "masonry-stone",
       "placement": {
@@ -25786,6 +26546,272 @@
               0,
               0
             ]
+          },
+          {
+            "id": "finish-340",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -11.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-341",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -6.5,
+              0,
+              8.85
+            ],
+            "scale": [
+              11,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-342",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              11.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-343",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              6.5,
+              0,
+              8.85
+            ],
+            "scale": [
+              11,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-344",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -8.85
+            ],
+            "scale": [
+              24,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-345",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -12.35,
+              10.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              19
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-346",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              12.35,
+              10.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              19
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-347",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              15.65,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              19
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-348",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -10,
+              0,
+              11.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-349",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -11,
+              0,
+              12.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-350",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              10,
+              0,
+              11.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-351",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              11,
+              0,
+              12.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-352",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              11
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-353",
+            "objectId": "arch-assembly-well",
+            "position": [
+              -10,
+              0,
+              11.5
+            ],
+            "scale": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -25869,7 +26895,7 @@
       "dimensions": {
         "width": 19,
         "height": 8.25,
-        "depth": 33
+        "depth": 36
       },
       "material": "masonry-stone",
       "placement": {
@@ -27765,6 +28791,272 @@
               0,
               0
             ]
+          },
+          {
+            "id": "finish-98",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -8.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              28
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-99",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -5,
+              0,
+              13.85
+            ],
+            "scale": [
+              8,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-100",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              8.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              28
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-101",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              5,
+              0,
+              13.85
+            ],
+            "scale": [
+              8,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-102",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -13.85
+            ],
+            "scale": [
+              18,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-103",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -9.35,
+              3.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              29
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-104",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              9.35,
+              3.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              29
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-105",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              8.15,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              29
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-106",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -7,
+              0,
+              16.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-107",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -8,
+              0,
+              17.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-108",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              7,
+              0,
+              16.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-109",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              8,
+              0,
+              17.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-110",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              16
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-111",
+            "objectId": "arch-assembly-fountain",
+            "position": [
+              6,
+              0,
+              16.5
+            ],
+            "scale": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -27816,7 +29108,7 @@
       "dimensions": {
         "width": 16,
         "height": 7.5,
-        "depth": 17
+        "depth": 20
       },
       "material": "masonry-stone",
       "placement": {
@@ -29104,6 +30396,253 @@
               0,
               0
             ]
+          },
+          {
+            "id": "finish-66",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -7.35,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-67",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -4.25,
+              0,
+              5.85
+            ],
+            "scale": [
+              6.5,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-68",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              7.35,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-69",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              4.25,
+              0,
+              5.85
+            ],
+            "scale": [
+              6.5,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-70",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -5.85
+            ],
+            "scale": [
+              15,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-71",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -7.85,
+              3.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-72",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              7.85,
+              3.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-73",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              7.4,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-74",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -5.5,
+              0,
+              8.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-75",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -6.5,
+              0,
+              9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-76",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              5.5,
+              0,
+              8.6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-77",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              6.5,
+              0,
+              9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-78",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              8
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -29155,7 +30694,7 @@
       "dimensions": {
         "width": 31,
         "height": 15.75,
-        "depth": 30
+        "depth": 33
       },
       "material": "masonry-stone",
       "placement": {
@@ -37334,6 +38873,272 @@
               0.18,
               3.25,
               0.22
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-429",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -14.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-430",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -8,
+              0,
+              12.35
+            ],
+            "scale": [
+              14,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-431",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              14.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.65,
+              25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-432",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              8,
+              0,
+              12.35
+            ],
+            "scale": [
+              14,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-433",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              -12.35
+            ],
+            "scale": [
+              30,
+              0.65,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-434",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -15.35,
+              10.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              26
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-435",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              15.35,
+              10.6,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.3,
+              26
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-436",
+            "objectId": "arch-part-roof-ridge",
+            "position": [
+              0,
+              15.65,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.3,
+              26
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-437",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -13,
+              0,
+              15.1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-438",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              -14,
+              0,
+              16
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-439",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              13,
+              0,
+              15.1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-440",
+            "objectId": "arch-assembly-fence",
+            "position": [
+              14,
+              0,
+              16
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-441",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              14.5
+            ],
+            "scale": [
+              2,
+              0.12,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "finish-442",
+            "objectId": "arch-assembly-fountain",
+            "position": [
+              12,
+              0,
+              15
+            ],
+            "scale": [
+              0.6,
+              0.6,
+              0.6
             ],
             "rotation": [
               0,
