@@ -48264,6 +48264,1406 @@
         "role": "lift-landing",
         "animated": false
       }
+    },
+    {
+      "id": "arch-assembly-clock-drive",
+      "name": "時計塔歯車機構",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.4,
+        "height": 1.8,
+        "depth": 1.2
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-hoist-wheel",
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "scale": [
+              1.2,
+              0.2,
+              1.2
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-hoist-wheel",
+            "position": [
+              0.85,
+              1.5,
+              0
+            ],
+            "scale": [
+              0.7,
+              0.2,
+              0.7
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.1,
+              1.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "clockwork",
+        "movingRoles": [
+          "gear-main",
+          "gear-secondary"
+        ],
+        "status": "design-only"
+      }
+    },
+    {
+      "id": "arch-assembly-portcullis",
+      "name": "巻上げ式格子城門",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.2,
+        "height": 4.5,
+        "depth": 0.15
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              -2,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              -1.5,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              -1,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              -0.5,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0.5,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p5"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p6"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              1.5,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p7"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              4.5,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p8"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0.3,
+              0
+            ],
+            "scale": [
+              4.2,
+              0.15,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p9"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "scale": [
+              4.2,
+              0.15,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p10"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              4,
+              0
+            ],
+            "scale": [
+              4.2,
+              0.15,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p11"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "vertical",
+        "movingRoles": [
+          "gate"
+        ],
+        "status": "design-only"
+      }
+    },
+    {
+      "id": "arch-assembly-drawbridge",
+      "name": "木製跳ね橋",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4,
+        "height": 0.47,
+        "depth": 12
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-timber",
+            "position": [
+              0,
+              0,
+              3
+            ],
+            "scale": [
+              4,
+              0.35,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              -1.8,
+              0.35,
+              3
+            ],
+            "scale": [
+              0.12,
+              0.12,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              1.8,
+              0.35,
+              3
+            ],
+            "scale": [
+              0.12,
+              0.12,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "hinge",
+        "movingRoles": [
+          "deck"
+        ],
+        "status": "design-only"
+      }
+    },
+    {
+      "id": "arch-assembly-well-winch",
+      "name": "井戸巻上げ機",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.5,
+        "height": 1.7,
+        "depth": 0.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              1.5,
+              0
+            ],
+            "scale": [
+              2,
+              0.2,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-hoist-wheel",
+            "position": [
+              1,
+              1.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-hoist-rope",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.06,
+              1.5,
+              0.06
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "rotation",
+        "movingRoles": [
+          "axle"
+        ],
+        "status": "design-only"
+      }
+    },
+    {
+      "id": "arch-assembly-waterwheel",
+      "name": "木製水車",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.1,
+        "height": 4.9,
+        "depth": 1
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-hoist-wheel",
+            "position": [
+              0,
+              2,
+              0
+            ],
+            "scale": [
+              1,
+              0.4,
+              1
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              3.1,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.5499999999999999,
+              2.9526279441628827,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -30
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.9526279441628825,
+              2.5500000000000003,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -60
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.1,
+              2,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -90
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.9526279441628827,
+              1.4500000000000002,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -120
+            ],
+            "id": "p5"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.5499999999999999,
+              1.0473720558371173,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -150
+            ],
+            "id": "p6"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.3471114790620887e-16,
+              0.8999999999999999,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -180
+            ],
+            "id": "p7"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.5500000000000002,
+              1.0473720558371173,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -210
+            ],
+            "id": "p8"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.9526279441628823,
+              1.4499999999999995,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -240
+            ],
+            "id": "p9"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.1,
+              1.9999999999999998,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -270
+            ],
+            "id": "p10"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.9526279441628825,
+              2.5500000000000003,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -300
+            ],
+            "id": "p11"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.5500000000000005,
+              2.952627944162882,
+              0
+            ],
+            "scale": [
+              0.18,
+              1.8,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              -330
+            ],
+            "id": "p12"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              3.8,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p13"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.8999999999999999,
+              3.55884572681199,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -30
+            ],
+            "id": "p14"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.5588457268119895,
+              2.9000000000000004,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -60
+            ],
+            "id": "p15"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.8,
+              2,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -90
+            ],
+            "id": "p16"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.5588457268119897,
+              1.1000000000000005,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -120
+            ],
+            "id": "p17"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.8999999999999999,
+              0.44115427318801026,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -150
+            ],
+            "id": "p18"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              2.2043642384652358e-16,
+              0.19999999999999996,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -180
+            ],
+            "id": "p19"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.8999999999999995,
+              0.44115427318801004,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -210
+            ],
+            "id": "p20"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.558845726811989,
+              1.0999999999999992,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -240
+            ],
+            "id": "p21"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.8,
+              1.9999999999999998,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -270
+            ],
+            "id": "p22"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.5588457268119895,
+              2.9000000000000004,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -300
+            ],
+            "id": "p23"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.9000000000000008,
+              3.558845726811989,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.18,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              -330
+            ],
+            "id": "p24"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "rotation",
+        "movingRoles": [
+          "wheel"
+        ],
+        "status": "design-only"
+      }
+    },
+    {
+      "id": "arch-assembly-windmill-rotor",
+      "name": "風車回転翼",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.05,
+        "height": 4.7,
+        "depth": 0.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-hoist-wheel",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.4,
+              0.5
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              1.7,
+              0
+            ],
+            "scale": [
+              0.65,
+              3,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.7,
+              1.0409497792752501e-16,
+              0
+            ],
+            "scale": [
+              0.65,
+              3,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              -90
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              2.0818995585505003e-16,
+              -1.7,
+              0
+            ],
+            "scale": [
+              0.65,
+              3,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              -180
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.7,
+              -3.1228493378257504e-16,
+              0
+            ],
+            "scale": [
+              0.65,
+              3,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              -270
+            ],
+            "id": "p4"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "rotation",
+        "movingRoles": [
+          "rotor"
+        ],
+        "status": "design-only"
+      }
+    },
+    {
+      "id": "arch-assembly-fountain-pipe",
+      "name": "噴水給水機構",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.6,
+        "height": 2.02,
+        "depth": 0.6
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-column",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.35,
+              2,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-metal-copper",
+            "position": [
+              0,
+              1.9,
+              0
+            ],
+            "scale": [
+              0.6,
+              0.12,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "water",
+        "movingRoles": [
+          "water-emitter"
+        ],
+        "status": "design-only"
+      }
     }
   ],
   "architectureMaterials": {
