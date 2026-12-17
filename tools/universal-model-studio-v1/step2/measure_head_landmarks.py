@@ -22,6 +22,8 @@ def measure(image, model, landmarks):
         f.read(8); length,kind=struct.unpack("<II",f.read(8))
         if kind!=0x4e4f534a:raise ValueError("no JSON chunk")
         g=json.loads(f.read(length))
+    if landmarks.get("method")=="mediapipe_face_landmarker_v1_native_pixels" and not landmarks.get("fit_ready"):
+        raise ValueError("automated face landmarks not eligible for fit")
     pts=landmarks["native_pixels"]
     iris=[mesh_bounds(g,"iris_pupil_"+side) for side in ("left","right")]
     spacing=abs(sum(iris[0])/2-sum(iris[1])/2)
@@ -36,8 +38,8 @@ def measure(image, model, landmarks):
            "baseline_iris_spacing_model_m":spacing,"baseline_lip_width_model_m":baseline_width,
            "model_equivalent_m_per_native_px":factor,"target_lip_width_model_m":target_width,
            "ratio":target_width/baseline_width,"not_physical_measurement":True,
-           "unobserved":["head_width","head_depth","head_height","neck_width","eye_width","eye_height","hair_length"],
-           "method":"manual native pixel landmarks, horizontal iris-spacing normalization; not automatic recognition"}
+           "unobserved":["head_width","head_depth","head_height","neck_width","eye_width","eye_height","hair_length","eye_spacing","nose_projection","lip_volume","hair_volume"],
+           "method":landmarks.get("method","manual native pixel landmarks") + "; horizontal iris-spacing normalization; relative only"}
     return target,baseline,audit
 
 if __name__=="__main__":
@@ -45,3 +47,4 @@ if __name__=="__main__":
     a.out.mkdir(parents=True,exist_ok=True)
     for n,d in zip(("target","baseline","image_measurements"),measure(a.image,a.baseline_glb,json.loads(a.landmarks.read_text()))):
         (a.out/(n+".json")).write_text(json.dumps(d,indent=2)+"\n")
+
