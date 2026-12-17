@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "status": "design-master",
+  "tileSizeMeters": 5,
+  "baseTileIds": [
+    "grass",
+    "road",
+    "water",
+    "stone",
+    "sand",
+    "dirt"
+  ],
+  "categories": [
+    {
+      "id": "ground",
+      "name": "地面",
+      "children": [
+        {
+          "id": "grass",
+          "name": "草地",
+          "variants": [
+            {
+              "id": "short"
+            },
+            {
+              "id": "long"
+            },
+            {
+              "id": "wild"
+            },
+            {
+              "id": "dry"
+            }
+          ]
+        },
+        {
+          "id": "dirt",
+          "name": "土",
+          "variants": [
+            {
+              "id": "red"
+            },
+            {
+              "id": "black"
+            },
+            {
+              "id": "dry"
+            },
+            {
+              "id": "wet"
+            }
+          ]
+        },
+        {
+          "id": "sand",
+          "name": "砂",
+          "variants": [
+            {
+              "id": "beach"
+            },
+            {
+              "id": "fine"
+            },
+            {
+              "id": "gravel"
+            }
+          ]
+        },
+        {
+          "id": "rock",
+          "name": "岩盤",
+          "variants": [
+            {
+              "id": "gray"
+            },
+            {
+              "id": "red"
+            },
+            {
+              "id": "black"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "name": "道路",
+      "children": [
+        {
+          "id": "road",
+          "name": "街道",
+          "variants": [
+            {
+              "id": "dirt"
+            },
+            {
+              "id": "gravel"
+            },
+            {
+              "id": "paved"
+            },
+            {
+              "id": "mountain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "水辺",
+      "children": [
+        {
+          "id": "water",
+          "name": "水面",
+          "variants": [
+            {
+              "id": "sea"
+            },
+            {
+              "id": "river"
+            },
+            {
+              "id": "lake"
+            },
+            {
+              "id": "shallow"
+            },
+            {
+              "id": "wetland"
+            }
+          ]
+        },
+        {
+          "id": "shore",
+          "name": "岸辺",
+          "variants": [
+            {
+              "id": "riverbank"
+            },
+            {
+              "id": "beach"
+            },
+            {
+              "id": "rocky"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope",
+      "name": "傾斜",
+      "children": [
+        {
+          "id": "slope",
+          "name": "斜面",
+          "variants": [
+            {
+              "id": "flat"
+            },
+            {
+              "id": "gentle"
+            },
+            {
+              "id": "steep"
+            },
+            {
+              "id": "cliff"
+            },
+            {
+              "id": "peak"
+            },
+            {
+              "id": "ridge"
+            },
+            {
+              "id": "valley"
+            },
+            {
+              "id": "join"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "name": "床",
+      "children": [
+        {
+          "id": "stone",
+          "name": "石床",
+          "variants": [
+            {
+              "id": "gray"
+            },
+            {
+              "id": "warm"
+            },
+            {
+              "id": "dark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transition",
+      "name": "境界",
+      "children": [
+        {
+          "id": "blend",
+          "name": "混合境界",
+          "variants": [
+            {
+              "id": "grass-dirt"
+            },
+            {
+              "id": "grass-rock"
+            },
+            {
+              "id": "dirt-sand"
+            },
+            {
+              "id": "road-grass"
+            },
+            {
+              "id": "water-sand"
+            },
+            {
+              "id": "snow-ground"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "boundary": {
+    "patterns": [
+      "straight",
+      "outer-corner",
+      "inner-corner",
+      "diagonal",
+      "curve",
+      "blend",
+      "narrow",
+      "tee",
+      "cross",
+      "end",
+      "island",
+      "irregular"
+    ],
+    "rotationDegrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "mirror": true,
+    "neighborMask": "8-neighbor",
+    "automaticSelection": true,
+    "blendWidthMeters": 0.5
+  },
+  "color": {
+    "variants": [
+      "light",
+      "base",
+      "dark",
+      "warm",
+      "cool"
+    ],
+    "deterministicSeed": "world-coordinate",
+    "avoidVisibleRepetition": true
+  },
+  "season": {
+    "spring": {
+      "grassTint": "#8eaf65",
+      "dryGrass": 0.1
+    },
+    "summer": {
+      "grassTint": "#557f35",
+      "dryGrass": 0.2
+    },
+    "autumn": {
+      "grassTint": "#a18e45",
+      "dryGrass": 0.7
+    },
+    "winter": {
+      "grassTint": "#9ca99c",
+      "dryGrass": 0.9,
+      "snowEligible": true
+    }
+  },
+  "weather": {
+    "clear": {
+      "wetness": 0
+    },
+    "rain": {
+      "wetness": 0.7,
+      "puddles": true
+    },
+    "storm": {
+      "wetness": 1,
+      "puddles": true
+    },
+    "snow": {
+      "snowAccumulation": true
+    },
+    "dry": {
+      "wetness": 0,
+      "dust": true
+    }
+  },
+  "climate": {
+    "snowDependsOn": [
+      "temperature",
+      "altitude",
+      "precipitation"
+    ],
+    "seasonBlend": true,
+    "waterFreezeDependsOnTemperature": true
+  },
+  "optimization": {
+    "reuseGeometry": true,
+    "sharedMaterialAtlas": true,
+    "seasonWeatherMaterialParameters": true,
+    "noSeasonMeshDuplication": true,
+    "chunkLOD": true
+  },
+  "compatibility": {
+    "preserveBaseTileIds": true,
+    "unimplementedFamilies": [
+      "rock",
+      "shore",
+      "slope",
+      "blend"
+    ],
+    "rendererIntegration": "pending",
+    "textures": "pending"
+  }
+}
