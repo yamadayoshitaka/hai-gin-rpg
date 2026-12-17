@@ -45,9 +45,130 @@
       "voice": {
         "profileId": null
       }
+    },
+    "monster": {
+      "events": {
+        "footstep": null,
+        "run": null,
+        "jump": null,
+        "land": null,
+        "attack": null,
+        "hurt": null,
+        "death": null,
+        "roar": null,
+        "idle": null,
+        "cast": null
+      }
+    },
+    "object": {
+      "events": {
+        "collision": null,
+        "interact": null,
+        "open": null,
+        "close": null,
+        "destroy": null,
+        "motion": null,
+        "ambient": null
+      }
+    },
+    "equipment": {
+      "events": {
+        "equip": null,
+        "unequip": null,
+        "swing": null,
+        "hit": null,
+        "guard": null,
+        "parry": null,
+        "reload": null,
+        "fire": null,
+        "break": null
+      }
+    },
+    "building": {
+      "events": {
+        "open": null,
+        "close": null,
+        "ambient": null,
+        "bgm": null,
+        "elevatorStart": null,
+        "elevatorMove": null,
+        "elevatorStop": null
+      }
+    },
+    "area": {
+      "events": {
+        "bgm": null,
+        "ambient": null,
+        "wind": null,
+        "rain": null,
+        "thunder": null,
+        "snow": null,
+        "water": null
+      }
     }
   },
-  "classes": {},
+  "classes": {
+    "monsterBeast": {
+      "category": "monster",
+      "events": {},
+      "settings": {}
+    },
+    "monsterUndead": {
+      "category": "monster",
+      "events": {},
+      "settings": {}
+    },
+    "monsterDragon": {
+      "category": "monster",
+      "events": {},
+      "settings": {}
+    },
+    "objectWood": {
+      "category": "object",
+      "events": {},
+      "settings": {}
+    },
+    "objectStone": {
+      "category": "object",
+      "events": {},
+      "settings": {}
+    },
+    "objectMetal": {
+      "category": "object",
+      "events": {},
+      "settings": {}
+    },
+    "objectGlass": {
+      "category": "object",
+      "events": {},
+      "settings": {}
+    },
+    "equipmentSword": {
+      "category": "equipment",
+      "events": {},
+      "settings": {}
+    },
+    "equipmentShield": {
+      "category": "equipment",
+      "events": {},
+      "settings": {}
+    },
+    "equipmentBow": {
+      "category": "equipment",
+      "events": {},
+      "settings": {}
+    },
+    "equipmentRifle": {
+      "category": "equipment",
+      "events": {},
+      "settings": {}
+    },
+    "equipmentStaff": {
+      "category": "equipment",
+      "events": {},
+      "settings": {}
+    }
+  },
   "masters": {},
   "instances": {},
   "voiceProfiles": {},
