@@ -5299,7 +5299,7 @@
         "height": 1,
         "depth": 1
       },
-      "material": "wood-aged",
+      "material": "wood-planked",
       "placement": {
         "type": "free",
         "snap": 0.25,
@@ -5767,7 +5767,7 @@
         "height": 1,
         "depth": 1
       },
-      "material": "wool-woven",
+      "material": "carpet-ornate",
       "placement": {
         "type": "free",
         "snap": 0.25,
@@ -5803,7 +5803,7 @@
         "height": 1,
         "depth": 1
       },
-      "material": "ceramic-clay",
+      "material": "ceramic-glazed",
       "placement": {
         "type": "free",
         "snap": 0.25,
@@ -5839,7 +5839,7 @@
         "height": 1,
         "depth": 1
       },
-      "material": "wood-aged",
+      "material": "wood-planked",
       "placement": {
         "type": "free",
         "snap": 0.25,
@@ -41490,6 +41490,30 @@
       "surface": "vegetation",
       "roughness": 0.85,
       "metalness": 0
+    },
+    "carpet-ornate": {
+      "name": "装飾織絨毯",
+      "color": "#985c43",
+      "surface": "fabric",
+      "roughness": 0.96,
+      "metalness": 0,
+      "pattern": "carpet"
+    },
+    "wood-planked": {
+      "name": "継ぎ目付き木板",
+      "color": "#886344",
+      "surface": "wood",
+      "roughness": 0.88,
+      "metalness": 0,
+      "pattern": "planks"
+    },
+    "ceramic-glazed": {
+      "name": "釉薬陶器",
+      "color": "#c6bca5",
+      "surface": "ceramic",
+      "roughness": 0.32,
+      "metalness": 0,
+      "pattern": "glaze"
     }
   }
 }
