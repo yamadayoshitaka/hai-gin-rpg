@@ -108,8 +108,18 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "lucia",
+              "trust": 10,
+              "affection": 0,
+              "respect": 20,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -173,8 +183,18 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "lucia",
+              "trust": 10,
+              "affection": 0,
+              "respect": 20,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -244,8 +264,39 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "garan",
+              "trust": 45,
+              "affection": 20,
+              "respect": 65,
+              "source": "provisional-story-design"
+            },
+            {
+              "targetId": "iris",
+              "trust": 35,
+              "affection": 25,
+              "respect": 45,
+              "source": "provisional-story-design"
+            },
+            {
+              "targetId": "commander-male",
+              "trust": 10,
+              "affection": 0,
+              "respect": 20,
+              "source": "provisional-story-design"
+            },
+            {
+              "targetId": "commander-female",
+              "trust": 10,
+              "affection": 0,
+              "respect": 20,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -309,8 +360,18 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "lucia",
+              "trust": 45,
+              "affection": 20,
+              "respect": 65,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -374,8 +435,25 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "lucia",
+              "trust": 35,
+              "affection": 25,
+              "respect": 45,
+              "source": "provisional-story-design"
+            },
+            {
+              "targetId": "mina",
+              "trust": 40,
+              "affection": 40,
+              "respect": 20,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -439,8 +517,18 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "kai",
+              "trust": 25,
+              "affection": 10,
+              "respect": 35,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -504,8 +592,18 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "shion",
+              "trust": 25,
+              "affection": 10,
+              "respect": 35,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -570,7 +668,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -635,7 +735,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -700,7 +802,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -764,8 +868,18 @@
             "thanks",
             "work"
           ],
-          "relationshipOverrides": [],
-          "status": "design-draft"
+          "relationshipOverrides": [
+            {
+              "targetId": "iris",
+              "trust": 40,
+              "affection": 40,
+              "respect": 20,
+              "source": "provisional-story-design"
+            }
+          ],
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "silver"
         }
       }
     },
@@ -830,7 +944,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "neutral"
         }
       }
     },
@@ -895,7 +1011,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "flame"
         }
       }
     },
@@ -960,7 +1078,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "flame"
         }
       }
     },
@@ -1025,7 +1145,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "flame"
         }
       }
     },
@@ -1090,7 +1212,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "flame"
         }
       }
     },
@@ -1155,7 +1279,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "flame"
         }
       }
     },
@@ -1220,7 +1346,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "green"
         }
       }
     },
@@ -1285,7 +1413,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "green"
         }
       }
     },
@@ -1350,7 +1480,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "green"
         }
       }
     },
@@ -1415,7 +1547,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "bellkeepers"
         }
       }
     },
@@ -1480,7 +1614,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": "archive"
         }
       }
     },
@@ -1546,7 +1682,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -1611,7 +1749,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -1676,7 +1816,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -1741,7 +1883,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -1806,7 +1950,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -1871,7 +2017,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -1936,7 +2084,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2001,7 +2151,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2066,7 +2218,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2131,7 +2285,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2197,7 +2353,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2262,7 +2420,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2327,7 +2487,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2392,7 +2554,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2457,7 +2621,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2522,7 +2688,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2587,7 +2755,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2652,7 +2822,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2717,7 +2889,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2782,7 +2956,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     }
@@ -2860,7 +3036,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -2936,7 +3114,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3012,7 +3192,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3088,7 +3270,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3163,7 +3347,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3238,7 +3424,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3313,7 +3501,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3388,7 +3578,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3463,7 +3655,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3538,7 +3732,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3613,7 +3809,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3688,7 +3886,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3763,7 +3963,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3838,7 +4040,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3913,7 +4117,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -3988,7 +4194,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4063,7 +4271,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4138,7 +4348,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4213,7 +4425,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4288,7 +4502,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4364,7 +4580,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4440,7 +4658,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4516,7 +4736,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4592,7 +4814,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4667,7 +4891,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4742,7 +4968,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4817,7 +5045,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4892,7 +5122,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -4967,7 +5199,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5042,7 +5276,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5117,7 +5353,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5192,7 +5430,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5267,7 +5507,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5342,7 +5584,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5417,7 +5661,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5492,7 +5738,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5567,7 +5815,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5642,7 +5892,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5717,7 +5969,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5792,7 +6046,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5868,7 +6124,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -5944,7 +6202,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6020,7 +6280,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6096,7 +6358,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6171,7 +6435,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6246,7 +6512,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6321,7 +6589,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6396,7 +6666,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6471,7 +6743,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6546,7 +6820,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6621,7 +6897,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6696,7 +6974,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6771,7 +7051,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6846,7 +7128,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6921,7 +7205,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -6996,7 +7282,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7071,7 +7359,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7146,7 +7436,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7221,7 +7513,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7296,7 +7590,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7372,7 +7668,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7448,7 +7746,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7524,7 +7824,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7600,7 +7902,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7675,7 +7979,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7750,7 +8056,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7825,7 +8133,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7900,7 +8210,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -7975,7 +8287,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8050,7 +8364,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8125,7 +8441,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8200,7 +8518,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8275,7 +8595,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8350,7 +8672,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8425,7 +8749,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8500,7 +8826,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8575,7 +8903,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8650,7 +8980,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8725,7 +9057,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8800,7 +9134,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8876,7 +9212,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -8952,7 +9290,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9028,7 +9368,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9104,7 +9446,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9179,7 +9523,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9254,7 +9600,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9329,7 +9677,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9404,7 +9754,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9479,7 +9831,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9554,7 +9908,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9629,7 +9985,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9704,7 +10062,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9779,7 +10139,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9854,7 +10216,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -9929,7 +10293,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10004,7 +10370,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10079,7 +10447,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10154,7 +10524,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10229,7 +10601,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10304,7 +10678,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10380,7 +10756,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10456,7 +10834,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10532,7 +10912,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10608,7 +10990,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10683,7 +11067,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10758,7 +11144,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10833,7 +11221,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10908,7 +11298,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -10983,7 +11375,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11058,7 +11452,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11133,7 +11529,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11208,7 +11606,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11283,7 +11683,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11358,7 +11760,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11433,7 +11837,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11508,7 +11914,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11583,7 +11991,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11658,7 +12068,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11733,7 +12145,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11808,7 +12222,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11884,7 +12300,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -11960,7 +12378,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12036,7 +12456,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12112,7 +12534,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12187,7 +12611,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12262,7 +12688,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12337,7 +12765,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12412,7 +12842,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12487,7 +12919,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12562,7 +12996,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12637,7 +13073,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12712,7 +13150,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12787,7 +13227,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12862,7 +13304,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -12937,7 +13381,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13012,7 +13458,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13087,7 +13535,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13162,7 +13612,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13237,7 +13689,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13312,7 +13766,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13388,7 +13844,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13464,7 +13922,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13540,7 +14000,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13616,7 +14078,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13691,7 +14155,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13766,7 +14232,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13841,7 +14309,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13916,7 +14386,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -13991,7 +14463,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14066,7 +14540,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14141,7 +14617,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14216,7 +14694,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14291,7 +14771,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14366,7 +14848,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14441,7 +14925,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14516,7 +15002,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14591,7 +15079,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14666,7 +15156,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14741,7 +15233,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14816,7 +15310,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14892,7 +15388,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -14968,7 +15466,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15044,7 +15544,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15120,7 +15622,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15195,7 +15699,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15270,7 +15776,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15345,7 +15853,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15420,7 +15930,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15495,7 +16007,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15570,7 +16084,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15645,7 +16161,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15720,7 +16238,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15795,7 +16315,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15870,7 +16392,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -15945,7 +16469,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16020,7 +16546,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16095,7 +16623,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16170,7 +16700,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16245,7 +16777,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16320,7 +16854,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16396,7 +16932,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16472,7 +17010,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16548,7 +17088,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16624,7 +17166,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16699,7 +17243,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16774,7 +17320,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16849,7 +17397,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16924,7 +17474,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -16999,7 +17551,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17074,7 +17628,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17149,7 +17705,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17224,7 +17782,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17299,7 +17859,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17374,7 +17936,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17449,7 +18013,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17524,7 +18090,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17599,7 +18167,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17674,7 +18244,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17749,7 +18321,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17824,7 +18398,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17900,7 +18476,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -17976,7 +18554,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18052,7 +18632,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18128,7 +18710,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18203,7 +18787,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18278,7 +18864,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18353,7 +18941,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18428,7 +19018,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18503,7 +19095,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18578,7 +19172,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18653,7 +19249,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18728,7 +19326,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18803,7 +19403,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18878,7 +19480,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -18953,7 +19557,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19028,7 +19634,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19103,7 +19711,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19178,7 +19788,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19253,7 +19865,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19328,7 +19942,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19404,7 +20020,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19480,7 +20098,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19556,7 +20176,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19632,7 +20254,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19707,7 +20331,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19782,7 +20408,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19857,7 +20485,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -19932,7 +20562,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20007,7 +20639,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20082,7 +20716,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20157,7 +20793,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20232,7 +20870,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20307,7 +20947,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20382,7 +21024,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20457,7 +21101,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20532,7 +21178,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20607,7 +21255,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20682,7 +21332,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20757,7 +21409,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20832,7 +21486,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20908,7 +21564,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -20984,7 +21642,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21060,7 +21720,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21136,7 +21798,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21211,7 +21875,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21286,7 +21952,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21361,7 +22029,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21436,7 +22106,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21511,7 +22183,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21586,7 +22260,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21661,7 +22337,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21736,7 +22414,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21811,7 +22491,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21886,7 +22568,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -21961,7 +22645,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22036,7 +22722,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22111,7 +22799,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22186,7 +22876,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22261,7 +22953,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22336,7 +23030,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22412,7 +23108,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22488,7 +23186,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22564,7 +23264,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22640,7 +23342,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22715,7 +23419,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22790,7 +23496,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22865,7 +23573,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -22940,7 +23650,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23015,7 +23727,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23090,7 +23804,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23165,7 +23881,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23240,7 +23958,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23315,7 +24035,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23390,7 +24112,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23465,7 +24189,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23540,7 +24266,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23615,7 +24343,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23690,7 +24420,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23765,7 +24497,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23840,7 +24574,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23916,7 +24652,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -23992,7 +24730,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24068,7 +24808,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24144,7 +24886,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24219,7 +24963,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24294,7 +25040,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24369,7 +25117,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24444,7 +25194,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24519,7 +25271,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24594,7 +25348,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24669,7 +25425,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24744,7 +25502,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24819,7 +25579,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24894,7 +25656,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -24969,7 +25733,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25044,7 +25810,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25119,7 +25887,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25194,7 +25964,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25269,7 +26041,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25344,7 +26118,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25420,7 +26196,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25496,7 +26274,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25572,7 +26352,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25648,7 +26430,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25723,7 +26507,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25798,7 +26584,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25873,7 +26661,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -25948,7 +26738,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26023,7 +26815,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26098,7 +26892,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26173,7 +26969,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26248,7 +27046,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26323,7 +27123,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26398,7 +27200,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26473,7 +27277,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26548,7 +27354,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26623,7 +27431,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26698,7 +27508,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26773,7 +27585,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26848,7 +27662,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -26924,7 +27740,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27000,7 +27818,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27076,7 +27896,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27152,7 +27974,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27227,7 +28051,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27302,7 +28128,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27377,7 +28205,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27452,7 +28282,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27527,7 +28359,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27602,7 +28436,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27677,7 +28513,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27752,7 +28590,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27827,7 +28667,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27902,7 +28744,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -27977,7 +28821,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28052,7 +28898,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28127,7 +28975,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28202,7 +29052,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28277,7 +29129,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28352,7 +29206,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28428,7 +29284,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28504,7 +29362,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28580,7 +29440,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28656,7 +29518,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28731,7 +29595,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28806,7 +29672,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28881,7 +29749,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -28956,7 +29826,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29031,7 +29903,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29106,7 +29980,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29181,7 +30057,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29256,7 +30134,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29331,7 +30211,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29406,7 +30288,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29481,7 +30365,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29556,7 +30442,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29631,7 +30519,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29706,7 +30596,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29781,7 +30673,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29856,7 +30750,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -29932,7 +30828,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30008,7 +30906,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30084,7 +30984,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30160,7 +31062,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30235,7 +31139,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30310,7 +31216,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30385,7 +31293,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30460,7 +31370,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30535,7 +31447,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30610,7 +31524,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30685,7 +31601,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30760,7 +31678,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30835,7 +31755,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30910,7 +31832,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -30985,7 +31909,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31060,7 +31986,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31135,7 +32063,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31210,7 +32140,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31285,7 +32217,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31360,7 +32294,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31436,7 +32372,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31512,7 +32450,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31588,7 +32528,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31664,7 +32606,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31739,7 +32683,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31814,7 +32760,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31889,7 +32837,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -31964,7 +32914,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32039,7 +32991,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32114,7 +33068,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32189,7 +33145,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32264,7 +33222,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32339,7 +33299,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32414,7 +33376,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32489,7 +33453,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32564,7 +33530,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32639,7 +33607,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32714,7 +33684,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32789,7 +33761,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32864,7 +33838,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -32940,7 +33916,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33016,7 +33994,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33092,7 +34072,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33168,7 +34150,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33243,7 +34227,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33318,7 +34304,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33393,7 +34381,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33468,7 +34458,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33543,7 +34535,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33618,7 +34612,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33693,7 +34689,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33768,7 +34766,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33843,7 +34843,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33918,7 +34920,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -33993,7 +34997,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -34068,7 +35074,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -34143,7 +35151,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -34218,7 +35228,9 @@
             "guard"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -34293,7 +35305,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     },
@@ -34368,7 +35382,9 @@
             "work"
           ],
           "relationshipOverrides": [],
-          "status": "design-draft"
+          "status": "design-draft",
+          "relationshipMode": "sparse-overrides",
+          "factionId": null
         }
       }
     }
@@ -34622,5 +35638,31 @@
         "reading": "ここはわたしがまもります。"
       }
     ]
+  },
+  "relationshipMaster": {
+    "status": "design-draft",
+    "scale": {
+      "min": -100,
+      "max": 100,
+      "neutral": 0
+    },
+    "factionDefaults": {
+      "same": 30,
+      "different": 0,
+      "unknown": 0
+    },
+    "chapterOverrides": [],
+    "combatPolicy": "Faction affinity alone does not authorize combat; require active hostility or explicit encounter.",
+    "dimensions": [
+      "trust",
+      "affection",
+      "respect"
+    ],
+    "defaultPersonal": {
+      "trust": 0,
+      "affection": 0,
+      "respect": 0
+    },
+    "eventDeltaPolicy": "Apply once per event ID; clamp to scale."
   }
 }
