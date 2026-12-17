@@ -16,16 +16,33 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Resolve latest successful source artifacts
+        id: sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in 'audio-discovery.yml:effects:registered-audio' 'procedural-bgm.yml:bgm:procedural-bgm'; do
+            IFS=: read -r workflow key artifact <<< "$pair"
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=dev&status=success&per_page=30" --jq '.workflow_runs[].id' | while read -r id; do
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$artifact"; then
+                echo "$id"
+                break
+              fi
+            done)
+            test -n "$run"
+            echo "$key=$run" >> "$GITHUB_OUTPUT"
+          done
       - uses: actions/download-artifact@v4
         with:
           name: registered-audio
-          run-id: 50053185830
+          run-id: ${{ steps.sources.outputs.effects }}
           github-token: ${{ github.token }}
           path: generated/audio
       - uses: actions/download-artifact@v4
         with:
           name: procedural-bgm
-          run-id: 50053536732
+          run-id: ${{ steps.sources.outputs.bgm }}
           github-token: ${{ github.token }}
           path: generated/bgm-audio
       - name: Unify and validate inventory
