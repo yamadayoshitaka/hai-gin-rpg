@@ -115,7 +115,7 @@
     },
     "dataFile": "chapter-01-eryndor-terrain.json",
     "controlGridSpacingMeters": 20,
-    "dataStatus": "5m 2D tiles generated; regional preview only",
+    "dataStatus": "5m 2D tiles with material revision 5 variants; regional preview only",
     "map2DFile": "chapter-01-eryndor-map2d.json"
   },
   "nations": [
