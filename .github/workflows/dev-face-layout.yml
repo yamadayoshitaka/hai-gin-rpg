@@ -1,0 +1,73 @@
+name: DEV Face Layout Validation
+on:
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: Reference image repository path
+        required: true
+        default: tools/universal-model-studio-v1/step2/reina_head_fit_validation/source.webp
+      target:
+        description: Target image repository path
+        required: true
+      baseline:
+        description: Baseline GLB repository path
+        required: true
+        default: tools/head-master-v1/assets/reina/reina_head_master.glb
+      reference_crop:
+        description: Native XYXY crop
+        default: '20 87 243 330'
+      target_crop:
+        description: Native XYXY crop (optional)
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          python -m pip install -r tools/universal-model-studio-v1/step2/requirements-face.txt
+          curl -fL https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o /tmp/face_landmarker.task
+          echo '64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff  /tmp/face_landmarker.task' | sha256sum -c -
+      - name: Run candidate pipeline
+        env:
+          REFERENCE: ${{ inputs.reference }}
+          TARGET: ${{ inputs.target }}
+          BASELINE: ${{ inputs.baseline }}
+          REFERENCE_CROP: ${{ inputs.reference_crop }}
+          TARGET_CROP: ${{ inputs.target_crop }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+          root=Path.cwd()
+          paths=[]
+          for key in ("REFERENCE","TARGET","BASELINE"):
+              p=(root/os.environ[key]).resolve()
+              if not p.is_relative_to(root) or not p.is_file():
+                  raise ValueError("missing repository asset: "+key)
+              paths.append(str(p))
+          cmd=[sys.executable,"tools/universal-model-studio-v1/step2/run_face_layout.py",paths[0],paths[1],"/tmp/face_landmarker.task",paths[2],"face-layout-output"]
+          for key,flag in (("REFERENCE_CROP","--reference-crop"),("TARGET_CROP","--target-crop")):
+              values=os.environ.get(key,"").split()
+              if values:
+                  if len(values)!=4: raise ValueError("invalid crop")
+                  cmd += [flag,*map(str,map(int,values))]
+          subprocess.run(cmd,check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev-face-layout
+          path: face-layout-output/
+          if-no-files-found: warn
+          retention-days: 7
