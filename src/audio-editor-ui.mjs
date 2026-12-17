@@ -5,7 +5,7 @@ export function mountAudioEditor(root,registry,{onSave}={}){
  const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
  const group=make('select'),id=make('input'),json=make('textarea'),status=make('pre'),list=make('select'),category=make('select'),fields=make('div');
  for(const k of registry.categories??[]){const o=make('option',k);o.value=k;category.append(o);}
- function renderFields(){try{const value=JSON.parse(json.value);mountAudioProfileFields(fields,registry,{category:group.value==='categoriesDefaults'?id.value||category.value:value.category??category.value,group:group.value,value,onChange:v=>{json.value=JSON.stringify(v,null,2);}});}catch(e){fields.replaceChildren();status.textContent=e.message;}}
+ function renderFields(){try{const value=JSON.parse(json.value);mountAudioProfileFields(fields,model.snapshot(),{category:group.value==='categoriesDefaults'?id.value||category.value:value.category??category.value,group:group.value,value,onChange:v=>{json.value=JSON.stringify(v,null,2);}});}catch(e){fields.replaceChildren();status.textContent=e.message;}}
  category.onchange=renderFields;id.onchange=renderFields;json.onchange=renderFields;
  id.placeholder='Profile ID';json.rows=16;json.style.width='100%';
  for(const g of ['categoriesDefaults','classes','masters','instances','voiceProfiles']){const o=make('option',g);o.value=g;group.append(o);}
@@ -13,7 +13,10 @@ export function mountAudioEditor(root,registry,{onSave}={}){
  function load(){id.value=list.value;json.value=JSON.stringify(model.get(group.value,id.value)??{},null,2);renderFields();}
  function action(label,fn){const b=make('button',label);b.type='button';b.onclick=async()=>{try{await fn();}catch(e){status.textContent=e.message;}};return b;}
  group.onchange=()=>{refresh();id.value='';json.value='{}';renderFields();};list.onchange=()=>{if(list.value)load();};
- root.replaceChildren(make('h2','共通音響設定'),group,list,id,category,fields,json,
+ const file=make('input');file.type='file';file.accept='.json,application/json';
+ const mode=make('select');for(const [v,t] of [['merge','差分追加・更新'],['replace','全体置換']]){const o=make('option',t);o.value=v;mode.append(o);}
+ const importButton=action('JSON取り込み',async()=>{const selected=file.files?.[0];if(!selected)throw new Error('JSONファイルを選択してください');if(mode.value==='replace'&&!window.confirm('編集中のマスタ全体を置換しますか？'))return;const raw=await selected.text();if(mode.value==='replace')model.importJson(raw);else model.mergeJson(raw);refresh();id.value='';json.value='{}';renderFields();file.value='';status.textContent='取り込み完了（未保存）';});
+ root.replaceChildren(make('h2','共通音響設定'),file,mode,importButton,group,list,id,category,fields,json,
  action('登録・更新',()=>{model.set(group.value,id.value,JSON.parse(json.value));refresh();status.textContent='編集中のデータに反映';}),
  action('削除',()=>{model.remove(group.value,id.value);refresh();id.value='';json.value='{}';status.textContent='編集中のデータから削除';}),
  action('検査',()=>{status.textContent=JSON.stringify(model.validate(),null,2);}),
