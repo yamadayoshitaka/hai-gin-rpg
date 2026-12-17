@@ -1,0 +1,180 @@
+{
+  "files": {
+    "parts/back_hair.glb": {
+      "sha256": "2c9db8a60af548b3ce2a690313b04094d39989a5e2fbcd1c584276ddddef1d34",
+      "bytes": 1948024,
+      "triangles": 75480,
+      "meshes": 30
+    },
+    "parts/braid_left.glb": {
+      "sha256": "fd9d20db0cd1ef22970481f8bafbd6201ef47093d487a9b2c3d2aa4895bbf1e1",
+      "bytes": 227756,
+      "triangles": 9348,
+      "meshes": 3
+    },
+    "parts/braid_right.glb": {
+      "sha256": "c34e76c5ed594695b3bb819839becc1b6fb8f506055cdc14a58f737458510f43",
+      "bytes": 227752,
+      "triangles": 9348,
+      "meshes": 3
+    },
+    "parts/brow_left.glb": {
+      "sha256": "703ac788f5cdba6b9ab4783947fb08fc694b3b5cc71b88302833c458c08bf593",
+      "bytes": 24460,
+      "triangles": 1052,
+      "meshes": 1
+    },
+    "parts/brow_right.glb": {
+      "sha256": "93b61f01cff6a2990f4572d62d950def23588e380643be920ccf0cc5528f2c40",
+      "bytes": 24460,
+      "triangles": 1052,
+      "meshes": 1
+    },
+    "parts/clasp.glb": {
+      "sha256": "8f6e69b82db7ed49254f957915226932d327f34a2bd24f5b9485d178e942c62b",
+      "bytes": 90976,
+      "triangles": 4512,
+      "meshes": 9
+    },
+    "parts/crown.glb": {
+      "sha256": "fa7af463b3a0bde706bb602f0fd708db3ebf5268a7183ba40d45cad462127a83",
+      "bytes": 1091148,
+      "triangles": 44750,
+      "meshes": 33
+    },
+    "parts/ear_left.glb": {
+      "sha256": "96c36ba28cc7f12085c078d03759602bea598364eff632f31ed63f8717338ae7",
+      "bytes": 243592,
+      "triangles": 9256,
+      "meshes": 4
+    },
+    "parts/ear_right.glb": {
+      "sha256": "45212c45ea397226d546e417f9aec318f447c57b29c520f6b7bdc586ac06e050",
+      "bytes": 243592,
+      "triangles": 9256,
+      "meshes": 4
+    },
+    "parts/earring_left.glb": {
+      "sha256": "e615fc9137e3b1ef134af6e16de1c6b5212931234235d6058e8f1832d6281244",
+      "bytes": 66728,
+      "triangles": 3344,
+      "meshes": 6
+    },
+    "parts/earring_right.glb": {
+      "sha256": "3f9e4cd32334352844422726306ba5a9c5cac7ce35c5b92894e09121871680ea",
+      "bytes": 66728,
+      "triangles": 3344,
+      "meshes": 6
+    },
+    "parts/eye_left.glb": {
+      "sha256": "8d04fad3bea8bdd499fc75a5d8d57bb1866a3d13c77a00d90ccf1513f3b4a1d8",
+      "bytes": 168920,
+      "triangles": 6710,
+      "meshes": 4
+    },
+    "parts/eye_right.glb": {
+      "sha256": "889a62a640dd36ec7f32cbf8b74f0152e739ea38bddba0413ee8e67cbd4b9369",
+      "bytes": 168920,
+      "triangles": 6710,
+      "meshes": 4
+    },
+    "parts/fringe.glb": {
+      "sha256": "1c54c292af616c7fd7d7fb555296ecae0020779b2b441666852397b669abc6f4",
+      "bytes": 673608,
+      "triangles": 28492,
+      "meshes": 17
+    },
+    "parts/lash_left.glb": {
+      "sha256": "ef5525b1eb3cd4a504d5512a95eda9ea006c0f6fda62991a62f8fc17c9a015fd",
+      "bytes": 45304,
+      "triangles": 1872,
+      "meshes": 12
+    },
+    "parts/lash_right.glb": {
+      "sha256": "ba804c48d2c35fc67cbd803d68038a68224d4376195aaa8c063d7f639235ed9b",
+      "bytes": 45308,
+      "triangles": 1872,
+      "meshes": 12
+    },
+    "parts/lip_lower.glb": {
+      "sha256": "496314fa311dde1b3ce8f4cb93a9042f67b572bd6eb5dc1167fbbc1f926ad29f",
+      "bytes": 57780,
+      "triangles": 2210,
+      "meshes": 1
+    },
+    "parts/lip_upper.glb": {
+      "sha256": "2a6cf5260a48e0d915948be4489d6bfd7ef0fab4c92eb6b1d3ebb8be896a2423",
+      "bytes": 57784,
+      "triangles": 2210,
+      "meshes": 1
+    },
+    "parts/nape.glb": {
+      "sha256": "658a49ab644786f00c7d2071e14f07293561c60e22472381f625bfa2f913f0fd",
+      "bytes": 425532,
+      "triangles": 17232,
+      "meshes": 12
+    },
+    "parts/oral.glb": {
+      "sha256": "f8d6b737345bf08d093baab6d1f933575eb53d7d9887f1343685e387eb39ba3e",
+      "bytes": 177172,
+      "triangles": 8812,
+      "meshes": 22
+    },
+    "parts/ribbon.glb": {
+      "sha256": "c1bc90ce27955170d51f4e34915f1d8476d7de0014ed9469ff421d73901429cf",
+      "bytes": 33824,
+      "triangles": 1672,
+      "meshes": 2
+    },
+    "parts/side_left.glb": {
+      "sha256": "1f2a759da43c929206b9561987ab440c4545045900699c69cb2b52f27fa3448d",
+      "bytes": 480736,
+      "triangles": 16812,
+      "meshes": 9
+    },
+    "parts/side_right.glb": {
+      "sha256": "c691841ecc4b0a9ea00a21681b2cf1f684dc0182e9e970feb0eded94b7fffdae",
+      "bytes": 480732,
+      "triangles": 16812,
+      "meshes": 9
+    },
+    "parts/skin.glb": {
+      "sha256": "10e3a3d6149c1d1834fb328249a4cb6f8ac266c2a243ec9d4e8dfef42d309b96",
+      "bytes": 1542064,
+      "triangles": 57116,
+      "meshes": 3
+    },
+    "parts/temple_left.glb": {
+      "sha256": "adb39606a7198634da8f897c4f0d2045a654cbdb370d80e23ad9422f2b44c5be",
+      "bytes": 240436,
+      "triangles": 8380,
+      "meshes": 5
+    },
+    "parts/temple_right.glb": {
+      "sha256": "3e7bfb7897de48eb2ae3e85e137a4f99c1f7afa3ab127da725c59ea51198e8cf",
+      "bytes": 240436,
+      "triangles": 8380,
+      "meshes": 5
+    },
+    "reina_bald_master.glb": {
+      "sha256": "1ec13d3a9b9266c50156707965b4d56a327e83b2dd0790001f0235fbf113922f",
+      "bytes": 2686604,
+      "triangles": 108128,
+      "meshes": 69
+    },
+    "reina_head_master.glb": {
+      "sha256": "83c41a0bdccb3ce18bec3d10f7668b62a87872a08a997413ae23034505a7b06a",
+      "bytes": 8929444,
+      "triangles": 356034,
+      "meshes": 218
+    },
+    "reina_wig_master.glb": {
+      "sha256": "cf4508838c50be24985b1efb291726b467e0faf053098734ad68286f2a5e751a",
+      "bytes": 6139036,
+      "triangles": 241218,
+      "meshes": 137
+    }
+  },
+  "all_passed": true,
+  "scope": "container/header/buffer lengths, group file hashes, total triangles; not artistic quality"
+}

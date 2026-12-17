@@ -1,0 +1,30 @@
+{
+  "source_sha256": "2244373ad92e97a755c595e46139e4fa757df21e1e47abf18688dd6f5a1452de",
+  "native_px": [
+    1536,
+    1024
+  ],
+  "crop_px": [
+    20,
+    87,
+    243,
+    330
+  ],
+  "observed_skin_pixel_count": 8268,
+  "skin_sample_srgb": [
+    0.7333,
+    0.6275,
+    0.6275
+  ],
+  "hair_palette_sample_srgb": [
+    0.7294,
+    0.7098,
+    0.7412
+  ],
+  "iris_palette_sample_srgb": [
+    0.3843,
+    0.4431,
+    0.6039
+  ],
+  "method": "manual native pixel trace, nearest fill, low-pass; not physically delighted. Hidden regions inferred."
+}

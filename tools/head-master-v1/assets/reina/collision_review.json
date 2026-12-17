@@ -1,0 +1,56 @@
+{
+  "method": "nearest-surface signed normal sample; roots can intentionally intersect; not exact mesh intersection or dynamic validation",
+  "groups": {
+    "back_hair": {
+      "samples": 3150,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 3.602413198677823e-05
+    },
+    "braid_left": {
+      "samples": 312,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.0
+    },
+    "braid_right": {
+      "samples": 312,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.0
+    },
+    "crown": {
+      "samples": 3492,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.0002327838196833909
+    },
+    "fringe": {
+      "samples": 1785,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.0001738841083351872
+    },
+    "nape": {
+      "samples": 1236,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.0001994679550989531
+    },
+    "side_left": {
+      "samples": 936,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.00018739793449640274
+    },
+    "side_right": {
+      "samples": 936,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 7.832794653950259e-05
+    },
+    "temple_left": {
+      "samples": 525,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.00019414857388255768
+    },
+    "temple_right": {
+      "samples": 525,
+      "inside_over_1mm": 0,
+      "max_penetration_m": 0.0002991239139191748
+    }
+  },
+  "status": "candidate_only"
+}

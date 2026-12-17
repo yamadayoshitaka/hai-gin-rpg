@@ -1,0 +1,87 @@
+{
+  "status": "candidate_only",
+  "G0": {
+    "status": "measured_estimated_scale",
+    "head_measure": {
+      "sha256_geometry": "3e36236cbfaafc84d572c6a1b49c460bfbac7e64763929bf4bb073aad1e49a87",
+      "bounds_m": [
+        [
+          -0.07314762473106384,
+          -0.09200802445411682,
+          -0.0860000029206276
+        ],
+        [
+          0.07314762473106384,
+          0.10679364949464798,
+          0.22300000488758087
+        ]
+      ],
+      "crown_m": [
+        -2.4492936844908204e-19,
+        -0.019999999552965164,
+        0.22300000488758087
+      ],
+      "rings": 150,
+      "ring_vertices": 168
+    }
+  },
+  "G1": {
+    "status": "not_approved",
+    "reason": "Face likeness and hair flow differ from source. Manual native landmarks; no validated reference IoU."
+  },
+  "G2": {
+    "status": "partial",
+    "reason": "PBR parameters and procedural/sample vertex colors; texture fidelity and license clearance pending."
+  },
+  "G3": {
+    "status": "partial_static",
+    "samples": 13209,
+    "inside_over_1mm": 0,
+    "max_penetration_m": 0.0002991239139191748,
+    "reason": "nearest-surface signed normal sample; roots can intentionally intersect; not exact mesh intersection or dynamic validation"
+  },
+  "G4": {
+    "status": "static_checks_only",
+    "glb_files": 29,
+    "triangles": 356034,
+    "roundtrip_triangles": 356034,
+    "invalid_vertices": 0,
+    "boundary_edges": 696,
+    "nonmanifold_edges_gt2faces": 0,
+    "mobile": "untested"
+  },
+  "G5": {
+    "status": "pending_human_review"
+  },
+  "variant": {
+    "head_width_m": [
+      0.14629524946212769,
+      0.1536100059747696
+    ],
+    "rear_hair_height_m": [
+      0.6290101110935211,
+      0.5294339060783386
+    ],
+    "triangles": 356034,
+    "verified_files": 29,
+    "group_overrides": {
+      "temple_left": {
+        "translation_m": [
+          0.002,
+          0,
+          0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          5
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}
