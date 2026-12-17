@@ -73,5 +73,21 @@
     "downloadMethod": "direct",
     "author": "SpritePilot",
     "lastError": "HTTP 403 from GitHub Actions run 50051702140"
+  },
+  {
+    "id": "pixelartvfx_weather",
+    "category": "ambience",
+    "sourceUrl": "https://pixelartvfx.com/ja/free-assets/sounds/ambience-weather/",
+    "license": "CC0-1.0",
+    "licenseVerified": false,
+    "commercialUse": true,
+    "redistributionAllowed": true,
+    "downloadUrl": null,
+    "sha256": null,
+    "licenseEvidenceUrl": "https://pixelartvfx.com/ja/free-assets/sounds/ambience-weather/",
+    "status": "pending_exact_cc0_zip_url_and_archive_verification",
+    "expectedSoundCount": 14,
+    "author": "PixelArtVFX",
+    "package": true
   }
 ]
