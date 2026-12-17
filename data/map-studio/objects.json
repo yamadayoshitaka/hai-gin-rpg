@@ -16759,6 +16759,386 @@
               0,
               0
             ]
+          },
+          {
+            "id": "layout-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -4.9,
+              0.25,
+              0.30000000000000004
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-1",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -6.4,
+              0.25,
+              -3
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-2",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.6,
+              0.25,
+              -3
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4,
+              0.25,
+              -5
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -5.6,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -2.4,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-6",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -5.4,
+              0.25,
+              -3.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-7",
+            "objectId": "arch-assembly-sink",
+            "position": [
+              1.6,
+              0.25,
+              -3.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-8",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -5.9,
+              3.75,
+              -2
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-9",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -0.10000000000000009,
+              3.75,
+              -2
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-10",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3,
+              3.75,
+              -4.5
+            ],
+            "scale": [
+              6,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-11",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4.85,
+              3.75,
+              0.5
+            ],
+            "scale": [
+              2.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-12",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.15,
+              3.75,
+              0.5
+            ],
+            "scale": [
+              2.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-13",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -4.9,
+              3.75,
+              -3.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-14",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              0.6000000000000001,
+              3.75,
+              -2
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-15",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              5.4,
+              3.75,
+              -2
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-16",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3,
+              3.75,
+              -4.5
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-17",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.4,
+              3.75,
+              0.5
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-18",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              4.6,
+              3.75,
+              0.5
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-19",
+            "objectId": "arch-assembly-bathtub",
+            "position": [
+              1.6,
+              3.75,
+              -3.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -16785,34 +17165,82 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "room-0",
             "type": "room",
-            "name": "商店・広間",
+            "name": "売り場",
             "position": [
               0,
               0.25,
-              0
+              2
             ],
             "size": [
-              14,
+              12,
               1,
-              11
+              6
             ],
             "floor": 1
           },
           {
-            "id": "room1",
+            "id": "room-1",
             "type": "room",
-            "name": "2階",
+            "name": "倉庫",
             "position": [
-              0,
-              3.75,
-              0
+              -4,
+              0.25,
+              -3
             ],
             "size": [
-              14,
+              5,
               1,
-              11
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-2",
+            "type": "room",
+            "name": "厨房",
+            "position": [
+              3,
+              0.25,
+              -3
+            ],
+            "size": [
+              5,
+              1,
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-3",
+            "type": "room",
+            "name": "寝室",
+            "position": [
+              -3,
+              3.75,
+              -2
+            ],
+            "size": [
+              6,
+              1,
+              5
+            ],
+            "floor": 2
+          },
+          {
+            "id": "room-4",
+            "type": "room",
+            "name": "浴室",
+            "position": [
+              3,
+              3.75,
+              -2
+            ],
+            "size": [
+              5,
+              1,
+              5
             ],
             "floor": 2
           }
@@ -20660,6 +21088,272 @@
               0,
               0
             ]
+          },
+          {
+            "id": "layout-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6.9,
+              0.25,
+              -0.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-1",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              -7.4,
+              0.25,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-2",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.1,
+              0.25,
+              -5
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              7.9,
+              0.25,
+              -5
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              5,
+              0.25,
+              -7
+            ],
+            "scale": [
+              6,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3.15,
+              0.25,
+              -3
+            ],
+            "scale": [
+              2.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-6",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              6.85,
+              0.25,
+              -3
+            ],
+            "scale": [
+              2.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-7",
+            "objectId": "arch-assembly-toilet",
+            "position": [
+              3.1,
+              0.25,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-8",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7.4,
+              3.75,
+              -3
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-9",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -0.6000000000000001,
+              3.75,
+              -3
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-10",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4,
+              3.75,
+              -6
+            ],
+            "scale": [
+              7,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-11",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -6.1,
+              3.75,
+              0
+            ],
+            "scale": [
+              2.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-12",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.9,
+              3.75,
+              0
+            ],
+            "scale": [
+              2.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-13",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6.4,
+              3.75,
+              -4.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -20686,34 +21380,66 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "room-5",
             "type": "room",
-            "name": "酒場・広間",
+            "name": "酒場",
             "position": [
               0,
               0.25,
-              0
+              2
             ],
             "size": [
-              19,
+              16,
               1,
-              15
+              8
             ],
             "floor": 1
           },
           {
-            "id": "room1",
+            "id": "room-6",
             "type": "room",
-            "name": "2階",
+            "name": "厨房",
             "position": [
-              0,
-              3.75,
-              0
+              -5,
+              0.25,
+              -5
             ],
             "size": [
-              19,
+              7,
               1,
-              15
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-7",
+            "type": "room",
+            "name": "トイレ",
+            "position": [
+              5,
+              0.25,
+              -5
+            ],
+            "size": [
+              6,
+              1,
+              4
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-8",
+            "type": "room",
+            "name": "寝室",
+            "position": [
+              -4,
+              3.75,
+              -3
+            ],
+            "size": [
+              7,
+              1,
+              6
             ],
             "floor": 2
           }
@@ -27487,6 +28213,861 @@
               0,
               0
             ]
+          },
+          {
+            "id": "layout-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2.9,
+              0.25,
+              2.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-1",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -9.4,
+              0.25,
+              -3.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-2",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              2.1,
+              0.25,
+              -6.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.1,
+              0.25,
+              2
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              8.9,
+              0.25,
+              2
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              5,
+              0.25,
+              -1
+            ],
+            "scale": [
+              8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-6",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.65,
+              0.25,
+              5
+            ],
+            "scale": [
+              3.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-7",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              7.35,
+              0.25,
+              5
+            ],
+            "scale": [
+              3.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-8",
+            "objectId": "arch-assembly-bathtub",
+            "position": [
+              2.1,
+              0.25,
+              0.30000000000000004
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-9",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -9.4,
+              3.75,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-10",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4.6,
+              3.75,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-11",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7,
+              3.75,
+              -7
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-12",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -8.6,
+              3.75,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-13",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -5.4,
+              3.75,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-14",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -8.4,
+              3.75,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-15",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -2.4,
+              3.75,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-16",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.4,
+              3.75,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-17",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              0,
+              3.75,
+              -7
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-18",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.6,
+              3.75,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-19",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.6,
+              3.75,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-20",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -1.4,
+              3.75,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-21",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3.6,
+              3.75,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-22",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              8.4,
+              3.75,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-23",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              6,
+              3.75,
+              -7
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-24",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              4.4,
+              3.75,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-25",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              7.6,
+              3.75,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-26",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              4.6,
+              3.75,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-27",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -9.4,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-28",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4.6,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-29",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7,
+              7.25,
+              -7
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-30",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -8.6,
+              7.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-31",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -5.4,
+              7.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-32",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -8.4,
+              7.25,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-33",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -2.4,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-34",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              2.4,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-35",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              0,
+              7.25,
+              -7
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-36",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.6,
+              7.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-37",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.6,
+              7.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-38",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -1.4,
+              7.25,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-39",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3.6,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-40",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              8.4,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-41",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              6,
+              7.25,
+              -7
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-42",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              4.4,
+              7.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-43",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              7.6,
+              7.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-44",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              4.6,
+              7.25,
+              -5.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -27513,50 +29094,162 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "room-9",
             "type": "room",
-            "name": "宿屋・広間",
+            "name": "受付",
             "position": [
               0,
               0.25,
-              0
+              4
             ],
             "size": [
-              23,
+              8,
               1,
-              17
+              6
             ],
             "floor": 1
           },
           {
-            "id": "room1",
+            "id": "room-10",
             "type": "room",
-            "name": "2階",
+            "name": "食堂",
             "position": [
-              0,
-              3.75,
+              -6,
+              0.25,
               0
             ],
             "size": [
-              23,
+              9,
               1,
-              17
+              10
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-11",
+            "type": "room",
+            "name": "厨房",
+            "position": [
+              5,
+              0.25,
+              -5
+            ],
+            "size": [
+              8,
+              1,
+              5
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-12",
+            "type": "room",
+            "name": "共同浴室",
+            "position": [
+              5,
+              0.25,
+              2
+            ],
+            "size": [
+              8,
+              1,
+              6
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-13",
+            "type": "room",
+            "name": "客室2-0",
+            "position": [
+              -7,
+              3.75,
+              -4
+            ],
+            "size": [
+              5,
+              1,
+              6
             ],
             "floor": 2
           },
           {
-            "id": "room2",
+            "id": "room-14",
             "type": "room",
-            "name": "3階",
+            "name": "客室2-1",
+            "position": [
+              0,
+              3.75,
+              -4
+            ],
+            "size": [
+              5,
+              1,
+              6
+            ],
+            "floor": 2
+          },
+          {
+            "id": "room-15",
+            "type": "room",
+            "name": "客室2-2",
+            "position": [
+              6,
+              3.75,
+              -4
+            ],
+            "size": [
+              5,
+              1,
+              6
+            ],
+            "floor": 2
+          },
+          {
+            "id": "room-16",
+            "type": "room",
+            "name": "客室3-0",
+            "position": [
+              -7,
+              7.25,
+              -4
+            ],
+            "size": [
+              5,
+              1,
+              6
+            ],
+            "floor": 3
+          },
+          {
+            "id": "room-17",
+            "type": "room",
+            "name": "客室3-1",
             "position": [
               0,
               7.25,
-              0
+              -4
             ],
             "size": [
-              23,
+              5,
               1,
-              17
+              6
+            ],
+            "floor": 3
+          },
+          {
+            "id": "room-18",
+            "type": "room",
+            "name": "客室3-2",
+            "position": [
+              6,
+              7.25,
+              -4
+            ],
+            "size": [
+              5,
+              1,
+              6
             ],
             "floor": 3
           }
@@ -29732,6 +31425,158 @@
               0,
               0
             ]
+          },
+          {
+            "id": "layout-0",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6.4,
+              0.25,
+              -3.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-1",
+            "objectId": "arch-assembly-candleholder",
+            "position": [
+              -3.4,
+              0.25,
+              -10.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-2",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7.4,
+              0.25,
+              -9
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4.6,
+              0.25,
+              -9
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -6,
+              0.25,
+              -11.5
+            ],
+            "scale": [
+              3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7.1,
+              0.25,
+              -6.5
+            ],
+            "scale": [
+              0.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-6",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4.9,
+              0.25,
+              -6.5
+            ],
+            "scale": [
+              0.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-7",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6.4,
+              0.25,
+              -10.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -29758,18 +31603,50 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "room-30",
             "type": "room",
-            "name": "教会・広間",
+            "name": "礼拝堂",
             "position": [
               0,
               0.25,
-              0
+              3
             ],
             "size": [
-              17,
+              15,
               1,
-              27
+              16
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-31",
+            "type": "room",
+            "name": "祭壇",
+            "position": [
+              0,
+              0.25,
+              -9
+            ],
+            "size": [
+              9,
+              1,
+              5
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-32",
+            "type": "room",
+            "name": "管理室",
+            "position": [
+              -6,
+              0.25,
+              -9
+            ],
+            "size": [
+              3,
+              1,
+              5
             ],
             "floor": 1
           }
@@ -31318,6 +33195,158 @@
               0,
               0
             ]
+          },
+          {
+            "id": "layout-0",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              -5.4,
+              0.25,
+              -3.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-1",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              1.6,
+              0.25,
+              0.8
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-2",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              0.6000000000000001,
+              0.25,
+              -3
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              5.4,
+              0.25,
+              -3
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3,
+              0.25,
+              -5
+            ],
+            "scale": [
+              5,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.4,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-6",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              4.6,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1.8,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-7",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              1.6,
+              0.25,
+              -3.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -31344,18 +33373,50 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "room-19",
             "type": "room",
-            "name": "鍛冶屋・広間",
+            "name": "鍛造場",
             "position": [
-              0,
+              -3,
               0.25,
               0
             ],
             "size": [
-              14,
+              7,
               1,
-              11
+              9
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-20",
+            "type": "room",
+            "name": "展示場",
+            "position": [
+              3,
+              0.25,
+              2
+            ],
+            "size": [
+              5,
+              1,
+              5
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-21",
+            "type": "room",
+            "name": "倉庫",
+            "position": [
+              3,
+              0.25,
+              -3
+            ],
+            "size": [
+              5,
+              1,
+              4
             ],
             "floor": 1
           }
@@ -39820,6 +41881,633 @@
               0,
               0
             ]
+          },
+          {
+            "id": "layout-0",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -7.9,
+              0.25,
+              -1.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-1",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              -12.4,
+              0.25,
+              -9.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-2",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              0.10000000000000009,
+              0.25,
+              -9.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-3",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -12.9,
+              3.75,
+              -5
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-4",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.0999999999999996,
+              3.75,
+              -5
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-5",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7,
+              3.75,
+              -9.5
+            ],
+            "scale": [
+              12,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-6",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -10.35,
+              3.75,
+              -0.5
+            ],
+            "scale": [
+              5.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-7",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.65,
+              3.75,
+              -0.5
+            ],
+            "scale": [
+              5.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-8",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -11.9,
+              3.75,
+              -8.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-9",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.0999999999999996,
+              3.75,
+              -5
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-10",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              10.9,
+              3.75,
+              -5
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-11",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              6,
+              3.75,
+              -9.5
+            ],
+            "scale": [
+              10,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-12",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3.15,
+              3.75,
+              -0.5
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-13",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              8.85,
+              3.75,
+              -0.5
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-14",
+            "objectId": "arch-assembly-bathtub",
+            "position": [
+              2.1,
+              3.75,
+              -8.2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-15",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -10.9,
+              3.75,
+              4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-16",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -1.0999999999999996,
+              3.75,
+              4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-17",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -6,
+              3.75,
+              0
+            ],
+            "scale": [
+              10,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-18",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -8.85,
+              3.75,
+              8
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-19",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -3.15,
+              3.75,
+              8
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-20",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -9.9,
+              3.75,
+              1.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-21",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -11.9,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-22",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -2.0999999999999996,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-23",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -7,
+              7.25,
+              -8
+            ],
+            "scale": [
+              10,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-24",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -9.85,
+              7.25,
+              0
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-25",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              -4.15,
+              7.25,
+              0
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-26",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -10.9,
+              7.25,
+              -6.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-27",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              1.0999999999999996,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-28",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              10.9,
+              7.25,
+              -4
+            ],
+            "scale": [
+              0.2,
+              3.25,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-29",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              6,
+              7.25,
+              -8
+            ],
+            "scale": [
+              10,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-30",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              3.15,
+              7.25,
+              0
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-31",
+            "objectId": "arch-part-plaster-cracked",
+            "position": [
+              8.85,
+              7.25,
+              0
+            ],
+            "scale": [
+              4.3,
+              3.25,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "layout-32",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              2.1,
+              7.25,
+              -6.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -39846,50 +42534,130 @@
             "floor": 1
           },
           {
-            "id": "room0",
+            "id": "room-22",
             "type": "room",
-            "name": "貴族邸宅・広間",
+            "name": "大広間",
             "position": [
               0,
               0.25,
-              0
+              3
             ],
             "size": [
-              29,
+              18,
               1,
-              24
+              12
             ],
             "floor": 1
           },
           {
-            "id": "room1",
+            "id": "room-23",
             "type": "room",
-            "name": "2階",
+            "name": "厨房",
             "position": [
-              0,
-              3.75,
-              0
+              -9,
+              0.25,
+              -7
             ],
             "size": [
-              29,
+              9,
               1,
-              24
+              7
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-24",
+            "type": "room",
+            "name": "応接室",
+            "position": [
+              5,
+              0.25,
+              -7
+            ],
+            "size": [
+              12,
+              1,
+              7
+            ],
+            "floor": 1
+          },
+          {
+            "id": "room-25",
+            "type": "room",
+            "name": "主寝室",
+            "position": [
+              -7,
+              3.75,
+              -5
+            ],
+            "size": [
+              12,
+              1,
+              9
             ],
             "floor": 2
           },
           {
-            "id": "room2",
+            "id": "room-26",
             "type": "room",
-            "name": "3階",
+            "name": "専用浴室",
             "position": [
-              0,
-              7.25,
-              0
+              6,
+              3.75,
+              -5
             ],
             "size": [
-              29,
+              10,
               1,
-              24
+              9
+            ],
+            "floor": 2
+          },
+          {
+            "id": "room-27",
+            "type": "room",
+            "name": "書斎",
+            "position": [
+              -6,
+              3.75,
+              4
+            ],
+            "size": [
+              10,
+              1,
+              8
+            ],
+            "floor": 2
+          },
+          {
+            "id": "room-28",
+            "type": "room",
+            "name": "客室",
+            "position": [
+              -7,
+              7.25,
+              -4
+            ],
+            "size": [
+              10,
+              1,
+              8
+            ],
+            "floor": 3
+          },
+          {
+            "id": "room-29",
+            "type": "room",
+            "name": "衣装室",
+            "position": [
+              6,
+              7.25,
+              -4
+            ],
+            "size": [
+              10,
+              1,
+              8
             ],
             "floor": 3
           }
