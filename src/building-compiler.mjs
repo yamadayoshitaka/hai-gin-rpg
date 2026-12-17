@@ -57,6 +57,9 @@ function architectureTexture(T,d){
  const moss=s==='stone'?Math.max(0,broad*.6+fine*.4-.69)*1.7:0;
  const scratch=s==='metal'?Math.pow(Math.max(0,Math.sin(2*Math.PI*(u*47+v*3))),18)*.13:0;
  const cracks=s==='plaster'?Math.pow(Math.max(0,Math.cos(2*Math.PI*(u*5+v*3+.18*wave(u*3,v*4)))),42)*.13:0;
+ if(d.pattern==='carpet'){const edge=Math.min(u,1-u,v,1-v),border=edge<.12&&edge>.035,ornament=Math.abs(Math.sin(u*6*Math.PI)*Math.sin(v*10*Math.PI));shade*=border?.62:.83+.25*ornament;relief+=.08*ornament;}
+ if(d.pattern==='planks'){const seam=Math.min(fract(u*7),1-fract(u*7));shade*=.6+.4*Math.min(1,seam*35);relief-=.18*Math.max(0,1-seam*35);}
+ if(d.pattern==='glaze'){shade*=.95+.05*wave(u*3,v*4);relief+=.015*wave(u*7,v*5);}
  shade*=.92+.13*wave(u*2,v*3)-stain*.22-scratch-cracks;relief+=fine*.06-cracks*.6-scratch*.4;h[k]=relief;const rgb=base.clone().convertLinearToSRGB();if(moss>0)rgb.lerp(new T.Color(0x53613a).convertLinearToSRGB(),Math.min(.6,moss));albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.12*(n-.5))));rough.set([q,q,q,255],k*4);}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
