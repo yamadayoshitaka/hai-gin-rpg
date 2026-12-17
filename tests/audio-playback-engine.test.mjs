@@ -33,3 +33,39 @@ test('dialogue reading and voice overrides',async()=>{
  await engine.playDialogue({masterId:'castle'},{text:'王城',reading:'おうじょう',voice:{rate:1.2}});
  assert.deepEqual(spoken[0],{text:'王城',reading:'おうじょう',voice:{pitch:2,rate:1.2}});
 });
+
+import {readFileSync} from 'node:fs';
+import {resolveAudioProfile} from '../src/audio-profile-resolver.mjs';
+const load=name=>JSON.parse(readFileSync(new URL('../data/'+name,import.meta.url),'utf8'));
+test('all 51 classified effects are referenced by shared profiles',()=>{
+ const registry=load('rpg-effect-profiles.json');
+ const members=load('kenney-rpg-audio-members.json').members;
+ const ids=new Set(members.map(x=>x.id));
+ assert.equal(ids.size,51);
+ const used=new Set();
+ for(const layer of [...Object.values(registry.categoriesDefaults),...Object.values(registry.classes)])
+  for(const entry of Object.values(layer.events)){
+   assert.ok(entry.assetIds.length);
+   for(const id of entry.assetIds){assert.ok(ids.has(id),id);used.add(id);}
+  }
+ assert.deepEqual(used,ids);
+});
+test('variant playback avoids repeats, ignores missing assets and isolates instances',async()=>{
+ const registry={categoriesDefaults:{human:{events:{step:{assetIds:['a','missing','b','a']}}}},instances:{silent:{events:{step:null}}}};
+ const created=[];
+ const engine=createAudioPlaybackEngine({registry,assets:{a:'a.ogg',b:'b.ogg'},random:()=>0,createAudio(url){created.push(url);return {addEventListener(){},async play(){},pause(){}};}});
+ for(const instanceId of ['one','one','two','one','two'])assert.equal(await engine.playEvent({category:'human',instanceId},'step'),true);
+ assert.deepEqual(created,['a.ogg','b.ogg','a.ogg','a.ogg','b.ogg']);
+ assert.equal(await engine.playEvent({category:'human',instanceId:'silent'},'step'),false);
+ engine.stopAll();
+ await engine.playEvent({category:'human',instanceId:'two'},'step');
+ assert.equal(created.at(-1),'a.ogg');
+});
+test('shared effect classes inherit and allow individual overrides',()=>{
+ const registry=load('rpg-effect-profiles.json');
+ registry.masters.custom={events:{open:{assetIds:['custom']}}};
+ registry.instances.silent={events:{close:null}};
+ const p=resolveAudioProfile(registry,{category:'object',classId:'door',masterId:'custom',instanceId:'silent'});
+ assert.deepEqual(p.events.open,{assetIds:['custom']});
+ assert.equal(p.events.close,null);
+});
