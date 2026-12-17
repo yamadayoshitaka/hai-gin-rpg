@@ -1,4 +1,4 @@
-import hashlib,json,pathlib,urllib.request,urllib.parse,zipfile,io
+import hashlib,json,pathlib,urllib.request,urllib.parse,zipfile,io,re,html
 from html.parser import HTMLParser
 class Links(HTMLParser):
     def __init__(self):
@@ -10,7 +10,8 @@ class Links(HTMLParser):
             if urllib.parse.urlsplit(href).path.lower().endswith('.zip'):self.urls.append(href)
 def official_zip(page):
     with urllib.request.urlopen(urllib.request.Request(page,headers={'User-Agent':'Mozilla/5.0'}),timeout=60) as r:
-        parser=Links();parser.feed(r.read(2*1024*1024).decode('utf-8','replace'))
+        parser=Links(); body=r.read(2*1024*1024).decode('utf-8','replace'); parser.feed(body)
+        parser.urls.extend(html.unescape(u) for u in re.findall(r'''["']([^"'<>\s]+\.zip(?:\?[^"'<>\s]*)?)["']''',body,re.I))
     urls=list(dict.fromkeys(urllib.parse.urljoin(page,u) for u in parser.urls))
     urls=[u for u in urls if urllib.parse.urlsplit(u).scheme=='https' and urllib.parse.urlsplit(u).hostname in ('kenney.nl','www.kenney.nl')]
     if len(urls)!=1:
