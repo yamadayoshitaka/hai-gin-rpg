@@ -1,7 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 // Deterministic seamless material maps, generated once and shared by all tile instances.
-function surface(id){
+function surface(id,tint=null){
 const N=512, color=new Uint8Array(N*N*4), normal=new Uint8Array(N*N*4), heights=new Float32Array(N*N);
 function hash(x,y){let n=Math.imul(x,374761393)+Math.imul(y,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295}
 function noise(x,y,f){let a=x/N*f,b=y/N*f,i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const h=(a,b)=>hash((a+f)%f,(b+f)%f);return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v}
@@ -9,7 +9,7 @@ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,k=i*4,n=noise(x,y,8),m=no
 if(id==='road'){const row=Math.floor(y/32),xx=(x+(row%2)*32)%64,yy=y%32;const edge=Math.min(xx,64-xx,yy,32-yy),stone=hash(Math.floor((x+(row%2)*32)/64)%8,row);const bevel=Math.min(1,edge/4);h=bevel*.65+fine*.10;const t=65+bevel*(55+stone*45)+m*14+grain*10;rgb=[t*1.04,t,t*.91]}
 else if(id==='grass'){const blade=Math.pow(grain,5),patch=n*.55+m*.45;h=patch*.25+blade*.4+fine*.1;rgb=[43+patch*48+blade*24,65+patch*65+blade*42,27+patch*27+blade*13]}
 else{const pebble=Math.max(0,(fine-.67)*3);h=n*.18+m*.25+pebble*.4+grain*.06;const t=76+n*35+m*23+grain*15+pebble*30;rgb=[t*1.17,t*.94,t*.72]}
-heights[i]=h;color.set([...rgb.map(v=>Math.min(255,v)),255],k)}
+if(tint){const target=[parseInt(tint.slice(1,3),16),parseInt(tint.slice(3,5),16),parseInt(tint.slice(5,7),16)],lum=(rgb[0]+rgb[1]+rgb[2])/3/110;rgb=target.map(v=>v*(.65+.35*lum))}heights[i]=h;color.set([...rgb.map(v=>Math.min(255,v)),255],k)}
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){const at=(a,b)=>heights[((b+N)%N)*N+(a+N)%N],dx=(at(x-1,y)-at(x+1,y))*1.6,dy=(at(x,y-1)-at(x,y+1))*1.6,l=Math.hypot(dx,dy,1);normal.set([128+127*dx/l,128+127*dy/l,128+127/l,255],(y*N+x)*4)}
 function tex(data,srgb){const t=new THREE.DataTexture(data,N,N);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
 return {map:tex(color,true),normalMap:tex(normal,false)};
@@ -26,8 +26,8 @@ export async function compileMap(map,defs,person,tileSize,progress=()=>{}){
   for(const id of new Set(map.tiles)){
     progress('素材画像を準備: '+id);await frameYield();
     const c=canvasOf(512,512),n=canvasOf(512,512),cg=c.getContext('2d'),ng=n.getContext('2d');
-    if(['grass','dirt','road'].includes(id)){
-      const t=surface(id);cg.putImageData(new ImageData(new Uint8ClampedArray(t.map.image.data),512,512),0,0);ng.putImageData(new ImageData(new Uint8ClampedArray(t.normalMap.image.data),512,512),0,0);t.map.dispose();t.normalMap.dispose();
+    if(['grass','dirt','road'].includes(defs.get(id).baseTileId||id)){
+      const t=surface(defs.get(id).baseTileId||id,defs.get(id).visualVariant?defs.get(id).color:null);cg.putImageData(new ImageData(new Uint8ClampedArray(t.map.image.data),512,512),0,0);ng.putImageData(new ImageData(new Uint8ClampedArray(t.normalMap.image.data),512,512),0,0);t.map.dispose();t.normalMap.dispose();
     }else{cg.fillStyle=defs.get(id).color;cg.fillRect(0,0,512,512);ng.fillStyle='rgb(128,128,255)';ng.fillRect(0,0,512,512)}
     sources.set(id,{c,n});
   }
@@ -54,7 +54,7 @@ export async function importMapPackage(raw){if(raw?.format!=='sr-map-baked-v1')t
 export function createMapRenderer(canvas){
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));const scene=new THREE.Scene();scene.background=new THREE.Color(0xa5c3d2);scene.fog=new THREE.Fog(0xa5c3d2,45,120);const camera=new THREE.PerspectiveCamera(65,1,.1,180);scene.add(new THREE.HemisphereLight(0xffffff,0x65704e,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(20,35,15);scene.add(light);const terrain=new THREE.Group();scene.add(terrain);const actor=new THREE.Group();scene.add(actor);let baked=null,signature='',actorKey='',lastW=0,lastH=0,hero=null,heroAction=null,heroMixer=null,heroClips=[];const matrix=new THREE.Matrix4();const surfaces=new Map();
 function clear(group){for(const m of [...group.children]){group.remove(m);m.geometry?.dispose();m.material?.dispose()}}
-function build(map,defs,size){if(baked){for(const m of terrain.children){m.material.map?.dispose();m.material.normalMap?.dispose()}baked=null}clear(terrain);const buckets=new Map();map.tiles.forEach((id,i)=>{if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(i)});for(const [id,indices] of buckets){const geo=new THREE.PlaneGeometry(size,size);geo.rotateX(-Math.PI/2);const textured=['grass','dirt','road'].includes(id);if(textured&&!surfaces.has(id))surfaces.set(id,surface(id));const mat=new THREE.MeshStandardMaterial({color:textured?0xffffff:defs.get(id).color,roughness:1,...(surfaces.get(id)||{}),normalScale:new THREE.Vector2(.65,.65)});const mesh=new THREE.InstancedMesh(geo,mat,indices.length);indices.forEach((i,k)=>{matrix.makeTranslation((i%map.width+.5)*size,0,(Math.floor(i/map.width)+.5)*size);mesh.setMatrixAt(k,matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();terrain.add(mesh)}}
+function build(map,defs,size){if(baked){for(const m of terrain.children){m.material.map?.dispose();m.material.normalMap?.dispose()}baked=null}clear(terrain);const buckets=new Map();map.tiles.forEach((id,i)=>{if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(i)});for(const [id,indices] of buckets){const geo=new THREE.PlaneGeometry(size,size);geo.rotateX(-Math.PI/2);const def=defs.get(id),base=def.baseTileId||id,textured=['grass','dirt','road'].includes(base);if(textured&&!surfaces.has(id))surfaces.set(id,surface(base,def.visualVariant?def.color:null));const mat=new THREE.MeshStandardMaterial({color:textured?0xffffff:defs.get(id).color,roughness:1,...(surfaces.get(id)||{}),normalScale:new THREE.Vector2(.65,.65)});const mesh=new THREE.InstancedMesh(geo,mat,indices.length);indices.forEach((i,k)=>{matrix.makeTranslation((i%map.width+.5)*size,0,(Math.floor(i/map.width)+.5)*size);mesh.setMatrixAt(k,matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();terrain.add(mesh)}}
 function buildActor(p){clear(actor);const h=p.height,r=p.radius;const body=new THREE.Mesh(new THREE.CapsuleGeometry(r*.65,h*.36,4,8),new THREE.MeshStandardMaterial({color:p.appearance.color}));body.position.y=h*.48;actor.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(h*.105,12,8),new THREE.MeshStandardMaterial({color:0xc7aa89}));head.position.y=h*.87;actor.add(head);for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(r*.24,h*.24,3,6),new THREE.MeshStandardMaterial({color:0x303c4b}));leg.position.set(side*r*.34,h*.19,0);actor.add(leg)}}
 // Reuse the production Open World action export; never register or create a substitute actor.
 async function loadHeroine(progress){

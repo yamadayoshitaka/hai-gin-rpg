@@ -157,6 +157,941 @@
         "albedo": true,
         "normal": true
       }
+    },
+    {
+      "id": "grass-short",
+      "color": "#73994e",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-short",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#73994e"
+      },
+      "name": "草地 / short",
+      "categoryId": "tile-family-grass",
+      "baseTileId": "grass",
+      "visualVariant": true
+    },
+    {
+      "id": "grass-long",
+      "color": "#527e38",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-long",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#527e38"
+      },
+      "name": "草地 / long",
+      "categoryId": "tile-family-grass",
+      "baseTileId": "grass",
+      "visualVariant": true
+    },
+    {
+      "id": "grass-wild",
+      "color": "#697b46",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-wild",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#697b46"
+      },
+      "name": "草地 / wild",
+      "categoryId": "tile-family-grass",
+      "baseTileId": "grass",
+      "visualVariant": true
+    },
+    {
+      "id": "grass-dry",
+      "color": "#a4975d",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-dry",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a4975d"
+      },
+      "name": "草地 / dry",
+      "categoryId": "tile-family-grass",
+      "baseTileId": "grass",
+      "visualVariant": true
+    },
+    {
+      "id": "dirt-red",
+      "color": "#a36b4e",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt-red",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a36b4e"
+      },
+      "name": "土 / red",
+      "categoryId": "tile-family-dirt",
+      "baseTileId": "dirt",
+      "visualVariant": true
+    },
+    {
+      "id": "dirt-black",
+      "color": "#514638",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt-black",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#514638"
+      },
+      "name": "土 / black",
+      "categoryId": "tile-family-dirt",
+      "baseTileId": "dirt",
+      "visualVariant": true
+    },
+    {
+      "id": "dirt-dry",
+      "color": "#a88961",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt-dry",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a88961"
+      },
+      "name": "土 / dry",
+      "categoryId": "tile-family-dirt",
+      "baseTileId": "dirt",
+      "visualVariant": true
+    },
+    {
+      "id": "dirt-wet",
+      "color": "#69513c",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt-wet",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#69513c"
+      },
+      "name": "土 / wet",
+      "categoryId": "tile-family-dirt",
+      "baseTileId": "dirt",
+      "visualVariant": true
+    },
+    {
+      "id": "sand-beach",
+      "color": "#cbb584",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand-beach",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "砂 / beach",
+      "categoryId": "tile-family-sand",
+      "baseTileId": "sand",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#cbb584"
+      }
+    },
+    {
+      "id": "sand-fine",
+      "color": "#d8c398",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand-fine",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "砂 / fine",
+      "categoryId": "tile-family-sand",
+      "baseTileId": "sand",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#d8c398"
+      }
+    },
+    {
+      "id": "sand-gravel",
+      "color": "#a99e87",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand-gravel",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "砂 / gravel",
+      "categoryId": "tile-family-sand",
+      "baseTileId": "sand",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#a99e87"
+      }
+    },
+    {
+      "id": "rock-gray",
+      "color": "#858681",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "rock-gray",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "岩盤 / gray",
+      "categoryId": "tile-family-rock",
+      "baseTileId": "stone",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#858681"
+      }
+    },
+    {
+      "id": "rock-red",
+      "color": "#a46e59",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "rock-red",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "岩盤 / red",
+      "categoryId": "tile-family-rock",
+      "baseTileId": "stone",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#a46e59"
+      }
+    },
+    {
+      "id": "rock-black",
+      "color": "#4d5154",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "rock-black",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "岩盤 / black",
+      "categoryId": "tile-family-rock",
+      "baseTileId": "stone",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#4d5154"
+      }
+    },
+    {
+      "id": "road-dirt",
+      "color": "#a58a67",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road-dirt",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a58a67"
+      },
+      "name": "街道 / dirt",
+      "categoryId": "tile-family-road",
+      "baseTileId": "road",
+      "visualVariant": true
+    },
+    {
+      "id": "road-gravel",
+      "color": "#9b9588",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road-gravel",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#9b9588"
+      },
+      "name": "街道 / gravel",
+      "categoryId": "tile-family-road",
+      "baseTileId": "road",
+      "visualVariant": true
+    },
+    {
+      "id": "road-paved",
+      "color": "#a6a29a",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road-paved",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a6a29a"
+      },
+      "name": "街道 / paved",
+      "categoryId": "tile-family-road",
+      "baseTileId": "road",
+      "visualVariant": true
+    },
+    {
+      "id": "road-mountain",
+      "color": "#807665",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road-mountain",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#807665"
+      },
+      "name": "街道 / mountain",
+      "categoryId": "tile-family-road",
+      "baseTileId": "road",
+      "visualVariant": true
+    },
+    {
+      "id": "water-sea",
+      "color": "#426f91",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water-sea",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "水面 / sea",
+      "categoryId": "tile-family-water",
+      "baseTileId": "water",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#426f91"
+      }
+    },
+    {
+      "id": "water-river",
+      "color": "#537e99",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water-river",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "水面 / river",
+      "categoryId": "tile-family-water",
+      "baseTileId": "water",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#537e99"
+      }
+    },
+    {
+      "id": "water-lake",
+      "color": "#4f8790",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water-lake",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "水面 / lake",
+      "categoryId": "tile-family-water",
+      "baseTileId": "water",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#4f8790"
+      }
+    },
+    {
+      "id": "water-shallow",
+      "color": "#7da9a2",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water-shallow",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "水面 / shallow",
+      "categoryId": "tile-family-water",
+      "baseTileId": "water",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#7da9a2"
+      }
+    },
+    {
+      "id": "water-wetland",
+      "color": "#677c68",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water-wetland",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "水面 / wetland",
+      "categoryId": "tile-family-water",
+      "baseTileId": "water",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#677c68"
+      }
+    },
+    {
+      "id": "shore-riverbank",
+      "color": "#9d9277",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "shore-riverbank",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "岸辺 / riverbank",
+      "categoryId": "tile-family-shore",
+      "baseTileId": "sand",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#9d9277"
+      }
+    },
+    {
+      "id": "shore-beach",
+      "color": "#c8b582",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "shore-beach",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "岸辺 / beach",
+      "categoryId": "tile-family-shore",
+      "baseTileId": "sand",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#c8b582"
+      }
+    },
+    {
+      "id": "shore-rocky",
+      "color": "#777a75",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "shore-rocky",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "岸辺 / rocky",
+      "categoryId": "tile-family-shore",
+      "baseTileId": "sand",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#777a75"
+      }
+    },
+    {
+      "id": "stone-gray",
+      "color": "#92928b",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "stone-gray",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "石床 / gray",
+      "categoryId": "tile-family-stone",
+      "baseTileId": "stone",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#92928b"
+      }
+    },
+    {
+      "id": "stone-warm",
+      "color": "#a59a83",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "stone-warm",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "石床 / warm",
+      "categoryId": "tile-family-stone",
+      "baseTileId": "stone",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#a59a83"
+      }
+    },
+    {
+      "id": "stone-dark",
+      "color": "#626568",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "stone-dark",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "name": "石床 / dark",
+      "categoryId": "tile-family-stone",
+      "baseTileId": "stone",
+      "visualVariant": true,
+      "material": {
+        "type": "procedural",
+        "variantTint": "#626568"
+      }
     }
   ]
 }

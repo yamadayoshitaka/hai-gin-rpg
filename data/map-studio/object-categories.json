@@ -7,23 +7,79 @@
       "children": [
         {
           "id": "ground",
-          "name": "地面"
+          "name": "地面",
+          "children": [
+            {
+              "id": "tile-family-grass",
+              "name": "草地"
+            },
+            {
+              "id": "tile-family-dirt",
+              "name": "土"
+            },
+            {
+              "id": "tile-family-sand",
+              "name": "砂"
+            },
+            {
+              "id": "tile-family-rock",
+              "name": "岩盤"
+            }
+          ]
         },
         {
           "id": "road",
-          "name": "道路"
+          "name": "道路",
+          "children": [
+            {
+              "id": "tile-family-road",
+              "name": "街道"
+            }
+          ]
         },
         {
           "id": "slope",
-          "name": "傾斜・段差"
+          "name": "傾斜・段差",
+          "children": [
+            {
+              "id": "tile-family-slope",
+              "name": "斜面"
+            }
+          ]
         },
         {
           "id": "water",
-          "name": "水辺"
+          "name": "水辺",
+          "children": [
+            {
+              "id": "tile-family-water",
+              "name": "水面"
+            },
+            {
+              "id": "tile-family-shore",
+              "name": "岸辺"
+            }
+          ]
         },
         {
           "id": "floor",
-          "name": "床・階段"
+          "name": "床・階段",
+          "children": [
+            {
+              "id": "tile-family-stone",
+              "name": "石床"
+            }
+          ]
+        },
+        {
+          "id": "transition",
+          "name": "境界",
+          "children": [
+            {
+              "id": "tile-family-blend",
+              "name": "混合境界"
+            }
+          ]
         }
       ]
     },

@@ -332,12 +332,12 @@
   "compatibility": {
     "preserveBaseTileIds": true,
     "unimplementedFamilies": [
-      "rock",
-      "shore",
       "slope",
       "blend"
     ],
-    "rendererIntegration": "pending",
-    "textures": "pending"
+    "rendererIntegration": "partial",
+    "textures": "procedural tint for grass/dirt/road variants; other surfaces flat",
+    "catalogHierarchy": "implemented for visual variants",
+    "boundarySelection": "pending"
   }
 }
