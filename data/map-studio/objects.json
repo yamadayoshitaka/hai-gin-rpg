@@ -35,6 +35,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:wood"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -71,6 +84,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:generic"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -106,6 +132,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -141,6 +180,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -176,6 +228,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -211,6 +276,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -246,6 +324,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -292,6 +383,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:wood"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -338,6 +442,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:wood"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -384,6 +501,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:generic"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -430,6 +560,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:generic"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -476,6 +619,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:generic"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -522,6 +678,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "material:wood"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": "dynamic",
+        "destructionGravityEnabled": true
       }
     },
     {
@@ -558,6 +727,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -594,6 +776,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -630,6 +825,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -666,6 +874,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -702,6 +923,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -738,6 +972,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -774,6 +1021,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plaster",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -1192,6 +1452,19 @@
             ]
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -1523,6 +1796,19 @@
           }
         ],
         "anchors": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -1855,6 +2141,19 @@
             "floor": 1
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -2114,6 +2413,19 @@
           }
         ],
         "anchors": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -2494,6 +2806,19 @@
             "floor": 1
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4064,6 +4389,19 @@
             "floor": 1
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4100,6 +4438,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4136,6 +4487,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4172,6 +4536,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4208,6 +4585,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4244,6 +4634,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plaster",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4280,6 +4683,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4316,6 +4732,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4352,6 +4781,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4388,6 +4830,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plaster",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4424,6 +4879,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "soil",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4460,6 +4928,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4496,6 +4977,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4532,6 +5026,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4568,6 +5075,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4604,6 +5124,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4640,6 +5173,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4676,6 +5222,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4712,6 +5271,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "glass",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4748,6 +5320,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "glass",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4784,6 +5369,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4820,6 +5418,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "leather",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4856,6 +5467,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4892,6 +5516,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4928,6 +5565,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -4964,6 +5614,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5000,6 +5663,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plant",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5036,6 +5712,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "soil",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5072,6 +5761,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "soil",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5108,6 +5810,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plant",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5144,6 +5859,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plant",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5180,6 +5908,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "plant",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5216,6 +5957,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5252,6 +6006,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "glass",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5288,6 +6055,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5324,6 +6104,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5360,6 +6153,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5396,6 +6202,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5432,6 +6251,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5468,6 +6300,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5504,6 +6349,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5540,6 +6398,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5576,6 +6447,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5612,6 +6496,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5648,6 +6545,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5684,6 +6594,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5720,6 +6643,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5756,6 +6692,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5792,6 +6741,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5828,6 +6790,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5864,6 +6839,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5900,6 +6888,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5936,6 +6937,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -5972,6 +6986,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "soil",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6008,6 +7035,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6044,6 +7084,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6080,6 +7133,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6116,6 +7182,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6152,6 +7231,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6188,6 +7280,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6224,6 +7329,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6260,6 +7378,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -6404,7 +7535,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-chair",
@@ -6567,7 +7711,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-bed",
@@ -6749,7 +7906,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-bench",
@@ -6911,6 +8081,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -7093,7 +8276,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-door",
@@ -7218,7 +8414,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-fireplace",
@@ -7362,7 +8571,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-flowerbed",
@@ -7505,6 +8727,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -7648,6 +8883,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -7734,6 +8982,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -7897,7 +9158,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-fountain",
@@ -8306,6 +9580,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -8658,6 +9945,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -8896,6 +10196,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -9020,6 +10333,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -9182,6 +10508,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -9325,6 +10664,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -9449,6 +10801,19 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -13847,6 +15212,19 @@
             "floor": 1
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -17245,6 +18623,19 @@
             "floor": 2
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -21444,6 +22835,19 @@
             "floor": 2
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -29254,6 +30658,19 @@
             "floor": 3
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -31651,6 +33068,19 @@
             "floor": 1
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -33421,6 +34851,19 @@
             "floor": 1
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -42662,6 +44105,19 @@
             "floor": 3
           }
         ]
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -42807,7 +44263,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "bath",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-washbasin",
@@ -42971,7 +44440,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "bath",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-toilet",
@@ -43116,7 +44598,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "toilet",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-privacy-screen",
@@ -43185,7 +44680,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "toilet",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-kitchen-counter",
@@ -43273,7 +44781,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "kitchen",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-stove",
@@ -43361,7 +44882,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "kitchen",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-sink",
@@ -43525,7 +45059,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "kitchen",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-wardrobe",
@@ -43613,7 +45160,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "storage",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-chest",
@@ -43701,7 +45261,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "storage",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-wall-clock",
@@ -43808,7 +45381,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "decor",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-carpet",
@@ -43877,7 +45463,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "decor",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-painting",
@@ -43965,7 +45564,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "decor",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-curtain",
@@ -44034,7 +45646,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "decor",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-pillow",
@@ -44103,7 +45728,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "sleep",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-blanket",
@@ -44172,7 +45810,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "sleep",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-plate",
@@ -44241,7 +45892,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "dining",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-cup",
@@ -44310,7 +45974,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "dining",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-cooking-pot",
@@ -44379,7 +46056,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "kitchen",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-bucket",
@@ -44448,7 +46138,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "bath",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-towel",
@@ -44517,7 +46220,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "bath",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-candleholder",
@@ -44605,7 +46321,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "lighting",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-vase",
@@ -44674,7 +46403,20 @@
         "mapFeatures": []
       },
       "interiorCategory": "decor",
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-castle",
@@ -60731,6 +62473,19 @@
           "daylight": "window-driven",
           "farLights": "emissive-only"
         }
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -60767,6 +62522,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -60803,6 +62571,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -60839,6 +62620,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -60875,6 +62669,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61100,6 +62907,19 @@
         "type": "lift",
         "role": "lift-platform",
         "animated": true
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61249,6 +63069,19 @@
         "type": "lift",
         "role": "lift-winch",
         "animated": true
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61341,6 +63174,19 @@
         "type": "lift",
         "role": "lift-rail",
         "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61471,6 +63317,19 @@
         "type": "lift",
         "role": "lift-landing",
         "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61585,6 +63444,19 @@
           "gear-secondary"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61869,6 +63741,19 @@
           "gate"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -61982,6 +63867,19 @@
           "deck"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62095,6 +63993,19 @@
           "axle"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62626,6 +64537,19 @@
           "wheel"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62777,6 +64701,19 @@
           "rotor"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62871,6 +64808,19 @@
           "water-emitter"
         ],
         "status": "design-only"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62907,6 +64857,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62943,6 +64906,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -62979,6 +64955,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -63015,6 +65004,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -63051,6 +65053,19 @@
         "environment": "outdoor",
         "animation": "none",
         "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "wood",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
       }
     },
     {
@@ -63233,7 +65248,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-dais",
@@ -63339,7 +65367,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-banner",
@@ -63426,7 +65467,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-chandelier",
@@ -63608,7 +65662,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-canopy-bed",
@@ -63809,7 +65876,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-bookcase",
@@ -64390,7 +66470,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-arch",
@@ -64724,7 +66817,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-column",
@@ -64849,7 +66955,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-window",
@@ -65278,7 +67397,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-stair",
@@ -65707,7 +67839,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-wall-panel",
@@ -65851,7 +67996,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-vault",
@@ -66223,7 +68381,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-torch",
@@ -66329,7 +68500,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-royal-hearth",
@@ -66473,7 +68657,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-crenellation",
@@ -66579,7 +68776,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-buttress-tall",
@@ -66685,7 +68895,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-spire-compact",
@@ -66791,7 +69014,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-cornice-band",
@@ -66878,7 +69114,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-battlement",
@@ -67003,7 +69252,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-buttress",
@@ -67090,7 +69352,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-spire",
@@ -67386,7 +69661,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-cornice",
@@ -67473,7 +69761,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     },
     {
       "id": "arch-assembly-castle-plinth",
@@ -67560,7 +69861,20 @@
         "anchors": [],
         "mapFeatures": []
       },
-      "objectLayer": "small-prop"
+      "objectLayer": "small-prop",
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": null,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false
+      }
     }
   ],
   "architectureMaterials": {
