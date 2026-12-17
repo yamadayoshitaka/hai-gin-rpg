@@ -45,6 +45,12 @@ function architectureTexture(T,d){
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N,v=j/N,k=j*N+i,n=hash(i,j),s=d.surface;let relief=.5,shade=1;
  if(s==='stone'||s==='roof'){const rows=s==='stone'?4:8,cols=s==='stone'?4:6,row=Math.floor(v*rows),x=fract(u*cols+(row%2)*.5),y=fract(v*rows),edge=Math.min(x,1-x,y,1-y),joint=Math.min(1,edge*24);relief=.15+.65*joint+.12*n;shade=(.56+.44*joint)*(.85+.25*hash(Math.floor(u*cols+(row%2)*.5)%cols,row));}
  else if(s==='wood'){const grain=Math.sin(2*Math.PI*(u*24+.18*wave(u*3,v*2)));relief=.5+.15*grain+.09*n;shade=.9+.15*grain;}
+ else if(s==='fabric'){const a=Math.sin(u*Math.PI*128),b=Math.sin(v*Math.PI*128);relief=.5+.14*a*b+.04*n;shade=.92+.08*a*b+.04*n;}
+ else if(s==='earth'){const grain=hash(Math.floor(i/3),Math.floor(j/3));relief=.35+.35*grain+.18*n;shade=.7+.3*grain+.15*n;}
+ else if(s==='vegetation'){const patch=.5+.5*wave(u*9,v*11);relief=.3+.4*patch+.15*n;shade=.65+.35*patch+.12*n;}
+ else if(s==='glass'){relief=.5+.025*wave(u*4,v*3);shade=.95+.05*wave(u*3,v*2);}
+ else if(s==='ceramic'){relief=.5+.025*wave(u*8,v*9)+.025*n;shade=.92+.08*wave(u*4,v*3);}
+ else if(s==='metal'){relief=.5+.025*n+.03*wave(u*32,v*2);shade=.88+.12*n;}
  else {relief=.45+.1*wave(u*5,v*7)+.15*n;shade=.9+.17*n;}
  // Multi-scale weathering, damp stains, moss and surface abrasion.
  const broad=.5+.5*wave(u*3,v*2),fine=.5+.5*wave(u*13,v*11),stain=Math.max(0,broad*.7+fine*.3-.58)*2;
