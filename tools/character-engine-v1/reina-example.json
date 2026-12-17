@@ -1,0 +1,6 @@
+{
+ "schema":"silver-reign.character-engine.v1",
+ "character_id":"reina",
+ "source":{"image":"11354.webp","views":{"front":{"rect":[20,400,255,966]},"right":{"rect":[280,400,437,966]},"back":{"rect":[495,400,720,966]},"left":{"rect":[785,400,945,966]}}},
+ "settings":{"resolution":160,"max_candidates":6}
+}
