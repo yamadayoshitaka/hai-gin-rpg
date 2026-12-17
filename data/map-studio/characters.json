@@ -82,7 +82,14 @@
         "goal": "犠牲を最小化する",
         "weakness": "決断を抱え込む",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": "silver-capital",
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -119,7 +126,14 @@
         "goal": "民を守る",
         "weakness": "自分を後回しにする",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": "silver-capital",
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -162,7 +176,14 @@
         "goal": "王国の再建",
         "weakness": "孤独を隠す",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -199,7 +220,14 @@
         "goal": "若者を守る",
         "weakness": "過去への後悔",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -236,7 +264,14 @@
         "goal": "命を救う",
         "weakness": "無理をする",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -273,7 +308,14 @@
         "goal": "仲間の安全",
         "weakness": "他人を信用しにくい",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -310,7 +352,14 @@
         "goal": "自由を得る",
         "weakness": "衝動的",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -347,7 +396,14 @@
         "goal": "部隊を生還させる",
         "weakness": "金銭に厳しい",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -384,7 +440,14 @@
         "goal": "技術で戦を変える",
         "weakness": "実験に没頭する",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -421,7 +484,14 @@
         "goal": "歴史を残す",
         "weakness": "決断が遅い",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -458,7 +528,14 @@
         "goal": "家族を見つける",
         "weakness": "危険に疎い",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "silver",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -495,7 +572,14 @@
         "goal": "森を守る",
         "weakness": "都市に不慣れ",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "neutral",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -532,7 +616,14 @@
         "goal": "国境を守る",
         "weakness": "融通が利かない",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "flame",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -569,7 +660,14 @@
         "goal": "帝国を統一する",
         "weakness": "支配欲",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "flame",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -606,7 +704,14 @@
         "goal": "民の信頼を得る",
         "weakness": "経験不足",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "flame",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -643,7 +748,14 @@
         "goal": "国家の安定",
         "weakness": "秘密主義",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "flame",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -680,7 +792,14 @@
         "goal": "部下を守る",
         "weakness": "力に頼る",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "flame",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -717,7 +836,14 @@
         "goal": "王国の独立",
         "weakness": "弱みを見せない",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "green",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -754,7 +880,14 @@
         "goal": "航路を守る",
         "weakness": "賭けに出やすい",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "green",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -791,7 +924,14 @@
         "goal": "陰謀を暴く",
         "weakness": "疑い深い",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "green",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -828,7 +968,14 @@
         "goal": "鐘の伝承を守る",
         "weakness": "変化を恐れる",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "bellkeepers",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -865,7 +1012,14 @@
         "goal": "記録を守る",
         "weakness": "形式に固執する",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": "archive",
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "chapter-event",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -902,7 +1056,14 @@
         "goal": "近所の平穏",
         "weakness": "噂好き",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -939,7 +1100,14 @@
         "goal": "昇進",
         "weakness": "経験不足",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -976,7 +1144,14 @@
         "goal": "商売の繁栄",
         "weakness": "利益優先",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1013,7 +1188,14 @@
         "goal": "技術の継承",
         "weakness": "頑固",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1050,7 +1232,14 @@
         "goal": "豊作",
         "weakness": "天候を心配する",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1087,7 +1276,14 @@
         "goal": "客の満足",
         "weakness": "働きすぎ",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1124,7 +1320,14 @@
         "goal": "未知の土地",
         "weakness": "計画不足",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1161,7 +1364,14 @@
         "goal": "知識の発見",
         "weakness": "世間知らず",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1198,7 +1408,14 @@
         "goal": "地域の伝統",
         "weakness": "変化に慎重",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1235,7 +1452,14 @@
         "goal": "報酬と生還",
         "weakness": "警戒心が強い",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1272,7 +1496,14 @@
         "goal": "近所の平穏",
         "weakness": "噂好き",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1309,7 +1540,14 @@
         "goal": "昇進",
         "weakness": "経験不足",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1346,7 +1584,14 @@
         "goal": "商売の繁栄",
         "weakness": "利益優先",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1383,7 +1628,14 @@
         "goal": "技術の継承",
         "weakness": "頑固",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1420,7 +1672,14 @@
         "goal": "豊作",
         "weakness": "天候を心配する",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1457,7 +1716,14 @@
         "goal": "客の満足",
         "weakness": "働きすぎ",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1494,7 +1760,14 @@
         "goal": "未知の土地",
         "weakness": "計画不足",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1531,7 +1804,14 @@
         "goal": "知識の発見",
         "weakness": "世間知らず",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1568,7 +1848,14 @@
         "goal": "地域の伝統",
         "weakness": "変化に慎重",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     },
     {
@@ -1605,7 +1892,14 @@
         "goal": "報酬と生還",
         "weakness": "警戒心が強い",
         "massSource": "design-estimate",
-        "physicsProfile": "character-default"
+        "physicsProfile": "character-default",
+        "storyPlacement": {
+          "factionId": null,
+          "events": [],
+          "initialTerritoryId": null,
+          "placementMode": "population",
+          "status": "logical-placement"
+        }
       }
     }
   ],
@@ -1654,7 +1948,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1701,7 +2000,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1748,7 +2052,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1795,7 +2104,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1842,7 +2156,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1889,7 +2208,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1936,7 +2260,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -1983,7 +2312,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2030,7 +2364,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2077,7 +2416,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2124,7 +2468,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2171,7 +2520,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2218,7 +2572,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2265,7 +2624,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2312,7 +2676,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2359,7 +2728,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2406,7 +2780,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2453,7 +2832,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2500,7 +2884,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2547,7 +2936,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2594,7 +2988,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2641,7 +3040,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2688,7 +3092,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2735,7 +3144,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2782,7 +3196,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2829,7 +3248,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2876,7 +3300,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2923,7 +3352,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -2970,7 +3404,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3017,7 +3456,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3064,7 +3508,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3111,7 +3560,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3158,7 +3612,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3205,7 +3664,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3252,7 +3716,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3299,7 +3768,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3346,7 +3820,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3393,7 +3872,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3440,7 +3924,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3487,7 +3976,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3534,7 +4028,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3581,7 +4080,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3628,7 +4132,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3675,7 +4184,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3722,7 +4236,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3769,7 +4288,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3816,7 +4340,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3863,7 +4392,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3910,7 +4444,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -3957,7 +4496,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4004,7 +4548,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4051,7 +4600,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4098,7 +4652,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4145,7 +4704,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4192,7 +4756,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4239,7 +4808,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4286,7 +4860,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4333,7 +4912,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4380,7 +4964,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4427,7 +5016,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4474,7 +5068,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4521,7 +5120,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4568,7 +5172,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4615,7 +5224,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4662,7 +5276,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4709,7 +5328,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4756,7 +5380,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4803,7 +5432,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4850,7 +5484,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4897,7 +5536,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4944,7 +5588,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -4991,7 +5640,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5038,7 +5692,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5085,7 +5744,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5132,7 +5796,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5179,7 +5848,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5226,7 +5900,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5273,7 +5952,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5320,7 +6004,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5367,7 +6056,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5414,7 +6108,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5461,7 +6160,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5508,7 +6212,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5555,7 +6264,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5602,7 +6316,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5649,7 +6368,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5696,7 +6420,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5743,7 +6472,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5790,7 +6524,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5837,7 +6576,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5884,7 +6628,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5931,7 +6680,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -5978,7 +6732,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6025,7 +6784,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6072,7 +6836,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6119,7 +6888,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6166,7 +6940,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6213,7 +6992,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6260,7 +7044,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6307,7 +7096,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6354,7 +7148,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6401,7 +7200,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6448,7 +7252,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6495,7 +7304,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6542,7 +7356,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6589,7 +7408,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6636,7 +7460,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6683,7 +7512,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6730,7 +7564,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6777,7 +7616,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6824,7 +7668,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6871,7 +7720,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6918,7 +7772,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -6965,7 +7824,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7012,7 +7876,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7059,7 +7928,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7106,7 +7980,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7153,7 +8032,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7200,7 +8084,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7247,7 +8136,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7294,7 +8188,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7341,7 +8240,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7388,7 +8292,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7435,7 +8344,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7482,7 +8396,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7529,7 +8448,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7576,7 +8500,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7623,7 +8552,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7670,7 +8604,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7717,7 +8656,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7764,7 +8708,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7811,7 +8760,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7858,7 +8812,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7905,7 +8864,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7952,7 +8916,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -7999,7 +8968,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8046,7 +9020,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8093,7 +9072,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8140,7 +9124,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8187,7 +9176,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8234,7 +9228,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8281,7 +9280,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8328,7 +9332,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8375,7 +9384,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8422,7 +9436,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8469,7 +9488,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8516,7 +9540,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8563,7 +9592,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8610,7 +9644,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8657,7 +9696,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8704,7 +9748,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8751,7 +9800,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8798,7 +9852,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8845,7 +9904,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8892,7 +9956,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8939,7 +10008,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -8986,7 +10060,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9033,7 +10112,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9080,7 +10164,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9127,7 +10216,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9174,7 +10268,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9221,7 +10320,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9268,7 +10372,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9315,7 +10424,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9362,7 +10476,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9409,7 +10528,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9456,7 +10580,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9503,7 +10632,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9550,7 +10684,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9597,7 +10736,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9644,7 +10788,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9691,7 +10840,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9738,7 +10892,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9785,7 +10944,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9832,7 +10996,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9879,7 +11048,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9926,7 +11100,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -9973,7 +11152,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10020,7 +11204,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10067,7 +11256,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10114,7 +11308,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10161,7 +11360,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10208,7 +11412,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10255,7 +11464,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10302,7 +11516,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10349,7 +11568,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10396,7 +11620,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10443,7 +11672,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10490,7 +11724,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10537,7 +11776,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10584,7 +11828,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10631,7 +11880,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10678,7 +11932,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10725,7 +11984,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10772,7 +12036,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10819,7 +12088,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10866,7 +12140,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10913,7 +12192,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -10960,7 +12244,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11007,7 +12296,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "flame-fort",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11054,7 +12348,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11101,7 +12400,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11148,7 +12452,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11195,7 +12504,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11242,7 +12556,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11289,7 +12608,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11336,7 +12660,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11383,7 +12712,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11430,7 +12764,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11477,7 +12816,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11524,7 +12868,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11571,7 +12920,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11618,7 +12972,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11665,7 +13024,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11712,7 +13076,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11759,7 +13128,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11806,7 +13180,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11853,7 +13232,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11900,7 +13284,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11947,7 +13336,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "southern-woods",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -11994,7 +13388,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12041,7 +13440,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12088,7 +13492,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12135,7 +13544,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12182,7 +13596,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12229,7 +13648,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12276,7 +13700,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12323,7 +13752,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12370,7 +13804,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12417,7 +13856,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12464,7 +13908,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12511,7 +13960,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12558,7 +14012,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12605,7 +14064,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12652,7 +14116,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12699,7 +14168,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12746,7 +14220,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12793,7 +14272,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12840,7 +14324,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12887,7 +14376,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12934,7 +14428,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -12981,7 +14480,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13028,7 +14532,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13075,7 +14584,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13122,7 +14636,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13169,7 +14688,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13216,7 +14740,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13263,7 +14792,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13310,7 +14844,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13357,7 +14896,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13404,7 +14948,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13451,7 +15000,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13498,7 +15052,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13545,7 +15104,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13592,7 +15156,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13639,7 +15208,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13686,7 +15260,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13733,7 +15312,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13780,7 +15364,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13827,7 +15416,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "silver-capital",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13874,7 +15468,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13921,7 +15520,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -13968,7 +15572,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14015,7 +15624,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14062,7 +15676,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14109,7 +15728,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14156,7 +15780,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14203,7 +15832,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14250,7 +15884,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14297,7 +15936,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14344,7 +15988,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14391,7 +16040,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14438,7 +16092,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14485,7 +16144,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14532,7 +16196,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14579,7 +16248,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14626,7 +16300,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14673,7 +16352,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14720,7 +16404,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14767,7 +16456,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "central-plains",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14814,7 +16508,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14861,7 +16560,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14908,7 +16612,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -14955,7 +16664,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15002,7 +16716,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15049,7 +16768,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15096,7 +16820,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15143,7 +16872,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15190,7 +16924,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15237,7 +16976,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15284,7 +17028,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15331,7 +17080,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15378,7 +17132,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15425,7 +17184,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15472,7 +17236,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15519,7 +17288,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15566,7 +17340,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15613,7 +17392,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15660,7 +17444,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15707,7 +17496,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "pine-forest",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15754,7 +17548,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15801,7 +17600,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15848,7 +17652,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15895,7 +17704,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15942,7 +17756,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -15989,7 +17808,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16036,7 +17860,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16083,7 +17912,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16130,7 +17964,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16177,7 +18016,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16224,7 +18068,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16271,7 +18120,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16318,7 +18172,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16365,7 +18224,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16412,7 +18276,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16459,7 +18328,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16506,7 +18380,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16553,7 +18432,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16600,7 +18484,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16647,7 +18536,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "river-port",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16694,7 +18588,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16741,7 +18640,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16788,7 +18692,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16835,7 +18744,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16882,7 +18796,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16929,7 +18848,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -16976,7 +18900,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17023,7 +18952,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17070,7 +19004,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17117,7 +19056,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17164,7 +19108,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17211,7 +19160,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17258,7 +19212,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17305,7 +19264,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17352,7 +19316,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17399,7 +19368,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17446,7 +19420,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17493,7 +19472,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17540,7 +19524,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17587,7 +19576,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "border-town",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17634,7 +19628,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17681,7 +19680,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17728,7 +19732,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17775,7 +19784,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17822,7 +19836,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17869,7 +19888,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17916,7 +19940,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -17963,7 +19992,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18010,7 +20044,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18057,7 +20096,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18104,7 +20148,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18151,7 +20200,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18198,7 +20252,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18245,7 +20304,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18292,7 +20356,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18339,7 +20408,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18386,7 +20460,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18433,7 +20512,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18480,7 +20564,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18527,7 +20616,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "western-pass",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18574,7 +20668,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18621,7 +20720,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18668,7 +20772,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18715,7 +20824,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18762,7 +20876,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18809,7 +20928,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18856,7 +20980,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18903,7 +21032,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18950,7 +21084,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -18997,7 +21136,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19044,7 +21188,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19091,7 +21240,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19138,7 +21292,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19185,7 +21344,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19232,7 +21396,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19279,7 +21448,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19326,7 +21500,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19373,7 +21552,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19420,7 +21604,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19467,7 +21656,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "lakeshore",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19514,7 +21708,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19561,7 +21760,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19608,7 +21812,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19655,7 +21864,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19702,7 +21916,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19749,7 +21968,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19796,7 +22020,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19843,7 +22072,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19890,7 +22124,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19937,7 +22176,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -19984,7 +22228,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20031,7 +22280,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20078,7 +22332,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20125,7 +22384,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20172,7 +22436,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20219,7 +22488,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20266,7 +22540,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20313,7 +22592,12 @@
           "preferredPlaceType": "城門",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20360,7 +22644,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20407,7 +22696,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "green-watch",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20454,7 +22748,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20501,7 +22800,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20548,7 +22852,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20595,7 +22904,12 @@
           "preferredPlaceType": "詰所",
           "shift": "day"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20642,7 +22956,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20689,7 +23008,12 @@
           "preferredPlaceType": "市場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20736,7 +23060,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20783,7 +23112,12 @@
           "preferredPlaceType": "工房",
           "shift": "day"
         },
-        "habit": "読書"
+        "habit": "読書",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20830,7 +23164,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20877,7 +23216,12 @@
           "preferredPlaceType": "農地",
           "shift": "day"
         },
-        "habit": "散歩"
+        "habit": "散歩",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20924,7 +23268,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -20971,7 +23320,12 @@
           "preferredPlaceType": "宿屋",
           "shift": "day"
         },
-        "habit": "料理"
+        "habit": "料理",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21018,7 +23372,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21065,7 +23424,12 @@
           "preferredPlaceType": "街道",
           "shift": "day"
         },
-        "habit": "道具の手入れ"
+        "habit": "道具の手入れ",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21112,7 +23476,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21159,7 +23528,12 @@
           "preferredPlaceType": "図書室",
           "shift": "day"
         },
-        "habit": "音楽"
+        "habit": "音楽",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21206,7 +23580,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21253,7 +23632,12 @@
           "preferredPlaceType": "城門",
           "shift": "night"
         },
-        "habit": "園芸"
+        "habit": "園芸",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21300,7 +23684,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     },
     {
@@ -21347,7 +23736,12 @@
           "preferredPlaceType": "酒場",
           "shift": "day"
         },
-        "habit": "会話"
+        "habit": "会話",
+        "storyPlacement": {
+          "territoryId": "northern-cliff",
+          "placementMode": "population-candidate",
+          "status": "requires-settlement-and-spawn-validation"
+        }
       }
     }
   ],
@@ -21371,5 +23765,136 @@
       "heightM"
     ],
     "partStatus": "logical-keys-not-verified-assets"
+  },
+  "storyPlacement": {
+    "source": "src/story-chapters.js",
+    "sourceSha": "2b232883ed7bb86f28533450a4593c63a807e1d2",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "灰の勅命",
+        "location": "灰銀の本城",
+        "territoryId": "silver-capital"
+      },
+      {
+        "chapter": 2,
+        "title": "消えた鐘守",
+        "location": "中央平原",
+        "territoryId": "central-plains"
+      },
+      {
+        "chapter": 3,
+        "title": "松影の密約",
+        "location": "松影の森",
+        "territoryId": "pine-forest"
+      },
+      {
+        "chapter": 4,
+        "title": "罪を量る橋",
+        "location": "大河の港",
+        "territoryId": "river-port"
+      },
+      {
+        "chapter": 5,
+        "title": "紅の烽火",
+        "location": "境界の町",
+        "territoryId": "border-town"
+      },
+      {
+        "chapter": 6,
+        "title": "泣かない騎士",
+        "location": "西の関所",
+        "territoryId": "western-pass"
+      },
+      {
+        "chapter": 7,
+        "title": "湖底の名簿",
+        "location": "湖畔の荒地",
+        "territoryId": "lakeshore"
+      },
+      {
+        "chapter": 8,
+        "title": "翠嵐の祈り",
+        "location": "翠嵐の砦",
+        "territoryId": "green-watch"
+      },
+      {
+        "chapter": 9,
+        "title": "屋根を渡る影",
+        "location": "北の断崖",
+        "territoryId": "northern-cliff"
+      },
+      {
+        "chapter": 10,
+        "title": "刻まれぬ戦死者",
+        "location": "紅炎砦",
+        "territoryId": "flame-fort"
+      },
+      {
+        "chapter": 11,
+        "title": "血で買われた春",
+        "location": "南の樹海",
+        "territoryId": "southern-woods"
+      },
+      {
+        "chapter": 12,
+        "title": "王都の密室",
+        "location": "翠嵐の王都",
+        "territoryId": "green-capital"
+      },
+      {
+        "chapter": 13,
+        "title": "二人の女王",
+        "location": "境界の町",
+        "territoryId": "border-town"
+      },
+      {
+        "chapter": 14,
+        "title": "千年前の証人",
+        "location": "湖畔の荒地",
+        "territoryId": "lakeshore"
+      },
+      {
+        "chapter": 15,
+        "title": "第零の記録者",
+        "location": "灰銀の本城",
+        "territoryId": "silver-capital"
+      },
+      {
+        "chapter": 16,
+        "title": "黒星の夜",
+        "location": "北の断崖",
+        "territoryId": "northern-cliff"
+      },
+      {
+        "chapter": 17,
+        "title": "百隊の祈り",
+        "location": "中央平原",
+        "territoryId": "central-plains"
+      },
+      {
+        "chapter": 18,
+        "title": "星鐘の心臓",
+        "location": "紅炎砦",
+        "territoryId": "flame-fort"
+      },
+      {
+        "chapter": 19,
+        "title": "救済の代価",
+        "location": "翠嵐の王都",
+        "territoryId": "green-capital"
+      },
+      {
+        "chapter": 20,
+        "title": "沈黙の朝",
+        "location": "灰銀の本城",
+        "territoryId": "silver-capital"
+      }
+    ],
+    "exclusivePlayerIds": [
+      "commander-male",
+      "commander-female"
+    ],
+    "coordinateStatus": "unresolved"
   }
 }
