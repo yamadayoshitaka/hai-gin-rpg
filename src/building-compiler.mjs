@@ -53,7 +53,11 @@ export function compileBuilding(master,id){
  if(massKg!==null&&!Number.isFinite(massKg))throw Error('Invalid mass '+o.id);
  const collider=o.collision&&o.collision.type!=='none'?{type:o.collision.type,walkable:o.collision.walkable===true,matrix:[...matrix],localCenter:[0,.5,0],localSize:[1,1,1],bounds:{min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))}}:null;
  const collider=o.collision?.type==='box'?{type:'box',matrix:[...matrix],localMin:[-.5,0,-.5],localMax:[.5,1,.5],walkable:o.collision.walkable===true,bounds:{min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))}}:null;
- leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision,collider,collider,volumeM3,densityKgM3,massKg,bodyType,gravityScale,gravityEnabled,gravityAccelerationMps2});
+ const destructible=o.physics?.destructible??false;
+ const durability=o.physics?.durability??mat.durability??null;
+ if(typeof destructible!=='boolean'||(durability!==null&&(!Number.isFinite(durability)||durability<=0)))throw Error('Invalid destruction settings '+o.id);
+ const destruction={enabled:destructible&&durability!==null,durability,fragmentBodyType:'dynamic'};
+ leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision,collider,destruction,collider,volumeM3,densityKgM3,massKg,bodyType,gravityScale,gravityEnabled,gravityAccelerationMps2});
  }else throw Error('Unsupported building component '+o.id)}
  visit(root,identity(),id,[]);
  const bounds={min:[0,1,2].map(i=>Math.min(...leaves.flatMap(p=>p.corners.map(v=>v[i])))),max:[0,1,2].map(i=>Math.max(...leaves.flatMap(p=>p.corners.map(v=>v[i]))))};
