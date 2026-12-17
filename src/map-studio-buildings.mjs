@@ -28,3 +28,16 @@ export function buildingCollision(baked){
 }
 export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(const p of parts||[])if(p.walkable&&x>=p.min[0]&&x<=p.max[0]&&z>=p.min[2]&&z<=p.max[2]&&p.max[1]<=feet+step)y=Math.max(y,p.max[1]);return y}
 export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>p.max[1]>feet+.35&&p.min[1]<feet+height-.05&&Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]))<radius)}
+
+ // Spatially bounded LOD groups, preserving the same placement IDs.
+export function restoreBuildingChunks(T,baked,chunkSize=80){
+ const root=new T.Group();if(!baked)return root;const chunks=new Map();
+ for(const p of baked.placements){const key=Math.floor(p.position[0]/chunkSize)+','+Math.floor(p.position[2]/chunkSize);if(!chunks.has(key))chunks.set(key,[]);chunks.get(key).push(p)}
+ for(const placements of chunks.values()){
+ const near=restoreBuildings(T,{...baked,placements}),far=new T.Group();
+ const bounds=new T.Box3().setFromObject(near),center=bounds.getCenter(new T.Vector3());
+ const geometry=new T.BoxGeometry(1,1,1),material=new T.MeshStandardMaterial({color:0x93897b,roughness:1}),mesh=new T.InstancedMesh(geometry,material,placements.length),o=new T.Object3D();
+ placements.forEach((p,i)=>{const b=baked.definitions[p.objectId].bounds;const local=new T.Vector3(...b.min).add(new T.Vector3(...b.max)).multiplyScalar(.5*p.scale).applyAxisAngle(new T.Vector3(0,1,0),p.yaw);o.position.set(...p.position).add(local);o.rotation.set(0,p.yaw,0);o.scale.set(...b.max.map((v,j)=>Math.max(.1,(v-b.min[j])*p.scale)));o.updateMatrix();mesh.setMatrixAt(i,o.matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();far.add(mesh);
+ const lod=new T.LOD();lod.position.copy(center);near.position.copy(center).negate();far.position.copy(center).negate();lod.addLevel(near,0);lod.addLevel(far,85,.12);lod.addLevel(new T.Group(),155,.12);root.add(lod);
+ }return root;
+}
