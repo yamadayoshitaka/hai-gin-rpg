@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "characters": [
+    {
+      "id": "test-person",
+      "name": "テスト人物",
+      "height": 1.75,
+      "radius": 0.35,
+      "walkSpeed": 3,
+      "runSpeed": 6,
+      "appearance": {
+        "type": "capsule",
+        "color": "#527da8"
+      }
+    }
+  ]
+}
