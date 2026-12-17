@@ -4065,6 +4065,1122 @@
           }
         ]
       }
+    },
+    {
+      "id": "arch-part-stone-rough",
+      "name": "粗石・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "stone-rough",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-stone-limestone",
+      "name": "石灰岩・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "stone-limestone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-stone-moss",
+      "name": "苔付き石・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "stone-moss",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-stone-paving",
+      "name": "石畳・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "stone-paving",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-mortar-lime",
+      "name": "石灰目地・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "mortar-lime",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-wood-aged",
+      "name": "古木・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "wood-aged",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-wood-floor",
+      "name": "床板・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "wood-floor",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-wood-bark",
+      "name": "樹皮・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "wood-bark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-plaster-cracked",
+      "name": "古い漆喰・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "plaster-cracked",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-wall-earth",
+      "name": "土壁・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "wall-earth",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-brick-aged",
+      "name": "古レンガ・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "brick-aged",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-roof-aged",
+      "name": "古瓦・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "roof-aged",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-roof-slate",
+      "name": "スレート・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "roof-slate",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-roof-shingle",
+      "name": "木製屋根板・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "roof-shingle",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-iron-rust",
+      "name": "錆鉄・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-rust",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-metal-copper",
+      "name": "銅・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "metal-copper",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-metal-brass",
+      "name": "真鍮・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "metal-brass",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-glass-old",
+      "name": "古ガラス・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "glass-old",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-glass-frosted",
+      "name": "曇りガラス・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "glass-frosted",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-lead-frame",
+      "name": "鉛枠・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "lead-frame",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-leather-brown",
+      "name": "革・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "leather-brown",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-linen-natural",
+      "name": "麻布・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "linen-natural",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-wool-woven",
+      "name": "羊毛・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "wool-woven",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-ceramic-clay",
+      "name": "陶器・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "ceramic-clay",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-wicker-natural",
+      "name": "籐・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "wicker-natural",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-garden-grass",
+      "name": "芝生・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "garden-grass",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-garden-soil",
+      "name": "庭土・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "garden-soil",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-garden-gravel",
+      "name": "砂利・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "garden-gravel",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-garden-moss",
+      "name": "苔・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "garden-moss",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-garden-leaf",
+      "name": "葉・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "garden-leaf",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-garden-flower",
+      "name": "花・建築素材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "garden-flower",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
     }
   ],
   "architectureMaterials": {
@@ -4099,6 +5215,223 @@
       "color": "#d5c3a4",
       "roughness": 0.94,
       "surface": "plaster"
+    },
+    "stone-rough": {
+      "name": "粗石",
+      "color": "#77736a",
+      "surface": "stone",
+      "roughness": 0.96,
+      "metalness": 0
+    },
+    "stone-limestone": {
+      "name": "石灰岩",
+      "color": "#b1a58e",
+      "surface": "stone",
+      "roughness": 0.88,
+      "metalness": 0
+    },
+    "stone-moss": {
+      "name": "苔付き石",
+      "color": "#68735a",
+      "surface": "stone",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "stone-paving": {
+      "name": "石畳",
+      "color": "#8d887d",
+      "surface": "stone",
+      "roughness": 0.94,
+      "metalness": 0
+    },
+    "mortar-lime": {
+      "name": "石灰目地",
+      "color": "#b9b09e",
+      "surface": "plaster",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "wood-aged": {
+      "name": "古木",
+      "color": "#624a37",
+      "surface": "wood",
+      "roughness": 0.91,
+      "metalness": 0
+    },
+    "wood-floor": {
+      "name": "床板",
+      "color": "#97704a",
+      "surface": "wood",
+      "roughness": 0.78,
+      "metalness": 0
+    },
+    "wood-bark": {
+      "name": "樹皮",
+      "color": "#584536",
+      "surface": "wood",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "plaster-cracked": {
+      "name": "古い漆喰",
+      "color": "#c6b99d",
+      "surface": "plaster",
+      "roughness": 0.95,
+      "metalness": 0
+    },
+    "wall-earth": {
+      "name": "土壁",
+      "color": "#a58b69",
+      "surface": "plaster",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "brick-aged": {
+      "name": "古レンガ",
+      "color": "#995f48",
+      "surface": "stone",
+      "roughness": 0.92,
+      "metalness": 0
+    },
+    "roof-aged": {
+      "name": "古瓦",
+      "color": "#795247",
+      "surface": "roof",
+      "roughness": 0.91,
+      "metalness": 0
+    },
+    "roof-slate": {
+      "name": "スレート",
+      "color": "#555b63",
+      "surface": "roof",
+      "roughness": 0.88,
+      "metalness": 0
+    },
+    "roof-shingle": {
+      "name": "木製屋根板",
+      "color": "#79614a",
+      "surface": "wood",
+      "roughness": 0.93,
+      "metalness": 0
+    },
+    "iron-rust": {
+      "name": "錆鉄",
+      "color": "#80513b",
+      "surface": "metal",
+      "roughness": 0.86,
+      "metalness": 0.55
+    },
+    "metal-copper": {
+      "name": "銅",
+      "color": "#a66a45",
+      "surface": "metal",
+      "roughness": 0.45,
+      "metalness": 0.85
+    },
+    "metal-brass": {
+      "name": "真鍮",
+      "color": "#b69a54",
+      "surface": "metal",
+      "roughness": 0.4,
+      "metalness": 0.85
+    },
+    "glass-old": {
+      "name": "古ガラス",
+      "color": "#8ba6a0",
+      "surface": "glass",
+      "roughness": 0.25,
+      "metalness": 0
+    },
+    "glass-frosted": {
+      "name": "曇りガラス",
+      "color": "#c0c9bf",
+      "surface": "glass",
+      "roughness": 0.65,
+      "metalness": 0
+    },
+    "lead-frame": {
+      "name": "鉛枠",
+      "color": "#55575a",
+      "surface": "metal",
+      "roughness": 0.65,
+      "metalness": 0.7
+    },
+    "leather-brown": {
+      "name": "革",
+      "color": "#754c35",
+      "surface": "fabric",
+      "roughness": 0.8,
+      "metalness": 0
+    },
+    "linen-natural": {
+      "name": "麻布",
+      "color": "#c8b89a",
+      "surface": "fabric",
+      "roughness": 0.95,
+      "metalness": 0
+    },
+    "wool-woven": {
+      "name": "羊毛",
+      "color": "#8b7460",
+      "surface": "fabric",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "ceramic-clay": {
+      "name": "陶器",
+      "color": "#a96d4b",
+      "surface": "ceramic",
+      "roughness": 0.7,
+      "metalness": 0
+    },
+    "wicker-natural": {
+      "name": "籐",
+      "color": "#a88b55",
+      "surface": "wood",
+      "roughness": 0.93,
+      "metalness": 0
+    },
+    "garden-grass": {
+      "name": "芝生",
+      "color": "#56763b",
+      "surface": "vegetation",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "garden-soil": {
+      "name": "庭土",
+      "color": "#70543b",
+      "surface": "earth",
+      "roughness": 1,
+      "metalness": 0
+    },
+    "garden-gravel": {
+      "name": "砂利",
+      "color": "#9b9586",
+      "surface": "stone",
+      "roughness": 0.98,
+      "metalness": 0
+    },
+    "garden-moss": {
+      "name": "苔",
+      "color": "#627b3f",
+      "surface": "vegetation",
+      "roughness": 1,
+      "metalness": 0
+    },
+    "garden-leaf": {
+      "name": "葉",
+      "color": "#456a38",
+      "surface": "vegetation",
+      "roughness": 0.85,
+      "metalness": 0
+    },
+    "garden-flower": {
+      "name": "花",
+      "color": "#bd7a8b",
+      "surface": "vegetation",
+      "roughness": 0.85,
+      "metalness": 0
     }
   }
 }
