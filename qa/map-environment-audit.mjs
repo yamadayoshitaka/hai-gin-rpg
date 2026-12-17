@@ -16,7 +16,7 @@ try{
  const defs=new Map(tiles.tiles.map(t=>[t.id,{...t,resolvedProfile:resolveProfile(t,'tile',profiles).resolved}]));
  const map={width:12,height:8,spawn:{x:5,z:4},tiles:Array.from({length:96},(_,i)=>i%12<3?'water':'grass')};
  const person={id:'qa-only',height:1.7,radius:.3,appearance:{color:'#657080'}};
- const p=await compileMap(map,defs,person,5);const imported=await importMapPackage(JSON.parse(await (await exportMapPackage(p)).text()));
+ const p=await compileMap(map,defs,person,5);const unchanged=await compileMap(map,defs,person,5,()=>{},objects,p);if(unchanged.metrics.reusedChunks!==p.chunks.length)throw Error('Unchanged chunk reuse failed');const edited={...map,tiles:[...map.tiles]};edited.tiles[5]='water';const delta=await compileMap(edited,defs,person,5,()=>{},objects,p);if(delta.metrics.rebuiltChunks!==1||delta.metrics.reusedChunks!==1)throw Error('Single chunk edit reuse failed');edited.tiles[7]='water';const boundary=await compileMap(edited,defs,person,5,()=>{},objects,delta);if(boundary.metrics.rebuiltChunks!==2)throw Error('Boundary invalidation failed');const imported=await importMapPackage(JSON.parse(await (await exportMapPackage(p)).text()));
  const r=createMapRenderer(document.querySelector('canvas'));await r.prepare(imported,()=>{},{environmentOnly:true});
  const results=[];
  for(const [season,weather] of [['summer','clear'],['winter','snow'],['autumn','storm']]){
@@ -24,7 +24,7 @@ try{
  for(let i=0;i<36;i++){await new Promise(requestAnimationFrame);const now=performance.now();metrics=r.draw({w:800,h:450,map,defs,person,x:5+i*.13,z:4,yaw:1.5,bodyYaw:1.5,groundSpeed:5,tileSize:5,packageData:imported});if(i>5)samples.push(now-last);last=now;}
  results.push({season,weather,meanFrameMs:samples.reduce((a,b)=>a+b,0)/samples.length,maxFrameMs:Math.max(...samples),...metrics});
  }
- return {scope:'software WebGL environment only; not Pixel 8a or heroine benchmark',chunks:p.chunks.length,maskBytes:p.chunks.reduce((n,c)=>n+c.environmentMask.length+c.waterEdges.length,0),shoreEdges:p.chunks.reduce((n,c)=>n+[...c.waterEdges].filter(x=>x!=='0').length,0),results};
+ return {scope:'software WebGL environment only; not Pixel 8a or heroine benchmark',incremental:{unchanged:unchanged.metrics,edited:delta.metrics,boundary:boundary.metrics},chunks:p.chunks.length,maskBytes:p.chunks.reduce((n,c)=>n+c.environmentMask.length+c.waterEdges.length,0),shoreEdges:p.chunks.reduce((n,c)=>n+[...c.waterEdges].filter(x=>x!=='0').length,0),results};
  });
  await page.screenshot({path:out+'/environment.png'});await writeFile(out+'/report.json',JSON.stringify({...report,errors},null,2));
  assert.equal(errors.length,0,errors.join('\n'));assert.ok(report.shoreEdges>0);assert.ok(report.results.every(r=>r.grassClumps<=1000&&r.footprints<=128&&Number.isFinite(r.meanFrameMs)));assert.ok(report.results[1].footprints>0,'snow footprints missing');
