@@ -1,0 +1,20 @@
+name: Building GLB audit
+on:
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false three@0.170.0
+      - run: node scripts/building-glb-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: building-glb-audit
+          path: building-audit.json
