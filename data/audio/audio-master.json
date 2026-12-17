@@ -27,7 +27,26 @@
     "missingOverride": "inherit",
     "additionalEvents": "mergeByEventId"
   },
-  "categoriesDefaults": {},
+  "categoriesDefaults": {
+    "human": {
+      "events": {
+        "footstep": null,
+        "run": null,
+        "jump": null,
+        "land": null,
+        "attack": null,
+        "guard": null,
+        "parry": null,
+        "hurt": null,
+        "death": null,
+        "cast": null,
+        "interact": null
+      },
+      "voice": {
+        "profileId": null
+      }
+    }
+  },
   "classes": {},
   "masters": {},
   "instances": {},
@@ -78,5 +97,33 @@
     "field": "settings.environmentProfileId",
     "overrideField": "settings.environmentOverrides",
     "defaultProfileId": "plain"
+  },
+  "voiceProfileDefaults": {
+    "locale": "ja-JP",
+    "provider": null,
+    "modelId": null,
+    "speakerId": null,
+    "pitchSemitones": 0,
+    "speed": 1,
+    "volume": 1,
+    "style": null,
+    "emotionOverrides": {
+      "neutral": {},
+      "joy": {},
+      "anger": {},
+      "sadness": {},
+      "fear": {},
+      "surprise": {}
+    },
+    "utterances": {
+      "greeting": [],
+      "battle": [],
+      "hurt": [],
+      "death": [],
+      "cast": [],
+      "dialogue": []
+    },
+    "pronunciationDictionary": {},
+    "licenseVerified": false
   }
 }
