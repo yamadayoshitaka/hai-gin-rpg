@@ -48954,6 +48954,2514 @@
               0,
               0
             ]
+          },
+          {
+            "id": "royal-ceiling-0",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              3.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-1",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              3.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-2",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              3.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-3",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              3.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-4",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              3.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-5",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              2.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-6",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              2.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-7",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              3.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-8",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              3.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-9",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              3.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-10",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              3.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-11",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              3.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-12",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              2.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-13",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              2.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-14",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              3.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-15",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              3.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-16",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              3.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-17",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              3.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-18",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              3.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-19",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              2.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-20",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              2.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-21",
+            "objectId": "arch-assembly-royal-hearth",
+            "position": [
+              -20,
+              0.5,
+              -37
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-22",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              8.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-23",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              8.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-24",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              8.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-25",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              8.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-26",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              8.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-27",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              7.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-28",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              7.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-29",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              8.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-30",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              8.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-31",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              8.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-32",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              8.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-33",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              8.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-34",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              7.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-35",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              7.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-36",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              8.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-37",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              8.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-38",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              8.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-39",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              8.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-40",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              8.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-41",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              7.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-42",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              7.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-43",
+            "objectId": "arch-assembly-royal-hearth",
+            "position": [
+              -20,
+              5.5,
+              -37
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-44",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              13.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-45",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              13.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-46",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              13.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-47",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              13.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-48",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              13.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-49",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              12.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-50",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              12.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-51",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              13.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-52",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              13.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-53",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              13.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-54",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              13.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-55",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              13.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-56",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              12.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-57",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              12.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-58",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              13.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-59",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              13.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-60",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              13.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-61",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              13.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-62",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              13.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-63",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              12.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-64",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              12.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-65",
+            "objectId": "arch-assembly-royal-hearth",
+            "position": [
+              -20,
+              10.5,
+              -37
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-66",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              18.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-67",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              18.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-68",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              18.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-69",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              18.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-70",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              18.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-71",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              17.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-72",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              17.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-73",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              18.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-74",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              18.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-75",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              18.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-76",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              18.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-77",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              18.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-78",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              17.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-79",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              17.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-80",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              18.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-81",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              18.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-82",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              18.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-83",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              18.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-84",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              18.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-85",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              17.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-86",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              17.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-87",
+            "objectId": "arch-assembly-royal-hearth",
+            "position": [
+              -20,
+              15.5,
+              -37
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-88",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              23.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-89",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              23.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-90",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              23.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-91",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              23.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-92",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              23.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-93",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              22.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-94",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              22.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-95",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              23.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-96",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              23.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-97",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              23.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-98",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              23.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-99",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              23.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-100",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              22.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-101",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              22.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-102",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              23.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-103",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              23.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-104",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              23.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-105",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              23.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-106",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              23.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-107",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              22.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-108",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              22.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-109",
+            "objectId": "arch-assembly-royal-hearth",
+            "position": [
+              -20,
+              20.5,
+              -37
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-110",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              28.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-111",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              28.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-112",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              28.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-113",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              28.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-114",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              -20,
+              28.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-115",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              27.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-116",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28,
+              27.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-117",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              28.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-118",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              28.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-119",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              28.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-120",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              28.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-121",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              0,
+              28.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-122",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              27.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-123",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8,
+              27.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-124",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              28.5,
+              -29
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-125",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              28.5,
+              -21
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-126",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              28.5,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-127",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              28.5,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-128",
+            "objectId": "arch-assembly-royal-vault",
+            "position": [
+              20,
+              28.5,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-129",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              27.2,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-130",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              12,
+              27.2,
+              -12
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-ceiling-131",
+            "objectId": "arch-assembly-royal-hearth",
+            "position": [
+              -20,
+              25.5,
+              -37
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -49517,7 +52025,561 @@
             "speed": 1.2,
             "capacity": 6
           }
-        ]
+        ],
+        "lights": [
+          {
+            "id": "torch-0",
+            "type": "point",
+            "position": [
+              -28,
+              3,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-1",
+            "type": "point",
+            "position": [
+              -28,
+              3,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-2",
+            "type": "point",
+            "position": [
+              -8,
+              3,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-3",
+            "type": "point",
+            "position": [
+              -8,
+              3,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-4",
+            "type": "point",
+            "position": [
+              12,
+              3,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-5",
+            "type": "point",
+            "position": [
+              12,
+              3,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "hearth-6",
+            "type": "point",
+            "position": [
+              -20,
+              1.3,
+              -36.5
+            ],
+            "color": "#ff9b49",
+            "intensity": 20,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "torch-7",
+            "type": "point",
+            "position": [
+              -28,
+              8,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-8",
+            "type": "point",
+            "position": [
+              -28,
+              8,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-9",
+            "type": "point",
+            "position": [
+              -8,
+              8,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-10",
+            "type": "point",
+            "position": [
+              -8,
+              8,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-11",
+            "type": "point",
+            "position": [
+              12,
+              8,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-12",
+            "type": "point",
+            "position": [
+              12,
+              8,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "hearth-13",
+            "type": "point",
+            "position": [
+              -20,
+              6.3,
+              -36.5
+            ],
+            "color": "#ff9b49",
+            "intensity": 20,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "torch-14",
+            "type": "point",
+            "position": [
+              -28,
+              13,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-15",
+            "type": "point",
+            "position": [
+              -28,
+              13,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-16",
+            "type": "point",
+            "position": [
+              -8,
+              13,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-17",
+            "type": "point",
+            "position": [
+              -8,
+              13,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-18",
+            "type": "point",
+            "position": [
+              12,
+              13,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-19",
+            "type": "point",
+            "position": [
+              12,
+              13,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "hearth-20",
+            "type": "point",
+            "position": [
+              -20,
+              11.3,
+              -36.5
+            ],
+            "color": "#ff9b49",
+            "intensity": 20,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "torch-21",
+            "type": "point",
+            "position": [
+              -28,
+              18,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-22",
+            "type": "point",
+            "position": [
+              -28,
+              18,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-23",
+            "type": "point",
+            "position": [
+              -8,
+              18,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-24",
+            "type": "point",
+            "position": [
+              -8,
+              18,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-25",
+            "type": "point",
+            "position": [
+              12,
+              18,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-26",
+            "type": "point",
+            "position": [
+              12,
+              18,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "hearth-27",
+            "type": "point",
+            "position": [
+              -20,
+              16.3,
+              -36.5
+            ],
+            "color": "#ff9b49",
+            "intensity": 20,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "torch-28",
+            "type": "point",
+            "position": [
+              -28,
+              23,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-29",
+            "type": "point",
+            "position": [
+              -28,
+              23,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-30",
+            "type": "point",
+            "position": [
+              -8,
+              23,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-31",
+            "type": "point",
+            "position": [
+              -8,
+              23,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-32",
+            "type": "point",
+            "position": [
+              12,
+              23,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-33",
+            "type": "point",
+            "position": [
+              12,
+              23,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "hearth-34",
+            "type": "point",
+            "position": [
+              -20,
+              21.3,
+              -36.5
+            ],
+            "color": "#ff9b49",
+            "intensity": 20,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "torch-35",
+            "type": "point",
+            "position": [
+              -28,
+              28,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-36",
+            "type": "point",
+            "position": [
+              -28,
+              28,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-37",
+            "type": "point",
+            "position": [
+              -8,
+              28,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-38",
+            "type": "point",
+            "position": [
+              -8,
+              28,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-39",
+            "type": "point",
+            "position": [
+              12,
+              28,
+              -31.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "torch-40",
+            "type": "point",
+            "position": [
+              12,
+              28,
+              -11.8
+            ],
+            "color": "#ffb66b",
+            "intensity": 12,
+            "range": 9,
+            "flicker": true
+          },
+          {
+            "id": "hearth-41",
+            "type": "point",
+            "position": [
+              -20,
+              26.3,
+              -36.5
+            ],
+            "color": "#ff9b49",
+            "intensity": 20,
+            "range": 12,
+            "flicker": true
+          }
+        ],
+        "lightingPolicy": {
+          "maxActiveLocalLights": 4,
+          "selection": "nearest-visible",
+          "daylight": "window-driven",
+          "farLights": "emissive-only"
+        }
       }
     },
     {
@@ -54625,6 +57687,628 @@
               2,
               0.06,
               0.06
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-royal-vault",
+      "name": "石造ヴォールト天井",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 6,
+        "height": 3,
+        "depth": 4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -90
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              2.451963201008076,
+              0.2145993542177411,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -78.75
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              2.309698831278217,
+              0.4209517756015988,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -67.5
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              2.078674030756363,
+              0.6111272563215624,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -56.25
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              1.7677669529663689,
+              0.7778174593052023,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -45
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              1.3889255825490057,
+              0.9146165735327998,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -33.75
+            ],
+            "id": "p5"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0.9567085809127246,
+              1.0162674857624154,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -22.5
+            ],
+            "id": "p6"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0.4877258050403208,
+              1.0788638084435536,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              -11.25
+            ],
+            "id": "p7"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              1.5308084989341916e-16,
+              1.1,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p8"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -0.4877258050403205,
+              1.0788638084435536,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              11.249999999999986
+            ],
+            "id": "p9"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -0.9567085809127243,
+              1.0162674857624154,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              22.5
+            ],
+            "id": "p10"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -1.388925582549005,
+              0.9146165735328001,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              33.749999999999986
+            ],
+            "id": "p11"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -1.7677669529663687,
+              0.7778174593052024,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              45
+            ],
+            "id": "p12"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -2.078674030756363,
+              0.6111272563215624,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              56.25000000000003
+            ],
+            "id": "p13"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -2.309698831278217,
+              0.4209517756015989,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              67.5
+            ],
+            "id": "p14"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -2.451963201008076,
+              0.21459935421774148,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              78.74999999999997
+            ],
+            "id": "p15"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -2.5,
+              1.3471114790620887e-16,
+              0
+            ],
+            "scale": [
+              0.55,
+              0.35,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "id": "p16"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-royal-torch",
+      "name": "壁掛け松明",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 6,
+        "height": 3,
+        "depth": 4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.15,
+              0.65,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.2,
+              0.15
+            ],
+            "scale": [
+              0.12,
+              0.65,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0.1,
+              0.1
+            ],
+            "scale": [
+              0.3,
+              0.12,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-royal-hearth",
+      "name": "王城暖炉",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 6,
+        "height": 3,
+        "depth": 4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.8,
+              0.2,
+              1.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -1.1,
+              0.2,
+              -0.3
+            ],
+            "scale": [
+              0.45,
+              2,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              1.1,
+              0.2,
+              -0.3
+            ],
+            "scale": [
+              0.45,
+              2,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              2.2,
+              -0.3
+            ],
+            "scale": [
+              2.8,
+              0.4,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0.2,
+              -0.7
+            ],
+            "scale": [
+              2,
+              2,
+              0.2
             ],
             "rotation": [
               0,
