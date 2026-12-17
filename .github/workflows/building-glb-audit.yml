@@ -10,7 +10,7 @@ on:
       - 'data/map-studio/objects.json'
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --package-lock=false three@0.170.0
+      - run: npm install --no-save --package-lock=false three@0.170.0 playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
       - run: node scripts/building-glb-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
