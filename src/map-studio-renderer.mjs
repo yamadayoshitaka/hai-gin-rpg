@@ -1,19 +1,8 @@
+import {materialPixels} from './map-studio-material-pixels.mjs';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 // Deterministic seamless material maps, generated once and shared by all tile instances.
-function surface(id,tint=null,variant=id){
-const N=512, color=new Uint8Array(N*N*4), normal=new Uint8Array(N*N*4), heights=new Float32Array(N*N);
-function hash(x,y){let n=Math.imul(x,374761393)+Math.imul(y,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295}
-function noise(x,y,f){let a=x/N*f,b=y/N*f,i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const h=(a,b)=>hash((a+f)%f,(b+f)%f);return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v}
-for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,k=i*4,n=noise(x,y,8),m=noise(x,y,32),grain=hash(x,y),fine=noise(x,y,128);let rgb,h;const macro=noise(x,y,4),detail=noise(x,y,64),vein=noise(x,y,16),micro=noise(x,y,256);const fleck=Math.max(0,(fine-.73)*3.7);
-if(id==='road'&&!['road-dirt','road-gravel','road-mountain','road-trail'].includes(variant)){const row=Math.floor(y/32),xx=(x+(row%2)*32)%64,yy=y%32;const edge=Math.min(xx,64-xx,yy,32-yy),stone=hash(Math.floor((x+(row%2)*32)/64)%8,row);const bevel=Math.min(1,edge/4);h=bevel*.65+fine*.10;const t=65+bevel*(55+stone*45)+m*14+grain*10;rgb=[t*1.04,t,t*.91]}
-else if(id==='grass'){const blade=Math.pow(grain,variant==='grass-long'?2:variant==='grass-short'?8:5),patch=macro*.3+n*.3+m*.4,stems=Math.pow(.5+.5*Math.sin(2*Math.PI*(x/N*96+y/N*32+vein*.8)),9)*detail,soil=Math.max(0,(.35-patch)*2);h=patch*.2+blade*.18+stems*.35+fine*.12;rgb=[40+patch*48+blade*22+soil*30,59+patch*72+blade*35+stems*25-soil*15,25+patch*30+blade*12]}
-else if(id==='water'){const wave=.5+.5*Math.sin(2*Math.PI*(x/N*6+y/N*4+n*.6)),ripple=.5+.5*Math.sin(2*Math.PI*(y/N*18+m*.4));h=wave*.13+ripple*.04;const v=75+wave*24+ripple*10+n*15;rgb=[v*.55,v*.95,v*1.25]}
-else if(id==='sand'){const ripple=.5+.5*Math.sin(2*Math.PI*(y/N*(variant==='sand-dune'?5:12)+n*.7));h=ripple*.12+grain*.04+m*.09+fleck*.13;const v=100+n*30+ripple*16+grain*15+fleck*22;rgb=[v*1.15,v,v*.72]}
-else if(id==='stone'){const ridge=1-Math.abs(2*n-1),strata=.5+.5*Math.sin(2*Math.PI*(y/N*(variant==='rock-cliff'?12:5)+x/N*2+vein*.9)),crack=Math.max(0,1-Math.abs(m-.5)*28),chips=Math.max(0,(detail-.6)*2.5);h=ridge*.35+strata*.17+chips*.22+micro*.06-crack*.2;const v=67+ridge*43+m*20+strata*23+grain*9+chips*24-crack*29;rgb=[v*(.97+macro*.1),v,v*(.91+vein*.1)]}
-else{const pebble=Math.max(0,(fine-.67)*3),wet=variant.includes('wet')||variant.includes('mud'),rut=id==='road'?Math.pow(.5+.5*Math.cos(2*Math.PI*(x/N*2+vein*.1)),8):0;h=n*.18+m*.25+pebble*.4+grain*.06-rut*.13;const t=(76+n*35+m*23+grain*15+pebble*30-rut*14)*(wet?.75:1);rgb=[t*1.17,t*.94,t*.72]}
-if(tint){const target=[parseInt(tint.slice(1,3),16),parseInt(tint.slice(3,5),16),parseInt(tint.slice(5,7),16)],lum=(rgb[0]+rgb[1]+rgb[2])/3/110;rgb=target.map(v=>v*(.65+.35*lum))}heights[i]=h;color.set([...rgb.map(v=>Math.min(255,v)),255],k)}
-for(let y=0;y<N;y++)for(let x=0;x<N;x++){const at=(a,b)=>heights[((b+N)%N)*N+(a+N)%N],dx=(at(x-1,y)-at(x+1,y))*1.6,dy=(at(x,y-1)-at(x,y+1))*1.6,l=Math.hypot(dx,dy,1);normal.set([128+127*dx/l,128+127*dy/l,128+127/l,255],(y*N+x)*4)}
+function surface(id,tint=null,variant=id){const {color,normal,N}=materialPixels(id,tint,variant,512);
 function tex(data,srgb){const t=new THREE.DataTexture(data,N,N);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
 return {map:tex(color,true),normalMap:tex(normal,false)};
 }
@@ -47,7 +36,7 @@ export async function compileMap(map,defs,person,tileSize,progress=()=>{}){
     }
     const [color,normal]=await Promise.all([toBlob(c,'image/webp',.92),toBlob(n,'image/png')]);const heights=Array.from({length:(w+1)*(h+1)},(_,i)=>map.heights?.[(y+Math.floor(i/(w+1)))*(map.width+1)+x+i%(w+1)]??0);const environmentMask=Array.from({length:w*h},(_,i)=>environmentFlags(defs.get(map.tiles[(y+Math.floor(i/w))*map.width+x+i%w])).toString(16)).join('');const waterEdges=Array.from({length:w*h},(_,k)=>{if(!(parseInt(environmentMask[k],16)&4))return '0';const i=x+k%w,j=y+Math.floor(k/w);let bits=0;for(const [dx,dz,bit] of [[-1,0,1],[1,0,2],[0,-1,4],[0,1,8]]){const a=i+dx,b=j+dz;if(a>=0&&b>=0&&a<map.width&&b<map.height&&!(environmentFlags(defs.get(map.tiles[b*map.width+a]))&4))bits|=bit}return bits.toString(16)}).join('');chunks.push({x,y,w,h,color,normal,heights,environmentMask,waterEdges});
   }
-  return {format:'sr-map-baked-v1',width:map.width,height:map.height,tileSize,heights:map.heights,spawn:structuredClone(map.spawn),person:structuredClone(person),collision,chunks,sourceKey:JSON.stringify([map,person,tileSize,[...defs.values()],4]),metrics:{beforeTriangles:map.tiles.length*2,afterTriangles:chunks.reduce((n,c)=>n+(c.heights.every(h=>h===c.heights[0])?2:c.w*c.h*2),0),imageBytes:chunks.reduce((n,c)=>n+c.color.size+c.normal.size,0),compileMs:performance.now()-start}};
+  return {format:'sr-map-baked-v1',width:map.width,height:map.height,tileSize,heights:map.heights,spawn:structuredClone(map.spawn),person:structuredClone(person),collision,chunks,sourceKey:JSON.stringify([map,person,tileSize,[...defs.values()],5]),metrics:{beforeTriangles:map.tiles.length*2,afterTriangles:chunks.reduce((n,c)=>n+(c.heights.every(h=>h===c.heights[0])?2:c.w*c.h*2),0),imageBytes:chunks.reduce((n,c)=>n+c.color.size+c.normal.size,0),compileMs:performance.now()-start}};
 }
 function validatePackage(p){
   if(p?.format!=='sr-map-baked-v1'||!Number.isInteger(p.width)||!Number.isInteger(p.height)||p.width<1||p.height<1||!Number.isFinite(p.tileSize)||p.tileSize<=0||p.collision?.length!==p.width*p.height||!p.person||!p.spawn||!Array.isArray(p.chunks)||!p.chunks.length)throw Error('最適化済みマップが不正です');

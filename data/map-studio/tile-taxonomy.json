@@ -339,5 +339,259 @@
     "textures": "procedural albedo and normal maps for all 35 registered tiles; slope and blend families pending",
     "catalogHierarchy": "implemented for visual variants",
     "boundarySelection": "pending"
-  }
+  },
+  "registeredVariants": [
+    {
+      "id": "grass",
+      "categoryId": null
+    },
+    {
+      "id": "road",
+      "categoryId": null
+    },
+    {
+      "id": "water",
+      "categoryId": null
+    },
+    {
+      "id": "stone",
+      "categoryId": null
+    },
+    {
+      "id": "sand",
+      "categoryId": null
+    },
+    {
+      "id": "dirt",
+      "categoryId": null
+    },
+    {
+      "id": "grass-short",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "grass-long",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "grass-wild",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "grass-dry",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "dirt-red",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "dirt-black",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "dirt-dry",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "dirt-wet",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "sand-beach",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "sand-fine",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "sand-gravel",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "rock-gray",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "rock-red",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "rock-black",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "road-dirt",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "road-gravel",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "road-paved",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "road-mountain",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "water-sea",
+      "categoryId": "tile-family-water"
+    },
+    {
+      "id": "water-river",
+      "categoryId": "tile-family-water"
+    },
+    {
+      "id": "water-lake",
+      "categoryId": "tile-family-water"
+    },
+    {
+      "id": "water-shallow",
+      "categoryId": "tile-family-water"
+    },
+    {
+      "id": "water-wetland",
+      "categoryId": "tile-family-water"
+    },
+    {
+      "id": "shore-riverbank",
+      "categoryId": "tile-family-shore"
+    },
+    {
+      "id": "shore-beach",
+      "categoryId": "tile-family-shore"
+    },
+    {
+      "id": "shore-rocky",
+      "categoryId": "tile-family-shore"
+    },
+    {
+      "id": "stone-gray",
+      "categoryId": "tile-family-stone"
+    },
+    {
+      "id": "stone-warm",
+      "categoryId": "tile-family-stone"
+    },
+    {
+      "id": "stone-dark",
+      "categoryId": "tile-family-stone"
+    },
+    {
+      "id": "grass-alpine",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "grass-meadow",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "dirt-mud",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "rock-cliff",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "rock-ridge",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "sand-dune",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "road-trail",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "shore-mud",
+      "categoryId": "tile-family-shore"
+    },
+    {
+      "id": "grass-sparse",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "grass-flowers",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "grass-moss",
+      "categoryId": "tile-family-grass"
+    },
+    {
+      "id": "dirt-pebbles",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "dirt-cracked",
+      "categoryId": "tile-family-dirt"
+    },
+    {
+      "id": "rock-weathered",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "rock-moss",
+      "categoryId": "tile-family-rock"
+    },
+    {
+      "id": "sand-coarse",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "sand-wet",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "sand-white",
+      "categoryId": "tile-family-sand"
+    },
+    {
+      "id": "road-rutted",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "road-ancient",
+      "categoryId": "tile-family-road"
+    },
+    {
+      "id": "water-puddle",
+      "categoryId": "tile-family-water"
+    },
+    {
+      "id": "shore-grass",
+      "categoryId": "tile-family-shore"
+    },
+    {
+      "id": "snow-fresh",
+      "categoryId": "tile-family-snow"
+    },
+    {
+      "id": "snow-packed",
+      "categoryId": "tile-family-snow"
+    },
+    {
+      "id": "snow-thin",
+      "categoryId": "tile-family-snow"
+    },
+    {
+      "id": "snow-melting",
+      "categoryId": "tile-family-snow"
+    },
+    {
+      "id": "snow-ice",
+      "categoryId": "tile-family-snow"
+    },
+    {
+      "id": "snow-frost",
+      "categoryId": "tile-family-snow"
+    }
+  ]
 }

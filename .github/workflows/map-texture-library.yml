@@ -1,0 +1,26 @@
+name: Map texture library
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'src/map-studio-material-pixels.mjs'
+      - 'qa/generate-map-textures.mjs'
+      - '.github/workflows/map-texture-library.yml'
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/generate-map-textures.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-texture-library
+          path: test-results/map-texture-library/
+          retention-days: 7

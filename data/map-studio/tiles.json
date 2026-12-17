@@ -31,7 +31,7 @@
         "normal": true,
         "variantTint": "#65834e",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -41,7 +41,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -79,7 +83,7 @@
         "normal": true,
         "variantTint": "#b5a58b",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -89,7 +93,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -127,7 +135,7 @@
         "normal": true,
         "variantTint": "#527e9d",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -137,7 +145,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "water",
@@ -175,7 +187,7 @@
         "normal": true,
         "variantTint": "#92928b",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -185,7 +197,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -223,7 +239,7 @@
         "normal": true,
         "variantTint": "#c4ae79",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -233,7 +249,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -271,7 +291,7 @@
         "normal": true,
         "variantTint": "#987552",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -281,7 +301,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -319,7 +343,7 @@
         "normal": true,
         "variantTint": "#73994e",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -329,7 +353,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "草地 / short",
       "categoryId": "tile-family-grass",
@@ -371,7 +399,7 @@
         "normal": true,
         "variantTint": "#527e38",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -381,7 +409,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "草地 / long",
       "categoryId": "tile-family-grass",
@@ -423,7 +455,7 @@
         "normal": true,
         "variantTint": "#697b46",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -433,7 +465,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "草地 / wild",
       "categoryId": "tile-family-grass",
@@ -475,7 +511,7 @@
         "normal": true,
         "variantTint": "#a4975d",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -485,7 +521,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "草地 / dry",
       "categoryId": "tile-family-grass",
@@ -527,7 +567,7 @@
         "normal": true,
         "variantTint": "#a36b4e",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -537,7 +577,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "土 / red",
       "categoryId": "tile-family-dirt",
@@ -579,7 +623,7 @@
         "normal": true,
         "variantTint": "#514638",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -589,7 +633,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "土 / black",
       "categoryId": "tile-family-dirt",
@@ -631,7 +679,7 @@
         "normal": true,
         "variantTint": "#a88961",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -641,7 +689,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "土 / dry",
       "categoryId": "tile-family-dirt",
@@ -683,7 +735,7 @@
         "normal": true,
         "variantTint": "#69513c",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -693,7 +745,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "土 / wet",
       "categoryId": "tile-family-dirt",
@@ -739,7 +795,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -749,7 +805,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -791,7 +851,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -801,7 +861,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -843,7 +907,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -853,7 +917,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -895,7 +963,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -905,7 +973,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -947,7 +1019,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -957,7 +1029,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -999,7 +1075,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1009,7 +1085,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1047,7 +1127,7 @@
         "normal": true,
         "variantTint": "#a58a67",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1057,7 +1137,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "街道 / dirt",
       "categoryId": "tile-family-road",
@@ -1099,7 +1183,7 @@
         "normal": true,
         "variantTint": "#9b9588",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1109,7 +1193,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "街道 / gravel",
       "categoryId": "tile-family-road",
@@ -1151,7 +1239,7 @@
         "normal": true,
         "variantTint": "#a6a29a",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1161,7 +1249,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "街道 / paved",
       "categoryId": "tile-family-road",
@@ -1203,7 +1295,7 @@
         "normal": true,
         "variantTint": "#807665",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1213,7 +1305,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "name": "街道 / mountain",
       "categoryId": "tile-family-road",
@@ -1259,7 +1355,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1269,7 +1365,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1311,7 +1411,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1321,7 +1421,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1363,7 +1467,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1373,7 +1477,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1415,7 +1523,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1425,7 +1533,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1467,7 +1579,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1477,7 +1589,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "water",
@@ -1519,7 +1635,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1529,7 +1645,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1571,7 +1691,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1581,7 +1701,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1623,7 +1747,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1633,7 +1757,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1675,7 +1803,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1685,7 +1813,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1727,7 +1859,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1737,7 +1869,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1779,7 +1915,7 @@
         "albedo": true,
         "normal": true,
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1789,7 +1925,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1827,7 +1967,7 @@
         "normal": true,
         "variantTint": "#84916a",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1837,7 +1977,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1879,7 +2023,7 @@
         "normal": true,
         "variantTint": "#77965b",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1889,7 +2033,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1931,7 +2079,7 @@
         "normal": true,
         "variantTint": "#695442",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1941,7 +2089,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -1983,7 +2135,7 @@
         "normal": true,
         "variantTint": "#66696c",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -1993,7 +2145,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2035,7 +2191,7 @@
         "normal": true,
         "variantTint": "#85817b",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -2045,7 +2201,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2087,7 +2247,7 @@
         "normal": true,
         "variantTint": "#bda274",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -2097,7 +2257,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2139,7 +2303,7 @@
         "normal": true,
         "variantTint": "#9b8768",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -2149,7 +2313,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2191,7 +2359,7 @@
         "normal": true,
         "variantTint": "#7c7960",
         "generator": "src/map-studio-renderer.mjs",
-        "revision": 4,
+        "revision": 5,
         "qualityTarget": "FF13-reference",
         "layers": [
           "macro",
@@ -2201,7 +2369,11 @@
         ],
         "boundary": "baked-land-blend",
         "validation": "visual-pending",
-        "replacementPolicy": "replace-in-place-after-validation"
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
       },
       "profileRefs": {
         "optimization": "terrain",
@@ -2212,6 +2384,1106 @@
       "name": "泥岸",
       "baseTileId": "dirt",
       "categoryId": "tile-family-shore",
+      "visualVariant": true
+    },
+    {
+      "id": "grass-sparse",
+      "color": "#8b9365",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-sparse",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#8b9365",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      },
+      "baseTileId": "grass",
+      "categoryId": "tile-family-grass",
+      "visualVariant": true
+    },
+    {
+      "id": "grass-flowers",
+      "color": "#78965d",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-flowers",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#78965d",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      },
+      "baseTileId": "grass",
+      "categoryId": "tile-family-grass",
+      "visualVariant": true
+    },
+    {
+      "id": "grass-moss",
+      "color": "#4d7042",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "grass-moss",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#4d7042",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      },
+      "baseTileId": "grass",
+      "categoryId": "tile-family-grass",
+      "visualVariant": true
+    },
+    {
+      "id": "dirt-pebbles",
+      "color": "#93816a",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt-pebbles",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#93816a",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "dirt",
+      "categoryId": "tile-family-dirt",
+      "visualVariant": true
+    },
+    {
+      "id": "dirt-cracked",
+      "color": "#a58b68",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "dirt-cracked",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a58b68",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "dirt",
+      "categoryId": "tile-family-dirt",
+      "visualVariant": true
+    },
+    {
+      "id": "rock-weathered",
+      "color": "#8e897d",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "rock-weathered",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#8e897d",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-rock",
+      "visualVariant": true
+    },
+    {
+      "id": "rock-moss",
+      "color": "#68775c",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "rock-moss",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#68775c",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-rock",
+      "visualVariant": true
+    },
+    {
+      "id": "sand-coarse",
+      "color": "#b7a080",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand-coarse",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#b7a080",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "sand",
+      "categoryId": "tile-family-sand",
+      "visualVariant": true
+    },
+    {
+      "id": "sand-wet",
+      "color": "#92836a",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand-wet",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#92836a",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "sand",
+      "categoryId": "tile-family-sand",
+      "visualVariant": true
+    },
+    {
+      "id": "sand-white",
+      "color": "#d6c9a9",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "sand-white",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#d6c9a9",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "sand",
+      "categoryId": "tile-family-sand",
+      "visualVariant": true
+    },
+    {
+      "id": "road-rutted",
+      "color": "#8d775c",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road-rutted",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#8d775c",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "road",
+      "categoryId": "tile-family-road",
+      "visualVariant": true
+    },
+    {
+      "id": "road-ancient",
+      "color": "#817d70",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "road-ancient",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#817d70",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "road",
+      "categoryId": "tile-family-road",
+      "visualVariant": true
+    },
+    {
+      "id": "water-puddle",
+      "color": "#536e73",
+      "walkable": false,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "water-puddle",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#536e73",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "water",
+        "environment": "water",
+        "animation": "water",
+        "audio": "water"
+      },
+      "baseTileId": "water",
+      "categoryId": "tile-family-water",
+      "visualVariant": true
+    },
+    {
+      "id": "shore-grass",
+      "color": "#7d8e59",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "shore-grass",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#7d8e59",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "grass",
+        "animation": "wind",
+        "audio": "ground"
+      },
+      "baseTileId": "grass",
+      "categoryId": "tile-family-shore",
+      "visualVariant": true
+    },
+    {
+      "id": "snow-fresh",
+      "color": "#e5edf0",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "snow-fresh",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#e5edf0",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-snow",
+      "visualVariant": true
+    },
+    {
+      "id": "snow-packed",
+      "color": "#c4d0d6",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "snow-packed",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#c4d0d6",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-snow",
+      "visualVariant": true
+    },
+    {
+      "id": "snow-thin",
+      "color": "#b6c4c8",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "snow-thin",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#b6c4c8",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-snow",
+      "visualVariant": true
+    },
+    {
+      "id": "snow-melting",
+      "color": "#9baeb4",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "snow-melting",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#9baeb4",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-snow",
+      "visualVariant": true
+    },
+    {
+      "id": "snow-ice",
+      "color": "#a9c9d7",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "snow-ice",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#a9c9d7",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-snow",
+      "visualVariant": true
+    },
+    {
+      "id": "snow-frost",
+      "color": "#d2e0e5",
+      "walkable": true,
+      "collision": {
+        "type": "surface"
+      },
+      "destructible": false,
+      "lod": {
+        "near": "plane",
+        "middle": "plane",
+        "far": "plane",
+        "long": "surface"
+      },
+      "model": {
+        "type": "plane",
+        "width": 5,
+        "depth": 5,
+        "triangles": 2,
+        "materialId": "snow-frost",
+        "renderer": "src/map-studio-renderer.mjs"
+      },
+      "material": {
+        "type": "procedural",
+        "resolution": 512,
+        "albedo": true,
+        "normal": true,
+        "variantTint": "#d2e0e5",
+        "generator": "src/map-studio-renderer.mjs",
+        "revision": 5,
+        "qualityTarget": "FF13-reference",
+        "layers": [
+          "macro",
+          "meso",
+          "micro",
+          "normal"
+        ],
+        "boundary": "baked-land-blend",
+        "validation": "visual-pending",
+        "replacementPolicy": "replace-in-place-after-validation",
+        "sourceResolution": 1024,
+        "roughness": true,
+        "ao": true,
+        "sourceArtifact": "map-texture-library"
+      },
+      "profileRefs": {
+        "optimization": "terrain",
+        "environment": "ground",
+        "animation": "none",
+        "audio": "ground"
+      },
+      "baseTileId": "stone",
+      "categoryId": "tile-family-snow",
       "visualVariant": true
     }
   ]

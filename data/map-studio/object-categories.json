@@ -80,6 +80,16 @@
               "name": "混合境界"
             }
           ]
+        },
+        {
+          "id": "snow",
+          "name": "雪・氷",
+          "children": [
+            {
+              "id": "tile-family-snow",
+              "name": "積雪・氷"
+            }
+          ]
         }
       ]
     },
