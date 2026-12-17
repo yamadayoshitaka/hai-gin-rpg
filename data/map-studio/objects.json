@@ -6403,7 +6403,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-chair",
@@ -6565,7 +6566,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-bed",
@@ -6746,7 +6748,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-bench",
@@ -7089,7 +7092,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-door",
@@ -7213,7 +7217,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-fireplace",
@@ -7356,7 +7361,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-flowerbed",
@@ -7890,7 +7896,8 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": []
-      }
+      },
+      "objectLayer": "small-prop"
     },
     {
       "id": "arch-assembly-fountain",
@@ -39220,6 +39227,2018 @@
           }
         ]
       }
+    },
+    {
+      "id": "arch-assembly-bathtub",
+      "name": "木製浴槽",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000003,
+        "height": 0.77,
+        "depth": 0.85
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.8,
+              0.12,
+              0.85
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.8400000000000001,
+              0.12,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.65,
+              0.85
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.8400000000000001,
+              0.12,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.65,
+              0.85
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.12,
+              -0.365
+            ],
+            "scale": [
+              1.56,
+              0.65,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.12,
+              0.365
+            ],
+            "scale": [
+              1.56,
+              0.65,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "bath",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-washbasin",
+      "name": "洗面台",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.65,
+        "height": 1.02,
+        "depth": 0.5
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.75,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-ceramic-clay",
+            "position": [
+              0,
+              0.75,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.12,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-ceramic-clay",
+            "position": [
+              -0.265,
+              0.87,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-ceramic-clay",
+            "position": [
+              0.265,
+              0.87,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-ceramic-clay",
+            "position": [
+              0,
+              0.87,
+              -0.19
+            ],
+            "scale": [
+              0.41000000000000003,
+              0.15,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-ceramic-clay",
+            "position": [
+              0,
+              0.87,
+              0.19
+            ],
+            "scale": [
+              0.41000000000000003,
+              0.15,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p5"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "bath",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-toilet",
+      "name": "木製便座付き便器",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.5,
+        "height": 0.52,
+        "depth": 0.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.12,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.19,
+              0.12,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.4,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.19,
+              0.12,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.4,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.12,
+              -0.265
+            ],
+            "scale": [
+              0.26,
+              0.4,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.12,
+              0.265
+            ],
+            "scale": [
+              0.26,
+              0.4,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "toilet",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-privacy-screen",
+      "name": "間仕切り",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.9,
+        "depth": 0.08
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.5,
+              1.9,
+              0.08
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "toilet",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-kitchen-counter",
+      "name": "調理台",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.65,
+        "height": 0.95,
+        "depth": 0.7
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.6,
+              0.85,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0.85,
+              0
+            ],
+            "scale": [
+              1.65,
+              0.1,
+              0.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "kitchen",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-stove",
+      "name": "石造かまど",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 0.73,
+        "depth": 0.8
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              0.65,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0.65,
+              0
+            ],
+            "scale": [
+              0.85,
+              0.08,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "kitchen",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-sink",
+      "name": "流し台",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.9,
+        "height": 1.1,
+        "depth": 0.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.9,
+              0.8,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0.8,
+              0
+            ],
+            "scale": [
+              0.9,
+              0.12,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -0.39,
+              0.92,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.18,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0.39,
+              0.92,
+              0
+            ],
+            "scale": [
+              0.12,
+              0.18,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p3"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0.92,
+              -0.265
+            ],
+            "scale": [
+              0.66,
+              0.18,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p4"
+          },
+          {
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              0.92,
+              0.265
+            ],
+            "scale": [
+              0.66,
+              0.18,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p5"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "kitchen",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-wardrobe",
+      "name": "衣装箪笥",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.3,
+        "height": 1.9,
+        "depth": 0.665
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.3,
+              1.9,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-handle",
+            "position": [
+              0.3,
+              0.95,
+              0.33
+            ],
+            "scale": [
+              0.07,
+              0.07,
+              0.07
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "storage",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-chest",
+      "name": "収納箱",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.9,
+        "height": 0.55,
+        "depth": 0.525
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.9,
+              0.55,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              0.25,
+              0.26
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              0.03
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "storage",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-wall-clock",
+      "name": "壁掛け時計",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.45,
+        "height": 0.65,
+        "depth": 0.35
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.65,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-clock-face",
+            "position": [
+              0,
+              0.35,
+              0.1
+            ],
+            "scale": [
+              0.35,
+              0.05,
+              0.35
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "id": "p1"
+          },
+          {
+            "objectId": "arch-part-clock-hand",
+            "position": [
+              0,
+              0.35,
+              0.22
+            ],
+            "scale": [
+              0.025,
+              0.14,
+              0.02
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p2"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "decor",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-carpet",
+      "name": "絨毯",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.5,
+        "height": 0.025,
+        "depth": 1.6
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-rug",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              0.025,
+              1.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "decor",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-painting",
+      "name": "額入り絵画",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.85,
+        "height": 0.65,
+        "depth": 0.08
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.85,
+              0.65,
+              0.06
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-linen-natural",
+            "position": [
+              0,
+              0.05,
+              0.04
+            ],
+            "scale": [
+              0.75,
+              0.55,
+              0.02
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "decor",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-curtain",
+      "name": "カーテン",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.2,
+        "height": 1.6,
+        "depth": 0.06
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-linen-natural",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.2,
+              1.6,
+              0.06
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "decor",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-pillow",
+      "name": "枕",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.6,
+        "height": 0.12,
+        "depth": 0.4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-bed-linen",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.6,
+              0.12,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "sleep",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-blanket",
+      "name": "毛布",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.3,
+        "height": 0.04,
+        "depth": 1.6
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-wool-woven",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.3,
+              0.04,
+              1.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "sleep",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-plate",
+      "name": "皿",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.25,
+        "height": 0.025,
+        "depth": 0.25
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-pot",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.25,
+              0.025,
+              0.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "dining",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-cup",
+      "name": "カップ",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.09,
+        "height": 0.12,
+        "depth": 0.09
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-pot",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.09,
+              0.12,
+              0.09
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "dining",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-cooking-pot",
+      "name": "鉄鍋",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.35,
+        "height": 0.25,
+        "depth": 0.35
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-barrel-hoop",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.35,
+              0.25,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "kitchen",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-bucket",
+      "name": "木桶",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.35,
+        "height": 0.4,
+        "depth": 0.35
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-barrel-body",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.35,
+              0.4,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "bath",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-towel",
+      "name": "タオル",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.45,
+        "height": 0.025,
+        "depth": 0.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-linen-natural",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.025,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "bath",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-candleholder",
+      "name": "燭台",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.18,
+        "height": 0.38,
+        "depth": 0.18
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-handle",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.18,
+              0.2,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          },
+          {
+            "objectId": "arch-part-plaster",
+            "position": [
+              0,
+              0.2,
+              0
+            ],
+            "scale": [
+              0.035,
+              0.18,
+              0.035
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p1"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "lighting",
+      "objectLayer": "small-prop"
+    },
+    {
+      "id": "arch-assembly-vase",
+      "name": "花瓶",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.2,
+        "height": 0.35,
+        "depth": 0.2
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "objectId": "arch-part-pot",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.2,
+              0.35,
+              0.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "p0"
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "interiorCategory": "decor",
+      "objectLayer": "small-prop"
     }
   ],
   "architectureMaterials": {
