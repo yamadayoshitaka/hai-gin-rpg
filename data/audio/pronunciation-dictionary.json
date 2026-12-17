@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "locale": "ja-JP",
+  "categories": [
+    "person",
+    "place",
+    "skill",
+    "magic",
+    "item",
+    "organization",
+    "general"
+  ],
+  "entries": [],
+  "rules": {
+    "explicitDialogueReadingRequired": true,
+    "dialogueReadingOverridesDictionary": true,
+    "ambiguousReadingRequiresReview": true
+  }
+}
