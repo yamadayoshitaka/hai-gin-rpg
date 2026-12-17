@@ -31,3 +31,13 @@ IDは不変。国家と勢力は別管理。所属変更はイベントで履歴
 5. orvana: アルテア、ノエル、メーヴ
 6. aster: エルネ、ヴェス、エド、シオン
 7. 最終章：全大陸。主人公は第6章まで無所属。人物の大陸配属は設計案であり、国家・拠点IDは現行地図との照合後に確定する。追加固有人物は旧台帳から復元後に配属する。
+
+## エリンドル地理マスター（公開原本取得済み）
+原本は docs/design/world/ に保存済み。国家7、地点35。配置座標は manifest.json を優先し、ランタイムの双塔入替も別途反映する。他5大陸の国家・地点は未照合。
+- {"id":"celestia","name":"セレスティア連邦"}： 王都セレスティア (celestia-capital)、白銀の宿場町 (celestia-town)、星見の洞窟 (celestia-cave)、旧王国地下遺構 (celestia-dungeon)、黎明の塔 (celestia-tower)
+- {"id":"norvein","name":"ノルヴェイン王国"}： 王都ノルヴェイン (norvein-capital)、霜麦の村 (norvein-town)、凍風洞窟 (norvein-cave)、北境砦地下牢 (norvein-dungeon)、白狼の監視塔 (norvein-tower)
+- {"id":"valgras","name":"ヴァルグラス帝国"}： 帝都ヴァルグラス (valgras-capital)、黒鉄の鉱山町 (valgras-town)、赤鉄坑道 (valgras-cave)、帝国旧兵器庫 (valgras-dungeon)、黒鷲の塔 (valgras-tower)
+- {"id":"leandor","name":"レアンドル公国"}： 公都レアンドル (leandor-capital)、風車の町 (leandor-town)、風鳴りの洞窟 (leandor-cave)、自由騎士の廃砦 (leandor-dungeon)、西境の灯塔 (leandor-tower)
+- {"id":"iris","name":"イリス教国"}： 聖都イリス (iris-capital)、巡礼宿場 (iris-town)、聖泉洞窟 (iris-cave)、封印の地下聖堂 (iris-dungeon)、月祈りの塔 (iris-tower)
+- {"id":"almarest","name":"アルマレスト王国"}： 商都アルマレスト (almarest-capital)、黄金市の町 (almarest-town)、琥珀の洞窟 (almarest-cave)、没落貴族の地下宮殿 (almarest-dungeon)、黄金の塔 (almarest-tower)
+- {"id":"estria","name":"エストリア同盟"}： 港都エストリア (estria-capital)、潮風の町 (estria-town)、海蝕洞窟 (estria-cave)、密輸団の地下水路 (estria-dungeon)、海峡の灯塔 (estria-tower)
