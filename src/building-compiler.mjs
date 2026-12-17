@@ -10,7 +10,8 @@ export function gridParts(master,grid){
  const unit=grid?.unit??.25;if(!Number.isFinite(unit)||unit<=0||unit>1||!Array.isArray(grid.cells)||grid.cells.length>1000)throw Error('Invalid building grid');
  const lookup=new Map(master.objects.map(o=>[o.id,o]));
  return grid.cells.map(cell=>{const o=lookup.get(cell.objectId);if(o?.model?.type!=='building-part')throw Error('Invalid grid part '+cell.objectId);
- const a=vec(cell.origin,'grid origin'),b=vec(cell.span,'grid span',true);if(!a.every(Number.isInteger)||!b.every(Number.isInteger))throw Error('Grid coordinates must be integers');
+ if(cell.span!=null&&cell.size!=null&&JSON.stringify(cell.span)!==JSON.stringify(cell.size))throw Error('Conflicting grid span/size '+cell.id);
+ const a=vec(cell.origin,'grid origin'),b=vec(cell.span??cell.size,'grid span',true);if(!a.every(Number.isInteger)||!b.every(Number.isInteger))throw Error('Grid coordinates must be integers');
  const d=o.dimensions;return {id:cell.id,objectId:cell.objectId,position:[(a[0]+b[0]/2)*unit,a[1]*unit,(a[2]+b[2]/2)*unit],scale:[b[0]*unit/d.width,b[1]*unit/d.height,b[2]*unit/d.depth],rotation:cell.rotation??[0,0,0]};});
 }
 export function gridBuildingParts(grid){if(!grid||grid.version!==1||!Number.isFinite(grid.unit)||grid.unit<=0||grid.unit>1||!Array.isArray(grid.cells)||grid.cells.length>1000)throw Error('Invalid building grid');const u=grid.unit;return grid.cells.map((cell,i)=>{const p=vec(cell.origin,'grid origin'),s=vec(cell.size,'grid size',true);if([...p,...s].some(n=>!Number.isInteger(n)))throw Error('Grid coordinates must be integers');return {id:cell.id||'grid-'+i,objectId:cell.objectId,position:[(p[0]+s[0]/2)*u,p[1]*u,(p[2]+s[2]/2)*u],scale:s.map(n=>n*u),rotation:cell.rotation||[0,0,0]}})}
