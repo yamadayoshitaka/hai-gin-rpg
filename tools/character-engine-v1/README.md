@@ -15,3 +15,11 @@ analysis.json と analysis/（ネイティブRGBA、正規化マスク、構造�
 ## 運用
 即時指示「DEV character-engine-v1 を、原画とmanifestから実行してquality.jsonとGLBを提示して」で再利用。最高/中思考による個別手修正は禁止。ゲートは未達を理由付きで止め、自動登録しない。ワークフローは手動のみ、公開処理なし。GitHubの手動dispatchはデフォルトブランチに定義が必要な場合があるため、DEV-only期間中はCLI実行が正本。STAGE/MAINには反映しない。
 要件・設計と実績は同フォルダのrequirements-definition.md、basic-design.md、detail-design.md、checkpoint.json。旧生成エンジンや公開用ファイルには触れない。
+
+## マスク・動作の部分機能
+独立パーツ候補: parts[].source_masks（方向別・crop同寸法の白黒マスク）または semantic_label を指定し、外形分析後に:
+```sh
+python part_reconstruct.py /path/to/manifest.json --analysis /path/to/output --out /path/to/part-output
+blender -b -t 4 --python-exit-code 1 -P render_review.py -- /path/to/output
+```
+部品候補は part_candidates.glb と part_audit.json。4方向で観測されない部位を自動補完したことにしない。part-taxonomy.jsonは論理部位の契約。master_contract.pyは共通部品の個体上書き・参照検証、motion_primitives.pyは外部タイムスタンプから口形補間、質量二重計上防止、毛束の固定根と球衝突つき距離制約の基礎。実モデルへのスキニング・音素抽出・布/髪/身体の統合物理・52モーフは未実装。

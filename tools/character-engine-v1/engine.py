@@ -247,14 +247,14 @@ def run(config,out,blender,resume=False):
         scores=comparison(pts,faces,masks,n,out)
         height=m.get('body',{}).get('height_m',1.7);span=n-1-2*max(4,round(n*.04))
         z,y,x=pts.T;center=(n-1)/2
-        xyz=np.stack([x-center,y-center,n-1-max(4,round(n*.04))-z],axis=1)*height/span
+        xyz=np.stack([center-x,y-center,n-1-max(4,round(n*.04))-z],axis=1)*height/span
         # Observed projected colors only; this preview is NOT delighted PBR or true UV texture.
         col=[]
         for k in VIEWS:
             u={'front':x,'back':n-1-x,'right':y,'left':n-1-y}[k]
             col.append(colors[k][np.clip(np.rint(z),0,n-1).astype(int),np.clip(np.rint(u),0,n-1).astype(int)])
         color=np.mean(col,axis=0).astype(np.uint8)
-        write(out/'geometry.json',{'schema':'silver-reign.geometry-candidate.v1','character_id':m['character_id'],'units':'m','coordinate_system':'x front screen-right,y forward,z up','source_fingerprint':fingerprint,'height_m':height,'height_provenance':'provided' if 'height_m' in m.get('body',{}) else 'assumed','parts':[{'id':'observed-envelope','kind':'unsegmented_outer_envelope','parent_id':None,'vertices':xyz.round(7).tolist(),'quads':faces.tolist(),'vertex_rgb':color.tolist(),'provenance':'visual_hull_inference'}],'declared_parts':m.get('parts',[]),'camera_assumptions':{k:v['projection'] for k,v in observations.items()}})
+        write(out/'geometry.json',{'schema':'silver-reign.geometry-candidate.v1','character_id':m['character_id'],'units':'m','coordinate_system':'x character right,y forward,z up','source_fingerprint':fingerprint,'height_m':height,'height_provenance':'provided' if 'height_m' in m.get('body',{}) else 'assumed','parts':[{'id':'observed-envelope','kind':'unsegmented_outer_envelope','parent_id':None,'vertices':xyz.round(7).tolist(),'quads':faces.tolist(),'vertex_rgb':color.tolist(),'provenance':'visual_hull_inference'}],'declared_parts':m.get('parts',[]),'camera_assumptions':{k:v['projection'] for k,v in observations.items()}})
         cmd=[blender,'-b','-t','4','--python-exit-code','1','-P',str(HERE/'export.py'),'--',str(out)]
         with open(out/'blender.log','w') as log: subprocess.run(cmd,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=240)
         exported=json.loads((out/'mesh_audit.json').read_text())
@@ -262,7 +262,7 @@ def run(config,out,blender,resume=False):
         lod_scores={}
         for lod in range(4):
             data=json.loads((out/f'lod{lod}_surface.json').read_text());v=np.array(data['vertices']);f=np.array(data['triangles'])
-            q=np.stack([n-1-max(4,round(n*.04))-v[:,2]*span/height,v[:,1]*span/height+center,v[:,0]*span/height+center],axis=1)
+            q=np.stack([n-1-max(4,round(n*.04))-v[:,2]*span/height,v[:,1]*span/height+center,center-v[:,0]*span/height],axis=1)
             lod_scores[f'LOD{lod}']={k:iou(raster(q,f,n,k),masks[k]) for k in VIEWS}
             if lod==0:
                 comparison(q,f,masks,n,out)

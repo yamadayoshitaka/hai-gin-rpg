@@ -1,35 +1,348 @@
 {
- "$schema":"https://json-schema.org/draft/2020-12/schema",
- "$id":"urn:silver-reign:character-engine:1",
- "type":"object","required":["schema","character_id","source"],
- "properties":{
-  "schema":{"const":"silver-reign.character-engine.v1"},
-  "character_id":{"type":"string","pattern":"^[a-zA-Z0-9_-]{1,80}$"},
-  "source":{"type":"object","required":["image"],"properties":{
-   "image":{"type":"string","minLength":1},
-   "license":{"type":["object","null"]},
-   "views":{"type":"object","required":["front","right","back","left"],"additionalProperties":false,
-    "properties":{"front":{"$ref":"#/$defs/view"},"right":{"$ref":"#/$defs/view"},"back":{"$ref":"#/$defs/view"},"left":{"$ref":"#/$defs/view"}}}}},
-  "body":{"type":"object","properties":{"height_m":{"type":"number","minimum":0.3,"maximum":3},"mass_kg":{"type":"number","exclusiveMinimum":0}}},
-  "settings":{"type":"object","properties":{"resolution":{"type":"integer","minimum":64,"maximum":256},"min_iou":{"type":"number","minimum":0.95,"maximum":1},"max_candidates":{"type":"integer","minimum":1,"maximum":12}}},
-  "parts":{"type":"array","items":{"$ref":"#/$defs/part"}},
-  "voice":{"type":"object"},"animation":{"type":"object"},"physics":{"type":"object"},"master_refs":{"type":"object"}
- },
- "$defs":{
-  "vec3":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
-  "view":{"type":"object","required":["rect"],"properties":{
-    "rect":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"integer","minimum":0}},
-    "mask":{"type":"string"},"origin_x_px":{"type":"number"},"top_px":{"type":"number"},"ground_px":{"type":"number"}
-  }},
-  "part":{"type":"object","required":["id","kind"],"properties":{
-   "id":{"type":"string","minLength":1},"kind":{"type":"string","minLength":1},"parent_id":{"type":["string","null"]},
-   "master_id":{"type":["string","null"]},"overrides":{"type":"object"},
-   "transform":{"type":"object","properties":{"translation":{"$ref":"#/$defs/vec3"},"rotation_deg":{"$ref":"#/$defs/vec3"},"scale":{"$ref":"#/$defs/vec3"}}},
-   "dimensions":{"$ref":"#/$defs/vec3"},"geometry":{"type":"object"},
-   "source_pixels":{"type":"object"},"confidence":{"type":["number","null"],"minimum":0,"maximum":1},
-   "material":{"type":"object"},"uv":{"type":"object"},"texture":{"type":"object"},"normal":{"type":"object"},
-   "joints":{"type":"object"},"weights":{"type":"object"},"morphs":{"type":"object"},"limits":{"type":"object"},
-   "physics":{"type":"object"},"lod":{"type":"object"},"license":{"type":["object","null"]},"provenance":{"type":"object"}
-  }}
- }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:silver-reign:character-engine:1",
+  "type": "object",
+  "required": [
+    "schema",
+    "character_id",
+    "source"
+  ],
+  "properties": {
+    "schema": {
+      "const": "silver-reign.character-engine.v1"
+    },
+    "character_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "image"
+      ],
+      "properties": {
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "views": {
+          "type": "object",
+          "required": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "front": {
+              "$ref": "#/$defs/view"
+            },
+            "right": {
+              "$ref": "#/$defs/view"
+            },
+            "back": {
+              "$ref": "#/$defs/view"
+            },
+            "left": {
+              "$ref": "#/$defs/view"
+            }
+          }
+        },
+        "semantic_model": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256",
+            "license",
+            "input_size",
+            "mean",
+            "std",
+            "labels"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "license": {
+              "type": "object",
+              "required": [
+                "commercial_approved"
+              ],
+              "properties": {
+                "commercial_approved": {
+                  "const": true
+                }
+              }
+            },
+            "input_size": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 32,
+                "maximum": 2048
+              }
+            },
+            "mean": {
+              "$ref": "#/$defs/vec3"
+            },
+            "std": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "min_probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "height_m": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 3
+        },
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "resolution": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 256
+        },
+        "min_iou": {
+          "type": "number",
+          "minimum": 0.95,
+          "maximum": 1
+        },
+        "max_candidates": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "voice": {
+      "type": "object"
+    },
+    "animation": {
+      "type": "object"
+    },
+    "physics": {
+      "type": "object"
+    },
+    "master_refs": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "rect"
+      ],
+      "properties": {
+        "rect": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "mask": {
+          "type": "string"
+        },
+        "origin_x_px": {
+          "type": "number"
+        },
+        "top_px": {
+          "type": "number"
+        },
+        "ground_px": {
+          "type": "number"
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "master_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "overrides": {
+          "type": "object"
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "$ref": "#/$defs/vec3"
+            },
+            "rotation_deg": {
+              "$ref": "#/$defs/vec3"
+            },
+            "scale": {
+              "$ref": "#/$defs/vec3"
+            }
+          }
+        },
+        "dimensions": {
+          "$ref": "#/$defs/vec3"
+        },
+        "geometry": {
+          "type": "object"
+        },
+        "source_pixels": {
+          "type": "object"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "material": {
+          "type": "object"
+        },
+        "uv": {
+          "type": "object"
+        },
+        "texture": {
+          "type": "object"
+        },
+        "normal": {
+          "type": "object"
+        },
+        "joints": {
+          "type": "object"
+        },
+        "weights": {
+          "type": "object"
+        },
+        "morphs": {
+          "type": "object"
+        },
+        "limits": {
+          "type": "object"
+        },
+        "physics": {
+          "type": "object"
+        },
+        "lod": {
+          "type": "object"
+        },
+        "license": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "source_masks": {
+          "type": "object",
+          "properties": {
+            "front": {
+              "type": "string",
+              "minLength": 1
+            },
+            "right": {
+              "type": "string",
+              "minLength": 1
+            },
+            "back": {
+              "type": "string",
+              "minLength": 1
+            },
+            "left": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "semantic_label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
 }

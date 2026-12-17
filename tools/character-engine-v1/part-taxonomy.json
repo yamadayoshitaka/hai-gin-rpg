@@ -1,0 +1,11 @@
+{
+ "schema":"silver-reign.character-part-taxonomy.v1",
+ "logical_groups":{
+  "head":["skull","forehead","temple","cheekbone","cheek","chin","mandible","neck","ear.left","ear.right","ear.helix","ear.canal","nose.bridge","nose.tip","nose.wing","nostril","lip.upper","lip.lower","mouth.corner","oral.cavity","teeth.upper","teeth.lower","tongue","eye.left","eye.right","sclera","iris","pupil","cornea","eyelid.upper","eyelid.lower","eyebrow","eyelash","expression.region"],
+  "hair":["scalp","hairline","parting","crown","fringe","temple.left","temple.right","side.left","side.right","back","inner.lock","outer.lock","braid","plait","updo","bun","tied","accessory","ribbon","flyaway"],
+  "body":["chest","abdomen","back","waist","pelvis","shoulder","upperarm","forearm","wrist","hand","finger","thigh","knee","shin","ankle","foot","toe","skeleton","joint","muscle.region"],
+  "equipment":["underwear","base","upper","lower","cape","skirt","pauldron","breastplate","armguard","legguard","glove","boot","belt","pouch","weapon","jewelry","fastener","button","cord","metal.decoration"]
+ },
+ "logical_vs_render":"Logical regions can share a continuous skinned mesh. Separate meshes are appropriate for rigid detachable parts, eyes, internal oral parts and simulated locks; do not cut connected skin solely because of the taxonomy.",
+ "status":"contract_only"
+}
