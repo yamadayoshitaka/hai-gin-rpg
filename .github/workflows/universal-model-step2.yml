@@ -1,0 +1,36 @@
+name: Universal model STEP2 CPU DEV checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'tools/universal-model-studio-v1/step2/**'
+      - '.github/workflows/universal-model-step2.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/universal-model-studio-v1/step2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/universal-model-studio-v1/step2/requirements.txt
+      - name: Unit test and generated fixture benchmark
+        working-directory: tools/universal-model-studio-v1/step2
+        run: |
+          python -m unittest -v test_reconstruct
+          python benchmark.py "$RUNNER_TEMP/step2-benchmark"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: step2-cpu-checkpoint
+          path: ${{ runner.temp }}/step2-benchmark

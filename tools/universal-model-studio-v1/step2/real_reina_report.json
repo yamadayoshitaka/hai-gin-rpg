@@ -1,0 +1,486 @@
+{
+  "status": "candidate_only",
+  "category": "human",
+  "metadata": {
+    "front": {
+      "native_px": [
+        243,
+        569
+      ],
+      "source_sha256": "5418e0d9079f8c7790c2b1339fc92c1a069cce0654587318987efd68fd6cfbdc",
+      "bbox_px": [
+        16,
+        6,
+        242,
+        567
+      ],
+      "method": "border_color"
+    },
+    "right": {
+      "native_px": [
+        236,
+        569
+      ],
+      "source_sha256": "bb4671f8a877ccfdc528ef8d6cc8a674f28bf938933668c2c8767e27be8ab979",
+      "bbox_px": [
+        31,
+        7,
+        207,
+        568
+      ],
+      "method": "border_color"
+    },
+    "back": {
+      "native_px": [
+        240,
+        569
+      ],
+      "source_sha256": "a52112cbf7ed2bf503efc0fda8afe6e9213f640ddb1f8a8036cd952bcb50e359",
+      "bbox_px": [
+        8,
+        6,
+        232,
+        568
+      ],
+      "method": "border_color"
+    },
+    "left": {
+      "native_px": [
+        234,
+        569
+      ],
+      "source_sha256": "c9f87b89a1c741f6629101e30fac030562ba731682412c161ce40ddf30d81aa7",
+      "bbox_px": [
+        17,
+        7,
+        205,
+        568
+      ],
+      "method": "border_color"
+    }
+  },
+  "grid": 96,
+  "normalized_height_voxels": 92,
+  "unit": "normalized_height",
+  "initial_iou": {
+    "front": 0.9260828625235404,
+    "right": 0.7590454195535027,
+    "back": 0.9553181155900923,
+    "left": 0.7503805175038052
+  },
+  "final_iou": {
+    "front": 0.9584837545126353,
+    "right": 0.7984019668100799,
+    "back": 0.9291516245487365,
+    "left": 0.8076213890596189
+  },
+  "opposite_iou": {
+    "front_back": 0.8876353790613718,
+    "right_left": 0.6060233558696988
+  },
+  "iterations": [
+    {
+      "weight": 0,
+      "threshold": -0.75,
+      "iou": [
+        0.9260828625235404,
+        0.7590454195535027,
+        0.9553181155900923,
+        0.7503805175038052
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0,
+      "threshold": 0,
+      "iou": [
+        0.9260828625235404,
+        0.7590454195535027,
+        0.9553181155900923,
+        0.7503805175038052
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0,
+      "threshold": 0.75,
+      "iou": [
+        0.9260828625235404,
+        0.7590454195535027,
+        0.9553181155900923,
+        0.7503805175038052
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0.25,
+      "threshold": -0.75,
+      "iou": [
+        0.9502510269283432,
+        0.7787857641311933,
+        0.9356025758969642,
+        0.775623268698061
+      ],
+      "accepted": true
+    },
+    {
+      "weight": 0.25,
+      "threshold": 0,
+      "iou": [
+        0.9260828625235404,
+        0.7488855869242199,
+        0.9553181155900923,
+        0.7732035928143712
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0.25,
+      "threshold": 0.75,
+      "iou": [
+        0.9260828625235404,
+        0.7590454195535027,
+        0.9553181155900923,
+        0.7503805175038052
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0.5,
+      "threshold": -0.75,
+      "iou": [
+        0.9597285067873303,
+        0.7911515940143136,
+        0.9276999548124718,
+        0.7927461139896373
+      ],
+      "accepted": true
+    },
+    {
+      "weight": 0.5,
+      "threshold": 0,
+      "iou": [
+        0.9406542056074766,
+        0.7685377685377686,
+        0.9420427553444181,
+        0.7863604732080723
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0.5,
+      "threshold": 0.75,
+      "iou": [
+        0.9275294117647059,
+        0.76415770609319,
+        0.9539505574406204,
+        0.776183644189383
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0.75,
+      "threshold": -0.75,
+      "iou": [
+        0.9584837545126353,
+        0.7984019668100799,
+        0.9291516245487365,
+        0.8076213890596189
+      ],
+      "accepted": true
+    },
+    {
+      "weight": 0.75,
+      "threshold": 0,
+      "iou": [
+        0.960633484162896,
+        0.7894736842105263,
+        0.92686230248307,
+        0.7991014120667522
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 0.75,
+      "threshold": 0.75,
+      "iou": [
+        0.9406819243344232,
+        0.7808310991957105,
+        0.9420702754036088,
+        0.7896851975887474
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 1,
+      "threshold": -0.75,
+      "iou": [
+        0.9584837545126353,
+        0.7984019668100799,
+        0.9291516245487365,
+        0.8076213890596189
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 1,
+      "threshold": 0,
+      "iou": [
+        0.9584837545126353,
+        0.7984019668100799,
+        0.9291516245487365,
+        0.8076213890596189
+      ],
+      "accepted": false
+    },
+    {
+      "weight": 1,
+      "threshold": 0.75,
+      "iou": [
+        0.9584837545126353,
+        0.7984019668100799,
+        0.9291516245487365,
+        0.8076213890596189
+      ],
+      "accepted": false
+    }
+  ],
+  "vertices": 12200,
+  "triangles": 24396,
+  "parts": [
+    {
+      "id": "appearance_00",
+      "visible_surface_voxels": 1345,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          14,
+          32,
+          29
+        ],
+        [
+          91,
+          62,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_01",
+      "visible_surface_voxels": 1405,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          8,
+          32,
+          29
+        ],
+        [
+          92,
+          62,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_02",
+      "visible_surface_voxels": 1193,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          7,
+          32,
+          29
+        ],
+        [
+          92,
+          62,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_03",
+      "visible_surface_voxels": 754,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          3,
+          32,
+          29
+        ],
+        [
+          92,
+          61,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_04",
+      "visible_surface_voxels": 649,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          2,
+          32,
+          29
+        ],
+        [
+          92,
+          61,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_05",
+      "visible_surface_voxels": 466,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          2,
+          32,
+          29
+        ],
+        [
+          92,
+          61,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_06",
+      "visible_surface_voxels": 349,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          2,
+          33,
+          30
+        ],
+        [
+          93,
+          62,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    },
+    {
+      "id": "appearance_07",
+      "visible_surface_voxels": 348,
+      "views": [
+        "front",
+        "right",
+        "back",
+        "left"
+      ],
+      "bounds_zyx_grid": [
+        [
+          3,
+          32,
+          31
+        ],
+        [
+          93,
+          62,
+          65
+        ]
+      ],
+      "confidence_kind": "palette evidence only"
+    }
+  ],
+  "semantic_status": "unsupervised_appearance_only",
+  "palette": {
+    "appearance_00": [
+      44.561572700296736,
+      42.16839762611276,
+      51.939169139465875
+    ],
+    "appearance_01": [
+      66.48671328671328,
+      61.38671328671329,
+      71.13496503496503
+    ],
+    "appearance_02": [
+      92.11631663974151,
+      84.37479806138934,
+      92.25767366720517
+    ],
+    "appearance_03": [
+      119.11475409836065,
+      108.89407313997478,
+      112.6923076923077
+    ],
+    "appearance_04": [
+      145.12034383954153,
+      134.30085959885386,
+      137.3137535816619
+    ],
+    "appearance_05": [
+      169.175,
+      158.25,
+      160.61346153846154
+    ],
+    "appearance_06": [
+      193.05513784461152,
+      183.53634085213034,
+      185.12531328320802
+    ],
+    "appearance_07": [
+      212.92702702702704,
+      209.0081081081081,
+      213.88108108108108
+    ]
+  },
+  "elapsed_s": 0.451,
+  "warnings": [
+    "visual hull is not true depth; concavities and occlusion remain unknown",
+    "orthographic orientation and crop-centered alignment assumed",
+    "voxel surface is not animation topology",
+    "not approved; no automatic master registration"
+  ]
+}

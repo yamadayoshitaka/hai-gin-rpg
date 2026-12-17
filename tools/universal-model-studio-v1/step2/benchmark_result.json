@@ -1,0 +1,203 @@
+{
+  "scope": "synthetic geometry and explicitly color-coded parts; not real asset accuracy",
+  "cases": {
+    "human": {
+      "initial_iou": {
+        "front": 1.0,
+        "right": 1.0,
+        "back": 1.0,
+        "left": 1.0
+      },
+      "final_iou": {
+        "front": 1.0,
+        "right": 1.0,
+        "back": 1.0,
+        "left": 1.0
+      },
+      "triangles": 16292,
+      "elapsed_s": 0.3,
+      "parts": [
+        {
+          "id": "main",
+          "visible_surface_voxels": 4742,
+          "views": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "bounds_zyx_grid": [
+            [
+              18,
+              38,
+              34
+            ],
+            [
+              93,
+              56,
+              60
+            ]
+          ],
+          "confidence_kind": "palette evidence only"
+        },
+        {
+          "id": "detail",
+          "visible_surface_voxels": 850,
+          "views": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "bounds_zyx_grid": [
+            [
+              2,
+              40,
+              38
+            ],
+            [
+              17,
+              54,
+              56
+            ]
+          ],
+          "confidence_kind": "palette evidence only"
+        }
+      ]
+    },
+    "monster": {
+      "initial_iou": {
+        "front": 1.0,
+        "right": 1.0,
+        "back": 1.0,
+        "left": 1.0
+      },
+      "final_iou": {
+        "front": 1.0,
+        "right": 1.0,
+        "back": 1.0,
+        "left": 1.0
+      },
+      "triangles": 38192,
+      "elapsed_s": 0.369,
+      "parts": [
+        {
+          "id": "main",
+          "visible_surface_voxels": 5880,
+          "views": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "bounds_zyx_grid": [
+            [
+              30,
+              17,
+              31
+            ],
+            [
+              82,
+              77,
+              63
+            ]
+          ],
+          "confidence_kind": "palette evidence only"
+        },
+        {
+          "id": "detail",
+          "visible_surface_voxels": 2974,
+          "views": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "bounds_zyx_grid": [
+            [
+              12,
+              37,
+              2
+            ],
+            [
+              27,
+              57,
+              92
+            ]
+          ],
+          "confidence_kind": "palette evidence only"
+        }
+      ]
+    },
+    "building": {
+      "initial_iou": {
+        "front": 1.0,
+        "right": 1.0,
+        "back": 1.0,
+        "left": 1.0
+      },
+      "final_iou": {
+        "front": 1.0,
+        "right": 1.0,
+        "back": 1.0,
+        "left": 1.0
+      },
+      "triangles": 74424,
+      "elapsed_s": 0.478,
+      "parts": [
+        {
+          "id": "main",
+          "visible_surface_voxels": 19668,
+          "views": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "bounds_zyx_grid": [
+            [
+              19,
+              20,
+              3
+            ],
+            [
+              93,
+              75,
+              92
+            ]
+          ],
+          "confidence_kind": "palette evidence only"
+        },
+        {
+          "id": "detail",
+          "visible_surface_voxels": 5272,
+          "views": [
+            "front",
+            "right",
+            "back",
+            "left"
+          ],
+          "bounds_zyx_grid": [
+            [
+              2,
+              15,
+              3
+            ],
+            [
+              24,
+              80,
+              92
+            ]
+          ],
+          "confidence_kind": "palette evidence only"
+        }
+      ]
+    }
+  },
+  "warp_control_error_normalized": 2.42861286636753e-17,
+  "anchor_alignment": {
+    "before": 0.010000000000000009,
+    "after": 5.204170427930421e-18
+  },
+  "peak_rss_kib_linux": 150928
+}
