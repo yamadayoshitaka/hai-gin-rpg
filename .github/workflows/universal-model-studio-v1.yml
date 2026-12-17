@@ -1,0 +1,36 @@
+name: Universal model studio DEV checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: universal-model-studio-dev
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate modules and registry
+        run: |
+          mkdir -p universal-checkpoint
+          set -o pipefail
+          for f in tools/universal-model-studio-v1/*.mjs; do node --check "$f" || exit 1; done
+          node --test tools/universal-model-studio-v1/registry.test.mjs | tee universal-checkpoint/registry-test.txt
+      - name: Record checkpoint
+        if: always()
+        env:
+          CHECK_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p universal-checkpoint
+          python -c 'import json,os; print(json.dumps({"commit":os.environ["GITHUB_SHA"],"stage":"registry-validation","status":os.environ["CHECK_STATUS"],"generation":"not_connected"},indent=2))' > universal-checkpoint/status.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: universal-model-checkpoint
+          path: universal-checkpoint/
