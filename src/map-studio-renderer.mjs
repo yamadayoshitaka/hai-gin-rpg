@@ -14,6 +14,15 @@ export function environmentFlags(def){const e=def?.resolvedProfile?.environment|
 export function rampGeometryProfile(def){const d=def?.dimensions;if(def?.model?.type!=='ramp'||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;return {width:d.width,depth:d.depth,height:d.height,angleDegrees:Math.atan2(d.height,d.depth)*180/Math.PI,material:def.material,walkable:def.collision?.walkable===true};}
 export function createRampGeometry(profile){const {width:w,depth:d,height:h}=profile||{};if(![w,d,h].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid ramp dimensions');const v=[[-w/2,0,-d/2],[w/2,0,-d/2],[-w/2,0,d/2],[w/2,0,d/2],[-w/2,h,d/2],[w/2,h,d/2]];const faces=[[0,4,1],[1,4,5],[0,4,2],[1,3,5],[2,4,3],[3,4,5],[0,2,1],[1,2,3]];const pos=[],uv=[];for(const f of faces){for(let i=0;i<3;i++){pos.push(...v[f[i]]);uv.push(...[[0,0],[0,1],[1,1]][i])}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;}
 export function elevationGeometryProfile(def){const d=def?.dimensions,type=def?.model?.type;if(!['step','cliff','stairs'].includes(type)||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;const count=type==='stairs'?Math.max(1,Math.min(64,Math.ceil(d.height/.2))):1;return {type,width:d.width,depth:d.depth,height:d.height,material:def.material,walkable:def.collision?.walkable===true,parts:Array.from({length:count},(_,i)=>{const h=d.height*(i+1)/count;return {position:[0,h/2,-d.depth/2+d.depth*(i+.5)/count],size:[d.width,h,d.depth/count]}})};}
+export function applyRelationshipEvent(state,event,master){
+ const dimensions=['trust','affection','respect'],min=master?.scale?.min??-100,max=master?.scale?.max??100;
+ if(!event||typeof event.id!=='string'||!event.id||typeof event.sourceId!=='string'||!event.sourceId||typeof event.targetId!=='string'||!event.targetId||event.sourceId===event.targetId||!Number.isFinite(min)||!Number.isFinite(max)||min>max||!event.delta||!dimensions.some(k=>Object.hasOwn(event.delta,k))||!dimensions.every(k=>!Object.hasOwn(event.delta,k)||Number.isFinite(event.delta[k])))return {state,applied:false,reason:'invalid-event'};
+ const previous=state||{},applied=previous.appliedEventIds||[];
+ if(applied.includes(event.id))return {state:previous,applied:false,reason:'already-applied'};
+ const key=JSON.stringify([event.sourceId,event.targetId]),relations=previous.relations||{},base=relations[key]||event.initial||master?.defaultPersonal||{},next={};
+ for(const k of dimensions){const v=Number.isFinite(base[k])?base[k]:0;next[k]=Math.max(min,Math.min(max,v+(event.delta[k]??0)));}
+ return {state:{...previous,relations:{...relations,[key]:next},appliedEventIds:[...applied,event.id]},applied:true,relationship:next};
+}
 export function resolveDailyActivity(character,hour){
  if(!Number.isFinite(hour))return null;
  const p=character?.profile,r=p?.dailyRoutine,f=p?.storyPlacement?.facilityPlacement;if(!r||!f)return null;
