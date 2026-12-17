@@ -1,0 +1,66 @@
+{
+  "categoriesDefaults": {
+    "human": {
+      "events": {
+        "footstep": "kenney_rpg_footstep00",
+        "clothMove": "kenney_rpg_cloth1",
+        "equip": "kenney_rpg_beltHandle1"
+      }
+    },
+    "object": {
+      "events": {}
+    }
+  },
+  "classes": {
+    "door": {
+      "events": {
+        "open": "kenney_rpg_doorOpen_1",
+        "close": "kenney_rpg_doorClose_1"
+      }
+    },
+    "book": {
+      "events": {
+        "open": "kenney_rpg_bookOpen",
+        "close": "kenney_rpg_bookClose",
+        "pageFlip": "kenney_rpg_bookFlip1",
+        "place": "kenney_rpg_bookPlace1"
+      }
+    },
+    "wood": {
+      "events": {
+        "chop": "kenney_rpg_chop",
+        "creak": "kenney_rpg_creak1"
+      }
+    },
+    "knife": {
+      "events": {
+        "draw": "kenney_rpg_drawKnife1",
+        "slice": "kenney_rpg_knifeSlice"
+      }
+    },
+    "coin": {
+      "events": {
+        "handle": "kenney_rpg_handleCoins"
+      }
+    },
+    "metal": {
+      "events": {
+        "click": "kenney_rpg_metalClick",
+        "latch": "kenney_rpg_metalLatch"
+      }
+    },
+    "cookware": {
+      "events": {
+        "handle": "kenney_rpg_metalPot1"
+      }
+    },
+    "leather": {
+      "events": {
+        "drop": "kenney_rpg_dropLeather",
+        "handle": "kenney_rpg_handleSmallLeather"
+      }
+    }
+  },
+  "masters": {},
+  "instances": {}
+}
