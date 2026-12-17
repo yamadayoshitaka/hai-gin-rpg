@@ -1,6 +1,13 @@
 name: Building GLB audit
 on:
   workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/building-glb-audit.yml'
+      - 'scripts/building-glb-audit.mjs'
+      - 'src/building-compiler.mjs'
+      - 'data/map-studio/objects.json'
 jobs:
   audit:
     runs-on: ubuntu-latest
