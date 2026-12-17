@@ -92,7 +92,9 @@ function architectureTexture(T,d){
  shade*=.92+.13*wave(u*2,v*3)-stain*.22-scratch-cracks;relief+=fine*.06-cracks*.6-scratch*.4;h[k]=relief;const rgb=base.clone().convertLinearToSRGB();if(moss>0)rgb.lerp(new T.Color(0x53613a).convertLinearToSRGB(),Math.min(.6,moss));albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.12*(n-.5))));rough.set([255,q,255,255],k*4);}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
- // glTF packed metallic-roughness: G = roughness, B = 1 (scalar metalness preserved).\n const metallicRoughness=tex(rough);\n return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:metallicRoughness,metalnessMap:metallicRoughness};
+ // glTF packed metallic-roughness: G = roughness, B = 1 (scalar metalness preserved).
+ const metallicRoughness=tex(rough);
+ return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:metallicRoughness,metalnessMap:metallicRoughness};
 }
 // Share immutable material textures across live building models, with reference counting.
 const architectureCache=new WeakMap();
