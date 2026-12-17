@@ -1,5 +1,8 @@
 name: Publish dev and stage playable previews
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/three-environment-pages.yml']
   workflow_dispatch:
     inputs:
       publish_main:
@@ -41,6 +44,8 @@ jobs:
           path: dev-src
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            map-studio.html
+            data/map-studio/
             silver-reign-field.html
             capital-expansion-preview.html
             src/
@@ -146,11 +151,21 @@ jobs:
                   for path in re.findall(r"""from\s*['"]\./"""+re.escape(d.name)+r"""/([^'"?]+)""",code):
                       assert (d/path).is_file(),path
               manifest['environments'][env]={'source':sha,'page':'silver-reign-field.html' if env=='main' else 'silver-reign-field-'+env+'.html','assetPolicy':'shared verified public assets','status':'built'}
+          studio=site/'map-studio-dev'
+          studio.mkdir(exist_ok=True)
+          shutil.copy2('dev-src/map-studio.html',studio/'index.html')
+          (studio/'src').mkdir(exist_ok=True)
+          shutil.copy2('dev-src/src/map-studio-renderer.mjs',studio/'src/map-studio-renderer.mjs')
+          shutil.copytree('dev-src/data/map-studio',studio/'data/map-studio',dirs_exist_ok=True)
+          subprocess.run(['node','--check',str(studio/'src/map-studio-renderer.mjs')],check=True)
+          code=(studio/'index.html').read_text().split('<script type="module">',1)[1].split('</script>',1)[0]
+          pathlib.Path('/tmp/map-studio.mjs').write_text(code)
+          subprocess.run(['node','--check','/tmp/map-studio.mjs'],check=True)
           if not promote:
               manifest['environments']['main']={'source':None,'page':'silver-reign-field.html','status':'unchanged existing deployment'}
           manifest['productionSha256']=hashlib.sha256((site/'silver-reign-field.html').read_bytes()).hexdigest()
           (site/'world-environments.json').write_text(json.dumps(manifest,indent=2))
-          links=''.join('<li><a href="'+e['page']+'?mode=world">'+name.upper()+' — '+(e['source'] or 'current public release')[:12]+'</a></li>' for name,e in manifest['environments'].items())
+          links='<li><a href="map-studio-dev/">DEV Map Studio</a></li>'+''.join('<li><a href="'+e['page']+'?mode=world">'+name.upper()+' — '+(e['source'] or 'current public release')[:12]+'</a></li>' for name,e in manifest['environments'].items())
           (site/'world-environments.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 環境選択</title><style>body{background:#151a20;color:#eee;font:18px system-ui;margin:48px auto;max-width:640px;padding:16px}a{color:#c1d8e9}li{padding:18px}</style><h1>SILVER REIGN</h1><p>開発・検証・本番</p><ul>'+links+'</ul></html>')
           PY
           if [ "$PROMOTE_MAIN" != true ]; then sha256sum -c /tmp/prod.sha; else grep -v 'site/silver-reign-field.html$' /tmp/prod.sha | sha256sum -c -; fi
@@ -169,7 +184,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for attempt in $(seq 1 15); do
             ok=true
-            for p in world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
+            for p in map-studio-dev/index.html map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
               if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file || ! cmp -s "/tmp/public-file" "site/$p"; then ok=false; break; fi
             done
             if $ok; then
