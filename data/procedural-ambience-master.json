@@ -1,0 +1,156 @@
+[
+  {
+    "id": "procedural_weather_rain",
+    "mode": "rain",
+    "duration": 24,
+    "intensity": 0.45,
+    "seed": 101,
+    "loop": true,
+    "scope": "weather",
+    "event": "rain",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_weather_heavy_rain",
+    "mode": "rain",
+    "duration": 24,
+    "intensity": 0.85,
+    "seed": 102,
+    "loop": true,
+    "scope": "weather",
+    "event": "heavyRain",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_weather_wind",
+    "mode": "wind",
+    "duration": 24,
+    "intensity": 0.4,
+    "seed": 103,
+    "loop": true,
+    "scope": "weather",
+    "event": "wind",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_weather_storm_wind",
+    "mode": "storm",
+    "duration": 24,
+    "intensity": 0.85,
+    "seed": 104,
+    "loop": true,
+    "scope": "weather",
+    "event": "stormWind",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_weather_snow_wind",
+    "mode": "wind",
+    "duration": 24,
+    "intensity": 0.25,
+    "seed": 105,
+    "loop": true,
+    "scope": "weather",
+    "event": "snowWind",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_weather_thunder",
+    "mode": "thunder",
+    "duration": 6,
+    "intensity": 0.9,
+    "seed": 106,
+    "loop": false,
+    "scope": "weather",
+    "event": "thunder",
+    "category": "effect"
+  },
+  {
+    "id": "procedural_object_river",
+    "mode": "river",
+    "duration": 24,
+    "intensity": 0.5,
+    "seed": 201,
+    "loop": true,
+    "scope": "object",
+    "event": "river",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_object_waterfall",
+    "mode": "waterfall",
+    "duration": 24,
+    "intensity": 0.8,
+    "seed": 202,
+    "loop": true,
+    "scope": "object",
+    "event": "waterfall",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_object_fountain",
+    "mode": "river",
+    "duration": 24,
+    "intensity": 0.35,
+    "seed": 203,
+    "loop": true,
+    "scope": "object",
+    "event": "fountain",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_object_fireplace",
+    "mode": "fire",
+    "duration": 24,
+    "intensity": 0.5,
+    "seed": 204,
+    "loop": true,
+    "scope": "object",
+    "event": "fireplace",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_object_torch",
+    "mode": "fire",
+    "duration": 24,
+    "intensity": 0.25,
+    "seed": 205,
+    "loop": true,
+    "scope": "object",
+    "event": "torch",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_area_ocean",
+    "mode": "ocean",
+    "duration": 30,
+    "intensity": 0.65,
+    "seed": 301,
+    "loop": true,
+    "scope": "area",
+    "event": "ocean",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_area_forest",
+    "mode": "wind",
+    "duration": 30,
+    "intensity": 0.25,
+    "seed": 302,
+    "loop": true,
+    "scope": "area",
+    "event": "forest",
+    "category": "ambience"
+  },
+  {
+    "id": "procedural_area_dungeon_wind",
+    "mode": "cave",
+    "duration": 30,
+    "intensity": 0.35,
+    "seed": 303,
+    "loop": true,
+    "scope": "area",
+    "event": "dungeonWind",
+    "category": "ambience"
+  }
+]
