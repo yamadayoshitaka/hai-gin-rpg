@@ -1,0 +1,313 @@
+{
+  "schema": "silver-reign.head-master.v1",
+  "id": "reina-head-base-01",
+  "status": "candidate_only",
+  "source": {
+    "id": "reina-11354",
+    "native_size_px": [
+      1536,
+      1024
+    ],
+    "views": {
+      "front": [
+        20,
+        87,
+        243,
+        330
+      ],
+      "right_oblique": [
+        253,
+        87,
+        456,
+        330
+      ],
+      "right": [
+        464,
+        87,
+        669,
+        330
+      ],
+      "back": [
+        676,
+        87,
+        879,
+        330
+      ]
+    },
+    "note": "head closeups: front, right-oblique, true right, back; left is available only at full body scale. Observations manually traced on doubled crops, not automatic segmentation."
+  },
+  "coordinate": {
+    "unit": "m",
+    "axes": "x character right, y forward, z up",
+    "origin": "chin level, head center",
+    "front_crop_double": {
+      "center_x": 238,
+      "chin_y": 400,
+      "m_per_px": 0.00057
+    },
+    "absolute_scale": "estimated, not measured from real person"
+  },
+  "observations_px": {
+    "front": {
+      "eye_right": [
+        173,
+        216
+      ],
+      "eye_left": [
+        292,
+        215
+      ],
+      "nose_tip": [
+        236,
+        291
+      ],
+      "mouth_center": [
+        236,
+        334
+      ],
+      "chin": [
+        238,
+        400
+      ],
+      "hair_part": [
+        260,
+        19
+      ],
+      "jaw_width_at_y_360": [
+        140,
+        332
+      ]
+    },
+    "right_double": {
+      "nose_tip": [
+        383,
+        275
+      ],
+      "chin": [
+        330,
+        384
+      ],
+      "eye": [
+        327,
+        201
+      ]
+    },
+    "rear": {
+      "hair_clasp_sheet": [
+        777,
+        218
+      ]
+    }
+  },
+  "head_sections": [
+    [
+      -0.086,
+      0.046,
+      0.037,
+      -0.01
+    ],
+    [
+      -0.065,
+      0.038,
+      0.036,
+      -0.01
+    ],
+    [
+      -0.037,
+      0.035,
+      0.038,
+      -0.008
+    ],
+    [
+      -0.017,
+      0.033,
+      0.044,
+      0.001
+    ],
+    [
+      -0.005,
+      0.032,
+      0.057,
+      0.016
+    ],
+    [
+      0.005,
+      0.036,
+      0.065,
+      0.007
+    ],
+    [
+      0.02,
+      0.053,
+      0.073,
+      0.001
+    ],
+    [
+      0.039,
+      0.062,
+      0.08,
+      0.0
+    ],
+    [
+      0.062,
+      0.069,
+      0.083,
+      -0.002
+    ],
+    [
+      0.082,
+      0.073,
+      0.084,
+      -0.005
+    ],
+    [
+      0.105,
+      0.072,
+      0.083,
+      -0.008
+    ],
+    [
+      0.129,
+      0.07,
+      0.082,
+      -0.01
+    ],
+    [
+      0.153,
+      0.067,
+      0.079,
+      -0.012
+    ],
+    [
+      0.177,
+      0.06,
+      0.07,
+      -0.015
+    ],
+    [
+      0.196,
+      0.046,
+      0.055,
+      -0.017
+    ],
+    [
+      0.213,
+      0.027,
+      0.034,
+      -0.017
+    ],
+    [
+      0.223,
+      0.002,
+      0.003,
+      -0.017
+    ]
+  ],
+  "params": {
+    "head_width": 1,
+    "head_height": 1,
+    "head_depth": 1,
+    "neck_width": 1,
+    "eye_spacing": 1,
+    "eye_width": 1,
+    "eye_height": 1,
+    "nose_projection": 1,
+    "lip_width": 1.0457601235404737,
+    "lip_volume": 1,
+    "hair_length": 1,
+    "hair_volume": 1,
+    "hair_color": [
+      0.32,
+      0.286,
+      0.29
+    ]
+  },
+  "ranges": {
+    "head_width": [
+      0.85,
+      1.15
+    ],
+    "head_height": [
+      0.9,
+      1.1
+    ],
+    "head_depth": [
+      0.85,
+      1.15
+    ],
+    "neck_width": [
+      0.8,
+      1.25
+    ],
+    "eye_spacing": [
+      0.9,
+      1.1
+    ],
+    "eye_width": [
+      0.85,
+      1.15
+    ],
+    "eye_height": [
+      0.85,
+      1.15
+    ],
+    "nose_projection": [
+      0.75,
+      1.25
+    ],
+    "lip_width": [
+      0.8,
+      1.2
+    ],
+    "lip_volume": [
+      0.75,
+      1.25
+    ],
+    "hair_length": [
+      0.6,
+      1.4
+    ],
+    "hair_volume": [
+      0.85,
+      1.18
+    ]
+  },
+  "groups": [
+    "skin",
+    "eye_right",
+    "eye_left",
+    "brow_right",
+    "brow_left",
+    "lash_right",
+    "lash_left",
+    "ear_right",
+    "ear_left",
+    "lip_upper",
+    "lip_lower",
+    "oral",
+    "crown",
+    "fringe",
+    "temple_right",
+    "temple_left",
+    "side_right",
+    "side_left",
+    "back_hair",
+    "nape",
+    "braid_right",
+    "braid_left",
+    "clasp",
+    "ribbon",
+    "earring_right",
+    "earring_left"
+  ],
+  "notes": "Continuous surface includes nose, eyelids, forehead, chin and neck. Hidden oral anatomy is provisional. Hair extends to waist as depicted, no body/clothing.",
+  "group_overrides": {},
+  "group_override_limits": {
+    "translation_m": 0.02,
+    "rotation_deg": 20,
+    "scale": [
+      0.8,
+      1.25
+    ]
+  }
+}

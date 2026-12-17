@@ -1,0 +1,55 @@
+{
+  "source": {
+    "sha256": "2244373ad92e97a755c595e46139e4fa757df21e1e47abf18688dd6f5a1452de",
+    "image_size": [
+      1536,
+      1024
+    ],
+    "source": "Reina design sheet 11354.webp",
+    "crop_xyxy": [
+      20,
+      87,
+      243,
+      330
+    ],
+    "native_pixels": {
+      "iris_image_left": [
+        106.5,
+        194.5
+      ],
+      "iris_image_right": [
+        166,
+        194.5
+      ],
+      "mouth_image_left": [
+        117,
+        252
+      ],
+      "mouth_image_right": [
+        157.5,
+        252
+      ]
+    },
+    "manual_uncertainty_px_per_point": 2,
+    "notes": "Coordinates selected by visual inspection of 2x preview, mapped to original native pixels. Iris spacing used as relative scale, not independently validated physical dimension. Mouth corner endpoints only; upper lip mesh width mapped to mouth opening width approximately."
+  },
+  "baseline_glb_sha256": "83c41a0bdccb3ce18bec3d10f7668b62a87872a08a997413ae23034505a7b06a",
+  "iris_spacing_px": 59.5,
+  "mouth_width_px": 40.5,
+  "baseline_iris_spacing_model_m": 0.06759999971836805,
+  "baseline_lip_width_model_m": 0.04399999976158142,
+  "model_equivalent_m_per_native_px": 0.0011361344490482025,
+  "target_lip_width_model_m": 0.0460134451864522,
+  "ratio": 1.0457601235404737,
+  "not_physical_measurement": true,
+  "unobserved": [
+    "head_width",
+    "head_depth",
+    "head_height",
+    "neck_width",
+    "eye_width",
+    "eye_height",
+    "hair_length"
+  ],
+  "method": "manual native pixel landmarks, horizontal iris-spacing normalization; not automatic recognition"
+}

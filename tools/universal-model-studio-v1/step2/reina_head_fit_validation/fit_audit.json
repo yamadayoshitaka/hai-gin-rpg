@@ -1,0 +1,24 @@
+{
+  "parameters": {
+    "lip_width": {
+      "requested": 1.0457601235404737,
+      "accepted": true
+    }
+  },
+  "ready": true,
+  "automatic_image_fit_verified": false,
+  "auto_approve": false,
+  "geometry_source": "head-master-v1",
+  "voxel_usage": "measurement_only",
+  "missing_parameters": [
+    "head_width",
+    "head_depth",
+    "head_height",
+    "neck_width",
+    "eye_width",
+    "eye_height",
+    "hair_length"
+  ],
+  "fit_complete": false,
+  "requires_matching_semantic_regions": true
+}

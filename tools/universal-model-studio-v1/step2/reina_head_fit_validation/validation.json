@@ -1,0 +1,43 @@
+{
+  "status": "candidate_only",
+  "base_dev_commit": "f9b8dfc267b1f3776bb013c2b1d8f855bb9a2a00",
+  "master_build_git_blob": "6a53c42ea94539312f3c60010487aff5c77bac5b",
+  "baseline_glb_git_blob": "9e1074ee4389a677c7f6894af7c180bdfbed1949",
+  "CPU_threads": 4,
+  "blender_exit_code": 0,
+  "measurement_method": "manual original pixel landmarks; iris-derived relative scale; not physical units",
+  "mouth_width_source_px": 40.5,
+  "iris_spacing_source_px": 59.5,
+  "baseline_lip_width_model_m": 0.04399999976158142,
+  "target_lip_width_model_m": 0.0460134451864522,
+  "actual_glb_lip_width_model_m": 0.046013444662094116,
+  "target_error_model_m": 5.243580847302809e-10,
+  "mesh_count": 218,
+  "triangles": 356034,
+  "roundtrip_triangles": 356034,
+  "roundtrip_mesh_count": 218,
+  "invalid_vertices": 0,
+  "boundary_edges": 696,
+  "nonmanifold_edges_gt2faces": 0,
+  "glb_structural_verification_files": 29,
+  "sha256": "544465651b6f7d0cf62be0dcee6e9f4768ad7ed7fad4568bc989bdcc6f69d1b4",
+  "four_view_rendered_from_reimported_glb": true,
+  "not_validated": [
+    "automatic landmark recognition",
+    "metric scale",
+    "four-view registration or IoU",
+    "anatomical depth and curvature",
+    "dynamic collision",
+    "mobile FPS"
+  ],
+  "visual_review": "FAIL: hair too straight and visibly segmented, profile and facial anatomy depart from reference, texture detail insufficient; source clothing outside scope",
+  "manual_landmark_uncertainty_px_per_point": 2,
+  "auto_approve": false,
+  "strict_mode_incomplete_exit_code": 1,
+  "static_hair_penetration_sample": {
+    "samples": 13209,
+    "inside_over_1mm": 0,
+    "max_penetration_m": 0.0002991239139191748,
+    "method": "nearest-surface signed normal sample; roots can intentionally intersect; not exact mesh intersection or dynamic validation"
+  }
+}
