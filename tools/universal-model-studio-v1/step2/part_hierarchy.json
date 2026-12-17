@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "categories": {
+    "human": {
+      "head": [
+        "face",
+        "skull",
+        "ear_left",
+        "ear_right"
+      ],
+      "face": [
+        "eye_left",
+        "eye_right",
+        "brow_left",
+        "brow_right",
+        "nose",
+        "lip_upper",
+        "lip_lower",
+        "oral",
+        "cheek_left",
+        "cheek_right",
+        "jaw"
+      ],
+      "hair": [
+        "fringe",
+        "temple_left",
+        "temple_right",
+        "side_left",
+        "side_right",
+        "crown",
+        "back_hair",
+        "nape",
+        "braid_left",
+        "braid_right",
+        "bun",
+        "clasp",
+        "ribbon"
+      ],
+      "body": [
+        "neck",
+        "torso",
+        "arm_left",
+        "arm_right",
+        "hand_left",
+        "hand_right",
+        "leg_left",
+        "leg_right",
+        "foot_left",
+        "foot_right"
+      ]
+    },
+    "monster": {
+      "head": [
+        "jaw",
+        "horn_left",
+        "horn_right",
+        "eye_left",
+        "eye_right"
+      ],
+      "torso": [
+        "limb_front_left",
+        "limb_front_right",
+        "limb_rear_left",
+        "limb_rear_right",
+        "wing_left",
+        "wing_right",
+        "tail",
+        "scale",
+        "skin"
+      ]
+    },
+    "building": {
+      "structure": [
+        "foundation",
+        "floor",
+        "wall",
+        "column",
+        "beam",
+        "roof"
+      ],
+      "wall": [
+        "window",
+        "door"
+      ],
+      "interior": [
+        "stairs",
+        "partition",
+        "fixture"
+      ]
+    }
+  },
+  "policy": {
+    "optionalParts": true,
+    "logicalRegionsNotNecessarilyMeshes": true,
+    "recognitionVerified": false,
+    "autoApprove": false
+  }
+}
