@@ -7,12 +7,13 @@ function transform(p){const [x,y,z]=vec(p.position,'position'),[sx,sy,sz]=vec(p.
 const rx=[1,0,0,0,0,ca,sa,0,0,-sa,ca,0,0,0,0,1],ry=[cb,0,-sb,0,0,1,0,0,sb,0,cb,0,0,0,0,1],rz=[cc,sc,0,0,-sc,cc,0,0,0,0,1,0,0,0,0,1],s=[sx,0,0,0,0,sy,0,0,0,0,sz,0,0,0,0,1];const m=mul(mul(mul(rx,ry),rz),s);m[12]=x;m[13]=y;m[14]=z;return m}
 export function compileBuilding(master,id){
  const lookup=new Map(master.objects.map(o=>[o.id,o]));if(lookup.size!==master.objects.length)throw Error('Duplicate object ID');
- const leaves=[],connections=[],anchors=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
+ const leaves=[],connections=[],anchors=[],mapFeatures=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
  function visit(o,m,path,stack){if(stack.includes(o.id))throw Error('Assembly cycle '+o.id);if(stack.length>24||leaves.length>=10000)throw Error('Assembly budget exceeded');
  if(o.model?.type==='building-assembly'){
  const parts=o.design?.parts;if(!Array.isArray(parts)||!parts.length||parts.length>1000)throw Error('Invalid parts '+o.id);
  const ids=new Set(parts.map(p=>p.id));if(ids.size!==parts.length||parts.some(p=>typeof p.id!=='string'||!p.id||p.id.includes('/')))throw Error('Invalid part IDs '+o.id);
  for(const c of o.design.connections||[]){if(!ids.has(c.from)||!ids.has(c.to)||c.from===c.to)throw Error('Broken connection '+o.id);connections.push({...c,from:path+'/'+c.from,to:path+'/'+c.to})}
+ for(const f of o.design.mapFeatures||[]){if(!f.id||!['room','stairs','lift','door','entrance','exit','floor'].includes(f.type)||typeof f.name!=='string')throw Error('Invalid map feature '+o.id);const position=point(m,vec(f.position,'map feature'));const corners=f.size?[-.5,.5].flatMap(x=>[-.5,.5].map(z=>point(m,[f.position[0]+x*vec(f.size,'map feature size',true)[0],f.position[1],f.position[2]+z*f.size[2]]))):null;mapFeatures.push({id:path+'/'+f.id,type:f.type,name:f.name,position,corners,floor:Number.isInteger(f.floor)?f.floor:null,destinationId:f.destinationId??null})}
  for(const a of o.design.anchors||[])anchors.push({...a,id:path+'/'+a.id,position:point(m,vec(a.position,'anchor'))});
  for(const p of parts){const child=lookup.get(p.objectId);if(!child)throw Error('Missing object '+p.objectId);visit(child,mul(m,transform(p)),path+'/'+p.id,[...stack,o.id])}
  }else if(o.model?.type==='building-part'){
@@ -26,7 +27,7 @@ export function compileBuilding(master,id){
  visit(root,identity(),id,[]);
  const bounds={min:[0,1,2].map(i=>Math.min(...leaves.flatMap(p=>p.corners.map(v=>v[i])))),max:[0,1,2].map(i=>Math.max(...leaves.flatMap(p=>p.corners.map(v=>v[i]))))};
  const groups=new Map();for(const p of leaves){const key=p.shape+'|'+p.material;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)}
- return {objectId:id,leaves,connections,anchors,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size}};
+ return {objectId:id,leaves,connections,anchors,mapFeatures,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 function architectureTexture(T,d){
