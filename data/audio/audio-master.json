@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "description": "Shared audio asset registry. Only verified commercial-use assets may be enabled.",
+  "defaults": {
+    "volume": 0.8,
+    "loop": false,
+    "preload": "none"
+  },
+  "assets": []
+}
