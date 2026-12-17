@@ -86,3 +86,37 @@ test('material and strength routing with fallback and disabled override',async()
  assert.equal(await router.impact({instanceId:'silent'},'metal','strong'),false);
  assert.equal(calls.length,5);
 });
+
+import {createAmbienceEngine} from '../src/audio-ambience-engine.mjs';
+test('ambience budgets, distance, stereo and duplicate loop prevention',async()=>{
+ const created=[];
+ const engine=createAmbienceEngine({assets:{a:'a.ogg'},maxObjectLoops:1,maxGlobalLoops:1,crossfadeSeconds:0,createAudio(url){const a={url,volume:1,paused:true,setPan(v){this.pan=v;},async play(){this.paused=false;},pause(){this.paused=true;},dispose(){this.disposed=true;}};created.push(a);return a;}});
+ const listener={x:0,y:0,z:0};
+ const sources=[{scope:'object',instanceId:'near',assetId:'a',position:{x:5,y:0,z:0},minDistance:0,maxDistance:10},{scope:'object',instanceId:'far',assetId:'a',position:{x:8,y:0,z:0},minDistance:0,maxDistance:10},{scope:'weather',instanceId:'rain',assetId:'a'},{scope:'area',instanceId:'quiet',assetId:'a',volume:0.2}];
+ await engine.update({listener,sources});
+ assert.equal(engine.getActiveCount(),2);
+ assert.equal(created[0].volume,0.5);
+ assert.equal(created[0].pan,1);
+ await engine.update({listener,listenerRight:{x:-1,y:0,z:0},sources});
+ assert.equal(created.length,2);
+ assert.equal(created[0].pan,-1);
+ await engine.update({listener:{x:100,y:0,z:0},sources});
+ assert.equal(engine.getActiveCount(),1);
+ assert.equal(created[0].disposed,true);
+ engine.stopAll();
+ assert.equal(engine.getActiveCount(),0);
+ assert.ok(created.every(a=>a.disposed));
+});
+test('ambience crossfade retires old loops and stopAll releases both generations',async()=>{
+ const created=[];
+ const engine=createAmbienceEngine({assets:{a:'a.ogg',b:'b.ogg'},crossfadeSeconds:2,createAudio(url){const a={url,fades:[],fadeTo(v,t){this.fades.push([v,t]);},async play(){},pause(){},dispose(){this.disposed=true;}};created.push(a);return a;}});
+ const source=assetId=>({scope:'weather',instanceId:'weather',assetId});
+ try{
+  await engine.update({sources:[source('a')]});
+  await engine.update({sources:[source('b')]});
+  assert.deepEqual(created[0].fades,[[1,2],[0,2]]);
+  assert.deepEqual(created[1].fades,[[1,2]]);
+  assert.equal(engine.getActiveCount(),1);
+ }finally{engine.stopAll();}
+ assert.ok(created.every(a=>a.disposed));
+});
