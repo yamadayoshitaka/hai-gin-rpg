@@ -6261,6 +6261,1636 @@
         "animation": "none",
         "audio": "none"
       }
+    },
+    {
+      "id": "arch-assembly-table",
+      "name": "木製食卓",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8,
+        "height": 0.85,
+        "depth": 0.9
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-table-board",
+            "position": [
+              0,
+              0.75,
+              0
+            ],
+            "scale": [
+              1.8,
+              0.1,
+              0.9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.75,
+              0,
+              -0.35
+            ],
+            "scale": [
+              0.12,
+              0.75,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.75,
+              0,
+              0.35
+            ],
+            "scale": [
+              0.12,
+              0.75,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.75,
+              0,
+              -0.35
+            ],
+            "scale": [
+              0.12,
+              0.75,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.75,
+              0,
+              0.35
+            ],
+            "scale": [
+              0.12,
+              0.75,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-chair",
+      "name": "木製椅子",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 0.5,
+        "height": 1.05,
+        "depth": 0.52
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-table-board",
+            "position": [
+              0,
+              0.45,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.08,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.19,
+              0,
+              -0.19
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.19,
+              0,
+              0.19
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.19,
+              0,
+              -0.19
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.19,
+              0,
+              0.19
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-5",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.5,
+              -0.23
+            ],
+            "scale": [
+              0.5,
+              0.55,
+              0.08
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-bed",
+      "name": "木製ベッド",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.15,
+        "depth": 2.16
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "scale": [
+              1.5,
+              0.25,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-bed-linen",
+            "position": [
+              0,
+              0.5,
+              0
+            ],
+            "scale": [
+              1.4,
+              0.2,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.25,
+              -1.05
+            ],
+            "scale": [
+              1.5,
+              0.9,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.6,
+              0,
+              -0.85
+            ],
+            "scale": [
+              0.12,
+              0.25,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.6,
+              0,
+              0.85
+            ],
+            "scale": [
+              0.12,
+              0.25,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-5",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.6,
+              0,
+              -0.85
+            ],
+            "scale": [
+              0.12,
+              0.25,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-6",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.6,
+              0,
+              0.85
+            ],
+            "scale": [
+              0.12,
+              0.25,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-bench",
+      "name": "庭用ベンチ",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8,
+        "height": 0.9,
+        "depth": 0.51
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-table-board",
+            "position": [
+              0,
+              0.45,
+              0
+            ],
+            "scale": [
+              1.8,
+              0.1,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.7,
+              0,
+              -0.18
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              -0.7,
+              0,
+              0.18
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.7,
+              0,
+              -0.18
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-furniture-leg",
+            "position": [
+              0.7,
+              0,
+              0.18
+            ],
+            "scale": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-5",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.55,
+              -0.22
+            ],
+            "scale": [
+              1.8,
+              0.35,
+              0.08
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-window",
+      "name": "格子窓",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1.2000000000000002,
+        "depth": 0.12
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-window-glass",
+            "position": [
+              0,
+              0.08,
+              0
+            ],
+            "scale": [
+              0.84,
+              1.04,
+              0.04
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-window-frame",
+            "position": [
+              -0.46,
+              0,
+              0
+            ],
+            "scale": [
+              0.08,
+              1.2,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-window-frame",
+            "position": [
+              0.46,
+              0,
+              0
+            ],
+            "scale": [
+              0.08,
+              1.2,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-window-frame",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.08,
+              1.2,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-window-frame",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              0.08,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-5",
+            "objectId": "arch-part-window-frame",
+            "position": [
+              0,
+              0.56,
+              0
+            ],
+            "scale": [
+              1,
+              0.08,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-6",
+            "objectId": "arch-part-window-frame",
+            "position": [
+              0,
+              1.12,
+              0
+            ],
+            "scale": [
+              1,
+              0.08,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-door",
+      "name": "木製扉",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.01,
+        "height": 2.1,
+        "depth": 0.2
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-door-panel",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              2.1,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-handle",
+            "position": [
+              0.35,
+              1,
+              0.1
+            ],
+            "scale": [
+              0.08,
+              0.08,
+              0.08
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-hinge",
+            "position": [
+              -0.45,
+              0.3,
+              0.08
+            ],
+            "scale": [
+              0.12,
+              0.12,
+              0.05
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-hinge",
+            "position": [
+              -0.45,
+              1.7,
+              0.08
+            ],
+            "scale": [
+              0.12,
+              0.12,
+              0.05
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-fireplace",
+      "name": "石造暖炉",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8,
+        "height": 2.8499999999999996,
+        "depth": 0.8
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-fireplace-stone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.8,
+              0.2,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-fireplace-stone",
+            "position": [
+              -0.7,
+              0.2,
+              0
+            ],
+            "scale": [
+              0.4,
+              1.2,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-fireplace-stone",
+            "position": [
+              0.7,
+              0.2,
+              0
+            ],
+            "scale": [
+              0.4,
+              1.2,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-fireplace-stone",
+            "position": [
+              0,
+              1.4,
+              0
+            ],
+            "scale": [
+              1.8,
+              0.25,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-brick-aged",
+            "position": [
+              0,
+              1.65,
+              -0.2
+            ],
+            "scale": [
+              0.8,
+              1.2,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-flowerbed",
+      "name": "花壇",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.2,
+        "height": 0.3,
+        "depth": 1.2000000000000002
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-garden-bed",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              0.2,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-garden-border",
+            "position": [
+              0,
+              0,
+              -0.55
+            ],
+            "scale": [
+              2.2,
+              0.3,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-garden-border",
+            "position": [
+              0,
+              0,
+              0.55
+            ],
+            "scale": [
+              2.2,
+              0.3,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-garden-border",
+            "position": [
+              -1.05,
+              0,
+              0
+            ],
+            "scale": [
+              0.1,
+              0.3,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-garden-border",
+            "position": [
+              1.05,
+              0,
+              0
+            ],
+            "scale": [
+              0.1,
+              0.3,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-fence",
+      "name": "木柵",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.15,
+        "height": 1.2,
+        "depth": 0.15
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              -1,
+              0,
+              0
+            ],
+            "scale": [
+              0.15,
+              1.2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.15,
+              1.2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "scale": [
+              0.15,
+              1.2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-fence-rail",
+            "position": [
+              0,
+              0.35,
+              0
+            ],
+            "scale": [
+              2,
+              0.12,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-fence-rail",
+            "position": [
+              0,
+              0.85,
+              0
+            ],
+            "scale": [
+              2,
+              0.12,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-sign",
+      "name": "木製看板",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.09,
+        "height": 2.6,
+        "depth": 0.18
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.18,
+              2.6,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-sign-board",
+            "position": [
+              0.5,
+              1.8,
+              0
+            ],
+            "scale": [
+              1,
+              0.5,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
+    },
+    {
+      "id": "arch-assembly-shelf",
+      "name": "木製棚",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.42,
+        "height": 1.8,
+        "depth": 0.4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "part-0",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -0.65,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              1.8,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-1",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0.65,
+              0,
+              0
+            ],
+            "scale": [
+              0.12,
+              1.8,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-2",
+            "objectId": "arch-part-wood-floor",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.4,
+              0.08,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-3",
+            "objectId": "arch-part-wood-floor",
+            "position": [
+              0,
+              0.55,
+              0
+            ],
+            "scale": [
+              1.4,
+              0.08,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-4",
+            "objectId": "arch-part-wood-floor",
+            "position": [
+              0,
+              1.1,
+              0
+            ],
+            "scale": [
+              1.4,
+              0.08,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "part-5",
+            "objectId": "arch-part-wood-floor",
+            "position": [
+              0,
+              1.7,
+              0
+            ],
+            "scale": [
+              1.4,
+              0.08,
+              0.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      }
     }
   ],
   "architectureMaterials": {
