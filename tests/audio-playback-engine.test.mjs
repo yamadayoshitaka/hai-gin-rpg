@@ -37,11 +37,11 @@ test('dialogue reading and voice overrides',async()=>{
 import {readFileSync} from 'node:fs';
 import {resolveAudioProfile} from '../src/audio-profile-resolver.mjs';
 const load=name=>JSON.parse(readFileSync(new URL('../data/'+name,import.meta.url),'utf8'));
-test('all 51 classified effects are referenced by shared profiles',()=>{
+test('all 181 classified effects are referenced by shared profiles',()=>{
  const registry=load('rpg-effect-profiles.json');
- const members=load('kenney-rpg-audio-members.json').members;
+ const members=[...load('kenney-rpg-audio-members.json').members,...load('kenney-impact-audio-members.json').members];
  const ids=new Set(members.map(x=>x.id));
- assert.equal(ids.size,51);
+ assert.equal(ids.size,181);
  const used=new Set();
  for(const layer of [...Object.values(registry.categoriesDefaults),...Object.values(registry.classes)])
   for(const entry of Object.values(layer.events)){
@@ -68,4 +68,21 @@ test('shared effect classes inherit and allow individual overrides',()=>{
  const p=resolveAudioProfile(registry,{category:'object',classId:'door',masterId:'custom',instanceId:'silent'});
  assert.deepEqual(p.events.open,{assetIds:['custom']});
  assert.equal(p.events.close,null);
+});
+
+import {createMaterialAudioRouter} from '../src/material-audio-router.mjs';
+test('material and strength routing with fallback and disabled override',async()=>{
+ const registry=load('rpg-effect-profiles.json');
+ const calls=[];
+ const engine={async playEvent(context,event){calls.push([context.classId,event]);return true;}};
+ const router=createMaterialAudioRouter({registry,engine});
+ assert.equal(await router.footstep({},'grass'),true);
+ assert.equal(await router.footstep({},'stone'),true);
+ assert.equal(await router.impact({},'steel','strong'),true);
+ assert.equal(await router.impact({},'human','weak'),true);
+ assert.equal(await router.impact({},'unknown','special'),true);
+ assert.deepEqual(calls,[['surface:grass','footstep'],['surface:concrete','footstep'],['material:metal','impactHeavy'],['material:punch','impactMedium'],['material:generic','impactLight']]);
+ registry.instances.silent={events:{impactHeavy:null}};
+ assert.equal(await router.impact({instanceId:'silent'},'metal','strong'),false);
+ assert.equal(calls.length,5);
 });
