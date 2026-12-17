@@ -63,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 60); do
-            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/map-environment-audit.yml/runs?head_sha=$DEV_SHA&per_page=10" --jq '.workflow_runs[0] // {} | [.status,.conclusion] | join(" ")')
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/eryndor-data-audit.yml/runs?head_sha=$DEV_SHA&per_page=10" --jq '.workflow_runs[0] // {} | [.status,.conclusion] | join(" ")')
             case "$result" in
               "completed success") exit 0 ;;
               completed*) echo "DEV audit did not pass: $result"; exit 1 ;;
@@ -166,7 +166,10 @@ jobs:
               def inventory(d):
                   return {str(p.relative_to(d)):hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()}
               assert inventory(pathlib.Path('main-src/src'))==inventory(pathlib.Path('stage-src/src')),'Stage and main modules differ'
-          for env in ['dev','stage']+(['main'] if promote else []):
+          if not promote:
+              assert previous.get('environments',{}).get('stage'),'Existing STAGE manifest required'
+              manifest['environments']['stage']=previous['environments']['stage']
+          for env in ['dev']+(['stage','main'] if promote else []):
               src=pathlib.Path(env+'-src')
               sha=os.environ[env.upper()+'_SHA']
               d=site/('world-runtime-'+env+'-src')
