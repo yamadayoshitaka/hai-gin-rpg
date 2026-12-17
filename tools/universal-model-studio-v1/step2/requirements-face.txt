@@ -1,0 +1,7 @@
+# Optional isolated CPU environment, Python 3.12
+mediapipe==0.10.21
+numpy==1.26.4
+jax==0.4.38
+jaxlib==0.4.38
+opencv-contrib-python==4.11.0.86
+Pillow>=10,<13
