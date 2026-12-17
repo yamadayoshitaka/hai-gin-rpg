@@ -31,5 +31,52 @@
   "classes": {},
   "masters": {},
   "instances": {},
-  "voiceProfiles": {}
+  "voiceProfiles": {},
+  "environmentProfiles": {
+    "plain": {
+      "reverbMix": 0.05,
+      "decaySeconds": 0.3,
+      "lowpassHz": 18000
+    },
+    "forest": {
+      "reverbMix": 0.12,
+      "decaySeconds": 0.5,
+      "lowpassHz": 9000
+    },
+    "house": {
+      "reverbMix": 0.2,
+      "decaySeconds": 0.6,
+      "lowpassHz": 14000
+    },
+    "castle": {
+      "reverbMix": 0.35,
+      "decaySeconds": 1.5,
+      "lowpassHz": 14000
+    },
+    "greatHall": {
+      "reverbMix": 0.45,
+      "decaySeconds": 2.5,
+      "lowpassHz": 16000
+    },
+    "dungeon": {
+      "reverbMix": 0.4,
+      "decaySeconds": 1.8,
+      "lowpassHz": 6500
+    },
+    "cave": {
+      "reverbMix": 0.55,
+      "decaySeconds": 3.2,
+      "lowpassHz": 8000
+    },
+    "underwater": {
+      "reverbMix": 0.15,
+      "decaySeconds": 0.7,
+      "lowpassHz": 900
+    }
+  },
+  "environmentInheritance": {
+    "field": "settings.environmentProfileId",
+    "overrideField": "settings.environmentOverrides",
+    "defaultProfileId": "plain"
+  }
 }
