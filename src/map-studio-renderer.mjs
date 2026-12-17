@@ -14,6 +14,23 @@ export function environmentFlags(def){const e=def?.resolvedProfile?.environment|
 export function rampGeometryProfile(def){const d=def?.dimensions;if(def?.model?.type!=='ramp'||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;return {width:d.width,depth:d.depth,height:d.height,angleDegrees:Math.atan2(d.height,d.depth)*180/Math.PI,material:def.material,walkable:def.collision?.walkable===true};}
 export function createRampGeometry(profile){const {width:w,depth:d,height:h}=profile||{};if(![w,d,h].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid ramp dimensions');const v=[[-w/2,0,-d/2],[w/2,0,-d/2],[-w/2,0,d/2],[w/2,0,d/2],[-w/2,h,d/2],[w/2,h,d/2]];const faces=[[0,4,1],[1,4,5],[0,4,2],[1,3,5],[2,4,3],[3,4,5],[0,2,1],[1,2,3]];const pos=[],uv=[];for(const f of faces){for(let i=0;i<3;i++){pos.push(...v[f[i]]);uv.push(...[[0,0],[0,1],[1,1]][i])}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;}
 export function elevationGeometryProfile(def){const d=def?.dimensions,type=def?.model?.type;if(!['step','cliff','stairs'].includes(type)||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;const count=type==='stairs'?Math.max(1,Math.min(64,Math.ceil(d.height/.2))):1;return {type,width:d.width,depth:d.depth,height:d.height,material:def.material,walkable:def.collision?.walkable===true,parts:Array.from({length:count},(_,i)=>{const h=d.height*(i+1)/count;return {position:[0,h/2,-d.depth/2+d.depth*(i+.5)/count],size:[d.width,h,d.depth/count]}})};}
+export function resolveDailyActivity(character,hour){
+ if(!Number.isFinite(hour))return null;
+ const p=character?.profile,r=p?.dailyRoutine,f=p?.storyPlacement?.facilityPlacement;if(!r||!f)return null;
+ const h=((hour%24)+24)%24,night=r.shift==='night',wake=night?18:r.wakeHour,sleep=night?8:r.sleepHour;
+ if(!Number.isFinite(wake)||!Number.isFinite(sleep))return null;
+ const elapsed=(h-wake+24)%24,awake=(sleep-wake+24)%24;
+ if(elapsed>=awake)return {activity:'sleep',facilityType:f.homeType};
+ if(elapsed>=1&&elapsed<(night?12:9))return {activity:'work',facilityType:f.workType};
+ return {activity:'leisure',facilityType:f.leisureType??f.homeType};
+}
+export function findFacilityRoute(nodes,links,startId,endId){
+ const ids=new Set((nodes||[]).map(n=>n.id));if(!ids.has(startId)||!ids.has(endId))return null;
+ const dist=new Map([[startId,0]]),prev=new Map(),pending=new Set(ids);
+ const adjacency=new Map();for(const l of links||[]){if(l.enabled===false||l.walkable!==true||!ids.has(l.from)||!ids.has(l.to)||!Number.isFinite(l.cost)||l.cost<=0)continue;const add=(a,b)=>{if(!adjacency.has(a))adjacency.set(a,[]);adjacency.get(a).push({to:b,link:l});};add(l.from,l.to);if(l.bidirectional===true)add(l.to,l.from);}
+ while(pending.size){let u=null,best=Infinity;for(const id of pending){const v=dist.get(id)??Infinity;if(v<best){u=id;best=v;}}if(u===null)break;pending.delete(u);if(u===endId){const steps=[];let v=u;while(v!==startId){const p=prev.get(v);steps.unshift({from:p.from,to:v,linkId:p.link.id,type:p.link.type});v=p.from;}return {cost:best,steps};}for(const e of adjacency.get(u)||[]){const n=best+e.link.cost;if(pending.has(e.to)&&n<(dist.get(e.to)??Infinity)){dist.set(e.to,n);prev.set(e.to,{from:u,link:e.link});}}}
+ return null;
+}
 export function buildMultiFloorFacility(facility,{floors=[],obstacles=[],links=[],spacing=1.5,edgeMargin=.6,radius=.35,height=1.8}={}){
  const points=[],levels=[],ids=new Set();
  for(const floor of floors){if(!floor.id||ids.has(floor.id)||!Array.isArray(floor.position)||!floor.dimensions)continue;ids.add(floor.id);
