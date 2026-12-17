@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "sourcePolicy": {
+    "commercialUse": true,
+    "redistributionAllowed": true,
+    "licenseVerified": true
+  },
+  "events": [
+    {
+      "scope": "weather",
+      "event": "rain",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "weather",
+      "event": "heavyRain",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "weather",
+      "event": "wind",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "weather",
+      "event": "stormWind",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "weather",
+      "event": "snowWind",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "weather",
+      "event": "thunder",
+      "category": "effect",
+      "loop": false,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "river",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "waterfall",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "fountain",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "area",
+      "event": "ocean",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "fireplace",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "torch",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "area",
+      "event": "forest",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "area",
+      "event": "townCrowd",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "area",
+      "event": "dungeonWind",
+      "category": "ambience",
+      "loop": true,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "fireIgnite",
+      "category": "effect",
+      "loop": false,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "fireExtinguish",
+      "category": "effect",
+      "loop": false,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    },
+    {
+      "scope": "object",
+      "event": "waterSplash",
+      "category": "effect",
+      "loop": false,
+      "assetIds": [],
+      "status": "pending_verified_asset"
+    }
+  ],
+  "playbackPolicy": {
+    "weatherLayerIndependentOfBgm": true,
+    "objectSpatialAudio": true,
+    "areaAmbience": true,
+    "crossfadeSeconds": 2,
+    "stopOutsideAudibleRange": true,
+    "preventDuplicateInstanceLoops": true
+  }
+}
