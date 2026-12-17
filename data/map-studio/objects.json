@@ -1,4 +1,65 @@
 {
   "version": 1,
-  "objects": []
+  "objects": [
+    {
+      "id": "guardrail-wood",
+      "name": "木製ガードレール",
+      "categoryId": "fence",
+      "dimensions": {
+        "width": 5,
+        "height": 1,
+        "depth": 0.2
+      },
+      "material": "wood",
+      "placement": {
+        "type": "tile-edge",
+        "snap": 5,
+        "rotationStep": 90
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "edgeOnly": true
+      },
+      "destructible": true,
+      "flammable": true,
+      "model": {
+        "type": "procedural-guardrail",
+        "status": "pending"
+      },
+      "lod": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "guardrail-stone",
+      "name": "石製ガードレール",
+      "categoryId": "fence",
+      "dimensions": {
+        "width": 5,
+        "height": 1,
+        "depth": 0.45
+      },
+      "material": "stone",
+      "placement": {
+        "type": "tile-edge",
+        "snap": 5,
+        "rotationStep": 90
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false,
+        "edgeOnly": true
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "procedural-guardrail",
+        "status": "pending"
+      },
+      "lod": {
+        "status": "pending"
+      }
+    }
+  ]
 }
