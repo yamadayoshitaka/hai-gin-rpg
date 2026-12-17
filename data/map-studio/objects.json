@@ -34,7 +34,7 @@
         "optimization": "dynamic",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "material:wood"
       }
     },
     {
@@ -70,7 +70,7 @@
         "optimization": "dynamic",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "material:generic"
       }
     },
     {
@@ -1560,7 +1560,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_house"
       },
       "design": {
         "version": 1,
@@ -1892,7 +1892,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_tower"
       },
       "design": {
         "version": 1,
@@ -2151,7 +2151,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_castle"
       },
       "design": {
         "version": 1,
@@ -2531,7 +2531,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_house"
       },
       "design": {
         "version": 1,
@@ -7130,7 +7130,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "door"
       },
       "design": {
         "version": 1,
@@ -7255,7 +7255,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "object:fireplace"
       },
       "design": {
         "version": 1,
@@ -7934,7 +7934,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "object:fountain"
       },
       "design": {
         "version": 1,
@@ -9486,7 +9486,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_house"
       },
       "design": {
         "version": 1,
@@ -17282,7 +17282,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_tavern"
       },
       "design": {
         "version": 1,
@@ -44711,7 +44711,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "bgm_castle"
       },
       "design": {
         "version": 1,
@@ -66260,7 +66260,7 @@
         "optimization": "static",
         "environment": "outdoor",
         "animation": "none",
-        "audio": "none"
+        "audio": "object:torch"
       },
       "design": {
         "version": 1,
