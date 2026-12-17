@@ -1,0 +1,60 @@
+name: Audio generation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install audio tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Import verified individual assets
+        run: python3 scripts/import-audio-assets.py
+      - name: Process verified packages
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,subprocess,tempfile,urllib.request,re
+          root=pathlib.Path("generated/audio")
+          index=root/"audio-assets.json"
+          registry=json.loads(index.read_text())
+          for path in sorted(pathlib.Path("data/audio-packages").glob("*.json")):
+              m=json.loads(path.read_text())
+              if not all(m.get(k) is True for k in ("licenseVerified","commercialUse","redistributionAllowed")):
+                  continue
+              if not m["downloadUrl"].startswith("https://"):
+                  raise ValueError("HTTPS required")
+              with tempfile.TemporaryDirectory() as tmp:
+                  tmp=pathlib.Path(tmp)
+                  archive=tmp/"package.zip"
+                  with urllib.request.urlopen(m["downloadUrl"],timeout=60) as r:
+                      data=r.read(200*1024*1024+1)
+                  if len(data)>200*1024*1024:
+                      raise ValueError("Package too large")
+                  archive.write_bytes(data)
+                  subprocess.run(["python3","scripts/extract-audio-package.py",str(archive),str(path),str(tmp/"extracted")],check=True)
+                  subprocess.run(["python3","scripts/normalize-audio-package.py",str(path),str(tmp/"extracted"),str(tmp/"normalized")],check=True)
+                  new=json.loads((tmp/"normalized/audio-assets.json").read_text())
+                  if registry.keys() & new.keys():
+                      raise ValueError("Duplicate audio IDs across packages")
+                  for ident,asset in new.items():
+                      dest=root/(ident+".ogg")
+                      (tmp/"normalized"/(ident+".ogg")).replace(dest)
+                      asset["url"]=str(dest)
+                  registry.update(new)
+          index.write_text(json.dumps(registry,ensure_ascii=False,indent=2))
+          report={"registered":len(registry),"status":"generated" if registry else "no_verified_assets"}
+          (root/"generation-report.json").write_text(json.dumps(report,indent=2))
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-audio
+          path: generated/audio/
+      - name: Require verified assets
+        run: python3 -c 'import json; assert json.load(open("generated/audio/audio-assets.json")), "No verified audio assets registered"'
