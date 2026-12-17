@@ -15,5 +15,8 @@
     "grassTriangles": 2000,
     "targetFPS": 60
   },
-  "current": "procedural textures; no verified FF13 equivalence"
+  "current": "revision 4 multi-scale procedural materials and baked land transitions; visual acceptance pending",
+  "textureResolution": 512,
+  "bakedTileResolution": 128,
+  "boundaryBlendPixels": 16
 }
