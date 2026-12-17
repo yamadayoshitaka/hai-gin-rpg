@@ -9451,7 +9451,7 @@
       "dimensions": {
         "width": 19,
         "height": 11.75,
-        "depth": 15
+        "depth": 19
       },
       "material": "masonry-stone",
       "placement": {
@@ -10150,6 +10150,215 @@
               0,
               0
             ]
+          },
+          {
+            "id": "furnish-35",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -7.6,
+              0.25,
+              -6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-36",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-37",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-38",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-39",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-40",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-41",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-42",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -7,
+              3.75,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-43",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -8,
+              3.75,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-44",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -7,
+              0,
+              8.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-45",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              7,
+              0,
+              8.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -10217,7 +10426,7 @@
       "dimensions": {
         "width": 16,
         "height": 11,
-        "depth": 13
+        "depth": 17
       },
       "material": "masonry-stone",
       "placement": {
@@ -10916,6 +11125,139 @@
               0,
               0
             ]
+          },
+          {
+            "id": "furnish-35",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -6.1,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-36",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6.5,
+              0.25,
+              -3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-37",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-38",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-39",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -5.5,
+              0,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-40",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              5.5,
+              0,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-41",
+            "objectId": "arch-assembly-sign",
+            "position": [
+              2,
+              0,
+              7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -10983,7 +11325,7 @@
       "dimensions": {
         "width": 21,
         "height": 12.25,
-        "depth": 17
+        "depth": 21
       },
       "material": "masonry-stone",
       "placement": {
@@ -11682,6 +12024,291 @@
               0,
               0
             ]
+          },
+          {
+            "id": "furnish-35",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -8.6,
+              0.25,
+              -7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-36",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-37",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-38",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-39",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-40",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-41",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-42",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-43",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-44",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-45",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -8,
+              3.75,
+              -6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-46",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -9,
+              3.75,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-47",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -8,
+              0,
+              9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-48",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              8,
+              0,
+              9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-49",
+            "objectId": "arch-assembly-sign",
+            "position": [
+              2,
+              0,
+              9
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -11749,7 +12376,7 @@
       "dimensions": {
         "width": 25,
         "height": 15.75,
-        "depth": 19
+        "depth": 23
       },
       "material": "masonry-stone",
       "placement": {
@@ -12904,6 +13531,329 @@
               0,
               0
             ]
+          },
+          {
+            "id": "furnish-59",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -10.6,
+              0.25,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-60",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-61",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-62",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-63",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-64",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-65",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-66",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-67",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-68",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-69",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -10,
+              3.75,
+              -7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-70",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -11,
+              3.75,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-71",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -10,
+              7.25,
+              -7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-72",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -11,
+              7.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-73",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -10,
+              0,
+              10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-74",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              10,
+              0,
+              10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-75",
+            "objectId": "arch-assembly-sign",
+            "position": [
+              2,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -12987,7 +13937,7 @@
       "dimensions": {
         "width": 19,
         "height": 8.25,
-        "depth": 29
+        "depth": 33
       },
       "material": "masonry-stone",
       "placement": {
@@ -13230,6 +14180,405 @@
               0,
               0
             ]
+          },
+          {
+            "id": "furnish-11",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -7.6,
+              0.25,
+              -13
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-12",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-13",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-14",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              -7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-15",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              -7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-16",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-17",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-18",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              -2.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-19",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              -2.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-20",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-21",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-22",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              2.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-23",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              2.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-24",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-25",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-26",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-27",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-28",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -2,
+              0.25,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-29",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              2,
+              0.25,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-30",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -7,
+              0,
+              15.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-31",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              7,
+              0,
+              15.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -13281,7 +14630,7 @@
       "dimensions": {
         "width": 16,
         "height": 7.5,
-        "depth": 13
+        "depth": 17
       },
       "material": "masonry-stone",
       "placement": {
@@ -13524,6 +14873,139 @@
               0,
               0
             ]
+          },
+          {
+            "id": "furnish-11",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -6.1,
+              0.25,
+              -5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-12",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6.5,
+              0.25,
+              -3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-13",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-14",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-15",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -5.5,
+              0,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-16",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              5.5,
+              0,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-17",
+            "objectId": "arch-assembly-sign",
+            "position": [
+              2,
+              0,
+              7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -13575,7 +15057,7 @@
       "dimensions": {
         "width": 31,
         "height": 15.75,
-        "depth": 26
+        "depth": 30
       },
       "material": "masonry-stone",
       "placement": {
@@ -14724,6 +16206,424 @@
               0.8,
               3,
               0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-59",
+            "objectId": "arch-assembly-fireplace",
+            "position": [
+              -13.6,
+              0.25,
+              -11.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-60",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -9.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-61",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -8.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-62",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-63",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -5.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-64",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -4.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-65",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -6.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-66",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              -1.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-67",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -0.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-68",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              -2.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-69",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              2.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-70",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-71",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              1.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-72",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -2,
+              0.25,
+              6.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-73",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              7.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "furnish-74",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -2,
+              0.25,
+              5.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-75",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -13,
+              3.75,
+              -10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-76",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -14,
+              3.75,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-77",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -13,
+              7.25,
+              -10.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-78",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -14,
+              7.25,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "furnish-79",
+            "objectId": "arch-assembly-flowerbed",
+            "position": [
+              -13,
+              0,
+              14
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furnish-80",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              13,
+              0,
+              14
+            ],
+            "scale": [
+              1,
+              1,
+              1
             ],
             "rotation": [
               0,
