@@ -9,8 +9,9 @@ try{
  for(const id of ['arch-assembly-bridge','arch-assembly-dam','arch-assembly-house','arch-assembly-tower','arch-assembly-castle']){
   await page.locator('#building').selectOption(id);await page.waitForFunction(()=>document.querySelector('#metrics').textContent.includes('3D同期済み'));
  }
- await page.locator('#position0').fill('1');await page.locator('#apply').click();assert.match(await page.locator('#metrics').innerText(),/3D未更新/);await page.locator('#convert').click();assert.match(await page.locator('#metrics').innerText(),/3D同期済み/);
+ assert.ok(await page.locator('#parts').inputValue(),'part must be preselected');await page.locator('#position0').fill('1');await page.locator('#apply').click();assert.match(await page.locator('#metrics').innerText(),/3D未更新/);await page.locator('#convert').click();assert.match(await page.locator('#metrics').innerText(),/3D同期済み/);
  await page.locator('#save').click();assert.match(await page.locator('#status').innerText(),/下書き保存/);
  const exported=page.waitForEvent('download');await page.locator('#export').click();assert.equal((await exported).suggestedFilename(),'objects.json');
+ const glb=page.waitForEvent('download');await page.locator('#glb').click();assert.equal((await glb).suggestedFilename(),'arch-assembly-castle.glb');
  await page.screenshot({path:'test-results/map-environment/building-studio.png',fullPage:true});assert.deepEqual(errors,[]);
 }finally{await browser.close()}
