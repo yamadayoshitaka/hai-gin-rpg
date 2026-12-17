@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "policy": {
+    "crossfadeSeconds": 2,
+    "priority": [
+      "boss",
+      "battle",
+      "room",
+      "building",
+      "area"
+    ],
+    "resumePrevious": true,
+    "independentAmbience": true,
+    "oneBgmAtATime": true
+  },
+  "profiles": [
+    {
+      "id": "bgm_castle",
+      "name": "城",
+      "scope": "building",
+      "bpm": 76,
+      "mood": "regal",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_throne_room",
+      "name": "王の間",
+      "scope": "room",
+      "bpm": 68,
+      "mood": "ceremonial",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_town",
+      "name": "城下町",
+      "scope": "area",
+      "bpm": 92,
+      "mood": "lively",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_village",
+      "name": "村",
+      "scope": "area",
+      "bpm": 80,
+      "mood": "pastoral",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_house",
+      "name": "民家",
+      "scope": "building",
+      "bpm": 64,
+      "mood": "warm",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_tavern",
+      "name": "酒場",
+      "scope": "building",
+      "bpm": 112,
+      "mood": "dance",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_shop",
+      "name": "商店",
+      "scope": "building",
+      "bpm": 88,
+      "mood": "light",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_library",
+      "name": "図書室",
+      "scope": "room",
+      "bpm": 58,
+      "mood": "quiet",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_temple",
+      "name": "神殿",
+      "scope": "building",
+      "bpm": 60,
+      "mood": "sacred",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_dungeon",
+      "name": "地下迷宮",
+      "scope": "area",
+      "bpm": 54,
+      "mood": "tense",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_tower",
+      "name": "塔",
+      "scope": "building",
+      "bpm": 72,
+      "mood": "mysterious",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_field",
+      "name": "平原",
+      "scope": "area",
+      "bpm": 84,
+      "mood": "adventure",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_forest",
+      "name": "森林",
+      "scope": "area",
+      "bpm": 70,
+      "mood": "mysterious",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_mountain",
+      "name": "山岳",
+      "scope": "area",
+      "bpm": 78,
+      "mood": "majestic",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_coast",
+      "name": "海岸",
+      "scope": "area",
+      "bpm": 76,
+      "mood": "calm",
+      "mode": "major",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_desert",
+      "name": "砂漠",
+      "scope": "area",
+      "bpm": 80,
+      "mood": "sparse",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_ruins",
+      "name": "廃墟",
+      "scope": "area",
+      "bpm": 56,
+      "mood": "desolate",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_battle",
+      "name": "戦闘",
+      "scope": "combat",
+      "bpm": 132,
+      "mood": "urgent",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    },
+    {
+      "id": "bgm_boss",
+      "name": "ボス戦",
+      "scope": "combat",
+      "bpm": 144,
+      "mood": "dramatic",
+      "mode": "minor",
+      "loop": true,
+      "assetId": null,
+      "status": "pending_original_or_verified_asset"
+    }
+  ]
+}
