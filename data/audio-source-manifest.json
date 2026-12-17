@@ -7,11 +7,13 @@
     "licenseVerified": true,
     "commercialUse": true,
     "redistributionAllowed": true,
-    "downloadUrl": "https://kenney.nl/media/pages/assets/rpg-audio/8e99002d76-1677590336/kenney_rpg-audio.zip",
+    "downloadUrl": null,
     "sha256": null,
     "licenseEvidenceUrl": "https://kenney.nl/assets/rpg-audio",
-    "status": "pending_archive_checksum_and_members",
-    "package": true
+    "status": "pending_verified_archive",
+    "package": true,
+    "downloadMethod": "kenney_free_browser",
+    "author": "Kenney"
   },
   {
     "id": "impact_sounds",

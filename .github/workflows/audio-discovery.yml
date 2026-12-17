@@ -16,9 +16,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/discover-audio-packages.py
+      - name: Install browser for official free download
+        run: |
+          python3 -m venv .audio-venv
+          .audio-venv/bin/pip install playwright==1.52.0
+          .audio-venv/bin/python -m playwright install --with-deps chromium
+      - run: .audio-venv/bin/python scripts/discover-audio-packages.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: audio-package-inventory
           path: generated/audio-discovery/
+          retention-days: 7

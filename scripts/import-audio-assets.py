@@ -4,6 +4,8 @@ root.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(pathlib.Path("data/audio-source-manifest.json").read_text())
 registry={}
 for item in manifest:
+    if item.get('package'):
+        continue
     if not (item.get("licenseVerified") is True and item.get("commercialUse") is True and item.get("redistributionAllowed") is True):
         continue
     ident=item["id"]
