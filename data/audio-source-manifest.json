@@ -79,16 +79,17 @@
     "category": "ambience",
     "sourceUrl": "https://pixelartvfx.com/free-assets/sounds/ambience-weather/",
     "license": "CC0-1.0",
-    "licenseVerified": true,
+    "licenseVerified": false,
     "commercialUse": true,
     "redistributionAllowed": true,
     "downloadUrl": "https://pixelartvfx.com/sfx-library/packs/ambience-weather-sfx.zip",
     "sha256": null,
     "licenseEvidenceUrl": "https://pixelartvfx.com/free-assets/sounds/ambience-weather/",
-    "status": "pending_verified_archive",
+    "status": "blocked_http_403_pending_source_review",
     "expectedSoundCount": 14,
     "author": "PixelArtVFX",
-    "package": true,
-    "downloadMethod": "direct"
+    "package": false,
+    "downloadMethod": "direct",
+    "lastError": "HTTP 403 from GitHub Actions run 50052130954"
   }
 ]
