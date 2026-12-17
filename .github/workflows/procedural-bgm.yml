@@ -1,0 +1,51 @@
+name: Procedural BGM generation
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/procedural-bgm.yml'
+      - 'scripts/generate-procedural-bgm.py'
+      - 'data/bgm-context-master.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install audio converter
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate original BGM loops
+        run: python3 scripts/generate-procedural-bgm.py data/bgm-context-master.json generated/bgm-wav
+      - name: Encode and validate BGM
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, math
+          src=pathlib.Path("generated/bgm-wav")
+          out=pathlib.Path("generated/bgm-audio")
+          out.mkdir(parents=True,exist_ok=True)
+          profiles={x["id"]:x for x in json.loads(pathlib.Path("data/bgm-context-master.json").read_text())["profiles"]}
+          inventory=json.loads((src/"bgm-inventory.json").read_text())
+          assert len(inventory)==len(profiles)
+          assert {x["id"] for x in inventory}==set(profiles)
+          registry={}
+          for item in inventory:
+              ident=item["id"]
+              target=out/(ident+".ogg")
+              subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(src/item["file"]),"-c:a","libvorbis","-q:a","4","-ar","22050","-ac","1",str(target)],check=True)
+              duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(target)],text=True))
+              assert math.isfinite(duration) and abs(duration-item["durationSeconds"])<0.1 and target.stat().st_size>0
+              subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(target),"-f","null","-"],check=True)
+              registry[ident]={"url":target.name,"category":"bgm","duration":duration,"loop":True,"loopStart":0,"loopEnd":duration,"volume":1,"source":"procedural_original","licenseStatus":"project_generated_pending_policy_review","bpm":item["bpm"],"scope":profiles[ident]["scope"]}
+          (out/"bgm-registry.json").write_text(json.dumps(registry,indent=2))
+          print("Validated",len(registry),"BGM assets; OGG bytes",sum(p.stat().st_size for p in out.glob("*.ogg")))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: procedural-bgm
+          path: generated/bgm-audio/
+          if-no-files-found: error
+          retention-days: 7
