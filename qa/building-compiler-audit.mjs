@@ -11,3 +11,15 @@ const castle=compileBuilding(data,'arch-assembly-castle');assert.ok(castle.leave
 const bad=structuredClone(data),o=bad.objects.find(o=>o.id==='arch-assembly-bridge');o.design.parts[0].objectId=o.id;assert.throws(()=>compileBuilding(bad,o.id),/cycle/);o.design.parts[0].objectId='nope';assert.throws(()=>compileBuilding(bad,o.id),/Missing object/);
 const moved=structuredClone(data),p=moved.objects.find(o=>o.id==='arch-assembly-bridge').design.parts[0];p.rotation=[0,90,0];p.position=[2,3,4];p.scale=[2,1,1];const leaf=compileBuilding(moved,'arch-assembly-bridge').leaves[0];assert.deepEqual(point(leaf.matrix,[0,0,0]),[2,3,4]);assert.ok(Math.abs(point(leaf.matrix,[.5,0,0])[2]-3)<1e-6);
 console.log('Building compiler audit passed');
+
+import {bakeBuildings,buildingCollision,buildingGround,buildingBlocked} from '../src/map-studio-buildings.mjs';
+const placements=[{id:'a',objectId:'arch-assembly-bridge',position:[20,0,30],yaw:0,scale:1},{id:'b',objectId:'arch-assembly-bridge',position:[100,2,30],yaw:Math.PI/2,scale:2}];
+const baked=bakeBuildings({buildings:placements},data),restored=JSON.parse(JSON.stringify(baked));
+assert.equal(Object.keys(restored.definitions).length,1);assert.deepEqual(restored.placements,placements);
+assert.deepEqual(buildingCollision(restored),buildingCollision(baked));
+const parts=buildingCollision(restored),deck=parts.find(p=>p.path.startsWith('a/')&&p.path.endsWith('/deck'));assert.ok(deck?.walkable);
+const x=(deck.min[0]+deck.max[0])/2,z=(deck.min[2]+deck.max[2])/2,y=deck.max[1];
+assert.equal(buildingGround(parts,x,z,0,y),y);assert.equal(buildingGround(parts,x,z,0,y-1),0);
+assert.equal(buildingBlocked(parts,-100,-100,0,.3,1.7),false);
+assert.throws(()=>bakeBuildings({buildings:[placements[0],placements[0]]},data),/Invalid building placement/);
+console.log('Building placement serialization and collision audit passed');
