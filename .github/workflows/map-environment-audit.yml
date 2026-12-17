@@ -4,6 +4,9 @@ on:
   push:
     branches: [dev]
     paths:
+      - 'src/building-compiler.mjs'
+      - 'building-studio.html'
+      - 'qa/building-*'
       - 'src/map-studio-renderer.mjs'
       - 'src/map-studio-profiles.mjs'
       - 'data/map-studio/**'
@@ -26,11 +29,13 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node qa/eryndor-data-audit.mjs
+      - run: node qa/building-compiler-audit.mjs
       - run: node --check src/map-studio-renderer.mjs && node --check src/map-studio-profiles.mjs
       - run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/map-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/qa/map-environment-fixture.html && break; sleep 1; done
           node qa/map-environment-audit.mjs
+          node qa/building-browser-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

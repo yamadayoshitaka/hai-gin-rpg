@@ -523,6 +523,1910 @@
         "animation": "none",
         "audio": "none"
       }
+    },
+    {
+      "id": "arch-part-stone-block",
+      "name": "石ブロック・壁",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-timber",
+      "name": "木梁・床板",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "timber-oak",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": true,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-stone-deck",
+      "name": "石床・橋床",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-column",
+      "name": "円柱",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "cylinder",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-roof",
+      "name": "切妻屋根",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "roof-terracotta",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "gable",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-iron",
+      "name": "鉄部品",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-part-plaster",
+      "name": "漆喰壁",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "plaster-ivory",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      }
+    },
+    {
+      "id": "arch-assembly-bridge",
+      "name": "石造橋",
+      "categoryId": "bridge",
+      "dimensions": {
+        "width": 20,
+        "height": 4.65,
+        "depth": 5.15
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "deck",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              3,
+              0
+            ],
+            "scale": [
+              20,
+              0.6,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "pier0",
+            "objectId": "arch-part-column",
+            "position": [
+              -7,
+              0,
+              0
+            ],
+            "scale": [
+              1.8,
+              3,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "pier1",
+            "objectId": "arch-part-column",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1.8,
+              3,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "pier2",
+            "objectId": "arch-part-column",
+            "position": [
+              7,
+              0,
+              0
+            ],
+            "scale": [
+              1.8,
+              3,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rail0",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              3.6,
+              -2.35
+            ],
+            "scale": [
+              20,
+              0.85,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post00",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -9,
+              3.6,
+              -2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post01",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -3,
+              3.6,
+              -2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post02",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              3,
+              3.6,
+              -2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post03",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              9,
+              3.6,
+              -2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rail1",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              3.6,
+              2.35
+            ],
+            "scale": [
+              20,
+              0.85,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post10",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -9,
+              3.6,
+              2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post11",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -3,
+              3.6,
+              2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post12",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              3,
+              3.6,
+              2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post13",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              9,
+              3.6,
+              2.35
+            ],
+            "scale": [
+              0.45,
+              1.05,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "deck",
+            "to": "pier0",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "pier1",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "pier2",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "rail0",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post00",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post01",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post02",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post03",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "rail1",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post10",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post11",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post12",
+            "type": "structural-member"
+          },
+          {
+            "from": "deck",
+            "to": "post13",
+            "type": "structural-member"
+          }
+        ],
+        "anchors": [
+          {
+            "id": "entry-a",
+            "position": [
+              -10,
+              3.6,
+              0
+            ]
+          },
+          {
+            "id": "entry-b",
+            "position": [
+              10,
+              3.6,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arch-assembly-dam",
+      "name": "石造ダム",
+      "categoryId": "dam",
+      "dimensions": {
+        "width": 26,
+        "height": 10.7,
+        "depth": 8
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "base",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              26,
+              1,
+              8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "crest",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              10,
+              0
+            ],
+            "scale": [
+              26,
+              0.7,
+              3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "section0",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -10,
+              1,
+              0
+            ],
+            "scale": [
+              5.2,
+              9,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "section1",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -5,
+              1,
+              0
+            ],
+            "scale": [
+              5.2,
+              9,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "section2",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "scale": [
+              5.2,
+              9,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "section3",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              5,
+              1,
+              0
+            ],
+            "scale": [
+              5.2,
+              9,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "section4",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              10,
+              1,
+              0
+            ],
+            "scale": [
+              5.2,
+              9,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "gate0",
+            "objectId": "arch-part-iron",
+            "position": [
+              -8,
+              2,
+              2.65
+            ],
+            "scale": [
+              3,
+              4,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "gate1",
+            "objectId": "arch-part-iron",
+            "position": [
+              0,
+              2,
+              2.65
+            ],
+            "scale": [
+              3,
+              4,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "gate2",
+            "objectId": "arch-part-iron",
+            "position": [
+              8,
+              2,
+              2.65
+            ],
+            "scale": [
+              3,
+              4,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "buttress0",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -12,
+              1,
+              0
+            ],
+            "scale": [
+              2,
+              9,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "buttress1",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              12,
+              1,
+              0
+            ],
+            "scale": [
+              2,
+              9,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "base",
+            "to": "crest",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "section0",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "section1",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "section2",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "section3",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "section4",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "gate0",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "gate1",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "gate2",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "buttress0",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "buttress1",
+            "type": "structural-member"
+          }
+        ],
+        "anchors": []
+      }
+    },
+    {
+      "id": "arch-assembly-house",
+      "name": "切妻屋根の民家",
+      "categoryId": "house",
+      "dimensions": {
+        "width": 8.6,
+        "height": 5.25,
+        "depth": 6.6
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "floor",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              8,
+              0.25,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rear",
+            "objectId": "arch-part-plaster",
+            "position": [
+              0,
+              0.25,
+              -2.85
+            ],
+            "scale": [
+              8,
+              3,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "side0",
+            "objectId": "arch-part-plaster",
+            "position": [
+              -3.85,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.3,
+              3,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "side1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              3.85,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.3,
+              3,
+              6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front0",
+            "objectId": "arch-part-plaster",
+            "position": [
+              -2.5,
+              0.25,
+              2.85
+            ],
+            "scale": [
+              3,
+              3,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front1",
+            "objectId": "arch-part-plaster",
+            "position": [
+              2.5,
+              0.25,
+              2.85
+            ],
+            "scale": [
+              3,
+              3,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lintel",
+            "objectId": "arch-part-timber",
+            "position": [
+              0,
+              2.55,
+              2.85
+            ],
+            "scale": [
+              2,
+              0.7,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "roof",
+            "objectId": "arch-part-roof",
+            "position": [
+              0,
+              3.25,
+              0
+            ],
+            "scale": [
+              8.6,
+              2,
+              6.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam0",
+            "objectId": "arch-part-timber",
+            "position": [
+              -3.8,
+              0.25,
+              2.99
+            ],
+            "scale": [
+              0.3,
+              3,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.8,
+              0.25,
+              2.99
+            ],
+            "scale": [
+              0.3,
+              3,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "floor",
+            "to": "rear",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "side0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "side1",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "front0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "front1",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "lintel",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "roof",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "beam0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "beam1",
+            "type": "structural-member"
+          }
+        ],
+        "anchors": [
+          {
+            "id": "doorway",
+            "position": [
+              0,
+              0.25,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arch-assembly-tower",
+      "name": "城壁用見張り塔",
+      "categoryId": "tower",
+      "dimensions": {
+        "width": 4.6,
+        "height": 9.7,
+        "depth": 4.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "base",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              4.4,
+              0.5,
+              4.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "body",
+            "objectId": "arch-part-column",
+            "position": [
+              0,
+              0.5,
+              0
+            ],
+            "scale": [
+              4,
+              8,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "cap",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              8.5,
+              0
+            ],
+            "scale": [
+              4.6,
+              0.5,
+              4.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "battlement00",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -1.8,
+              9,
+              -2
+            ],
+            "scale": [
+              0.65,
+              0.7,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "battlement01",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              9,
+              -2
+            ],
+            "scale": [
+              0.65,
+              0.7,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "battlement02",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              1.8,
+              9,
+              -2
+            ],
+            "scale": [
+              0.65,
+              0.7,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "battlement10",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -1.8,
+              9,
+              2
+            ],
+            "scale": [
+              0.65,
+              0.7,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "battlement11",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              9,
+              2
+            ],
+            "scale": [
+              0.65,
+              0.7,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "battlement12",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              1.8,
+              9,
+              2
+            ],
+            "scale": [
+              0.65,
+              0.7,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "base",
+            "to": "body",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "cap",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "battlement00",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "battlement01",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "battlement02",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "battlement10",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "battlement11",
+            "type": "structural-member"
+          },
+          {
+            "from": "base",
+            "to": "battlement12",
+            "type": "structural-member"
+          }
+        ],
+        "anchors": []
+      }
+    },
+    {
+      "id": "arch-assembly-castle",
+      "name": "石造城郭",
+      "categoryId": "castle",
+      "dimensions": {
+        "width": 22.6,
+        "height": 10,
+        "depth": 18.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "floor",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              20,
+              0.3,
+              16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rear",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              0.3,
+              -7.5
+            ],
+            "scale": [
+              20,
+              5,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "wall0",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -9.5,
+              0.3,
+              0
+            ],
+            "scale": [
+              1,
+              5,
+              15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "wall1",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              9.5,
+              0.3,
+              0
+            ],
+            "scale": [
+              1,
+              5,
+              15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front0",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              -6,
+              0.3,
+              7.5
+            ],
+            "scale": [
+              8,
+              5,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "front1",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              6,
+              0.3,
+              7.5
+            ],
+            "scale": [
+              8,
+              5,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "gate-top",
+            "objectId": "arch-part-stone-block",
+            "position": [
+              0,
+              3.5,
+              7.5
+            ],
+            "scale": [
+              4,
+              1.8,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "tower00",
+            "objectId": "arch-assembly-tower",
+            "position": [
+              -9,
+              0.3,
+              -7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "tower01",
+            "objectId": "arch-assembly-tower",
+            "position": [
+              -9,
+              0.3,
+              7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "tower10",
+            "objectId": "arch-assembly-tower",
+            "position": [
+              9,
+              0.3,
+              -7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "tower11",
+            "objectId": "arch-assembly-tower",
+            "position": [
+              9,
+              0.3,
+              7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "keep",
+            "objectId": "arch-assembly-house",
+            "position": [
+              0,
+              0.3,
+              -2
+            ],
+            "scale": [
+              1.2,
+              1.8,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "floor",
+            "to": "rear",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "wall0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "wall1",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "front0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "front1",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "gate-top",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "tower00",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "tower01",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "tower10",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "tower11",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "keep",
+            "type": "structural-member"
+          }
+        ],
+        "anchors": [
+          {
+            "id": "gate",
+            "position": [
+              0,
+              0.3,
+              8
+            ]
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "architectureMaterials": {
+    "masonry-stone": {
+      "name": "石積み",
+      "color": "#92918b",
+      "roughness": 0.92,
+      "sourceTileId": "stone",
+      "surface": "stone"
+    },
+    "timber-oak": {
+      "name": "木材",
+      "color": "#77543c",
+      "roughness": 0.86,
+      "surface": "wood"
+    },
+    "roof-terracotta": {
+      "name": "屋根瓦",
+      "color": "#8b4337",
+      "roughness": 0.85,
+      "surface": "roof"
+    },
+    "iron-dark": {
+      "name": "鉄",
+      "color": "#51565b",
+      "roughness": 0.55,
+      "metalness": 0.7,
+      "surface": "metal"
+    },
+    "plaster-ivory": {
+      "name": "漆喰",
+      "color": "#d5c3a4",
+      "roughness": 0.94,
+      "surface": "plaster"
+    }
+  }
 }
