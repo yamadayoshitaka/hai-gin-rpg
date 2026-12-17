@@ -1,10 +1,35 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "description": "Shared audio asset registry. Only verified commercial-use assets may be enabled.",
   "defaults": {
     "volume": 0.8,
     "loop": false,
     "preload": "none"
   },
-  "assets": []
+  "assets": [],
+  "categories": [
+    "human",
+    "monster",
+    "object",
+    "building",
+    "area",
+    "equipment"
+  ],
+  "inheritance": {
+    "order": [
+      "category",
+      "class",
+      "master",
+      "instance"
+    ],
+    "eventOverride": "replace",
+    "nullOverride": "disable",
+    "missingOverride": "inherit",
+    "additionalEvents": "mergeByEventId"
+  },
+  "categoriesDefaults": {},
+  "classes": {},
+  "masters": {},
+  "instances": {},
+  "voiceProfiles": {}
 }
