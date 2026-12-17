@@ -67881,5 +67881,124 @@
       "roughness": 0.8,
       "metalness": 0
     }
+  },
+  "physicsMaster": {
+    "version": 1,
+    "units": {
+      "mass": "kg",
+      "length": "m",
+      "density": "kg/m3"
+    },
+    "gravity": 9.81,
+    "materialProfiles": {
+      "wood": {
+        "density": 650,
+        "friction": 0.55,
+        "restitution": 0.2
+      },
+      "stone": {
+        "density": 2600,
+        "friction": 0.75,
+        "restitution": 0.1
+      },
+      "metal": {
+        "density": 7800,
+        "friction": 0.45,
+        "restitution": 0.15
+      },
+      "ceramic": {
+        "density": 2200,
+        "friction": 0.6,
+        "restitution": 0.1
+      },
+      "glass": {
+        "density": 2500,
+        "friction": 0.4,
+        "restitution": 0.1
+      },
+      "fabric": {
+        "density": 250,
+        "friction": 0.65,
+        "restitution": 0.05
+      },
+      "soil": {
+        "density": 1500,
+        "friction": 0.8,
+        "restitution": 0.05
+      },
+      "plant": {
+        "density": 350,
+        "friction": 0.65,
+        "restitution": 0.1
+      },
+      "plaster": {
+        "density": 1400,
+        "friction": 0.65,
+        "restitution": 0.1
+      },
+      "leather": {
+        "density": 900,
+        "friction": 0.6,
+        "restitution": 0.1
+      }
+    },
+    "materialBindings": {
+      "wood": "wood",
+      "stone": "stone",
+      "masonry-stone": "stone",
+      "timber-oak": "wood",
+      "roof-terracotta": "ceramic",
+      "iron-dark": "metal",
+      "plaster-ivory": "plaster",
+      "stone-rough": "stone",
+      "stone-limestone": "stone",
+      "stone-moss": "stone",
+      "stone-paving": "stone",
+      "mortar-lime": "plaster",
+      "wood-aged": "wood",
+      "wood-floor": "wood",
+      "wood-bark": "wood",
+      "plaster-cracked": "plaster",
+      "wall-earth": "soil",
+      "brick-aged": "ceramic",
+      "roof-aged": "ceramic",
+      "roof-slate": "stone",
+      "roof-shingle": "wood",
+      "iron-rust": "metal",
+      "metal-copper": "metal",
+      "metal-brass": "metal",
+      "glass-old": "glass",
+      "glass-frosted": "glass",
+      "lead-frame": "metal",
+      "leather-brown": "leather",
+      "linen-natural": "fabric",
+      "wool-woven": "fabric",
+      "ceramic-clay": "ceramic",
+      "wicker-natural": "wood",
+      "garden-grass": "plant",
+      "garden-soil": "soil",
+      "garden-gravel": "soil",
+      "garden-moss": "plant",
+      "garden-leaf": "plant",
+      "garden-flower": "plant",
+      "wood-planked": "wood",
+      "carpet-ornate": "fabric",
+      "ceramic-glazed": "ceramic",
+      "rope-hemp": "fabric",
+      "royal-velvet": "fabric",
+      "royal-gilt": "metal",
+      "royal-marble": "stone",
+      "royal-tapestry": "fabric",
+      "royal-walnut": "wood"
+    },
+    "defaults": {
+      "bodyType": "static",
+      "gravityEnabled": false,
+      "massMode": "estimated-volume",
+      "solidFraction": null,
+      "centerOfMass": "geometry",
+      "sleepEnabled": true
+    },
+    "massPolicy": "Use measured mesh volume or explicit mass; bounding-box estimates require a solid fraction. Static bodies retain mass metadata without dynamic simulation."
   }
 }
