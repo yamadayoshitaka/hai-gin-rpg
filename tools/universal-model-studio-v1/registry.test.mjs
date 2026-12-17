@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PartRegistry} from './registry.mjs';
+const contract=JSON.parse(readFileSync(new URL('./contract.json',import.meta.url)));
+const part=(id,parentId=null)=>({id,category:'building',type:'wall',parentId,masterId:null,dimensions:{width:2,depth:.2,height:3},translation:[0,0,0],rotation:[0,0,0],scale:[1,1,1],anchors:[{id:'base',position:[0,0,0],normal:[0,0,1]}],source:{views:['front'],observed:true},confidence:.8,status:'approved'});
+test('register and search candidate',()=>{const r=new PartRegistry(contract);assert.equal(r.register(part('a')).status,'candidate');assert.equal(r.search({category:'building'}).length,1);assert.throws(()=>r.register(part('a')));});
+test('revision and deletion guards',()=>{const r=new PartRegistry(contract);r.register(part('a'));r.register(part('b','a'));assert.throws(()=>r.remove('a',1));assert.throws(()=>r.update('a',{parentId:'b'},1));assert.throws(()=>r.update('a',{},0));assert.equal(r.update('a',{},1).revision,2);r.remove('b',1);r.remove('a',2);assert.equal(r.snapshot().length,0);});
+test('invalid geometry and reference',()=>{const r=new PartRegistry(contract);assert.throws(()=>r.register({...part('a'),scale:[0,1,1]}));assert.throws(()=>r.register(part('a','missing')));});
+test('snapshot isolation',()=>{const r=new PartRegistry(contract);r.register(part('a'));const s=r.snapshot();s[0].dimensions.width=99;assert.equal(r.get('a').dimensions.width,2);assert.equal(new PartRegistry(contract,r.snapshot()).get('a').revision,1);});
