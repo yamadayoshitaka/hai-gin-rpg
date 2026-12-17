@@ -140,4 +140,18 @@ export function stepBuildingGravity(part,state,dt){
  }
  return {position,velocity};
 }
+// Vertical swept AABB contact against static supports; preview only.
+export function resolveBuildingFall(part,previous,next,supports){
+ if(!part.collider||part.bodyType!=='dynamic'||next.position[1]>previous.position[1])return next;
+ const b=part.collider.bounds,delta=next.position.map((v,i)=>v-previous.position[i]);
+ const bottom=b.min[1]+previous.position[1],target=b.min[1]+next.position[1];
+ let floor=-Infinity;
+ for(const support of supports){
+ if(support.bodyType!=='static'||!support.collider)continue;
+ const q=support.collider.bounds;
+ if([0,2].every(i=>b.max[i]+next.position[i]>q.min[i]&&b.min[i]+next.position[i]<q.max[i])&&bottom>=q.max[1]-1e-8&&target<=q.max[1])floor=Math.max(floor,q.max[1]);
+ }
+ if(!Number.isFinite(floor))return next;
+ return {position:[next.position[0],floor-b.min[1],next.position[2]],velocity:[next.velocity[0],0,next.velocity[2]]};
+}
 export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
