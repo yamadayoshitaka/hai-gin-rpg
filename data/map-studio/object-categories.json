@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "terrain",
+      "name": "地形・マップチップ",
+      "children": [
+        {
+          "id": "ground",
+          "name": "地面"
+        },
+        {
+          "id": "road",
+          "name": "道路"
+        },
+        {
+          "id": "slope",
+          "name": "傾斜・段差"
+        },
+        {
+          "id": "water",
+          "name": "水辺"
+        },
+        {
+          "id": "floor",
+          "name": "床・階段"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "建築物",
+      "children": [
+        {
+          "id": "house",
+          "name": "民家"
+        },
+        {
+          "id": "castle",
+          "name": "城・城壁"
+        },
+        {
+          "id": "tower",
+          "name": "塔"
+        },
+        {
+          "id": "dungeon",
+          "name": "ダンジョン"
+        },
+        {
+          "id": "bridge",
+          "name": "橋"
+        },
+        {
+          "id": "structure",
+          "name": "壁・屋根・支柱"
+        },
+        {
+          "id": "door",
+          "name": "扉・窓"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "自然物",
+      "children": [
+        {
+          "id": "tree",
+          "name": "樹木"
+        },
+        {
+          "id": "plant",
+          "name": "草花"
+        },
+        {
+          "id": "rock",
+          "name": "岩石"
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "name": "外構",
+      "children": [
+        {
+          "id": "fence",
+          "name": "柵・手すり"
+        },
+        {
+          "id": "lamp",
+          "name": "街灯"
+        },
+        {
+          "id": "fountain",
+          "name": "噴水"
+        },
+        {
+          "id": "bench",
+          "name": "ベンチ"
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "内装・家具",
+      "children": [
+        {
+          "id": "furniture",
+          "name": "家具"
+        },
+        {
+          "id": "decor",
+          "name": "装飾・絵画"
+        },
+        {
+          "id": "storage",
+          "name": "収納"
+        },
+        {
+          "id": "lighting",
+          "name": "照明"
+        }
+      ]
+    },
+    {
+      "id": "props",
+      "name": "小物",
+      "children": [
+        {
+          "id": "daily",
+          "name": "生活用品"
+        },
+        {
+          "id": "tools",
+          "name": "道具"
+        },
+        {
+          "id": "containers",
+          "name": "箱・樽"
+        }
+      ]
+    },
+    {
+      "id": "damage",
+      "name": "破壊・焼損資産",
+      "children": [
+        {
+          "id": "debris",
+          "name": "瓦礫"
+        },
+        {
+          "id": "burnt",
+          "name": "焼損・全焼"
+        },
+        {
+          "id": "aged",
+          "name": "老朽化"
+        }
+      ]
+    }
+  ]
+}
