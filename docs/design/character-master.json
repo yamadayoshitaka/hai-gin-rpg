@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "status": "設計案。旧台帳の名前・職業を継承し、所属の補完・性格・役割は承認前の案。国の正式名称と大陸ID、年齢・身長・体重は原典照合待ち。",
+  "status": "旧人物の暫定台帳。固有人物総数は旧原本照合待ち。国家・大陸は現行オープンワールド地図を正本とする。旧所属は歴史資料であり現行所属ではない。",
   "characters": [
     {
       "id": "CHAR-001",
@@ -14,7 +14,9 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "無所属",
+      "countryId": null
     },
     {
       "id": "CHAR-002",
@@ -28,13 +30,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "無所属",
+      "countryId": null
     },
     {
       "id": "CHAR-003",
       "name": "リュシア",
-      "faction": "灰銀",
-      "country": "灰銀（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "摂政・魔法使い",
       "role": "内政と外交、遠距離支援",
       "personality": "理性的",
@@ -42,13 +46,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "灰銀",
+      "countryId": null
     },
     {
       "id": "CHAR-004",
       "name": "ガラン",
-      "faction": "灰銀",
-      "country": "灰銀（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "老騎士",
       "role": "軍事顧問・護衛",
       "personality": "忠義",
@@ -56,13 +62,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "灰銀",
+      "countryId": null
     },
     {
       "id": "CHAR-005",
       "name": "イリス",
-      "faction": "灰銀",
-      "country": "灰銀（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "治癒師",
       "role": "救護・民間人保護",
       "personality": "慈愛",
@@ -70,13 +78,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "灰銀",
+      "countryId": null
     },
     {
       "id": "CHAR-006",
       "name": "シオン",
-      "faction": "灰銀",
-      "country": "灰銀（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "忍び頭",
       "role": "諜報・潜入",
       "personality": "寡黙",
@@ -84,13 +94,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "灰銀",
+      "countryId": null
     },
     {
       "id": "CHAR-007",
       "name": "カイ",
-      "faction": "無所属",
-      "country": "なし",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "盗賊・斥候",
       "role": "偵察・情報収集",
       "personality": "機転",
@@ -98,13 +110,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "無所属",
+      "countryId": null
     },
     {
       "id": "CHAR-008",
       "name": "レオン",
-      "faction": "無所属",
-      "country": "なし",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "傭兵隊長",
       "role": "傭兵交渉・部隊指揮",
       "personality": "現実主義",
@@ -112,13 +126,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "無所属",
+      "countryId": null
     },
     {
       "id": "CHAR-009",
       "name": "フィオ",
-      "faction": "灰銀",
-      "country": "灰銀（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "工兵長",
       "role": "築城・補給路・攻城支援",
       "personality": "技術志向",
@@ -126,13 +142,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "灰銀",
+      "countryId": null
     },
     {
       "id": "CHAR-010",
       "name": "エド",
-      "faction": "灰銀",
-      "country": "灰銀（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "元騎士・記録官",
       "role": "戦史・軍議記録",
       "personality": "慎重",
@@ -140,13 +158,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "灰銀",
+      "countryId": null
     },
     {
       "id": "CHAR-011",
       "name": "ミナ",
-      "faction": "無所属",
-      "country": "なし",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "避難民の少女",
       "role": "民間人視点・復興イベント",
       "personality": "素直",
@@ -154,13 +174,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "無所属",
+      "countryId": null
     },
     {
       "id": "CHAR-012",
       "name": "ノエル",
-      "faction": "中立",
-      "country": "未確定",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "森守・使節",
       "role": "中立交渉・森林案内",
       "personality": "穏健",
@@ -168,13 +190,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "中立",
+      "countryId": null
     },
     {
       "id": "CHAR-013",
       "name": "ライゼン",
-      "faction": "紅炎",
-      "country": "紅炎（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "国境将軍",
       "role": "国境防衛・内乱対応",
       "personality": "剛直",
@@ -182,13 +206,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "紅炎",
+      "countryId": null
     },
     {
       "id": "CHAR-014",
       "name": "ヴァルド",
-      "faction": "紅炎",
-      "country": "紅炎（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "皇帝",
       "role": "国家方針・覇権外交",
       "personality": "威厳",
@@ -196,13 +222,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "紅炎",
+      "countryId": null
     },
     {
       "id": "CHAR-015",
       "name": "セリカ",
-      "faction": "紅炎",
-      "country": "紅炎（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "皇女",
       "role": "宮廷外交・改革",
       "personality": "理想主義",
@@ -210,13 +238,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "紅炎",
+      "countryId": null
     },
     {
       "id": "CHAR-016",
       "name": "ザハル",
-      "faction": "紅炎",
-      "country": "紅炎（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "宰相",
       "role": "政略・派閥交渉",
       "personality": "計算高い",
@@ -224,13 +254,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "紅炎",
+      "countryId": null
     },
     {
       "id": "CHAR-017",
       "name": "グラド",
-      "faction": "紅炎",
-      "country": "紅炎（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "重装将軍",
       "role": "重装部隊指揮",
       "personality": "実直",
@@ -238,13 +270,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "紅炎",
+      "countryId": null
     },
     {
       "id": "CHAR-018",
       "name": "アルテア",
-      "faction": "翠嵐",
-      "country": "翠嵐（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "女王",
       "role": "国家統治・同盟交渉",
       "personality": "毅然",
@@ -252,13 +286,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "翠嵐",
+      "countryId": null
     },
     {
       "id": "CHAR-019",
       "name": "オルフェ",
-      "faction": "翠嵐",
-      "country": "翠嵐（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "艦隊司令",
       "role": "海上輸送・艦隊指揮",
       "personality": "大胆",
@@ -266,13 +302,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "翠嵐",
+      "countryId": null
     },
     {
       "id": "CHAR-020",
       "name": "メーヴ",
-      "faction": "翠嵐",
-      "country": "翠嵐（仮国名）",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "密偵長",
       "role": "情報戦・防諜",
       "personality": "用心深い",
@@ -280,13 +318,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "翠嵐",
+      "countryId": null
     },
     {
       "id": "CHAR-021",
       "name": "エルネ",
-      "faction": "鐘守",
-      "country": "未確定",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "最後の鐘守",
       "role": "古代史・世界の謎",
       "personality": "静謐",
@@ -294,13 +334,15 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "鐘守",
+      "countryId": null
     },
     {
       "id": "CHAR-022",
       "name": "ヴェス",
-      "faction": "記録院",
-      "country": "未確定",
+      "faction": "未確定",
+      "country": "現行地図との照合待ち",
       "occupation": "記録院長",
       "role": "史料管理・世界秩序の情報",
       "personality": "探究心",
@@ -308,7 +350,9 @@
       "heightCm": null,
       "weightKg": null,
       "continentId": null,
-      "status": "暫定"
+      "status": "暫定",
+      "legacyFaction": "記録院",
+      "countryId": null
     }
   ],
   "genericModels": {
@@ -321,6 +365,7 @@
     "軍議の選択で任務・関係・戦果を更新。",
     "最終章は所属選択、同盟・離反・裏切りと世界秩序・独占覇権・大陸自治の三ルート。",
     "人物の出身国と現在所属、職業、役割を別属性で管理。",
-    "資料検索は根拠と暫定状態を表示し、不明な情報を捏造しない。"
+    "資料検索は根拠と暫定状態を表示し、不明な情報を捏造しない。",
+    "国家・大陸・都市・領土は現行オープンワールド地図を正本とし、旧三国設定で上書きしない。"
   ]
 }
