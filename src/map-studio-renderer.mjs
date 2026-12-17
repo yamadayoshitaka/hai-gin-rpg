@@ -11,6 +11,7 @@ return {map:tex(color,true),normalMap:tex(normal,false)};
 const CHUNK=8, PIXELS=128;
 // One hexadecimal nibble per tile: grass=1, snow=2, water=4, footprints=8.
 export function environmentFlags(def){const e=def?.resolvedProfile?.environment||{};return (e.layer==='grass'?1:0)|(e.snow?2:0)|(e.layer==='water'?4:0)|(e.footprints?8:0)}
+export function rampGeometryProfile(def){const d=def?.dimensions;if(def?.model?.type!=='ramp'||!d||![d.width,d.depth,d.height].every(v=>Number.isFinite(v)&&v>0))return null;return {width:d.width,depth:d.depth,height:d.height,angleDegrees:Math.atan2(d.height,d.depth)*180/Math.PI,material:def.material,walkable:def.collision?.walkable===true};}
 export function heightAt(map,x,z){const h=map.heights;if(!h)return 0;const i=Math.max(0,Math.min(map.width-1,Math.floor(x))),j=Math.max(0,Math.min(map.height-1,Math.floor(z))),u=Math.max(0,Math.min(1,x-i)),v=Math.max(0,Math.min(1,z-j)),k=j*(map.width+1)+i,a=h[k],b=h[k+1],c=h[k+map.width+1],d=h[k+map.width+2];return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)}
 const frameYield=()=>new Promise(r=>setTimeout(r,0));
 function canvasOf(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
