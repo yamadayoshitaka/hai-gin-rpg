@@ -56,5 +56,21 @@
     "sha256": null,
     "licenseEvidenceUrl": null,
     "status": "pending_individual_verification"
+  },
+  {
+    "id": "spritepilot_ambient",
+    "category": "ambience",
+    "sourceUrl": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+    "license": "CC0-1.0",
+    "licenseVerified": true,
+    "commercialUse": true,
+    "redistributionAllowed": true,
+    "downloadUrl": "https://spritepilot.com/free-assets/sound-effects/ambient/spritepilot-sound-effects-ambient.zip?v=b75wv",
+    "sha256": null,
+    "licenseEvidenceUrl": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+    "status": "pending_verified_archive",
+    "package": true,
+    "downloadMethod": "direct",
+    "author": "SpritePilot"
   }
 ]
