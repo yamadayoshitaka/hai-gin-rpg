@@ -50,7 +50,11 @@ export function compileBuilding(master,id){
  visit(root,identity(),id,[]);
  const bounds={min:[0,1,2].map(i=>Math.min(...leaves.flatMap(p=>p.corners.map(v=>v[i])))),max:[0,1,2].map(i=>Math.max(...leaves.flatMap(p=>p.corners.map(v=>v[i]))))};
  const groups=new Map();for(const p of leaves){const key=p.shape+'|'+p.material;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)}
- return {objectId:id,leaves,connections,anchors,mapFeatures,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size}};
+ const volumeM3=leaves.reduce((sum,p)=>sum+p.volumeM3,0);
+ const knownMassKg=leaves.reduce((sum,p)=>sum+(p.massKg??0),0);
+ const unknownMassParts=leaves.filter(p=>p.massKg===null).length;
+ const massKg=unknownMassParts===0?knownMassKg:null;
+ return {objectId:id,leaves,connections,anchors,mapFeatures,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 function architectureTexture(T,d){
