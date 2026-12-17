@@ -1,0 +1,41 @@
+name: Audio master audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'src/audio-*.mjs'
+      - 'src/japanese-speech-adapter.mjs'
+      - 'src/character-dialogue-audio.mjs'
+      - 'src/dialogue-master-validator.mjs'
+      - 'tests/audio-*.test.mjs'
+      - 'schemas/*audio*.json'
+      - '.github/workflows/audio-master-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run audio tests and produce report
+        shell: bash
+        run: |
+          mkdir -p reports
+          set +e
+          node --test tests/audio-profile-resolver.test.mjs tests/audio-playback-engine.test.mjs tests/audio-master-integration.test.mjs > reports/audio-tests.tap 2>&1
+          status=$?
+          cat reports/audio-tests.tap
+          node -e 'const fs=require("node:fs");const status=Number(process.argv[1]);fs.writeFileSync("reports/audio-audit.json",JSON.stringify({passed:status===0,exitCode:status,commit:process.env.GITHUB_SHA},null,2));' "$status"
+          exit "$status"
+      - name: Upload audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-master-audit
+          path: reports/
