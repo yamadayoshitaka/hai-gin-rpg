@@ -358,7 +358,9 @@ function updateNearPlan(p,x,z,now,yaw){
  if(now-nearPlanLast<100)return;nearPlanLast=now;
  const dx=nearPlanPosition?x-nearPlanPosition[0]:0,dz=nearPlanPosition?z-nearPlanPosition[1]:0;nearPlanPosition=[x,z];const direction=Math.hypot(dx,dz)>.001?[dx,dz]:[0,0];const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,direction);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
- nearBuildingStream?.update(nearPlanKeys);
+ // Register all building requests immediately; vegetation retains incremental chunk dispatch.
+ const buildingRequestKeys=[...new Set([...nearPlanKeys,...plan.requests])];
+ nearBuildingStream?.update(buildingRequestKeys);
  const nearBudget=currentFrameBudget;
  if(experimentalNearStream){
  if(nearLoadTurn%2===0){if(nearBudget.reserve({estimatedMs:1})){updateChunkVegetation(nearPlanKeys);nearLoadTurn++;}}
@@ -371,7 +373,7 @@ function updateNearPlan(p,x,z,now,yaw){
  const placementIndex=roadside.userData.nearPlacementIndex;
  const placementCounts={vegetation:0,props:0,guardrails:0};
  for(const key of nearPlanKeys){const bucket=placementIndex?.chunks.get(key);for(const group of Object.keys(placementCounts))placementCounts[group]+=bucket?.[group]?.length||0;}
- nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingCount:index?buildingsForChunks(index,nearPlanKeys).length:0,placementCounts,frameIntervalEMA,estimatedFPS:1000/frameIntervalEMA,stream:nearBuildingStream?.stats()||null};
+ nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingRequestChunks:buildingRequestKeys.length,buildingCount:index?buildingsForChunks(index,buildingRequestKeys).length:0,placementCounts,frameIntervalEMA,estimatedFPS:1000/frameIntervalEMA,stream:nearBuildingStream?.stats()||null};
 }
 let streamGeneration=0,streamLast=0,streamMake=null,streamPackage=null;
 function chunkDistance(c,p,x,z){const t=p.tileSize;return distanceToOptimizationBounds(x*t,z*t,[c.x*t,c.y*t,(c.x+c.w)*t,(c.y+c.h)*t])}
