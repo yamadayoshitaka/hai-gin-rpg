@@ -36,6 +36,7 @@ export function prepareBuildingInstanceGroups(baked,placements=baked.placements,
  for(const p of placements){
   const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
   const c=Math.cos(p.yaw)*p.scale,s=Math.sin(p.yaw)*p.scale,k=p.scale;
+  const [px,py,pz]=p.position;
   let filtered=lodLeaves.get(def);
   if(filtered===undefined){
    filtered=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65;});
@@ -45,8 +46,8 @@ export function prepareBuildingInstanceGroups(baked,placements=baked.placements,
    let key=leafKeys.get(leaf);
    if(key===undefined){key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});leafKeys.set(leaf,key);}
    if(!buckets.has(key))buckets.set(key,[]);
-   const m=leaf.matrix,a=[];
-   for(let j=0;j<16;j+=4){a.push(c*m[j]+s*m[j+2]+p.position[0]*m[j+3],k*m[j+1]+p.position[1]*m[j+3],-s*m[j]+c*m[j+2]+p.position[2]*m[j+3],m[j+3]);}
+   const m=leaf.matrix,a=new Array(16);
+   for(let j=0;j<16;j+=4){const x=m[j],y=m[j+1],z=m[j+2],w=m[j+3];a[j]=c*x+s*z+px*w;a[j+1]=k*y+py*w;a[j+2]=-s*x+c*z+pz*w;a[j+3]=w;}
    buckets.get(key).push({...leaf,path:p.id+'/'+leaf.path,matrix:a});
   }
  }
