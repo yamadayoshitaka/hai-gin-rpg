@@ -23,3 +23,22 @@ assert.equal(buildingGround(parts,x,z,0,y),y);assert.equal(buildingGround(parts,
 assert.equal(buildingBlocked(parts,-100,-100,0,.3,1.7),false);
 assert.throws(()=>bakeBuildings({buildings:[placements[0],placements[0]]},data),/Invalid building placement/);
 console.log('Building placement serialization and collision audit passed');
+
+import {prepareNearDefinitionBuckets,prewarmNearDefinitionBuckets} from '../src/map-studio-buildings.mjs';
+const id='arch-assembly-bridge';
+const legacy=structuredClone(restored);delete legacy.nearBucketIndex;
+const expectedBuckets=prepareNearDefinitionBuckets(legacy,id);
+assert.deepEqual(prepareNearDefinitionBuckets(restored,id),expectedBuckets);
+assert.equal(prepareNearDefinitionBuckets(restored,id),prepareNearDefinitionBuckets(restored,id));
+for(const mutate of [
+ p=>{p.nearBucketIndex.version=999},
+ p=>{p.nearBucketIndex.definitions[id][0][0]='invalid-key'},
+ p=>{p.nearBucketIndex.definitions[id][0][1].push(-1)},
+ p=>{p.nearBucketIndex.definitions[id][0][1].push(p.nearBucketIndex.definitions[id][0][1][0])},
+ p=>{p.nearBucketIndex.definitions[id].pop()}
+]){
+ const copy=structuredClone(restored);mutate(copy);assert.deepEqual(prepareNearDefinitionBuckets(copy,id),expectedBuckets);
+}
+assert.equal(await prewarmNearDefinitionBuckets(restored,{yieldTurn:async()=>{}}),1);
+assert.equal(await prewarmNearDefinitionBuckets(restored,{yieldTurn:async()=>{},isCurrent:()=>false}),0);
+console.log('Building bucket persistence and fallback audit passed');
