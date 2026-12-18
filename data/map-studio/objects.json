@@ -52,6 +52,18 @@
         "estimatedVolumeM3": 0.22,
         "estimatedMassKg": 143,
         "estimatedMassSource": "guardrail-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -105,6 +117,18 @@
         "estimatedVolumeM3": 1.71,
         "estimatedMassKg": 4446,
         "estimatedMassSource": "guardrail-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -157,6 +181,18 @@
         "estimatedVolumeM3": 12.5,
         "estimatedMassKg": 32500,
         "estimatedMassSource": "analytic-wedge"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -209,6 +245,18 @@
         "estimatedVolumeM3": 37.5,
         "estimatedMassKg": 97500,
         "estimatedMassSource": "analytic-wedge"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -261,6 +309,18 @@
         "estimatedVolumeM3": 7.5,
         "estimatedMassKg": 19500,
         "estimatedMassSource": "current-box-geometry"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -313,6 +373,18 @@
         "estimatedVolumeM3": 125,
         "estimatedMassKg": 325000,
         "estimatedMassSource": "current-box-geometry"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -365,6 +437,18 @@
         "estimatedVolumeM3": 27.5,
         "estimatedMassKg": 71500,
         "estimatedMassSource": "analytic-stair-blocks"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -428,6 +512,18 @@
         "estimatedVolumeM3": 0.189,
         "estimatedMassKg": 122.85,
         "estimatedMassSource": "signpost-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -491,6 +587,18 @@
         "estimatedVolumeM3": 0.36,
         "estimatedMassKg": 234,
         "estimatedMassSource": "signpost-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -554,6 +662,18 @@
         "estimatedVolumeM3": 0.338,
         "estimatedMassKg": 878.8,
         "estimatedMassSource": "current-box-geometry"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -617,6 +737,18 @@
         "estimatedVolumeM3": 0.153,
         "estimatedMassKg": 397.8,
         "estimatedMassSource": "current-box-geometry"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -680,6 +812,18 @@
         "estimatedVolumeM3": 0.4875,
         "estimatedMassKg": 1267.5,
         "estimatedMassSource": "current-box-geometry"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -743,6 +887,18 @@
         "estimatedVolumeM3": 0.12,
         "estimatedMassKg": 78,
         "estimatedMassSource": "signpost-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -796,6 +952,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -849,6 +1017,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -902,6 +1082,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -955,6 +1147,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -1008,6 +1212,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -1061,6 +1277,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -1114,6 +1342,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 700,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -1549,6 +1789,18 @@
         "estimatedVolumeM3": 105.369,
         "estimatedMassKg": 273959.4,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -1897,6 +2149,18 @@
         "estimatedVolumeM3": 1669.2,
         "estimatedMassKg": 4339920,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -3366,6 +3630,18 @@
         "estimatedVolumeM3": 53.6382,
         "estimatedMassKg": 139459.32,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -3642,6 +3918,18 @@
         "estimatedVolumeM3": 58.09524,
         "estimatedMassKg": 151047.624,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -4039,6 +4327,18 @@
         "estimatedVolumeM3": 842.98,
         "estimatedMassKg": 2191748,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5626,6 +5926,18 @@
         "estimatedVolumeM3": 466.56,
         "estimatedMassKg": 1213056,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5679,6 +5991,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5732,6 +6056,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5785,6 +6121,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5838,6 +6186,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5891,6 +6251,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 700,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5944,6 +6316,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -5997,6 +6381,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6050,6 +6446,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6103,6 +6511,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 700,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6156,6 +6576,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 750,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6209,6 +6641,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6262,6 +6706,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6315,6 +6771,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6368,6 +6836,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6421,6 +6901,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6474,6 +6966,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6527,6 +7031,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6580,6 +7096,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1250,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6633,6 +7161,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1250,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6686,6 +7226,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6739,6 +7291,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 450,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6792,6 +7356,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6845,6 +7421,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6898,6 +7486,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -6951,6 +7551,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7004,6 +7616,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 175,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7057,6 +7681,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 750,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7110,6 +7746,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 750,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7163,6 +7811,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 175,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7216,6 +7876,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 175,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7269,6 +7941,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 175,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7322,6 +8006,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7375,6 +8071,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1250,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7428,6 +8136,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7481,6 +8201,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7534,6 +8266,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7587,6 +8331,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7640,6 +8396,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7693,6 +8461,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7746,6 +8526,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7799,6 +8591,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7852,6 +8656,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7905,6 +8721,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -7958,6 +8786,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8011,6 +8851,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8064,6 +8916,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8117,6 +8981,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8170,6 +9046,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8223,6 +9111,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8276,6 +9176,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8329,6 +9241,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8382,6 +9306,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8435,6 +9371,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 750,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8488,6 +9436,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8541,6 +9501,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8594,6 +9566,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8647,6 +9631,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8700,6 +9696,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8753,6 +9761,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8806,6 +9826,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -8859,6 +9891,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -9020,6 +10064,18 @@
         "estimatedVolumeM3": 0.2754,
         "estimatedMassKg": 716.04,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -9200,6 +10256,18 @@
         "estimatedVolumeM3": 0.0546,
         "estimatedMassKg": 141.96,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -9399,6 +10467,18 @@
         "estimatedVolumeM3": 0.7452,
         "estimatedMassKg": 1937.52,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -9578,6 +10658,18 @@
         "estimatedVolumeM3": 0.16524,
         "estimatedMassKg": 429.624,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -9777,6 +10869,18 @@
         "estimatedVolumeM3": 0.0288,
         "estimatedMassKg": 74.88,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -9919,6 +11023,18 @@
         "estimatedVolumeM3": 0.08484,
         "estimatedMassKg": 220.584,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -10080,6 +11196,18 @@
         "estimatedVolumeM3": 0.8208,
         "estimatedMassKg": 2134.08,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -10240,6 +11368,18 @@
         "estimatedVolumeM3": 0.1584,
         "estimatedMassKg": 411.84,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -10400,6 +11540,18 @@
         "estimatedVolumeM3": 0.0774,
         "estimatedMassKg": 201.24,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -10503,6 +11655,18 @@
         "estimatedVolumeM3": 0.102024,
         "estimatedMassKg": 265.2624,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -10683,6 +11847,18 @@
         "estimatedVolumeM3": 0.20448,
         "estimatedMassKg": 531.648,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -11109,6 +12285,18 @@
         "estimatedVolumeM3": 13.5,
         "estimatedMassKg": 35100,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -11478,6 +12666,18 @@
         "estimatedVolumeM3": 4.169039956,
         "estimatedMassKg": 10839.50389,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -11733,6 +12933,18 @@
         "estimatedVolumeM3": 110.2365,
         "estimatedMassKg": 286614.9,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -11874,6 +13086,18 @@
         "estimatedVolumeM3": 0.2916,
         "estimatedMassKg": 758.16,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -12053,6 +13277,18 @@
         "estimatedVolumeM3": 2.8296,
         "estimatedMassKg": 7356.96,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -12213,6 +13449,18 @@
         "estimatedVolumeM3": 56.525,
         "estimatedMassKg": 146965,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -12354,6 +13602,18 @@
         "estimatedVolumeM3": 3.36,
         "estimatedMassKg": 8736,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -16769,6 +18029,18 @@
         "estimatedVolumeM3": 884.07,
         "estimatedMassKg": 2298582,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -20184,6 +21456,18 @@
         "estimatedVolumeM3": 633.6,
         "estimatedMassKg": 1647360,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -24400,6 +25684,18 @@
         "estimatedVolumeM3": 1111.32,
         "estimatedMassKg": 2889432,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -32227,6 +33523,18 @@
         "estimatedVolumeM3": 1842.75,
         "estimatedMassKg": 4791150,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -34641,6 +35949,18 @@
         "estimatedVolumeM3": 1015.74,
         "estimatedMassKg": 2640924,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -36428,6 +37748,18 @@
         "estimatedVolumeM3": 432,
         "estimatedMassKg": 1123200,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -45686,6 +47018,18 @@
         "estimatedVolumeM3": 2900.205,
         "estimatedMassKg": 7540533,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -45848,6 +47192,18 @@
         "estimatedVolumeM3": 0.23562,
         "estimatedMassKg": 612.612,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46029,6 +47385,18 @@
         "estimatedVolumeM3": 0.0663,
         "estimatedMassKg": 172.38,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46191,6 +47559,18 @@
         "estimatedVolumeM3": 0.0338,
         "estimatedMassKg": 87.88,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46277,6 +47657,18 @@
         "estimatedVolumeM3": 0.0456,
         "estimatedMassKg": 118.56,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46382,6 +47774,18 @@
         "estimatedVolumeM3": 0.21945,
         "estimatedMassKg": 570.57,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46487,6 +47891,18 @@
         "estimatedVolumeM3": 0.1168,
         "estimatedMassKg": 303.68,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46668,6 +48084,18 @@
         "estimatedVolumeM3": 0.1287,
         "estimatedMassKg": 334.62,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46773,6 +48201,18 @@
         "estimatedVolumeM3": 0.32851,
         "estimatedMassKg": 854.126,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -46878,6 +48318,18 @@
         "estimatedVolumeM3": 0.051975,
         "estimatedMassKg": 135.135,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47002,6 +48454,18 @@
         "estimatedVolumeM3": 0.020475,
         "estimatedMassKg": 53.235,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47088,6 +48552,18 @@
         "estimatedVolumeM3": 0.02,
         "estimatedMassKg": 52,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47193,6 +48669,18 @@
         "estimatedVolumeM3": 0.00884,
         "estimatedMassKg": 22.984,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47279,6 +48767,18 @@
         "estimatedVolumeM3": 0.02304,
         "estimatedMassKg": 59.904,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47365,6 +48865,18 @@
         "estimatedVolumeM3": 0.00576,
         "estimatedMassKg": 14.976,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47451,6 +48963,18 @@
         "estimatedVolumeM3": 0.01664,
         "estimatedMassKg": 43.264,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47537,6 +49061,18 @@
         "estimatedVolumeM3": 0.0003125,
         "estimatedMassKg": 0.8125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47623,6 +49159,18 @@
         "estimatedVolumeM3": 0.0001944,
         "estimatedMassKg": 0.50544,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47709,6 +49257,18 @@
         "estimatedVolumeM3": 0.006125,
         "estimatedMassKg": 15.925,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47795,6 +49355,18 @@
         "estimatedVolumeM3": 0.0098,
         "estimatedMassKg": 25.48,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47881,6 +49453,18 @@
         "estimatedVolumeM3": 0.0014625,
         "estimatedMassKg": 3.8025,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -47986,6 +49570,18 @@
         "estimatedVolumeM3": 0.0024624,
         "estimatedMassKg": 6.40224,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -48072,6 +49668,18 @@
         "estimatedVolumeM3": 0.0028,
         "estimatedMassKg": 7.28,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64146,6 +65754,18 @@
         "estimatedVolumeM3": 216000,
         "estimatedMassKg": 561600000,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64199,6 +65819,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64252,6 +65884,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64305,6 +65949,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64358,6 +66014,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64600,6 +66268,18 @@
         "estimatedVolumeM3": 14.994,
         "estimatedMassKg": 38984.4,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64766,6 +66446,18 @@
         "estimatedVolumeM3": 14.994,
         "estimatedMassKg": 38984.4,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -64875,6 +66567,18 @@
         "estimatedVolumeM3": 14.994,
         "estimatedMassKg": 38984.4,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -65022,6 +66726,18 @@
         "estimatedVolumeM3": 14.994,
         "estimatedMassKg": 38984.4,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -65153,6 +66869,18 @@
         "estimatedVolumeM3": 1.0368,
         "estimatedMassKg": 2695.68,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -65454,6 +67182,18 @@
         "estimatedVolumeM3": 0.567,
         "estimatedMassKg": 1474.2,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -65584,6 +67324,18 @@
         "estimatedVolumeM3": 4.512,
         "estimatedMassKg": 11731.2,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -65714,6 +67466,18 @@
         "estimatedVolumeM3": 0.425,
         "estimatedMassKg": 1105,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66262,6 +68026,18 @@
         "estimatedVolumeM3": 4.018,
         "estimatedMassKg": 10446.8,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66430,6 +68206,18 @@
         "estimatedVolumeM3": 1.9035,
         "estimatedMassKg": 4949.1,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66541,6 +68329,18 @@
         "estimatedVolumeM3": 0.14544,
         "estimatedMassKg": 378.144,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66594,6 +68394,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66647,6 +68459,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 3900,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66700,6 +68524,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 1300,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66753,6 +68589,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 125,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -66806,6 +68654,18 @@
         "estimatedVolumeM3": 0.5,
         "estimatedMassKg": 325,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -67005,6 +68865,18 @@
         "estimatedVolumeM3": 1.62316,
         "estimatedMassKg": 4220.216,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -67128,6 +69000,18 @@
         "estimatedVolumeM3": 3.6,
         "estimatedMassKg": 9360,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -67232,6 +69116,18 @@
         "estimatedVolumeM3": 0.162096,
         "estimatedMassKg": 421.4496,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -67431,6 +69327,18 @@
         "estimatedVolumeM3": 0.96,
         "estimatedMassKg": 2496,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -67649,6 +69557,18 @@
         "estimatedVolumeM3": 4.836,
         "estimatedMassKg": 12573.6,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -68247,6 +70167,18 @@
         "estimatedVolumeM3": 0.7272,
         "estimatedMassKg": 1890.72,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -68598,6 +70530,18 @@
         "estimatedVolumeM3": 1.869075,
         "estimatedMassKg": 4859.595,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -68740,6 +70684,18 @@
         "estimatedVolumeM3": 0.9559,
         "estimatedMassKg": 2485.34,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -69186,6 +71142,18 @@
         "estimatedVolumeM3": 0.96844,
         "estimatedMassKg": 2517.944,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -69632,6 +71600,18 @@
         "estimatedVolumeM3": 27.4,
         "estimatedMassKg": 71240,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -69793,6 +71773,18 @@
         "estimatedVolumeM3": 0.1584,
         "estimatedMassKg": 411.84,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70182,6 +72174,18 @@
         "estimatedVolumeM3": 14.4,
         "estimatedMassKg": 37440,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70305,6 +72309,18 @@
         "estimatedVolumeM3": 14.4,
         "estimatedMassKg": 37440,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70466,6 +72482,18 @@
         "estimatedVolumeM3": 14.4,
         "estimatedMassKg": 37440,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70589,6 +72617,18 @@
         "estimatedVolumeM3": 1.248,
         "estimatedMassKg": 3244.8,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70712,6 +72752,18 @@
         "estimatedVolumeM3": 8.4672,
         "estimatedMassKg": 22014.72,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70835,6 +72887,18 @@
         "estimatedVolumeM3": 21.44,
         "estimatedMassKg": 55744,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -70939,6 +73003,18 @@
         "estimatedVolumeM3": 0.2,
         "estimatedMassKg": 520,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -71081,6 +73157,18 @@
         "estimatedVolumeM3": 8.75,
         "estimatedMassKg": 22750,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -71185,6 +73273,18 @@
         "estimatedVolumeM3": 25,
         "estimatedMassKg": 65000,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -71498,6 +73598,18 @@
         "estimatedVolumeM3": 35,
         "estimatedMassKg": 91000,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -71602,6 +73714,18 @@
         "estimatedVolumeM3": 2.5,
         "estimatedMassKg": 6500,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     },
     {
@@ -71706,6 +73830,18 @@
         "estimatedVolumeM3": 3.25,
         "estimatedMassKg": 8450,
         "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
       }
     }
   ],
