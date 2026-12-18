@@ -5,6 +5,7 @@ on:
     branches: [dev]
     paths:
       - '.github/workflows/dev-product-audio-candidate.yml'
+      - 'scripts/prepare-pages-site.py'
 permissions:
   contents: read
   actions: read
