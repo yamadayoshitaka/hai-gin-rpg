@@ -22,8 +22,9 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
    const size=manifest.levels[String(e.level)].cell;
    const distance=Math.hypot(...e.cell.map((v,i)=>Math.max(0,Math.abs(p[i]-(v+.5)*size)-size/2)));
    const threshold=e.level===2?far:near;
-   const eligible=distance<maxDistance&&e.sources.every(s=>!invalid.has(s)&&sourceAvailable(s));
-   if(eligible&&distance>threshold-30)request(e);
+   const eligible=distance<maxDistance+(e.wanted?8:0)&&e.sources.every(s=>!invalid.has(s)&&sourceAvailable(s));
+   e.prefetch=eligible&&distance>threshold-30;
+   if(e.prefetch)request(e);
    e.wanted=eligible&&distance>threshold+(e.wanted?-8:8);
    if(e.wanted&&e.state==="ready"&&!e.sources.some(s=>covered.has(s))){
     desired.push(e);e.sources.forEach(s=>covered.add(s));
@@ -38,7 +39,7 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
    for(const s of e.sources)sourceAlpha.set(s,Math.max(sourceAlpha.get(s)||0,e.alpha));
   }
   for(const [s,a] of sourceAlpha)showSources([s],1-a);
-  for(const e of entries)if(e.state==="ready"&&!e.wanted&&e.alpha===0){dispose(e.mesh);e.mesh=null;e.state="idle";}
+  for(const e of entries)if(e.state==="ready"&&!e.wanted&&e.alpha===0&&!e.prefetch){dispose(e.mesh);e.mesh=null;e.state="idle";}
  }
  function close(){closed=true;for(const e of entries){showSources(e.sources,1);if(e.mesh)dispose(e.mesh);}}
  function invalidate(source){invalid.add(source);for(const e of entries)if(e.sources.includes(source)&&e.state==="ready"){e.alpha=0;e.wanted=false;showProxy(e.mesh,0);showSources(e.sources,1);}}
