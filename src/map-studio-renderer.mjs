@@ -302,10 +302,10 @@ function buildChunkVegetation(p){
  for(const [key,bucket] of index.chunks){const start=roadside.children.length;buildVegetation({vegetation:bucket.vegetation||[]},true);const fallback=roadside.children.slice(start);vegetationChunks.set(key,{list:bucket.vegetation||[],fallback,near:null});}
 }
 let mergedNearVegetation=[],mergedNearSignature='';
-function updateChunkVegetation(keys){
+function updateChunkVegetation(keys,requestKeys=keys){
  const wanted=new Set(keys);
  for(const [key,c] of vegetationChunks)if(!wanted.has(key)&&c.near){for(const m of c.fallback)m.visible=true;for(const m of c.near){roadside.remove(m);m.dispose?.()}c.near=null;}
- for(const key of keys){const c=vegetationChunks.get(key);if(!c||c.near)continue;const start=roadside.children.length;buildVegetation({vegetation:c.list});c.near=roadside.children.slice(start);if(c.near.length)for(const m of c.fallback)m.visible=false;break;}
+ for(const key of requestKeys){const c=vegetationChunks.get(key);if(!c||c.near)continue;const start=roadside.children.length;buildVegetation({vegetation:c.list});c.near=roadside.children.slice(start);if(c.near.length)for(const m of c.fallback)m.visible=false;break;}
 }
 function buildVegetation(p,far=false){
  const o=new THREE.Object3D();
@@ -358,12 +358,12 @@ function updateNearPlan(p,x,z,now,yaw){
  if(now-nearPlanLast<100)return;nearPlanLast=now;
  const dx=nearPlanPosition?x-nearPlanPosition[0]:0,dz=nearPlanPosition?z-nearPlanPosition[1]:0;nearPlanPosition=[x,z];const direction=Math.hypot(dx,dz)>.001?[dx,dz]:[0,0];const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,direction);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
- // Register all building requests immediately; vegetation retains incremental chunk dispatch.
+ // Register all near requests immediately; vegetation generates at most one chunk per budgeted turn.
  const buildingRequestKeys=[...new Set([...nearPlanKeys,...plan.requests])];
  nearBuildingStream?.update(buildingRequestKeys);
  const nearBudget=currentFrameBudget;
  if(experimentalNearStream){
- if(nearLoadTurn%2===0){if(nearBudget.reserve({estimatedMs:1})){updateChunkVegetation(nearPlanKeys);nearLoadTurn++;}}
+ if(nearLoadTurn%2===0){if(nearBudget.reserve({estimatedMs:1})){updateChunkVegetation(buildingRequestKeys,[...new Set([...plan.requests,...nearPlanKeys])]);nearLoadTurn++;}}
  else if(nearBudget.stats().remainingStarts>0&&nearBudget.stats().remainingMs>=1){
   nearLoadTurn++;const parallel=frameIntervalEMA<20&&lastRenderCost<12?2:1;
   for(let i=0;i<parallel;i++)nearBuildingStream?.tick(parallel,nearBudget).catch(e=>console.warn('Near building stream failed',e));
