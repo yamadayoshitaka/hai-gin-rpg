@@ -32,6 +32,19 @@ export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(cons
 export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>p.max[1]>feet+.35&&p.min[1]<feet+height-.05&&Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]))<radius)}
 
  // Spatially bounded LOD groups, preserving the same placement IDs.
+// Group visible fallback placements without changing individual LOD state.
+export function planBuildingFallbackBatches(fallbacks,chunkSize){
+ if(!Number.isFinite(chunkSize)||chunkSize<=0)throw Error('Invalid building chunk size');
+ const groups=new Map();
+ for(const mesh of fallbacks.values()){
+ const u=mesh.userData,p=u.lodPlacement;if(!mesh.visible||!p)continue;
+ const tier=u.fallbackLOD==='far'?'far':'middle';
+ const key=[Math.floor(p.position[0]/chunkSize),Math.floor(p.position[2]/chunkSize),tier].join(',');
+ if(!groups.has(key))groups.set(key,{tier,placements:[]});
+ groups.get(key).placements.push(p);
+ }
+ return groups;
+}
 export function restoreDeferredBuildingBatch(T,baked,placements,detail='near'){
  const definitions=Object.create(null);
  for(const placement of placements){
