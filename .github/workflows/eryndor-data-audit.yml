@@ -18,6 +18,10 @@ on:
       - 'tests/optimization-profile.test.mjs'
       - 'src/optimization-request-queue.mjs'
       - 'tests/optimization-request-queue.test.mjs'
+      - 'src/optimization-chunk-index.mjs'
+      - 'tests/optimization-chunk-index.test.mjs'
+      - 'src/optimization-lod.mjs'
+      - 'tests/optimization-lod.test.mjs'
       - 'scripts/test-near-chunk-policy.mjs'
       - 'src/map-studio-buildings.mjs'
       - 'src/building-compiler.mjs'
@@ -33,7 +37,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test shared optimization profiles
-        run: node --test tests/optimization-profile.test.mjs tests/optimization-request-queue.test.mjs
+        run: node --test tests/optimization-profile.test.mjs tests/optimization-request-queue.test.mjs tests/optimization-chunk-index.test.mjs tests/optimization-lod.test.mjs
       - name: Test near chunk streaming lifecycle
         run: node scripts/test-near-chunk-policy.mjs
       - name: Check editor syntax and generate all location regions
