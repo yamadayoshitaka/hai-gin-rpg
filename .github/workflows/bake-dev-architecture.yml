@@ -1,6 +1,14 @@
 name: Bake DEV architecture textures
 on:
   workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/bake-dev-architecture.yml'
+      - 'tools/bake-architecture-textures.mjs'
+      - 'data/map-studio/objects.json'
+      - 'src/building-compiler.mjs'
+      - 'src/optimization-legacy-settings.mjs'
 permissions:
   contents: write
 concurrency:
