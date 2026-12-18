@@ -45,6 +45,13 @@ export function planBuildingFallbackBatches(fallbacks,chunkSize){
  }
  return groups;
 }
+export function buildFallbackBatch(T,baked,plan){
+ const mesh=restoreDeferredBuildingBatch(T,baked,plan.placements,plan.tier);
+ mesh.userData.fallbackBatch=true;
+ mesh.userData.fallbackLOD=plan.tier;
+ mesh.userData.placementIds=plan.placements.map(p=>p.id);
+ return mesh;
+}
 export function restoreDeferredBuildingBatch(T,baked,placements,detail='near'){
  const definitions=Object.create(null);
  for(const placement of placements){
