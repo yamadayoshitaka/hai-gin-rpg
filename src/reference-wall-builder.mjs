@@ -105,3 +105,23 @@ export function buildReferenceFurnishings({rooms,items,objectIds}){
  ids.add(i.id);return {id:i.id,objectId:i.objectId,roomId:i.roomId,position:[...p],scale:[...s],rotation:[...rot]};
  });
 }
+
+export function assembleReferenceBuilding(design,objectIds){
+ const e=design.envelope, walls=buildReferenceWalls(design), parts=[...walls.parts],pending=[...walls.pending];
+ const append=(prefix,items)=>parts.push(...items.map(p=>({...p,id:prefix+p.id})));
+ if(design.structure)append('structure-',buildReferenceStructure({...design.structure,width:e.width,depth:e.depth}));else pending.push('structure');
+ if(design.roof)append('roof-',buildReferenceRoof({...design.roof,width:e.width,depth:e.depth,eaveHeight:e.wallHeight}));else pending.push('roof');
+ const t=e.wallThickness,configs={front:[0,0,e.depth/2-t/2],rear:[180,0,-e.depth/2+t/2],left:[-90,-e.width/2+t/2,0],right:[90,e.width/2-t/2,0]};
+ for(const o of design.openingFrames??[]){
+ const c=configs[o.wall];if(!c)throw Error('Unknown opening wall');
+ const [angle,cx,cz]=c,a=angle*Math.PI/180;
+ append('frame-',buildReferenceOpening(o).map(p=>({...p,position:[cx+p.position[0]*Math.cos(a),p.position[1],cz-p.position[0]*Math.sin(a)],rotation:[0,angle,0]})));
+ }
+ if(!design.openingFrames)pending.push('openingFrames');
+ let features=[];
+ if(design.interior){const i=buildReferenceInterior({...design.interior,width:e.width,depth:e.depth,wallHeight:e.wallHeight});append('interior-',i.parts);features=i.features;}else pending.push('interior');
+ if(design.furnishings)append('furnishing-',buildReferenceFurnishings({rooms:design.interior?.rooms??[],items:design.furnishings,objectIds}));else pending.push('furnishings');
+ const known=new Set(objectIds),ids=new Set();
+ for(const p of parts){if(!known.has(p.objectId))throw Error('Unknown master object: '+p.objectId);if(ids.has(p.id))throw Error('Duplicate part ID: '+p.id);ids.add(p.id);}
+ return {parts,features,pending,complete:pending.length===0};
+}
