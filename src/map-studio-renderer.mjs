@@ -7,7 +7,7 @@ import {createOptimizationRequestQueue} from './optimization-request-queue.mjs';
 import {distanceToOptimizationBounds,optimizationLODTransition,createOptimizationLODAdmission,createOptimizationLODState,ERYNDOR_WORLD_LOD} from './optimization-lod.mjs';
 import {ERYNDOR_LEGACY_OPTIMIZATION,MOBILE_TEXTURE_LIMITS} from './optimization-legacy-settings.mjs';
 import {indexNearPlacements,indexNearBuildings,nearChunkPlan,buildingsForChunks,createNearBuildingStream} from './near-chunk-policy.mjs';
-import {bakeBuildings,disposeMapBuildings,restoreDeferredBuilding,restoreDeferredBuildingIncremental,planBuildingFallbackBatches,buildFallbackBatch,setFallbackPlacementVisible} from './map-studio-buildings.mjs';
+import {bakeBuildings,disposeMapBuildings,restoreDeferredBuilding,restoreDeferredBuildingIncremental,planBuildingFallbackBatches,buildFallbackBatch,setFallbackPlacementVisible,planNearBuildingBatches,buildNearBuildingBatchIncremental} from './map-studio-buildings.mjs';
 import {materialPixels} from './map-studio-material-pixels.mjs';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
@@ -398,7 +398,32 @@ const nearStreamMode='streaming';
 let nearBuildingStream=null;
 let incrementalBuildingTiming=null;
 const nearFallbacks=new Map(),buildingTransitions=new Map();const fallbackBatchMeshes=new Map();
-function clearFallbackBatches(){for(const mesh of fallbackBatchMeshes.values()){buildings.remove(mesh);disposeMapBuildings(mesh);}fallbackBatchMeshes.clear();}
+function clearFallbackBatches(){clearNearBatches();for(const mesh of fallbackBatchMeshes.values()){buildings.remove(mesh);disposeMapBuildings(mesh);}fallbackBatchMeshes.clear();}
+const nearBatchMeshes=new Map();let nearBatchPending=null,nearBatchEpoch=0;
+function clearNearBatches(){nearBatchEpoch++;nearBatchPending=null;for(const mesh of nearBatchMeshes.values()){buildings.remove(mesh);disposeMapBuildings(mesh);}nearBatchMeshes.clear();}
+function syncNearBatches(p){
+ if(!p?.buildings)return;
+ const details=collectNearBatchDetails();
+ const placements=p.buildings.placements.filter(x=>details.has(x.id));
+ const plans=planNearBuildingBatches(placements,ERYNDOR_LEGACY_OPTIMIZATION.building.chunkSizeM);
+ for(const [key,mesh] of nearBatchMeshes){
+ const plan=plans.get(key);
+ if(plan&&mesh.userData.batchSignature===JSON.stringify(plan.placements.map(x=>x.id).sort()))continue;
+ for(const id of mesh.userData.placementIds){const detail=details.get(id);if(detail)for(const child of detail.children)child.visible=true;}
+ buildings.remove(mesh);disposeMapBuildings(mesh);nearBatchMeshes.delete(key);
+ }
+ if(nearBatchPending)return;
+ for(const [key,plan] of plans){
+ if(plan.placements.length<2||nearBatchMeshes.has(key))continue;
+ if(!currentFrameBudget.reserve({estimatedMs:2}))break;
+ const epoch=nearBatchEpoch,token={};nearBatchPending=token;
+ buildNearBuildingBatchIncremental(THREE,p.buildings,plan,{isCurrent:()=>epoch===nearBatchEpoch}).then(mesh=>{
+ if(epoch!==nearBatchEpoch){disposeMapBuildings(mesh);return;}
+ mesh.visible=false;mesh.userData.batchSignature=JSON.stringify(plan.placements.map(x=>x.id).sort());buildings.add(mesh);nearBatchMeshes.set(key,mesh);
+ }).catch(e=>{if(epoch===nearBatchEpoch)console.warn('Near batch build failed',e);}).finally(()=>{if(nearBatchPending===token)nearBatchPending=null;});
+ break;
+ }
+}
 function collectNearBatchDetails(){
  const details=new Map();
  for(const mesh of buildings.children){
