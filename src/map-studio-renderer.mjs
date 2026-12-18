@@ -323,10 +323,10 @@ let roadsideQueue=null,roadsideBuckets=null;const roadsideBuilt=new Map(),roadsi
 function buildRoadsideFallbacks(){
  for(const [key,b] of roadsideBuckets){const start=roadside.children.length;buildRoadside({guardrails:b.guardrails||[]},false,true);buildProps({props:b.props||[]},true);buildRamps({props:b.props||[]},true);buildElevationProps({props:b.props||[]},true);roadsideFallbacks.set(key,roadside.children.slice(start));}
 }
-function installRoadsideDetail(key){const meshes=buildRoadsideChunk(key,roadsideBuckets.get(key));roadsideBuilt.set(key,meshes);roadsideTransitions.set(key,performance.now());for(const m of meshes){m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;}
+function installRoadsideDetail(key){const meshes=buildRoadsideChunk(key,roadsideBuckets.get(key));roadsideBuilt.set(key,meshes);roadsideTransitions.set(key,{start:performance.now(),out:false});for(const m of meshes){m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;}
 }
 function tickRoadsideTransitions(now){
- for(const [key,start] of roadsideTransitions){const w=optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs:now-start});for(const m of roadsideBuilt.get(key)||[]){m.material.opacity=w.toWeight;if(w.complete){m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true;}}if(w.complete){for(const m of roadsideFallbacks.get(key)||[])m.visible=false;roadsideTransitions.delete(key);}}
+ for(const [key,t] of roadsideTransitions){const w=optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs:now-t.start});for(const m of roadsideBuilt.get(key)||[]){m.material.opacity=t.out?t.initial*w.fromWeight:w.toWeight;if(w.complete&&!t.out){m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true;}}if(w.complete){if(t.out){for(const m of roadsideBuilt.get(key)||[]){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}roadsideBuilt.delete(key);}else for(const m of roadsideFallbacks.get(key)||[])m.visible=false;roadsideTransitions.delete(key);}}
 }
 function prioritizeRoadside(x,z,direction=[0,0]){
  if(!roadsideQueue||!roadsideBuckets)return;
@@ -335,7 +335,7 @@ function prioritizeRoadside(x,z,direction=[0,0]){
  // Roadside visibility uses a wider window than high-detail buildings.
  for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const key=(cx+dx)+','+(cz+dz),b=roadsideBuckets.get(key);if(!roadsideBuilt.has(key)&&(b?.props?.length||b?.guardrails?.length))wanted.push({key,priority:-Math.hypot(dx,dz)+.65*(dx*ux+dz*uz)});}
  roadsideQueue.retainOnly(wanted.map(q=>q.key));roadsideQueue.enqueueAll(wanted);
- for(const [key,meshes] of roadsideBuilt){const [a,b]=key.split(',').map(Number);if(Math.max(Math.abs(a-cx),Math.abs(b-cz))<=5)continue;for(const m of roadsideFallbacks.get(key)||[])m.visible=true;for(const m of meshes){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}roadsideBuilt.delete(key);roadsideTransitions.delete(key);}
+ for(const [key,meshes] of roadsideBuilt){const [a,b]=key.split(',').map(Number);if(Math.max(Math.abs(a-cx),Math.abs(b-cz))<=5){if(roadsideTransitions.get(key)?.out){roadsideTransitions.set(key,{start:performance.now()-250*(meshes[0]?.material.opacity||0),out:false});}continue;}if(roadsideTransitions.get(key)?.out)continue;for(const m of roadsideFallbacks.get(key)||[])m.visible=true;const initial=meshes[0]?.material.opacity??1;for(const m of meshes){m.material.transparent=true;m.material.depthWrite=false;m.material.needsUpdate=true;}roadsideTransitions.set(key,{start:performance.now(),out:true,initial});}
 }
 function buildChunkRoadside(p){
  clear(roadside);
