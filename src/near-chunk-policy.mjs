@@ -68,7 +68,8 @@ export function indexNearBuildings(baked,policy=NEAR_CHUNK_POLICY){
  return {chunks,placements,spatial};
 }
 export function buildingsForChunks(index,keys){
- if(index.spatial)return index.spatial.queryChunks(keys).map(p=>index.placements.get(p.id));
+ // Preserve caller chunk priority; a large building is admitted at its earliest requested chunk.
+ if(index.spatial){const ordered=new Set();for(const key of keys)for(const id of index.chunks.get(key)||[])ordered.add(id);return [...ordered].map(id=>index.placements.get(id));}
  const ids=new Set();for(const key of keys)for(const id of index.chunks.get(key)||[])ids.add(id);
  return [...ids].map(id=>index.placements.get(id));
 }
