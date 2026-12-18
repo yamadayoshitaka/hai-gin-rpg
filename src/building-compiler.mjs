@@ -1,4 +1,4 @@
-import {MOBILE_TEXTURE_LIMITS} from './optimization-legacy-settings.mjs';
+import {mobileTextureLimit} from './optimization-legacy-settings.mjs';
 // Shared construction compiler. All transforms are local metres, XYZ Euler degrees, Y-up.
 const identity=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 const mul=(a,b)=>Array.from({length:16},(_,i)=>{const c=i>>2,r=i%4;return [0,1,2,3].reduce((s,k)=>s+a[k*4+r]*b[c*4+k],0)});
@@ -70,7 +70,7 @@ export function compileBuilding(master,id){
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 export function generateArchitecturePixels(T,d){
- const N=Math.min(256,MOBILE_TEXTURE_LIMITS.building),base=new T.Color(d.color),h=new Float32Array(N*N),albedo=new Uint8Array(N*N*4),normal=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4);
+ const N=Math.min(256,mobileTextureLimit('building')),base=new T.Color(d.color),h=new Float32Array(N*N),albedo=new Uint8Array(N*N*4),normal=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4);
  const fract=x=>x-Math.floor(x),hash=(x,y)=>fract(Math.sin(x*127.1+y*311.7)*43758.5453),wave=(x,y)=>Math.sin(x*Math.PI*2)*Math.cos(y*Math.PI*2);
  const noise=(u,v,f)=>{const x=u*f,y=v*f,a=Math.floor(x),b=Math.floor(y),wrap=n=>((n%f)+f)%f,sm=t=>t*t*(3-2*t),p=sm(fract(x)),q=sm(fract(y)),at=(i,j)=>hash(wrap(i),wrap(j));return (at(a,b)*(1-p)+at(a+1,b)*p)*(1-q)+(at(a,b+1)*(1-p)+at(a+1,b+1)*p)*q;};
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N,v=j/N,k=j*N+i,n=hash(i,j),s=d.surface;let relief=.5,shade=1;
@@ -96,7 +96,7 @@ export function generateArchitecturePixels(T,d){
  return {N,albedo,normal,rough};
 }
 export const ARCHITECTURE_PIXEL_REVISION='1';
-export function architecturePixelKey(d){return JSON.stringify([ARCHITECTURE_PIXEL_REVISION,Math.min(256,MOBILE_TEXTURE_LIMITS.building),Object.entries(d).sort(([a],[b])=>a.localeCompare(b))]);}
+export function architecturePixelKey(d){return JSON.stringify([ARCHITECTURE_PIXEL_REVISION,Math.min(256,mobileTextureLimit('building')),Object.entries(d).sort(([a],[b])=>a.localeCompare(b))]);}
 export function createArchitectureTextures(T,{N,albedo,normal,rough}){
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
  // glTF packed metallic-roughness: G = roughness, B = 1 (scalar metalness preserved).
@@ -105,7 +105,7 @@ export function createArchitectureTextures(T,{N,albedo,normal,rough}){
 }
 const bakedArchitecturePixels=new Map();
 export function registerArchitecturePixels(d,N,buffer){
- const expected=Math.min(256,MOBILE_TEXTURE_LIMITS.building);
+ const expected=Math.min(256,mobileTextureLimit('building'));
  if(N!==expected||!(buffer instanceof ArrayBuffer)||buffer.byteLength!==N*N*12)throw Error('Invalid baked architecture pixels');
  const size=N*N*4;
  bakedArchitecturePixels.set(architecturePixelKey(d),{N,albedo:new Uint8Array(buffer,0,size),normal:new Uint8Array(buffer,size,size),rough:new Uint8Array(buffer,size*2,size)});
