@@ -2,7 +2,7 @@
 export function createHlodController({manifest,load,showProxy,showSources,dispose,baseUrl,fadeSeconds=.35,maxResident=32,maxConcurrent=2,maxDistance=600,sourceAvailable=()=>true}) {
  const entries=manifest.clusters.map(c=>({...c,state:"idle",mesh:null,alpha:0,wanted:false}));
  const near=manifest.levels["1"].distance,far=manifest.levels["2"].distance;
- let closed=false,loading=0;const invalid=new Set();
+ let closed=false,loading=0,scanElapsed=Infinity;let selected=new Set();const invalid=new Set();
  const ordered=[...entries].sort((a,b)=>b.level-a.level);
  const sourceAlpha=new Map();
  const residentCount=()=>entries.reduce((n,e)=>n+Number(e.state==="ready"||e.state==="loading"),0);
@@ -19,6 +19,8 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
  }
  function update(position,dt){
   if(closed)return;
+  scanElapsed+=Math.max(0,dt);
+  if(scanElapsed>=.1){scanElapsed=0;
   const covered=new Set(),desired=[],prefetchQueue=[];
   const p=manifest.coordinate_system==="blender_z_up"?[position[0],-position[2],position[1]]:position;
   for(const e of ordered){
@@ -36,7 +38,8 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
   }
   prefetchQueue.sort((a,b)=>Number(b.e.wanted)-Number(a.e.wanted)||a.distance-b.distance||b.e.level-a.e.level);
   for(const {e} of prefetchQueue){if(loading>=maxConcurrent)break;request(e);}
-  const selected=new Set(desired);sourceAlpha.clear();
+  selected=new Set(desired);}
+  sourceAlpha.clear();
   for(const e of entries){
    if(e.state!=="ready")continue;
    const target=selected.has(e)?1:0;
@@ -48,6 +51,6 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
   for(const e of entries)if(e.state==="ready"&&!e.wanted&&e.alpha===0&&!e.prefetch){releaseInactive(e);}
  }
  function close(){closed=true;for(const e of entries){showSources(e.sources,1);if(e.mesh)dispose(e.mesh);}}
- function invalidate(source){invalid.add(source);for(const e of entries)if(e.sources.includes(source)&&e.state==="ready"){e.alpha=0;e.wanted=false;showProxy(e.mesh,0);showSources(e.sources,1);}}
+ function invalidate(source){scanElapsed=Infinity;invalid.add(source);for(const e of entries)if(e.sources.includes(source)&&e.state==="ready"){e.alpha=0;e.wanted=false;showProxy(e.mesh,0);showSources(e.sources,1);}}
  return {update,close,invalidate};
 }
