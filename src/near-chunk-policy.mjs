@@ -1,3 +1,4 @@
+import {selectChunkOptimizationLOD} from './optimization-lod.mjs';
 import {createOptimizationRequestQueue} from './optimization-request-queue.mjs';
 // Pure policy for DEV high-detail streaming. Coordinates are world metres.
 export const NEAR_CHUNK_POLICY=Object.freeze({size:30,loadRadius:1,retainRadius:2,maxStartsPerTick:1,tickMs:100});
@@ -73,7 +74,7 @@ export function createNearBuildingStream(index,create,dispose,attach=()=>{}){
  const active=new Map(),wanted=new Set(),queue=createOptimizationRequestQueue();let busy=false,closed=false;
  function refresh(){queue.retainOnly(wanted);queue.enqueueAll([...wanted].filter(id=>!active.has(id)).map((id,i)=>({key:id,priority:-i})));}
  return {
- update(keys){if(closed)return;wanted.clear();for(const p of buildingsForChunks(index,keys))wanted.add(p.id);for(const [id,mesh] of active)if(!wanted.has(id)){active.delete(id);dispose(mesh)}refresh()},
+ update(keys){if(closed)return;wanted.clear();for(const p of buildingsForChunks(index,keys))if(selectChunkOptimizationLOD({near:true,previousId:active.has(p.id)?'near':null})==='near')wanted.add(p.id);for(const [id,mesh] of active)if(!wanted.has(id)){active.delete(id);dispose(mesh)}refresh()},
  async tick(){if(closed||busy)return false;refresh();const q=queue.take(1,1)[0];if(!q)return false;busy=true;try{const mesh=await create(index.placements.get(q.key));const valid=queue.complete(q.key,q.token);if(closed||!valid||!wanted.has(q.key))dispose(mesh);else{try{attach(mesh);active.set(q.key,mesh)}catch(e){dispose(mesh);throw e}}return true}finally{queue.complete(q.key,q.token);busy=false}},
  close(){closed=true;wanted.clear();queue.retainOnly([]);for(const mesh of active.values())dispose(mesh);active.clear()},
  stats(){return {active:active.size,wanted:wanted.size,busy,closed,...queue.stats()}}
