@@ -423,7 +423,7 @@ function pumpRoadside(budget){
  const job=roadsidePartial,{q}=job,b=roadsideBuckets.get(q.key);
  if(roadsideLODStates.get(q.key)?.stats().desired!=='near'){for(const m of job.meshes)m.visible=false;for(const m of roadsideFallbacks.get(q.key)||[])m.visible=true;}
  if(!b||roadsideLODStates.get(q.key)?.stats().desired==='far'){for(const m of roadsideFallbacks.get(q.key)||[])m.visible=true;for(const m of job.meshes){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}job.queue.complete(q.key,q.token);roadsidePartial=null;return;}
- const start=roadside.children.length,items=job.stage===0?(b.guardrails||[]):(b.props||[]),offset=job.offset??0,end=Math.min(items.length,offset+16),subset=job.stage===0?{props:[],guardrails:items.slice(offset,end)}:{props:items.slice(offset,end),guardrails:[]};
+ const start=roadside.children.length,items=job.stage===0?(b.guardrails||[]):(b.props||[]),offset=job.offset??0,end=Math.min(items.length,offset+Math.max(4,Math.min(16,Math.floor(16/Math.max(1,roadsideStageCostMs[job.stage]))))),subset=job.stage===0?{props:[],guardrails:items.slice(offset,end)}:{props:items.slice(offset,end),guardrails:[]};
  try{
  if(!offset&&job.stage>0&&roadsideLODStates.get(q.key)?.stats().desired==='near'){const stage=job.stage-1;const ready=job.meshes.filter(m=>m.userData.roadsideStage===stage);job.stageTexture??={};if(ready.length&&!prepareWorldTexture(ready,job.stageTexture))return;job.stageTexture=null;if(ready.length){for(const m of ready)m.visible=true;for(const m of roadsideFallbacks.get(q.key)||[])if(m.userData.roadsideStage===stage)m.visible=false;}}
  const stageAt=performance.now();
