@@ -1,3 +1,4 @@
+import {createOptimizationRequestQueue} from './optimization-request-queue.mjs';
 // Pure policy for DEV high-detail streaming. Coordinates are world metres.
 export const NEAR_CHUNK_POLICY=Object.freeze({size:30,loadRadius:1,retainRadius:2,maxStartsPerTick:1,tickMs:100});
 export function nearChunkPlan(x,z,loaded=[],direction=[0,0],policy=NEAR_CHUNK_POLICY){
@@ -69,11 +70,12 @@ export function buildingsForChunks(index,keys){
 
  // One asynchronous mesh allocation at a time; stale results are disposed.
 export function createNearBuildingStream(index,create,dispose){
- const active=new Map(),wanted=new Set();let busy=false,closed=false;
+ const active=new Map(),wanted=new Set(),queue=createOptimizationRequestQueue();let busy=false,closed=false;
+ function refresh(){queue.retainOnly(wanted);queue.enqueueAll([...wanted].filter(id=>!active.has(id)).map((id,i)=>({key:id,priority:-i})));}
  return {
- update(keys){if(closed)return;wanted.clear();for(const p of buildingsForChunks(index,keys))wanted.add(p.id);for(const [id,mesh] of active)if(!wanted.has(id)){active.delete(id);dispose(mesh)}},
- async tick(){if(closed||busy)return false;const id=[...wanted].find(id=>!active.has(id));if(id===undefined)return false;busy=true;try{const mesh=await create(index.placements.get(id));if(closed||!wanted.has(id))dispose(mesh);else active.set(id,mesh);return true}finally{busy=false}},
- close(){closed=true;wanted.clear();for(const mesh of active.values())dispose(mesh);active.clear()},
- stats(){return {active:active.size,wanted:wanted.size,busy,closed}}
+ update(keys){if(closed)return;wanted.clear();for(const p of buildingsForChunks(index,keys))wanted.add(p.id);for(const [id,mesh] of active)if(!wanted.has(id)){active.delete(id);dispose(mesh)}refresh()},
+ async tick(){if(closed||busy)return false;refresh();const q=queue.take(1,1)[0];if(!q)return false;busy=true;try{const mesh=await create(index.placements.get(q.key));const valid=queue.complete(q.key,q.token);if(closed||!valid||!wanted.has(q.key))dispose(mesh);else active.set(q.key,mesh);return true}finally{queue.complete(q.key,q.token);busy=false}},
+ close(){closed=true;wanted.clear();queue.retainOnly([]);for(const mesh of active.values())dispose(mesh);active.clear()},
+ stats(){return {active:active.size,wanted:wanted.size,busy,closed,...queue.stats()}}
  };
 }
