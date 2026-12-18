@@ -83,3 +83,28 @@ test('stream supports host supplied byte estimator',async()=>{
  stream.update(new Map([['a',{...placement('a'),bytes:8}]]));await settleStream();
  assert.equal(stream.stats().bytes,40);assert.equal(stream.stats().unknownSizes,0);stream.close();
 });
+
+test('budgeted stream defers work until tick and does not pump on async completion',async()=>{
+ let loads=0,instances=0;
+ const stream=createVisualStream({frameBudget:createOptimizationFrameBudget({maxStarts:1}),load:()=>{loads++;return {}},instantiate:()=>{instances++;return {}},remove:()=>{},dispose:()=>{}});
+ stream.update(new Map([['a',placement('a')],['b',placement('b')]]));
+ await settleStream();assert.equal(loads,0);
+ stream.tick({frameMs:16,cpuMs:20});await settleStream();assert.equal(loads,0);
+ stream.tick({frameMs:16,cpuMs:2});await settleStream();assert.equal(loads,1);assert.equal(instances,0);
+ stream.tick({frameMs:16,cpuMs:2});await settleStream();assert.equal(instances,1);assert.equal(loads,1);
+ stream.tick({frameMs:16,cpuMs:2});await settleStream();assert.equal(loads,2);assert.equal(instances,1);
+ stream.tick({frameMs:16,cpuMs:2});assert.equal(instances,2);stream.close();
+});
+test('budgeted stream retains old LOD while replacement instantiation is deferred',async()=>{
+ const removed=[];const stream=createVisualStream({frameBudget:createOptimizationFrameBudget({maxStarts:1}),load:d=>({url:d.url}),instantiate:t=>({url:t.url}),remove:n=>removed.push(n.url),dispose:()=>{}});
+ const cool={frameMs:16,cpuMs:2};
+ stream.update(new Map([['a',placement('far')]]));stream.tick(cool);await settleStream();stream.tick(cool);
+ stream.update(new Map([['a',placement('near')]]));stream.tick(cool);await settleStream();
+ stream.tick({frameMs:40,cpuMs:30});assert.deepEqual(removed,[]);assert.equal(stream.stats().active,1);
+ stream.tick(cool);assert.deepEqual(removed,['far']);assert.equal(stream.stats().active,1);stream.close();
+});
+test('budgeted stream honors supplied upload reservation estimate',async()=>{
+ let loads=0;const stream=createVisualStream({frameBudget:createOptimizationFrameBudget({maxUploadBytes:100}),estimateWork:(kind,d)=>({uploadBytes:d.bytes}),load:()=>{loads++;return {}},instantiate:()=>({}),remove:()=>{},dispose:()=>{}});
+ stream.update(new Map([['a',{...placement('a'),bytes:101}],['b',{...placement('b'),bytes:50}]]));
+ stream.tick({frameMs:16,cpuMs:2});await settleStream();assert.equal(loads,1);stream.close();
+});
