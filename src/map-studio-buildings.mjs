@@ -18,7 +18,7 @@ export function restoreBuildings(T,baked){
  const buckets=new Map();
  for(const p of baked.placements){const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
  const transform=new T.Matrix4().compose(new T.Vector3(...p.position),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),p.yaw),new T.Vector3().setScalar(p.scale));
- for(const leaf of def.leaves){const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push({...leaf,matrix:transform.clone().multiply(new T.Matrix4().fromArray(leaf.matrix)).toArray()})}}
+ for(const leaf of def.leaves){const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push({...leaf,path:p.id+'/'+leaf.path,matrix:transform.clone().multiply(new T.Matrix4().fromArray(leaf.matrix)).toArray()})}}
  if(buckets.size)group.add(createBuildingModel(T,master,{objectId:'map-buildings',groups:[...buckets.values()],stats:{drawCallsAfter:buckets.size}},true));
  return group;
 }
@@ -44,6 +44,18 @@ export function planBuildingFallbackBatches(fallbacks,chunkSize){
  groups.get(key).placements.push(p);
  }
  return groups;
+}
+// Map each placement to its instance slots, preserving original transforms.
+export function indexFallbackBatch(T,mesh){
+ const index=new Map();
+ const ids=[...mesh.userData.placementIds].sort((a,b)=>b.length-a.length);
+ mesh.traverse(node=>{if(!node.isInstancedMesh)return;
+ for(const [slot,path] of (node.userData.paths||[]).entries()){
+ const id=ids.find(id=>path.startsWith(id+'/'));if(!id)continue;
+ const matrix=new T.Matrix4();node.getMatrixAt(slot,matrix);
+ if(!index.has(id))index.set(id,[]);index.get(id).push({node,slot,matrix});
+ }});
+ return index;
 }
 export function buildFallbackBatch(T,baked,plan){
  const mesh=restoreDeferredBuildingBatch(T,baked,plan.placements,plan.tier);
