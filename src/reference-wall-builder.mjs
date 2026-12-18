@@ -66,3 +66,14 @@ export function splitReferenceWall({width,height,thickness,openings=[]}){
  if(chimney){const {x,z,bottom,width:w,depth:d,height:h}=chimney;if(![x,z,bottom,w,d,h].every(Number.isFinite)||Math.min(w,d,h)<=0||Math.abs(x)+w/2>width/2||Math.abs(z)+d/2>depth/2)throw Error('Invalid chimney');parts.push({id:'roof-chimney',objectId:'arch-part-stone-rough',position:[x,bottom,z],scale:[w,h,d],rotation:[0,0,0]});}
  return parts;
  }
+
+ // Explicit structural dimensions in metres; bottom-centred boxes, Y-up.
+ export function buildReferenceStructure({width,depth,foundationThickness,floorThickness,stoneId,woodId,columns=[],beams=[]}){
+ if(![width,depth,foundationThickness,floorThickness].every(v=>Number.isFinite(v)&&v>0)||!stoneId||!woodId)throw Error('Invalid structure');
+ const parts=[],add=(id,objectId,position,scale,rotation=[0,0,0])=>{if(!position.every(Number.isFinite)||!scale.every(v=>Number.isFinite(v)&&v>0)||!rotation.every(Number.isFinite))throw Error('Invalid structural part');parts.push({id,objectId,position,scale,rotation})};
+ add('foundation',stoneId,[0,-foundationThickness-floorThickness,0],[width,foundationThickness,depth]);
+ add('floor',woodId,[0,-floorThickness,0],[width,floorThickness,depth]);
+ for(const [i,c] of columns.entries())add('column-'+i,woodId,[c.x,c.y,c.z],[c.width,c.height,c.depth]);
+ for(const [i,b] of beams.entries())add('beam-'+i,woodId,[b.x,b.y,b.z],[b.length,b.height,b.width],[0,b.yaw,0]);
+ return parts;
+ }
