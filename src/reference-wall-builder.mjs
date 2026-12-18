@@ -8,3 +8,14 @@ export function splitReferenceWall({width,height,thickness,openings=[]}){
  for(let i=1;i<xs.length;i++){const l=xs[i-1],r=xs[i],x=(l+r)/2;const holes=rects.filter(q=>x>q.l&&x<q.r).sort((a,b)=>a.b-b.b);let y=0;const emit=t=>{if(t-y>1e-9)parts.push({position:[x,y,0],scale:[r-l,t-y,thickness],rotation:[0,0,0]})};for(const h of holes){emit(h.b);y=h.t}emit(height)}
  return parts;
 }
+
+ // Adapter for integrated reference design JSON; only measured front openings are emitted.
+ export function buildReferenceFront(design){
+ if(design.units!=='m'||design.axis!=='Y-up')throw Error('Unsupported reference coordinates');
+ const e=design.envelope;
+ const openings=design.openings.filter(o=>o.wall==='front').map(o=>{
+ if(o.anchor!=='bottom center')throw Error('Unsupported opening anchor');
+ return {x:o.position[0],y:o.position[1],width:o.size[0],height:o.size[1]};
+ });
+ return splitReferenceWall({width:e.width,height:e.wallHeight,thickness:e.wallThickness,openings}).map((p,i)=>({...p,id:'reference-front-'+i,objectId:'arch-part-plaster',position:[p.position[0],p.position[1],e.depth/2-e.wallThickness/2]}));
+ }
