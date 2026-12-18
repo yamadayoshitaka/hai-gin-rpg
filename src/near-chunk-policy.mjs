@@ -26,3 +26,19 @@ export function continentNearPlan(x,z,bounds,loaded=[],direction=[0,0],policy=NE
  const address=id=>{const [a,b]=id.split(',').map(Number);return continentChunkAddress((a+.5)*policy.size,(b+.5)*policy.size,bounds,policy)};
  return {...plan,centerAddress:address(plan.center),loadAddresses:plan.load.map(address)};
 }
+
+ // Index placement references once per package, without allocating render meshes.
+export function indexNearPlacements(groups,policy=NEAR_CHUNK_POLICY){
+ const chunks=new Map(),unindexed=[];
+ for(const [kind,items] of Object.entries(groups)){
+ if(!Array.isArray(items))throw Error('Invalid placement group: '+kind);
+ for(const item of items){
+ const p=item.position;
+ if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)){unindexed.push({kind,item});continue;}
+ const id=Math.floor(p[0]/policy.size)+','+Math.floor(p[2]/policy.size);
+ if(!chunks.has(id))chunks.set(id,{});
+ const group=chunks.get(id);(group[kind]??=[]).push(item);
+ }
+ }
+ return {chunks,unindexed};
+}
