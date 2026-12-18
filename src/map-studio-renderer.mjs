@@ -345,13 +345,13 @@ async function prepare(p,progress=()=>{},options={}){
 }
 let nearLoadTurn=0,lastRenderCost=0,lastNearStart=-Infinity;
 let previousFrameAt=null,frameIntervalEMA=16.67;
-let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null;
+let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null,nearPlanPosition=null;
 function updateNearPlan(p,x,z,now,yaw){
  if(previousFrameAt!==null){const elapsed=now-previousFrameAt;if(elapsed>0&&elapsed<250)frameIntervalEMA=frameIntervalEMA*.9+elapsed*.1;}previousFrameAt=now;
  if(!p)return;
- if(nearPlanPackage!==p){nearPlanPackage=p;nearPlanKeys=[];nearPlanLast=-Infinity;}
+ if(nearPlanPackage!==p){nearPlanPackage=p;nearPlanKeys=[];nearPlanLast=-Infinity;nearPlanPosition=null;}
  if(now-nearPlanLast<100)return;nearPlanLast=now;
- const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,[Math.sin(yaw),Math.cos(yaw)]);
+ const dx=nearPlanPosition?x-nearPlanPosition[0]:0,dz=nearPlanPosition?z-nearPlanPosition[1]:0;nearPlanPosition=[x,z];const direction=Math.hypot(dx,dz)>.001?[dx,dz]:[0,0];const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,direction);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
  nearBuildingStream?.update(nearPlanKeys);
  if(experimentalNearStream&&((lastRenderCost<12&&frameIntervalEMA<20)||now-lastNearStart>=1000)){
