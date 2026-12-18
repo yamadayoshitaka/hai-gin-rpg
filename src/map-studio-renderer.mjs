@@ -1,3 +1,4 @@
+import {planPreparedBuildingVisibility} from './optimization-building-prepared-visibility.mjs';
 import {createPreparedBuildingStream} from './optimization-building-prepared-stream.mjs';
 import {loadPreparedBuildingBuilder} from './optimization-building-prepared-loader.mjs';
 import {preloadArchitectureTextures} from './architecture-texture-loader.mjs';
@@ -593,6 +594,9 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  const offsets=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
  const keys=offsets.flatMap(([ox,oz])=>['middle','far'].map(tier=>[cx+ox,cz+oz,tier].join(',')));
  preparedBuildingStream.request(keys);
+ // Shadow evaluation only: do not hide authoritative fallback meshes yet.
+ const visibilityPlan=planPreparedBuildingVisibility(preparedBuildingStream.entries(),nearFallbacks,mesh=>mesh.userData.preparedGpuReady===true);
+ roadside.userData.preparedBuildingVisibilityStats={...preparedBuildingStream.stats(),candidateBatches:visibilityPlan.batches.length,coveredPlacements:visibilityPlan.covered.size};
  }
  let nearPhaseAt=performance.now();nearBuildingStream?.update(buildingRequestKeys);timings.nearRequestMs=performance.now()-nearPhaseAt;nearPhaseAt=performance.now();
  // Track the desired fallback tier without replacing a visible building prematurely.
