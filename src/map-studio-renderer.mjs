@@ -173,8 +173,16 @@ function createFlatTerrainFallbackBatch(entries){
  const geometry=new THREE.PlaneGeometry(1,1);geometry.rotateX(-Math.PI/2);
  const mesh=new THREE.InstancedMesh(geometry,new THREE.MeshStandardMaterial({color:0x647c48,roughness:1}),entries.length);
  const slots=new Map(),o=new THREE.Object3D();
- entries.forEach((entry,i)=>{o.position.set(...entry.position);o.scale.set(entry.size[0],1,entry.size[1]);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);slots.set(entry.key,{slot:i,matrix:o.matrix.clone()});});
+ entries.forEach((entry,i)=>{o.position.set(...entry.position);o.scale.set(entry.size[0],1,entry.size[1]);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);slots.set(entry.key,{slot:i,matrix:o.matrix.clone(),visible:true});});
  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData.terrainFallbackSlots=slots;return mesh;
+}
+function setFlatTerrainFallbackVisible(mesh,key,visible){
+ const slots=mesh.userData.terrainFallbackSlots,entry=slots?.get(key);if(!entry)return false;
+ if(entry.visible===visible)return true;
+ mesh.setMatrixAt(entry.slot,visible?entry.matrix:new THREE.Matrix4().makeScale(0,0,0));
+ entry.visible=visible;mesh.instanceMatrix.needsUpdate=true;
+ mesh.visible=[...slots.values()].some(slot=>slot.visible);
+ return true;
 }
 let fallbackPackage=null;function updateTerrainFallback(p,forceKey=null){if(fallbackPackage!==p){clearTerrainFallback();fallbackPackage=p}const loaded=new Set(terrain.children.map(m=>m.userData.chunkKey)),existing=new Set(terrainFallback.children.map(m=>m.userData.chunkKey));for(const c of p.chunks){if((loaded.has(c.x+','+c.y)&&forceKey!==c.x+','+c.y)||existing.has(c.x+','+c.y))continue;const flat=!c.heights||c.heights.every(h=>h===c.heights[0]);const g=new THREE.PlaneGeometry(c.w*p.tileSize,c.h*p.tileSize,flat?1:c.w,flat?1:c.h);g.rotateX(-Math.PI/2);const pos=g.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,(flat?(c.heights?.[0]??0):(c.heights?.[i]??0))-.025);if(!flat)g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x647c48,roughness:1}));m.position.set((c.x+c.w/2)*p.tileSize,0,(c.y+c.h/2)*p.tileSize);m.userData.chunkKey=c.x+','+c.y;terrainFallback.add(m)}}const buildings=new THREE.Group();scene.add(buildings);const roadside=new THREE.Group();scene.add(roadside);const actor=new THREE.Group();scene.add(actor);let baked=null,signature='',actorKey='',lastW=0,lastH=0,hero=null,heroAction=null,heroMixer=null,heroClips=[];const matrix=new THREE.Matrix4();const surfaces=new Map();
 const envClock={value:0},envSnow={value:0},envWind={value:.3};
