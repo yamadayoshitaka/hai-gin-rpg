@@ -66,6 +66,20 @@ export function setFallbackPlacementVisible(T,index,id,visible){
  for(const node of changed)node.instanceMatrix.needsUpdate=true;
  return true;
 }
+const nearDefinitionBuckets=new WeakMap();
+export function prepareNearDefinitionBuckets(baked,objectId){
+ let cache=nearDefinitionBuckets.get(baked);
+ if(!cache){cache=new Map();nearDefinitionBuckets.set(baked,cache);}
+ if(cache.has(objectId))return cache.get(objectId);
+ const def=baked.definitions[objectId];if(!def)throw Error('Missing building definition');
+ const buckets=new Map();
+ for(const leaf of def.leaves){
+ const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+ if(!buckets.has(key))buckets.set(key,{...def,leaves:[]});
+ buckets.get(key).leaves.push(leaf);
+ }
+ cache.set(objectId,buckets);return buckets;
+}
 export async function buildNearBuildingBatchIncremental(T,baked,plan,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
  const group=new T.Group(),buckets=new Map();
  try{
@@ -73,13 +87,10 @@ export async function buildNearBuildingBatchIncremental(T,baked,plan,{yieldTurn=
  for(const p of plan.placements){
  if(seen.has(p.objectId))continue;
  seen.add(p.objectId);
- const def=baked.definitions[p.objectId];if(!def)throw Error('Missing building definition');
  await yieldTurn();if(!isCurrent())throw Error('Stale near building batch');
- for(const leaf of def.leaves){
- const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+ for(const [key,def] of prepareNearDefinitionBuckets(baked,p.objectId)){
  if(!buckets.has(key))buckets.set(key,Object.create(null));
- const defs=buckets.get(key);if(!Object.hasOwn(defs,p.objectId))defs[p.objectId]={...def,leaves:[]};
- defs[p.objectId].leaves.push(leaf);
+ buckets.get(key)[p.objectId]=def;
  }
  }
  for(const defs of buckets.values()){
