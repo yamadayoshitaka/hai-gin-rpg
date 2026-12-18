@@ -71,6 +71,7 @@ export function compileBuilding(master,id){
 function architectureTexture(T,d){
  const N=256,base=new T.Color(d.color),h=new Float32Array(N*N),albedo=new Uint8Array(N*N*4),normal=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4);
  const fract=x=>x-Math.floor(x),hash=(x,y)=>fract(Math.sin(x*127.1+y*311.7)*43758.5453),wave=(x,y)=>Math.sin(x*Math.PI*2)*Math.cos(y*Math.PI*2);
+ const noise=(u,v,f)=>{const x=u*f,y=v*f,a=Math.floor(x),b=Math.floor(y),wrap=n=>((n%f)+f)%f,sm=t=>t*t*(3-2*t),p=sm(fract(x)),q=sm(fract(y)),at=(i,j)=>hash(wrap(i),wrap(j));return (at(a,b)*(1-p)+at(a+1,b)*p)*(1-q)+(at(a,b+1)*(1-p)+at(a+1,b+1)*p)*q;};
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N,v=j/N,k=j*N+i,n=hash(i,j),s=d.surface;let relief=.5,shade=1;
  if(s==='stone'||s==='roof'){const rows=s==='stone'?4:8,cols=s==='stone'?4:6,row=Math.floor(v*rows),x=fract(u*cols+(row%2)*.5),y=fract(v*rows),edge=Math.min(x,1-x,y,1-y),joint=Math.min(1,edge*24);relief=.15+.65*joint+.12*n;shade=(.56+.44*joint)*(.85+.25*hash(Math.floor(u*cols+(row%2)*.5)%cols,row));}
  else if(s==='wood'){const grain=Math.sin(2*Math.PI*(u*24+.18*wave(u*3,v*2)));relief=.5+.15*grain+.09*n;shade=.9+.15*grain;}
@@ -82,14 +83,14 @@ function architectureTexture(T,d){
  else if(s==='metal'){relief=.5+.025*n+.03*wave(u*32,v*2);shade=.88+.12*n;}
  else {relief=.45+.1*wave(u*5,v*7)+.15*n;shade=.9+.17*n;}
  // Multi-scale weathering, damp stains, moss and surface abrasion.
- const broad=.5+.5*wave(u*3,v*2),fine=.5+.5*wave(u*13,v*11),stain=Math.max(0,broad*.7+fine*.3-.58)*2;
+ const broad=noise(u,v,4),fine=.6*noise(u,v,16)+.4*noise(u,v,64),stain=Math.max(0,broad*.7+fine*.3-.58)*2;
  const moss=s==='stone'?Math.max(0,broad*.6+fine*.4-.69)*1.7:0;
  const scratch=s==='metal'?Math.pow(Math.max(0,Math.sin(2*Math.PI*(u*47+v*3))),18)*.13:0;
  const cracks=s==='plaster'?Math.pow(Math.max(0,Math.cos(2*Math.PI*(u*5+v*3+.18*wave(u*3,v*4)))),42)*.13:0;
  if(d.pattern==='carpet'){const edge=Math.min(u,1-u,v,1-v),border=edge<.12&&edge>.035,ornament=Math.abs(Math.sin(u*6*Math.PI)*Math.sin(v*10*Math.PI));shade*=border?.62:.83+.25*ornament;relief+=.08*ornament;}
  if(d.pattern==='planks'){const seam=Math.min(fract(u*7),1-fract(u*7));shade*=.6+.4*Math.min(1,seam*35);relief-=.18*Math.max(0,1-seam*35);}
  if(d.pattern==='glaze'){shade*=.95+.05*wave(u*3,v*4);relief+=.015*wave(u*7,v*5);}
- shade*=.92+.13*wave(u*2,v*3)-stain*.22-scratch-cracks;relief+=fine*.06-cracks*.6-scratch*.4;h[k]=relief;const rgb=base.clone().convertLinearToSRGB();if(moss>0)rgb.lerp(new T.Color(0x53613a).convertLinearToSRGB(),Math.min(.6,moss));albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.12*(n-.5))));rough.set([255,q,255,255],k*4);}
+ const porous=['stone','roof','plaster'].includes(s),detail=noise(u,v,32)-.5;shade*=.94+.14*(broad-.5)-stain*(s==='glass'?.04:.22)-scratch-cracks;shade+=detail*(porous?.16:s==='wood'?.09:.035);relief+=detail*(porous?.16:.035);relief+=fine*.06-cracks*.6-scratch*.4;h[k]=relief;const rgb=base.clone().convertLinearToSRGB();if(moss>0)rgb.lerp(new T.Color(0x53613a).convertLinearToSRGB(),Math.min(.6,moss));albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.10*(n-.5)+(fine-.5)*(porous?.24:.08)+stain*(s==='glass'?.02:.08))));rough.set([255,q,255,255],k*4);}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
  // glTF packed metallic-roughness: G = roughness, B = 1 (scalar metalness preserved).
