@@ -379,7 +379,7 @@ function resetNearBuildingStream(p){
  if(!experimentalNearStream||!p.buildings)return;
  const index=roadside.userData.nearBuildingIndex;
  const fallbacks=new Map();
- for(const placement of p.buildings.placements){const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'middle');nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
+ for(const placement of p.buildings.placements){const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'middle');mesh.userData.lodPlacement=placement;mesh.userData.fallbackLOD='middle';mesh.userData.fallbackState=createOptimizationLODState(ERYNDOR_WORLD_LOD.objects,'middle');nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
  nearBuildingStream=createNearBuildingStream(index,async placement=>{
  for(const [existing,t] of buildingTransitions){if(t.out&&existing.userData.nearPlacementId===placement.id){buildingTransitions.delete(existing);lodAdmission.finish(existing);existing.userData.resumeNearFade=t;return existing;}}
  const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'near');
@@ -414,6 +414,8 @@ function updateNearPlan(p,x,z,now,yaw){
  for(const key of nearRetainedRequestKeys){const [kx,kz]=key.split(',').map(Number);if(Math.max(Math.abs(kx-centerX),Math.abs(kz-centerZ))<=ERYNDOR_LEGACY_OPTIMIZATION.building.retainRadiusChunks&&!buildingRequestKeys.includes(key))buildingRequestKeys.push(key);}
  nearRetainedRequestKeys=buildingRequestKeys;
  nearBuildingStream?.update(buildingRequestKeys);
+ // Track the desired fallback tier without replacing a visible building prematurely.
+ for(const mesh of nearFallbacks.values()){const placement=mesh.userData.lodPlacement;if(!placement)continue;const [bx,,bz]=placement.position;mesh.userData.desiredFallbackLOD=mesh.userData.fallbackState.update(Math.hypot(bx-x*p.tileSize,bz-z*p.tileSize)).desired;}
  const nearBudget=currentFrameBudget;
  if(experimentalNearStream){
  prioritizeRoadside(x*p.tileSize,z*p.tileSize,direction);
