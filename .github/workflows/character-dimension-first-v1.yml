@@ -1,0 +1,65 @@
+name: Character dimension-first DEV
+on:
+  workflow_dispatch:
+    inputs:
+      input_path:
+        description: Repository-relative character JSON
+        required: true
+        type: string
+      stop_after:
+        description: Last stage to execute
+        type: choice
+        options: [mannequin, rig, skin, parts, materials]
+        default: mannequin
+permissions:
+  contents: read
+concurrency:
+  group: character-dimension-first-dev
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      INPUT_PATH: ${{ inputs.input_path }}
+      STOP_AFTER: ${{ inputs.stop_after }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CPU tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-opencv
+      - name: Validate input path
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          p=(root/os.environ["INPUT_PATH"]).resolve()
+          if not p.is_relative_to(root) or not p.is_file() or p.suffix!=".json":
+              raise SystemExit("Invalid input path")
+          PY
+          mkdir -p character-output
+      - name: Execute selected stages
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools=tools/character-dimension-first-v1
+          blender -b --python-exit-code 1 -P "$tools/build_mannequin.py" -- "$INPUT_PATH" character-output/01-mannequin.blend
+          [[ "$STOP_AFTER" != mannequin ]] || exit 0
+          blender -b character-output/01-mannequin.blend --python-exit-code 1 -P "$tools/build_rig.py" -- "$INPUT_PATH" character-output/02-rig.blend
+          [[ "$STOP_AFTER" != rig ]] || exit 0
+          blender -b character-output/02-rig.blend --python-exit-code 1 -P "$tools/bind_skin.py" -- "$INPUT_PATH" character-output/03-skin.blend
+          [[ "$STOP_AFTER" != skin ]] || exit 0
+          blender -b character-output/03-skin.blend --python-exit-code 1 -P "$tools/fit_parts.py" -- "$INPUT_PATH" character-output/04-parts.blend
+          [[ "$STOP_AFTER" != parts ]] || exit 0
+          blender -b character-output/04-parts.blend --python-exit-code 1 -P "$tools/apply_materials.py" -- "$INPUT_PATH" character-output/05-materials.blend
+      - name: Preserve completed checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: character-dev-${{ github.run_id }}
+          path: character-output/
+          if-no-files-found: warn
+          retention-days: 3
