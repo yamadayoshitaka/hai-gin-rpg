@@ -83,6 +83,9 @@ jobs:
             object-catalog.html
             building-studio.html
             data/map-studio/
+            data/bgm-context-master.json
+            data/rpg-effect-profiles.json
+            data/procedural-ambience-profiles.json
             silver-reign-field.html
             capital-expansion-preview.html
             src/
@@ -222,6 +225,10 @@ jobs:
           for module in ['map-studio-buildings.mjs','map-studio-renderer.mjs','map-studio-profiles.mjs','map-studio-material-pixels.mjs','map-studio-eryndor.mjs','map-studio-object-models.mjs','building-compiler.mjs','reference-wall-builder.mjs']:
               copy_changed('dev-src/src/'+module,studio/'src'/module)
               subprocess.run(['node','--check',str(studio/'src'/module)],check=True)
+          for p in pathlib.Path('dev-src/src').rglob('*'):
+              if p.is_file(): copy_changed(p,studio/'src'/p.relative_to('dev-src/src'))
+          for n in ['bgm-context-master.json','rpg-effect-profiles.json','procedural-ambience-profiles.json']:
+              copy_changed('dev-src/data/'+n,studio/'data'/n)
           data=pathlib.Path('dev-src/data/map-studio')
           target=studio/'data/map-studio'
           for p in data.rglob('*'):
@@ -243,6 +250,18 @@ jobs:
           (site/'world-environments.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 環境選択</title><style>body{background:#151a20;color:#eee;font:18px system-ui;margin:48px auto;max-width:640px;padding:16px}a{color:#c1d8e9}li{padding:18px}</style><h1>SILVER REIGN</h1><p>開発・検証・本番</p><ul>'+links+'</ul></html>')
           PY
           if [ "$PROMOTE_MAIN" != true ]; then sha256sum -c /tmp/prod.sha; else grep -v 'site/silver-reign-field.html$' /tmp/prod.sha | sha256sum -c -; fi
+      - name: Stage verified DEV audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target=site/map-studio-dev/generated/audio-unified
+          mkdir -p "$target"
+          gh run download 50215218528 -R "$GITHUB_REPOSITORY" -n dev-product-audio-candidate -D /tmp/verified-dev-audio
+          test -s /tmp/verified-dev-audio/audio-assets.json
+          test -s /tmp/verified-dev-audio/audio-preview.json
+          cp -a /tmp/verified-dev-audio/. "$target/"
+          python3 -c 'import json,pathlib; p=pathlib.Path("site/map-studio-dev"); a=json.loads((p/"generated/audio-unified/audio-preview.json").read_text()); assert len(a)==200; assert all((p/v["url"]).is_file() for v in a.values())'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
