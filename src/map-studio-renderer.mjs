@@ -394,20 +394,25 @@ async function prepare(p,progress=()=>{},options={}){
 }
 let nearLoadTurn=0,lastRenderCost=0;
 let previousFrameAt=null,frameIntervalEMA=16.67;
+let nearRetainedRequestKeys=[];
 let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null,nearPlanPosition=null;
 function updateNearPlan(p,x,z,now,yaw){
  if(!p)return;
- if(nearPlanPackage!==p){nearPlanPackage=p;nearPlanKeys=[];nearPlanLast=-Infinity;nearPlanPosition=null;}
+ if(nearPlanPackage!==p){nearPlanPackage=p;nearRetainedRequestKeys=[];nearPlanKeys=[];nearPlanLast=-Infinity;nearPlanPosition=null;}
  if(now-nearPlanLast<100)return;nearPlanLast=now;
  const dx=nearPlanPosition?x-nearPlanPosition[0]:0,dz=nearPlanPosition?z-nearPlanPosition[1]:0;nearPlanPosition=[x,z];const direction=Math.hypot(dx,dz)>.001?[dx,dz]:[0,0];const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,direction);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
  // Register all near requests immediately; vegetation generates at most one chunk per budgeted turn.
  const buildingRequestKeys=[...new Set([...nearPlanKeys,...plan.requests])];
+ // Retain already requested chunks inside the hysteresis ring, including pending builds.
+ const [centerX,centerZ]=plan.center.split(',').map(Number);
+ for(const key of nearRetainedRequestKeys){const [kx,kz]=key.split(',').map(Number);if(Math.max(Math.abs(kx-centerX),Math.abs(kz-centerZ))<=ERYNDOR_LEGACY_OPTIMIZATION.building.retainRadiusChunks&&!buildingRequestKeys.includes(key))buildingRequestKeys.push(key);}
+ nearRetainedRequestKeys=buildingRequestKeys;
  nearBuildingStream?.update(buildingRequestKeys);
  const nearBudget=currentFrameBudget;
  if(experimentalNearStream){
  prioritizeRoadside(x*p.tileSize,z*p.tileSize,direction);
- if(nearLoadTurn%2===0){if(nearBudget.reserve({estimatedMs:1})){updateChunkVegetation(buildingRequestKeys,[...new Set([...plan.requests,...nearPlanKeys])]);nearLoadTurn++;}}
+ if(nearLoadTurn%2===0){if(nearBudget.reserve({estimatedMs:1})){updateChunkVegetation(buildingRequestKeys,buildingRequestKeys);nearLoadTurn++;}}
  else if(nearBudget.stats().remainingStarts>0&&nearBudget.stats().remainingMs>=1){
   nearLoadTurn++;nearBuildingStream?.tick(1,nearBudget).catch(e=>console.warn('Near building stream failed',e));
  }
