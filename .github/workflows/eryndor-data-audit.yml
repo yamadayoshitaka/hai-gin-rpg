@@ -108,3 +108,5 @@ jobs:
 # Audit checkpoint for existing DEV publication with verified audio assets.
 
 # Audit integrated radar, guardrail, audio and region LOD fixes (2026-12-18).
+
+# Verify audit-to-DEV-publication automatic workflow chain.
