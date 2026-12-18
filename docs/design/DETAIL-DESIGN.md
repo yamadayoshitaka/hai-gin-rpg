@@ -147,3 +147,21 @@ DEVの 0082dfe, 2b05715, 2446a6f により旧 src/story-chapters.js（20章）�
 - 編集用頭部は安定頂点ID、四角面主体、目・口のエッジループ、領域ウェイト、接合ランドマークを持つ。顔長・幅・奥行き、局所部品寸法・配置は周辺頂点を連動変形。モーフターゲットと骨格変形を分離し、表情・瞬き・口形を共通化する。
 - 髪は頭皮追従アンカーとスプライン制御点・断面で変形する。出力時に三角形化しGLB/LODを生成する。基準形状を保持し非破壊編集と再生成を可能にする。
 - 初号検査は原画多方向比較、接合隙間・貫通・法線・変形時の面反転、表情とLODを対象とし、別パラメータのAssyも生成して専用コードなしの再利用性を確認する。現時点は設計であり実装未検証。
+
+
+## 建物チャンク最適化詳細（2026-12-19 DEV試験実装）
+| モジュール | 責務 |
+|---|---|
+| optimization-building-prepared-format.mjs | version=1、middle/far、チャンク座標と配置IDの検証・整列 |
+| optimization-building-prepared-plan.mjs | 配置からチャンク計画生成 |
+| tools/prepare-building-chunks.mjs | 入力SHA256とJSON計画の原子的保存 |
+| optimization-building-prepared-mesh.mjs | 既存buildFallbackBatchによる実行時構築 |
+| optimization-building-prepared-loader.mjs | バージョン・リビジョン照合、失敗理由 |
+| optimization-building-prepared-stream.mjs | 要求・保持・非同期準備・解放、上限8、同時1 |
+| optimization-building-prepared-visibility.mjs | GPU準備済みかつ同一LODの配置選定、重複排除 |
+| map-studio-renderer.mjs | 先読み、テクスチャ転送、シェーダー準備、試験描画切替、計測 |
+
+設定: buildingPreparedManifest、buildingSourceRevision、enablePreparedBuildingPrefetch、enablePreparedBuildingSwap、freezeLegacyBuildingFallback。試験フラグは既定無効。旧方式の凍結は独立設定であり、実機検証前に有効化しない。
+計測: buildCount/buildMs/buildPeakMs、prepareMs/preparePeakMs（待機込み）、resident/pending/lastError、candidateBatches/coveredPlacements、drawCalls/triangles/textures/geometries。GPUメモリのバイト数ではない。
+検査: prepared-building-check.yml の構文・計画・表示判定検査、run 50327732003 成功。実描画・実機FPS・負荷削減率は未検証。
+未完了: オフライン統合メッシュの永続化、パッケージ生成接続、実機A/B、フレーム予算内の準備、切替・解放の実画面検証、旧コード廃止。これらを公開有効化の条件とする。
