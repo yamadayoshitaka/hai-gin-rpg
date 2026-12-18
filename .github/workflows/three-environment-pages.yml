@@ -282,7 +282,7 @@ jobs:
           mkdir -p "$target"
           if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[].name' | grep -Fxq prepared-building-regions; then
             gh run download "$id" -R "$GITHUB_REPOSITORY" -n prepared-building-regions -D "$target"
-            python3 -c 'import json,pathlib; p=pathlib.Path("site/map-studio-dev/generated/prepared-building-regions"); files=sorted(p.glob("*.json")); assert files; assert all(json.loads(f.read_text())["instanceGroupsVersion"]==1 for f in files); (p/"index.json").write_text(json.dumps({"files":[f.name for f in files]}))'
+            python3 -c 'import json,pathlib; p=pathlib.Path("site/map-studio-dev/generated/prepared-building-regions"); files=sorted(p.glob("*.json")); assert files; assert all(json.loads(f.read_text())["instanceGroupsVersion"]==1 for f in files); (p/"index.json").write_text(json.dumps({"files":[f.name for f in files],"revisions":{json.loads(f.read_text())["sourceRevision"]:f.name for f in files}}))'
           else
             echo "No prepared building artifact for this checkpoint"
           fi
