@@ -409,8 +409,7 @@ function updateNearPlan(p,x,z,now,yaw){
  prioritizeRoadside(x*p.tileSize,z*p.tileSize,direction);
  if(nearLoadTurn%2===0){if(nearBudget.reserve({estimatedMs:1})){updateChunkVegetation(buildingRequestKeys,[...new Set([...plan.requests,...nearPlanKeys])]);nearLoadTurn++;}}
  else if(nearBudget.stats().remainingStarts>0&&nearBudget.stats().remainingMs>=1){
-  nearLoadTurn++;const parallel=frameIntervalEMA<20&&lastRenderCost<12?2:1;
-  for(let i=0;i<parallel;i++)nearBuildingStream?.tick(parallel,nearBudget).catch(e=>console.warn('Near building stream failed',e));
+  nearLoadTurn++;nearBuildingStream?.tick(1,nearBudget).catch(e=>console.warn('Near building stream failed',e));
  }
  }
  const index=roadside.userData.nearBuildingIndex;
