@@ -41,9 +41,9 @@ export function restoreDeferredBuilding(T,baked,placement,detail='near'){
 // Preserve shape/material instancing while yielding between complete buckets.
 export async function restoreDeferredBuildingIncremental(T,baked,placement,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0))}={}){
  const def=baked.definitions[placement.objectId];if(!def)throw Error('Missing building definition');
- const group=new T.Group(),buckets=new Map();
+ const group=new T.Group(),buckets=new Map(),startedAt=performance.now();let maxBucketMs=0,totalBuildMs=0;
  for(const leaf of def.leaves){const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(leaf);}
- try{for(const leaves of buckets.values()){await yieldTurn();const part=restoreBuildings(T,{...baked,placements:[placement],definitions:{[placement.objectId]:{...def,leaves}}});for(const child of [...part.children])group.add(child);}return group;}catch(error){disposeMapBuildings(group);throw error;}
+ try{for(const leaves of buckets.values()){await yieldTurn();const at=performance.now();const part=restoreBuildings(T,{...baked,placements:[placement],definitions:{[placement.objectId]:{...def,leaves}}});for(const child of [...part.children])group.add(child);const elapsed=performance.now()-at;maxBucketMs=Math.max(maxBucketMs,elapsed);totalBuildMs+=elapsed;}group.userData.incrementalBuildTiming={bucketCount:buckets.size,maxBucketMs,totalBuildMs,wallMs:performance.now()-startedAt};return group;}catch(error){disposeMapBuildings(group);throw error;}
 }
 export async function restoreBuildingChunks(T,baked,chunkSize=80,renderer=null,options={}){
  const root=new T.Group();if(!baked)return root;const chunks=new Map(),textures=new Map();
