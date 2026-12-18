@@ -66,6 +66,12 @@ export function setFallbackPlacementVisible(T,index,id,visible){
  for(const node of changed)node.instanceMatrix.needsUpdate=true;
  return true;
 }
+export function planNearBuildingBatches(placements,chunkSize){
+ if(!Number.isFinite(chunkSize)||chunkSize<=0)throw Error('Invalid building chunk size');
+ const groups=new Map();
+ for(const p of placements){const key=[Math.floor(p.position[0]/chunkSize),Math.floor(p.position[2]/chunkSize),'near'].join(',');if(!groups.has(key))groups.set(key,{tier:'near',placements:[]});groups.get(key).placements.push(p);}
+ return groups;
+}
 export function buildFallbackBatch(T,baked,plan){
  const mesh=restoreDeferredBuildingBatch(T,baked,plan.placements,plan.tier);
  mesh.userData.fallbackBatch=true;
