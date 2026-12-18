@@ -291,7 +291,7 @@ jobs:
           for attempt in $(seq 1 15); do
             ok=true
             for p in map-studio-dev/building-studio.html map-studio-dev/src/building-compiler.mjs map-studio-dev/src/reference-wall-builder.mjs map-studio-dev/src/map-studio-object-models.mjs map-studio-dev/index.html map-studio-dev/eryndor-map.html map-studio-dev/src/map-studio-material-pixels.mjs map-studio-dev/src/map-studio-profiles.mjs map-studio-dev/src/map-studio-eryndor.mjs map-studio-dev/data/map-studio/chapter-01-eryndor-map2d.json map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
-              if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file || ! cmp -s "/tmp/public-file" "site/$p"; then ok=false; break; fi
+              if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file; then echo "HTTP failure: $p"; ok=false; elif ! cmp -s "/tmp/public-file" "site/$p"; then echo "Content mismatch: $p"; sha256sum /tmp/public-file "site/$p"; ok=false; fi
             done
             if $ok; then
               printf '%s\n' "DEV: $root/silver-reign-field-dev.html?mode=world" "STAGE: $root/silver-reign-field-stage.html?mode=world" "MAIN: $root/silver-reign-field.html" >> "$GITHUB_STEP_SUMMARY"
