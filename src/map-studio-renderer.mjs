@@ -586,6 +586,14 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  const [centerX,centerZ]=plan.center.split(',').map(Number);
  for(const key of nearRetainedRequestKeys){const [kx,kz]=key.split(',').map(Number);if(Math.max(Math.abs(kx-centerX),Math.abs(kz-centerZ))<=ERYNDOR_LEGACY_OPTIMIZATION.building.retainRadiusChunks&&!buildingRequestKeys.includes(key))buildingRequestKeys.push(key);}
  nearRetainedRequestKeys=buildingRequestKeys;
+ // Experimental prefetch only: keep existing visible fallback meshes until swap validation.
+ if(preparedBuildingStream&&p.enablePreparedBuildingPrefetch===true){
+ const size=p.buildingPreparedManifest.chunkSize;
+ const cx=Math.floor((x+direction[0])*p.tileSize/size),cz=Math.floor((z+direction[1])*p.tileSize/size);
+ const offsets=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+ const keys=offsets.flatMap(([ox,oz])=>['middle','far'].map(tier=>[cx+ox,cz+oz,tier].join(',')));
+ preparedBuildingStream.request(keys);
+ }
  let nearPhaseAt=performance.now();nearBuildingStream?.update(buildingRequestKeys);timings.nearRequestMs=performance.now()-nearPhaseAt;nearPhaseAt=performance.now();
  // Track the desired fallback tier without replacing a visible building prematurely.
  for(const mesh of nearFallbacks.values()){const placement=mesh.userData.lodPlacement;if(!placement)continue;const [bx,,bz]=placement.position;mesh.userData.desiredFallbackLOD=mesh.userData.fallbackState.update(Math.hypot(bx-x*p.tileSize,bz-z*p.tileSize)).desired;}
