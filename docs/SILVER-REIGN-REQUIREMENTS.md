@@ -106,3 +106,11 @@
 
 ## 共通3D生成スタジオ（DEV追補）
 人物・モンスター・建造物・小物・自然物・装備の4方向原画から共通パーツを再利用する設計は[共通3D生成スタジオ設計書](../tools/universal-model-studio-v1/DESIGN.md)を参照。現時点は基盤実装段階であり、高精度認識・統合検証・製品メニュー接続は未完了。既存仕様を置換しない。
+
+## 10. 開発引継ぎ・DEV公開運用（2026-12-18）
+- 新規チャット開始時は本書および既存基本・詳細設計書、対象ブランチの実装を先に参照する。過去チャット検索を通常手順にしない。ユーザー承認なしに思考モードを変更しない。
+- DEV改修→対象コミットの監査成功→既存公開バッチ→DEV実機確認→承認後STAGE→承認後MAIN。公開と昇格を区別する。
+- 公開基盤は main の `.github/workflows/three-environment-pages.yml`。DEV監査は `eryndor-data-audit.yml`。既存公開バッチの workflow_dispatch を利用し、直接起動できない場合は同YAML末尾に公開要求コメントのみ追記して main にコミットする（既存pushトリガー）。DEVの最新SHAを取得し、publish_main=falseでSTAGE/PRODを維持する。公開要求の重複投入を避ける。
+- DEV正式メニュー: https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/ （元ファイル map-development-menu.html は公開時 index.html に変換）。建造物: 同ディレクトリの building-studio.html。
+- 公開状況: https://github.com/yamadayoshitaka/hai-gin-rpg/actions/workflows/three-environment-pages.yml 。コミット成功と公開成功は別。実行結果と公開マニフェストのSHAを確認する。
+- 建造物の密度・体積・質量・物理属性・LOD・遮蔽・破壊試験はDEV実装済みの範囲と実機未検証を区別する。物理テストは簡易試験であり本番物理の完成を意味しない。
