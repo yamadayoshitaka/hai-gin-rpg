@@ -108,3 +108,18 @@ test('budgeted stream honors supplied upload reservation estimate',async()=>{
  stream.update(new Map([['a',{...placement('a'),bytes:101}],['b',{...placement('b'),bytes:50}]]));
  stream.tick({frameMs:16,cpuMs:2});await settleStream();assert.equal(loads,1);stream.close();
 });
+
+import {createOptimizationRequestQueue as createAgingQueue} from '../src/optimization-request-queue.mjs';
+test('waiting priority survives refresh and remains bounded',()=>{
+ let now=0;const q=createAgingQueue({now:()=>now,agingPerSecond:2,maxAgeBoost:10});
+ q.enqueueAll([{key:'old',priority:0}]);now=4000;
+ q.enqueueAll([{key:'old',priority:0},{key:'new',priority:7}]);
+ const first=q.take(1,1)[0];assert.equal(first.key,'old');q.complete(first.key,first.token);
+ q.enqueueAll([{key:'waiting',priority:0}]);now=20000;q.enqueueAll([{key:'urgent',priority:11}]);
+ const next=q.take(1,1)[0];assert.equal(next.key,'new');q.complete(next.key,next.token);
+ assert.equal(q.take(1,1)[0].key,'urgent');
+});
+test('request aging defaults off and cannot bypass dispatch limits',()=>{
+ let now=0;const q=createAgingQueue({now:()=>now});q.enqueueAll([{key:'old',priority:0}]);now=100000;q.enqueueAll([{key:'new',priority:1}]);
+ assert.deepEqual(q.take(0,2),[]);assert.equal(q.take(1,1)[0].key,'new');assert.deepEqual(q.take(1,1),[]);
+});
