@@ -69,19 +69,20 @@ export function setFallbackPlacementVisible(T,index,id,visible){
 export async function buildNearBuildingBatchIncremental(T,baked,plan,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
  const group=new T.Group(),buckets=new Map();
  try{
+ const seen=new Set();
  for(const p of plan.placements){
+ if(seen.has(p.objectId))continue;
+ seen.add(p.objectId);
  const def=baked.definitions[p.objectId];if(!def)throw Error('Missing building definition');
+ await yieldTurn();if(!isCurrent())throw Error('Stale near building batch');
  for(const leaf of def.leaves){
  const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
  if(!buckets.has(key))buckets.set(key,Object.create(null));
  const defs=buckets.get(key);if(!Object.hasOwn(defs,p.objectId))defs[p.objectId]={...def,leaves:[]};
+ defs[p.objectId].leaves.push(leaf);
  }
  }
- for(const [key,defs] of buckets){
- for(const [id,def] of Object.entries(defs)){
- const source=baked.definitions[id];
- def.leaves=source.leaves.filter(leaf=>createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material})===key);
- }
+ for(const defs of buckets.values()){
  await yieldTurn();if(!isCurrent())throw Error('Stale near building batch');
  const part=restoreBuildings(T,{...baked,definitions:defs,placements:plan.placements.filter(p=>Object.hasOwn(defs,p.objectId))});
  for(const child of [...part.children])group.add(child);
