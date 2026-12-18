@@ -43,6 +43,7 @@ jobs:
           node qa/map-environment-audit.mjs --near-stream
           node qa/building-browser-audit.mjs
           node qa/eryndor-performance-audit.mjs
+          ERYNDOR_DRAW_DIAGNOSTICS=0 node qa/eryndor-performance-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,4 +51,5 @@ jobs:
           path: |
             test-results/map-environment/
             test-results/eryndor-performance/
+            test-results/eryndor-performance-runtime/
             data/map-studio/architecture-textures/
