@@ -91,6 +91,21 @@ jobs:
                       assert r.read(4)==b'OggS',key
               print(name,len(assets),'HTTP audio references passed')
           PY
+      - name: Prepare complete DEV site candidate
+        run: |
+          python3 -m pip install Pillow
+          mv pages-dist/generated/audio-unified /tmp/verified-product-audio
+          python3 scripts/prepare-pages-site.py --out pages-dist
+          mkdir -p pages-dist/generated/audio-unified
+          cp -a /tmp/verified-product-audio/. pages-dist/generated/audio-unified/
+          test -s pages-dist/map-studio.html
+          test -s pages-dist/src/product-audio-context.mjs
+          test -s pages-dist/data/bgm-context-master.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-product-site-candidate
+          path: pages-dist
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: dev-product-audio-candidate
