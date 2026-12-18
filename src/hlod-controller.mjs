@@ -5,8 +5,11 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
  let closed=false,loading=0;const invalid=new Set();
  const ordered=[...entries].sort((a,b)=>b.level-a.level);
  const sourceAlpha=new Map();
+ const residentCount=()=>entries.reduce((n,e)=>n+Number(e.state==="ready"||e.state==="loading"),0);
+ function releaseInactive(e){dispose(e.mesh);e.mesh=null;e.state="idle";}
+ function makeRoom(distance){if(residentCount()<maxResident)return true;const victim=entries.filter(e=>e.state==="ready"&&!e.wanted&&e.alpha===0&&(!e.prefetch||e.distance>distance)).sort((a,b)=>Number(a.prefetch)-Number(b.prefetch)||b.distance-a.distance)[0];if(!victim)return false;releaseInactive(victim);return true;}
  function request(e){
-  if(e.state!=="idle"||loading>=maxConcurrent||entries.filter(x=>x.state==="ready"||x.state==="loading").length>=maxResident)return;
+  if(e.state!=="idle"||loading>=maxConcurrent||!makeRoom(e.distance))return;
   loading++;
   e.state="loading";
   Promise.resolve().then(()=>load(new URL(e.file,baseUrl).href)).then(mesh=>{
@@ -21,6 +24,7 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
   for(const e of ordered){
    const size=manifest.levels[String(e.level)].cell;
    const distance=Math.hypot(...e.cell.map((v,i)=>Math.max(0,Math.abs(p[i]-(v+.5)*size)-size/2)));
+   e.distance=distance;
    const threshold=e.level===2?far:near;
    const eligible=distance<maxDistance+(e.wanted?8:0)&&e.sources.every(s=>!invalid.has(s)&&sourceAvailable(s));
    e.prefetch=eligible&&distance>threshold-30;
@@ -41,7 +45,7 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
    for(const s of e.sources)sourceAlpha.set(s,Math.max(sourceAlpha.get(s)||0,e.alpha));
   }
   for(const [s,a] of sourceAlpha)showSources([s],1-a);
-  for(const e of entries)if(e.state==="ready"&&!e.wanted&&e.alpha===0&&!e.prefetch){dispose(e.mesh);e.mesh=null;e.state="idle";}
+  for(const e of entries)if(e.state==="ready"&&!e.wanted&&e.alpha===0&&!e.prefetch){releaseInactive(e);}
  }
  function close(){closed=true;for(const e of entries){showSources(e.sources,1);if(e.mesh)dispose(e.mesh);}}
  function invalidate(source){invalid.add(source);for(const e of entries)if(e.sources.includes(source)&&e.state==="ready"){e.alpha=0;e.wanted=false;showProxy(e.mesh,0);showSources(e.sources,1);}}
