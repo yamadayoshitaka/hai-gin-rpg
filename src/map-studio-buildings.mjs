@@ -9,7 +9,17 @@ export function bakeBuildings(map,master){
   if(p.bgmId!==undefined&&(typeof p.bgmId!=='string'||!/^bgm_[a-z0-9_]+$/.test(p.bgmId)))throw Error('Invalid building BGM reference');
   placements.push({id:p.id,objectId:p.objectId,position:p.position.slice(),yaw:p.yaw??0,scale:p.scale??1,...(p.bgmId?{bgmId:p.bgmId}:{})});
  }
- return {version:1,definitions,placements,architectureMaterials:structuredClone(master.architectureMaterials||{})};
+ const baked={version:1,definitions,placements,architectureMaterials:structuredClone(master.architectureMaterials||{})};
+ baked.nearBucketIndex={version:1,definitions:Object.fromEntries(Object.keys(definitions).map(id=>{
+ const groups=new Map();
+ for(const [i,leaf] of definitions[id].leaves.entries()){
+ const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+ if(!groups.has(key))groups.set(key,[]);
+ groups.get(key).push(i);
+ }
+ return [id,[...groups]];
+ }))};
+ return baked;
 }
 export function restoreBuildings(T,baked){
  const group=new T.Group();if(!baked)return group;
