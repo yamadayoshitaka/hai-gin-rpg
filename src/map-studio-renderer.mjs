@@ -331,8 +331,7 @@ function buildDungeonShell(p){if(!p.interior)return;const {tiles,walkableTiles}=
 const vegetationResources=new Map();
 function vegetationResource(type,far,index,part){
  const key=type+':'+far+':'+index;
- if(!vegetationResources.has(key))vegetationResources.set(key,{geometry:part.g,material:new THREE.MeshStandardMaterial({color:part.c,roughness:.95})});
- else part.g.dispose();
+ if(!vegetationResources.has(key))vegetationResources.set(key,{geometry:part.g(),material:new THREE.MeshStandardMaterial({color:part.c,roughness:.95})});
  return vegetationResources.get(key);
 }
 const vegetationChunks=new Map();
@@ -358,11 +357,11 @@ function tickVegetationTransitions(now){
 }
 function buildVegetation(p,far=false){
  const middle=far==='middle',distant=far===true;
- const o=new THREE.Object3D();
+ const o=new THREE.Object3D(),instanceColor=new THREE.Color();
  for(const type of ['tree-pine','tree-oak']){
  const list=(p.vegetation||[]).filter(q=>q.objectId===type&&Array.isArray(q.position)&&q.position.length===3&&q.position.every(Number.isFinite));if(!list.length)continue;
- const pine=type==='tree-pine',parts=[{g:new THREE.CylinderGeometry(.13,.24,3.6,distant?3:middle?4:6),y:1.8,c:0x705039},{g:pine?new THREE.ConeGeometry(1.35,3.5,distant?4:middle?6:8):new THREE.IcosahedronGeometry(1.65,distant||middle?0:1),y:3.7,c:pine?0x345438:0x526b35},{g:pine?new THREE.ConeGeometry(.9,2.5,distant?4:middle?6:8):new THREE.IcosahedronGeometry(1.25,distant||middle?0:1),y:5,c:pine?0x45613b:0x607b40}];
- for(const [partIndex,part] of parts.entries()){const resource=vegetationResource(type,far,partIndex,part);const mesh=new THREE.InstancedMesh(resource.geometry,resource.material,list.length);mesh.userData.sharedVegetation=true;list.forEach((q,i)=>{const [x,y,z]=q.position,s=Math.max(.4,Math.min(2,q.scale||1));o.position.set(x,y+part.y*s,z);o.rotation.set(0,q.yaw||0,0);o.scale.setScalar(s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color().setScalar(.85+(i%7)*.035))});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();roadside.add(mesh)}
+ const pine=type==='tree-pine',parts=[{g:()=>new THREE.CylinderGeometry(.13,.24,3.6,distant?3:middle?4:6),y:1.8,c:0x705039},{g:()=>pine?new THREE.ConeGeometry(1.35,3.5,distant?4:middle?6:8):new THREE.IcosahedronGeometry(1.65,distant||middle?0:1),y:3.7,c:pine?0x345438:0x526b35},{g:()=>pine?new THREE.ConeGeometry(.9,2.5,distant?4:middle?6:8):new THREE.IcosahedronGeometry(1.25,distant||middle?0:1),y:5,c:pine?0x45613b:0x607b40}];
+ for(const [partIndex,part] of parts.entries()){const resource=vegetationResource(type,far,partIndex,part);const mesh=new THREE.InstancedMesh(resource.geometry,resource.material,list.length);mesh.userData.sharedVegetation=true;list.forEach((q,i)=>{const [x,y,z]=q.position,s=Math.max(.4,Math.min(2,q.scale||1));o.position.set(x,y+part.y*s,z);o.rotation.set(0,q.yaw||0,0);o.scale.setScalar(s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,instanceColor.setScalar(.85+(i%7)*.035))});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();roadside.add(mesh)}
  }
 }
 function buildElevationProps(p,far=false){const entries=[];let count=0;for(const id of ['step-stone','cliff-rock','stairs-stone']){const list=(p.props||[]).filter(q=>q.objectId===id);if(!list.length)continue;const profile=elevationGeometryProfile(list[0].geometryProfile);if(!profile)continue;if(far&&profile.type==='stairs')profile.parts=[{position:[0,profile.height/2,0],size:[profile.width,profile.height,profile.depth]}];entries.push({list,profile});count+=list.length*profile.parts.length;}
