@@ -110,6 +110,9 @@ jobs:
           for module in optimization-lod optimization-frame-budget optimization-cache world-asset-stream map-studio-renderer; do
             cmp "src/$module.mjs" "pages-dist/src/$module.mjs"
           done
+          for source in src/optimization-building-prepared-*.mjs; do
+            cmp "$source" "pages-dist/$source"
+          done
           printf '%s\n' "$GITHUB_SHA" > pages-dist/dev-revision.txt
       - uses: actions/upload-artifact@v4
         with:
