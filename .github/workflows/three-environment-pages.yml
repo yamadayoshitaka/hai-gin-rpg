@@ -269,6 +269,23 @@ jobs:
           else
             echo "No prepared building artifact for this checkpoint; legacy rendering retained"
           fi
+      - name: Stage prepared DEV building regions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEV_SHA: ${{ steps.refs.outputs.dev }}
+        run: |
+          set -euo pipefail
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/eryndor-data-audit.yml/runs?head_sha=$DEV_SHA&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')
+          test -n "$id"
+          target=site/map-studio-dev/generated/prepared-building-regions
+          rm -rf "$target"
+          mkdir -p "$target"
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[].name' | grep -Fxq prepared-building-regions; then
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n prepared-building-regions -D "$target"
+            python3 -c 'import json,pathlib; p=pathlib.Path("site/map-studio-dev/generated/prepared-building-regions"); files=sorted(p.glob("*.json")); assert files; assert all(json.loads(f.read_text())["instanceGroupsVersion"]==1 for f in files); (p/"index.json").write_text(json.dumps({"files":[f.name for f in files]}))'
+          else
+            echo "No prepared building artifact for this checkpoint"
+          fi
       - name: Stage verified DEV audio
         env:
           GH_TOKEN: ${{ github.token }}
