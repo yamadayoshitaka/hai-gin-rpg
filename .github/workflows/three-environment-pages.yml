@@ -263,6 +263,21 @@ jobs:
           test -s /tmp/verified-dev-audio/audio-preview.json
           cp -a /tmp/verified-dev-audio/. "$target/"
           python3 -c 'import json,pathlib; p=pathlib.Path("site/map-studio-dev"); a=json.loads((p/"generated/audio-unified/audio-preview.json").read_text()); assert len(a)==200; assert all((p/v["url"]).is_file() for v in a.values())'
+      - name: Stage audited DEV building manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEV_SHA: ${{ steps.refs.outputs.dev }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/eryndor-data-audit.yml/runs?head_sha=$DEV_SHA&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')
+          test -n "$run"
+          target=site/map-studio-dev/generated/prepared-building-regions
+          rm -rf "$target"
+          mkdir -p "$target"
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name=="prepared-building-regions" and .expired==false) | .id' | grep -q .; then
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n prepared-building-regions -D "$target"
+            python3 -c 'import pathlib,json; files=list(pathlib.Path("site/map-studio-dev/generated/prepared-building-regions").glob("*.json")); assert files; assert all(json.loads(p.read_text())["instanceGroupsVersion"]==1 for p in files)'
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
