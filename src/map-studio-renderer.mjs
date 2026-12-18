@@ -601,7 +601,7 @@ const terrainDisposalQueue=[],terrainDisposalScheduled=new WeakSet();
 function releaseTerrain(m){if(terrainDisposalScheduled.has(m))return;terrainDisposalScheduled.add(m);lodAdmission.finish(m);terrainTransitions.delete(m);terrain.remove(m);if(footChunks.get(m.userData.chunkKey)===m)footChunks.delete(m.userData.chunkKey);terrainDisposalQueue.push(m);}
 function pumpTerrainDisposals(){if(!terrainDisposalQueue.length)return;if(!currentFrameBudget.reserve({estimatedMs:.25})&&terrainDisposalQueue.length<32)return;disposeTerrainResources(terrainDisposalQueue.shift());}
 function disposeTerrainResources(m){m.userData.footTex?.dispose();m.userData.envTexture?.dispose();if(m.userData.terrainTextureLeases){for(const lease of m.userData.terrainTextureLeases)lease.release()}else{m.material.map?.dispose();m.material.normalMap?.dispose()}m.material.dispose();m.geometry.dispose()}
-function streamPriority(c,p,x,z,yaw,speed){const d=chunkDistance(c,p,x,z),lead=Math.min(40,Math.max(0,speed)*5)/p.tileSize;return d<=30?d:30+Math.min(d-30,chunkDistance(c,p,x+Math.sin(yaw)*lead,z+Math.cos(yaw)*lead))*.75+d*.25}
+function streamPriority(c,p,x,z,yaw,speed){const d=chunkDistance(c,p,x,z);if(d<=30)return d;const lead=Math.min(40,Math.max(0,speed)*5)/p.tileSize;const ahead=chunkDistance(c,p,x+Math.sin(yaw)*lead,z+Math.cos(yaw)*lead);return 30+Math.max(0,ahead-30)*.75+(d-30)*.25;}
 const terrainTextureKeys=new WeakMap(),terrainTextureCache=createOptimizationCache({maxEntries:32,maxBytes:64*1024*1024,dispose:t=>t.dispose()});
 const sharedFrameBudget=createOptimizationFrameBudget();let currentFrameBudget=null;
 let terrainRequestQueue=createOptimizationRequestQueue(),terrainQueuePackage=null,terrainSpatialPackage=null,terrainSpatialIndex=null,terrainDeferredSince=null;
