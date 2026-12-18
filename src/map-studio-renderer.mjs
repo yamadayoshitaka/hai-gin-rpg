@@ -335,7 +335,7 @@ async function prepare(p,progress=()=>{},options={}){
  baked=p;roadside.userData.nearBuildingIndex=indexNearBuildings(p.buildings);roadside.userData.nearPlacementIndex=indexNearPlacements({vegetation:p.vegetation||[],props:p.props||[],guardrails:(p.guardrails||[]).map(r=>({...r,position:[r.x,r.y,r.z]}))});if(experimentalNearStream)buildChunkRoadside(p);else{buildRoadside(p);buildProps(p);buildRamps(p);buildElevationProps(p);}if(experimentalNearStream)buildChunkVegetation(p);else buildVegetation(p);buildDungeonShell(p);buildDungeonStairs(p);buildFarScenery(p);nearBuildingStream?.close();nearBuildingStream=null;for(const child of [...buildings.children]){disposeMapBuildings(child);buildings.remove(child)}buildings.add(nextBuildings);resetNearBuildingStream(p);envTint=null;indexEnvironment(p);signature='';
 
 }
-let nearLoadTurn=0,lastRenderCost=0;
+let nearLoadTurn=0,lastRenderCost=0,lastNearStart=-Infinity;
 let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null;
 function updateNearPlan(p,x,z,now,yaw){
  if(!p)return;
@@ -344,7 +344,8 @@ function updateNearPlan(p,x,z,now,yaw){
  const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,[Math.sin(yaw),Math.cos(yaw)]);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
  nearBuildingStream?.update(nearPlanKeys);
- if(experimentalNearStream&&lastRenderCost<12){
+ if(experimentalNearStream&&(lastRenderCost<12||now-lastNearStart>=1000)){
+ lastNearStart=now;
  if(nearLoadTurn++%2===0)updateChunkVegetation(nearPlanKeys);
  else nearBuildingStream?.tick().catch(e=>console.warn('Near building stream failed',e));
  }
