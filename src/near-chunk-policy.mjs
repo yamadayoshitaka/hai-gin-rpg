@@ -13,7 +13,7 @@ export function nearChunkPlan(x,z,loaded=[],direction=[0,0],policy=NEAR_CHUNK_PO
  }
  wanted.sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id));
  const release=loaded.filter(id=>{const [a,b]=id.split(',').map(Number);return Math.max(Math.abs(a-cx),Math.abs(b-cz))>retainRadius});
- return {center:key(cx,cz),load:wanted.slice(0,maxStartsPerTick).map(p=>p.id),pending:wanted.length,release};
+ return {center:key(cx,cz),load:wanted.slice(0,maxStartsPerTick).map(p=>p.id),requests:wanted.map(p=>p.id),pending:wanted.length,release};
 }
 
  // Continent quadrants are metadata only; never load a whole quadrant.
