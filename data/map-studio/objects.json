@@ -2130,6 +2130,139 @@
               0,
               0
             ]
+          },
+          {
+            "id": "detail-door-left",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.08,
+              0.25,
+              3.02
+            ],
+            "scale": [
+              0.16,
+              2.3,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "detail-door-right",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.08,
+              0.25,
+              3.02
+            ],
+            "scale": [
+              0.16,
+              2.3,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "detail-door-top",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              2.55,
+              3.02
+            ],
+            "scale": [
+              2.32,
+              0.18,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "detail-eave-0",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -3.85,
+              3.1,
+              0
+            ],
+            "scale": [
+              0.18,
+              0.15,
+              6.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "detail-eave-1",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              3.85,
+              3.1,
+              0
+            ],
+            "scale": [
+              0.18,
+              0.15,
+              6.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "detail-plinth-0",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -2.5,
+              0.25,
+              3.02
+            ],
+            "scale": [
+              2.8,
+              0.35,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "detail-plinth-1",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              2.5,
+              0.25,
+              3.02
+            ],
+            "scale": [
+              2.8,
+              0.35,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [
@@ -2176,6 +2309,41 @@
           {
             "from": "floor",
             "to": "beam1",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-door-left",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-door-right",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-door-top",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-eave-0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-eave-1",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-plinth-0",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "detail-plinth-1",
             "type": "structural-member"
           }
         ],
@@ -70590,256 +70758,293 @@
     }
   ],
   "architectureMaterials": {
-    "masonry-stone": {"densityKgM3": 2300, 
+    "masonry-stone": {
+      "densityKgM3": 2300,
       "name": "石積み",
       "color": "#92918b",
       "roughness": 0.92,
       "sourceTileId": "stone",
       "surface": "stone"
     },
-    "timber-oak": {"densityKgM3": 700, 
+    "timber-oak": {
+      "densityKgM3": 700,
       "name": "木材",
       "color": "#77543c",
       "roughness": 0.86,
       "surface": "wood"
     },
-    "roof-terracotta": {"densityKgM3": 1900, 
+    "roof-terracotta": {
+      "densityKgM3": 1900,
       "name": "屋根瓦",
       "color": "#8b4337",
       "roughness": 0.85,
       "surface": "roof"
     },
-    "iron-dark": {"densityKgM3": 7870, 
+    "iron-dark": {
+      "densityKgM3": 7870,
       "name": "鉄",
       "color": "#51565b",
       "roughness": 0.55,
       "metalness": 0.7,
       "surface": "metal"
     },
-    "plaster-ivory": {"densityKgM3": 1600, 
+    "plaster-ivory": {
+      "densityKgM3": 1600,
       "name": "漆喰",
       "color": "#d5c3a4",
       "roughness": 0.94,
       "surface": "plaster"
     },
-    "stone-rough": {"densityKgM3": 2600, 
+    "stone-rough": {
+      "densityKgM3": 2600,
       "name": "粗石",
       "color": "#77736a",
       "surface": "stone",
       "roughness": 0.96,
       "metalness": 0
     },
-    "stone-limestone": {"densityKgM3": 2500, 
+    "stone-limestone": {
+      "densityKgM3": 2500,
       "name": "石灰岩",
       "color": "#b1a58e",
       "surface": "stone",
       "roughness": 0.88,
       "metalness": 0
     },
-    "stone-moss": {"densityKgM3": 2500, 
+    "stone-moss": {
+      "densityKgM3": 2500,
       "name": "苔付き石",
       "color": "#68735a",
       "surface": "stone",
       "roughness": 0.98,
       "metalness": 0
     },
-    "stone-paving": {"densityKgM3": 2600, 
+    "stone-paving": {
+      "densityKgM3": 2600,
       "name": "石畳",
       "color": "#8d887d",
       "surface": "stone",
       "roughness": 0.94,
       "metalness": 0
     },
-    "mortar-lime": {"densityKgM3": 1700, 
+    "mortar-lime": {
+      "densityKgM3": 1700,
       "name": "石灰目地",
       "color": "#b9b09e",
       "surface": "plaster",
       "roughness": 0.98,
       "metalness": 0
     },
-    "wood-aged": {"densityKgM3": 650, 
+    "wood-aged": {
+      "densityKgM3": 650,
       "name": "古木",
       "color": "#624a37",
       "surface": "wood",
       "roughness": 0.91,
       "metalness": 0
     },
-    "wood-floor": {"densityKgM3": 700, 
+    "wood-floor": {
+      "densityKgM3": 700,
       "name": "床板",
       "color": "#97704a",
       "surface": "wood",
       "roughness": 0.78,
       "metalness": 0
     },
-    "wood-bark": {"densityKgM3": 350, 
+    "wood-bark": {
+      "densityKgM3": 350,
       "name": "樹皮",
       "color": "#584536",
       "surface": "wood",
       "roughness": 0.98,
       "metalness": 0
     },
-    "plaster-cracked": {"densityKgM3": 1600, 
+    "plaster-cracked": {
+      "densityKgM3": 1600,
       "name": "古い漆喰",
       "color": "#c6b99d",
       "surface": "plaster",
       "roughness": 0.95,
       "metalness": 0
     },
-    "wall-earth": {"densityKgM3": 1700, 
+    "wall-earth": {
+      "densityKgM3": 1700,
       "name": "土壁",
       "color": "#a58b69",
       "surface": "plaster",
       "roughness": 0.98,
       "metalness": 0
     },
-    "brick-aged": {"densityKgM3": 1800, 
+    "brick-aged": {
+      "densityKgM3": 1800,
       "name": "古レンガ",
       "color": "#995f48",
       "surface": "stone",
       "roughness": 0.92,
       "metalness": 0
     },
-    "roof-aged": {"densityKgM3": 1900, 
+    "roof-aged": {
+      "densityKgM3": 1900,
       "name": "古瓦",
       "color": "#795247",
       "surface": "roof",
       "roughness": 0.91,
       "metalness": 0
     },
-    "roof-slate": {"densityKgM3": 2750, 
+    "roof-slate": {
+      "densityKgM3": 2750,
       "name": "スレート",
       "color": "#555b63",
       "surface": "roof",
       "roughness": 0.88,
       "metalness": 0
     },
-    "roof-shingle": {"densityKgM3": 650, 
+    "roof-shingle": {
+      "densityKgM3": 650,
       "name": "木製屋根板",
       "color": "#79614a",
       "surface": "wood",
       "roughness": 0.93,
       "metalness": 0
     },
-    "iron-rust": {"densityKgM3": 7800, 
+    "iron-rust": {
+      "densityKgM3": 7800,
       "name": "錆鉄",
       "color": "#80513b",
       "surface": "metal",
       "roughness": 0.86,
       "metalness": 0.55
     },
-    "metal-copper": {"densityKgM3": 8960, 
+    "metal-copper": {
+      "densityKgM3": 8960,
       "name": "銅",
       "color": "#a66a45",
       "surface": "metal",
       "roughness": 0.45,
       "metalness": 0.85
     },
-    "metal-brass": {"densityKgM3": 8500, 
+    "metal-brass": {
+      "densityKgM3": 8500,
       "name": "真鍮",
       "color": "#b69a54",
       "surface": "metal",
       "roughness": 0.4,
       "metalness": 0.85
     },
-    "glass-old": {"densityKgM3": 2500, 
+    "glass-old": {
+      "densityKgM3": 2500,
       "name": "古ガラス",
       "color": "#8ba6a0",
       "surface": "glass",
       "roughness": 0.25,
       "metalness": 0
     },
-    "glass-frosted": {"densityKgM3": 2500, 
+    "glass-frosted": {
+      "densityKgM3": 2500,
       "name": "曇りガラス",
       "color": "#c0c9bf",
       "surface": "glass",
       "roughness": 0.65,
       "metalness": 0
     },
-    "lead-frame": {"densityKgM3": 11340, 
+    "lead-frame": {
+      "densityKgM3": 11340,
       "name": "鉛枠",
       "color": "#55575a",
       "surface": "metal",
       "roughness": 0.65,
       "metalness": 0.7
     },
-    "leather-brown": {"densityKgM3": 850, 
+    "leather-brown": {
+      "densityKgM3": 850,
       "name": "革",
       "color": "#754c35",
       "surface": "fabric",
       "roughness": 0.8,
       "metalness": 0
     },
-    "linen-natural": {"densityKgM3": 450, 
+    "linen-natural": {
+      "densityKgM3": 450,
       "name": "麻布",
       "color": "#c8b89a",
       "surface": "fabric",
       "roughness": 0.95,
       "metalness": 0
     },
-    "wool-woven": {"densityKgM3": 250, 
+    "wool-woven": {
+      "densityKgM3": 250,
       "name": "羊毛",
       "color": "#8b7460",
       "surface": "fabric",
       "roughness": 0.98,
       "metalness": 0
     },
-    "ceramic-clay": {"densityKgM3": 1900, 
+    "ceramic-clay": {
+      "densityKgM3": 1900,
       "name": "陶器",
       "color": "#a96d4b",
       "surface": "ceramic",
       "roughness": 0.7,
       "metalness": 0
     },
-    "wicker-natural": {"densityKgM3": 350, 
+    "wicker-natural": {
+      "densityKgM3": 350,
       "name": "籐",
       "color": "#a88b55",
       "surface": "wood",
       "roughness": 0.93,
       "metalness": 0
     },
-    "garden-grass": {"densityKgM3": 200, 
+    "garden-grass": {
+      "densityKgM3": 200,
       "name": "芝生",
       "color": "#56763b",
       "surface": "vegetation",
       "roughness": 0.98,
       "metalness": 0
     },
-    "garden-soil": {"densityKgM3": 1500, 
+    "garden-soil": {
+      "densityKgM3": 1500,
       "name": "庭土",
       "color": "#70543b",
       "surface": "earth",
       "roughness": 1,
       "metalness": 0
     },
-    "garden-gravel": {"densityKgM3": 1700, 
+    "garden-gravel": {
+      "densityKgM3": 1700,
       "name": "砂利",
       "color": "#9b9586",
       "surface": "stone",
       "roughness": 0.98,
       "metalness": 0
     },
-    "garden-moss": {"densityKgM3": 150, 
+    "garden-moss": {
+      "densityKgM3": 150,
       "name": "苔",
       "color": "#627b3f",
       "surface": "vegetation",
       "roughness": 1,
       "metalness": 0
     },
-    "garden-leaf": {"densityKgM3": 250, 
+    "garden-leaf": {
+      "densityKgM3": 250,
       "name": "葉",
       "color": "#456a38",
       "surface": "vegetation",
       "roughness": 0.85,
       "metalness": 0
     },
-    "garden-flower": {"densityKgM3": 200, 
+    "garden-flower": {
+      "densityKgM3": 200,
       "name": "花",
       "color": "#bd7a8b",
       "surface": "vegetation",
       "roughness": 0.85,
       "metalness": 0
     },
-    "carpet-ornate": {"densityKgM3": 300, 
+    "carpet-ornate": {
+      "densityKgM3": 300,
       "name": "装飾織絨毯",
       "color": "#985c43",
       "surface": "fabric",
@@ -70847,7 +71052,8 @@
       "metalness": 0,
       "pattern": "carpet"
     },
-    "wood-planked": {"densityKgM3": 700, 
+    "wood-planked": {
+      "densityKgM3": 700,
       "name": "継ぎ目付き木板",
       "color": "#886344",
       "surface": "wood",
@@ -70855,7 +71061,8 @@
       "metalness": 0,
       "pattern": "planks"
     },
-    "ceramic-glazed": {"densityKgM3": 2100, 
+    "ceramic-glazed": {
+      "densityKgM3": 2100,
       "name": "釉薬陶器",
       "color": "#c6bca5",
       "surface": "ceramic",
@@ -70863,14 +71070,16 @@
       "metalness": 0,
       "pattern": "glaze"
     },
-    "rope-hemp": {"densityKgM3": 600, 
+    "rope-hemp": {
+      "densityKgM3": 600,
       "name": "麻製巻上げロープ",
       "color": "#a28b62",
       "surface": "fabric",
       "roughness": 0.98,
       "metalness": 0
     },
-    "royal-velvet": {"densityKgM3": 300, 
+    "royal-velvet": {
+      "densityKgM3": 300,
       "name": "深紅ベルベット",
       "color": "#731d32",
       "surface": "fabric",
@@ -70878,21 +71087,24 @@
       "metalness": 0,
       "pattern": "carpet"
     },
-    "royal-gilt": {"densityKgM3": 8500, 
+    "royal-gilt": {
+      "densityKgM3": 8500,
       "name": "金箔装飾",
       "color": "#c4a15b",
       "surface": "metal",
       "roughness": 0.35,
       "metalness": 0.75
     },
-    "royal-marble": {"densityKgM3": 2700, 
+    "royal-marble": {
+      "densityKgM3": 2700,
       "name": "磨き大理石",
       "color": "#d6d0c4",
       "surface": "stone",
       "roughness": 0.8,
       "metalness": 0
     },
-    "royal-tapestry": {"densityKgM3": 350, 
+    "royal-tapestry": {
+      "densityKgM3": 350,
       "name": "紋章織物",
       "color": "#344c68",
       "surface": "fabric",
@@ -70900,7 +71112,8 @@
       "metalness": 0,
       "pattern": "carpet"
     },
-    "royal-walnut": {"densityKgM3": 650, 
+    "royal-walnut": {
+      "densityKgM3": 650,
       "name": "彫刻胡桃材",
       "color": "#513526",
       "surface": "wood",
