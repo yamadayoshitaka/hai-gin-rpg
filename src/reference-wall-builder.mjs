@@ -54,3 +54,15 @@ export function splitReferenceWall({width,height,thickness,openings=[]}){
  }
  return parts;
  }
+
+ // Gable roof, ridge along X; roof slabs use bottom-centred box geometry.
+ export function buildReferenceRoof({width,depth,eaveHeight,ridgeHeight,pitchDeg,overhang,thickness,ridgeWidth,ridgeThickness,chimney}){
+ if(![width,depth,eaveHeight,ridgeHeight,pitchDeg,overhang,thickness,ridgeWidth,ridgeThickness].every(Number.isFinite)||Math.min(width,depth,eaveHeight,thickness,ridgeWidth,ridgeThickness)<=0||overhang<0||pitchDeg<=0||pitchDeg>=80||ridgeHeight<=eaveHeight)throw Error('Invalid roof dimensions');
+ const a=pitchDeg*Math.PI/180, rise=depth/2*Math.tan(a);
+ if(Math.abs(ridgeHeight-eaveHeight-rise)>.02)throw Error('Roof pitch and ridge height conflict');
+ const run=depth/2+overhang,len=run/Math.cos(a),parts=[];
+ for(const s of [-1,1])parts.push({id:'roof-slope-'+s,objectId:'arch-part-roof-aged',position:[0,ridgeHeight-run*Math.tan(a)/2,s*run/2],scale:[width+2*overhang,thickness,len],rotation:[s*pitchDeg,0,0]});
+ parts.push({id:'roof-ridge',objectId:'arch-part-roof-aged',position:[0,ridgeHeight,0],scale:[width+2*overhang,ridgeThickness,ridgeWidth],rotation:[0,0,0]});
+ if(chimney){const {x,z,bottom,width:w,depth:d,height:h}=chimney;if(![x,z,bottom,w,d,h].every(Number.isFinite)||Math.min(w,d,h)<=0||Math.abs(x)+w/2>width/2||Math.abs(z)+d/2>depth/2)throw Error('Invalid chimney');parts.push({id:'roof-chimney',objectId:'arch-part-stone-rough',position:[x,bottom,z],scale:[w,h,d],rotation:[0,0,0]});}
+ return parts;
+ }
