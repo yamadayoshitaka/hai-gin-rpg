@@ -336,15 +336,17 @@ async function prepare(p,progress=()=>{},options={}){
 
 }
 let nearLoadTurn=0,lastRenderCost=0,lastNearStart=-Infinity;
+let previousFrameAt=null,frameIntervalEMA=16.67;
 let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null;
 function updateNearPlan(p,x,z,now,yaw){
+ if(previousFrameAt!==null){const elapsed=now-previousFrameAt;if(elapsed>0&&elapsed<250)frameIntervalEMA=frameIntervalEMA*.9+elapsed*.1;}previousFrameAt=now;
  if(!p)return;
  if(nearPlanPackage!==p){nearPlanPackage=p;nearPlanKeys=[];nearPlanLast=-Infinity;}
  if(now-nearPlanLast<100)return;nearPlanLast=now;
  const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,[Math.sin(yaw),Math.cos(yaw)]);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
  nearBuildingStream?.update(nearPlanKeys);
- if(experimentalNearStream&&(lastRenderCost<12||now-lastNearStart>=1000)){
+ if(experimentalNearStream&&((lastRenderCost<12&&frameIntervalEMA<20)||now-lastNearStart>=1000)){
  lastNearStart=now;
  if(nearLoadTurn++%2===0)updateChunkVegetation(nearPlanKeys);
  else nearBuildingStream?.tick().catch(e=>console.warn('Near building stream failed',e));
@@ -353,7 +355,7 @@ function updateNearPlan(p,x,z,now,yaw){
  const placementIndex=roadside.userData.nearPlacementIndex;
  const placementCounts={vegetation:0,props:0,guardrails:0};
  for(const key of nearPlanKeys){const bucket=placementIndex?.chunks.get(key);for(const group of Object.keys(placementCounts))placementCounts[group]+=bucket?.[group]?.length||0;}
- nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingCount:index?buildingsForChunks(index,nearPlanKeys).length:0,placementCounts,stream:nearBuildingStream?.stats()||null};
+ nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingCount:index?buildingsForChunks(index,nearPlanKeys).length:0,placementCounts,frameIntervalEMA,estimatedFPS:1000/frameIntervalEMA,stream:nearBuildingStream?.stats()||null};
 }
 let streamGeneration=0,streamBusy=false,streamLast=0,streamMake=null,streamPackage=null;
 function chunkDistance(c,p,x,z){return Math.hypot(Math.max(c.x-x,0,x-c.x-c.w),Math.max(c.y-z,0,z-c.y-c.h))*p.tileSize}
