@@ -61,11 +61,11 @@ let yaw=0,pitch=0,bodyYaw=Math.PI,groundSpeed=0,thirdPerson=true,crouching=false
 let productAudio=null,productAudioContext=null,productAudioLoading=false,productAudioLast=-Infinity;
 const productAudioParams=new URLSearchParams(location.search);
 async function enableProductAudio(){
- if(productAudio||productAudioLoading||!productAudioParams.has('audioInventory'))return;
+ if(productAudio||productAudioLoading)return;
  productAudioLoading=true;
  try{
   const [{createProductAudioContext},{createGameAudioAdapter},{createWorldAudioBridge},{loadSharedAudioProfiles}]=await Promise.all([import('./src/product-audio-context.mjs'),import('./src/game-audio-adapter.mjs'),import('./src/world-audio-bridge.mjs'),import('./src/shared-audio-profiles.mjs')]);
-  const inventoryUrl=new URL(productAudioParams.get('audioInventory'),location.href);
+  const inventoryUrl=new URL(productAudioParams.get('audioInventory')??'./generated/audio-unified/audio-assets.json',location.href);
   const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Audio HTTP '+r.status);return r.json()};
   const [inventory,registry,bgmMaster,objectMaster]=await Promise.all([get(inventoryUrl),loadSharedAudioProfiles(),get('./data/bgm-context-master.json'),get('./data/map-studio/objects.json')]);
   const assets=Object.fromEntries(Object.entries(inventory).filter(([,a])=>a&&typeof a.url==='string').map(([id,a])=>[id,{...a,url:new URL(a.url,location.href).href}]));
