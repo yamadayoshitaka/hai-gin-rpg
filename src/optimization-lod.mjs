@@ -22,3 +22,13 @@ export function selectChunkOptimizationLOD({near,retained=false,previousId=null,
  if(near||(retained&&previousId==='near'))return 'near';
  return 'middle';
 }
+
+// Pure transition weights; retain the previous representation until the target is ready.
+export function optimizationLODTransition({fromId,toId,ready=false,elapsedMs=0,durationMs=250}){
+ if(!Number.isFinite(elapsedMs)||!Number.isFinite(durationMs)||durationMs<0)throw new RangeError('Invalid LOD transition time');
+ if(fromId===toId)return {fromWeight:0,toWeight:1,complete:true};
+ if(!ready)return {fromWeight:1,toWeight:0,complete:false};
+ const t=durationMs===0?1:Math.max(0,Math.min(1,elapsedMs/durationMs));
+ const weight=t*t*(3-2*t);
+ return {fromWeight:1-weight,toWeight:weight,complete:t===1};
+}
