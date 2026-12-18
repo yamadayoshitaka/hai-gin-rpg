@@ -217,7 +217,7 @@ function attachEnvironmentMaterial(mesh,c){if(!c.environmentMask)return;const by
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.92,.93),foam*.65);
  }`);};mesh.material.customProgramCacheKey=()=> 'sr-env-mask-v3';}
 
-function clear(group){for(const m of [...group.children]){group.remove(m);m.userData.footTex?.dispose();m.userData.envTexture?.dispose();if(m.userData.dungeonSurface){m.material.map?.dispose();m.material.normalMap?.dispose()}if(!m.userData.sharedVegetation){m.geometry?.dispose();m.material?.dispose()}}}
+function clear(group){for(const m of [...group.children]){group.remove(m);if(m.isInstancedMesh)m.dispose?.();m.userData.footTex?.dispose();m.userData.envTexture?.dispose();if(m.userData.dungeonSurface){m.material.map?.dispose();m.material.normalMap?.dispose()}if(!m.userData.sharedVegetation){m.geometry?.dispose();m.material?.dispose()}}}
 function build(map,defs,size){if(baked){for(const m of terrain.children){m.material.map?.dispose();m.material.normalMap?.dispose()}baked=null}clear(terrain);envTint=null;const buckets=new Map();map.tiles.forEach((id,i)=>{if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(i)});for(const [id,indices] of buckets){const geo=new THREE.PlaneGeometry(size,size);geo.rotateX(-Math.PI/2);const def=defs.get(id),base=def.baseTileId||id,textured=['grass','dirt','road','water','stone','sand'].includes(base);if(textured&&!surfaces.has(id))surfaces.set(id,surface(base,def.color,id));const mat=new THREE.MeshStandardMaterial({color:textured?0xffffff:defs.get(id).color,roughness:1,...(surfaces.get(id)||{}),normalScale:new THREE.Vector2(.65,.65)});const mesh=new THREE.InstancedMesh(geo,mat,indices.length);indices.forEach((i,k)=>{matrix.makeTranslation((i%map.width+.5)*size,0,(Math.floor(i/map.width)+.5)*size);mesh.setMatrixAt(k,matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();terrain.add(mesh)}}
 function buildActor(p){clear(actor);const h=p.height,r=p.radius;const body=new THREE.Mesh(new THREE.CapsuleGeometry(r*.65,h*.36,4,8),new THREE.MeshStandardMaterial({color:p.appearance.color}));body.position.y=h*.48;actor.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(h*.105,12,8),new THREE.MeshStandardMaterial({color:0xc7aa89}));head.position.y=h*.87;actor.add(head);for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(r*.24,h*.24,3,6),new THREE.MeshStandardMaterial({color:0x303c4b}));leg.position.set(side*r*.34,h*.19,0);actor.add(leg)}}
 // Reuse the production Open World action export; never register or create a substitute actor.
@@ -297,7 +297,7 @@ function buildChunkVegetation(p){
 }
 function updateChunkVegetation(keys){
  const wanted=new Set(keys);
- for(const [key,c] of vegetationChunks){if(c.near&&!wanted.has(key)){for(const m of c.near){roadside.remove(m);if(!m.userData.sharedVegetation){m.geometry.dispose();m.material.dispose();}}c.near=null;for(const m of c.fallback)m.visible=true;}}
+ for(const [key,c] of vegetationChunks){if(c.near&&!wanted.has(key)){for(const m of c.near){roadside.remove(m);m.dispose?.();if(!m.userData.sharedVegetation){m.geometry.dispose();m.material.dispose();}}c.near=null;for(const m of c.fallback)m.visible=true;}}
  for(const key of keys){const c=vegetationChunks.get(key);if(!c||c.near)continue;const start=roadside.children.length;buildVegetation({vegetation:c.list});c.near=roadside.children.slice(start);for(const m of c.fallback)m.visible=false;break;}
 }
 function buildVegetation(p,far=false){
