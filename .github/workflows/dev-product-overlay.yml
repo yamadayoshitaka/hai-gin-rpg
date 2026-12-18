@@ -36,10 +36,10 @@ jobs:
           mkdir -p pages-dist /tmp/pages-base /tmp/dev-product
           gh run download -R "$GITHUB_REPOSITORY" "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          gh run download -R "$GITHUB_REPOSITORY" 50261605861 -n dev-product-site-candidate -D /tmp/dev-product
+          gh run download -R "$GITHUB_REPOSITORY" 50330463510 -n dev-product-site-candidate -D /tmp/dev-product
           test -s /tmp/dev-product/map-studio.html
           test -s /tmp/dev-product/generated/audio-unified/audio-preview.json
-          test "$(cat /tmp/dev-product/dev-revision.txt)" = '7889263f3cdcac1d3e263c1ab7db710f38ad4291'
+          test "$(cat /tmp/dev-product/dev-revision.txt)" = '662edf6ae164c44c811adfca1f606444cf74508d'
           test ! -e pages-dist/dev-product
           find pages-dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
           mkdir pages-dist/dev-product
