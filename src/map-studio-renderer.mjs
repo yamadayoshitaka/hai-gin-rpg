@@ -399,6 +399,14 @@ let nearBuildingStream=null;
 let incrementalBuildingTiming=null;
 const nearFallbacks=new Map(),buildingTransitions=new Map();const fallbackBatchMeshes=new Map();
 function clearFallbackBatches(){for(const mesh of fallbackBatchMeshes.values()){buildings.remove(mesh);disposeMapBuildings(mesh);}fallbackBatchMeshes.clear();}
+function collectNearBatchDetails(){
+ const details=new Map();
+ for(const mesh of buildings.children){
+ const id=mesh.userData.nearPlacementId;
+ if(id!=null&&mesh.visible&&!buildingTransitions.has(mesh))details.set(id,mesh);
+ }
+ return details;
+}
 function applyNearBatchCoverage(batch,details){
  const states=batch.userData.placementVisibility??=new Map();
  let active=0;
