@@ -6,6 +6,7 @@ on:
     paths:
       - 'src/optimization-building-prepared-*.mjs'
       - 'src/map-studio-renderer.mjs'
+      - 'src/map-studio-buildings.mjs'
       - 'tools/prepare-building-chunks.mjs'
       - '.github/workflows/prepared-building-check.yml'
 permissions:
@@ -20,7 +21,7 @@ jobs:
           node-version: '22'
       - name: Syntax checks
         run: |
-          for f in src/optimization-building-prepared-*.mjs src/map-studio-renderer.mjs tools/prepare-building-chunks.mjs; do node --check "$f" || exit 1; done
+          for f in src/optimization-building-prepared-*.mjs src/map-studio-renderer.mjs src/map-studio-buildings.mjs tools/prepare-building-chunks.mjs; do node --check "$f" || exit 1; done
       - name: Manifest and visibility checks
         run: |
           node --input-type=module <<'JS'
@@ -35,4 +36,26 @@ jobs:
           const fallbacks=new Map([['a',{visible:true,userData:{fallbackLOD:'middle'}}]]);
           assert.equal(planPreparedBuildingVisibility([['x',mesh]],fallbacks,()=>false).covered.size,0);
           assert.equal(planPreparedBuildingVisibility([['x',mesh],['y',mesh]],fallbacks,()=>true).covered.size,1);
+          JS
+      - name: Offline transform and saved manifest checks
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {writeFileSync,readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {prepareBuildingInstanceGroups} from './src/map-studio-buildings.mjs';
+          const leaf={shape:'box',material:'stone',path:'wall',matrix:[3,0,0,0,0,2,0,0,0,0,1,0,1,2,3,1]};
+          const baked={version:1,definitions:{house:{leaves:[leaf]}},placements:[{id:'a',objectId:'house',position:[10,20,30],yaw:Math.PI/2,scale:2}]};
+          const expected=[0,0,-6,0,0,4,0,0,2,0,0,0,16,24,28,1];
+          for(const tier of ['near','middle','far']){
+            const groups=prepareBuildingInstanceGroups(baked,baked.placements,tier);
+            assert.equal(groups.length,1);
+            groups[0][0].matrix.forEach((v,i)=>assert.ok(Math.abs(v-expected[i])<1e-9));
+          }
+          writeFileSync('/tmp/prepared-building-input.json',JSON.stringify(baked));
+          execFileSync(process.execPath,['tools/prepare-building-chunks.mjs','/tmp/prepared-building-input.json','/tmp/prepared-building-output.json','32']);
+          const m=JSON.parse(readFileSync('/tmp/prepared-building-output.json','utf8'));
+          assert.equal(m.instanceGroupsVersion,1);
+          assert.equal(m.chunks.length,2);
+          for(const chunk of m.chunks)assert.deepEqual(chunk.instanceGroups,prepareBuildingInstanceGroups(baked,baked.placements,chunk.tier));
           JS
