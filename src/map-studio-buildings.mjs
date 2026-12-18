@@ -83,6 +83,19 @@ export function prepareNearDefinitionBuckets(baked,objectId){
  if(cache.has(objectId))return cache.get(objectId);
  const def=baked.definitions[objectId];if(!def)throw Error('Missing building definition');
  const buckets=new Map();
+ const saved=baked.nearBucketIndex?.version===1&&Object.hasOwn(baked.nearBucketIndex.definitions??{},objectId)?baked.nearBucketIndex.definitions[objectId]:null;
+ if(Array.isArray(saved)){
+ const seen=new Set();let valid=true;
+ for(const entry of saved){
+ if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||!Array.isArray(entry[1])||buckets.has(entry[0])){valid=false;break;}
+ const [key,indices]=entry;const leaves=[];
+ for(const i of indices){if(!Number.isInteger(i)||i<0||i>=def.leaves.length||seen.has(i)){valid=false;break;}seen.add(i);leaves.push(def.leaves[i]);}
+ if(!valid)break;
+ buckets.set(key,{...def,leaves});
+ }
+ if(valid&&seen.size===def.leaves.length){cache.set(objectId,buckets);return buckets;}
+ buckets.clear();
+ }
  for(const leaf of def.leaves){
  const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
  if(!buckets.has(key))buckets.set(key,{...def,leaves:[]});
