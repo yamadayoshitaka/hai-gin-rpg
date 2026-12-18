@@ -57,6 +57,15 @@ export function indexFallbackBatch(T,mesh){
  }});
  return index;
 }
+// Hide individual placements without disposing shared resources.
+export function setFallbackPlacementVisible(T,index,id,visible){
+ const slots=index.get(id);if(!slots)return false;
+ const hidden=new T.Matrix4().makeScale(0,0,0);
+ const changed=new Set();
+ for(const {node,slot,matrix} of slots){node.setMatrixAt(slot,visible?matrix:hidden);changed.add(node);}
+ for(const node of changed)node.instanceMatrix.needsUpdate=true;
+ return true;
+}
 export function buildFallbackBatch(T,baked,plan){
  const mesh=restoreDeferredBuildingBatch(T,baked,plan.placements,plan.tier);
  mesh.userData.fallbackBatch=true;
