@@ -32,11 +32,15 @@ export function bakeBuildings(map,master){
 }
 // CPU-only world transforms, shared by offline preparation and runtime.
 export function prepareBuildingInstanceGroups(baked,placements=baked.placements,detail='near'){
- const buckets=new Map(),leafKeys=new WeakMap();
+ const buckets=new Map(),leafKeys=new WeakMap(),lodLeaves=new Map();
  for(const p of placements){
   const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
   const c=Math.cos(p.yaw)*p.scale,s=Math.sin(p.yaw)*p.scale,k=p.scale;
-  const filtered=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65;});
+  let filtered=lodLeaves.get(def);
+  if(filtered===undefined){
+   filtered=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65;});
+   lodLeaves.set(def,filtered);
+  }
   for(const leaf of filtered.length?filtered:def.leaves){
    let key=leafKeys.get(leaf);
    if(key===undefined){key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});leafKeys.set(leaf,key);}
