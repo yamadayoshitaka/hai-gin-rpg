@@ -80,6 +80,16 @@ export function prepareNearDefinitionBuckets(baked,objectId){
  }
  cache.set(objectId,buckets);return buckets;
 }
+export async function prewarmNearDefinitionBuckets(baked,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
+ if(!baked)return 0;
+ const ids=new Set(baked.placements.map(p=>p.objectId));
+ let count=0;
+ for(const id of ids){
+ await yieldTurn();if(!isCurrent())break;
+ prepareNearDefinitionBuckets(baked,id);count++;
+ }
+ return count;
+}
 export async function buildNearBuildingBatchIncremental(T,baked,plan,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
  const group=new T.Group(),buckets=new Map();
  try{
