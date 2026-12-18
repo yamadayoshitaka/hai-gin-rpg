@@ -5,7 +5,8 @@ export function bakeBuildings(map,master){
  for(const p of map.buildings||[]){
   if(typeof p.id!=='string'||!p.id||ids.has(p.id)||typeof p.objectId!=='string'||!Array.isArray(p.position)||p.position.length!==3||!p.position.every(Number.isFinite)||!Number.isFinite(p.yaw??0)||!Number.isFinite(p.scale??1)||(p.scale??1)<=0)throw Error('Invalid building placement');
   ids.add(p.id);if(!Object.hasOwn(definitions,p.objectId))Object.defineProperty(definitions,p.objectId,{value:compileBuilding(master,p.objectId),enumerable:true});
-  placements.push({id:p.id,objectId:p.objectId,position:p.position.slice(),yaw:p.yaw??0,scale:p.scale??1});
+  if(p.bgmId!==undefined&&(typeof p.bgmId!=='string'||!/^bgm_[a-z0-9_]+$/.test(p.bgmId)))throw Error('Invalid building BGM reference');
+  placements.push({id:p.id,objectId:p.objectId,position:p.position.slice(),yaw:p.yaw??0,scale:p.scale??1,...(p.bgmId?{bgmId:p.bgmId}:{})});
  }
  return {version:1,definitions,placements,architectureMaterials:structuredClone(master.architectureMaterials||{})};
 }
