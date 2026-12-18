@@ -45,11 +45,11 @@ export function createOptimizationLODAdmission({maxActive=4}={}){
 export function createOptimizationLODState(profile,initialId){
  const tiers=profile?.lod;
  if(!Array.isArray(tiers)||!tiers.some(t=>t.id===initialId))throw new TypeError('Invalid initial LOD');
- let displayed=initialId,desired=initialId,revision=0;
+ let displayed=initialId,desired=initialId,revision=0,pendingId=null,pendingSince=0;
  return {
-  update(distanceM){
+  update(distanceM,now=performance.now()){
    const next=selectOptimizationLOD(profile,distanceM,desired).id;
-   if(next!==desired){desired=next;revision++;}
+   if(next===desired){pendingId=null;}else if(tiers.findIndex(t=>t.id===next)<tiers.findIndex(t=>t.id===desired)){desired=next;revision++;pendingId=null;}else if(pendingId!==next){pendingId=next;pendingSince=now;}else if(now-pendingSince>=300){desired=next;revision++;pendingId=null;}
    return {displayed,desired,revision};
   },
   commit(id,token){
