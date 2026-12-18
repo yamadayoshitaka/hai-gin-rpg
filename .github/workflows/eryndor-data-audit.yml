@@ -88,3 +88,5 @@ jobs:
           path: eryndor-audit.json
 
 # Audit checkpoint for existing DEV publication with verified audio assets.
+
+# Audit integrated radar, guardrail, audio and region LOD fixes (2026-12-18).
