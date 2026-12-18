@@ -251,6 +251,24 @@ jobs:
           (site/'world-environments.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN 環境選択</title><style>body{background:#151a20;color:#eee;font:18px system-ui;margin:48px auto;max-width:640px;padding:16px}a{color:#c1d8e9}li{padding:18px}</style><h1>SILVER REIGN</h1><p>開発・検証・本番</p><ul>'+links+'</ul></html>')
           PY
           if [ "$PROMOTE_MAIN" != true ]; then sha256sum -c /tmp/prod.sha; else grep -v 'site/silver-reign-field.html$' /tmp/prod.sha | sha256sum -c -; fi
+      - name: Stage prepared DEV building regions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEV_SHA: ${{ steps.refs.outputs.dev }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/eryndor-data-audit.yml/runs?head_sha=$DEV_SHA&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')
+          test -n "$run"
+          target=site/map-studio-dev/generated/prepared-building-regions
+          rm -rf "$target"
+          mkdir -p "$target"
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.name=="prepared-building-regions" and .expired==false)] | length')
+          if [ "$count" = 1 ]; then
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n prepared-building-regions -D "$target"
+            python3 -c 'import pathlib,json; files=list(pathlib.Path("site/map-studio-dev/generated/prepared-building-regions").glob("*.json")); assert files; assert all(json.loads(p.read_text())["instanceGroupsVersion"]==1 for p in files)'
+          else
+            echo "No prepared building artifact for this checkpoint; legacy rendering retained"
+          fi
       - name: Stage verified DEV audio
         env:
           GH_TOKEN: ${{ github.token }}
