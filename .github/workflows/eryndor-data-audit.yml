@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/eryndor-data-audit.yml'
       - 'map-studio.html'
+      - 'data/bgm-context-master.json'
+      - 'src/product-audio-context.mjs'
       - 'building-studio.html'
       - 'src/map-studio-renderer.mjs'
       - 'src/map-studio-buildings.mjs'
@@ -35,6 +37,9 @@ jobs:
           const read=n=>JSON.parse(fs.readFileSync('data/map-studio/'+n+'.json','utf8'));
           const d=read('chapter-01-eryndor-map2d'),t=read('chapter-01-eryndor-terrain');
           const report=[];
+          const {bakeBuildings}=await import('./src/map-studio-buildings.mjs');
+          const bgm=new Map(JSON.parse(fs.readFileSync('data/bgm-context-master.json','utf8')).profiles.map(p=>[p.id,p.scope]));
+          const audioMaster=read('objects');
           for(const l of t.locations){
             const m=regionMap(d,t,(l.position[0]-d.origin[0])/5,(l.position[1]-d.origin[1])/5);
             assert.equal(m.tiles.length,m.width*m.height);
@@ -43,6 +48,9 @@ jobs:
             assert(m.tiles.every(x=>typeof x==='string'));
             assert.equal(new Set(m.buildings.map(p=>p.id)).size,m.buildings.length);
             assert(m.buildings.every(p=>p.position.every(Number.isFinite)));
+            if(l.bgmId)assert.equal(bgm.get(l.bgmId),'area');
+            if(l.buildingBgmId){assert.equal(bgm.get(l.buildingBgmId),'building');const p=m.buildings.find(p=>p.id===l.id);assert.equal(p?.bgmId,l.buildingBgmId);assert.equal(bakeBuildings({buildings:[p]},audioMaster).placements[0].bgmId,l.buildingBgmId);}
+            if(l.interiorBgmId){assert.equal(bgm.get(l.interiorBgmId),'area');assert.equal(m.entrances.find(e=>e.id===l.id)?.interiorBgmId,l.interiorBgmId);}
             const copy=JSON.parse(JSON.stringify(m));
             assert.deepEqual(copy,m);
             report.push({id:l.id,tiles:m.tiles.length,buildings:m.buildings.length,rails:m.guardrails.length});
@@ -56,9 +64,10 @@ jobs:
           }
           for(const l of t.locations.filter(l=>['cave','dungeon'].includes(l.type))){
             for(let level=1;level<=(l.type==='cave'?2:3);level++){
-              const m=dungeonMap({destinationId:l.id,type:l.type,name:l.name},level);
+              const m=dungeonMap({destinationId:l.id,type:l.type,name:l.name,interiorBgmId:l.interiorBgmId},level);
               assert.equal(m.tiles.length,m.width*m.height);
               assert.equal(m.interior.floor,-level);
+              assert.equal(m.interior.bgmId,l.interiorBgmId);
               for(const p of [m.spawn,m.interior.exit,m.interior.stairsUp,m.interior.stairsDown].filter(Boolean))assert(m.interior.walkableTiles.includes(m.tiles[Math.floor(p.z)*m.width+Math.floor(p.x)]));
               report.push({id:l.id,level,walkable:m.tiles.filter(x=>m.interior.walkableTiles.includes(x)).length});
             }
