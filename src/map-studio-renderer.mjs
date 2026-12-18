@@ -351,6 +351,7 @@ function prioritizeRoadside(x,z,direction=[0,0]){
  for(const [key,meshes] of roadsideBuilt){const [a,b]=key.split(',').map(Number);const tier=roadsideDesiredLOD(key,x,z);if(tier!=='far'){for(const m of meshes){if(m.userData.roadsideTier===tier)continue;if(!('roadsideNormal' in m.userData))m.userData.roadsideNormal=m.material.normalMap??null;const normal=tier==='near'?m.userData.roadsideNormal:null;if(m.material.normalMap!==normal){m.material.normalMap=normal;m.material.needsUpdate=true;}m.userData.roadsideTier=tier;}if(roadsideTransitions.get(key)?.out){roadsideTransitions.set(key,{start:performance.now(),out:false,initial:meshes[0]?.material.opacity??0,admitted:roadsideTransitions.get(key)?.admitted??false});}continue;}if(roadsideTransitions.get(key)?.out)continue;const initial=meshes[0]?.material.opacity??1;for(const m of meshes){m.material.transparent=true;m.material.depthWrite=false;m.material.needsUpdate=true;}roadsideTransitions.set(key,{start:performance.now(),out:true,initial,admitted:roadsideTransitions.get(key)?.admitted??false});}
 }
 function buildChunkRoadside(p){
+ roadsidePartial=null;
  clear(roadside);
  // Visual chunk index only: baked collision and elevation data remain authoritative.
  const index=roadside.userData.nearPlacementIndex||indexNearPlacements({props:p.props||[],guardrails:(p.guardrails||[]).map(r=>({...r,position:[r.x,r.y,r.z]}))});
@@ -360,9 +361,21 @@ function buildChunkRoadside(p){
  // Keep initial spawn vicinity available before the first frame.
  for(const q of roadsideQueue.take(1,1)){try{installRoadsideDetail(q.key)}finally{roadsideQueue.complete(q.key,q.token)}}
 }
+let roadsidePartial=null;
 function pumpRoadside(budget){
- if(!roadsideQueue?.stats().pending||!budget.reserve({estimatedMs:1}))return;
- for(const q of roadsideQueue.take(1,1)){try{installRoadsideDetail(q.key)}finally{roadsideQueue.complete(q.key,q.token)}}
+ if(!roadsideQueue||(!roadsidePartial&&!roadsideQueue.stats().pending)||!budget.reserve({estimatedMs:1}))return;
+ if(!roadsidePartial){const q=roadsideQueue.take(1,1)[0];if(!q)return;roadsidePartial={q,stage:0,meshes:[],queue:roadsideQueue};}
+ const job=roadsidePartial,{q}=job,b=roadsideBuckets.get(q.key);
+ if(!b||roadsideLODStates.get(q.key)?.stats().desired==='far'){for(const m of job.meshes){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}job.queue.complete(q.key,q.token);roadsidePartial=null;return;}
+ const start=roadside.children.length,subset={props:b.props||[],guardrails:b.guardrails||[]};
+ try{
+ [()=>buildRoadside(subset,false),()=>buildProps(subset),()=>buildRamps(subset),()=>buildElevationProps(subset)][job.stage]();
+ for(const m of roadside.children.slice(start)){m.visible=false;m.userData.roadsideChunk=q.key;m.frustumCulled=true;job.meshes.push(m);}
+ if(++job.stage<4)return;
+ for(const m of job.meshes){m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;m.visible=true;}
+ roadsideBuilt.set(q.key,job.meshes);roadsideTransitions.set(q.key,{start:performance.now(),out:false});
+ job.queue.complete(q.key,q.token);roadsidePartial=null;
+ }catch(e){for(const m of new Set([...job.meshes,...roadside.children.slice(start)])){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}job.queue.complete(q.key,q.token);roadsidePartial=null;throw e;}
 }
 function buildRoadsideChunk(key,bucket){
  const start=roadside.children.length;const subset={props:bucket.props||[],guardrails:bucket.guardrails||[]};
