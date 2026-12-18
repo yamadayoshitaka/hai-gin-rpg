@@ -335,8 +335,8 @@ function resetNearBuildingStream(p){
  for(const placement of p.buildings.placements){const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'middle');nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
  nearBuildingStream=createNearBuildingStream(index,async placement=>{
  const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'near');
- mesh.userData.nearPlacementId=placement.id;buildings.add(mesh);const fallback=fallbacks.get(placement.id);if(fallback)fallback.visible=false;return mesh;
- },mesh=>{buildings.remove(mesh);disposeMapBuildings(mesh);const fallback=fallbacks.get(mesh.userData.nearPlacementId);if(fallback)fallback.visible=true;});
+ mesh.userData.nearPlacementId=placement.id;return mesh;
+ },mesh=>{buildings.remove(mesh);disposeMapBuildings(mesh);const fallback=fallbacks.get(mesh.userData.nearPlacementId);if(fallback&&!([...buildings.children].some(m=>m.userData.nearPlacementId===mesh.userData.nearPlacementId)))fallback.visible=true;},mesh=>{buildings.add(mesh);const fallback=fallbacks.get(mesh.userData.nearPlacementId);if(fallback)fallback.visible=false;});
 }
 let prefetchedBuilding=null;const prefetchedImages=new Map();async function prefetch(p){if(!experimentalNearStream&&prefetchedBuilding?.package!==p){if(prefetchedBuilding)disposeMapBuildings(prefetchedBuilding.group);prefetchedBuilding=null;const group=await restoreBuildingChunks(THREE,p.buildings,80,renderer);prefetchedBuilding={package:p,group};}if(typeof createImageBitmap!=='function')return;for(const c of p.chunks.slice(0,16)){for(const blob of [c.color,c.normal]){if(!blob||prefetchedImages.has(blob))continue;try{const bitmap=await createImageBitmap(blob,{imageOrientation:'flipY'});if(prefetchedImages.size>=32){const [key,value]=prefetchedImages.entries().next().value;value.close();prefetchedImages.delete(key)}prefetchedImages.set(blob,bitmap)}catch{}}}}
 async function prepare(p,progress=()=>{},options={}){
