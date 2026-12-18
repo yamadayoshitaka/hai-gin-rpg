@@ -11,3 +11,28 @@ test('overload reduces budget and recovery restores it',()=>{const b=createOptim
 const keyFields={assetId:'house',revision:'1',lod:'near',assetType:'geometry'};
 test('asset cache keys are stable and separate asset variants',()=>{const k=createAssetCacheKey(keyFields);assert.equal(k,createAssetCacheKey({...keyFields,variant:'default'}));for(const field of Object.keys(keyFields))assert.notEqual(k,createAssetCacheKey({...keyFields,[field]:'other'}));assert.notEqual(k,createAssetCacheKey({...keyFields,variant:'other'}));assert.notEqual(createAssetCacheKey({...keyFields,assetId:'a|b',revision:'c'}),createAssetCacheKey({...keyFields,assetId:'a',revision:'b|c'}));});
 test('asset cache keys reject invalid fields',()=>{for(const field of [...Object.keys(keyFields),'variant'])for(const value of ['', ' ', null, 1, {}])assert.throws(()=>createAssetCacheKey({...keyFields,[field]:value}),TypeError);for(const field of Object.keys(keyFields)){const fields={...keyFields};delete fields[field];assert.throws(()=>createAssetCacheKey(fields),TypeError);}});
+
+test('sync and async acquisitions share resource and reference count',async()=>{
+ const disposed=[],c=createOptimizationCache({maxEntries:1,maxBytes:10,dispose:v=>disposed.push(v)});
+ const value={};const a=c.acquireSync('a',()=>({value,bytes:10}));
+ const b=await c.acquire('a',()=>{throw Error('duplicate load');});
+ assert.equal(a.value,b.value);assert.equal(c.stats().bytes,10);assert.equal(c.stats().references,2);
+ a.release();a.release();assert.equal(c.stats().references,1);
+ c.dispose();assert.deepEqual(disposed,[]);b.release();assert.deepEqual(disposed,[value]);
+});
+test('sync acquisition rejects pending async load and reuses completed asset',async()=>{
+ const c=createOptimizationCache({maxEntries:1,dispose:()=>{}});
+ const pending=c.acquire('a',()=>({value:42,bytes:1}));
+ assert.throws(()=>c.acquireSync('a',()=>{throw Error('duplicate load');}),/pending/);
+ const a=await pending;const b=c.acquireSync('a',()=>{throw Error('duplicate load');});
+ assert.equal(b.value,42);a.release();b.release();c.dispose();
+});
+test('sync failure permits retry and capacity eviction',()=>{
+ const disposed=[],c=createOptimizationCache({maxEntries:1,maxBytes:10,dispose:v=>disposed.push(v)});
+ assert.throws(()=>c.acquireSync('a',()=>{throw Error('failure');}),/failure/);
+ assert.equal(c.stats().entries,0);
+ const a=c.acquireSync('a',()=>({value:'a',bytes:10}));a.release();
+ const b=c.acquireSync('b',()=>({value:'b',bytes:10}));
+ assert.deepEqual(disposed,['a']);b.release();c.dispose();assert.deepEqual(disposed,['a','b']);
+ assert.throws(()=>c.acquireSync('c',()=>({value:'c',bytes:1})),/closed/i);
+});
