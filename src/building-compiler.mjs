@@ -95,13 +95,15 @@ export function generateArchitecturePixels(T,d){
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
  return {N,albedo,normal,rough};
 }
-function architectureTexture(T,d){
- const {N,albedo,normal,rough}=generateArchitecturePixels(T,d);
+export const ARCHITECTURE_PIXEL_REVISION='1';
+export function architecturePixelKey(d){return JSON.stringify([ARCHITECTURE_PIXEL_REVISION,Math.min(256,MOBILE_TEXTURE_LIMITS.building),Object.entries(d).sort(([a],[b])=>a.localeCompare(b))]);}
+export function createArchitectureTextures(T,{N,albedo,normal,rough}){
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
  // glTF packed metallic-roughness: G = roughness, B = 1 (scalar metalness preserved).
  const metallicRoughness=tex(rough);
  return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:metallicRoughness,metalnessMap:metallicRoughness};
 }
+function architectureTexture(T,d){return createArchitectureTextures(T,generateArchitecturePixels(T,d));}
 // Share immutable material textures across live building models, with reference counting.
 const architectureCache=new WeakMap();
 const architectureTiming=new WeakMap();
