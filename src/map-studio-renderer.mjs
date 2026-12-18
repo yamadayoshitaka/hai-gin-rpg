@@ -318,11 +318,15 @@ function buildVegetation(p,far=false){
 function buildElevationProps(p){for(const id of ['step-stone','cliff-rock','stairs-stone']){const list=(p.props||[]).filter(q=>q.objectId===id);if(!list.length)continue;const profile=elevationGeometryProfile(list[0].geometryProfile);if(!profile)continue;const key='roadside-prop:stone';if(!surfaces.has(key))surfaces.set(key,surface('stone',null,'stone-signpost'));const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92,...surfaces.get(key)}),list.length*profile.parts.length),o=new THREE.Object3D();let i=0;for(const q of list){const [x,y,z]=q.position,a=q.yaw||0,s=q.scale||1;for(const part of profile.parts){const [dx,dy,dz]=part.position;o.position.set(x+(dx*Math.cos(a)+dz*Math.sin(a))*s,y+dy*s,z+(-dx*Math.sin(a)+dz*Math.cos(a))*s);o.rotation.set(0,a,0);o.scale.set(...part.size.map(v=>v*s));o.updateMatrix();mesh.setMatrixAt(i++,o.matrix)}}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();roadside.add(mesh)}}
 function buildRamps(p){for(const id of ['slope-gentle','slope-steep']){const list=(p.props||[]).filter(q=>q.objectId===id);if(!list.length)continue;const profile=rampGeometryProfile(list[0].geometryProfile);if(!profile)continue;const key='roadside-prop:stone';if(!surfaces.has(key))surfaces.set(key,surface('stone',null,'stone-signpost'));const mesh=new THREE.InstancedMesh(createRampGeometry(profile),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92,...surfaces.get(key)}),list.length),o=new THREE.Object3D();list.forEach((q,i)=>{o.position.set(...q.position);o.rotation.set(0,q.yaw||0,0);o.scale.setScalar(q.scale||1);o.updateMatrix();mesh.setMatrixAt(i,o.matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();roadside.add(mesh)}}
 function buildProps(p){const shapes={'signpost-wood':[[0,.9,0,.12,1.8,.12,0x725039],[0,1.65,0,.9,.32,.12,0x956b42]],'signpost-junction':[[0,1,0,.14,2,.14,0x725039],[0,1.7,0,1.1,.3,.14,0x956b42]],'warning-sign':[[0,.8,0,.12,1.6,.12,0x725039],[0,1.45,0,.65,.55,.12,0xa78645]],'signpost-stone':[[0,.55,0,.45,1.1,.35,0x88847b]],'milestone-stone':[[0,.4,0,.35,.8,.35,0x88847b]],'border-marker':[[0,.5,0,.4,1,.4,0x88847b]]};for(const [id,fallback] of Object.entries(shapes)){const list=(p.props||[]).filter(q=>q.objectId===id);if(!list.length)continue;const profile=list[0].geometryProfile,d=profile?.dimensions;let parts=fallback;if(d&&[d.width,d.height,d.depth].every(v=>Number.isFinite(v)&&v>0)){const {width:w,height:h,depth:z}=d;if(profile.model?.type==='milestone')parts=[[0,h/2,0,w,h,z,0x88847b]];else if(profile.model?.type==='signpost'){const n=Math.max(1,Math.min(8,Math.floor(profile.model.boards||1))),bh=Math.min(h*.22,h*.65/n);parts=[[0,h/2,0,Math.min(w*.13,z),h,z*.65,0x725039]];for(let j=0;j<n;j++)parts.push([0,h-bh/2-j*bh*1.15,0,w,bh,z*.5,0x956b42])}}const materialId=['wood','stone'].includes(profile?.material)?profile.material:(id.includes('stone')||id==='border-marker'?'stone':'wood');const key='roadside-prop:'+materialId;if(!surfaces.has(key))surfaces.set(key,surface(materialId,null,materialId+'-signpost'));for(const [dx,dy,dz,sx,sy,sz,color] of parts){const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9,...surfaces.get(key),normalScale:new THREE.Vector2(.65,.65)}),list.length),o=new THREE.Object3D();list.forEach((q,i)=>{const [x,y,z]=q.position,s=q.scale||1,a=q.yaw||0;o.position.set(x+(dx*Math.cos(a)+dz*Math.sin(a))*s,y+dy*s,z+(-dx*Math.sin(a)+dz*Math.cos(a))*s);o.rotation.set(0,a,0);o.scale.set(sx*s,sy*s,sz*s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix)});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();roadside.add(mesh)}}}
-let roadsideQueue=null,roadsideBuckets=null;const roadsideBuilt=new Set();
+let roadsideQueue=null,roadsideBuckets=null;const roadsideBuilt=new Map();
 function prioritizeRoadside(x,z,direction=[0,0]){
  if(!roadsideQueue||!roadsideBuckets)return;
  const n=Math.hypot(...direction),ux=n?direction[0]/n:0,uz=n?direction[1]/n:0;
- roadsideQueue.enqueueAll([...roadsideBuckets].filter(([key,b])=>!roadsideBuilt.has(key)&&(b.props?.length||b.guardrails?.length)).map(([key])=>{const [a,b]=key.split(',').map(Number),dx=(a+.5)*30-x,dz=(b+.5)*30-z;return {key,priority:-Math.hypot(dx,dz)+.65*(dx*ux+dz*uz)}}));
+ const cx=Math.floor(x/30),cz=Math.floor(z/30),wanted=[];
+ // Roadside visibility uses a wider window than high-detail buildings.
+ for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const key=(cx+dx)+','+(cz+dz),b=roadsideBuckets.get(key);if(!roadsideBuilt.has(key)&&(b?.props?.length||b?.guardrails?.length))wanted.push({key,priority:-Math.hypot(dx,dz)+.65*(dx*ux+dz*uz)});}
+ roadsideQueue.retainOnly(wanted.map(q=>q.key));roadsideQueue.enqueueAll(wanted);
+ for(const [key,meshes] of roadsideBuilt){const [a,b]=key.split(',').map(Number);if(Math.max(Math.abs(a-cx),Math.abs(b-cz))<=5)continue;for(const m of meshes){roadside.remove(m);m.dispose?.();m.geometry?.dispose();m.material?.dispose();}roadsideBuilt.delete(key);}
 }
 function buildChunkRoadside(p){
  clear(roadside);
@@ -332,11 +336,11 @@ function buildChunkRoadside(p){
  const sx=p.spawn.x*p.tileSize,sz=p.spawn.z*p.tileSize;
  prioritizeRoadside(sx,sz);
  // Keep initial spawn vicinity available before the first frame.
- for(const q of roadsideQueue.take(1,1)){try{buildRoadsideChunk(q.key,roadsideBuckets.get(q.key));roadsideBuilt.add(q.key)}finally{roadsideQueue.complete(q.key,q.token)}}
+ for(const q of roadsideQueue.take(1,1)){try{roadsideBuilt.set(q.key,buildRoadsideChunk(q.key,roadsideBuckets.get(q.key)))}finally{roadsideQueue.complete(q.key,q.token)}}
 }
 function pumpRoadside(budget){
  if(!roadsideQueue?.stats().pending||!budget.reserve({estimatedMs:1}))return;
- for(const q of roadsideQueue.take(1,1)){try{buildRoadsideChunk(q.key,roadsideBuckets.get(q.key));roadsideBuilt.add(q.key)}finally{roadsideQueue.complete(q.key,q.token)}}
+ for(const q of roadsideQueue.take(1,1)){try{roadsideBuilt.set(q.key,buildRoadsideChunk(q.key,roadsideBuckets.get(q.key)))}finally{roadsideQueue.complete(q.key,q.token)}}
 }
 function buildRoadsideChunk(key,bucket){
  const start=roadside.children.length;const subset={props:bucket.props||[],guardrails:bucket.guardrails||[]};
