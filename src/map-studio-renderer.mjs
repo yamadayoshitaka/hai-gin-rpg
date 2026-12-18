@@ -605,6 +605,8 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  preparedBuildingStream.request(keys);
  // Shadow evaluation only: do not hide authoritative fallback meshes yet.
  const visibilityPlan=planPreparedBuildingVisibility(preparedBuildingStream.entries(),nearFallbacks,mesh=>mesh.userData.preparedGpuReady===true);
+ // Clear stale batches even when no placement remains eligible.
+ for(const [,mesh] of preparedBuildingStream.entries())mesh.visible=false;
  if(p.enablePreparedBuildingSwap===true){
  for(const {mesh,active} of visibilityPlan.batches){
  const ids=new Set(active);
