@@ -100,14 +100,16 @@ function architectureTexture(T,d){
 // Share immutable material textures across live building models, with reference counting.
 const architectureCache=new WeakMap();
 function acquireArchitectureMaterial(T,d){let cache=architectureCache.get(T);if(!cache){cache=new Map();architectureCache.set(T,cache)}const key=JSON.stringify(d);let entry=cache.get(key);if(!entry){entry={refs:0,material:new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:d.metalness??0,...architectureTexture(T,d)})};cache.set(key,entry);entry.material.userData.architectureRelease=()=>{if(--entry.refs===0){for(const t of [entry.material.map,entry.material.normalMap,entry.material.roughnessMap])t?.dispose();entry.material.dispose();cache.delete(key)}}}entry.refs++;return entry.material}
+const buildingGeometryPools=new WeakMap();
+const sharedBuildingGeometries=new WeakSet();
 export function createBuildingModel(T,master,compiled,optimized=true,lodLevel=0){
  if(![0,1,2].includes(lodLevel))throw Error('Invalid LOD level');
  const group=new T.Group();group.userData={objectId:compiled.objectId,stats:compiled.stats};
- const mat=new Map(),geo=new Map();
+ const mat=new Map();if(!buildingGeometryPools.has(T))buildingGeometryPools.set(T,new Map());const geo=buildingGeometryPools.get(T);
  function resources(p){if(!mat.has(p.material)){const d=master.architectureMaterials[p.material];mat.set(p.material,acquireArchitectureMaterial(T,d))}
- if(!geo.has(p.shape)){let g;if(p.shape==='box'){g=new T.BoxGeometry(1,1,1);g.translate(0,.5,0)}
+ const geometryKey=p.shape+'|'+(p.shape==='cylinder'?lodLevel:0);if(!geo.has(geometryKey)){let g;if(p.shape==='box'){g=new T.BoxGeometry(1,1,1);g.translate(0,.5,0)}
  else if(p.shape==='cylinder'){g=new T.CylinderGeometry(.5,.5,1,[24,12,6][lodLevel]);g.translate(0,.5,0)}
- else{const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5)}geo.set(p.shape,g)}return [geo.get(p.shape),mat.get(p.material)]}
+ else{const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5)}geo.set(geometryKey,g);sharedBuildingGeometries.add(g)}return [geo.get(geometryKey),mat.get(p.material)]}
  if(optimized){for(const parts of compiled.groups){const [g,m]=resources(parts[0]);const mesh=new T.InstancedMesh(g,m,parts.length);parts.forEach((p,i)=>mesh.setMatrixAt(i,new T.Matrix4().fromArray(p.matrix)));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData.paths=parts.map(p=>p.path);group.add(mesh)}}
  else for(const p of compiled.leaves){const [g,m]=resources(p),mesh=new T.Mesh(g,m);mesh.matrix.fromArray(p.matrix);mesh.matrixAutoUpdate=false;mesh.userData.path=p.path;group.add(mesh)}
  return group;
@@ -180,4 +182,4 @@ export function createBuildingDebris(part,state,count=4){
  return {path:part.path+'/debris-'+i,shape:'box',material:part.material,bodyType:'dynamic',gravityEnabled:true,gravityAccelerationMps2:[0,-9.81,0],massKg:part.massKg==null?null:part.massKg/count,volumeM3:part.volumeM3==null?null:part.volumeM3/count,collider:{type:'box',bounds:{min:lo,max:hi}},state:{position:[0,0,0],velocity:[0,0,0]}};
  });
 }
-export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
+export function disposeBuildingModel(group){const seen=new Set();group.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);if(sharedBuildingGeometries.has(r))continue;if(r.isMaterial&&r.userData.architectureRelease){r.userData.architectureRelease();continue}if(r.isMaterial)for(const t of [r.map,r.normalMap,r.roughnessMap])if(t&&!seen.has(t)){seen.add(t);t.dispose()}r.dispose()}})}
