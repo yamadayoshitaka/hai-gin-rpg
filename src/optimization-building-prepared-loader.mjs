@@ -6,6 +6,11 @@ export function loadPreparedBuildingBuilder(T,baked,manifest,sourceRevision){
  if(typeof sourceRevision!=='string'||!sourceRevision||manifest.version!==BUILDING_PREPARED_VERSION||manifest.sourceRevision!==sourceRevision)return {builder:null,reason:'stale-manifest'};
  try{
   const normalized=createBuildingPreparedManifest(manifest);
+  if(manifest.instanceGroupsVersion===1){
+   const source=new Map(manifest.chunks.map(c=>[c.key,c]));
+   normalized.instanceGroupsVersion=1;
+   for(const chunk of normalized.chunks)chunk.instanceGroups=source.get(chunk.key)?.instanceGroups;
+  }
   const builder=createPreparedBuildingMeshBuilder(T,baked,normalized,sourceRevision);
   return {builder,reason:null};
  }catch(error){
