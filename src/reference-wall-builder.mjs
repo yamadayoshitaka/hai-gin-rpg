@@ -19,3 +19,22 @@ export function splitReferenceWall({width,height,thickness,openings=[]}){
  });
  return splitReferenceWall({width:e.width,height:e.wallHeight,thickness:e.wallThickness,openings}).map((p,i)=>({...p,id:'reference-front-'+i,objectId:'arch-part-plaster',position:[p.position[0],p.position[1],e.depth/2-e.wallThickness/2]}));
  }
+
+ // Wall-local x follows the rotation of each wall; missing observations are never silently filled.
+ export function buildReferenceWalls(design){
+ if(design.units!=='m'||design.axis!=='Y-up')throw Error('Unsupported reference coordinates');
+ const e=design.envelope, t=e.wallThickness;
+ if(![e.width,e.depth,e.wallHeight,t].every(v=>Number.isFinite(v)&&v>0)||2*t>=Math.min(e.width,e.depth))throw Error('Invalid envelope');
+ const configs={front:[e.width,0,0,e.depth/2-t/2],rear:[e.width,180,0,-e.depth/2+t/2],left:[e.depth-2*t,-90,-e.width/2+t/2,0],right:[e.depth-2*t,90,e.width/2-t/2,0]};
+ const parts=[],pending=[];
+ for(const [wall,[width,angle,cx,cz]] of Object.entries(configs)){
+ if(wall==='front'){parts.push(...buildReferenceFront(design));continue}
+ const observation=design.wallObservations?.[wall];
+ if(observation?.complete!==true){pending.push(wall);continue}
+ const openings=observation.openings;
+ if(!Array.isArray(openings))throw Error('Missing observed openings');
+ const a=angle*Math.PI/180;
+ parts.push(...splitReferenceWall({width,height:e.wallHeight,thickness:t,openings}).map((p,i)=>({...p,id:'reference-'+wall+'-'+i,objectId:'arch-part-plaster',position:[cx+p.position[0]*Math.cos(a),p.position[1],cz-p.position[0]*Math.sin(a)],rotation:[0,angle,0]})));
+ }
+ return {parts,pending};
+ }
