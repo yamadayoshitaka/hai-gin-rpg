@@ -9,3 +9,6 @@ export const ERYNDOR_LEGACY_OPTIMIZATION=Object.freeze({
 
 // Shared runtime texture limits; preserve source masters.
 export const MOBILE_TEXTURE_LIMITS=Object.freeze({face:2048,body:1024,equipment:1024,building:1024,terrain:1024,prop:512,tree:512,grass:256,horizon:1024,default:1024});
+
+// Unknown asset categories inherit the mobile default instead of bypassing limits.
+export function mobileTextureLimit(category){return Object.hasOwn(MOBILE_TEXTURE_LIMITS,category)?MOBILE_TEXTURE_LIMITS[category]:MOBILE_TEXTURE_LIMITS.default;}
