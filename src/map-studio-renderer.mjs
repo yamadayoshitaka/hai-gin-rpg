@@ -402,12 +402,14 @@ function clearFallbackBatches(){for(const mesh of fallbackBatchMeshes.values()){
 function applyFallbackBatchCoverage(){
  const covered=new Map();
  for(const mesh of fallbackBatchMeshes.values()){
+ let activeCount=0;
  for(const id of mesh.userData.placementIds){
  const fallback=nearFallbacks.get(id);
  const visible=!!fallback?.visible&&fallback.userData.fallbackLOD===mesh.userData.fallbackLOD;
  const states=mesh.userData.placementVisibility??=new Map();if(states.get(id)!==visible){setFallbackPlacementVisible(THREE,mesh.userData.placementIndex,id,visible);states.set(id,visible);}
- if(visible)covered.set(id,mesh);
+ if(visible){covered.set(id,mesh);activeCount++;}
  }
+ mesh.visible=activeCount>0;
  }
  for(const [id,fallback] of nearFallbacks){
  const individualVisible=!covered.has(id);
