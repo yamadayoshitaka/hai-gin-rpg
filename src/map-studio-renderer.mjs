@@ -399,6 +399,21 @@ let nearBuildingStream=null;
 let incrementalBuildingTiming=null;
 const nearFallbacks=new Map(),buildingTransitions=new Map();const fallbackBatchMeshes=new Map();
 function clearFallbackBatches(){for(const mesh of fallbackBatchMeshes.values()){buildings.remove(mesh);disposeMapBuildings(mesh);}fallbackBatchMeshes.clear();}
+function syncFallbackBatches(p){
+ if(!p?.buildings)return;
+ const plans=planBuildingFallbackBatches(nearFallbacks,ERYNDOR_LEGACY_OPTIMIZATION.building.chunkSizeM);
+ for(const [key,plan] of plans){
+ const old=fallbackBatchMeshes.get(key);
+ const signature=JSON.stringify(plan.placements.map(p=>p.id).sort());
+ if(old?.userData.batchSignature===signature)continue;
+ const mesh=buildFallbackBatch(THREE,p.buildings,plan);
+ mesh.userData.batchSignature=signature;
+ buildings.add(mesh);fallbackBatchMeshes.set(key,mesh);
+ if(old){buildings.remove(old);disposeMapBuildings(old);}
+ }
+ for(const [key,mesh] of fallbackBatchMeshes){if(plans.has(key))continue;buildings.remove(mesh);disposeMapBuildings(mesh);fallbackBatchMeshes.delete(key);}
+}
+
 const buildingLODHistory={switches:0,reversals:0,recent:[]};function recordBuildingLOD(id,from,to){if(from===to)return;const now=performance.now();const previous=buildingLODHistory.recent.findLast(e=>e.id===id);buildingLODHistory.switches++;if(previous&&previous.from===to&&previous.to===from&&now-previous.at<1000)buildingLODHistory.reversals++;buildingLODHistory.recent.push({id,from,to,at:now});if(buildingLODHistory.recent.length>128)buildingLODHistory.recent.shift();}let buildingResetting=false;
 function releaseBuildingDetail(mesh){lodAdmission.finish(mesh);buildingTransitions.delete(mesh);buildings.remove(mesh);disposeMapBuildings(mesh);}
 function flushBuildingTransitions(){for(const [mesh,t] of buildingTransitions)if(t.out)releaseBuildingDetail(mesh);for(const mesh of buildingTransitions.keys())lodAdmission.finish(mesh);buildingTransitions.clear();}
