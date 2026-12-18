@@ -59,3 +59,15 @@ export function createOptimizationLODState(profile,initialId){
   stats(){return {displayed,desired,revision,pending:displayed!==desired};}
  };
 }
+
+// Shared world-metre profiles for the new world renderer. Near/middle/far
+// boundaries are provisional; callers retain their displayed tier until ready.
+export const ERYNDOR_WORLD_LOD=Object.freeze({
+ terrain:Object.freeze({lod:Object.freeze([Object.freeze({id:'near'}),Object.freeze({id:'middle',enterM:100,exitM:120}),Object.freeze({id:'far',enterM:180,exitM:220})])}),
+ objects:Object.freeze({lod:Object.freeze([Object.freeze({id:'near'}),Object.freeze({id:'middle',enterM:30,exitM:45}),Object.freeze({id:'far',enterM:90,exitM:120})])})
+});
+export function selectWorldBoundsLOD(category,x,z,bounds,currentId=null){
+ const profile=ERYNDOR_WORLD_LOD[category];
+ if(!profile)throw new RangeError('Unknown world LOD category');
+ return selectOptimizationLOD(profile,distanceToOptimizationBounds(x,z,bounds),currentId);
+}
