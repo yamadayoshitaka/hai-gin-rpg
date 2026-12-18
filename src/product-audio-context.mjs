@@ -14,7 +14,7 @@ export function createProductAudioContext(master){
   let building;
   for(const p of placements){
    const c=context(p);if(!c||!p.id)continue;
-   const profile=c.classId??'';
+   const profile=p.bgmId??c.classId??'';
    if(p.id===buildingInstanceId&&profile.startsWith('bgm_'))building={bgmId:profile};
    if(!profile.startsWith('object:'))continue;
    const position=xyz(p.position);if(!valid(position)||!valid(listener)||Math.hypot(position.x-listener.x,position.y-listener.y,position.z-listener.z)>=25)continue;
