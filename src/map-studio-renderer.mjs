@@ -451,7 +451,7 @@ function applyFallbackBatchCoverage(){
  let activeCount=0;
  for(const id of mesh.userData.placementIds){
  const fallback=nearFallbacks.get(id);
- const visible=!!fallback?.visible&&fallback.userData.fallbackLOD===mesh.userData.fallbackLOD;
+ const visible=!!fallback?.visible&&fallback.userData.fallbackLOD===mesh.userData.fallbackLOD&&mesh.userData.placementIndex.has(id);
  const states=mesh.userData.placementVisibility??=new Map();if(states.get(id)!==visible){setFallbackPlacementVisible(THREE,mesh.userData.placementIndex,id,visible);states.set(id,visible);}
  if(visible){covered.set(id,mesh);activeCount++;}
  }
@@ -468,7 +468,7 @@ function syncFallbackBatches(p){
  for(const [key,plan] of plans){
  const old=fallbackBatchMeshes.get(key);
  const signature=JSON.stringify(plan.placements.map(p=>p.id).sort());
- if(old?.userData.batchSignature===signature)continue;
+ if(old?.userData.batchSignature===signature||old&&plan.placements.every(p=>old.userData.placementIndex.has(p.id)))continue;
  if(!currentFrameBudget.reserve({estimatedMs:2}))continue;
  const mesh=buildFallbackBatch(THREE,p.buildings,plan);
  mesh.userData.batchSignature=signature;
