@@ -8,6 +8,8 @@ permissions:
   contents: read
   actions: read
   deployments: read
+  pages: write
+  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -44,9 +46,37 @@ jobs:
           sha256sum --quiet -c /tmp/base.sha
           test -s pages-dist/dev-product/src/product-audio-context.mjs
           test -s pages-dist/dev-product/data/bgm-context-master.json
+      - name: Verify Pages archive size
+        run: |
+          tar -cf /tmp/pages-size.tar -C pages-dist .
+          bytes=$(stat -c %s /tmp/pages-size.tar)
+          echo "Uncompressed Pages archive: $bytes bytes"
+          test "$bytes" -lt 10000000000
+          rm /tmp/pages-size.tar
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
       - uses: actions/upload-artifact@v4
         with:
           name: dev-product-overlay-candidate
           path: pages-dist
           include-hidden-files: true
           retention-days: 7
+  publish:
+    if: github.ref_name == 'dev'
+    needs: overlay
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verify published product entry and audio
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          curl --retry 5 --retry-all-errors -fsSL "${PAGE_URL%/}/dev-product/map-studio.html" -o /tmp/product.html
+          curl --retry 5 --retry-all-errors -fsSL "${PAGE_URL%/}/dev-product/generated/audio-unified/audio-preview.json" -o /tmp/audio.json
+          python3 -c 'import json; assert len(json.load(open("/tmp/audio.json"))) == 200'
