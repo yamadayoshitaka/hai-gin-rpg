@@ -334,7 +334,7 @@ function buildProps(p,far=false){const shapes={'signpost-wood':[[0,.9,0,.12,1.8,
 const roadsideUnitBox=new THREE.BoxGeometry(1,1,1);
 let roadsideQueue=null,roadsideBuckets=null;const roadsideBuilt=new Map(),roadsideFallbacks=new Map(),roadsideTransitions=new Map();
 function buildRoadsideFallbacks(){
- for(const [key,b] of roadsideBuckets){const start=roadside.children.length;const stages=[()=>buildRoadside({guardrails:b.guardrails||[]},false,true),()=>buildProps({props:b.props||[]},true),()=>buildRamps({props:b.props||[]},true),()=>buildElevationProps({props:b.props||[]},true)];for(let stage=0;stage<stages.length;stage++){const offset=roadside.children.length;stages[stage]();for(const mesh of roadside.children.slice(offset))mesh.userData.roadsideStage=stage;}roadsideFallbacks.set(key,roadside.children.slice(start));}
+ for(const [key,b] of roadsideBuckets){const start=roadside.children.length;const stages=[()=>buildRoadside({guardrails:b.guardrails||[]},false,true),()=>buildProps({props:b.props||[]},true),()=>buildRamps({props:b.props||[]},true),()=>buildElevationProps({props:b.props||[]},true)];for(let stage=0;stage<stages.length;stage++){const offset=roadside.children.length;stages[stage]();for(const mesh of roadside.children.slice(offset)){mesh.userData.roadsideStage=stage;mesh.userData.roadsideChunk=key;mesh.frustumCulled=true;if(mesh.isInstancedMesh)mesh.computeBoundingSphere();}}roadsideFallbacks.set(key,roadside.children.slice(start));}
 }
 function installRoadsideDetail(key){const meshes=buildRoadsideChunk(key,roadsideBuckets.get(key));roadsideBuilt.set(key,meshes);roadsideTransitions.set(key,{start:performance.now(),out:false});for(const m of meshes){m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;}
 }
