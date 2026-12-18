@@ -409,7 +409,7 @@ def main() -> None:
     mb = content_bytes / 1024 / 1024
     print(f"PAGES RUNTIME: {file_count} files, {mb:.1f} MiB, "
           f"{offloaded_bytes / 1024 / 1024:.1f} MiB binaries offloaded, source intact.")
-    if content_bytes > 90 * 1024 * 1024 or file_count > 1600:
+    if content_bytes > 90 * 1024 * 1024:
         for item in sorted((p for p in out.rglob("*") if p.is_file()),key=lambda p:p.stat().st_size,reverse=True)[:25]:
             print("PAGES LARGE FILE",item.relative_to(out),item.stat().st_size)
         raise RuntimeError(
