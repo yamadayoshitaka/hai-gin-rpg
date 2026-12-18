@@ -416,6 +416,7 @@ function updateNearPlan(p,x,z,now,yaw){
  nearBuildingStream?.update(buildingRequestKeys);
  // Track the desired fallback tier without replacing a visible building prematurely.
  for(const mesh of nearFallbacks.values()){const placement=mesh.userData.lodPlacement;if(!placement)continue;const [bx,,bz]=placement.position;mesh.userData.desiredFallbackLOD=mesh.userData.fallbackState.update(Math.hypot(bx-x*p.tileSize,bz-z*p.tileSize)).desired;}
+ if(experimentalNearStream&&currentFrameBudget.reserve({estimatedMs:1})){for(const mesh of nearFallbacks.values()){const u=mesh.userData;if(!mesh.visible||!u.lodPlacement)continue;const tier=u.desiredFallbackLOD==='far'?'far':'middle';if(u.fallbackLOD===tier)continue;const replacement=restoreDeferredBuilding(THREE,p.buildings,u.lodPlacement,tier);for(const child of [...mesh.children]){mesh.remove(child);disposeMapBuildings(child);}for(const child of [...replacement.children])mesh.add(child);u.fallbackLOD=tier;break;}}
  const nearBudget=currentFrameBudget;
  if(experimentalNearStream){
  prioritizeRoadside(x*p.tileSize,z*p.tileSize,direction);
