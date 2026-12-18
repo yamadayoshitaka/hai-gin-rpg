@@ -14,6 +14,8 @@ on:
       - 'building-studio.html'
       - 'src/map-studio-renderer.mjs'
       - 'src/near-chunk-policy.mjs'
+      - 'src/optimization-profile.mjs'
+      - 'tests/optimization-profile.test.mjs'
       - 'scripts/test-near-chunk-policy.mjs'
       - 'src/map-studio-buildings.mjs'
       - 'src/building-compiler.mjs'
@@ -28,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test shared optimization profiles
+        run: node --test tests/optimization-profile.test.mjs
       - name: Test near chunk streaming lifecycle
         run: node scripts/test-near-chunk-policy.mjs
       - name: Check editor syntax and generate all location regions
