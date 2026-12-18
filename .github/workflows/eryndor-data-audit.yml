@@ -10,6 +10,8 @@ on:
       - 'src/product-audio-context.mjs'
       - 'building-studio.html'
       - 'src/map-studio-renderer.mjs'
+      - 'src/near-chunk-policy.mjs'
+      - 'scripts/test-near-chunk-policy.mjs'
       - 'src/map-studio-buildings.mjs'
       - 'src/building-compiler.mjs'
       - 'data/map-studio/objects.json'
@@ -23,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test near chunk streaming lifecycle
+        run: node scripts/test-near-chunk-policy.mjs
       - name: Check editor syntax and generate all location regions
         run: |
           node --input-type=module <<'JS'
