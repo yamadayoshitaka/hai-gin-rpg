@@ -10,7 +10,7 @@ import {materialPixels} from './map-studio-material-pixels.mjs';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 // Deterministic seamless material maps, generated once and shared by all tile instances.
-function surface(id,tint=null,variant=id){const {color,normal,N}=materialPixels(id,tint,variant,512);
+function surface(id,tint=null,variant=id){const {color,normal,N}=materialPixels(id,tint,variant,Math.min(512,MOBILE_TEXTURE_LIMITS.prop));
 function tex(data,srgb){const t=new THREE.DataTexture(data,N,N);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
 return {map:tex(color,true),normalMap:tex(normal,false)};
 }
