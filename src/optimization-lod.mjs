@@ -15,3 +15,10 @@ export function distanceToOptimizationBounds(x,z,b){
  if(!Number.isFinite(x)||!Number.isFinite(z)||!Array.isArray(b)||b.length!==4||!b.every(Number.isFinite)||b[0]>b[2]||b[1]>b[3])throw new TypeError('Invalid position or bounds');
  return Math.hypot(Math.max(b[0]-x,0,x-b[2]),Math.max(b[1]-z,0,z-b[3]));
 }
+
+// Preserve existing square-chunk selection while exposing common LOD semantics.
+export function selectChunkOptimizationLOD({near,retained=false,previousId=null,withinRegion=true}){
+ if(!withinRegion)return 'far';
+ if(near||(retained&&previousId==='near'))return 'near';
+ return 'middle';
+}
