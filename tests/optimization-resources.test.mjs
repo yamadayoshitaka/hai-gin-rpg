@@ -139,3 +139,19 @@ test('LOD supports custom duration, immediate and same-tier transitions',()=>{
  assert.deepEqual(lodTransition(0,{toId:'far',ready:false}),{fromWeight:0,toWeight:1,complete:true});
  assert.throws(()=>lodTransition(NaN),RangeError);assert.throws(()=>lodTransition(0,{durationMs:-1}),RangeError);
 });
+
+import {createOptimizationLODAdmission} from '../src/optimization-lod.mjs';
+test('shared LOD admission limits categories and releases slots',()=>{
+ const admission=createOptimizationLODAdmission({maxActive:2});const budget=createOptimizationFrameBudget().beginFrame({frameMs:16,cpuMs:2});
+ assert.ok(admission.tryStart('terrain:a',budget));assert.ok(admission.tryStart('building:b',budget));assert.ok(admission.tryStart('terrain:a',budget));assert.equal(admission.tryStart('tree:c',budget),false);admission.finish('terrain:a');assert.ok(admission.tryStart('tree:c',budget));admission.clear();assert.equal(admission.stats().active,0);
+ const hot=createOptimizationFrameBudget().beginFrame({frameMs:40,cpuMs:30});assert.equal(admission.tryStart('road:d',hot),false);
+});
+test('resident reservations are independent of upload and rejected atomically',()=>{
+ const scheduler=createOptimizationFrameBudget({maxResidentBytes:100,maxUploadBytes:80});const frame=scheduler.beginFrame({frameMs:16,cpuMs:2,residentBytes:60});
+ assert.ok(frame.reserve({residentIncreaseBytes:30,uploadBytes:20}));const before=frame.stats();assert.equal(frame.reserve({residentIncreaseBytes:11,uploadBytes:1}),false);assert.deepEqual(frame.stats(),before);assert.ok(frame.reserve({residentIncreaseBytes:10,uploadBytes:60}));assert.equal(frame.stats().remainingResidentBytes,0);
+ assert.ok(scheduler.beginFrame({frameMs:16,cpuMs:2,residentBytes:0}).reserve({residentIncreaseBytes:100}));
+});
+test('resident budget blocks second pending visual template across frames',async()=>{
+ let finish;const started=[];const stream=createVisualStream({frameBudget:true,maxBytes:100,load:d=>{started.push(d.url);return new Promise(resolve=>{finish=resolve})},instantiate:()=>({}),remove:()=>{},dispose:()=>{}});
+ const a={...placement('a'),url:'a',bytes:60},b={...placement('b'),url:'b',bytes:60};const cool={frameMs:16,cpuMs:2};stream.update(new Map([['a',a],['b',b]]));stream.tick(cool);await settleStream();stream.tick(cool);await settleStream();assert.deepEqual(started,['a']);finish({});await settleStream();stream.update(new Map([['b',b]]));stream.tick(cool);await settleStream();assert.deepEqual(started,['a','b']);stream.close();finish({});await settleStream();assert.equal(stream.stats().unknownSizes,0);
+});
