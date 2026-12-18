@@ -546,7 +546,13 @@ function resetNearBuildingStream(p){
  buildingResetting=true;nearBuildingStream?.close();flushBuildingTransitions();buildingResetting=false;nearBuildingStream=null;clearFallbackBatches();nearFallbacks.clear();
  if(!p.buildings)return;
  const prepared=roadside.userData.preparedBuildingBuilder;
- if(prepared)preparedBuildingStream=createPreparedBuildingStream(prepared,{schedule:fn=>setTimeout(fn,0),dispose:mesh=>{buildings.remove(mesh);disposeMapBuildings(mesh);}});
+ if(prepared)preparedBuildingStream=createPreparedBuildingStream(prepared,{schedule:fn=>setTimeout(fn,0),prepare:async mesh=>{
+ const textures=new Set();
+ mesh.traverse(node=>{for(const m of Array.isArray(node.material)?node.material:[node.material]){if(!m)continue;for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap'])if(m[key]?.isTexture)textures.add(m[key]);}});
+ if(typeof renderer.initTexture!=='function'||typeof renderer.compileAsync!=='function')throw Error('GPU preparation unavailable');
+ for(const tex of textures){if(preparedWorldTextures.get(tex)===tex.version)continue;await new Promise(resolve=>setTimeout(resolve,0));rememberPreparedWorldTexture(tex);}
+ await renderer.compileAsync(mesh,camera,scene);
+ },dispose:mesh=>{buildings.remove(mesh);disposeMapBuildings(mesh);}});
  const index=roadside.userData.nearBuildingIndex;
  const fallbacks=new Map();
  for(const placement of p.buildings.placements){const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'middle');mesh.userData.lodPlacement=placement;mesh.userData.fallbackLOD='middle';mesh.userData.fallbackState=createOptimizationLODState(ERYNDOR_WORLD_LOD.objects,'middle');nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
