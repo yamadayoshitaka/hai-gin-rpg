@@ -86,3 +86,5 @@ jobs:
         with:
           name: eryndor-audit
           path: eryndor-audit.json
+
+# Audit checkpoint for existing DEV publication with verified audio assets.
