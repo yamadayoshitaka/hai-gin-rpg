@@ -165,3 +165,10 @@ DEVの 0082dfe, 2b05715, 2446a6f により旧 src/story-chapters.js（20章）�
 計測: buildCount/buildMs/buildPeakMs、prepareMs/preparePeakMs（待機込み）、resident/pending/lastError、candidateBatches/coveredPlacements、drawCalls/triangles/textures/geometries。GPUメモリのバイト数ではない。
 検査: prepared-building-check.yml の構文・計画・表示判定検査、run 50327732003 成功。実描画・実機FPS・負荷削減率は未検証。
 未完了: オフライン統合メッシュの永続化、パッケージ生成接続、実機A/B、フレーム予算内の準備、切替・解放の実画面検証、旧コード廃止。これらを公開有効化の条件とする。
+
+
+## 開発実行モード・工程分割（2026-12-19 確定）
+- 即時モードを必須とし、実行可能な小工程は可能な限り複数まとめて実行する。説明だけで終了せず、対象ソース取得・差分編集・コミット等を実行する。
+- 即時で完遂できない場合は工程を細分化し、完了範囲と残作業を明示する。未実行・未検証を完了扱いしない。
+- 中程度以上の思考モードへの変更はユーザー自身の明示指示がある場合に限る。自動的な切替を前提としない。
+- DEV限定、既存資産再利用、検査はGitHub Actions、STAGE/PRODへの昇格は別途承認という既存運用を維持する。
