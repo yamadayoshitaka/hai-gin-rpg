@@ -56,6 +56,10 @@ jobs:
           const read=n=>JSON.parse(fs.readFileSync('data/map-studio/'+n+'.json','utf8'));
           const d=read('chapter-01-eryndor-map2d'),t=read('chapter-01-eryndor-terrain');
           const report=[];
+          const {prepareBuildingChunkPlan}=await import('./src/optimization-building-prepared-plan.mjs');
+          const {prepareBuildingInstanceGroups}=await import('./src/map-studio-buildings.mjs');
+          const {createHash}=await import('node:crypto');
+          fs.mkdirSync('prepared-building-regions',{recursive:true});
           const {bakeBuildings}=await import('./src/map-studio-buildings.mjs');
           const bgm=new Map(JSON.parse(fs.readFileSync('data/bgm-context-master.json','utf8')).profiles.map(p=>[p.id,p.scope]));
           const audioMaster=read('objects');
@@ -70,6 +74,13 @@ jobs:
             if(l.bgmId)assert.equal(bgm.get(l.bgmId),'area');
             if(l.buildingBgmId){assert.equal(bgm.get(l.buildingBgmId),'building');const p=m.buildings.find(p=>p.id===l.id);assert.equal(p?.bgmId,l.buildingBgmId);assert.equal(bakeBuildings({buildings:[p]},audioMaster).placements[0].bgmId,l.buildingBgmId);}
             if(l.interiorBgmId){assert.equal(bgm.get(l.interiorBgmId),'area');assert.equal(m.entrances.find(e=>e.id===l.id)?.interiorBgmId,l.interiorBgmId);}
+            const baked=bakeBuildings(m,audioMaster);
+            const sourceRevision=createHash('sha256').update(JSON.stringify(baked)).digest('hex');
+            const manifest=prepareBuildingChunkPlan(baked,{chunkSize:80,sourceRevision});
+            const placements=new Map(baked.placements.map(p=>[p.id,p]));
+            for(const chunk of manifest.chunks)chunk.instanceGroups=prepareBuildingInstanceGroups(baked,chunk.placementIds.map(id=>placements.get(id)),chunk.tier);
+            manifest.instanceGroupsVersion=1;
+            fs.writeFileSync('prepared-building-regions/'+encodeURIComponent(l.id)+'.json',JSON.stringify(manifest));
             const copy=JSON.parse(JSON.stringify(m));
             assert.deepEqual(copy,m);
             report.push({id:l.id,tiles:m.tiles.length,buildings:m.buildings.length,rails:m.guardrails.length});
@@ -116,6 +127,12 @@ jobs:
         with:
           name: eryndor-audit
           path: eryndor-audit.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared-building-regions
+          path: prepared-building-regions/
+          if-no-files-found: error
 
 # Audit checkpoint for existing DEV publication with verified audio assets.
 
