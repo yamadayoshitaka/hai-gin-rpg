@@ -65,6 +65,32 @@ jobs:
           test -s map-studio.html
           test -s pages-dist/generated/audio-unified/audio-assets.json
           test -s pages-dist/generated/audio-unified/audio-preview.json
+      - name: Decode every packaged audio file
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+          for file in pages-dist/generated/audio-unified/*.ogg; do
+            ffmpeg -v error -xerror -i "$file" -f null -
+          done
+      - name: Verify browser-facing audio URLs over HTTP
+        run: |
+          set -euo pipefail
+          cp map-studio.html pages-dist/
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory pages-dist >/tmp/audio-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          sleep 2
+          python3 - <<'PY'
+          import json, urllib.request
+          base='http://127.0.0.1:8765/'
+          for name in ('audio-assets.json','audio-preview.json'):
+              with urllib.request.urlopen(base+'generated/audio-unified/'+name) as r:
+                  assets=json.load(r)
+              for key,a in assets.items():
+                  with urllib.request.urlopen(base+a['url']) as r:
+                      assert r.read(4)==b'OggS',key
+              print(name,len(assets),'HTTP audio references passed')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: dev-product-audio-candidate
