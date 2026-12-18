@@ -4,9 +4,9 @@ export function nearChunkPlan(x,z,loaded=[],direction=[0,0],policy=NEAR_CHUNK_PO
  if(![x,z,...direction].every(Number.isFinite))throw Error('Invalid streaming coordinates');
  const {size,loadRadius,retainRadius,maxStartsPerTick}=policy;
  const cx=Math.floor(x/size),cz=Math.floor(z/size),key=(a,b)=>a+','+b;
- const existing=new Set(loaded),wanted=[];
+ const existing=new Set(loaded),wanted=[];const magnitude=Math.hypot(...direction),ux=magnitude>0?direction[0]/magnitude:0,uz=magnitude>0?direction[1]/magnitude:0;
  for(let dz=-loadRadius;dz<=loadRadius;dz++)for(let dx=-loadRadius;dx<=loadRadius;dx++){
- const id=key(cx+dx,cz+dz);if(!existing.has(id))wanted.push({id,priority:Math.hypot(dx,dz)-.35*(dx*direction[0]+dz*direction[1])});
+ const id=key(cx+dx,cz+dz);if(!existing.has(id))wanted.push({id,priority:Math.hypot(dx,dz)-.65*(dx*ux+dz*uz)});
  }
  wanted.sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id));
  const release=loaded.filter(id=>{const [a,b]=id.split(',').map(Number);return Math.max(Math.abs(a-cx),Math.abs(b-cz))>retainRadius});
