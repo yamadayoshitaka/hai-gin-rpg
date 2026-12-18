@@ -59,3 +59,24 @@ jobs:
           assert.equal(m.chunks.length,2);
           for(const chunk of m.chunks)assert.deepEqual(chunk.instanceGroups,prepareBuildingInstanceGroups(baked,baked.placements,chunk.tier));
           JS
+
+      - name: Published manifest lookup checks
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {fetchPreparedBuildingManifest} from './src/optimization-building-prepared-loader.mjs';
+          const baked={placements:[{id:'a'}]};
+          const revision=createHash('sha256').update(JSON.stringify(baked)).digest('hex');
+          const manifest={sourceRevision:revision,instanceGroupsVersion:1,chunks:[]};
+          let requests=0;
+          globalThis.fetch=async url=>{
+            requests++;
+            return {ok:true,json:async()=>String(url).endsWith('/index.json')?{revisions:{[revision]:'region.json'}}:manifest};
+          };
+          assert.deepEqual(await fetchPreparedBuildingManifest(baked),{buildingPreparedManifest:manifest,buildingSourceRevision:revision});
+          assert.equal(await fetchPreparedBuildingManifest({placements:[{id:'b'}]}),null);
+          assert.equal(requests,2);
+          globalThis.fetch=async()=>({ok:false});
+          assert.equal(await fetchPreparedBuildingManifest(baked),null);
+          JS
