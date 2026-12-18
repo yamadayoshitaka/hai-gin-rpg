@@ -124,3 +124,5 @@ jobs:
 # Verify audit-to-DEV-publication automatic workflow chain.
 
 # Publish audited DEV shared optimization checkpoint; preserve existing STAGE and production.
+
+# DEV publication request: audit current checkpoint through existing three-environment-pages workflow.
