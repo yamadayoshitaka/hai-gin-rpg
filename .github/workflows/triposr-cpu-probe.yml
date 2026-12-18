@@ -1,0 +1,35 @@
+name: TripoSR CPU probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/triposr-cpu-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Inspect upstream source and license
+        run: |
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git upstream
+          git -C upstream rev-parse HEAD | tee revision.txt
+          cat upstream/LICENSE
+          cat upstream/requirements.txt
+          python upstream/run.py --help > /tmp/help.txt 2>&1 || cat /tmp/help.txt
+          grep -nE 'device|bake.texture|model.save|export' upstream/run.py || true
+          lscpu
+          free -h
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triposr-source-probe
+          path: |
+            revision.txt
+            upstream/LICENSE
+            upstream/requirements.txt
+            upstream/run.py
