@@ -19,5 +19,8 @@ export function createOptimizationCache({maxEntries,maxBytes=Infinity,dispose}){
 }
 
 export function createAssetCacheKey({assetId,revision,lod,assetType,variant='default'}){
+ for(const [name,value] of Object.entries({assetId,revision,lod,assetType,variant})){
+  if(typeof value!=='string'||!value.trim())throw new TypeError('Invalid asset cache key field: '+name);
+ }
  return JSON.stringify([assetId,revision,lod,assetType,variant]);
 }
