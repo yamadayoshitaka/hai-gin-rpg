@@ -17,3 +17,7 @@ export function createOptimizationCache({maxEntries,maxBytes=Infinity,dispose}){
  }
  return Object.freeze({acquire,stats(){return {entries:entries.size,bytes,hits,misses,references:[...entries.values()].reduce((n,e)=>n+e.refs,0)};},dispose(){closed=true;evict();}});
 }
+
+export function createAssetCacheKey({assetId,revision,lod,assetType,variant='default'}){
+ return JSON.stringify([assetId,revision,lod,assetType,variant]);
+}
