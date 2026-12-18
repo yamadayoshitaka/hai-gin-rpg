@@ -8,17 +8,26 @@ const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage();
  await page.goto(base+'/qa/map-environment-fixture.html');
- const entries=await page.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-  const {generateArchitecturePixels,architecturePixelKey}=await import('/src/building-compiler.mjs');
-  const r=await fetch('/data/map-studio/objects.json');if(!r.ok)throw Error('objects master unavailable');
-  const master=await r.json();const materials=Object.values(master.architectureMaterials||{});if(!materials.length)throw Error('No architecture materials');
-  const seen=new Set(),entries=[];
-  for(const d of materials){const key=architecturePixelKey(d);if(seen.has(key))continue;seen.add(key);const {N,albedo,normal,rough}=generateArchitecturePixels(T,d);entries.push({key,N,bytes:[...albedo,...normal,...rough]});}
-  return entries;
+ const materials=await page.evaluate(async()=>{
+ const r=await fetch('/data/map-studio/objects.json');if(!r.ok)throw Error('objects master unavailable');
+ const {architecturePixelKey}=await import('/src/building-compiler.mjs');
+ const master=await r.json();return [...new Map(Object.values(master.architectureMaterials||{}).map(d=>[architecturePixelKey(d),d]))];
  });
+ if(!materials.length)throw Error('No architecture materials');
  const manifest={version:1,entries:{}};
- for(const {key,N,bytes} of entries){const buffer=Buffer.from(bytes);if(buffer.length!==N*N*12)throw Error('Invalid pixel length');const file=createHash('sha256').update(key).digest('hex')+'.rgba';await writeFile(out+'/'+file,buffer);manifest.entries[key]={file,N,bytes:buffer.length};}
+ for(const [key,d] of materials){
+ const {N,encoded}=await page.evaluate(async d=>{
+ const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+ const {generateArchitecturePixels}=await import('/src/building-compiler.mjs');
+ const {N,albedo,normal,rough}=generateArchitecturePixels(T,d);
+ const encode=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s);};
+ return {N,encoded:[albedo,normal,rough].map(encode)};
+ },d);
+ const buffer=Buffer.concat(encoded.map(x=>Buffer.from(x,'base64')));
+ if(buffer.length!==N*N*12)throw Error('Invalid pixel length');
+ const file=createHash('sha256').update(key).digest('hex')+'.rgba';
+ await writeFile(out+'/'+file,buffer);manifest.entries[key]={file,N,bytes:buffer.length};
+ }
  await writeFile(out+'/manifest.json',JSON.stringify(manifest,null,2)+'\n');
- console.log('Baked architecture textures:',entries.length);
+ console.log('Baked architecture textures:',materials.length);
 }finally{await browser.close();}
