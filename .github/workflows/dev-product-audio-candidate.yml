@@ -11,9 +11,14 @@ permissions:
   actions: read
 jobs:
   candidate:
+    if: github.ref_name == 'dev'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify optimization regression suite
+        run: |
+          node --check src/map-studio-renderer.mjs
+          node --test tests/optimization-resources.test.mjs
       - run: mkdir -p pages-dist
       - name: Stage approved audio and isolated original BGM preview
         if: github.ref_name == 'dev'
@@ -102,6 +107,10 @@ jobs:
           test -s pages-dist/map-studio.html
           test -s pages-dist/src/product-audio-context.mjs
           test -s pages-dist/data/bgm-context-master.json
+          for module in optimization-lod optimization-frame-budget optimization-cache world-asset-stream map-studio-renderer; do
+            cmp "src/$module.mjs" "pages-dist/src/$module.mjs"
+          done
+          printf '%s\n' "$GITHUB_SHA" > pages-dist/dev-revision.txt
       - uses: actions/upload-artifact@v4
         with:
           name: dev-product-site-candidate
