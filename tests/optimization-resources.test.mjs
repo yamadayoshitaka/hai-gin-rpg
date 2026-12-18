@@ -36,3 +36,30 @@ test('sync failure permits retry and capacity eviction',()=>{
  assert.deepEqual(disposed,['a']);b.release();c.dispose();assert.deepEqual(disposed,['a','b']);
  assert.throws(()=>c.acquireSync('c',()=>({value:'c',bytes:1})),/closed/i);
 });
+
+import {createVisualStream} from '../src/world-asset-stream.mjs';
+const settleStream=()=>new Promise(resolve=>setImmediate(resolve));
+const placement=(url)=>({url,p:{}});
+test('visual stream shares templates and releases after last placement',async()=>{
+ const loads=[],removed=[],disposed=[];
+ const stream=createVisualStream({load:async d=>{loads.push(d.url);return {url:d.url}},instantiate:t=>({template:t}),remove:n=>removed.push(n),dispose:t=>disposed.push(t.url)});
+ stream.update(new Map([['a',placement('near')],['b',placement('near')]]));
+ await settleStream();assert.deepEqual(loads,['near']);assert.equal(stream.stats().active,2);
+ stream.update(new Map([['b',placement('near')]]));assert.equal(removed.length,1);assert.deepEqual(disposed,[]);
+ stream.update(new Map());assert.equal(removed.length,2);assert.deepEqual(disposed,['near']);assert.equal(stream.stats().templates,0);stream.close();
+});
+test('visual stream retains old LOD until replacement is ready',async()=>{
+ const removed=[],disposed=[];let finish;
+ const stream=createVisualStream({load:d=>d.url==='far'?{url:'far'}:new Promise(resolve=>{finish=resolve}),instantiate:t=>({url:t.url}),remove:n=>removed.push(n.url),dispose:t=>disposed.push(t.url)});
+ stream.update(new Map([['a',placement('far')]]));await settleStream();
+ stream.update(new Map([['a',placement('near')]]));await settleStream();
+ assert.equal(stream.stats().active,1);assert.deepEqual(removed,[]);assert.deepEqual(disposed,[]);
+ finish({url:'near'});await settleStream();assert.deepEqual(removed,['far']);assert.deepEqual(disposed,['far']);assert.equal(stream.stats().active,1);
+ stream.close();assert.deepEqual(disposed,['far','near']);
+});
+test('visual stream discards late loads after close',async()=>{
+ let finish;const disposed=[];let attached=0;
+ const stream=createVisualStream({load:()=>new Promise(resolve=>{finish=resolve}),instantiate:()=>{attached++;return {}},remove:()=>{},dispose:t=>disposed.push(t)});
+ stream.update(new Map([['a',placement('near')]]));await settleStream();stream.close();finish('late');await settleStream();
+ assert.equal(attached,0);assert.deepEqual(disposed,['late']);assert.equal(stream.stats().templates,0);
+});
