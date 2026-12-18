@@ -95,3 +95,13 @@ export function buildReferenceInterior({width,depth,wallHeight,partitions=[],roo
  }
  return {parts,features};
 }
+
+export function buildReferenceFurnishings({rooms,items,objectIds}){
+ const roomMap=new Map(rooms.map(r=>[r.id,r])),known=new Set(objectIds),ids=new Set();
+ return items.map(i=>{
+ const room=roomMap.get(i.roomId),p=i.position,s=i.scale,rot=i.rotation??[0,0,0];
+ if(!room||!i.id||ids.has(i.id)||!known.has(i.objectId)||!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||!Array.isArray(s)||s.length!==3||!s.every(v=>Number.isFinite(v)&&v>0)||!Array.isArray(rot)||rot.length!==3||!rot.every(Number.isFinite))throw Error('Invalid furnishing');
+ if(Math.abs(p[0]-room.x)>room.width/2||Math.abs(p[2]-room.z)>room.depth/2||p[1]<0)throw Error('Furnishing anchor outside room');
+ ids.add(i.id);return {id:i.id,objectId:i.objectId,roomId:i.roomId,position:[...p],scale:[...s],rotation:[...rot]};
+ });
+}
