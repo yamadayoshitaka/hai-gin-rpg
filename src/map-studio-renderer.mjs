@@ -583,7 +583,7 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  const nearBudget=currentFrameBudget;
  {
  let dispatchAt=performance.now();prioritizeRoadside(x*p.tileSize,z*p.tileSize,direction);timings.nearRoadsidePriorityMs=performance.now()-dispatchAt;
- if(nearLoadTurn%2===0){if(nearBudget.stats().remainingStarts>0&&nearBudget.stats().remainingMs>=1&&nearBudget.reserve({estimatedMs:1})){dispatchAt=performance.now();updateChunkVegetation(buildingRequestKeys,buildingRequestKeys,x*p.tileSize,z*p.tileSize);timings.nearVegetationDispatchMs=performance.now()-dispatchAt;nearLoadTurn++;}}
+ if(nearLoadTurn%2===0){if(nearBudget.stats().remainingStarts>0&&nearBudget.stats().remainingMs>=1&&nearBudget.reserve({estimatedMs:1})){dispatchAt=performance.now();updateChunkVegetation(buildingRequestKeys,[plan.center,...new Set([...plan.requests,...buildingRequestKeys].filter(key=>key!==plan.center))],x*p.tileSize,z*p.tileSize);timings.nearVegetationDispatchMs=performance.now()-dispatchAt;nearLoadTurn++;}}
  else if(nearBudget.stats().remainingStarts>0&&nearBudget.stats().remainingMs>=1){
   nearLoadTurn++;dispatchAt=performance.now();nearBuildingStream?.tick(1,nearBudget).catch(e=>console.warn('Near building stream failed',e));timings.nearBuildingDispatchMs=performance.now()-dispatchAt;
  }
