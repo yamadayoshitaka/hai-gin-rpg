@@ -38,3 +38,19 @@ export function splitReferenceWall({width,height,thickness,openings=[]}){
  }
  return {parts,pending};
  }
+
+ // Frame dimensions are explicit design inputs, not inferred measurements.
+ export function buildReferenceOpening({id,kind,x,y,width,height,frameWidth,frameDepth,glassDepth,mullionWidth=0}){
+ if(typeof id!=='string'||!id||!['window','door'].includes(kind)||![x,y,width,height,frameWidth,frameDepth,mullionWidth].every(Number.isFinite)||frameWidth<=0||frameDepth<=0||width<=2*frameWidth||height<=2*frameWidth||mullionWidth<0||mullionWidth>=width-2*frameWidth)throw Error('Invalid opening frame');
+ const parts=[],add=(suffix,objectId,px,py,w,h,d)=>parts.push({id:id+'-'+suffix,objectId,position:[px,py,0],scale:[w,h,d],rotation:[0,0,0]});
+ for(const s of [-1,1])add(s<0?'left':'right','arch-part-wood-aged',x+s*(width-frameWidth)/2,y,frameWidth,height,frameDepth);
+ add('head','arch-part-wood-aged',x,y+height-frameWidth,width-2*frameWidth,frameWidth,frameDepth);
+ if(kind==='window'){
+ if(!Number.isFinite(glassDepth)||glassDepth<=0||glassDepth>frameDepth)throw Error('Invalid glazing');
+ add('sill','arch-part-wood-aged',x,y,width-2*frameWidth,frameWidth,frameDepth);
+ const inner=width-2*frameWidth;
+ if(mullionWidth>0){add('mullion','arch-part-wood-aged',x,y+frameWidth,mullionWidth,height-2*frameWidth,frameDepth);for(const s of [-1,1])add(s<0?'glass-left':'glass-right','arch-part-glass-old',x+s*(inner+mullionWidth)/4,y+frameWidth,(inner-mullionWidth)/2,height-2*frameWidth,glassDepth);}
+ else add('glass','arch-part-glass-old',x,y+frameWidth,inner,height-2*frameWidth,glassDepth);
+ }
+ return parts;
+ }
