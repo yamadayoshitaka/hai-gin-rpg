@@ -1,0 +1,38 @@
+name: Prepared building regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'src/optimization-building-prepared-*.mjs'
+      - 'src/map-studio-renderer.mjs'
+      - 'tools/prepare-building-chunks.mjs'
+      - '.github/workflows/prepared-building-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax checks
+        run: |
+          for f in src/optimization-building-prepared-*.mjs src/map-studio-renderer.mjs tools/prepare-building-chunks.mjs; do node --check "$f" || exit 1; done
+      - name: Manifest and visibility checks
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {prepareBuildingChunkPlan} from './src/optimization-building-prepared-plan.mjs';
+          import {planPreparedBuildingVisibility} from './src/optimization-building-prepared-visibility.mjs';
+          const baked={definitions:{house:{}},placements:[{id:'a',objectId:'house',position:[-1,0,0]}]};
+          const m=prepareBuildingChunkPlan(baked,{chunkSize:32,sourceRevision:'test'});
+          assert.equal(m.chunks.length,2);
+          assert.equal(m.chunks[0].x,-1);
+          const mesh={userData:{placementIds:['a'],fallbackLOD:'middle',placementIndex:new Map([['a',[]]])}};
+          const fallbacks=new Map([['a',{visible:true,userData:{fallbackLOD:'middle'}}]]);
+          assert.equal(planPreparedBuildingVisibility([['x',mesh]],fallbacks,()=>false).covered.size,0);
+          assert.equal(planPreparedBuildingVisibility([['x',mesh],['y',mesh]],fallbacks,()=>true).covered.size,1);
+          JS
