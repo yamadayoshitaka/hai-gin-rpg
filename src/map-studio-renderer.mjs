@@ -172,7 +172,7 @@ let footLast=null,footSide=1,footMarks=[],footDirty=new Set(),footChunks=new Map
 let envTint=null;let envSeason='spring',envIndex=new Map(),envKey='',envLast=0,grassMesh=null,grassTexture=null;
 function grassInit(){
  if(grassMesh)return;
- const c=canvasOf(512,512),g=c.getContext('2d');
+ const c=canvasOf(256,256),g=c.getContext('2d');g.scale(.5,.5);
  let seed=713;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
  for(let i=0;i<42;i++){const x=75+rnd()*362,h=120+rnd()*365,w=3+rnd()*10,bend=(rnd()-.5)*160,tip=x+bend;const grad=g.createLinearGradient(x,510,tip,510-h);grad.addColorStop(0,'#304321');grad.addColorStop(.55,['#537b31','#729343','#41672c'][i%3]);grad.addColorStop(1,'#a8bd67');g.fillStyle=grad;g.beginPath();g.moveTo(x-w,510);g.quadraticCurveTo(x+bend*.2-w,510-h*.55,tip,510-h);g.quadraticCurveTo(x+bend*.35+w,510-h*.48,x+w,510);g.fill();g.strokeStyle='rgba(190,210,120,.38)';g.lineWidth=1;g.beginPath();g.moveTo(x,510);g.quadraticCurveTo(x+bend*.2,510-h*.55,tip,510-h);g.stroke()}
  grassTexture=new THREE.CanvasTexture(c);grassTexture.colorSpace=THREE.SRGBColorSpace;
