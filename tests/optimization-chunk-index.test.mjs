@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createOptimizationChunkIndex} from '../src/optimization-chunk-index.mjs';
+test('large building is indexed across cells without duplicate results',()=>{const i=createOptimizationChunkIndex(30);i.upsert({id:'castle',boundsM:[10,10,80,80]});assert.equal(i.stats().chunks,9);assert.equal(i.query([0,0,90,90]).length,1);assert.equal(i.query([75,75,90,90])[0].id,'castle');});
+test('negative coordinates and exact bounds filtering',()=>{const i=createOptimizationChunkIndex(30);i.upsert({id:'tree',boundsM:[-20,-20,-15,-15]});assert.equal(i.query([-29,-29,-25,-25]).length,0);assert.equal(i.query([-21,-21,-14,-14]).length,1);});
+test('moving placement removes old cell references',()=>{const i=createOptimizationChunkIndex(30);i.upsert({id:'actor',boundsM:[0,0,1,1]});i.upsert({id:'actor',boundsM:[90,90,91,91]});assert.equal(i.query([0,0,10,10]).length,0);assert.equal(i.stats().chunks,1);assert.equal(i.query([90,90,100,100]).length,1);});
+test('remove and clear release index references',()=>{const i=createOptimizationChunkIndex(30);i.upsert({id:'a',boundsM:[0,0,60,60]});assert.ok(i.remove('a'));assert.equal(i.remove('a'),false);assert.deepEqual(i.stats(),{chunks:0,placements:0});i.upsert({id:'b',boundsM:[0,0,1,1]});i.clear();assert.equal(i.get('b'),undefined);});
+test('invalid update preserves prior placement',()=>{const i=createOptimizationChunkIndex(30);i.upsert({id:'a',boundsM:[0,0,1,1]});assert.throws(()=>i.upsert({id:'a',boundsM:[5,0,1,1]}));assert.equal(i.get('a').boundsM[0],0);assert.throws(()=>createOptimizationChunkIndex(0));});
