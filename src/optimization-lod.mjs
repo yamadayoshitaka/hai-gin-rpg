@@ -39,3 +39,23 @@ export function createOptimizationLODAdmission({maxActive=4}={}){
  const active=new Set();
  return {tryStart(key,frameBudget){if(active.has(key))return true;if(active.size>=maxActive||!frameBudget?.reserve({estimatedMs:.25}))return false;active.add(key);return true;},finish(key){active.delete(key);},clear(){active.clear();},stats(){return {active:active.size,maxActive};}};
 }
+
+// Track desired quality independently of the currently visible representation.
+// A stale asynchronous completion must never replace the visible tier.
+export function createOptimizationLODState(profile,initialId){
+ const tiers=profile?.lod;
+ if(!Array.isArray(tiers)||!tiers.some(t=>t.id===initialId))throw new TypeError('Invalid initial LOD');
+ let displayed=initialId,desired=initialId,revision=0;
+ return {
+  update(distanceM){
+   const next=selectOptimizationLOD(profile,distanceM,desired).id;
+   if(next!==desired){desired=next;revision++;}
+   return {displayed,desired,revision};
+  },
+  commit(id,token){
+   if(token!==revision||id!==desired)return false;
+   displayed=id;return true;
+  },
+  stats(){return {displayed,desired,revision,pending:displayed!==desired};}
+ };
+}
