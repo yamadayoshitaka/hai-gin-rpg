@@ -71,6 +71,7 @@ export function buildFallbackBatch(T,baked,plan){
  mesh.userData.fallbackBatch=true;
  mesh.userData.fallbackLOD=plan.tier;
  mesh.userData.placementIds=plan.placements.map(p=>p.id);
+ mesh.userData.placementIndex=indexFallbackBatch(T,mesh);
  return mesh;
 }
 export function restoreDeferredBuildingBatch(T,baked,placements,detail='near'){
