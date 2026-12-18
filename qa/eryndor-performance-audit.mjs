@@ -19,7 +19,7 @@ try {
  const map=regionMap(d,t,275,209,96);
  const person={id:'qa-only',height:1.7,radius:.3,appearance:{color:'#657080'}};
  const start=performance.now();const p=await compileMap(map,defs,person,5,()=>{},objects);const compileMs=performance.now()-start;
- const r=createMapRenderer(document.querySelector('canvas'));const prep=performance.now();await r.prepare(p,()=>{},{environmentOnly:true});const prepareMs=performance.now()-prep;
+ const r=createMapRenderer(document.querySelector('canvas'),{drawDiagnostics:true});const prep=performance.now();await r.prepare(p,()=>{},{environmentOnly:true});const prepareMs=performance.now()-prep;
  const samples=[];let last=performance.now();const begin=last;let metrics;
  for(let i=0;i<120;i++){await new Promise(requestAnimationFrame);const now=performance.now();const x=Math.min(map.width-1,map.spawn.x+(now-begin)/1000);const drawStart=performance.now();metrics=r.draw({w:800,h:450,map,defs,person,x,z:map.spawn.z,yaw:1.5,bodyYaw:1.5,groundSpeed:5,tileSize:5,packageData:p});samples.push({frameMs:now-last,drawMs:performance.now()-drawStart,x,metrics});last=now;}
  const phaseTimings={};for(const sample of samples){for(const [key,value] of Object.entries(sample.metrics?.optimizationTimings??{})){if(!Number.isFinite(value))continue;const p=phaseTimings[key]??={totalMs:0,maxMs:0,count:0};p.totalMs+=value;p.maxMs=Math.max(p.maxMs,value);p.count++;}}for(const p of Object.values(phaseTimings))p.meanMs=p.totalMs/p.count;const incrementalBuildingTimings=[...new Map(samples.map(s=>s.metrics?.incrementalBuildingTiming).filter(Boolean).map(t=>[t.placementId,t])).values()];const maxTerrainUploadPending=Math.max(0,...samples.map(s=>s.metrics?.terrainUploadPending??0));
