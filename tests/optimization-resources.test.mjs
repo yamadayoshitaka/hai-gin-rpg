@@ -123,3 +123,19 @@ test('request aging defaults off and cannot bypass dispatch limits',()=>{
  let now=0;const q=createAgingQueue({now:()=>now});q.enqueueAll([{key:'old',priority:0}]);now=100000;q.enqueueAll([{key:'new',priority:1}]);
  assert.deepEqual(q.take(0,2),[]);assert.equal(q.take(1,1)[0].key,'new');assert.deepEqual(q.take(1,1),[]);
 });
+
+import {optimizationLODTransition} from '../src/optimization-lod.mjs';
+const lodTransition=(elapsedMs,options={})=>optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs,...options});
+test('LOD retains previous representation while target is pending',()=>{
+ assert.deepEqual(lodTransition(10000,{ready:false}),{fromWeight:1,toWeight:0,complete:false});
+});
+test('LOD transition is smooth, bounded, monotonic and complementary',()=>{
+ let previous=0;for(let ms=-10;ms<=300;ms+=5){const w=lodTransition(ms);assert.ok(w.toWeight>=previous&&w.toWeight<=1);assert.ok(Math.abs(w.fromWeight+w.toWeight-1)<1e-12);assert.equal(w.complete,ms>=250);previous=w.toWeight;}
+ assert.equal(lodTransition(62.5).toWeight,.15625);assert.equal(lodTransition(125).toWeight,.5);assert.equal(lodTransition(187.5).toWeight,.84375);
+});
+test('LOD supports custom duration, immediate and same-tier transitions',()=>{
+ assert.equal(lodTransition(50,{durationMs:100}).toWeight,.5);
+ assert.deepEqual(lodTransition(0,{durationMs:0}),{fromWeight:0,toWeight:1,complete:true});
+ assert.deepEqual(lodTransition(0,{toId:'far',ready:false}),{fromWeight:0,toWeight:1,complete:true});
+ assert.throws(()=>lodTransition(NaN),RangeError);assert.throws(()=>lodTransition(0,{durationMs:-1}),RangeError);
+});
