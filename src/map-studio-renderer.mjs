@@ -2,7 +2,7 @@ import {createOptimizationCache} from './optimization-cache.mjs';
 import {createOptimizationFrameBudget} from './optimization-frame-budget.mjs';
 import {createOptimizationChunkIndex} from './optimization-chunk-index.mjs';
 import {createOptimizationRequestQueue} from './optimization-request-queue.mjs';
-import {distanceToOptimizationBounds,optimizationLODTransition} from './optimization-lod.mjs';
+import {distanceToOptimizationBounds,optimizationLODTransition,createOptimizationLODAdmission} from './optimization-lod.mjs';
 import {ERYNDOR_LEGACY_OPTIMIZATION} from './optimization-legacy-settings.mjs';
 import {indexNearPlacements,indexNearBuildings,nearChunkPlan,buildingsForChunks,createNearBuildingStream} from './near-chunk-policy.mjs';
 import {bakeBuildings,restoreBuildingChunks,disposeMapBuildings,restoreDeferredBuilding} from './map-studio-buildings.mjs';
@@ -328,8 +328,9 @@ function buildRoadsideFallbacks(){
 }
 function installRoadsideDetail(key){const meshes=buildRoadsideChunk(key,roadsideBuckets.get(key));roadsideBuilt.set(key,meshes);roadsideTransitions.set(key,{start:performance.now(),out:false});for(const m of meshes){m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;}
 }
+const lodAdmission=createOptimizationLODAdmission();
 function tickRoadsideTransitions(now){
- for(const [key,t] of roadsideTransitions){const w=optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs:now-t.start});for(const m of roadsideBuilt.get(key)||[]){m.material.opacity=t.out?t.initial*w.fromWeight:w.toWeight;if(w.complete&&!t.out){m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true;}}if(w.complete){if(t.out){for(const m of roadsideBuilt.get(key)||[]){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}roadsideBuilt.delete(key);}else for(const m of roadsideFallbacks.get(key)||[])m.visible=false;roadsideTransitions.delete(key);}}
+ for(const [key,t] of roadsideTransitions){if(!t.admitted){if(!lodAdmission.tryStart('roadside:'+key,currentFrameBudget))continue;t.admitted=true;t.start=now;}const w=optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs:now-t.start});for(const m of roadsideBuilt.get(key)||[]){m.material.opacity=t.out?t.initial*w.fromWeight:w.toWeight;if(w.complete&&!t.out){m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true;}}if(w.complete){if(t.out){for(const m of roadsideBuilt.get(key)||[]){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}roadsideBuilt.delete(key);}else for(const m of roadsideFallbacks.get(key)||[])m.visible=false;roadsideTransitions.delete(key);lodAdmission.finish('roadside:'+key);}}
 }
 function prioritizeRoadside(x,z,direction=[0,0]){
  if(!roadsideQueue||!roadsideBuckets)return;
@@ -344,7 +345,7 @@ function buildChunkRoadside(p){
  clear(roadside);
  // Visual chunk index only: baked collision and elevation data remain authoritative.
  const index=roadside.userData.nearPlacementIndex||indexNearPlacements({props:p.props||[],guardrails:(p.guardrails||[]).map(r=>({...r,position:[r.x,r.y,r.z]}))});
- roadsideBuilt.clear();roadsideFallbacks.clear();roadsideTransitions.clear();roadsideBuckets=index.chunks;buildRoadsideFallbacks();roadsideQueue=createOptimizationRequestQueue({agingPerSecond:1,maxAgeBoost:10});
+ roadsideBuilt.clear();roadsideFallbacks.clear();for(const key of roadsideTransitions.keys())lodAdmission.finish('roadside:'+key);roadsideTransitions.clear();roadsideBuckets=index.chunks;buildRoadsideFallbacks();roadsideQueue=createOptimizationRequestQueue({agingPerSecond:1,maxAgeBoost:10});
  const sx=p.spawn.x*p.tileSize,sz=p.spawn.z*p.tileSize;
  prioritizeRoadside(sx,sz);
  // Keep initial spawn vicinity available before the first frame.
