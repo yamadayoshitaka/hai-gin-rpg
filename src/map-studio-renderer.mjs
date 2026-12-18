@@ -405,7 +405,7 @@ function applyFallbackBatchCoverage(){
  for(const id of mesh.userData.placementIds){
  const fallback=nearFallbacks.get(id);
  const visible=!!fallback?.visible&&fallback.userData.fallbackLOD===mesh.userData.fallbackLOD;
- setFallbackPlacementVisible(THREE,mesh.userData.placementIndex,id,visible);
+ const states=mesh.userData.placementVisibility??=new Map();if(states.get(id)!==visible){setFallbackPlacementVisible(THREE,mesh.userData.placementIndex,id,visible);states.set(id,visible);}
  if(visible)covered.set(id,mesh);
  }
  }
@@ -421,10 +421,12 @@ function syncFallbackBatches(p){
  const old=fallbackBatchMeshes.get(key);
  const signature=JSON.stringify(plan.placements.map(p=>p.id).sort());
  if(old?.userData.batchSignature===signature)continue;
+ if(!currentFrameBudget.reserve({estimatedMs:2}))continue;
  const mesh=buildFallbackBatch(THREE,p.buildings,plan);
  mesh.userData.batchSignature=signature;
  buildings.add(mesh);fallbackBatchMeshes.set(key,mesh);
  if(old){buildings.remove(old);disposeMapBuildings(old);}
+ break;
  }
  for(const [key,mesh] of fallbackBatchMeshes){if(plans.has(key))continue;buildings.remove(mesh);disposeMapBuildings(mesh);fallbackBatchMeshes.delete(key);}
 }
