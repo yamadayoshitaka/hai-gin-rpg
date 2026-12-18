@@ -10,7 +10,7 @@ export function createOptimizationFrameBudget({targetFps=60,maxWorkMs=3,maxStart
   ema=.85*ema+.15*frameMs;
   const pressure=Math.max(ema/target,cpuMs/target,gpuMs/target);
   scale=pressure>1.1?Math.max(.125,scale*.7):pressure<=1.02?Math.min(1,scale+.05):scale;
-  const normalWorkMs=Math.max(0,Math.min(maxWorkMs*scale,target-Math.max(cpuMs,gpuMs)));starvedFrames=normalWorkMs<1?starvedFrames+1:0;const recovery=starvedFrames>=12;if(recovery)starvedFrames=0;const workMs=recovery?Math.max(normalWorkMs,Math.min(1,maxWorkMs)):normalWorkMs;
+  const normalWorkMs=Math.max(0,Math.min(maxWorkMs*scale,target-Math.max(cpuMs,gpuMs)));starvedFrames=normalWorkMs<1?starvedFrames+1:0;const recovery=starvedFrames>=12;if(recovery)starvedFrames=0;const workMs=recovery?Math.max(normalWorkMs,Math.min(2,maxWorkMs)):normalWorkMs;
   let remainingMs=workMs,remainingStarts=recovery?1:workMs>0?Math.max(1,Math.floor(maxStarts*scale)):0,remainingBytes=Math.floor(maxUploadBytes*scale),remainingResidentBytes=Math.max(0,maxResidentBytes-residentBytes);
   return Object.freeze({
    reserve({estimatedMs=0,uploadBytes=0,residentIncreaseBytes=0}={}){
