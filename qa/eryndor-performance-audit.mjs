@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+const out='test-results/eryndor-performance';
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try {
+ const page=await browser.newPage({viewport:{width:800,height:450},deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/shader|webgl|glsl/i.test(m.text()))errors.push(m.text())});
+ await page.goto('http://127.0.0.1:4173/qa/map-environment-fixture.html?nearStream=1');
+ const report=await page.evaluate(async()=>{
+ const {compileMap,createMapRenderer}=await import('/src/map-studio-renderer.mjs');
+ const {regionMap}=await import('/src/map-studio-eryndor.mjs');
+ const {resolveProfile}=await import('/src/map-studio-profiles.mjs');
+ const load=async n=>{const r=await fetch('/data/map-studio/'+n+'.json');if(!r.ok)throw Error(n);return r.json()};
+ const [d,t,tiles,profiles,objects]=await Promise.all(['chapter-01-eryndor-map2d','chapter-01-eryndor-terrain','tiles','common-profiles','objects'].map(load));
+ for(const o of objects.objects)resolveProfile(o,'object',profiles);
+ const defs=new Map(tiles.tiles.map(t=>[t.id,{...t,resolvedProfile:resolveProfile(t,'tile',profiles).resolved}]));
+ const map=regionMap(d,t,275,209,96);
+ const person={id:'qa-only',height:1.7,radius:.3,appearance:{color:'#657080'}};
+ const start=performance.now();const p=await compileMap(map,defs,person,5,()=>{},objects);const compileMs=performance.now()-start;
+ const r=createMapRenderer(document.querySelector('canvas'));const prep=performance.now();await r.prepare(p,()=>{},{environmentOnly:true});const prepareMs=performance.now()-prep;
+ const samples=[];let last=performance.now();const begin=last;let metrics;
+ for(let i=0;i<120;i++){await new Promise(requestAnimationFrame);const now=performance.now();const x=Math.min(map.width-1,map.spawn.x+(now-begin)/1000);const drawStart=performance.now();metrics=r.draw({w:800,h:450,map,defs,person,x,z:map.spawn.z,yaw:1.5,bodyYaw:1.5,groundSpeed:5,tileSize:5,packageData:p});samples.push({frameMs:now-last,drawMs:performance.now()-drawStart,x,metrics});last=now;}
+ const sorted=samples.map(s=>s.frameMs).sort((a,b)=>a-b);const mean=sorted.reduce((a,b)=>a+b,0)/sorted.length;
+ return {scope:'real Eryndor region, software WebGL, lightweight character; not mobile hardware',width:map.width,height:map.height,buildings:map.buildings.length,vegetation:map.vegetation.length,compileMs,prepareMs,meanFrameMs:mean,fps:1000/mean,p95FrameMs:sorted[Math.ceil(sorted.length*.95)-1],maxFrameMs:sorted.at(-1),framesOver100Ms:sorted.filter(x=>x>100).length,samples};
+ });
+ await writeFile(out+'/report.json',JSON.stringify({...report,errors},null,2));await page.screenshot({path:out+'/region.png'});
+ console.log(JSON.stringify({...report,samples:undefined,errors},null,2));assert.deepEqual(errors,[]);assert.equal(report.width,96);assert.equal(report.samples.length,120);assert.ok(Number.isFinite(report.fps));
+}finally{await browser.close()}
