@@ -52,10 +52,18 @@ jobs:
           import json,pathlib
           root=pathlib.Path("generated/audio-unified")
           report=json.loads((root/"audio-build-report.json").read_text())
-          assert report["total"]==214,report
-          assert report["approved"]==181,report
-          assert len(report["pending"])==33,report
-          assert len(list(root.glob("*.ogg")))==214
+          combined=json.loads((root/"audio-build-inventory.json").read_text())
+          approved=json.loads((root/"audio-assets.json").read_text())
+          profiles=json.loads(pathlib.Path("data/bgm-context-master.json").read_text())["profiles"]
+          expected={p["id"] for p in profiles}
+          assert expected and expected <= set(combined), "Missing BGM profiles"
+          assert all(combined[i]["category"]=="bgm" for i in expected)
+          assert report["total"]==len(combined),report
+          assert report["approved"]==len(approved),report
+          assert set(approved)<=set(combined)
+          assert set(report["pending"])==set(combined)-set(approved),report
+          assert {p.stem for p in root.glob("*.ogg")}==set(combined)
+          assert all(p.stat().st_size>0 for p in root.glob("*.ogg"))
           print(json.dumps(report))
           PY
       - uses: actions/upload-artifact@v4
