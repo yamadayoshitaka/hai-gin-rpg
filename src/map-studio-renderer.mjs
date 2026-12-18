@@ -328,7 +328,10 @@ function updateNearPlan(p,x,z,now,yaw){
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
  nearBuildingStream?.update(nearPlanKeys);nearBuildingStream?.tick().catch(e=>console.warn('Near building stream failed',e));
  const index=roadside.userData.nearBuildingIndex;
- nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingCount:index?buildingsForChunks(index,nearPlanKeys).length:0};
+ const placementIndex=roadside.userData.nearPlacementIndex;
+ const placementCounts={vegetation:0,props:0,guardrails:0};
+ for(const key of nearPlanKeys){const bucket=placementIndex?.chunks.get(key);for(const group of Object.keys(placementCounts))placementCounts[group]+=bucket?.[group]?.length||0;}
+ nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingCount:index?buildingsForChunks(index,nearPlanKeys).length:0,placementCounts,stream:nearBuildingStream?.stats()||null};
 }
 let streamGeneration=0,streamBusy=false,streamLast=0,streamMake=null,streamPackage=null;
 function chunkDistance(c,p,x,z){return Math.hypot(Math.max(c.x-x,0,x-c.x-c.w),Math.max(c.y-z,0,z-c.y-c.h))*p.tileSize}
