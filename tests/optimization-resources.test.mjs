@@ -155,3 +155,24 @@ test('resident budget blocks second pending visual template across frames',async
  let finish;const started=[];const stream=createVisualStream({frameBudget:true,maxBytes:100,load:d=>{started.push(d.url);return new Promise(resolve=>{finish=resolve})},instantiate:()=>({}),remove:()=>{},dispose:()=>{}});
  const a={...placement('a'),url:'a',bytes:60},b={...placement('b'),url:'b',bytes:60};const cool={frameMs:16,cpuMs:2};stream.update(new Map([['a',a],['b',b]]));stream.tick(cool);await settleStream();stream.tick(cool);await settleStream();assert.deepEqual(started,['a']);finish({});await settleStream();stream.update(new Map([['b',b]]));stream.tick(cool);await settleStream();assert.deepEqual(started,['a','b']);stream.close();finish({});await settleStream();assert.equal(stream.stats().unknownSizes,0);
 });
+
+import {createOptimizationLODState} from '../src/optimization-lod.mjs';
+const stateProfile={lod:[{id:'near',enterM:0,exitM:0},{id:'middle',enterM:20,exitM:30},{id:'far',enterM:60,exitM:80}]};
+test('LOD state retains displayed tier and rejects out-of-order completions',()=>{
+ const s=createOptimizationLODState(stateProfile,'far');
+ const middle=s.update(45);assert.equal(middle.desired,'middle');assert.equal(middle.displayed,'far');
+ const near=s.update(10);assert.equal(near.desired,'near');
+ assert.equal(s.commit('middle',middle.revision),false);
+ assert.equal(s.commit('near',near.revision),true);
+ assert.equal(s.stats().displayed,'near');assert.equal(s.stats().pending,false);
+});
+test('LOD state preserves hysteresis and invalidates superseded same-tier requests',()=>{
+ const s=createOptimizationLODState(stateProfile,'near');
+ const first=s.update(35);assert.equal(first.desired,'middle');
+ assert.equal(s.update(25).revision,first.revision);
+ assert.equal(s.update(10).desired,'near');
+ const again=s.update(35);assert.equal(again.desired,'middle');
+ assert.equal(s.commit('middle',first.revision),false);
+ assert.equal(s.commit('middle',again.revision),true);
+ assert.equal(s.update(25).desired,'middle');
+});
