@@ -103,7 +103,14 @@ export function createArchitectureTextures(T,{N,albedo,normal,rough}){
  const metallicRoughness=tex(rough);
  return {map:tex(albedo,true),normalMap:tex(normal),roughnessMap:metallicRoughness,metalnessMap:metallicRoughness};
 }
-function architectureTexture(T,d){return createArchitectureTextures(T,generateArchitecturePixels(T,d));}
+const bakedArchitecturePixels=new Map();
+export function registerArchitecturePixels(d,N,buffer){
+ const expected=Math.min(256,MOBILE_TEXTURE_LIMITS.building);
+ if(N!==expected||!(buffer instanceof ArrayBuffer)||buffer.byteLength!==N*N*12)throw Error('Invalid baked architecture pixels');
+ const size=N*N*4;
+ bakedArchitecturePixels.set(architecturePixelKey(d),{N,albedo:new Uint8Array(buffer,0,size),normal:new Uint8Array(buffer,size,size),rough:new Uint8Array(buffer,size*2,size)});
+}
+function architectureTexture(T,d){return createArchitectureTextures(T,bakedArchitecturePixels.get(architecturePixelKey(d))??generateArchitecturePixels(T,d));}
 // Share immutable material textures across live building models, with reference counting.
 const architectureCache=new WeakMap();
 const architectureTiming=new WeakMap();
