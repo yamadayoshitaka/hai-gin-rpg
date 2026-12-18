@@ -1,3 +1,4 @@
+import {createOptimizationChunkIndex} from './optimization-chunk-index.mjs';
 import {selectChunkOptimizationLOD} from './optimization-lod.mjs';
 import {createOptimizationRequestQueue} from './optimization-request-queue.mjs';
 // Pure policy for DEV high-detail streaming. Coordinates are world metres.
@@ -47,7 +48,7 @@ export function indexNearPlacements(groups,policy=NEAR_CHUNK_POLICY){
 
  // Large buildings are referenced by every intersected chunk, not duplicated.
 export function indexNearBuildings(baked,policy=NEAR_CHUNK_POLICY){
- const chunks=new Map(),placements=new Map();
+ const chunks=new Map(),placements=new Map(),spatial=createOptimizationChunkIndex(policy.size);
  for(const p of baked?.placements||[]){
  const def=baked.definitions[p.objectId];if(!def?.leaves?.length)throw Error('Missing building bounds: '+p.id);
  const c=Math.cos(p.yaw),s=Math.sin(p.yaw),k=p.scale;
@@ -57,14 +58,15 @@ export function indexNearBuildings(baked,policy=NEAR_CHUNK_POLICY){
  minX=Math.min(minX,X);maxX=Math.max(maxX,X);minZ=Math.min(minZ,Z);maxZ=Math.max(maxZ,Z);
  }
  if(![minX,minZ,maxX,maxZ].every(Number.isFinite))throw Error('Invalid building bounds: '+p.id);
- placements.set(p.id,p);
+ placements.set(p.id,p);spatial.upsert({id:p.id,boundsM:[minX,minZ,maxX,maxZ]});
  for(let z=Math.floor(minZ/policy.size);z<=Math.floor(maxZ/policy.size);z++)for(let x=Math.floor(minX/policy.size);x<=Math.floor(maxX/policy.size);x++){
  const id=x+','+z;if(!chunks.has(id))chunks.set(id,new Set());chunks.get(id).add(p.id);
  }
  }
- return {chunks,placements};
+ return {chunks,placements,spatial};
 }
 export function buildingsForChunks(index,keys){
+ if(index.spatial)return index.spatial.queryChunks(keys).map(p=>index.placements.get(p.id));
  const ids=new Set();for(const key of keys)for(const id of index.chunks.get(key)||[])ids.add(id);
  return [...ids].map(id=>index.placements.get(id));
 }
