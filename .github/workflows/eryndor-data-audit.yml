@@ -126,3 +126,5 @@ jobs:
 # Publish audited DEV shared optimization checkpoint; preserve existing STAGE and production.
 
 # DEV publication request: audit current checkpoint through existing three-environment-pages workflow.
+
+# Revalidate DEV publication with per-file public identity diagnostics.
