@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "migration-baseline",
+  "units": {
+    "distance": "m",
+    "time": "ms"
+  },
+  "profiles": [
+    {
+      "id": "eryndor-near-building",
+      "category": "building",
+      "selection": "chebyshev-chunks",
+      "chunkSizeM": 30,
+      "loadRadiusChunks": 1,
+      "retainRadiusChunks": 2,
+      "maxStartsPerTick": 1,
+      "tickMs": 100,
+      "directionWeight": 0.65
+    },
+    {
+      "id": "eryndor-near-vegetation",
+      "category": "tree",
+      "selection": "chebyshev-chunks",
+      "chunkSizeM": 30,
+      "loadRadiusChunks": 1,
+      "retainRadiusChunks": 2,
+      "maxStartsPerTick": 1,
+      "tickMs": 100,
+      "directionWeight": 0.65
+    }
+  ],
+  "notes": "Migration baseline only. Chunk radius is not equivalent to radial metres. LOD asset references and budgets require separate verification. Not yet connected to renderer."
+}
