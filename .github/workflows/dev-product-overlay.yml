@@ -32,9 +32,9 @@ jobs:
           artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
           test -n "$artifact"
           mkdir -p pages-dist /tmp/pages-base /tmp/dev-product
-          gh run download "$id" -n "$artifact" -D /tmp/pages-base
+          gh run download -R "$GITHUB_REPOSITORY" "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          gh run download 50215218528 -n dev-product-site-candidate -D /tmp/dev-product
+          gh run download -R "$GITHUB_REPOSITORY" 50215218528 -n dev-product-site-candidate -D /tmp/dev-product
           test -s /tmp/dev-product/map-studio.html
           test -s /tmp/dev-product/generated/audio-unified/audio-preview.json
           test ! -e pages-dist/dev-product
