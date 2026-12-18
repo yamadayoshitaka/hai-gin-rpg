@@ -291,14 +291,24 @@ function vegetationResource(type,far,index,part){
 }
 const vegetationChunks=new Map();
 function buildChunkVegetation(p){
- vegetationChunks.clear();
+ vegetationChunks.clear();mergedNearVegetation=[];mergedNearSignature='';
  const index=indexNearPlacements({vegetation:p.vegetation||[]});
  for(const [key,bucket] of index.chunks){const start=roadside.children.length;buildVegetation({vegetation:bucket.vegetation||[]},true);const fallback=roadside.children.slice(start);vegetationChunks.set(key,{list:bucket.vegetation||[],fallback,near:null});}
 }
+let mergedNearVegetation=[],mergedNearSignature='';
 function updateChunkVegetation(keys){
  const wanted=new Set(keys);
- for(const [key,c] of vegetationChunks){if(c.near&&!wanted.has(key)){for(const m of c.near){roadside.remove(m);m.dispose?.();if(!m.userData.sharedVegetation){m.geometry.dispose();m.material.dispose();}}c.near=null;for(const m of c.fallback)m.visible=true;}}
- for(const key of keys){const c=vegetationChunks.get(key);if(!c||c.near)continue;const start=roadside.children.length;buildVegetation({vegetation:c.list});c.near=roadside.children.slice(start);for(const m of c.fallback)m.visible=false;break;}
+ for(const [key,c] of vegetationChunks)if(!wanted.has(key))c.near=null;
+ for(const key of keys){const c=vegetationChunks.get(key);if(c&&!c.near){c.near=true;break;}}
+ const active=[...vegetationChunks].filter(([,c])=>c.near);
+ const signature=active.map(([key])=>key).sort().join(';');
+ if(signature===mergedNearSignature)return;
+ const start=roadside.children.length;
+ buildVegetation({vegetation:active.flatMap(([,c])=>c.list)});
+ const next=roadside.children.slice(start);
+ for(const m of mergedNearVegetation){roadside.remove(m);m.dispose?.();}
+ mergedNearVegetation=next;mergedNearSignature=signature;
+ for(const c of vegetationChunks.values())for(const m of c.fallback)m.visible=!c.near;
 }
 function buildVegetation(p,far=false){
  const o=new THREE.Object3D();
