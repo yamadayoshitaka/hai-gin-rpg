@@ -980,7 +980,21 @@ jobs:
               assert p.stat().st_size>0,key
               shutil.copy2(p,target/p.name)
           shutil.copy2(source/'audio-assets.json',target/'audio-assets.json')
-          print('Approved audio packaged:',len(assets))
+          combined=json.loads((source/'audio-build-inventory.json').read_text())
+          profiles=json.loads(pathlib.Path('data/bgm-context-master.json').read_text())['profiles']
+          preview=dict(assets)
+          for profile in profiles:
+              key=profile['id']
+              a=combined[key]
+              if a.get('source')!='procedural_original' or a.get('category')!='bgm': continue
+              assert pathlib.Path(key).name==key and key not in ('.','..')
+              assert a['url']==f'generated/audio-unified/{key}.ogg'
+              p=source/(key+'.ogg')
+              assert p.stat().st_size>0
+              shutil.copy2(p,target/p.name)
+              preview[key]=a
+          (target/'audio-preview.json').write_text(json.dumps(preview,indent=2))
+          print('Approved audio packaged:',len(assets),'DEV preview:',len(preview))
           PY
       - uses: actions/configure-pages@v6
       # A re-run must not upload a second artifact with the same name.
