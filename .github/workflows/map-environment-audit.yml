@@ -7,6 +7,7 @@ on:
       - 'src/building-compiler.mjs'
       - 'building-studio.html'
       - 'qa/building-*'
+      - 'tools/bake-architecture-textures.mjs'
       - 'src/map-studio-renderer.mjs'
       - 'src/map-studio-profiles.mjs'
       - 'data/map-studio/**'
@@ -37,6 +38,7 @@ jobs:
       - run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/map-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/qa/map-environment-fixture.html && break; sleep 1; done
+          node tools/bake-architecture-textures.mjs
           node qa/map-environment-audit.mjs
           node qa/map-environment-audit.mjs --near-stream
           node qa/building-browser-audit.mjs
@@ -48,3 +50,4 @@ jobs:
           path: |
             test-results/map-environment/
             test-results/eryndor-performance/
+            data/map-studio/architecture-textures/
