@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "entries": {
+    "[\"1\",256,[[\"color\",\"#92918b\"],[\"densityKgM3\",2300],[\"name\",\"石積み\"],[\"roughness\",0.92],[\"sourceTileId\",\"stone\"],[\"surface\",\"stone\"]]]": {
+      "file": "27d25e6cf7461a4618e23ddf9560dfa5950a24e2ad308979c813cbbe6a1a5ba2.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#77543c\"],[\"densityKgM3\",700],[\"name\",\"木材\"],[\"roughness\",0.86],[\"surface\",\"wood\"]]]": {
+      "file": "d9324500ced998e7fdf8b0899b93e7f20b58c1b214dc23282b1cfa35a306ff41.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#8b4337\"],[\"densityKgM3\",1900],[\"name\",\"屋根瓦\"],[\"roughness\",0.85],[\"surface\",\"roof\"]]]": {
+      "file": "9dab075ebe83459b8d502c0c119141fadf97b7f4429242a029abf25c55479c5f.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#51565b\"],[\"densityKgM3\",7870],[\"metalness\",0.7],[\"name\",\"鉄\"],[\"roughness\",0.55],[\"surface\",\"metal\"]]]": {
+      "file": "acc4cb27a4beea7ce4553b1e21516d5407ef89415990fb2324fb9970fb2adf00.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#d5c3a4\"],[\"densityKgM3\",1600],[\"name\",\"漆喰\"],[\"roughness\",0.94],[\"surface\",\"plaster\"]]]": {
+      "file": "d9a61b459767eafd274cef274b65e65358ac3a85a2160f88b6eb275295b5cfa6.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#77736a\"],[\"densityKgM3\",2600],[\"metalness\",0],[\"name\",\"粗石\"],[\"roughness\",0.96],[\"surface\",\"stone\"]]]": {
+      "file": "771523cebca6d2af1467189e1fd511d9da4b482dc141e8036bf384c5d98883cf.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#b1a58e\"],[\"densityKgM3\",2500],[\"metalness\",0],[\"name\",\"石灰岩\"],[\"roughness\",0.88],[\"surface\",\"stone\"]]]": {
+      "file": "68416f7f696886a72511d5df3713f68725bb9726c040a8a688a1262162bdde86.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#68735a\"],[\"densityKgM3\",2500],[\"metalness\",0],[\"name\",\"苔付き石\"],[\"roughness\",0.98],[\"surface\",\"stone\"]]]": {
+      "file": "41ea22ef8d033616a7906130f837032d49281634526dd9e6a5aca06c78762028.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#8d887d\"],[\"densityKgM3\",2600],[\"metalness\",0],[\"name\",\"石畳\"],[\"roughness\",0.94],[\"surface\",\"stone\"]]]": {
+      "file": "b6778bbf7bc56d0ebb9a70e427f8e5183243ba312dc04a2ecc97bacdf8b1fd4f.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#b9b09e\"],[\"densityKgM3\",1700],[\"metalness\",0],[\"name\",\"石灰目地\"],[\"roughness\",0.98],[\"surface\",\"plaster\"]]]": {
+      "file": "916f2918ad0f3ba9ed7b4432be64ea61059d83f0049fd8744b61064601a36d4b.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#624a37\"],[\"densityKgM3\",650],[\"metalness\",0],[\"name\",\"古木\"],[\"roughness\",0.91],[\"surface\",\"wood\"]]]": {
+      "file": "242707a7028a3f4a61d558e268479798c25e6c188bd02ad3828fc48b1524d8b7.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#97704a\"],[\"densityKgM3\",700],[\"metalness\",0],[\"name\",\"床板\"],[\"roughness\",0.78],[\"surface\",\"wood\"]]]": {
+      "file": "1861a3a24dbd418f4cf49a988ebbc166bb99ea5f0252a0aa11f46d83876de218.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#584536\"],[\"densityKgM3\",350],[\"metalness\",0],[\"name\",\"樹皮\"],[\"roughness\",0.98],[\"surface\",\"wood\"]]]": {
+      "file": "c9b3ac6d2b3fa9a92b1819231e2331ea0fe5b16573daa001054d0b431593784c.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#c6b99d\"],[\"densityKgM3\",1600],[\"metalness\",0],[\"name\",\"古い漆喰\"],[\"roughness\",0.95],[\"surface\",\"plaster\"]]]": {
+      "file": "ed543c7b40f443dff630cee6de28cd96e259368341052bd5c73bfa8309bb1f23.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#a58b69\"],[\"densityKgM3\",1700],[\"metalness\",0],[\"name\",\"土壁\"],[\"roughness\",0.98],[\"surface\",\"plaster\"]]]": {
+      "file": "7e2a0d25b3c5e73bb0c588a970b8390dd4ff91b7172ba18d3e68c702de287673.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#995f48\"],[\"densityKgM3\",1800],[\"metalness\",0],[\"name\",\"古レンガ\"],[\"roughness\",0.92],[\"surface\",\"stone\"]]]": {
+      "file": "c8fbb42e2a4c226d746485c76bb5d5094f92b37db993b6d5d28b5a98037d41e8.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#795247\"],[\"densityKgM3\",1900],[\"metalness\",0],[\"name\",\"古瓦\"],[\"roughness\",0.91],[\"surface\",\"roof\"]]]": {
+      "file": "ea1ecf8f5e78481f73c5d946c8d33b0255fcb6d7d40a5e0205ce6e66eb213890.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#555b63\"],[\"densityKgM3\",2750],[\"metalness\",0],[\"name\",\"スレート\"],[\"roughness\",0.88],[\"surface\",\"roof\"]]]": {
+      "file": "bc20588a6d63fdfac336f030f1dead538075afa586fa19ee8071e801c6da797d.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#79614a\"],[\"densityKgM3\",650],[\"metalness\",0],[\"name\",\"木製屋根板\"],[\"roughness\",0.93],[\"surface\",\"wood\"]]]": {
+      "file": "c2b03995c9a96ae47dda06c53cd663c56c268c6b89a94b40476d227a864474da.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#80513b\"],[\"densityKgM3\",7800],[\"metalness\",0.55],[\"name\",\"錆鉄\"],[\"roughness\",0.86],[\"surface\",\"metal\"]]]": {
+      "file": "507f5a7c84de11aaa0a870bba3ade69ef5e933ca70f2df8336bacdf8f749f0dd.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#a66a45\"],[\"densityKgM3\",8960],[\"metalness\",0.85],[\"name\",\"銅\"],[\"roughness\",0.45],[\"surface\",\"metal\"]]]": {
+      "file": "a53cbd38393a46f16af2a7f298a5836d052d5c3a29ed3d4e0afe3a62ef708517.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#b69a54\"],[\"densityKgM3\",8500],[\"metalness\",0.85],[\"name\",\"真鍮\"],[\"roughness\",0.4],[\"surface\",\"metal\"]]]": {
+      "file": "74f3c209b7f4f262b0918ec63b193ab8ff200da0cf62509dfdc4e9f41b0f2917.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#8ba6a0\"],[\"densityKgM3\",2500],[\"metalness\",0],[\"name\",\"古ガラス\"],[\"roughness\",0.25],[\"surface\",\"glass\"]]]": {
+      "file": "60e91e2a24eac760636116d26837bef767de208e8c3ca572e571a898cc76dbfc.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#c0c9bf\"],[\"densityKgM3\",2500],[\"metalness\",0],[\"name\",\"曇りガラス\"],[\"roughness\",0.65],[\"surface\",\"glass\"]]]": {
+      "file": "f22e779e6d327139572d080d8cfd8afce23cd95aecd4f89fa44a64479006e16d.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#55575a\"],[\"densityKgM3\",11340],[\"metalness\",0.7],[\"name\",\"鉛枠\"],[\"roughness\",0.65],[\"surface\",\"metal\"]]]": {
+      "file": "65c88b9904f4888520286d1b3d670ccc2ca951d3daea404adf8b983c6be88705.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#754c35\"],[\"densityKgM3\",850],[\"metalness\",0],[\"name\",\"革\"],[\"roughness\",0.8],[\"surface\",\"fabric\"]]]": {
+      "file": "22f613465a26f0ca92c07eee608b7646457277846931e14e37fd1c96cfbca92b.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#c8b89a\"],[\"densityKgM3\",450],[\"metalness\",0],[\"name\",\"麻布\"],[\"roughness\",0.95],[\"surface\",\"fabric\"]]]": {
+      "file": "9b20a9f586208dd5c6d5a3cf927e49cb488f9a72aa122817313afeaec35fd581.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#8b7460\"],[\"densityKgM3\",250],[\"metalness\",0],[\"name\",\"羊毛\"],[\"roughness\",0.98],[\"surface\",\"fabric\"]]]": {
+      "file": "efb7ea27dbdfb02c5691ca5f63e13a8165ef1a43144de49eee5960dab3ac4674.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#a96d4b\"],[\"densityKgM3\",1900],[\"metalness\",0],[\"name\",\"陶器\"],[\"roughness\",0.7],[\"surface\",\"ceramic\"]]]": {
+      "file": "1dbb5a0603b758b4c2c7c4da3f7bf9d7f7e3c599cbb8ff51d82658731becdc7b.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#a88b55\"],[\"densityKgM3\",350],[\"metalness\",0],[\"name\",\"籐\"],[\"roughness\",0.93],[\"surface\",\"wood\"]]]": {
+      "file": "8e6ee85694d5066673fb9c085c891025340fc9bdf9b3e80c52eaf72ecada22cb.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#56763b\"],[\"densityKgM3\",200],[\"metalness\",0],[\"name\",\"芝生\"],[\"roughness\",0.98],[\"surface\",\"vegetation\"]]]": {
+      "file": "35441dab9edeb9d5542a30f4c672e1ff92fd8ea8873c92c401bfc2cb4facca28.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#70543b\"],[\"densityKgM3\",1500],[\"metalness\",0],[\"name\",\"庭土\"],[\"roughness\",1],[\"surface\",\"earth\"]]]": {
+      "file": "cf88d0ddab5de0594b8b2600cfd74978b6670dc229459589e1c57b261639e256.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#9b9586\"],[\"densityKgM3\",1700],[\"metalness\",0],[\"name\",\"砂利\"],[\"roughness\",0.98],[\"surface\",\"stone\"]]]": {
+      "file": "d734edf22b9f9c658fe2530d5d2a19b56ea36676a2e6a5a00caa6704b74854c2.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#627b3f\"],[\"densityKgM3\",150],[\"metalness\",0],[\"name\",\"苔\"],[\"roughness\",1],[\"surface\",\"vegetation\"]]]": {
+      "file": "76013ed4c6c0bd7a381c1a173f0b5fe4d638db85c602d36ca37fd99869eb54ec.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#456a38\"],[\"densityKgM3\",250],[\"metalness\",0],[\"name\",\"葉\"],[\"roughness\",0.85],[\"surface\",\"vegetation\"]]]": {
+      "file": "b28bce230bc92a4356d014298239c2cd6c8f6bf659d7c606cab03961ffc62433.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#bd7a8b\"],[\"densityKgM3\",200],[\"metalness\",0],[\"name\",\"花\"],[\"roughness\",0.85],[\"surface\",\"vegetation\"]]]": {
+      "file": "128575a7ba66801aa09dcaf4877439807b4bbb74987bf14d04d69af5eab9195a.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#985c43\"],[\"densityKgM3\",300],[\"metalness\",0],[\"name\",\"装飾織絨毯\"],[\"pattern\",\"carpet\"],[\"roughness\",0.96],[\"surface\",\"fabric\"]]]": {
+      "file": "db0ddc5e8a2dc2b3e7f04050638903f88c5559f92c083efc1570087a61addce5.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#886344\"],[\"densityKgM3\",700],[\"metalness\",0],[\"name\",\"継ぎ目付き木板\"],[\"pattern\",\"planks\"],[\"roughness\",0.88],[\"surface\",\"wood\"]]]": {
+      "file": "9c755e28d1f50d882ead312510b183e905c7c95e80833af1a43b365255574586.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#c6bca5\"],[\"densityKgM3\",2100],[\"metalness\",0],[\"name\",\"釉薬陶器\"],[\"pattern\",\"glaze\"],[\"roughness\",0.32],[\"surface\",\"ceramic\"]]]": {
+      "file": "412d5fa1273b8265166b5c9bd45d8c6536c290b9f901e80f18fab804aad8dfb9.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#a28b62\"],[\"densityKgM3\",600],[\"metalness\",0],[\"name\",\"麻製巻上げロープ\"],[\"roughness\",0.98],[\"surface\",\"fabric\"]]]": {
+      "file": "8170faf79ef7c38e15e3de7f1f4716a6ddc9c8fe9a7b3f5f35dade554bef1dd3.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#731d32\"],[\"densityKgM3\",300],[\"metalness\",0],[\"name\",\"深紅ベルベット\"],[\"pattern\",\"carpet\"],[\"roughness\",0.8],[\"surface\",\"fabric\"]]]": {
+      "file": "b5b34ff00464ad6ff127868914a983cba5f546f82b876187f18b1e2deab44db1.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#c4a15b\"],[\"densityKgM3\",8500],[\"metalness\",0.75],[\"name\",\"金箔装飾\"],[\"roughness\",0.35],[\"surface\",\"metal\"]]]": {
+      "file": "0bafe9d4b6b2158084f0d0c4e8114572f9c10ae1c7858e176e98fe4e083cc9da.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#d6d0c4\"],[\"densityKgM3\",2700],[\"metalness\",0],[\"name\",\"磨き大理石\"],[\"roughness\",0.8],[\"surface\",\"stone\"]]]": {
+      "file": "e29340cfad3c2248038a33cc56c843df525ff9c96cf4e9a492fe1b11a4c50318.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#344c68\"],[\"densityKgM3\",350],[\"metalness\",0],[\"name\",\"紋章織物\"],[\"pattern\",\"carpet\"],[\"roughness\",0.8],[\"surface\",\"fabric\"]]]": {
+      "file": "4766e33fedb8147281bf03675e51bf344b8471e8f7ef11e6ead476a9d6492639.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#513526\"],[\"densityKgM3\",650],[\"metalness\",0],[\"name\",\"彫刻胡桃材\"],[\"roughness\",0.8],[\"surface\",\"wood\"]]]": {
+      "file": "4fd084e4208675e6080a673d87c9ca5636404259a6a1cfac8ed9c512cb8ef746.rgba",
+      "N": 256,
+      "bytes": 786432
+    }
+  }
+}
