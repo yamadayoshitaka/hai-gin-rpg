@@ -16,7 +16,7 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
  }
  function update(position,dt){
   if(closed)return;
-  const covered=new Set(),desired=[];
+  const covered=new Set(),desired=[],prefetchQueue=[];
   const p=manifest.coordinate_system==="blender_z_up"?[position[0],-position[2],position[1]]:position;
   for(const e of ordered){
    const size=manifest.levels[String(e.level)].cell;
@@ -24,12 +24,14 @@ export function createHlodController({manifest,load,showProxy,showSources,dispos
    const threshold=e.level===2?far:near;
    const eligible=distance<maxDistance+(e.wanted?8:0)&&e.sources.every(s=>!invalid.has(s)&&sourceAvailable(s));
    e.prefetch=eligible&&distance>threshold-30;
-   if(e.prefetch)request(e);
+   if(e.prefetch&&e.state==="idle")prefetchQueue.push({e,distance});
    e.wanted=eligible&&distance>threshold+(e.wanted?-8:8);
    if(e.wanted&&e.state==="ready"&&!e.sources.some(s=>covered.has(s))){
     desired.push(e);e.sources.forEach(s=>covered.add(s));
    }
   }
+  prefetchQueue.sort((a,b)=>Number(b.e.wanted)-Number(a.e.wanted)||a.distance-b.distance||b.e.level-a.e.level);
+  for(const {e} of prefetchQueue){if(loading>=maxConcurrent)break;request(e);}
   const selected=new Set(desired);sourceAlpha.clear();
   for(const e of entries){
    if(e.state!=="ready")continue;
