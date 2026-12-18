@@ -364,7 +364,7 @@ function updateNearPlan(p,x,z,now,yaw){
  if(experimentalNearStream&&(nearBudget.reserve({estimatedMs:1})||now-lastNearStart>=1000)){
  lastNearStart=now;
  if(nearLoadTurn++%2===0)updateChunkVegetation(nearPlanKeys);
- else nearBuildingStream?.tick().catch(e=>console.warn('Near building stream failed',e));
+ else{const parallel=nearBudget.reserve({estimatedMs:1})&&frameIntervalEMA<20&&lastRenderCost<12?2:1;for(let i=0;i<parallel;i++)nearBuildingStream?.tick(parallel).catch(e=>console.warn('Near building stream failed',e));}
  }
  const index=roadside.userData.nearBuildingIndex;
  const placementIndex=roadside.userData.nearPlacementIndex;
