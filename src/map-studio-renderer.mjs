@@ -291,7 +291,9 @@ async function loadHeroine(progress){
  const {gltf,profile,names,bones}=result;
  finishGear(gltf.scene);
  const actorTextures=new Set();gltf.scene.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const t of Object.values(m))if(t?.isTexture)actorTextures.add(t);}});
- const actorTextureAudit=[];for(const t of actorTextures){const im=t.image;if(!im?.width||!im?.height)continue;actorTextureAudit.push({name:t.name,width:im.width,height:im.height,exceedsFaceLimit:Math.max(im.width,im.height)>mobileTextureLimit('face')});}
+ const actorTextureAudit=[];for(const t of actorTextures){const im=t.image;if(!im?.width||!im?.height)continue;const width=im.width,height=im.height,limit=mobileTextureLimit('face');let resized=false;
+ if(Math.max(width,height)>limit&&!t.isCompressedTexture&&!t.isDataTexture&&!t.isVideoTexture&&typeof createImageBitmap==='function'){try{const scale=limit/Math.max(width,height);const bitmap=await createImageBitmap(im,{resizeWidth:Math.max(1,Math.round(width*scale)),resizeHeight:Math.max(1,Math.round(height*scale)),resizeQuality:'high'});t.image=bitmap;t.needsUpdate=true;resized=true;}catch(e){console.warn('Actor texture resize skipped',t.name,e);}}
+ actorTextureAudit.push({name:t.name,width,height,limit,resized,runtimeWidth:t.image.width,runtimeHeight:t.image.height});}
  gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene);
  if(!Number.isFinite(bounds.min.y)||bounds.isEmpty())throw Error('女主人公のモデル範囲が不正');
  clear(actor);hero=gltf.scene;hero.position.y-=bounds.min.y;actor.add(hero);
