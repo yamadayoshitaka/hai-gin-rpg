@@ -1,4 +1,4 @@
-import {indexNearPlacements,indexNearBuildings} from './near-chunk-policy.mjs';
+import {indexNearPlacements,indexNearBuildings,nearChunkPlan,buildingsForChunks} from './near-chunk-policy.mjs';
 import {bakeBuildings,restoreBuildingChunks,disposeMapBuildings} from './map-studio-buildings.mjs';
 import {materialPixels} from './map-studio-material-pixels.mjs';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -305,6 +305,16 @@ async function prepare(p,progress=()=>{},options={}){
  baked=p;roadside.userData.nearBuildingIndex=indexNearBuildings(p.buildings);roadside.userData.nearPlacementIndex=indexNearPlacements({vegetation:p.vegetation||[],props:p.props||[],guardrails:(p.guardrails||[]).map(r=>({...r,position:[r.x,r.y,r.z]}))});buildRoadside(p);buildProps(p);buildRamps(p);buildElevationProps(p);buildVegetation(p);buildDungeonShell(p);buildDungeonStairs(p);buildFarScenery(p);for(const child of [...buildings.children]){disposeMapBuildings(child);buildings.remove(child)}buildings.add(nextBuildings);envTint=null;indexEnvironment(p);signature='';
 
 }
+let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null;
+function updateNearPlan(p,x,z,now,yaw){
+ if(!p)return;
+ if(nearPlanPackage!==p){nearPlanPackage=p;nearPlanKeys=[];nearPlanLast=-Infinity;}
+ if(now-nearPlanLast<100)return;nearPlanLast=now;
+ const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,[Math.sin(yaw),Math.cos(yaw)]);
+ nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
+ const index=roadside.userData.nearBuildingIndex;
+ nearPlanStats={center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingCount:index?buildingsForChunks(index,nearPlanKeys).length:0};
+}
 let streamGeneration=0,streamBusy=false,streamLast=0,streamMake=null,streamPackage=null;
 function chunkDistance(c,p,x,z){return Math.hypot(Math.max(c.x-x,0,x-c.x-c.w),Math.max(c.y-z,0,z-c.y-c.h))*p.tileSize}
 function releaseTerrain(m){terrain.remove(m);footChunks.delete(m.userData.chunkKey);m.userData.footTex?.dispose();m.userData.envTexture?.dispose();m.material.map?.dispose();m.material.normalMap?.dispose();m.material.dispose();m.geometry.dispose()}
@@ -323,5 +333,5 @@ if(packageData){actor.visible=thirdPerson||crouching;actor.rotation.y+=Math.atan
   camera.position.copy(eye).lerp(desired,fraction);camera.lookAt(actor.position.clone().add(new THREE.Vector3(0,1.15,0)).addScaledVector(forward,.65));
  }else{camera.position.copy(eye);camera.lookAt(eye.clone().addScaledVector(forward,Math.cos(p)).add(new THREE.Vector3(0,Math.sin(p),0)))}
 }else{actor.visible=true;actor.rotation.y=yaw;camera.position.set(actor.position.x+Math.sin(yaw)*5,actor.position.y+3.2,actor.position.z+Math.cos(yaw)*5);camera.lookAt(actor.position.x,actor.position.y+1.1+Math.tan(pitch)*5,actor.position.z)}
-envClock.value=now*.001;streamTerrain(packageData,x,z,now,bodyYaw,groundSpeed);updateQuality(now);updateGrass(packageData,x,z,now);updateFootprints(packageData,x,z,bodyYaw,groundSpeed,now);skyGroup.position.copy(camera.position);if(precipitation.visible){precipitation.position.copy(actor.position);const speed=weatherType==='snow'?1.5:weatherType==='storm'?18:12;for(let i=0;i<weatherGeo.drawRange.count;i++){const k=i*3;weatherPos[k+1]-=speed*dt;if(weatherPos[k+1]<0)weatherPos[k+1]+=16;weatherPos[k]+=(weatherType==='storm'?5:.4)*dt;if(weatherPos[k]>12)weatherPos[k]-=24}weatherGeo.attributes.position.needsUpdate=true}const start=performance.now();renderer.render(scene,camera);return {renderMs:performance.now()-start,environmentQuality:qualityLevel,grassClumps:grassMesh?.count||0,footprints:footMarks.length,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}}};
+envClock.value=now*.001;streamTerrain(packageData,x,z,now,bodyYaw,groundSpeed);updateNearPlan(packageData,x,z,now,bodyYaw);updateQuality(now);updateGrass(packageData,x,z,now);updateFootprints(packageData,x,z,bodyYaw,groundSpeed,now);skyGroup.position.copy(camera.position);if(precipitation.visible){precipitation.position.copy(actor.position);const speed=weatherType==='snow'?1.5:weatherType==='storm'?18:12;for(let i=0;i<weatherGeo.drawRange.count;i++){const k=i*3;weatherPos[k+1]-=speed*dt;if(weatherPos[k+1]<0)weatherPos[k+1]+=16;weatherPos[k]+=(weatherType==='storm'?5:.4)*dt;if(weatherPos[k]>12)weatherPos[k]-=24}weatherGeo.attributes.position.needsUpdate=true}const start=performance.now();renderer.render(scene,camera);return {nearPlan:nearPlanStats,renderMs:performance.now()-start,environmentQuality:qualityLevel,grassClumps:grassMesh?.count||0,footprints:footMarks.length,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}}};
 }
