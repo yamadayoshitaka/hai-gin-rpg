@@ -2624,6 +2624,139 @@
               0,
               0
             ]
+          },
+          {
+            "id": "interior-bed",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -2.6,
+              0.25,
+              -1.4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-table",
+            "objectId": "arch-assembly-table",
+            "position": [
+              1.8,
+              0.25,
+              0.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-chair-a",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              1.8,
+              0.25,
+              1.15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-chair-b",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              1.8,
+              0.25,
+              -0.55
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "interior-shelf",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              2.7,
+              0.25,
+              -2.4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-chest",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -2.5,
+              0.25,
+              0.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-stove",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              0.2,
+              0.25,
+              -2.25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [
@@ -2800,6 +2933,41 @@
           {
             "from": "floor",
             "to": "roof-ridge",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-bed",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-table",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-chair-a",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-chair-b",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-shelf",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-chest",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "interior-stove",
             "type": "structural-member"
           }
         ],
