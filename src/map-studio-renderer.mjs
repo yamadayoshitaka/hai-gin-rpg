@@ -470,8 +470,11 @@ function syncFallbackBatches(p){
  const signature=JSON.stringify(plan.placements.map(p=>p.id).sort());
  if(old?.userData.batchSignature===signature||old&&plan.placements.every(p=>old.userData.placementIndex.has(p.id)))continue;
  if(!currentFrameBudget.reserve({estimatedMs:2}))continue;
- const mesh=buildFallbackBatch(THREE,p.buildings,plan);
- mesh.userData.batchSignature=signature;
+ const retainedIds=new Set(old?.userData.placementIds??[]);
+ for(const placement of plan.placements)retainedIds.add(placement.id);
+ const retainedPlacements=p.buildings.placements.filter(placement=>retainedIds.has(placement.id));
+ const mesh=buildFallbackBatch(THREE,p.buildings,{...plan,placements:retainedPlacements});
+ mesh.userData.batchSignature=JSON.stringify(retainedPlacements.map(p=>p.id).sort());
  buildings.add(mesh);fallbackBatchMeshes.set(key,mesh);
  if(old){buildings.remove(old);disposeMapBuildings(old);}
  break;
