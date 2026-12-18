@@ -1,12 +1,13 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir,writeFile } from 'node:fs/promises';
-const out='test-results/map-environment';await mkdir(out,{recursive:true});
+const experimental=process.argv.includes('--near-stream');
+const out='test-results/map-environment'+(experimental?'/near-stream':'/legacy');await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:800,height:450},deviceScaleFactor:1});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/shader|webgl|glsl/i.test(m.text()))errors.push(m.text())});
 try{
- await page.goto('http://127.0.0.1:4173/qa/map-environment-fixture.html');
+ await page.goto('http://127.0.0.1:4173/qa/map-environment-fixture.html'+(experimental?'?nearStream=1':''));
  const report=await page.evaluate(async()=>{
  const {compileMap,createMapRenderer,exportMapPackage,importMapPackage}=await import('/src/map-studio-renderer.mjs');
  const {resolveProfile}=await import('/src/map-studio-profiles.mjs');
@@ -26,7 +27,7 @@ try{
  }
  return {scope:'software WebGL environment only; not Pixel 8a or heroine benchmark',incremental:{unchanged:unchanged.metrics,edited:delta.metrics,boundary:boundary.metrics},chunks:p.chunks.length,maskBytes:p.chunks.reduce((n,c)=>n+c.environmentMask.length+c.waterEdges.length,0),shoreEdges:p.chunks.reduce((n,c)=>n+[...c.waterEdges].filter(x=>x!=='0').length,0),results};
  });
- await page.screenshot({path:out+'/environment.png'});await writeFile(out+'/report.json',JSON.stringify({...report,errors},null,2));
+ await page.screenshot({path:out+'/environment.png'});await writeFile(out+'/report.json',JSON.stringify({...report,mode:experimental?'near-stream':'legacy',errors},null,2));
  assert.equal(errors.length,0,errors.join('\n'));assert.ok(report.shoreEdges>0);assert.ok(report.results.every(r=>r.grassClumps<=1000&&r.footprints<=128&&Number.isFinite(r.meanFrameMs)));assert.ok(report.results[1].footprints>0,'snow footprints missing');
  console.log(JSON.stringify(report,null,2));
 }finally{await browser.close()}
