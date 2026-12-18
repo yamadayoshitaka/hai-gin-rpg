@@ -1,0 +1,23 @@
+// CPU-side scheduling budget; GPU timings must be supplied by renderer.
+export function createOptimizationFrameBudget({targetFps=60,maxWorkMs=3,maxStarts=4,maxUploadBytes=4194304}={}){
+ if(!Number.isFinite(targetFps)||targetFps<=0||!Number.isFinite(maxWorkMs)||maxWorkMs<=0||!Number.isSafeInteger(maxStarts)||maxStarts<1||!Number.isSafeInteger(maxUploadBytes)||maxUploadBytes<1)throw new RangeError('Invalid frame budget');
+ const target=1000/targetFps;let ema=target,scale=1;
+ return Object.freeze({
+ beginFrame({frameMs,cpuMs,gpuMs=0}){
+  if(![frameMs,cpuMs,gpuMs].every(v=>Number.isFinite(v)&&v>=0))throw new RangeError('Invalid frame measurement');
+  ema=.85*ema+.15*frameMs;
+  const pressure=Math.max(ema/target,cpuMs/target,gpuMs/target);
+  scale=pressure>1.1?Math.max(.125,scale*.7):pressure<=1.02?Math.min(1,scale+.05):scale;
+  const workMs=Math.max(0,Math.min(maxWorkMs*scale,target-Math.max(cpuMs,gpuMs)));
+  let remainingMs=workMs,remainingStarts=workMs>0?Math.max(1,Math.floor(maxStarts*scale)):0,remainingBytes=Math.floor(maxUploadBytes*scale);
+  return Object.freeze({
+   reserve({estimatedMs=0,uploadBytes=0}={}){
+    if(!Number.isFinite(estimatedMs)||estimatedMs<0||!Number.isSafeInteger(uploadBytes)||uploadBytes<0)throw new RangeError('Invalid work estimate');
+    if(remainingStarts<=0||estimatedMs>remainingMs||uploadBytes>remainingBytes)return false;
+    remainingStarts--;remainingMs-=estimatedMs;remainingBytes-=uploadBytes;return true;
+   },
+   stats(){return {workMs,remainingMs,remainingStarts,remainingBytes,scale,frameMsEMA:ema};}
+  });
+ }
+ });
+}
