@@ -335,6 +335,7 @@ async function prepare(p,progress=()=>{},options={}){
  baked=p;roadside.userData.nearBuildingIndex=indexNearBuildings(p.buildings);roadside.userData.nearPlacementIndex=indexNearPlacements({vegetation:p.vegetation||[],props:p.props||[],guardrails:(p.guardrails||[]).map(r=>({...r,position:[r.x,r.y,r.z]}))});if(experimentalNearStream)buildChunkRoadside(p);else{buildRoadside(p);buildProps(p);buildRamps(p);buildElevationProps(p);}if(experimentalNearStream)buildChunkVegetation(p);else buildVegetation(p);buildDungeonShell(p);buildDungeonStairs(p);buildFarScenery(p);nearBuildingStream?.close();nearBuildingStream=null;for(const child of [...buildings.children]){disposeMapBuildings(child);buildings.remove(child)}buildings.add(nextBuildings);resetNearBuildingStream(p);envTint=null;indexEnvironment(p);signature='';
 
 }
+let nearLoadTurn=0,lastRenderCost=0;
 let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null;
 function updateNearPlan(p,x,z,now,yaw){
  if(!p)return;
@@ -342,8 +343,11 @@ function updateNearPlan(p,x,z,now,yaw){
  if(now-nearPlanLast<100)return;nearPlanLast=now;
  const plan=nearChunkPlan(x*p.tileSize,z*p.tileSize,nearPlanKeys,[Math.sin(yaw),Math.cos(yaw)]);
  nearPlanKeys=nearPlanKeys.filter(k=>!plan.release.includes(k)).concat(plan.load);
- if(experimentalNearStream)updateChunkVegetation(nearPlanKeys);
- nearBuildingStream?.update(nearPlanKeys);nearBuildingStream?.tick().catch(e=>console.warn('Near building stream failed',e));
+ nearBuildingStream?.update(nearPlanKeys);
+ if(experimentalNearStream&&lastRenderCost<12){
+ if(nearLoadTurn++%2===0)updateChunkVegetation(nearPlanKeys);
+ else nearBuildingStream?.tick().catch(e=>console.warn('Near building stream failed',e));
+ }
  const index=roadside.userData.nearBuildingIndex;
  const placementIndex=roadside.userData.nearPlacementIndex;
  const placementCounts={vegetation:0,props:0,guardrails:0};
@@ -368,5 +372,5 @@ if(packageData){actor.visible=thirdPerson||crouching;actor.rotation.y+=Math.atan
   camera.position.copy(eye).lerp(desired,fraction);camera.lookAt(actor.position.clone().add(new THREE.Vector3(0,1.15,0)).addScaledVector(forward,.65));
  }else{camera.position.copy(eye);camera.lookAt(eye.clone().addScaledVector(forward,Math.cos(p)).add(new THREE.Vector3(0,Math.sin(p),0)))}
 }else{actor.visible=true;actor.rotation.y=yaw;camera.position.set(actor.position.x+Math.sin(yaw)*5,actor.position.y+3.2,actor.position.z+Math.cos(yaw)*5);camera.lookAt(actor.position.x,actor.position.y+1.1+Math.tan(pitch)*5,actor.position.z)}
-envClock.value=now*.001;streamTerrain(packageData,x,z,now,bodyYaw,groundSpeed);updateNearPlan(packageData,x,z,now,bodyYaw);updateQuality(now);updateGrass(packageData,x,z,now);updateFootprints(packageData,x,z,bodyYaw,groundSpeed,now);skyGroup.position.copy(camera.position);if(precipitation.visible){precipitation.position.copy(actor.position);const speed=weatherType==='snow'?1.5:weatherType==='storm'?18:12;for(let i=0;i<weatherGeo.drawRange.count;i++){const k=i*3;weatherPos[k+1]-=speed*dt;if(weatherPos[k+1]<0)weatherPos[k+1]+=16;weatherPos[k]+=(weatherType==='storm'?5:.4)*dt;if(weatherPos[k]>12)weatherPos[k]-=24}weatherGeo.attributes.position.needsUpdate=true}const start=performance.now();renderer.render(scene,camera);return {nearPlan:nearPlanStats,renderMs:performance.now()-start,environmentQuality:qualityLevel,grassClumps:grassMesh?.count||0,footprints:footMarks.length,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}}};
+envClock.value=now*.001;streamTerrain(packageData,x,z,now,bodyYaw,groundSpeed);updateNearPlan(packageData,x,z,now,bodyYaw);updateQuality(now);updateGrass(packageData,x,z,now);updateFootprints(packageData,x,z,bodyYaw,groundSpeed,now);skyGroup.position.copy(camera.position);if(precipitation.visible){precipitation.position.copy(actor.position);const speed=weatherType==='snow'?1.5:weatherType==='storm'?18:12;for(let i=0;i<weatherGeo.drawRange.count;i++){const k=i*3;weatherPos[k+1]-=speed*dt;if(weatherPos[k+1]<0)weatherPos[k+1]+=16;weatherPos[k]+=(weatherType==='storm'?5:.4)*dt;if(weatherPos[k]>12)weatherPos[k]-=24}weatherGeo.attributes.position.needsUpdate=true}const start=performance.now();renderer.render(scene,camera);lastRenderCost=performance.now()-start;return {nearPlan:nearPlanStats,renderMs:performance.now()-start,environmentQuality:qualityLevel,grassClumps:grassMesh?.count||0,footprints:footMarks.length,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}}};
 }
