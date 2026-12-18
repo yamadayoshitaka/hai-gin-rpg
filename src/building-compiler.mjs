@@ -69,7 +69,7 @@ export function compileBuilding(master,id){
  return {objectId:id,leaves,connections,anchors,mapFeatures,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
-function architectureTexture(T,d){
+export function generateArchitecturePixels(T,d){
  const N=Math.min(256,MOBILE_TEXTURE_LIMITS.building),base=new T.Color(d.color),h=new Float32Array(N*N),albedo=new Uint8Array(N*N*4),normal=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4);
  const fract=x=>x-Math.floor(x),hash=(x,y)=>fract(Math.sin(x*127.1+y*311.7)*43758.5453),wave=(x,y)=>Math.sin(x*Math.PI*2)*Math.cos(y*Math.PI*2);
  const noise=(u,v,f)=>{const x=u*f,y=v*f,a=Math.floor(x),b=Math.floor(y),wrap=n=>((n%f)+f)%f,sm=t=>t*t*(3-2*t),p=sm(fract(x)),q=sm(fract(y)),at=(i,j)=>hash(wrap(i),wrap(j));return (at(a,b)*(1-p)+at(a+1,b)*p)*(1-q)+(at(a,b+1)*(1-p)+at(a+1,b+1)*p)*q;};
@@ -93,6 +93,10 @@ function architectureTexture(T,d){
  if(d.pattern==='glaze'){shade*=.95+.05*wave(u*3,v*4);relief+=.015*wave(u*7,v*5);}
  const porous=['stone','roof','plaster'].includes(s),detail=noise(u,v,32)-.5;shade*=.94+.14*(broad-.5)-stain*(s==='glass'?.04:.22)-scratch-cracks;shade+=detail*(porous?.16:s==='wood'?.09:.035);relief+=detail*(porous?.16:.035);relief+=fine*.06-cracks*.6-scratch*.4;h[k]=relief;const rgb=base.clone().convertLinearToSRGB();if(moss>0)rgb.lerp(new T.Color(0x53613a).convertLinearToSRGB(),Math.min(.6,moss));albedo.set([rgb.r,rgb.g,rgb.b].map(a=>Math.round(255*Math.max(0,Math.min(1,a*shade)))).concat(255),k*4);const q=Math.round(255*Math.max(.05,Math.min(1,(d.roughness??.9)+.10*(n-.5)+(fine-.5)*(porous?.24:.08)+stain*(s==='glass'?.02:.08))));rough.set([255,q,255,255],k*4);}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(h[j*N+(i+1)%N]-h[j*N+(i+N-1)%N])*2,dy=(h[((j+1)%N)*N+i]-h[((j+N-1)%N)*N+i])*2,l=Math.hypot(dx,dy,1);normal.set([Math.round(127.5*(1-dx/l)),Math.round(127.5*(1-dy/l)),Math.round(127.5*(1+1/l)),255],(j*N+i)*4);}
+ return {N,albedo,normal,rough};
+}
+function architectureTexture(T,d){
+ const {N,albedo,normal,rough}=generateArchitecturePixels(T,d);
  const tex=(a,srgb=false)=>{const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};
  // glTF packed metallic-roughness: G = roughness, B = 1 (scalar metalness preserved).
  const metallicRoughness=tex(rough);
