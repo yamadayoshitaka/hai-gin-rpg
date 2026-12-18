@@ -468,11 +468,17 @@ function syncFallbackBatches(p){
  for(const [key,plan] of plans){
  const old=fallbackBatchMeshes.get(key);
  const signature=JSON.stringify(plan.placements.map(p=>p.id).sort());
- if(old?.userData.batchSignature===signature||old&&plan.placements.every(p=>old.userData.placementIndex.has(p.id)))continue;
+ const retainLimit=Math.min(plan.placements.length*2,plan.placements.length+16);
+ if(old?.userData.batchSignature===signature||old&&old.userData.placementIds.length<=retainLimit&&plan.placements.every(p=>old.userData.placementIndex.has(p.id)))continue;
  if(!currentFrameBudget.reserve({estimatedMs:2}))continue;
  const retainedIds=new Set(old?.userData.placementIds??[]);
  for(const placement of plan.placements)retainedIds.add(placement.id);
- const retainedPlacements=p.buildings.placements.filter(placement=>retainedIds.has(placement.id));
+ // Bound retained inactive instances relative to the currently required batch.
+ const activeIds=new Set(plan.placements.map(placement=>placement.id));
+ const retainedLimit=Math.max(activeIds.size,Math.min(activeIds.size*2,activeIds.size+16));
+ const selectedIds=new Set(activeIds);
+ for(const id of retainedIds){if(selectedIds.size>=retainedLimit)break;selectedIds.add(id);}
+ const retainedPlacements=p.buildings.placements.filter(placement=>selectedIds.has(placement.id));
  const mesh=buildFallbackBatch(THREE,p.buildings,{...plan,placements:retainedPlacements});
  mesh.userData.batchSignature=JSON.stringify(retainedPlacements.map(p=>p.id).sort());
  buildings.add(mesh);fallbackBatchMeshes.set(key,mesh);
