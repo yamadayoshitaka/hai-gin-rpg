@@ -114,3 +114,7 @@
 - DEV正式メニュー: https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/ （元ファイル map-development-menu.html は公開時 index.html に変換）。建造物: 同ディレクトリの building-studio.html。
 - 公開状況: https://github.com/yamadayoshitaka/hai-gin-rpg/actions/workflows/three-environment-pages.yml 。コミット成功と公開成功は別。実行結果と公開マニフェストのSHAを確認する。
 - 建造物の密度・体積・質量・物理属性・LOD・遮蔽・破壊試験はDEV実装済みの範囲と実機未検証を区別する。物理テストは簡易試験であり本番物理の完成を意味しない。
+
+
+### 建造物原画逆算の品質ゲート（2026-12-18）
+建造物・内装・小物はリアルな原画を基準に、原画登録、方向別採寸、部品分解、材質分析、JSON設計、共通部品組立、3D比較、品質回帰、最適化の順で作成する。原画ID・方向・測定根拠・縮尺・未観測箇所を記録し、推定値と実測値を区別する。原画なしの既存モデルは暫定資産として保持し、原画逆算済みとは扱わない。比較画像と誤差指標を確認するまで品質合格としない。DEVで確認後にSTAGE、本番へ進む。既存資産を削除しない。
