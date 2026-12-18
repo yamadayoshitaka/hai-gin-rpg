@@ -66,3 +66,14 @@ export function buildingsForChunks(index,keys){
  const ids=new Set();for(const key of keys)for(const id of index.chunks.get(key)||[])ids.add(id);
  return [...ids].map(id=>index.placements.get(id));
 }
+
+ // One asynchronous mesh allocation at a time; stale results are disposed.
+export function createNearBuildingStream(index,create,dispose){
+ const active=new Map(),wanted=new Set();let busy=false,closed=false;
+ return {
+ update(keys){if(closed)return;wanted.clear();for(const p of buildingsForChunks(index,keys))wanted.add(p.id);for(const [id,mesh] of active)if(!wanted.has(id)){active.delete(id);dispose(mesh)}},
+ async tick(){if(closed||busy)return false;const id=[...wanted].find(id=>!active.has(id));if(id===undefined)return false;busy=true;try{const mesh=await create(index.placements.get(id));if(closed||!wanted.has(id))dispose(mesh);else active.set(id,mesh);return true}finally{busy=false}},
+ close(){closed=true;wanted.clear();for(const mesh of active.values())dispose(mesh);active.clear()},
+ stats(){return {active:active.size,wanted:wanted.size,busy,closed}}
+ };
+}
