@@ -2852,6 +2852,158 @@
               0,
               0
             ]
+          },
+          {
+            "id": "decor-clock",
+            "objectId": "arch-assembly-wall-clock",
+            "position": [
+              1.1,
+              2,
+              -2.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-carpet",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              0.25,
+              -0.75
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-plate-a",
+            "objectId": "arch-assembly-plate",
+            "position": [
+              1.45,
+              1.1,
+              0.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-plate-b",
+            "objectId": "arch-assembly-plate",
+            "position": [
+              2.15,
+              1.1,
+              0.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-cup-a",
+            "objectId": "arch-assembly-cup",
+            "position": [
+              1.45,
+              1.1,
+              0.05
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-cup-b",
+            "objectId": "arch-assembly-cup",
+            "position": [
+              2.15,
+              1.1,
+              0.05
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-candle",
+            "objectId": "arch-assembly-candleholder",
+            "position": [
+              1.8,
+              1.1,
+              0.3
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-vase",
+            "objectId": "arch-assembly-vase",
+            "position": [
+              2.7,
+              2.05,
+              -2.4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [
@@ -3088,6 +3240,46 @@
           {
             "from": "floor",
             "to": "sanitary-partition-header",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-clock",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-carpet",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-plate-a",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-plate-b",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-cup-a",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-cup-b",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-candle",
+            "type": "structural-member"
+          },
+          {
+            "from": "floor",
+            "to": "decor-vase",
             "type": "structural-member"
           }
         ],
