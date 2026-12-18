@@ -298,19 +298,8 @@ function buildChunkVegetation(p){
 let mergedNearVegetation=[],mergedNearSignature='';
 function updateChunkVegetation(keys){
  const wanted=new Set(keys);
- for(const [key,c] of vegetationChunks)if(!wanted.has(key))c.near=null;
- for(const key of keys){const c=vegetationChunks.get(key);if(c&&!c.near){c.near=true;break;}}
- const active=[...vegetationChunks].filter(([,c])=>c.near);
- // Reuse batches when the actual instance membership is unchanged.
- const members=active.flatMap(([,c])=>c.list);
- const signature=JSON.stringify(members.map(q=>[q.objectId,q.position,q.scale,q.yaw]));
- if(signature===mergedNearSignature)return;
- const start=roadside.children.length;
- buildVegetation({vegetation:members});
- const next=roadside.children.slice(start);
- for(const m of mergedNearVegetation){roadside.remove(m);m.dispose?.();}
- mergedNearVegetation=next;mergedNearSignature=signature;
- for(const c of vegetationChunks.values())for(const m of c.fallback)m.visible=!c.near;
+ for(const [key,c] of vegetationChunks)if(!wanted.has(key)&&c.near){for(const m of c.fallback)m.visible=true;for(const m of c.near){roadside.remove(m);m.dispose?.()}c.near=null;}
+ for(const key of keys){const c=vegetationChunks.get(key);if(!c||c.near)continue;const start=roadside.children.length;buildVegetation({vegetation:c.list});c.near=roadside.children.slice(start);if(c.near.length)for(const m of c.fallback)m.visible=false;break;}
 }
 function buildVegetation(p,far=false){
  const o=new THREE.Object3D();
