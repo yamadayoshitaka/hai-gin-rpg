@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {nearChunkPlan,indexNearBuildings,buildingsForChunks,createNearBuildingStream,continentChunkAddress} from '../src/near-chunk-policy.mjs';
+const p={id:'castle',objectId:'castle',position:[30,0,30],yaw:0,scale:1};
+const index=indexNearBuildings({placements:[p],definitions:{castle:{leaves:[{corners:[[-20,0,-20],[20,10,20]]}]}}});
+assert.equal(index.chunks.size,4);
+assert.equal(buildingsForChunks(index,['0,0','1,1']).length,1);
+assert.equal(nearChunkPlan(0,0).pending,9);
+assert.equal(continentChunkAddress(0,0,{minX:-100,minZ:-100,maxX:100,maxZ:100}).quadrant,'SE');
+let created=0,disposed=0;
+const stream=createNearBuildingStream(index,async p=>({id:p.id,n:++created}),()=>disposed++);
+stream.update(['0,0','1,1']);assert.equal(await stream.tick(),true);
+stream.update(['1,1']);assert.equal(await stream.tick(),false);assert.equal(disposed,0);
+stream.update([]);assert.equal(disposed,1);
+stream.update(['0,0']);const pending=stream.tick();stream.close();await pending;assert.equal(disposed,2);
+console.log('Near chunk lifecycle tests passed');
