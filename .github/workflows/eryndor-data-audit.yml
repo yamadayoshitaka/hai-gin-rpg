@@ -5,6 +5,9 @@ on:
     branches: [dev]
     paths:
       - '.github/workflows/eryndor-data-audit.yml'
+      - 'silver-reign-field.html'
+      - 'src/world-seamless.mjs'
+      - 'src/world-mapchips.mjs'
       - 'map-studio.html'
       - 'data/bgm-context-master.json'
       - 'src/product-audio-context.mjs'
@@ -80,6 +83,17 @@ jobs:
           fs.writeFileSync('/tmp/building-editor.mjs',[...studio.matchAll(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n'));
           fs.writeFileSync('eryndor-audit.json',JSON.stringify(report,null,2));
           JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const html=fs.readFileSync('silver-reign-field.html','utf8');
+          const scripts=[...html.matchAll(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/g)];
+          assert(scripts.length);
+          fs.writeFileSync('/tmp/world-field.mjs',scripts.map(m=>m[1]).join('\n'));
+          JS
+          node --check /tmp/world-field.mjs
+          node --check src/world-seamless.mjs
+          node --check src/world-mapchips.mjs
           node --check /tmp/map-editor.mjs
           node --check /tmp/building-editor.mjs
           node --check src/map-studio-renderer.mjs
