@@ -304,11 +304,11 @@ function buildChunkVegetation(p){
 let mergedNearVegetation=[],mergedNearSignature='';
 function updateChunkVegetation(keys,requestKeys=keys){
  const wanted=new Set(keys);
- for(const [key,c] of vegetationChunks)if(!wanted.has(key)&&c.near){for(const m of c.fallback)m.visible=true;for(const m of c.near){roadside.remove(m);m.dispose?.();if(m.userData.vegetationFadeMaterial)m.material.dispose();}c.near=null;c.fadeStart=null;}
+ for(const [key,c] of vegetationChunks)if(c.near){if(!wanted.has(key)&&!c.fadeOut){for(const m of c.fallback)m.visible=true;c.fadeFrom=c.near[0]?.material.opacity??1;c.fadeStart=performance.now();c.fadeOut=true;for(const m of c.near){m.material.transparent=true;m.material.depthWrite=false;m.material.needsUpdate=true;}}else if(wanted.has(key)&&c.fadeOut){c.fadeFrom=c.near[0]?.material.opacity??0;c.fadeStart=performance.now();c.fadeOut=false;}}
  for(const key of requestKeys){const c=vegetationChunks.get(key);if(!c||c.near)continue;const start=roadside.children.length;buildVegetation({vegetation:c.list});c.near=roadside.children.slice(start);if(c.near.length){c.fadeStart=performance.now();for(const m of c.near){m.material=m.material.clone();m.userData.vegetationFadeMaterial=true;m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;}}break;}
 }
 function tickVegetationTransitions(now){
- for(const c of vegetationChunks.values()){if(c.fadeStart==null||!c.near)continue;const w=optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs:now-c.fadeStart});for(const m of c.near){m.material.opacity=w.toWeight;if(w.complete){m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true;}}if(w.complete){for(const m of c.fallback)m.visible=false;c.fadeStart=null;}}
+ for(const c of vegetationChunks.values()){if(c.fadeStart==null||!c.near)continue;const w=optimizationLODTransition({fromId:'far',toId:'near',ready:true,elapsedMs:now-c.fadeStart});for(const m of c.near){m.material.opacity=c.fadeOut?(c.fadeFrom??1)*w.fromWeight:(c.fadeFrom??0)*w.fromWeight+w.toWeight;if(w.complete&&!c.fadeOut){m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true;}}if(w.complete){if(c.fadeOut){for(const m of c.near){roadside.remove(m);m.dispose?.();if(m.userData.vegetationFadeMaterial)m.material.dispose();}c.near=null;}else for(const m of c.fallback)m.visible=false;c.fadeStart=null;c.fadeFrom=0;c.fadeOut=false;}}
 }
 function buildVegetation(p,far=false){
  const o=new THREE.Object3D();
