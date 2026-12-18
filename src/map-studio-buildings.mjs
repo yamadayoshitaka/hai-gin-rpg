@@ -35,7 +35,7 @@ export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[])
 export function restoreDeferredBuilding(T,baked,placement,detail='near'){
  const def=baked.definitions[placement.objectId];
  if(!def)throw Error('Missing building definition');
- const leaves=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return d[0]>=1.2&&d[1]>=.65});
+ const leaves=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65});
  return restoreBuildings(T,{...baked,placements:[placement],definitions:{[placement.objectId]:{...def,leaves:leaves.length?leaves:def.leaves}}});
 }
 export async function restoreBuildingChunks(T,baked,chunkSize=80,renderer=null,options={}){
