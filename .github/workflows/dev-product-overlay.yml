@@ -10,7 +10,7 @@ permissions:
   actions: read
   deployments: read
 concurrency:
-  group: pages
+  group: dev-product-overlay
   cancel-in-progress: false
 jobs:
   overlay:
