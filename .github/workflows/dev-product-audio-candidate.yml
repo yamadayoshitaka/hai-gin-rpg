@@ -1,0 +1,71 @@
+name: DEV product audio release candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/dev-product-audio-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p pages-dist
+      - name: Stage approved audio and isolated original BGM preview
+        if: github.ref_name == 'dev'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/unified-audio.yml/runs?branch=dev&status=success&per_page=30" --jq '.workflow_runs[].id' | while read -r id; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq unified-audio; then
+              echo "$id"
+              break
+            fi
+          done)
+          test -n "$run"
+          gh run download "$run" -n unified-audio -D /tmp/product-audio
+          python3 - <<'PY'
+          import json, pathlib, shutil
+          source=pathlib.Path('/tmp/product-audio')
+          target=pathlib.Path('pages-dist/generated/audio-unified')
+          assets=json.loads((source/'audio-assets.json').read_text())
+          assert isinstance(assets,dict) and assets
+          if target.exists(): shutil.rmtree(target)
+          target.mkdir(parents=True)
+          for key,a in assets.items():
+              assert all(a.get(k) is True for k in ('licenseVerified','commercialUse','redistributionAllowed')), key
+              assert pathlib.Path(key).name==key and key not in ('.','..'),key
+              assert a['url']==f'generated/audio-unified/{key}.ogg',key
+              p=source/(key+'.ogg')
+              assert p.stat().st_size>0,key
+              shutil.copy2(p,target/p.name)
+          shutil.copy2(source/'audio-assets.json',target/'audio-assets.json')
+          combined=json.loads((source/'audio-build-inventory.json').read_text())
+          profiles=json.loads(pathlib.Path('data/bgm-context-master.json').read_text())['profiles']
+          preview=dict(assets)
+          for profile in profiles:
+              key=profile['id']
+              a=combined[key]
+              if a.get('source')!='procedural_original' or a.get('category')!='bgm': continue
+              assert pathlib.Path(key).name==key and key not in ('.','..')
+              assert a['url']==f'generated/audio-unified/{key}.ogg'
+              p=source/(key+'.ogg')
+              assert p.stat().st_size>0
+              shutil.copy2(p,target/p.name)
+              preview[key]=a
+          (target/'audio-preview.json').write_text(json.dumps(preview,indent=2))
+          print('Approved audio packaged:',len(assets),'DEV preview:',len(preview))
+          PY
+      - name: Verify audio package
+        run: |
+          test -s map-studio.html
+          test -s pages-dist/generated/audio-unified/audio-assets.json
+          test -s pages-dist/generated/audio-unified/audio-preview.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-product-audio-candidate
+          path: pages-dist/generated/audio-unified
