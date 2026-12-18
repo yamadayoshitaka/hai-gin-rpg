@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {selectOptimizationLOD,distanceToOptimizationBounds} from '../src/optimization-lod.mjs';
+const p={lod:[{id:'near',enterM:0,exitM:0},{id:'mid',enterM:30,exitM:40},{id:'far',enterM:80,exitM:100}]};
+const pick=(d,id)=>selectOptimizationLOD(p,d,id).id;
+test('initial selection uses distance',()=>{assert.equal(pick(0),'near');assert.equal(pick(30),'mid');assert.equal(pick(80),'far');});
+test('hysteresis preserves current tier inside boundary band',()=>{assert.equal(pick(35,'near'),'near');assert.equal(pick(35,'mid'),'mid');assert.equal(pick(40,'near'),'near');assert.equal(pick(41,'near'),'mid');assert.equal(pick(29,'mid'),'near');});
+test('large movement crosses multiple tiers',()=>{assert.equal(pick(120,'near'),'far');assert.equal(pick(0,'far'),'near');});
+test('distance uses closest bounds point',()=>{assert.equal(distanceToOptimizationBounds(5,5,[0,0,10,10]),0);assert.equal(distanceToOptimizationBounds(13,14,[0,0,10,10]),5);});
+test('invalid distances and bounds are rejected',()=>{assert.throws(()=>pick(-1));assert.throws(()=>pick(NaN));assert.throws(()=>distanceToOptimizationBounds(0,0,[5,0,1,1]));});
