@@ -20,7 +20,7 @@ from PIL import Image, UnidentifiedImageError
 
 SOURCE = Path(__file__).resolve().parents[1]
 IGNORED_DIRS = {
-    ".git", ".github", "node_modules", ".venv", "qa", "scripts", "docs",
+    ".git", ".github", "node_modules", ".venv", "qa", "scripts", "docs", "ops",
     "test", "tests", "coverage", "pages-dist", "dist", "__pycache__",
 }
 REMOVED_TREE_PREFIXES = (
@@ -85,6 +85,8 @@ def is_large_runtime_binary(rel: Path, src: Path) -> bool:
     path = rel.as_posix()
     # Terrain textures are immutable tracked runtime assets. Relay exact bytes
     # from the release commit, keeping manifests and metadata local.
+    if path.startswith("tools/") and rel.suffix.lower() in {".py", ".npy", ".npz", ".md", ".json", ".png", ".webp", ".jpg", ".txt", ".csv", ".blend", ".glb"}:
+        return True
     if path.startswith(("generated/terrain-pbr/", "generated/terrain-ktx2/")) and rel.suffix.lower() in {".png", ".ktx2", ".jpg", ".webp"}:
         return True
     if (rel.suffix.lower() == ".glb" and src.stat().st_size > OFFLOAD_OPTIONAL_GLB_MIN_BYTES
