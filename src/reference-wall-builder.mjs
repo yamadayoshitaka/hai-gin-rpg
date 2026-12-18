@@ -125,3 +125,22 @@ export function assembleReferenceBuilding(design,objectIds){
  for(const p of parts){if(!known.has(p.objectId))throw Error('Unknown master object: '+p.objectId);if(ids.has(p.id))throw Error('Duplicate part ID: '+p.id);ids.add(p.id);}
  return {parts,features,pending,complete:pending.length===0};
 }
+
+ // Produce a candidate in the existing master schema without mutating the master.
+ export function referenceMasterCandidate(master,design,{id,name,categoryId='building'}){
+ if(!id||!name||master.objects.some(o=>o.id===id))throw Error('Invalid or existing candidate ID');
+ const lookup=new Map(master.objects.map(o=>[o.id,o]));
+ const generated=assembleReferenceBuilding(design,[...lookup.keys()]);
+ const parts=generated.parts.map(p=>{
+ const o=lookup.get(p.objectId);
+ if(!['building-part','building-assembly'].includes(o.model?.type))throw Error('Unsupported master component '+p.objectId);
+ if(p.id.startsWith('furnishing-'))return p;
+ if(o.model.type!=='building-part')throw Error('Structural component must be a part');
+ const d=o.dimensions,base=[d.width,d.height,d.depth];
+ if(!base.every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid master dimensions');
+ return {...p,scale:p.scale.map((v,i)=>v/base[i])};
+ });
+ const mapFeatures=generated.features.map(f=>({id:f.id,name:f.name,type:f.type,position:[(f.bounds.min[0]+f.bounds.max[0])/2,f.bounds.min[1],(f.bounds.min[2]+f.bounds.max[2])/2],size:f.bounds.max.map((v,i)=>v-f.bounds.min[i]),floor:0}));
+ const candidate={id,name,categoryId,dimensions:{width:design.envelope.width,height:design.roof?.ridgeHeight??design.envelope.wallHeight,depth:design.envelope.depth},model:{type:'building-assembly',status:'procedural-preview'},design:{parts,mapFeatures},provenance:{method:'unknown',verificationStatus:'unverified',referenceImages:[],measurementRef:null},referencePending:generated.pending};
+ return {candidate,master:{...master,objects:[...master.objects,candidate]},pending:generated.pending};
+ }
