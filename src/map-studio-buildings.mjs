@@ -21,16 +21,30 @@ export function bakeBuildings(map,master){
  }))};
  return baked;
 }
-export function restoreBuildings(T,baked){
- const group=new T.Group();if(!baked)return group;
- const master={architectureMaterials:baked.architectureMaterials};
- // Combine instances of each material/shape across all placements.
+// CPU-only world transforms, shared by offline preparation and runtime.
+export function prepareBuildingInstanceGroups(baked,placements=baked.placements,detail='near'){
  const buckets=new Map();
- for(const p of baked.placements){const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
- const transform=new T.Matrix4().compose(new T.Vector3(...p.position),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),p.yaw),new T.Vector3().setScalar(p.scale));
- for(const leaf of def.leaves){const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push({...leaf,path:p.id+'/'+leaf.path,matrix:transform.clone().multiply(new T.Matrix4().fromArray(leaf.matrix)).toArray()})}}
- if(buckets.size)group.add(createBuildingModel(T,master,{objectId:'map-buildings',groups:[...buckets.values()],stats:{drawCallsAfter:buckets.size}},true));
+ for(const p of placements){
+  const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
+  const c=Math.cos(p.yaw)*p.scale,s=Math.sin(p.yaw)*p.scale,k=p.scale;
+  const filtered=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65;});
+  for(const leaf of filtered.length?filtered:def.leaves){
+   const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+   if(!buckets.has(key))buckets.set(key,[]);
+   const m=leaf.matrix,a=[];
+   for(let j=0;j<16;j+=4){a.push(c*m[j]+s*m[j+2]+p.position[0]*m[j+3],k*m[j+1]+p.position[1]*m[j+3],-s*m[j]+c*m[j+2]+p.position[2]*m[j+3],m[j+3]);}
+   buckets.get(key).push({...leaf,path:p.id+'/'+leaf.path,matrix:a});
+  }
+ }
+ return [...buckets.values()];
+}
+export function restorePreparedBuildingGroups(T,baked,groups){
+ const group=new T.Group();
+ if(groups.length)group.add(createBuildingModel(T,{architectureMaterials:baked.architectureMaterials},{objectId:'map-buildings',groups,stats:{drawCallsAfter:groups.length}},true));
  return group;
+}
+export function restoreBuildings(T,baked){
+ return baked?restorePreparedBuildingGroups(T,baked,prepareBuildingInstanceGroups(baked)):new T.Group();
 }
 export function disposeMapBuildings(group){const targets=new Set(),images=new Set();group.traverse(o=>{if(o.userData.impostorTarget)targets.add(o.userData.impostorTarget);if(o.userData.impostorImage)images.add(o.userData.impostorImage)});for(const i of images)i.dispose();disposeBuildingModel(group);for(const t of targets)t.dispose()}
 
@@ -150,15 +164,7 @@ export function buildFallbackBatch(T,baked,plan){
  return mesh;
 }
 export function restoreDeferredBuildingBatch(T,baked,placements,detail='near'){
- const definitions=Object.create(null);
- for(const placement of placements){
- if(Object.hasOwn(definitions,placement.objectId))continue;
- const def=baked.definitions[placement.objectId];
- if(!def)throw Error('Missing building definition');
- const leaves=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65});
- definitions[placement.objectId]={...def,leaves:leaves.length?leaves:def.leaves};
- }
- return restoreBuildings(T,{...baked,placements,definitions});
+ return restorePreparedBuildingGroups(T,baked,prepareBuildingInstanceGroups(baked,placements,detail));
 }
 export function restoreDeferredBuilding(T,baked,placement,detail='near'){
  return restoreDeferredBuildingBatch(T,baked,[placement],detail);
