@@ -367,6 +367,7 @@ function pumpRoadside(budget){
  if(!roadsideQueue||(!roadsidePartial&&!roadsideQueue.stats().pending)||!budget.reserve({estimatedMs:1}))return;
  if(!roadsidePartial){const q=roadsideQueue.take(1,1)[0];if(!q)return;roadsidePartial={q,stage:0,meshes:[],queue:roadsideQueue};}
  const job=roadsidePartial,{q}=job,b=roadsideBuckets.get(q.key);
+ if(roadsideLODStates.get(q.key)?.stats().desired!=='near'){for(const m of job.meshes)m.visible=false;for(const m of roadsideFallbacks.get(q.key)||[])m.visible=true;}
  if(!b||roadsideLODStates.get(q.key)?.stats().desired==='far'){for(const m of roadsideFallbacks.get(q.key)||[])m.visible=true;for(const m of job.meshes){roadside.remove(m);m.dispose?.();if(m.geometry!==roadsideUnitBox)m.geometry?.dispose();m.material?.dispose();}job.queue.complete(q.key,q.token);roadsidePartial=null;return;}
  const start=roadside.children.length,subset={props:b.props||[],guardrails:b.guardrails||[]};
  try{
