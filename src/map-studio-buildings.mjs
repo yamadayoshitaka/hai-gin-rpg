@@ -32,11 +32,19 @@ export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(cons
 export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>p.max[1]>feet+.35&&p.min[1]<feet+height-.05&&Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]))<radius)}
 
  // Spatially bounded LOD groups, preserving the same placement IDs.
-export function restoreDeferredBuilding(T,baked,placement,detail='near'){
+export function restoreDeferredBuildingBatch(T,baked,placements,detail='near'){
+ const definitions=Object.create(null);
+ for(const placement of placements){
+ if(Object.hasOwn(definitions,placement.objectId))continue;
  const def=baked.definitions[placement.objectId];
  if(!def)throw Error('Missing building definition');
  const leaves=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65});
- return restoreBuildings(T,{...baked,placements:[placement],definitions:{[placement.objectId]:{...def,leaves:leaves.length?leaves:def.leaves}}});
+ definitions[placement.objectId]={...def,leaves:leaves.length?leaves:def.leaves};
+ }
+ return restoreBuildings(T,{...baked,placements,definitions});
+}
+export function restoreDeferredBuilding(T,baked,placement,detail='near'){
+ return restoreDeferredBuildingBatch(T,baked,[placement],detail);
 }
 // Preserve shape/material instancing while yielding between complete buckets.
 export async function restoreDeferredBuildingIncremental(T,baked,placement,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0))}={}){
