@@ -300,3 +300,5 @@ jobs:
 # DEV publication request: building physics and LOD audit 2026-12-18
 
 # DEV publication request: step offset and grass footprint fixes 74143d2
+
+# DEV publication request: map navigation and streaming fixes 65a4435
