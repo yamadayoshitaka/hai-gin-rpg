@@ -168,11 +168,14 @@ test('LOD state retains displayed tier and rejects out-of-order completions',()=
 });
 test('LOD state preserves hysteresis and invalidates superseded same-tier requests',()=>{
  const s=createOptimizationLODState(stateProfile,'near');
- const first=s.update(35);assert.equal(first.desired,'middle');
- assert.equal(s.update(25).revision,first.revision);
- assert.equal(s.update(10).desired,'near');
- const again=s.update(35);assert.equal(again.desired,'middle');
+ assert.equal(s.update(35,0).desired,'near');
+ assert.equal(s.update(35,299).desired,'near');
+ const first=s.update(35,300);assert.equal(first.desired,'middle');
+ assert.equal(s.update(25,301).revision,first.revision);
+ assert.equal(s.update(10,302).desired,'near');
+ assert.equal(s.update(35,303).desired,'near');
+ const again=s.update(35,603);assert.equal(again.desired,'middle');
  assert.equal(s.commit('middle',first.revision),false);
  assert.equal(s.commit('middle',again.revision),true);
- assert.equal(s.update(25).desired,'middle');
+ assert.equal(s.update(25,604).desired,'middle');
 });
