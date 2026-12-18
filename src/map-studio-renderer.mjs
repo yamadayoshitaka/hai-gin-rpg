@@ -1,3 +1,4 @@
+import {setFallbackPlacementVisible as setPreparedPlacementVisible} from './map-studio-buildings.mjs';
 import {planPreparedBuildingVisibility} from './optimization-building-prepared-visibility.mjs';
 import {createPreparedBuildingStream} from './optimization-building-prepared-stream.mjs';
 import {loadPreparedBuildingBuilder} from './optimization-building-prepared-loader.mjs';
@@ -599,9 +600,20 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  const cx=Math.floor((x+direction[0])*p.tileSize/size),cz=Math.floor((z+direction[1])*p.tileSize/size);
  const offsets=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
  const keys=offsets.flatMap(([ox,oz])=>['middle','far'].map(tier=>[cx+ox,cz+oz,tier].join(',')));
+ // Restore individual drawing before any prepared chunk can be evicted.
+ for(const fallback of nearFallbacks.values())for(const child of fallback.children)child.visible=true;
  preparedBuildingStream.request(keys);
  // Shadow evaluation only: do not hide authoritative fallback meshes yet.
  const visibilityPlan=planPreparedBuildingVisibility(preparedBuildingStream.entries(),nearFallbacks,mesh=>mesh.userData.preparedGpuReady===true);
+ if(p.enablePreparedBuildingSwap===true){
+ for(const {mesh,active} of visibilityPlan.batches){
+ const ids=new Set(active);
+ for(const id of mesh.userData.placementIds)setPreparedPlacementVisible(THREE,mesh.userData.placementIndex,id,ids.has(id));
+ mesh.visible=active.length>0;
+ if(!mesh.parent)buildings.add(mesh);
+ }
+ for(const [id,fallback] of nearFallbacks)for(const child of fallback.children)child.visible=!visibilityPlan.covered.has(id);
+ }
  roadside.userData.preparedBuildingVisibilityStats={...preparedBuildingStream.stats(),candidateBatches:visibilityPlan.batches.length,coveredPlacements:visibilityPlan.covered.size};
  }
  let nearPhaseAt=performance.now();nearBuildingStream?.update(buildingRequestKeys);timings.nearRequestMs=performance.now()-nearPhaseAt;nearPhaseAt=performance.now();
