@@ -77,3 +77,21 @@ export function splitReferenceWall({width,height,thickness,openings=[]}){
  for(const [i,b] of beams.entries())add('beam-'+i,woodId,[b.x,b.y,b.z],[b.length,b.height,b.width],[0,b.yaw,0]);
  return parts;
  }
+
+export function buildReferenceInterior({width,depth,wallHeight,partitions=[],rooms=[]}){
+ if(![width,depth,wallHeight].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid interior envelope');
+ const parts=[],features=[],ids=new Set();
+ for(const p of partitions){
+ if(!p.id||ids.has(p.id)||![p.x,p.z,p.length,p.thickness].every(Number.isFinite)||!['x','z'].includes(p.axis))throw Error('Invalid partition');
+ ids.add(p.id);
+ const angle=p.axis==='x'?0:90, hx=(p.axis==='x'?p.length:p.thickness)/2,hz=(p.axis==='z'?p.length:p.thickness)/2;
+ if(Math.abs(p.x)+hx>width/2||Math.abs(p.z)+hz>depth/2)throw Error('Partition outside envelope');
+ for(const [i,q] of splitReferenceWall({width:p.length,height:wallHeight,thickness:p.thickness,openings:p.openings??[]}).entries())parts.push({...q,id:p.id+'-'+i,objectId:p.objectId??'arch-part-plaster',position:[p.x+(angle?0:q.position[0]),q.position[1],p.z-(angle?q.position[0]:0)],rotation:[0,angle,0]});
+ }
+ for(const room of rooms){
+ const {id,name,x,z,width:w,depth:d}=room;
+ if(!id||ids.has(id)||!name||![x,z,w,d].every(Number.isFinite)||w<=0||d<=0||Math.abs(x)+w/2>width/2||Math.abs(z)+d/2>depth/2)throw Error('Invalid room');
+ ids.add(id);features.push({id,name,type:'room',bounds:{min:[x-w/2,0,z-d/2],max:[x+w/2,wallHeight,z+d/2]}});
+ }
+ return {parts,features};
+}
