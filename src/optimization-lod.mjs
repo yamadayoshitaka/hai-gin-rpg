@@ -32,3 +32,10 @@ export function optimizationLODTransition({fromId,toId,ready=false,elapsedMs=0,d
  const weight=t*t*(3-2*t);
  return {fromWeight:1-weight,toWeight:weight,complete:t===1};
 }
+
+// Shared admission limit for overlapping LOD representations.
+export function createOptimizationLODAdmission({maxActive=4}={}){
+ if(!Number.isInteger(maxActive)||maxActive<1)throw new RangeError('Invalid LOD concurrency');
+ const active=new Set();
+ return {tryStart(key,frameBudget){if(active.has(key))return true;if(active.size>=maxActive||!frameBudget?.reserve({estimatedMs:.25}))return false;active.add(key);return true;},finish(key){active.delete(key);},clear(){active.clear();},stats(){return {active:active.size,maxActive};}};
+}
