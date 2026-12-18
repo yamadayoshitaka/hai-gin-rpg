@@ -289,11 +289,14 @@ async function loadHeroine(progress){
   if(cache&&key)try{await cache.put(key,new Response(blob,{headers:{'Content-Type':'model/gltf-binary'}}))}catch(e){console.warn('World actor cache write unavailable',e)}
  }
  const {gltf,profile,names,bones}=result;
- finishGear(gltf.scene);gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene);
+ finishGear(gltf.scene);
+ const actorTextures=new Set();gltf.scene.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const t of Object.values(m))if(t?.isTexture)actorTextures.add(t);}});
+ const actorTextureAudit=[];for(const t of actorTextures){const im=t.image;if(!im?.width||!im?.height)continue;actorTextureAudit.push({name:t.name,width:im.width,height:im.height,exceedsFaceLimit:Math.max(im.width,im.height)>mobileTextureLimit('face')});}
+ gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene);
  if(!Number.isFinite(bounds.min.y)||bounds.isEmpty())throw Error('女主人公のモデル範囲が不正');
  clear(actor);hero=gltf.scene;hero.position.y-=bounds.min.y;actor.add(hero);
  heroMixer=new THREE.AnimationMixer(hero);heroClips=gltf.animations;actorKey='';
- window.mapStudioHeroAudit={id,source:'world-action-export.html',bones,clips:names,height:profile.heightM,bytes:blob.size};
+ window.mapStudioHeroAudit={id,source:'world-action-export.html',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit};
 }
 function animateHero(speed,crouch,dt){
  if(!heroMixer)return;
