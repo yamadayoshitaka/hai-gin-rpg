@@ -284,7 +284,7 @@ function buildDungeonShell(p){if(!p.interior)return;const {tiles,walkableTiles}=
 function buildVegetation(p,far=false){
  const o=new THREE.Object3D();
  for(const type of ['tree-pine','tree-oak']){
- const list=(p.vegetation||[]).filter(q=>q.objectId===type&&Array.isArray(q.position)&&q.position.length===3&&q.position.every(Number.isFinite)).slice(0,far?1200:120);if(!list.length)continue;
+ const list=(p.vegetation||[]).filter(q=>q.objectId===type&&Array.isArray(q.position)&&q.position.length===3&&q.position.every(Number.isFinite));if(!list.length)continue;
  const pine=type==='tree-pine',parts=[{g:new THREE.CylinderGeometry(.13,.24,3.6,far?3:6),y:1.8,c:0x705039},{g:pine?new THREE.ConeGeometry(1.35,3.5,far?4:8):new THREE.IcosahedronGeometry(1.65,far?0:1),y:3.7,c:pine?0x345438:0x526b35},{g:pine?new THREE.ConeGeometry(.9,2.5,far?4:8):new THREE.IcosahedronGeometry(1.25,far?0:1),y:5,c:pine?0x45613b:0x607b40}];
  for(const part of parts){const mesh=new THREE.InstancedMesh(part.g,new THREE.MeshStandardMaterial({color:part.c,roughness:.95}),list.length);list.forEach((q,i)=>{const [x,y,z]=q.position,s=Math.max(.4,Math.min(2,q.scale||1));o.position.set(x,y+part.y*s,z);o.rotation.set(0,q.yaw||0,0);o.scale.setScalar(s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color().setScalar(.85+(i%7)*.035))});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();roadside.add(mesh)}
  }
