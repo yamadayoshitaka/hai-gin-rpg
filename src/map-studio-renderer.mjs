@@ -399,6 +399,21 @@ let nearBuildingStream=null;
 let incrementalBuildingTiming=null;
 const nearFallbacks=new Map(),buildingTransitions=new Map();const fallbackBatchMeshes=new Map();
 function clearFallbackBatches(){for(const mesh of fallbackBatchMeshes.values()){buildings.remove(mesh);disposeMapBuildings(mesh);}fallbackBatchMeshes.clear();}
+function applyFallbackBatchCoverage(){
+ const covered=new Map();
+ for(const mesh of fallbackBatchMeshes.values()){
+ for(const id of mesh.userData.placementIds){
+ const fallback=nearFallbacks.get(id);
+ const visible=!!fallback?.visible&&fallback.userData.fallbackLOD===mesh.userData.fallbackLOD;
+ setFallbackPlacementVisible(THREE,mesh.userData.placementIndex,id,visible);
+ if(visible)covered.set(id,mesh);
+ }
+ }
+ for(const [id,fallback] of nearFallbacks){
+ const individualVisible=!covered.has(id);
+ for(const child of fallback.children)child.visible=individualVisible;
+ }
+}
 function syncFallbackBatches(p){
  if(!p?.buildings)return;
  const plans=planBuildingFallbackBatches(nearFallbacks,ERYNDOR_LEGACY_OPTIMIZATION.building.chunkSizeM);
