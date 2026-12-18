@@ -12,6 +12,7 @@ export function createOptimizationChunkIndex(chunkSizeM){
   upsert(p){if(!p||typeof p.id!=='string'||!p.id)throw new TypeError('Missing placement id');const keys=keysFor(p.boundsM);const value=Object.freeze({...p,boundsM:Object.freeze([...p.boundsM])});remove(p.id);placements.set(p.id,{value,keys});for(const k of keys){if(!chunks.has(k))chunks.set(k,new Set());chunks.get(k).add(p.id);}return value;},
   remove,
   query(boundsM){const ids=new Set();for(const k of keysFor(boundsM))for(const id of chunks.get(k)||[])ids.add(id);return [...ids].map(id=>placements.get(id).value).filter(p=>p.boundsM[0]<=boundsM[2]&&p.boundsM[2]>=boundsM[0]&&p.boundsM[1]<=boundsM[3]&&p.boundsM[3]>=boundsM[1]);},
+  queryChunks(keys){const ids=new Set();for(const k of keys)for(const id of chunks.get(k)||[])ids.add(id);return [...ids].map(id=>placements.get(id).value);},
   get(id){return placements.get(id)?.value;},
   clear(){chunks.clear();placements.clear();},
   stats(){return {chunks:chunks.size,placements:placements.size};}
