@@ -83,6 +83,10 @@ def is_large_runtime_binary(rel: Path, src: Path) -> bool:
                             "assets/generated/neutral-face-v121.glb"}:
         return False
     path = rel.as_posix()
+    # Terrain textures are immutable tracked runtime assets. Relay exact bytes
+    # from the release commit, keeping manifests and metadata local.
+    if path.startswith(("generated/terrain-pbr/", "generated/terrain-ktx2/")) and rel.suffix.lower() in {".png", ".ktx2", ".jpg", ".webp"}:
+        return True
     if (rel.suffix.lower() == ".glb" and src.stat().st_size > OFFLOAD_OPTIONAL_GLB_MIN_BYTES
             and (path.startswith("assets/characters/seven-head-equipment-candidates/")
                  or (path.startswith("assets/characters/hair-fitted-v1/")
