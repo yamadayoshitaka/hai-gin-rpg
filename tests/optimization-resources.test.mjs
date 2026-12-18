@@ -63,3 +63,23 @@ test('visual stream discards late loads after close',async()=>{
  stream.update(new Map([['a',placement('near')]]));await settleStream();stream.close();finish('late');await settleStream();
  assert.equal(attached,0);assert.deepEqual(disposed,['late']);assert.equal(stream.stats().templates,0);
 });
+
+test('stream byte budget counts shared templates once and protects active assets',async()=>{
+ const disposed=[];const stream=createVisualStream({maxBytes:10,load:d=>({url:d.url}),instantiate:t=>({template:t}),remove:()=>{},dispose:t=>disposed.push(t.url)});
+ const a={...placement('a'),bytes:8},b={...placement('b'),bytes:7};
+ stream.update(new Map([['a1',a],['a2',a],['b',b]]));await settleStream();
+ assert.equal(stream.stats().bytes,15);assert.equal(stream.stats().overBudget,true);assert.equal(stream.stats().active,3);assert.deepEqual(disposed,[]);
+ stream.update(new Map([['a1',a],['a2',a]]));assert.equal(stream.stats().bytes,8);assert.equal(stream.stats().overBudget,false);assert.deepEqual(disposed,['b']);
+ stream.close();assert.equal(stream.stats().bytes,0);
+});
+test('stream reports unknown asset sizes separately from known zero sizes',async()=>{
+ const stream=createVisualStream({load:d=>({url:d.url}),instantiate:t=>({template:t}),remove:()=>{},dispose:()=>{}});
+ stream.update(new Map([['a',placement('unknown')],['b',{...placement('zero'),bytes:0}]]));await settleStream();
+ assert.equal(stream.stats().unknownSizes,1);assert.equal(stream.stats().bytes,0);
+ stream.update(new Map());assert.equal(stream.stats().unknownSizes,0);stream.close();
+});
+test('stream supports host supplied byte estimator',async()=>{
+ const stream=createVisualStream({maxBytes:100,load:()=>({size:32}),estimateBytes:(value,d)=>value.size+d.bytes,instantiate:t=>({template:t}),remove:()=>{},dispose:()=>{}});
+ stream.update(new Map([['a',{...placement('a'),bytes:8}]]));await settleStream();
+ assert.equal(stream.stats().bytes,40);assert.equal(stream.stats().unknownSizes,0);stream.close();
+});
