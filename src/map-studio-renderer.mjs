@@ -179,7 +179,7 @@ function grassInit(){
  const geo=new THREE.PlaneGeometry(.75,.65);geo.translate(0,.325,0);
  const mat=new THREE.MeshBasicMaterial({map:grassTexture,alphaTest:.48,side:THREE.DoubleSide});
  mat.onBeforeCompile=sh=>{sh.uniforms.envClock=envClock;sh.uniforms.envWind=envWind;sh.vertexShader='uniform float envClock; uniform float envWind;\n'+sh.vertexShader;sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
- vec3 root=instanceMatrix[3].xyz;vec2 d=cameraPosition.xz-root.xz;vec2 right=normalize(vec2(d.y,-d.x)+vec2(.0001));float sway=sin(envClock*2.0+dot(root.xz,vec2(.8,.43)))*envWind*position.y*position.y;transformed.xz=right*position.x+vec2(sway,sway*.3);`);};
+ vec3 root=instanceMatrix[3].xyz;vec2 d=cameraPosition.xz-root.xz;vec2 right=normalize(vec2(d.y,-d.x)+vec2(.0001));float sway=0.0;float dist2=dot(d,d);if(dist2<225.0){sway=sin(envClock*2.0+dot(root.xz,vec2(.8,.43)))*envWind*position.y*position.y*(1.0-smoothstep(64.0,225.0,dist2));}transformed.xz=right*position.x+vec2(sway,sway*.3);`);};
  grassMesh=new THREE.InstancedMesh(geo,mat,1000);grassMesh.count=0;grassMesh.frustumCulled=false;grassMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(grassMesh);
 }
 function indexEnvironment(p){footLast=null;footMarks=[];footDirty.clear();footChunks=new Map(terrain.children.filter(m=>m.userData.footUniform).map(m=>[m.userData.chunkKey,m]));envIndex=new Map(p.chunks.map(c=>[c.x+','+c.y,c]));envKey='';if(grassMesh)grassMesh.count=0}
