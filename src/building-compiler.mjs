@@ -100,7 +100,9 @@ function architectureTexture(T,d){
 }
 // Share immutable material textures across live building models, with reference counting.
 const architectureCache=new WeakMap();
-function acquireArchitectureMaterial(T,d){let cache=architectureCache.get(T);if(!cache){cache=new Map();architectureCache.set(T,cache)}const key=JSON.stringify(d);let entry=cache.get(key);if(!entry){entry={refs:0,material:new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:d.metalness??0,...architectureTexture(T,d)})};cache.set(key,entry);entry.material.userData.architectureRelease=()=>{if(--entry.refs===0){for(const t of [entry.material.map,entry.material.normalMap,entry.material.roughnessMap])t?.dispose();entry.material.dispose();cache.delete(key)}}}entry.refs++;return entry.material}
+const architectureTiming=new WeakMap();
+export function getArchitectureTiming(T){return {...(architectureTiming.get(T)||{hits:0,misses:0,totalTextureMs:0,maxTextureMs:0})};}
+function acquireArchitectureMaterial(T,d){let cache=architectureCache.get(T);if(!cache){cache=new Map();architectureCache.set(T,cache)}const key=JSON.stringify(d);let entry=cache.get(key);if(!entry){const at=performance.now(),textures=architectureTexture(T,d),elapsed=performance.now()-at;const timing=architectureTiming.get(T)||{hits:0,misses:0,totalTextureMs:0,maxTextureMs:0};timing.misses++;timing.totalTextureMs+=elapsed;timing.maxTextureMs=Math.max(timing.maxTextureMs,elapsed);architectureTiming.set(T,timing);entry={refs:0,material:new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:d.metalness??0,...textures})};cache.set(key,entry);entry.material.userData.architectureRelease=()=>{if(--entry.refs===0){for(const t of [entry.material.map,entry.material.normalMap,entry.material.roughnessMap])t?.dispose();entry.material.dispose();cache.delete(key)}}}else{const timing=architectureTiming.get(T);if(timing)timing.hits++;}entry.refs++;return entry.material}
 const buildingGeometryPools=new WeakMap();
 const sharedBuildingGeometries=new WeakSet();
 export function createBuildingModel(T,master,compiled,optimized=true,lodLevel=0){
