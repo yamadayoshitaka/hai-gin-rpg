@@ -64,7 +64,8 @@ jobs:
           name: dev-product-overlay-candidate
           path: pages-dist
           include-hidden-files: true
-          retention-days: 7      - uses: actions/configure-pages@v5
+          retention-days: 7
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist
