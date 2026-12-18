@@ -297,7 +297,7 @@ function vegetationResource(type,far,index,part){
 }
 const vegetationChunks=new Map();
 function buildChunkVegetation(p){
- vegetationChunks.clear();mergedNearVegetation=[];mergedNearSignature='[]';
+ for(const chunk of vegetationChunks.values())lodAdmission.finish(chunk);vegetationChunks.clear();mergedNearVegetation=[];mergedNearSignature='[]';
  const index=indexNearPlacements({vegetation:p.vegetation||[]});
  for(const [key,bucket] of index.chunks){const start=roadside.children.length;buildVegetation({vegetation:bucket.vegetation||[]},true);const fallback=roadside.children.slice(start);vegetationChunks.set(key,{list:bucket.vegetation||[],fallback,near:null});}
 }
@@ -374,7 +374,7 @@ function resetNearBuildingStream(p){
  const fallbacks=new Map();
  for(const placement of p.buildings.placements){const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'middle');nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
  nearBuildingStream=createNearBuildingStream(index,async placement=>{
- for(const [existing,t] of buildingTransitions){if(t.out&&existing.userData.nearPlacementId===placement.id){buildingTransitions.delete(existing);existing.userData.resumeNearFade=true;return existing;}}
+ for(const [existing,t] of buildingTransitions){if(t.out&&existing.userData.nearPlacementId===placement.id){buildingTransitions.delete(existing);lodAdmission.finish(existing);existing.userData.resumeNearFade=true;return existing;}}
  const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'near');
  mesh.userData.nearPlacementId=placement.id;return mesh;
  },mesh=>{const fallback=fallbacks.get(mesh.userData.nearPlacementId);if(buildingResetting||!mesh.parent){releaseBuildingDetail(mesh);return;}if(fallback)fallback.visible=true;const materials=new Map();mesh.traverse(node=>{if(!node.isMesh||!node.material)return;for(const m of Array.isArray(node.material)?node.material:[node.material]){if(materials.has(m))continue;materials.set(m,{opacity:m.opacity});m.transparent=true;m.depthWrite=false;m.needsUpdate=true;}});buildingTransitions.set(mesh,{start:performance.now(),materials,fallback,out:true});},mesh=>{buildings.add(mesh);const fallback=fallbacks.get(mesh.userData.nearPlacementId);const materials=new Map();const resume=mesh.userData.resumeNearFade===true;delete mesh.userData.resumeNearFade;mesh.traverse(node=>{if(!node.isMesh||!node.material)return;const clone=m=>{if(resume){materials.set(m,{opacity:1,transparent:false,depthWrite:true,initial:m.opacity});return m;}return cloneFresh(m);};const cloneFresh=m=>{const copy=m.clone();materials.set(copy,{opacity:m.opacity,transparent:m.transparent,depthWrite:m.depthWrite});copy.opacity=0;copy.transparent=true;copy.depthWrite=false;return copy;};node.material=Array.isArray(node.material)?node.material.map(clone):clone(node.material);});buildingTransitions.set(mesh,{start:performance.now(),materials,fallback});});
