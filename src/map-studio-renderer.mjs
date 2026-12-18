@@ -373,7 +373,7 @@ function pumpRoadside(budget){
  const stageAt=performance.now();
  [()=>buildRoadside(subset,false),()=>buildProps(subset),()=>buildRamps(subset),()=>buildElevationProps(subset)][job.stage]();
  roadsideStageCostMs[job.stage]=roadsideStageCostMs[job.stage]*0.8+Math.max(0.1,performance.now()-stageAt)*0.2;
- for(const m of roadside.children.slice(start)){m.visible=false;m.userData.roadsideChunk=q.key;m.frustumCulled=true;job.meshes.push(m);}
+ for(const m of roadside.children.slice(start)){m.visible=false;m.userData.roadsideChunk=q.key;m.userData.roadsideStage=job.stage;m.frustumCulled=true;job.meshes.push(m);}
  if(++job.stage<4)return;
  for(const m of job.meshes){m.material.transparent=true;m.material.opacity=0;m.material.depthWrite=false;m.visible=true;}
  roadsideBuilt.set(q.key,job.meshes);roadsideTransitions.set(q.key,{start:performance.now(),out:false});
