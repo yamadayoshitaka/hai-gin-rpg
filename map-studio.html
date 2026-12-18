@@ -76,12 +76,19 @@ async function enableProductAudio(){
  }catch(e){console.warn('Product audio unavailable',e)}finally{productAudioLoading=false}
 }
 document.addEventListener('pointerdown',()=>{void enableProductAudio()});
+function resolveStudioAreaBgm(){
+ if(map?.interior)return map.interior.bgmId??'bgm_dungeon';
+ if(map?.bgmId)return map.bgmId;
+ const origin=map?.continentOrigin;
+ const location=origin?(terrainData?.locations??[]).find(p=>Math.hypot(p.position[0]-origin[0]-x*master.tileSize,p.position[1]-origin[1]-z*master.tileSize)<(p.audioRadius??40)):null;
+ return location?.bgmId??({capital:'bgm_town',town:'bgm_town',village:'bgm_village',ruins:'bgm_ruins'}[location?.type])??'bgm_field';
+}
 function updateProductAudio(now){
  if(!productAudio||now-productAudioLast<250)return;
  productAudioLast=now;
  const active=playing&&!busy&&!document.hidden;
  const weather={rain:'rain',storm:'stormWind',snow:'snowWind'}[document.querySelector('#weather').value];
- const state=active?productAudioContext.snapshot({placements:packed?.buildings?.placements??[],buildingInstanceId:radarInterior?.p.id,areaBgmId:map?.interior?'bgm_dungeon':'bgm_field',playerPosition:[x*master.tileSize,airY??0,z*master.tileSize],cameraRight:[Math.cos(yaw),0,-Math.sin(yaw)],weatherAudio:weather?[{instanceId:'weather',event:weather}]:[]}):{};
+ const state=active?productAudioContext.snapshot({placements:packed?.buildings?.placements??[],buildingInstanceId:radarInterior?.p.id,areaBgmId:resolveStudioAreaBgm(),playerPosition:[x*master.tileSize,airY??0,z*master.tileSize],cameraRight:[Math.cos(yaw),0,-Math.sin(yaw)],weatherAudio:weather?[{instanceId:'weather',event:weather}]:[]}):{};
  productAudio.tick(state);
 }
 window.addEventListener('pagehide',()=>{productAudio?.dispose();productAudio=null});
