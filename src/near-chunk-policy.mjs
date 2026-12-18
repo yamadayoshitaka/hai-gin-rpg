@@ -11,6 +11,8 @@ export function nearChunkPlan(x,z,loaded=[],direction=[0,0],policy=NEAR_CHUNK_PO
  for(let dz=-loadRadius;dz<=loadRadius;dz++)for(let dx=-loadRadius;dx<=loadRadius;dx++){
  const id=key(cx+dx,cz+dz);if(!existing.has(id))wanted.push({id,priority:Math.hypot(dx,dz)-.65*(dx*ux+dz*uz)});
  }
+ // Prefetch the leading edge only, within the existing retention ring.
+ if(magnitude>0&&retainRadius>loadRadius){const px=Math.floor((x+ux*size*.5)/size),pz=Math.floor((z+uz*size*.5)/size);for(let dz=-loadRadius;dz<=loadRadius;dz++)for(let dx=-loadRadius;dx<=loadRadius;dx++){const a=px+dx,b=pz+dz,id=key(a,b);if(Math.max(Math.abs(a-cx),Math.abs(b-cz))>retainRadius||existing.has(id)||wanted.some(q=>q.id===id))continue;wanted.push({id,priority:Math.hypot(a-cx,b-cz)+1});}}
  wanted.sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id));
  const release=loaded.filter(id=>{const [a,b]=id.split(',').map(Number);return Math.max(Math.abs(a-cx),Math.abs(b-cz))>retainRadius});
  return {center:key(cx,cz),load:wanted.slice(0,maxStartsPerTick).map(p=>p.id),requests:wanted.map(p=>p.id),pending:wanted.length,release};
