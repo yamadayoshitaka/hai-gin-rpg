@@ -66,6 +66,30 @@ export function setFallbackPlacementVisible(T,index,id,visible){
  for(const node of changed)node.instanceMatrix.needsUpdate=true;
  return true;
 }
+export async function buildNearBuildingBatchIncremental(T,baked,plan,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
+ const group=new T.Group(),buckets=new Map();
+ try{
+ for(const p of plan.placements){
+ const def=baked.definitions[p.objectId];if(!def)throw Error('Missing building definition');
+ for(const leaf of def.leaves){
+ const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+ if(!buckets.has(key))buckets.set(key,Object.create(null));
+ const defs=buckets.get(key);if(!Object.hasOwn(defs,p.objectId))defs[p.objectId]={...def,leaves:[]};
+ }
+ }
+ for(const [key,defs] of buckets){
+ for(const [id,def] of Object.entries(defs)){
+ const source=baked.definitions[id];
+ def.leaves=source.leaves.filter(leaf=>createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material})===key);
+ }
+ await yieldTurn();if(!isCurrent())throw Error('Stale near building batch');
+ const part=restoreBuildings(T,{...baked,definitions:defs,placements:plan.placements.filter(p=>Object.hasOwn(defs,p.objectId))});
+ for(const child of [...part.children])group.add(child);
+ }
+ group.userData.fallbackLOD='near';group.userData.placementIds=plan.placements.map(p=>p.id);group.userData.placementIndex=indexFallbackBatch(T,group);
+ return group;
+ }catch(error){disposeMapBuildings(group);throw error;}
+}
 export function planNearBuildingBatches(placements,chunkSize){
  if(!Number.isFinite(chunkSize)||chunkSize<=0)throw Error('Invalid building chunk size');
  const groups=new Map();
