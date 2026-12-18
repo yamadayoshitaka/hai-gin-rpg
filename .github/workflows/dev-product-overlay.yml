@@ -1,0 +1,52 @@
+name: DEV product isolated Pages overlay candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-product-overlay.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  overlay:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Restore current published snapshot and verified DEV candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id"
+            break
+          done
+          test -n "$id"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p pages-dist /tmp/pages-base /tmp/dev-product
+          gh run download "$id" -n "$artifact" -D /tmp/pages-base
+          tar -xf /tmp/pages-base/artifact.tar -C pages-dist
+          gh run download 50215218528 -n dev-product-site-candidate -D /tmp/dev-product
+          test -s /tmp/dev-product/map-studio.html
+          test -s /tmp/dev-product/generated/audio-unified/audio-preview.json
+          test ! -e pages-dist/dev-product
+          find pages-dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
+          mkdir pages-dist/dev-product
+          cp -a /tmp/dev-product/. pages-dist/dev-product/
+          sha256sum --quiet -c /tmp/base.sha
+          test -s pages-dist/dev-product/src/product-audio-context.mjs
+          test -s pages-dist/dev-product/data/bgm-context-master.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-product-overlay-candidate
+          path: pages-dist
+          include-hidden-files: true
+          retention-days: 7
