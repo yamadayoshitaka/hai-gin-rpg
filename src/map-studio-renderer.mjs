@@ -291,7 +291,7 @@ function vegetationResource(type,far,index,part){
 }
 const vegetationChunks=new Map();
 function buildChunkVegetation(p){
- vegetationChunks.clear();mergedNearVegetation=[];mergedNearSignature='';
+ vegetationChunks.clear();mergedNearVegetation=[];mergedNearSignature='[]';
  const index=indexNearPlacements({vegetation:p.vegetation||[]});
  for(const [key,bucket] of index.chunks){const start=roadside.children.length;buildVegetation({vegetation:bucket.vegetation||[]},true);const fallback=roadside.children.slice(start);vegetationChunks.set(key,{list:bucket.vegetation||[],fallback,near:null});}
 }
@@ -301,10 +301,12 @@ function updateChunkVegetation(keys){
  for(const [key,c] of vegetationChunks)if(!wanted.has(key))c.near=null;
  for(const key of keys){const c=vegetationChunks.get(key);if(c&&!c.near){c.near=true;break;}}
  const active=[...vegetationChunks].filter(([,c])=>c.near);
- const signature=active.map(([key])=>key).sort().join(';');
+ // Reuse batches when the actual instance membership is unchanged.
+ const members=active.flatMap(([,c])=>c.list);
+ const signature=JSON.stringify(members.map(q=>[q.objectId,q.position,q.scale,q.yaw]));
  if(signature===mergedNearSignature)return;
  const start=roadside.children.length;
- buildVegetation({vegetation:active.flatMap(([,c])=>c.list)});
+ buildVegetation({vegetation:members});
  const next=roadside.children.slice(start);
  for(const m of mergedNearVegetation){roadside.remove(m);m.dispose?.();}
  mergedNearVegetation=next;mergedNearSignature=signature;
