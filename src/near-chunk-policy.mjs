@@ -69,12 +69,12 @@ export function buildingsForChunks(index,keys){
 }
 
  // One asynchronous mesh allocation at a time; stale results are disposed.
-export function createNearBuildingStream(index,create,dispose){
+export function createNearBuildingStream(index,create,dispose,attach=()=>{}){
  const active=new Map(),wanted=new Set(),queue=createOptimizationRequestQueue();let busy=false,closed=false;
  function refresh(){queue.retainOnly(wanted);queue.enqueueAll([...wanted].filter(id=>!active.has(id)).map((id,i)=>({key:id,priority:-i})));}
  return {
  update(keys){if(closed)return;wanted.clear();for(const p of buildingsForChunks(index,keys))wanted.add(p.id);for(const [id,mesh] of active)if(!wanted.has(id)){active.delete(id);dispose(mesh)}refresh()},
- async tick(){if(closed||busy)return false;refresh();const q=queue.take(1,1)[0];if(!q)return false;busy=true;try{const mesh=await create(index.placements.get(q.key));const valid=queue.complete(q.key,q.token);if(closed||!valid||!wanted.has(q.key))dispose(mesh);else active.set(q.key,mesh);return true}finally{queue.complete(q.key,q.token);busy=false}},
+ async tick(){if(closed||busy)return false;refresh();const q=queue.take(1,1)[0];if(!q)return false;busy=true;try{const mesh=await create(index.placements.get(q.key));const valid=queue.complete(q.key,q.token);if(closed||!valid||!wanted.has(q.key))dispose(mesh);else{try{attach(mesh);active.set(q.key,mesh)}catch(e){dispose(mesh);throw e}}return true}finally{queue.complete(q.key,q.token);busy=false}},
  close(){closed=true;wanted.clear();queue.retainOnly([]);for(const mesh of active.values())dispose(mesh);active.clear()},
  stats(){return {active:active.size,wanted:wanted.size,busy,closed,...queue.stats()}}
  };
