@@ -1,8 +1,9 @@
 name: Publish dev and stage playable previews
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/three-environment-pages.yml']
+  workflow_run:
+    workflows: ['Eryndor data audit']
+    branches: [dev]
+    types: [completed]
   workflow_dispatch:
     inputs:
       checkpoint_dev:
@@ -28,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'dev' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
@@ -39,7 +40,7 @@ jobs:
         id: refs
         env:
           GH_TOKEN: ${{ github.token }}
-          DEV_CHECKPOINT: ${{ inputs.checkpoint_dev }}
+          DEV_CHECKPOINT: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.checkpoint_dev }}
           STAGE_CHECKPOINT: ${{ inputs.checkpoint_stage }}
         run: |
           set -euo pipefail
