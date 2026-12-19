@@ -5957,6 +5957,132 @@
                 0.6,
                 2
               ]
+            },
+            {
+              "id": "upper-opening-guard",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                17.4,
+                6
+              ],
+              "size": [
+                0.48,
+                0.6,
+                14
+              ]
+            },
+            {
+              "id": "upper-opening-post-0",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                5.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                7.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-2",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                9.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-3",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                11.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-4",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                13.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-5",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                15.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-6",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                17.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "upper-opening-post-7",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.76,
+                14,
+                19.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
             }
           ]
         },
@@ -7778,6 +7904,177 @@
               0.14,
               0.15,
               0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-guard",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              4.35,
+              3.25
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              3.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-0",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              1.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              2
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-2",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              2.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-3",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              3
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-4",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              3.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-5",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-6",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              4.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-7",
+            "objectId": "arch-part-timber",
+            "position": [
+              3,
+              3.5,
+              5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
             ],
             "rotation": [
               0,
@@ -20877,6 +21174,196 @@
               0.14,
               0.15,
               0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-guard",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              4.6,
+              2.05
+            ],
+            "scale": [
+              0.12,
+              0.15,
+              4.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-0",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              -0.075
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              0.425
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-2",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              0.925
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-3",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              1.425
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-4",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              1.925
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-5",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              2.425
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-6",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              2.925
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-7",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              3.425
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "upper-opening-post-8",
+            "objectId": "arch-part-timber",
+            "position": [
+              6,
+              3.75,
+              3.925
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
             ],
             "rotation": [
               0,
