@@ -7,6 +7,7 @@ const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use
 try {
  const page=await browser.newPage({viewport:{width:800,height:450}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ try {
  await page.goto('http://127.0.0.1:4173/map-studio.html?capital=celestia-capital&mode=world');
  await page.locator('#world3d').waitFor({state:'visible',timeout:180000});
  await page.locator('#worldBoot').waitFor({state:'hidden',timeout:180000});
@@ -17,4 +18,5 @@ try {
  const report={errors,hud,scope:'actual game page startup and keyboard input smoke; displacement, stairs and transition not yet asserted'};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.ok(hud&&hud.x>400,'capital HUD must be on right');
+ }catch(e){await page.screenshot({path:out+'/failure.png'}).catch(()=>{});const status=await page.locator('#worldBootStatus').textContent().catch(()=>null);await writeFile(out+'/failure.json',JSON.stringify({error:String(e),errors,status,url:page.url()},null,2));console.error({errors,status});throw e;}
 }finally{await browser.close()}
