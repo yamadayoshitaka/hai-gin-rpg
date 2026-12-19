@@ -234,3 +234,6 @@ DEV限定。即時実行を優先し、MAIN/STAGE/PRODは変更しない。
 
 ### DEV公開環境の制約
 2026-12-19の統合コミット後、DEV用の公開ActionはGitHub Pages環境のブランチ保護（dev非許可）により、ランナー開始前に拒否された。保護設定やMAIN/STAGE/PRODを変更せず、候補作成・画像成果物・回帰検査を独立ジョブに分離し、公開は従来の保護対象github-pages環境に残す。保護設定の許可が必要な場合はユーザー管理とし、解除を回避しない。再公開時は非DEVバイト比較および元公開Run ID再確認を必須とする。
+
+## 2026-12-19 公開経路・引継ぎ整合性追補
+要件定義の正式公開先 /map-studio-dev/ と既存 three-environment-pages.yml を基準とする。MAIN/STAGE/PROD変更禁止の最新指示を優先し、MAINへの公開要求コメントも禁止。既存基盤の無変更利用と本番昇格は別。publish_main=falseを維持する。dev-product-overlay.yml と /dev-product/ は復旧試行中の候補であり、公開成功未確認のため正式経路に昇格させない。run 50467749520はprepare成功、overlay失敗。原因は未確定。docs/INDEX.mdを固定参照入口とし、AGENTS.mdに従い原本3冊と最新日次資料を取得する。dev-handover-check.ymlは参照整合性の独立検査であり、公開ゲート連携は未実装。正式経路の復旧確認後に連携する。
