@@ -33,9 +33,20 @@ jobs:
           assert records
           (root/'manifest.json').write_text(json.dumps(dict(sourceRun=45762954201,status='candidate',validatedForRuntime=False,files=records),indent=2)+'\n')
           PY
+          body=assets/character-review/HM08_adult_female_R36_review.glb
+          target=assets/game/characters/test/commander-female/model/body
+          mkdir -p "$target"
+          cp "$body" "$target/master.glb"
+          python3 - <<'PY'
+          import pathlib,hashlib,json
+          p=pathlib.Path('assets/game/characters/test/commander-female/model/body/master.glb')
+          b=p.read_bytes()
+          assert b[:4]==b'glTF' and int.from_bytes(b[8:12],'little')==len(b)
+          p.with_name('manifest.json').write_text(json.dumps(dict(source='assets/character-review/HM08_adult_female_R36_review.glb',viewer='body-action-studio.html',bytes=len(b),sha256=hashlib.sha256(b).hexdigest()),indent=2)+'\n')
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/game/characters/test/commander-female/model/candidates/r53
+          git add assets/game/characters/test/commander-female/model/candidates/r53 assets/game/characters/test/commander-female/model/body
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Preserve R53 test heroine source candidates"
           git push origin HEAD:refs/heads/dev
