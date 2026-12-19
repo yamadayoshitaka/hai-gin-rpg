@@ -42,6 +42,10 @@ jobs:
             fi
             cat repair-results/attempt.log
             cp repair-results/attempt.log repair-results/previous.log
+            if grep -Eq "Pending runtime acceptance|Pending: world-space|Pending camera lock-off" repair-results/attempt.log; then
+              echo "::error::Unimplemented acceptance criteria; source changes required before retry"
+              break
+            fi
           done
           test "$passed" = 1
           git add -N .
