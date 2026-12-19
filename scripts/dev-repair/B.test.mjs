@@ -1,0 +1,3 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {test} from 'node:test';import {execFileSync} from 'node:child_process';
+test('explicit confirmation precedes existing region loader; cancel preserves current region',()=>{const s=fs.readFileSync('map-studio.html','utf8');assert(s.includes('onclick=()=>{dialog.close();runRegionTask'));assert(s.includes('const cancel=()=>{dialog.close();boundaryRetry={key,x,z};}'));assert(s.includes('renderer?.prefetch?.(p)'));execFileSync(process.execPath,['scripts/dev-repair/B.mjs']);assert.equal(fs.readFileSync('map-studio.html','utf8'),s);});
+test('remaining B visual and collision acceptance',()=>assert.fail('Pending: world-space blue barrier, hard crossing gate, adjacent scenery rendering'));
