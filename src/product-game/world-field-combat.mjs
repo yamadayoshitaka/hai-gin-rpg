@@ -21,6 +21,7 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   else if(!buffer.length&&runtime.time-Math.max(chainAt,readyAt())>1.6)resetCombo();
   syncStates();return {active,target:active?target:null,hp:player.hp,mp:player.mp};
  }
+ function pushTarget(victim,amount,canHit){if(!victim.alive||!victim.placement)return;const dx=victim.x-player.x,dz=victim.z-player.z,d=Math.hypot(dx,dz);if(d<.001)return;const nx=victim.x+dx/d*amount,nz=victim.z+dz/d*amount;if(nx<0||nz<0||nx>=width||nz>=height||!canHit(victim,{...victim,x:nx,z:nz}))return;victim.x=nx;victim.z=nz;victim.placement.position[0]=nx;victim.placement.position[2]=nz;}
  function attack({canHit=()=>true,strength='medium',buffered=false}={}){
   const grade=ATTACK_STRENGTHS[strength];if(!skill||!grade)return false;
   if(!active||!target?.alive||!player.alive||!canHit(player,target)||distance(player,target)>skill.range||player.mp<skill.mp)return false;
@@ -33,7 +34,7 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   const clip=technique?.clip??(player.jobId==='sword'?grade.clip:skill.animation),duration=clipTime(clip,grade.duration);
   const power=techniqueDamage(Math.max(1,Math.round(skill.power*grade.power)),technique),cooldown=Math.max(duration,skill.cooldown*grade.cooldown);
   const hit=runtime.fireSkill(player,{...skill,power,cooldown},target,units);
-  if(hit){chain=technique?[]:commands;chainAt=runtime.time;chainTarget=target.key;lastAction={serial:++actionSerial,targetId:target.id,id:technique?.id??'basic-'+strength,animation:clip,effect:skill.effect,technique:technique?.name??null,comboLength:technique?commands.length:chain.length};player.combatPoseUntil=runtime.time+duration;syncStates();}
+  if(hit){if(player.jobId==="sword")pushTarget(target,strength==="strong"?.65:strength==="medium"?.3:.12,canHit);chain=technique?[]:commands;chainAt=runtime.time;chainTarget=target.key;lastAction={serial:++actionSerial,targetId:target.id,id:technique?.id??'basic-'+strength,animation:clip,effect:skill.effect,technique:technique?.name??null,comboLength:technique?commands.length:chain.length};player.combatPoseUntil=runtime.time+duration;syncStates();}
   return hit;
  }
  function useSkill(id,{canHit=()=>true}={}){
