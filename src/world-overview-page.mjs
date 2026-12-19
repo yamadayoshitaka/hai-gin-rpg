@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {bindExplorationInput} from './world-exploration.mjs';
+import {bindExplorationInput,createExplorationActor} from './world-exploration.mjs';
 import {createEryndorAreaRegistry} from './world-area-eryndor-adapter.mjs';
 import {createWorldAreaSession} from './world-area-session.mjs';
 import {createWorldOverviewRenderer} from './world-overview-renderer.mjs';
@@ -14,10 +14,10 @@ try{
  const registry=createEryndorAreaRegistry(terrain,{revision:'overview-dev',worldSpawn:start,resolveEntrySpawn:()=>[0,0,0],resolveAssetRefs:()=>[]});
  const session=createWorldAreaSession(registry,'eryndor:world',start),renderer=new THREE.WebGLRenderer({canvas:$('view'),antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  const view=createWorldOverviewRenderer(THREE,renderer,terrain),input=bindExplorationInput($('stick'),$('knob'),$('view'));
- let request='';const controller=createWorldOverviewController({terrain,registry,session,view,follow:true,readStick:()=>input.read(),onEnter:a=>{request='進入要求: '+a.name;}});
+ let request='',actorStatus='';const avatar=createExplorationActor(view.scene,m=>{actorStatus=m;});view.attachActor(avatar);void avatar.load();const controller=createWorldOverviewController({terrain,registry,session,view,follow:true,readStick:()=>input.read(),onEnter:a=>{request='進入要求: '+a.name;}});
  function resize(){renderer.setSize(innerWidth,innerHeight,false);controller.resize(innerWidth,innerHeight);}addEventListener('resize',resize);resize();
  $('enter').onclick=()=>controller.enterNearest();let last=performance.now(),sample=last,frames=0;
- renderer.setAnimationLoop(now=>{controller.tick(Math.max(0,(now-last)/1000));last=now;frames++;const entry=controller.getEntry();$('enter').disabled=!entry;if(now-sample>=500){$('status').textContent='エリンドル俯瞰 DEV | FPS '+(frames*1000/(now-sample)).toFixed(1)+' | Tri '+renderer.info.render.triangles+' | Draw '+renderer.info.render.calls+' | '+(entry?.area.name??'移動中')+' '+request;frames=0;sample=now;}});
+ renderer.setAnimationLoop(now=>{controller.tick(Math.max(0,(now-last)/1000));last=now;frames++;const entry=controller.getEntry();$('enter').disabled=!entry;if(now-sample>=500){$('status').textContent='エリンドル俯瞰 DEV | FPS '+(frames*1000/(now-sample)).toFixed(1)+' | Tri '+renderer.info.render.triangles+' | Draw '+renderer.info.render.calls+' | '+(entry?.area.name??'移動中')+' '+request+' | '+actorStatus;frames=0;sample=now;}});
  addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);controller.dispose();renderer.dispose();},{once:true});
 }catch(e){$('status').textContent='エラー: '+e.message;console.error(e);}
 
