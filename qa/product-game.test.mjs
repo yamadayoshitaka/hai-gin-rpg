@@ -36,10 +36,10 @@ test('all seven copied combos are recognized from weak/medium/strong with buffer
   assert.equal(last?.id,technique.id,technique.id);assert.equal(last?.animation,technique.clip);assert.equal(last?.comboLength,technique.strengths.length);
  }
 });
-test('guard cancels combo and queued inputs; changing target cancels',()=>{
+test('guard cancels combo and queued inputs; temporary range loss retains reservation',()=>{
  const f=comboFight();f.attack({strength:'weak'});f.attack({strength:'medium'});f.attack({strength:'strong'});assert.equal(f.combo.queued,2);
  assert.ok(f.guard());assert.equal(f.combo.queued,0);assert.equal(f.combo.count,0);
- const g=comboFight();g.attack({strength:'weak'});g.attack({strength:'medium'});g.tick(.1,5,0,0,{hp:100});assert.equal(g.combo.queued,0);
+ const g=comboFight();g.attack({strength:'weak'});g.attack({strength:'medium'});g.tick(.1,5,0,0,{hp:100});assert.equal(g.combo.queued,1,'temporary range loss retains queued input');g.guard();assert.equal(g.combo.queued,0,'guard still cancels queued input');
 });
 test('every copied recorded voice is byte-identical and director displays subtitles and plays, pauses, and stops',async()=>{
  const bank=JSON.parse(fs.readFileSync('data/map-studio/field-voices.json'));assert.equal(bank.lines.length,8);
