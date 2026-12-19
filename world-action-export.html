@@ -237,7 +237,7 @@ if(old!==bodySource)old.dispose();actor.updateMatrixWorld(true);status(statusIde
 // preserve all original mesh, morph and skin transforms under the wrapper.
 function normalizeRegressionHead(scene,metadata={}){
  const parts=[];const body=[];scene.updateMatrixWorld(true);
- scene.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes?.position)return;const n=(o.name+' '+o.geometry.name).toLowerCase();if(/body_neutral_base|full_body_skin/.test(n)){body.push(o);return}if(/(^|[ _])skin([ ._]|$)|p516_skin/.test(n)&&!/hair|lid|brow|oral/.test(n))parts.push(o)});
+ scene.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes?.position)return;const n=(o.name+' '+o.geometry.name).toLowerCase();if(/body_neutral_base|full_body_skin/.test(n)){body.push(o);return}if((/(^|[ _])skin([ ._]|$)|p516_skin/.test(n)||(/^R53_MasterHead$/i.test(o.name)&&new URLSearchParams(globalThis.location.search).get('testSource')==='r53'))&&!/hair|lid|brow|oral/.test(n))parts.push(o)});
  for(const o of body){o.removeFromParent();o.geometry.dispose()}
  if(!parts.length)throw Error('回帰GLBの頭部skinを検出できません');
  const skin=parts.sort((a,b)=>b.geometry.attributes.position.count-a.geometry.attributes.position.count)[0];
