@@ -10,8 +10,18 @@ export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true}={}){
  return result;
 }
 function enemyWalkable(p,x,z,y,canPlace){const t=p.tileSize,r=.35;return [[0,0],[-r,-r],[r,r],[-r,r],[r,-r]].every(([a,b])=>{const i=Math.floor((x+a)/t),j=Math.floor((z+b)/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]})&&canPlace(x,y,z,r);}
-export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true}){
- for(const e of enemies){if(e.alive===false){e.speed=0;continue;}const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
+// Per-enemy perception; callers may supply geometry-aware visibility.
+export function updateEnemyAlert(e,px,pz,dt,{canSee=()=>true}={}){
+ const [x,,z]=e.position,dx=px-x,dz=pz-z,d=Math.hypot(dx,dz),step=Math.max(0,Math.min(.2,Number.isFinite(dt)?dt:0));
+ const facing=d<.01?1:(Math.sin(e.yaw||0)*dx+Math.cos(e.yaw||0)*dz)/d;
+ const visible=e.alive!==false&&d<=10&&(d<=1.5||facing>=.5)&&canSee(e,px,pz);
+ e.alertness=Math.max(0,Math.min(100,(e.alertness||0)+(visible?50:-20)*step));
+ if(visible){e.lastKnownPlayerPosition=[px,pz];e.alertLostSeconds=0;}else{e.alertLostSeconds=(e.alertLostSeconds||0)+step;}
+ e.alertState=e.alive===false?'dead':e.alertness>=100||(e.alertState==='detected'&&e.alertness>0)?'detected':e.alertness>0?'suspicious':'unaware';
+ return e.alertState;
+}
+export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true,canSee=()=>true}){
+ for(const e of enemies){updateEnemyAlert(e,px,pz,dt,{canSee});if(e.alive===false){e.speed=0;continue;}const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
  e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),chase=dist<10&&Math.hypot(x-hx,z-hz)<14;
  const tx=chase?px:hx+Math.cos(e.phase)*radius,tz=chase?pz:hz+Math.sin(e.phase)*radius,dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
  const step=Math.min(d,chase?1.75*dt:.85*dt);for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
