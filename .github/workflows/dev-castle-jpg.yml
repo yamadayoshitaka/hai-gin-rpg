@@ -1,0 +1,47 @@
+name: DEV castle JPG
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-castle-jpg.yml']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy matplotlib pillow
+      - run: |
+          python - <<'PY'
+          import json,numpy as np,matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+          d=json.load(open('data/map-studio/objects.json')); m={o['id']:o for o in d['objects']}
+          faces=[]; colors=[]
+          def visit(id,M):
+              o=m[id]
+              if o['model']['type']=='building-assembly':
+                  for p in o['design']['parts']:
+                      x,y,z=p.get('rotation',[0,0,0]); a,b,c=np.cos([x,y,z]); u,v,w=np.sin([x,y,z])
+                      R=np.array([[b*c,-b*w,v],[a*w+u*v*c,a*c-u*v*w,-u*b],[u*w-a*v*c,u*c+a*v*w,a*b]])
+                      T=np.eye(4); T[:3,:3]=R@np.diag(p.get('scale',[1,1,1])); T[:3,3]=p.get('position',[0,0,0]); visit(p['objectId'],M@T)
+                  return
+              dim=o['dimensions']; X,Y,Z=[dim[k] for k in ('width','height','depth')]
+              shape=o['model'].get('shape','box')
+              if shape=='cylinder':
+                  t=np.linspace(0,2*np.pi,13)[:-1]; pts=[[X*np.cos(q)/2,h,Z*np.sin(q)/2] for h in [0,Y] for q in t]; n=12; fs=[list(range(n)),list(range(n,2*n))]+[[i,(i+1)%n,(i+1)%n+n,i+n] for i in range(n)]
+              elif shape=='gable':
+                  pts=[[-X/2,0,-Z/2],[X/2,0,-Z/2],[0,Y,-Z/2],[-X/2,0,Z/2],[X/2,0,Z/2],[0,Y,Z/2]]; fs=[[0,1,2],[3,4,5],[0,3,4,1],[0,2,5,3],[1,4,5,2]]
+              else:
+                  pts=[[x,y,z] for y in [0,Y] for x,z in [(-X/2,-Z/2),(X/2,-Z/2),(X/2,Z/2),(-X/2,Z/2)]]; fs=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]
+              P=(M@np.c_[pts,np.ones(len(pts))].T).T[:,[0,2,1]]
+              mat=o.get('material',''); col='#a49b89' if 'stone' in mat else '#934d39' if 'roof' in mat else '#765c43'
+              for f in fs: faces.append(P[f]); colors.append(col)
+          visit('arch-assembly-royal-castle',np.eye(4))
+          print('faces',len(faces))
+          for name,az,el in [('oblique',-55,30),('front',-90,12),('back',90,12),('left',180,12),('right',0,12)]:
+              fig=plt.figure(figsize=(12,9)); ax=fig.add_subplot(projection='3d'); ax.add_collection3d(Poly3DCollection(faces,facecolors=colors,edgecolors='#625c52',linewidths=.12)); ax.set_xlim(-80,80); ax.set_ylim(-80,80); ax.set_zlim(-20,60); ax.set_box_aspect((160,160,80)); ax.view_init(el,az); ax.set_axis_off(); fig.savefig('castle-'+name+'.jpg',dpi=150,bbox_inches='tight'); plt.close(fig)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: castle-jpg
+          path: castle-*.jpg
