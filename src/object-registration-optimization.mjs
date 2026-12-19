@@ -10,7 +10,7 @@ export function objectOptimizationPolicy(o){
  const type=o?.model?.type;if(type==='building-assembly'||type==='building-part')return {method:'compiled-shape-material-batch',textureMax:mobileTextureLimit('building'),sourceProtected:true,collision:'original'};
  if(procedural.has(type))return {method:'procedural-instance',textureMax:mobileTextureLimit('building'),sourceProtected:true,collision:'original'};
  if(type==='enemy-placement'||type==='character'||type==='skinned-glb')return {method:'protected-rig',textureMax:1024,sourceProtected:true,collision:'original'};
- if(type==='glb'&&(o.model.skinned===true||o.model.animated===true||o.model.morphTargets===true||o.category==='character'))return {method:'protected-rig',textureMax:1024,sourceProtected:true,collision:'original'};
+ if(type==='glb'&&(o.model.skinned===true||o.model.animated===true||o.model.morphTargets===true||['character','human','person','npc','enemy'].includes(o.category)))return {method:'protected-rig',textureMax:1024,sourceProtected:true,collision:'original'};
  if(type==='glb')return {method:'offline-glb-candidate',textureMax:mobileTextureLimit('building'),sourceProtected:true,collision:'original',requiresOfflineQA:true};
  return {method:'unsupported',sourceProtected:true,requiresOfflineQA:true};
 }
