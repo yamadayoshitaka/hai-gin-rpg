@@ -281,10 +281,11 @@ async function loadHeroine(progress){
   if(record?.batchRevision&&snapshot?.source_commit&&'caches' in window){
    cache=await caches.open('world-player-motion-v2');
    key=new URL('stage-motion-cache/'+encodeURIComponent(id)+'/'+encodeURIComponent(record.batchRevision+'-'+snapshot.source_commit+'-master-job-v1'),root).href;
-   const hit=await cache.match(key);if(hit)blob=await hit.blob();
+   
   }
  }catch(e){console.warn('Existing world actor cache unavailable',e);cache=null;key=null;}
  if(fastWorld&&mobileKey){const cached=await readMobileActor(mobileKey);if(cached?.version===1){installMobile(cached);return;}}
+ if(cache&&key)try{const hit=await cache.match(key);if(hit)blob=await hit.blob();}catch(e){console.warn('Source actor cache read',e);}
  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
  const {finishGear}=await import(new URL('src/world-field-detail.mjs',root).href);
  const parse=async b=>{
