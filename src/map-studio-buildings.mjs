@@ -36,6 +36,18 @@ export function buildingPlacementTransform(p){
  const k=p.scale,c=Math.cos(p.yaw)*k,s=Math.sin(p.yaw)*k,[px,py,pz]=p.position;
  return (x,y,z,w=1)=>[c*x+s*z+px*w,k*y+py*w,-s*x+c*z+pz*w];
 }
+// Actual compiled geometry envelope, including nested ASSY offsets and rotation.
+// Keep authored placement and nominal dimensions unchanged.
+export function buildingPlacementBounds(definition,placement){
+ const transform=buildingPlacementTransform(placement);
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(const leaf of definition.leaves)for(const corner of leaf.corners){
+  const p=transform(...corner);
+  for(let i=0;i<3;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i]);}
+ }
+ if(![...min,...max].every(Number.isFinite))throw Error('Invalid compiled building bounds');
+ return {min,max,dimensions:max.map((v,i)=>v-min[i])};
+}
 // CPU-only world transforms, shared by offline preparation and runtime.
 export function prepareBuildingInstanceGroups(baked,placements=baked.placements,detail='near'){
  const buckets=new Map(),leafKeys=new WeakMap(),lodLeaves=new Map();
