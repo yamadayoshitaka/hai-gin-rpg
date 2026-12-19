@@ -11,7 +11,7 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
  function syncStates(){for(const u of units.slice(1)){u.placement.hp=u.hp;u.placement.mp=u.mp;u.placement.alive=u.alive;u.placement.action=u.combatPoseUntil>runtime.time?'attack':u.hp<=0?'dead':null;enemyStates.set(u.key,{hp:u.hp,mp:u.mp,alive:u.alive});}}
  function tick(dt,x,y,z,{canHit=()=>true,hp=player.hp}={}){
   player.x=x;player.z=z;player.height=y;player.hp=Math.min(hp,100);player.alive=player.hp>0;sync();
-  runtime.beginTick(dt,units);const candidates=units.slice(1).filter(u=>u.alive&&u.hp>0&&Math.abs(u.height-y)<1.8&&canHit(player,u)).sort((a,b)=>distance(a,player)-distance(b,player));
+  runtime.beginTick(dt,units);const candidates=units.slice(1).filter(u=>u.alive&&u.hp>0&&(u.placement.alertState===undefined||u.placement.alertState==='detected')&&Math.abs(u.height-y)<1.8&&canHit(player,u)).sort((a,b)=>distance(a,player)-distance(b,player));
   target=candidates[0]??null;const d=target?distance(target,player):Infinity;active=player.alive&&d<(active?8:6.5);
   if(active)for(const u of candidates){const skill=basicSkill(u);if(!skill||distance(u,player)>skill.range||runtime.time<(u._skillNext?.[skill.id]||0))continue;if(runtime.fireSkill(u,skill,player,units))u.combatPoseUntil=runtime.time+.55;}
   if(!active||buffer.some(c=>c.target!==target?.key))buffer.length=0;else if(buffer.length&&runtime.time>=(player._skillNext?.[skill?.id]||0)){const command=buffer.shift();if(runtime.time-command.at<=2)attack({canHit,level:command.level,buffered:true});}syncStates();return {active,target:active?target:null,hp:player.hp,mp:player.mp};
