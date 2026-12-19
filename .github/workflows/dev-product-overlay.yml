@@ -30,7 +30,11 @@ jobs:
             qa/
             tools/reconstruct-architecture.mjs
             tools/export-architecture-review.mjs
-            data/map-studio/objects.json
+            data/map-studio/
+            assets/game/characters/test/commander-female/master.glb
+            assets/game/characters/test/commander-female/manifest.json
+            eryndor-map.html
+            object-catalog.html
             data/bgm-context-master.json
             data/map-studio/architecture-references.json
             data/map-studio/architecture-references/
@@ -90,11 +94,11 @@ jobs:
           mkdir -p pages-dist /tmp/pages-base
           gh run download -R "$GITHUB_REPOSITORY" "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          mkdir -p pages-dist/dev-product
-          if [ ! -s pages-dist/dev-product/map-studio.html ]; then
+          mkdir -p pages-dist/map-studio-dev
+          if [ ! -s pages-dist/map-studio-dev/map-studio.html ]; then
             echo "::notice::DEV map studio will be restored from current DEV source"
           fi
-          find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
+          find pages-dist -path 'pages-dist/map-studio-dev' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
           for f in map-studio.html \
               map-development-menu.html \
               building-studio.html \
@@ -164,29 +168,36 @@ jobs:
               src/world-object-registration.mjs \
               src/world-quality-actor.mjs; do
             test -s "$f" || { echo "::error file=$f::Missing or empty DEV overlay source"; exit 1; }
-            install -D -m 644 "$f" "pages-dist/dev-product/$f"
+            install -D -m 644 "$f" "pages-dist/map-studio-dev/$f"
           done
           test -s data/map-studio/architecture-textures/manifest.json
-          mkdir -p pages-dist/dev-product/data/map-studio/architecture-textures
-          cp -a data/map-studio/architecture-textures/. pages-dist/dev-product/data/map-studio/architecture-textures/
-          cp map-development-menu.html pages-dist/dev-product/index.html
-          mkdir -p pages-dist/dev-product/qa-reports/dev-architecture
-          cp qa-reports/dev-architecture/*.jpg qa-reports/dev-architecture/report.json pages-dist/dev-product/qa-reports/dev-architecture/
-          printf '%s\n' "$GITHUB_SHA" > pages-dist/dev-product/dev-revision.txt
-          find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/after.sha
+          mkdir -p pages-dist/map-studio-dev/data/map-studio/architecture-textures
+          cp -a data/map-studio/architecture-textures/. pages-dist/map-studio-dev/data/map-studio/architecture-textures/
+          cp -a src/. pages-dist/map-studio-dev/src/
+          cp -a data/map-studio/. pages-dist/map-studio-dev/data/map-studio/
+          cp eryndor-map.html object-catalog.html pages-dist/map-studio-dev/
+          for f in assets/game/characters/test/commander-female/{master.glb,manifest.json}; do
+            install -D -m 644 "$f" "pages-dist/map-studio-dev/$f"
+          done
+          python3 -c 'import pathlib,json,hashlib; p=pathlib.Path("pages-dist/map-studio-dev/assets/game/characters/test/commander-female"); m=json.loads((p/"manifest.json").read_text()); b=(p/"master.glb").read_bytes(); assert m["validated"] and m["assetClass"]=="test" and len(b)==m["bytes"] and hashlib.sha256(b).hexdigest()==m["sha256"]'
+          cp map-development-menu.html pages-dist/map-studio-dev/index.html
+          mkdir -p pages-dist/map-studio-dev/qa-reports/dev-architecture
+          cp qa-reports/dev-architecture/*.jpg qa-reports/dev-architecture/report.json pages-dist/map-studio-dev/qa-reports/dev-architecture/
+          printf '%s\n' "$GITHUB_SHA" > pages-dist/map-studio-dev/dev-revision.txt
+          find pages-dist -path 'pages-dist/map-studio-dev' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/after.sha
           cmp /tmp/base.sha /tmp/after.sha
           sha256sum --quiet -c /tmp/base.sha
-          if [ ! -s pages-dist/dev-product/generated/audio-unified/audio-preview.json ]; then
-            mkdir -p /tmp/verified-dev-audio pages-dist/dev-product/generated/audio-unified
+          if [ ! -s pages-dist/map-studio-dev/generated/audio-unified/audio-preview.json ]; then
+            mkdir -p /tmp/verified-dev-audio pages-dist/map-studio-dev/generated/audio-unified
             gh run download 50215218528 -R "$GITHUB_REPOSITORY" -n dev-product-audio-candidate -D /tmp/verified-dev-audio
             test -s /tmp/verified-dev-audio/audio-assets.json
             test -s /tmp/verified-dev-audio/audio-preview.json
-            cp -a /tmp/verified-dev-audio/. pages-dist/dev-product/generated/audio-unified/
+            cp -a /tmp/verified-dev-audio/. pages-dist/map-studio-dev/generated/audio-unified/
           fi
-          python3 -c 'import json,pathlib; p=pathlib.Path("pages-dist/dev-product"); a=json.loads((p/"generated/audio-unified/audio-preview.json").read_text()); assert len(a)==200; assert all((p/v["url"]).is_file() for v in a.values())'
-          test -s pages-dist/dev-product/generated/audio-unified/audio-preview.json
-          test -s pages-dist/dev-product/src/product-audio-context.mjs
-          test -s pages-dist/dev-product/data/bgm-context-master.json
+          python3 -c 'import json,pathlib; p=pathlib.Path("pages-dist/map-studio-dev"); a=json.loads((p/"generated/audio-unified/audio-preview.json").read_text()); assert len(a)==200; assert all((p/v["url"]).is_file() for v in a.values())'
+          test -s pages-dist/map-studio-dev/generated/audio-unified/audio-preview.json
+          test -s pages-dist/map-studio-dev/src/product-audio-context.mjs
+          test -s pages-dist/map-studio-dev/data/bgm-context-master.json
       - name: Verify Pages archive size
         run: |
           tar -cf /tmp/pages-size.tar -C pages-dist .
@@ -202,8 +213,8 @@ jobs:
           retention-days: 7
       - name: Write deploy verification hashes
         run: |
-          cd pages-dist/dev-product
-          sha256sum dev-revision.txt map-studio.html qa-reports/dev-architecture/castle-front.jpg > ../../verification/dev.sha
+          cd pages-dist/map-studio-dev
+          sha256sum dev-revision.txt map-studio.html qa-reports/dev-architecture/castle-front.jpg assets/game/characters/test/commander-female/{master.glb,manifest.json} > ../../verification/dev.sha
       - uses: actions/upload-artifact@v4
         with:
           name: dev-product-verification
@@ -250,12 +261,13 @@ jobs:
       - name: Verify isolated DEV revision
         run: |
           set -euo pipefail
-          mkdir -p /tmp/dev-live/qa-reports/dev-architecture
+          mkdir -p /tmp/dev-live/qa-reports/dev-architecture /tmp/dev-live/assets/game/characters/test/commander-female
           cd /tmp/dev-live
           for i in $(seq 1 12); do
-            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o dev-revision.txt && [ "$(cat dev-revision.txt)" = "$GITHUB_SHA" ]; then
-              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/map-studio.html?verify=$GITHUB_RUN_ID-$i" -o map-studio.html
-              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/qa-reports/dev-architecture/castle-front.jpg?verify=$GITHUB_RUN_ID-$i" -o qa-reports/dev-architecture/castle-front.jpg
+            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o dev-revision.txt && [ "$(cat dev-revision.txt)" = "$GITHUB_SHA" ]; then
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/map-studio.html?verify=$GITHUB_RUN_ID-$i" -o map-studio.html
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/qa-reports/dev-architecture/castle-front.jpg?verify=$GITHUB_RUN_ID-$i" -o qa-reports/dev-architecture/castle-front.jpg
+              for f in assets/game/characters/test/commander-female/{master.glb,manifest.json}; do curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/$f?verify=$GITHUB_RUN_ID-$i" -o "$f"; done
               sha256sum -c "$GITHUB_WORKSPACE/verification/dev.sha"
               exit 0
             fi
