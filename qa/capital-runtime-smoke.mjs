@@ -14,7 +14,7 @@ try {
  await page.screenshot({path:out+'/before.png'});
  await page.keyboard.down('w');await page.waitForTimeout(3000);await page.keyboard.up('w');
  await page.screenshot({path:out+'/after.png'});
- const hud=await page.locator('#capitalStageLabel').boundingBox();
+ const hud=await page.locator('#fieldLocation').boundingBox();
  const report={errors,hud,legacyRequests,failedRequests,scope:'actual game page startup and keyboard input smoke; displacement, stairs and transition not yet asserted'};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.deepEqual(legacyRequests,[],'legacy world dependency forbidden');assert.ok(hud&&hud.x>400,'capital HUD must be on right');
