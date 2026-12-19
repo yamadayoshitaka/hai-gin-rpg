@@ -71,7 +71,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'echo "::error::Failure at line $LINENO: $BASH_COMMAND"' ERR
           id=""
           for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
             url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
@@ -84,11 +85,11 @@ jobs:
           mkdir -p verification
           printf '%s\n' "$id" > verification/base-run.txt
           artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
-          test -n "$artifact"
+          test -n "$artifact" || { echo "::error::No unexpired Pages artifact for published run $id"; exit 1; }
           mkdir -p pages-dist /tmp/pages-base
           gh run download -R "$GITHUB_REPOSITORY" "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          test -s pages-dist/dev-product/map-studio.html
+          test -s pages-dist/dev-product/map-studio.html || { echo "::error::Published snapshot lacks DEV map studio"; exit 1; }
           find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
           for f in map-studio.html \
               map-development-menu.html \
@@ -156,7 +157,7 @@ jobs:
               src/world-movement-policy.mjs \
               src/world-object-registration.mjs \
               src/world-quality-actor.mjs; do
-            test -s "$f"
+            test -s "$f" || { echo "::error file=$f::Missing or empty DEV overlay source"; exit 1; }
             install -D -m 644 "$f" "pages-dist/dev-product/$f"
           done
           test -s data/map-studio/architecture-textures/manifest.json
@@ -216,7 +217,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'echo "::error::Failure at line $LINENO: $BASH_COMMAND"' ERR
           id=""
           for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
             url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
