@@ -52,9 +52,9 @@ export function selectPreviewEnemies(placements,x,z,{previousDetail=null,quality
  return {visible:visible.map(a=>a.enemy),detail:quality>=3?null:candidate?.enemy??null};
 }
 export function worldCameraTarget({interior=false,nearBuilding=false,nearEnemy=false,moving=false}={}){
- if(interior)return nearEnemy?{distance:2.8,height:1}:{distance:3.2,height:.8};
+ if(interior)return nearEnemy?{distance:1.9,height:.35}:{distance:2.2,height:.25};
  if(nearEnemy)return {distance:5.5,height:2.6};
- return {distance:13,height:8};
+ return {distance:10.4,height:6.4};
 }
 export function smoothWorldCamera(previous,target,dt){const k=1-Math.exp(-Math.max(0,Math.min(.1,dt))*5);return previous?{distance:previous.distance+(target.distance-previous.distance)*k,height:previous.height+(target.height-previous.height)*k}:{...target};}
 
