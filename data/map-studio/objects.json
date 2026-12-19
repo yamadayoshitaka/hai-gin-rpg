@@ -4369,7 +4369,50 @@
         "solidFractionSource": "category-estimate",
         "estimatedVolumeM3": 842.98,
         "estimatedMassKg": 2191748,
-        "estimatedMassSource": "category-estimate"
+        "estimatedMassSource": "category-estimate",
+        "supportGroups": [
+          {
+            "id": "keep-roof-support",
+            "faces": [
+              [
+                "arch-assembly-castle/keep/rear"
+              ],
+              [
+                "arch-assembly-castle/keep/side0"
+              ],
+              [
+                "arch-assembly-castle/keep/side1"
+              ],
+              [
+                "arch-assembly-castle/keep/front0",
+                "arch-assembly-castle/keep/front1",
+                "arch-assembly-castle/keep/window-0-upper",
+                "arch-assembly-castle/keep/window-1-upper",
+                "arch-assembly-castle/keep/window-0-wall-0",
+                "arch-assembly-castle/keep/window-0-wall-1",
+                "arch-assembly-castle/keep/window-1-wall-0",
+                "arch-assembly-castle/keep/window-1-wall-1",
+                "arch-assembly-castle/keep/lintel"
+              ]
+            ],
+            "dependents": [
+              "arch-assembly-castle/keep/roof",
+              "arch-assembly-castle/keep/roof-ridge",
+              "arch-assembly-castle/keep/detail-eave-0",
+              "arch-assembly-castle/keep/detail-eave-1"
+            ]
+          }
+        ],
+        "attachments": [
+          {
+            "support": "arch-assembly-castle/keep/rear",
+            "dependents": [
+              "arch-assembly-castle/keep/decor-clock/p0",
+              "arch-assembly-castle/keep/decor-clock/p1",
+              "arch-assembly-castle/keep/decor-clock/p2"
+            ]
+          }
+        ]
       },
       "provenance": {
         "method": "unknown",
