@@ -19,14 +19,14 @@ export function gridBuildingParts(grid){if(!grid||grid.version!==1||!Number.isFi
 // Volume in cubic metres, including nested transforms and nonuniform scaling.
 export function buildingPartVolume(shape,m){
  const det=m[0]*(m[5]*m[10]-m[9]*m[6])-m[4]*(m[1]*m[10]-m[9]*m[2])+m[8]*(m[1]*m[6]-m[5]*m[2]);
- const factor={box:1,cylinder:Math.PI/4,gable:.5}[shape];
+ const factor={box:1,cylinder:Math.PI/4,gable:.5,cone:Math.PI/12}[shape];
  const volume=Math.abs(det)*factor;
  if(!Number.isFinite(volume)||volume<=0)throw Error('Invalid part volume');
  return volume;
 }
 export function compileBuilding(master,id){
  const lookup=new Map(master.objects.map(o=>[o.id,o]));if(lookup.size!==master.objects.length)throw Error('Duplicate object ID');
- const leaves=[],connections=[],anchors=[],mapFeatures=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
+ const leaves=[],connections=[],anchors=[],mapFeatures=[],lights=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
  function visit(o,m,path,stack,inheritedBodyType='static',overrideBodyType,inheritedGravityScale,overrideGravityScale){
  const bodyType=overrideBodyType??o.physics?.bodyType??inheritedBodyType;
  if(!['static','dynamic','kinematic'].includes(bodyType))throw Error('Invalid body type '+o.id);
@@ -35,6 +35,8 @@ export function compileBuilding(master,id){
  const gravityEnabled=bodyType==='dynamic'&&gravityScale>0;
  const gravityAccelerationMps2=[0,gravityEnabled?-9.81*gravityScale:0,0];if(stack.includes(o.id))throw Error('Assembly cycle '+o.id);if(stack.length>24||leaves.length>=10000)throw Error('Assembly budget exceeded');
  if(o.model?.type==='building-assembly'){
+ if(o.design.dimensionScale){const [x,y,z]=vec(o.design.dimensionScale,'dimensionScale',true);m=mul(m,[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]);}
+ for(const l of o.design.lights||[]){if(!l.id||l.type!=='point'||!/^#[0-9a-f]{6}$/i.test(l.color)||![l.intensity,l.range].every(n=>Number.isFinite(n)&&n>0))throw Error('Invalid building light '+o.id);lights.push({...l,id:path+'/'+l.id,position:point(m,vec(l.position,'light position')),range:l.range*Math.max(...[0,4,8].map(i=>Math.hypot(m[i],m[i+1],m[i+2])))});}
  const parts=o.design?.grid?gridParts(master,o.design.grid):o.design?.parts;if(!Array.isArray(parts)||!parts.length||parts.length>1000)throw Error('Invalid parts '+o.id);
  const ids=new Set(parts.map(p=>p.id));if(ids.size!==parts.length||parts.some(p=>typeof p.id!=='string'||!p.id||p.id.includes('/')))throw Error('Invalid part IDs '+o.id);
  for(const c of o.design.connections||[]){if(!ids.has(c.from)||!ids.has(c.to)||c.from===c.to)throw Error('Broken connection '+o.id);connections.push({...c,from:path+'/'+c.from,to:path+'/'+c.to})}
@@ -42,7 +44,7 @@ export function compileBuilding(master,id){
  for(const a of o.design.anchors||[])anchors.push({...a,id:path+'/'+a.id,position:point(m,vec(a.position,'anchor'))});
  for(const p of parts){const child=lookup.get(p.objectId);if(!child)throw Error('Missing object '+p.objectId);visit(child,mul(m,transform(p)),path+'/'+p.id,[...stack,o.id],bodyType,p.physics?.bodyType,gravityScale,p.physics?.gravityScale)}
  }else if(o.model?.type==='building-part'){
- if(!['box','cylinder','gable'].includes(o.model.shape))throw Error('Unsupported shape '+o.id);
+ if(!['box','cylinder','gable','cone'].includes(o.model.shape))throw Error('Unsupported shape '+o.id);
  const mat=master.architectureMaterials?.[o.material];if(!mat)throw Error('Missing material '+o.material);
  const d=o.dimensions;const [w,h,z]=vec([d.width,d.height,d.depth],'dimensions',true);
  const matrix=mul(m,[w,0,0,0,0,h,0,0,0,0,z,0,0,0,0,1]);
@@ -68,7 +70,7 @@ export function compileBuilding(master,id){
  const massKg=unknownMassParts===0?knownMassKg:null;
  const paths=new Set(leaves.map(p=>p.path));const supportGroups=(root.physics?.supportGroups??[]).map(g=>{const faces=Array.isArray(g.faces)?g.faces.map(f=>Array.isArray(f)?f:[f]):[];const members=faces.flat();if(!g.id||faces.length!==4||faces.some(f=>!f.length)||new Set(members).size!==members.length||!Array.isArray(g.dependents)||![...members,...g.dependents].every(p=>paths.has(p)))throw Error('Invalid support group '+id);return {id:g.id,faces,dependents:[...g.dependents]};});
  const attachments=(root.physics?.attachments??[]).map(a=>{if(!paths.has(a.support)||!Array.isArray(a.dependents)||!a.dependents.every(p=>paths.has(p)))throw Error('Invalid attachment '+id);return {support:a.support,dependents:[...a.dependents]};});
- return {objectId:id,leaves,connections,anchors,mapFeatures,supportGroups,attachments,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
+ return {objectId:id,leaves,connections,anchors,mapFeatures,lights,supportGroups,attachments,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 export function generateArchitecturePixels(T,d){
@@ -125,8 +127,8 @@ export function createBuildingModel(T,master,compiled,optimized=true,lodLevel=0)
  const group=new T.Group();group.userData={objectId:compiled.objectId,stats:compiled.stats};
  const mat=new Map();if(!buildingGeometryPools.has(T))buildingGeometryPools.set(T,new Map());const geo=buildingGeometryPools.get(T);
  function resources(p){if(!mat.has(p.material)){const d=master.architectureMaterials[p.material];mat.set(p.material,acquireArchitectureMaterial(T,d))}
- const geometryKey=p.shape+'|'+(p.shape==='cylinder'?lodLevel:0);if(!geo.has(geometryKey)){let g;if(p.shape==='box'){g=new T.BoxGeometry(1,1,1);g.translate(0,.5,0)}
- else if(p.shape==='cylinder'){g=new T.CylinderGeometry(.5,.5,1,[24,12,6][lodLevel]);g.translate(0,.5,0)}
+ const geometryKey=p.shape+'|'+(['cylinder','cone'].includes(p.shape)?lodLevel:0);if(!geo.has(geometryKey)){let g;if(p.shape==='box'){g=new T.BoxGeometry(1,1,1);g.translate(0,.5,0)}
+ else if(['cylinder','cone'].includes(p.shape)){g=new T.CylinderGeometry(p.shape==='cone'?0:.5,.5,1,[24,12,6][lodLevel]);g.translate(0,.5,0)}
  else{const s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5)}geo.set(geometryKey,g);sharedBuildingGeometries.add(g)}return [geo.get(geometryKey),mat.get(p.material)]}
  if(optimized){for(const parts of compiled.groups){const [g,m]=resources(parts[0]);const mesh=new T.InstancedMesh(g,m,parts.length);parts.forEach((p,i)=>mesh.setMatrixAt(i,new T.Matrix4().fromArray(p.matrix)));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData.paths=parts.map(p=>p.path);group.add(mesh)}}
  else for(const p of compiled.leaves){const [g,m]=resources(p),mesh=new T.Mesh(g,m);mesh.matrix.fromArray(p.matrix);mesh.matrixAutoUpdate=false;mesh.userData.path=p.path;group.add(mesh)}

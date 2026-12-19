@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "geometrySource": "compileBuilding (runtime matrices)",
+  "source": "architecture-references.json",
+  "verificationStatus": "candidate",
+  "models": [
+    {
+      "id": "royal-castle",
+      "bounds": {
+        "min": [
+          -73,
+          -10,
+          -73
+        ],
+        "max": [
+          73,
+          47.85,
+          73
+        ]
+      },
+      "stats": {
+        "parts": 5249,
+        "drawCallsBefore": 5249,
+        "drawCallsAfter": 30,
+        "volumeM3": 77263.03854177229,
+        "massKg": 193693034.5621973,
+        "knownMassKg": 193693034.5621973,
+        "unknownMassParts": 0
+      },
+      "lights": 42,
+      "features": 40
+    },
+    {
+      "id": "house",
+      "bounds": {
+        "min": [
+          -4.3,
+          0,
+          -3.3
+        ],
+        "max": [
+          4.3,
+          5.25,
+          3.3
+        ]
+      },
+      "stats": {
+        "parts": 94,
+        "drawCallsBefore": 94,
+        "drawCallsAfter": 14,
+        "volumeM3": 98.38500320142741,
+        "massKg": 179308.4706136351,
+        "knownMassKg": 179308.4706136351,
+        "unknownMassParts": 0
+      },
+      "lights": 2,
+      "features": 4
+    },
+    {
+      "id": "house-garden",
+      "bounds": {
+        "min": [
+          -8,
+          0,
+          -8
+        ],
+        "max": [
+          8,
+          9,
+          9
+        ]
+      },
+      "stats": {
+        "parts": 44,
+        "drawCallsBefore": 44,
+        "drawCallsAfter": 4,
+        "volumeM3": 320.828125,
+        "massKg": 572704.6875,
+        "knownMassKg": 572704.6875,
+        "unknownMassParts": 0
+      },
+      "lights": 2,
+      "features": 4
+    },
+    {
+      "id": "church",
+      "bounds": {
+        "min": [
+          -9.5,
+          0,
+          -14.5
+        ],
+        "max": [
+          9.5,
+          8.450000000000001,
+          18
+        ]
+      },
+      "stats": {
+        "parts": 322,
+        "drawCallsBefore": 322,
+        "drawCallsAfter": 16,
+        "volumeM3": 1557.7514009110805,
+        "massKg": 2963179.7533900747,
+        "knownMassKg": 2963179.7533900747,
+        "unknownMassParts": 0
+      },
+      "lights": 3,
+      "features": 4
+    },
+    {
+      "id": "dam",
+      "bounds": {
+        "min": [
+          -13,
+          0,
+          -4
+        ],
+        "max": [
+          13,
+          10.7,
+          4
+        ]
+      },
+      "stats": {
+        "parts": 12,
+        "drawCallsBefore": 12,
+        "drawCallsAfter": 2,
+        "volumeM3": 1695.3999999999996,
+        "massKg": 3959576,
+        "knownMassKg": 3959576,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 0
+    },
+    {
+      "id": "bridge",
+      "bounds": {
+        "min": [
+          -10,
+          0,
+          -2.575
+        ],
+        "max": [
+          10,
+          4.65,
+          2.575
+        ]
+      },
+      "stats": {
+        "parts": 14,
+        "drawCallsBefore": 14,
+        "drawCallsAfter": 2,
+        "volumeM3": 98.62024551878122,
+        "massKg": 226826.56469319682,
+        "knownMassKg": 226826.56469319682,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 2
+    },
+    {
+      "id": "tower",
+      "bounds": {
+        "min": [
+          -2.3,
+          0,
+          -2.325
+        ],
+        "max": [
+          2.3,
+          9.7,
+          2.325
+        ]
+      },
+      "stats": {
+        "parts": 9,
+        "drawCallsBefore": 9,
+        "drawCallsAfter": 2,
+        "volumeM3": 122.56546491487337,
+        "massKg": 281900.5693042086,
+        "knownMassKg": 281900.5693042086,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 0
+    },
+    {
+      "id": "clock-tower",
+      "bounds": {
+        "min": [
+          -2.75,
+          0,
+          -2.75
+        ],
+        "max": [
+          2.75,
+          15.3,
+          2.84
+        ]
+      },
+      "stats": {
+        "parts": 10,
+        "drawCallsBefore": 10,
+        "drawCallsAfter": 5,
+        "volumeM3": 159.05998401317538,
+        "massKg": 383580.8321119909,
+        "knownMassKg": 383580.8321119909,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 0
+    },
+    {
+      "id": "guardrail-wood",
+      "bounds": {
+        "min": [
+          -2.5,
+          0,
+          -0.275
+        ],
+        "max": [
+          2.5,
+          1.2,
+          0.275
+        ]
+      },
+      "stats": {
+        "parts": 8,
+        "drawCallsBefore": 8,
+        "drawCallsAfter": 2,
+        "volumeM3": 0.436095,
+        "massKg": 500.6430000000001,
+        "knownMassKg": 500.6430000000001,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 0
+    },
+    {
+      "id": "guardrail-stone",
+      "bounds": {
+        "min": [
+          -2.5,
+          0,
+          -0.275
+        ],
+        "max": [
+          2.5,
+          1.2,
+          0.275
+        ]
+      },
+      "stats": {
+        "parts": 8,
+        "drawCallsBefore": 8,
+        "drawCallsAfter": 1,
+        "volumeM3": 0.436095,
+        "massKg": 1133.8470000000002,
+        "knownMassKg": 1133.8470000000002,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 0
+    },
+    {
+      "id": "capital-iron-fence",
+      "bounds": {
+        "min": [
+          -5,
+          0,
+          -0.3
+        ],
+        "max": [
+          5,
+          3.3,
+          0.3
+        ]
+      },
+      "stats": {
+        "parts": 23,
+        "drawCallsBefore": 23,
+        "drawCallsAfter": 2,
+        "volumeM3": 2.04448,
+        "massKg": 9829.297599999998,
+        "knownMassKg": 9829.297599999998,
+        "unknownMassParts": 0
+      },
+      "lights": 0,
+      "features": 0
+    }
+  ]
+}

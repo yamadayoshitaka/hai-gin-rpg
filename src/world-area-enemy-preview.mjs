@@ -1,3 +1,4 @@
+import {planLocalRoute} from './architecture-navigation.mjs';
 import {createOptimizationChunkIndex} from './optimization-chunk-index.mjs';
 
 // Authored object placements only; no procedural grid.
@@ -23,10 +24,17 @@ export function updateEnemyAlert(e,px,pz,dt,{canSee=()=>true}={}){
 export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true,canSee=()=>true}){
  for(const e of enemies){updateEnemyAlert(e,px,pz,dt,{canSee});if(e.alive===false){e.speed=0;continue;}const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
  e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),withinLeash=Math.hypot(x-hx,z-hz)<14,known=e.lastKnownPlayerPosition,investigate=withinLeash&&!!known&&e.alertState!=='unaware',chase=investigate&&e.alertState==='detected'&&e.alertLostSeconds===0;
- const tx=investigate?known[0]:hx+Math.cos(e.phase)*radius,tz=investigate?known[1]:hz+Math.sin(e.phase)*radius,dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
+ let tx=investigate?known[0]:hx+Math.cos(e.phase)*radius,tz=investigate?known[1]:hz+Math.sin(e.phase)*radius;
+ e.routeCooldown=Math.max(0,(e.routeCooldown||0)-dt);
+ if(e.route?.length){if(Math.hypot(e.route[0][0]-x,e.route[0][1]-z)<.25)e.route.shift();if(e.route.length)[tx,tz]=e.route[0];}
+ const dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
  const step=Math.min(d,chase?1.75*dt:.85*dt);for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
  if(!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&o.alive!==false&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
  e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/dt;break;}
+ if(e.speed===0&&e.routeCooldown===0){
+   e.routeCooldown=2;const desired=investigate?known:[hx+Math.cos(e.phase)*radius,hz+Math.sin(e.phase)*radius];
+   e.route=planLocalRoute([x,z],desired,(a,b)=>{const h=heightAt(p,a/p.tileSize,b/p.tileSize);return Number.isFinite(h)&&Math.abs(h-y)<=1.5&&enemyWalkable(p,a,b,h,canPlace);});
+ }
  }
 }
 export function selectPreviewEnemies(placements,x,z,{previousDetail=null,quality=0,enabled=true}={}){

@@ -3612,6 +3612,34 @@
             ],
             "floor": 1
           }
+        ],
+        "lights": [
+          {
+            "id": "room-light-main-room",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-sanitary-room",
+            "type": "point",
+            "position": [
+              -2.55,
+              2.45,
+              1.95
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          }
         ]
       },
       "physics": {
@@ -4370,6 +4398,21 @@
               7.5
             ],
             "floor": 1
+          }
+        ],
+        "lights": [
+          {
+            "id": "room-light-courtyard",
+            "type": "point",
+            "position": [
+              0,
+              2.5,
+              3.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
           }
         ]
       },
@@ -6092,6 +6135,34 @@
               5
             ],
             "floor": 1
+          }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room1",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room2",
+            "type": "point",
+            "position": [
+              0,
+              5.7,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
           }
         ]
       },
@@ -18225,6 +18296,151 @@
             ],
             "floor": 1
           }
+        ],
+        "lights": [
+          {
+            "id": "room-light-kitchen",
+            "type": "point",
+            "position": [
+              -6,
+              2.45,
+              -4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-bath",
+            "type": "point",
+            "position": [
+              -0.5,
+              2.45,
+              -4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-toilet",
+            "type": "point",
+            "position": [
+              4,
+              2.45,
+              -4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-living",
+            "type": "point",
+            "position": [
+              -3,
+              2.45,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-dining",
+            "type": "point",
+            "position": [
+              -6,
+              2.45,
+              4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-entryhall",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-bedroom1",
+            "type": "point",
+            "position": [
+              -6,
+              5.95,
+              -4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-bedroom2",
+            "type": "point",
+            "position": [
+              -0.5,
+              5.95,
+              -4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-storage",
+            "type": "point",
+            "position": [
+              4,
+              5.95,
+              -4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-upperhall",
+            "type": "point",
+            "position": [
+              -3,
+              5.95,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-bedroom3",
+            "type": "point",
+            "position": [
+              -6,
+              5.95,
+              4.5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          }
         ]
       },
       "physics": {
@@ -21651,6 +21867,73 @@
               5
             ],
             "floor": 2
+          }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room-0",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              2
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-1",
+            "type": "point",
+            "position": [
+              -4,
+              2.45,
+              -3
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-2",
+            "type": "point",
+            "position": [
+              3,
+              2.45,
+              -3
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-3",
+            "type": "point",
+            "position": [
+              -3,
+              5.95,
+              -2
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-4",
+            "type": "point",
+            "position": [
+              3,
+              5.95,
+              -2
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
           }
         ]
       },
@@ -25879,6 +26162,60 @@
               6
             ],
             "floor": 2
+          }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room-5",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              2
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-6",
+            "type": "point",
+            "position": [
+              -5,
+              2.45,
+              -5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-7",
+            "type": "point",
+            "position": [
+              5,
+              2.45,
+              -5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-8",
+            "type": "point",
+            "position": [
+              -4,
+              5.95,
+              -3
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
           }
         ]
       },
@@ -33719,6 +34056,138 @@
             ],
             "floor": 3
           }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room-9",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-10",
+            "type": "point",
+            "position": [
+              -6,
+              2.45,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-11",
+            "type": "point",
+            "position": [
+              5,
+              2.45,
+              -5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-12",
+            "type": "point",
+            "position": [
+              5,
+              2.45,
+              2
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-13",
+            "type": "point",
+            "position": [
+              -7,
+              5.95,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-14",
+            "type": "point",
+            "position": [
+              0,
+              5.95,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-15",
+            "type": "point",
+            "position": [
+              6,
+              5.95,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-16",
+            "type": "point",
+            "position": [
+              -7,
+              9.45,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-17",
+            "type": "point",
+            "position": [
+              0,
+              9.45,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-18",
+            "type": "point",
+            "position": [
+              6,
+              9.45,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          }
         ]
       },
       "physics": {
@@ -36145,6 +36614,47 @@
             ],
             "floor": 1
           }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room-30",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              3
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-31",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              -9
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-32",
+            "type": "point",
+            "position": [
+              -6,
+              2.45,
+              -9
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          }
         ]
       },
       "physics": {
@@ -37943,6 +38453,47 @@
               4
             ],
             "floor": 1
+          }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room-19",
+            "type": "point",
+            "position": [
+              -3,
+              2.45,
+              0
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-20",
+            "type": "point",
+            "position": [
+              3,
+              2.45,
+              2
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-21",
+            "type": "point",
+            "position": [
+              3,
+              2.45,
+              -3
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
           }
         ]
       },
@@ -47214,6 +47765,112 @@
             ],
             "floor": 3
           }
+        ],
+        "lights": [
+          {
+            "id": "room-light-room-22",
+            "type": "point",
+            "position": [
+              0,
+              2.45,
+              3
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-23",
+            "type": "point",
+            "position": [
+              -9,
+              2.45,
+              -7
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-24",
+            "type": "point",
+            "position": [
+              5,
+              2.45,
+              -7
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-25",
+            "type": "point",
+            "position": [
+              -7,
+              5.95,
+              -5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-26",
+            "type": "point",
+            "position": [
+              6,
+              5.95,
+              -5
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-27",
+            "type": "point",
+            "position": [
+              -6,
+              5.95,
+              4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-28",
+            "type": "point",
+            "position": [
+              -7,
+              9.45,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          },
+          {
+            "id": "room-light-room-29",
+            "type": "point",
+            "position": [
+              6,
+              9.45,
+              -4
+            ],
+            "color": "#ffd6a0",
+            "intensity": 18,
+            "range": 8,
+            "flicker": false
+          }
         ]
       },
       "physics": {
@@ -51136,25 +51793,6 @@
             ]
           },
           {
-            "id": "castle-63",
-            "objectId": "arch-part-stone-deck",
-            "position": [
-              0,
-              5,
-              -15
-            ],
-            "scale": [
-              60,
-              0.5,
-              50
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
             "id": "castle-64",
             "objectId": "arch-part-stone-rough",
             "position": [
@@ -51318,25 +51956,6 @@
               0.5,
               4.5,
               9
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "castle-73",
-            "objectId": "arch-part-stone-deck",
-            "position": [
-              0,
-              10,
-              -15
-            ],
-            "scale": [
-              60,
-              0.5,
-              50
             ],
             "rotation": [
               0,
@@ -51516,25 +52135,6 @@
             ]
           },
           {
-            "id": "castle-83",
-            "objectId": "arch-part-stone-deck",
-            "position": [
-              0,
-              15,
-              -15
-            ],
-            "scale": [
-              60,
-              0.5,
-              50
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
             "id": "castle-84",
             "objectId": "arch-part-stone-rough",
             "position": [
@@ -51698,25 +52298,6 @@
               0.5,
               4.5,
               9
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "castle-93",
-            "objectId": "arch-part-stone-deck",
-            "position": [
-              0,
-              20,
-              -15
-            ],
-            "scale": [
-              60,
-              0.5,
-              50
             ],
             "rotation": [
               0,
@@ -51896,25 +52477,6 @@
             ]
           },
           {
-            "id": "castle-103",
-            "objectId": "arch-part-stone-deck",
-            "position": [
-              0,
-              25,
-              -15
-            ],
-            "scale": [
-              60,
-              0.5,
-              50
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
             "id": "castle-104",
             "objectId": "arch-part-stone-rough",
             "position": [
@@ -52078,25 +52640,6 @@
               0.5,
               4.5,
               9
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "castle-113",
-            "objectId": "arch-part-stone-deck",
-            "position": [
-              0,
-              30,
-              -15
-            ],
-            "scale": [
-              60,
-              0.5,
-              50
             ],
             "rotation": [
               0,
@@ -65954,6 +66497,2837 @@
               0,
               0
             ]
+          },
+          {
+            "id": "ref-central-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -2.05756829268293,
+              29.5,
+              12
+            ],
+            "scale": [
+              4.974358292682927,
+              8.608963199999998,
+              4.974358292682927
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-central-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -2.05756829268293,
+              37.5589632,
+              12
+            ],
+            "scale": [
+              5.770255619512195,
+              0.65,
+              5.770255619512195
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-central-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              -2.05756829268293,
+              38.1089632,
+              12
+            ],
+            "scale": [
+              6.068717117073171,
+              8.6410368,
+              6.068717117073171
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-central-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              -2.05756829268293,
+              46.75,
+              12
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -18.111069512195126,
+              0.5,
+              12
+            ],
+            "scale": [
+              6.16810780487805,
+              34.0816204,
+              6.16810780487805
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -18.111069512195126,
+              34.0316204,
+              12
+            ],
+            "scale": [
+              7.155005053658538,
+              0.65,
+              7.155005053658538
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              -18.111069512195126,
+              34.5816204,
+              12
+            ],
+            "scale": [
+              7.5250915219512216,
+              11.1659856,
+              7.5250915219512216
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              -18.111069512195126,
+              45.747606,
+              12
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-window",
+            "objectId": "arch-part-glass-old",
+            "position": [
+              -18.111069512195126,
+              17.5408102,
+              15.164053902439026
+            ],
+            "scale": [
+              1.7270701853658543,
+              2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-banner",
+            "objectId": "arch-part-reference-banner",
+            "position": [
+              -18.111069512195126,
+              21.5816204,
+              15.224053902439026
+            ],
+            "scale": [
+              2.590605278048781,
+              10,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-inner-spire-capital",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -18.111069512195126,
+              33.631620399999996,
+              12
+            ],
+            "scale": [
+              7.648453678048782,
+              0.6,
+              7.648453678048782
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              14.33508048780487,
+              0.5,
+              12
+            ],
+            "scale": [
+              6.31739926829268,
+              34.0816204,
+              6.31739926829268
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              14.33508048780487,
+              34.0316204,
+              12
+            ],
+            "scale": [
+              7.328183151219508,
+              0.65,
+              7.328183151219508
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              14.33508048780487,
+              34.5816204,
+              12
+            ],
+            "scale": [
+              7.707227107317069,
+              11.1659856,
+              7.707227107317069
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              14.33508048780487,
+              45.747606,
+              12
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-window",
+            "objectId": "arch-part-glass-old",
+            "position": [
+              14.33508048780487,
+              17.5408102,
+              15.23869963414634
+            ],
+            "scale": [
+              1.7688717951219504,
+              2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-banner",
+            "objectId": "arch-part-reference-banner",
+            "position": [
+              14.33508048780487,
+              21.5816204,
+              15.29869963414634
+            ],
+            "scale": [
+              2.6533076926829255,
+              10,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-inner-spire-capital",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              14.33508048780487,
+              33.631620399999996,
+              12
+            ],
+            "scale": [
+              7.833575092682922,
+              0.6,
+              7.833575092682922
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -30.049471951219516,
+              0.5,
+              16
+            ],
+            "scale": [
+              6.964051707317075,
+              33.4607822,
+              6.964051707317075
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -30.049471951219516,
+              33.4107822,
+              16
+            ],
+            "scale": [
+              8.078299980487806,
+              0.65,
+              8.078299980487806
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              -30.049471951219516,
+              33.9607822,
+              16
+            ],
+            "scale": [
+              8.496143082926832,
+              10.829332800000001,
+              8.496143082926832
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              -30.049471951219516,
+              44.790115,
+              16
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-window",
+            "objectId": "arch-part-glass-old",
+            "position": [
+              -30.049471951219516,
+              17.2303911,
+              19.562025853658536
+            ],
+            "scale": [
+              1.949934478048781,
+              2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-banner",
+            "objectId": "arch-part-reference-banner",
+            "position": [
+              -30.049471951219516,
+              20.960782199999997,
+              19.62202585365854
+            ],
+            "scale": [
+              2.9249017170731713,
+              10,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-left-outer-spire-capital",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -30.049471951219516,
+              33.010782199999994,
+              16
+            ],
+            "scale": [
+              8.635424117073173,
+              0.6,
+              8.635424117073173
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              25.86647560975609,
+              0.5,
+              16
+            ],
+            "scale": [
+              7.11334317073171,
+              33.4607822,
+              7.11334317073171
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              25.86647560975609,
+              33.4107822,
+              16
+            ],
+            "scale": [
+              8.251478078048784,
+              0.65,
+              8.251478078048784
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              25.86647560975609,
+              33.9607822,
+              16
+            ],
+            "scale": [
+              8.678278668292686,
+              10.829332800000001,
+              8.678278668292686
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              25.86647560975609,
+              44.790115,
+              16
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-window",
+            "objectId": "arch-part-glass-old",
+            "position": [
+              25.86647560975609,
+              17.2303911,
+              19.636671585365853
+            ],
+            "scale": [
+              1.991736087804879,
+              2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-banner",
+            "objectId": "arch-part-reference-banner",
+            "position": [
+              25.86647560975609,
+              20.960782199999997,
+              19.696671585365856
+            ],
+            "scale": [
+              2.987604131707318,
+              10,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-right-outer-spire-capital",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              25.86647560975609,
+              33.010782199999994,
+              16
+            ],
+            "scale": [
+              8.820545531707321,
+              0.6,
+              8.820545531707321
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -7.665014634146344,
+              0.5,
+              12
+            ],
+            "scale": [
+              5.17330268292683,
+              36.206225599999996,
+              5.17330268292683
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -7.665014634146344,
+              36.1562256,
+              12
+            ],
+            "scale": [
+              6.001031112195123,
+              0.65,
+              6.001031112195123
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              -7.665014634146344,
+              36.706225599999996,
+              12
+            ],
+            "scale": [
+              6.311429273170733,
+              10.0437744,
+              6.311429273170733
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              -7.665014634146344,
+              46.75,
+              12
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-window",
+            "objectId": "arch-part-glass-old",
+            "position": [
+              -7.665014634146344,
+              18.603112799999998,
+              14.666651341463416
+            ],
+            "scale": [
+              1.4485247512195125,
+              2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-banner",
+            "objectId": "arch-part-reference-banner",
+            "position": [
+              -7.665014634146344,
+              23.706225599999996,
+              14.726651341463416
+            ],
+            "scale": [
+              2.1727871268292684,
+              10,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-left-spire-capital",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -7.665014634146344,
+              35.75622559999999,
+              12
+            ],
+            "scale": [
+              6.41489532682927,
+              0.6,
+              6.41489532682927
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-shaft",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              5.4,
+              0.5,
+              12
+            ],
+            "scale": [
+              5.173302682926827,
+              36.206225599999996,
+              5.173302682926827
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-base-band",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              5.4,
+              36.1562256,
+              12
+            ],
+            "scale": [
+              6.001031112195118,
+              0.65,
+              6.001031112195118
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-roof",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              5.4,
+              36.706225599999996,
+              12
+            ],
+            "scale": [
+              6.311429273170728,
+              10.0437744,
+              6.311429273170728
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-finial",
+            "objectId": "arch-part-royal-gilt",
+            "position": [
+              5.4,
+              46.75,
+              12
+            ],
+            "scale": [
+              0.16,
+              1.1,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-window",
+            "objectId": "arch-part-glass-old",
+            "position": [
+              5.4,
+              18.603112799999998,
+              14.666651341463414
+            ],
+            "scale": [
+              1.4485247512195116,
+              2,
+              0.15
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-banner",
+            "objectId": "arch-part-reference-banner",
+            "position": [
+              5.4,
+              23.706225599999996,
+              14.726651341463414
+            ],
+            "scale": [
+              2.172787126829267,
+              10,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-mid-right-spire-capital",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              5.4,
+              35.75622559999999,
+              12
+            ],
+            "scale": [
+              6.414895326829265,
+              0.6,
+              6.414895326829265
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-0-5.9",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -6,
+              5.9,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-0-11",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -6,
+              11,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-0-16",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -6,
+              16,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-0-21",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -6,
+              21,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-0-26",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -6,
+              26,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-1-5.9",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13.5,
+              5.9,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-1-11",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13.5,
+              11,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-1-16",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13.5,
+              16,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-1-21",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13.5,
+              21,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-1-26",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13.5,
+              26,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-2-5.9",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -21,
+              5.9,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-2-11",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -21,
+              11,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-2-16",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -21,
+              16,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-2-21",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -21,
+              21,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window--1-2-26",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -21,
+              26,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-0-5.9",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              6,
+              5.9,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-0-11",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              6,
+              11,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-0-16",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              6,
+              16,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-0-21",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              6,
+              21,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-0-26",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              6,
+              26,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-1-5.9",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13.5,
+              5.9,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-1-11",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13.5,
+              11,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-1-16",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13.5,
+              16,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-1-21",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13.5,
+              21,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-1-26",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13.5,
+              26,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-2-5.9",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              21,
+              5.9,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-2-11",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              21,
+              11,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-2-16",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              21,
+              16,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-2-21",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              21,
+              21,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-window-1-2-26",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              21,
+              26,
+              10.32
+            ],
+            "scale": [
+              0.8,
+              0.82,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-central-arch-0",
+            "objectId": "arch-assembly-royal-arch",
+            "position": [
+              0,
+              0.5,
+              10.7
+            ],
+            "scale": [
+              1.8,
+              1.15,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-central-arch-1",
+            "objectId": "arch-assembly-royal-arch",
+            "position": [
+              0,
+              15.5,
+              10.7
+            ],
+            "scale": [
+              1.35,
+              1.2,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-upper-pavilion",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              0,
+              30.5,
+              -22
+            ],
+            "scale": [
+              21,
+              8,
+              21
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-upper-pavilion-roof",
+            "objectId": "arch-part-reference-gable",
+            "position": [
+              0,
+              38.5,
+              -22
+            ],
+            "scale": [
+              22,
+              9,
+              22
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-upper-wing--1",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -20,
+              30.5,
+              -19
+            ],
+            "scale": [
+              13,
+              4.3,
+              23
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-upper-wing-roof--1",
+            "objectId": "arch-part-reference-gable",
+            "position": [
+              -20,
+              34.8,
+              -19
+            ],
+            "scale": [
+              14,
+              6,
+              24
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-tower--1--37",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -27,
+              0.5,
+              -37
+            ],
+            "scale": [
+              6.5,
+              34,
+              6.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-crown--1--37",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -27,
+              34.5,
+              -37
+            ],
+            "scale": [
+              7.7,
+              0.7,
+              7.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-roof--1--37",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              -27,
+              35.1,
+              -37
+            ],
+            "scale": [
+              7.8,
+              8.4,
+              7.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-tower--1--12",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -27,
+              0.5,
+              -12
+            ],
+            "scale": [
+              6.5,
+              34,
+              6.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-crown--1--12",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              -27,
+              34.5,
+              -12
+            ],
+            "scale": [
+              7.7,
+              0.7,
+              7.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-roof--1--12",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              -27,
+              35.1,
+              -12
+            ],
+            "scale": [
+              7.8,
+              8.4,
+              7.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-arch--1-6",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -30.55,
+              6,
+              -23
+            ],
+            "scale": [
+              1.25,
+              1.1,
+              0.85
+            ],
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          },
+          {
+            "id": "ref-back-arch--1-6",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13,
+              6,
+              -40.5
+            ],
+            "scale": [
+              1.3,
+              1.15,
+              0.9
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-arch--1-15",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -30.55,
+              15,
+              -23
+            ],
+            "scale": [
+              1.25,
+              1.1,
+              0.85
+            ],
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          },
+          {
+            "id": "ref-back-arch--1-15",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13,
+              15,
+              -40.5
+            ],
+            "scale": [
+              1.3,
+              1.15,
+              0.9
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-arch--1-24",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -30.55,
+              24,
+              -23
+            ],
+            "scale": [
+              1.25,
+              1.1,
+              0.85
+            ],
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          },
+          {
+            "id": "ref-back-arch--1-24",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -13,
+              24,
+              -40.5
+            ],
+            "scale": [
+              1.3,
+              1.15,
+              0.9
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "ref-front-buttress--1-8",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -8,
+              0.5,
+              11
+            ],
+            "scale": [
+              1.25,
+              29,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-front-buttress--1-22",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              -22,
+              0.5,
+              11
+            ],
+            "scale": [
+              1.25,
+              29,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-pavilion-window--1",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              -5,
+              31.5,
+              -11.4
+            ],
+            "scale": [
+              1.45,
+              1.7,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-upper-wing-1",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              20,
+              30.5,
+              -19
+            ],
+            "scale": [
+              13,
+              4.3,
+              23
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-upper-wing-roof-1",
+            "objectId": "arch-part-reference-gable",
+            "position": [
+              20,
+              34.8,
+              -19
+            ],
+            "scale": [
+              14,
+              6,
+              24
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-tower-1--37",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              27,
+              0.5,
+              -37
+            ],
+            "scale": [
+              6.5,
+              34,
+              6.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-crown-1--37",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              27,
+              34.5,
+              -37
+            ],
+            "scale": [
+              7.7,
+              0.7,
+              7.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-roof-1--37",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              27,
+              35.1,
+              -37
+            ],
+            "scale": [
+              7.8,
+              8.4,
+              7.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-tower-1--12",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              27,
+              0.5,
+              -12
+            ],
+            "scale": [
+              6.5,
+              34,
+              6.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-crown-1--12",
+            "objectId": "arch-part-reference-tower",
+            "position": [
+              27,
+              34.5,
+              -12
+            ],
+            "scale": [
+              7.7,
+              0.7,
+              7.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-roof-1--12",
+            "objectId": "arch-part-reference-spire",
+            "position": [
+              27,
+              35.1,
+              -12
+            ],
+            "scale": [
+              7.8,
+              8.4,
+              7.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-arch-1-6",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              30.55,
+              6,
+              -23
+            ],
+            "scale": [
+              1.25,
+              1.1,
+              0.85
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "ref-back-arch-1-6",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13,
+              6,
+              -40.5
+            ],
+            "scale": [
+              1.3,
+              1.15,
+              0.9
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-arch-1-15",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              30.55,
+              15,
+              -23
+            ],
+            "scale": [
+              1.25,
+              1.1,
+              0.85
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "ref-back-arch-1-15",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13,
+              15,
+              -40.5
+            ],
+            "scale": [
+              1.3,
+              1.15,
+              0.9
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "ref-side-arch-1-24",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              30.55,
+              24,
+              -23
+            ],
+            "scale": [
+              1.25,
+              1.1,
+              0.85
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "ref-back-arch-1-24",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              13,
+              24,
+              -40.5
+            ],
+            "scale": [
+              1.3,
+              1.15,
+              0.9
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
+            "id": "ref-front-buttress-1-8",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              8,
+              0.5,
+              11
+            ],
+            "scale": [
+              1.25,
+              29,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-front-buttress-1-22",
+            "objectId": "arch-part-stone-limestone",
+            "position": [
+              22,
+              0.5,
+              11
+            ],
+            "scale": [
+              1.25,
+              29,
+              2.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-pavilion-window-1",
+            "objectId": "arch-assembly-royal-window",
+            "position": [
+              5,
+              31.5,
+              -11.4
+            ],
+            "scale": [
+              1.45,
+              1.7,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-step-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              16.8
+            ],
+            "scale": [
+              7,
+              0.1,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-step-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              15.63
+            ],
+            "scale": [
+              7,
+              0.2,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-step-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              14.46
+            ],
+            "scale": [
+              7,
+              0.30000000000000004,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-step-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              13.290000000000001
+            ],
+            "scale": [
+              7,
+              0.4,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-step-4",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              12.120000000000001
+            ],
+            "scale": [
+              7,
+              0.5,
+              1.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -12.75,
+              5,
+              -15
+            ],
+            "scale": [
+              34.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              18.75,
+              5,
+              -15
+            ],
+            "scale": [
+              22.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              5,
+              -24.225
+            ],
+            "scale": [
+              3,
+              0.5,
+              31.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              5,
+              6.5
+            ],
+            "scale": [
+              3,
+              0.5,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-flight-0",
+            "objectId": "arch-assembly-royal-stair",
+            "position": [
+              6,
+              0.5,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -18.75,
+              10,
+              -15
+            ],
+            "scale": [
+              22.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              12.75,
+              10,
+              -15
+            ],
+            "scale": [
+              34.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -6,
+              10,
+              -24.225
+            ],
+            "scale": [
+              3,
+              0.5,
+              31.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -6,
+              10,
+              6.5
+            ],
+            "scale": [
+              3,
+              0.5,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-flight-1",
+            "objectId": "arch-assembly-royal-stair",
+            "position": [
+              -6,
+              5.5,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -12.75,
+              15,
+              -15
+            ],
+            "scale": [
+              34.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              18.75,
+              15,
+              -15
+            ],
+            "scale": [
+              22.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              15,
+              -24.225
+            ],
+            "scale": [
+              3,
+              0.5,
+              31.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              15,
+              6.5
+            ],
+            "scale": [
+              3,
+              0.5,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-flight-2",
+            "objectId": "arch-assembly-royal-stair",
+            "position": [
+              6,
+              10.5,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -18.75,
+              20,
+              -15
+            ],
+            "scale": [
+              22.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              12.75,
+              20,
+              -15
+            ],
+            "scale": [
+              34.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -6,
+              20,
+              -24.225
+            ],
+            "scale": [
+              3,
+              0.5,
+              31.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -6,
+              20,
+              6.5
+            ],
+            "scale": [
+              3,
+              0.5,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-flight-3",
+            "objectId": "arch-assembly-royal-stair",
+            "position": [
+              -6,
+              15.5,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -12.75,
+              25,
+              -15
+            ],
+            "scale": [
+              34.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              18.75,
+              25,
+              -15
+            ],
+            "scale": [
+              22.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              25,
+              -24.225
+            ],
+            "scale": [
+              3,
+              0.5,
+              31.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              25,
+              6.5
+            ],
+            "scale": [
+              3,
+              0.5,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-flight-4",
+            "objectId": "arch-assembly-royal-stair",
+            "position": [
+              6,
+              20.5,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -18.75,
+              30,
+              -15
+            ],
+            "scale": [
+              22.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              12.75,
+              30,
+              -15
+            ],
+            "scale": [
+              34.5,
+              0.5,
+              50
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -6,
+              30,
+              -24.225
+            ],
+            "scale": [
+              3,
+              0.5,
+              31.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              -6,
+              30,
+              6.5
+            ],
+            "scale": [
+              3,
+              0.5,
+              7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-flight-5",
+            "objectId": "arch-assembly-royal-stair",
+            "position": [
+              -6,
+              25.5,
+              -8
+            ],
+            "scale": [
+              1,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -66461,6 +69835,78 @@
               70
             ],
             "floor": 1
+          },
+          {
+            "id": "ref-stair-0",
+            "type": "stairs",
+            "name": "階段 1F→2F",
+            "position": [
+              6,
+              0.5,
+              -8
+            ],
+            "floor": 1,
+            "destinationId": "floor-2"
+          },
+          {
+            "id": "ref-stair-1",
+            "type": "stairs",
+            "name": "階段 2F→3F",
+            "position": [
+              -6,
+              5.5,
+              -8
+            ],
+            "floor": 2,
+            "destinationId": "floor-3"
+          },
+          {
+            "id": "ref-stair-2",
+            "type": "stairs",
+            "name": "階段 3F→4F",
+            "position": [
+              6,
+              10.5,
+              -8
+            ],
+            "floor": 3,
+            "destinationId": "floor-4"
+          },
+          {
+            "id": "ref-stair-3",
+            "type": "stairs",
+            "name": "階段 4F→5F",
+            "position": [
+              -6,
+              15.5,
+              -8
+            ],
+            "floor": 4,
+            "destinationId": "floor-5"
+          },
+          {
+            "id": "ref-stair-4",
+            "type": "stairs",
+            "name": "階段 5F→6F",
+            "position": [
+              6,
+              20.5,
+              -8
+            ],
+            "floor": 5,
+            "destinationId": "floor-6"
+          },
+          {
+            "id": "ref-stair-5",
+            "type": "stairs",
+            "name": "階段 6F→7F",
+            "position": [
+              -6,
+              25.5,
+              -8
+            ],
+            "floor": 6,
+            "destinationId": "floor-7"
           }
         ],
         "mechanisms": [
@@ -67091,16 +70537,18 @@
         "estimatedMassSource": "category-estimate"
       },
       "provenance": {
-        "method": "unknown",
+        "method": "reference-annotated-parametric",
         "verificationStatus": "unverified",
-        "referenceImages": [],
-        "measurementRef": null,
+        "referenceImages": [
+          "data/map-studio/architecture-references/royal-castle.jpg"
+        ],
+        "measurementRef": "data/map-studio/architecture-references.json",
         "textureRefs": [],
         "modelRefs": [],
-        "qualityReportRef": null,
+        "qualityReportRef": "qa-reports/dev-architecture/report.json",
         "optimizationReportRef": null,
         "verifiedAt": null,
-        "generatorVersion": null
+        "generatorVersion": "architecture-reconstruction-v1"
       }
     },
     {
@@ -75178,6 +78626,1590 @@
         "verifiedAt": null,
         "generatorVersion": null
       }
+    },
+    {
+      "id": "arch-part-reference-spire",
+      "name": "尖塔スレート屋根",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "reference-royal-slate",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": null,
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "cone",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 1300,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
+      }
+    },
+    {
+      "id": "arch-part-capital-iron",
+      "name": "外周鉄柵部品",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 3900,
+        "estimatedMassSource": "category-estimate",
+        "destructible": true,
+        "durability": 180
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
+      }
+    },
+    {
+      "id": "arch-part-capital-stone",
+      "name": "破壊可能な石壁部品",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "stone-rough",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 1300,
+        "estimatedMassSource": "category-estimate",
+        "destructible": true,
+        "durability": 320
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
+      }
+    },
+    {
+      "id": "arch-assembly-capital-iron-fence",
+      "name": "王都外周鉄柵",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 10,
+        "height": 3.3,
+        "depth": 0.7
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "bar-0",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -4.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-1",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -4,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-2",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -3.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-3",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -3,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-4",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -2.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-5",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -2,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-6",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -1.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-7",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -1,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-8",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              -0.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-9",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              0,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-10",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              0.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-11",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              1,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-12",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              1.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-13",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              2,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-14",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              2.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-15",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              3,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-16",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              3.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-17",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              4,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-18",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              4.5,
+              0.25,
+              0
+            ],
+            "scale": [
+              0.1,
+              2.8,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-0",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -4.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              3.3,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-1",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              4.85,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              3.3,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rail-0",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              0,
+              0.45,
+              0
+            ],
+            "scale": [
+              9.6,
+              0.13,
+              0.13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rail-1",
+            "objectId": "arch-part-capital-iron",
+            "position": [
+              0,
+              2.65,
+              0
+            ],
+            "scale": [
+              9.6,
+              0.13,
+              0.13
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.0774,
+        "estimatedMassKg": 201.24,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-capital-wall",
+      "name": "王都石壁（分割可能）",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 10,
+        "height": 8,
+        "depth": 2
+      },
+      "material": "stone-rough",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "panel-0",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -4,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              7,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "panel-1",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -2,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              7,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "panel-2",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              7,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "panel-3",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              7,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "panel-4",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              4,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              7,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "merlon-0",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -3.75,
+              7,
+              0
+            ],
+            "scale": [
+              1.3,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "merlon-1",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -1.25,
+              7,
+              0
+            ],
+            "scale": [
+              1.3,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "merlon-2",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              1.25,
+              7,
+              0
+            ],
+            "scale": [
+              1.3,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "merlon-3",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              3.75,
+              7,
+              0
+            ],
+            "scale": [
+              1.3,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.0774,
+        "estimatedMassKg": 201.24,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-guardrail-wood",
+      "name": "木製ガードレール ASSY",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 1.2,
+        "depth": 0.55
+      },
+      "material": "wood-aged",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "foot-0",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -2,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.15,
+              0.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-0",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              -2,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.16,
+              1.05,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "foot-1",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.15,
+              0.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-1",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              0,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.16,
+              1.05,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "foot-2",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.15,
+              0.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-2",
+            "objectId": "arch-part-fence-post",
+            "position": [
+              2,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.16,
+              1.05,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-low",
+            "objectId": "arch-part-fence-rail",
+            "position": [
+              0,
+              0.44,
+              0
+            ],
+            "scale": [
+              5,
+              0.13,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-high",
+            "objectId": "arch-part-fence-rail",
+            "position": [
+              0,
+              0.9,
+              0
+            ],
+            "scale": [
+              5,
+              0.13,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.0774,
+        "estimatedMassKg": 201.24,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-guardrail-stone",
+      "name": "石製ガードレール ASSY",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 5,
+        "height": 1.2,
+        "depth": 0.55
+      },
+      "material": "stone-rough",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": true,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "foot-0",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -2,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.15,
+              0.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-0",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              -2,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.16,
+              1.05,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "foot-1",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.15,
+              0.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-1",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              0,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.16,
+              1.05,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "foot-2",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "scale": [
+              0.45,
+              0.15,
+              0.55
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "post-2",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              2,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.16,
+              1.05,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-low",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              0,
+              0.44,
+              0
+            ],
+            "scale": [
+              5,
+              0.13,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "beam-high",
+            "objectId": "arch-part-capital-stone",
+            "position": [
+              0,
+              0.9,
+              0
+            ],
+            "scale": [
+              5,
+              0.13,
+              0.18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.0774,
+        "estimatedMassKg": 201.24,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-part-reference-tower",
+      "name": "原画風石造円塔",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "stone-limestone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "cylinder",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 1300,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
+      }
+    },
+    {
+      "id": "arch-part-reference-gable",
+      "name": "原画風スレート切妻屋根",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "reference-royal-slate",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "gable",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "ceramic",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 1100,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
+      }
+    },
+    {
+      "id": "arch-part-reference-banner",
+      "name": "赤い王城旗",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "reference-royal-banner",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": null,
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "fabric",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 125,
+        "estimatedMassSource": "category-estimate"
+      },
+      "provenance": {
+        "method": "unknown",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null,
+        "textureRefs": [],
+        "modelRefs": [],
+        "qualityReportRef": null,
+        "optimizationReportRef": null,
+        "verifiedAt": null,
+        "generatorVersion": null
+      }
     }
   ],
   "architectureMaterials": {
@@ -75542,6 +80574,23 @@
       "surface": "wood",
       "roughness": 0.8,
       "metalness": 0
+    },
+    "reference-royal-slate": {
+      "densityKgM3": 2750,
+      "name": "スレート",
+      "color": "#5c5765",
+      "surface": "roof",
+      "roughness": 0.88,
+      "metalness": 0
+    },
+    "reference-royal-banner": {
+      "densityKgM3": 350,
+      "name": "紋章織物",
+      "color": "#8c2527",
+      "surface": "fabric",
+      "roughness": 0.8,
+      "metalness": 0,
+      "pattern": "carpet"
     }
   },
   "physicsMaster": {

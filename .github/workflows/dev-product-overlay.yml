@@ -1,4 +1,4 @@
-name: DEV product isolated Pages overlay candidate
+name: DEV architecture integrated product overlay
 on:
   workflow_dispatch:
   push:
@@ -22,7 +22,45 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Restore current published snapshot and verified DEV candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/
+            qa/
+            tools/reconstruct-architecture.mjs
+            tools/export-architecture-review.mjs
+            data/map-studio/objects.json
+            data/map-studio/architecture-references.json
+            data/map-studio/architecture-references/
+            qa-reports/dev-architecture/
+            map-studio.html
+            map-development-menu.html
+            building-studio.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: DEV geometry and integration regression
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/dev
+          node --test qa/dev-architecture-integration.test.mjs
+          node qa/building-compiler-audit.mjs
+          cp qa-reports/dev-architecture/report.json /tmp/expected-report.json
+          node tools/export-architecture-review.mjs
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const read=p=>JSON.parse(fs.readFileSync(p)).models.map(m=>({id:m.id,parts:m.stats.parts,batches:m.stats.drawCallsAfter,lights:m.lights,features:m.features}));assert.deepEqual(read("/tmp/expected-report.json"),read("qa-reports/dev-architecture/report.json"));'
+          cp /tmp/expected-report.json qa-reports/dev-architecture/report.json
+          for f in qa-reports/dev-architecture/*.jpg; do test -s "$f"; done
+          python3 - <<'PYJS'
+          import re
+          for name in ('map-studio.html','building-studio.html'):
+              code=re.search(r'<script type="module">(.*?)</script>',open(name).read(),re.S).group(1)
+              open('/tmp/'+name+'.mjs','w').write(code)
+          PYJS
+          node --check /tmp/map-studio.html.mjs
+          node --check /tmp/building-studio.html.mjs
+      - name: Restore current published snapshot; overlay DEV only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -38,18 +76,88 @@ jobs:
           test -n "$id"
           artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
           test -n "$artifact"
-          mkdir -p pages-dist /tmp/pages-base /tmp/dev-product
+          mkdir -p pages-dist /tmp/pages-base
           gh run download -R "$GITHUB_REPOSITORY" "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          gh run download -R "$GITHUB_REPOSITORY" 50415237366 -n dev-product-site-candidate -D /tmp/dev-product
-          test -s /tmp/dev-product/map-studio.html
-          test -s /tmp/dev-product/generated/audio-unified/audio-preview.json
-          test "$(cat /tmp/dev-product/dev-revision.txt)" = 'e1bc09e02c299d56dff0a32e7abcace92bd749de'
-          rm -rf pages-dist/dev-product
-          find pages-dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
-          mkdir pages-dist/dev-product
-          cp -a /tmp/dev-product/. pages-dist/dev-product/
+          test -s pages-dist/dev-product/map-studio.html
+          find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
+          for f in map-studio.html \
+              map-development-menu.html \
+              building-studio.html \
+              data/map-studio/objects.json \
+              data/map-studio/architecture-references.json \
+              data/map-studio/architecture-references/royal-castle.jpg \
+              data/map-studio/architecture-references/capital-plan.jpg \
+              src/architecture-lighting.mjs \
+              src/architecture-navigation.mjs \
+              src/architecture-reconstruction.mjs \
+              src/architecture-texture-loader.mjs \
+              src/arena-techniques.mjs \
+              src/battle-command-doctrine.js \
+              src/battle-defensive-doctrine.js \
+              src/battle-victory-rewards.js \
+              src/building-compiler.mjs \
+              src/campaign-stage-plan.js \
+              src/capital-stage-layout.mjs \
+              src/combat-action-runtime.js \
+              src/combat-action-spec.js \
+              src/continent-campaign.js \
+              src/destructible-world.js \
+              src/elevation-combat.js \
+              src/field-items.mjs \
+              src/game-core-flow.js \
+              src/map-studio-buildings.mjs \
+              src/map-studio-eryndor.mjs \
+              src/map-studio-material-pixels.mjs \
+              src/map-studio-object-geometry.mjs \
+              src/map-studio-object-models.mjs \
+              src/map-studio-profiles.mjs \
+              src/map-studio-renderer.mjs \
+              src/monster-catalog.js \
+              src/near-chunk-policy.mjs \
+              src/object-registration-optimization.mjs \
+              src/optimization-building-prepared-format.mjs \
+              src/optimization-building-prepared-loader.mjs \
+              src/optimization-building-prepared-mesh.mjs \
+              src/optimization-building-prepared-stream.mjs \
+              src/optimization-building-prepared-visibility.mjs \
+              src/optimization-cache.mjs \
+              src/optimization-chunk-index.mjs \
+              src/optimization-frame-budget.mjs \
+              src/optimization-legacy-settings.mjs \
+              src/optimization-lod.mjs \
+              src/optimization-planner.mjs \
+              src/optimization-profile.mjs \
+              src/optimization-request-queue.mjs \
+              src/room-item-registry.js \
+              src/stage-library.js \
+              src/stage-manager.js \
+              src/story-campaign.js \
+              src/story-chapters.js \
+              src/tower-navigation.mjs \
+              src/world-area-enemy-preview.mjs \
+              src/world-area-enemy-renderer.mjs \
+              src/world-area-eryndor-adapter.mjs \
+              src/world-area-registry.mjs \
+              src/world-area-session.mjs \
+              src/world-capital-runtime.mjs \
+              src/world-field-combat.mjs \
+              src/world-field-destruction.mjs \
+              src/world-mobile-actor.mjs \
+              src/world-movement-policy.mjs \
+              src/world-object-registration.mjs \
+              src/world-quality-actor.mjs; do
+            test -s "$f"
+            install -D -m 644 "$f" "pages-dist/dev-product/$f"
+          done
+          cp map-development-menu.html pages-dist/dev-product/index.html
+          mkdir -p pages-dist/dev-product/qa-reports/dev-architecture
+          cp qa-reports/dev-architecture/*.jpg qa-reports/dev-architecture/report.json pages-dist/dev-product/qa-reports/dev-architecture/
+          printf '%s\n' "$GITHUB_SHA" > pages-dist/dev-product/dev-revision.txt
+          find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/after.sha
+          cmp /tmp/base.sha /tmp/after.sha
           sha256sum --quiet -c /tmp/base.sha
+          test -s pages-dist/dev-product/generated/audio-unified/audio-preview.json
           test -s pages-dist/dev-product/src/product-audio-context.mjs
           test -s pages-dist/dev-product/data/bgm-context-master.json
       - name: Verify Pages archive size
@@ -78,7 +186,13 @@ jobs:
         run: |
           set -euo pipefail
           for i in $(seq 1 12); do
-            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-live && cmp -s /tmp/dev-live pages-dist/dev-product/dev-revision.txt; then exit 0; fi
+            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-live && cmp -s /tmp/dev-live pages-dist/dev-product/dev-revision.txt; then
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/map-studio.html?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-map
+              cmp /tmp/dev-map pages-dist/dev-product/map-studio.html
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/qa-reports/dev-architecture/castle-front.jpg?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-jpg
+              cmp /tmp/dev-jpg pages-dist/dev-product/qa-reports/dev-architecture/castle-front.jpg
+              exit 0
+            fi
             sleep 10
           done
           exit 1

@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "source": {
+    "file": "architecture-references/royal-castle.jpg",
+    "originalSha256": "5ec52ad93d2d8db21c20e036f6756978b7adfeb2b3e7b4659ce7881e06239713",
+    "originalSize": [
+      1672,
+      941
+    ]
+  },
+  "capital": {
+    "file": "architecture-references/capital-plan.jpg",
+    "originalSha256": "fe8cfb4146a334df81472358c141613e077009c1c6fd2ad4f7972118c6036ff7",
+    "originalSize": [
+      1672,
+      941
+    ]
+  },
+  "method": "manual image-region annotation, pixel color sampling and parametric prior; not photogrammetry",
+  "visibleMeasurements": {
+    "central-spire": {
+      "pixelBox": [
+        803,
+        13,
+        903,
+        167
+      ],
+      "normalizedBox": [
+        0.480263,
+        0.013815,
+        0.540072,
+        0.177471
+      ],
+      "medianRgb": [
+        83,
+        126,
+        167
+      ]
+    },
+    "left-inner-spire": {
+      "pixelBox": [
+        436,
+        97,
+        560,
+        296
+      ],
+      "normalizedBox": [
+        0.260766,
+        0.103082,
+        0.334928,
+        0.314559
+      ],
+      "medianRgb": [
+        89,
+        140,
+        201
+      ]
+    },
+    "right-inner-spire": {
+      "pixelBox": [
+        1152,
+        97,
+        1279,
+        296
+      ],
+      "normalizedBox": [
+        0.688995,
+        0.103082,
+        0.764952,
+        0.314559
+      ],
+      "medianRgb": [
+        95,
+        149,
+        206
+      ]
+    },
+    "left-outer-spire": {
+      "pixelBox": [
+        164,
+        150,
+        304,
+        343
+      ],
+      "normalizedBox": [
+        0.098086,
+        0.159405,
+        0.181818,
+        0.364506
+      ],
+      "medianRgb": [
+        117,
+        154,
+        195
+      ]
+    },
+    "right-outer-spire": {
+      "pixelBox": [
+        1399,
+        150,
+        1542,
+        343
+      ],
+      "normalizedBox": [
+        0.836722,
+        0.159405,
+        0.922249,
+        0.364506
+      ],
+      "medianRgb": [
+        140,
+        181,
+        226
+      ]
+    },
+    "mid-left-spire": {
+      "pixelBox": [
+        677,
+        30,
+        781,
+        209
+      ],
+      "normalizedBox": [
+        0.404904,
+        0.031881,
+        0.467105,
+        0.222104
+      ],
+      "medianRgb": [
+        91,
+        136,
+        195
+      ]
+    },
+    "mid-right-spire": {
+      "pixelBox": [
+        911,
+        30,
+        1015,
+        209
+      ],
+      "normalizedBox": [
+        0.544856,
+        0.031881,
+        0.607057,
+        0.222104
+      ],
+      "medianRgb": [
+        82,
+        135,
+        203
+      ]
+    },
+    "central-arch": {
+      "pixelBox": [
+        834,
+        448,
+        963,
+        607
+      ],
+      "normalizedBox": [
+        0.498804,
+        0.476089,
+        0.575957,
+        0.645058
+      ],
+      "medianRgb": [
+        120,
+        96,
+        78
+      ]
+    },
+    "central-window": {
+      "pixelBox": [
+        806,
+        242,
+        943,
+        376
+      ],
+      "normalizedBox": [
+        0.482057,
+        0.257173,
+        0.563995,
+        0.399575
+      ],
+      "medianRgb": [
+        131,
+        102,
+        81
+      ]
+    },
+    "left-banner": {
+      "pixelBox": [
+        507,
+        282,
+        553,
+        456
+      ],
+      "normalizedBox": [
+        0.30323,
+        0.299681,
+        0.330742,
+        0.484591
+      ],
+      "medianRgb": [
+        182,
+        126,
+        98
+      ]
+    },
+    "right-banner": {
+      "pixelBox": [
+        1217,
+        287,
+        1266,
+        455
+      ],
+      "normalizedBox": [
+        0.727871,
+        0.304995,
+        0.757177,
+        0.483528
+      ],
+      "medianRgb": [
+        168,
+        114,
+        91
+      ]
+    },
+    "stair": {
+      "pixelBox": [
+        761,
+        602,
+        1170,
+        919
+      ],
+      "normalizedBox": [
+        0.455144,
+        0.639745,
+        0.699761,
+        0.976621
+      ],
+      "medianRgb": [
+        147,
+        123,
+        107
+      ]
+    },
+    "stone": {
+      "pixelBox": [
+        629,
+        458,
+        654,
+        533
+      ],
+      "normalizedBox": [
+        0.376196,
+        0.486716,
+        0.391148,
+        0.566419
+      ],
+      "medianRgb": [
+        81,
+        82,
+        75
+      ]
+    },
+    "slate": {
+      "pixelBox": [
+        483,
+        186,
+        523,
+        239
+      ],
+      "normalizedBox": [
+        0.288876,
+        0.197662,
+        0.312799,
+        0.253985
+      ],
+      "medianRgb": [
+        92,
+        87,
+        101
+      ]
+    },
+    "gold": {
+      "pixelBox": [
+        859,
+        466,
+        890,
+        483
+      ],
+      "normalizedBox": [
+        0.513756,
+        0.495218,
+        0.532297,
+        0.513284
+      ],
+      "medianRgb": [
+        156,
+        123,
+        79
+      ]
+    },
+    "velvet": {
+      "pixelBox": [
+        517,
+        326,
+        537,
+        374
+      ],
+      "normalizedBox": [
+        0.309211,
+        0.34644,
+        0.321172,
+        0.39745
+      ],
+      "medianRgb": [
+        175,
+        72,
+        49
+      ]
+    }
+  },
+  "unobservable": [
+    "metric depth",
+    "rear geometry",
+    "internal rooms",
+    "absolute world scale"
+  ],
+  "designPrior": {
+    "width": 150,
+    "depth": 150,
+    "height": 48,
+    "facadeWidth": 62,
+    "floorHeight": 5,
+    "frontZ": 10,
+    "baselineHeight": 30.5
+  },
+  "candidateOnly": true
+}
