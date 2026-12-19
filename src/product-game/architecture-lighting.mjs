@@ -2,10 +2,10 @@
 export function worldBuildingLights(baked){
  const out=[];
  for(const p of baked?.placements||[]){
-  const c=Math.cos(p.yaw),s=Math.sin(p.yaw),k=p.scale;
+  const c=Math.cos(p.yaw??0),s=Math.sin(p.yaw??0),k=p.scale??1;
   for(const l of baked.definitions[p.objectId]?.lights||[]){
    const [x,y,z]=l.position;
-   out.push({...l,id:p.id+'/'+l.id,position:[p.position[0]+k*(c*x+s*z),p.position[1]+k*y,p.position[2]+k*(-s*x+c*z)],range:l.range*k});
+   out.push({...l,id:p.id+'/'+l.id,position:[p.position[0]+k*(c*x+s*z),p.position[1]+k*y,p.position[2]+k*(-s*x+c*z)],range:l.range*k,intensity:l.intensity*k*k});
   }
  }
  return out;
