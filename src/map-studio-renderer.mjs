@@ -321,7 +321,7 @@ async function loadHeroine(progress){
  let qualityAudit=null;if(fastWorld){qualityAudit=await prepareQualityActor(THREE,gltf.scene,progress);const {clone}=await import('three/addons/utils/SkeletonUtils.js');await enemyView.setQualityRig(gltf.scene,gltf.animations,clone,progress);}
  clear(actor);hero=gltf.scene;actor.add(hero);
  heroMixer=new THREE.AnimationMixer(hero);heroClips=gltf.animations;actorKey='';
- window.mapStudioHeroAudit={id,source:'world-action-export.html',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit,quality:qualityAudit};
+ window.mapStudioHeroAudit={id,source:'world-action-export.html',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit,quality:qualityAudit,weaponMotion:{draw:names.includes('draw_sword'),sheathe:names.includes('sheathe_sword'),idle:names.includes('combat_idle'),walk:names.includes('combat_walk')},weaponNodes:[]};hero.traverse(o=>{if(/sword|weapon|sheath|scabbard/i.test(o.name))window.mapStudioHeroAudit.weaponNodes.push({name:o.name,parent:o.parent?.name,type:o.type});});
 }
 function animateHero(speed,crouch,dt,combat=false,combatAction=null){
  if(!heroMixer)return;
