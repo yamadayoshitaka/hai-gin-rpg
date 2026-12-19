@@ -6,6 +6,7 @@ on:
     paths:
       - 'qa/export-canonical-heroine.mjs'
       - 'world-action-export.html'
+      - 'src/body-demographic-rig-v3.js'
       - '.github/workflows/canonical-heroine-export.yml'
 permissions:
   contents: write
