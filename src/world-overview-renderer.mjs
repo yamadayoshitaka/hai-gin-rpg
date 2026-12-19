@@ -33,17 +33,15 @@ export function createWorldOverviewRenderer(THREE,renderer,terrain,{stride=1,til
   locations.forEach((l,i)=>{const [x,z]=l.position;matrix.makeTranslation(x,Math.max(0,elevation(x,z))+height/2,z);mesh.setMatrixAt(i,matrix);siteMarkers.push(Object.freeze({areaId:'eryndor:'+l.id,position:Object.freeze([x,z]),type,name:l.name??l.id}));});
   mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);overlays.push([geo,mat]);
  }
- const actor=new THREE.Group();
- const actorMaterial=new THREE.MeshStandardMaterial({color:0x344c85,roughness:.8}),skin=new THREE.MeshStandardMaterial({color:0xf0c6a1}),hair=new THREE.MeshStandardMaterial({color:0xdce3ed});
- function part(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);actor.add(m);overlays.push([geo,mat]);}
- part(new THREE.CapsuleGeometry(2.3,4,4,8),actorMaterial,0,7,0);part(new THREE.SphereGeometry(2,10,8),skin,0,12,0);part(new THREE.SphereGeometry(2.1,10,8,0,Math.PI*2,0,Math.PI/2),hair,0,12.5,0);for(const side of [-1,1]){part(new THREE.CapsuleGeometry(.8,3,4,6),actorMaterial,side*3,7,0);part(new THREE.CapsuleGeometry(1,3,4,6),actorMaterial,side*1.2,2.5,0);}
- actor.visible=false;scene.add(actor);
- function setActorPosition(position,{follow=false}={}){const [x,z]=position;if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid actor position');actor.position.set(x,Math.max(0,elevation(x,z)),z);actor.visible=true;if(follow)focus(x,z);}
+ const actor=new THREE.Group();scene.add(actor);
+ let avatar=null,previous=null,lastTime=0;
+ function attachActor(value){avatar=value;actor.add(value.root);value.root.scale.setScalar(6);}
+ function setActorPosition(position,{follow=false}={}){const [x,z]=position;if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid actor position');const now=performance.now(),dt=Math.min(.1,Math.max(0,(now-lastTime)/1000));const dx=previous?x-previous[0]:0,dz=previous?z-previous[1]:0,moving=Math.hypot(dx,dz)>.0001;actor.position.set(x,Math.max(0,elevation(x,z)),z);if(avatar){const yaw=moving?Math.atan2(-dx,-dz):actor.userData.yaw??0;actor.userData.yaw=yaw;avatar.update(new THREE.Vector3(0,0,0),yaw,moving,false,2.1,dt,'walk');}previous=[x,z];lastTime=now;if(follow)focus(x,z);}
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,1,20000);
  const b=terrain.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2,span=Math.max(b.maxX-b.minX,b.maxZ-b.minZ);
  let disposed=false;
  function resize(width,height){if(!(width>0&&height>0))throw Error('Invalid viewport');const aspect=width/height,half=viewWidth/(2*Math.min(1,aspect));camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();}
  function focus(x=cx,z=cz){if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid focus');camera.position.set(x,span*2*Math.sin(tilt),z+span*2*Math.cos(tilt));const y=Math.max(0,elevation(x,z));camera.position.y+=y;camera.lookAt(x,y,z);}
  focus();resize(1,1);
- return {scene,camera,resize,focus,setActorPosition,sites:Object.freeze(siteMarkers),render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
+ return {scene,camera,resize,focus,setActorPosition,attachActor,sites:Object.freeze(siteMarkers),render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
 }
