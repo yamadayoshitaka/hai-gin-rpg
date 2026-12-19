@@ -31,13 +31,29 @@ export function bakeBuildings(map,master){
  }))};
  return baked;
 }
+// Shared placement transform; coordinates remain in metres, with scale applied once.
+export function buildingPlacementTransform(p){
+ const k=p.scale,c=Math.cos(p.yaw)*k,s=Math.sin(p.yaw)*k,[px,py,pz]=p.position;
+ return (x,y,z,w=1)=>[c*x+s*z+px*w,k*y+py*w,-s*x+c*z+pz*w];
+}
+// Actual compiled geometry envelope, including nested ASSY offsets and rotation.
+// Keep authored placement and nominal dimensions unchanged.
+export function buildingPlacementBounds(definition,placement){
+ const transform=buildingPlacementTransform(placement);
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(const leaf of definition.leaves)for(const corner of leaf.corners){
+  const p=transform(...corner);
+  for(let i=0;i<3;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i]);}
+ }
+ if(![...min,...max].every(Number.isFinite))throw Error('Invalid compiled building bounds');
+ return {min,max,dimensions:max.map((v,i)=>v-min[i])};
+}
 // CPU-only world transforms, shared by offline preparation and runtime.
 export function prepareBuildingInstanceGroups(baked,placements=baked.placements,detail='near'){
  const buckets=new Map(),leafKeys=new WeakMap(),lodLeaves=new Map();
  for(const p of placements){
   const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
-  const c=Math.cos(p.yaw)*p.scale,s=Math.sin(p.yaw)*p.scale,k=p.scale;
-  const [px,py,pz]=p.position;
+  const transform=buildingPlacementTransform(p);
   let filtered=lodLeaves.get(def);
   if(filtered===undefined){
    filtered=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65;});
@@ -48,7 +64,7 @@ export function prepareBuildingInstanceGroups(baked,placements=baked.placements,
    if(key===undefined){key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});leafKeys.set(leaf,key);}
    if(!buckets.has(key))buckets.set(key,[]);
    const m=leaf.matrix,a=new Array(16);
-   for(let j=0;j<16;j+=4){const x=m[j],y=m[j+1],z=m[j+2],w=m[j+3];a[j]=c*x+s*z+px*w;a[j+1]=k*y+py*w;a[j+2]=-s*x+c*z+pz*w;a[j+3]=w;}
+   for(let j=0;j<16;j+=4){const x=m[j],y=m[j+1],z=m[j+2],w=m[j+3];[a[j],a[j+1],a[j+2]]=transform(x,y,z,w);a[j+3]=w;}
    buckets.get(key).push({...leaf,path:p.id+'/'+leaf.path,matrix:a});
   }
  }
@@ -66,7 +82,7 @@ export function disposeMapBuildings(group){const targets=new Set(),images=new Se
 
  // Conservative world-space part bounds; horizontal deck surfaces only.
 export function buildingCollision(baked){
- const result=[];for(const p of baked?.placements||[]){const c=Math.cos(p.yaw),s=Math.sin(p.yaw),k=p.scale;for(const leaf of baked.definitions[p.objectId].leaves){if(!leaf.collision)continue;const points=leaf.corners.map(([x,y,z])=>[p.position[0]+k*(c*x+s*z),p.position[1]+k*y,p.position[2]+k*(-s*x+c*z)]);const min=[0,1,2].map(i=>Math.min(...points.map(v=>v[i]))),max=[0,1,2].map(i=>Math.max(...points.map(v=>v[i])));const m=leaf.matrix,walkable=leaf.collision.walkable===true&&leaf.shape==='box';const ux=k*(c*m[0]+s*m[2]),uy=k*m[1],uz=k*(-s*m[0]+c*m[2]),vx=k*(c*m[8]+s*m[10]),vy=k*m[9],vz=k*(-s*m[8]+c*m[10]);const det=ux*vz-uz*vx;const top=walkable&&Math.abs(det)>1e-8?{x:p.position[0]+k*(c*(m[12]+m[4])+s*(m[14]+m[6])),y:p.position[1]+k*(m[13]+m[5]),z:p.position[2]+k*(-s*(m[12]+m[4])+c*(m[14]+m[6])),ux,uy,uz,vx,vy,vz,det}:null;const footprint=leaf.shape==='box'&&Math.abs(m[1])+Math.abs(m[9])+Math.abs(m[4])+Math.abs(m[6])<1e-8&&Math.abs(det)>1e-8&&Math.abs(ux*vx+uz*vz)<1e-6*Math.hypot(ux,uz)*Math.hypot(vx,vz)?{x:p.position[0]+k*(c*m[12]+s*m[14]),z:p.position[2]+k*(-s*m[12]+c*m[14]),ux,uz,vx,vz}:null;result.push({min,max,walkable:!!top,top,footprint,path:p.id+'/'+leaf.path})}}return result;
+ const result=[];for(const p of baked?.placements||[]){const transform=buildingPlacementTransform(p);for(const leaf of baked.definitions[p.objectId].leaves){if(!leaf.collision)continue;const points=leaf.corners.map(([x,y,z])=>transform(x,y,z));const min=[0,1,2].map(i=>Math.min(...points.map(v=>v[i]))),max=[0,1,2].map(i=>Math.max(...points.map(v=>v[i])));const m=leaf.matrix,walkable=leaf.collision.walkable===true&&leaf.shape==='box';const [ux,uy,uz]=transform(m[0],m[1],m[2],0),[vx,vy,vz]=transform(m[8],m[9],m[10],0);const [tx,ty,tz]=transform(m[12]+m[4],m[13]+m[5],m[14]+m[6]),[fx,,fz]=transform(m[12],m[13],m[14]);const det=ux*vz-uz*vx;const top=walkable&&Math.abs(det)>1e-8?{x:tx,y:ty,z:tz,ux,uy,uz,vx,vy,vz,det}:null;const footprint=leaf.shape==='box'&&Math.abs(m[1])+Math.abs(m[9])+Math.abs(m[4])+Math.abs(m[6])<1e-8&&Math.abs(det)>1e-8&&Math.abs(ux*vx+uz*vz)<1e-6*Math.hypot(ux,uz)*Math.hypot(vx,vz)?{x:fx,z:fz,ux,uz,vx,vz}:null;result.push({min,max,walkable:!!top,top,footprint,path:p.id+'/'+leaf.path})}}return result;
 }
 function surfaceHeight(p,x,z){if(!p.top)return p.max[1];const t=p.top,dx=x-t.x,dz=z-t.z,u=(dx*t.vz-dz*t.vx)/t.det,v=(t.ux*dz-t.uz*dx)/t.det;return Math.abs(u)<=.500001&&Math.abs(v)<=.500001?t.y+u*t.uy+v*t.vy:-Infinity;}
 export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(const p of parts||[])if(p.walkable&&x>=p.min[0]&&x<=p.max[0]&&z>=p.min[2]&&z<=p.max[2]){const top=surfaceHeight(p,x,z);if(top<=feet+step+1e-5)y=Math.max(y,top);}return y}
