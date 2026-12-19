@@ -12,29 +12,34 @@ export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true}={}){
 }
 function enemyWalkable(p,x,z,y,canPlace){const t=p.tileSize,r=.35;return [[0,0],[-r,-r],[r,r],[-r,r],[r,-r]].every(([a,b])=>{const i=Math.floor((x+a)/t),j=Math.floor((z+b)/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]})&&canPlace(x,y,z,r);}
 // Per-enemy perception; callers may supply geometry-aware visibility.
+export const ENEMY_LEASH_M=14;
+function returnHome(e){e.alertState='returning';e.alertness=0;e.lastKnownPlayerPosition=null;e.route=[];e.routeCooldown=0;}
 export function updateEnemyAlert(e,px,pz,dt,{canSee=()=>true}={}){
- const [x,,z]=e.position,dx=px-x,dz=pz-z,d=Math.hypot(dx,dz),step=Math.max(0,Math.min(.2,Number.isFinite(dt)?dt:0));
+ const [x,,z]=e.position,[hx,,hz]=e.home??e.position,dx=px-x,dz=pz-z,d=Math.hypot(dx,dz),step=Math.max(0,Math.min(.2,Number.isFinite(dt)?dt:0));
+ if(e.alive===false){e.alertState='dead';return e.alertState;}
+ if(e.alertState==='returning'){if(Math.hypot(x-hx,z-hz)>.15)return e.alertState;e.alertState='unaware';e.route=[];return e.alertState;}
  const facing=d<.01?1:(Math.sin(e.yaw||0)*dx+Math.cos(e.yaw||0)*dz)/d;
- const visible=e.alive!==false&&d<=10&&(d<=1.5||facing>=.5)&&canSee(e,px,pz);
+ const visible=d<=10&&Math.hypot(px-hx,pz-hz)<=ENEMY_LEASH_M&&(d<=1.5||facing>=.5)&&canSee(e,px,pz);
+ if(!visible&&(e.alertState==='detected'||e.alertState==='suspicious')){returnHome(e);return e.alertState;}
  e.alertness=Math.max(0,Math.min(100,(e.alertness||0)+(visible?50:-20)*step));
- if(visible){e.lastKnownPlayerPosition=[px,pz];e.alertLostSeconds=0;}else{e.alertLostSeconds=(e.alertLostSeconds||0)+step;}
- e.alertState=e.alive===false?'dead':e.alertness>=100||(e.alertState==='detected'&&e.alertness>0)?'detected':e.alertness>0?'suspicious':'unaware';
- return e.alertState;
+ if(visible){e.lastKnownPlayerPosition=[px,pz];e.alertLostSeconds=0;}else e.alertLostSeconds=(e.alertLostSeconds||0)+step;
+ const next=e.alertness>=100?'detected':e.alertness>0?'suspicious':'unaware';if(next!==e.alertState){e.route=[];e.routeCooldown=0;}e.alertState=next;return next;
 }
 export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true,canSee=()=>true}){
- for(const e of enemies){updateEnemyAlert(e,px,pz,dt,{canSee});if(e.alive===false){e.speed=0;continue;}const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
- e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),withinLeash=Math.hypot(x-hx,z-hz)<14,known=e.lastKnownPlayerPosition,investigate=withinLeash&&!!known&&e.alertState!=='unaware',chase=investigate&&e.alertState==='detected'&&e.alertLostSeconds===0;
- let tx=investigate?known[0]:hx+Math.cos(e.phase)*radius,tz=investigate?known[1]:hz+Math.sin(e.phase)*radius;
+ for(const e of enemies){updateEnemyAlert(e,px,pz,dt,{canSee});if(e.alive===false){e.speed=0;continue;}
+ const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z),returning=e.alertState==='returning';e.speed=0;if(dist>75&&!returning)continue;
+ const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),known=e.lastKnownPlayerPosition,investigate=!!known&&['detected','suspicious'].includes(e.alertState),chase=investigate&&e.alertState==='detected';
+ if(!returning&&!investigate)e.phase+=dt*.7;
+ const desired=returning?[hx,hz]:investigate?known:[hx+Math.cos(e.phase)*radius,hz+Math.sin(e.phase)*radius];let [tx,tz]=desired;
  e.routeCooldown=Math.max(0,(e.routeCooldown||0)-dt);
  if(e.route?.length){if(Math.hypot(e.route[0][0]-x,e.route[0][1]-z)<.25)e.route.shift();if(e.route.length)[tx,tz]=e.route[0];}
- const dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
- const step=Math.min(d,chase?1.75*dt:.85*dt);for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
- if(!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&o.alive!==false&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
- e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/dt;break;}
- if(e.speed===0&&e.routeCooldown===0){
-   e.routeCooldown=2;const desired=investigate?known:[hx+Math.cos(e.phase)*radius,hz+Math.sin(e.phase)*radius];
-   e.route=planLocalRoute([x,z],desired,(a,b)=>{const h=heightAt(p,a/p.tileSize,b/p.tileSize);return Number.isFinite(h)&&Math.abs(h-y)<=1.5&&enemyWalkable(p,a,b,h,canPlace);});
- }
+ const dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.10))continue;
+ const step=Math.min(d,(chase?1.75:returning?1.4:.85)*dt);
+ const inside=(nx,nz)=>Math.hypot(nx-hx,nz-hz)<=ENEMY_LEASH_M+1e-6;
+ for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
+ if(!inside(nx,nz)||!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&o.alive!==false&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
+ e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/Math.max(.001,dt);break;}
+ if(e.speed===0&&e.routeCooldown===0){e.routeCooldown=2;e.route=planLocalRoute([x,z],desired,(a,b)=>{const h=heightAt(p,a/p.tileSize,b/p.tileSize);return inside(a,b)&&Number.isFinite(h)&&Math.abs(h-y)<=1.5&&enemyWalkable(p,a,b,h,canPlace);});}
  }
 }
 export function selectPreviewEnemies(placements,x,z,{previousDetail=null,quality=0,enabled=true}={}){
@@ -47,7 +52,7 @@ export function selectPreviewEnemies(placements,x,z,{previousDetail=null,quality
  return {visible:visible.map(a=>a.enemy),detail:quality>=3?null:candidate?.enemy??null};
 }
 export function worldCameraTarget({interior=false,nearBuilding=false,nearEnemy=false,moving=false}={}){
- if(interior)return {distance:3.2,height:.8};
+ if(interior)return nearEnemy?{distance:2.8,height:1}:{distance:3.2,height:.8};
  if(nearEnemy)return {distance:5.5,height:2.6};
  return {distance:13,height:8};
 }

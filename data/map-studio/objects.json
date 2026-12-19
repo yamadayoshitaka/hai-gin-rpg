@@ -6437,7 +6437,7 @@
       },
       "collision": {
         "type": "box",
-        "walkable": false
+        "walkable": true
       },
       "destructible": false,
       "flammable": false,
@@ -69322,6 +69322,44 @@
               1,
               1,
               2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-landing",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              0,
+              10.75
+            ],
+            "scale": [
+              7,
+              0.5,
+              1.54
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-entry-approach",
+            "objectId": "arch-part-stone-paving",
+            "position": [
+              0,
+              0,
+              21.19
+            ],
+            "scale": [
+              7,
+              0.1,
+              7.66
             ],
             "rotation": [
               0,

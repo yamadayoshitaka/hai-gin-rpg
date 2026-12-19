@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "characterId": "commander-female",
+  "credit": "VOICEVOX:九州そら",
+  "status": "DEV voice candidate, recorded clips, not new story",
+  "lines": [
+    {
+      "event": "start",
+      "text": "戦線を維持せよ！",
+      "reading": "せんせんをいじせよ！",
+      "file": "product-voices/f75fbb57d0d16ba5.wav",
+      "sourceRecordingKey": "軍師::start::戦線を維持せよ！::female::九州そら",
+      "sourceGitBlob": "9e3d0085b9e031a96196ecc2227fca82c458951d",
+      "bytes": 93228
+    },
+    {
+      "event": "attack",
+      "text": "この一撃で決める！",
+      "reading": "このいちげきできめる！",
+      "file": "product-voices/6dde3d253bc20af7.wav",
+      "sourceRecordingKey": "剣士::attack::この一撃で決める！::female::九州そら",
+      "sourceGitBlob": "211baad0b416ac5bbcb46911947cd99828e0a417",
+      "bytes": 82988
+    },
+    {
+      "event": "attack",
+      "text": "切り込むぞ！",
+      "reading": "きりこむぞ！",
+      "file": "product-voices/6346a8827db55be4.wav",
+      "sourceRecordingKey": "剣士::attack::切り込むぞ！::female::九州そら",
+      "sourceGitBlob": "1edc6e91894b006a34bef53fd9b3c5d913f35755",
+      "bytes": 49708
+    },
+    {
+      "event": "guard",
+      "text": "ここは通さない！",
+      "reading": "ここはとおさない！",
+      "file": "product-voices/198a23d6d4430f14.wav",
+      "sourceRecordingKey": "剣士::guard::ここは通さない！::female::九州そら",
+      "sourceGitBlob": "84d6047df0b6bda4c72e98f2e73ab726e94548bf",
+      "bytes": 71212
+    },
+    {
+      "event": "hit",
+      "text": "くっ、やるな！",
+      "reading": "くっ、やるな！",
+      "file": "product-voices/8648daf65b24344f.wav",
+      "sourceRecordingKey": "剣士::hit::くっ、やるな！::female::九州そら",
+      "sourceGitBlob": "079e530835c3d1a6c6a21c51960a402966bfcd89",
+      "bytes": 143404
+    },
+    {
+      "event": "critical",
+      "text": "まだ剣は折れていない！",
+      "reading": "まだけんはおれていない！",
+      "file": "product-voices/9ab4cace93d4d5f2.wav",
+      "sourceRecordingKey": "剣士::critical::まだ剣は折れていない！::female::九州そら",
+      "sourceGitBlob": "0163d59f8e9918583bad7231f5ad3027f515af34",
+      "bytes": 88108
+    },
+    {
+      "event": "dead",
+      "text": "無念だ……",
+      "reading": "むねんだ……",
+      "file": "product-voices/8280f70ed4dabdb3.wav",
+      "sourceRecordingKey": "剣士::dead::無念だ……::female::九州そら",
+      "sourceGitBlob": "931c6be07a510be1fe8356aa994a92bf09955c09",
+      "bytes": 41516
+    },
+    {
+      "event": "victory",
+      "text": "戦略の勝利だ！",
+      "reading": "せんりゃくのしょうりだ！",
+      "file": "product-voices/08bc4b958e7098a6.wav",
+      "sourceRecordingKey": "軍師::victory::戦略の勝利だ！::female::九州そら",
+      "sourceGitBlob": "48cf31a57d4f8304bdb1faa4c324392bba7dbaa7",
+      "bytes": 89132
+    }
+  ]
+}

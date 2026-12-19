@@ -14,3 +14,90 @@ test('lock holds target and automatically retargets on its defeat; special consu
 test('stealth eligibility requires unaware enemy and player behind',()=>{const f=createFieldCombat({width:30,height:30});f.bind([{...enemy('a',0,1),alertState:'unaware',yaw:0}]);f.tick(.1,0,0,0);assert.equal(f.active,false);assert.equal(f.stealthTarget().key,'a');assert.equal(f.stealthKill(),true);assert.equal(f.stealthTarget(),null);});
 test('all royal stair handrails have posts, beams and separate non-walkable collision',()=>{const c=compileBuilding(master,'arch-assembly-royal-stair');const rails=c.leaves.filter(x=>x.path.includes('handrail-'));assert.equal(rails.length,26);assert.ok(rails.every(x=>x.collider&&!x.collider.walkable));assert.equal(c.leaves.filter(x=>x.collider?.walkable).length,20);const b=bakeBuildings({buildings:[{id:'s',objectId:'arch-assembly-royal-stair',position:[0,0,0],scale:1,yaw:0}]},master),p=buildingCollision(b);let y=0;for(let i=0;i<20;i++){const z=i*.28;y=buildingGround(p,0,z,0,y);assert.ok(Math.abs(y-(i+1)*.25)<1e-4);assert.equal(buildingBlocked(p,0,z,y,.28,1.75),false,'center stair '+i);}});
 test('production UI is new, no legacy button or code imports',()=>{const html=fs.readFileSync('map-studio.html','utf8');assert.doesNotMatch(html,/id="(?:fieldLow|fieldHigh|fieldAttack|fieldStrong|fieldWeapon|fieldLockNext|fieldIgnite|cameraMode|crouch)"/);assert.doesNotMatch(html,/['"]\.\/src\/(?!product-game\/)/);for(const [,p] of html.matchAll(/['"]\.\/(src\/product-game\/[^'"]+\.(?:mjs|js))['"]/g))assert.ok(fs.existsSync(p),p);for(const f of fs.readdirSync('src/product-game').filter(n=>/\.(mjs|js)$/.test(n))){const s=fs.readFileSync('src/product-game/'+f,'utf8');assert.doesNotMatch(s,/world-preview\/|world-action-export\.html|assets\/game\/characters\/test\//,f);}});
+
+import {movementGait,movementVector,MAX_RUN_SPEED} from '../src/product-game/field-movement.mjs';
+import {COMBO_TECHNIQUES} from '../src/product-game/field-combos.mjs';
+import {createFieldDialogue} from '../src/product-game/field-dialogue.mjs';
+import {createHash} from 'node:crypto';
+
+test('analogue small stick walks, full stick runs, diagonal does not exceed max, crouch cannot run',()=>{
+ const dt=.05,tileSize=5;for(const [dx,dz] of [[0,1],[1,1],[1,0]]){const m=movementVector(dx,dz,.7,{dt,tileSize});assert.ok(Math.abs(Math.hypot(m.a,m.b)*tileSize/dt-MAX_RUN_SPEED)<1e-9);assert.equal(movementGait(m.speed),'run');}
+ assert.equal(movementGait(movementVector(0,.55,0,{dt,tileSize}).speed),'walk');
+ assert.equal(movementGait(movementVector(0,1,0,{dt,tileSize,crouching:true}).speed,{crouching:true}),'crouch_walk');
+ assert.equal(movementGait(movementVector(0,0,0,{dt,tileSize}).speed),'idle');
+});
+function comboFight(){const states=new Map([['a',{hp:1000,alive:true}],['b',{hp:1000,alive:true}]]);const f=createFieldCombat({width:30,height:30,enemyStates:states,actionDuration:()=>.40});f.bind([enemy('a',1),enemy('b',5)]);f.tick(.1,0,0,0);return f;}
+test('all seven copied combos are recognized from weak/medium/strong with buffered inputs',()=>{
+ for(const technique of COMBO_TECHNIQUES){
+  const f=comboFight();assert.ok(f.attack({strength:technique.strengths[0]}));
+  for(const strength of technique.strengths.slice(1))f.attack({strength});
+  assert.equal(f.combo.queued,technique.strengths.length-1,technique.id);
+  let last=null;for(let i=0;i<120;i++){f.tick(.1,0,0,0,{hp:100});if(f.actionSpec?.technique){last=f.actionSpec;break}}
+  assert.equal(last?.id,technique.id,technique.id);assert.equal(last?.animation,technique.clip);assert.equal(last?.comboLength,technique.strengths.length);
+ }
+});
+test('guard cancels combo and queued inputs; changing target cancels',()=>{
+ const f=comboFight();f.attack({strength:'weak'});f.attack({strength:'medium'});f.attack({strength:'strong'});assert.equal(f.combo.queued,2);
+ assert.ok(f.guard());assert.equal(f.combo.queued,0);assert.equal(f.combo.count,0);
+ const g=comboFight();g.attack({strength:'weak'});g.attack({strength:'medium'});g.tick(.1,5,0,0,{hp:100});assert.equal(g.combo.queued,0);
+});
+test('every copied recorded voice is byte-identical and director displays subtitles and plays, pauses, and stops',async()=>{
+ const bank=JSON.parse(fs.readFileSync('data/map-studio/field-voices.json'));assert.equal(bank.lines.length,8);
+ for(const line of bank.lines){const bytes=fs.readFileSync('data/map-studio/'+line.file);assert.equal(bytes.length,line.bytes);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),line.sourceGitBlob);assert.ok(line.reading);}
+ let time=0,last='',calls=[],paused=0;const d=createFieldDialogue({bank,show:t=>last=t,hide:()=>last='',now:()=>time,baseUrl:new URL('http://test.invalid/data/map-studio/'),audioFactory:url=>({play:()=>{calls.push(url);return Promise.resolve()},pause:()=>paused++})});
+ assert.ok(d.emit('attack'));assert.equal(last,bank.lines[1].text);assert.match(calls[0],/product-voices\/[a-f0-9]+\.wav$/);
+ d.setPaused(true);assert.equal(d.emit('attack'),false);assert.ok(paused>0);time+=500;d.setPaused(false);time+=6000;d.tick();assert.equal(last,'');
+ assert.ok(d.emit('guard'));assert.ok(d.emit('dead'));assert.equal(last,'無念だ……');
+});
+test('only one location HUD and no old capital label; renderer uses shared gait',()=>{
+ const html=fs.readFileSync('map-studio.html','utf8'),renderer=fs.readFileSync('src/product-game/map-studio-renderer.mjs','utf8');
+ assert.doesNotMatch(html,/capitalStageLabel|capitalClock/);assert.match(html,/radarLocation.id='fieldLocation'/);assert.match(html,/movementVector\(dx,dz,yaw/);assert.match(renderer,/movementGait\(speed/);
+});
+
+import {planTraversal,traversalPose} from '../src/product-game/field-traversal.mjs';
+import {tickPreviewEnemies,ENEMY_LEASH_M,worldCameraTarget} from '../src/product-game/world-area-enemy-preview.mjs';
+import {capitalRegion} from '../src/product-game/capital-stage-layout.mjs';
+import {placeFieldNpcs,nearestFieldNpc,speakFieldNpc} from '../src/product-game/field-npcs.mjs';
+import {createBgmContextRouter,buildBgmProfiles} from '../src/product-game/bgm-context-router.mjs';
+const stage=JSON.parse(fs.readFileSync('data/map-studio/chapter-01-eryndor-capital-stage.json'));
+
+test('walkable step, jump and chest-high ledge have swept landings; taller wall and blocked ceiling are rejected',()=>{
+ const make=(rise,blocked=()=>false)=>planTraversal({x:0,y:0,z:0,dx:1,dz:0,height:1.75,radius:.28,ground:(x,z,feet,limit)=>x>=.4?rise:0,canStand:()=>true,blocked});
+ for(const [h,kind] of [[.48,'step'],[.8,'jump'],[1.15,'climb']]){const t=make(h);assert.equal(t?.kind,kind);assert.deepEqual(traversalPose(t,0),t.from);assert.ok(Math.abs(traversalPose(t,t.duration)[1]-h)<1e-6);assert.ok(t.to[0]>=.4);}
+ assert.equal(make(1.4),null);assert.equal(make(.8,(x,y)=>y>.50),null);assert.equal(planTraversal({x:0,y:0,z:0,dx:1,dz:0,height:1.75,radius:.28,ground:()=>0,canStand:()=>true,blocked:()=>false}),null);
+});
+test('actual royal entry has continuous walkable paving and step-to-floor landing',()=>{
+ const b=bakeBuildings({buildings:[{id:'castle',objectId:'arch-assembly-royal-castle',position:[0,0,0],yaw:0,scale:1}]},master),p=buildingCollision(b);let feet=0;
+ for(let z=25.5;z>=9.2;z-=.05){const y=buildingGround(p,0,z,0,feet);assert.ok(y-feet<=.35001,'rise at '+z);assert.equal(buildingBlocked(p,0,z,y,.28,1.75),false,'blocked '+z);feet=y;}
+ assert.equal(feet,.5);assert.ok(p.some(x=>x.path.endsWith('ref-entry-landing')&&x.walkable));
+});
+test('actual capital far ground spans all 112x112 tiles and castle is always present across distant region',()=>{
+ for(const [cx,cz] of [[56,100],[1,1],[110,110],[56,56]]){const map=capitalRegion(stage,cx,cz);assert.equal(map.scenery.ground.width,112);assert.equal(map.scenery.ground.height,112);assert.equal(map.scenery.ground.tiles.length,12544);assert.equal(map.scenery.ground.heights.length,113*113);assert.ok([...map.buildings,...map.scenery.buildings].some(x=>x.objectId==='arch-assembly-royal-castle'));assert.equal(new Set([...map.buildings,...map.scenery.buildings].map(x=>x.id)).size,map.buildings.length+map.scenery.buildings.length);}
+});
+test('enemy loses sight and immediately returns without chasing beyond its home leash',()=>{
+ const e={id:'guard',position:[30,0,30],home:[30,0,30],yaw:0,speed:0,phase:0,alertness:0,alertState:'unaware',alive:true};
+ const pkg={tileSize:5,width:20,height:20,collision:Array(400).fill(true)};let sight=true;const options={heightAt:()=>0,canSee:()=>sight};
+ for(let i=0;i<45;i++)tickPreviewEnemies([e],pkg,30,38,.1,options);
+ assert.equal(e.alertState,'detected');assert.ok(e.position[2]>31);
+ for(let i=0;i<40;i++){tickPreviewEnemies([e],pkg,30,60,.1,options);assert.ok(Math.hypot(e.position[0]-30,e.position[2]-30)<=ENEMY_LEASH_M+.01);}
+ sight=false;tickPreviewEnemies([e],pkg,30,38,.1,options);assert.notEqual(e.alertState,'detected');assert.equal(e.lastKnownPlayerPosition,null);
+ for(let i=0;i<150&&e.alertState==='returning';i++)tickPreviewEnemies([e],pkg,30,90,.1,options);
+ assert.ok(Math.hypot(e.position[0]-30,e.position[2]-30)<.2);
+});
+test('automatic camera zoom has no lock dependency',()=>{
+ assert.ok(worldCameraTarget({nearEnemy:true}).distance<worldCameraTarget({}).distance);
+ const html=fs.readFileSync('map-studio.html','utf8');assert.match(html,/nearEnemy:!!combat\?\.active/);assert.match(html,/if\(weaponTransition\(now\)\)\{dx=0;dz=0;/);
+});
+test('authored civilian is near spawn, excluded from combat and available for Japanese dialogue',()=>{
+ const bank=JSON.parse(fs.readFileSync('data/map-studio/product-npcs.json')),map=capitalRegion(stage,56,100),p={tileSize:5,width:map.width,height:map.height,collision:Array(map.tiles.length).fill(true)};const actors=placeFieldNpcs(bank,map,p,{heightAt:()=>0});const npc=nearestFieldNpc(actors,map.spawn.x*5,0,map.spawn.z*5);
+ assert.equal(npc?.id,'citizen-mira');assert.equal(npc.npc,true);assert.ok(bank.npcs.every(n=>n.lines.every(l=>l.text&&l.reading)));
+ const spoken=[];assert.ok(speakFieldNpc(npc.lines[0],{getVoices:()=>[{lang:'ja-JP'}],cancel(){},speak:u=>spoken.push(u)},class{constructor(t){this.text=t}}));assert.equal(spoken[0].text,npc.lines[0].reading);
+ const html=fs.readFileSync('map-studio.html','utf8');assert.match(html,/combat\.bind\(enemyPlacements\)/);assert.match(html,/fieldActors=\[\.\.\.enemyPlacements,\.\.\.fieldNpcs\]/);
+});
+test('copied music has license metadata, Git blob identity and BGM scope routing',async()=>{
+ const bank=JSON.parse(fs.readFileSync('data/map-studio/product-bgm.json'));assert.equal(Object.keys(bank.assets).length,9);const profiles=[{id:'bgm_town',scope:'area'},{id:'bgm_castle',scope:'building'},{id:'bgm_battle',scope:'combat'}].map(p=>({...p,assetId:bank.profiles[p.id]}));const master={profiles};
+ for(const a of Object.values(bank.assets)){assert.ok(a.licenseVerified&&a.commercialUse&&a.redistributionAllowed);assert.match(a.sourceGitBlob,/^[a-f0-9]{40}$/);if(fs.existsSync(a.url)||process.env.CI){const bytes=fs.readFileSync(a.url);assert.equal(bytes.length,a.bytes);assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),a.sourceGitBlob);}}
+ const events=[],router=createBgmContextRouter({master,engine:{setBgm:async c=>{events.push(c.classId);return true}},assets:bank.assets});
+ await router.update({area:'bgm_town'});await router.update({area:'bgm_town',building:'bgm_castle'});await router.update({area:'bgm_town',building:'bgm_castle',battle:'bgm_battle'});await router.update({area:'bgm_town'});
+ assert.deepEqual(events,['bgm_town','bgm_castle','bgm_battle','bgm_town']);assert.equal(buildBgmProfiles(master).classes.bgm_battle.events.bgm.assetId,'stock_battle');
+});
