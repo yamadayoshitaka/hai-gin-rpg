@@ -217,7 +217,7 @@ jobs:
           name: ${{ steps.pages-name.outputs.name }}
   overlay:
     needs: prepare
-    if: github.ref_name == 'dev'
+    if: ${{ github.ref_name == 'dev' && needs.prepare.result == 'success' }}
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
