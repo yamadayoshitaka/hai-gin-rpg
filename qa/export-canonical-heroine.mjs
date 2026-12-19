@@ -9,7 +9,7 @@ try{
  await page.route(/\/world-preview\//,r=>{legacy.push(r.request().url());return r.abort()});
  await page.goto('http://127.0.0.1:4173/world-action-export.html?stageExport=1&motion=master-job-v1');
  await page.waitForFunction(()=>typeof window.stageExportCast==='function',{},{timeout:120000});
- const bytes=Buffer.from(await page.evaluate(async()=>Array.from(new Uint8Array(await window.stageExportCast('commander-female')))));
+ let bytes;try{bytes=Buffer.from(await page.evaluate(async()=>Array.from(new Uint8Array(await window.stageExportCast('commander-female')))));}catch(error){console.error('Heroine export diagnostics',await page.locator('#castStatus').textContent().catch(()=>null),{errors,legacy});throw error;}
  assert.equal(bytes.toString('ascii',0,4),'glTF');
  assert.equal(bytes.readUInt32LE(8),bytes.length);
  const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
