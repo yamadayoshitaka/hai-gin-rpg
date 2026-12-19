@@ -90,7 +90,15 @@ async function regressionCacheRead(id){const db=await regressionCacheOpen();try{
 async function checksum(buffer){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),v=>v.toString(16).padStart(2,'0')).join('')}
 function verifyRegressionGLB(buffer){const v=new DataView(buffer);if(buffer.byteLength<20||v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('GLB形式不正')}
 export async function readRegressionFace(character,{alive=()=>true,progress=()=>{}}={}){
- if(!/^[a-z0-9-]+$/.test(character))throw Error('人物ID不正');let local=null,remote=null,problem='';
+ if(!/^[a-z0-9-]+$/.test(character))throw Error('人物ID不正');
+ if(character==='commander-female'&&new URLSearchParams(location.search).get('testSource')==='r53'&&new URLSearchParams(location.search).has('stageExport')){
+ const root=new URL('../assets/game/characters/test/commander-female/model/candidates/r53/',import.meta.url);
+ const response=await fetch(new URL('manifest.json',root),{cache:'no-store'});if(!response.ok)throw Error('テスト候補台帳取得失敗');
+ const manifest=await response.json();const item=manifest.files?.find(f=>f.path==='commander-female_master_head.glb');if(manifest.status!=='candidate'||!item||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('テスト候補台帳不正');
+ const model=await fetch(new URL(item.path,root));if(!model.ok)throw Error('テスト候補GLB取得失敗');const buffer=await model.arrayBuffer();verifyRegressionGLB(buffer);if(buffer.byteLength!==item.bytes||await checksum(buffer)!==item.sha256)throw Error('テスト候補GLB照合失敗');if(!alive())throw Error('読み込み中断');
+ return {buffer,name:item.path,version:53,sha256:item.sha256,location:'DEV test candidate',blob:new Blob([buffer],{type:'model/gltf-binary'}),base:'',castId:character,preserveMaster:true,hairStyle:'original',source:'test-r53-candidate'};
+ }
+let local=null,remote=null,problem='';
  try{local=await regressionCacheRead(character)}catch(e){problem=e.message}
  try{const r=await fetch(registryBase+'face-registry/manifest.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const item=(await r.json()).characters?.[character];if(item){if(item.path!=='face-registry/models/'+character+'/review.glb'||!/^P\d+$/.test(item.version)||!Number.isSafeInteger(item.bytes)||item.bytes<20||item.bytes>0xffffffff||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('台帳形式不正');validateRegistryParts(item,character);remote={...item,versionNumber:Number(item.version.slice(1))}}}catch(e){problem=e.message}
  if(!alive())throw Error('読み込み中断');
