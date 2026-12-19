@@ -384,3 +384,8 @@ run 50473647539 は成功表示だが公開照合ログに不一致が残る。D
 
 ### 回帰結果確定
 2026-12-20: Actions 50512003442、50512277052、50512277058、50512316596 は全件成功。2-H～2-L の計算・既存CI検査完了。2-M はDEV公開のみ未完了。手動デプロイ起動は現接続で不可。実機通行と描画性能は未確認。専用階段回帰のCI恒久化は未実施。
+
+
+## 2026-12-20 DEV公開確認・引継ぎ手順
+正式公開は既存MAIN側 three-environment-pages.yml の workflow_run による自動実行を使用する。DEVの Eryndor data audit 成功後、リポジトリの actions/runs 一覧から Publish dev and stage playable previews を特定し、ジョブログの DEV_CHECKPOINT / DEV_SHA と対象ゲーム改修SHAを照合する。deploy-pages と Verify public URLs and production identity の成功を確認し、実行ID・対象SHA・結果を記録する。DEVに同YAMLがないことを公開不能と誤認しない。手動起動をユーザーに要求する前に既存自動経路を確認する。設計書のみの後続コミットとゲーム改修SHAを区別する。
+公開証跡: run 50512602574、job 155861422201、DEV_SHA 2b38352b53bb290e947e297e85f41b7d76a8e8c4、デプロイおよび公開URL・本番同一性検査成功。先行記録の公開未完了を訂正する。実機検証と公開ファイルの独立バイト照合は未実施。旧 Capital runtime smoke run 50511514566 の失敗は別途調査対象。MAIN/STAGE/PROD変更禁止を維持する。
