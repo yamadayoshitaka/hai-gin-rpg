@@ -36,7 +36,7 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   const clip=technique?.clip??(player.jobId==='sword'?grade.clip:skill.animation),duration=clipTime(clip,grade.duration);
   const power=techniqueDamage(Math.max(1,Math.round(skill.power*grade.power)),technique),cooldown=Math.max(duration,skill.cooldown*grade.cooldown);
   const hit=runtime.fireSkill(player,{...skill,power,cooldown},target,units);
-  if(hit){if(player.jobId==="sword"){const recoil=strength==="strong"?.65:strength==="medium"?.3:.12;pushTarget(target,Math.min(recoil,Math.max(0,skill.range-distance(player,target)-.05)),canHit);}chain=technique?[]:commands;chainAt=runtime.time;chainTarget=target.key;lastAction={serial:++actionSerial,targetId:target.id,id:technique?.id??'basic-'+strength,animation:clip,effect:skill.effect,technique:technique?.name??null,comboLength:technique?commands.length:chain.length};player.combatPoseUntil=runtime.time+duration;syncStates();}
+  if(hit){if(player.jobId==="sword"){const recoil=strength==="strong"?.65:strength==="medium"?.3:.12;pushTarget(target,technique?Math.max(recoil,.85):recoil,canHit);}chain=technique?[]:commands;chainAt=runtime.time;chainTarget=target.key;lastAction={serial:++actionSerial,targetId:target.id,id:technique?.id??'basic-'+strength,animation:clip,effect:skill.effect,strength,technique:technique?.name??null,comboLength:technique?commands.length:chain.length};player.combatPoseUntil=runtime.time+duration;syncStates();}
   return hit;
  }
  function useSkill(id,{canHit=()=>true}={}){
