@@ -34,6 +34,7 @@ on:
       - 'world-overview-dev.html'
       - 'tests/world-overview.test.mjs'
       - 'tests/world-area.test.mjs'
+      - 'tests/world-area-enemy-preview.test.mjs'
       - 'src/map-studio-eryndor.mjs'
       - 'data/map-studio/chapter-01-eryndor*'
 jobs:
@@ -49,7 +50,7 @@ jobs:
       - name: Check overview page module syntax
         run: node --check src/world-overview-page.mjs
       - name: Test independent world area lifecycle
-        run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs
+        run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs tests/world-area-enemy-preview.test.mjs
       - name: Test near chunk streaming lifecycle
         run: node scripts/test-near-chunk-policy.mjs
       - name: Check editor syntax and generate all location regions
@@ -130,6 +131,7 @@ jobs:
           node --check /tmp/map-editor.mjs
           node --check /tmp/building-editor.mjs
           node --check src/map-studio-renderer.mjs
+          node --check src/world-area-enemy-renderer.mjs
           node --check src/map-studio-buildings.mjs
           node --check src/building-compiler.mjs
       - uses: actions/upload-artifact@v4
