@@ -67,7 +67,8 @@ export function compileBuilding(master,id){
  const unknownMassParts=leaves.filter(p=>p.massKg===null).length;
  const massKg=unknownMassParts===0?knownMassKg:null;
  const paths=new Set(leaves.map(p=>p.path));const supportGroups=(root.physics?.supportGroups??[]).map(g=>{const faces=Array.isArray(g.faces)?g.faces.map(f=>Array.isArray(f)?f:[f]):[];const members=faces.flat();if(!g.id||faces.length!==4||faces.some(f=>!f.length)||new Set(members).size!==members.length||!Array.isArray(g.dependents)||![...members,...g.dependents].every(p=>paths.has(p)))throw Error('Invalid support group '+id);return {id:g.id,faces,dependents:[...g.dependents]};});
- return {objectId:id,leaves,connections,anchors,mapFeatures,supportGroups,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
+ const attachments=(root.physics?.attachments??[]).map(a=>{if(!paths.has(a.support)||!Array.isArray(a.dependents)||!a.dependents.every(p=>paths.has(p)))throw Error('Invalid attachment '+id);return {support:a.support,dependents:[...a.dependents]};});
+ return {objectId:id,leaves,connections,anchors,mapFeatures,supportGroups,attachments,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 export function generateArchitecturePixels(T,d){
