@@ -3960,7 +3960,26 @@
         "solidFractionSource": "category-estimate",
         "estimatedVolumeM3": 58.09524,
         "estimatedMassKg": 151047.624,
-        "estimatedMassSource": "category-estimate"
+        "estimatedMassSource": "category-estimate",
+        "attachments": [
+          {
+            "support": "arch-assembly-tower/body",
+            "dependents": [
+              "arch-assembly-tower/cap"
+            ]
+          },
+          {
+            "support": "arch-assembly-tower/cap",
+            "dependents": [
+              "arch-assembly-tower/battlement00",
+              "arch-assembly-tower/battlement01",
+              "arch-assembly-tower/battlement02",
+              "arch-assembly-tower/battlement10",
+              "arch-assembly-tower/battlement11",
+              "arch-assembly-tower/battlement12"
+            ]
+          }
+        ]
       },
       "provenance": {
         "method": "unknown",
@@ -4410,6 +4429,74 @@
               "arch-assembly-castle/keep/decor-clock/p0",
               "arch-assembly-castle/keep/decor-clock/p1",
               "arch-assembly-castle/keep/decor-clock/p2"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower00/body",
+            "dependents": [
+              "arch-assembly-castle/tower00/cap"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower00/cap",
+            "dependents": [
+              "arch-assembly-castle/tower00/battlement00",
+              "arch-assembly-castle/tower00/battlement01",
+              "arch-assembly-castle/tower00/battlement02",
+              "arch-assembly-castle/tower00/battlement10",
+              "arch-assembly-castle/tower00/battlement11",
+              "arch-assembly-castle/tower00/battlement12"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower01/body",
+            "dependents": [
+              "arch-assembly-castle/tower01/cap"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower01/cap",
+            "dependents": [
+              "arch-assembly-castle/tower01/battlement00",
+              "arch-assembly-castle/tower01/battlement01",
+              "arch-assembly-castle/tower01/battlement02",
+              "arch-assembly-castle/tower01/battlement10",
+              "arch-assembly-castle/tower01/battlement11",
+              "arch-assembly-castle/tower01/battlement12"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower10/body",
+            "dependents": [
+              "arch-assembly-castle/tower10/cap"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower10/cap",
+            "dependents": [
+              "arch-assembly-castle/tower10/battlement00",
+              "arch-assembly-castle/tower10/battlement01",
+              "arch-assembly-castle/tower10/battlement02",
+              "arch-assembly-castle/tower10/battlement10",
+              "arch-assembly-castle/tower10/battlement11",
+              "arch-assembly-castle/tower10/battlement12"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower11/body",
+            "dependents": [
+              "arch-assembly-castle/tower11/cap"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/tower11/cap",
+            "dependents": [
+              "arch-assembly-castle/tower11/battlement00",
+              "arch-assembly-castle/tower11/battlement01",
+              "arch-assembly-castle/tower11/battlement02",
+              "arch-assembly-castle/tower11/battlement10",
+              "arch-assembly-castle/tower11/battlement11",
+              "arch-assembly-castle/tower11/battlement12"
             ]
           }
         ]
