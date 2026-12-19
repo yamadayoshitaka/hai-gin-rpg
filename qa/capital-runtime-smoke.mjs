@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const out='test-results/capital-runtime';
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try {
+ const page=await browser.newPage({viewport:{width:800,height:450}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:4173/map-studio.html?capital=celestia-capital&mode=world');
+ await page.locator('#world3d').waitFor({state:'visible',timeout:180000});
+ await page.locator('#worldBoot').waitFor({state:'hidden',timeout:180000});
+ await page.screenshot({path:out+'/before.png'});
+ await page.keyboard.down('w');await page.waitForTimeout(3000);await page.keyboard.up('w');
+ await page.screenshot({path:out+'/after.png'});
+ const hud=await page.locator('#capitalStageLabel').boundingBox();
+ const report={errors,hud,scope:'actual game page startup and keyboard input smoke; displacement, stairs and transition not yet asserted'};
+ await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ assert.deepEqual(errors,[]);assert.ok(hud&&hud.x>400,'capital HUD must be on right');
+}finally{await browser.close()}
