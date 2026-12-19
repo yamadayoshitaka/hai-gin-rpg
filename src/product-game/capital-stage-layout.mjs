@@ -1,4 +1,5 @@
 import {compileBuilding} from './building-compiler.mjs';
+import {registeredBuildingDefinition} from './object-registration-optimization.mjs';
 import {buildingPlacementBounds} from './map-studio-buildings.mjs';
 // Read the authored 2D stage; this module only selects an overlapping view.
 const TILE=5,CENTER=280,CASTLE=75,OUTER=Math.sqrt(11)*75;
@@ -36,7 +37,7 @@ export function createCapitalEditor(source,master,initial={}){
   const o=objects.get(p.objectId);if(!o)return [0,0];
   const yaw=p.yaw??0,scale=p.scale??1,key=JSON.stringify([p.objectId,yaw,scale]);
   if(extents.has(key))return extents.get(key);
-  if(!definitions.has(p.objectId))definitions.set(p.objectId,compileBuilding(master,p.objectId));
+  if(!definitions.has(p.objectId))definitions.set(p.objectId,registeredBuildingDefinition(master,p.objectId)||compileBuilding(master,p.objectId));
   const {min,max}=buildingPlacementBounds(definitions.get(p.objectId),{position:[0,0,0],yaw,scale});
   const extent=[Math.max(Math.abs(min[0]),Math.abs(max[0])),Math.max(Math.abs(min[2]),Math.abs(max[2]))];
   extents.set(key,extent);return extent;
