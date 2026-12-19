@@ -212,7 +212,13 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/product-character-export.html -o /dev/null && break; sleep 1; done
           node tools/product-character-export/export.mjs
           mkdir -p generated/prepared-building-regions
-          cp -a prepared-building-regions/characters generated/prepared-building-regions/
+          cp -a prepared-building-regions/. generated/prepared-building-regions/
+          python3 - <<'PYINDEX'
+          import json,pathlib
+          p=pathlib.Path('generated/prepared-building-regions')
+          files=sorted(p.glob('*.json'))
+          (p/'index.json').write_text(json.dumps({'files':[f.name for f in files],'revisions':{json.loads(f.read_text())['sourceRevision']:f.name for f in files}}))
+          PYINDEX
       - name: Verify exact mobile HUD layout and actual game startup
         run: |
           node tools/product-character-export/layout-check.cjs
