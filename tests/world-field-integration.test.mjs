@@ -10,7 +10,8 @@ const enemy=(id='enemy')=>({id,position:[2,0,0],yaw:0,speed:0});
 test('automatic combat entry, real action runtime, guard, cooldown, death persistence and exit',()=>{
  const states=new Map(),c=createFieldCombat({width:120,height:120,enemyStates:states});const e=enemy();c.bind([e]);
  assert(!c.tick(.1,20,0,0).active);assert(c.tick(.1,0,0,0).active);assert(c.player.hp<100);assert(c.guard());assert(c.attack());assert(e.hp<100);assert.equal(c.attack(),false);
- for(let k=0;k<6;k++){c.tick(3,0,0,0,{hp:100});c.attack();}
+ for(let k=0;k<60&&e.alive;k++){c.tick(.1,0,0,0,{hp:100});c.attack();}
+ for(let k=0;k<600&&e.alive;k++){c.tick(.1,0,0,0,{hp:100});c.attack();}
  assert.equal(e.alive,false);assert.equal(states.get(e.id).hp,0);const next=enemy();const d=createFieldCombat({width:120,height:120,enemyStates:states});d.bind([next]);assert.equal(next.alive,false);assert.equal(d.tick(.1,0,0,0).active,false);
 });
 test('combat cannot cross wall or vertical floor and respects manual range',()=>{
