@@ -1,0 +1,210 @@
+import {registeredBuildingDefinition,objectMasterRevision} from './object-registration-optimization.mjs';
+import {createAssetCacheKey,createOptimizationCache} from './optimization-cache.mjs';
+import {compileBuilding,createBuildingModel,disposeBuildingModel} from './building-compiler.mjs';
+// Store one compiled definition per object ID and independent placement transforms.
+const definitionCaches=new WeakMap();
+function cachedBuildingDefinition(master,id){
+ let cache=definitionCaches.get(master);
+ if(!cache){cache=createOptimizationCache({maxEntries:128,maxBytes:32*1024*1024,dispose:()=>{}});definitionCaches.set(master,cache);}
+ const revision=objectMasterRevision(master);
+ const key=createAssetCacheKey({assetId:id,revision,lod:'shared',assetType:'building-definition'});
+ const lease=cache.acquireSync(key,()=>{const value=registeredBuildingDefinition(master,id)||compileBuilding(master,id);return {value,bytes:JSON.stringify(value).length*2+key.length*2};});
+ try{return structuredClone(lease.value);}finally{lease.release();}
+}
+export function bakeBuildings(map,master){
+ const definitions={},placements=[],ids=new Set();
+ for(const p of map.buildings||[]){
+  if(typeof p.id!=='string'||!p.id||ids.has(p.id)||typeof p.objectId!=='string'||!Array.isArray(p.position)||p.position.length!==3||!p.position.every(Number.isFinite)||!Number.isFinite(p.yaw??0)||!Number.isFinite(p.scale??1)||(p.scale??1)<=0)throw Error('Invalid building placement');
+  ids.add(p.id);if(!Object.hasOwn(definitions,p.objectId))Object.defineProperty(definitions,p.objectId,{value:cachedBuildingDefinition(master,p.objectId),enumerable:true});
+  if(p.bgmId!==undefined&&(typeof p.bgmId!=='string'||!/^bgm_[a-z0-9_]+$/.test(p.bgmId)))throw Error('Invalid building BGM reference');
+  placements.push({id:p.id,objectId:p.objectId,position:p.position.slice(),yaw:p.yaw??0,scale:p.scale??1,...(p.bgmId?{bgmId:p.bgmId}:{}),...(p.stageId?{stageId:p.stageId}:{}),...(p.sectionId?{sectionId:p.sectionId}:{})});
+ }
+ const baked={version:1,definitions,placements,architectureMaterials:structuredClone(master.architectureMaterials||{})};
+ baked.nearBucketIndex={version:1,definitions:Object.fromEntries(Object.keys(definitions).map(id=>{
+ const groups=new Map();
+ for(const [i,leaf] of definitions[id].leaves.entries()){
+ const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+ if(!groups.has(key))groups.set(key,[]);
+ groups.get(key).push(i);
+ }
+ return [id,[...groups]];
+ }))};
+ return baked;
+}
+// CPU-only world transforms, shared by offline preparation and runtime.
+export function prepareBuildingInstanceGroups(baked,placements=baked.placements,detail='near'){
+ const buckets=new Map(),leafKeys=new WeakMap(),lodLeaves=new Map();
+ for(const p of placements){
+  const def=baked.definitions[p.objectId];if(!def)throw Error('Missing compiled building');
+  const c=Math.cos(p.yaw)*p.scale,s=Math.sin(p.yaw)*p.scale,k=p.scale;
+  const [px,py,pz]=p.position;
+  let filtered=lodLeaves.get(def);
+  if(filtered===undefined){
+   filtered=detail==='near'?def.leaves:def.leaves.filter(l=>{const m=l.matrix;const d=[Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10])].sort((a,b)=>b-a);return detail==='far'?d[0]>=2.4&&d[1]>=1.2:d[0]>=1.2&&d[1]>=.65;});
+   lodLeaves.set(def,filtered);
+  }
+  for(const leaf of filtered.length?filtered:def.leaves){
+   let key=leafKeys.get(leaf);
+   if(key===undefined){key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});leafKeys.set(leaf,key);}
+   if(!buckets.has(key))buckets.set(key,[]);
+   const m=leaf.matrix,a=new Array(16);
+   for(let j=0;j<16;j+=4){const x=m[j],y=m[j+1],z=m[j+2],w=m[j+3];a[j]=c*x+s*z+px*w;a[j+1]=k*y+py*w;a[j+2]=-s*x+c*z+pz*w;a[j+3]=w;}
+   buckets.get(key).push({...leaf,path:p.id+'/'+leaf.path,matrix:a});
+  }
+ }
+ return [...buckets.values()];
+}
+export function restorePreparedBuildingGroups(T,baked,groups){
+ const group=new T.Group();
+ if(groups.length)group.add(createBuildingModel(T,{architectureMaterials:baked.architectureMaterials},{objectId:'map-buildings',groups,stats:{drawCallsAfter:groups.length}},true));
+ return group;
+}
+export function restoreBuildings(T,baked){
+ return baked?restorePreparedBuildingGroups(T,baked,prepareBuildingInstanceGroups(baked)):new T.Group();
+}
+export function disposeMapBuildings(group){const targets=new Set(),images=new Set();group.traverse(o=>{if(o.userData.impostorTarget)targets.add(o.userData.impostorTarget);if(o.userData.impostorImage)images.add(o.userData.impostorImage)});for(const i of images)i.dispose();disposeBuildingModel(group);for(const t of targets)t.dispose()}
+
+ // Conservative world-space part bounds; horizontal deck surfaces only.
+export function buildingCollision(baked){
+ const result=[];for(const p of baked?.placements||[]){const c=Math.cos(p.yaw),s=Math.sin(p.yaw),k=p.scale;for(const leaf of baked.definitions[p.objectId].leaves){if(!leaf.collision)continue;const points=leaf.corners.map(([x,y,z])=>[p.position[0]+k*(c*x+s*z),p.position[1]+k*y,p.position[2]+k*(-s*x+c*z)]);const min=[0,1,2].map(i=>Math.min(...points.map(v=>v[i]))),max=[0,1,2].map(i=>Math.max(...points.map(v=>v[i])));const m=leaf.matrix,walkable=leaf.collision.walkable===true&&leaf.shape==='box';const ux=k*(c*m[0]+s*m[2]),uy=k*m[1],uz=k*(-s*m[0]+c*m[2]),vx=k*(c*m[8]+s*m[10]),vy=k*m[9],vz=k*(-s*m[8]+c*m[10]);const det=ux*vz-uz*vx;const top=walkable&&Math.abs(det)>1e-8?{x:p.position[0]+k*(c*(m[12]+m[4])+s*(m[14]+m[6])),y:p.position[1]+k*(m[13]+m[5]),z:p.position[2]+k*(-s*(m[12]+m[4])+c*(m[14]+m[6])),ux,uy,uz,vx,vy,vz,det}:null;const footprint=leaf.shape==='box'&&Math.abs(m[1])+Math.abs(m[9])+Math.abs(m[4])+Math.abs(m[6])<1e-8&&Math.abs(det)>1e-8&&Math.abs(ux*vx+uz*vz)<1e-6*Math.hypot(ux,uz)*Math.hypot(vx,vz)?{x:p.position[0]+k*(c*m[12]+s*m[14]),z:p.position[2]+k*(-s*m[12]+c*m[14]),ux,uz,vx,vz}:null;result.push({min,max,walkable:!!top,top,footprint,path:p.id+'/'+leaf.path})}}return result;
+}
+function surfaceHeight(p,x,z){if(!p.top)return p.max[1];const t=p.top,dx=x-t.x,dz=z-t.z,u=(dx*t.vz-dz*t.vx)/t.det,v=(t.ux*dz-t.uz*dx)/t.det;return Math.abs(u)<=.500001&&Math.abs(v)<=.500001?t.y+u*t.uy+v*t.vy:-Infinity;}
+export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(const p of parts||[])if(p.walkable&&x>=p.min[0]&&x<=p.max[0]&&z>=p.min[2]&&z<=p.max[2]){const top=surfaceHeight(p,x,z);if(top<=feet+step+1e-5)y=Math.max(y,top);}return y}
+function footprintDistance(p,x,z){const f=p.footprint;if(!f)return Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]));const dx=x-f.x,dz=z-f.z,u=Math.hypot(f.ux,f.uz),v=Math.hypot(f.vx,f.vz);return Math.hypot(Math.max(0,Math.abs((dx*f.ux+dz*f.uz)/u)-u/2),Math.max(0,Math.abs((dx*f.vx+dz*f.vz)/v)-v/2));}
+export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>(p.walkable&&Number.isFinite(surfaceHeight(p,x,z))?surfaceHeight(p,x,z):p.max[1])>feet+(p.walkable?.35:0)+1e-5&&p.min[1]<feet+height-.05&&footprintDistance(p,x,z)<radius)}
+
+ // Spatially bounded LOD groups, preserving the same placement IDs.
+// Group visible fallback placements without changing individual LOD state.
+export function planBuildingFallbackBatches(fallbacks,chunkSize){
+ if(!Number.isFinite(chunkSize)||chunkSize<=0)throw Error('Invalid building chunk size');
+ const groups=new Map();
+ for(const mesh of fallbacks.values()){
+ const u=mesh.userData,p=u.lodPlacement;if(!mesh.visible||!p)continue;
+ const tier=u.fallbackLOD==='far'?'far':'middle';
+ const key=[Math.floor(p.position[0]/chunkSize),Math.floor(p.position[2]/chunkSize),tier].join(',');
+ if(!groups.has(key))groups.set(key,{tier,placements:[]});
+ groups.get(key).placements.push(p);
+ }
+ return groups;
+}
+// Map each placement to its instance slots, preserving original transforms.
+export function indexFallbackBatch(T,mesh){
+ const index=new Map();
+ const ids=[...mesh.userData.placementIds].sort((a,b)=>b.length-a.length);
+ mesh.traverse(node=>{if(!node.isInstancedMesh)return;
+ for(const [slot,path] of (node.userData.paths||[]).entries()){
+ const id=ids.find(id=>path.startsWith(id+'/'));if(!id)continue;
+ const matrix=new T.Matrix4();node.getMatrixAt(slot,matrix);
+ if(!index.has(id))index.set(id,[]);index.get(id).push({node,slot,matrix});
+ }});
+ return index;
+}
+// Hide individual placements without disposing shared resources.
+export function setFallbackPlacementVisible(T,index,id,visible){
+ const slots=index.get(id);if(!slots)return false;
+ const hidden=new T.Matrix4().makeScale(0,0,0);
+ const changed=new Set();
+ for(const {node,slot,matrix} of slots){node.setMatrixAt(slot,visible?matrix:hidden);changed.add(node);}
+ for(const node of changed)node.instanceMatrix.needsUpdate=true;
+ return true;
+}
+const nearDefinitionBuckets=new WeakMap();
+export function prepareNearDefinitionBuckets(baked,objectId){
+ let cache=nearDefinitionBuckets.get(baked);
+ if(!cache){cache=new Map();nearDefinitionBuckets.set(baked,cache);}
+ if(cache.has(objectId))return cache.get(objectId);
+ const def=baked.definitions[objectId];if(!def)throw Error('Missing building definition');
+ const buckets=new Map();
+ const saved=baked.nearBucketIndex?.version===1&&Object.hasOwn(baked.nearBucketIndex.definitions??{},objectId)?baked.nearBucketIndex.definitions[objectId]:null;
+ if(Array.isArray(saved)){
+ const seen=new Set();let valid=true;
+ for(const entry of saved){
+ if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||!Array.isArray(entry[1])||buckets.has(entry[0])){valid=false;break;}
+ const [key,indices]=entry;const leaves=[];
+ for(const i of indices){if(!Number.isInteger(i)||i<0||i>=def.leaves.length||seen.has(i)){valid=false;break;}const leaf=def.leaves[i];const expected=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});if(expected!==key){valid=false;break;}seen.add(i);leaves.push(leaf);}
+ if(!valid)break;
+ buckets.set(key,{...def,leaves});
+ }
+ if(valid&&seen.size===def.leaves.length){cache.set(objectId,buckets);return buckets;}
+ buckets.clear();
+ }
+ for(const leaf of def.leaves){
+ const key=createAssetCacheKey({assetId:leaf.shape,revision:String(baked.version??1),lod:'shared',assetType:'building-instance-bucket',variant:leaf.material});
+ if(!buckets.has(key))buckets.set(key,{...def,leaves:[]});
+ buckets.get(key).leaves.push(leaf);
+ }
+ cache.set(objectId,buckets);return buckets;
+}
+export async function prewarmNearDefinitionBuckets(baked,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
+ if(!baked)return 0;
+ const ids=new Set(baked.placements.map(p=>p.objectId));
+ let count=0;
+ for(const id of ids){
+ await yieldTurn();if(!isCurrent())break;
+ prepareNearDefinitionBuckets(baked,id);count++;
+ }
+ return count;
+}
+export async function buildNearBuildingBatchIncremental(T,baked,plan,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0)),isCurrent=()=>true}={}){
+ const group=new T.Group(),buckets=new Map();
+ try{
+ const seen=new Set();
+ for(const p of plan.placements){
+ if(seen.has(p.objectId))continue;
+ seen.add(p.objectId);
+ await yieldTurn();if(!isCurrent())throw Error('Stale near building batch');
+ for(const [key,def] of prepareNearDefinitionBuckets(baked,p.objectId)){
+ if(!buckets.has(key))buckets.set(key,Object.create(null));
+ buckets.get(key)[p.objectId]=def;
+ }
+ }
+ for(const defs of buckets.values()){
+ await yieldTurn();if(!isCurrent())throw Error('Stale near building batch');
+ const part=restoreBuildings(T,{...baked,definitions:defs,placements:plan.placements.filter(p=>Object.hasOwn(defs,p.objectId))});
+ for(const child of [...part.children])group.add(child);
+ }
+ group.userData.fallbackLOD='near';group.userData.placementIds=plan.placements.map(p=>p.id);group.userData.placementIndex=indexFallbackBatch(T,group);
+ return group;
+ }catch(error){disposeMapBuildings(group);throw error;}
+}
+export function planNearBuildingBatches(placements,chunkSize){
+ if(!Number.isFinite(chunkSize)||chunkSize<=0)throw Error('Invalid building chunk size');
+ const groups=new Map();
+ for(const p of placements){const key=[Math.floor(p.position[0]/chunkSize),Math.floor(p.position[2]/chunkSize),'near'].join(',');if(!groups.has(key))groups.set(key,{tier:'near',placements:[]});groups.get(key).placements.push(p);}
+ return groups;
+}
+export function buildFallbackBatch(T,baked,plan){
+ const mesh=restoreDeferredBuildingBatch(T,baked,plan.placements,plan.tier);
+ mesh.userData.fallbackBatch=true;
+ mesh.userData.fallbackLOD=plan.tier;
+ mesh.userData.placementIds=plan.placements.map(p=>p.id);
+ mesh.userData.placementIndex=indexFallbackBatch(T,mesh);
+ return mesh;
+}
+export function restoreDeferredBuildingBatch(T,baked,placements,detail='near'){
+ return restorePreparedBuildingGroups(T,baked,prepareBuildingInstanceGroups(baked,placements,detail));
+}
+export function restoreDeferredBuilding(T,baked,placement,detail='near'){
+ return restoreDeferredBuildingBatch(T,baked,[placement],detail);
+}
+// Preserve shape/material instancing while yielding between complete buckets.
+export async function restoreDeferredBuildingIncremental(T,baked,placement,{yieldTurn=()=>new Promise(resolve=>setTimeout(resolve,0))}={}){
+ const def=baked.definitions[placement.objectId];if(!def)throw Error('Missing building definition');
+ const group=new T.Group(),buckets=prepareNearDefinitionBuckets(baked,placement.objectId),startedAt=performance.now();let maxBucketMs=0,totalBuildMs=0;
+ try{for(const {leaves} of buckets.values()){await yieldTurn();const at=performance.now();const part=restoreBuildings(T,{...baked,placements:[placement],definitions:{[placement.objectId]:{...def,leaves}}});for(const child of [...part.children])group.add(child);const elapsed=performance.now()-at;maxBucketMs=Math.max(maxBucketMs,elapsed);totalBuildMs+=elapsed;}group.userData.incrementalBuildTiming={bucketCount:buckets.size,maxBucketMs,totalBuildMs,wallMs:performance.now()-startedAt};return group;}catch(error){disposeMapBuildings(group);throw error;}
+}
+export async function restoreBuildingChunks(T,baked,chunkSize=80,renderer=null,options={}){
+ const root=new T.Group();if(!baked)return root;const chunks=new Map(),textures=new Map();
+ for(const p of baked.placements){const key=Math.floor(p.position[0]/chunkSize)+','+Math.floor(p.position[2]/chunkSize);if(!chunks.has(key))chunks.set(key,[]);chunks.get(key).push(p)}
+ for(const placements of chunks.values()){
+ const near=options.deferNear?new T.Group():restoreBuildings(T,{...baked,placements}),far=new T.Group();
+ const bounds=new T.Box3().setFromObject(near),center=bounds.getCenter(new T.Vector3());
+ far.add(restoreDeferredBuildingBatch(T,baked,placements,'middle'));
+ if(options.deferNear){root.add(far);continue;}const distant=new T.Group();if(renderer){for(const p of placements){const def=baked.definitions[p.objectId];if(!textures.has(p.objectId)){const model=createBuildingModel(T,{architectureMaterials:baked.architectureMaterials},def,true),scene=new T.Scene();scene.add(model,new T.HemisphereLight(0xffffff,0x777777,2));const light=new T.DirectionalLight(0xffffff,2);light.position.set(4,8,5);scene.add(light);const b=new T.Box3().setFromObject(model),mid=b.getCenter(new T.Vector3()),extent=b.getSize(new T.Vector3()),span=Math.max(extent.x,extent.y,extent.z)*1.65,cam=new T.OrthographicCamera(-span/2,span/2,span/2,-span/2,.01,span*8);cam.position.copy(mid).add(new T.Vector3(1,.45,1).normalize().multiplyScalar(span*3));cam.lookAt(mid);const cacheKey='sr:building-impostor:v2:'+p.objectId+':'+impostorHash(JSON.stringify([def.leaves,baked.architectureMaterials]));let bytes=null;try{const raw=localStorage.getItem(cacheKey);if(raw){const data=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));if(data.length===65536)bytes=data}}catch{}
+ if(!bytes){const target=new T.WebGLRenderTarget(128,128),old=renderer.getRenderTarget(),color=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha();try{renderer.setRenderTarget(target);renderer.setClearColor(0,0);renderer.clear();renderer.render(scene,cam);bytes=new Uint8Array(65536);renderer.readRenderTargetPixels(target,0,0,128,128,bytes);try{let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));localStorage.setItem(cacheKey,btoa(raw))}catch{}}finally{renderer.setRenderTarget(old);renderer.setClearColor(color,alpha);target.dispose();disposeBuildingModel(model)}}else disposeBuildingModel(model);
+ const image=new T.DataTexture(bytes,128,128);image.magFilter=T.LinearFilter;image.minFilter=T.LinearFilter;image.needsUpdate=true;textures.set(p.objectId,{image,span,mid})}
+ const {image,span,mid}=textures.get(p.objectId),sprite=new T.Sprite(new T.SpriteMaterial({map:image,transparent:true,depthWrite:false,alphaTest:.15}));sprite.position.set(...p.position);sprite.position.y+=mid.y*p.scale;sprite.scale.set(span*p.scale,span*p.scale,1);sprite.userData.impostorImage=image;distant.add(sprite)}}const lod=new T.LOD();lod.position.copy(center);near.position.copy(center).negate();far.position.copy(center).negate();lod.addLevel(near,0);lod.addLevel(far,100,.22);distant.position.copy(center).negate();if(distant.children.length)lod.addLevel(distant,155,.22);root.add(lod);
+ }return root;
+}
+
+function impostorHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16)}

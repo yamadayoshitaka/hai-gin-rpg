@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "ChatGPT Library original GLB copies, not R53",
+  "characters": {
+    "commander-female": {
+      "filename": "commander-female_P245_ACTION_REVIEW.glb",
+      "version": 245,
+      "bytes": 36392452,
+      "sha256": "253cfb495ef342eff161b90a78f960c826cd53f3fc044a094f88ab7279acb8c8",
+      "parts": 23,
+      "sourceType": "head-face-motion"
+    },
+    "lucia": {
+      "filename": "lucia_P578_head_hair_motion.glb",
+      "version": 578,
+      "bytes": 56058328,
+      "sha256": "daab8ce9a7f6e2f35cecb50ae727c43d13c85d80d28eb936716fb38998c1e492",
+      "parts": 65,
+      "sourceType": "head-hair-motion"
+    }
+  }
+}

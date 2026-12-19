@@ -9,6 +9,12 @@ on:
       - 'src/world-seamless.mjs'
       - 'src/world-mapchips.mjs'
       - 'map-studio.html'
+      - 'src/product-game/**'
+      - 'product-character-export.html'
+      - 'tools/product-character-export/**'
+      - 'assets/product-game/**'
+      - 'qa/product-game.test.mjs'
+      - 'qa/product-game-browser.mjs'
       - 'map-development-menu.html'
       - 'data/bgm-context-master.json'
       - 'src/product-audio-context.mjs'
@@ -192,18 +198,36 @@ jobs:
           path: object-optimization-registry.json
           if-no-files-found: error
 
-      - name: Package validated DEV test actor for existing isolated publication
+      - name: Test new isolated gameplay contract
+        run: node --test qa/product-game.test.mjs
+      - name: Install CPU browser for actual copied character/action export
         run: |
-          python3 - <<'PY'
-          import pathlib,json,hashlib,shutil
-          src=pathlib.Path('assets/game/characters/test/commander-female')
-          dst=pathlib.Path('prepared-building-regions/characters/test/commander-female')
-          m=json.loads((src/'manifest.json').read_text())
-          b=(src/'master.glb').read_bytes()
-          assert m['validated'] and m['assetClass']=='test' and len(b)==m['bytes'] and hashlib.sha256(b).hexdigest()==m['sha256']
-          dst.mkdir(parents=True,exist_ok=True)
-          for n in ('master.glb','manifest.json'): shutil.copy2(src/n,dst/n)
-          PY
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Reassemble original source bytes and export both playable character rigs
+        run: |
+          test "$GITHUB_REF" = refs/heads/dev
+          python3 tools/product-character-export/reassemble.py
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/product-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/product-character-export.html -o /dev/null && break; sleep 1; done
+          node tools/product-character-export/export.mjs
+          mkdir -p generated/prepared-building-regions
+          cp -a prepared-building-regions/characters generated/prepared-building-regions/
+      - name: Verify exact mobile HUD layout and actual game startup
+        run: |
+          node tools/product-character-export/layout-check.cjs
+          python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/game-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/map-studio.html -o /dev/null && break; sleep 1; done
+          node qa/product-game-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-game-visual-review
+          path: |
+            prepared-building-regions/characters/product/*/*.jpg
+            prepared-building-regions/product-*.png
+            test-results/product-game/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: prepared-building-regions
