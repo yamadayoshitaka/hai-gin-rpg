@@ -623,7 +623,7 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  mesh.visible=active.length>0;
  if(!mesh.parent)buildings.add(mesh);
  }
- for(const [id,fallback] of nearFallbacks)if(visibilityPlan.covered.has(id))for(const child of fallback.children){child.userData.preparedOriginalVisibility=child.visible;child.visible=false;}
+ for(const id of visibilityPlan.covered){const fallback=nearFallbacks.get(id);if(!fallback)continue;for(const child of fallback.children){child.userData.preparedOriginalVisibility=child.visible;child.visible=false;}}
  }
  roadside.userData.preparedBuildingVisibilityStats={...preparedBuildingStream.stats(),candidateBatches:visibilityPlan.batches.length,coveredPlacements:visibilityPlan.covered.size};
  }
