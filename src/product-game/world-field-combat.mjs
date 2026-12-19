@@ -17,18 +17,19 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   runtime.beginTick(dt,units);for(const u of units){const previous=u._impactHp??u.hp;const wasDown=u.impact?.down;u.impact=updateStagger(u.impact??{},runtime.time,{hit:Math.max(0,previous-u.hp)*2.5,guard:(u.guardUntil??0)>runtime.time});if(wasDown&&!u.impact.down)u.recoverUntil=runtime.time+.8;u.impact.recovering=(u.recoverUntil??0)>runtime.time;u._impactHp=u.hp;}const candidates=units.slice(1).filter(u=>u.alive&&u.hp>0&&(u.placement.alertState===undefined||u.placement.alertState==='detected'||(active&&u===target))&&Math.abs(u.height-y)<1.8&&(active&&u===target||canHit(player,u))).sort((a,b)=>distance(a,player)-distance(b,player));
   const locked=lockEnabled?candidates.find(u=>u.key===lockedKey&&distance(u,player)<8):null;target=locked??candidates[0]??null;const d=target?distance(target,player):Infinity;const wasActive=active;if(d<(wasActive?12:6.5))disengageAt=null;else if(disengageAt===null)disengageAt=runtime.time;active=player.alive&&!!target&&(d<6.5||(wasActive&&(disengageAt===null||runtime.time-disengageAt<3)));if(!active){lockedKey=null;lockEnabled=false;if(wasActive||lastAction?.id==='stealth-kill')autoSheathe=true;if(autoSheathe&&runtime.time>=(player.combatPoseUntil||0)){weaponDrawn=false;autoSheathe=false;if(lastAction?.id==='stealth-kill')lastAction=null;}}else {autoSheathe=false;weaponDrawn=true;if(!wasActive)lockEnabled=true;if(lockEnabled)lockedKey=target.key;}
   if(active)for(const u of candidates){if(u.impact?.down||u.impact?.recovering)continue;const skill=basicSkill(u);if(!skill||!canHit(u,player)||distance(u,player)>skill.range||runtime.time<(u._skillNext?.[skill.id]||0))continue;if(runtime.fireSkill(u,skill,player,units))u.combatPoseUntil=runtime.time+.55;}
-  if(!active||!player.alive||!target?.alive||(chainTarget!==null&&chainTarget!==target.key)||buffer.some(c=>c.target!==target.key)||distance(player,target)> (skill?.range??0))resetCombo();
-  else if(buffer.length&&runtime.time>=readyAt()){const command=buffer.shift();if(runtime.time-readyAt()<=2.2&&runtime.time-command.at<=12)attack({canHit,strength:command.strength,buffered:true});else resetCombo();}
+  if(!active||!player.alive||!target?.alive||(chainTarget!==null&&chainTarget!==target.key)||buffer.some(c=>c.target!==target.key))resetCombo();
+  else if(buffer.length&&runtime.time>=readyAt()&&canHit(player,target)&&distance(player,target)<=(skill?.range??0)){const command=buffer.shift();if(runtime.time-readyAt()<=2.2&&runtime.time-command.at<=12)attack({canHit,strength:command.strength,buffered:true});else resetCombo();}
   else if(!buffer.length&&runtime.time-Math.max(chainAt,readyAt())>1.6)resetCombo();
   syncStates();return {active,target:active?target:null,hp:player.hp,mp:player.mp};
  }
  function pushTarget(victim,amount,canHit){if(!victim.alive||!victim.placement)return;const dx=victim.x-player.x,dz=victim.z-player.z,d=Math.hypot(dx,dz);if(d<.001)return;const nx=victim.x+dx/d*amount,nz=victim.z+dz/d*amount;if(nx<0||nz<0||nx>=width||nz>=height||!canHit(victim,{...victim,x:nx,z:nz}))return;victim.x=nx;victim.z=nz;victim.placement.position[0]=nx;victim.placement.position[2]=nz;}
  function attack({canHit=()=>true,strength='medium',buffered=false}={}){
   const grade=ATTACK_STRENGTHS[strength];if(!skill||!grade)return false;
-  if(!active||!target?.alive||!player.alive||(player.impact?.down||player.impact?.recovering)||!canHit(player,target)||distance(player,target)>skill.range||player.mp<skill.mp)return false;
+  if(!active||!target?.alive||!player.alive||(player.impact?.down||player.impact?.recovering)||player.mp<skill.mp)return false;
   const comboEnabled=player.jobId==='sword'&&Object.hasOwn(STRENGTH_LABELS,strength);
   if(chainTarget!==null&&chainTarget!==target.key)resetCombo();
   if(runtime.time<readyAt()){if(!buffered&&comboEnabled)enqueueAttack(buffer,{strength,target:target.key,at:runtime.time},chain.length);return false;}
+  if(!canHit(player,target)||distance(player,target)>skill.range)return false;
   const previous=comboEnabled&&chainTarget===target.key&&runtime.time-Math.max(chainAt,readyAt())<=1.6&&chain.length<MAX_CHAIN?chain:[];
   let commands=comboEnabled?[...previous,strength]:[],technique=recognizeTechnique(commands);
   if(!technique&&commands.length>1&&!COMBO_TECHNIQUES.some(t=>commands.every((c,i)=>c===t.strengths[i]))){commands=[strength];}

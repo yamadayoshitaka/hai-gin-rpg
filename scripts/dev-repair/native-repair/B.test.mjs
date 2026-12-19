@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {COMBO_TECHNIQUES,recognizeTechnique} from '../../../src/product-game/field-combos.mjs';import {createFieldCombat} from '../../../src/product-game/world-field-combat.mjs';
+test('seven native combo commands retain legacy definitions',()=>{assert.equal(COMBO_TECHNIQUES.length,7);for(const t of COMBO_TECHNIQUES)assert.equal(recognizeTechnique(t.strengths),t);});
+test('unaware rear target supports stealth kill',()=>{const f=createFieldCombat({width:30,height:30});f.bind([{id:'a',position:[0,0,1],alertState:'unaware',yaw:0}]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());});
