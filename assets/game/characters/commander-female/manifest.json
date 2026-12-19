@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "characterId": "commander-female",
-  "status": "pending",
+  "status": "superseded",
   "productionApproved": false,
   "master": null,
   "expectedPath": "master.glb",
@@ -15,5 +15,6 @@
     "draw_sword",
     "sheathe_sword"
   ],
-  "sha256": null
+  "sha256": null,
+  "replacement": "assets/game/characters/test/commander-female/manifest.json"
 }
