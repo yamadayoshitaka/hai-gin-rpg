@@ -272,7 +272,7 @@ function buildActor(p){clear(actor);const h=p.height,r=p.radius;const body=new T
 let heroAnimationAt=0;
 async function loadHeroine(progress){
  if(hero)return;
- const root=new URL(location.pathname.includes('/map-studio-dev/')?'../':'./',location.href);
+ const root=new URL('./',location.href);
  const id='commander-female';
  const assetRoot=new URL('assets/game/characters/test/'+id+'/',root);
  progress('テスト女主人公モデルを確認中…');
