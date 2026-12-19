@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createFieldDestruction} from '../src/world-field-destruction.mjs';
+const leaf={path:'wall',material:'wood',collision:{walkable:false},destruction:{enabled:true,durability:120,fragmentBodyType:'dynamic'}};
+const baked={placements:[{id:'a',objectId:'house'},{id:'b',objectId:'house'}],definitions:{house:{leaves:[leaf]}}};
+const a={path:'a/wall',min:[0,0,1],max:[1,2,2]},b={path:'b/wall',min:[10,0,1],max:[11,2,2]};
+const states=new Map(),field=createFieldDestruction(baked,[a,b],states);
+assert.equal(field.nearest(.5,0,0,0),a);
+assert.equal(field.hit(a,70).hp,50);
+assert.equal(field.hit(a,70).destroyed,true);
+assert.equal(field.hit(a,70),null);
+assert.deepEqual(field.intact(),[b]);
+assert.equal(field.nearest(.5,0,0,0),null);
+assert.deepEqual(createFieldDestruction(baked,[a,b],states).intact(),[b]);
+assert.equal(field.ignite(b),true);
+field.advanceFire(.5,'rain');
+assert.equal(field.fireVisuals().length,0);
+assert.ok(field.charredPaths().has(b.path));
+console.log('Field destruction state regression passed');
