@@ -122,3 +122,22 @@ test('placed royal castle retains all six stair flights and walkable tread heigh
   }
  }
 });
+
+
+test('all registered building assemblies preserve render and collision bounds under placement transforms',async()=>{
+ const {prepareBuildingInstanceGroups}=await import('../src/product-game/map-studio-buildings.mjs');
+ const assemblies=master.objects.filter(o=>o.model?.type==='building-assembly');
+ assert.ok(assemblies.length>0);
+ for(const o of assemblies){
+  const baked=bakeBuildings({buildings:[{id:'audit',objectId:o.id,position:[17,3,-29],yaw:.73,scale:1.4}]},master);
+  const render=new Map(prepareBuildingInstanceGroups(baked).flat().map(p=>[p.path,p.matrix]));
+  for(const p of buildingCollision(baked)){
+   const m=render.get(p.path);assert.ok(m,p.path);
+   const corners=[-.5,.5].flatMap(x=>[0,1].flatMap(y=>[-.5,.5].map(z=>[0,1,2].map(i=>m[i]*x+m[i+4]*y+m[i+8]*z+m[i+12]))));
+   for(let i=0;i<3;i++){
+    assert.ok(Math.abs(p.min[i]-Math.min(...corners.map(v=>v[i])))<1e-6,p.path+' min '+i);
+    assert.ok(Math.abs(p.max[i]-Math.max(...corners.map(v=>v[i])))<1e-6,p.path+' max '+i);
+   }
+  }
+ }
+});
