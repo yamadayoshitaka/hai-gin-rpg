@@ -225,6 +225,16 @@
       "file": "4fd084e4208675e6080a673d87c9ca5636404259a6a1cfac8ed9c512cb8ef746.rgba",
       "N": 256,
       "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#5c5765\"],[\"densityKgM3\",2750],[\"metalness\",0],[\"name\",\"スレート\"],[\"roughness\",0.88],[\"surface\",\"roof\"]]]": {
+      "file": "e5a5bd110ebe4bd6d10235beeafdd363cda770b9892ffdc85328cb5545a4fd00.rgba",
+      "N": 256,
+      "bytes": 786432
+    },
+    "[\"1\",256,[[\"color\",\"#8c2527\"],[\"densityKgM3\",350],[\"metalness\",0],[\"name\",\"紋章織物\"],[\"pattern\",\"carpet\"],[\"roughness\",0.8],[\"surface\",\"fabric\"]]]": {
+      "file": "782e7c97b487b98c958d0cfa7431baf26ff8af34192ccd4e978f3778fe4d20c9.rgba",
+      "N": 256,
+      "bytes": 786432
     }
   }
 }
