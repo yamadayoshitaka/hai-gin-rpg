@@ -3662,6 +3662,16 @@
               "arch-assembly-house/detail-eave-1"
             ]
           }
+        ],
+        "attachments": [
+          {
+            "support": "arch-assembly-house/rear",
+            "dependents": [
+              "arch-assembly-house/decor-clock/p0",
+              "arch-assembly-house/decor-clock/p1",
+              "arch-assembly-house/decor-clock/p2"
+            ]
+          }
         ]
       },
       "provenance": {
