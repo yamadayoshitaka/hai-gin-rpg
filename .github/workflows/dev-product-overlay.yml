@@ -176,6 +176,102 @@ jobs:
           find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/after.sha
           cmp /tmp/base.sha /tmp/after.sha
           sha256sum --quiet -c /tmp/base.sha
+          if [ ! -s pages-dist/dev-product/generated/audio-unified/audio-preview.json ]; then
+            echo "::notice::Recovering generated DEV audio from retained DEV artifacts"
+            for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=dev&status=success&per_page=100" --jq '.workflow_runs[].id'); do
+              names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false and (.name | startswith("github-pages"))) | .name')
+              for name in $names; do
+                mkdir -p /tmp/dev-audio-recovery
+                if gh run download -R "$GITHUB_REPOSITORY" "$run" -n "$name" -D /tmp/dev-audio-recovery && tar -tf /tmp/dev-audio-recovery/artifact.tar | grep 'dev-product/generated/audio-unified/audio-preview.json
+          test -s pages-dist/dev-product/src/product-audio-context.mjs
+          test -s pages-dist/dev-product/data/bgm-context-master.json
+      - name: Verify Pages archive size
+        run: |
+          tar -cf /tmp/pages-size.tar -C pages-dist .
+          bytes=$(stat -c %s /tmp/pages-size.tar)
+          echo "Uncompressed Pages archive: $bytes bytes"
+          test "$bytes" -lt 10000000000
+          rm /tmp/pages-size.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-product-overlay-candidate
+          path: pages-dist
+          include-hidden-files: true
+          retention-days: 7
+      - name: Write deploy verification hashes
+        run: |
+          cd pages-dist/dev-product
+          sha256sum dev-revision.txt map-studio.html qa-reports/dev-architecture/castle-front.jpg > ../../verification/dev.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-product-verification
+          path: verification/
+      - name: Set Pages artifact name
+        id: pages-name
+        run: echo "name=github-pages-dev-product-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+          name: ${{ steps.pages-name.outputs.name }}
+  overlay:
+    needs: prepare
+    if: github.ref_name == 'dev'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev-product-verification
+          path: verification
+      - name: Reject stale published base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          trap 'echo "::error::Failure at line $LINENO: $BASH_COMMAND"' ERR
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id"
+            break
+          done
+          test "$id" = "$(cat verification/base-run.txt)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        with:
+          artifact_name: ${{ needs.prepare.outputs.pages_artifact_name }}
+      - name: Verify isolated DEV revision
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dev-live/qa-reports/dev-architecture
+          cd /tmp/dev-live
+          for i in $(seq 1 12); do
+            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o dev-revision.txt && [ "$(cat dev-revision.txt)" = "$GITHUB_SHA" ]; then
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/map-studio.html?verify=$GITHUB_RUN_ID-$i" -o map-studio.html
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/qa-reports/dev-architecture/castle-front.jpg?verify=$GITHUB_RUN_ID-$i" -o qa-reports/dev-architecture/castle-front.jpg
+              sha256sum -c "$GITHUB_WORKSPACE/verification/dev.sha"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+ > /tmp/dev-audio-member; then
+                  member=$(head -1 /tmp/dev-audio-member)
+                  prefix=${member%/audio-preview.json}
+                  tar -xf /tmp/dev-audio-recovery/artifact.tar -C /tmp/dev-audio-recovery "$prefix"
+                  mkdir -p pages-dist/dev-product/generated/audio-unified
+                  cp -an "/tmp/dev-audio-recovery/$prefix/." pages-dist/dev-product/generated/audio-unified/
+                fi
+                rm -rf /tmp/dev-audio-recovery
+                if [ -s pages-dist/dev-product/generated/audio-unified/audio-preview.json ]; then break 2; fi
+              done
+            done
+          fi
           test -s pages-dist/dev-product/generated/audio-unified/audio-preview.json
           test -s pages-dist/dev-product/src/product-audio-context.mjs
           test -s pages-dist/dev-product/data/bgm-context-master.json
