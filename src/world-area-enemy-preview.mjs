@@ -22,8 +22,8 @@ export function updateEnemyAlert(e,px,pz,dt,{canSee=()=>true}={}){
 }
 export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true,canSee=()=>true}){
  for(const e of enemies){updateEnemyAlert(e,px,pz,dt,{canSee});if(e.alive===false){e.speed=0;continue;}const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
- e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),chase=dist<10&&Math.hypot(x-hx,z-hz)<14;
- const tx=chase?px:hx+Math.cos(e.phase)*radius,tz=chase?pz:hz+Math.sin(e.phase)*radius,dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
+ e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),withinLeash=Math.hypot(x-hx,z-hz)<14,known=e.lastKnownPlayerPosition,investigate=withinLeash&&!!known&&e.alertState!=='unaware',chase=investigate&&e.alertState==='detected'&&e.alertLostSeconds===0;
+ const tx=investigate?known[0]:hx+Math.cos(e.phase)*radius,tz=investigate?known[1]:hz+Math.sin(e.phase)*radius,dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
  const step=Math.min(d,chase?1.75*dt:.85*dt);for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
  if(!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&o.alive!==false&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
  e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/dt;break;}
