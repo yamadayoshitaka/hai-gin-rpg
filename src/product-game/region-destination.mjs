@@ -1,0 +1,1 @@
+export function regionDestinationName({name,capital,stage,location,direction}={}){const labels={castle:'王城',north:'北街区',east:'東街区',south:'南街区',west:'西街区',field:'フィールド'};return capital?'王都セレスティア / '+(labels[stage]||'隣接街区')+(direction?'（'+direction+'方面）':''):location||name||((direction||'隣接')+'方面のフィールド');}
