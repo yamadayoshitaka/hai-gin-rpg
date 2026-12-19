@@ -1,0 +1,29 @@
+name: DEV public byte audit
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-public-byte-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref_name == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare public and source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mismatch=0
+          for f in map-studio.html eryndor-map.html src/map-studio-eryndor.mjs src/map-studio-renderer.mjs; do
+            test -f "$f"
+            curl --fail --silent --show-error --retry 3 -H 'Cache-Control: no-cache' "https://yamadayoshitaka.github.io/hai-gin-rpg/map-studio-dev/$f?audit=${GITHUB_RUN_ID}" -o /tmp/public-byte
+            sha256sum "$f" /tmp/public-byte
+            if ! cmp -s "$f" /tmp/public-byte; then
+              echo "::warning::Source/public byte difference: $f"
+              mismatch=1
+            fi
+          done
+          exit "$mismatch"
