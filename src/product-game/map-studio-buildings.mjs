@@ -88,7 +88,7 @@ function surfaceHeight(p,x,z){if(!p.top)return p.max[1];const t=p.top,dx=x-t.x,d
 export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(const p of parts||[])if(p.walkable&&x>=p.min[0]&&x<=p.max[0]&&z>=p.min[2]&&z<=p.max[2]){const top=surfaceHeight(p,x,z);if(top<=feet+step+1e-5)y=Math.max(y,top);}return y}
 function footprintDistance(p,x,z){const f=p.footprint;if(!f)return Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]));const dx=x-f.x,dz=z-f.z,u=Math.hypot(f.ux,f.uz),v=Math.hypot(f.vx,f.vz);return Math.hypot(Math.max(0,Math.abs((dx*f.ux+dz*f.uz)/u)-u/2),Math.max(0,Math.abs((dx*f.vx+dz*f.vz)/v)-v/2));}
 export function buildingBlocked(parts,x,z,feet,radius,height){
- const nearby=(parts||[]).filter(p=>p.min[1]<feet+height-.05&&footprintDistance(p,x,z)<radius);
+ const nearby=(parts||[]).filter(p=>p.max[1]>feet+1e-5&&p.min[1]<feet+height-.05&&footprintDistance(p,x,z)<radius);
  return nearby.some(p=>{
  const surface=p.walkable?surfaceHeight(p,x,z):-Infinity;
  const top=Number.isFinite(surface)?surface:p.max[1];
