@@ -120,8 +120,8 @@ jobs:
         run: |
           test "$GITHUB_REF" = refs/heads/dev
           python3 tools/product-character-export/reassemble.py
-          python3 -m http.server 4175 --bind 127.0.0.1 >/tmp/product-server.log 2>&1 &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:4175/product-character-export.html -o /dev/null && break; sleep 1; done
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/product-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/product-character-export.html -o /dev/null && break; sleep 1; done
           node tools/product-character-export/export.mjs
           mkdir -p generated/prepared-building-regions
           cp -a prepared-building-regions/. generated/prepared-building-regions/
@@ -132,7 +132,6 @@ jobs:
           (p/'index.json').write_text(json.dumps({'files':[f.name for f in files],'revisions':{json.loads(f.read_text())['sourceRevision']:f.name for f in files}}))
           PYINDEX
       - run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/map-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/map-studio.html -o /dev/null && break; sleep 1; done
           node qa/capital-runtime-smoke.mjs
       - uses: actions/upload-artifact@v4
