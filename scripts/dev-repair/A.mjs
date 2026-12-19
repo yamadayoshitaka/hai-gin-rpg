@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const file='data/map-studio/objects.json';
+const raw=fs.readFileSync(file,'utf8');
+const data=JSON.parse(raw);
+const house=data.objects.find(o=>o.id==='arch-assembly-house');
+assert(house);
+const lintel=house.design.parts.find(p=>p.id==='lintel');
+assert(lintel && lintel.objectId==='arch-part-timber');
+assert.equal(lintel.position[2],2.85);
+assert.equal(lintel.scale[0],2);
+const top=lintel.position[1]+lintel.scale[1];
+assert(Math.abs(top-3.25)<1e-8);
+lintel.position[1]=2.85;
+lintel.scale[1]=0.4;
+const next=JSON.stringify(data,null,2)+'\n';
+if(raw!==next) fs.writeFileSync(file,next);
+console.log('House structural lintel: clear height 2.60m above floor; roof support top unchanged.');
