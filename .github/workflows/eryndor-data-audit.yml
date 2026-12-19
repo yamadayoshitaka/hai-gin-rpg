@@ -9,6 +9,7 @@ on:
       - 'src/world-seamless.mjs'
       - 'src/world-mapchips.mjs'
       - 'map-studio.html'
+      - 'map-development-menu.html'
       - 'data/bgm-context-master.json'
       - 'src/product-audio-context.mjs'
       - 'building-studio.html'
@@ -45,6 +46,8 @@ jobs:
           node-version: '22'
       - name: Test shared optimization profiles
         run: node --test tests/optimization-*.test.mjs
+      - name: Check overview page module syntax
+        run: node --check src/world-overview-page.mjs
       - name: Test independent world area lifecycle
         run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs
       - name: Test near chunk streaming lifecycle
