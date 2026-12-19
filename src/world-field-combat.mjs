@@ -1,10 +1,10 @@
-import {COMBO_TECHNIQUES,LEVEL_LABELS,MAX_CHAIN,recognizeTechnique,techniqueDamage} from './arena-techniques.mjs';
+import {COMBO_TECHNIQUES,LEVEL_LABELS,MAX_CHAIN,enqueueAttack,recognizeTechnique,techniqueDamage} from './arena-techniques.mjs';
 import {CombatActionRuntime} from './combat-action-runtime.js';
 import {availableCombatSkills,combatJobId} from './combat-action-spec.js';
 // Coordinates use metres (one existing battle cell = one metre), never five metre map chips.
 export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyStates=new Map(),playerJobId='sword',playerRarity='N'}){
  const runtime=new CombatActionRuntime({width,height}),player={id:0,team:0,jobId:combatJobId(playerJobId)??'sword',rarity:playerRarity,alive:playerHp>0,hp:playerHp,maxHp:100,mp:playerMp,maxMp:100,x:0,z:0,height:0};
- const skillsFor=u=>availableCombatSkills(u.jobId,u.rarity),basicSkill=u=>skillsFor(u).find(s=>s.kind==='damage'),skill=basicSkill(player),units=[player],byId=new Map();let active=false,target=null;let lastAction=null;let chain=[],chainAt=-Infinity,chainTarget=null;
+ const skillsFor=u=>availableCombatSkills(u.jobId,u.rarity),basicSkill=u=>skillsFor(u).find(s=>s.kind==='damage'),skill=basicSkill(player),units=[player],byId=new Map();let active=false,target=null;let lastAction=null;let chain=[],chainAt=-Infinity,chainTarget=null,buffer=[];
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
  function bind(placements,origin=[0,0]){units.length=1;byId.clear();for(const p of placements){const key=p.id;let state=enemyStates.get(key);if(!state){state={hp:100,alive:true};enemyStates.set(key,state);}const u={id:units.length,team:1,jobId:combatJobId(p.jobId??p.jobName)??'sword',rarity:p.rarity??'N',maxHp:100,mp:100,maxMp:100,...state,x:p.position[0],z:p.position[2],height:p.position[1],placement:p,key};units.push(u);byId.set(key,u);p.alive=u.alive;p.hp=u.hp;}target=null;active=false;chain=[];chainTarget=null;chainAt=-Infinity;}
  function sync(){for(const u of units.slice(1)){const p=u.placement;u.x=p.position[0];u.z=p.position[2];u.height=p.position[1];p.hp=u.hp;p.alive=u.alive;}}
@@ -14,12 +14,13 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   runtime.beginTick(dt,units);const candidates=units.slice(1).filter(u=>u.alive&&u.hp>0&&Math.abs(u.height-y)<1.8&&canHit(player,u)).sort((a,b)=>distance(a,player)-distance(b,player));
   target=candidates[0]??null;const d=target?distance(target,player):Infinity;active=player.alive&&d<(active?8:6.5);
   if(active)for(const u of candidates){const skill=basicSkill(u);if(!skill||distance(u,player)>skill.range||runtime.time<(u._skillNext?.[skill.id]||0))continue;if(runtime.fireSkill(u,skill,player,units))u.combatPoseUntil=runtime.time+.55;}
-  syncStates();return {active,target:active?target:null,hp:player.hp,mp:player.mp};
+  if(!active||buffer.some(c=>c.target!==target?.key))buffer.length=0;else if(buffer.length&&runtime.time>=(player._skillNext?.[skill?.id]||0)){const command=buffer.shift();if(runtime.time-command.at<=2)attack({canHit,level:command.level,buffered:true});}syncStates();return {active,target:active?target:null,hp:player.hp,mp:player.mp};
  }
- function attack({canHit=()=>true,level=null}={}){
+ function attack({canHit=()=>true,level=null,buffered=false}={}){
   if(!skill)return false;
   const {power,mp,cooldown,range}=skill;
-  if(!active||!target?.alive||!player.alive||!canHit(player,target)||distance(player,target)>range||runtime.time<(player._skillNext?.[skill.id]||0)||player.mp<mp)return false;
+  if(!active||!target?.alive||!player.alive||!canHit(player,target)||distance(player,target)>range||player.mp<mp)return false;
+  if(runtime.time<(player._skillNext?.[skill.id]||0)){if(!buffered&&player.jobId==='sword'&&Object.hasOwn(LEVEL_LABELS,level))enqueueAttack(buffer,{level,target:target.key,at:runtime.time},chain.length);return false;}
   const comboEnabled=player.jobId==='sword'&&Object.hasOwn(LEVEL_LABELS,level);const previous=comboEnabled&&chainTarget===target.key&&runtime.time-chainAt<=Math.max(1.5,cooldown+.5)&&chain.length<MAX_CHAIN?chain:[];const commands=comboEnabled?[...previous,level]:[];const technique=recognizeTechnique(commands);const hit=runtime.fireSkill(player,{...skill,power:techniqueDamage(power,technique),mp,cooldown,range},target,units);if(hit){chain=technique?[]:commands;chainAt=runtime.time;chainTarget=target.key;lastAction={id:technique?.id??skill.id,animation:technique?.clip??skill.animation,effect:skill.effect};player.combatPoseUntil=runtime.time+.6;syncStates();}return hit;
  }
  function useSkill(id,{canHit=()=>true}={}){
