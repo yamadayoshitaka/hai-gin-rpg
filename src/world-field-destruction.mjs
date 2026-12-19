@@ -18,5 +18,5 @@ export function createFieldDestruction(baked,parts,states=new Map()){
  function intact(){return parts.filter(p=>!states.get(p.path)?.destroyed&&!falling.has(p.path));}
  function nearest(x,y,z,yaw,range=3){let target=null,best=Infinity;const fx=Math.sin(yaw),fz=Math.cos(yaw);for(const p of parts){if(!leaves.has(p.path)||falling.has(p.path)||states.get(p.path)?.destroyed||p.max[1]<y+.1||p.min[1]>y+2)continue;const px=Math.max(p.min[0],Math.min(p.max[0],x)),pz=Math.max(p.min[2],Math.min(p.max[2],z)),dx=px-x,dz=pz-z,d=Math.hypot(dx,dz);if(d<=range&&d<best&&(d<.3||(dx*fx+dz*fz)/d>-.15)){target=p;best=d;}}return target;}
  function hit(part,power){const leaf=leaves.get(part?.path);if(!leaf||falling.has(part.path)||states.get(part.path)?.destroyed)return null;const state=applyBuildingDamage(leaf,states.get(part.path)||{},power);states.set(part.path,state);if(state.destroyed)for(const f of falling.values())f.sleeping=false;return {path:part.path,material:leaf.material,...state};}
- return {nearest,hit,intact,collapseCandidates,releaseUnsupported,stepFalls,destroyed:()=>new Set([...states].filter(([,s])=>s.destroyed).map(([k])=>k))};
+ return {fallingTransforms:()=>[...falling].map(([path,f])=>({path,...f.state})),nearest,hit,intact,collapseCandidates,releaseUnsupported,stepFalls,destroyed:()=>new Set([...states].filter(([,s])=>s.destroyed).map(([k])=>k))};
 }
