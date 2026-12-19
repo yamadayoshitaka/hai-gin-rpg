@@ -6,7 +6,7 @@ export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true}={}){
  if(!p||typeof heightAt!=='function')return [];
  const t=p.tileSize,origin=map.continentOrigin||[0,0],result=[];
  for(const e of p.enemies||map.enemies||[]){const [x,,z]=e.position||[],y=heightAt(p,x/t,z/t);if(!Number.isFinite(y)||!enemyWalkable(p,x,z,y,canPlace))continue;
- result.push({...e,modelRef:e.modelRef||ENEMY_PREVIEW.modelRef,position:[x,y,z],home:[x,y,z],worldPosition:[x+origin[0],z+origin[1]],yaw:e.yaw||0,speed:0,phase:0});}
+ result.push({...e,modelRef:e.modelRef||ENEMY_PREVIEW.modelRef,position:[x,y,z],home:[x,y,z],worldPosition:[x+origin[0],z+origin[1]],yaw:e.yaw||0,speed:0,phase:0,alertness:0,alertState:'unaware',lastKnownPlayerPosition:null,alertLostSeconds:0});}
  return result;
 }
 function enemyWalkable(p,x,z,y,canPlace){const t=p.tileSize,r=.35;return [[0,0],[-r,-r],[r,r],[-r,r],[r,-r]].every(([a,b])=>{const i=Math.floor((x+a)/t),j=Math.floor((z+b)/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]})&&canPlace(x,y,z,r);}
