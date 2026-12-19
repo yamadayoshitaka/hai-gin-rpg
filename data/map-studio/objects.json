@@ -4498,6 +4498,18 @@
               "arch-assembly-castle/tower11/battlement11",
               "arch-assembly-castle/tower11/battlement12"
             ]
+          },
+          {
+            "support": "arch-assembly-castle/front0",
+            "dependents": [
+              "arch-assembly-castle/gate-top"
+            ]
+          },
+          {
+            "support": "arch-assembly-castle/front1",
+            "dependents": [
+              "arch-assembly-castle/gate-top"
+            ]
           }
         ]
       },
