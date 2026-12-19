@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Recover historical candidate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,4 +51,10 @@ jobs:
           git add assets/game/characters/test/commander-female/model/candidates/r53 assets/game/characters/test/commander-female/model/body
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Preserve R53 test heroine source candidates"
-          git push origin HEAD:refs/heads/dev
+          for attempt in 1 2 3; do
+            git fetch origin dev
+            git rebase origin/dev
+            if git push origin HEAD:refs/heads/dev; then exit 0; fi
+            sleep 2
+          done
+          exit 1
