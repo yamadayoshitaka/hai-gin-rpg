@@ -1,0 +1,23 @@
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage();
+ const errors=[],legacy=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route(/\/world-preview\//,r=>{legacy.push(r.request().url());return r.abort()});
+ await page.goto('http://127.0.0.1:4173/world-action-export.html?stageExport=1&motion=master-job-v1');
+ await page.waitForFunction(()=>typeof window.stageExportCast==='function',{},{timeout:120000});
+ const bytes=Buffer.from(await page.evaluate(async()=>Array.from(new Uint8Array(await window.stageExportCast('commander-female')))));
+ assert.equal(bytes.toString('ascii',0,4),'glTF');
+ assert.equal(bytes.readUInt32LE(8),bytes.length);
+ const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
+ assert.ok(gltf.skins?.length,'skeletal rig required');
+ const names=gltf.animations?.map(a=>a.name)||[];
+ for(const n of ['idle','walk','run','crouch_idle','crouch_walk'])assert.ok(names.includes(n),'missing '+n);
+ assert.deepEqual(legacy,[]);assert.deepEqual(errors,[]);
+ await mkdir('assets/game/characters',{recursive:true});
+ await writeFile('assets/game/characters/commander-female.glb',bytes);
+ console.log({bytes:bytes.length,names});
+}finally{await browser.close()}
