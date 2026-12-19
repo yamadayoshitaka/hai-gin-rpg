@@ -1,3 +1,5 @@
+import {compileBuilding} from './building-compiler.mjs';
+import {buildingPlacementBounds} from './map-studio-buildings.mjs';
 // Read the authored 2D stage; this module only selects an overlapping view.
 const TILE=5,CENTER=280,CASTLE=75,OUTER=Math.sqrt(11)*75;
 export const CAPITAL_STAGE_IDS=Object.freeze(['castle','north','east','south','west','field']);
@@ -29,10 +31,20 @@ export function capitalWorldPosition(map,x,z){return [map.region[0]*TILE+x*TILE,
 export function createCapitalEditor(source,master,initial={}){
  const clone=()=>structuredClone(source),edits={tiles:{},heights:{},buildings:{},enemies:{},props:{},...initial};
  const objects=new Map(master.objects.map(o=>[o.id,o]));
- const footprint=p=>{const d=objects.get(p.objectId)?.dimensions;if(!d)return [0,0];const a=Math.abs(Math.cos(p.yaw||0)),b=Math.abs(Math.sin(p.yaw||0)),s=p.scale||1;return [(d.width*a+d.depth*b)*s/2,(d.width*b+d.depth*a)*s/2];};
+ const definitions=new Map(),extents=new Map();
+ const footprint=p=>{
+  const o=objects.get(p.objectId);if(!o)return [0,0];
+  const yaw=p.yaw??0,scale=p.scale??1,key=JSON.stringify([p.objectId,yaw,scale]);
+  if(extents.has(key))return extents.get(key);
+  if(!definitions.has(p.objectId))definitions.set(p.objectId,compileBuilding(master,p.objectId));
+  const {min,max}=buildingPlacementBounds(definitions.get(p.objectId),{position:[0,0,0],yaw,scale});
+  const extent=[Math.max(Math.abs(min[0]),Math.abs(max[0])),Math.max(Math.abs(min[2]),Math.abs(max[2]))];
+  extents.set(key,extent);return extent;
+ };
  const data=()=>{const s=clone();for(const [k,v] of Object.entries(edits.tiles)){const [x,z]=k.split(',').map(Number);const i=s.palette.indexOf(v);if(i<0){s.palette.push(v)}if(s.rows[z]&&x>=0&&x<s.width)s.rows[z][x]=i<0?s.palette.length-1:i}
   for(const [k,v] of Object.entries(edits.heights)){const [x,z]=k.split(',').map(Number);if(s.heightRows[z]&&x>=0&&x<=s.width&&Number.isFinite(v))s.heightRows[z][x]=v;}
   for(const key of ['buildings','enemies','props']){const changes=edits[key];for(const section of s.sections)section[key]=(section[key]||[]).filter(p=>!Object.hasOwn(changes,p.id));for(const p of Object.values(changes)){if(!p)continue;const section=s.sections.find(a=>a.id===capitalStageAt(p.position[0],p.position[2],s.plan));if(section)section[key].push({...p,...(key==='buildings'?{halfExtent:footprint(p)}:{})})}}
+  for(const section of s.sections)for(const p of section.buildings||[])p.halfExtent=footprint(p);
   return s;};
  function region(cx,cz){return capitalRegion(data(),cx,cz)}
  function capture(map){const [u,v]=map.region,[wx,wz]=map.continentOrigin,base=capitalRegion(source,u+map.width/2,v+map.height/2,map.width);
