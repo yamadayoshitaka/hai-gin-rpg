@@ -94,7 +94,7 @@ export async function readRegressionFace(character,{alive=()=>true,progress=()=>
  if(character==='commander-female'&&new URLSearchParams(globalThis.location.search).get('testSource')==='r53'&&new URLSearchParams(globalThis.location.search).has('stageExport')){
  const root=new URL('../assets/game/characters/test/commander-female/model/candidates/r53/',import.meta.url);
  const response=await fetch(new URL('manifest.json',root),{cache:'no-store'});if(!response.ok)throw Error('テスト候補台帳取得失敗');
- const manifest=await response.json();const item=manifest.files?.find(f=>f.path==='commander-female_master_head.glb');if(manifest.status!=='candidate'||!item||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('テスト候補台帳不正');
+ const manifest=await response.json();const item=manifest.files?.find(f=>f.path==='fitted-hair-study/commander-female_fitted_hair_head.glb');if(manifest.status!=='candidate'||!item||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('テスト候補台帳不正');
  const model=await fetch(new URL(item.path,root));if(!model.ok)throw Error('テスト候補GLB取得失敗');const buffer=await model.arrayBuffer();verifyRegressionGLB(buffer);if(buffer.byteLength!==item.bytes||await checksum(buffer)!==item.sha256)throw Error('テスト候補GLB照合失敗');if(!alive())throw Error('読み込み中断');
  return {buffer,name:item.path,version:53,sha256:item.sha256,location:'DEV test candidate',blob:new Blob([buffer],{type:'model/gltf-binary'}),base:'',castId:character,preserveMaster:true,hairStyle:'original',source:'test-r53-candidate'};
  }
