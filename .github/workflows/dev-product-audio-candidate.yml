@@ -1,4 +1,5 @@
 name: DEV product audio release candidate
+# Refresh isolated DEV candidate after verified renderer optimization.
 on:
   workflow_dispatch:
   push:
