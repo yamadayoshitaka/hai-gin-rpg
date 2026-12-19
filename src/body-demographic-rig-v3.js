@@ -91,7 +91,7 @@ async function checksum(buffer){return Array.from(new Uint8Array(await crypto.su
 function verifyRegressionGLB(buffer){const v=new DataView(buffer);if(buffer.byteLength<20||v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('GLB形式不正')}
 export async function readRegressionFace(character,{alive=()=>true,progress=()=>{}}={}){
  if(!/^[a-z0-9-]+$/.test(character))throw Error('人物ID不正');
- if(character==='commander-female'&&new URLSearchParams(location.search).get('testSource')==='r53'&&new URLSearchParams(location.search).has('stageExport')){
+ if(character==='commander-female'&&new URLSearchParams(globalThis.location.search).get('testSource')==='r53'&&new URLSearchParams(globalThis.location.search).has('stageExport')){
  const root=new URL('../assets/game/characters/test/commander-female/model/candidates/r53/',import.meta.url);
  const response=await fetch(new URL('manifest.json',root),{cache:'no-store'});if(!response.ok)throw Error('テスト候補台帳取得失敗');
  const manifest=await response.json();const item=manifest.files?.find(f=>f.path==='commander-female_master_head.glb');if(manifest.status!=='candidate'||!item||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('テスト候補台帳不正');
