@@ -29,6 +29,9 @@ on:
       - 'src/building-compiler.mjs'
       - 'data/map-studio/objects.json'
       - 'src/world-area-*.mjs'
+      - 'src/world-overview-*.mjs'
+      - 'world-overview-dev.html'
+      - 'tests/world-overview.test.mjs'
       - 'tests/world-area.test.mjs'
       - 'src/map-studio-eryndor.mjs'
       - 'data/map-studio/chapter-01-eryndor*'
@@ -43,7 +46,7 @@ jobs:
       - name: Test shared optimization profiles
         run: node --test tests/optimization-*.test.mjs
       - name: Test independent world area lifecycle
-        run: node --test tests/world-area.test.mjs
+        run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs
       - name: Test near chunk streaming lifecycle
         run: node scripts/test-near-chunk-policy.mjs
       - name: Check editor syntax and generate all location regions
