@@ -22,7 +22,7 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   else if(!buffer.length&&runtime.time-Math.max(chainAt,readyAt())>1.6)resetCombo();
   syncStates();return {active,target:active?target:null,hp:player.hp,mp:player.mp};
  }
- function pushTarget(victim,amount,canHit){if(!victim.alive||!victim.placement)return;const dx=victim.x-player.x,dz=victim.z-player.z,d=Math.hypot(dx,dz);if(d<.001)return;const nx=victim.x+dx/d*amount,nz=victim.z+dz/d*amount;if(nx<0||nz<0||nx>=width||nz>=height||!canHit(victim,{...victim,x:nx,z:nz}))return;victim.x=nx;victim.z=nz;victim.placement.position[0]=nx;victim.placement.position[2]=nz;}
+ function pushTarget(victim,amount,canHit){if(!victim.alive||!victim.placement)return;const dx=victim.x-player.x,dz=victim.z-player.z,d=Math.hypot(dx,dz);if(d<.001)return;for(const fraction of [1,.75,.5,.25]){const nx=victim.x+dx/d*amount*fraction,nz=victim.z+dz/d*amount*fraction;if(nx<0||nz<0||nx>=width||nz>=height||!canHit(victim,{...victim,x:nx,z:nz}))continue;victim.x=nx;victim.z=nz;victim.placement.position[0]=nx;victim.placement.position[2]=nz;return;}}
  function attack({canHit=()=>true,strength='medium',buffered=false}={}){
   const grade=ATTACK_STRENGTHS[strength];if(!skill||!grade)return false;
   if(!active||!target?.alive||!player.alive||(player.impact?.down||player.impact?.recovering)||player.mp<skill.mp)return false;
