@@ -1,0 +1,22 @@
+name: DEV runtime regression
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/dev-repair/actor-impact.test.mjs
+      - run: node --check src/product-game/world-field-combat.mjs
+      - run: node --check src/product-game/map-studio-renderer.mjs
+      - run: |
+          node --input-type=module -e 'import fs from "node:fs";const s=fs.readFileSync("map-studio.html","utf8");const m=[...s.matchAll(/<script\b[^>]*type=["\x27]module["\x27][^>]*>([\s\S]*?)<\/script>/g)].filter(x=>x[1].trim());if(!m.length)throw Error("No inline modules");m.forEach((x,i)=>fs.writeFileSync("/tmp/map-runtime-"+i+".mjs",x[1]));'
+          for f in /tmp/map-runtime-*.mjs; do node --check "$f"; done
