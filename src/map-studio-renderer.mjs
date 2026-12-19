@@ -325,7 +325,7 @@ async function loadHeroine(progress){
 }
 function animateHero(speed,crouch,dt,combat=false,combatAction=null){
  if(!heroMixer)return;
- const moving=speed>.012,running=moving&&speed>3.65,preferred=combatAction==='attack'?['slash_down','slash_diag','attack']:combatAction==='guard'?['sword_guard','high_guard']:combat?[moving?'combat_walk':'combat_idle',moving?'walk':'idle']:[crouch?(moving?'crouch_walk':'crouch_idle'):running?'run':moving?'walk':'idle'];
+ const moving=speed>.012,running=moving&&speed>3.65,preferred=combatAction==='cast'?['cast','magic_cast','skill','attack']:combatAction==='ranged'?['ranged','bow_shot','attack']:combatAction==='skill'?['skill','attack']:combatAction==='attack'?['slash_down','slash_diag','attack']:combatAction==='guard'?['sword_guard','high_guard']:combat?[moving?'combat_walk':'combat_idle',moving?'walk':'idle']:[crouch?(moving?'crouch_walk':'crouch_idle'):running?'run':moving?'walk':'idle'];
  const clip=preferred.map(n=>heroClips.find(a=>a.name===n)).find(Boolean)||heroClips.find(a=>a.name==='idle');
  if(clip&&heroAction?.getClip()!==clip){const next=heroMixer.clipAction(clip);next.reset().setLoop(THREE.LoopRepeat,Infinity).setEffectiveWeight(1).fadeIn(.12).play();heroAction?.fadeOut(.12);heroAction=next}
  if(heroAction)heroAction.setEffectiveTimeScale(combatAction?1:moving?Math.max(.45,Math.min(2.5,speed*heroAction.getClip().duration/1.75)):1);
