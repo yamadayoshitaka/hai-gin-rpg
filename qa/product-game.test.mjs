@@ -63,7 +63,7 @@ const stage=JSON.parse(fs.readFileSync('data/map-studio/chapter-01-eryndor-capit
 
 test('walkable step, jump and chest-high ledge have swept landings; taller wall and blocked ceiling are rejected',()=>{
  const make=(rise,blocked=()=>false)=>planTraversal({x:0,y:0,z:0,dx:1,dz:0,height:1.75,radius:.28,ground:(x,z,feet,limit)=>x>=.4?rise:0,canStand:()=>true,blocked});
- for(const [h,kind] of [[.48,'step'],[.8,'jump'],[1.15,'climb']]){const t=make(h);assert.equal(t?.kind,kind);assert.deepEqual(traversalPose(t,0),t.from);assert.ok(Math.abs(traversalPose(t,t.duration)[1]-h)<1e-6);assert.ok(t.to[0]>=.4);}
+ for(const [h,kind] of [[.48,'step'],[.8,'jump'],[1.15,'climb']]){const t=make(h);assert.equal(t?.kind,kind);assert.equal(t.clip,{step:'step_up',jump:'jump',climb:'ledge_climb'}[kind]);assert.deepEqual(traversalPose(t,0),t.from);assert.ok(Math.abs(traversalPose(t,t.duration)[1]-h)<1e-6);assert.ok(t.to[0]>=.4);}
  assert.equal(make(1.4),null);assert.equal(make(.8,(x,y)=>y>.50),null);assert.equal(planTraversal({x:0,y:0,z:0,dx:1,dz:0,height:1.75,radius:.28,ground:()=>0,canStand:()=>true,blocked:()=>false}),null);
 });
 test('actual royal entry has continuous walkable paving and step-to-floor landing',()=>{

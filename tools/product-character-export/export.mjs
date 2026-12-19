@@ -17,7 +17,7 @@ try{
    await (await pending).saveAs(target+'/master.glb');
    const b=await readFile(target+'/master.glb');assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
    const g=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12))),names=g.animations?.filter(a=>a.channels?.length).map(a=>a.name)||[];
-   assert.ok(g.skins?.length>0,'skeletal rig required');const required=['idle','walk','crouch_idle','crouch_walk',...(id==='commander-female'?['draw_sword','sheathe_sword','slash_diag','slash_down','high_heavy','step_slash','combat_idle','combat_walk']:[])];for(const name of required)assert.ok(names.includes(name),'missing '+name);
+   assert.ok(g.skins?.length>0,'skeletal rig required');const required=['idle','walk','crouch_idle','crouch_walk','step_up','ledge_climb',...(id==='commander-female'?['draw_sword','sheathe_sword','slash_diag','slash_down','high_heavy','step_slash','combat_idle','combat_walk']:[])];for(const name of required)assert.ok(names.includes(name),'missing '+name);
    const orig=await readFile('assets/product-game/intake/'+id+'/source.glb');const original=JSON.parse(orig.toString('utf8',20,20+orig.readUInt32LE(12)));for(const a of original.animations||[])assert.ok(names.includes(a.name),'face/hair action missing '+a.name);
    const hairNodes=(g.nodes||[]).filter(n=>/hair|wig|braid|fringe|ponytail/i.test(n.name||''));assert.ok(hairNodes.length,'hair nodes missing');
    assert.ok(g.nodes.some(n=>n.extras?.stageBodyProfile?.castId===id),'body identity missing');

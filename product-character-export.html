@@ -381,24 +381,44 @@ function stageStealthPose(id,phase){
  actor.position.x+=(peek?sign*.12*peekBlend:sideMove?sign*.025*wave:0)*actor.scale.x;
  actor.updateMatrixWorld(true);
 }
+// Traversal clips use the product rig, not an old game runtime. Root travel
+// remains the collision-tested world trajectory; this clip only poses the body.
+const STAGE_TRAVERSAL_CLIPS={step_up:.42,ledge_climb:.85};
+function stageTraversalPose(id,phase){
+ poseRest();
+ const p=T.MathUtils.clamp(phase,0,1),envelope=Math.sin(p*Math.PI),lead=Math.sin(Math.min(1,p/.72)*Math.PI),follow=Math.sin(T.MathUtils.clamp((p-.28)/.72,0,1)*Math.PI),climb=id==='ledge_climb';
+ if(climb){
+  const reach=Math.sin(T.MathUtils.clamp(p/.65,0,1)*Math.PI*.5)*(1-T.MathUtils.smoothstep(p,.72,1));
+  const pull=Math.sin(Math.PI*p)*.55;
+  arm('l',.20+1.65*reach,.35+.45*pull,.18);arm('r',.20+1.65*reach,.35+.45*pull,.18);
+  leg('l',.12+1.36*lead,.22+1.24*lead,.12,.12*lead);
+  leg('r',.12+.96*follow-.25*lead,.22+.95*follow,.12,.09*follow);
+  rotateWorld('spine_01',.39*envelope,0,0);rotateWorld('spine_02',.15*envelope,0,0);rotateWorld('neck_01',-.18*envelope,0,0);
+ }else{
+  leg('l',.12+1.02*lead,.22+.95*lead,.075,.12*lead);leg('r',.12+.65*follow-.20*lead,.22+.68*follow,.075,.09*follow);
+  arm('l',.18-.25*lead+.15*follow,.42+.28*envelope,.16);arm('r',.18+.44*lead-.20*follow,.42+.28*envelope,.16);
+  rotateWorld('spine_01',.18*envelope,0,0);
+ }
+ actor.updateMatrixWorld(true);const y=Math.min(...['l','r'].map(s=>supportHeight(s)));if(Number.isFinite(y))actor.position.y+=groundRef*actor.scale.y-y;actor.updateMatrixWorld(true);
+}
 function bakeCastActions(){
  const stageExport=new URLSearchParams(location.search).has('stageExport'),jobMoves=JOB_COMBAT[equipmentState.job]||[],selected=stageExport?jobMoves.filter(k=>COMBAT[k]||originalActionDuration(k)):[...jobMoves.filter(k=>COMBAT[k]?.kind==='attack').slice(0,2),...jobMoves.filter(k=>COMBAT[k]?.kind==='defense').slice(0,1)];
  const ids=[...new Set(['idle','walk','run','jump','talk','wave','hit_light','hit_heavy','fall_back','recover',...selected])].filter(k=>originalActionDuration(k)||COMBAT[k]);
  const stageMode=new URLSearchParams(location.search).has('stageExport'),swordReady=stageMode&&equipmentState.job==='swordsman'&&!!equipment.sheathFrame();if(swordReady)ids.push('draw_sword','sheathe_sword','combat_idle','combat_walk');
  if(stageExport&&equipmentState.job==='regent')for(const id of ['fire','ice','lightning','holy','heal'])if(COMBAT[id]&&!ids.includes(id))ids.push(id);
  if(stageExport)for(const id of ['defeated','down'])if(originalActionDuration(id)||COMBAT[id])ids.push(id);
- ids.push(...Object.keys(STAGE_STEALTH_CLIPS));
+ ids.push(...Object.keys(STAGE_STEALTH_CLIPS));if(stageExport)ids.push(...Object.keys(STAGE_TRAVERSAL_CLIPS));
  const weaponNodes=[];actor.traverse(o=>{if(o.userData.part==='weapon'||o.userData.part==='scabbard')weaponNodes.push(o)});
  const bladeMarkers=stageExport&&equipmentState.job==='swordsman'?['castle_blade_base','castle_blade_tip'].map(name=>{const old=actor.getObjectByName(name);if(old)return old;const o=new T.Object3D();o.name=name;actor.add(o);return o;}):[];
  const nodes=[...new Set([actor,...bones.values(),...weaponNodes,...bladeMarkers])],morphNodes=[];actor.traverse(o=>{if(o.isMesh&&o.visible&&o.morphTargetInfluences?.length)morphNodes.push(o)});
  const prev={action,t,paused,qaSampling,weaponStored};const clips=[];
- try{for(const id of ids){const stealth=STAGE_STEALTH_CLIPS[id],source=id==='combat_idle'?'idle':id==='combat_walk'?'walk':id;if(!stealth)selectAction(source);weaponStored=swordReady&&(stealth||['idle','walk','run','draw_sword'].includes(id));paused=true;qaSampling=true;const baseDuration=stealth||COMBAT[source]?.duration||originalActionDuration(source),duration=baseDuration/AGING[$('age').value][0]/($('build').value==='fat'?(COMBAT[id]?.88:.87):1),frames=Math.max(2,Math.ceil(duration*15)),times=[],samples=nodes.map(o=>({o,p:[],q:[]})),weights=morphNodes.map(o=>({o,w:[]}));
-  for(let i=0;i<=frames;i++){t=duration*i/frames;times.push(t);if(stealth){stageStealthPose(id,i/frames);equipment.resetWeapon();if(swordReady){const stored=equipment.weaponPath('sheathe_sword',1);if(stored)equipment.setWeaponWorld(stored,'sheathed');}}else updatePose(0);if(bladeMarkers.length){actor.updateMatrixWorld(true);const segment=equipment.bladeSegment();if(segment)for(let j=0;j<2;j++)bladeMarkers[j].position.copy(actor.worldToLocal(segment[j].clone()));}for(const a of samples){a.p.push(...a.o.position.toArray());const k=a.o.quaternion.toArray();if(a.q.length&&k.reduce((sum,x,j)=>sum+x*a.q[a.q.length-4+j],0)<0)for(let j=0;j<4;j++)k[j]*=-1;a.q.push(...k)}for(const a of weights)a.w.push(...a.o.morphTargetInfluences)}
+ try{for(const id of ids){const traversal=STAGE_TRAVERSAL_CLIPS[id],stealth=STAGE_STEALTH_CLIPS[id],source=id==='combat_idle'?'idle':id==='combat_walk'?'walk':id;if(!stealth&&!traversal)selectAction(source);weaponStored=swordReady&&(stealth||traversal||['idle','walk','run','draw_sword'].includes(id));paused=true;qaSampling=true;const baseDuration=traversal||stealth||COMBAT[source]?.duration||originalActionDuration(source),duration=traversal||baseDuration/AGING[$('age').value][0]/($('build').value==='fat'?(COMBAT[id]?.88:.87):1),frames=Math.max(2,Math.ceil(duration*15)),times=[],samples=nodes.map(o=>({o,p:[],q:[]})),weights=morphNodes.map(o=>({o,w:[]}));
+  for(let i=0;i<=frames;i++){t=duration*i/frames;times.push(t);if(stealth||traversal){if(traversal)stageTraversalPose(id,i/frames);else stageStealthPose(id,i/frames);equipment.resetWeapon();if(swordReady){const stored=equipment.weaponPath('sheathe_sword',1);if(stored)equipment.setWeaponWorld(stored,'sheathed');}}else updatePose(0);if(bladeMarkers.length){actor.updateMatrixWorld(true);const segment=equipment.bladeSegment();if(segment)for(let j=0;j<2;j++)bladeMarkers[j].position.copy(actor.worldToLocal(segment[j].clone()));}for(const a of samples){a.p.push(...a.o.position.toArray());const k=a.o.quaternion.toArray();if(a.q.length&&k.reduce((sum,x,j)=>sum+x*a.q[a.q.length-4+j],0)<0)for(let j=0;j<4;j++)k[j]*=-1;a.q.push(...k)}for(const a of weights)a.w.push(...a.o.morphTargetInfluences)}
   const tracks=[];for(const a of samples){if(!a.p.every(Number.isFinite)||!a.q.every(Number.isFinite))throw Error('動作サンプル異常 '+id);tracks.push(new T.VectorKeyframeTrack(a.o.uuid+'.position',times,a.p),new T.QuaternionKeyframeTrack(a.o.uuid+'.quaternion',times,a.q))}
   for(const a of weights)if(a.w.every(Number.isFinite))tracks.push(new T.NumberKeyframeTrack(a.o.uuid+'.morphTargetInfluences',times,a.w));
   clips.push(new T.AnimationClip(id,duration,tracks).optimize());
  }}finally{selectAction(prev.action);t=prev.t;paused=prev.paused;qaSampling=prev.qaSampling;weaponStored=prev.weaponStored;poseRest();updatePose(0)}
- for(const id of ['idle','walk','run','jump','hit_light','hit_heavy','fall_back','recover',...(swordReady?['draw_sword','sheathe_sword','combat_idle','combat_walk']:[])])if(!clips.some(c=>c.name===id&&c.tracks.length))throw Error('必須動作不足: '+id);return clips;
+ for(const id of ['idle','walk','run','jump','hit_light','hit_heavy','fall_back','recover',...(stageExport?['step_up','ledge_climb']:[]),...(swordReady?['draw_sword','sheathe_sword','combat_idle','combat_walk']:[])])if(!clips.some(c=>c.name===id&&c.tracks.length))throw Error('必須動作不足: '+id);return clips;
 }
 window.__castActionDurations=()=>({walk:originalActionDuration('walk'),run:originalActionDuration('run')});
 let lastExportActionNames=[];

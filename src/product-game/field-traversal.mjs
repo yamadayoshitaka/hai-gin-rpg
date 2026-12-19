@@ -11,7 +11,7 @@ export function planTraversal({x,y,z,dx,dz,height,radius,ground,canStand,blocked
  for(const distance of [.32,.46,.60,.78,.96,1.14].map(v=>v+radius*.5)){
   const a=x+ux*distance,b=z+uz*distance,top=ground(a,b,y,maxRise),rise=top-y;
   if(!Number.isFinite(top)||rise<=.35||rise>maxRise+1e-6||!canStand(a,b,top))continue;
-  const kind=rise<=height*.34?'step':rise<=height*.52?'jump':'climb',t={kind,from:[x,y,z],to:[a,top,b],duration:kind==='step'?.42:kind==='jump'?.65:.85,clearance:kind==='step'?.07:.14};
+  const kind=rise<=height*.34?'step':rise<=height*.52?'jump':'climb',t={kind,clip:kind==='step'?'step_up':kind==='climb'?'ledge_climb':'jump',from:[x,y,z],to:[a,top,b],duration:kind==='step'?.42:kind==='jump'?.65:.85,clearance:kind==='step'?.07:.14};
   let safe=true;
   for(let i=1;i<=20;i++){const [px,py,pz]=traversalPose(t,t.duration*i/20);if(blocked(px,py,pz)||ground(px,pz,y,maxRise)>py+.015){safe=false;break;}}
   if(safe)return t;
