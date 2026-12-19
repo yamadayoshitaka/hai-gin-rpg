@@ -274,20 +274,17 @@ async function loadHeroine(progress){
  if(hero)return;
  const root=new URL(location.pathname.includes('/map-studio-dev/')?'../':'./',location.href);
  const id='commander-female';
- let cache=null,key=null,blob=null,mobileKey=null;
- try{
-  const snapshot=await fetch(new URL('src/snapshot.json',root),{cache:'no-cache'}).then(r=>r.ok?r.json():null);
-  const {registeredHero}=await import(new URL('src/hero-master-v781.js',root).href);
-  const record=await registeredHero(id);
-  if(record?.batchRevision||snapshot?.source_commit)mobileKey='v1:'+id+':'+(record?.batchRevision||snapshot.source_commit)+':master-job-v1';
-  if(record?.batchRevision&&snapshot?.source_commit&&'caches' in window){
-   cache=await caches.open('world-player-motion-v2');
-   key=new URL('stage-motion-cache/'+encodeURIComponent(id)+'/'+encodeURIComponent(record.batchRevision+'-'+snapshot.source_commit+'-master-job-v1'),root).href;
-   
-  }
- }catch(e){console.warn('Existing world actor cache unavailable',e);cache=null;key=null;}
- 
- if(cache&&key)try{const hit=await cache.match(key);if(hit)blob=await hit.blob();}catch(e){console.warn('Source actor cache read',e);}
+ const assetRoot=new URL('assets/game/characters/'+id+'/',root);
+ progress('登録済み女主人公モデルを確認中…');
+ const response=await fetch(new URL('manifest.json',assetRoot),{cache:'no-cache'});
+ if(!response.ok)throw Error('女主人公台帳 HTTP '+response.status);
+ const manifest=await response.json();
+ if(manifest.characterId!==id||manifest.status!=='ready'||manifest.productionApproved!==true||!/^[a-f0-9]{64}$/.test(manifest.sha256||''))throw Error('女主人公の正式GLB未登録');
+ const modelResponse=await fetch(new URL('master.glb',assetRoot));
+ if(!modelResponse.ok)throw Error('女主人公GLB HTTP '+modelResponse.status);
+ const blob=await modelResponse.blob();
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+ if(hash!==manifest.sha256)throw Error('女主人公GLB SHA-256不一致');
  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
  const {finishGear}=await import(new URL('src/world-field-detail.mjs',root).href);
  const parse=async b=>{
@@ -295,22 +292,10 @@ async function loadHeroine(progress){
   let profile,bones=0;
   gltf.scene.traverse(o=>{if(o.userData.stageBodyProfile)profile=o.userData.stageBodyProfile;if(o.isBone)bones++});
   const names=gltf.animations.filter(a=>a.tracks.length).map(a=>a.name);
-  if(profile?.castId!==id||!bones||!['idle','walk','run','crouch_idle','crouch_walk'].every(n=>names.includes(n)))throw Error('女主人公の骨格・基本動作の検査失敗');
+  if(profile?.castId!==id||!bones||!['idle','walk','run','crouch_idle','crouch_walk','draw_sword','sheathe_sword'].every(n=>names.includes(n)))throw Error('女主人公の骨格・基本動作の検査失敗');
   return {gltf,profile,names,bones};
  };
- let result;
- if(blob){try{result=await parse(blob)}catch(e){console.warn('Cached world model invalid',e);if(cache&&key)await cache.delete(key);blob=null;}}
- if(!result){
-  progress('女主人公・既存アクションを準備中…');
-  const frame=document.createElement('iframe');frame.src=new URL('world-action-export.html?stageExport=1&motion=master-job-v1',root).href;
-  frame.style.cssText='position:fixed;width:320px;height:240px;left:-10000px;top:0;pointer-events:none';document.body.append(frame);
-  try{
-   const start=performance.now();while(typeof frame.contentWindow?.stageExportCast!=='function'){if(performance.now()-start>60000)throw Error('アクション工房の接続失敗');await new Promise(r=>setTimeout(r,250))}
-   const bytes=await Promise.race([frame.contentWindow.stageExportCast(id),new Promise((_,reject)=>setTimeout(()=>reject(Error('女主人公生成タイムアウト')),120000))]);
-   blob=new Blob([bytes],{type:'model/gltf-binary'});result=await parse(blob);
-  }finally{frame.remove()}
-  if(cache&&key)try{await cache.put(key,new Response(blob,{headers:{'Content-Type':'model/gltf-binary'}}))}catch(e){console.warn('World actor cache write unavailable',e)}
- }
+ const result=await parse(blob);
  const {gltf,profile,names,bones}=result;
  finishGear(gltf.scene);
  const actorTextures=new Set();gltf.scene.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const t of Object.values(m))if(t?.isTexture)actorTextures.add(t);}});
@@ -323,7 +308,7 @@ async function loadHeroine(progress){
  let qualityAudit=null;if(fastWorld){qualityAudit=await prepareQualityActor(THREE,gltf.scene,progress);const {clone}=await import('three/addons/utils/SkeletonUtils.js');await enemyView.setQualityRig(gltf.scene,gltf.animations,clone,progress);}
  clear(actor);hero=gltf.scene;actor.add(hero);
  heroMixer=new THREE.AnimationMixer(hero);heroClips=gltf.animations;actorKey='';
- window.mapStudioHeroAudit={id,source:'world-action-export.html',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit,quality:qualityAudit,weaponMotion:{draw:names.includes('draw_sword'),sheathe:names.includes('sheathe_sword'),idle:names.includes('combat_idle'),walk:names.includes('combat_walk')},weaponNodes:[]};hero.traverse(o=>{if(/sword|weapon|sheath|scabbard/i.test(o.name))window.mapStudioHeroAudit.weaponNodes.push({name:o.name,parent:o.parent?.name,type:o.type});});window.mapStudioHeroAudit.weaponTracks=Object.fromEntries(heroClips.filter(c=>['idle','walk','combat_idle','combat_walk','draw_sword','sheathe_sword'].includes(c.name)).map(c=>[c.name,c.tracks.filter(t=>window.mapStudioHeroAudit.weaponNodes.some(n=>n.name&&t.name.startsWith(n.name+'.'))).map(t=>t.name)]));
+ window.mapStudioHeroAudit={id,source:'assets/game/characters/commander-female/master.glb',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit,quality:qualityAudit,weaponMotion:{draw:names.includes('draw_sword'),sheathe:names.includes('sheathe_sword'),idle:names.includes('combat_idle'),walk:names.includes('combat_walk')},weaponNodes:[]};hero.traverse(o=>{if(/sword|weapon|sheath|scabbard/i.test(o.name))window.mapStudioHeroAudit.weaponNodes.push({name:o.name,parent:o.parent?.name,type:o.type});});window.mapStudioHeroAudit.weaponTracks=Object.fromEntries(heroClips.filter(c=>['idle','walk','combat_idle','combat_walk','draw_sword','sheathe_sword'].includes(c.name)).map(c=>[c.name,c.tracks.filter(t=>window.mapStudioHeroAudit.weaponNodes.some(n=>n.name&&t.name.startsWith(n.name+'.'))).map(t=>t.name)]));
 }
 let previousHeroCommand=null;
 function animateHero(speed,crouch,dt,combat=false,combatAction=null){
