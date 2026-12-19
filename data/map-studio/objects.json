@@ -64833,6 +64833,1127 @@
               90,
               0
             ]
+          },
+          {
+            "id": "facade-deck-10",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              10,
+              12.5
+            ],
+            "scale": [
+              8,
+              0.5,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-10--3.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -3.85,
+              10.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-10--3.85",
+            "objectId": "arch-part-column",
+            "position": [
+              -3.85,
+              8,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-10-3.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.85,
+              10.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-10-3.85",
+            "objectId": "arch-part-column",
+            "position": [
+              3.85,
+              8,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10--3.6",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -3.6,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10--2.4000000000000004",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -2.4000000000000004,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10--1.2000000000000004",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -1.2000000000000004,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10--4.440892098500626e-16",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -4.440892098500626e-16,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10-1.1999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              1.1999999999999995,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10-2.3999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              2.3999999999999995,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-10-3.5999999999999996",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.5999999999999996,
+              10.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-rail-10",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              11.4,
+              14.85
+            ],
+            "scale": [
+              8,
+              0.2,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-deck-15",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              15,
+              12.5
+            ],
+            "scale": [
+              8,
+              0.5,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-15--3.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -3.85,
+              15.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-15--3.85",
+            "objectId": "arch-part-column",
+            "position": [
+              -3.85,
+              13,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-15-3.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.85,
+              15.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-15-3.85",
+            "objectId": "arch-part-column",
+            "position": [
+              3.85,
+              13,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15--3.6",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -3.6,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15--2.4000000000000004",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -2.4000000000000004,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15--1.2000000000000004",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -1.2000000000000004,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15--4.440892098500626e-16",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -4.440892098500626e-16,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15-1.1999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              1.1999999999999995,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15-2.3999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              2.3999999999999995,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-15-3.5999999999999996",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.5999999999999996,
+              15.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-rail-15",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              16.4,
+              14.85
+            ],
+            "scale": [
+              8,
+              0.2,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-deck-20",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              20,
+              12.5
+            ],
+            "scale": [
+              8,
+              0.5,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-20--3.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -3.85,
+              20.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-20--3.85",
+            "objectId": "arch-part-column",
+            "position": [
+              -3.85,
+              18,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-20-3.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.85,
+              20.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-20-3.85",
+            "objectId": "arch-part-column",
+            "position": [
+              3.85,
+              18,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20--3.6",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -3.6,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20--2.4000000000000004",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -2.4000000000000004,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20--1.2000000000000004",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -1.2000000000000004,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20--4.440892098500626e-16",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -4.440892098500626e-16,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20-1.1999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              1.1999999999999995,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20-2.3999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              2.3999999999999995,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-20-3.5999999999999996",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.5999999999999996,
+              20.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-rail-20",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              21.4,
+              14.85
+            ],
+            "scale": [
+              8,
+              0.2,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-deck-25",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              0,
+              25,
+              12.5
+            ],
+            "scale": [
+              14,
+              0.5,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-25--6.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -6.85,
+              25.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-25--6.85",
+            "objectId": "arch-part-column",
+            "position": [
+              -6.85,
+              23,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-side-25-6.85",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              6.85,
+              25.5,
+              12.5
+            ],
+            "scale": [
+              0.3,
+              1.1,
+              5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-support-25-6.85",
+            "objectId": "arch-part-column",
+            "position": [
+              6.85,
+              23,
+              13
+            ],
+            "scale": [
+              0.6,
+              2,
+              0.6
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25--6.6",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -6.6,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25--5.3999999999999995",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -5.3999999999999995,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25--4.199999999999999",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -4.199999999999999,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25--2.999999999999999",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -2.999999999999999,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25--1.7999999999999992",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -1.7999999999999992,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25--0.5999999999999992",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              -0.5999999999999992,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25-0.6000000000000008",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0.6000000000000008,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25-1.8000000000000007",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              1.8000000000000007,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25-3.000000000000001",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              3.000000000000001,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25-4.200000000000001",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              4.200000000000001,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25-5.400000000000001",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              5.400000000000001,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-post-25-6.600000000000001",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              6.600000000000001,
+              25.5,
+              14.85
+            ],
+            "scale": [
+              0.22,
+              1.1,
+              0.3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-rail-25",
+            "objectId": "arch-part-stone-rough",
+            "position": [
+              0,
+              26.4,
+              14.85
+            ],
+            "scale": [
+              14,
+              0.2,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-banner--23",
+            "objectId": "arch-assembly-royal-banner",
+            "position": [
+              -23,
+              20,
+              10.15
+            ],
+            "scale": [
+              2,
+              3,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-banner-23",
+            "objectId": "arch-assembly-royal-banner",
+            "position": [
+              23,
+              20,
+              10.15
+            ],
+            "scale": [
+              2,
+              3,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
