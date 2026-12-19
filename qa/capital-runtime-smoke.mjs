@@ -17,6 +17,6 @@ try {
  const hud=await page.locator('#fieldLocation').boundingBox();
  const report={errors,hud,legacyRequests,failedRequests,scope:'actual game page startup and keyboard input smoke; displacement, stairs and transition not yet asserted'};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));
- assert.deepEqual(errors,[]);assert.deepEqual(legacyRequests,[],'legacy world dependency forbidden');assert.ok(hud&&hud.x>400,'capital HUD must be on right');
+ assert.deepEqual(errors,[]);assert.deepEqual(legacyRequests,[],'legacy world dependency forbidden');assert.ok(hud&&hud.x<400&&hud.y<225,'location HUD must be on upper left');
  }catch(e){await page.screenshot({path:out+'/failure.png'}).catch(()=>{});const status=await page.locator('#worldBootStatus').textContent().catch(()=>null);await writeFile(out+'/failure.json',JSON.stringify({error:String(e),errors,status,legacyRequests,failedRequests,url:page.url()},null,2));console.error({errors,status,legacyRequests,failedRequests});throw e;}
 }finally{await browser.close()}
