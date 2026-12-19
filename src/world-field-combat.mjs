@@ -1,3 +1,4 @@
+import {COMBO_TECHNIQUES} from './arena-techniques.mjs';
 import {CombatActionRuntime} from './combat-action-runtime.js';
 import {availableCombatSkills,combatJobId} from './combat-action-spec.js';
 // Coordinates use metres (one existing battle cell = one metre), never five metre map chips.
@@ -29,5 +30,5 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   const ok=runtime.fireSkill(player,selected,victim,units);if(ok){lastAction={id:selected.id,animation:selected.animation,effect:selected.effect};player.combatPoseUntil=runtime.time+.6;syncStates();}return ok;
  }
  function guard(){if(!active||!player.alive)return false;player.guardUntil=runtime.time+.9;return true;}
- return {bind,tick,attack,guard,useSkill,get skills(){return skillsFor(player);},runtime,player,get units(){return units.slice();},get active(){return active;},get target(){return target;},get actionSpec(){return player.combatPoseUntil>runtime.time?lastAction:null;},get action(){return player.combatPoseUntil>runtime.time?'attack':player.guardUntil>runtime.time?'guard':null;}};
+ return {bind,tick,attack,guard,useSkill,get skills(){return skillsFor(player);},get techniques(){return player.jobId==='sword'?COMBO_TECHNIQUES:[];},runtime,player,get units(){return units.slice();},get active(){return active;},get target(){return target;},get actionSpec(){return player.combatPoseUntil>runtime.time?lastAction:null;},get action(){return player.combatPoseUntil>runtime.time?'attack':player.guardUntil>runtime.time?'guard':null;}};
 }
