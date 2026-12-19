@@ -17,11 +17,18 @@ export function createWorldOverviewRenderer(THREE,renderer,terrain,{stride=1,til
  const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-500,1000,500);scene.add(light);
  const bounds=terrain.bounds,waterGeometry=new THREE.PlaneGeometry(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ),waterMaterial=new THREE.MeshStandardMaterial({color:0x467d9d,roughness:.65});
  const water=new THREE.Mesh(waterGeometry,waterMaterial);water.rotation.x=-Math.PI/2;water.position.set((bounds.minX+bounds.maxX)/2,0,(bounds.minZ+bounds.maxZ)/2);scene.add(water);
+ const g=terrain.grid;
+ function elevation(x,z){const u=Math.max(0,Math.min(g.columns-1,(x-g.origin[0])/g.stepX)),v=Math.max(0,Math.min(g.rows-1,(z-g.origin[1])/g.stepZ)),i=Math.floor(u),j=Math.floor(v),i1=Math.min(i+1,g.columns-1),j1=Math.min(j+1,g.rows-1),a=u-i,b=v-j;return ((g.heightRows[j][i]*(1-a)+g.heightRows[j][i1]*a)*(1-b)+(g.heightRows[j1][i]*(1-a)+g.heightRows[j1][i1]*a)*b)/10;}
+ const overlays=[];
+ function addPaths(paths,color){const vertices=[];for(const path of paths??[])for(let i=1;i<path.points.length;i++){const a=path.points[i-1],b=path.points[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5));for(let j=0;j<n;j++)for(const t of [j/n,(j+1)/n]){const x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;vertices.push(x,Math.max(0,elevation(x,z))+2,z);}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));const mat=new THREE.LineBasicMaterial({color});scene.add(new THREE.LineSegments(geo,mat));overlays.push([geo,mat]);}
+ addPaths(terrain.rivers,0x397da8);addPaths(terrain.roads,0xd8c49a);
+ const lakeMaterial=new THREE.MeshBasicMaterial({color:0x467d9d});
+ for(const lake of terrain.lakes??[]){const [x,z]=lake.center,[rx,rz]=lake.radiusMeters;const geo=new THREE.CircleGeometry(1,32);geo.rotateX(-Math.PI/2);geo.scale(rx,1,rz);const mesh=new THREE.Mesh(geo,lakeMaterial);mesh.position.set(x,Math.max(0,elevation(x,z))+2,z);scene.add(mesh);overlays.push([geo,null]);}
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,1,20000);
  const b=terrain.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2,span=Math.max(b.maxX-b.minX,b.maxZ-b.minZ);
  let disposed=false;
  function resize(width,height){if(!(width>0&&height>0))throw Error('Invalid viewport');const aspect=width/height,half=span*.65*Math.max(1,1/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();}
  function focus(x=cx,z=cz){if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid focus');camera.position.set(x,span*2*Math.sin(tilt),z+span*2*Math.cos(tilt));camera.lookAt(x,0,z);}
  focus();resize(1,1);
- return {scene,camera,resize,focus,render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();scene.clear();}};
+ return {scene,camera,resize,focus,render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
 }
