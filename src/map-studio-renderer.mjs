@@ -274,7 +274,7 @@ async function loadHeroine(progress){
  if(hero)return;
  const root=new URL('./',location.href);
  const id='commander-female';
- const assetRoot=new URL('assets/game/characters/test/'+id+'/',root);
+ const assetRoot=new URL((location.pathname.includes('/map-studio-dev/')?'generated/prepared-building-regions/characters/test/':'assets/game/characters/test/')+id+'/',root);
  progress('テスト女主人公モデルを確認中…');
  const response=await fetch(new URL('manifest.json',assetRoot),{cache:'no-cache'});
  if(!response.ok)throw Error('女主人公台帳 HTTP '+response.status);
