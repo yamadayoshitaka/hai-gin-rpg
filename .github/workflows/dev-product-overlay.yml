@@ -31,6 +31,7 @@ jobs:
             tools/reconstruct-architecture.mjs
             tools/export-architecture-review.mjs
             data/map-studio/objects.json
+            data/bgm-context-master.json
             data/map-studio/architecture-references.json
             data/map-studio/architecture-references/
             data/map-studio/architecture-textures/
@@ -89,12 +90,17 @@ jobs:
           mkdir -p pages-dist /tmp/pages-base
           gh run download -R "$GITHUB_REPOSITORY" "$id" -n "$artifact" -D /tmp/pages-base
           tar -xf /tmp/pages-base/artifact.tar -C pages-dist
-          test -s pages-dist/dev-product/map-studio.html || { echo "::error::Published snapshot lacks DEV map studio"; exit 1; }
+          mkdir -p pages-dist/dev-product
+          if [ ! -s pages-dist/dev-product/map-studio.html ]; then
+            echo "::notice::DEV map studio will be restored from current DEV source"
+          fi
           find pages-dist -path 'pages-dist/dev-product' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/base.sha
           for f in map-studio.html \
               map-development-menu.html \
               building-studio.html \
               data/map-studio/objects.json \
+              data/bgm-context-master.json \
+              src/product-audio-context.mjs \
               data/map-studio/architecture-references.json \
               data/map-studio/architecture-references/royal-castle.jpg \
               data/map-studio/architecture-references/capital-plan.jpg \
