@@ -177,23 +177,13 @@ jobs:
           cmp /tmp/base.sha /tmp/after.sha
           sha256sum --quiet -c /tmp/base.sha
           if [ ! -s pages-dist/dev-product/generated/audio-unified/audio-preview.json ]; then
-            echo "::notice::Recovering generated DEV audio from retained DEV artifacts"
-            for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=dev&status=success&per_page=100" --jq '.workflow_runs[].id'); do
-              names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false and (.name | startswith("github-pages"))) | .name')
-              for name in $names; do
-                mkdir -p /tmp/dev-audio-recovery
-                if gh run download -R "$GITHUB_REPOSITORY" "$run" -n "$name" -D /tmp/dev-audio-recovery && tar -tf /tmp/dev-audio-recovery/artifact.tar | grep 'dev-product/generated/audio-unified/audio-preview.json$' > /tmp/dev-audio-member; then
-                  member=$(head -1 /tmp/dev-audio-member)
-                  prefix=${member%/audio-preview.json}
-                  tar -xf /tmp/dev-audio-recovery/artifact.tar -C /tmp/dev-audio-recovery "$prefix"
-                  mkdir -p pages-dist/dev-product/generated/audio-unified
-                  cp -an "/tmp/dev-audio-recovery/$prefix/." pages-dist/dev-product/generated/audio-unified/
-                fi
-                rm -rf /tmp/dev-audio-recovery
-                if [ -s pages-dist/dev-product/generated/audio-unified/audio-preview.json ]; then break 2; fi
-              done
-            done
+            mkdir -p /tmp/verified-dev-audio pages-dist/dev-product/generated/audio-unified
+            gh run download 50215218528 -R "$GITHUB_REPOSITORY" -n dev-product-audio-candidate -D /tmp/verified-dev-audio
+            test -s /tmp/verified-dev-audio/audio-assets.json
+            test -s /tmp/verified-dev-audio/audio-preview.json
+            cp -a /tmp/verified-dev-audio/. pages-dist/dev-product/generated/audio-unified/
           fi
+          python3 -c 'import json,pathlib; p=pathlib.Path("pages-dist/dev-product"); a=json.loads((p/"generated/audio-unified/audio-preview.json").read_text()); assert len(a)==200; assert all((p/v["url"]).is_file() for v in a.values())'
           test -s pages-dist/dev-product/generated/audio-unified/audio-preview.json
           test -s pages-dist/dev-product/src/product-audio-context.mjs
           test -s pages-dist/dev-product/data/bgm-context-master.json
