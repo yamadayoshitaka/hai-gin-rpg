@@ -260,7 +260,7 @@ jobs:
             sleep 10
           done
           exit 1
- > /tmp/dev-audio-member; then
+                  > /tmp/dev-audio-member; then
                   member=$(head -1 /tmp/dev-audio-member)
                   prefix=${member%/audio-preview.json}
                   tar -xf /tmp/dev-audio-recovery/artifact.tar -C /tmp/dev-audio-recovery "$prefix"
