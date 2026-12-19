@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "characterId": "commander-female",
+  "profileMaster": "data/character-system/character-profile-master.json",
+  "assetClass": "test",
+  "status": "pending",
+  "validated": false,
+  "productionApproved": false,
+  "master": null,
+  "expectedPath": "master.glb",
+  "modelDirectory": "model/",
+  "dialogueInstances": "dialogue/instances/",
+  "actionInstances": "actions/instances/",
+  "requiredClips": [
+    "idle",
+    "walk",
+    "run",
+    "crouch_idle",
+    "crouch_walk",
+    "draw_sword",
+    "sheathe_sword"
+  ],
+  "sha256": null
+}
