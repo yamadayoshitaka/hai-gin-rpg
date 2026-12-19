@@ -1,0 +1,41 @@
+name: Recover test heroine source candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/recover-test-heroine-source.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover historical candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 45762954201 --repo "$GITHUB_REPOSITORY" --name r53-hero-master-head-commander-female --dir /tmp/r53
+          python3 - <<'PY'
+          import pathlib, shutil, hashlib, json
+          root=pathlib.Path('assets/game/characters/test/commander-female/model/candidates/r53')
+          root.mkdir(parents=True,exist_ok=True)
+          records=[]
+          for p in pathlib.Path('/tmp/r53').rglob('*.glb'):
+              b=p.read_bytes()
+              assert b[:4]==b'glTF' and int.from_bytes(b[8:12],'little')==len(b)
+              dst=root/p.relative_to('/tmp/r53')
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,dst)
+              records.append(dict(path=str(dst.relative_to(root)),bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+          assert records
+          (root/'manifest.json').write_text(json.dumps(dict(sourceRun=45762954201,status='candidate',validatedForRuntime=False,files=records),indent=2)+'\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/game/characters/test/commander-female/model/candidates/r53
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve R53 test heroine source candidates"
+          git push origin HEAD:refs/heads/dev
