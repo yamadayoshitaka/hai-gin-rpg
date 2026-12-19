@@ -30,7 +30,15 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   if(player.mp<selected.mp||runtime.time<(player._skillNext?.[id]||0))return false;
   const ok=runtime.fireSkill(player,selected,victim,units);if(ok){lastAction={serial:++actionSerial,targetId:victim.id,id:selected.id,animation:selected.animation,effect:selected.effect};player.combatPoseUntil=runtime.time+.6;syncStates();}return ok;
  }
+ function stealthTarget({canHit=()=>true}={}){
+  if(active||!player.alive)return null;
+  return units.slice(1).filter(u=>{if(!u.alive||u.hp<=0||u.placement.alertState!=='unaware'||Math.abs(u.height-player.height)>=1.2)return false;const dx=player.x-u.x,dz=player.z-u.z,d=Math.hypot(dx,dz),yaw=u.placement.yaw||0;return d>.05&&d<=1.8&&(Math.sin(yaw)*dx+Math.cos(yaw)*dz)/d<=-.5&&canHit(player,u);}).sort((a,b)=>distance(a,player)-distance(b,player))[0]??null;
+ }
+ function stealthKill({canHit=()=>true}={}){
+  sync();const victim=stealthTarget({canHit});if(!victim)return false;
+  weaponDrawn=true;victim.hp=0;victim.alive=false;victim.placement.alertState='dead';lastAction={serial:++actionSerial,targetId:victim.id,id:'stealth-kill',animation:skill?.animation,effect:skill?.effect};player.combatPoseUntil=runtime.time+.6;syncStates();return true;
+ }
  function setWeaponDrawn(drawn){if(!player.alive||(!drawn&&active))return false;weaponDrawn=!!drawn;return true;}
  function guard(){if(!active||!player.alive)return false;player.guardUntil=runtime.time+.9;return true;}
- return {bind,tick,attack,guard,useSkill,setWeaponDrawn,get weaponDrawn(){return weaponDrawn;},get skills(){return skillsFor(player);},get techniques(){return player.jobId==='sword'?COMBO_TECHNIQUES:[];},runtime,player,get units(){return units.slice();},get active(){return active;},get target(){return target;},get actionSpec(){return player.combatPoseUntil>runtime.time?lastAction:null;},get action(){return player.combatPoseUntil>runtime.time?'attack':player.guardUntil>runtime.time?'guard':null;}};
+ return {bind,tick,attack,guard,useSkill,stealthTarget,stealthKill,setWeaponDrawn,get weaponDrawn(){return weaponDrawn;},get skills(){return skillsFor(player);},get techniques(){return player.jobId==='sword'?COMBO_TECHNIQUES:[];},runtime,player,get units(){return units.slice();},get active(){return active;},get target(){return target;},get actionSpec(){return player.combatPoseUntil>runtime.time?lastAction:null;},get action(){return player.combatPoseUntil>runtime.time?'attack':player.guardUntil>runtime.time?'guard':null;}};
 }
