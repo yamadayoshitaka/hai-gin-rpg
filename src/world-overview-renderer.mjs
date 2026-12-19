@@ -24,11 +24,20 @@ export function createWorldOverviewRenderer(THREE,renderer,terrain,{stride=1,til
  addPaths(terrain.rivers,0x397da8);addPaths(terrain.roads,0xd8c49a);
  const lakeMaterial=new THREE.MeshBasicMaterial({color:0x467d9d});
  for(const lake of terrain.lakes??[]){const [x,z]=lake.center,[rx,rz]=lake.radiusMeters;const geo=new THREE.CircleGeometry(1,32);geo.rotateX(-Math.PI/2);geo.scale(rx,1,rz);const mesh=new THREE.Mesh(geo,lakeMaterial);mesh.position.set(x,Math.max(0,elevation(x,z))+2,z);scene.add(mesh);overlays.push([geo,null]);}
+ // Overview symbols only; full-quality assets are loaded by the destination area.
+ const siteStyles={capital:[22,30,0xd6c6a5],town:[14,12,0xc7a37d],castle:[18,26,0xaeb3ba],tower:[7,25,0xb4b7c0],cave:[9,6,0x51483f],dungeon:[10,8,0x75665c]};
+ const siteMarkers=[];
+ for(const [type,[width,height,color]] of Object.entries(siteStyles)){
+  const locations=(terrain.locations??[]).filter(l=>l.type===type);if(!locations.length)continue;
+  const geo=new THREE.BoxGeometry(width,height,width),mat=new THREE.MeshStandardMaterial({color,roughness:1}),mesh=new THREE.InstancedMesh(geo,mat,locations.length),matrix=new THREE.Matrix4();
+  locations.forEach((l,i)=>{const [x,z]=l.position;matrix.makeTranslation(x,Math.max(0,elevation(x,z))+height/2,z);mesh.setMatrixAt(i,matrix);siteMarkers.push(Object.freeze({areaId:'eryndor:'+l.id,position:Object.freeze([x,z]),type,name:l.name??l.id}));});
+  mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);overlays.push([geo,mat]);
+ }
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,1,20000);
  const b=terrain.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2,span=Math.max(b.maxX-b.minX,b.maxZ-b.minZ);
  let disposed=false;
  function resize(width,height){if(!(width>0&&height>0))throw Error('Invalid viewport');const aspect=width/height,half=span*.65*Math.max(1,1/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();}
  function focus(x=cx,z=cz){if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid focus');camera.position.set(x,span*2*Math.sin(tilt),z+span*2*Math.cos(tilt));camera.lookAt(x,0,z);}
  focus();resize(1,1);
- return {scene,camera,resize,focus,render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
+ return {scene,camera,resize,focus,sites:Object.freeze(siteMarkers),render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
 }
