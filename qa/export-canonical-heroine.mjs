@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
@@ -15,9 +16,13 @@ try{
  const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
  assert.ok(gltf.skins?.length,'skeletal rig required');
  const names=gltf.animations?.map(a=>a.name)||[];
- for(const n of ['idle','walk','run','crouch_idle','crouch_walk'])assert.ok(names.includes(n),'missing '+n);
+ for(const n of ['idle','walk','run','crouch_idle','crouch_walk','draw_sword','sheathe_sword'])assert.ok(names.includes(n),'missing '+n);
  assert.deepEqual(legacy,[]);assert.deepEqual(errors,[]);
- await mkdir('assets/game/characters',{recursive:true});
- await writeFile('assets/game/characters/commander-female.glb',bytes);
+ const root='assets/game/characters/test/commander-female';
+ const manifest=JSON.parse(await readFile(root+'/manifest.json','utf8'));
+ assert.equal(manifest.assetClass,'test');
+ for(const dir of ['model','dialogue/instances','actions/instances'])await mkdir(root+'/'+dir,{recursive:true});
+ await writeFile(root+'/master.glb',bytes);
+ await writeFile(root+'/manifest.json',JSON.stringify({...manifest,status:'ready',validated:true,productionApproved:false,master:'master.glb',sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,clips:names},null,2)+'\n');
  console.log({bytes:bytes.length,names});
 }finally{await browser.close()}
