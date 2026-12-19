@@ -1,0 +1,3 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {test} from 'node:test';import {execFileSync} from 'node:child_process';
+test('HUD duplicate removal and subtitle relocation',()=>{const s=fs.readFileSync('map-studio.html','utf8');assert(s.includes("const value='';"));assert(s.includes('top:24%;bottom:auto;left:50%'));assert(s.includes('updateFieldHud(active)'));execFileSync(process.execPath,['scripts/dev-repair/D.mjs']);assert.equal(fs.readFileSync('map-studio.html','utf8'),s);});
+test('remaining D acceptance',()=>assert.fail('Pending camera lock-off, destruction and master audio runtime verification'));
