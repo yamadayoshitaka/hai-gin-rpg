@@ -141,3 +141,14 @@ test('all registered building assemblies preserve render and collision bounds un
   }
  }
 });
+
+ test('engaged enemy remains locked during temporary loss of sight and elevation change',()=>{
+ const f=comboFight();const p=f.target.placement; p.alertState='returning';p.position[1]=2;
+ f.tick(.1,0,0,0,{canHit:()=>false,hp:100});assert.equal(f.active,true);assert.equal(f.lockedTarget.key,'a');assert.equal(f.attack({strength:'weak'}),false);
+ });
+ test('stealth execution persists death and emits a distinct action',()=>{
+ const states=new Map();const f=createFieldCombat({width:30,height:30,enemyStates:states});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());assert.equal(states.get('a').hp,0);assert.equal(p.alive,false);assert.equal(f.actionSpec.id,'stealth-kill');assert.ok(f.weaponDrawn);
+ });
+ test('blocked full recoil still permits partial displacement',()=>{
+ const f=comboFight();const p=f.target.placement;const x=p.position[0];assert.ok(f.attack({strength:'weak',canHit:(a,b)=>a.team!==1||b.x<=x+.09}));assert.ok(p.position[0]>x&&p.position[0]<=x+.09);
+ });
