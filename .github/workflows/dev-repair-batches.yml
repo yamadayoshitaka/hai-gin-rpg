@@ -30,12 +30,24 @@ jobs:
           set -eu
           mkdir -p repair-results
           test -f "scripts/dev-repair/${BATCH}.mjs" || { echo "::error::Batch ${BATCH} not implemented"; exit 1; }
-          node "scripts/dev-repair/${BATCH}.mjs"
           test -f "scripts/dev-repair/${BATCH}.test.mjs"
-          node --test "scripts/dev-repair/${BATCH}.test.mjs"
+          passed=0
+          for attempt in 1 2 3 4 5; do
+            export REPAIR_ATTEMPT="$attempt"
+            export REPAIR_PREVIOUS_LOG="$PWD/repair-results/previous.log"
+            if node "scripts/dev-repair/${BATCH}.mjs" > repair-results/attempt.log 2>&1 && node --test "scripts/dev-repair/${BATCH}.test.mjs" >> repair-results/attempt.log 2>&1; then
+              cat repair-results/attempt.log
+              passed=1
+              break
+            fi
+            cat repair-results/attempt.log
+            cp repair-results/attempt.log repair-results/previous.log
+          done
+          test "$passed" = 1
           git add -N .
-          git diff --binary HEAD > "repair-results/${BATCH}.patch"
+          git diff --binary HEAD -- . ':!repair-results' > "repair-results/${BATCH}.patch"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: repair-${{ matrix.batch }}
           path: repair-results/
