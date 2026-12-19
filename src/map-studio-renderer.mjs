@@ -560,7 +560,7 @@ function resetNearBuildingStream(p){
  const textures=new Set();
  mesh.traverse(node=>{for(const m of Array.isArray(node.material)?node.material:[node.material]){if(!m)continue;for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap'])if(m[key]?.isTexture)textures.add(m[key]);}});
  if(typeof renderer.initTexture!=='function'||typeof renderer.compileAsync!=='function')throw Error('GPU preparation unavailable');
- for(const tex of textures){if(preparedWorldTextures.get(tex)===tex.version)continue;await new Promise(resolve=>setTimeout(resolve,0));rememberPreparedWorldTexture(tex);}
+ for(const tex of textures){if(preparedWorldTextures.get(tex)===tex.version)continue;await frameYield();if(preparedWorldTextures.get(tex)!==tex.version)rememberPreparedWorldTexture(tex);}
  await renderer.compileAsync(mesh,camera,scene);
  },dispose:mesh=>{buildings.remove(mesh);disposeMapBuildings(mesh);}});
  const index=roadside.userData.nearBuildingIndex;
