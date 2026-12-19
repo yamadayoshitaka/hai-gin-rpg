@@ -20,9 +20,9 @@
     "draw_sword",
     "sheathe_sword"
   ],
-  "sha256": "647d2149789bf529aa63852876829e33fa75f1f05b981d83d1e43cb665d68319",
+  "sha256": "59e40394d82d5dfba2526889e0c25379af1114f42a31348ea1e6129c1363deb9",
   "sourceCandidate": "r53",
-  "bytes": 22383864,
+  "bytes": 23987968,
   "clips": [
     "idle",
     "walk",
