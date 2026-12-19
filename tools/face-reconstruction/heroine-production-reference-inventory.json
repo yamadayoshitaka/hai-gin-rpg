@@ -1,0 +1,55 @@
+{
+  "schema": "heroine-production-reference-inventory-v1",
+  "purpose": "Recovery inventory only; no change to SKILL.md or IMAGE_TEMPLATE.md",
+  "baseline": "commander-female P245",
+  "verified_fixed_images": {
+    "location": "tools/face-reconstruction/templates/commander-female",
+    "count": 6,
+    "cuts": 42,
+    "artifact_id": 15849843263,
+    "git_blob_verification": "all six matched manifest",
+    "native_format_note": "04_expression is below current minimum cell resolution"
+  },
+  "additional_library_images": [
+    {
+      "name": "まばたきと視線の表情リファレンス集.webp",
+      "cuts": 16,
+      "role": "P243/P244 eyelid reference",
+      "visual_read": true,
+      "raw_materialized": false
+    },
+    {
+      "name": "氷銀髪の王女 キャラクター資料画.webp",
+      "cuts": 7,
+      "role": "P240 jaw and mouth design target",
+      "visual_read": true,
+      "raw_materialized": false
+    },
+    {
+      "name": "金髪幻想ヒロインのターンアラウンド.webp",
+      "cuts": 5,
+      "role": "hair turnaround candidate; exact use not verified",
+      "visual_read": true,
+      "raw_materialized": false
+    },
+    {
+      "name": "白銀の髪を持つ幻想の令嬢、三面肖像.webp",
+      "cuts": 3,
+      "role": "three-view design candidate; exact use not verified",
+      "visual_read": true,
+      "raw_materialized": false
+    }
+  ],
+  "projection_recovery": {
+    "name": "P235_recovery.zip",
+    "metadata_found": true,
+    "raw_materialized": false,
+    "contains": "recorded calibrated inputs and reconstruction code; ZIP contents not inspected in this session"
+  },
+  "observed_sheet_count": 10,
+  "observed_cut_count_including_overlaps": 73,
+  "all_actual_inputs_recovered": false,
+  "raw_materialization_blocker": "Project file does not have an authorized raw-byte materialization path",
+  "production_input_complete": false,
+  "releaseApproved": false
+}

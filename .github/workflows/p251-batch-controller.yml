@@ -1,0 +1,53 @@
+name: P251 controller audit
+on:
+  push:
+    branches: [p251-batch-orchestrator]
+    paths:
+      - 'tools/face-reconstruction/p251_batch_controller.py'
+      - 'tools/face-reconstruction/p251_image_adapter.py'
+      - 'tools/face-reconstruction/test_p251_image_adapter.py'
+      - '.github/workflows/p251-batch-controller.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install Pillow
+      - name: Existing format gate tests
+        run: python tools/face-reconstruction/p243_image_intake.py --self-test
+      - name: Image adapter tests (offline)
+        run: python tools/face-reconstruction/test_p251_image_adapter.py
+      - name: Verify fixed inputs and generate missing material requests
+        run: |
+          set +e
+          python tools/face-reconstruction/p251_batch_controller.py --inputs assets/face-input --output work/p251
+          result=$?
+          set -e
+          test "$result" = 2
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/p251/batch-status.json")
+          a=json.loads(p.read_text())
+          assert len(a["fixed_templates"])==6
+          assert len(a["characters"])==5
+          assert not a["releaseApproved"]
+          assert all(not c["generation_allowed"] and c["required"]==84 for c in a["characters"].values())
+          for cid,c in a["characters"].items():
+              assert sum(len(g["valid"])+len(g["invalid"]) for g in c["groups"].values())==84
+              for group,g in c["groups"].items():
+                  if g["invalid"]: assert (p.parent/cid/(group+"-request.json")).exists()
+          print("Controller audit passed; no 3D generation or release performed.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P251-controller-audit
+          path: work/p251/
+          retention-days: 7
