@@ -5081,12 +5081,12 @@
               "objectId": "arch-part-timber",
               "origin": [
                 0,
-                1,
+                11,
                 20
               ],
               "size": [
                 1,
-                25,
+                15,
                 1
               ]
             },
@@ -5865,12 +5865,12 @@
             "objectId": "arch-part-timber",
             "position": [
               0.125,
-              0.25,
+              2.75,
               5.125
             ],
             "scale": [
               0.25,
-              6.25,
+              3.75,
               0.25
             ],
             "rotation": [
