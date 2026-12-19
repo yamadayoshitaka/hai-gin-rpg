@@ -10,6 +10,8 @@ on:
       - 'src/world-mapchips.mjs'
       - 'map-studio.html'
       - 'src/product-game/**'
+      - 'scripts/dev-repair/camera-tuning.mjs'
+      - '.github/workflows/dev-camera-tuning.yml'
       - 'product-character-export.html'
       - 'tools/product-character-export/**'
       - 'assets/product-game/**'
