@@ -15,12 +15,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  overlay:
+  prepare:
     if: github.ref_name == 'dev'
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +31,7 @@ jobs:
             data/map-studio/objects.json
             data/map-studio/architecture-references.json
             data/map-studio/architecture-references/
+            data/map-studio/architecture-textures/
             qa-reports/dev-architecture/
             map-studio.html
             map-development-menu.html
@@ -60,6 +58,13 @@ jobs:
           PYJS
           node --check /tmp/map-studio.html.mjs
           node --check /tmp/building-studio.html.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-architecture-review
+          path: |
+            qa-reports/dev-architecture/*.jpg
+            qa-reports/dev-architecture/report.json
+          retention-days: 14
       - name: Restore current published snapshot; overlay DEV only
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,6 +79,8 @@ jobs:
             break
           done
           test -n "$id"
+          mkdir -p verification
+          printf '%s\n' "$id" > verification/base-run.txt
           artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | last | .name // ""')
           test -n "$artifact"
           mkdir -p pages-dist /tmp/pages-base
@@ -150,6 +157,9 @@ jobs:
             test -s "$f"
             install -D -m 644 "$f" "pages-dist/dev-product/$f"
           done
+          test -s data/map-studio/architecture-textures/manifest.json
+          mkdir -p pages-dist/dev-product/data/map-studio/architecture-textures
+          cp -a data/map-studio/architecture-textures/. pages-dist/dev-product/data/map-studio/architecture-textures/
           cp map-development-menu.html pages-dist/dev-product/index.html
           mkdir -p pages-dist/dev-product/qa-reports/dev-architecture
           cp qa-reports/dev-architecture/*.jpg qa-reports/dev-architecture/report.json pages-dist/dev-product/qa-reports/dev-architecture/
@@ -173,11 +183,45 @@ jobs:
           path: pages-dist
           include-hidden-files: true
           retention-days: 7
-      - uses: actions/configure-pages@v5
+      - name: Write deploy verification hashes
+        run: |
+          cd pages-dist/dev-product
+          sha256sum dev-revision.txt map-studio.html qa-reports/dev-architecture/castle-front.jpg > ../../verification/dev.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-product-verification
+          path: verification/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist
           name: github-pages-dev-product-${{ github.run_attempt }}
+  overlay:
+    needs: prepare
+    if: github.ref_name == 'dev'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev-product-verification
+          path: verification
+      - name: Reject stale published base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=""
+          for dep in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[].id'); do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$dep/statuses" --jq '[.[] | select(.state=="success")][0].log_url // ""')
+            [ -n "$url" ] || continue
+            id=$(echo "$url" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            test -n "$id"
+            break
+          done
+          test "$id" = "$(cat verification/base-run.txt)"
+      - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deploy
         with:
@@ -185,12 +229,13 @@ jobs:
       - name: Verify isolated DEV revision
         run: |
           set -euo pipefail
+          mkdir -p /tmp/dev-live/qa-reports/dev-architecture
+          cd /tmp/dev-live
           for i in $(seq 1 12); do
-            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-live && cmp -s /tmp/dev-live pages-dist/dev-product/dev-revision.txt; then
-              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/map-studio.html?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-map
-              cmp /tmp/dev-map pages-dist/dev-product/map-studio.html
-              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/qa-reports/dev-architecture/castle-front.jpg?verify=$GITHUB_RUN_ID-$i" -o /tmp/dev-jpg
-              cmp /tmp/dev-jpg pages-dist/dev-product/qa-reports/dev-architecture/castle-front.jpg
+            if curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/dev-revision.txt?verify=$GITHUB_RUN_ID-$i" -o dev-revision.txt && [ "$(cat dev-revision.txt)" = "$GITHUB_SHA" ]; then
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/map-studio.html?verify=$GITHUB_RUN_ID-$i" -o map-studio.html
+              curl -fsSL "https://yamadayoshitaka.github.io/hai-gin-rpg/dev-product/qa-reports/dev-architecture/castle-front.jpg?verify=$GITHUB_RUN_ID-$i" -o qa-reports/dev-architecture/castle-front.jpg
+              sha256sum -c "$GITHUB_WORKSPACE/verification/dev.sha"
               exit 0
             fi
             sleep 10
