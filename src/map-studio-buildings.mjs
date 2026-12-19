@@ -70,7 +70,7 @@ export function buildingCollision(baked){
 }
 function surfaceHeight(p,x,z){if(!p.top)return p.max[1];const t=p.top,dx=x-t.x,dz=z-t.z,u=(dx*t.vz-dz*t.vx)/t.det,v=(t.ux*dz-t.uz*dx)/t.det;return Math.abs(u)<=.500001&&Math.abs(v)<=.500001?t.y+u*t.uy+v*t.vy:-Infinity;}
 export function buildingGround(parts,x,z,base,feet,step=.35){let y=base;for(const p of parts||[])if(p.walkable&&x>=p.min[0]&&x<=p.max[0]&&z>=p.min[2]&&z<=p.max[2]){const top=surfaceHeight(p,x,z);if(top<=feet+step+1e-5)y=Math.max(y,top);}return y}
-export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>p.max[1]>feet+(p.walkable?.35:0)+1e-5&&p.min[1]<feet+height-.05&&Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]))<radius)}
+export function buildingBlocked(parts,x,z,feet,radius,height){return (parts||[]).some(p=>(p.walkable&&Number.isFinite(surfaceHeight(p,x,z))?surfaceHeight(p,x,z):p.max[1])>feet+(p.walkable?.35:0)+1e-5&&p.min[1]<feet+height-.05&&Math.hypot(Math.max(p.min[0]-x,0,x-p.max[0]),Math.max(p.min[2]-z,0,z-p.max[2]))<radius)}
 
  // Spatially bounded LOD groups, preserving the same placement IDs.
 // Group visible fallback placements without changing individual LOD state.
