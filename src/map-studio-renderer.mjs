@@ -565,7 +565,7 @@ function resetNearBuildingStream(p){
  },dispose:mesh=>{buildings.remove(mesh);disposeMapBuildings(mesh);}});
  const index=roadside.userData.nearBuildingIndex;
  const fallbacks=new Map();
- for(const placement of p.buildings.placements){const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,'middle');mesh.userData.lodPlacement=placement;mesh.userData.fallbackLOD='middle';mesh.userData.fallbackState=createOptimizationLODState(ERYNDOR_WORLD_LOD.objects,'middle');nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
+ for(const placement of p.buildings.placements){const sx=p.spawn.x*p.tileSize,sz=p.spawn.z*p.tileSize,bounds=index?.bounds?.get(placement.id);const distance=bounds?distanceToOptimizationBounds(sx,sz,bounds):Math.hypot(placement.position[0]-sx,placement.position[2]-sz);const tier=distance>=ERYNDOR_WORLD_LOD.objects.lod.find(t=>t.id==='far').enterM?'far':'middle';const mesh=restoreDeferredBuilding(THREE,p.buildings,placement,tier);mesh.userData.lodPlacement=placement;mesh.userData.fallbackLOD=tier;mesh.userData.fallbackState=createOptimizationLODState(ERYNDOR_WORLD_LOD.objects,tier);nearFallbacks.set(placement.id,mesh);fallbacks.set(placement.id,mesh);buildings.add(mesh);}
  nearBuildingStream=createNearBuildingStream(index,async placement=>{
  for(const [existing,t] of buildingTransitions){if(t.out&&existing.userData.nearPlacementId===placement.id){buildingTransitions.delete(existing);lodAdmission.finish(existing);existing.userData.resumeNearFade=t;existing.visible=true;return existing;}}
  const mesh=await restoreDeferredBuildingIncremental(THREE,p.buildings,placement);
