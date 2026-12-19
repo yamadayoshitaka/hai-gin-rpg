@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createFieldCombat} from '../../../src/product-game/world-field-combat.mjs';
+test('engaged target persists briefly without sight or detection',()=>{const e={id:'a',position:[2,0,0],alertState:'detected',jobId:'shield'};const f=createFieldCombat({width:50,height:50});f.bind([e]);f.tick(.1,0,0,0);assert.equal(f.active,true);e.alertState='returning';f.tick(.1,4,0,0,{canHit:()=>false});assert.equal(f.active,true);f.toggleLock();assert.equal(f.active,true);});
