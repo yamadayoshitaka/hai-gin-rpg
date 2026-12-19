@@ -311,7 +311,7 @@ async function loadHeroine(progress){
  gltf.scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(gltf.scene);
  if(!Number.isFinite(bounds.min.y)||bounds.isEmpty())throw Error('女主人公のモデル範囲が不正');
  clear(actor);hero=gltf.scene;hero.position.y-=bounds.min.y;actor.add(hero);
- heroMixer=new THREE.AnimationMixer(hero);heroClips=gltf.animations;actorKey='';try{enemyView.setHero(hero,heroClips)}catch(error){console.warn('Enemy heroine sharing unavailable',error)}
+ heroMixer=new THREE.AnimationMixer(hero);heroClips=gltf.animations;actorKey='';try{const {clone}=await import('three/addons/utils/SkeletonUtils.js');enemyView.setHero(hero,heroClips,clone)}catch(error){console.warn('Enemy heroine sharing unavailable',error)}
  window.mapStudioHeroAudit={id,source:'world-action-export.html',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit};
 }
 function animateHero(speed,crouch,dt){

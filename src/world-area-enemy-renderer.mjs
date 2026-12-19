@@ -1,5 +1,4 @@
-import * as THREE from 'three';
-import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {ENEMY_PREVIEW,selectPreviewEnemies} from './world-area-enemy-preview.mjs';
 
 // Reuse the player's rig and material/geometry references. One pooled detailed
@@ -15,7 +14,7 @@ export function createPreviewEnemyView(renderer,scene){
  const sprites=Array.from({length:ENEMY_PREVIEW.maxVisible},()=>{const s=new THREE.Sprite(markerMaterial);s.visible=false;root.add(s);return s;});
  let source=null,model=null,mixer=null,detailId=null,captureScene=null,captureCamera=null,centerY=.9,extent=2,angles=[],lastPlan=-Infinity,oldPlacements=null,oldQuality=-1,oldEnabled=false,selection={visible:[],detail:null},lastAnimate=0,lastCapture=-Infinity;
  const matrix=new THREE.Matrix4();
- function setHero(hero,clips){
+ function setHero(hero,clips,cloneRig){
   if(!hero||source===hero)return;
   source=hero;model=cloneRig(hero);model.visible=true;detailRoot.add(model);
   mixer=new THREE.AnimationMixer(model);const idle=clips.find(c=>c.name==='idle');if(idle){mixer.clipAction(idle).play();mixer.update(0.05);}
