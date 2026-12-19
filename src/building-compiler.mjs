@@ -66,7 +66,8 @@ export function compileBuilding(master,id){
  const knownMassKg=leaves.reduce((sum,p)=>sum+(p.massKg??0),0);
  const unknownMassParts=leaves.filter(p=>p.massKg===null).length;
  const massKg=unknownMassParts===0?knownMassKg:null;
- return {objectId:id,leaves,connections,anchors,mapFeatures,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
+ const paths=new Set(leaves.map(p=>p.path));const supportGroups=(root.physics?.supportGroups??[]).map(g=>{if(!g.id||!Array.isArray(g.faces)||g.faces.length!==4||new Set(g.faces).size!==4||!Array.isArray(g.dependents)||![...g.faces,...g.dependents].every(p=>paths.has(p)))throw Error('Invalid support group '+id);return {id:g.id,faces:[...g.faces],dependents:[...g.dependents]};});
+ return {objectId:id,leaves,connections,anchors,mapFeatures,supportGroups,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 export function generateArchitecturePixels(T,d){
