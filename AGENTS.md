@@ -30,3 +30,7 @@ Game main publication (`publish-pages.yml`) is manual-only. Face regression view
 
 ## RPG DEV continuation gate (mandatory, 2026-12-19)
 For RPGゲーム①, including 「つ」「次」「引き継いで」, read this file on dev and [docs/INDEX.md](docs/INDEX.md) directly from GitHub, not Pages, before editing. Read the latest daily handover and existing requirement/basic/detailed design originals. If any original is unresolved, locate it through prior chat and Git history; do not invent paths, replace originals, or edit game/deployment source until resolved. Documentation discovery and repair are permitted. DEV only; never change MAIN/STAGE/PROD. Existing main-hosted publication infrastructure is not permission to promote or edit main. Verify formal publication route against original specifications and successful runs; do not create a competing route. Instant mode; bundle small steps where feasible. Record verified results, blockers, next step and commit/run IDs in dated handover. Never claim unverified publication or tests. This section governs RPG DEV tasks over unrelated character/main routing above.
+
+
+## RPG DEV：設計先行・実装検証・承認ルール（2026-12-19）
+変更前に最新要件・基本設計・詳細設計・既存実装を照合し、変更内容を詳細設計書へ先書きする。設計状態は承認待ちとし、実装後の回帰検査・DEV公開・必要な実機検証が成功した証跡を記録してユーザー承認を得る。成功前に承認済みとしない。失敗時は設計と実装の差異を記録し修正する。マップ変更は2D論理配置を正本とし、既存登録ASSYを優先、不足資産のみ原画から共通逆算生成・登録・自動最適化し、配置データ更新と共通3D変換・保存を行う。専用ランタイム生成の重複実装は禁止。DEV限定、MAIN・STAGE・PROD変更禁止。
