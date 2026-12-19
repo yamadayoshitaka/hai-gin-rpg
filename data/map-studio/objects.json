@@ -3629,7 +3629,40 @@
         "solidFractionSource": "category-estimate",
         "estimatedVolumeM3": 53.6382,
         "estimatedMassKg": 139459.32,
-        "estimatedMassSource": "category-estimate"
+        "estimatedMassSource": "category-estimate",
+        "supportGroups": [
+          {
+            "id": "roof-support",
+            "faces": [
+              [
+                "arch-assembly-house/rear"
+              ],
+              [
+                "arch-assembly-house/side0"
+              ],
+              [
+                "arch-assembly-house/side1"
+              ],
+              [
+                "arch-assembly-house/front0",
+                "arch-assembly-house/front1",
+                "arch-assembly-house/window-0-upper",
+                "arch-assembly-house/window-1-upper",
+                "arch-assembly-house/window-0-wall-0",
+                "arch-assembly-house/window-0-wall-1",
+                "arch-assembly-house/window-1-wall-0",
+                "arch-assembly-house/window-1-wall-1",
+                "arch-assembly-house/lintel"
+              ]
+            ],
+            "dependents": [
+              "arch-assembly-house/roof",
+              "arch-assembly-house/roof-ridge",
+              "arch-assembly-house/detail-eave-0",
+              "arch-assembly-house/detail-eave-1"
+            ]
+          }
+        ]
       },
       "provenance": {
         "method": "unknown",
