@@ -49,7 +49,7 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
  }
  function stealthKill({canHit=()=>true}={}){
   sync();const victim=stealthTarget({canHit});if(!victim)return false;
-  weaponDrawn=true;victim.hp=0;victim.alive=false;victim.placement.alertState='dead';lastAction={serial:++actionSerial,targetId:victim.id,id:'stealth-kill',animation:skill?.animation,effect:skill?.effect};player.combatPoseUntil=runtime.time+.6;syncStates();return true;
+  weaponDrawn=true;victim.hp=0;victim.alive=false;victim.placement.alertState='dead';lastAction={serial:++actionSerial,targetId:victim.id,id:'stealth-kill',animation:'slash_diag',effect:skill?.effect};player.combatPoseUntil=runtime.time+.6;syncStates();return true;
  }
  function toggleLock(){if(lockEnabled){lockedKey=null;lockEnabled=false;return false;}if(!active||!target?.alive)return false;lockEnabled=true;lockedKey=target.key;return true;}
  function setWeaponDrawn(drawn){if(!player.alive||(!drawn&&active))return false;weaponDrawn=!!drawn;return true;}
