@@ -1,0 +1,22 @@
+{
+  "sourceRun": 45762954201,
+  "status": "candidate",
+  "validatedForRuntime": false,
+  "files": [
+    {
+      "path": "commander-female_master_head.glb",
+      "bytes": 9433380,
+      "sha256": "4395683cebb6936716f54c37e1ed7890a61d5e07de88bfbc55f9dbae9814dfc9"
+    },
+    {
+      "path": "continuous-neck-study/commander-female_continuous_neck.glb",
+      "bytes": 14471396,
+      "sha256": "ce939ee64d05bdcb16d9b5e154fde61f80bc85051d1ece09844cca4b9d435135"
+    },
+    {
+      "path": "fitted-hair-study/commander-female_fitted_hair_head.glb",
+      "bytes": 10532688,
+      "sha256": "25fc16a41fd946138ae6852524ef1242ca3286c0569de0f499e8c199fa4b772f"
+    }
+  ]
+}
