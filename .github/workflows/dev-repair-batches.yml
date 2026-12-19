@@ -61,13 +61,16 @@ jobs:
           pattern: repair-*
           path: repair-results
           merge-multiple: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Integrate without overwriting conflicts
         run: |
           set -eu
           for batch in A B C D; do
             patch="repair-results/$batch.patch"
             test -f "$patch"
-            if test -s "$patch"; then git apply --check "$patch"; git apply "$patch"; fi
+            node "scripts/dev-repair/${batch}.mjs"
           done
           test -f scripts/dev-repair/E.test.mjs
           node --test scripts/dev-repair/E.test.mjs
