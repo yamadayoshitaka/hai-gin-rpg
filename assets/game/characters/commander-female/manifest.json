@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "characterId": "commander-female",
+  "status": "pending",
+  "productionApproved": false,
+  "master": null,
+  "expectedPath": "master.glb",
+  "sourceDirectory": "source/",
+  "previewDirectory": "preview/",
+  "requiredClips": [
+    "idle",
+    "walk",
+    "crouch_idle",
+    "crouch_walk",
+    "draw_sword",
+    "sheathe_sword"
+  ],
+  "sha256": null
+}
