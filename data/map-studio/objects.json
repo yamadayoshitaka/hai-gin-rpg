@@ -5968,7 +5968,36 @@
         "solidFractionSource": "category-estimate",
         "estimatedVolumeM3": 466.56,
         "estimatedMassKg": 1213056,
-        "estimatedMassSource": "category-estimate"
+        "estimatedMassSource": "category-estimate",
+        "supportGroups": [
+          {
+            "id": "roof-support",
+            "faces": [
+              [
+                "arch-assembly-house-garden/rear-0",
+                "arch-assembly-house-garden/rear-1"
+              ],
+              [
+                "arch-assembly-house-garden/side-0--1",
+                "arch-assembly-house-garden/side-1--1"
+              ],
+              [
+                "arch-assembly-house-garden/side-0-1",
+                "arch-assembly-house-garden/side-1-1"
+              ],
+              [
+                "arch-assembly-house-garden/front-0--1",
+                "arch-assembly-house-garden/front-0-1",
+                "arch-assembly-house-garden/front-1--1",
+                "arch-assembly-house-garden/front-1-1",
+                "arch-assembly-house-garden/upper-front"
+              ]
+            ],
+            "dependents": [
+              "arch-assembly-house-garden/roof"
+            ]
+          }
+        ]
       },
       "provenance": {
         "method": "unknown",
