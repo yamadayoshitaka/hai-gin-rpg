@@ -4,6 +4,7 @@ on:
   push:
     branches: [dev]
     paths:
+      - 'assets/game/characters/test/commander-female/**'
       - 'map-studio.html'
       - 'src/map-studio-*.mjs'
       - 'qa/capital-runtime-smoke.mjs'
@@ -19,6 +20,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify persistent test heroine
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib
+          root = pathlib.Path('assets/game/characters/test/commander-female')
+          m = json.loads((root/'manifest.json').read_text())
+          b = (root/m['master']).read_bytes()
+          assert m['validated'] and m['assetClass'] == 'test'
+          assert len(b) == m['bytes'] and hashlib.sha256(b).hexdigest() == m['sha256']
+          PY
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: |
