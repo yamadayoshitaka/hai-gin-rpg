@@ -40,6 +40,16 @@ jobs:
           print('faces',len(faces))
           for name,az,el in [('oblique',-55,30),('front',-90,12),('back',90,12),('left',180,12),('right',0,12)]:
               fig=plt.figure(figsize=(12,9)); ax=fig.add_subplot(projection='3d'); ax.add_collection3d(Poly3DCollection(faces,facecolors=colors,edgecolors='#625c52',linewidths=.12)); ax.set_xlim(-80,80); ax.set_ylim(-80,80); ax.set_zlim(-20,60); ax.set_box_aspect((160,160,80)); ax.view_init(el,az); ax.set_axis_off(); fig.savefig('castle-'+name+'.jpg',dpi=150,bbox_inches='tight'); plt.close(fig)
+          root=m['arch-assembly-royal-castle']
+          F=np.array([np.mean(f,axis=0) for f in faces])
+          for room in root['design']['mapFeatures']:
+              if room['type']!='room': continue
+              x,y,z=room['position']; w,_,dep=room['size']
+              mask=(abs(F[:,0]-x)<=w/2+1)&(abs(F[:,1]-z)<=dep/2+1)&(F[:,2]>=y-1)&(F[:,2]<y+4.2)
+              ids=np.flatnonzero(mask)
+              fig=plt.figure(figsize=(10,8)); ax=fig.add_subplot(projection='3d')
+              ax.add_collection3d(Poly3DCollection([faces[i] for i in ids],facecolors=[colors[i] for i in ids],edgecolors='#625c52',linewidths=.2))
+              ax.set_xlim(x-w/2,x+w/2); ax.set_ylim(z-dep/2,z+dep/2); ax.set_zlim(y-1,y+5); ax.set_box_aspect((w,dep,6)); ax.view_init(35,-55); ax.set_axis_off(); fig.savefig('castle-interior-'+room['id']+'.jpg',dpi=140,bbox_inches='tight'); plt.close(fig)
           PY
       - uses: actions/upload-artifact@v4
         with:
