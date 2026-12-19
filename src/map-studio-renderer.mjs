@@ -591,6 +591,8 @@ let nearLoadTurn=0,lastRenderCost=0,lastWorldCpuCost=0,worldWorkFrame=0;
 let previousFrameAt=null,frameIntervalEMA=16.67;
 let nearRetainedRequestKeys=[];
 let nearPlanPackage=null,nearPlanLast=-Infinity,nearPlanKeys=[],nearPlanStats=null,nearPlanPosition=null;
+let categorySampleAt=-Infinity,categoryGeometryStats=null;function sampleCategoryGeometry(now){if(now-categorySampleAt<2000)return categoryGeometryStats;categorySampleAt=now;const result={};for(const [key,root] of Object.entries({terrain,terrainFallback,buildings,roadside,actor,skyGroup})){let triangles=0,meshes=0;root.traverseVisible(node=>{if(!node.isMesh||!node.geometry)return;const g=node.geometry;const count=Math.min(g.index?.count??g.attributes.position?.count??0,g.drawRange.count);triangles+=Math.floor(count/3)*(node.isInstancedMesh?node.count:1);meshes++;});result[key]={triangles,meshes};}categoryGeometryStats=result;return result;}
+
 function updateNearPlan(p,x,z,now,yaw,timings={}){
  if(!p)return;
  if(nearPlanPackage!==p){nearPlanPackage=p;nearRetainedRequestKeys=[];nearPlanKeys=[];nearPlanLast=-Infinity;nearPlanPosition=null;}
@@ -645,7 +647,7 @@ function updateNearPlan(p,x,z,now,yaw,timings={}){
  const placementIndex=roadside.userData.nearPlacementIndex;
  const placementCounts={vegetation:0,props:0,guardrails:0};
  for(const key of nearPlanKeys){const bucket=placementIndex?.chunks.get(key);for(const group of Object.keys(placementCounts))placementCounts[group]+=bucket?.[group]?.length||0;}
- nearPlanStats={preparedBuildings:{...(roadside.userData.preparedBuildingVisibilityStats??{}),enabled:p.enablePreparedBuildingPrefetch===true,swap:p.enablePreparedBuildingSwap===true,legacyFrozen:p.freezeLegacyBuildingFallback===true,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries},center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingRequestChunks:buildingRequestKeys.length,buildingCount:index?buildingsForChunks(index,buildingRequestKeys).length:0,placementCounts,frameIntervalEMA,estimatedFPS:1000/frameIntervalEMA,stream:nearBuildingStream?.stats()||null};
+ nearPlanStats={categoryGeometry:sampleCategoryGeometry(now),preparedBuildings:{...(roadside.userData.preparedBuildingVisibilityStats??{}),enabled:p.enablePreparedBuildingPrefetch===true,swap:p.enablePreparedBuildingSwap===true,legacyFrozen:p.freezeLegacyBuildingFallback===true,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries},center:plan.center,plannedChunks:nearPlanKeys.length,pending:plan.pending,buildingRequestChunks:buildingRequestKeys.length,buildingCount:index?buildingsForChunks(index,buildingRequestKeys).length:0,placementCounts,frameIntervalEMA,estimatedFPS:1000/frameIntervalEMA,stream:nearBuildingStream?.stats()||null};
 }
 let streamGeneration=0,streamLast=0,streamMake=null,streamPackage=null;
 function chunkDistance(c,p,x,z){const t=p.tileSize;return distanceToOptimizationBounds(x*t,z*t,[c.x*t,c.y*t,(c.x+c.w)*t,(c.y+c.h)*t])}
