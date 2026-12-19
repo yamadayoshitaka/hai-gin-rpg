@@ -12,4 +12,6 @@ console.log('Manual field action connected to existing crouch and wall attachmen
 
 const combatFile='src/product-game/world-field-combat.mjs';s=fs.readFileSync(combatFile,'utf8');
 replace("id:'stealth-kill',animation:skill?.animation,effect:skill?.effect","id:'stealth-kill',animation:'stealth-kill',effect:'slash'");
+replace('function attack({canHit=()=>true,strength=', 'function pushTarget(victim,amount,canHit){if(!victim.alive||!victim.placement)return;const dx=victim.x-player.x,dz=victim.z-player.z,d=Math.hypot(dx,dz);if(d<.001)return;const nx=victim.x+dx/d*amount,nz=victim.z+dz/d*amount;if(nx<0||nz<0||nx>=width||nz>=height||!canHit(victim,{...victim,x:nx,z:nz}))return;victim.x=nx;victim.z=nz;victim.placement.position[0]=nx;victim.placement.position[2]=nz;}\n function attack({canHit=()=>true,strength=');
+replace('if(hit){chain=technique?[]:commands;','if(hit){if(player.jobId==="sword")pushTarget(target,strength==="strong"?.65:strength==="medium"?.3:.12,canHit);chain=technique?[]:commands;');
 fs.writeFileSync(combatFile,s);
