@@ -1,64 +1,48 @@
-// A full-scale DEV settlement is a separate coordinate space from the compressed
-// continent map. Six logical areas share one layout; render windows overlap.
-const TILE=5,SIZE=112,CENTER=280,CASTLE=75,OUTER=Math.sqrt(11)*75;
-const hash=(x,z)=>((Math.imul(x+19,73856093)^Math.imul(z+71,19349663))>>>0);
+// Read the authored 2D stage; this module only selects an overlapping view.
+const TILE=5,CENTER=280,CASTLE=75,OUTER=Math.sqrt(11)*75;
 export const CAPITAL_STAGE_IDS=Object.freeze(['castle','north','east','south','west','field']);
-export function capitalStageAt(x,z){
- const dx=x-CENTER,dz=z-CENTER;
- if(Math.max(Math.abs(dx),Math.abs(dz))<=CASTLE)return 'castle';
- if(Math.max(Math.abs(dx),Math.abs(dz))>OUTER)return 'field';
+export function capitalStageAt(x,z,plan=CAPITAL_STAGE_PLAN){
+ const center=plan.size/2,dx=x-center,dz=z-center;
+ if(Math.max(Math.abs(dx),Math.abs(dz))<=plan.castleWidth/2)return 'castle';
+ if(Math.max(Math.abs(dx),Math.abs(dz))>plan.outerHalfExtent)return 'field';
  return Math.abs(dx)>Math.abs(dz)?dx>0?'east':'west':dz>0?'south':'north';
 }
-export const capitalElevation=(x,z)=>{const d=Math.max(Math.abs(x-CENTER),Math.abs(z-CENTER));return d<=75?12:d>=110?0:12*(110-d)/35;};
-export const CAPITAL_STAGE_PLAN=Object.freeze({id:'celestia-capital',units:'m',size:SIZE*TILE,castleWidth:150,townAreaRatio:10,outerHalfExtent:OUTER,stages:CAPITAL_STAGE_IDS});
-function createLayout(){
- const buildings=[],enemies=[],vegetation=[];
- const place=(id,type,x,z,yaw=0,scale=1)=>buildings.push({id:'celestia-'+id,objectId:'arch-assembly-'+type,position:[x,capitalElevation(x,z),z],yaw,scale});
- place('royal-castle','royal-castle',CENTER,CENTER);
- // 10m modular barriers with an opening at each cardinal main road.
- const edge=OUTER-3;
- for(let k=-Math.floor(edge/10);k<=Math.floor(edge/10);k++){
-  if(Math.abs(k)<=1)continue;
-  for(const sign of [-1,1]){
-   place('outer-ns-'+sign+'-'+k,'capital-iron-fence',CENTER+k*10,CENTER+sign*edge);
-   place('outer-ew-'+sign+'-'+k,'capital-iron-fence',CENTER+sign*edge,CENTER+k*10,Math.PI/2);
-  }
- }
- // Town plots are kept away from the high hill, road corridors and outer fence.
- const types=['house','house-garden','large-house','shop','tavern','inn'];
- for(let ix=-7;ix<=7;ix++)for(let iz=-7;iz<=7;iz++){
-  if(Math.max(Math.abs(ix),Math.abs(iz))<4||ix===0||iz===0||Math.abs(ix)===4&&Math.abs(iz)<=1||Math.abs(iz)===4&&Math.abs(ix)<=1)continue;
-  const x=CENTER+ix*30,z=CENTER+iz*30,n=hash(ix,iz);
-  if(n%7===0){vegetation.push({id:'capital-tree-'+ix+'-'+iz,objectId:'tree-oak',position:[x,capitalElevation(x,z),z],scale:1.1,yaw:n%314/100});continue;}
-  place('plot-'+ix+'-'+iz,types[n%types.length],x,z,iz>0?Math.PI:0,.82+(n%3)*.06);
- }
- for(const [i,dx,dz] of [[0,60,150],[1,-60,-150],[2,150,-60],[3,-150,60]]){
-  const suffix='district-'+i; // civic buildings replace designated plots, preserving street clearance
-  const id='celestia-plot-'+Math.round(dx/30)+'-'+Math.round(dz/30);
-  const k=buildings.findIndex(p=>p.id===id);if(k>=0)buildings.splice(k,1);
-  place(suffix,i%2?'clock-tower':'church',CENTER+dx,CENTER+dz,i%2?0:Math.PI,.9);
- }
- for(const dx of [-1,1])for(const dz of [-1,1])place('watch-'+dx+'-'+dz,'tower',CENTER+dx*edge,CENTER+dz*edge,0,1.6);
- for(const [i,dx,dz] of [[1,-6,91],[2,7,116],[3,4,151],[4,-6,184]])enemies.push({id:'capital-test-guard-'+i,objectId:'enemy-commander-female',modelRef:'commander-female',position:[CENTER+dx,capitalElevation(CENTER+dx,CENTER+dz),CENTER+dz],yaw:0,patrolRadius:2.5});
- return {buildings,enemies,vegetation};
-}
-const LAYOUT=createLayout();
-export function capitalRegion(cx=56,cz=100,extent=24){
- const w=Math.min(SIZE,Math.max(24,Math.floor(extent))),h=w,x0=Math.max(0,Math.min(SIZE-w,Math.floor(cx)-Math.floor(w/2))),z0=Math.max(0,Math.min(SIZE-h,Math.floor(cz)-Math.floor(h/2))),wx=x0*TILE,wz=z0*TILE;
- const tiles=[],heights=[];
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-  const x=(x0+i+.5)*TILE-CENTER,z=(z0+j+.5)*TILE-CENTER,d=Math.max(Math.abs(x),Math.abs(z));
-  const avenue=Math.abs(x)<8||Math.abs(z)<8;const crossStreet=Math.abs((x+15+300)%30-15)<3||Math.abs((z+15+300)%30-15)<3;
-  tiles.push(avenue||d>100&&d<OUTER&&crossStreet?'road':d<75?'stone':'grass');
- }
- for(let j=0;j<=h;j++)for(let i=0;i<=w;i++)heights.push(capitalElevation(wx+i*TILE,wz+j*TILE));
+export const CAPITAL_STAGE_PLAN=Object.freeze({id:'celestia-capital',units:'m',size:560,castleWidth:150,townAreaRatio:10,outerHalfExtent:OUTER,stages:CAPITAL_STAGE_IDS});
+export function capitalRegion(data,cx=data?.spawn?.[0],cz=data?.spawn?.[1],extent=24){
+ if(data?.stageId!=='celestia-capital'||data.tileSize!==TILE||!Array.isArray(data.sections)||!Number.isFinite(cx)||!Number.isFinite(cz))throw Error('王都2Dマップが不正です');
+ const {width,height,rows,heightRows,palette}=data;
+ const w=Math.min(width,Math.max(24,Math.floor(extent))),h=Math.min(height,w),x0=Math.max(0,Math.min(width-w,Math.floor(cx)-Math.floor(w/2))),z0=Math.max(0,Math.min(height-h,Math.floor(cz)-Math.floor(h/2))),wx=x0*TILE,wz=z0*TILE;
+ const grid=(a,b,n,m)=>({tiles:Array.from({length:m},(_,j)=>Array.from(rows[b+j].slice(a,a+n),v=>palette[v])).flat(),heights:heightRows.slice(b,b+m+1).flatMap(r=>r.slice(a,a+n+1))});
+ const {tiles,heights}=grid(x0,z0,w,h);
+ if(tiles.length!==w*h||heights.length!==(w+1)*(h+1)||tiles.some(v=>!v))throw Error('王都タイル配置が不正です');
+ const list=key=>data.sections.flatMap(s=>(s[key]||[]).map(p=>({...p,stageId:data.stageId,sectionId:s.id})));
  const local=p=>({...p,position:[p.position[0]-wx,p.position[1],p.position[2]-wz]});
- // Include intersecting castle/large buildings in adjacent windows so collision
- // does not vanish simply because their reference point is outside the window.
- const radius=p=>p.objectId.endsWith('royal-castle')?75:p.objectId.endsWith('iron-fence')?6:22;
- const inside=(p,pad=0)=>p.position[0]+pad>=wx&&p.position[0]-pad<wx+w*TILE&&p.position[2]+pad>=wz&&p.position[2]-pad<wz+h*TILE;
- const near=LAYOUT.buildings.filter(p=>inside(p,radius(p)));const nearIds=new Set(near.map(p=>p.id));
- const far=LAYOUT.buildings.filter(p=>!nearIds.has(p.id)&&inside(p,160));
- return {version:1,width:w,height:h,region:[x0,z0],continentOrigin:[wx,wz],capitalStagePlan:CAPITAL_STAGE_PLAN,tiles,heights,buildings:near.map(local),vegetation:LAYOUT.vegetation.filter(p=>inside(p)).map(local),guardrails:[],enemies:LAYOUT.enemies.filter(p=>inside(p)).map(local),props:[],entrances:[],scenery:{buildings:far.map(local),vegetation:[],props:[]},spawn:{characterId:'test-person',x:Math.max(.5,Math.min(w-.5,cx-x0+.5)),z:Math.max(.5,Math.min(h-.5,cz-z0+.5))}};
+ const inside=(p,pad=0,footprint=false)=>{const [x,,z]=p.position,[a,b]=footprint?(p.halfExtent||[0,0]):[0,0];return x+a+pad>=wx&&x-a-pad<wx+w*TILE&&z+b+pad>=wz&&z-b-pad<wz+h*TILE;};
+ const buildings=list('buildings'),vegetation=list('vegetation'),props=list('props'),near=buildings.filter(p=>inside(p,0,true)),nearIds=new Set(near.map(p=>p.id));
+ const farW=Math.min(width,72),farH=Math.min(height,72),fx=Math.max(0,Math.min(width-farW,Math.floor(cx)-Math.floor(farW/2))),fz=Math.max(0,Math.min(height-farH,Math.floor(cz)-Math.floor(farH/2)));
+ return {version:1,width:w,height:h,region:[x0,z0],continentOrigin:[wx,wz],capitalStagePlan:data.plan,stageId:data.stageId,layoutRevision:data.revision,tiles,heights,buildings:near.map(local),vegetation:vegetation.filter(p=>inside(p)).map(local),guardrails:[],enemies:list('enemies').filter(p=>inside(p)).map(local),props:props.filter(p=>inside(p)).map(local),entrances:[],scenery:{buildings:buildings.filter(p=>!nearIds.has(p.id)&&inside(p,p.objectId.startsWith('arch-assembly-guardrail-')?60:160,true)).map(local),vegetation:vegetation.filter(p=>!inside(p)&&inside(p,160)).map(local),props:props.filter(p=>!inside(p)&&inside(p,160)).map(local),ground:{width:farW,height:farH,...grid(fx,fz,farW,farH),offset:[fx*TILE-wx,fz*TILE-wz]}},spawn:{characterId:'test-person',x:Math.max(.5,Math.min(w-.5,cx-x0+.5)),z:Math.max(.5,Math.min(h-.5,cz-z0+.5))}};
 }
 export function capitalWorldPosition(map,x,z){return [map.region[0]*TILE+x*TILE,map.region[1]*TILE+z*TILE];}
+
+// Sparse edits persist by stable stage coordinates rather than replacing the
+// entire overlapping window. Reload and neighboring windows see the same edits.
+export function createCapitalEditor(source,master,initial={}){
+ const clone=()=>structuredClone(source),edits={tiles:{},heights:{},buildings:{},enemies:{},props:{},...initial};
+ const objects=new Map(master.objects.map(o=>[o.id,o]));
+ const footprint=p=>{const d=objects.get(p.objectId)?.dimensions;if(!d)return [0,0];const a=Math.abs(Math.cos(p.yaw||0)),b=Math.abs(Math.sin(p.yaw||0)),s=p.scale||1;return [(d.width*a+d.depth*b)*s/2,(d.width*b+d.depth*a)*s/2];};
+ const data=()=>{const s=clone();for(const [k,v] of Object.entries(edits.tiles)){const [x,z]=k.split(',').map(Number);const i=s.palette.indexOf(v);if(i<0){s.palette.push(v)}if(s.rows[z]&&x>=0&&x<s.width)s.rows[z][x]=i<0?s.palette.length-1:i}
+  for(const [k,v] of Object.entries(edits.heights)){const [x,z]=k.split(',').map(Number);if(s.heightRows[z]&&x>=0&&x<=s.width&&Number.isFinite(v))s.heightRows[z][x]=v;}
+  for(const key of ['buildings','enemies','props']){const changes=edits[key];for(const section of s.sections)section[key]=(section[key]||[]).filter(p=>!Object.hasOwn(changes,p.id));for(const p of Object.values(changes)){if(!p)continue;const section=s.sections.find(a=>a.id===capitalStageAt(p.position[0],p.position[2],s.plan));if(section)section[key].push({...p,...(key==='buildings'?{halfExtent:footprint(p)}:{})})}}
+  return s;};
+ function region(cx,cz){return capitalRegion(data(),cx,cz)}
+ function capture(map){const [u,v]=map.region,[wx,wz]=map.continentOrigin,base=capitalRegion(source,u+map.width/2,v+map.height/2,map.width);
+  for(let j=0;j<map.height;j++)for(let i=0;i<map.width;i++){const k=(u+i)+','+(v+j),n=j*map.width+i;if(map.tiles[n]!==base.tiles[n])edits.tiles[k]=map.tiles[n];else delete edits.tiles[k]}
+  for(let j=0;j<=map.height;j++)for(let i=0;i<=map.width;i++){const k=(u+i)+','+(v+j),n=j*(map.width+1)+i;if(map.heights[n]!==base.heights[n])edits.heights[k]=map.heights[n];else delete edits.heights[k]}
+  // Compare against the currently edited region; a removed object is a tombstone.
+  const prev=region(u+map.width/2,v+map.height/2);
+  for(const key of ['buildings','enemies','props']){const current=new Map((map[key]||[]).map(p=>[p.id,p]));for(const p of prev[key]||[])if(!current.has(p.id))edits[key][p.id]=null;
+   for(const p of current.values()){const old=(prev[key]||[]).find(q=>q.id===p.id);if(old&&JSON.stringify(old)===JSON.stringify(p))continue;const {sectionId,...q}=p;edits[key][p.id]={...q,position:[p.position[0]+wx,p.position[1],p.position[2]+wz]};}}
+  return edits;
+ }
+ return {region,capture,edits,exportData:data};
+}

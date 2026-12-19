@@ -28,7 +28,7 @@ test('resizing a castle keeps original and scales geometry/fixtures',()=>{
  assert.ok(!m.objects.some(o=>o.id===variant.id));
 });
 test('capital stage windows stable IDs, no duplicates, consistent overlap',()=>{
- const a=capitalRegion(56,56),b=capitalRegion(68,56);
+ const stage=JSON.parse(fs.readFileSync('data/map-studio/chapter-01-eryndor-capital-stage.json'));const a=capitalRegion(stage,56,56),b=capitalRegion(stage,68,56);
  assert.equal(CAPITAL_STAGE_IDS.length,6);assert.equal(capitalStageAt(280,280),'castle');assert.equal(capitalStageAt(280,530),'field');
  const aIds=new Set(a.buildings.map(p=>p.id));assert.equal(aIds.size,a.buildings.length);
  const common=b.buildings.filter(p=>aIds.has(p.id));assert.ok(common.length>0);

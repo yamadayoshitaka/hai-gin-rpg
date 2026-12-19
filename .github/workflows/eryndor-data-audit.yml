@@ -44,6 +44,9 @@ on:
       - 'tests/world-area.test.mjs'
       - 'tests/world-area-enemy-preview.test.mjs'
       - 'src/map-studio-eryndor.mjs'
+      - 'src/capital-stage-layout.mjs'
+      - 'qa/map-stage-data.test.mjs'
+      - 'qa/dev-architecture-integration.test.mjs'
       - 'data/map-studio/chapter-01-eryndor*'
 jobs:
   audit:
@@ -82,6 +85,8 @@ jobs:
         run: node --check src/world-overview-page.mjs
       - name: Test independent world area lifecycle
         run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs tests/world-area-enemy-preview.test.mjs tests/world-mobile-actor.test.mjs tests/world-field-integration.test.mjs
+      - name: Test authored stage maps and shared 3D conversion contract
+        run: node --test qa/map-stage-data.test.mjs qa/dev-architecture-integration.test.mjs
       - name: Generate registered object preparation report
         run: |
           node --input-type=module <<'JS'
@@ -135,7 +140,7 @@ jobs:
             fs.writeFileSync('prepared-building-regions/'+encodeURIComponent(l.id)+'.json',JSON.stringify(manifest));
             const copy=JSON.parse(JSON.stringify(m));
             assert.deepEqual(copy,m);
-            report.push({id:l.id,tiles:m.tiles.length,buildings:m.buildings.length,rails:m.guardrails.length});
+            report.push({id:l.id,tiles:m.tiles.length,buildings:m.buildings.length,rails:m.buildings.filter(p=>p.objectId.startsWith("arch-assembly-guardrail-")).length});
           }
           const master=read('objects');
           for(const o of master.objects.filter(o=>o.model?.type==='building-assembly')){
