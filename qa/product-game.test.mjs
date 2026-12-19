@@ -101,3 +101,24 @@ test('copied music has license metadata, Git blob identity and BGM scope routing
  await router.update({area:'bgm_town'});await router.update({area:'bgm_town',building:'bgm_castle'});await router.update({area:'bgm_town',building:'bgm_castle',battle:'bgm_battle'});await router.update({area:'bgm_town'});
  assert.deepEqual(events,['bgm_town','bgm_castle','bgm_battle','bgm_town']);assert.equal(buildBgmProfiles(master).classes.bgm_battle.events.bgm.assetId,'stock_battle');
 });
+
+
+test('placed royal castle retains all six stair flights and walkable tread heights',()=>{
+ const placement=stage.sections.flatMap(s=>s.buildings||[]).find(p=>p.objectId==='arch-assembly-royal-castle');
+ assert.ok(placement);
+ const parts=buildingCollision(bakeBuildings({buildings:[placement]},master));
+ for(let f=0;f<6;f++){
+  const flight=parts.filter(p=>p.path.includes('/ref-stair-flight-'+f+'/'));
+  const treads=flight.filter(p=>p.walkable).sort((a,b)=>a.max[1]-b.max[1]);
+  assert.equal(treads.length,20);
+  assert.equal(flight.filter(p=>!p.walkable).length,26);
+  let feet=treads[0].max[1]-.25;
+  for(const tread of treads){
+   const x=(tread.min[0]+tread.max[0])/2,z=(tread.min[2]+tread.max[2])/2;
+   const y=buildingGround(flight,x,z,placement.position[1],feet);
+   assert.ok(Math.abs(y-tread.max[1])<1e-5,'flight '+f+' tread '+tread.path);
+   assert.ok(y-feet<=.35001);
+   feet=y;
+  }
+ }
+});
