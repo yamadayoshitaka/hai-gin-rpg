@@ -192,6 +192,18 @@ jobs:
           path: object-optimization-registry.json
           if-no-files-found: error
 
+      - name: Package validated DEV test actor for existing isolated publication
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,shutil
+          src=pathlib.Path('assets/game/characters/test/commander-female')
+          dst=pathlib.Path('prepared-building-regions/characters/test/commander-female')
+          m=json.loads((src/'manifest.json').read_text())
+          b=(src/'master.glb').read_bytes()
+          assert m['validated'] and m['assetClass']=='test' and len(b)==m['bytes'] and hashlib.sha256(b).hexdigest()==m['sha256']
+          dst.mkdir(parents=True,exist_ok=True)
+          for n in ('master.glb','manifest.json'): shutil.copy2(src/n,dst/n)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: prepared-building-regions
