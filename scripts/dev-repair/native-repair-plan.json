@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "branch": "dev",
+  "batches": {
+    "A": [
+      "region destination names",
+      "dialog interaction"
+    ],
+    "B": [
+      "legacy combo migration",
+      "stealth kill"
+    ],
+    "C": [
+      "combat persistence",
+      "hit feedback and recoil"
+    ],
+    "D": [
+      "room enclosure and doors",
+      "stable indoor camera"
+    ],
+    "E": [
+      "integration regression",
+      "design and publication verification"
+    ]
+  }
+}

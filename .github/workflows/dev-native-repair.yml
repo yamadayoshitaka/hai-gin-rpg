@@ -1,0 +1,36 @@
+name: DEV native repair gates
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'scripts/dev-repair/native-repair/**'
+      - 'scripts/dev-repair/native-repair-plan.json'
+      - '.github/workflows/dev-native-repair.yml'
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [A, B, C, D]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify implemented batch
+        run: |
+          test -f scripts/dev-repair/native-repair/${{ matrix.batch }}.test.mjs
+          node --test scripts/dev-repair/native-repair/${{ matrix.batch }}.test.mjs
+  integration:
+    needs: batch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test qa/product-game.test.mjs scripts/dev-repair/actor-impact.test.mjs scripts/dev-repair/native-repair/E.test.mjs
