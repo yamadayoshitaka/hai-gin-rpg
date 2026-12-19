@@ -33,11 +33,14 @@ export function createWorldOverviewRenderer(THREE,renderer,terrain,{stride=1,til
   locations.forEach((l,i)=>{const [x,z]=l.position;matrix.makeTranslation(x,Math.max(0,elevation(x,z))+height/2,z);mesh.setMatrixAt(i,matrix);siteMarkers.push(Object.freeze({areaId:'eryndor:'+l.id,position:Object.freeze([x,z]),type,name:l.name??l.id}));});
   mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);overlays.push([geo,mat]);
  }
+ const actorGeometry=new THREE.ConeGeometry(5,14,8),actorMaterial=new THREE.MeshStandardMaterial({color:0xe4e9f2,roughness:.8}),actor=new THREE.Mesh(actorGeometry,actorMaterial);
+ actor.visible=false;scene.add(actor);overlays.push([actorGeometry,actorMaterial]);
+ function setActorPosition(position,{follow=false}={}){const [x,z]=position;if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid actor position');actor.position.set(x,Math.max(0,elevation(x,z))+7,z);actor.visible=true;if(follow)focus(x,z);}
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,1,20000);
  const b=terrain.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2,span=Math.max(b.maxX-b.minX,b.maxZ-b.minZ);
  let disposed=false;
  function resize(width,height){if(!(width>0&&height>0))throw Error('Invalid viewport');const aspect=width/height,half=span*.65*Math.max(1,1/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();}
  function focus(x=cx,z=cz){if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid focus');camera.position.set(x,span*2*Math.sin(tilt),z+span*2*Math.cos(tilt));camera.lookAt(x,0,z);}
  focus();resize(1,1);
- return {scene,camera,resize,focus,sites:Object.freeze(siteMarkers),render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
+ return {scene,camera,resize,focus,setActorPosition,sites:Object.freeze(siteMarkers),render(){if(!disposed)renderer.render(scene,camera);},stats(){return {terrainTriangles:data.triangleCount};},dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();waterGeometry.dispose();waterMaterial.dispose();for(const [g,m] of overlays){g.dispose();m?.dispose();}lakeMaterial.dispose();scene.clear();}};
 }
