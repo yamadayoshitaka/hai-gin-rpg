@@ -56,7 +56,7 @@ export function compileBuilding(master,id){
  const destructible=o.physics?.destructible??false;
  const durability=o.physics?.durability??mat.durability??null;
  if(typeof destructible!=='boolean'||(durability!==null&&(!Number.isFinite(durability)||durability<=0)))throw Error('Invalid destruction settings '+o.id);
- const destruction={enabled:destructible&&durability!==null,durability,fragmentBodyType:'dynamic'};
+ const destruction={enabled:destructible&&durability!==null,durability,fragmentBodyType:'dynamic',explicit:o.physics?.destructible!==undefined};
  leaves.push({path,objectId:o.id,shape:o.model.shape,material:o.material,matrix,corners,collision:o.collision,collider,destruction,volumeM3,densityKgM3,massKg,bodyType,gravityScale,gravityEnabled,gravityAccelerationMps2});
  }else throw Error('Unsupported building component '+o.id)}
  visit(root,identity(),id,[]);

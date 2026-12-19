@@ -1,3 +1,4 @@
+import {registeredBuildingDefinition,objectMasterRevision} from './object-registration-optimization.mjs';
 import {createAssetCacheKey,createOptimizationCache} from './optimization-cache.mjs';
 import {compileBuilding,createBuildingModel,disposeBuildingModel} from './building-compiler.mjs';
 // Store one compiled definition per object ID and independent placement transforms.
@@ -5,9 +6,9 @@ const definitionCaches=new WeakMap();
 function cachedBuildingDefinition(master,id){
  let cache=definitionCaches.get(master);
  if(!cache){cache=createOptimizationCache({maxEntries:128,maxBytes:32*1024*1024,dispose:()=>{}});definitionCaches.set(master,cache);}
- const revision=JSON.stringify(master);
+ const revision=objectMasterRevision(master);
  const key=createAssetCacheKey({assetId:id,revision,lod:'shared',assetType:'building-definition'});
- const lease=cache.acquireSync(key,()=>{const value=compileBuilding(master,id);return {value,bytes:JSON.stringify(value).length*2+key.length*2};});
+ const lease=cache.acquireSync(key,()=>{const value=registeredBuildingDefinition(master,id)||compileBuilding(master,id);return {value,bytes:JSON.stringify(value).length*2+key.length*2};});
  try{return structuredClone(lease.value);}finally{lease.release();}
 }
 export function bakeBuildings(map,master){

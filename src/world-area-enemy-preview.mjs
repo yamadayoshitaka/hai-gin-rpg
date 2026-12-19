@@ -11,11 +11,11 @@ export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true}={}){
 }
 function enemyWalkable(p,x,z,y,canPlace){const t=p.tileSize,r=.35;return [[0,0],[-r,-r],[r,r],[-r,r],[r,-r]].every(([a,b])=>{const i=Math.floor((x+a)/t),j=Math.floor((z+b)/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]})&&canPlace(x,y,z,r);}
 export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true}){
- for(const e of enemies){const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
+ for(const e of enemies){if(e.alive===false){e.speed=0;continue;}const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
  e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),chase=dist<10&&Math.hypot(x-hx,z-hz)<14;
  const tx=chase?px:hx+Math.cos(e.phase)*radius,tz=chase?pz:hz+Math.sin(e.phase)*radius,dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
  const step=Math.min(d,chase?1.75*dt:.85*dt);for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
- if(!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
+ if(!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&o.alive!==false&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
  e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/dt;break;}
  }
 }

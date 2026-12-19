@@ -10,6 +10,10 @@ on:
       - 'tools/bake-architecture-textures.mjs'
       - 'src/map-studio-renderer.mjs'
       - 'src/world-mobile-actor.mjs'
+      - 'src/world-quality-actor.mjs'
+      - 'src/world-field-*.mjs'
+      - 'src/object-registration-optimization.mjs'
+      - 'qa/world-quality-actor-audit.mjs'
       - 'src/world-area-enemy-renderer.mjs'
       - 'src/map-studio-profiles.mjs'
       - 'data/map-studio/**'
@@ -45,6 +49,7 @@ jobs:
           node qa/map-environment-audit.mjs --near-stream
           node qa/map-environment-audit.mjs --fast-world
           node qa/world-mobile-actor-audit.mjs
+          node qa/world-quality-actor-audit.mjs
           node qa/building-browser-audit.mjs
           node qa/eryndor-performance-audit.mjs
           ERYNDOR_DRAW_DIAGNOSTICS=0 node qa/eryndor-performance-audit.mjs

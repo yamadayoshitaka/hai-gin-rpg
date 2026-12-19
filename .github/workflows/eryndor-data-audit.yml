@@ -31,6 +31,10 @@ on:
       - 'data/map-studio/objects.json'
       - 'src/world-area-*.mjs'
       - 'src/world-mobile-actor.mjs'
+      - 'src/world-quality-actor.mjs'
+      - 'src/world-field-*.mjs'
+      - 'src/object-registration-optimization.mjs'
+      - 'tests/world-field-integration.test.mjs'
       - 'data/map-studio/enemy-*.json'
       - 'tests/world-mobile-actor.test.mjs'
       - 'object-catalog.html'
@@ -54,7 +58,17 @@ jobs:
       - name: Check overview page module syntax
         run: node --check src/world-overview-page.mjs
       - name: Test independent world area lifecycle
-        run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs tests/world-area-enemy-preview.test.mjs tests/world-mobile-actor.test.mjs
+        run: node --test tests/world-area.test.mjs tests/world-overview.test.mjs tests/world-area-enemy-preview.test.mjs tests/world-mobile-actor.test.mjs tests/world-field-integration.test.mjs
+      - name: Generate registered object preparation report
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {prepareObjectRegistry} from './src/object-registration-optimization.mjs';
+          const master=JSON.parse(fs.readFileSync('data/map-studio/objects.json'));
+          const prepared=prepareObjectRegistry(master);
+          fs.writeFileSync('object-optimization-registry.json',JSON.stringify(prepared));
+          console.log('Prepared registered objects:', Object.keys(prepared.records).length);
+          JS
       - name: Test near chunk streaming lifecycle
         run: node scripts/test-near-chunk-policy.mjs
       - name: Check editor syntax and generate all location regions
@@ -143,6 +157,12 @@ jobs:
         with:
           name: eryndor-audit
           path: eryndor-audit.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: object-optimization-registry
+          path: object-optimization-registry.json
+          if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         with:
