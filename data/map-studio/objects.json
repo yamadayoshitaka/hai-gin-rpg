@@ -5229,6 +5229,734 @@
                 2,
                 2
               ]
+            },
+            {
+              "id": "stair-post-0--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                2,
+                18.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-0--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                5.4,
+                18
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-0-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                2,
+                18.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-0-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                5.4,
+                18
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-1--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                3,
+                17.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-1--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                6.4,
+                17
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-1-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                3,
+                17.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-1-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                6.4,
+                17
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-2--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                4,
+                16.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-2--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                7.4,
+                16
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-2-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                4,
+                16.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-2-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                7.4,
+                16
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-3--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                5,
+                15.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-3--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                8.4,
+                15
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-3-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                5,
+                15.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-3-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                8.4,
+                15
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-4--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                6,
+                14.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-4--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                9.4,
+                14
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-4-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                6,
+                14.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-4-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                9.4,
+                14
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-5--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                7,
+                13.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-5--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                10.4,
+                13
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-5-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                7,
+                13.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-5-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                10.4,
+                13
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-6--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                8,
+                12.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-6--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                11.4,
+                12
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-6-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                8,
+                12.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-6-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                11.4,
+                12
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-7--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                9,
+                11.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-7--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                12.4,
+                11
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-7-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                9,
+                11.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-7-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                12.4,
+                11
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-8--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                10,
+                10.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-8--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                13.4,
+                10
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-8-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                10,
+                10.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-8-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                13.4,
+                10
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-9--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                11,
+                9.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-9--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                14.4,
+                9
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-9-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                11,
+                9.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-9-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                14.4,
+                9
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-10--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                12,
+                8.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-10--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                15.4,
+                8
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-10-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                12,
+                8.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-10-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                15.4,
+                8
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-11--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                13,
+                7.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-11--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                16.4,
+                7
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-11-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                13,
+                7.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-11-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                16.4,
+                7
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-12--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                12,
+                14,
+                6.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-12--1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                11.96,
+                17.4,
+                6
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
+            },
+            {
+              "id": "stair-post-12-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.52,
+                14,
+                6.76
+              ],
+              "size": [
+                0.48,
+                3.8,
+                0.48
+              ]
+            },
+            {
+              "id": "stair-rail-12-1",
+              "objectId": "arch-part-timber",
+              "origin": [
+                19.479999999999997,
+                17.4,
+                6
+              ],
+              "size": [
+                0.56,
+                0.6,
+                2
+              ]
             }
           ]
         },
@@ -6061,6 +6789,994 @@
             "scale": [
               0.25,
               0.5,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-0--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              0.5,
+              4.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-0--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1.35,
+              4.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-0-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              0.5,
+              4.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-0-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1.35,
+              4.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-1--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              0.75,
+              4.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-1--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1.6,
+              4.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-1-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              0.75,
+              4.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-1-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1.6,
+              4.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-2--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1,
+              4.25
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-2--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1.85,
+              4.25
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-2-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1,
+              4.25
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-2-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1.85,
+              4.25
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-3--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1.25,
+              4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-3--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.1,
+              4
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-3-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1.25,
+              4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-3-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.1,
+              4
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-4--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1.5,
+              3.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-4--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.35,
+              3.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-4-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1.5,
+              3.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-4-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.35,
+              3.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-5--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              1.75,
+              3.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-5--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.6,
+              3.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-5-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              1.75,
+              3.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-5-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.6,
+              3.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-6--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2,
+              3.25
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-6--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.85,
+              3.25
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-6-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2,
+              3.25
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-6-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.85,
+              3.25
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-7--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.25,
+              3
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-7--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3.1,
+              3
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-7-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.25,
+              3
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-7-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3.1,
+              3
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-8--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.5,
+              2.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-8--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3.35,
+              2.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-8-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.5,
+              2.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-8-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3.35,
+              2.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-9--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              2.75,
+              2.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-9--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3.6,
+              2.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-9-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              2.75,
+              2.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-9-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3.6,
+              2.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-10--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3,
+              2.25
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-10--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3.85,
+              2.25
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-10-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3,
+              2.25
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-10-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3.85,
+              2.25
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-11--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3.25,
+              2
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-11--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              4.1,
+              2
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-11-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3.25,
+              2
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-11-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              4.1,
+              2
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-12--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              3.5,
+              1.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-12--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              3.06,
+              4.35,
+              1.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-12-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              3.5,
+              1.75
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-12-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              4.9399999999999995,
+              4.35,
+              1.75
+            ],
+            "scale": [
+              0.14,
+              0.15,
               0.5
             ],
             "rotation": [
@@ -18097,6 +19813,1070 @@
               3,
               0.25,
               3.925
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-0--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              0.5,
+              4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-0--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1.35,
+              4
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-0-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              0.5,
+              4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-0-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1.35,
+              4
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-1--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              0.75,
+              3.7
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-1--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1.6,
+              3.7
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-1-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              0.75,
+              3.7
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-1-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1.6,
+              3.7
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-2--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1,
+              3.4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-2--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1.85,
+              3.4
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-2-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1,
+              3.4
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-2-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1.85,
+              3.4
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-3--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1.25,
+              3.1
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-3--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.1,
+              3.1
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-3-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1.25,
+              3.1
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-3-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.1,
+              3.1
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-4--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1.5,
+              2.8
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-4--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.35,
+              2.8
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-4-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1.5,
+              2.8
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-4-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.35,
+              2.8
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-5--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              1.75,
+              2.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-5--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.6,
+              2.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-5-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              1.75,
+              2.5
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-5-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.6,
+              2.5
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-6--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2,
+              2.2
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-6--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.85,
+              2.2
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-6-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2,
+              2.2
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-6-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.85,
+              2.2
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-7--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.25,
+              1.9
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-7--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.1,
+              1.9
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-7-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.25,
+              1.9
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-7-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.1,
+              1.9
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-8--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.5,
+              1.6
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-8--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.35,
+              1.6
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-8-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.5,
+              1.6
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-8-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.35,
+              1.6
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-9--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              2.75,
+              1.3000000000000003
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-9--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.6,
+              1.3000000000000003
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-9-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              2.75,
+              1.3000000000000003
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-9-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.6,
+              1.3000000000000003
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-10--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3,
+              1
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-10--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.85,
+              1
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-10-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3,
+              1
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-10-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.85,
+              1
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-11--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.25,
+              0.7000000000000002
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-11--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              4.1,
+              0.7000000000000002
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-11-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.25,
+              0.7000000000000002
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-11-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              4.1,
+              0.7000000000000002
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-12--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.5,
+              0.40000000000000036
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-12--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              4.35,
+              0.40000000000000036
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-12-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.5,
+              0.40000000000000036
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-12-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              4.35,
+              0.40000000000000036
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-13--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              3.75,
+              0.10000000000000009
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-13--1",
+            "objectId": "arch-part-timber",
+            "position": [
+              6.5600000000000005,
+              4.6,
+              0.10000000000000009
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-post-13-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              3.75,
+              0.10000000000000009
+            ],
+            "scale": [
+              0.12,
+              0.95,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "stair-rail-13-1",
+            "objectId": "arch-part-timber",
+            "position": [
+              8.44,
+              4.6,
+              0.10000000000000009
+            ],
+            "scale": [
+              0.14,
+              0.15,
+              0.35
             ],
             "rotation": [
               0,
