@@ -1,0 +1,28 @@
+name: DEV camera tuning batch
+on:
+  push:
+    branches: [dev]
+    paths: ['scripts/dev-repair/camera-tuning.mjs', '.github/workflows/dev-camera-tuning.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tune:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node scripts/dev-repair/camera-tuning.mjs
+          node --check src/product-game/world-area-enemy-preview.mjs
+          node --check src/product-game/map-studio-renderer.mjs
+          node --input-type=module -e 'import assert from "node:assert/strict";import {worldCameraTarget as c} from "./src/product-game/world-area-enemy-preview.mjs";assert.equal(c().distance,10.4);assert.equal(c({interior:true}).distance,2.2);assert(c({interior:true,nearEnemy:true}).distance<c({interior:true}).distance)'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/product-game/world-area-enemy-preview.mjs src/product-game/map-studio-renderer.mjs
+          if ! git diff --cached --quiet; then git commit -m 'DEV: apply tested shoulder camera tuning'; git push origin HEAD:dev; fi
