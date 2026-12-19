@@ -1,0 +1,67 @@
+name: DEV repair batches
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/dev-repair-batches.yml'
+      - 'scripts/dev-repair/**'
+permissions:
+  contents: read
+concurrency:
+  group: dev-repair-batches
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [A, B, C, D]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run repair and acceptance tests
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -eu
+          mkdir -p repair-results
+          test -f "scripts/dev-repair/${BATCH}.mjs" || { echo "::error::Batch ${BATCH} not implemented"; exit 1; }
+          node "scripts/dev-repair/${BATCH}.mjs"
+          test -f "scripts/dev-repair/${BATCH}.test.mjs"
+          node --test "scripts/dev-repair/${BATCH}.test.mjs"
+          git add -N .
+          git diff --binary HEAD > "repair-results/${BATCH}.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-${{ matrix.batch }}
+          path: repair-results/
+  integrate:
+    needs: repair
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repair-*
+          path: repair-results
+          merge-multiple: true
+      - name: Integrate without overwriting conflicts
+        run: |
+          set -eu
+          for batch in A B C D; do
+            patch="repair-results/$batch.patch"
+            test -f "$patch"
+            if test -s "$patch"; then git apply --check "$patch"; git apply "$patch"; fi
+          done
+          test -f scripts/dev-repair/E.test.mjs
+          node --test scripts/dev-repair/E.test.mjs
+          git add -N .
+          git diff --binary HEAD -- . ':!repair-results' > /tmp/integrated.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-dev-repair
+          path: /tmp/integrated.patch
