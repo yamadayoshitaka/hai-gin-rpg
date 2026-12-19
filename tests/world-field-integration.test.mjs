@@ -10,7 +10,7 @@ const enemy=(id='enemy')=>({id,position:[2,0,0],yaw:0,speed:0});
 test('automatic combat entry, real action runtime, guard, cooldown, death persistence and exit',()=>{
  const states=new Map(),c=createFieldCombat({width:120,height:120,enemyStates:states});const e=enemy();c.bind([e]);
  assert(!c.tick(.1,20,0,0).active);assert(c.tick(.1,0,0,0).active);assert(c.player.hp<100);assert(c.guard());assert(c.attack());assert(e.hp<100);assert.equal(c.attack(),false);
- for(let k=0;k<6;k++){c.tick(3,0,0,0,{hp:100});c.attack({power:100,mp:0});}
+ for(let k=0;k<6;k++){c.tick(3,0,0,0,{hp:100});c.attack();}
  assert.equal(e.alive,false);assert.equal(states.get(e.id).hp,0);const next=enemy();const d=createFieldCombat({width:120,height:120,enemyStates:states});d.bind([next]);assert.equal(next.alive,false);assert.equal(d.tick(.1,0,0,0).active,false);
 });
 test('combat cannot cross wall or vertical floor and respects manual range',()=>{
@@ -33,3 +33,8 @@ test('head, hair, skinned and morph meshes cannot be simplified',()=>{
  const g={index:{},attributes:{position:{}},morphAttributes:{}},box={max:{y:.5}},mesh={name:'armor',geometry:g,material:{}};
  assert(!protectedActorMesh(mesh,1.2,box));for(const x of [{name:'face'},{name:'wig'},{isSkinnedMesh:true},{geometry:{...g,morphAttributes:{position:[{}]}}},{material:{transparent:true}}])assert(protectedActorMesh({...mesh,...x},1.2,box));assert(protectedActorMesh(mesh,1.2,{max:{y:1.5}}));
 });
+
+test('two of four authored support faces release dependent parts and preserve fall state',()=>{
+ const faces=['a','b','c','d'],paths=[...faces,'roof'];const leaves=paths.map(path=>({path,material:'wood',collision:{type:'box'},destruction:{enabled:true,durability:10}}));const baked={placements:[{id:'p',objectId:'house'}],definitions:{house:{leaves,supportGroups:[{id:'roof',faces,dependents:['roof']}]}}};const parts=paths.map((path,i)=>({path:'p/'+path,min:[i,2,0],max:[i+1,3,1]}));const states=new Map(),d=createFieldDestruction(baked,parts,states);d.hit(parts[0],10);assert.deepEqual(d.releaseUnsupported(),[]);d.hit(parts[1],10);assert.deepEqual(d.releaseUnsupported(),['p/roof']);assert(!d.intact().includes(parts[4]));const falls=d.stepFalls(.1);assert(falls[0].position[1]<0);const restored=createFieldDestruction(baked,parts,states);assert(!restored.intact().includes(parts[4]));assert(restored.stepFalls(.1)[0].position[1]<falls[0].position[1]);
+});
+test('registered animated GLB remains protected',()=>{for(const flag of ['skinned','animated','morphTargets'])assert.equal(objectOptimizationPolicy({model:{type:'glb',[flag]:true}}).method,'protected-rig');});
