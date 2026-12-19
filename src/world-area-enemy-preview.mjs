@@ -1,36 +1,37 @@
 import {createOptimizationChunkIndex} from './optimization-chunk-index.mjs';
 
-// DEV encounter placement; world coordinates (metres) are stable across overlapping regions.
-export const ENEMY_PREVIEW=Object.freeze({modelRef:'commander-female',fieldSpacingM:16,dungeonSpacingM:12,visibleRadiusM:48,maxVisible:18,detailEnterM:6.5,detailRetainM:8,updateMs:200});
-const hash=(a,b)=>((Math.imul(a+101,73856093)^Math.imul(b+103,19349663))>>>0)/4294967296;
+// Authored object placements only; no procedural grid.
+export const ENEMY_PREVIEW=Object.freeze({modelRef:'commander-female',visibleRadiusM:65,maxVisible:12,detailEnterM:6.5,detailRetainM:8,updateMs:100});
 export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true}={}){
- if(!map||!p||(!map.continentOrigin&&!map.interior)||typeof heightAt!=='function')return [];
- const t=p.tileSize,origin=map.continentOrigin||[0,0],step=map.interior?ENEMY_PREVIEW.dungeonSpacingM:ENEMY_PREVIEW.fieldSpacingM;
- const prefix=map.interior?'dungeon:'+map.interior.id+':'+map.interior.level:'eryndor';
- const result=[],radius=.5;
- const walk=(x,z)=>{const i=Math.floor(x/t),j=Math.floor(z/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]&&(!map.interior||map.interior.walkableTiles.includes(map.tiles[j*p.width+i]));};
- for(let j=Math.floor(origin[1]/step);j<=Math.floor((origin[1]+p.height*t)/step);j++)for(let i=Math.floor(origin[0]/step);i<=Math.floor((origin[0]+p.width*t)/step);i++){
-  const seed=hash(i,j),wx=(i+.5)*step+(seed-.5)*step*.25,wz=(j+.5)*step+(hash(j,i)-.5)*step*.25,x=wx-origin[0],z=wz-origin[1];
-  if(![[0,0],[-radius,-radius],[radius,-radius],[-radius,radius],[radius,radius]].every(([a,b])=>walk(x+a,z+b)))continue;
-  const y=heightAt(p,x/t,z/t);if(!Number.isFinite(y)||![[radius,0],[-radius,0],[0,radius],[0,-radius]].every(([a,b])=>Math.abs(heightAt(p,(x+a)/t,(z+b)/t)-y)<=radius*.7))continue;
-  if(map.interior&&[map.spawn,map.interior.exit,map.interior.stairsUp,map.interior.stairsDown].filter(Boolean).some(s=>Math.hypot(x-s.x*t,z-s.z*t)<4))continue;
-  if(!canPlace(x,y,z,radius))continue;
-  result.push({id:prefix+':'+i+':'+j,partyId:prefix+':party:'+i+':'+j,modelRef:ENEMY_PREVIEW.modelRef,position:[x,y,z],worldPosition:[wx,wz],yaw:seed*Math.PI*2,state:'preview'});
- }
+ if(!p||typeof heightAt!=='function')return [];
+ const t=p.tileSize,origin=map.continentOrigin||[0,0],result=[];
+ for(const e of p.enemies||map.enemies||[]){const [x,,z]=e.position||[],y=heightAt(p,x/t,z/t);if(!Number.isFinite(y)||!enemyWalkable(p,x,z,y,canPlace))continue;
+ result.push({...e,modelRef:e.modelRef||ENEMY_PREVIEW.modelRef,position:[x,y,z],home:[x,y,z],worldPosition:[x+origin[0],z+origin[1]],yaw:e.yaw||0,speed:0,phase:0});}
  return result;
+}
+function enemyWalkable(p,x,z,y,canPlace){const t=p.tileSize,r=.35;return [[0,0],[-r,-r],[r,r],[-r,r],[r,-r]].every(([a,b])=>{const i=Math.floor((x+a)/t),j=Math.floor((z+b)/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]})&&canPlace(x,y,z,r);}
+export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>true}){
+ for(const e of enemies){const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z);e.speed=0;if(dist>75)continue;
+ e.phase+=dt*.7;const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),chase=dist<10&&Math.hypot(x-hx,z-hz)<14;
+ const tx=chase?px:hx+Math.cos(e.phase)*radius,tz=chase?pz:hz+Math.sin(e.phase)*radius,dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.15))continue;
+ const step=Math.min(d,chase?1.75*dt:.85*dt);for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
+ if(!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
+ e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/dt;break;}
+ }
 }
 export function selectPreviewEnemies(placements,x,z,{previousDetail=null,quality=0,enabled=true}={}){
  if(!enabled)return {visible:[],detail:null};
- const visible=placements.map(enemy=>({enemy,d:Math.hypot(enemy.position[0]-x,enemy.position[2]-z)})).filter(a=>a.d<=ENEMY_PREVIEW.visibleRadiusM).sort((a,b)=>a.d-b.d||a.enemy.id.localeCompare(b.enemy.id)).slice(0,ENEMY_PREVIEW.maxVisible);
- const keep=visible.find(a=>a.enemy.id===previousDetail&&a.d<=ENEMY_PREVIEW.detailRetainM);
+ const sorted=placements.map(enemy=>({enemy,d:Math.hypot(enemy.position[0]-x,enemy.position[2]-z)})).filter(a=>a.d<=ENEMY_PREVIEW.visibleRadiusM).sort((a,b)=>a.d-b.d||a.enemy.id.localeCompare(b.enemy.id));
+ const visible=sorted.slice(0,ENEMY_PREVIEW.maxVisible);
+ const keep=sorted.find(a=>a.enemy.id===previousDetail&&a.d<=ENEMY_PREVIEW.detailRetainM);
+ if(keep&&!visible.includes(keep)){visible[visible.length-1]=keep;}
  const candidate=keep||visible.find(a=>a.d<=ENEMY_PREVIEW.detailEnterM);
  return {visible:visible.map(a=>a.enemy),detail:quality>=3?null:candidate?.enemy??null};
 }
 export function worldCameraTarget({interior=false,nearBuilding=false,nearEnemy=false,moving=false}={}){
  if(interior)return {distance:3.2,height:.8};
  if(nearEnemy)return {distance:5.5,height:2.6};
- if(nearBuilding)return {distance:6,height:3.1};
- return moving?{distance:9,height:5.3}:{distance:8,height:4.7};
+ return {distance:13,height:8};
 }
 export function smoothWorldCamera(previous,target,dt){const k=1-Math.exp(-Math.max(0,Math.min(.1,dt))*5);return previous?{distance:previous.distance+(target.distance-previous.distance)*k,height:previous.height+(target.height-previous.height)*k}:{...target};}
 

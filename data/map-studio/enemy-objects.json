@@ -1,0 +1,1 @@
+{"version":1,"objects":[{"id":"enemy-commander-female","name":"敵兵（女主人公・DEV仮モデル）","categoryId":"enemy","source":"enemy-master","dimensions":{"width":0.7,"height":1.7,"depth":0.7},"model":{"type":"enemy-placement","modelRef":"commander-female"},"patrolRadius":3}]}
