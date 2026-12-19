@@ -51,11 +51,11 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
  }
  function stealthTarget({canHit=()=>true}={}){
   if(active||!player.alive)return null;
-  return units.slice(1).filter(u=>{if(!u.alive||u.hp<=0||u.placement.alertState!=='unaware'||Math.abs(u.height-player.height)>=1.2)return false;const dx=player.x-u.x,dz=player.z-u.z,d=Math.hypot(dx,dz),yaw=u.placement.yaw||0;return d>.05&&d<=1.8&&(Math.sin(yaw)*dx+Math.cos(yaw)*dz)/d<=-.5&&canHit(player,u);}).sort((a,b)=>distance(a,player)-distance(b,player))[0]??null;
+  return units.slice(1).filter(u=>{if(!u.alive||u.hp<=0||u.placement.alertState!=='unaware'||Math.abs(u.height-player.height)>=1.2)return false;const dx=player.x-u.x,dz=player.z-u.z,d=Math.hypot(dx,dz),yaw=u.placement.yaw||0;return d>.05&&d<=2.15&&(Math.sin(yaw)*dx+Math.cos(yaw)*dz)/d<=-.5&&canHit(player,u);}).sort((a,b)=>distance(a,player)-distance(b,player))[0]??null;
  }
  function stealthKill({canHit=()=>true}={}){
   sync();const victim=stealthTarget({canHit});if(!victim)return false;
-  weaponDrawn=true;victim.hp=0;victim.alive=false;victim.placement.alertState='dead';lastAction={serial:++actionSerial,targetId:victim.id,id:'stealth-kill',animation:'slash_diag',effect:skill?.effect};player.combatPoseUntil=runtime.time+.6;syncStates();return true;
+  weaponDrawn=true;victim.hp=0;victim.alive=false;victim.placement.alertState='dead';lastAction={serial:++actionSerial,targetId:victim.id,id:'stealth-kill',animation:'slash_diag',effect:skill?.effect};player.combatPoseUntil=runtime.time+clipTime('slash_diag',1.45);syncStates();return true;
  }
  function toggleLock(){if(lockEnabled){lockedKey=null;lockEnabled=false;return false;}if(!active||!target?.alive)return false;lockEnabled=true;lockedKey=target.key;return true;}
  function setWeaponDrawn(drawn){if(!player.alive||(!drawn&&active))return false;weaponDrawn=!!drawn;return true;}
