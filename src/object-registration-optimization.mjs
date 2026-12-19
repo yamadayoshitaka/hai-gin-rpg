@@ -4,12 +4,13 @@ const procedural=new Set(['procedural-guardrail','ramp','step','cliff','stairs',
 export function objectMasterRevision(master){
  const {objects=[],architectureMaterials={},physicsMaster={}}=master;
  // Runtime-resolved profiles are not source authoring data.
- const raw=JSON.stringify([objects.map(({resolvedProfile,optimization,...o})=>o),architectureMaterials,physicsMaster]);let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}return 'object-v1-'+(h>>>0).toString(16)+'-'+raw.length;
+ const raw=JSON.stringify([objects.map(({resolvedProfile,optimization,...o})=>o),architectureMaterials,physicsMaster]);let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}return 'object-v2-'+(h>>>0).toString(16)+'-'+raw.length;
 }
 export function objectOptimizationPolicy(o){
  const type=o?.model?.type;if(type==='building-assembly'||type==='building-part')return {method:'compiled-shape-material-batch',textureMax:mobileTextureLimit('building'),sourceProtected:true,collision:'original'};
  if(procedural.has(type))return {method:'procedural-instance',textureMax:mobileTextureLimit('building'),sourceProtected:true,collision:'original'};
  if(type==='enemy-placement'||type==='character'||type==='skinned-glb')return {method:'protected-rig',textureMax:1024,sourceProtected:true,collision:'original'};
+ if(type==='glb'&&(o.model.skinned===true||o.model.animated===true||o.model.morphTargets===true||o.category==='character'))return {method:'protected-rig',textureMax:1024,sourceProtected:true,collision:'original'};
  if(type==='glb')return {method:'offline-glb-candidate',textureMax:mobileTextureLimit('building'),sourceProtected:true,collision:'original',requiresOfflineQA:true};
  return {method:'unsupported',sourceProtected:true,requiresOfflineQA:true};
 }
