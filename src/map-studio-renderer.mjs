@@ -274,12 +274,12 @@ async function loadHeroine(progress){
  if(hero)return;
  const root=new URL(location.pathname.includes('/map-studio-dev/')?'../':'./',location.href);
  const id='commander-female';
- const assetRoot=new URL('assets/game/characters/'+id+'/',root);
- progress('登録済み女主人公モデルを確認中…');
+ const assetRoot=new URL('assets/game/characters/test/'+id+'/',root);
+ progress('テスト女主人公モデルを確認中…');
  const response=await fetch(new URL('manifest.json',assetRoot),{cache:'no-cache'});
  if(!response.ok)throw Error('女主人公台帳 HTTP '+response.status);
  const manifest=await response.json();
- if(manifest.characterId!==id||manifest.status!=='ready'||manifest.productionApproved!==true||!/^[a-f0-9]{64}$/.test(manifest.sha256||''))throw Error('女主人公の正式GLB未登録');
+ if(manifest.characterId!==id||manifest.status!=='ready'||manifest.assetClass!=='test'||manifest.validated!==true||!/^[a-f0-9]{64}$/.test(manifest.sha256||''))throw Error('女主人公の検証済みテストGLB未登録');
  const modelResponse=await fetch(new URL('master.glb',assetRoot));
  if(!modelResponse.ok)throw Error('女主人公GLB HTTP '+modelResponse.status);
  const blob=await modelResponse.blob();
@@ -308,7 +308,7 @@ async function loadHeroine(progress){
  let qualityAudit=null;if(fastWorld){qualityAudit=await prepareQualityActor(THREE,gltf.scene,progress);const {clone}=await import('three/addons/utils/SkeletonUtils.js');await enemyView.setQualityRig(gltf.scene,gltf.animations,clone,progress);}
  clear(actor);hero=gltf.scene;actor.add(hero);
  heroMixer=new THREE.AnimationMixer(hero);heroClips=gltf.animations;actorKey='';
- window.mapStudioHeroAudit={id,source:'assets/game/characters/commander-female/master.glb',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit,quality:qualityAudit,weaponMotion:{draw:names.includes('draw_sword'),sheathe:names.includes('sheathe_sword'),idle:names.includes('combat_idle'),walk:names.includes('combat_walk')},weaponNodes:[]};hero.traverse(o=>{if(/sword|weapon|sheath|scabbard/i.test(o.name))window.mapStudioHeroAudit.weaponNodes.push({name:o.name,parent:o.parent?.name,type:o.type});});window.mapStudioHeroAudit.weaponTracks=Object.fromEntries(heroClips.filter(c=>['idle','walk','combat_idle','combat_walk','draw_sword','sheathe_sword'].includes(c.name)).map(c=>[c.name,c.tracks.filter(t=>window.mapStudioHeroAudit.weaponNodes.some(n=>n.name&&t.name.startsWith(n.name+'.'))).map(t=>t.name)]));
+ window.mapStudioHeroAudit={id,source:'assets/game/characters/test/commander-female/master.glb',bones,clips:names,height:profile.heightM,bytes:blob.size,textures:actorTextureAudit,quality:qualityAudit,weaponMotion:{draw:names.includes('draw_sword'),sheathe:names.includes('sheathe_sword'),idle:names.includes('combat_idle'),walk:names.includes('combat_walk')},weaponNodes:[]};hero.traverse(o=>{if(/sword|weapon|sheath|scabbard/i.test(o.name))window.mapStudioHeroAudit.weaponNodes.push({name:o.name,parent:o.parent?.name,type:o.type});});window.mapStudioHeroAudit.weaponTracks=Object.fromEntries(heroClips.filter(c=>['idle','walk','combat_idle','combat_walk','draw_sword','sheathe_sword'].includes(c.name)).map(c=>[c.name,c.tracks.filter(t=>window.mapStudioHeroAudit.weaponNodes.some(n=>n.name&&t.name.startsWith(n.name+'.'))).map(t=>t.name)]));
 }
 let previousHeroCommand=null;
 function animateHero(speed,crouch,dt,combat=false,combatAction=null){
