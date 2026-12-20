@@ -74707,6 +74707,272 @@
               0,
               0
             ]
+          },
+          {
+            "id": "room-furnishing-room-13-main",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -5,
+              5.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-13-seat",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -5,
+              5.5,
+              -23
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-17-main",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -5,
+              10.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-17-seat",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -5,
+              10.5,
+              -23
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-30-main",
+            "objectId": "arch-assembly-table",
+            "position": [
+              15,
+              25.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-30-seat",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              15,
+              25.5,
+              -23
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-18-main",
+            "objectId": "arch-assembly-table",
+            "position": [
+              15,
+              10.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-18-seat",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              15,
+              10.5,
+              -23
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-16-main",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -25,
+              10.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-16-seat",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -25,
+              10.5,
+              -23
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-20-main",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -25,
+              15.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-21-main",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -5,
+              15.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-9-main",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -5,
+              0.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-furnishing-room-9-seat",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -5,
+              0.5,
+              -23
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
