@@ -15,3 +15,13 @@ export function movementGait(speed,{crouching=false,combat=false}={}){
  if(combat)return moving?'combat_walk':'combat_idle';
  return !moving?'idle':speed>RUN_THRESHOLD?'run':'walk';
 }
+
+// Combat-relative movement: forward approaches the target, lateral preserves depth.
+export function combatStepVector(kind,player,target){
+ if(!['dash','backstep','sidestep-left','sidestep-right'].includes(kind)||![player?.x,player?.z,target?.x,target?.z].every(Number.isFinite))return null;
+ const dx=target.x-player.x,dz=target.z-player.z,d=Math.hypot(dx,dz);if(d<.001)return null;
+ const x=dx/d,z=dz/d;
+ if(kind==='dash')return {x,z,distance:Math.max(0,Math.min(2.4,d-1.45)),duration:.32};
+ if(kind==='backstep')return {x:-x,z:-z,distance:1.8,duration:.32};
+ const sign=kind==='sidestep-left'?1:-1;return {x:-z*sign,z:x*sign,distance:1.6,duration:.30};
+}
