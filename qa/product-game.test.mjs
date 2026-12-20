@@ -86,7 +86,7 @@ test('enemy loses sight and immediately returns without chasing beyond its home 
 });
 test('automatic encounter lock zoom and down-state movement restriction',()=>{
  assert.ok(worldCameraTarget({nearEnemy:true}).distance<worldCameraTarget({}).distance);
- const html=fs.readFileSync('map-studio.html','utf8');assert.match(html,/nearEnemy:!!combat\?\.active&&!!locked/);assert.match(html,/if\(weaponTransition\(now\)\|\|\(combat\?\.player\.impact\?\.down\|\|combat\?\.player\.impact\?\.recovering\)\)\{dx=0;dz=0;/);
+ const html=fs.readFileSync('map-studio.html','utf8');assert.match(html,/nearEnemy:!!locked&&\(!!execution\|\|!!combat\?\.active\)/);assert.match(html,/event.type==='stealthSuccess'/);assert.match(html,/executionCamera&&now<executionCamera.until/);assert.match(html,/if\(weaponTransition\(now\)\|\|\(combat\?\.player\.impact\?\.down\|\|combat\?\.player\.impact\?\.recovering\)\)\{dx=0;dz=0;/);
 });
 test('authored civilian is near spawn, excluded from combat and available for Japanese dialogue',()=>{
  const bank=JSON.parse(fs.readFileSync('data/map-studio/product-npcs.json')),map=capitalRegion(stage,56,100),p={tileSize:5,width:map.width,height:map.height,collision:Array(map.tiles.length).fill(true)};const actors=placeFieldNpcs(bank,map,p,{heightAt:()=>0});const npc=nearestFieldNpc(actors,map.spawn.x*5,0,map.spawn.z*5);
