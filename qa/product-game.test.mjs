@@ -196,3 +196,14 @@ test('generated residents avoid furniture and remain on actual rotated, scaled r
  const physics=buildingCollision(baked);
  for(let z=67;z<=73;z+=.25)assert.equal(buildingBlocked(physics,0,z,0,.28,1.75),false,'royal gate center z='+z);
  });
+
+ test('placed royal castle gate has a clear transformed longitudinal crossing',()=>{
+ const placement=stage.sections.flatMap(s=>s.buildings||[]).find(p=>p.objectId==='arch-assembly-royal-castle');
+ assert.ok(placement);
+ const rows=auditBuildingAccess(bakeBuildings({buildings:[placement]},master),{span:3});
+ const gate=rows.find(r=>r.featureId==='gate'&&r.type==='entrance');
+ assert.ok(gate,'registered gate feature');
+ assert.equal(gate.center.blocked,false,JSON.stringify(gate.center));
+ assert.ok(gate.crossings.some(c=>c.axis===2&&c.clear),JSON.stringify(gate.crossings));
+ console.log('ROYAL_GATE_SITE_SUPPORT '+JSON.stringify({placementId:gate.placementId,status:gate.status,center:gate.center,crossings:gate.crossings}));
+ });
