@@ -313,6 +313,25 @@
         "failed": 0,
         "stops": 8
       }
-    }
+    },
+    "ciObservations": [
+      {
+        "sha": "1c006b5e0432cd8aa85e0c053fa7e7234c9d0b26",
+        "runtime": {
+          "id": 50679152153,
+          "conclusion": "success"
+        },
+        "handover": {
+          "id": 50679152161,
+          "conclusion": "success"
+        },
+        "audit": {
+          "id": 50679152178,
+          "conclusion": "failure",
+          "job": 156380564648,
+          "cause": "legacy jump plan fixture omits from/to; range calculation dereferenced undefined; guarded in subsequent commit"
+        }
+      }
+    ]
   }
 }
