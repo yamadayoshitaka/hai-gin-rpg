@@ -74331,6 +74331,82 @@
         "axis": "Y-up",
         "parts": [
           {
+            "objectId": "arch-assembly-door",
+            "position": [
+              0,
+              0.3,
+              1.6
+            ],
+            "scale": [
+              1.5,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "cabin-door"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              0,
+              0.3,
+              -1.6
+            ],
+            "scale": [
+              3.2,
+              1.2,
+              0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "cabin-back"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              -1.6,
+              0.3,
+              0
+            ],
+            "scale": [
+              0.12,
+              1.2,
+              3.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "cabin-left"
+          },
+          {
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.6,
+              0.3,
+              0
+            ],
+            "scale": [
+              0.12,
+              1.2,
+              3.2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "id": "cabin-right"
+          },
+          {
             "objectId": "arch-part-timber",
             "position": [
               0,
