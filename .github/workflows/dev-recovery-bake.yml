@@ -30,6 +30,14 @@ jobs:
               if hits or re.search(r'(motion|action|job|combat|animation|recovery)',p,re.I): matches.append({'path':p,'hits':hits[:30]})
           pathlib.Path('recovery-output/master-connections.json').write_text(json.dumps(matches,ensure_ascii=False,indent=2))
           print('\n'.join(x['path'] for x in matches))
+          for p in paths:
+              if not p.endswith(('.js','.mjs','.html','.ts')): continue
+              if not ('product' in p.lower() or 'eryndor' in p.lower()): continue
+              f=pathlib.Path(p)
+              if f.stat().st_size>4000000: continue
+              for i,line in enumerate(f.read_text(encoding='utf-8',errors='replace').splitlines()):
+                  if re.search(r'recoveryClip|AnimationMixer|clipAction|commander-female/master.glb|impactDisabled',line):
+                      print(f'RENDER {p}:{i+1}: {line[:500]}')
           PY
       - uses: actions/upload-artifact@v4
         with:
