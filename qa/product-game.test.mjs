@@ -57,7 +57,7 @@ test('only one location HUD and no old capital label; renderer uses shared gait'
 import {planTraversal,traversalPose} from '../src/product-game/field-traversal.mjs';
 import {tickPreviewEnemies,ENEMY_LEASH_M,worldCameraTarget} from '../src/product-game/world-area-enemy-preview.mjs';
 import {capitalRegion} from '../src/product-game/capital-stage-layout.mjs';
-import {placeFieldNpcs,nearestFieldNpc,speakFieldNpc} from '../src/product-game/field-npcs.mjs';
+import {placeFieldNpcs,nearestFieldNpc,speakFieldNpc,npcContextLine} from '../src/product-game/field-npcs.mjs';
 import {createBgmContextRouter,buildBgmProfiles} from '../src/product-game/bgm-context-router.mjs';
 const stage=JSON.parse(fs.readFileSync('data/map-studio/chapter-01-eryndor-capital-stage.json'));
 
@@ -171,3 +171,6 @@ test('combat steps preserve target separation and stop before obstacles',()=>{
 });
 
 test('blade sweep visits narrow contact windows and rejects invalid samples',()=>{const victim={x:1,z:0,height:0},a=[[0,1,-1],[2,1,-1]],b=[[0,1,1],[2,1,1]];assert.equal(sweptWeaponContact(a,b,victim,0,1,.49,.51),true);assert.equal(sweptWeaponContact(a,b,victim,0,1,.01,.02),false);assert.equal(sweptWeaponContact(a,[[0,1,NaN],[2,1,0]],victim,0,1,.5,1),false);assert.equal(sweptWeaponContact(null,b,victim,0,1,.49,.51),false);});
+
+test('authored NPC uses floor hint and its own occupation and personality',()=>{const map={stageId:'test',continentOrigin:[0,0]},p={tileSize:5,width:2,height:2,collision:[1,1,1,1]},bank={stageId:'test',npcs:[{id:'g',position:[2,12,2],occupation:'guard',personality:'serious'}]};const actors=placeFieldNpcs(bank,map,p,{heightAt:()=>0,groundAt:(x,z,y)=>y,canPlace:(x,y)=>y===12});assert.equal(actors[0].position[1],12);assert.equal(npcContextLine(actors[0],{index:0}),'異常なし。巡回を続けよう。');});
+test('accepted execution survives the target drawing before impact',()=>{const f=createFieldCombat({width:30,height:30});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());f.units[1].stanceReady=true;f.tick(.6,0,0,0);assert.equal(p.hp,0);});

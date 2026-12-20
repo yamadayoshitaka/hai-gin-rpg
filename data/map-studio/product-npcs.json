@@ -3,12 +3,124 @@
   "stageId": "celestia-capital",
   "appearance": "commander-female (DEV placeholder)",
   "npcs": [
-    {"id":"citizen-mira","name":"商人ミラ","position":[284.5,0,503.5],"lines":[{"text":"王城へ続く通りには、旅人と商人が集まるの。","reading":"おうじょうへつづくとおりには、たびびととしょうにんがあつまるの。"}]},
-    {"id":"citizen-apprentice","name":"見習い職人","position":[272,0,477],"lines":[{"text":"旅立つなら、まず装備を整えないとね。","reading":"たびだつなら、まずそうびをととのえないとね。"}]},
-    {"id":"citizen-old-soldier","name":"老兵","position":[275,0,424],"lines":[{"text":"王都の石畳は何百年も人々を見守ってきた。","reading":"おうとのいしだたみはなんびゃくねんもひとびとをみまもってきた。"}]},
-    {"id":"citizen-guard","name":"城門衛兵","position":[288,12,359],"lines":[{"text":"王城に入るなら武器を納めてくれ。","reading":"おうじょうにはいるならぶきをおさめてくれ。"}]},
-    {"id":"citizen-scholar","name":"学者","position":[280,0,155],"lines":[{"text":"この都はかつて大陸交易の要だったという。","reading":"このみやこはかつてたいりくこうえきのかなめだったという。"}]},
-    {"id":"citizen-buyer","name":"買い物客","position":[440,0,285],"lines":[{"text":"旅立つなら、まず装備を整えないとね。","reading":"たびだつなら、まずそうびをととのえないとね。"}]},
-    {"id":"citizen-traveler","name":"旅人","position":[115,0,275],"lines":[{"text":"長旅なら酒場の宿で休むといい。","reading":"ながたびならさかばのやどでやすむといい。"}]}
+    {
+      "id": "citizen-mira",
+      "name": "商人ミラ",
+      "position": [
+        284.5,
+        0,
+        503.5
+      ],
+      "lines": [
+        {
+          "text": "王城へ続く通りには、旅人と商人が集まるの。",
+          "reading": "おうじょうへつづくとおりには、たびびととしょうにんがあつまるの。"
+        }
+      ],
+      "occupation": "merchant",
+      "personality": "cheerful"
+    },
+    {
+      "id": "citizen-apprentice",
+      "name": "見習い職人",
+      "position": [
+        272,
+        0,
+        477
+      ],
+      "lines": [
+        {
+          "text": "旅立つなら、まず装備を整えないとね。",
+          "reading": "たびだつなら、まずそうびをととのえないとね。"
+        }
+      ],
+      "occupation": "artisan",
+      "personality": "impatient"
+    },
+    {
+      "id": "citizen-old-soldier",
+      "name": "老兵",
+      "position": [
+        275,
+        0,
+        424
+      ],
+      "lines": [
+        {
+          "text": "王都の石畳は何百年も人々を見守ってきた。",
+          "reading": "おうとのいしだたみはなんびゃくねんもひとびとをみまもってきた。"
+        }
+      ],
+      "occupation": "soldier",
+      "personality": "proud"
+    },
+    {
+      "id": "citizen-guard",
+      "name": "城門衛兵",
+      "position": [
+        288,
+        12,
+        359
+      ],
+      "lines": [
+        {
+          "text": "王城に入るなら武器を納めてくれ。",
+          "reading": "おうじょうにはいるならぶきをおさめてくれ。"
+        }
+      ],
+      "occupation": "guard",
+      "personality": "serious"
+    },
+    {
+      "id": "citizen-scholar",
+      "name": "学者",
+      "position": [
+        280,
+        0,
+        155
+      ],
+      "lines": [
+        {
+          "text": "この都はかつて大陸交易の要だったという。",
+          "reading": "このみやこはかつてたいりくこうえきのかなめだったという。"
+        }
+      ],
+      "occupation": "scholar",
+      "personality": "quiet"
+    },
+    {
+      "id": "citizen-buyer",
+      "name": "買い物客",
+      "position": [
+        440,
+        0,
+        285
+      ],
+      "lines": [
+        {
+          "text": "旅立つなら、まず装備を整えないとね。",
+          "reading": "たびだつなら、まずそうびをととのえないとね。"
+        }
+      ],
+      "occupation": "shopper",
+      "personality": "jovial"
+    },
+    {
+      "id": "citizen-traveler",
+      "name": "旅人",
+      "position": [
+        115,
+        0,
+        275
+      ],
+      "lines": [
+        {
+          "text": "長旅なら酒場の宿で休むといい。",
+          "reading": "ながたびならさかばのやどでやすむといい。"
+        }
+      ],
+      "occupation": "traveler",
+      "personality": "kind"
+    }
   ]
 }
