@@ -31,3 +31,6 @@ UI部品マスタ、UI ASSY、画面構成、テーマ、イベント、遷移�
 5. バッチ統合・dev2公開・総合回帰検査
 
 本書は基本設計であり、記載機能の実装完了を意味しない。
+
+## 機能別子ブランチと差分公開
+ dev2を共通基盤とし、dev2-world、dev2-objects、dev2-buildings、dev2-characters、dev2-battle、dev2-motion、dev2-audio、dev2-ui、dev2-game、dev2-pipelineを独立開発ブランチとする。Gitの自動階層継承はないため、共通基盤SHAと機能別SHA、資産ID、URL、依存関係、互換バージョン、検証状態を統合マニフェストで固定する。子ブランチの検証成功後のみ対応する公開モジュールと依存先を更新し、失敗時は直前の正常版を保持する。公開パスは /dev2/<module>/ とし、共通資産は /dev2/shared/ と /dev2/core/ に集約する。変更ハッシュによる差分生成とキャッシュを利用する。GitHub Pagesのサイト全体成果物の再公開制約は別途解決し、既存環境を保護する。子ブランチの変更を既存devへ反映しない。
