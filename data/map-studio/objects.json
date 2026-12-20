@@ -73985,6 +73985,348 @@
               0,
               0
             ]
+          },
+          {
+            "id": "basement-torch-room-0-32",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28.8,
+              -7.7,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-0-17",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28.8,
+              -7.7,
+              -17
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-0-2",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28.8,
+              -7.7,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-1-32",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8.8,
+              -7.7,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-1-17",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8.8,
+              -7.7,
+              -17
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-1-2",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8.8,
+              -7.7,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-2-32",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              11.2,
+              -7.7,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-2-17",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              11.2,
+              -7.7,
+              -17
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-2-2",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              11.2,
+              -7.7,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-4-32",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28.8,
+              -2.7,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-4-17",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28.8,
+              -2.7,
+              -17
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-4-2",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -28.8,
+              -2.7,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-5-32",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8.8,
+              -2.7,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-5-17",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8.8,
+              -2.7,
+              -17
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-5-2",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              -8.8,
+              -2.7,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-6-32",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              11.2,
+              -2.7,
+              -32
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-6-17",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              11.2,
+              -2.7,
+              -17
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "basement-torch-room-6-2",
+            "objectId": "arch-assembly-royal-torch",
+            "position": [
+              11.2,
+              -2.7,
+              -2
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -75427,6 +75769,240 @@
             "intensity": 32,
             "range": 15,
             "flicker": false
+          },
+          {
+            "id": "light-basement-torch-room-0-32",
+            "type": "point",
+            "position": [
+              -28.45,
+              -7.05,
+              -32
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-0-17",
+            "type": "point",
+            "position": [
+              -28.45,
+              -7.05,
+              -17
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-0-2",
+            "type": "point",
+            "position": [
+              -28.45,
+              -7.05,
+              -2
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-1-32",
+            "type": "point",
+            "position": [
+              -8.450000000000001,
+              -7.05,
+              -32
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-1-17",
+            "type": "point",
+            "position": [
+              -8.450000000000001,
+              -7.05,
+              -17
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-1-2",
+            "type": "point",
+            "position": [
+              -8.450000000000001,
+              -7.05,
+              -2
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-2-32",
+            "type": "point",
+            "position": [
+              11.549999999999999,
+              -7.05,
+              -32
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-2-17",
+            "type": "point",
+            "position": [
+              11.549999999999999,
+              -7.05,
+              -17
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-2-2",
+            "type": "point",
+            "position": [
+              11.549999999999999,
+              -7.05,
+              -2
+            ],
+            "color": "#ffb66b",
+            "intensity": 16,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-4-32",
+            "type": "point",
+            "position": [
+              -28.45,
+              -2.0500000000000003,
+              -32
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-4-17",
+            "type": "point",
+            "position": [
+              -28.45,
+              -2.0500000000000003,
+              -17
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-4-2",
+            "type": "point",
+            "position": [
+              -28.45,
+              -2.0500000000000003,
+              -2
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-5-32",
+            "type": "point",
+            "position": [
+              -8.450000000000001,
+              -2.0500000000000003,
+              -32
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-5-17",
+            "type": "point",
+            "position": [
+              -8.450000000000001,
+              -2.0500000000000003,
+              -17
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-5-2",
+            "type": "point",
+            "position": [
+              -8.450000000000001,
+              -2.0500000000000003,
+              -2
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-6-32",
+            "type": "point",
+            "position": [
+              11.549999999999999,
+              -2.0500000000000003,
+              -32
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-6-17",
+            "type": "point",
+            "position": [
+              11.549999999999999,
+              -2.0500000000000003,
+              -17
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
+          },
+          {
+            "id": "light-basement-torch-room-6-2",
+            "type": "point",
+            "position": [
+              11.549999999999999,
+              -2.0500000000000003,
+              -2
+            ],
+            "color": "#ffb66b",
+            "intensity": 22,
+            "range": 12,
+            "flicker": true
           }
         ],
         "lightingPolicy": {
