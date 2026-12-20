@@ -207,3 +207,14 @@ test('generated residents avoid furniture and remain on actual rotated, scaled r
  assert.ok(gate.crossings.some(c=>c.axis===2&&c.clear),JSON.stringify(gate.crossings));
  console.log('ROYAL_GATE_SITE_SUPPORT '+JSON.stringify({placementId:gate.placementId,status:gate.status,center:gate.center,crossings:gate.crossings}));
  });
+
+test('lift shaft guard blocks absent cabin only within landing footprint',async()=>{
+ const {liftShaftEntryBlocked}=await import('../src/product-game/map-studio-buildings.mjs');
+ const assert=(await import('node:assert/strict')).default;
+ const floor={path:'castle/lift-cabin/p0',walkable:true,min:[-1.75,0,-1.75],max:[1.75,.5,1.75]};
+ const away={...floor,min:[-1.75,5,-1.75],max:[1.75,5.5,1.75]};
+ assert.equal(liftShaftEntryBlocked([floor],[away],'castle',0,0,.5,.5),true);
+ assert.equal(liftShaftEntryBlocked([floor],[floor],'castle',0,0,.5,.5),false);
+ assert.equal(liftShaftEntryBlocked([floor],[away],'castle',2,0,.5,.5),false);
+ assert.equal(liftShaftEntryBlocked([floor],[away],'castle',0,0,2,.5),false);
+});
