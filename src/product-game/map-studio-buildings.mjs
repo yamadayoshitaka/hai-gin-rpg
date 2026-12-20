@@ -369,3 +369,15 @@ export function interactWithDoor(doors,actor,options){
  door.state.toggle();
  return door;
 }
+
+
+// Bind authored ASSY leaf paths to independent placement door states.
+// No geometry is invented: the hinge and moving parts must be authored.
+export function bindBuildingDoor(baked,placementId,{id,leafPaths,hinge,anchor=hinge,openAngle,speed}){
+ const p=baked.placements.find(p=>p.id===placementId);
+ if(!p||typeof id!=='string'||!id||!Array.isArray(leafPaths)||!leafPaths.length||new Set(leafPaths).size!==leafPaths.length||!Array.isArray(anchor)||anchor.length!==3||!anchor.every(Number.isFinite))throw Error('Invalid ASSY door binding');
+ const def=baked.definitions[p.objectId];
+ const leaves=leafPaths.map(path=>def.leaves.find(l=>l.path===path));
+ if(leaves.some(l=>!l)||!leaves.some(l=>l.collision))throw Error('Missing ASSY door leaf or collider');
+ return {id:p.id+'/'+id,placementId:p.id,anchor:buildingPlacementTransform(p)(...anchor),state:createDoorState(p,leaves,hinge,{openAngle,speed})};
+}
