@@ -42,12 +42,12 @@ test('guard cancels combo and queued inputs; temporary range loss retains reserv
  const g=comboFight();g.attack({strength:'weak'});g.attack({strength:'medium'});g.tick(.1,5,0,0,{hp:100});assert.equal(g.combo.queued,1,'temporary range loss retains queued input');g.guard();assert.equal(g.combo.queued,0,'guard still cancels queued input');
 });
 test('every copied recorded voice is byte-identical and director displays subtitles and plays, pauses, and stops',async()=>{
- const bank=JSON.parse(fs.readFileSync('data/map-studio/field-voices.json'));assert.equal(bank.lines.length,8);
- for(const line of bank.lines){const bytes=fs.readFileSync('data/map-studio/'+line.file);assert.equal(bytes.length,line.bytes);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),line.sourceGitBlob);assert.ok(line.reading);}
+ const bank=JSON.parse(fs.readFileSync('data/map-studio/field-voices.json'));assert.equal(bank.lines.length,37);assert.equal(bank.lines.filter(l=>l.subtitleOnly===true).length,29);assert.equal(bank.lines.filter(l=>!l.subtitleOnly).length,8);
+ for(const line of bank.lines){if(line.subtitleOnly){assert.ok(line.text&&line.reading);assert.equal(line.file,undefined);continue;}const bytes=fs.readFileSync('data/map-studio/'+line.file);assert.equal(bytes.length,line.bytes);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),line.sourceGitBlob);assert.ok(line.reading);}
  let time=0,last='',calls=[],paused=0;const d=createFieldDialogue({bank,show:t=>last=t,hide:()=>last='',now:()=>time,baseUrl:new URL('http://test.invalid/data/map-studio/'),audioFactory:url=>({play:()=>{calls.push(url);return Promise.resolve()},pause:()=>paused++})});
  assert.ok(d.emit('attack'));assert.equal(last,bank.lines[1].text);assert.match(calls[0],/product-voices\/[a-f0-9]+\.wav$/);
  d.setPaused(true);assert.equal(d.emit('attack'),false);assert.ok(paused>0);time+=500;d.setPaused(false);time+=6000;d.tick();assert.equal(last,'');
- assert.ok(d.emit('guard'));assert.ok(d.emit('dead'));assert.equal(last,'無念だ……');
+ assert.ok(d.emit('attack'));time+=6000;d.tick();const count=calls.length;assert.ok(d.emit('attack'));assert.equal(last,'そこだ！');assert.equal(calls.length,count);time+=6000;d.tick();assert.ok(d.emit('guard'));assert.ok(d.emit('dead'));assert.equal(last,'無念だ……');
 });
 test('only one location HUD and no old capital label; renderer uses shared gait',()=>{
  const html=fs.readFileSync('map-studio.html','utf8'),renderer=fs.readFileSync('src/product-game/map-studio-renderer.mjs','utf8');
