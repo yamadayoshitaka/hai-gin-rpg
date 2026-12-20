@@ -13398,7 +13398,28 @@
         "connections": [],
         "anchors": [],
         "mapFeatures": [],
-        "doorBindings": [{"id":"swing","leafPaths":["part-0","part-1","part-2","part-3"],"hinge":[-0.45,0,0.08],"anchor":[0,1,0],"openAngle":90}]
+        "doorBindings": [
+          {
+            "id": "swing",
+            "leafPaths": [
+              "part-0",
+              "part-1",
+              "part-2",
+              "part-3"
+            ],
+            "hinge": [
+              -0.45,
+              0,
+              0.08
+            ],
+            "anchor": [
+              0,
+              1,
+              0
+            ],
+            "openAngle": 90
+          }
+        ]
       },
       "objectLayer": "small-prop",
       "physics": {
@@ -19533,12 +19554,12 @@
             "id": "living-2",
             "objectId": "arch-part-plaster-cracked",
             "position": [
-              -0.5,
+              -1.75,
               0.25,
               2.5
             ],
             "scale": [
-              4,
+              1.5,
               3.25,
               0.25
             ],
@@ -19647,12 +19668,12 @@
             "id": "living-9",
             "objectId": "arch-part-plaster-cracked",
             "position": [
-              -0.5,
+              -1.75,
               3.75,
               2.5
             ],
             "scale": [
-              4,
+              1.5,
               3.25,
               0.25
             ],
