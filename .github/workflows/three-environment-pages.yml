@@ -1,8 +1,8 @@
 name: Publish dev and stage playable previews
 on:
   workflow_run:
-    workflows: ['Eryndor data audit']
-    branches: [dev]
+    workflows: ['Eryndor data audit', 'DEV2 object master verification']
+    branches: [dev, dev2]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'dev' && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["dev","dev2"]'), github.event.workflow_run.head_branch) && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
@@ -40,7 +40,7 @@ jobs:
         id: refs
         env:
           GH_TOKEN: ${{ github.token }}
-          DEV_CHECKPOINT: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.checkpoint_dev }}
+          DEV_CHECKPOINT: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'dev' && github.event.workflow_run.head_sha || inputs.checkpoint_dev }}
           STAGE_CHECKPOINT: ${{ inputs.checkpoint_stage }}
         run: |
           set -euo pipefail
@@ -280,6 +280,25 @@ jobs:
           test -s /tmp/verified-dev-audio/audio-preview.json
           cp -a /tmp/verified-dev-audio/. "$target/"
           python3 -c 'import json,pathlib; p=pathlib.Path("site/map-studio-dev"); a=json.loads((p/"generated/audio-unified/audio-preview.json").read_text()); assert len(a)==200; assert all((p/v["url"]).is_file() for v in a.values())'
+      - name: Checkout isolated DEV2
+        uses: actions/checkout@v4
+        with:
+          ref: dev2
+          path: dev2-src
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/dev2/
+            data/map-studio/objects.json
+            qa/dev2-object-master.test.mjs
+      - name: Build DEV2 catalog preview
+        run: |
+          set -euo pipefail
+          node --test dev2-src/qa/dev2-object-master.test.mjs
+          mkdir -p site/dev2/src/dev2 site/dev2/data/map-studio
+          cp -a dev2-src/src/dev2/. site/dev2/src/dev2/
+          cp dev2-src/data/map-studio/objects.json site/dev2/data/map-studio/
+          printf '%s\n' '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN DEV2</title><h1>SILVER REIGN DEV2</h1><p id="status">Loading catalog...</p><script type="module">import {loadObjectMaster} from "./src/dev2/object-master.mjs";try{const m=await loadObjectMaster();document.getElementById("status").textContent="Objects: "+m.list().length+" / Assemblies: "+m.assemblies().length}catch(e){document.getElementById("status").textContent=e.message}</script></html>' > site/dev2/index.html
+          sha256sum -c /tmp/prod.sha || test "${{ inputs.publish_main }}" = true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
