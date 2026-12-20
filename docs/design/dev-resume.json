@@ -131,7 +131,7 @@
       "title": "正式DEV公開",
       "status": "pending",
       "paths": "map-development-menu.html; eryndor-map.html",
-      "evidence": "正式メニュー2Dのみソース改修済。公開SHA照合待ち"
+      "evidence": "制作管理7項目復旧・2Dゲーム入口維持。a6ed267eで旧監査条件修正、再検査と公開SHA照合待ち"
     }
   ],
   "checkpoint": {
@@ -198,5 +198,66 @@
     ],
     "publication": "unverified",
     "note": "Run IDs are observations, not latest state; query current DEV HEAD and CI before changes. Do not rerun legacy exact-source patches blindly."
+  },
+  "generationBacklog": {
+    "status": "pending",
+    "after": "R01-R13",
+    "items": [
+      {
+        "id": "G01",
+        "title": "既存人物・骨格・モーション・音声・生成Studio/Actions棚卸し",
+        "status": "pending",
+        "acceptance": "既存資産と実装済み機能の対応表、重複排除"
+      },
+      {
+        "id": "G02",
+        "title": "共通原画登録・2D分析・採寸",
+        "status": "pending",
+        "acceptance": "人物選択→原画生成指示/登録、4方向・顔・手指、MediaPipe/OpenCV/rembgのCPU分析、部位JSON"
+      },
+      {
+        "id": "G03",
+        "title": "共通骨格・モーションJSON正本化",
+        "status": "pending",
+        "acceptance": "既存GLB抽出、階層・基準姿勢・逆バインド・ウェイト整合、リターゲット、実再生一致"
+      },
+      {
+        "id": "G04",
+        "title": "生成Studio・Actions統合",
+        "status": "pending",
+        "acceptance": "ボタン起動、認証安全化、進捗・履歴・差分再生成、Blender GLB/LOD、原画比較"
+      },
+      {
+        "id": "G05",
+        "title": "髪・表情・口形・音声・アクション同期",
+        "status": "pending",
+        "acceptance": "髪ボーン物理、瞬き・表情、実音声音素同期、人物固有セリフ/声、共通アクションIDと職業・SE・命中連動"
+      },
+      {
+        "id": "G06",
+        "title": "承認・人物登録・実機検査",
+        "status": "pending",
+        "acceptance": "3Dプレビュー、差戻し、承認済み版保護、人物/オブジェクトマスター登録、Pixel実機"
+      },
+      {
+        "id": "G07",
+        "title": "モンスターへの汎用化",
+        "status": "pending",
+        "acceptance": "共通生成基盤に種族別骨格・四足/多足・翼・尾・攻撃・鳴き声を接続"
+      },
+      {
+        "id": "G08",
+        "title": "建造物・一般オブジェクトへの汎用化",
+        "status": "pending",
+        "acceptance": "共通生成基盤に部品寸法・ASSY・材質・可動部・衝突・破壊/燃焼/老朽化・LOD・2D配置を接続"
+      },
+      {
+        "id": "G09",
+        "title": "共通生成総合回帰・DEV公開",
+        "status": "pending",
+        "acceptance": "資産種別別品質ゲート、承認・参照整合・公開SHA、既存機能維持"
+      }
+    ],
+    "next": "G01"
   }
 }
