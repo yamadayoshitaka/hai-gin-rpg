@@ -26,7 +26,7 @@ export function buildingPartVolume(shape,m){
 }
 export function compileBuilding(master,id){
  const lookup=new Map(master.objects.map(o=>[o.id,o]));if(lookup.size!==master.objects.length)throw Error('Duplicate object ID');
- const leaves=[],connections=[],anchors=[],mapFeatures=[],lights=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
+ const leaves=[],connections=[],anchors=[],mapFeatures=[],lights=[],doorBindings=[];const root=lookup.get(id);if(!root)throw Error('Unknown object '+id);
  function visit(o,m,path,stack,inheritedBodyType='static',overrideBodyType,inheritedGravityScale,overrideGravityScale){
  const bodyType=overrideBodyType??o.physics?.bodyType??inheritedBodyType;
  if(!['static','dynamic','kinematic'].includes(bodyType))throw Error('Invalid body type '+o.id);
@@ -41,6 +41,10 @@ export function compileBuilding(master,id){
  const ids=new Set(parts.map(p=>p.id));if(ids.size!==parts.length||parts.some(p=>typeof p.id!=='string'||!p.id||p.id.includes('/')))throw Error('Invalid part IDs '+o.id);
  for(const c of o.design.connections||[]){if(!ids.has(c.from)||!ids.has(c.to)||c.from===c.to)throw Error('Broken connection '+o.id);connections.push({...c,from:path+'/'+c.from,to:path+'/'+c.to})}
  for(const f of o.design.mapFeatures||[]){if(!f.id||!['room','stairs','lift','door','entrance','exit','floor'].includes(f.type)||typeof f.name!=='string')throw Error('Invalid map feature '+o.id);const position=point(m,vec(f.position,'map feature'));const corners=f.size?[-.5,.5].flatMap(x=>[-.5,.5].map(z=>point(m,[f.position[0]+x*vec(f.size,'map feature size',true)[0],f.position[1],f.position[2]+z*f.size[2]]))):null;mapFeatures.push({id:path+'/'+f.id,type:f.type,name:f.name,position,corners,floor:Number.isInteger(f.floor)?f.floor:null,destinationId:f.destinationId??null})}
+ for(const d of o.design.doorBindings??[]){
+ if(typeof d.id!=='string'||!d.id||d.id.includes('/')||!Array.isArray(d.leafPaths)||!d.leafPaths.length||d.leafPaths.some(p=>typeof p!=='string'||!p||!ids.has(p.split('/')[0])))throw Error('Invalid door binding '+o.id);
+ doorBindings.push({id:path+'/'+d.id,leafPaths:d.leafPaths.map(p=>path+'/'+p),hinge:point(m,vec(d.hinge,'door hinge')),anchor:point(m,vec(d.anchor??d.hinge,'door anchor')),openAngle:d.openAngle,speed:d.speed});
+ }
  for(const a of o.design.anchors||[])anchors.push({...a,id:path+'/'+a.id,position:point(m,vec(a.position,'anchor'))});
  for(const p of parts){const child=lookup.get(p.objectId);if(!child)throw Error('Missing object '+p.objectId);visit(child,mul(m,transform(p)),path+'/'+p.id,[...stack,o.id],bodyType,p.physics?.bodyType,gravityScale,p.physics?.gravityScale)}
  }else if(o.model?.type==='building-part'){
@@ -69,8 +73,9 @@ export function compileBuilding(master,id){
  const unknownMassParts=leaves.filter(p=>p.massKg===null).length;
  const massKg=unknownMassParts===0?knownMassKg:null;
  const paths=new Set(leaves.map(p=>p.path));const supportGroups=(root.physics?.supportGroups??[]).map(g=>{const faces=Array.isArray(g.faces)?g.faces.map(f=>Array.isArray(f)?f:[f]):[];const members=faces.flat();if(!g.id||faces.length!==4||faces.some(f=>!f.length)||new Set(members).size!==members.length||!Array.isArray(g.dependents)||![...members,...g.dependents].every(p=>paths.has(p)))throw Error('Invalid support group '+id);return {id:g.id,faces,dependents:[...g.dependents]};});
+ for(const d of doorBindings){if(d.leafPaths.some(p=>!paths.has(p)))throw Error('Unknown door leaf '+d.id);}
  const attachments=(root.physics?.attachments??[]).map(a=>{if(!paths.has(a.support)||!Array.isArray(a.dependents)||!a.dependents.every(p=>paths.has(p)))throw Error('Invalid attachment '+id);return {support:a.support,dependents:[...a.dependents]};});
- return {objectId:id,leaves,connections,anchors,mapFeatures,lights,supportGroups,attachments,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
+ return {objectId:id,leaves,connections,anchors,mapFeatures,lights,doorBindings,supportGroups,attachments,bounds,groups:[...groups.values()],stats:{parts:leaves.length,drawCallsBefore:leaves.length,drawCallsAfter:groups.size,volumeM3,massKg,knownMassKg,unknownMassParts}};
 }
 // Seamless procedural PBR surfaces; shared by all parts of a material in each batch.
 export function generateArchitecturePixels(T,d){
