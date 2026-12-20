@@ -1,0 +1,60 @@
+name: DEV castle interior data
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-castle-interior-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dev-castle-interior-data
+  cancel-in-progress: false
+jobs:
+  interior:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Add room-specific existing furniture
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/map-studio/objects.json')
+          d=json.loads(p.read_text())
+          idx={o['id']:o for o in d['objects']}
+          c=idx['arch-assembly-royal-castle']['design']
+          parts=c['parts']
+          rooms={r['name']:r for r in c['mapFeatures'] if r['type']=='room'}
+          plan={'食堂':'table','会議室':'table','軍議室':'table','執務室':'table','図書室':'table','客室':'bed','侍女室':'bed','衛兵詰所':'table'}
+          added=0
+          for name,kind in plan.items():
+              r=rooms[name]
+              x,y,z=r['position']
+              for suffix,asset,dx,dz in [('main',kind,-5,-10)]+([('seat','chair',-5,-8)] if kind=='table' else []):
+                  key='arch-assembly-'+asset
+                  assert key in idx
+                  ident='room-furnishing-'+r['id']+'-'+suffix
+                  if any(q['id']==ident for q in parts): continue
+                  pos=[x+dx,y,z+dz]
+                  if any(q.get('objectId')==key and sum((a-b)**2 for a,b in zip(q['position'],pos))<9 for q in parts): continue
+                  parts.append(dict(id=ident,objectId=key,position=pos,scale=[1,1,1],rotation=[0,0,0]))
+                  added+=1
+          assert len({q['id'] for q in parts})==len(parts)
+          assert all(q['objectId'] in idx for q in parts)
+          print('Added',added)
+          if added: p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Existing product regression
+        run: node --test qa/product-game.test.mjs
+      - name: Commit verified data
+        run: |
+          git diff --check
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/map-studio/objects.json
+          git diff --cached --quiet && exit 0
+          git commit -m "dev: furnish castle rooms using existing assemblies"
+          git push origin HEAD:dev
