@@ -25,3 +25,11 @@ export function combatStepVector(kind,player,target){
  if(kind==='backstep')return {x:-x,z:-z,distance:1.8,duration:.32};
  const sign=kind==='sidestep-left'?1:-1;return {x:-z*sign,z:x*sign,distance:1.6,duration:.30};
 }
+
+// Resolve a combat step incrementally through the caller's shared collision predicate.
+export function sweepCombatStep(origin,step,canStand){
+ if(!step||typeof canStand!=='function'||![origin?.x,origin?.z,step.x,step.z,step.distance].every(Number.isFinite)||step.distance<0||step.distance>3)return null;
+ const count=Math.max(1,Math.ceil(step.distance/.1));let result={x:origin.x,z:origin.z,distance:0};
+ for(let i=1;i<=count;i++){const distance=step.distance*i/count,x=origin.x+step.x*distance,z=origin.z+step.z*distance;if(!canStand(x,z,result.x,result.z))break;result={x,z,distance};}
+ return result;
+}
