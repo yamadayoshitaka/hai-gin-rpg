@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fieldControlState} from '../src/product-game/field-controls.mjs';
-import {createFieldCombat} from '../src/product-game/world-field-combat.mjs';
+import {createFieldCombat,weaponSegmentContact} from '../src/product-game/world-field-combat.mjs';
 import {compileBuilding} from '../src/product-game/building-compiler.mjs';
 import {bakeBuildings,buildingCollision,buildingGround,buildingBlocked} from '../src/product-game/map-studio-buildings.mjs';
 const master=JSON.parse(fs.readFileSync('data/map-studio/objects.json'));
@@ -156,3 +156,5 @@ test('all registered building assemblies preserve render and collision bounds un
 test('sword impact misses if target leaves reach during windup',()=>{const f=comboFight();const victim=f.target;const hp=victim.hp;assert.ok(f.attack({strength:'weak'}));victim.placement.position[0]=8;f.tick(.2,0,0,0);assert.equal(victim.hp,hp);assert.ok(!f.runtime.events.some(e=>e.type==='unitHit'&&e.sourceId===0));});
 
 test('stealth strike cannot hit through a newly obstructed path',()=>{const f=createFieldCombat({width:30,height:30});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());f.tick(.6,0,0,0,{canHit:()=>false});assert.equal(p.hp,100);assert.equal(p.alive,true);});
+
+test('weapon contact uses world-space blade and body height',()=>{const victim={x:1,z:0,height:0};assert.equal(weaponSegmentContact([[0,1,0],[2,1,0]],victim),true);assert.equal(weaponSegmentContact([[0,4,0],[2,4,0]],victim),false);assert.equal(weaponSegmentContact([[0,1,2],[2,1,2]],victim),false);assert.equal(weaponSegmentContact(null,victim),false);});
