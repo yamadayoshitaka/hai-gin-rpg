@@ -483,7 +483,7 @@ export class CombatActionRuntime {
       actor.action = 'skill'; actor.skillId = skill.id; actor.attackElapsed = 0;
       actor.skillPoseUntil = this.time + (skill.animation === 'cast' ? .85 : .55);
       this.castCount++;
-      this.event('skill', { skillId: skill.id, jobId: combatJobId(actor.jobId || actor.jobName || actor.job?.id || actor.job?.name),
+      this.event('skill', { skillId: skill.id, skillName:skill.name, special:(skill.mp??0)>0, jobId: combatJobId(actor.jobId || actor.jobName || actor.job?.id || actor.job?.name),
         sourceId: actor.id, team: actor.team, x: actor.x, z: actor.z,
         targetX: targetPos.x, targetZ: targetPos.z, effect: skill.effect, animation: skill.animation,
         skillKind:skill.kind, radius:elevated.radius||0, range:elevated.range }); };
