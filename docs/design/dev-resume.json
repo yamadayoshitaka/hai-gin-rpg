@@ -18,9 +18,11 @@
     "regression": "node --test qa/product-game.test.mjs",
     "assetInventory": "node scripts/dev-repair/resume-asset-audit.mjs",
     "remote": "existing DEV runtime regression / Eryndor data audit / Capital runtime smoke / DEV handover integrity",
-    "publish": "existing three-environment-pages via verified DEV audit, no MAIN modification; verify live dev-revision.txt"
+    "publish": "existing three-environment-pages via verified DEV audit, no MAIN modification; verify live dev-revision.txt",
+    "mobileFast": "node --test qa/field-mobile-controls.test.mjs"
   },
   "next": [
+    "Check new mobile runtime commit CI and publish SHA before edits; M01/M02/M04 partial, M03 needs actual all-floor data repair. Preserve verified work; retry only failed jobs.",
     "Check latest dev HEAD and latest Actions for the implementation commit; if CI fails inspect failing job only. Do not repeat source changes already present.",
     "R12: legacy DEV repair batches B/C/D (run 50671813164) failed fixed-source matching after five retries. Compare each original intent with current code and test actual behavior; change stale matchers only if already implemented, otherwise fix missing behavior. Never apply stale substitutions blindly. Retry only failed/new relevant checks.",
     "R02/R05/R06: use qa/assembly-entry-audit.mjs and verify actual opening, room/stair supports on existing master; prioritize real blocked routes. Add a door only where measured opening exists. The generic solid tower lacks a traversable opening; do not overlay a fake door. Shop/smithy and outer royal gate require open/closed-specific audit and passage preservation.",
@@ -261,34 +263,50 @@
     "next": "G01"
   },
   "mobileAcceptance": {
-    "status": "pending",
+    "status": "partial",
     "source": "2026-12-21 mobile screenshots",
     "items": [
       {
         "id": "M01",
-        "task": "Common falling physics: swept floor collision, foot position and landing correction; prevent burial after falling."
+        "task": "Common falling physics: swept floor collision, foot position and landing correction; prevent burial after falling.",
+        "status": "partial",
+        "evidence": "120Hz substep support/landing local test; device foot/geometry acceptance remains"
       },
       {
         "id": "M02",
-        "task": "Fall height/velocity damage once per landing; falling, landing, hard landing and death motion via existing action master."
+        "task": "Fall height/velocity damage once per landing; falling, landing, hard landing and death motion via existing action master.",
+        "status": "partial",
+        "evidence": "single landing fall damage and clip routing; dedicated GLB clips and death acceptance remain"
       },
       {
         "id": "M03",
-        "task": "Castle lift ASSY: relocate shaft away from stair exit, continuous landing and safe boarding path; guards and doors; all floors."
+        "task": "Castle lift ASSY: relocate shaft away from stair exit, continuous landing and safe boarding path; guards and doors; all floors.",
+        "status": "pending",
+        "evidence": "ASSY verified lift-cabin and landing feature at (6,5); relocate all floors and audit connections, candidate (6,-25) not approved or applied"
       },
       {
         "id": "M04",
-        "task": "Combat mobile input, camera, lock-on and action switching usability; verify on device. Enemy attacks must have visible windup and actual animation; hit events synchronized to active frames, no invisible attacks. Tune knockback by attack weight, prevent excessive separation during combos, add bounded collision-aware step-in toward locked target before active frames, no teleport or automatic guaranteed hits. Test player and enemy attacks, combos, walls and ledges. Tekken-inspired close-range timing, spacing, guard, sidestep, recovery and combos within free 3D combat; support ranged weapon aiming, projectiles, line of sight, range-specific lock-on/camera, casting and interruption, MP consumption, ranged AI kiting and melee closing. Step-in only for suitable melee attacks; never force ranged users into melee. Test melee vs melee, melee vs ranged, ranged vs ranged and mixed group combat. Correction: Tekken reference is for combat feel, not a fixed 2D plane; retain free 3D movement. Stick-driven jump attacks can initiate and chain combos. Dash via double directional stick input with second input held; dash-to-jump attack has faster startup and forward momentum. Jump, dash, normal jump attacks and their normal combo chains consume no MP. Preserve separate existing MP rules for magic and special skills unless explicitly changed. Exact jump gesture and timing windows require confirmation/tuning; avoid conflict with camera and normal movement."
+        "task": "Combat mobile input, camera, lock-on and action switching usability; verify on device. Enemy attacks must have visible windup and actual animation; hit events synchronized to active frames, no invisible attacks. Tune knockback by attack weight, prevent excessive separation during combos, add bounded collision-aware step-in toward locked target before active frames, no teleport or automatic guaranteed hits. Test player and enemy attacks, combos, walls and ledges. Tekken-inspired close-range timing, spacing, guard, sidestep, recovery and combos within free 3D combat; support ranged weapon aiming, projectiles, line of sight, range-specific lock-on/camera, casting and interruption, MP consumption, ranged AI kiting and melee closing. Step-in only for suitable melee attacks; never force ranged users into melee. Test melee vs melee, melee vs ranged, ranged vs ranged and mixed group combat. Correction: Tekken reference is for combat feel, not a fixed 2D plane; retain free 3D movement. Stick-driven jump attacks can initiate and chain combos. Dash via double directional stick input with second input held; dash-to-jump attack has faster startup and forward momentum. Jump, dash, normal jump attacks and their normal combo chains consume no MP. Preserve separate existing MP rules for magic and special skills unless explicitly changed. Exact jump gesture and timing windows require confirmation/tuning; avoid conflict with camera and normal movement.",
+        "status": "partial",
+        "evidence": "stick gesture, dash jump, step sweep, knockback reduction, enemy atlas/presentation gate, ranged spacing and delayed damage implemented; full combat tests, aim, GLB asset and Pixel acceptance remain"
       },
       {
         "id": "M05",
-        "task": "Castle arch, pillar and lighting dimensions and placement review."
+        "task": "Castle arch, pillar and lighting dimensions and placement review.",
+        "status": "pending"
       },
       {
         "id": "M06",
-        "task": "After feature completion migrate allowlisted dependencies to clean independent DEV, no old runtime references; isolate publication from STAGE/PROD, preserve old research."
+        "task": "After feature completion migrate allowlisted dependencies to clean independent DEV, no old runtime references; isolate publication from STAGE/PROD, preserve old research.",
+        "status": "pending"
       }
     ],
-    "publish": "Run targeted and regression tests, verify public revision and URLs; no fake completion"
+    "publish": "Run targeted and regression tests, verify public revision and URLs; no fake completion",
+    "localChecks": {
+      "command": "node --test qa/field-mobile-controls.test.mjs",
+      "passed": 6,
+      "failed": 0,
+      "scope": "isolated movement/fall/jump/sweep; not browser or full runtime"
+    }
   }
 }

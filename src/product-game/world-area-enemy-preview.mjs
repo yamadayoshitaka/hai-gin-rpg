@@ -1,3 +1,4 @@
+import {availableCombatSkills,combatJobId} from './combat-action-spec.js';
 import {planLocalRoute} from './architecture-navigation.mjs';
 import {createOptimizationChunkIndex} from './optimization-chunk-index.mjs';
 
@@ -31,7 +32,10 @@ export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>tru
  const [x,y,z]=e.position,[hx,,hz]=e.home,dist=Math.hypot(px-x,pz-z),returning=e.alertState==='returning';e.speed=0;if(dist>75&&!returning)continue;
  const radius=Math.max(1,Math.min(8,e.patrolRadius||3)),known=e.lastKnownPlayerPosition,investigate=!!known&&['detected','suspicious'].includes(e.alertState),chase=investigate&&e.alertState==='detected';
  if(!returning&&!investigate)e.phase+=dt*.7;
- const desired=returning?[hx,hz]:investigate?known:[hx+Math.cos(e.phase)*radius,hz+Math.sin(e.phase)*radius];let [tx,tz]=desired;
+ const job=combatJobId(e.jobId??e.jobName),range=Math.max(0,...(job?availableCombatSkills(job,e.rarity??'N'):[]).filter(s=>s.kind==='damage'&&!s.mountedOnly).map(s=>s.range));
+ const ranged=chase&&range>=6;if(ranged&&dist>=range*.55&&dist<=range*.9){e.yaw=Math.atan2(px-x,pz-z);e.route=[];continue;}
+ const retreat=ranged&&dist<range*.55&&dist>.05;
+ const desired=retreat?[x+(x-px)/dist*2,z+(z-pz)/dist*2]:returning?[hx,hz]:investigate?known:[hx+Math.cos(e.phase)*radius,hz+Math.sin(e.phase)*radius];let [tx,tz]=desired;if(retreat)e.route=[];
  e.routeCooldown=Math.max(0,(e.routeCooldown||0)-dt);
  if(e.route?.length){if(Math.hypot(e.route[0][0]-x,e.route[0][1]-z)<.25)e.route.shift();if(e.route.length)[tx,tz]=e.route[0];}
  const dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<(chase?1.6:.10))continue;
@@ -39,7 +43,7 @@ export function tickPreviewEnemies(enemies,p,px,pz,dt,{heightAt,canPlace=()=>tru
  const inside=(nx,nz)=>Math.hypot(nx-hx,nz-hz)<=ENEMY_LEASH_M+1e-6;
  for(const angle of [0,.65,-.65,1.2,-1.2]){const yaw=Math.atan2(dx,dz)+angle,nx=x+Math.sin(yaw)*step,nz=z+Math.cos(yaw)*step,ny=heightAt(p,nx/p.tileSize,nz/p.tileSize);
  if(!inside(nx,nz)||!Number.isFinite(ny)||Math.abs(ny-y)>.35||!enemyWalkable(p,nx,nz,ny,canPlace)||enemies.some(o=>o!==e&&o.alive!==false&&Math.hypot(o.position[0]-nx,o.position[2]-nz)<.75))continue;
- e.position=[nx,ny,nz];e.yaw=yaw;e.speed=step/Math.max(.001,dt);break;}
+ e.position=[nx,ny,nz];e.yaw=retreat?Math.atan2(px-nx,pz-nz):yaw;e.speed=step/Math.max(.001,dt);break;}
  if(e.speed===0&&e.routeCooldown===0){e.routeCooldown=2;e.route=planLocalRoute([x,z],desired,(a,b)=>{const h=heightAt(p,a/p.tileSize,b/p.tileSize);return inside(a,b)&&Number.isFinite(h)&&Math.abs(h-y)<=1.5&&enemyWalkable(p,a,b,h,canPlace);});}
  }
 }

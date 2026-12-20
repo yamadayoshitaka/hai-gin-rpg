@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createStickGesture,advanceFall} from '../src/product-game/field-mobile-controls.mjs';
+import {movementVector,sweepCombatStep} from '../src/product-game/field-movement.mjs';
+import {planCombatJump,traversalPose} from '../src/product-game/field-traversal.mjs';
+test('double tilt then hold, direction and release',()=>{const g=createStickGesture();g.update(1,0,0,true);g.release(50);g.update(1,0,140,true);g.update(1,0,250,true);assert.equal(g.dashing,true);g.release(260);assert.equal(g.dashing,false);g.update(-1,0,300,true);g.update(-1,0,450,true);assert.equal(g.dashing,false);});
+test('neutral tap arms a single jump',()=>{const g=createStickGesture();g.update(0,0,100,true);g.release(150);assert.equal(g.consumeJump(200),true);assert.equal(g.consumeJump(201),false);});
+test('drop stops on upper floor and damages only once',()=>{let p={y:12,speed:0,start:12},hits=0;for(let i=0;i<150;i++){p=advanceFall(p,.05,9.81,y=>y>=5?5:0);if(p.damage)hits++;assert.ok(p.y>=5);}assert.equal(p.y,5);assert.equal(hits,1);});
+test('dash increases movement without a resource cost',()=>{assert.ok(movementVector(1,0,0,{dt:.05,dashing:true}).speed>movementVector(1,0,0,{dt:.05}).speed);});
+test('dash jump moves further and is faster; wall rejects long leap',()=>{const a={x:0,y:0,z:0,target:{x:4,z:0},gravity:9.81,ground:()=>0,canStand:()=>true,blocked:()=>false};const normal=planCombatJump(a),dash=planCombatJump({...a,dashing:true});assert.ok(dash.to[0]>normal.to[0]);assert.ok(dash.duration<normal.duration);assert.equal(traversalPose(dash,dash.duration)[1],0);const wall=planCombatJump({...a,dashing:true,blocked:x=>x>.2});assert.ok(!wall||wall.to[0]<=.2);});
+test('step sweep stops before wall',()=>{const p=sweepCombatStep({x:0,z:0},{x:1,z:0,distance:1.1},x=>x<.45);assert.ok(p.distance<=.45&&p.distance>.2);});

@@ -62,3 +62,6 @@ test('walking and traversal share the absent lift entry guard; floor selection u
  assert.match(runtime,/const blocked=\(px,py,pz\)=>liftEntryForbidden\(px\/size,pz\/size,airY\)/);
  assert.doesNotMatch(runtime,/f\.id==='lift-1'|l\.path\.startsWith\('lift-cabin\/'\)/);
 });
+
+
+import './field-mobile-controls.test.mjs';
