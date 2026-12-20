@@ -18,3 +18,7 @@ export function speakFieldNpc(line,speech=globalThis.speechSynthesis,Utterance=g
  const voice=speech.getVoices().find(v=>/^ja(?:-|_)/i.test(v.lang)||v.lang==='ja');if(!voice)return false;
  speech.cancel();const u=new Utterance(line.reading);u.lang='ja-JP';u.voice=voice;speech.speak(u);return true;
 }
+
+export const NPC_PERSONALITIES=Object.freeze({cheerful:{ambient:['今日もいい日だね！','街が賑やかね。'],greeting:['こんにちは、旅人さん！']},quiet:{ambient:['静かだな。'],greeting:['何か用か？']},worried:{ambient:['最近は物騒だな。'],greeting:['外では気をつけて。']},jovial:{ambient:['今夜は酒場だ！'],greeting:['元気にしてるかい？']},serious:{ambient:['そろそろ仕事の時間だ。'],greeting:['何かお困りですか？']},impatient:{ambient:['忙しいな、まったく。'],greeting:['手短に頼むよ。']},kind:{ambient:['皆が無事だといいね。'],greeting:['道案内しましょうか？']},proud:{ambient:['立派な街だろう。'],greeting:['何の用だね？']}});
+export function npcPersonality(n){const keys=Object.keys(NPC_PERSONALITIES);let h=0;for(const c of String(n.id??''))h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return NPC_PERSONALITIES[n.personality]??NPC_PERSONALITIES[keys[h%keys.length]];}
+export function npcPersonalityLine(n,kind='ambient',index=0){const p=npcPersonality(n),lines=p[kind]??p.greeting;const text=lines[Math.abs(Math.trunc(index))%lines.length];return {text,reading:text};}
