@@ -76383,6 +76383,474 @@
             "intensity": 22,
             "range": 12,
             "flicker": true
+          },
+          {
+            "id": "coverage-room-8-rear",
+            "type": "point",
+            "position": [
+              -20,
+              3.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-8-front",
+            "type": "point",
+            "position": [
+              -20,
+              3.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-9-rear",
+            "type": "point",
+            "position": [
+              0,
+              3.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-9-front",
+            "type": "point",
+            "position": [
+              0,
+              3.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-10-rear",
+            "type": "point",
+            "position": [
+              20,
+              3.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-10-front",
+            "type": "point",
+            "position": [
+              20,
+              3.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-12-rear",
+            "type": "point",
+            "position": [
+              -20,
+              8.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-12-front",
+            "type": "point",
+            "position": [
+              -20,
+              8.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-13-rear",
+            "type": "point",
+            "position": [
+              0,
+              8.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-13-front",
+            "type": "point",
+            "position": [
+              0,
+              8.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-14-rear",
+            "type": "point",
+            "position": [
+              20,
+              8.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-14-front",
+            "type": "point",
+            "position": [
+              20,
+              8.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-16-rear",
+            "type": "point",
+            "position": [
+              -20,
+              13.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-16-front",
+            "type": "point",
+            "position": [
+              -20,
+              13.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-17-rear",
+            "type": "point",
+            "position": [
+              0,
+              13.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-17-front",
+            "type": "point",
+            "position": [
+              0,
+              13.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-18-rear",
+            "type": "point",
+            "position": [
+              20,
+              13.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-18-front",
+            "type": "point",
+            "position": [
+              20,
+              13.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-20-rear",
+            "type": "point",
+            "position": [
+              -20,
+              18.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-20-front",
+            "type": "point",
+            "position": [
+              -20,
+              18.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-21-rear",
+            "type": "point",
+            "position": [
+              0,
+              18.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-21-front",
+            "type": "point",
+            "position": [
+              0,
+              18.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-22-rear",
+            "type": "point",
+            "position": [
+              20,
+              18.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-22-front",
+            "type": "point",
+            "position": [
+              20,
+              18.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-24-rear",
+            "type": "point",
+            "position": [
+              -20,
+              23.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-24-front",
+            "type": "point",
+            "position": [
+              -20,
+              23.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-25-rear",
+            "type": "point",
+            "position": [
+              0,
+              23.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-25-front",
+            "type": "point",
+            "position": [
+              0,
+              23.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-26-rear",
+            "type": "point",
+            "position": [
+              20,
+              23.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-26-front",
+            "type": "point",
+            "position": [
+              20,
+              23.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-28-rear",
+            "type": "point",
+            "position": [
+              -20,
+              28.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-28-front",
+            "type": "point",
+            "position": [
+              -20,
+              28.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-29-rear",
+            "type": "point",
+            "position": [
+              0,
+              28.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-29-front",
+            "type": "point",
+            "position": [
+              0,
+              28.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-30-rear",
+            "type": "point",
+            "position": [
+              20,
+              28.05,
+              -30
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "coverage-room-30-front",
+            "type": "point",
+            "position": [
+              20,
+              28.05,
+              0
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
           }
         ],
         "lightingPolicy": {

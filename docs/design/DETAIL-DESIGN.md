@@ -668,3 +668,6 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - MAIN・STAGE・PROD・旧OWへの書き込みは禁止。既存マスタ・ASSY・共通関数を再利用し、破壊状態と原形データを分離する。
 - 再実行時の重複改修を防止し、工程別ログ・チェックポイント・対象SHAを記録する。失敗時は公開せず、原因を修正して再検査する。
 - バッチ自体の導入・修正は直接コミット可。通常の改修はバッチを優先し、Actions の実行結果と公開SHAを確認する。
+
+### DEV 王城照明範囲補完（実機承認待ち）
+- 同階層の部屋前後の照明範囲不足候補を既存光源設定で補完。追加ID: coverage-room-8-rear, coverage-room-8-front, coverage-room-9-rear, coverage-room-9-front, coverage-room-10-rear, coverage-room-10-front, coverage-room-12-rear, coverage-room-12-front, coverage-room-13-rear, coverage-room-13-front, coverage-room-14-rear, coverage-room-14-front, coverage-room-16-rear, coverage-room-16-front, coverage-room-17-rear, coverage-room-17-front, coverage-room-18-rear, coverage-room-18-front, coverage-room-20-rear, coverage-room-20-front, coverage-room-21-rear, coverage-room-21-front, coverage-room-22-rear, coverage-room-22-front, coverage-room-24-rear, coverage-room-24-front, coverage-room-25-rear, coverage-room-25-front, coverage-room-26-rear, coverage-room-26-front, coverage-room-28-rear, coverage-room-28-front, coverage-room-29-rear, coverage-room-29-front, coverage-room-30-rear, coverage-room-30-front。同時有効光源上限は維持。実機の暗さの根本原因と描画選択は未確定。再実行時は既存範囲を照合する。
