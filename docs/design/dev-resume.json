@@ -278,7 +278,7 @@
       },
       {
         "id": "M04",
-        "task": "Combat mobile input, camera, lock-on and action switching usability; verify on device."
+        "task": "Combat mobile input, camera, lock-on and action switching usability; verify on device. Enemy attacks must have visible windup and actual animation; hit events synchronized to active frames, no invisible attacks. Tune knockback by attack weight, prevent excessive separation during combos, add bounded collision-aware step-in toward locked target before active frames, no teleport or automatic guaranteed hits. Test player and enemy attacks, combos, walls and ledges."
       },
       {
         "id": "M05",
