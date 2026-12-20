@@ -3273,9 +3273,9 @@
             "id": "entry-door-open-preview",
             "objectId": "arch-assembly-door",
             "position": [
-              -0.92,
+              0,
               0.25,
-              2.05
+              2.85
             ],
             "scale": [
               1.7,
@@ -3284,7 +3284,7 @@
             ],
             "rotation": [
               0,
-              90,
+              0,
               0
             ]
           },
@@ -3292,9 +3292,9 @@
             "id": "sanitary-door-open-preview",
             "objectId": "arch-assembly-door",
             "position": [
-              -2.43,
+              -1.95,
               0.25,
-              1.4
+              0.95
             ],
             "scale": [
               0.85,
@@ -3303,7 +3303,7 @@
             ],
             "rotation": [
               0,
-              90,
+              0,
               0
             ]
           }
@@ -8124,9 +8124,9 @@
             "id": "entry-door-open-preview",
             "objectId": "arch-assembly-door",
             "position": [
-              -0.88,
+              0,
               0.25,
-              4.025
+              4.875
             ],
             "scale": [
               1.7,
@@ -8135,7 +8135,7 @@
             ],
             "rotation": [
               0,
-              90,
+              0,
               0
             ]
           }
@@ -21433,9 +21433,9 @@
             "id": "entry-door-open-preview",
             "objectId": "arch-assembly-door",
             "position": [
-              -0.88,
+              0,
               0.25,
-              5.9
+              6.75
             ],
             "scale": [
               1.7,
@@ -21444,7 +21444,7 @@
             ],
             "rotation": [
               0,
-              90,
+              0,
               0
             ]
           }
