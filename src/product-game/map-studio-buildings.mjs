@@ -437,7 +437,21 @@ export function liftCabinPose(baked,placementId,worldOffsetY,doorOpen=false){
  const moved={...p,position:[p.position[0],p.position[1]+worldOffsetY,p.position[2]]};
  const cabinLeaves=doorOpen?leaves.map(l=>{if(!/(?:^|\/)lift-cabin\/cabin-door\//.test(l.path))return l;const matrix=l.matrix.slice();matrix[12]+=1.5;const corners=l.corners.map(v=>[v[0]+1.5,v[1],v[2]]);const bounds={min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))};return {...l,matrix,corners,...(l.collider?{collider:{...l.collider,matrix:matrix.slice(),bounds}}:{})};}):leaves;
  const subset={placements:[moved],definitions:{[p.objectId]:{leaves:cabinLeaves}}};
- return {groups:prepareBuildingInstanceGroups(subset),collision:buildingCollision(subset)};
+ const groups=prepareBuildingInstanceGroups(subset),collision=buildingCollision(subset);
+ // Separate landing grilles remain at their authored floor, not on the cabin.
+ // Lift only the grille at the stopped cabin; all other floors remain closed.
+ const def=baked.definitions[p.objectId],stops=(def.mapFeatures??[]).filter(f=>f.type==='lift'),base=stops.find(f=>f.floor===1);
+ const open=doorOpen&&base?stops.find(f=>Math.abs((f.position[1]-base.position[1])*p.scale-worldOffsetY)<.08):null;
+ const gates=def.leaves.filter(l=>/(?:^|\/)lift-landing-gate-(-?\d+)\//.test(l.path)).map(l=>{
+  const floor=Number(l.path.match(/(?:^|\/)lift-landing-gate-(-?\d+)\//)[1]);
+  if(open?.floor!==floor)return l;
+  const matrix=l.matrix.slice();matrix[13]+=2.3;
+  const corners=l.corners.map(v=>[v[0],v[1]+2.3,v[2]]);
+  const bounds={min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))};
+  return {...l,matrix,corners,...(l.collider?{collider:{...l.collider,matrix:matrix.slice(),bounds}}:{})};
+ });
+ if(gates.length){const gateSubset={placements:[p],definitions:{[p.objectId]:{leaves:gates}}};groups.push(...prepareBuildingInstanceGroups(gateSubset));collision.push(...buildingCollision(gateSubset));}
+ return {groups,collision};
 }
 export function applyLiftCabinPose(T,root,baked,placementId,worldOffsetY,collisionParts,doorOpen=false){
  const pose=liftCabinPose(baked,placementId,worldOffsetY,doorOpen);

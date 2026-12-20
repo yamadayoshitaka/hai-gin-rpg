@@ -71671,12 +71671,12 @@
             "id": "ref-stair-deck-0-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               5,
               -33.375
             ],
             "scale": [
-              3.0,
+              3,
               0.5,
               13.25
             ],
@@ -71690,12 +71690,12 @@
             "id": "ref-stair-deck-0-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               5,
               -15.850000000000001
             ],
             "scale": [
-              3.0,
+              3,
               0.5,
               14.799999999999999
             ],
@@ -71937,12 +71937,12 @@
             "id": "ref-stair-deck-2-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               15,
               -33.375
             ],
             "scale": [
-              3.0,
+              3,
               0.5,
               13.25
             ],
@@ -71956,12 +71956,12 @@
             "id": "ref-stair-deck-2-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               15,
               -15.850000000000001
             ],
             "scale": [
-              3.0,
+              3,
               0.5,
               14.799999999999999
             ],
@@ -72203,12 +72203,12 @@
             "id": "ref-stair-deck-4-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               25,
               -33.375
             ],
             "scale": [
-              3.0,
+              3,
               0.5,
               13.25
             ],
@@ -72222,12 +72222,12 @@
             "id": "ref-stair-deck-4-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               25,
               -15.850000000000001
             ],
             "scale": [
-              3.0,
+              3,
               0.5,
               14.799999999999999
             ],
@@ -73913,7 +73913,7 @@
             "id": "castle-43-lift-side-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               -5,
               -33.375
             ],
@@ -73932,7 +73932,7 @@
             "id": "castle-43-lift-side-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               -5,
               -10.075
             ],
@@ -74046,7 +74046,7 @@
             "id": "castle-53-lift-side-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               0,
               -33.375
             ],
@@ -74065,7 +74065,7 @@
             "id": "castle-53-lift-side-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               0,
               -10.075
             ],
@@ -74274,7 +74274,7 @@
             "id": "ref-stair-deck-1-1-lift-side-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               10,
               -33.375
             ],
@@ -74293,7 +74293,7 @@
             "id": "ref-stair-deck-1-1-lift-side-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               10,
               -10.075
             ],
@@ -74502,7 +74502,7 @@
             "id": "ref-stair-deck-3-1-lift-side-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               20,
               -33.375
             ],
@@ -74521,7 +74521,7 @@
             "id": "ref-stair-deck-3-1-lift-side-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               20,
               -10.075
             ],
@@ -74730,7 +74730,7 @@
             "id": "ref-stair-deck-5-1-lift-side-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               30,
               -33.375
             ],
@@ -74749,7 +74749,7 @@
             "id": "ref-stair-deck-5-1-lift-side-2-shaft-3",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6.0,
+              6,
               30,
               -10.075
             ],
@@ -74928,6 +74928,1146 @@
               3.8,
               0.5,
               3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety--2-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              -9.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety--2-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              -9.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety--2-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              -9.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate--2",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              -9.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety--1-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              -4.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety--1-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              -4.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety--1-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              -4.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate--1",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              -4.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-1-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              0.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-1-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              0.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-1-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              0.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate-1",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              0.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-2-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              5.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-2-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              5.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-2-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              5.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate-2",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              5.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-3-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              10.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-3-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              10.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-3-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              10.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate-3",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              10.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-4-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              15.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-4-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              15.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-4-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              15.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate-4",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              15.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-5-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              20.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-5-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              20.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-5-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              20.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate-5",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              20.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-6-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              25.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-6-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              25.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-6-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              25.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-landing-gate-6",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              25.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-7-left",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              3.98,
+              30.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-7-right",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              8.02,
+              30.5,
+              -25
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-7-back",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              30.5,
+              -27.02
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "lift-safety-roof-front",
+            "objectId": "arch-assembly-royal-shaft-safety-panel",
+            "position": [
+              6,
+              30.5,
+              -22.98
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-0",
+            "objectId": "arch-assembly-royal-room-fitout-room-0",
+            "position": [
+              -20,
+              -9.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-1",
+            "objectId": "arch-assembly-royal-room-fitout-room-1",
+            "position": [
+              0,
+              -9.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-2",
+            "objectId": "arch-assembly-royal-room-fitout-room-2",
+            "position": [
+              20,
+              -9.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-4",
+            "objectId": "arch-assembly-royal-room-fitout-room-4",
+            "position": [
+              -20,
+              -4.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-5",
+            "objectId": "arch-assembly-royal-room-fitout-room-5",
+            "position": [
+              0,
+              -4.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-6",
+            "objectId": "arch-assembly-royal-room-fitout-room-6",
+            "position": [
+              20,
+              -4.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-8",
+            "objectId": "arch-assembly-royal-room-fitout-room-8",
+            "position": [
+              -20,
+              0.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-9",
+            "objectId": "arch-assembly-royal-room-fitout-room-9",
+            "position": [
+              0,
+              0.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-10",
+            "objectId": "arch-assembly-royal-room-fitout-room-10",
+            "position": [
+              20,
+              0.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-12",
+            "objectId": "arch-assembly-royal-room-fitout-room-12",
+            "position": [
+              -20,
+              5.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-13",
+            "objectId": "arch-assembly-royal-room-fitout-room-13",
+            "position": [
+              0,
+              5.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-14",
+            "objectId": "arch-assembly-royal-room-fitout-room-14",
+            "position": [
+              20,
+              5.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-16",
+            "objectId": "arch-assembly-royal-room-fitout-room-16",
+            "position": [
+              -20,
+              10.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-17",
+            "objectId": "arch-assembly-royal-room-fitout-room-17",
+            "position": [
+              0,
+              10.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-18",
+            "objectId": "arch-assembly-royal-room-fitout-room-18",
+            "position": [
+              20,
+              10.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-20",
+            "objectId": "arch-assembly-royal-room-fitout-room-20",
+            "position": [
+              -20,
+              15.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-21",
+            "objectId": "arch-assembly-royal-room-fitout-room-21",
+            "position": [
+              0,
+              15.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-22",
+            "objectId": "arch-assembly-royal-room-fitout-room-22",
+            "position": [
+              20,
+              15.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-24",
+            "objectId": "arch-assembly-royal-room-fitout-room-24",
+            "position": [
+              -20,
+              20.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-25",
+            "objectId": "arch-assembly-royal-room-fitout-room-25",
+            "position": [
+              0,
+              20.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-26",
+            "objectId": "arch-assembly-royal-room-fitout-room-26",
+            "position": [
+              20,
+              20.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-28",
+            "objectId": "arch-assembly-royal-room-fitout-room-28",
+            "position": [
+              -20,
+              25.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-29",
+            "objectId": "arch-assembly-royal-room-fitout-room-29",
+            "position": [
+              0,
+              25.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "fitout-room-30",
+            "objectId": "arch-assembly-royal-room-fitout-room-30",
+            "position": [
+              20,
+              25.5,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
             ],
             "rotation": [
               0,
@@ -87347,6 +88487,4613 @@
         "optimizationReportRef": null,
         "verifiedAt": null,
         "generatorVersion": null
+      }
+    },
+    {
+      "id": "arch-part-royal-shaft-safety-iron",
+      "name": "昇降路安全格子用鍛鉄材",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1,
+        "height": 1,
+        "depth": 1
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "box",
+        "walkable": false
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-part",
+        "shape": "box",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "physics": {
+        "materialProfile": "metal",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.5,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.5,
+        "estimatedMassKg": 3900,
+        "estimatedMassSource": "category-estimate",
+        "destructible": false
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-shaft-safety-panel",
+      "name": "王城昇降路安全鉄格子",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.1,
+        "height": 2.15,
+        "depth": 0.16
+      },
+      "material": "iron-dark",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "bar-0",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -1.95,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-1",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -1.65,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-2",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -1.35,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-3",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -1.05,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-4",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -0.75,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-5",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -0.44999999999999996,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-6",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              -0.15000000000000013,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-7",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              0.15000000000000013,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-8",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              0.44999999999999996,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-9",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              0.7499999999999998,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-10",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              1.05,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-11",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              1.3499999999999999,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-12",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              1.6499999999999997,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "bar-13",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              1.95,
+              0,
+              0
+            ],
+            "scale": [
+              0.105,
+              2.15,
+              0.105
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rail-0",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              0,
+              0.23,
+              0
+            ],
+            "scale": [
+              4,
+              0.13,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "rail-1",
+            "objectId": "arch-part-royal-shaft-safety-iron",
+            "position": [
+              0,
+              2.02,
+              0
+            ],
+            "scale": [
+              4,
+              0.13,
+              0.16
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.4982525,
+        "estimatedMassKg": 3921.247175,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-0",
+      "name": "王城 独房 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.15,
+        "depth": 26.285
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-bucket",
+            "position": [
+              -6,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.724644510006474,
+        "estimatedMassKg": 2129.261957004532,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-1",
+      "name": "王城 地下倉庫 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.42,
+        "height": 1.8,
+        "depth": 25.475
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 1.4481199999999999,
+        "estimatedMassKg": 970.8944000000004,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-2",
+      "name": "王城 秘密通路 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 0.9,
+        "depth": 5.535
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.41436,
+        "estimatedMassKg": 277.73280000000005,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-4",
+      "name": "王城 武器庫 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.8,
+        "depth": 25.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 1.409261183290261,
+        "estimatedMassKg": 955.6100849095498,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-5",
+      "name": "王城 食料庫 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.42,
+        "height": 1.8,
+        "depth": 25.4
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-bucket",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 1.3425245100064747,
+        "estimatedMassKg": 905.3439570045327,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-6",
+      "name": "王城 地下厨房 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.8,
+        "depth": 25.799999999999997
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-kitchen-counter",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-sink",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 2.7437260020443084,
+        "estimatedMassKg": 3772.8301685038973,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-8",
+      "name": "王城 大広間 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.91,
+        "height": 3,
+        "depth": 30.75
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-table",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 6.155821183290268,
+        "estimatedMassKg": 3936.656484909549,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-9",
+      "name": "王城 衛兵詰所 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.8,
+        "depth": 31.36
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 4.038159999999999,
+        "estimatedMassKg": 2340.0828000000006,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-10",
+      "name": "王城 訓練場 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.8,
+        "depth": 19.46
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.9326799999999998,
+        "estimatedMassKg": 628.1008,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-12",
+      "name": "王城 厨房 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.725000000000001,
+        "height": 1.8,
+        "depth": 30.65
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-kitchen-counter",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-stove",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-sink",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-table",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.095726002044308,
+        "estimatedMassKg": 4010.5901685038975,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-13",
+      "name": "王城 食堂 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.8,
+        "depth": 21.119999999999997
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -16.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -13.35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -5.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -2.35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-6",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 1.0420423665805238,
+        "estimatedMassKg": 718.0329698190989,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-14",
+      "name": "王城 浴室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.15,
+        "height": 1.9,
+        "depth": 30.675
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bathtub",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-washbasin",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-privacy-screen",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-toilet",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 1.7477500000000001,
+        "estimatedMassKg": 1239.1975000000002,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-16",
+      "name": "王城 図書室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.0199999999999996,
+        "height": 3,
+        "depth": 32.22
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -16.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -13.35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 5.95902118329027,
+        "estimatedMassKg": 3801.7364849095493,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-17",
+      "name": "王城 会議室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.5,
+        "height": 1.8,
+        "depth": 13.119999999999997
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -16.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -13.35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -8,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -4,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.8328611832902615,
+        "estimatedMassKg": 568.1924849095494,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-18",
+      "name": "王城 執務室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.46,
+        "height": 3,
+        "depth": 30.75
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 4.8144105748603065,
+        "estimatedMassKg": 3106.503113254934,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-20",
+      "name": "王城 客室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.65,
+        "height": 1.9,
+        "depth": 32.195
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-table",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              6,
+              0,
+              -16.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-washbasin",
+            "position": [
+              6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.9588205748603063,
+        "estimatedMassKg": 2532.7796132549342,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-21",
+      "name": "王城 侍女室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.9,
+        "depth": 31.56
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              13.35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.6433105748603065,
+        "estimatedMassKg": 2237.9981132549347,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-22",
+      "name": "王城 医務室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.65,
+        "height": 1.9,
+        "depth": 31.56
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bed",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-washbasin",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-privacy-screen",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 4.376491183290259,
+        "estimatedMassKg": 2655.171984909548,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-24",
+      "name": "王城 王族寝室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 13.8,
+        "height": 1.9,
+        "depth": 30.535
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -11.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 2.173730574860306,
+        "estimatedMassKg": 1438.3111132549348,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-25",
+      "name": "王城 専用浴室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.9,
+        "depth": 19.365
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-privacy-screen",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-shelf",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-toilet",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.8726800000000002,
+        "estimatedMassKg": 580.7019999999999,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-26",
+      "name": "王城 衣装室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 1.9,
+        "depth": 30.55
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-wardrobe",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chest",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-privacy-screen",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.60689878314009,
+        "estimatedMassKg": 2357.1124566907706,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-28",
+      "name": "王城 王の間 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 1.8000000000000007,
+        "height": 0.9,
+        "depth": 30.509999999999998
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 0.6652800000000001,
+        "estimatedMassKg": 450.43199999999985,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-29",
+      "name": "王城 謁見控室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 2.0199999999999996,
+        "height": 3,
+        "depth": 19.56
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-bench",
+            "position": [
+              -6,
+              0,
+              -10
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -5.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.4167411832902657,
+        "estimatedMassKg": 2201.0044849095493,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
+      }
+    },
+    {
+      "id": "arch-assembly-royal-room-fitout-room-30",
+      "name": "王城 軍議室 内装セット",
+      "categoryId": "structure",
+      "dimensions": {
+        "width": 4.5,
+        "height": 3,
+        "depth": 13.219999999999999
+      },
+      "material": "masonry-stone",
+      "placement": {
+        "type": "free",
+        "snap": 0.25,
+        "rotationStep": 15
+      },
+      "collision": {
+        "type": "compound",
+        "walkable": true
+      },
+      "destructible": false,
+      "flammable": false,
+      "model": {
+        "type": "building-assembly",
+        "status": "procedural-preview"
+      },
+      "lod": {
+        "status": "instanced",
+        "near": "full",
+        "middle": "full",
+        "far": "pending"
+      },
+      "profileRefs": {
+        "optimization": "static",
+        "environment": "outdoor",
+        "animation": "none",
+        "audio": "none"
+      },
+      "design": {
+        "version": 1,
+        "units": "m",
+        "axis": "Y-up",
+        "parts": [
+          {
+            "id": "furn-0",
+            "objectId": "arch-assembly-table",
+            "position": [
+              -6,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-1",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -16.65
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-2",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -6,
+              0,
+              -13.35
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-3",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -8,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-4",
+            "objectId": "arch-assembly-chair",
+            "position": [
+              -4,
+              0,
+              -15
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "furn-5",
+            "objectId": "arch-assembly-royal-bookcase",
+            "position": [
+              -6,
+              0,
+              -4
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "connections": [],
+        "anchors": [],
+        "mapFeatures": []
+      },
+      "objectLayer": "small-prop",
+      "mechanism": {
+        "type": "lift",
+        "role": "lift-landing",
+        "animated": false
+      },
+      "physics": {
+        "materialProfile": "stone",
+        "bodyType": "static",
+        "gravityEnabled": false,
+        "massKg": null,
+        "massMode": "estimated-volume",
+        "solidFraction": 0.2,
+        "centerOfMass": "geometry",
+        "sleepEnabled": true,
+        "collisionEnabled": true,
+        "destructionBodyType": null,
+        "destructionGravityEnabled": false,
+        "solidFractionSource": "category-estimate",
+        "estimatedVolumeM3": 3.2878611832902656,
+        "estimatedMassKg": 2111.2324849095494,
+        "estimatedMassSource": "compiled-component-volume"
+      },
+      "provenance": {
+        "method": "parametric-design",
+        "verificationStatus": "unverified",
+        "referenceImages": [],
+        "measurementRef": null
       }
     }
   ],
