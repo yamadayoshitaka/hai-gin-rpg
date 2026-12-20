@@ -1,0 +1,50 @@
+name: DEV motion discovery
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/dev-motion-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        category: [rig, blender, collision, combat]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory tracked source
+        env:
+          CATEGORY: ${{ matrix.category }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess, pathlib
+          category=os.environ['CATEGORY']
+          patterns={'rig':r'armature|skeleton|pose.bones|skinIndex|boneMap|joint', 'blender':r'bpy\.|blender|export_scene\.gltf', 'collision':r'recoverySweep|collision|groundHeight|sweep|capsule', 'combat':r'recoveryClip|AnimationMixer|weaponSegment|slash_diag|knockup|motionClip|clipAction'}
+          rx=re.compile(patterns[category],re.I)
+          files=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          results=[]
+          assets=[]
+          for name in filter(None,files):
+              p=pathlib.Path(name)
+              if p.suffix.lower() in ('.glb','.gltf','.blend'):
+                  if category=='rig': assets.append({'path':name,'bytes':p.stat().st_size})
+              if p.suffix.lower() not in ('.py','.js','.mjs','.ts','.html','.json','.yml','.yaml'): continue
+              if p.stat().st_size>2000000: continue
+              hits=[]
+              for i,line in enumerate(p.read_text(errors='replace').splitlines(),1):
+                  if rx.search(line): hits.append({'line':i,'text':line[:500]})
+              if hits: results.append({'path':name,'count':len(hits),'matches':hits[:100],'truncated':len(hits)>100})
+          pathlib.Path('discovery').mkdir(exist_ok=True)
+          pathlib.Path('discovery/'+category+'.json').write_text(json.dumps({'sha':os.environ['GITHUB_SHA'],'category':category,'files':results,'assets':assets},ensure_ascii=False,indent=2))
+          print(category,len(results),len(assets))
+          if not results: raise SystemExit('No matching source')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-discovery-${{ matrix.category }}
+          path: discovery/*.json
