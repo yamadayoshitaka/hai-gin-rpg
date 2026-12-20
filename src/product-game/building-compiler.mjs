@@ -43,7 +43,7 @@ export function compileBuilding(master,id){
  for(const f of o.design.mapFeatures||[]){if(!f.id||!['room','stairs','lift','door','entrance','exit','floor'].includes(f.type)||typeof f.name!=='string')throw Error('Invalid map feature '+o.id);const position=point(m,vec(f.position,'map feature'));const corners=f.size?[-.5,.5].flatMap(x=>[-.5,.5].map(z=>point(m,[f.position[0]+x*vec(f.size,'map feature size',true)[0],f.position[1],f.position[2]+z*f.size[2]]))):null;mapFeatures.push({id:path+'/'+f.id,type:f.type,name:f.name,position,corners,floor:Number.isInteger(f.floor)?f.floor:null,destinationId:f.destinationId??null})}
  for(const d of o.design.doorBindings??[]){
  if(typeof d.id!=='string'||!d.id||d.id.includes('/')||!Array.isArray(d.leafPaths)||!d.leafPaths.length||d.leafPaths.some(p=>typeof p!=='string'||!p||!ids.has(p.split('/')[0])))throw Error('Invalid door binding '+o.id);
- doorBindings.push({id:path+'/'+d.id,leafPaths:d.leafPaths.map(p=>path+'/'+p),hinge:point(m,vec(d.hinge,'door hinge')),anchor:point(m,vec(d.anchor??d.hinge,'door anchor')),openAngle:d.openAngle,speed:d.speed});
+ doorBindings.push({id:path+'/'+d.id,leafPaths:d.leafPaths.map(p=>path+'/'+p),hinge:point(m,vec(d.hinge,'door hinge')),anchor:point(m,vec(d.anchor??d.hinge,'door anchor')),openAngle:d.openAngle===undefined?undefined:d.openAngle*Math.PI/180,speed:d.speed});
  }
  for(const a of o.design.anchors||[])anchors.push({...a,id:path+'/'+a.id,position:point(m,vec(a.position,'anchor'))});
  for(const p of parts){const child=lookup.get(p.objectId);if(!child)throw Error('Missing object '+p.objectId);visit(child,mul(m,transform(p)),path+'/'+p.id,[...stack,o.id],bodyType,p.physics?.bodyType,gravityScale,p.physics?.gravityScale)}
