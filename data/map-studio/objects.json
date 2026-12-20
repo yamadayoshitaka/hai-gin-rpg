@@ -8064,17 +8064,17 @@
             ]
           },
           {
-            "id": "upper-opening-post-7",
+            "id": "upper-stair-landing",
             "objectId": "arch-part-timber",
             "position": [
-              3.125,
-              3.5,
-              5.125
+              4,
+              3.25,
+              -0.5
             ],
             "scale": [
+              2,
               0.25,
-              1,
-              0.25
+              1
             ],
             "rotation": [
               0,
