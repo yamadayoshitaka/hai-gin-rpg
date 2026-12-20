@@ -1,0 +1,26 @@
+name: DEV assembly entrance diagnostic
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'data/map-studio/objects.json'
+      - 'qa/assembly-entry-audit.mjs'
+      - '.github/workflows/dev-assembly-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/assembly-entry-audit.mjs | tee assembly-entry-report.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assembly-entry-report
+          path: assembly-entry-report.json
