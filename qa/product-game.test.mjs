@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fieldControlState} from '../src/product-game/field-controls.mjs';
-import {createFieldCombat,weaponSegmentContact} from '../src/product-game/world-field-combat.mjs';
+import {createFieldCombat,weaponSegmentContact,sweptWeaponContact} from '../src/product-game/world-field-combat.mjs';
 import {compileBuilding} from '../src/product-game/building-compiler.mjs';
 import {bakeBuildings,buildingCollision,buildingGround,buildingBlocked} from '../src/product-game/map-studio-buildings.mjs';
 const master=JSON.parse(fs.readFileSync('data/map-studio/objects.json'));
@@ -169,3 +169,5 @@ test('combat steps preserve target separation and stop before obstacles',()=>{
  const end=sweepCombatStep(p,dash,(x,z)=>x<.8);assert.ok(end.x>0&&end.x<.8);assert.equal(end.z,0);
  assert.equal(combatStepVector('backstep',p,t).x,-1);assert.equal(combatStepVector('sidestep-left',p,t).z,1);assert.equal(combatStepVector('sidestep-right',p,t).z,-1);assert.equal(combatStepVector('dash',p,p),null);
 });
+
+test('blade sweep visits narrow contact windows and rejects invalid samples',()=>{const victim={x:1,z:0,height:0},a=[[0,1,-1],[2,1,-1]],b=[[0,1,1],[2,1,1]];assert.equal(sweptWeaponContact(a,b,victim,0,1,.49,.51),true);assert.equal(sweptWeaponContact(a,b,victim,0,1,.01,.02),false);assert.equal(sweptWeaponContact(a,[[0,1,NaN],[2,1,0]],victim,0,1,.5,1),false);assert.equal(sweptWeaponContact(null,b,victim,0,1,.49,.51),false);});
