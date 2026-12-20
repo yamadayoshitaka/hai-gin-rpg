@@ -58,6 +58,21 @@ jobs:
         run: |
           env -u PYTHONPATH -u PYTHONHOME blender -b recovery-output/candidate.blend -t 4 --python-exit-code 1 --python-expr "import bpy; from pathlib import Path; bpy.ops.export_scene.gltf(filepath=str(Path('recovery-output/candidate.glb').resolve()),export_format='GLB',export_animations=True,export_animation_mode='ACTIONS')"
           python -c "import sys,json,struct; sys.path.insert(0,'scripts'); from product_recovery_motion import MOTIONS; f=open('recovery-output/candidate.glb','rb'); f.read(12); n,t=struct.unpack('<II',f.read(8)); d=json.loads(f.read(n)); a={x['name']:x for x in d.get('animations',[])}; missing=set(MOTIONS)-set(a); assert not missing, missing; assert all(a[k]['channels'] for k in MOTIONS); print('Validated recovery animations:',len(MOTIONS))"
+      - name: Verify original animation preservation
+        run: |
+          python - <<'PY'
+          import json,struct,pathlib
+          def read(p):
+              with open(p,'rb') as f:
+                  f.read(12); n,t=struct.unpack('<II',f.read(8)); return json.loads(f.read(n))
+          original=read('assets/game/characters/test/commander-female/master.glb')
+          candidate=read('recovery-output/candidate.glb')
+          before={a['name'] for a in original.get('animations',[])}
+          after={a['name'] for a in candidate.get('animations',[])}
+          missing=sorted(before-after)
+          pathlib.Path('recovery-output/compatibility.json').write_text(json.dumps(dict(original=len(before),candidate=len(after),missing=missing),indent=2))
+          assert not missing, missing
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: recovery-candidate
