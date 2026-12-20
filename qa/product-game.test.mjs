@@ -26,7 +26,7 @@ test('analogue small stick walks, full stick runs, diagonal does not exceed max,
  assert.equal(movementGait(movementVector(0,1,0,{dt,tileSize,crouching:true}).speed,{crouching:true}),'crouch_walk');
  assert.equal(movementGait(movementVector(0,0,0,{dt,tileSize}).speed),'idle');
 });
-function comboFight(){const states=new Map([['a',{hp:1000,alive:true}],['b',{hp:1000,alive:true}]]);const f=createFieldCombat({width:30,height:30,enemyStates:states,actionDuration:()=>.40});f.bind([enemy('a',1),enemy('b',5)]);f.tick(.1,0,0,0);return f;}
+function comboFight(){const states=new Map([['a',{hp:1000,alive:true}],['b',{hp:1000,alive:true}]]);const f=createFieldCombat({width:30,height:30,enemyStates:states,actionDuration:()=>.40});f.bind([enemy('a',1),enemy('b',5)]);f.tick(.1,0,0,0);for(let i=0;i<7;i++)f.tick(.1,0,0,0);return f;}
 test('all seven copied combos are recognized from weak/medium/strong with buffered inputs',()=>{
  for(const technique of COMBO_TECHNIQUES){
   const f=comboFight();assert.ok(f.attack({strength:technique.strengths[0]}));
