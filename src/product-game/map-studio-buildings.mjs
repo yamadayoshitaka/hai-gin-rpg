@@ -66,6 +66,20 @@ export function updateDoorGeometry(placement,closedLeaves,hinge,angle){
  const baked={placements:[placement],definitions:{[placement.objectId]:{leaves}}};
  return {angle,leaves,groups:prepareBuildingInstanceGroups(baked),collision:buildingCollision(baked)};
 }
+// Sample the swept closing arc against actor capsules before accepting a pose.
+export function advanceDoorGeometry(placement,closedLeaves,hinge,currentAngle,targetAngle,actors=[]){
+ if(![currentAngle,targetAngle].every(Number.isFinite)||Math.abs(currentAngle)>Math.PI||Math.abs(targetAngle)>Math.PI||!Array.isArray(actors)||actors.some(a=>![a.x,a.z,a.feet,a.radius,a.height].every(Number.isFinite)||a.radius<=0||a.height<=0))throw Error('Invalid door motion');
+ const reach=Math.max(.01,...closedLeaves.flatMap(l=>l.corners.map(v=>Math.hypot(v[0]-hinge[0],v[2]-hinge[2]))))*placement.scale;
+ const count=Math.max(1,Math.ceil(Math.abs(targetAngle-currentAngle)*reach/.025));
+ if(count>4096)throw Error('Door sweep exceeds safety budget');
+ let pose=updateDoorGeometry(placement,closedLeaves,hinge,currentAngle);
+ for(let i=1;i<=count;i++){
+  const next=updateDoorGeometry(placement,closedLeaves,hinge,currentAngle+(targetAngle-currentAngle)*i/count);
+  if(actors.some(a=>buildingBlocked(next.collision,a.x,a.z,a.feet,a.radius+.025,a.height)))return {...pose,blocked:true};
+  pose=next;
+ }
+ return {...pose,blocked:false};
+}
 // Actual compiled geometry envelope, including nested ASSY offsets and rotation.
 // Keep authored placement and nominal dimensions unchanged.
 export function buildingPlacementBounds(definition,placement){
