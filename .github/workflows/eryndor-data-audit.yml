@@ -5,6 +5,7 @@ on:
     branches: [dev]
     paths:
       - '.github/workflows/eryndor-data-audit.yml'
+      - 'scripts/integrate_product_recovery.py'
       - 'silver-reign-field.html'
       - 'src/world-seamless.mjs'
       - 'src/world-mapchips.mjs'
