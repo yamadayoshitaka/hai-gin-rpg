@@ -37,6 +37,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Pin environment heads
+        if: github.event.workflow_run.head_branch != 'dev2'
         id: refs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,6 +59,7 @@ jobs:
             echo "$branch=$sha" >> "$GITHUB_OUTPUT"
           done
       - name: Require successful DEV environment audit
+        if: github.event.workflow_run.head_branch != 'dev2'
         env:
           GH_TOKEN: ${{ github.token }}
           DEV_SHA: ${{ steps.refs.outputs.dev }}
@@ -73,6 +75,7 @@ jobs:
           done
           echo "DEV audit unavailable or timed out"; exit 1
       - uses: actions/checkout@v4
+        if: github.event.workflow_run.head_branch != 'dev2'
         with:
           ref: ${{ steps.refs.outputs.dev }}
           path: dev-src
@@ -91,6 +94,7 @@ jobs:
             capital-expansion-preview.html
             src/
       - uses: actions/checkout@v4
+        if: github.event.workflow_run.head_branch != 'dev2'
         with:
           ref: ${{ steps.refs.outputs.stage }}
           path: stage-src
@@ -138,6 +142,7 @@ jobs:
           sha256sum site/index.html site/silver-reign-field.html site/stage-output/object-master.json >/tmp/prod.sha
           echo "BASE_RUN=$id" >> "$GITHUB_ENV"
       - name: Build isolated dev and stage runtime
+        if: github.event.workflow_run.head_branch != 'dev2'
         env:
           DEV_SHA: ${{ steps.refs.outputs.dev }}
           STAGE_SHA: ${{ steps.refs.outputs.stage }}
@@ -252,6 +257,7 @@ jobs:
           PY
           if [ "$PROMOTE_MAIN" != true ]; then sha256sum -c /tmp/prod.sha; else grep -v 'site/silver-reign-field.html$' /tmp/prod.sha | sha256sum -c -; fi
       - name: Stage prepared DEV building regions
+        if: github.event.workflow_run.head_branch != 'dev2'
         env:
           GH_TOKEN: ${{ github.token }}
           DEV_SHA: ${{ steps.refs.outputs.dev }}
@@ -269,6 +275,7 @@ jobs:
             echo "No prepared building artifact for this checkpoint"
           fi
       - name: Stage verified DEV audio
+        if: github.event.workflow_run.head_branch != 'dev2'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -283,21 +290,23 @@ jobs:
       - name: Checkout isolated DEV2
         uses: actions/checkout@v4
         with:
-          ref: dev2
+          ref: ${{ github.event.workflow_run.head_branch == 'dev2' && github.event.workflow_run.head_sha || 'dev2' }}
           path: dev2-src
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             src/dev2/
             data/map-studio/objects.json
             qa/dev2-object-master.test.mjs
+            qa/dev2-menu.test.mjs
+            dev2/
       - name: Build DEV2 catalog preview
         run: |
           set -euo pipefail
-          node --test dev2-src/qa/dev2-object-master.test.mjs
+          node --test dev2-src/qa/dev2-*.test.mjs
           mkdir -p site/dev2/src/dev2 site/dev2/data/map-studio
           cp -a dev2-src/src/dev2/. site/dev2/src/dev2/
           cp dev2-src/data/map-studio/objects.json site/dev2/data/map-studio/
-          printf '%s\n' '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SILVER REIGN DEV2</title><h1>SILVER REIGN DEV2</h1><p id="status">Loading catalog...</p><script type="module">import {loadObjectMaster} from "./src/dev2/object-master.mjs";try{const m=await loadObjectMaster();document.getElementById("status").textContent="Objects: "+m.list().length+" / Assemblies: "+m.assemblies().length}catch(e){document.getElementById("status").textContent=e.message}</script></html>' > site/dev2/index.html
+          cp dev2-src/dev2/index.html dev2-src/dev2/manifest.json site/dev2/
           sha256sum -c /tmp/prod.sha || test "${{ inputs.publish_main }}" = true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -326,7 +335,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for attempt in $(seq 1 15); do
             ok=true
-            for p in map-studio-dev/building-studio.html map-studio-dev/src/building-compiler.mjs map-studio-dev/src/reference-wall-builder.mjs map-studio-dev/src/map-studio-object-models.mjs map-studio-dev/index.html map-studio-dev/eryndor-map.html map-studio-dev/src/map-studio-material-pixels.mjs map-studio-dev/src/map-studio-profiles.mjs map-studio-dev/src/map-studio-eryndor.mjs map-studio-dev/data/map-studio/chapter-01-eryndor-map2d.json map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
+            for p in dev2/index.html dev2/manifest.json map-studio-dev/building-studio.html map-studio-dev/src/building-compiler.mjs map-studio-dev/src/reference-wall-builder.mjs map-studio-dev/src/map-studio-object-models.mjs map-studio-dev/index.html map-studio-dev/eryndor-map.html map-studio-dev/src/map-studio-material-pixels.mjs map-studio-dev/src/map-studio-profiles.mjs map-studio-dev/src/map-studio-eryndor.mjs map-studio-dev/data/map-studio/chapter-01-eryndor-map2d.json map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
               if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file; then echo "HTTP failure: $p"; ok=false; elif ! cmp -s "/tmp/public-file" "site/$p"; then echo "Content mismatch: $p"; sha256sum /tmp/public-file "site/$p"; ok=false; fi
             done
             if $ok; then
