@@ -40,7 +40,16 @@ def bake(rig, config):
                     bone.rotation_mode = "QUATERNION"
                     bone.rotation_quaternion = Quaternion(axis.normalized(), math.radians(getattr(pose, semantic) * binding.get("sign", 1)))
                     bone.keyframe_insert(data_path="rotation_quaternion", frame=frame, group=bone.name)
+        # Keep each baked action associated with the selected rig for glTF export.
+        # Muted NLA tracks preserve the original active animation state.
+        slot = getattr(rig.animation_data, "action_slot", None)
         rig.animation_data.action = None
+        track = rig.animation_data.nla_tracks.new()
+        track.name = name
+        strip = track.strips.new(name, int(action.frame_range[0]), action)
+        if slot is not None and hasattr(strip, "action_slot"):
+            strip.action_slot = slot
+        track.mute = True
     return len(MOTIONS)
 
 if __name__ == "__main__":
