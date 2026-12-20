@@ -348,3 +348,24 @@ export function createDoorState(placement,closedLeaves,hinge,{openAngle=Math.PI/
   }
  };
 }
+
+
+// Select the closest interactive door on the actor's current floor.
+export function findInteractiveDoor(doors,actor,{range=1.8,verticalTolerance=.8}={}){
+ if(![actor?.x,actor?.z,actor?.feet,range,verticalTolerance].every(Number.isFinite)||range<=0||verticalTolerance<0)return null;
+ let best=null,distance=range;
+ for(const door of doors??[]){
+  if(!door.state||!Array.isArray(door.anchor)||door.anchor.length!==3||!door.anchor.every(Number.isFinite))continue;
+  const [x,y,z]=door.anchor;
+  if(Math.abs(y-actor.feet)>verticalTolerance)continue;
+  const d=Math.hypot(x-actor.x,z-actor.z);
+  if(d<=distance&&(!best||d<distance)){best=door;distance=d;}
+ }
+ return best;
+}
+export function interactWithDoor(doors,actor,options){
+ const door=findInteractiveDoor(doors,actor,options);
+ if(!door)return null;
+ door.state.toggle();
+ return door;
+}
