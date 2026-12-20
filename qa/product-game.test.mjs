@@ -201,7 +201,7 @@ test('generated residents avoid furniture and remain on actual rotated, scaled r
  const placement=stage.sections.flatMap(s=>s.buildings||[]).find(p=>p.objectId==='arch-assembly-royal-castle');
  assert.ok(placement);
  const rows=auditBuildingAccess(bakeBuildings({buildings:[placement]},master),{span:3});
- const gate=rows.find(r=>r.featureId==='gate'&&r.type==='entrance');
+ const gate=rows.find(r=>r.featureId==='arch-assembly-royal-castle/gate'&&r.type==='entrance');
  assert.ok(gate,'registered gate feature');
  assert.equal(gate.center.blocked,false,JSON.stringify(gate.center));
  assert.ok(gate.crossings.some(c=>c.axis===2&&c.clear),JSON.stringify(gate.crossings));
