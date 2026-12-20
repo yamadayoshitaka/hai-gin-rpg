@@ -399,3 +399,14 @@ export function createBuildingDoorRegistry(baked,bindings){
   return door;
  });
 }
+
+
+// Advance registered doors only when their live render slots and colliders
+// accept the same pose. Missing LOD slots leave the state unchanged.
+export function tickBuildingDoors(T,root,doors,collisionParts,dt,actors=[]){
+ let changed=0;
+ for(const door of doors){
+  if(door.state.tick(dt,actors,pose=>applyDoorGeometry(T,root,pose,collisionParts)))changed++;
+ }
+ return changed;
+}
