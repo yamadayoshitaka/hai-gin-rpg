@@ -22,6 +22,7 @@
     "mobileFast": "node --test qa/field-mobile-controls.test.mjs"
   },
   "next": [
+    "Royal interior and visible lift safety enclosure checkpoint: verify a600c26e7 and its CI before further data changes; see royalInteriorCheckpoint and daily handover. Do not regenerate successful data.",
     "Published code 2929e5f8 verified by run 50679834336; all 4 CI success. Do not rebuild/redeploy this runtime. Verify current HEAD, then remaining R/G/M acceptance, prioritize device and asset generation. Ledger-only commit intentionally does not create new runtime publication.",
     "Check current DEV CI and exact public revision; M01/M02/M03/M04 implemented partly and targeted local tests pass; inspect failed jobs only, then Pixel acceptance; no repeat of successful mutations.",
     "Check latest dev HEAD and latest Actions for the implementation commit; if CI fails inspect failing job only. Do not repeat source changes already present.",
@@ -366,5 +367,25 @@
         }
       }
     ]
+  },
+  "royalInteriorCheckpoint": {
+    "status": "local-pass",
+    "implementationCommit": "a600c26e7e6a73f51fe6a8ea6f06cb47871a43b7",
+    "scope": "royal castle all 24 rooms; 122 placed registered furniture items; 36 shaft panels, 8 interlocked landing gates, roof isolated; 26 new master definitions; existing structures and prior lighting retained",
+    "batch": "node scripts/dev-repair/royal-interior.mjs --apply",
+    "localChecks": "node --test qa/royal-lift-relocation.test.mjs: 1/1 (all 8 stops and inactive gate closure); actual compiled furniture support/obstruction checks; initial batch idempotence verified",
+    "runs": [
+      50682680527,
+      50682680483,
+      50682680480,
+      50682680516,
+      50682680511,
+      50682680565,
+      50682680497,
+      50682680526,
+      50682680574,
+      50682680500
+    ],
+    "next": "Check CI for implementationCommit; fix only failures. Verify guard visibility, closed/open alignment and all floors, all room furnishings, lighting/arch/column sizes in Pixel. Publish via existing verified DEV route after CI. No current DEV publication claim. Existing R/G/M items remain."
   }
 }
