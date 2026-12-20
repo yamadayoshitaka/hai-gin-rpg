@@ -164,7 +164,7 @@ const talkButton=document.createElement('button');talkButton.id='sr-talk';talkBu
 const npcDialog=document.createElement('dialog');npcDialog.id='npcDialogue';npcDialog.style.cssText='width:min(84vw,480px);border:1px solid #9ac5d2;background:#182333;color:white;border-radius:8px;padding:18px';
 const npcName=document.createElement('h3'),npcText=document.createElement('p'),npcNext=document.createElement('button');npcNext.textContent='次へ';npcDialog.append(npcName,npcText,npcNext);document.body.append(npcDialog);
 let talking=null,talkLine=0;function showNpcLine(){const line=talking.lines[talkLine];npcName.textContent=talking.name;npcText.textContent=line.text;npcNext.textContent=talkLine+1<talking.lines.length?'次へ':'閉じる';speakFieldNpc(line);}
-talkButton.onclick=()=>{if(!nearNpc||combat?.active||busy||weaponTransition(performance.now()))return;talking={...nearNpc,lines:[npcPersonalityLine(nearNpc,'greeting'),...(nearNpc.lines??[])]};talkLine=0;fieldDialogue?.stop();stopStick();npcDialog.showModal();showNpcLine();};
+talkButton.onclick=()=>{if(!nearNpc||combat?.active||busy||weaponTransition(performance.now()))return;talking={...nearNpc,lines:[...(nearNpc.lines??[]),npcPersonalityLine(nearNpc,'greeting')]};talkLine=0;fieldDialogue?.stop();if(npcBubble)npcBubble.hidden=true;npcBubbleActor=null;npcBubbleReply=null;stopStick();npcDialog.showModal();showNpcLine();};
 npcNext.onclick=()=>{if(!talking)return;if(++talkLine>=talking.lines.length)npcDialog.close();else showNpcLine()};
 npcDialog.onclose=()=>{window.speechSynthesis?.cancel();talking=null;};
 let fieldDialogue=null;const fieldSubtitle=document.querySelector('#fieldSubtitle');
