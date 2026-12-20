@@ -3,11 +3,12 @@ import {createOptimizationChunkIndex} from './optimization-chunk-index.mjs';
 
 // Authored object placements only; no procedural grid.
 export const ENEMY_PREVIEW=Object.freeze({modelRef:'commander-female',visibleRadiusM:65,maxVisible:12,detailEnterM:6.5,detailRetainM:8,updateMs:100});
-export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true}={}){
+export function planPreviewEnemies(map,p,{heightAt,canPlace=()=>true,density=1}={}){
  if(!p||typeof heightAt!=='function')return [];
  const t=p.tileSize,origin=map.continentOrigin||[0,0],result=[];
  for(const e of p.enemies||map.enemies||[]){const [x,,z]=e.position||[],y=heightAt(p,x/t,z/t);if(!Number.isFinite(y)||!enemyWalkable(p,x,z,y,canPlace))continue;
  result.push({...e,modelRef:e.modelRef||ENEMY_PREVIEW.modelRef,position:[x,y,z],home:[x,y,z],worldPosition:[x+origin[0],z+origin[1]],yaw:e.yaw||0,speed:0,phase:0,alertness:0,alertState:'unaware',lastKnownPlayerPosition:null,alertLostSeconds:0});}
+ const originals=result.slice();const used=new Set(result.map(e=>e.id));for(const e of originals){for(let n=1;n<Math.min(3,density);n++){for(let k=0;k<8;k++){const angle=(k+n*2)*Math.PI/4,dist=4+n*2,x=e.home[0]+Math.cos(angle)*dist,z=e.home[2]+Math.sin(angle)*dist,y=heightAt(p,x/t,z/t);if(!Number.isFinite(y)||Math.abs(y-e.home[1])>1.2||!enemyWalkable(p,x,z,y,canPlace)||result.some(o=>Math.hypot(o.position[0]-x,o.position[2]-z)<3))continue;const id=e.id+'-reinforcement-'+n;if(used.has(id))break;used.add(id);result.push({...e,id,position:[x,y,z],home:[x,y,z],worldPosition:[x+origin[0],z+origin[1]],phase:n*2});break;}}}
  return result;
 }
 function enemyWalkable(p,x,z,y,canPlace){const t=p.tileSize,r=.35;return [[0,0],[-r,-r],[r,r],[-r,r],[r,-r]].every(([a,b])=>{const i=Math.floor((x+a)/t),j=Math.floor((z+b)/t);return i>=0&&j>=0&&i<p.width&&j<p.height&&!!p.collision[j*p.width+i]})&&canPlace(x,y,z,r);}
