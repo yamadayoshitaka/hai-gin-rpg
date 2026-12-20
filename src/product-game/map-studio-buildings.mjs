@@ -406,11 +406,11 @@ export function createBuildingDoorRegistry(baked,bindings=baked.placements.flatM
 // accept the same pose. Missing LOD slots leave the state unchanged.
 export function tickBuildingDoors(T,root,doors,collisionParts,dt,actors=[]){
  let changed=0;
+ const intact=new Set(collisionParts.map(p=>p.path));
  for(const door of doors){
-  const pose=door.state.pose();
-  const intact=new Set(collisionParts.map(p=>p.path));
-  if(pose.collision.some(p=>!intact.has(p.path))){door.disabled=true;continue;}
   if(door.disabled)continue;
+  const pose=door.state.pose();
+  if(pose.collision.some(p=>!intact.has(p.path))){door.disabled=true;continue;}
   if(pose.angle!==0&&!applyDoorGeometry(T,root,pose,collisionParts))continue;
   if(door.state.tick(dt,actors,next=>applyDoorGeometry(T,root,next,collisionParts)))changed++;
  }
