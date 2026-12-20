@@ -22,7 +22,7 @@
     "mobileFast": "node --test qa/field-mobile-controls.test.mjs"
   },
   "next": [
-    "Check new mobile runtime commit CI and publish SHA before edits; M01/M02/M04 partial, M03 needs actual all-floor data repair. Preserve verified work; retry only failed jobs.",
+    "Check current DEV CI and exact public revision; M01/M02/M03/M04 implemented partly and targeted local tests pass; inspect failed jobs only, then Pixel acceptance; no repeat of successful mutations.",
     "Check latest dev HEAD and latest Actions for the implementation commit; if CI fails inspect failing job only. Do not repeat source changes already present.",
     "R12: legacy DEV repair batches B/C/D (run 50671813164) failed fixed-source matching after five retries. Compare each original intent with current code and test actual behavior; change stale matchers only if already implemented, otherwise fix missing behavior. Never apply stale substitutions blindly. Retry only failed/new relevant checks.",
     "R02/R05/R06: use qa/assembly-entry-audit.mjs and verify actual opening, room/stair supports on existing master; prioritize real blocked routes. Add a door only where measured opening exists. The generic solid tower lacks a traversable opening; do not overlay a fake door. Shop/smithy and outer royal gate require open/closed-specific audit and passage preservation.",
@@ -281,8 +281,8 @@
       {
         "id": "M03",
         "task": "Castle lift ASSY: relocate shaft away from stair exit, continuous landing and safe boarding path; guards and doors; all floors.",
-        "status": "pending",
-        "evidence": "ASSY verified lift-cabin and landing feature at (6,5); relocate all floors and audit connections, candidate (6,-25) not approved or applied"
+        "status": "partial",
+        "evidence": "Royal castle authoritative ASSY cabin and 8 stops moved from (6,5) to (6,-25); original floor holes filled and new shaft carved; real compiled collision and 0.1m sampling boarding path local 1/1; device and guard visual acceptance remains"
       },
       {
         "id": "M04",
@@ -306,7 +306,13 @@
       "command": "node --test qa/field-mobile-controls.test.mjs",
       "passed": 6,
       "failed": 0,
-      "scope": "isolated movement/fall/jump/sweep; not browser or full runtime"
+      "scope": "isolated movement/fall/jump/sweep; not browser or full runtime",
+      "lift": {
+        "command": "node --test qa/royal-lift-relocation.test.mjs",
+        "passed": 1,
+        "failed": 0,
+        "stops": 8
+      }
     }
   }
 }

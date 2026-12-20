@@ -11,8 +11,8 @@ test('compiled royal lift, not a synthetic fixture: floor and sliding door move 
  assert.equal(start.max[1],.5);assert.equal(createBuildingDoorRegistry(b).filter(d=>d.id.includes('lift-cabin')).length,0);
  const closed=liftCabinPose(b,'castle',5,false),open=liftCabinPose(b,'castle',5,true);
  assert.ok(closed&&open);assert.equal(liftCabinFloor(open.collision,'castle').max[1],5.5);
- assert.equal(liftShaftEntryBlocked(base,open.collision,'castle',6,5,.5,.5),true);
- assert.equal(liftShaftEntryBlocked(base,open.collision,'castle',6,5,5.5,5.5),false);
+ assert.equal(liftShaftEntryBlocked(base,open.collision,'castle',6,-25,.5,.5),true);
+ assert.equal(liftShaftEntryBlocked(base,open.collision,'castle',6,-25,5.5,5.5),false);
  const path='castle/arch-assembly-royal-castle/lift-cabin/cabin-door/part-0';
  assert.ok(closed.collision.some(p=>p.path===path)&&open.collision.some(p=>p.path===path));
  assert.ok(open.collision.find(p=>p.path===path).min[0]>closed.collision.find(p=>p.path===path).min[0]);
@@ -65,3 +65,5 @@ test('walking and traversal share the absent lift entry guard; floor selection u
 
 
 import './field-mobile-controls.test.mjs';
+
+import './royal-lift-relocation.test.mjs';

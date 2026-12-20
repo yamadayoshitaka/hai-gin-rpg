@@ -53433,7 +53433,7 @@
             "position": [
               6,
               0.2,
-              5
+              -25
             ],
             "scale": [
               1,
@@ -71592,17 +71592,55 @@
             ]
           },
           {
-            "id": "ref-stair-deck-0-1-lift-side-1",
+            "id": "ref-stair-deck-0-1-lift-side-1-shaft-1",
             "objectId": "arch-part-stone-deck",
             "position": [
-              7.7,
+              7.825,
               5,
               -18.45
             ],
             "scale": [
-              0.40000000000000036,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-1-lift-side-1-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.625,
+              5,
+              -33.375
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-1-lift-side-1-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.625,
+              5,
+              -10.075
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -71630,17 +71668,36 @@
             ]
           },
           {
-            "id": "ref-stair-deck-0-2",
+            "id": "ref-stair-deck-0-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              6.0,
               5,
-              -24.225
+              -33.375
             ],
             "scale": [
-              3,
+              3.0,
               0.5,
-              31.55
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              5,
+              -15.850000000000001
+            ],
+            "scale": [
+              3.0,
+              0.5,
+              14.799999999999999
             ],
             "rotation": [
               0,
@@ -71801,17 +71858,55 @@
             ]
           },
           {
-            "id": "ref-stair-deck-2-1-lift-side-1",
+            "id": "ref-stair-deck-2-1-lift-side-1-shaft-1",
             "objectId": "arch-part-stone-deck",
             "position": [
-              7.7,
+              7.825,
               15,
               -18.45
             ],
             "scale": [
-              0.40000000000000036,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-1-lift-side-1-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.625,
+              15,
+              -33.375
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-1-lift-side-1-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.625,
+              15,
+              -10.075
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -71839,17 +71934,36 @@
             ]
           },
           {
-            "id": "ref-stair-deck-2-2",
+            "id": "ref-stair-deck-2-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              6.0,
               15,
-              -24.225
+              -33.375
             ],
             "scale": [
-              3,
+              3.0,
               0.5,
-              31.55
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              15,
+              -15.850000000000001
+            ],
+            "scale": [
+              3.0,
+              0.5,
+              14.799999999999999
             ],
             "rotation": [
               0,
@@ -72010,17 +72124,55 @@
             ]
           },
           {
-            "id": "ref-stair-deck-4-1-lift-side-1",
+            "id": "ref-stair-deck-4-1-lift-side-1-shaft-1",
             "objectId": "arch-part-stone-deck",
             "position": [
-              7.7,
+              7.825,
               25,
               -18.45
             ],
             "scale": [
-              0.40000000000000036,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-1-lift-side-1-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.625,
+              25,
+              -33.375
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-1-lift-side-1-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.625,
+              25,
+              -10.075
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -72048,17 +72200,36 @@
             ]
           },
           {
-            "id": "ref-stair-deck-4-2",
+            "id": "ref-stair-deck-4-2-shaft-2",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              6.0,
               25,
-              -24.225
+              -33.375
             ],
             "scale": [
-              3,
+              3.0,
               0.5,
-              31.55
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              25,
+              -15.850000000000001
+            ],
+            "scale": [
+              3.0,
+              0.5,
+              14.799999999999999
             ],
             "rotation": [
               0,
@@ -73701,17 +73872,74 @@
             ]
           },
           {
-            "id": "castle-43-lift-side-2",
+            "id": "castle-43-lift-side-2-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              4.175,
               -5,
               -18.45
             ],
             "scale": [
-              3.8000000000000007,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "castle-43-lift-side-2-shaft-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.825,
+              -5,
+              -18.45
+            ],
+            "scale": [
+              0.15000000000000036,
+              0.5,
+              43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "castle-43-lift-side-2-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              -5,
+              -33.375
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "castle-43-lift-side-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              -5,
+              -10.075
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -73777,17 +74005,74 @@
             ]
           },
           {
-            "id": "castle-53-lift-side-2",
+            "id": "castle-53-lift-side-2-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              4.175,
               0,
               -18.45
             ],
             "scale": [
-              3.8000000000000007,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "castle-53-lift-side-2-shaft-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.825,
+              0,
+              -18.45
+            ],
+            "scale": [
+              0.15000000000000036,
+              0.5,
+              43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "castle-53-lift-side-2-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              0,
+              -33.375
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "castle-53-lift-side-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              0,
+              -10.075
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -73834,17 +74119,55 @@
             ]
           },
           {
-            "id": "ref-stair-deck-0-0-lift-side-1",
+            "id": "ref-stair-deck-0-0-lift-side-1-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              4.3,
+              4.175,
               5,
               -18.45
             ],
             "scale": [
-              0.40000000000000036,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-0-lift-side-1-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4.375,
+              5,
+              -33.375
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-0-0-lift-side-1-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4.375,
+              5,
+              -10.075
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -73910,17 +74233,74 @@
             ]
           },
           {
-            "id": "ref-stair-deck-1-1-lift-side-2",
+            "id": "ref-stair-deck-1-1-lift-side-2-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              4.175,
               10,
               -18.45
             ],
             "scale": [
-              3.8000000000000007,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-1-lift-side-2-shaft-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.825,
+              10,
+              -18.45
+            ],
+            "scale": [
+              0.15000000000000036,
+              0.5,
+              43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-1-lift-side-2-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              10,
+              -33.375
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-1-1-lift-side-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              10,
+              -10.075
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -73967,17 +74347,55 @@
             ]
           },
           {
-            "id": "ref-stair-deck-2-0-lift-side-1",
+            "id": "ref-stair-deck-2-0-lift-side-1-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              4.3,
+              4.175,
               15,
               -18.45
             ],
             "scale": [
-              0.40000000000000036,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-0-lift-side-1-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4.375,
+              15,
+              -33.375
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-2-0-lift-side-1-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4.375,
+              15,
+              -10.075
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -74043,17 +74461,74 @@
             ]
           },
           {
-            "id": "ref-stair-deck-3-1-lift-side-2",
+            "id": "ref-stair-deck-3-1-lift-side-2-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              4.175,
               20,
               -18.45
             ],
             "scale": [
-              3.8000000000000007,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-1-lift-side-2-shaft-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.825,
+              20,
+              -18.45
+            ],
+            "scale": [
+              0.15000000000000036,
+              0.5,
+              43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-1-lift-side-2-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              20,
+              -33.375
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-3-1-lift-side-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              20,
+              -10.075
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -74100,17 +74575,55 @@
             ]
           },
           {
-            "id": "ref-stair-deck-4-0-lift-side-1",
+            "id": "ref-stair-deck-4-0-lift-side-1-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              4.3,
+              4.175,
               25,
               -18.45
             ],
             "scale": [
-              0.40000000000000036,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-0-lift-side-1-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4.375,
+              25,
+              -33.375
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-4-0-lift-side-1-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              4.375,
+              25,
+              -10.075
+            ],
+            "scale": [
+              0.25,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -74176,17 +74689,74 @@
             ]
           },
           {
-            "id": "ref-stair-deck-5-1-lift-side-2",
+            "id": "ref-stair-deck-5-1-lift-side-2-shaft-0",
             "objectId": "arch-part-stone-deck",
             "position": [
-              6,
+              4.175,
               30,
               -18.45
             ],
             "scale": [
-              3.8000000000000007,
+              0.15000000000000036,
               0.5,
               43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-1-lift-side-2-shaft-1",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              7.825,
+              30,
+              -18.45
+            ],
+            "scale": [
+              0.15000000000000036,
+              0.5,
+              43.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-1-lift-side-2-shaft-2",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              30,
+              -33.375
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ref-stair-deck-5-1-lift-side-2-shaft-3",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6.0,
+              30,
+              -10.075
+            ],
+            "scale": [
+              3.5,
+              0.5,
+              26.35
             ],
             "rotation": [
               0,
@@ -74206,6 +74776,158 @@
               3.8000000000000007,
               0.5,
               3.0999999999999996
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing--5",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              -5,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-0",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              0,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-5",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              5,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-10",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              10,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-15",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              15,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-20",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              20,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-25",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              25,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "old-shaft-landing-30",
+            "objectId": "arch-part-stone-deck",
+            "position": [
+              6,
+              30,
+              5
+            ],
+            "scale": [
+              3.8,
+              0.5,
+              3.8
             ],
             "rotation": [
               0,
@@ -74281,7 +75003,7 @@
             "position": [
               6,
               -9.5,
-              5
+              -25
             ],
             "floor": -2
           },
@@ -74340,7 +75062,7 @@
             "position": [
               6,
               -4.5,
-              5
+              -25
             ],
             "floor": -1
           },
@@ -74399,7 +75121,7 @@
             "position": [
               6,
               0.5,
-              5
+              -25
             ],
             "floor": 1
           },
@@ -74458,7 +75180,7 @@
             "position": [
               6,
               5.5,
-              5
+              -25
             ],
             "floor": 2
           },
@@ -74517,7 +75239,7 @@
             "position": [
               6,
               10.5,
-              5
+              -25
             ],
             "floor": 3
           },
@@ -74576,7 +75298,7 @@
             "position": [
               6,
               15.5,
-              5
+              -25
             ],
             "floor": 4
           },
@@ -74635,7 +75357,7 @@
             "position": [
               6,
               20.5,
-              5
+              -25
             ],
             "floor": 5
           },
@@ -74694,7 +75416,7 @@
             "position": [
               6,
               25.5,
-              5
+              -25
             ],
             "floor": 6
           },
@@ -74802,9 +75524,9 @@
             "guideId": "arch-assembly-lift-rail",
             "landingId": "arch-assembly-lift-landing",
             "position": [
+              6,
               0,
-              0,
-              6
+              -25
             ],
             "stops": [
               {
