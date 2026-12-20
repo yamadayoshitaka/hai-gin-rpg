@@ -384,7 +384,7 @@ export function bindBuildingDoor(baked,placementId,{id,leafPaths,hinge,anchor=hi
 
 
 // Construct the live registry from explicit compiled ASSY bindings.
-export function createBuildingDoorRegistry(baked,bindings){
+export function createBuildingDoorRegistry(baked,bindings=baked.placements.flatMap(p=>(baked.definitions[p.objectId].doorBindings??[]).map(d=>({...d,placementId:p.id})))){
  if(!Array.isArray(bindings))throw Error('Invalid ASSY door registry');
  const ids=new Set(),paths=new Set();
  return bindings.map(binding=>{
