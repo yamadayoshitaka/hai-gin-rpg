@@ -33,6 +33,8 @@ def bake(rig, config):
                     bone = rig.pose.bones[binding["bone"]]
                     axis = binding.get("direction_axes", {}).get(motion["direction"], binding["axis"])
                     axis = Vector(axis)
+                    if binding.get("axis_space") == "armature":
+                        axis = bone.bone.matrix_local.to_3x3().inverted() @ axis
                     if axis.length < 1e-6:
                         raise ValueError("Invalid rotation axis")
                     bone.rotation_mode = "QUATERNION"
