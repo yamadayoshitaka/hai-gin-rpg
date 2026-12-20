@@ -162,3 +162,10 @@ test('weapon contact uses world-space blade and body height',()=>{const victim={
  test('sword attack publishes bounded animation duration for renderer synchronization',()=>{const f=comboFight();assert.ok(f.attack({strength:'weak'}));assert.ok(f.actionSpec.duration>0&&f.actionSpec.duration<=.36);});
 
 test('instant kill works from front before stance and is blocked after stance',()=>{const f=createFieldCombat({width:30,height:30});f.bind([{...enemy('a',0,-1),alertState:'detected',yaw:0}]);f.tick(.1,0,0,0);assert.equal(f.stealthTarget()?.key,'a');f.units[1].stanceReady=true;assert.equal(f.stealthTarget(),null);});
+
+import {combatStepVector,sweepCombatStep} from '../src/product-game/field-movement.mjs';
+test('combat steps preserve target separation and stop before obstacles',()=>{
+ const p={x:0,z:0},t={x:3,z:0};const dash=combatStepVector('dash',p,t);assert.ok(Math.abs(dash.distance-1.55)<1e-9);
+ const end=sweepCombatStep(p,dash,(x,z)=>x<.8);assert.ok(end.x>0&&end.x<.8);assert.equal(end.z,0);
+ assert.equal(combatStepVector('backstep',p,t).x,-1);assert.equal(combatStepVector('sidestep-left',p,t).z,1);assert.equal(combatStepVector('sidestep-right',p,t).z,-1);assert.equal(combatStepVector('dash',p,p),null);
+});
