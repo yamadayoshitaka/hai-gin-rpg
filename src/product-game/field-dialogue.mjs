@@ -5,11 +5,11 @@ export function createFieldDialogue({bank,show=()=>{},hide=()=>{},audioFactory=u
  function stop(){if(active){active.audio?.pause();active=null;}hide();expires=0;}
  function emit(event){
   if(paused)return false;const time=now(),lines=bank.lines.filter(x=>x.event===event);
-  if(!lines.length||time-(last.get(event)??-Infinity)<(event==='attack'?1800:1100))return false;
+  if(!lines.length||time-(last.get(event)??-Infinity)<(event==='attack'?1300:900))return false;
   if(active&&time<expires&&(priorities[event]??0)<(priorities[active.event]??0))return false;
   stop();const index=counters.get(event)??0,line=lines[index%lines.length];counters.set(event,index+1);last.set(event,time);
   expires=time+Math.max(1800,Math.min(4000,line.text.length*130));show(line.text,line.reading);
-  const entry={event,audio:null};active=entry;
+  const entry={event,audio:null};active=entry;if(line.subtitleOnly===true)return true;
   try{if(!/^product-voices\/[a-f0-9]{16}\.wav$/.test(line.file))throw Error('Unregistered voice path');entry.audio=audioFactory(new URL(line.file,baseUrl).href);entry.audio.volume=.74;
     entry.audio.addEventListener?.('loadedmetadata',()=>{if(active===entry&&Number.isFinite(entry.audio.duration))expires=Math.max(expires,time+entry.audio.duration*1000+300);},{once:true});
     Promise.resolve(entry.audio.play()).catch(onError);
