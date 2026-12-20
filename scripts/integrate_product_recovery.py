@@ -46,7 +46,14 @@ def main(src,dst):
     for a in s['animations']:
         if a['name'] not in MOTIONS: continue
         a=copy.deepcopy(a)
+        # Blender exports additional TRS channels; recovery bake authors rotations only.
+        a['channels']=[ch for ch in a['channels'] if ch['target']['path']=='rotation']
+        assert a['channels'], a['name']
+        used=sorted({ch['sampler'] for ch in a['channels']})
+        remap={old:new for new,old in enumerate(used)}
+        a['samplers']=[a['samplers'][i] for i in used]
         for ch in a['channels']:
+            ch['sampler']=remap[ch['sampler']]
             t=ch['target']; n=s['nodes'][t['node']]
             matches=[i for i in nodes.get(n.get('name'),[]) if i in joints]
             assert len(matches)==1, (n.get('name'),matches)
