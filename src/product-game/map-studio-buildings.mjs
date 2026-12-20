@@ -324,3 +324,27 @@ export async function restoreBuildingChunks(T,baked,chunkSize=80,renderer=null,o
 }
 
 function impostorHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16)}
+
+// Per-placement door state. Geometry remains immutable until a pose is accepted
+// by both the renderer and the live collision array.
+export function createDoorState(placement,closedLeaves,hinge,{openAngle=Math.PI/2,speed=Math.PI}={}){
+ if(!Number.isFinite(openAngle)||Math.abs(openAngle)>Math.PI||openAngle===0||!Number.isFinite(speed)||speed<=0)throw Error('Invalid door state settings');
+ const p=structuredClone(placement),leaves=structuredClone(closedLeaves),pivot=structuredClone(hinge);
+ updateDoorGeometry(p,leaves,pivot,0);
+ let angle=0,target=0,blocked=false;
+ return {
+  get angle(){return angle;},get target(){return target;},get blocked(){return blocked;},
+  toggle(){target=target===0?openAngle:0;blocked=false;},
+  pose(){return updateDoorGeometry(p,leaves,pivot,angle);},
+  tick(dt,actors,apply){
+   if(!Number.isFinite(dt)||dt<0||typeof apply!=='function')throw Error('Invalid door state tick');
+   if(dt===0||angle===target)return false;
+   const next=angle+Math.sign(target-angle)*Math.min(Math.abs(target-angle),speed*Math.min(dt,.1));
+   const pose=advanceDoorGeometry(p,leaves,pivot,angle,next,actors);
+   blocked=pose.blocked;
+   if(pose.angle===angle)return false;
+   if(apply(pose)!==true)return false;
+   angle=pose.angle;return true;
+  }
+ };
+}
