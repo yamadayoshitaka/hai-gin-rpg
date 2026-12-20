@@ -1,0 +1,58 @@
+name: DEV room rug repair batch
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-room-rug-batch.yml']
+permissions:
+  contents: write
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Diagnose missing room rugs and repair
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/map-studio/objects.json')
+          raw=p.read_text()
+          d=json.loads(raw)
+          objects={o['id']:o for o in d['objects']}
+          design=objects['arch-assembly-large-house']['design']
+          parts=design['parts']
+          asset=objects['arch-assembly-carpet']
+          assert asset['dimensions']['height'] <= .05
+          for room in design['mapFeatures']:
+              if room['id'] not in ('bedroom1','bedroom2','bedroom3','dining') or room['type']!='room': continue
+              x,y,z=room['position']
+              w,_,depth=room['size']
+              existing=[q for q in parts if q['objectId']==asset['id'] and abs(q['position'][1]-y)<.1 and abs(q['position'][0]-x)<w/2 and abs(q['position'][2]-z)<depth/2]
+              if existing: continue
+              print('Root cause: missing carpet placement in',room['id'])
+              dz=0 if room['id']=='dining' else (-1 if room['id']=='bedroom3' else 1)
+              parts.append(dict(id='room-rug-'+room['id'],objectId=asset['id'],position=[x,y+.01,z+dz],scale=[1,1,1],rotation=[0,0,0]))
+          assert len({q['id'] for q in parts})==len(parts)
+          assert all(q['objectId'] in objects for q in parts)
+          # Preserve the existing indentation convention.
+          indent=next((len(l)-len(l.lstrip()) for l in raw.splitlines()[1:] if l.startswith(' ')),2)
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=indent)+'\n')
+          PY
+          node scripts/audit-royal-interior-placements.mjs
+          node --test qa/product-game.test.mjs
+          node qa/building-compiler-audit.mjs
+          git diff --check
+      - name: Commit tested changes
+        run: |
+          git add -- data/map-studio/objects.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Repair missing large-house room rugs after tests'
+          git push origin HEAD:dev
