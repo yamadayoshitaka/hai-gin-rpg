@@ -24,3 +24,5 @@ jobs:
       - run: node --test qa/dev2-*.test.mjs
 
 # Trigger initial DEV2 publication verification after Pages integration.
+
+# Request verified DEV2 menu publication after MAIN publisher update
