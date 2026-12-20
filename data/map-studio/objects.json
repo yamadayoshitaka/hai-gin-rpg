@@ -13359,7 +13359,8 @@
         ],
         "connections": [],
         "anchors": [],
-        "mapFeatures": []
+        "mapFeatures": [],
+        "doorBindings": [{"id":"swing","leafPaths":["part-0","part-1","part-2","part-3"],"hinge":[-0.45,0,0.08],"anchor":[0,1,0],"openAngle":90}]
       },
       "objectLayer": "small-prop",
       "physics": {
