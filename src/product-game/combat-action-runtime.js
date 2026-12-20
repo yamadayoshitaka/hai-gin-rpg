@@ -194,7 +194,7 @@ export class CombatActionRuntime {
     // One defensive multiplier applies to physical strikes, spells and fire
     // across both the main thread and the AI Worker.
     damage *= defensiveDamageMultiplier(target,element);
-    if ((target.guardUntil || 0) > this.time && !execution) {const matched=!attackLevel||!target.guardLevel||target.guardLevel===attackLevel;if(matched){damage*=.45;this.event('guardHit',{targetId:target.id,sourceId:attacker?.id,level:target.guardLevel??'mid'});}}
+    if ((target.guardUntil || 0) > this.time && !execution) {target.guardLevel=attackLevel??target.guardLevel??'mid';damage*=.1;this.event('guardHit',{targetId:target.id,sourceId:attacker?.id,level:target.guardLevel});}
     if (!execution && (target.absorbUntil || 0) > this.time) { target.hp = Math.min(target.maxHp, target.hp + damage * .25); damage *= .5; }
     damage = execution ? target.hp : Math.max(0, Math.round(damage));
     // Shield knights protect one nominated allied squad by physically absorbing
