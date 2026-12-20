@@ -1,0 +1,62 @@
+name: DEV royal room lighting repair
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-royal-light-coverage.yml']
+permissions:
+  contents: write
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Diagnose and repair uncovered room lighting
+        run: |
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+          p=Path('data/map-studio/objects.json')
+          raw=p.read_text()
+          d=json.loads(raw)
+          castle=next(o for o in d['objects'] if o['id']=='arch-assembly-royal-castle')['design']
+          lights=castle['lights']
+          template=next(l for l in lights if l['id']=='light-royal-interior-21')
+          added=[]
+          for r in castle['mapFeatures']:
+              if r['type']!='room' or r['floor']<1: continue
+              x,y,z=r['position']
+              for suffix,dz in [('rear',-15),('front',15)]:
+                  pos=[x,y+2.55,z+dz]
+                  # Require coverage on the same floor, not through ceilings.
+                  if any(abs(l['position'][1]-pos[1])<1.5 and math.dist(l['position'],pos)<l['range']*.65 for l in lights): continue
+                  key='coverage-'+r['id']+'-'+suffix
+                  assert not any(l['id']==key for l in lights)
+                  lights.append(dict(template,id=key,position=pos))
+                  added.append(key)
+                  print('Uncovered same-floor lighting sample:',key,pos)
+          assert len({l['id'] for l in lights})==len(lights)
+          if added:
+              indent=next((len(l)-len(l.lstrip()) for l in raw.splitlines()[1:] if l.startswith(' ')),2)
+              p.write_text(json.dumps(d,ensure_ascii=False,indent=indent)+'\n')
+              doc=Path('docs/design/DETAIL-DESIGN.md')
+              with doc.open('a') as f:
+                  f.write('\n### DEV 王城照明範囲補完（実機承認待ち）\n- 同階層の部屋前後の照明範囲不足候補を既存光源設定で補完。追加ID: '+', '.join(added)+'。同時有効光源上限は維持。実機の暗さの根本原因と描画選択は未確定。再実行時は既存範囲を照合する。\n')
+          PY
+          node scripts/audit-royal-interior-placements.mjs
+          node --test qa/product-game.test.mjs
+          node qa/building-compiler-audit.mjs
+          git diff --check
+      - name: Commit tested changes
+        run: |
+          git add -- data/map-studio/objects.json docs/design/DETAIL-DESIGN.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Repair royal room lighting coverage after tests'
+          git push origin HEAD:dev
