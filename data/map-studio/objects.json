@@ -73710,9 +73710,9 @@
               -20
             ],
             "scale": [
-              2,
+              3,
               1,
-              2
+              4
             ],
             "rotation": [
               0,
@@ -73740,67 +73740,10 @@
             ]
           },
           {
-            "id": "interior-rug-20-0.51",
-            "objectId": "arch-assembly-carpet",
-            "position": [
-              20,
-              0.51,
-              -20
-            ],
-            "scale": [
-              2,
-              1,
-              2
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "interior-rug--20-5.51",
-            "objectId": "arch-assembly-carpet",
-            "position": [
-              -20,
-              5.51,
-              -20
-            ],
-            "scale": [
-              2,
-              1,
-              2
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
             "id": "interior-rug-0-5.51",
             "objectId": "arch-assembly-carpet",
             "position": [
               0,
-              5.51,
-              -20
-            ],
-            "scale": [
-              2,
-              1,
-              2
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "interior-rug-20-5.51",
-            "objectId": "arch-assembly-carpet",
-            "position": [
-              20,
               5.51,
               -20
             ],
@@ -73938,28 +73881,9 @@
               -20
             ],
             "scale": [
-              2,
+              3,
               1,
-              2
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "interior-rug-0-20.51",
-            "objectId": "arch-assembly-carpet",
-            "position": [
-              0,
-              20.51,
-              -20
-            ],
-            "scale": [
-              2,
-              1,
-              2
+              3
             ],
             "rotation": [
               0,
@@ -74325,6 +74249,44 @@
             "rotation": [
               0,
               1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "id": "royal-room-rug-0",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              25.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              3
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "royal-room-rug-20",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              20,
+              25.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              3
+            ],
+            "rotation": [
+              0,
+              0,
               0
             ]
           }
