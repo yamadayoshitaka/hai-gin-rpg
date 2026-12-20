@@ -50,6 +50,22 @@ export function buildingPlacementTransform(p){
  const k=p.scale,c=Math.cos(p.yaw)*k,s=Math.sin(p.yaw)*k,[px,py,pz]=p.position;
  return (x,y,z,w=1)=>[c*x+s*z+px*w,k*y+py*w,-s*x+c*z+pz*w];
 }
+// Absolute hinge angle (radians), always evaluated from immutable closed leaves.
+// Hinge coordinates are in compiled ASSY space; placement yaw/scale is applied once.
+export function updateDoorGeometry(placement,closedLeaves,hinge,angle){
+ if(!Array.isArray(hinge)||hinge.length!==3||!hinge.every(Number.isFinite)||!Number.isFinite(angle)||!Array.isArray(closedLeaves)||!closedLeaves.length)throw Error('Invalid door geometry');
+ const c=Math.cos(angle),s=Math.sin(angle),[hx,,hz]=hinge;
+ const rotate=(x,y,z,w=1)=>[c*(x-hx*w)+s*(z-hz*w)+hx*w,y,-s*(x-hx*w)+c*(z-hz*w)+hz*w];
+ const leaves=closedLeaves.map(leaf=>{
+  const matrix=leaf.matrix.slice();
+  for(let j=0;j<16;j+=4){const [x,y,z]=rotate(matrix[j],matrix[j+1],matrix[j+2],matrix[j+3]);matrix[j]=x;matrix[j+1]=y;matrix[j+2]=z;}
+  const corners=leaf.corners.map(v=>rotate(...v));
+  const bounds={min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))};
+  return {...leaf,matrix,corners,...(leaf.collider?{collider:{...leaf.collider,matrix:matrix.slice(),bounds}}:{})};
+ });
+ const baked={placements:[placement],definitions:{[placement.objectId]:{leaves}}};
+ return {angle,leaves,groups:prepareBuildingInstanceGroups(baked),collision:buildingCollision(baked)};
+}
 // Actual compiled geometry envelope, including nested ASSY offsets and rotation.
 // Keep authored placement and nominal dimensions unchanged.
 export function buildingPlacementBounds(definition,placement){
