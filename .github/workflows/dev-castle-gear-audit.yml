@@ -1,0 +1,52 @@
+name: DEV castle gear origin audit
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-castle-gear-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Trace nested assemblies and runtime generation
+        run: |
+          mkdir -p audit-output
+          python3 - <<'PY' | tee audit-output/assembly-trace.txt
+          import json,re
+          from pathlib import Path
+          objects=json.loads(Path('data/map-studio/objects.json').read_text())['objects']
+          index={o['id']:o for o in objects}
+          pattern=re.compile('gear|clock|hoist|winch|lift|wheel',re.I)
+          def walk(key,chain,edges):
+              if key in chain:
+                  print('CYCLE',chain+[key]);return
+              if key not in index:
+                  print('MISSING',chain+[key]);return
+              chain=chain+[key]
+              if pattern.search(key):
+                  print(json.dumps({'chain':chain,'localTransforms':edges},ensure_ascii=False))
+              for p in index[key].get('design',{}).get('parts',[]):
+                  if p.get('objectId'):
+                      walk(p['objectId'],chain,edges+[p])
+          walk('arch-assembly-royal-castle',[],[])
+          print('=== All candidate master definitions ===')
+          for o in objects:
+              if pattern.search(o['id']):
+                  print(json.dumps(o,ensure_ascii=False))
+          PY
+          git grep -n -i -E 'hoist-wheel|clock-drive|lift-winch|gear|torus|cogwheel' -- '*.js' '*.mjs' '*.ts' '*.py' > audit-output/generation-candidates.txt || test "$?" = 1
+          git grep -n -i -E 'matrixWorld|applyMatrix4|localToWorld|composeMatrix|parentMatrix|assemblyTransform|compileAssembly' -- '*.js' '*.mjs' '*.ts' '*.py' > audit-output/transform-candidates.txt || test "$?" = 1
+          git grep -n -i -E 'arch-assembly-royal-castle|arch-assembly-lift-platform' -- '*.js' '*.mjs' '*.ts' '*.py' '*.json' | cut -c1-500 > audit-output/placement-candidates.txt || test "$?" = 1
+          wc -l audit-output/*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: castle-gear-origin-audit
+          path: audit-output/
+          retention-days: 14
