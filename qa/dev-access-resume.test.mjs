@@ -35,9 +35,11 @@ test('garden explicit changes and five missing entrances are real compiled leave
  const candidate=structuredClone(master);prepareRemainingAccess(candidate);verifyAccessDoors(candidate);
  assert.deepEqual(prepareRemainingAccess(candidate),[]);
 });
-test('official DEV entrance is only the continent 2D route, with no test-map shortcut',()=>{
+test('official DEV menu retains 2D editors and production masters without direct world shortcuts',()=>{
  const menu=fs.readFileSync('map-development-menu.html','utf8'),map=fs.readFileSync('eryndor-map.html','utf8');
- assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./eryndor-map.html']);
+ assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./eryndor-map.html','./map-studio.html?capital=celestia-capital','./map-studio.html?eryndor=275,209','./object-catalog.html','./building-studio.html','./audio-asset-viewer.html','./tools/universal-model-studio-v1/index.html']);
+ const editor=fs.readFileSync('map-studio.html','utf8'),catalog=fs.readFileSync('object-catalog.html','utf8');
+ assert.ok(editor.includes('./object-catalog.html?pick=1')&&editor.includes('sr:tile-pick')&&catalog.includes('sr:tile-pick'));
  assert.ok(!map.includes('>テストマップ</a>'));
  assert.ok(map.includes('id="editArea"')&&map.includes('id="enter"'));
  assert.ok(map.includes('map-studio.html?capital=celestia-capital')&&map.includes('map-studio.html?eryndor='));
