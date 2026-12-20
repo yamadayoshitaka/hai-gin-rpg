@@ -158,3 +158,5 @@ test('sword impact misses if target leaves reach during windup',()=>{const f=com
 test('stealth strike cannot hit through a newly obstructed path',()=>{const f=createFieldCombat({width:30,height:30});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());f.tick(.6,0,0,0,{canHit:()=>false});assert.equal(p.hp,100);assert.equal(p.alive,true);});
 
 test('weapon contact uses world-space blade and body height',()=>{const victim={x:1,z:0,height:0};assert.equal(weaponSegmentContact([[0,1,0],[2,1,0]],victim),true);assert.equal(weaponSegmentContact([[0,4,0],[2,4,0]],victim),false);assert.equal(weaponSegmentContact([[0,1,2],[2,1,2]],victim),false);assert.equal(weaponSegmentContact(null,victim),false);});
+
+ test('sword attack publishes bounded animation duration for renderer synchronization',()=>{const f=comboFight();assert.ok(f.attack({strength:'weak'}));assert.ok(f.actionSpec.duration>0&&f.actionSpec.duration<=.36);});
