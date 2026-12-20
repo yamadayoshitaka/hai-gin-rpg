@@ -190,3 +190,9 @@ test('generated residents avoid furniture and remain on actual rotated, scaled r
  assert.deepEqual(placeFieldNpcs(bank,map,p,{heightAt:()=>0,groundAt:()=>NaN}),[]);
  assert.deepEqual(placeFieldNpcs(bank,map,{...p,collision:Array(400).fill(false)},{heightAt:()=>0,groundAt}),[]);
 });
+
+ test('royal castle gate center corridor remains free of static collision',()=>{
+ const baked=bakeBuildings({buildings:[{id:'gate-regression',objectId:'arch-assembly-royal-castle',position:[0,0,0],scale:1,yaw:0}]},master);
+ const physics=buildingCollision(baked);
+ for(let z=67;z<=73;z+=.25)assert.equal(buildingBlocked(physics,0,z,0,.28,1.75),false,'royal gate center z='+z);
+ });
