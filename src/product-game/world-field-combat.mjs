@@ -48,8 +48,8 @@ export function createFieldCombat({width,height,playerHp=100,playerMp=100,enemyS
   const selected=specials().find(s=>s.id===id);if(!selected||!active||!player.alive||(recoveryBlocksAttack(player.recovery)||player.impact?.down||player.impact?.recovering))return false;
   const self=['heal','restore','buff'].includes(selected.kind);if(!self&&selected.kind!=='damage')return false;
   const victim=self?player:target;if(!victim?.alive||(!self&&(Math.abs(victim.height-player.height)>=1.8||!canHit(player,victim)||distance(player,victim)>selected.range)))return false;
-  if(player.mp<selected.mp||runtime.time<(player._skillNext?.[id]||0))return false;
-  const ok=runtime.fireSkill(player,selected,victim,units);if(ok){resetCombo();lastAction={serial:++actionSerial,targetId:victim.id,id:selected.id,animation:selected.animation,effect:selected.effect};player.combatPoseUntil=runtime.time+clipTime(selected.animation,1.62);syncStates();}return ok;
+  if(pendingHit||runtime.time<(player.combatPoseUntil??0)||player.mp<selected.mp||runtime.time<(player._skillNext?.[id]||0))return false;
+  const ok=runtime.fireSkill(player,selected,victim,units);if(ok){resetCombo();const duration=clipTime(selected.animation,1.62);lastAction={serial:++actionSerial,targetId:victim.id,id:selected.id,animation:selected.animation,effect:selected.effect,duration};player.combatPoseUntil=runtime.time+duration;syncStates();}return ok;
  }
  function stealthTarget({canHit=()=>true}={}){
   if(active||!player.alive||pendingHit)return null;
