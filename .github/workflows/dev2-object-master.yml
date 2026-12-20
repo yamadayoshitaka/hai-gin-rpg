@@ -5,6 +5,7 @@ on:
     branches: [dev2]
     paths:
       - 'src/dev2/**'
+      - 'dev2/**'
       - 'qa/dev2-*.test.mjs'
       - 'data/map-studio/objects.json'
       - '.github/workflows/dev2-object-master.yml'
@@ -20,6 +21,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --check src/dev2/object-master.mjs
-      - run: node --test qa/dev2-object-master.test.mjs
+      - run: node --test qa/dev2-*.test.mjs
 
 # Trigger initial DEV2 publication verification after Pages integration.
