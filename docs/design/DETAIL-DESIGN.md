@@ -506,3 +506,5 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - 50574037997 Eryndor audit、50574037970 Capital smoke は全ジョブ成功確認。ただし旧Capital smokeには復帰統合工程がなかった。
 - 2ee358f2: Capital smokeにも既存成果物50570609752と共通integrate_product_recovery.pyを接続し、generated/prepared-building-regions/characters/product/commander-femaleへ反映。再生成なし。新CI結果、実再生、公開SHAは未確認。
 - 残4工程／2バッチ。ジョブ・アクション統合、連続再生、物理、総合回帰、公開照合の受入条件を維持。DEV限定、旧資産変更禁止。
+
+- 019ef158 / 90a563b2: 敵の攻撃連番を戦闘から描画へ伝達し、同一クリップ連続発動を再始動、指定actionClipを優先。実再生・遠距離復帰・非剣技の軌跡制御は未検証。残4工程／2バッチ。
