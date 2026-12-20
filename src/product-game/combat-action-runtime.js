@@ -175,7 +175,7 @@ export class CombatActionRuntime {
       if(index>=0)this.events[index]=entry;
     }
   }
-  damageUnit(target, amount, attacker, element = 'physical', linked = false) {
+  damageUnit(target, amount, attacker, element = 'physical', linked = false, execution = false) {
     if (target?.category) return this.damageObject(target, amount, attacker, element);
     if (!isAlive(target)) return 0;
     // Commander orders are modifiers on the same hit pipeline used by skills
@@ -195,8 +195,8 @@ export class CombatActionRuntime {
     // across both the main thread and the AI Worker.
     damage *= defensiveDamageMultiplier(target,element);
     if ((target.guardUntil || 0) > this.time) damage *= .45;
-    if ((target.absorbUntil || 0) > this.time) { target.hp = Math.min(target.maxHp, target.hp + damage * .25); damage *= .5; }
-    damage = Math.max(0, Math.round(damage));
+    if (!execution && (target.absorbUntil || 0) > this.time) { target.hp = Math.min(target.maxHp, target.hp + damage * .25); damage *= .5; }
+    damage = execution ? target.hp : Math.max(0, Math.round(damage));
     // Shield knights protect one nominated allied squad by physically absorbing
     // most incoming hostile damage while within eight battle cells. A redirected
     // hit is linked, so it cannot trigger another shield or recurse.
