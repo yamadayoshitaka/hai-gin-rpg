@@ -434,3 +434,15 @@ export function applyLiftCabinPose(T,root,baked,placementId,worldOffsetY,collisi
  const pose=liftCabinPose(baked,placementId,worldOffsetY,doorOpen);
  return pose!==null&&applyDoorGeometry(T,root,pose,collisionParts);
 }
+
+// Prevent entering an unsupported lift platform footprint at a landing.
+// Use compiled collision geometry rather than nominal ASSY dimensions.
+export function liftShaftEntryBlocked(baseParts, currentParts, placementId, x, z, feet, landingY, step=.35){
+ const path=placementId+'/lift-cabin/p0';
+ const base=baseParts.find(p=>p.path===path&&p.walkable);
+ if(!base||Math.abs(feet-landingY)>step)return false;
+ if(!Number.isFinite(surfaceHeight(base,x,z)))return false;
+ const current=currentParts.find(p=>p.path===path&&p.walkable);
+ const top=current?surfaceHeight(current,x,z):-Infinity;
+ return !Number.isFinite(top)||Math.abs(top-landingY)>step;
+}
