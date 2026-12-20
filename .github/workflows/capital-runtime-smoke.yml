@@ -10,10 +10,12 @@ on:
       - 'src/product-game/**'
       - 'tools/product-character-export/**'
       - 'assets/product-game/**'
+      - 'scripts/integrate_product_recovery.py'
       - 'qa/capital-runtime-smoke.mjs'
       - '.github/workflows/capital-runtime-smoke.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   smoke:
     runs-on: ubuntu-24.04
@@ -131,6 +133,16 @@ jobs:
           files=sorted(p.glob('*.json'))
           (p/'index.json').write_text(json.dumps({'files':[f.name for f in files],'revisions':{json.loads(f.read_text())['sourceRevision']:f.name for f in files}}))
           PYINDEX
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-integration-input
+          run-id: 50570609752
+          github-token: ${{ github.token }}
+          path: recovery-input
+      - name: Integrate verified recovery animation channels
+        run: |
+          python3 scripts/integrate_product_recovery.py recovery-input prepared-building-regions/characters/product/commander-female
+          cp -a prepared-building-regions/characters/product/commander-female/. generated/prepared-building-regions/characters/product/commander-female/
       - run: |
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/map-studio.html -o /dev/null && break; sleep 1; done
           node qa/capital-runtime-smoke.mjs
