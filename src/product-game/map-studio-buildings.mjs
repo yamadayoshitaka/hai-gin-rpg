@@ -80,6 +80,27 @@ export function advanceDoorGeometry(placement,closedLeaves,hinge,currentAngle,ta
  }
  return {...pose,blocked:false};
 }
+// Apply one accepted pose to existing instance slots and the live collision array.
+// Roots must use the same coordinate space as prepareBuildingInstanceGroups.
+export function applyDoorGeometry(T,root,pose,collisionParts){
+ const matrices=new Map(pose.groups.flat().map(l=>[l.path,l.matrix]));
+ const slots=[],found=new Set();
+ root.traverse(node=>{if(!node.isInstancedMesh)return;
+  for(const [slot,path] of (node.userData.paths||[]).entries()){
+   if(!matrices.has(path))continue;
+   slots.push({node,slot,matrix:new T.Matrix4().fromArray(matrices.get(path))});found.add(path);
+  }
+ });
+ if(found.size!==matrices.size)return false;
+ const replacements=new Map(pose.collision.map(p=>[p.path,p]));
+ const indices=new Map(collisionParts.map((p,i)=>[p.path,i]));
+ if([...replacements.keys()].some(path=>!indices.has(path)))return false;
+ const changed=new Set();
+ for(const {node,slot,matrix} of slots){node.setMatrixAt(slot,matrix);changed.add(node);}
+ for(const node of changed){node.instanceMatrix.needsUpdate=true;node.computeBoundingBox?.();node.computeBoundingSphere?.();}
+ for(const [path,part] of replacements)collisionParts[indices.get(path)]=part;
+ return true;
+}
 // Actual compiled geometry envelope, including nested ASSY offsets and rotation.
 // Keep authored placement and nominal dimensions unchanged.
 export function buildingPlacementBounds(definition,placement){
