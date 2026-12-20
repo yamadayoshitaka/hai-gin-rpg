@@ -500,3 +500,9 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - 091b234e / 91094ce5: 主人公復帰物理座標の反映。実機検証未完了。
 - 8f6c5df9 の4 Actions成功。91094ce5 の runtime 50574037928、handover 50574037969 成功、Eryndor 50574037997 と Capital 50574037970 実行中。
 - 残4工程／2バッチ。Bの実再生・当たり判定・音源・物理受入、Cの総合回帰・DEV公開SHA照合を残す。製品GLBと現行ビューアの読み込み先の一致も確認する。旧資産変更・実行時参照禁止。
+
+
+### 2026-12-20 復帰GLB検査経路統一
+- 50574037997 Eryndor audit、50574037970 Capital smoke は全ジョブ成功確認。ただし旧Capital smokeには復帰統合工程がなかった。
+- 2ee358f2: Capital smokeにも既存成果物50570609752と共通integrate_product_recovery.pyを接続し、generated/prepared-building-regions/characters/product/commander-femaleへ反映。再生成なし。新CI結果、実再生、公開SHAは未確認。
+- 残4工程／2バッチ。ジョブ・アクション統合、連続再生、物理、総合回帰、公開照合の受入条件を維持。DEV限定、旧資産変更禁止。
