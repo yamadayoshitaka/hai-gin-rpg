@@ -1,3 +1,4 @@
+import {buildingCollision,buildingGround,buildingBlocked,buildingPlacementTransform} from './map-studio-buildings.mjs';
 // Authored friendly actors are never bound to the combat or enemy AI systems.
 export function placeFieldNpcs(bank,map,p,{heightAt,canPlace=()=>true,groundAt=null}={}){
  if(!p)return [];
@@ -9,7 +10,38 @@ export function placeFieldNpcs(bank,map,p,{heightAt,canPlace=()=>true,groundAt=n
   return [{...n,position:[x,y,z],npc:true,yaw:Math.PI,speed:0,alive:true}];
  });
  const template=bank?.npcs?.[0];if(!template)return result;
- for(const b of p.buildings?.placements??[]){if(!/house/i.test(b.objectId??''))continue;const def=p.buildings.definitions?.[b.objectId];const rooms=(def?.mapFeatures??[]).filter(f=>f.type==='room'&&Array.isArray(f.position));for(const f of rooms.slice(0,2)){const [a,h,c]=f.position,k=b.scale??1,co=Math.cos(b.yaw??0),si=Math.sin(b.yaw??0);for(const [dx,dz] of [[0,0],[.7,0],[-.7,0],[0,.7],[0,-.7],[.7,.7],[-.7,-.7]]){const x=b.position[0]+k*(co*(a+dx)+si*(c+dz)),y=b.position[1]+k*h,z=b.position[2]+k*(-si*(a+dx)+co*(c+dz));const floor=groundAt?.(x,z,y)??y;if(![x,y,z,floor].every(Number.isFinite)||Math.abs(floor-y)>.35||!canPlace(x,floor,z,.32)||result.some(n=>Math.hypot(n.position[0]-x,n.position[1]-floor,n.position[2]-z)<1.5))continue;result.push({...template,id:b.id+'-resident-'+rooms.indexOf(f),name:'住人（仮）',occupation:'resident',personality:undefined,lines:[{text:'ここが私の家だよ。',reading:'ここがわたしのいえだよ。'}],position:[x,floor,z],npc:true,yaw:Math.PI,speed:0,alive:true});break;}}}
+ // Resolve actual room floors and keep generated residents inside authored room bounds.
+ for(const b of p.buildings?.placements??[]){
+  if(!/house/i.test(b.objectId??''))continue;
+  const def=p.buildings.definitions?.[b.objectId];if(!def)continue;
+  const rooms=(def.mapFeatures??[]).filter(f=>f.type==='room'&&Array.isArray(f.position));
+  const parts=buildingCollision({definitions:p.buildings.definitions,placements:[b]});
+  const transform=buildingPlacementTransform(b);
+  for(const [i,f] of rooms.slice(0,2).entries()){
+   const center=transform(...f.position),corners=f.corners?.map(c=>transform(...c)),candidates=[center];
+   if(corners?.length===4){
+    // Compiled corner order: (-x,-z), (-x,+z), (+x,-z), (+x,+z).
+    const [a,q,r]=corners,ux=r[0]-a[0],uz=r[2]-a[2],vx=q[0]-a[0],vz=q[2]-a[2];
+    const uLen=Math.hypot(ux,uz),vLen=Math.hypot(vx,vz);
+    if(uLen<.64||vLen<.64)continue;
+    const mu=.32/uLen,mv=.32/vLen;
+    for(const u of [.25,.5,.75,mu,1-mu])for(const v of [.25,.5,.75,mv,1-mv]){
+     if(u<mu||u>1-mu||v<mv||v>1-mv)continue;
+     candidates.push([a[0]+u*ux+v*vx,center[1],a[2]+u*uz+v*vz]);
+    }
+    candidates.sort((a,b)=>Math.hypot(a[0]-center[0],a[2]-center[2])-Math.hypot(b[0]-center[0],b[2]-center[2]));
+   }
+   for(const [x,y,z] of candidates){
+    const ix=Math.floor(x/t),iz=Math.floor(z/t);
+    if(![x,y,z].every(Number.isFinite)||ix<0||iz<0||ix>=p.width||iz>=p.height||!p.collision[iz*p.width+ix])continue;
+    const floor=buildingGround(parts,x,z,-Infinity,y);
+    if(!Number.isFinite(floor)||Math.abs(floor-y)>.35)continue;
+    const runtimeFloor=groundAt?groundAt(x,z,y):floor;
+    if(!Number.isFinite(runtimeFloor)||Math.abs(runtimeFloor-floor)>.05||buildingBlocked(parts,x,z,floor,.32,1.75)||!canPlace(x,floor,z,.32)||result.some(n=>Math.hypot(n.position[0]-x,n.position[1]-floor,n.position[2]-z)<1.5))continue;
+    result.push({...template,id:b.id+'-resident-'+i,name:'住人（仮）',occupation:'resident',personality:undefined,lines:[{text:'ここが私の家だよ。',reading:'ここがわたしのいえだよ。'}],position:[x,floor,z],npc:true,yaw:Math.PI,speed:0,alive:true});break;
+   }
+  }
+ }
  return result;
 }
 export function nearestFieldNpc(npcs,x,y,z,radius=2.8){return npcs.map(n=>({n,d:Math.hypot(n.position[0]-x,n.position[1]-y,n.position[2]-z)})).filter(q=>q.d<=radius).sort((a,b)=>a.d-b.d)[0]?.n??null;}
