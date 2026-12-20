@@ -175,7 +175,7 @@ export class CombatActionRuntime {
       if(index>=0)this.events[index]=entry;
     }
   }
-  damageUnit(target, amount, attacker, element = 'physical', linked = false, execution = false) {
+  damageUnit(target, amount, attacker, element = 'physical', linked = false, execution = false, attackLevel = null) {
     if (target?.category) return this.damageObject(target, amount, attacker, element);
     if (!isAlive(target)) return 0;
     // Commander orders are modifiers on the same hit pipeline used by skills
@@ -194,7 +194,7 @@ export class CombatActionRuntime {
     // One defensive multiplier applies to physical strikes, spells and fire
     // across both the main thread and the AI Worker.
     damage *= defensiveDamageMultiplier(target,element);
-    if ((target.guardUntil || 0) > this.time) damage *= .45;
+    if ((target.guardUntil || 0) > this.time && !execution) {const matched=!attackLevel||!target.guardLevel||target.guardLevel===attackLevel;if(matched){damage*=.45;this.event('guardHit',{targetId:target.id,sourceId:attacker?.id,level:target.guardLevel??'mid'});}}
     if (!execution && (target.absorbUntil || 0) > this.time) { target.hp = Math.min(target.maxHp, target.hp + damage * .25); damage *= .5; }
     damage = execution ? target.hp : Math.max(0, Math.round(damage));
     // Shield knights protect one nominated allied squad by physically absorbing
@@ -496,7 +496,7 @@ export class CombatActionRuntime {
       if (!victims.length) return false;
       cast();
       for (const u of victims) {
-        this.damageUnit(u, elevated.damage, actor, skill.element || 'physical');
+        this.damageUnit(u, elevated.damage, actor, skill.element || 'physical',false,false,skill.attackLevel??null);
         if (skill.burnSeconds && isAlive(u)) u.burningUntil = this.time + skill.burnSeconds;
       }
       if (skill.structurePower) this.damageStructures(target.x, target.z, elevated.radius || 1,
