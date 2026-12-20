@@ -13,8 +13,8 @@ export function updateRecovery(s,dt,sweep){
  }
  s.elapsed+=dt;
  const transitions={falling:[.75,'down','idle_down_'+s.orientation],down:[2.5,'getting-up','getup_'+s.orientation],'getting-up':[1.4,'returning','recover_guard'],returning:[.5,'ready',null]};
- const t=transitions[s.phase];
- if(t&&s.elapsed>=t[0]){s.elapsed=0;s.phase=t[1];s.clip=t[2];}
+ let t=transitions[s.phase];
+ while(t&&s.elapsed>=t[0]){s.elapsed-=t[0];s.phase=t[1];s.clip=t[2];t=transitions[s.phase];}
  return s;
 }
 export const recoveryBlocksAttack=s=>!!s&&s.phase!=='ready';
