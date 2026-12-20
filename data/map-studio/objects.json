@@ -4103,6 +4103,44 @@
         "axis": "Y-up",
         "parts": [
           {
+            "id": "gate-door-left",
+            "objectId": "arch-assembly-door",
+            "position": [
+              -1,
+              0.3,
+              7.5
+            ],
+            "scale": [
+              2,
+              1.5,
+              1.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "gate-door-right",
+            "objectId": "arch-assembly-door",
+            "position": [
+              1,
+              0.3,
+              7.5
+            ],
+            "scale": [
+              2,
+              1.5,
+              1.5
+            ],
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          {
             "id": "floor",
             "objectId": "arch-part-stone-deck",
             "position": [
