@@ -67,3 +67,5 @@ test('walking and traversal share the absent lift entry guard; floor selection u
 import './field-mobile-controls.test.mjs';
 
 import './royal-lift-relocation.test.mjs';
+
+import './residential-access.test.mjs';

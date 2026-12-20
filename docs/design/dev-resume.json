@@ -22,6 +22,7 @@
     "mobileFast": "node --test qa/field-mobile-controls.test.mjs"
   },
   "next": [
+    "Verify residentialAccessCheckpoint and current DEV CI; preserve royal interior changes and review all nine buildings, then publish via existing route.",
     "Royal interior and visible lift safety enclosure checkpoint: verify a600c26e7 and its CI before further data changes; see royalInteriorCheckpoint and daily handover. Do not regenerate successful data.",
     "Published code 2929e5f8 verified by run 50679834336; all 4 CI success. Do not rebuild/redeploy this runtime. Verify current HEAD, then remaining R/G/M acceptance, prioritize device and asset generation. Ledger-only commit intentionally does not create new runtime publication.",
     "Check current DEV CI and exact public revision; M01/M02/M03/M04 implemented partly and targeted local tests pass; inspect failed jobs only, then Pixel acceptance; no repeat of successful mutations.",
@@ -387,5 +388,12 @@
       50682680500
     ],
     "next": "Check CI for implementationCommit; fix only failures. Verify guard visibility, closed/open alignment and all floors, all room furnishings, lighting/arch/column sizes in Pixel. Publish via existing verified DEV route after CI. No current DEV publication claim. Existing R/G/M items remain."
+  },
+  "residentialAccessCheckpoint": {
+    "status": "local-pass",
+    "scope": "9 building masters; 8 stair flights with supported landing paths; 27 tested operable door placements; 133 curtains; 46 light fittings; 4 garden window openings; retain existing royal fitout",
+    "batch": "node scripts/dev-repair/residential-access.mjs --check",
+    "localChecks": "1/1 residential regression (idempotence + compiled door closed/open and 8 stair path probes), 1/1 royal lift relocation",
+    "next": "Verify current DEV push Actions, full browser and Pixel acceptance. Additional doors in rooms with no measured opening and all-facility visual acceptance remain. Then use official DEV publication; do not change MAIN/STAGE/PROD."
   }
 }
