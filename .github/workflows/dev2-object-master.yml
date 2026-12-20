@@ -1,0 +1,16 @@
+name: DEV2 object master verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check src/dev2/object-master.mjs
+      - run: node --test qa/dev2-object-master.test.mjs
