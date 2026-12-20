@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "rootBranch": "dev2",
+  "baseRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+  "modules": [
+    {
+      "id": "world",
+      "branch": "dev2-world",
+      "path": "world/",
+      "dependencies": [
+        "objects",
+        "buildings",
+        "characters",
+        "audio",
+        "ui"
+      ],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "objects",
+      "branch": "dev2-objects",
+      "path": "objects/",
+      "dependencies": [],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "buildings",
+      "branch": "dev2-buildings",
+      "path": "buildings/",
+      "dependencies": [
+        "objects"
+      ],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "characters",
+      "branch": "dev2-characters",
+      "path": "characters/",
+      "dependencies": [
+        "objects"
+      ],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "battle",
+      "branch": "dev2-battle",
+      "path": "battle/",
+      "dependencies": [
+        "characters",
+        "motion",
+        "audio",
+        "ui"
+      ],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "motion",
+      "branch": "dev2-motion",
+      "path": "motion/",
+      "dependencies": [
+        "characters"
+      ],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "audio",
+      "branch": "dev2-audio",
+      "path": "audio/",
+      "dependencies": [],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "ui",
+      "branch": "dev2-ui",
+      "path": "ui/",
+      "dependencies": [],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "game",
+      "branch": "dev2-game",
+      "path": "game/",
+      "dependencies": [
+        "world",
+        "battle",
+        "ui"
+      ],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    },
+    {
+      "id": "pipeline",
+      "branch": "dev2-pipeline",
+      "path": "pipeline/",
+      "dependencies": [],
+      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "publishedRevision": null,
+      "status": "pending"
+    }
+  ]
+}
