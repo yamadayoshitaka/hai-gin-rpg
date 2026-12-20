@@ -147,10 +147,12 @@ test('all registered building assemblies preserve render and collision bounds un
  f.tick(.1,0,0,0,{canHit:()=>false,hp:100});assert.equal(f.active,true);assert.equal(f.lockedTarget.key,'a');assert.equal(f.attack({strength:'weak'}),false);
  });
  test('stealth execution persists death and emits a distinct action',()=>{
- const states=new Map();const f=createFieldCombat({width:30,height:30,enemyStates:states});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());assert.equal(states.get('a').hp,0);assert.equal(p.alive,false);assert.equal(f.actionSpec.id,'stealth-kill');assert.ok(f.weaponDrawn);
+ const states=new Map();const f=createFieldCombat({width:30,height:30,enemyStates:states});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());assert.equal(states.get('a').hp,100);f.tick(.6,0,0,0);assert.equal(states.get('a').hp,0);assert.ok(f.runtime.events.some(e=>e.type==='unitHit'&&e.sourceId===0));assert.equal(p.alive,false);assert.equal(f.actionSpec.id,'stealth-kill');assert.ok(f.weaponDrawn);
  });
  test('blocked full recoil still permits partial displacement',()=>{
  const f=comboFight();const p=f.target.placement;const x=p.position[0];assert.ok(f.attack({strength:'weak',canHit:(a,b)=>a.team!==1||b.x<=x+.09}));assert.equal(p.position[0],x);f.tick(.17,0,0,0,{canHit:(a,b)=>a.team!==1||b.x<=x+.09});assert.ok(p.position[0]>x&&p.position[0]<=x+.09);
  });
 
 test('sword impact misses if target leaves reach during windup',()=>{const f=comboFight();const victim=f.target;const hp=victim.hp;assert.ok(f.attack({strength:'weak'}));victim.placement.position[0]=8;f.tick(.2,0,0,0);assert.equal(victim.hp,hp);assert.ok(!f.runtime.events.some(e=>e.type==='unitHit'&&e.sourceId===0));});
+
+test('stealth strike cannot hit through a newly obstructed path',()=>{const f=createFieldCombat({width:30,height:30});const p={...enemy('a',0,1),alertState:'unaware',yaw:0};f.bind([p]);f.tick(.1,0,0,0);assert.ok(f.stealthKill());f.tick(.6,0,0,0,{canHit:()=>false});assert.equal(p.hp,100);assert.equal(p.alive,true);});
