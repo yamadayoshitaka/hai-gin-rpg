@@ -22114,6 +22114,82 @@
               0,
               0
             ]
+          },
+          {
+            "id": "room-rug-dining",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -6,
+              0.26,
+              4.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-rug-bedroom1",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -6,
+              3.76,
+              -3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-rug-bedroom2",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -0.5,
+              3.76,
+              -3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "room-rug-bedroom3",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -6,
+              3.76,
+              3.5
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
