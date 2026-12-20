@@ -221,6 +221,16 @@ jobs:
           files=sorted(p.glob('*.json'))
           (p/'index.json').write_text(json.dumps({'files':[f.name for f in files],'revisions':{json.loads(f.read_text())['sourceRevision']:f.name for f in files}}))
           PYINDEX
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-integration-input
+          run-id: 50570609752
+          github-token: ${{ github.token }}
+          path: recovery-input
+      - name: Integrate verified recovery animation channels
+        run: |
+          python3 scripts/integrate_product_recovery.py recovery-input prepared-building-regions/characters/product/commander-female
+          cp -a prepared-building-regions/characters/product/commander-female/. generated/prepared-building-regions/characters/product/commander-female/
       - name: Verify exact mobile HUD layout and actual game startup
         run: |
           node tools/product-character-export/layout-check.cjs
