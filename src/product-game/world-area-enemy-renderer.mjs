@@ -15,9 +15,9 @@ export function createPreviewEnemyView(renderer,scene){
   const box=new THREE.Box3().setFromObject(temp),size=box.getSize(new THREE.Vector3());qualityCenter=(box.min.y+box.max.y)/2;qualitySize=Math.max(size.y*1.22,size.x*1.3,size.z*1.3,1.8);
   const half=qualitySize/2,cam=new THREE.OrthographicCamera(-half,half,half,-half,.01,20),mix=new THREE.AnimationMixer(temp);
   const oldTarget=renderer.getRenderTarget(),oldColor=renderer.getClearColor(new THREE.Color()),oldAlpha=renderer.getClearAlpha(),oldAuto=renderer.autoClear;
-  try{for(let gait=0;gait<3;gait++){const clip=clips.find(c=>c.name===(gait?'walk':'idle'));if(!clip)throw Error('Enemy locomotion clip missing');mix.stopAllAction();mix.clipAction(clip).reset().play();mix.setTime(gait?clip.duration*(gait===1?.18:.68):0);temp.updateMatrixWorld(true);
+  try{for(let gait=0;gait<13;gait++){const clip=clips.find(c=>c.name===(gait?'walk':'idle'));if(!clip)throw Error('Enemy locomotion clip missing');mix.stopAllAction();mix.clipAction(clip).reset().play();mix.setTime(gait?clip.duration*(gait-1)/12:0);temp.updateMatrixWorld(true);
     for(let angle=0;angle<4;angle++){const a=angle*Math.PI/2;cam.position.set(Math.sin(a)*5,qualityCenter,Math.cos(a)*5);cam.lookAt(0,qualityCenter,0);const target=new THREE.WebGLRenderTarget(192,192);captureTargets.push(target);renderer.setRenderTarget(target);renderer.setClearColor(0x000000,0);renderer.autoClear=true;renderer.render(captureScene,cam);frames.push(new THREE.SpriteMaterial({map:target.texture,alphaTest:.15,transparent:true,depthWrite:true}));}
-    progress('遠距離敵の表示データ '+(gait+1)+'/3');await new Promise(r=>setTimeout(r,0));
+    progress('遠距離敵の表示データ '+(gait+1)+'/13');await new Promise(r=>setTimeout(r,0));
   }}catch(error){root.remove(qualityRig);qualityRig=null;qualityMixer=null;for(const material of frames)material.dispose();for(const target of captureTargets)target.dispose();frames=[];captureTargets=[];throw error;}finally{renderer.setRenderTarget(oldTarget);renderer.setClearColor(oldColor,oldAlpha);renderer.autoClear=oldAuto;mix.stopAllAction();}
   sprites=Array.from({length:max},()=>{const s=new THREE.Sprite(frames[0]);s.visible=false;root.add(s);return s;});last=-Infinity;
  }
@@ -26,9 +26,9 @@ export function createPreviewEnemyView(renderer,scene){
   const {visible,detail}=selection;detailId=detail?.id??null;qualityRig.visible=!!detailId;
   if(detailId){qualityRig.position.fromArray(detail.position);qualityRig.rotation.y=detail.yaw;const recovery=detail.recoveryClip;const names=recovery?[recovery,...(recovery.startsWith('getup')||recovery.startsWith('recover')?['recover']:recovery.startsWith('idle_down')?['down','defeated']:['fall_back','down'])]:detail.npc?['idle']:detail.action==='attack'?['slash_down','slash_diag','attack']:detail.speed>.1?['combat_walk','walk']:['combat_idle','idle'];const clip=names.map(n=>qualityClips.find(c=>c.name===n)).find(Boolean)||qualityClips.find(c=>c.name==='idle');
    if(clip&&qualityAction?.getClip()!==clip){qualityAction?.fadeOut(.12);qualityAction=qualityMixer.clipAction(clip);qualityAction.reset();const oneShot=Boolean(recovery&&!recovery.startsWith('idle_down'));qualityAction.setLoop(oneShot?THREE.LoopOnce:THREE.LoopRepeat,oneShot?1:Infinity);qualityAction.clampWhenFinished=oneShot;qualityAction.fadeIn(.12).play();}
-   if(now-lastQualityAt>=45){qualityMixer.update(Math.min(.12,(now-lastQualityAt)/1000));lastQualityAt=now;}
+   if(now-lastQualityAt>=16){qualityMixer.update(Math.min(.12,(now-lastQualityAt)/1000));lastQualityAt=now;}
   }else lastQualityAt=now;
-  let slot=0,i=0;for(const e of visible){dummy.position.set(e.position[0],e.position[1]+.025,e.position[2]);dummy.rotation.set(0,0,0);dummy.updateMatrix();rings.setColorAt(i,new THREE.Color(e.npc?0x3cb7b2:0xe44a36));rings.setMatrixAt(i++,dummy.matrix);if(e.id===detailId)continue;const sprite=sprites[slot++];if(!sprite)continue;const a=Math.atan2(camera.position.x-e.position[0],camera.position.z-e.position[2])-e.yaw,angle=((Math.round(a/(Math.PI/2))%4)+4)%4,gait=e.speed>.1?1+Math.floor(now/300)%2:0;sprite.material=frames[gait*4+angle]||frames[0];sprite.position.set(e.position[0],e.position[1]+qualityCenter,e.position[2]);sprite.scale.setScalar(qualitySize);sprite.visible=true;}
+  let slot=0,i=0;for(const e of visible){dummy.position.set(e.position[0],e.position[1]+.025,e.position[2]);dummy.rotation.set(0,0,0);dummy.updateMatrix();rings.setColorAt(i,new THREE.Color(e.npc?0x3cb7b2:0xe44a36));rings.setMatrixAt(i++,dummy.matrix);if(e.id===detailId)continue;const sprite=sprites[slot++];if(!sprite)continue;const a=Math.atan2(camera.position.x-e.position[0],camera.position.z-e.position[2])-e.yaw,angle=((Math.round(a/(Math.PI/2))%4)+4)%4,gait=e.speed>.1?1+Math.floor(now/65)%12:0;sprite.material=frames[gait*4+angle]||frames[0];sprite.position.set(e.position[0],e.position[1]+qualityCenter,e.position[2]);sprite.scale.setScalar(qualitySize);sprite.visible=true;}
   for(let j=slot;j<sprites.length;j++)sprites[j].visible=false;rings.count=i;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;return {placed:placements.filter(e=>!e.npc).length,visible:visible.filter(e=>!e.npc).length,detail:detailId?1:0,impostors:frames.length,modelReady:true};
  }
 
@@ -45,7 +45,7 @@ export function createPreviewEnemyView(renderer,scene){
  if(!asset||e.id===detailId)continue;const name=e.speed>.1?'walk':'idle';dummy.position.fromArray(e.position);dummy.rotation.y=e.yaw;dummy.updateMatrix();groups[name].setMatrixAt(count[name]++,dummy.matrix);}
  rings.count=i;rings.instanceMatrix.needsUpdate=true;if(rings.instanceColor)rings.instanceColor.needsUpdate=true;
  for(const name of Object.keys(groups)){groups[name].count=count[name];groups[name].instanceMatrix.needsUpdate=true;}
- if(asset&&now-lastAnim>=66){lastAnim=now;for(const name of Object.keys(groups))if(count[name])animateMobileGeometry(groups[name].geometry,asset.enemy,name,now/1000);if(detailId)animateMobileGeometry(detailMesh.geometry,asset.player,detail.speed>.1?'walk':'idle',now/1000);}
+ if(asset&&now-lastAnim>=33){lastAnim=now;for(const name of Object.keys(groups))if(count[name])animateMobileGeometry(groups[name].geometry,asset.enemy,name,now/1000);if(detailId)animateMobileGeometry(detailMesh.geometry,asset.player,detail.speed>.1?'walk':'idle',now/1000);}
  return {placed:placements.filter(e=>!e.npc).length,visible:visible.filter(e=>!e.npc).length,detail:detailId?1:0,impostors:0,modelReady:!!asset};
  }
  return {setAsset,setQualityRig,update,root};
