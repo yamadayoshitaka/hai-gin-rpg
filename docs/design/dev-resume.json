@@ -394,6 +394,19 @@
     "scope": "9 building masters; 8 stair flights with supported landing paths; 27 tested operable door placements; 133 curtains; 46 light fittings; 4 garden window openings; retain existing royal fitout",
     "batch": "node scripts/dev-repair/residential-access.mjs --check",
     "localChecks": "1/1 residential regression (idempotence + compiled door closed/open and 8 stair path probes), 1/1 royal lift relocation",
-    "next": "Verify current DEV push Actions, full browser and Pixel acceptance. Additional doors in rooms with no measured opening and all-facility visual acceptance remain. Then use official DEV publication; do not change MAIN/STAGE/PROD."
+    "next": "Verify current DEV push Actions, full browser and Pixel acceptance. Additional doors in rooms with no measured opening and all-facility visual acceptance remain. Then use official DEV publication; do not change MAIN/STAGE/PROD.",
+    "implementationCommit": "545dffa316864d439a6ea896cb0d1a467f67b571",
+    "runs": [
+      50683584634,
+      50683584636,
+      50683584616,
+      50683584684,
+      50683584629,
+      50683584654,
+      50683584698,
+      50683584612,
+      50683584639
+    ],
+    "publication": "pending"
   }
 }
