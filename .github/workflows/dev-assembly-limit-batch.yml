@@ -1,0 +1,50 @@
+name: DEV assembly limit repair batch
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-assembly-limit-batch.yml']
+permissions:
+  contents: write
+concurrency:
+  group: dev-assembly-limit-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Repair and test
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in map(Path, ['src/building-compiler.mjs','src/product-game/building-compiler.mjs']):
+              s=p.read_text()
+              old='parts.length>1000'
+              new='parts.length>4096'
+              if s.count(old)==1 and new not in s:
+                  p.write_text(s.replace(old,new))
+              elif s.count(new)!=1 or old in s:
+                  raise SystemExit(f'Unexpected source: {p}')
+          PY
+          node --check src/building-compiler.mjs
+          node --check src/product-game/building-compiler.mjs
+          node scripts/audit-royal-interior-placements.mjs
+          node --test qa/product-game.test.mjs
+          node qa/building-compiler-audit.mjs
+          git diff --check
+      - name: Commit tested changes
+        run: |
+          set -euo pipefail
+          git add -- src/building-compiler.mjs src/product-game/building-compiler.mjs
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Fix DEV assembly limits after regression checks'
+          git push origin HEAD:dev
