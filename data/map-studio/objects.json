@@ -54035,6 +54035,25 @@
         "axis": "Y-up",
         "parts": [
           {
+            "id": "lift-cabin",
+            "objectId": "arch-assembly-lift-platform",
+            "position": [
+              0,
+              0.2,
+              6
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
             "id": "castle-0",
             "objectId": "arch-part-stone-rough",
             "position": [
