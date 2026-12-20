@@ -575,3 +575,17 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - 画像認識結果を部品ID、マスク、輪郭、特徴点、寸法比、推定奥行き、材質、接続点、信頼度、参照画像IDを含む共通JSONに変換する。絶対寸法は既知寸法またはマスタ基準を必要とし、単一画像から隠れた形状を確定しない。
 - BlenderのPython APIをヘッドレス実行し、JSONから部品メッシュ・曲面・UV・PBR材質・ASSY・必要な骨格/可動部を生成する。多方向レンダリングをOpenCV等で原画と比較し、誤差と未確定部分を記録して再補正する。画像認識ソフトの出力だけで完成扱いしない。
 - GitHub Actions CPU環境で資産単位に並列実行し、既存共通逆算処理・MediaPipe接続を再利用する。重いモデルは軽量化または適切なCPU代替を選ぶ。原画・解析JSON・生成スクリプト・BLEND/GLB・比較結果を追跡可能にする。DEV限定。具体的なモデル採用・実装・生成は後続検証とする。
+
+### 顔・汎用画像解析の追加選定候補（未採用含む）
+- MediaPipe Face Landmarker: 顔478特徴点・表情 https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+- DECA: 顔3D復元・凹凸・表情 https://github.com/yfeng95/DECA
+- MICA: 個人固有の顔形状推定 https://github.com/Zielon/MICA
+- 3DDFA-V2: 顔3D形状・姿勢推定 https://github.com/cleardusk/3DDFA_V2
+- OpenSeeFace: CPU顔追跡・表情 https://github.com/emilianavt/OpenSeeFace
+- OpenCV: 汎用輪郭・採寸・原画比較 https://opencv.org/
+- Depth Anything V2: 顔・建造物等の相対奥行き推定 https://github.com/DepthAnything/Depth-Anything-V2
+- Open3D: 点群・曲面復元 https://www.open3d.org/
+- scikit-image: 画像解析・形状計測 https://scikit-image.org/
+- Pillow: 原画前処理 https://python-pillow.org/
+- Meshroom/AliceVision: 多視点復元候補 https://alicevision.org/
+- 既記載のCOLMAP・SAM系も比較対象とする。顔専用モデルを建造物へ直接適用せず、汎用解析・共通JSON・Blender新規造形基盤を全資産へ横展開する。既存採用実績を優先し、候補はCPU動作・精度・商用利用条件（コード、重み、学習資産、依存モデル別）を検証してから採用する。GPU必須・非商用限定の候補は製品用CPUパイプラインに無条件採用しない。本追記は候補登録であり導入完了ではない。
