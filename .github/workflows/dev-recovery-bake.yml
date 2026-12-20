@@ -21,14 +21,15 @@ jobs:
           paths=subprocess.check_output(['git','ls-files'],text=True).splitlines()
           matches=[]
           for p in paths:
-              if not p.startswith(('data/','src/product-game/')) or not p.endswith(('.json','.mjs','.js','.ts')): continue
+              if not p.endswith(('.json','.mjs','.js','.ts')): continue
+              if not (p.startswith(('data/','src/','docs/design/')) or re.search(r'(motion|action|job|combat|animation)',p,re.I)): continue
               f=pathlib.Path(p)
               if f.stat().st_size>2000000: continue
               lines=f.read_text(encoding='utf-8',errors='replace').splitlines()
               hits=[{'line':i+1,'text':s[:300]} for i,s in enumerate(lines) if re.search(r'motion.?master|action.?master|job.?master|recover_ready|getup_front|knockup_vertical',s,re.I)]
-              if hits or re.search(r'(motion|action|job).*master',p,re.I): matches.append({'path':p,'hits':hits[:30]})
+              if hits or re.search(r'(motion|action|job|combat|animation|recovery)',p,re.I): matches.append({'path':p,'hits':hits[:30]})
           pathlib.Path('recovery-output/master-connections.json').write_text(json.dumps(matches,ensure_ascii=False,indent=2))
-          print(json.dumps(matches,ensure_ascii=False,indent=2))
+          print('\n'.join(x['path'] for x in matches))
           PY
       - uses: actions/upload-artifact@v4
         with:
