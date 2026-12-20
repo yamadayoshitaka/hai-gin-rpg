@@ -14,7 +14,7 @@ export function selectBuildingLights(lights,position,{limit=4,blocked=()=>false}
  return lights.map(l=>({l,d:Math.hypot(...l.position.map((n,i)=>n-position[i]))})).filter(({l,d})=>d<l.range).sort((a,b)=>a.d-b.d||a.l.id.localeCompare(b.l.id)).filter(({l})=>!blocked(l.position,position)).slice(0,limit).map(({l})=>l);
 }
 export function sceneLightProfile({indoors=false,night=false,weather='clear'}={}){
- if(indoors)return {ambient:.025,directional:0}; // local light only; dark if no fixture.
+ if(indoors)return {ambient:night?.28:.48,directional:0}; // indirect fill preserves visibility between authored fixtures; no extra shadow lights.
  return {ambient:night?.55:1.6,directional:night?.25:weather==='clear'?2:.7};
 }
 export function gameClockMinute(elapsedSeconds,startMinute=720){return ((startMinute+Math.floor(Math.max(0,elapsedSeconds)/5))%1440+1440)%1440;}
