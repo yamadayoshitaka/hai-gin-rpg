@@ -175,7 +175,7 @@ export class CombatActionRuntime {
       if(index>=0)this.events[index]=entry;
     }
   }
-  damageUnit(target, amount, attacker, element = 'physical', linked = false, execution = false, attackLevel = null) {
+  damageUnit(target, amount, attacker, element = 'physical', linked = false, execution = false, attackLevel = null, hitEffect = null) {
     if (target?.category) return this.damageObject(target, amount, attacker, element);
     if (!isAlive(target)) return 0;
     // Commander orders are modifiers on the same hit pipeline used by skills
@@ -231,7 +231,7 @@ export class CombatActionRuntime {
       const seen=++this._unitHitEvents,budget=112;
       const payload={targetId:target.id,sourceId:attacker?.id??null,
         team:target.team,x:target.x,z:target.z,sourceX:attacker?.x,sourceZ:attacker?.z,
-        damage,effect:element,remainingHp:target.hp,maxHp:target.maxHp};
+        damage,effect:hitEffect??element,element,remainingHp:target.hp,maxHp:target.maxHp};
       if(this._unitHitSlots.length<budget){
         const index=this.events.length;
         this.event('unitHit',payload);
@@ -496,7 +496,7 @@ export class CombatActionRuntime {
       if (!victims.length) return false;
       cast();
       for (const u of victims) {
-        this.damageUnit(u, elevated.damage, actor, skill.element || 'physical',false,false,skill.attackLevel??null);
+        this.damageUnit(u, elevated.damage, actor, skill.element || 'physical',false,false,skill.attackLevel??null,skill.effect??null);
         if (skill.burnSeconds && isAlive(u)) u.burningUntil = this.time + skill.burnSeconds;
       }
       if (skill.structurePower) this.damageStructures(target.x, target.z, elevated.radius || 1,
