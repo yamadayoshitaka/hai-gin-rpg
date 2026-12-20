@@ -8233,6 +8233,44 @@
               0,
               0
             ]
+          },
+          {
+            "id": "interior-rug-room1",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -1.5,
+              0.26,
+              0
+            ],
+            "scale": [
+              0.8,
+              1,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-room2",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -1.5,
+              3.51,
+              0
+            ],
+            "scale": [
+              0.8,
+              1,
+              0.8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
