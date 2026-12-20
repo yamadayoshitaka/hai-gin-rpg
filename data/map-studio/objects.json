@@ -75167,6 +75167,266 @@
             "intensity": 20,
             "range": 12,
             "flicker": true
+          },
+          {
+            "id": "light-royal-interior-3",
+            "type": "point",
+            "position": [
+              -27,
+              28.05,
+              -20
+            ],
+            "color": "#ffe2b0",
+            "intensity": 32,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-5",
+            "type": "point",
+            "position": [
+              -13,
+              28.05,
+              -20
+            ],
+            "color": "#ffe2b0",
+            "intensity": 32,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-21",
+            "type": "point",
+            "position": [
+              -20,
+              3.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-22",
+            "type": "point",
+            "position": [
+              0,
+              3.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-23",
+            "type": "point",
+            "position": [
+              20,
+              3.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-24",
+            "type": "point",
+            "position": [
+              -20,
+              8.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-25",
+            "type": "point",
+            "position": [
+              0,
+              8.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-26",
+            "type": "point",
+            "position": [
+              20,
+              8.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-27",
+            "type": "point",
+            "position": [
+              -20,
+              13.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-28",
+            "type": "point",
+            "position": [
+              0,
+              13.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-29",
+            "type": "point",
+            "position": [
+              20,
+              13.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-30",
+            "type": "point",
+            "position": [
+              -20,
+              18.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-31",
+            "type": "point",
+            "position": [
+              0,
+              18.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-32",
+            "type": "point",
+            "position": [
+              20,
+              18.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-33",
+            "type": "point",
+            "position": [
+              -20,
+              23.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-34",
+            "type": "point",
+            "position": [
+              0,
+              23.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-35",
+            "type": "point",
+            "position": [
+              20,
+              23.05,
+              -15
+            ],
+            "color": "#ffdfb5",
+            "intensity": 24,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-36",
+            "type": "point",
+            "position": [
+              -20,
+              28.05,
+              -15
+            ],
+            "color": "#ffe2b0",
+            "intensity": 32,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-37",
+            "type": "point",
+            "position": [
+              0,
+              28.05,
+              -15
+            ],
+            "color": "#ffe2b0",
+            "intensity": 32,
+            "range": 15,
+            "flicker": false
+          },
+          {
+            "id": "light-royal-interior-38",
+            "type": "point",
+            "position": [
+              20,
+              28.05,
+              -15
+            ],
+            "color": "#ffe2b0",
+            "intensity": 32,
+            "range": 15,
+            "flicker": false
           }
         ],
         "lightingPolicy": {
