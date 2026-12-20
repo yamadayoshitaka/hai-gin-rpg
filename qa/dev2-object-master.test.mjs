@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createObjectMaster,loadObjectMaster} from '../src/dev2/object-master.mjs';
+const data=JSON.parse(await readFile(new URL('../data/map-studio/objects.json',import.meta.url),'utf8'));
+test('inherited catalog and assemblies resolve',()=>{const m=createObjectMaster(data);assert.ok(m.list().length>=214);assert.ok(m.assemblies().length>=117);assert.ok(m.physicsMaster);assert.ok(m.architectureMaterials);for(const a of m.assemblies()){assert.ok(a.design.parts.length);for(const p of a.design.parts)assert.ok(m.get(p.objectId));}});
+test('duplicate IDs rejected',()=>assert.throws(()=>createObjectMaster({objects:[{id:'a'},{id:'a'}]}),/duplicate/));
+test('missing references rejected',()=>assert.throws(()=>createObjectMaster({objects:[{id:'a',design:{parts:[{objectId:'b'}]}}]}),/Missing part/));
+test('loader accepts injected transport',async()=>{const m=await loadObjectMaster('mock',async()=>({ok:true,json:async()=>data}));assert.equal(m.list().length,data.objects.length);});
+test('HTTP failure rejected',async()=>assert.rejects(loadObjectMaster('mock',async()=>({ok:false,status:404})),/404/));
