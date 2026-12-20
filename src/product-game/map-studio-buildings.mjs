@@ -416,3 +416,20 @@ export function tickBuildingDoors(T,root,doors,collisionParts,dt,actors=[]){
  }
  return changed;
 }
+
+// Translate an authored lift cabin from its original stop without accumulating drift.
+// Reuse the same world-transform and atomic render/collider update as doors.
+export function liftCabinPose(baked,placementId,worldOffsetY){
+ if(!Number.isFinite(worldOffsetY))throw Error('Invalid lift offset');
+ const p=baked.placements.find(p=>p.id===placementId);
+ if(!p) return null;
+ const leaves=baked.definitions[p.objectId].leaves.filter(l=>l.path.startsWith('lift-cabin/'));
+ if(!leaves.length)return null;
+ const moved={...p,position:[p.position[0],p.position[1]+worldOffsetY,p.position[2]]};
+ const subset={placements:[moved],definitions:{[p.objectId]:{leaves}}};
+ return {groups:prepareBuildingInstanceGroups(subset),collision:buildingCollision(subset)};
+}
+export function applyLiftCabinPose(T,root,baked,placementId,worldOffsetY,collisionParts){
+ const pose=liftCabinPose(baked,placementId,worldOffsetY);
+ return pose!==null&&applyDoorGeometry(T,root,pose,collisionParts);
+}
