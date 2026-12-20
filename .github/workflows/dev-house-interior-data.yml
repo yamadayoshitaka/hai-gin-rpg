@@ -1,0 +1,50 @@
+name: DEV house interior data
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-house-interior-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  interior:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Reuse carpet assembly on supported room floors
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/map-studio/objects.json')
+          d=json.loads(p.read_text())
+          idx={o['id']:o for o in d['objects']}
+          c=idx['arch-assembly-house-garden']['design']
+          parts=c['parts']
+          key='arch-assembly-carpet'
+          assert key in idx
+          added=0
+          for r in c['mapFeatures']:
+              if r.get('type')!='room' or r['name'] not in ('居間','寝室'): continue
+              ident='interior-rug-'+r['id']
+              if any(q['id']==ident for q in parts): continue
+              x,y,z=r['position']
+              parts.append(dict(id=ident,objectId=key,position=[x-1.5,y+0.01,z],scale=[0.8,1,0.8],rotation=[0,0,0]))
+              added+=1
+          assert len({q['id'] for q in parts})==len(parts)
+          print('Added rugs:',added)
+          if added: p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - run: node --test qa/product-game.test.mjs
+      - name: Commit verified data
+        run: |
+          git diff --check
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/map-studio/objects.json
+          git diff --cached --quiet && exit 0
+          git commit -m "dev: add garden house room rugs"
+          git push origin HEAD:dev
