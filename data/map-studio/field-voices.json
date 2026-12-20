@@ -75,6 +75,180 @@
       "sourceRecordingKey": "軍師::victory::戦略の勝利だ！::female::九州そら",
       "sourceGitBlob": "48cf31a57d4f8304bdb1faa4c324392bba7dbaa7",
       "bytes": 89132
+    },
+    {
+      "event": "start",
+      "text": "敵影確認。迎撃する！",
+      "reading": "敵影確認。迎撃する！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "start",
+      "text": "陣形を崩すな！",
+      "reading": "陣形を崩すな！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "start",
+      "text": "ここからが勝負だ！",
+      "reading": "ここからが勝負だ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "start",
+      "text": "相手の動きを見極めろ！",
+      "reading": "相手の動きを見極めろ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "attack",
+      "text": "そこだ！",
+      "reading": "そこだ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "attack",
+      "text": "隙を見せたな！",
+      "reading": "隙を見せたな！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "attack",
+      "text": "押し切る！",
+      "reading": "押し切る！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "attack",
+      "text": "逃がさない！",
+      "reading": "逃がさない！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "attack",
+      "text": "これでどうだ！",
+      "reading": "これでどうだ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "attack",
+      "text": "次の一手だ！",
+      "reading": "次の一手だ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "guard",
+      "text": "読めている！",
+      "reading": "読めている！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "guard",
+      "text": "まだ甘い！",
+      "reading": "まだ甘い！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "guard",
+      "text": "受け止める！",
+      "reading": "受け止める！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "guard",
+      "text": "反撃の機を待つ！",
+      "reading": "反撃の機を待つ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "hit",
+      "text": "油断したか！",
+      "reading": "油断したか！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "hit",
+      "text": "まだ戦える！",
+      "reading": "まだ戦える！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "hit",
+      "text": "立て直す！",
+      "reading": "立て直す！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "hit",
+      "text": "この程度なら！",
+      "reading": "この程度なら！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "critical",
+      "text": "最後まで諦めない！",
+      "reading": "最後まで諦めない！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "critical",
+      "text": "まだ策はある！",
+      "reading": "まだ策はある！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "critical",
+      "text": "ここで倒れるわけにはいかない！",
+      "reading": "ここで倒れるわけにはいかない！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "critical",
+      "text": "形勢を逆転させる！",
+      "reading": "形勢を逆転させる！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "victory",
+      "text": "作戦成功だ！",
+      "reading": "作戦成功だ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "victory",
+      "text": "次の戦場へ向かおう。",
+      "reading": "次の戦場へ向かおう。",
+      "subtitleOnly": true
+    },
+    {
+      "event": "victory",
+      "text": "勝機を逃さなかったな。",
+      "reading": "勝機を逃さなかったな。",
+      "subtitleOnly": true
+    },
+    {
+      "event": "victory",
+      "text": "周囲の警戒を続けろ！",
+      "reading": "周囲の警戒を続けろ！",
+      "subtitleOnly": true
+    },
+    {
+      "event": "dead",
+      "text": "ここまでか……",
+      "reading": "ここまでか……",
+      "subtitleOnly": true
+    },
+    {
+      "event": "dead",
+      "text": "皆、すまない……",
+      "reading": "皆、すまない……",
+      "subtitleOnly": true
+    },
+    {
+      "event": "dead",
+      "text": "策が及ばなかった……",
+      "reading": "策が及ばなかった……",
+      "subtitleOnly": true
     }
   ]
 }
