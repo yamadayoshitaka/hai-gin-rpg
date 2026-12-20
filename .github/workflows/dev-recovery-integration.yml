@@ -1,0 +1,52 @@
+name: DEV recovery integration
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/dev-recovery-integration.yml','scripts/product_recovery_integrate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-candidate
+          run-id: 50569579130
+          github-token: ${{ github.token }}
+          path: recovery-input
+      - name: Verify candidate and locate product preparation
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,struct,sys
+          sys.path.insert(0,'scripts')
+          from product_recovery_motion import MOTIONS
+          p=pathlib.Path('recovery-input/candidate.glb')
+          m=json.loads(pathlib.Path('recovery-input/candidate-integrity.json').read_text())
+          assert m['characterId']=='commander-female'
+          assert p.stat().st_size==m['bytes']
+          with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==m['sha256']
+          with p.open('rb') as f:
+              magic,version,size=struct.unpack('<4sII',f.read(12))
+              assert magic==b'glTF' and version==2 and size==p.stat().st_size
+              n,t=struct.unpack('<II',f.read(8))
+              assert t==0x4e4f534a
+              a={x['name']:x for x in json.loads(f.read(n))['animations']}
+          assert all(k in a and a[k]['channels'] for k in MOTIONS)
+          assert not json.loads(pathlib.Path('recovery-input/compatibility.json').read_text())['missing']
+          print('Verified candidate',m)
+          PY
+          git grep -n -E 'library-intake|prepared-building-regions/characters/product|sourceSha256' -- scripts .github/workflows src/product-game > recovery-input/product-paths.txt || test "$?" = 1
+          cat recovery-input/product-paths.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-integration-input
+          path: |
+            recovery-input/candidate.glb
+            recovery-input/candidate-integrity.json
+            recovery-input/compatibility.json
+            recovery-input/product-paths.txt
