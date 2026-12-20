@@ -22,6 +22,7 @@
   },
   "next": [
     "Check latest dev HEAD and latest Actions for the implementation commit; if CI fails inspect failing job only. Do not repeat source changes already present.",
+    "R12: legacy DEV repair batches B/C/D (run 50671813164) failed fixed-source matching after five retries. Compare each original intent with current code and test actual behavior; change stale matchers only if already implemented, otherwise fix missing behavior. Never apply stale substitutions blindly. Retry only failed/new relevant checks.",
     "R02/R05/R06: use qa/assembly-entry-audit.mjs and verify actual opening, room/stair supports on existing master; prioritize real blocked routes. Add a door only where measured opening exists. The generic solid tower lacks a traversable opening; do not overlay a fake door. Shop/smithy and outer royal gate require open/closed-specific audit and passage preservation.",
     "R10/R11: read dev-resume-asset-audit.json in Eryndor product-game-visual-review artifact; map approved sword IDs to actual GLB clips rather than treating clip count as 84. Reuse verified permitted voice blobs or existing free CPU generation with approved readings. Do not duplicate recordings.",
     "R08: compare capital and Eryndor 2D plan with existing registered landscape assemblies; add only supported placements, verify collision/LOD.",
@@ -122,7 +123,7 @@
       "title": "総合回帰",
       "status": "pending",
       "paths": "qa/dev-access-resume.test.mjs; qa/product-game.test.mjs",
-      "evidence": "専用ローカル6/6・変更モジュール構文済。CI・実ブラウザ・実機待ち"
+      "evidence": "専用ローカル6/6・変更モジュール構文済。CI・実ブラウザ・実機待ち 最新DEV runtime regression・handover integrity成功。旧repair B/C/D不一致はcheckpointに記録。"
     },
     {
       "id": "R13",
@@ -132,5 +133,70 @@
       "paths": "map-development-menu.html; eryndor-map.html",
       "evidence": "正式メニュー2Dのみソース改修済。公開SHA照合待ち"
     }
-  ]
+  ],
+  "checkpoint": {
+    "implementationCommit": "21594a961d7a07763f1a37245cb15e7f72f1d316",
+    "menuTestCommit": "7cabe0f225a7a72d1eee2b09f62ae92534fae86d",
+    "verifiedRuns": [
+      {
+        "id": 50671892416,
+        "name": "DEV runtime regression",
+        "result": "success"
+      },
+      {
+        "id": 50671892415,
+        "name": "DEV handover integrity",
+        "result": "success"
+      },
+      {
+        "id": 50671812976,
+        "name": "DEV assembly entrance diagnostic",
+        "result": "success"
+      },
+      {
+        "id": 50671813047,
+        "name": "Product object audio audit",
+        "result": "success"
+      },
+      {
+        "id": 50671812998,
+        "name": "Building GLB audit",
+        "result": "success"
+      }
+    ],
+    "pendingRuns": [
+      50671892417,
+      50671813021,
+      50671813129
+    ],
+    "failedRuns": [
+      {
+        "id": 50671813037,
+        "reason": "old menu direct-3D assertion; corrected at menuTestCommit, verify replacement run 50671892417"
+      },
+      {
+        "id": 50671813164,
+        "reason": "legacy patch batches B/C/D fail exact-source matching; A passes; integration skipped",
+        "jobs": [
+          {
+            "id": 156357348807,
+            "batch": "B",
+            "marker": "boundaryBlocked=key;"
+          },
+          {
+            "id": 156357349085,
+            "batch": "C",
+            "marker": "if(!active)specialMenu.hidden=true;updateFieldHud(active);"
+          },
+          {
+            "id": 156357349089,
+            "batch": "D",
+            "marker": "const value='HP '+Math.ceil(state.hp)+' / MP '+Math.floor(state.mp)+' / 敵 HP '+Math.ceil(state.target?.hp||0);"
+          }
+        ]
+      }
+    ],
+    "publication": "unverified",
+    "note": "Run IDs are observations, not latest state; query current DEV HEAD and CI before changes. Do not rerun legacy exact-source patches blindly."
+  }
 }
