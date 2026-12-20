@@ -3344,6 +3344,25 @@
               0,
               0
             ]
+          },
+          {
+            "id": "interior-light-main",
+            "objectId": "arch-assembly-royal-chandelier",
+            "position": [
+              0,
+              2.45,
+              -0.75
+            ],
+            "scale": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [
@@ -22013,6 +22032,82 @@
               1,
               0.85,
               1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-light--3-2.7",
+            "objectId": "arch-assembly-royal-chandelier",
+            "position": [
+              -3,
+              2.7,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.65,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-light-3-2.7",
+            "objectId": "arch-assembly-royal-chandelier",
+            "position": [
+              3,
+              2.7,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.65,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-light--3-6.2",
+            "objectId": "arch-assembly-royal-chandelier",
+            "position": [
+              -3,
+              6.2,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.65,
+              0.65
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-light-3-6.2",
+            "objectId": "arch-assembly-royal-chandelier",
+            "position": [
+              3,
+              6.2,
+              0
+            ],
+            "scale": [
+              0.65,
+              0.65,
+              0.65
             ],
             "rotation": [
               0,
@@ -73599,6 +73694,291 @@
               1.15,
               1.4,
               1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug--20-0.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -20,
+              0.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-0-0.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              0.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-20-0.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              20,
+              0.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug--20-5.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -20,
+              5.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-0-5.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              5.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-20-5.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              20,
+              5.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug--20-10.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -20,
+              10.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-0-10.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              10.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-20-10.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              20,
+              10.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug--20-15.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -20,
+              15.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-0-15.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              15.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-20-15.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              20,
+              15.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug--20-20.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              -20,
+              20.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-0-20.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              0,
+              20.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "interior-rug-20-20.51",
+            "objectId": "arch-assembly-carpet",
+            "position": [
+              20,
+              20.51,
+              -20
+            ],
+            "scale": [
+              2,
+              1,
+              2
             ],
             "rotation": [
               0,
