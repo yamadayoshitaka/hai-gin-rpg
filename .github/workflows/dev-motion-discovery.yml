@@ -59,6 +59,9 @@ jobs:
                       asset['skins']=[{'joints':[nodes[j].get('name',str(j)) for j in skin.get('joints',[])]} for skin in data.get('skins',[])]
                       asset['animations']=[a.get('name','') for a in data.get('animations',[])]
                       if asset['skins']: print('RIG',asset['path'],len(asset['skins'][0]['joints']),asset['animations'])
+                      if asset['path']=='assets/game/characters/test/commander-female/master.glb':
+                          print('PRODUCT_JOINTS',json.dumps(asset['skins'],ensure_ascii=False))
+                          print('PRODUCT_TRANSFORMS',json.dumps([{'name':n.get('name'),'rotation':n.get('rotation'),'translation':n.get('translation'),'children':n.get('children')} for n in nodes],ensure_ascii=False))
                   except (ValueError,OSError,struct.error,IndexError) as e: asset['inspectionError']=str(e)
               pathlib.Path('discovery/rig.json').write_text(json.dumps({'sha':os.environ['GITHUB_SHA'],'category':category,'files':results,'assets':assets},ensure_ascii=False,indent=2))
           if not results: raise SystemExit('No matching source')
