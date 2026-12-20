@@ -381,3 +381,21 @@ export function bindBuildingDoor(baked,placementId,{id,leafPaths,hinge,anchor=hi
  if(leaves.some(l=>!l)||!leaves.some(l=>l.collision))throw Error('Missing ASSY door leaf or collider');
  return {id:p.id+'/'+id,placementId:p.id,anchor:buildingPlacementTransform(p)(...anchor),state:createDoorState(p,leaves,hinge,{openAngle,speed})};
 }
+
+
+// Construct the live registry from explicit compiled ASSY bindings.
+export function createBuildingDoorRegistry(baked,bindings){
+ if(!Array.isArray(bindings))throw Error('Invalid ASSY door registry');
+ const ids=new Set(),paths=new Set();
+ return bindings.map(binding=>{
+  const door=bindBuildingDoor(baked,binding.placementId,binding);
+  if(ids.has(door.id))throw Error('Duplicate ASSY door ID '+door.id);
+  ids.add(door.id);
+  for(const path of binding.leafPaths){
+   const key=binding.placementId+'/'+path;
+   if(paths.has(key))throw Error('ASSY leaf assigned to multiple doors '+key);
+   paths.add(key);
+  }
+  return door;
+ });
+}
