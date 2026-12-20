@@ -22,6 +22,7 @@
     "mobileFast": "node --test qa/field-mobile-controls.test.mjs"
   },
   "next": [
+    "Published code 2929e5f8 verified by run 50679834336; all 4 CI success. Do not rebuild/redeploy this runtime. Verify current HEAD, then remaining R/G/M acceptance, prioritize device and asset generation. Ledger-only commit intentionally does not create new runtime publication.",
     "Check current DEV CI and exact public revision; M01/M02/M03/M04 implemented partly and targeted local tests pass; inspect failed jobs only, then Pixel acceptance; no repeat of successful mutations.",
     "Check latest dev HEAD and latest Actions for the implementation commit; if CI fails inspect failing job only. Do not repeat source changes already present.",
     "R12: legacy DEV repair batches B/C/D (run 50671813164) failed fixed-source matching after five retries. Compare each original intent with current code and test actual behavior; change stale matchers only if already implemented, otherwise fix missing behavior. Never apply stale substitutions blindly. Retry only failed/new relevant checks.",
@@ -208,8 +209,9 @@
       {
         "id": "G01",
         "title": "既存人物・骨格・モーション・音声・生成Studio/Actions棚卸し",
-        "status": "pending",
-        "acceptance": "既存資産と実装済み機能の対応表、重複排除"
+        "status": "partial",
+        "acceptance": "既存資産と実装済み機能の対応表、重複排除",
+        "evidence": "Eryndor audit 50679528142: real GLB 91 unique named clips, 14 sword registry actions, 15 command candidates; 18 unique recordings, 132 missing to target, 29 subtitle-only. Full studio/bone/approval inventory still required."
       },
       {
         "id": "G02",
@@ -330,6 +332,37 @@
           "conclusion": "failure",
           "job": 156380564648,
           "cause": "legacy jump plan fixture omits from/to; range calculation dereferenced undefined; guarded in subsequent commit"
+        }
+      },
+      {
+        "sha": "2929e5f87dc786175bcfc7c65b5d9c711b7ad1b4",
+        "runtime": {
+          "id": 50679528187,
+          "conclusion": "success",
+          "testsPassed": 16
+        },
+        "handover": {
+          "id": 50679528132,
+          "conclusion": "success"
+        },
+        "audit": {
+          "id": 50679528142,
+          "conclusion": "success",
+          "testsPassed": 136,
+          "browserStartup": "success"
+        },
+        "capital": {
+          "id": 50679528101,
+          "conclusion": "success"
+        },
+        "publish": {
+          "id": 50679834336,
+          "conclusion": "success",
+          "previousVerifiedPublishedDev": "a6ed267ec3778649a461de4cbf0ab1cdaab5acea",
+          "publishedDevSHA": "2929e5f87dc786175bcfc7c65b5d9c711b7ad1b4",
+          "publicIdentityCheck": "success",
+          "artifactBytes": 2290086915,
+          "note": "Temporary public mismatch resolved by workflow retry; do not repeat successful publication."
         }
       }
     ]
