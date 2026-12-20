@@ -11367,7 +11367,7 @@
       },
       "collision": {
         "type": "box",
-        "walkable": false
+        "walkable": true
       },
       "destructible": false,
       "flammable": false,
@@ -24218,7 +24218,7 @@
             "id": "facade-123",
             "objectId": "arch-part-wood-aged",
             "position": [
-              0,
+              -1.09,
               0.25,
               6
             ],
@@ -25119,6 +25119,25 @@
               1,
               1,
               1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-123-right-jamb",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.09,
+              0.25,
+              6
+            ],
+            "scale": [
+              0.18,
+              3.25,
+              0.22
             ],
             "rotation": [
               0,
@@ -41292,7 +41311,7 @@
             "id": "facade-63",
             "objectId": "arch-part-wood-aged",
             "position": [
-              0,
+              -1.09,
               0.25,
               6
             ],
@@ -41737,6 +41756,25 @@
               1,
               1,
               1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "facade-63-right-jamb",
+            "objectId": "arch-part-wood-aged",
+            "position": [
+              1.09,
+              0.25,
+              6
+            ],
+            "scale": [
+              0.18,
+              3.25,
+              0.22
             ],
             "rotation": [
               0,

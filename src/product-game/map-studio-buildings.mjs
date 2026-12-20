@@ -114,7 +114,31 @@ export function buildingBlocked(parts,x,z,feet,radius,height){
  });
 }
 
- // Spatially bounded LOD groups, preserving the same placement IDs.
+ // Offline diagnostic: never alter authored geometry or mark an untested path passable.
+// Coordinates are transformed by the same placement contract used by collision/rendering.
+export function auditBuildingAccess(baked,{radius=.28,height=1.75,step=.35,span=.8}={}){
+ if(![radius,height,step,span].every(Number.isFinite)||radius<=0||height<=0||step<0||span<=0)throw Error('Invalid access audit parameters');
+ const rows=[];
+ for(const p of baked?.placements??[]){
+  const def=baked.definitions[p.objectId],parts=buildingCollision({definitions:baked.definitions,placements:[p]}),transform=buildingPlacementTransform(p);
+  const inspect=(x,y,z)=>{
+   const support=buildingGround(parts,x,z,-Infinity,y,step),supported=Number.isFinite(support)&&Math.abs(support-y)<=step+1e-5,feet=supported?support:y;
+   const blocked=buildingBlocked(parts,x,z,feet,radius,height),blockers=blocked?parts.filter(part=>buildingBlocked([part],x,z,feet,radius,height)).map(part=>part.path):[];
+   return {position:[x,y,z],support:Number.isFinite(support)?support:null,supported,blocked,blockers};
+  };
+  for(const feature of def.mapFeatures??[]){
+   const pos=transform(...feature.position),center=inspect(...pos),crossings=[];
+   if(['entrance','exit','door'].includes(feature.type)){
+    for(const axis of [0,2]){const samples=[];for(let i=-4;i<=4;i++){const local=feature.position.slice();local[axis]+=span*i/(4*p.scale);samples.push(inspect(...transform(...local)));}crossings.push({axis,clear:samples.every(s=>!s.blocked),supported:samples.every(s=>s.supported),obstructions:samples.filter(s=>s.blocked).map(s=>({position:s.position,blockers:s.blockers}))});}
+   }
+   const status=center.blocked?'blocked-anchor':!center.supported?'needs-site-support':crossings.length&&!crossings.some(s=>s.clear)?'blocked-crossing':crossings.length&&!crossings.some(s=>s.clear&&s.supported)?'needs-site-support':'clear-anchor';
+   rows.push({objectId:p.objectId,placementId:p.id,featureId:feature.id,type:feature.type,floor:feature.floor,status,center,crossings});
+  }
+ }
+ return rows;
+}
+
+// Spatially bounded LOD groups, preserving the same placement IDs.
 // Group visible fallback placements without changing individual LOD state.
 export function planBuildingFallbackBatches(fallbacks,chunkSize){
  if(!Number.isFinite(chunkSize)||chunkSize<=0)throw Error('Invalid building chunk size');
