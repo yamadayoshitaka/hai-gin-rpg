@@ -419,17 +419,18 @@ export function tickBuildingDoors(T,root,doors,collisionParts,dt,actors=[]){
 
 // Translate an authored lift cabin from its original stop without accumulating drift.
 // Reuse the same world-transform and atomic render/collider update as doors.
-export function liftCabinPose(baked,placementId,worldOffsetY){
+export function liftCabinPose(baked,placementId,worldOffsetY,doorOpen=false){
  if(!Number.isFinite(worldOffsetY))throw Error('Invalid lift offset');
  const p=baked.placements.find(p=>p.id===placementId);
  if(!p) return null;
  const leaves=baked.definitions[p.objectId].leaves.filter(l=>l.path.startsWith('lift-cabin/'));
  if(!leaves.length)return null;
  const moved={...p,position:[p.position[0],p.position[1]+worldOffsetY,p.position[2]]};
- const subset={placements:[moved],definitions:{[p.objectId]:{leaves}}};
+ const cabinLeaves=doorOpen?leaves.map(l=>{if(!l.path.startsWith('lift-cabin/cabin-door/'))return l;const matrix=l.matrix.slice();matrix[12]+=1.5;const corners=l.corners.map(v=>[v[0]+1.5,v[1],v[2]]);const bounds={min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))};return {...l,matrix,corners,...(l.collider?{collider:{...l.collider,matrix:matrix.slice(),bounds}}:{})};}):leaves;
+ const subset={placements:[moved],definitions:{[p.objectId]:{leaves:cabinLeaves}}};
  return {groups:prepareBuildingInstanceGroups(subset),collision:buildingCollision(subset)};
 }
-export function applyLiftCabinPose(T,root,baked,placementId,worldOffsetY,collisionParts){
- const pose=liftCabinPose(baked,placementId,worldOffsetY);
+export function applyLiftCabinPose(T,root,baked,placementId,worldOffsetY,collisionParts,doorOpen=false){
+ const pose=liftCabinPose(baked,placementId,worldOffsetY,doorOpen);
  return pose!==null&&applyDoorGeometry(T,root,pose,collisionParts);
 }
