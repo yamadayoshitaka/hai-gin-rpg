@@ -1,6 +1,13 @@
 name: DEV2 object master verification
 on:
   workflow_dispatch:
+  push:
+    branches: [dev2]
+    paths:
+      - 'src/dev2/**'
+      - 'qa/dev2-*.test.mjs'
+      - 'data/map-studio/objects.json'
+      - '.github/workflows/dev2-object-master.yml'
 permissions:
   contents: read
 jobs:
