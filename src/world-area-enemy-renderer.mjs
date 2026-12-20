@@ -28,7 +28,7 @@ export function createPreviewEnemyView(renderer,scene){
  function updateQuality({placements,x,z,camera,now,quality,enabled}){
   if(placements!==oldPlacements||now-last>=100||!enabled){oldPlacements=placements;last=now;selection=selectPreviewEnemies(placements.filter(e=>e.alive!==false),x,z,{previousDetail:detailId,quality:0,enabled});}
   const {visible,detail}=selection;detailId=detail?.id??null;qualityRig.visible=!!detailId;
-  if(detailId){qualityRig.position.fromArray(detail.position);qualityRig.rotation.y=detail.yaw;const names=detail.recoveryClip?[detail.recoveryClip,'idle']:detail.action==='attack'?['slash_down','slash_diag','attack']:detail.speed>.1?['combat_walk','walk']:['combat_idle','idle'];const clip=names.map(n=>qualityClips.find(c=>c.name===n)).find(Boolean)||qualityClips.find(c=>c.name==='idle');
+  if(detailId){qualityRig.position.fromArray(detail.position);qualityRig.rotation.y=detail.yaw;const names=detail.recoveryClip?[detail.recoveryClip,'idle']:detail.action==='attack'?[detail.actionClip,'slash_down','slash_diag','attack']:detail.speed>.1?['combat_walk','walk']:['combat_idle','idle'];const clip=names.map(n=>qualityClips.find(c=>c.name===n)).find(Boolean)||qualityClips.find(c=>c.name==='idle');
    if(clip&&qualityAction?.getClip()!==clip){qualityAction?.fadeOut(.12);qualityAction=qualityMixer.clipAction(clip);qualityAction.reset();const recovery=!!detail.recoveryClip&&!detail.recoveryClip.startsWith('idle_down_');qualityAction.setLoop(recovery?THREE.LoopOnce:THREE.LoopRepeat,recovery?1:Infinity);qualityAction.clampWhenFinished=recovery;qualityAction.fadeIn(.12).play();}
    qualityMixer.update(Math.min(.12,Math.max(0,(now-lastQualityAt)/1000)));lastQualityAt=now;
   }else lastQualityAt=now;
