@@ -46,6 +46,6 @@ test('2D edit persists across reload and overlapping region, including terrain a
 test('same saved 3D entry and heroine only; menu is hidden only on presentation screen',()=>{
  const html=fs.readFileSync('map-studio.html','utf8'),menu=fs.readFileSync('map-development-menu.html','utf8');
  assert.match(html,/async function enterMap3D\(/);assert.match(html,/\(\)=>enterMap3D\(\{edited:true\}\)/);assert.match(html,/\(\)=>enterMap3D\(\)/);assert.match(html,/await saveMapPackage\(p\);await begin\(p\)/);
- assert.match(html,/setActorMode\('hero',p.person/);assert.doesNotMatch(html,/setActorMode\('light'|actorMode|fieldMenuBar/);assert.match(html,/body.map-preview>header/);assert.match(html,/fieldItemsClose/);assert.match(menu,/capital=celestia-capital&amp;mode=world/);
+ assert.match(html,/setActorMode\('hero',p.person/);assert.doesNotMatch(html,/setActorMode\('light'|actorMode|fieldMenuBar/);assert.match(html,/body.map-preview>header/);assert.match(html,/fieldItemsClose/);assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./eryndor-map.html']);const continentMap=fs.readFileSync('eryndor-map.html','utf8');assert.match(continentMap,/map-studio\.html\?capital=celestia-capital&mode=world/);assert.match(continentMap,/id="editArea"/);assert.doesNotMatch(continentMap,/>テストマップ<\/a>/);
  const q=capitalRegion(capital,56,56).buildings[0];const b=bakeBuildings({buildings:[q]},master);assert.equal(b.placements[0].sectionId,q.sectionId);assert.equal(b.placements[0].stageId,q.stageId);
 });
